@@ -39710,3 +39710,11 @@ suit. Modèle : `moteur.epingle` (PR #1004). Le paragraphe dit aussi comment la 
 (PR #1005), et que le mode mission montre déjà la ressource à chaque question (n°331).
 
 **Thème par thème** (n°302) : aucun thème ; `.claude/skills/` seulement.
+
+## 28/11/2026 — 5e_C7.6 : la question 24 du dé reformulée (thème 3)
+
+Pascal : « reformule ». `controle_question_seule.py` lisait « leur somme fait toujours sept : 1 et 6, 2 et 5, 3 et
+4 » comme une liste de sept annoncée (E1) : le « sept » est une somme, pas un compte. La bonne réponse devient « leur
+somme fait toujours 7 points (1 et 6, 2 et 5, 3 et 4) », et les leurres parlent en chiffres comme elle (« 5 points »,
+« 6 »). Même sens, même place, mêmes pourquoi. `controle_question_seule.py --strict --chantiers` sur le thème 3 :
+tout à 0. Thème 3 seulement.
