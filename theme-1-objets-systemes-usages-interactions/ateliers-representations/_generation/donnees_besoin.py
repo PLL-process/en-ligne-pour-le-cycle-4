@@ -845,7 +845,7 @@ E4 = dict(
           "chaque matin avec un <b>arrosoir</b>. Deux choses ont changé&nbsp;: pendant les <b>grandes vacances</b>, plus "
           "personne ne vient au jardin&nbsp;; et en juillet, quand la chaleur dure plusieurs jours (une <b>canicule</b>), l'eau "
           "de la cuve devient rare. Le jardin s'équipe donc d'un <b>système d'arrosage connecté</b>. "
-          "Ci-dessus, la bête à cornes de l'arrosoir&nbsp;; plus bas, celle du nouveau système, qui n'a pas encore de but.</p>",
+          "Deux bêtes à cornes accompagnent cet exercice&nbsp;: celle de l'arrosoir, puis celle du nouveau système, qui n'a pas encore de but.</p>",
     consigne=("<p>Pour <b>justifier</b> l'évolution d'un objet, on compare ce qu'on lui demande avant et après.<br>"
               "① <b>Compare les deux bêtes à cornes partie par partie</b> — utilisateur, matière d'œuvre, produit, "
               "fonction.<br>"

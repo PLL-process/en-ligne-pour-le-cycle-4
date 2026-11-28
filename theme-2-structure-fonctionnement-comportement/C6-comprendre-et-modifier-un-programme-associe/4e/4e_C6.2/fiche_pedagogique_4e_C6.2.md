@@ -139,6 +139,9 @@ Rapport de tests : **27 / 27**, suite Playwright réelle sous Chromium en 390×8
    19/11/2026, le QCM hérité de 24 questions, devenu matière première du nouveau, est archivé ; et
    le TP dont le nom de fichier mentait s'appelle désormais `tp_algorigrammes_domotique.html`. Les
    deux anciennes adresses portent une page de redirection.
+   Le 28/11/2026, à la demande de Pascal, le QCM de l'éclairage est relié à la séquence : un lien simple
+   « Pour aller plus loin » sous le bouton du QCM (le bouton reste seul, règle n°4), et le retour vers la
+   séquence en tête et en pied du QCM.
    *(Le lexique du lot suit le bouton, pas le dossier : il tient 30 notions, pas 60.)*
 4. **Les synthèses élève et professeur ne sont pas des fichiers.** La page porte une section
    « Synthèse — à retenir » et une « Fiche professeur » repliée ; le dossier `Synthèses/` ne

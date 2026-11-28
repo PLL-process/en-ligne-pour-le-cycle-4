@@ -39466,6 +39466,80 @@ Train, 3e_C4.1) ; thème 3 — sept lexiques, 3e_C7.5, 3e_C7.7, 3e_C8.1, 5e_C7.4
 `regenerer_chaines_energie.py` ; `_ressources-communes/` — le dossier neuf `objet3d/` ; `.claude/skills/` et
 `SKILLS_AUDIT.md` — trois skills neufs, un tableau ajouté.
 
+## 28/11/2026 — 4e_C6.2 : le QCM de l'éclairage relié à la séquence de l'arrosage (thème 2)
+
+Pascal, à la question « on le garde tel quel, ou on le relie à la séquence de l'arrosage ? » : « on le relie à la
+séquence de l'arrosage ».
+- Dans la séquence, sous le bouton du QCM de l'arrosage, un lien simple « Pour aller plus loin » vers le QCM de
+  l'éclairage : la même condition, sur une lampe. Le bouton reste seul (règle n°4).
+- Dans le QCM de l'éclairage, le retour vers la séquence : « ← Séquence » dans la navigation, « ⬅ Revenir à la
+  séquence » sous les badges, « séquence associée » au pied, comme le QCM de l'arrosage.
+Bancs : séquence 70 / 70, n°311 34 / 34 ; liens, en-têtes des QCM, aération, mode mission : verts. Thème 2 seulement.
+
+## 2026-11-29 — Thème 1 · Ateliers des représentations : le document près des questions, et épinglé (n°375) (Fable, branche `fable/theme-1/n375-document-pres-des-questions`)
+
+**Décision de Pascal (28/11, « 2a »).** Appliquer la règle d'or n°375 en commençant par le générateur des ateliers :
+467 questions candidates le 28/11, dans les pages d'atelier et les trois cahiers.
+
+**Ce que la mesure a montré.** Au téléphone, un exercice d'atelier fait 2 000 px en moyenne. Son document venait avant
+la situation, la consigne et le critère : 500 à 900 px de texte le séparaient de la première question. Au portable
+zoomé, le document est souvent plus haut que la fenêtre. Aucune place ne met donc le document à côté de toutes ses
+questions.
+
+**Ce qui change, à la source (`_generation/moteur.py`, `cahiers.py`), pour les pages d'atelier et les cahiers :**
+1. **Le document se pose juste au-dessus des questions**, après la situation, la consigne et le critère (n°331 : la
+   question juste dessous).
+2. **Un épinglé** suit : « 📌 Revoir le cas et le document » (ou « le document », « le cas », « la consigne »).
+   C'est un dépliant collé en haut de l'écran, sous la navigation du site, tant que l'élève est dans les questions de
+   l'exercice. Il contient une copie mot pour mot du document et de la situation, sans rien de neuf (n°341). Les
+   identifiants de la copie sont suffixés, pour que deux schémas ne partagent ni leurs flèches ni leurs titres.
+   - Il est fermé au départ, puisque le document est juste au-dessus.
+   - Ouvert, il tient dans la moitié de l'écran : le document y défile, et la question reste visible dessous.
+   - C'est un `<details>` : il marche sans JavaScript. Il se prend au clavier.
+   - Il est caché à l'impression. Il est aussi caché en mode mission, où chaque écran de question montre déjà la
+     ressource ouverte (n°331).
+   - Sa feuille et son script (`epingle.css`, `epingle.js`) sont à part du kit : les séquences, qui reçoivent le kit
+     par `incrustations.py`, n'en reçoivent rien.
+3. **« Je me positionne »** : chaque légende porte la compétence et son code, et se lit seule
+   (`data-cas="dans-la-question"`). **Le schéma d'un défi Bonus vivant** porte `data-cas="schema"` : les champs du défi
+   s'écrivent dedans, juste en dessous.
+4. **Deux phrases qui disaient où était le document** (bête à cornes, 4e e4 et 3e e7) sont devenues neutres, car le
+   même exercice est aussi incrusté dans une séquence, où le document reste en tête. La séquence 4e_C1.1 reprend la
+   phrase réécrite (`incrustations.py`). Aucune autre séquence ne change : `incrustations.py --verifier` donne 0 écart.
+
+**Mesure n°375, avant / après** (35 pages, `controle_contexte_fenetre.mjs` dans sa version du 29/11, qui défile pour
+voir l'épinglé et déduit la barre du site, 48 px) :
+- avant : 463 questions candidates sur 495 ;
+- après : 2 candidates sur 452 ; 446 questions restent loin de leur contexte, mais avec le cas et le document épinglés
+  au-dessus d'elles, à un geste. Elles sont comptées à part : elles ne sont ni dans la fenêtre, ni candidates.
+- Les 43 questions de « Je me positionne » sortent du compte, car elles se lisent seules.
+- Les 2 qui restent sont les deux branches du défi Bonus de la carte mentale de 4e, au portable zoomé (8 px de trop).
+
+**Vérifié.**
+- `tests_epingle.py` (neuf) : 17 / 17 :
+  - la copie et ses identifiants ;
+  - l'ordre, avec et sans `rapprocher` ;
+  - les quatre étiquettes ;
+  - à 390 et à 1 024 px : la dernière question d'un exercice, à plus de 2 000 px du document, a l'épinglé au-dessus
+    d'elle, sous la navigation ; ouvert, il montre le document dans la moitié de l'écran ;
+  - rien à l'impression ni en mission ;
+  - zéro erreur JavaScript.
+- Sur le générateur de `main`, ce banc sort à 2 (outil absent, n°299).
+- `banc_rappels_cdc.py` : 302 / 302.
+- `tests_incrustations_niveaux.py` 17 / 17, `tests_incrustations_infobulles.py` 5 / 5.
+- `banc_ateliers.py` : 523 / 530. Les sept échecs sont les points « QCM : la régénération le reproduit à l'octet » ;
+  ils échouent aussi sur `main` (`build_qcm.py --verifier` : les gabarits des QCM sont en retard sur les pages), sans
+  lien avec ce lot.
+- `controle_axe.mjs` et `controle_page_ouverte.mjs --axe` sur les 35 pages : rien à signaler. Le premier passage
+  avait trouvé `scrollable-region-focusable` sur dix pages : la boîte de l'épinglé se prend maintenant au clavier.
+- Captures à 390 et 1 024 px, avant et après, envoyées à Pascal.
+
+**Non fait.** Les exercices incrustés dans les séquences gardent l'ordre d'avant, sans épinglé. Leur mode mission
+montre la ressource à chaque question ; leur page complète reste à traiter, séquence par séquence (n°375).
+
+**Thème par thème** (n°302) : thème 1 seulement — le générateur des ateliers, ses 18 pages d'atelier, ses 3 cahiers,
+et la séquence 4e_C1.1 (une phrase).
+
 ## 2026-11-28 (suite) — Thème 2 · TP « Algorigrammes de domotique » : le Bonus en boutons radio (Fable, branche `fable/theme-2/bonus-domotique-radios`)
 
 **Décision de Pascal (28/11, « 3a »).** Les questions ① et ② du Bonus étaient deux listes déroulantes, que la règle
