@@ -24,13 +24,13 @@
  * mesure la saute.
  * Il ne mesure ni les identifiants (nom, classe, date), ni ce qui dort dans un `<details>` fermé.
  *
- * L'ÉPINGLÉ (29/11/2026) : un dépliant `[data-cas="epingle"]` qui colle en haut de l'écran pendant les questions de
+ * L'ÉPINGLÉ (28/11/2026) : un dépliant `[data-cas="epingle"]` qui colle en haut de l'écran pendant les questions de
  * son bloc (« 📌 Revoir le cas et le document », ateliers des représentations) garde le contexte à un geste, dans la
  * même fenêtre. Une question qui sort de la fenêtre mais dont l'épinglé reste visible au-dessus d'elle, la question
  * posée en bas de l'écran, est comptée À PART (« épinglée ») : ni dans la fenêtre, ni candidate. La mesure fait
  * défiler la page jusqu'à la question pour le voir (un élément collé n'est pas à sa place quand la page est en haut).
  * Le défilement est instantané : une page en `scroll-behavior: smooth` laissait la page en haut au moment de mesurer,
- * et le bandeau collant n'était pas déduit (corrigé le 29/11/2026 : 48 px de moins sur les ateliers).
+ * et le bandeau collant n'était pas déduit (corrigé le 28/11/2026 : 48 px de moins sur les ateliers).
  *
  *   node _outils/controle_contexte_fenetre.mjs                 # tout le site (pages élève)
  *   node _outils/controle_contexte_fenetre.mjs <chemin…>       # des pages ou des dossiers

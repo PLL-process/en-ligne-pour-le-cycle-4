@@ -10,10 +10,10 @@
  *   ident      « Nom », « Classe » : des identifiants, jamais mesurés ;
  *   replie     une question dans un `<details>` fermé : pas mesurée ;
  *   epingle    le cas loin au-dessus, mais un `details[data-cas="epingle"]` collant entre lui et la question : la
- *              question n'est plus candidate, elle est comptée « épinglée » (29/11/2026) ;
+ *              question n'est plus candidate, elle est comptée « épinglée » (28/11/2026) ;
  *   epinglefixe le même dépliant, sans `position: sticky` : il reste loin, la question reste candidate ;
  *   lisse      `scroll-behavior: smooth` et un bandeau collant de 300 px, à 20 px du haut tant que la page n'a pas
- *              défilé (comme la navigation des ateliers) : le bandeau est quand même déduit (avant le 29/11/2026, la
+ *              défilé (comme la navigation des ateliers) : le bandeau est quand même déduit (avant le 28/11/2026, la
  *              page restait en haut au moment de mesurer, et le bandeau valait 0).
  * Et la panne : une page qui n'existe pas fait sortir à 2 (n°299).
  *   node _outils/tests_controle_contexte_fenetre.mjs     # 0 tout passe · 1 un contrôle échoue · 2 en panne

@@ -39476,10 +39476,10 @@ séquence de l'arrosage ».
   séquence » sous les badges, « séquence associée » au pied, comme le QCM de l'arrosage.
 Bancs : séquence 70 / 70, n°311 34 / 34 ; liens, en-têtes des QCM, aération, mode mission : verts. Thème 2 seulement.
 
-## 2026-11-29 — Thème 2 · `controle_contexte_fenetre.mjs` : l'épinglé compté à part, le bandeau toujours déduit (n°375) (Fable, branche `fable/theme-2/n375-mesure-collants`)
+## 2026-11-28 (suite) — Thème 2 · `controle_contexte_fenetre.mjs` : l'épinglé compté à part, le bandeau toujours déduit (n°375) (Fable, branche `fable/theme-2/n375-mesure-collants`)
 
 **Pourquoi.** Les ateliers des représentations reçoivent un épinglé « 📌 Revoir le cas et le document ». C'est un
-dépliant collé en haut de l'écran pendant les questions d'un exercice (PR du thème 1, même jour). La mesure de la
+dépliant collé en haut de l'écran pendant les questions d'un exercice (PR #1004, même jour). La mesure de la
 n°375 ne le voyait pas, et elle avait un défaut.
 
 **Ce qui change.**
