@@ -39476,7 +39476,7 @@ séquence de l'arrosage ».
   séquence » sous les badges, « séquence associée » au pied, comme le QCM de l'arrosage.
 Bancs : séquence 70 / 70, n°311 34 / 34 ; liens, en-têtes des QCM, aération, mode mission : verts. Thème 2 seulement.
 
-## 2026-11-29 — Thème 1 · Ateliers des représentations : le document près des questions, et épinglé (n°375) (Fable, branche `fable/theme-1/n375-document-pres-des-questions`)
+## 2026-11-28 (suite) — Thème 1 · Ateliers des représentations : le document près des questions, et épinglé (n°375) (Fable, branche `fable/theme-1/n375-document-pres-des-questions`)
 
 **Décision de Pascal (28/11, « 2a »).** Appliquer la règle d'or n°375 en commençant par le générateur des ateliers :
 467 questions candidates le 28/11, dans les pages d'atelier et les trois cahiers.
@@ -39507,7 +39507,7 @@ questions.
    même exercice est aussi incrusté dans une séquence, où le document reste en tête. La séquence 4e_C1.1 reprend la
    phrase réécrite (`incrustations.py`). Aucune autre séquence ne change : `incrustations.py --verifier` donne 0 écart.
 
-**Mesure n°375, avant / après** (35 pages, `controle_contexte_fenetre.mjs` dans sa version du 29/11, qui défile pour
+**Mesure n°375, avant / après** (35 pages, `controle_contexte_fenetre.mjs` dans sa version du 28/11 (PR #1005), qui défile pour
 voir l'épinglé et déduit la barre du site, 48 px) :
 - avant : 463 questions candidates sur 495 ;
 - après : 2 candidates sur 452 ; 446 questions restent loin de leur contexte, mais avec le cas et le document épinglés
@@ -39567,6 +39567,140 @@ défilement (le rappel du cas en haut de l'écran) : bords des `<fieldset>` enti
 couper le cadre.
 
 **Thème par thème** (n°302) : thème 2 seulement — `4e_C6.2/tp_algorigrammes_domotique.html` et son banc.
+
+## 2026-11-28 (suite) — Thème 2 · `controle_contexte_fenetre.mjs` : l'épinglé compté à part, le bandeau toujours déduit (n°375) (Fable, branche `fable/theme-2/n375-mesure-collants`)
+
+**Pourquoi.** Les ateliers des représentations reçoivent un épinglé « 📌 Revoir le cas et le document ». C'est un
+dépliant collé en haut de l'écran pendant les questions d'un exercice (PR #1004, même jour). La mesure de la
+n°375 ne le voyait pas, et elle avait un défaut.
+
+**Ce qui change.**
+1. **Le défilement est instantané.** Une page en `scroll-behavior: smooth` (le kit des ateliers) restait en haut au
+   moment de mesurer, et le bandeau collant n'était pas déduit. Sur les ateliers, les 48 px de la navigation du site
+   manquaient.
+2. **L'épinglé** (`[data-cas="epingle"]`) n'est pas une ancre de contexte comme les autres. Pour une question trop loin
+   de son contexte, la mesure fait défiler la page jusqu'à poser la question en bas de l'écran. Elle regarde alors si
+   un épinglé, posé entre le contexte et la question, reste visible au-dessus d'elle, sous le bandeau. Si oui, la
+   question est comptée à part (« épinglée ») : ni dans la fenêtre, ni candidate. La sortie le dit sur une ligne à
+   part, et le JSON a une liste `epinglees` par fenêtre.
+
+**Vérifié.** `tests_controle_contexte_fenetre.mjs` : 15 / 15, dont quatre points neufs :
+- `epingle` : un épinglé collant met la question à part ;
+- `epinglefixe` : le même dépliant, qui ne colle pas, laisse la question candidate ;
+- `lisse` : en défilement doux, un bandeau à 20 px du haut est quand même déduit ;
+- la sortie dit les épinglées à part.
+
+Sur l'outil de `main`, ce banc donne 12 / 15 : les trois points neufs qui portent sur la mesure échouent. Sur le TP
+pilote (`tp_algorigrammes_domotique`), la mesure reste à 0.
+
+**Thème par thème** (n°302) : `_outils/` seulement (thème 2).
+
+## 2026-11-28 (suite) — Thème 1 · Les QCM des ateliers se régénèrent de nouveau à l'identique (Fable, branche `fable/theme-1/qcm-ateliers-gabarits`)
+
+**Décision de Pascal (28/11, « 2a »).** Sur `main`, `build_qcm.py --verifier` échouait pour les sept QCM des ateliers des
+représentations. `banc_ateliers.py` donnait donc 523 / 530.
+
+**La cause.** La lisibilité à l'écran (`_outils/lisibilite_ecran/`, PR #996) a été posée sur les sept pages publiées. La
+chaîne des QCM (gabarit, banque, `fix_r.js`) ne la posait pas : une régénération l'aurait effacée (n°283).
+
+**Ce qui change.** `build_qcm.py` pose ce bloc en dernier, après la répartition des réponses, comme `build.ecrire` le
+fait pour les pages d'atelier. Les règles se choisissent d'après la page publiée, aussi en mode `--verifier`. Aucune
+page ne change.
+
+**Vérifié.** `build_qcm.py --verifier` : 7 QCM sur 7 reproduits à l'octet (0 sur 7 avant). `banc_ateliers.py` :
+530 / 530.
+
+**Thème par thème** (n°302) : thème 1 seulement — `ateliers-representations/_generation/build_qcm.py`.
+
+## 28/11/2026 — Thème 1, C3 : les dernières corrections cousues décousues (thème 1)
+
+Pascal : « enchaîne sur un autre thème ». Mesure du jour sur `main` : `controle_question_seule.py --chantiers` est à 0
+sur les thèmes 1 et 3 (D1 et P1 faits), comme sur le thème 2. Ce qui restait au thème 1 : huit lignes de correction
+à aérer (`audit_aeration.py --strict`), dans les trois séquences C3.
+- `4e_C3.1` (Hangzhou) : la fiche F5 et l'étape ④ de l'essai de l'antivol.
+- `5e_C3.1` (Shanghai) : les colonnes de S2 et le relief du cahier des charges.
+- `3e_C3.1` (Shenzhen) : les deux réponses sans S6, une ligne pour l'écart de température, une pour le coût, une
+  pour l'énergie.
+Aucun nombre ne change. `audit_aeration.py --strict` sur les 14 séquences du thème 1 : 0. Bancs des trois lots (Python
+et n°311) et mode mission : verts. Thème 1 seulement.
+
+## 2026-11-28 (suite) — Thème 2 · `_outils/epingle_contexte/` : l'épinglé du contexte pour les séquences (n°375) (Fable, branche `fable/theme-2/epingle-sequences`)
+
+**Décision de Pascal (28/11, « 1a »).** Poser dans les séquences le même épinglé que dans les ateliers, dans la page
+complète seulement, thème par thème en commençant par le thème 3.
+
+**L'outil (neuf), `_outils/epingle_contexte/`.** `poser.py` pose un bloc (style et script) avant `</head>`, entre deux
+marqueurs, comme le mode mission et la lisibilité à l'écran. Le script fait le reste, dans la page :
+- **Une série**, c'est un bloc dont au moins deux enfants posent chacun une question (un groupe de boutons, un champ).
+  Un bloc qui enchaîne « a) », « b) » sous leurs titres a une série par partie.
+- **Son contexte**, c'est ce qui est à lire avant la première question, jusqu'au titre de l'activité : texte, liste,
+  figure, tableau sans champ, liste des clés. Jamais une aide repliée, une fiche, un champ ni un bouton. Une partie sans
+  rien à lire reprend ce qui précède le bloc. Un contexte sans document reprend le dernier document posé plus haut.
+- **Le dépliant** « 📌 Revoir le document et la consigne » se pose juste avant la première question, collé en haut de
+  l'écran sous les barres du site. Il ne se montre que si la série dépasse la fenêtre.
+- **La copie** ne se fabrique qu'à la première ouverture : avant, la page ne porte aucun doublon que ses scripts ou ses
+  bancs pourraient compter. Elle est inerte, sans bouton. Elle ne garde que les identifiants qu'elle cite elle-même,
+  renommés. Une étiquette qui renvoie à un champ resté hors de la copie perd son renvoi : le champ ne se trouve pas deux
+  étiquettes.
+- **Rien** en mode mission (chaque écran y montre déjà la ressource, n°331), rien à l'impression, rien sans
+  JavaScript. Rien dans un billet d'entrée, un tableau à remplir ni l'identification.
+- Une page qui écrit ses questions par script après le chargement est revue à 100, 400 et 1 200 ms.
+
+**La mesure** (`controle_contexte_fenetre.mjs`) :
+- une question d'un billet d'entrée (`#billet`, `.billet`, une carte titrée `billet…`) n'est pas mesurée : elle
+  interroge de mémoire (n°26, n°369) ;
+- dans une ligne de tableau, la ligne (l'essai, le résultat attendu) est le contexte de la question ;
+- elle attend 600 ms après le chargement au lieu de 250, pour les pages qui écrivent leurs questions par script.
+
+**Trois pièges trouvés en route**, chacun vu par un banc ou une capture, puis corrigé :
+- Des copies fabriquées d'avance faisaient échouer trois bancs du thème 3, qui comptaient des boutons, des documents ou
+  des étiquettes en double. D'où la copie faite à la première ouverture.
+- Un listing copié défilait de côté dans la boîte de l'épinglé (n°364) : il va maintenant à la ligne.
+- Une étiquette copiée gardait son renvoi vers un champ de la page (axe-core, `label-title-only`) : le renvoi est retiré.
+
+**Vérifié.**
+- `banc_epingle.mjs` (neuf) : 20 / 20, sur des pages fabriquées :
+  - une série, une courte, des parties titrées ;
+  - une étiquette collée à son champ ;
+  - les exclus (billet, tableau, identification) ;
+  - des questions écrites après le chargement ;
+  - mission, impression, zéro erreur JavaScript ;
+  - `poser.py` : posé deux fois à l'identique, `--verifier`, `--retirer`, une page sans `</head>`, une page absente.
+- `tests_controle_contexte_fenetre.mjs` : 17 / 17. La mesure de `main` y donne 15 / 17 (billet et ligne).
+- L'essai sur les 27 pages du thème 3 est rapporté dans l'entrée suivante.
+
+**Thème par thème** (n°302) : `_outils/` seulement (thème 2).
+
+## 2026-11-28 (suite) — Thème 3 · L'épinglé du contexte dans 27 séquences (n°375) (Fable, branche `fable/theme-3/epingle-sequences`)
+
+**Décision de Pascal (28/11, « 1a »).** Le même épinglé que dans les ateliers, dans la page complète des séquences,
+en commençant par le thème 3.
+
+**Ce qui change.**
+- Le bloc de `_outils/epingle_contexte/` (PR #1010) est posé sur les 27 pages du thème 3 qui avaient au moins une
+  question loin de son contexte.
+- `3e_C9.2/generer_les_quatre_pages.py` le pose en dernier, comme sur les pages écrites à la main. Régénérées, les
+  quatre pages de la station sortent identiques (n°283).
+- Le texte des séquences ne change pas : le dépliant se fabrique dans la page, la copie à la première ouverture.
+
+**Mesure n°375 sur ces 27 pages** (`controle_contexte_fenetre.mjs` de #1010 : billets d'entrée hors mesure, ligne de
+tableau comme contexte) :
+- avant : 166 questions candidates ;
+- après : 12, dans 7 pages ; 159 autres ont le document et la consigne épinglés au-dessus d'elles, comptées à part.
+- Les 12 qui restent : des questions posées après un banc à manipuler (« Après avoir essayé », « FAIRE d'abord »), dont
+  le contexte est l'outil lui-même ; les quatre rangs de « 1a — Remets le raisonnement de validation en ordre »
+  (4e_C8.1) ; quatre questions isolées sous une longue activité. Elles demandent une réponse séquence par séquence.
+
+**Vérifié.**
+- Bancs des séquences : les 47 bancs joués donnent le même résultat qu'avant, sur la branche et sur `main` (102 / 102,
+  172 / 172, 169 / 169…).
+- `tests_5e_C8.1_sequence.mjs` n'a pas été joué : il attend des arguments que son rapport ne donne pas, et plante de la
+  même façon sur `main`.
+- Mode mission (`banc_generique.mjs`) : 27 pages jouées écran par écran, aucun refus, comme sur `main`.
+- `controle_axe.mjs` (177 pages du thème 3) et `controle_page_ouverte.mjs --axe` (les 27) : rien à signaler.
+- Captures avant/après à 390 px, envoyées à Pascal.
+
+**Thème par thème** (n°302) : thème 3 seulement — 27 pages et `3e_C9.2/generer_les_quatre_pages.py`.
 
 ## 2026-11-28 (suite) — Skill `question-qui-se-lit-seule` : l'épinglé, remède de la n°375 (Fable, branche `fable/skill-n375-epingle`)
 

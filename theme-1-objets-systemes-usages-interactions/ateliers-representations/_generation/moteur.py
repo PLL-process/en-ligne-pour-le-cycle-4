@@ -32,7 +32,7 @@ DEPOT = THEME1.parent
 
 KIT_CSS = (ICI / "kit.css").read_text(encoding="utf-8")
 KIT_JS = (ICI / "kit.js").read_text(encoding="utf-8")
-#: n°375 (29/11/2026) : l'épinglé des pages d'atelier et des cahiers (`epingle`), à part du kit, que les séquences
+#: n°375 (28/11/2026) : l'épinglé des pages d'atelier et des cahiers (`epingle`), à part du kit, que les séquences
 #: reçoivent aussi (incrustations.py) et qui n'en ont pas l'usage : leur mode mission montre la ressource à chaque question
 EPINGLE_CSS = (ICI / "epingle.css").read_text(encoding="utf-8")
 EPINGLE_JS = (ICI / "epingle.js").read_text(encoding="utf-8")
@@ -538,7 +538,7 @@ def exercice(ex, numero, uid, cle, base_img="", balise="h2", duree_au_titre=True
     `fiche_repliee` : dans une séquence (incrustations.py), la fiche de l'exercice (objectif, compétence, ce que tu
     produis, durée) se range dans un dépliant fermé, comme la fiche de chaque activité (décision de Pascal du
     15/11/2026, _outils/replier_fiches_activite.py, qui écrit la même chose) ; la page d'atelier la garde ouverte.
-    `rapprocher` (n°375, 29/11/2026 ; pages d'atelier et cahiers) : le document se pose juste au-dessus des questions,
+    `rapprocher` (n°375, 28/11/2026 ; pages d'atelier et cahiers) : le document se pose juste au-dessus des questions,
     et la situation et le document s'épinglent pendant les questions (`epingle`). Une séquence ne le demande pas
     encore : son mode mission montre déjà la ressource à chaque question (n°331)."""
     r = Rendu(uid)
