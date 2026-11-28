@@ -39670,3 +39670,34 @@ marqueurs, comme le mode mission et la lisibilité à l'écran. Le script fait l
 - L'essai sur les 27 pages du thème 3 est rapporté dans l'entrée suivante.
 
 **Thème par thème** (n°302) : `_outils/` seulement (thème 2).
+
+## 2026-11-28 (suite) — Thème 3 · L'épinglé du contexte dans 27 séquences (n°375) (Fable, branche `fable/theme-3/epingle-sequences`)
+
+**Décision de Pascal (28/11, « 1a »).** Le même épinglé que dans les ateliers, dans la page complète des séquences,
+en commençant par le thème 3.
+
+**Ce qui change.**
+- Le bloc de `_outils/epingle_contexte/` (PR #1010) est posé sur les 27 pages du thème 3 qui avaient au moins une
+  question loin de son contexte.
+- `3e_C9.2/generer_les_quatre_pages.py` le pose en dernier, comme sur les pages écrites à la main. Régénérées, les
+  quatre pages de la station sortent identiques (n°283).
+- Le texte des séquences ne change pas : le dépliant se fabrique dans la page, la copie à la première ouverture.
+
+**Mesure n°375 sur ces 27 pages** (`controle_contexte_fenetre.mjs` de #1010 : billets d'entrée hors mesure, ligne de
+tableau comme contexte) :
+- avant : 166 questions candidates ;
+- après : 12, dans 7 pages ; 159 autres ont le document et la consigne épinglés au-dessus d'elles, comptées à part.
+- Les 12 qui restent : des questions posées après un banc à manipuler (« Après avoir essayé », « FAIRE d'abord »), dont
+  le contexte est l'outil lui-même ; les quatre rangs de « 1a — Remets le raisonnement de validation en ordre »
+  (4e_C8.1) ; quatre questions isolées sous une longue activité. Elles demandent une réponse séquence par séquence.
+
+**Vérifié.**
+- Bancs des séquences : les 47 bancs joués donnent le même résultat qu'avant, sur la branche et sur `main` (102 / 102,
+  172 / 172, 169 / 169…).
+- `tests_5e_C8.1_sequence.mjs` n'a pas été joué : il attend des arguments que son rapport ne donne pas, et plante de la
+  même façon sur `main`.
+- Mode mission (`banc_generique.mjs`) : 27 pages jouées écran par écran, aucun refus, comme sur `main`.
+- `controle_axe.mjs` (177 pages du thème 3) et `controle_page_ouverte.mjs --axe` (les 27) : rien à signaler.
+- Captures avant/après à 390 px, envoyées à Pascal.
+
+**Thème par thème** (n°302) : thème 3 seulement — 27 pages et `3e_C9.2/generer_les_quatre_pages.py`.
