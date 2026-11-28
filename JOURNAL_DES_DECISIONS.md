@@ -39594,3 +39594,20 @@ Sur l'outil de `main`, ce banc donne 12 / 15 : les trois points neufs qui porten
 pilote (`tp_algorigrammes_domotique`), la mesure reste à 0.
 
 **Thème par thème** (n°302) : `_outils/` seulement (thème 2).
+
+## 2026-11-28 (suite) — Thème 1 · Les QCM des ateliers se régénèrent de nouveau à l'identique (Fable, branche `fable/theme-1/qcm-ateliers-gabarits`)
+
+**Décision de Pascal (28/11, « 2a »).** Sur `main`, `build_qcm.py --verifier` échouait pour les sept QCM des ateliers des
+représentations. `banc_ateliers.py` donnait donc 523 / 530.
+
+**La cause.** La lisibilité à l'écran (`_outils/lisibilite_ecran/`, PR #996) a été posée sur les sept pages publiées. La
+chaîne des QCM (gabarit, banque, `fix_r.js`) ne la posait pas : une régénération l'aurait effacée (n°283).
+
+**Ce qui change.** `build_qcm.py` pose ce bloc en dernier, après la répartition des réponses, comme `build.ecrire` le
+fait pour les pages d'atelier. Les règles se choisissent d'après la page publiée, aussi en mode `--verifier`. Aucune
+page ne change.
+
+**Vérifié.** `build_qcm.py --verifier` : 7 QCM sur 7 reproduits à l'octet (0 sur 7 avant). `banc_ateliers.py` :
+530 / 530.
+
+**Thème par thème** (n°302) : thème 1 seulement — `ateliers-representations/_generation/build_qcm.py`.
