@@ -14,7 +14,11 @@
  *   epinglefixe le même dépliant, sans `position: sticky` : il reste loin, la question reste candidate ;
  *   lisse      `scroll-behavior: smooth` et un bandeau collant de 300 px, à 20 px du haut tant que la page n'a pas
  *              défilé (comme la navigation des ateliers) : le bandeau est quand même déduit (avant le 28/11/2026, la
- *              page restait en haut au moment de mesurer, et le bandeau valait 0).
+ *              page restait en haut au moment de mesurer, et le bandeau valait 0) ;
+ *   billet     une question d'un billet d'entrée (`#billet`, ou une carte titrée `billet…`), loin de tout : pas mesurée
+ *              (elle interroge de mémoire, n°369) ;
+ *   ligne      une question dans une ligne de tableau, 1 200 px sous le titre : la ligne (l'essai, le résultat attendu)
+ *              est son contexte, elle n'est pas candidate.
  * Et la panne : une page qui n'existe pas fait sortir à 2 (n°299).
  *   node _outils/tests_controle_contexte_fenetre.mjs     # 0 tout passe · 1 un contrôle échoue · 2 en panne
  */
@@ -43,6 +47,8 @@ const PAGES = {
   replie: page(`<h2>Le cas</h2>${remplissage(1200)}<details><summary>Aide</summary>${Q}</details>`),
   epingle: page(`<section><h2>Le cas</h2>${remplissage(300)}<details class="ep" data-cas="epingle"><summary>📌 Revoir le cas</summary>Le store descend au-dessus de 800 lux.</details>${remplissage(1200)}${Q}${remplissage(400)}</section>`, '.ep{position:sticky;top:0;background:#fff}'),
   epinglefixe: page(`<section><h2>Le cas</h2>${remplissage(300)}<details data-cas="epingle"><summary>📌 Revoir le cas</summary>Le store.</details>${remplissage(1200)}${Q}${remplissage(400)}</section>`),
+  billet: page(`<section class="card" id="billet"><h2>🎫 Billet d'entrée</h2>${remplissage(1200)}${Q}</section><section class="card" aria-labelledby="billet-titre"><h2 id="billet-titre">Billet</h2>${remplissage(1200)}${Q}</section>`),
+  ligne: page(`<h2>Le tableau de recette</h2>${remplissage(1200)}<table><tr><td>Essai 1 : vent 40 km/h, écran vert</td><td>${Q}</td></tr></table>`),
   lisse: page(`<header style="position:sticky;top:0;margin-top:20px;height:300px;background:#fff">Bandeau</header><h2>Le cas</h2>${remplissage(250)}${Q}${remplissage(1500)}`, 'html{scroll-behavior:smooth}'),
 };
 for (const [k, v] of Object.entries(PAGES)) fs.writeFileSync(path.join(D, `${k}.html`), v);
@@ -80,6 +86,9 @@ verifier('epinglefixe : le même dépliant, qui ne colle pas, reste loin — la 
   hors(epf, 'téléphone') === 1 && epi(epf, 'téléphone') === 0, JSON.stringify(epf));
 const fl = (de('lisse').fenetres || []).find((f) => f.nom === 'portable zoomé') || {};
 verifier('lisse : en scroll-behavior smooth, le bandeau collant est quand même déduit', fl.bandeau >= 290 && hors(de('lisse'), 'portable zoomé') === 1, JSON.stringify(fl.bandeau));
+verifier('billet : les questions d\'un billet d\'entrée ne sont pas mesurées', mesurees(de('billet')) === 0, JSON.stringify(de('billet')));
+verifier('ligne : dans une ligne de tableau, la ligne est le contexte — la question n\'est pas candidate',
+  mesurees(de('ligne')) === 1 && hors(de('ligne'), 'téléphone') === 0 && hors(de('ligne'), 'portable zoomé') === 0, JSON.stringify(de('ligne')));
 verifier('la sortie compte à part les questions épinglées', /épinglés au-dessus d'elles/.test(t.sortie), t.sortie.slice(-300));
 const p = jouer([path.join(D, 'nexiste-pas.html')]);
 verifier('une page absente : EN PANNE, sortie 2 (n°299)', p.code === 2, p.sortie);

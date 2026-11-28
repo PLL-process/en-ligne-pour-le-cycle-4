@@ -29,6 +29,10 @@
  * même fenêtre. Une question qui sort de la fenêtre mais dont l'épinglé reste visible au-dessus d'elle, la question
  * posée en bas de l'écran, est comptée À PART (« épinglée ») : ni dans la fenêtre, ni candidate. La mesure fait
  * défiler la page jusqu'à la question pour le voir (un élément collé n'est pas à sa place quand la page est en haut).
+ * LE BILLET D'ENTRÉE ET LE TABLEAU (28/11/2026) : une question d'un billet d'entrée (`#billet`, `.billet`, une carte titrée
+ * `billet…` : n°26, n°369)
+ * interroge de mémoire, sans contexte par construction — elle n'est pas mesurée. Une question posée dans une ligne de
+ * tableau a son cas dans sa ligne (l'essai, le résultat attendu) : la ligne est son contexte.
  * Le défilement est instantané : une page en `scroll-behavior: smooth` laissait la page en haut au moment de mesurer,
  * et le bandeau collant n'était pas déduit (corrigé le 28/11/2026 : 48 px de moins sur les ateliers).
  *
@@ -90,6 +94,7 @@ export function mesurerDansLaPage() {
   const questions = [...document.querySelectorAll('fieldset > legend, label')].filter((q) => {
     if (!q.getClientRects().length || q.closest('details:not([open])')) return false;
     if (q.closest('[data-cas="dans-la-question"]') || q.dataset.cas === 'dans-la-question') return false;
+    if (q.closest('#billet, .billet, [aria-labelledby^="billet"]')) return false;
     if (q.tagName === 'LABEL') {
       const c = q.querySelector('select, textarea, input:not([type=radio]):not([type=checkbox]):not([type=hidden])');
       if (!c) return false;
@@ -105,6 +110,9 @@ export function mesurerDansLaPage() {
   for (const q of questions) {
     let ancre = null;
     for (const a of ancres) { if (avant(a, q)) ancre = a; else break; }
+    // dans une ligne de tableau dont les autres cases disent le cas, la ligne est le contexte
+    const tr = q.closest('td') && q.closest('tr');
+    if (tr && [...tr.cells].filter((c) => !c.contains(q) && c.textContent.trim()).length >= 1) ancre = tr;
     if (!ancre) continue;
     const c = champ(q); if (!c) continue;
     const haut = ancre.getBoundingClientRect().top, bas = c.getBoundingClientRect().bottom;
@@ -144,7 +152,7 @@ async function une(fichier) {
     await ctx.route('**/*', (q) => (/^https?:/i.test(q.request().url()) ? q.abort() : q.continue()));
     const p = await ctx.newPage();
     try {
-      await p.goto(pathToFileURL(fichier).href, { waitUntil: 'load', timeout: 20000 }); await p.waitForTimeout(250);
+      await p.goto(pathToFileURL(fichier).href, { waitUntil: "load", timeout: 20000 }); await p.waitForTimeout(600);
       const m = await p.evaluate(mesurerDansLaPage);
       r.fenetres.push({ nom: F.nom, ...m, hors: m.questions.filter((q) => q.hauteur > m.place && !q.epingle),
         epinglees: m.questions.filter((q) => q.hauteur > m.place && q.epingle) });
