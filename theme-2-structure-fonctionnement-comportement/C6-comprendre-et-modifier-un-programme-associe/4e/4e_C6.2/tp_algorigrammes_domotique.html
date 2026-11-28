@@ -1589,21 +1589,18 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
           <br>Le store de la terrasse lit deux capteurs : la luminosité et le vent.
           <br>Luminosité supérieure à 800 lux : il descend ; sinon, il remonte.
           <br>Vent supérieur à 50 km/h : il remonte, même en plein soleil.</p>
-        <label for="bonusOrdre">① Quel losange poses-tu en premier, juste après la lecture des capteurs&nbsp;?
-          <select id="bonusOrdre" class="bonus-champ">
-            <option value="">— choisis —</option>
-            <option value="vent">« Vent &gt; 50 km/h ? »</option>
-            <option value="lumiere">« Luminosité &gt; 800 lux ? »</option>
-            <option value="egal">L'un ou l'autre : le store fait la même chose</option>
-          </select></label>
-        <label for="bonusCas">② Le vent souffle à 70 km/h et le soleil tape à 900 lux. Avec ton algorigramme, que fait le store&nbsp;?
-          <select id="bonusCas" class="bonus-champ">
-            <option value="">— choisis —</option>
-            <option value="descend">Il descend</option>
-            <option value="remonte">Il remonte</option>
-            <option value="reste">Il reste où il est</option>
-          </select></label>
-        <label for="bonusPourquoi">③ En une phrase&nbsp;: pourquoi l'ordre des deux losanges compte-t-il ici&nbsp;?
+        <fieldset class="choix bonus-champ" id="bonusOrdre"><legend>① Quel losange poses-tu en premier, juste après la lecture des capteurs&nbsp;?</legend>
+          <label class="option"><input type="radio" name="bonusOrdre" value="vent"> «&nbsp;Vent&nbsp;&gt;&nbsp;50&nbsp;km/h&nbsp;?&nbsp;»</label>
+          <label class="option"><input type="radio" name="bonusOrdre" value="lumiere"> «&nbsp;Luminosité&nbsp;&gt;&nbsp;800&nbsp;lux&nbsp;?&nbsp;»</label>
+          <label class="option"><input type="radio" name="bonusOrdre" value="egal"> L'un ou l'autre : le store fait la même chose</label>
+        </fieldset>
+        <fieldset class="choix bonus-champ" id="bonusCas"><legend>② Le vent souffle à 70 km/h et le soleil tape à 900 lux. Avec ton algorigramme, que fait le store&nbsp;?</legend>
+          <label class="option"><input type="radio" name="bonusCas" value="descend"> Il descend</label>
+          <label class="option"><input type="radio" name="bonusCas" value="remonte"> Il remonte</label>
+          <label class="option"><input type="radio" name="bonusCas" value="reste"> Il reste où il est</label>
+        </fieldset>
+        <!-- n°375 : ③ arrive à 900 px du rappel du cas au téléphone ; il nomme donc lui-même les deux losanges -->
+        <label for="bonusPourquoi" data-cas="dans-la-question">③ En une phrase&nbsp;: pourquoi l'ordre des deux losanges, «&nbsp;Vent&nbsp;&gt;&nbsp;50&nbsp;km/h&nbsp;?&nbsp;» et «&nbsp;Luminosité&nbsp;&gt;&nbsp;800&nbsp;lux&nbsp;?&nbsp;», compte-t-il&nbsp;ici&nbsp;?
           <textarea id="bonusPourquoi" class="bonus-champ" rows="3" placeholder="L'ordre compte parce que…"></textarea></label>
         <button type="button" id="bonusVerifier">Vérifier</button>
         <button type="button" class="secondary" id="bonusVoir" hidden>Voir la correction</button>
@@ -1679,16 +1676,23 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
         var CLE = "algoDomotiqueV12Bonus";   /* préfixe algoDomotiqueV12 : « Effacer toute ma progression » l'efface aussi */
         var champs = ["bonusOrdre", "bonusCas", "bonusPourquoi"];
         var $ = function(id){ return document.getElementById(id); };
+        /* ① et ② sont des groupes de boutons radio (n°300, 28/11/2026 : c'étaient des listes déroulantes) ; ③ un champ texte */
+        var valeur = function(id){ var el = $(id);
+          if (el.tagName !== "FIELDSET") return el.value;
+          var c = el.querySelector("input:checked"); return c ? c.value : ""; };
+        var poser = function(id, v){ var el = $(id);
+          if (el.tagName !== "FIELDSET") { el.value = v; return; }
+          el.querySelectorAll("input").forEach(function(r){ r.checked = (r.value === v); }); };
         var lu = {};
         try { lu = JSON.parse(localStorage.getItem(CLE) || "{}") || {}; } catch (e) { lu = {}; }
         champs.forEach(function(id){
-          if (lu[id] !== undefined) $(id).value = lu[id];
+          if (lu[id] !== undefined) poser(id, lu[id]);
           $(id).addEventListener("input", garder); $(id).addEventListener("change", garder);
         });
         if (lu.essai) $("bonusVoir").hidden = false;
         function garder(){
           var d = { essai: lu.essai || false };
-          champs.forEach(function(id){ d[id] = $(id).value; });
+          champs.forEach(function(id){ d[id] = valeur(id); });
           lu = d;
           try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {}
         }
@@ -1699,7 +1703,7 @@ FIN RÉPÉTER</pre><fieldset class="choix"><legend>Coche les deux erreurs princi
           reste: "② Pas encore : chaque sortie d'un losange mène à une action. Laquelle, ici ?"
         };
         $("bonusVerifier").addEventListener("click", function(){
-          var o = $("bonusOrdre").value, c = $("bonusCas").value, msgs = [];
+          var o = valeur("bonusOrdre"), c = valeur("bonusCas"), msgs = [];
           if (!o || !c) { $("bonusRetour").innerHTML = '<div class="note">Choisis une réponse en ① et en ②.</div>'; return; }
           msgs.push(o === "vent" ? "① Juste : le vent d'abord." : REFUT[o]);
           msgs.push(c === "remonte" ? "② Juste : le store remonte." : REFUT[c]);

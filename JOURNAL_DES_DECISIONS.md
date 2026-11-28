@@ -39539,3 +39539,31 @@ montre la ressource à chaque question ; leur page complète reste à traiter, s
 
 **Thème par thème** (n°302) : thème 1 seulement — le générateur des ateliers, ses 18 pages d'atelier, ses 3 cahiers,
 et la séquence 4e_C1.1 (une phrase).
+
+## 2026-11-28 (suite) — Thème 2 · TP « Algorigrammes de domotique » : le Bonus en boutons radio (Fable, branche `fable/theme-2/bonus-domotique-radios`)
+
+**Décision de Pascal (28/11, « 3a »).** Les questions ① et ② du Bonus étaient deux listes déroulantes, que la règle
+d'or n°300 interdit. Les voici en groupes de trois boutons radio, chacun dans un `<fieldset class="choix">` dont la
+`<legend>` porte l'énoncé, comme les autres questions du TP. Les valeurs sont les mêmes (`vent`, `lumiere`, `egal` ;
+`descend`, `remonte`, `reste`), sans l'option « — choisis — ». La clé `algoDomotiqueV12Bonus` garde son format, donc ce
+qu'un élève avait déjà répondu revient coché. ③ reste un champ texte.
+
+**Ce que la conversion a déplacé (n°375).** Les groupes de boutons sont plus hauts que les menus : ③ arrivait à 924 px
+du rappel du cas au téléphone (664 px de fenêtre). Il nomme donc lui-même les deux losanges (« pourquoi l'ordre des deux
+losanges, « Vent > 50 km/h ? » et « Luminosité > 800 lux ? », compte-t-il ici ? ») et porte
+`data-cas="dans-la-question"`. Guillemets et unités tenus par des espaces insécables : la capture montrait un « » » seul
+en début de ligne.
+
+**Laissé.** Le menu « Système choisi » du mini-projet (`#projectType`) : il choisit un sujet de travail, ce n'est pas une
+question qui a une bonne réponse.
+
+**Vérifié.** `tests_tp_algorigrammes_4e_C6.2.mjs` : 35 / 35, dont quatre points neufs (deux groupes de trois boutons
+sous une légende et aucune liste déroulante dans le Bonus ; rien de coché, réponse réfutée, réponse juste ; au
+rechargement, boutons cochés et phrase revenus ; zéro erreur JavaScript). Joué sur la page d'avant : 32 / 35, les trois
+points du Bonus nommés en échec, sortie 1. `tests_4e_C6.2.mjs` 70 / 70, `tests_regle_311_4e_C6.2.mjs` 34 / 34.
+`controle_page_ouverte.mjs --axe` et `controle_axe.mjs` sur le TP : rien à signaler. `controle_contexte_fenetre.mjs` :
+0 question sur 16 hors de la fenêtre (1 avant le correctif de ③). Captures avant/après à 390 px, même position de
+défilement (le rappel du cas en haut de l'écran) : bords des `<fieldset>` entiers, légendes sur deux ou trois lignes sans
+couper le cadre.
+
+**Thème par thème** (n°302) : thème 2 seulement — `4e_C6.2/tp_algorigrammes_domotique.html` et son banc.
