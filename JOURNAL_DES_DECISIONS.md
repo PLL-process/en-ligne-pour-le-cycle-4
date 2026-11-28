@@ -39137,6 +39137,214 @@ l'usager… », 1 450 px sous le titre de son exercice, le diagramme loin au-des
 **Vérifié.** Le TP : mesure 0 candidate (9 avant) ; aucune erreur JavaScript, phases 0 à 5 jouées ;
 `tests_tp_algorigrammes_4e_C6.2.mjs` 31 / 31 ; `tests_4e_C6.2.mjs` 67 / 67 ; `tests_regle_311_4e_C6.2` 34 / 34.
 
+## 28/11/2026 — 4e_C4.7 : neuf questions sur document, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM d'adressage** (aucune question sur document) : « Le plan d'adressage de la serre », LU dans la séquence par
+  `documents_qcm.py` ; six questions s'y lisent (partie commune, masque, doublon, adresse fixe, vérifier avant de
+  saisir, tenir le plan à jour).
+- **QCM Zigbee** (3) : « Quatre liaisons sans fil », portée, débit et énergie en ordres de grandeur, ceux que ses
+  corrections donnaient déjà (le script refuse si l'une change) ; trois questions de choix s'y lisent (casque, capteurs
+  sur pile, vidéo). La q28 annonçait « ces quatre liaisons » au-dessus d'une réponse à trois critères (E1) : réécrite,
+  notion renommée « Le tableau des liaisons », piège reposé.
+- **Billet de sortie** avant le Bonus de la séance 4 : le réseau de la salle de sciences (un capteur dans la mauvaise
+  rue ; deux essais dans la simulation, dont un de non-régression). La séance 4 passe de 45 à 50 minutes.
+- Une phrase de technicien de l'activité 5 cousait trois idées par « ; » (audit d'aération) : coupée.
+Bancs : séquence 28 / 28 (huit tests neufs), n°311 34 / 34 ; contrôles des QCM, des unités, des schémas, des règles
+d'or, de l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`4e_C4.7`).
+
+## 28/11/2026 — 3e_C4.1 : quatre questions sur document de plus, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM** (3 questions sur document) : « Dimensionner la batterie », LU dans l'activité 2 de la séquence par
+  `documents_qcm.py` (la consommation, l'autonomie exigée, la tension, les deux relations, le catalogue), sans aucun
+  résultat ; les q8 à q11 s'y calculent. La q11 renvoyait « au simulateur », la q30 citait le code `3e_C4.2` : réécrites.
+- **Billet de sortie** avant le Bonus de la séance 3 : la borne lumineuse de l'arrêt de bus (dimensionner sa batterie ;
+  le matériau et le procédé de son boîtier en 500 exemplaires). La séance 3 passe de 45 à 50 minutes.
+Bancs : séquence 30 / 30 (cinq tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C4.1`).
+
+## 28/11/2026 — 3e_C4.3 : six questions sur document, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM** (aucune question sur document) : « Un extrait des mesures de la station », LU dans le fichier de données
+  simulées du lot (q17, q20, q25), et « Le baromètre et son CAN », LU dans la consigne de l'activité 3, sans le plus
+  grand N ni la valeur d'un palier (q11, q13, q14). Le moteur du QCM n'affichait aucune image : il reçoit la figure du
+  gabarit maison. L'exemple de la q20 citait des valeurs qui n'étaient pas celles du fichier : il cite le fichier. La
+  correction de la q19 débordait de l'écran du téléphone (une ligne de CSV sans espace) : corrigée.
+- **Billet de sortie** avant le Bonus de la séance 5 : le thermomètre connecté de la cantine (chaîne d'information et N
+  d'un CAN 8 bits ; types de données et format du fichier).
+Bancs : séquence 29 / 29 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C4.3`).
+
+## 28/11/2026 — 3e_C4.7 : six questions sur document, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM** (aucune question sur document) : « La table de routage de R2 » (q16, q17, q18, q26) et « Trois paquets, à
+  l'arrivée » (q8, q10), LUS dans la séquence par `documents_qcm.py`, sans paquet aiguillé ni message reconstitué. Le
+  moteur du QCM n'affichait aucune image : il reçoit la figure du gabarit maison.
+- **Billet de sortie** avant le Bonus de la séance 3 : la photo envoyée à une école de Montréal (son voyage en paquets ;
+  la table d'un routeur et la panne contournée). La séance 3 annonçait déjà 55 minutes : le réinvestissement « Un mail
+  pour Tokyo », achevable à la maison, passe de 25 à 20 minutes.
+Bancs : séquence 41 / 41 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C4.7`).
+
+## 28/11/2026 — 3e_C4.8 : un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- Le QCM avait déjà six questions sur document : pas de D1 sur ce lot.
+- **Billet de sortie** avant le Bonus de la séance 3 : deux salles du collège, deux réseaux (la passerelle du poste ; un
+  tracert lu saut par saut, et la panne située après le dernier saut qui répond). Les explications « comme au brevet »
+  se font à la maison, comme leur pastille le disait : la séance tient en 55 minutes. Le lot n'avait pas de banc de
+  séquence : `tests_3e_C4.8_billet.mjs` vérifie le billet.
+Bancs : billet 5 / 5 (neuf), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de l'aération, du
+squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C4.8`). La famille C4 du thème 2 est complète.
+
+## 28/11/2026 — 5e_C5.1 : quatre questions sur document de plus, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM** (3 questions sur document) : « Le carnet d'inspection du lampadaire n°3 », LU dans la séquence (`const ZONES`)
+  par `documents_qcm.py`, sans aucun classement ; les q3, q5, q6 et q10 s'y lisent. La q4 n'y est pas mise : le carnet
+  écrit « le coffret signale un problème », la réponse même.
+- **Billet de sortie** avant le Bonus de la séance 3 : la lampe torche rechargeable du kit cyclone (classer cinq
+  observations et désigner la pièce ; trois étapes sûres et le procédé du clip). Le réinvestissement passe de 15 à 10
+  minutes : la séance tient en 55.
+Bancs : séquence 36 / 36 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`5e_C5.1`).
+
+## 28/11/2026 — 4e_C5.1 : trois questions sur document de plus, et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM** (4 questions sur document) : « Le clip-support à refaire », LU par `documents_qcm.py` dans le schéma de
+  l'activité 3, sans les ✔ / ✘ du tableau de choix ; les q22, q25 et q29 s'y lisent.
+- **Billet de sortie** avant le Bonus de la séance 3 : le distributeur automatique de gel de l'entrée (un protocole de
+  quatre tests et la purge qui innocente la pompe ; le procédé pour trente fenêtres plates, piles retirées d'abord). La
+  séance 3 passe de 45 à 50 minutes d'activités.
+- Une ligne d'erreurs fréquentes cousait trois idées par « ; » (audit d'aération) : une par ligne.
+Bancs : séquence 32 / 32 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`4e_C5.1`).
+
+## 28/11/2026 — Les trois freins de Sainte-Luce en 3D, et un atelier Blender commun (transversal : thème 1, `_ressources-communes`, `.claude/skills`, `SKILLS_AUDIT.md`)
+
+**Demande de Pascal (26/11).** « 1a 2b 3b fusionne et donne moi l'URL », puis « Continue » : 3b, c'était « lancer les trois
+freins » (5e_C1.2), le deuxième lot Blender après les appareils de Chengdu.
+
+**La modification (5e_C1.2, activité 1).** Un bloc « Les trois freins, sur la même roue », posé juste après les trois vidéos
+d'Alain Le Berre et avant « a) La manipulation » ; les trois blocs « ressource » ne sont pas touchés. D'abord ce qu'il faut
+regarder (les deux surfaces qui se touchent ; la distance à l'axe ; ranger les trois freins), puis le choix du frein (trois
+boutons), un film muet de 4,5 s lancé par l'élève, la légende numérotée et la note « modèle simplifié ». Chaque film montre
+la roue entière dans sa fourche avec son guidon, et, dans un rond, le frein de près **en coupe** : les patins pincent la
+jante, les plaquettes pincent le disque, les mâchoires s'écartent dans le tambour ; la roue ralentit et s'arrête ; l'orange
+montre où ça chauffe. Mêmes numéros pour les trois : ① le levier, ② ce qui transmet, ③ ce qui pousse, ④ ce qui frotte sans
+tourner, ⑤ ce qui tourne et frotte. À l'impression, la bande des trois images sur fond clair, légendée.
+
+**Quatre choix faits en chemin, à relire par Pascal.**
+1. **Un bloc à part, pas une animation pas à pas.** La séquence n'a pas de lecteur pas à pas à l'activité 1 ; les films
+   doublent les trois vidéos YouTube, pour quand elles ne s'ouvrent pas (n°305).
+2. **Deux vues par film.** La roue entière seule montrait mal ce qui se touche (le disque fait 16 cm, le tambour 9) ; la
+   loupe seule ne montrait pas la distance à l'axe, qui est la question de l'activité.
+3. **Joué à la demande, jamais seul.** Un clic sur « Lancer le film » ; il s'arrête sur l'image complète (n°175, n°176).
+   Sous « mouvement réduit », rien ne part seul : l'affiche suffit ; un film que l'élève lance lui-même se joue. Le skill
+   l'écrit désormais ainsi.
+4. **Les écarts sont grossis, et la page le dit** (6 mm pour les patins, 4 mm pour les plaquettes), comme les seize rayons
+   de la roue (une roue à 32 rayons semble reculer à 24 images/s).
+
+**L'atelier commun.** Les fonctions du premier lot (formes, matières, caméras, lumières, pastilles, rendu, ménage) sont
+tirées dans `_ressources-communes/blender-atelier/atelier.py`, avec ce que les freins ont demandé en plus (anneaux, arcs,
+tubes, fil tendu, vue en coupe, projection d'un point dans l'image). Le script de Chengdu garde sa copie : il a été vérifié
+tel quel.
+
+**Fabrication.** `_generation/films_trois_freins/generer.py` (Blender 5.1.1, sur le poste de Pascal, par son connecteur),
+`habiller.py` (la loupe et les pastilles, en 2D), `assembler.sh` (ffmpeg). Films de 378 à 510 Ko (un seul est téléchargé,
+au clic), affiches de 80 Ko, images d'impression de 45 Ko.
+
+**Ce qui a tourné.** `tests_trois_freins_3d.py` 47 / 47, et il voit quatre défauts posés exprès ;
+`tests_5e_C1.2_sainte_luce.py` 51 / 51 ; `tests_regle_311_5e_C1.2.mjs` 34 / 34 ; vingt contrôles de `_outils/`, même verdict
+qu'avant le bloc (détail dans `rapport_tests_5e_C1.2.md`). Trois défauts trouvés et corrigés en chemin : Chromium
+téléchargeait le film au changement de frein (`load()` ignore `preload="none"`) ; les légendes imprimées étaient des
+énumérations en ligne ; une image d'impression faisait un pixel de trop. Le skill `blender-visualisation-pedagogique` est
+complété (deux vues, coupe, pastilles après coup, empreinte du script avant de l'exécuter, pièges mesurés, impression en
+bande).
+
+**Non vérifié** : que les films soient clairs pour un élève (cela se regarde en classe) ; leur lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché, par périmètre (n°302, n°307).** Thème 1 : `5e_C1.2` (séquence, films, images, génération, banc,
+sources, manifeste, rapport, README). Commun : `_ressources-communes/blender-atelier/` et son README,
+`.claude/skills/blender-visualisation-pedagogique/`, `SKILLS_AUDIT.md`, ce journal, `nouveautes.json`, l'index et l'audit régénérés. Thèmes 2 et 3 :
+rien.
+
+## 28/11/2026 — 3e_C5.1 : un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- Le QCM avait déjà dix questions sur document : pas de D1 sur ce lot.
+- **Billet de sortie** avant le Bonus de la séance 4 : le portail motorisé du parking (deux hypothèses appuyées sur des
+  faits et un protocole qui les départage ; la cote d'un trou avec son jeu et le procédé d'une pièce unique). Le
+  réinvestissement de la séance 4 se fait à la maison, comme sa pastille le dit : la séance tient en 55 minutes.
+Bancs : séquence 37 / 37 (trois tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C5.1`). La famille C5 du
+thème 2 est complète.
+
+## 28/11/2026 — 5e_C6.1 : un document au QCM et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **Document** `doc_algorithme_lampadaire` : les six étapes de l'algorithme, lues dans la correction de l'activité 2.
+  Quatre questions s'y lisent (q5, q6, q14, q15) : sept questions illustrées, dont six sur document.
+- **Billet de sortie** avant le Bonus de la séance 3 : la sonnerie de récréation (ranger les données et traduire la
+  condition ; modifier un paramètre et prédire). Le réinvestissement de l'activité 4 passe de 15 à 10 minutes.
+- Le corrigé du défi maison cousait trois exemples sur une ligne : un exemple par paragraphe.
+Bancs : séquence 38 / 38 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`5e_C6.1`).
+
+## 28/11/2026 — 4e_C6.1 : un document au QCM et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **Document** `doc_programme_corrige_jardin` : les deux lignes du programme corrigé et le cas « sinon », lus dans la
+  correction de l'activité 2. Quatre questions de scénario s'y lisent (q9, q19, q20, q22) ; chaque pourquoi renvoie à
+  la ligne à relire. Sept questions illustrées, dont six sur document.
+- **Billet de sortie** avant le Bonus de la séance 2 : le brasseur d'air de la salle informatique (analyser des relevés
+  et modifier une ligne ; deux scénarios et une validation limitée). Le réinvestissement passe de 15 à 10 minutes.
+Bancs : séquence 32 / 32 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`4e_C6.1`).
+
+## 28/11/2026 — 4e_C6.2 : douze questions sur document et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- **QCM de l'arrosage** : `doc_programme_arrosage` (le Python complété de l'activité 5) sous q14, q16, q19, q27 ;
+  `doc_banc_tests_arrosage` (le tableau de l'activité 6, sans la colonne « Obtenu ») sous q21, q22.
+- **QCM de l'éclairage** : `doc_programme_eclairage`, le programme Arduino que sa banque cite par morceaux (chaque
+  morceau vérifié), sous q11 à q14, q18, q19. Ses aides étaient « à reposer » sur `main` : les sigles sont passés dans
+  les données, puis reposés.
+- **Billet de sortie** avant le Bonus de la séance 3 : le brumisateur du préau (compléter un programme à trous ; trois
+  tests dont la frontière).
+- `_outils/document_qcm.py` : une espace insécable en tête de ligne n'est plus retirée, pour garder l'indentation d'un
+  programme. Les documents des autres lots, redessinés, sont identiques à l'octet.
+Bancs : séquence 70 / 70 (six tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`4e_C6.2`, `_outils/document_qcm.py`).
+
+## 28/11/2026 — 3e_C6.1 : un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
+- Le QCM avait déjà six questions sur document : pas de D1 sur ce lot.
+- **Billet de sortie** avant le Bonus de la séance 3 : le voyant de bruit de la cantine (ranger les données et tracer
+  à la frontière ; changer le paramètre et encadrer le nouveau seuil). Le réinvestissement de la bouée passe de 25 à
+  20 minutes.
+- Quatre corrections cousues de « ; » (les couples vent et pression, l'essai à 91 km/h, le drapeau orange) sont
+  décousues : une idée par ligne, les couples écrits avec leurs unités.
+Bancs : séquence 60 / 60 (trois tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C6.1`).
+
+## 28/11/2026 — 3e_C6.2 : un document au QCM et un billet de sortie (thème 2)
+
+Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot. Dernier lot du thème 2.
+- **Document** `doc_programme_auto_test` : le programme de l'auto-test, indenté, lu dans la correction de
+  l'activité 3. Quatre questions s'y lisent (q7, q17, q18, q19) : sept questions illustrées.
+- **Billet de sortie** avant le Bonus de la séance 3 : les cinq fenêtres de la salle informatique (écrire
+  l'algorithme avec boucle, compteur et liste ; le dérouler à la main, puis un essai sans panne).
+Bancs : séquence 27 / 27 (cinq tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
+l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C6.2`). Avec ce lot,
+`controle_question_seule.py --chantiers` ne signale plus aucun D1 ni P1 sur le thème 2.
+
 ## 28/11/2026 — Lisibilité au téléphone et au clavier : un bloc commun posé par outil sur 412 pages, mesuré dans la vue de l'élève (transversal : thèmes 1, 2 et 3, `_outils/`, `docs/audits/`)
 
 **D'où ça vient.** Le 26/11 au soir, l'audit des dix skills de design (`docs/audits/AUDIT_SKILLS_DESIGN_2026-11-26.md`)
