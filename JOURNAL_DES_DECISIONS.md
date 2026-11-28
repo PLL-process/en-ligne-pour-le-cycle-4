@@ -39567,3 +39567,30 @@ défilement (le rappel du cas en haut de l'écran) : bords des `<fieldset>` enti
 couper le cadre.
 
 **Thème par thème** (n°302) : thème 2 seulement — `4e_C6.2/tp_algorigrammes_domotique.html` et son banc.
+
+## 2026-11-28 (suite) — Thème 2 · `controle_contexte_fenetre.mjs` : l'épinglé compté à part, le bandeau toujours déduit (n°375) (Fable, branche `fable/theme-2/n375-mesure-collants`)
+
+**Pourquoi.** Les ateliers des représentations reçoivent un épinglé « 📌 Revoir le cas et le document ». C'est un
+dépliant collé en haut de l'écran pendant les questions d'un exercice (PR #1004, même jour). La mesure de la
+n°375 ne le voyait pas, et elle avait un défaut.
+
+**Ce qui change.**
+1. **Le défilement est instantané.** Une page en `scroll-behavior: smooth` (le kit des ateliers) restait en haut au
+   moment de mesurer, et le bandeau collant n'était pas déduit. Sur les ateliers, les 48 px de la navigation du site
+   manquaient.
+2. **L'épinglé** (`[data-cas="epingle"]`) n'est pas une ancre de contexte comme les autres. Pour une question trop loin
+   de son contexte, la mesure fait défiler la page jusqu'à poser la question en bas de l'écran. Elle regarde alors si
+   un épinglé, posé entre le contexte et la question, reste visible au-dessus d'elle, sous le bandeau. Si oui, la
+   question est comptée à part (« épinglée ») : ni dans la fenêtre, ni candidate. La sortie le dit sur une ligne à
+   part, et le JSON a une liste `epinglees` par fenêtre.
+
+**Vérifié.** `tests_controle_contexte_fenetre.mjs` : 15 / 15, dont quatre points neufs :
+- `epingle` : un épinglé collant met la question à part ;
+- `epinglefixe` : le même dépliant, qui ne colle pas, laisse la question candidate ;
+- `lisse` : en défilement doux, un bandeau à 20 px du haut est quand même déduit ;
+- la sortie dit les épinglées à part.
+
+Sur l'outil de `main`, ce banc donne 12 / 15 : les trois points neufs qui portent sur la mesure échouent. Sur le TP
+pilote (`tp_algorigrammes_domotique`), la mesure reste à 0.
+
+**Thème par thème** (n°302) : `_outils/` seulement (thème 2).

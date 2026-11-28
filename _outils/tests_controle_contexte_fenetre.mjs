@@ -8,7 +8,13 @@
  *   bandeau    un bandeau collant de 300 px : le cas à 300 px de la question sort de la fenêtre du portable zoomé
  *              (576 − 300 = 276 px), pas celle d'une page sans bandeau ;
  *   ident      « Nom », « Classe » : des identifiants, jamais mesurés ;
- *   replie     une question dans un `<details>` fermé : pas mesurée.
+ *   replie     une question dans un `<details>` fermé : pas mesurée ;
+ *   epingle    le cas loin au-dessus, mais un `details[data-cas="epingle"]` collant entre lui et la question : la
+ *              question n'est plus candidate, elle est comptée « épinglée » (28/11/2026) ;
+ *   epinglefixe le même dépliant, sans `position: sticky` : il reste loin, la question reste candidate ;
+ *   lisse      `scroll-behavior: smooth` et un bandeau collant de 300 px, à 20 px du haut tant que la page n'a pas
+ *              défilé (comme la navigation des ateliers) : le bandeau est quand même déduit (avant le 28/11/2026, la
+ *              page restait en haut au moment de mesurer, et le bandeau valait 0).
  * Et la panne : une page qui n'existe pas fait sortir à 2 (n°299).
  *   node _outils/tests_controle_contexte_fenetre.mjs     # 0 tout passe · 1 un contrôle échoue · 2 en panne
  */
@@ -35,6 +41,9 @@ const PAGES = {
   sansbandeau: page(`<h2>Le cas</h2>${remplissage(250)}${Q}${remplissage(1500)}`),
   ident: page(`<h2>Identification</h2>${remplissage(1200)}<label>Nom<input type="text"></label><label>Classe<input type="text"></label>`),
   replie: page(`<h2>Le cas</h2>${remplissage(1200)}<details><summary>Aide</summary>${Q}</details>`),
+  epingle: page(`<section><h2>Le cas</h2>${remplissage(300)}<details class="ep" data-cas="epingle"><summary>📌 Revoir le cas</summary>Le store descend au-dessus de 800 lux.</details>${remplissage(1200)}${Q}${remplissage(400)}</section>`, '.ep{position:sticky;top:0;background:#fff}'),
+  epinglefixe: page(`<section><h2>Le cas</h2>${remplissage(300)}<details data-cas="epingle"><summary>📌 Revoir le cas</summary>Le store.</details>${remplissage(1200)}${Q}${remplissage(400)}</section>`),
+  lisse: page(`<header style="position:sticky;top:0;margin-top:20px;height:300px;background:#fff">Bandeau</header><h2>Le cas</h2>${remplissage(250)}${Q}${remplissage(1500)}`, 'html{scroll-behavior:smooth}'),
 };
 for (const [k, v] of Object.entries(PAGES)) fs.writeFileSync(path.join(D, `${k}.html`), v);
 
@@ -63,6 +72,15 @@ verifier('bandeau : à 250 px de son cas, la question sort d\'une fenêtre de 27
 verifier('sans bandeau : la même distance tient dans la fenêtre', hors(de('sansbandeau'), 'portable zoomé') === 0);
 verifier('ident : « Nom », « Classe » ne sont pas des questions', mesurees(de('ident')) === 0, JSON.stringify(de('ident')));
 verifier('replie : une question dans un <details> fermé n\'est pas mesurée', mesurees(de('replie')) === 0);
+const ep = de('epingle'), epf = de('epinglefixe');
+const epi = (r, f) => { const x = (r.fenetres || []).find((y) => y.nom === f); return x ? (x.epinglees || []).length : -1; };
+verifier('epingle : la question loin du cas, sous un épinglé collant, n\'est plus candidate, elle est comptée épinglée',
+  hors(ep, 'téléphone') === 0 && hors(ep, 'portable zoomé') === 0 && epi(ep, 'téléphone') === 1 && epi(ep, 'portable zoomé') === 1, JSON.stringify(ep));
+verifier('epinglefixe : le même dépliant, qui ne colle pas, reste loin — la question reste candidate',
+  hors(epf, 'téléphone') === 1 && epi(epf, 'téléphone') === 0, JSON.stringify(epf));
+const fl = (de('lisse').fenetres || []).find((f) => f.nom === 'portable zoomé') || {};
+verifier('lisse : en scroll-behavior smooth, le bandeau collant est quand même déduit', fl.bandeau >= 290 && hors(de('lisse'), 'portable zoomé') === 1, JSON.stringify(fl.bandeau));
+verifier('la sortie compte à part les questions épinglées', /épinglés au-dessus d'elles/.test(t.sortie), t.sortie.slice(-300));
 const p = jouer([path.join(D, 'nexiste-pas.html')]);
 verifier('une page absente : EN PANNE, sortie 2 (n°299)', p.code === 2, p.sortie);
 
