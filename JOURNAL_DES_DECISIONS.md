@@ -39701,3 +39701,21 @@ tableau comme contexte) :
 - Captures avant/après à 390 px, envoyées à Pascal.
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages et `3e_C9.2/generer_les_quatre_pages.py`.
+
+## 2026-11-28 (suite) — Thème 3 · L'épinglé reposé : plus rien entre les propositions d'une question (n°375) (Fable, branche `fable/theme-3/epingle-propositions`)
+
+**Pourquoi.** Les 27 pages de #1011 portaient un défaut de l'outil, corrigé au thème 2 (PR de l'épinglé du thème 2,
+même jour). Le script prenait les propositions d'une même question pour une série. Il posait alors un épinglé caché
+entre la légende et ses propositions, avec une copie de la légende.
+
+Il prenait aussi les réglages d'un outil qu'on manipule (constructeur, simulateur, banc) pour une série de questions.
+
+**Ce qui change.** Le bloc corrigé est reposé sur les 27 pages (`poser.py`). Le texte des pages ne change pas.
+
+**Vérifié.**
+- Mesure n°375 sur les 27 pages : 13 candidates et 158 épinglées (12 et 159 avant). Une série posée dans un banc
+  d'essai n'a plus d'épinglé : ses questions dépendent du banc lui-même, qu'une copie ne remplace pas.
+- `poser.py --verifier` : les 27 pages sont à jour.
+- Le reste est dans la PR.
+
+**Thème par thème** (n°302) : thème 3 seulement — 27 pages.
