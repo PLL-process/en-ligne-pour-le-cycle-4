@@ -1966,6 +1966,9 @@ details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-he
 details.bonus-replie[open]>summary{margin-bottom:8px}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<!-- lisibilite-ecran : fin -->
 </head>
 <body>
 
@@ -2412,9 +2415,9 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 
   <table class="releve">
     <tr><th>La cote corrigée — et rien d'autre que la cote</th><th class="num">Ta valeur</th></tr>
-    <tr><td>Inclinaison de la casquette anti-pluie</td><td class="num"><input type="text" inputmode="decimal" id="rel0" placeholder="… °"></td></tr>
-    <tr><td>Profondeur de la rainure de joint</td><td class="num"><input type="text" inputmode="decimal" id="rel1" placeholder="… mm"></td></tr>
-    <tr><td>Jeu entre le couvercle et le fond</td><td class="num"><input type="text" inputmode="decimal" id="rel2" placeholder="… mm"></td></tr>
+    <tr><td>Inclinaison de la casquette anti-pluie</td><td class="num"><input aria-label="Ta valeur — Inclinaison de la casquette anti-pluie" type="text" inputmode="decimal" id="rel0" placeholder="… °"></td></tr>
+    <tr><td>Profondeur de la rainure de joint</td><td class="num"><input aria-label="Ta valeur — Profondeur de la rainure de joint" type="text" inputmode="decimal" id="rel1" placeholder="… mm"></td></tr>
+    <tr><td>Jeu entre le couvercle et le fond</td><td class="num"><input aria-label="Ta valeur — Jeu entre le couvercle et le fond" type="text" inputmode="decimal" id="rel2" placeholder="… mm"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a2q1" data-melange="1">
   <legend><b>1.</b> La casquette passe de 70° à 45°. Écarte-t-elle encore
@@ -2679,7 +2682,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
     <br>Le support porte toujours le panneau, à la même place.&nbsp;»
     <br><b>Critère</b>&nbsp;: chaque cote corrigée comparée à ce que tient l'imprimante, et la fonction de la pièce gardée.</p>
     <p>✘ «&nbsp;On ajoute des supports sous le bras&nbsp;»&nbsp;: ils laissent une surface rugueuse, alors qu'une correction du dessin suffit.
-    <br>✘ «&nbsp;On imprime en PLA, c'est plus facile&nbsp;»&nbsp;: changer de matière rouvre le cahier des charges&nbsp;; on corrige le dessin.</p>
+    <br>✘ «&nbsp;On imprime en PLA (acide polylactique, le plastique des imprimantes 3D), c'est plus facile&nbsp;»&nbsp;: changer de matière rouvre le cahier des charges&nbsp;; on corrige le dessin.</p>
     <p><b>2. Une réponse possible.</b>
     <br>«&nbsp;18 MPa pour 50, la simulation dit que le support tient, avec de la marge.
     <br>Mais elle suppose que la matière est la même dans toutes les directions, alors qu'une pièce imprimée cède d'abord entre deux couches.

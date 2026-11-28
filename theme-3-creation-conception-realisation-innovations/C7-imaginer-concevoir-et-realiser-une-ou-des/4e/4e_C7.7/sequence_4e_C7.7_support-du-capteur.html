@@ -1955,6 +1955,9 @@ details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-he
 details.bonus-replie[open]>summary{margin-bottom:8px}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<!-- lisibilite-ecran : fin -->
 </head>
 <body>
 
@@ -2400,8 +2403,8 @@ cette pièce — et pas pour la raison qu'on croit. <br>Les deux qui restent la 
 
   <table class="releve">
     <tr><th>Ce que tu relèves dans la colonne « Ce qu'il fera de ton dessin »</th><th class="num">Ta valeur</th></tr>
-    <tr><td>Largeur réelle de la fente sortie de la découpe laser</td><td class="num"><input type="text" inputmode="decimal" id="rel0" placeholder="… mm"></td></tr>
-    <tr><td>Longueur droite utile de la fente sortie de la fraiseuse</td><td class="num"><input type="text" inputmode="decimal" id="rel1" placeholder="… mm"></td></tr>
+    <tr><td>Largeur réelle de la fente sortie de la découpe laser</td><td class="num"><input aria-label="Ta valeur — Largeur réelle de la fente sortie de la découpe laser" type="text" inputmode="decimal" id="rel0" placeholder="… mm"></td></tr>
+    <tr><td>Longueur droite utile de la fente sortie de la fraiseuse</td><td class="num"><input aria-label="Ta valeur — Longueur droite utile de la fente sortie de la fraiseuse" type="text" inputmode="decimal" id="rel1" placeholder="… mm"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a2q1" data-melange="1">
   <legend><b>1.</b> La sonde fait 20 mm de long. Entre-t-elle dans la fente

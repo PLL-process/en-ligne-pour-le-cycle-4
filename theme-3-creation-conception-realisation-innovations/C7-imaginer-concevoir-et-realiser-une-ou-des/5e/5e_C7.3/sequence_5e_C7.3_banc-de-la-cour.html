@@ -1950,6 +1950,9 @@ details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-he
 details.bonus-replie[open]>summary{margin-bottom:8px}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<!-- lisibilite-ecran : fin -->
 </head>
 <body>
 
@@ -2405,11 +2408,11 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 
   <table class="releve">
     <tr><th>Ce que tu règles sur le banc — et ce que tu lis</th><th class="num">Ta valeur</th></tr>
-    <tr><td>Le cahier des charges tel qu'il est écrit — <b>matériaux retenus</b></td><td class="num"><input type="text" inputmode="decimal" id="rel0" placeholder="… matériaux"></td></tr>
-    <tr><td>Sans « température au soleil » — <b>matériaux retenus</b></td><td class="num"><input type="text" inputmode="decimal" id="rel1" placeholder="… matériaux"></td></tr>
-    <tr><td>Sans « température au soleil » — <b>le moins cher des retenus</b></td><td class="num"><input type="text" inputmode="decimal" id="rel2" placeholder="… €"></td></tr>
-    <tr><td>Sans « tenue au soleil » NI « tenue au sel » — <b>matériaux retenus</b></td><td class="num"><input type="text" inputmode="decimal" id="rel3" placeholder="… matériaux"></td></tr>
-    <tr><td>Sans « tenue au soleil » NI « tenue au sel » — <b>le moins cher des retenus</b></td><td class="num"><input type="text" inputmode="decimal" id="rel4" placeholder="… €"></td></tr>
+    <tr><td>Le cahier des charges tel qu'il est écrit — <b>matériaux retenus</b></td><td class="num"><input aria-label="Ta valeur — Le cahier des charges tel qu&#x27;il est écrit — matériaux retenus" type="text" inputmode="decimal" id="rel0" placeholder="… matériaux"></td></tr>
+    <tr><td>Sans « température au soleil » — <b>matériaux retenus</b></td><td class="num"><input aria-label="Ta valeur — Sans « température au soleil » — matériaux retenus" type="text" inputmode="decimal" id="rel1" placeholder="… matériaux"></td></tr>
+    <tr><td>Sans « température au soleil » — <b>le moins cher des retenus</b></td><td class="num"><input aria-label="Ta valeur — Sans « température au soleil » — le moins cher des retenus" type="text" inputmode="decimal" id="rel2" placeholder="… €"></td></tr>
+    <tr><td>Sans « tenue au soleil » NI « tenue au sel » — <b>matériaux retenus</b></td><td class="num"><input aria-label="Ta valeur — Sans « tenue au soleil » NI « tenue au sel » — matériaux retenus" type="text" inputmode="decimal" id="rel3" placeholder="… matériaux"></td></tr>
+    <tr><td>Sans « tenue au soleil » NI « tenue au sel » — <b>le moins cher des retenus</b></td><td class="num"><input aria-label="Ta valeur — Sans « tenue au soleil » NI « tenue au sel » — le moins cher des retenus" type="text" inputmode="decimal" id="rel4" placeholder="… €"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a2q1" data-melange="1">
   <legend><b>1.</b> Le premier retrait fait entrer le <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr>, à 109,76 €.
