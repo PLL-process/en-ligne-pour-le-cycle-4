@@ -24,6 +24,14 @@
  * mesure la saute.
  * Il ne mesure ni les identifiants (nom, classe, date), ni ce qui dort dans un `<details>` fermé.
  *
+ * L'ÉPINGLÉ (29/11/2026) : un dépliant `[data-cas="epingle"]` qui colle en haut de l'écran pendant les questions de
+ * son bloc (« 📌 Revoir le cas et le document », ateliers des représentations) garde le contexte à un geste, dans la
+ * même fenêtre. Une question qui sort de la fenêtre mais dont l'épinglé reste visible au-dessus d'elle, la question
+ * posée en bas de l'écran, est comptée À PART (« épinglée ») : ni dans la fenêtre, ni candidate. La mesure fait
+ * défiler la page jusqu'à la question pour le voir (un élément collé n'est pas à sa place quand la page est en haut).
+ * Le défilement est instantané : une page en `scroll-behavior: smooth` laissait la page en haut au moment de mesurer,
+ * et le bandeau collant n'était pas déduit (corrigé le 29/11/2026 : 48 px de moins sur les ateliers).
+ *
  *   node _outils/controle_contexte_fenetre.mjs                 # tout le site (pages élève)
  *   node _outils/controle_contexte_fenetre.mjs <chemin…>       # des pages ou des dossiers
  *   node _outils/controle_contexte_fenetre.mjs --json f.json   # le détail, page par page
@@ -66,13 +74,14 @@ export function mesurerDansLaPage() {
   document.querySelectorAll('[role="tabpanel"][hidden]').forEach((el) => { el.hidden = false; });
   document.querySelectorAll('.phase.hidden, .seance-panel.hidden').forEach((el) => el.classList.remove('hidden'));
   const H = innerHeight;
-  scrollTo(0, 600);
+  const aller = (y) => scrollTo({ top: y, left: 0, behavior: 'instant' });
+  aller(600);
   const collants = [...document.querySelectorAll('body *')].filter((e) => {
     const s = getComputedStyle(e); if (!/sticky|fixed/.test(s.position)) return false;
     const r = e.getBoundingClientRect(); return r.top <= 2 && r.height > 20 && r.height < H * 0.6 && r.width > innerWidth * 0.5;
   });
   const bandeau = Math.round(Math.max(0, ...collants.map((e) => e.getBoundingClientRect().bottom)));
-  scrollTo(0, 0);
+  aller(0);
   const IDENT = /\b(nom|pr[ée]nom|classe|date|groupe)\b/i;
   // le bas de la question : la légende d'un groupe de choix (les propositions suivent), le champ d'une étiquette
   const champ = (q) => (q.tagName === 'LEGEND' ? q : q.querySelector('select, textarea, input'));
@@ -88,8 +97,9 @@ export function mesurerDansLaPage() {
     }
     return true;
   });
-  const ancres = [...document.querySelectorAll('h2, h3, h4, h5, .rappel-cas, [data-cas]:not([data-cas="dans-la-question"])')]
+  const ancres = [...document.querySelectorAll('h2, h3, h4, h5, .rappel-cas, [data-cas]:not([data-cas="dans-la-question"]):not([data-cas="epingle"])')]
     .filter((a) => a.getClientRects().length);
+  const epingles = [...document.querySelectorAll('[data-cas="epingle"]')].filter((a) => a.getClientRects().length);
   const avant = (a, q) => !!(a.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING) && !a.contains(q);
   const res = [];
   for (const q of questions) {
@@ -98,8 +108,20 @@ export function mesurerDansLaPage() {
     if (!ancre) continue;
     const c = champ(q); if (!c) continue;
     const haut = ancre.getBoundingClientRect().top, bas = c.getBoundingClientRect().bottom;
-    res.push({ question: texte(q), ancre: ancre.textContent.replace(/\s+/g, ' ').trim().slice(0, 50),
-      rappel: ancre.matches('.rappel-cas, [data-cas]'), hauteur: Math.round(bas - haut) });
+    const r = { question: texte(q), ancre: ancre.textContent.replace(/\s+/g, ' ').trim().slice(0, 50),
+      rappel: ancre.matches('.rappel-cas, [data-cas]'), hauteur: Math.round(bas - haut) };
+    // trop loin : un épinglé posé entre l'ancre et la question reste-t-il visible au-dessus d'elle, la question en bas
+    // de l'écran ?
+    if (r.hauteur > H - bandeau) {
+      const e = epingles.filter((x) => avant(ancre, x) && avant(x, q)).pop();
+      if (e) {
+        aller(Math.max(0, scrollY + bas - H + 8));
+        const re = e.getBoundingClientRect(), rq = (q.tagName === 'LEGEND' ? q : c).getBoundingClientRect();
+        r.epingle = re.top >= bandeau - 2 && re.top < H && re.bottom <= rq.top + 2;
+        aller(0);
+      }
+    }
+    res.push(r);
   }
   return { bandeau, place: H - bandeau, questions: res };
 }
@@ -124,7 +146,8 @@ async function une(fichier) {
     try {
       await p.goto(pathToFileURL(fichier).href, { waitUntil: 'load', timeout: 20000 }); await p.waitForTimeout(250);
       const m = await p.evaluate(mesurerDansLaPage);
-      r.fenetres.push({ nom: F.nom, ...m, hors: m.questions.filter((q) => q.hauteur > m.place) });
+      r.fenetres.push({ nom: F.nom, ...m, hors: m.questions.filter((q) => q.hauteur > m.place && !q.epingle),
+        epinglees: m.questions.filter((q) => q.hauteur > m.place && q.epingle) });
     } catch (e) { r.panne = String(e).slice(0, 160); }
     await ctx.close();
     if (r.panne) break;
@@ -136,12 +159,14 @@ for (let i = 0; i < liste.length; i += 4) await Promise.all(liste.slice(i, i + 4
 await b.close();
 resultats.sort((x, y) => x.rel.localeCompare(y.rel, 'fr'));
 
-let nq = 0, nhors = 0, pagesHors = 0;
+let nq = 0, nhors = 0, pagesHors = 0, nepi = 0;
 for (const r of resultats) {
   if (r.panne) { console.log(`⛔ ${r.rel} — ne s'ouvre pas : ${r.panne}`); continue; }
   const hors = new Map();
   for (const f of r.fenetres) for (const q of f.hors) { const k = q.question; if (!hors.has(k)) hors.set(k, { q, ou: [] }); hors.get(k).ou.push(`${f.nom} ${q.hauteur} px pour ${f.place}`); }
   nq += Math.max(...r.fenetres.map((f) => f.questions.length), 0);
+  const epi = new Set(); for (const f of r.fenetres) for (const q of f.epinglees) if (!hors.has(q.question)) epi.add(q.question);
+  nepi += epi.size;
   if (hors.size) {
     pagesHors++; nhors += hors.size;
     console.log(`\n${r.rel}`);
@@ -150,6 +175,7 @@ for (const r of resultats) {
 }
 console.log(`\n${resultats.length - pannes} page(s) mesurées (${FENETRES.map((f) => `${f.nom} ${f.width} × ${f.height}`).join(', ')}, bandeau collant déduit) · ${pannes} en panne`);
 console.log(`${nhors} question(s) sur ${nq}, dans ${pagesHors} page(s), dont le contexte sort de la fenêtre — candidates à relire (n°375, en essai : mesure, aucun refus)`);
+if (nepi) console.log(`${nepi} autre(s) loin de leur contexte, mais avec le cas et le document épinglés au-dessus d'elles, à un geste (📌, comptées à part)`);
 if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify(resultats, null, 1));
 if (!resultats.length || pannes) { console.log('⛔ EN PANNE (n°299)'); process.exit(2); }
 process.exit(0);
