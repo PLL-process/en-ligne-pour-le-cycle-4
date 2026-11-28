@@ -1979,7 +1979,8 @@ body.ms details.epingle{display:none!important}
    - L'épinglé ne se montre que si la série est plus haute que la fenêtre ; il se recalcule quand la fenêtre change.
    - La copie est inerte (on ne coche rien dedans) ; ses identifiants sont suffixés ; ses titres deviennent du texte.
    - Rien en mode mission (chaque écran y montre déjà la ressource, n°331), rien à l'impression, rien dans un billet
-     d'entrée ni dans un tableau à remplir. Sans JavaScript, la page reste telle quelle. */
+     d'entrée, un tableau à remplir ni un outil qu'on manipule (constructeur, simulateur, banc). Sans JavaScript, la
+     page reste telle quelle. */
 (function(){
   "use strict";
   var D = document, W = window;
@@ -2009,7 +2010,10 @@ body.ms details.epingle{display:none!important}
     return el.matches("img,svg,figure,picture") || (el.textContent || "").replace(/\s+/g, "").length > 0 || !!el.querySelector("img,svg");
   }
   function horsSujet(el){
-    return !!el.closest("#billet,.billet,[aria-labelledby^=billet],[data-cas=dans-la-question],.identite,.identification,.toolbar,.progress-wrap,[class*=editeur],table,thead,tbody,tr,td,th,ul,ol,dl,select,.epingle,.ms-tete,.ms-pied,nav,header,footer");
+    // un outil qu'on manipule (constructeur de chaîne, simulateur, banc d'essai, éditeur) : ses réglages ne sont pas
+    // une série de questions — un épinglé y casserait l'ordre du clavier (banc de 5e_C4.1, point 52)
+    return !!el.closest("#billet,.billet,[aria-labelledby^=billet],[data-cas=dans-la-question],.identite,.identification,.toolbar,.progress-wrap,[class*=editeur]," +
+      ".cb,[class*=constructeur],[class*=simul],[class*=banc]," + "table,thead,tbody,tr,td,th,ul,ol,dl,select,.epingle,.ms-tete,.ms-pied,nav,header,footer");
   }
 
   /* le contexte d'une série : ses enfants d'avant la 1re question, puis, en remontant, ce qui précède jusqu'au titre */
@@ -2082,6 +2086,10 @@ body.ms details.epingle{display:none!important}
       if (horsSujet(C) || C.matches("fieldset,label,p,li")) return;
       var qs = [].filter.call(C.children, question);
       if (qs.length < 2 || series.indexOf(C) >= 0 || faits.indexOf(C) >= 0) return;
+      // les propositions d'UNE question (des boutons d'un même nom, chacun dans son étiquette) ne sont pas une série
+      var noms = {};
+      qs.forEach(function(q, i){ var c = q.matches(CHAMP) ? q : q.querySelector(CHAMP); noms[(c && (c.name || c.id)) || ("#" + i)] = 1; });
+      if (Object.keys(noms).length < 2) return;
       series.push(C);
     });
     series.forEach(function(C){
