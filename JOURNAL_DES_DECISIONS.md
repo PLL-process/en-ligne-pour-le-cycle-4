@@ -39476,7 +39476,7 @@ séquence de l'arrosage ».
   séquence » sous les badges, « séquence associée » au pied, comme le QCM de l'arrosage.
 Bancs : séquence 70 / 70, n°311 34 / 34 ; liens, en-têtes des QCM, aération, mode mission : verts. Thème 2 seulement.
 
-## 2026-11-29 — Thème 1 · Ateliers des représentations : le document près des questions, et épinglé (n°375) (Fable, branche `fable/theme-1/n375-document-pres-des-questions`)
+## 2026-11-28 (suite) — Thème 1 · Ateliers des représentations : le document près des questions, et épinglé (n°375) (Fable, branche `fable/theme-1/n375-document-pres-des-questions`)
 
 **Décision de Pascal (28/11, « 2a »).** Appliquer la règle d'or n°375 en commençant par le générateur des ateliers :
 467 questions candidates le 28/11, dans les pages d'atelier et les trois cahiers.
@@ -39507,7 +39507,7 @@ questions.
    même exercice est aussi incrusté dans une séquence, où le document reste en tête. La séquence 4e_C1.1 reprend la
    phrase réécrite (`incrustations.py`). Aucune autre séquence ne change : `incrustations.py --verifier` donne 0 écart.
 
-**Mesure n°375, avant / après** (35 pages, `controle_contexte_fenetre.mjs` dans sa version du 29/11, qui défile pour
+**Mesure n°375, avant / après** (35 pages, `controle_contexte_fenetre.mjs` dans sa version du 28/11 (PR #1005), qui défile pour
 voir l'épinglé et déduit la barre du site, 48 px) :
 - avant : 463 questions candidates sur 495 ;
 - après : 2 candidates sur 452 ; 446 questions restent loin de leur contexte, mais avec le cas et le document épinglés

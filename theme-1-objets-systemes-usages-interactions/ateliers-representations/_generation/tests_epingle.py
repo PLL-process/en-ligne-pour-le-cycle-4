@@ -1,4 +1,4 @@
-"""Banc : le document près des questions, et l'épinglé « 📌 Revoir le cas et le document » (règle d'or n°375, 29/11/2026).
+"""Banc : le document près des questions, et l'épinglé « 📌 Revoir le cas et le document » (règle d'or n°375, 28/11/2026).
 
 Pascal, le 28/11/2026 : « quand je regarde les questions, je ne me souviens plus du contexte… parce que ce n'est pas dans
 la même fenêtre ». Dans une page d'atelier ou un cahier, le document d'un exercice se pose juste au-dessus de ses
