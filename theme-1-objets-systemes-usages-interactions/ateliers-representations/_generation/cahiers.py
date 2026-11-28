@@ -24,7 +24,7 @@ def page(niv, ats, cahier, page_niveau, chemins_fn):
         for i, ex in enumerate(N["exercices"]):
             uid = "%s_%s_%s" % (at.COURT, niv, ex["id"])
             cle = "rep_%s_%s_%s" % (at.SLUG, niv, ex["id"])
-            h, df = moteur.exercice(ex, noms[i], uid, cle)
+            h, df = moteur.exercice(ex, noms[i], uid, cle, rapprocher=True)
             corps.append(h)
             defs[uid] = df
         k = len(onglets)
@@ -45,7 +45,7 @@ def page(niv, ats, cahier, page_niveau, chemins_fn):
            'te ressemble aujourd\'hui. Ce n\'est pas une note.</p>']
     for c in codes:
         name = "pos_%s" % c.replace(".", "_")
-        fin.append('<fieldset class="qcm-groupe"><legend>%s <span class="note">(%s)</span></legend><div class="options">'
+        fin.append('<fieldset class="qcm-groupe" data-cas="dans-la-question"><legend>%s <span class="note">(%s)</span></legend><div class="options">'
                    % (moteur.avec_sigles(moteur.formulation(c)), e(c)))
         for j, nv in enumerate(moteur.LSU):
             ident = "%s__%s-%d" % (pid, name, j)
@@ -68,7 +68,8 @@ def page(niv, ats, cahier, page_niveau, chemins_fn):
     total = sum(x["duree"] for at in ats for x in at.NIVEAUX[niv]["exercices"])
     nb = sum(len(at.NIVEAUX[niv]["exercices"]) for at in ats)
     h = [moteur.entete("Thème 1 · %s — Mon cahier des représentations" % niv,
-                       "Cahier de %s : %d exercices corrigés sur %d façons de représenter une idée technique." % (niv, nb, len(ats))),
+                       "Cahier de %s : %d exercices corrigés sur %d façons de représenter une idée technique." % (niv, nb, len(ats)),
+                       moteur.EPINGLE_CSS),   # l'épinglé de chaque exercice (n°375)
          '<body>\n<a class="evitement" href="#contenu">Aller au contenu</a>\n',
          '<nav id="navharm" aria-label="Navigation du site"><a href="%s">&#8962; Accueil</a><a href="%s">🧭 Toutes les représentations</a>%s</nav>\n'
          % (moteur.rel(d, moteur.DEPOT / "index.html"), moteur.rel(d, moteur.THEME1 / "_reperes" / "carte_des_representations.html"),
