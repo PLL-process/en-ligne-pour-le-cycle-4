@@ -39718,3 +39718,21 @@ Pascal : « reformule ». `controle_question_seule.py` lisait « leur somme fait
 somme fait toujours 7 points (1 et 6, 2 et 5, 3 et 4) », et les leurres parlent en chiffres comme elle (« 5 points »,
 « 6 »). Même sens, même place, mêmes pourquoi. `controle_question_seule.py --strict --chantiers` sur le thème 3 :
 tout à 0. Thème 3 seulement.
+
+## 28/11/2026 — 3e_C2.1 (Pékin) : pilote de la reprise espacée (thème 1 ; n°369 et n°372, en essai)
+
+Pascal, sur le prochain chantier : « carte blanche ». Mesure du jour : 119 séances n°2 et suivantes sur 124 sans
+reprise conforme, 55 bilans sans « ce qui reste flou ». Le skill `reprise-espacee` demande un pilote avant de
+généraliser.
+- **Pilote** : `3e_C2.1`, la borne de Pékin. Trois séances, des « À retenir » nets, et des 3e, que Pascal a cette
+  année.
+- **Séance 2** : deux questions de mémoire sur la séance 1 (une moyenne qui cache deux groupes ; un taux global qui
+  cache un profil), sur des objets neufs.
+- **Séance 3** : l'ordre des étapes, vu en séance 2 (encaisser avant de vérifier qu'on peut servir), et ce
+  qu'additionne un chiffre, vu en séance 1 (l'espacement).
+- Une réponse fausse dit pourquoi et renvoie à l'activité à relire. La reprise ne valide rien.
+- 3 minutes chacune, comptées dans les 55 (activité 3 : 25 → 22 min ; activité 4 : 43 → 40 min).
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends » (`data-flou`).
+À mesurer en classe avant de généraliser : combien retrouvent sans relire, et si le champ « flou » est rempli.
+Bancs : 59 / 59, n°311 34 / 34, mode mission sans refus, `controle_reprise_espacee.py --strict` vert. Thème 1
+seulement.
