@@ -1,0 +1,8 @@
+/* n°375 (28/11/2026) : la situation et le document épinglés en haut de l'écran pendant les questions de l'exercice,
+   sous la barre du site (#navharm, 48 px) ; rouverts sur place, sans remonter (moteur.epingle) */
+details.epingle{position:sticky;top:var(--haut-epingle,52px);z-index:20;margin:12px 0;background:var(--panel2);border:1px solid var(--border);border-left:6px solid var(--hl);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+details.epingle>summary{padding:.5rem .8rem;cursor:pointer;font-weight:700;color:var(--text);font-size:.95em}
+details.epingle>.epingle-corps{max-height:50vh;overflow:auto;padding:0 .8rem .7rem;border-top:1px solid var(--border)}
+@media print{details.epingle{display:none!important}}
+/* en mode mission, chaque écran de question montre déjà la ressource de l'exercice, ouverte (n°331) : pas d'épinglé */
+body.ms details.epingle{display:none!important}
