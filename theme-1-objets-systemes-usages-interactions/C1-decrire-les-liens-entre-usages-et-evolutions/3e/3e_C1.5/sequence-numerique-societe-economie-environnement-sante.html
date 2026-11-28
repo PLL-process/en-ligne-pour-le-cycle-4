@@ -2009,6 +2009,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
+<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<!-- lisibilite-ecran : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -3663,11 +3666,11 @@ parce que des classes l'utilisent déjà.</p>
 <div class="section" id="auto-eval">
   <h2>✅ Autoévaluation (coche) <span style="font-size:.8em;opacity:.8">(~2 min)</span></h2>
   <div class="checkgrid">
-<li><label>Je peux définir l’<strong>écologie du numérique</strong>.</label><input id="auto_57" type="checkbox"></li>
-    <li><label>Je connais au moins <strong>3 bons gestes</strong> (mails, Wi-Fi, streaming, extinction…).</label><input id="auto_58" type="checkbox"></li>
-   <li><label>Je sais configurer une <strong>impression recto-verso</strong> et <strong>plusieurs pages par feuille</strong>.</label><input id="auto_59" type="checkbox"></li>
-    <li><label>Je sais expliquer la différence d’impact entre <strong>équipements</strong> et <strong>centres de données</strong>.</label><input id="auto_60" type="checkbox"></li>
-    <li><label>Je peux justifier l’intérêt des appareils <strong>réparables / reconditionnés</strong>.</label><input id="auto_61" type="checkbox"></li>
+<li><label for="auto_57">Je peux définir l’<strong>écologie du numérique</strong>.</label><input id="auto_57" type="checkbox"></li>
+    <li><label for="auto_58">Je connais au moins <strong>3 bons gestes</strong> (mails, Wi-Fi, streaming, extinction…).</label><input id="auto_58" type="checkbox"></li>
+   <li><label for="auto_59">Je sais configurer une <strong>impression recto-verso</strong> et <strong>plusieurs pages par feuille</strong>.</label><input id="auto_59" type="checkbox"></li>
+    <li><label for="auto_60">Je sais expliquer la différence d’impact entre <strong>équipements</strong> et <strong>centres de données</strong>.</label><input id="auto_60" type="checkbox"></li>
+    <li><label for="auto_61">Je peux justifier l’intérêt des appareils <strong>réparables / reconditionnés</strong>.</label><input id="auto_61" type="checkbox"></li>
   </div>
 </div>
   

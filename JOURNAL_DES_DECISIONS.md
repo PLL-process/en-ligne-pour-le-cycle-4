@@ -38635,6 +38635,87 @@ les cahiers ; thème 2 — `4e_C6.1`, `4e_C6.2`, `3e_C4.1`, `3e_C4.8`, `4e_C4.1`
 thème 3 — `3e_C7.1`, `3e_C7.6`, `3e_C7.8`, `4e_C7.1`, `5e_C7.1`, l'atelier de planification, `3e_C8.1`, `3e_C9.1`,
 `5e_C9.1` ; `_outils/` — le contrôle neuf, son banc, P1 ; `.claude/skills/controle-qualite-lot` — sa ligne.
 
+## 26/11/2026 — Dix skills externes de design remis à Pascal pour son compte : audités, épinglés, adaptés aux pages élèves (transversal : `SKILLS_AUDIT.md` ; aucune page, aucun outil)
+
+**D'où ça vient.** Pascal, le 26/11/2026, colle une liste de huit « design skills » (`frontend-design`, Impeccable, Taste
+Skill, UI/UX Pro Max, Emil Kowalski, Web Design Guidelines de Vercel, Better UI de Jakub Krehel, Refero) : « lesquelles
+installer ? ». Réponse : deux à installer (Jakub Krehel, Vercel), un en option (Emil Kowalski), un déjà là, quatre à
+laisser. Puis : « Installe les principaux et les optionnels. Cherche en quatre autres et installe-les aussi. »
+
+**Ce qui est fait.** Dix skills sont remis à Pascal sous forme de paquets `.skill` pour son compte claude.ai :
+- demandés : `better-typography`, `better-layout`, `better-accessibility`, `better-writing` (Jakub Krehel),
+  `web-design-guidelines` (Vercel), `review-animations` (Emil Kowalski) ;
+- les quatre autres : `better-interface`, `better-colors`, `better-ui` (Jakub Krehel) et `ux-heuristics` (Wondel.ai).
+
+Trois des quatre viennent du même auteur, et c'est voulu : `better-accessibility` confie la mesure du contraste à
+`better-colors`, et `better-interface` rend un seul rapport classé en appelant les autres. Les candidats cherchés
+ailleurs sont écartés pour une raison écrite au registre (GSAP officiel : le lecteur pas à pas ne l'utilise pas ;
+accessibilité cognitive : liée à son paquet et faite pour l'anglais ; Hallmark : pages vitrine ; performance : réglages
+de serveur hors de portée de GitHub Pages).
+
+**Rien n'entre dans le dépôt.** Comme `motion-design`, `anatomy` et `anatomy-reveal` le 16/11/2026, ces textes de tiers
+(licence MIT) vivent sur le compte de Pascal, pas sous `.claude/skills/` : le dépôt reste sous CC BY-NC-SA 4.0 (n°321)
+et ses skills restent ceux écrits pour lui. L'installation est le geste de Pascal sur chaque carte ; cette entrée ne
+dit pas qu'il l'a fait.
+
+**L'audit.** Neuf dépôts clonés en lecture seule, épinglés sur un commit ; aucun code exécuté. Les dix `SKILL.md` lus en
+entier ; les 39 fichiers de référence passés au crible (liens, commandes, caractères cachés, formules d'injection :
+0 signalement) et lus par leurs titres, pas ligne à ligne. Chaque paquet porte la licence de sa source et un
+`PROVENANCE.md` (commit, empreinte SHA-256 de chaque fichier, ce qui a changé). Vérifié sur les dix paquets : un seul
+`SKILL.md`, en-tête valide, références identiques à la source (39 / 39). Trois retouches hors de l'en-tête et du bloc
+d'adaptation : la section de mise à jour par `curl` de `web-design-guidelines` retirée, le code d'affiliation de deux
+liens Amazon de `ux-heuristics` retiré, la clé `disable-model-invocation` de `review-animations` retirée (refusée à
+l'import).
+
+**L'adaptation, en tête de chacun.** Le journal fait foi et le skill relit sans redessiner ; le site est en HTML, CSS et
+JavaScript à la main, en français, pour des élèves qui lisent difficilement ; rien ne se charge du réseau (n°305) ; un
+contrôle qui n'a pas tourné se dit « non vérifié » (n°299). Puis, skill par skill : ce qui est voulu ici (squelette
+n°306, séance seule n°311, schéma sous les yeux n°331, jamais la couleur seule n°119, schémas premium n°315, zoom à
+200 % n°370, emoji repères, « tu » de la n°302) et ce qui est sans objet (React, Tailwind, thème sombre, comptes,
+traduction).
+
+**Limites.** Aucun des dix n'a encore été joué sur une page : statut « À EXERCER » au registre. Les fichiers de
+référence n'ont pas été lus ligne à ligne. Le verdict du 07/11 sur Impeccable, Taste Skill et UI/UX Pro Max n'a pas été
+rejoué.
+
+**Thème par thème** (n°302) : aucun thème touché — `SKILLS_AUDIT.md` et ce journal seulement.
+
+## 26/11/2026 — Les dix skills de design joués sur les 413 pages : cinq défauts corrigés, dix proposés (transversal : thèmes 1, 2 et 3, `docs/audits/`)
+
+**D'où ça vient.** Pascal, le 26/11/2026 au soir : « lancer directement tout sur toutes les séquences etc. », puis « si
+quelque chose d'autre ne va pas, tu le corriges […] puisque tu reverras chaque activité élève ».
+
+**Ce qui a été fait, et ce qui ne l'a pas été.** Chaque page vivante a été passée au crible de son code (413 pages) et
+ouverte dans un navigateur à 1 280, 390 et 320 px (410 mesurées, 3 renvois). **Les activités n'ont pas été lues une à
+une** : une seule séquence, `5e_C3.1`, a été regardée à l'écran, sur deux écrans de téléphone. Rapport :
+`docs/audits/AUDIT_SKILLS_DESIGN_2026-11-26.md` ; scripts rejouables dans `docs/audits/skills-design-2026-11-26/`.
+
+**Corrigé dans ce lot** (des attributs et une règle CSS ; rien ne change à l'œil, sauf le lien d'évitement) :
+- 77 champs sans nom sur 16 pages (relevés des C7 et C8, `5e_C1.5`, `tp_mbot2_python.html`) reçoivent `aria-label`,
+  `aria-labelledby` vers leur question, ou `for` sur leur `label` ;
+- 9 boutons « ▶ » de bancs d'essai disent leur action (`5e_C9.1`, `sequence-jardin-connecte-arrosage-automatique.html`) ;
+- 13 croix de fermeture en `<span onclick>` se ferment aussi au clavier (`4e_C1.4`, `tp_mbot2_python.html`) ;
+- le lien « Aller au contenu » passe au-dessus de la barre du haut (38 pages ; il était caché sur 7 synthèses élève) ;
+- `3e_C8.2` : le billet de sortie reçoit son repère (« La situation. ») — `controle_hierarchie.py` était rouge sur
+  `main`, il est vert.
+
+**Proposé, non fait** (cela change l'allure de 40 à 400 pages par des sources communes ; à Pascal de dire) : texte
+centré sur trois lignes et plus au téléphone, bouton « Mode mission » flottant sur le texte, légendes sous 12 px,
+images sans dimensions, `:hover` au doigt, `color-scheme`, cibles de 24 px, « clique ».
+
+**Ce que l'audit a appris sur lui-même** (n°248) : un `details` fermé garde une taille, donc « taille non nulle » ne
+veut pas dire « visible » ; un anneau de focus qui arrive par une transition se mesure après elle. Quatre fausses
+alertes ont été retirées avant le rapport.
+
+**Vérifié.** Bancs des 18 pages corrigées : 36 / 36 ; contrôles du dépôt relancés, verts (liste au rapport).
+**Non vérifié** : le contraste (`controle_axe.mjs` n'a pas tourné, axe-core absent), les contenus repliés,
+l'impression, les 15 bancs de QCM des dossiers touchés (pages inchangées).
+
+**Rectification.** L'adaptation des dix skills disait le site « sans thème sombre » : il a un thème unique, sombre.
+Les dix paquets ont été refaits et remis à Pascal le soir même.
+
+**Thème par thème** (n°302) : thème 1 — `3e_C1.3`, `3e_C1.5`, `3e_C2.1`, `3e_C3.1`, `3e_C3.3`, `4e_C1.2`, `4e_C1.3`, `4e_C1.4`, `4e_C2.1` (2 pages), `4e_C2.2` (2 pages), `4e_C3.1`, `5e_C1.2`, `5e_C1.4`, `5e_C1.5`, `5e_C2.1` (2 pages), `5e_C2.2`, `5e_C3.3`, `ateliers-representations` (14 pages) ; thème 2 — `4e_C4.4`, `4e_C6.2`, `5e_C4.1` ; thème 3 — `3e_C7.2` (2 pages), `3e_C7.3`, `3e_C7.4`, `3e_C7.5`, `3e_C7.7`, `3e_C8.2`, `3e_C9.1`, `4e_C7.2` (2 pages), `4e_C7.3`, `4e_C7.4`, `4e_C7.5`, `4e_C7.7`, `4e_C8.3`, `5e_C7.3`, `5e_C7.4`, `5e_C8.2`, `5e_C9.1`. Aucun outil de `_outils/` n'est modifié.
+
 ## 27/11/2026 — 5e_C7.1 : sept questions sur document, et un billet de sortie (thème 3)
 
 Pascal : « 1 oui » — continuer, lot par lot, les chantiers D1 et P1 du thème 3, en commençant par C7.
@@ -39263,3 +39344,124 @@ Pascal : « 1 oui, 2 oui » — les chantiers D1 et P1 du thème 2, lot par lot.
 Bancs : séquence 27 / 27 (cinq tests neufs), n°311 34 / 34 ; contrôles des QCM, des schémas, des règles d'or, de
 l'aération, du squelette, du mode mission et des liens : verts. Thème 2 seulement (`3e_C6.2`). Avec ce lot,
 `controle_question_seule.py --chantiers` ne signale plus aucun D1 ni P1 sur le thème 2.
+
+## 28/11/2026 — Lisibilité au téléphone et au clavier : un bloc commun posé par outil sur 412 pages, mesuré dans la vue de l'élève (transversal : thèmes 1, 2 et 3, `_outils/`, `docs/audits/`)
+
+**D'où ça vient.** Le 26/11 au soir, l'audit des dix skills de design (`docs/audits/AUDIT_SKILLS_DESIGN_2026-11-26.md`)
+propose une vague « lisibilité au téléphone » ; Pascal répond « Tu as carte blanche » (26/11, 27/11 et 28/11).
+
+**Une erreur de méthode, rectifiée.** Les mesures de rendu du 26/11 ont été prises par un navigateur piloté
+(`navigator.webdriver`) : le site lui donne la page complète, alors que l'élève arrive en mode mission (14/11/2026). Le
+constat « bouton Mode mission flottant sur le texte, 85 séquences » décrivait donc une page que l'élève ne voit pas
+d'abord : ce bouton n'apparaît qu'une fois l'élève sorti du mode mission, comme Pascal l'a demandé le 16/11. **Constat
+retiré, bouton laissé tel quel.** Les deux scripts de mesure prennent `--eleve` ; le rapport dit les deux vues.
+
+**Ce que pose `_outils/lisibilite_ecran/poser.py`** (nouvel outil, source unique, `README.md` à côté ; un bloc entre
+marqueurs avant `</head>`, sous `@media screen` seulement — onze pages capturées en A4, `main` contre la branche :
+identiques au pixel) :
+1. la note de sauvegarde et la problématique alignées à gauche sous 700 px ;
+2. le chapeau d'un QCM, d'un lexique ou d'un atelier centré s'il tient sur une ligne, aligné à gauche s'il est long ;
+3. les légendes des synthèses élève à 13 px au moins, jamais plus petites qu'avant ;
+4. la barre du haut opaque là où elle était translucide sans flou (le texte qui défile se lisait à travers) ;
+5. une marge de défilement sous la barre du haut (64 px) et au-dessus du pied « Suivant » du mode mission (104 px) :
+   le champ atteint au clavier, ou le lien vers une ancre, ne finit plus caché dessous (WCAG 2.4.11).
+Une page ne reçoit que ce qui la concerne ; une page qui règle déjà sa marge de défilement garde la sienne.
+
+**Mesuré en vue élève, `main` contre la branche** : focus caché 144 → 27 pages, dont 23 tiennent au défilement doux
+de la page (rejouées en attendant 0,4 s : aucun) — restent quatre cas isolés, nommés au rapport ; texte centré de trois
+lignes et plus, pour les cinq textes visés, 199 → 0 page ; texte sous 12 px en synthèse élève 58 → 1 ; barre
+translucide sans flou 129 → 0. Laissés : `p.question` des synthèses (titre-question en gras), les mentions de licence.
+
+**Règle d'or n°283, appliquée à ce lot.** Un bloc posé dans des pages engendrées doit l'être par leur générateur :
+sinon une régénération l'efface. L'outil expose `poser_page(html, chemin)`, appelée en dernier par les quinze
+générateurs qui écrivent ces pages : `_outils/generer_lexique.py`, `ateliers-representations/_generation/build.py`,
+l'atelier de planification (`build_atelier.py`, `build_qcm.py`), l'atelier CAO (`build_tp.py`), la station de `3e_C9.2`
+(`generer_les_quatre_pages.py`), six `build_qcm.py` de lots du thème 1, et trois générateurs Node (lampadaire et
+station en pièces, freins de `5e_C1.2`). Le même relevé a trouvé une faute du lot du 26/11 : le `z-index` du lien
+« Aller au contenu » avait été posé dans 38 pages engendrées seulement ; il est maintenant dans `build.py` et
+`syntheses.py` des ateliers. Rejoués : les générateurs des ateliers, de la planification, de la CAO (quatre scénarios)
+et de la station réécrivent leurs pages à l'identique ; `controle_lexique_a_jour` retrouve les 7 lexiques périmés de
+`main` (58 avant que le générateur des lexiques ne pose le bloc).
+
+**Vérifié.** `poser.py --verifier --site` : 412 pages à jour, code 0. Les 56 contrôles Python de `_outils/`, sur `main`
+et sur la branche : mêmes codes de sortie ; trois rouges des deux côtés, venus des lots du 27/11 (`controle_hierarchie`,
+`controle_lexique_a_jour`, `controle_sigles_expliques`). Bancs du mode mission : `banc_mission.mjs` 52 / 52 ; `banc_defaut.mjs`
+vert sur toutes les pages à mode mission ; `banc_barre.mjs` 112 / 112 sur le thème 3 et 47 / 47 au début du thème 1
+(le reste du thème 1 et le thème 2 n'ont pas tourné, faute de temps). **Non vérifié** : les trois générateurs Node (le kit `anatomy` qu'ils importent n'est pas dans la
+session : syntaxe seulement) et les `build_qcm.py` (il leur faut un gabarit : leur import charge) ; un vrai téléphone.
+
+**Thème par thème** (n°302) : thème 1 — 134 pages reçoivent le bloc ; six `build_qcm.py` (`3e_C1.1`, `4e_C1.1`,
+`5e_C1.1`, `5e_C1.2`, `3e_C2.1`, `4e_C2.1`), `freins_iso/build.mjs` (`5e_C1.2`), `build.py` et `syntheses.py` des
+ateliers ; thème 2 — 100 pages ; `lampadaire_en_pieces/build.mjs` (`5e_C4.1`), `station_en_pieces/build.mjs`
+(`3e_C4.3`) ; thème 3 — 178 pages ; l'atelier de planification, l'atelier CAO, `3e_C9.2` ; `_outils/` — le dossier
+neuf `lisibilite_ecran/`, `generer_lexique.py` ; `docs/audits/` — le rapport rectifié, `--eleve` dans les deux scripts
+de mesure.
+
+## 28/11/2026 — Outils d'animation : trois skills, et un premier objet en 3D, le vélo-cargo de 5e_C3.1 ; les trois rouges de `main` (transversal : thèmes 1, 2 et 3, `_outils/`, `_ressources-communes/`, `.claude/skills/`)
+
+**D'où ça vient.** Pascal, 28/11 : un fil qui liste dix-huit outils d'animation (« Qu'en penses-tu ») ; puis « Teste
+Motion Canvas sur une animation (par exemple une chaîne d'énergie de 5e) pour comparer avec ce que donne Blender » ;
+puis « Le skill Blender réserve Blender aux objets en volume, il faudrait un pour chaque application » ; enfin « Ok pour
+tout », qui accepte les quatre propositions : le tableau « quel outil pour quoi », les skills dans le dépôt, un premier
+objet en 3D (le vélo-cargo de 5e_C3.1, modèle fait dans Blender sur son poste), et la réparation des rouges de `main`.
+
+**L'essai comparé** (rien n'en entre au dépôt). La chaîne d'énergie du lampadaire (5e_C4.1), même minutage, faite avec
+Motion Canvas 3.17.2 et avec Remotion 4.0.547 : images identiques à l'œil. **Remotion par défaut** : rendu en une
+commande, outil entretenu ; Motion Canvas (licence MIT) n'a rien publié depuis le 16/02/2025 et ne rend que depuis son
+éditeur. Pour une chaîne **lue dans une page**, le lecteur pas à pas du site reste meilleur qu'un film : voix, questions,
+deux dispositions ; un film ne se réarrange pas (à 358 px, des mots de 20 px y tombent à 4-5 px).
+
+**Trois skills frères**, copiés du compte de Pascal dans `.claude/skills/` : `remotion-film-pedagogique`,
+`motion-canvas-film-pedagogique`, `threejs-objet-3d-pedagogique` ; `blender-visualisation-pedagogique` reçoit le
+tableau « Quel outil pour quoi ». `SKILLS_AUDIT.md` : trois lignes, statut **À EXERCER**.
+
+**Le vélo-cargo S1 en 3D (thème 1, 5e_C3.1).** Volet `#vc3dVolet`, juste **après** le dessin animé et son schéma fixe :
+la légende dit ce que convertit le moteur ; placée avant, elle donnait la réponse de la prédiction de la scène 5. En mode
+mission, il est sur l'écran du dessin animé (« b) L'énergie : source et forme »). L'élève fait tourner un modèle
+simplifié (aucune marque, n°1) et retrouve quatre pièces numérotées ; la légende, écrite dans la page, prend les mots du
+schéma de la chaîne (ALIMENTER, DISTRIBUER, CONVERTIR ; énergie chimique, électrique, mécanique ; n°120, n°310).
+1. **Le modèle** : `_generation/objet_3d_velo_cargo/generer.py`, lancé dans Blender 5.1.1 sur le poste de Pascal par le
+   connecteur (une scène à soi, `tp_velo_cargo_3d`, ménage à la fin : sa scène rendue intacte, aucun orphelin) ;
+   treize pièces nommées, quatre repères de pastilles, matières non métalliques, 203 Ko.
+2. **La page** : une affiche (la vue de départ elle-même, pastilles comprises, en deux tailles) et, sous la figure, le
+   bouton « 🔄 Tourner le vélo-cargo en 3D ». **Rien ne se charge avant le clic** ; la vue ne tourne jamais seule ; elle
+   se tourne au doigt, à la souris et au clavier ; le bouton devient « ↺ Revenir à la vue de départ ». À l'impression
+   et sans WebGL, l'affiche.
+3. **La vue commune** `_ressources-communes/objet3d/` (`LISEZMOI.md`) : three.js 0.187.0 (MIT) et la vue en **un seul
+   script classique**, construit par esbuild, parce qu'une page ouverte en `file://` (clé USB, réseau du collège)
+   refuse les modules ES et `fetch()` ; le modèle y entre en base64. 650 Ko, chargés au clic seulement.
+4. **Pièges trouvés en regardant les captures** : la pastille du cadre tombait sur le bac (d'où les repères posés dans
+   Blender) ; un cadrage par la sphère englobante laissait le vélo au milieu d'un grand vide (la distance se calcule
+   maintenant sur tous les points) ; posé sur l'image, le bouton en cachait le bas à 390 px ; une affiche unique,
+   réduite au téléphone, ramenait les pastilles à 8 px ; « revenir » laissait l'inertie tourner ; un fichier écrit
+   dans la session puis aussitôt déposé sur le poste de Pascal est parti dans son ancienne version (vérifier sur le
+   poste avant de lancer Blender).
+
+**Une flèche à travers un texte (thème 2).** Dans `_outils/regenerer_chaines_energie.py`, quatre flèches d'ordre ou
+d'énergie partaient à travers le texte du composant au-dessus (lampadaire de 5e_C4.1, jardin connecté de 4e_C4.1,
+Book Train, chaîne à élaborer de 3e_C4.1) : elles partent maintenant 12 px dessous (« des entités qui ne se touchent
+pas », Pascal), mesuré par `getBBox` sur les SVG produits ; quinze fichiers régénérés (SVG, `.drawio`, la page du Book
+Train).
+
+**Les trois rouges de `main`, venus des lots du 27/11 (thème 3).** `controle_lexique_a_jour` : les sept lexiques
+périmés régénérés (3e_C7.1, 3e_C7.3, 3e_C7.5, 3e_C7.8, 4e_C7.1, 4e_C7.3, 4e_C9.1). `controle_sigles_expliques` : PLA
+(3e_C7.7) et DEL (5e_C7.4) expliqués à leur première apparition (`_outils/expliquer_sigles.py`). `controle_hierarchie` :
+deux murs de texte reçoivent un repère en gras (billet de sortie de 3e_C7.5, situation déclenchante de 3e_C8.1). **Reste**
+l'énumération en ligne ①②③ de 5e_C1.1 (« Pour aller plus loin »), laissée hors de ce lot comme convenu le 28/11.
+
+**Vérifié.** `tests_objet3d_velo_cargo.py` (neuf) : 35 / 35 — en `file://`, réseau coupé, à 1 280 et 390 px : rien de
+la 3D chargé avant le clic, aucune requête vers le réseau, quatre pastilles, glisser, flèches, « 0 » et bouton de retour,
+impression, sans WebGL, pas de défilement de côté, zéro erreur JavaScript. Bancs du lot : `tests_5e_C3.1-C3.4_shanghai.py`
+36 / 36, `tests_regle_311_5e_C3.1.mjs` 27 / 27, `tests_voix_velo_cargo.py` 24 / 24. En mode mission (vue élève, 390 px) :
+la vue s'ouvre sur son écran, quatre pastilles, aucune erreur. `controle_hors_ligne.mjs` et `controle_axe.mjs` sur la
+séquence : verts. Revue d'écran en deux tours (390 et 1 280 px). Les 56 contrôles Python de `_outils/`, après
+rebasage sur `main` (7dc8f259) : quatre rouges sur `main`, deux sur la branche, rouges aussi sur `main` —
+`controle_hierarchie` (5e_C1.1, ci-dessus) et `controle_bonus_corrige` (le Bonus du Book Train, lot #986 du thème 2,
+sans corrigé : laissé à ce lot). **Non vérifié** : la fluidité sur les vieux postes du
+collège (ici, rendu logiciel) et sur tablette ; qu'un élève retrouve les pièces (se regarde en classe).
+
+**Thème par thème** (n°302) : thème 1 — 5e_C3.1 (séquence, `SOURCES_MEDIAS.md`, `Images/` : modèle et deux affiches,
+`_generation/objet_3d_velo_cargo/`, banc neuf) ; thème 2 — quatre chaînes d'énergie régénérées (5e_C4.1, 4e_C4.1, Book
+Train, 3e_C4.1) ; thème 3 — sept lexiques, 3e_C7.5, 3e_C7.7, 3e_C8.1, 5e_C7.4 ; `_outils/` —
+`regenerer_chaines_energie.py` ; `_ressources-communes/` — le dossier neuf `objet3d/` ; `.claude/skills/` et
+`SKILLS_AUDIT.md` — trois skills neufs, un tableau ajouté.
