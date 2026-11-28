@@ -201,6 +201,40 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   await ctx.close();
 }
 
+/* ════════════════ BONUS : boutons radio (n°300, 28/11/2026 — c'étaient deux listes déroulantes) ════════════════ */
+{
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(String(e)));
+  await p.goto(URL); await vider(p); await p.click('#btnP4');
+  const forme = await p.evaluate(() => ({
+    selects: document.querySelectorAll('#bonus select').length,
+    groupes: ['bonusOrdre', 'bonusCas'].map(id => { const f = document.getElementById(id);
+      return f && f.tagName === 'FIELDSET' && !!f.querySelector(':scope > legend') && f.querySelectorAll(`input[type=radio][name=${id}]`).length; }),
+  }));
+  ok('Bonus : ① et ② sont des groupes de trois boutons radio sous une légende, aucune liste déroulante (n°300)',
+     forme.selects === 0 && forme.groupes.every(n => n === 3), JSON.stringify(forme));
+  // sans les boutons radio, les points suivants ne se jouent pas : ils échouent, nommés, au lieu de faire planter le banc
+  if (!forme.groupes.every(n => n === 3)) ['vérificateur', 'rechargement'].forEach(x => ok(`Bonus : ${x}`, false, 'pas de boutons radio à cocher'));
+  else {
+  await p.click('#bonusVerifier');
+  const vide = await p.textContent('#bonusRetour');
+  await p.check('#bonusOrdre input[value=lumiere]'); await p.check('#bonusCas input[value=remonte]'); await p.click('#bonusVerifier');
+  const faux = await p.evaluate(() => ({ t: document.getElementById('bonusRetour').textContent, err: !!document.querySelector('#bonusRetour .error') }));
+  await p.check('#bonusOrdre input[value=vent]'); await p.click('#bonusVerifier');
+  const juste = await p.evaluate(() => !!document.querySelector('#bonusRetour .success'));
+  ok('Bonus : rien de coché → « Choisis une réponse » ; luminosité d\'abord → réfuté ; vent puis remonte → juste',
+     /Choisis une réponse/.test(vide) && faux.err && /personne ne regarde le vent/.test(faux.t) && juste, JSON.stringify({ vide, faux, juste }));
+  await p.fill('#bonusPourquoi', 'Le vent passe avant le soleil.');
+  await p.reload(); await p.waitForTimeout(150);
+  const garde = await p.evaluate(() => ({ o: (document.querySelector('#bonusOrdre input:checked') || {}).value, c: (document.querySelector('#bonusCas input:checked') || {}).value,
+    t: document.getElementById('bonusPourquoi').value, voir: !document.getElementById('bonusVoir').hidden }));
+  ok('Bonus : au rechargement, les boutons cochés et la phrase reviennent (n°15)',
+     garde.o === 'vent' && garde.c === 'remonte' && /vent passe/.test(garde.t) && garde.voir, JSON.stringify(garde));
+  }
+  ok('Bonus : zéro erreur JavaScript', err.length === 0, err.join(' | '));
+  await ctx.close();
+}
+
 /* ════════════════ LA SÉQUENCE MÈNE AU TP ════════════════ */
 {
   const s = fs.readFileSync(SEQ, 'utf8');
