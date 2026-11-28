@@ -71,6 +71,10 @@ _spec_m.loader.exec_module(MODE_MISSION)
 import importlib.util as _iu_lis  # la lisibilité à l'écran, source unique `_outils/lisibilite_ecran/` : posée ici,
 _spec_lis = _iu_lis.spec_from_file_location("poser_lisibilite", next(d / "_outils" / "lisibilite_ecran" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "lisibilite_ecran" / "poser.py").is_file()))
 LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(LISIBILITE)  # une régénération ne l'efface pas (n°283)
+# l'épinglé du contexte (n°375, 28/11/2026), source unique `_outils/epingle_contexte/` : posé en dernier, comme sur les
+# pages écrites à la main ; une régénération ne l'efface pas (n°283)
+_spec_ep = _iu_lis.spec_from_file_location("poser_epingle", _racine / "_outils" / "epingle_contexte" / "poser.py")
+EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)
 # Les sigles (n°44, décision de Pascal du 22/11/2026) : chaque page s'explique elle-même, QCM en clair, les autres en
 # infobulle ; posé ici, une régénération ne l'efface pas (n°283)
 sys.path.append(str(_racine / "_outils"))
@@ -445,5 +449,6 @@ for p in PAGES:
     page = LISIBILITE.poser_page(page, LOT / p["fichier"])   # la lisibilité à l'écran, en dernier (n°283)
     page = poser_n364(page)         # n°364, ce qui défile est caché (22/11/2026)
     page = infobuller(page)         # n°44, chaque sigle s'explique (22/11/2026)
+    page = EPINGLE.poser(page)      # n°375, le contexte épinglé pendant les questions (28/11/2026)
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")
