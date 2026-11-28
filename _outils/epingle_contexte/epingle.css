@@ -1,0 +1,12 @@
+/* Épinglé du contexte (n°375, 28/11/2026) — source unique : _outils/epingle_contexte/. Collé sous les barres du haut
+   (`--haut-epingle`, mesuré par le script), au-dessus du texte qui défile ; sa copie défile dans la moitié de l'écran. */
+details.epingle{position:sticky;top:var(--haut-epingle,52px);z-index:40;margin:12px 0;background:var(--panel2,var(--panel,#0d2347));color:var(--text,#e4eaf5);border:1px solid var(--border,#274a8a);border-left:6px solid var(--hl,#61dafb);border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+details.epingle>summary{padding:.5rem .8rem;cursor:pointer;font-weight:700;font-size:.95em;list-style-position:inside}
+details.epingle>.epingle-corps{max-height:50vh;overflow:auto;padding:0 .8rem .7rem;border-top:1px solid var(--border,#274a8a)}
+details.epingle .epingle-titre{font-weight:700;margin:.6rem 0 .3rem}
+details.epingle img,details.epingle svg{max-width:100%;height:auto}
+/* une copie de listing va à la ligne : dans la boîte étroite de l'épinglé, elle ne défile pas de côté (n°364) */
+details.epingle pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+body.light details.epingle,html[data-theme="light"] details.epingle{background:#fff;color:#111}
+@media print{details.epingle{display:none!important}}
+body.ms details.epingle{display:none!important}

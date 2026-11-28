@@ -39624,6 +39624,53 @@ sur les thèmes 1 et 3 (D1 et P1 faits), comme sur le thème 2. Ce qui restait a
 Aucun nombre ne change. `audit_aeration.py --strict` sur les 14 séquences du thème 1 : 0. Bancs des trois lots (Python
 et n°311) et mode mission : verts. Thème 1 seulement.
 
+## 2026-11-28 (suite) — Thème 2 · `_outils/epingle_contexte/` : l'épinglé du contexte pour les séquences (n°375) (Fable, branche `fable/theme-2/epingle-sequences`)
+
+**Décision de Pascal (28/11, « 1a »).** Poser dans les séquences le même épinglé que dans les ateliers, dans la page
+complète seulement, thème par thème en commençant par le thème 3.
+
+**L'outil (neuf), `_outils/epingle_contexte/`.** `poser.py` pose un bloc (style et script) avant `</head>`, entre deux
+marqueurs, comme le mode mission et la lisibilité à l'écran. Le script fait le reste, dans la page :
+- **Une série**, c'est un bloc dont au moins deux enfants posent chacun une question (un groupe de boutons, un champ).
+  Un bloc qui enchaîne « a) », « b) » sous leurs titres a une série par partie.
+- **Son contexte**, c'est ce qui est à lire avant la première question, jusqu'au titre de l'activité : texte, liste,
+  figure, tableau sans champ, liste des clés. Jamais une aide repliée, une fiche, un champ ni un bouton. Une partie sans
+  rien à lire reprend ce qui précède le bloc. Un contexte sans document reprend le dernier document posé plus haut.
+- **Le dépliant** « 📌 Revoir le document et la consigne » se pose juste avant la première question, collé en haut de
+  l'écran sous les barres du site. Il ne se montre que si la série dépasse la fenêtre.
+- **La copie** ne se fabrique qu'à la première ouverture : avant, la page ne porte aucun doublon que ses scripts ou ses
+  bancs pourraient compter. Elle est inerte, sans bouton. Elle ne garde que les identifiants qu'elle cite elle-même,
+  renommés. Une étiquette qui renvoie à un champ resté hors de la copie perd son renvoi : le champ ne se trouve pas deux
+  étiquettes.
+- **Rien** en mode mission (chaque écran y montre déjà la ressource, n°331), rien à l'impression, rien sans
+  JavaScript. Rien dans un billet d'entrée, un tableau à remplir ni l'identification.
+- Une page qui écrit ses questions par script après le chargement est revue à 100, 400 et 1 200 ms.
+
+**La mesure** (`controle_contexte_fenetre.mjs`) :
+- une question d'un billet d'entrée (`#billet`, `.billet`, une carte titrée `billet…`) n'est pas mesurée : elle
+  interroge de mémoire (n°26, n°369) ;
+- dans une ligne de tableau, la ligne (l'essai, le résultat attendu) est le contexte de la question ;
+- elle attend 600 ms après le chargement au lieu de 250, pour les pages qui écrivent leurs questions par script.
+
+**Trois pièges trouvés en route**, chacun vu par un banc ou une capture, puis corrigé :
+- Des copies fabriquées d'avance faisaient échouer trois bancs du thème 3, qui comptaient des boutons, des documents ou
+  des étiquettes en double. D'où la copie faite à la première ouverture.
+- Un listing copié défilait de côté dans la boîte de l'épinglé (n°364) : il va maintenant à la ligne.
+- Une étiquette copiée gardait son renvoi vers un champ de la page (axe-core, `label-title-only`) : le renvoi est retiré.
+
+**Vérifié.**
+- `banc_epingle.mjs` (neuf) : 20 / 20, sur des pages fabriquées :
+  - une série, une courte, des parties titrées ;
+  - une étiquette collée à son champ ;
+  - les exclus (billet, tableau, identification) ;
+  - des questions écrites après le chargement ;
+  - mission, impression, zéro erreur JavaScript ;
+  - `poser.py` : posé deux fois à l'identique, `--verifier`, `--retirer`, une page sans `</head>`, une page absente.
+- `tests_controle_contexte_fenetre.mjs` : 17 / 17. La mesure de `main` y donne 15 / 17 (billet et ligne).
+- L'essai sur les 27 pages du thème 3 est rapporté dans l'entrée suivante.
+
+**Thème par thème** (n°302) : `_outils/` seulement (thème 2).
+
 ## 2026-11-28 (suite) — Thème 3 · L'épinglé du contexte dans 27 séquences (n°375) (Fable, branche `fable/theme-3/epingle-sequences`)
 
 **Décision de Pascal (28/11, « 1a »).** Le même épinglé que dans les ateliers, dans la page complète des séquences,
