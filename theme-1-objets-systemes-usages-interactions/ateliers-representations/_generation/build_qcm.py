@@ -73,6 +73,13 @@ OUVERTURE_NIVEAU = r"""
 """
 
 
+def lisible(fichier, chemin_publie):
+    """La lisibilité à l'écran (`_outils/lisibilite_ecran/`), posée en dernier, après la répartition des réponses, comme
+    sur les pages d'atelier (`build.ecrire`) : le 28/11/2026, les sept QCM la portaient et leur régénération l'effaçait
+    (`--verifier` en échec sur `main` ; n°283). Les règles se choisissent d'après la page publiée (`chemin_publie`)."""
+    fichier.write_text(build.LISIBILITE.poser_page(fichier.read_text(encoding="utf-8"), chemin_publie), encoding="utf-8")
+
+
 def construire(module, verifier=False):
     at = importlib.import_module("donnees_" + module)
     banque = importlib.import_module("q_" + module)
@@ -171,6 +178,7 @@ def construire(module, verifier=False):
                                capture_output=True, text=True)
             if r.returncode != 0:
                 raise SystemExit("fix_r.js a échoué : %s" % r.stderr)
+            lisible(temoin, sortie)
             pareil = temoin.read_bytes() == sortie.read_bytes()
         print("%s %s" % ("✅" if pareil else "⛔", sortie.relative_to(moteur.DEPOT))
               + ("" if pareil else " : la régénération ne la reproduit pas (gabarit ou banque en retard sur la page)"))
@@ -180,6 +188,7 @@ def construire(module, verifier=False):
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit("fix_r.js a échoué : %s" % r.stderr)
+    lisible(sortie, sortie)
     print("QCM écrit : %s (%d questions, %d illustrées, graine %d) — %s"
           % (sortie.relative_to(moteur.DEPOT), len(Q), nb_img, graine, r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""))
 
