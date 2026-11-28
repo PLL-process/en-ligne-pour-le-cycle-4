@@ -32,6 +32,10 @@ DEPOT = THEME1.parent
 
 KIT_CSS = (ICI / "kit.css").read_text(encoding="utf-8")
 KIT_JS = (ICI / "kit.js").read_text(encoding="utf-8")
+#: n°375 (29/11/2026) : l'épinglé des pages d'atelier et des cahiers (`epingle`), à part du kit, que les séquences
+#: reçoivent aussi (incrustations.py) et qui n'en ont pas l'usage : leur mode mission montre la ressource à chaque question
+EPINGLE_CSS = (ICI / "epingle.css").read_text(encoding="utf-8")
+EPINGLE_JS = (ICI / "epingle.js").read_text(encoding="utf-8")
 
 NIVEAUX_NOMS = {"5e": "5e", "4e": "4e", "3e": "3e"}
 LSU = ["Maîtrise insuffisante", "Maîtrise fragile", "Maîtrise satisfaisante", "Très bonne maîtrise"]
@@ -483,14 +487,60 @@ def niveau_aria(balise, niveau):
     return ' aria-level="%d"' % niveau if niveau and niveau != int(balise[1]) else ""
 
 
-def exercice(ex, numero, uid, cle, base_img="", balise="h2", duree_au_titre=True, fiche_repliee=False, niveau=None):
+def suffixer_ids(html, suffixe):
+    """Une copie d'un morceau de page dont chaque `id` (et chaque renvoi à lui : `url(#…)`, `href="#…"`,
+    `aria-labelledby`, `aria-describedby`, `for`) porte un suffixe — deux schémas identiques dans la page ne partagent
+    alors ni leurs flèches (`<marker>`), ni leurs titres."""
+    ids = set(re.findall(r'\bid="([^"]+)"', html))
+    if not ids:
+        return html
+    nouv = lambda x: x + suffixe if x in ids else x  # noqa: E731
+    html = re.sub(r'\bid="([^"]+)"', lambda m: 'id="%s"' % nouv(m.group(1)), html)
+    html = re.sub(r'url\(#([^)\s]+)\)', lambda m: "url(#%s)" % nouv(m.group(1)), html)
+    html = re.sub(r'((?:xlink:)?href)="#([^"]+)"', lambda m: '%s="#%s"' % (m.group(1), nouv(m.group(2))), html)
+    html = re.sub(r'\b(aria-labelledby|aria-describedby|for)="([^"]+)"',
+                  lambda m: '%s="%s"' % (m.group(1), " ".join(nouv(x) for x in m.group(2).split())), html)
+    return html
+
+
+def epingle(ex, uid, base_img=""):
+    """Règle d'or n°375 (28/11/2026) : « quand je regarde les questions, je ne me souviens plus du contexte… parce que
+    ce n'est pas dans la même fenêtre » (Pascal). Un exercice de l'atelier fait 2 000 px au téléphone, et son document
+    est souvent plus haut que la fenêtre : aucune place ne le met à côté de toutes ses questions. Il est donc épinglé :
+    un dépliant collé en haut de l'écran tant que l'élève est dans les questions de l'exercice — la situation et le
+    document s'y rouvrent sur place, sans remonter, à côté de la question. Fermé au départ (le document est juste
+    au-dessus) ; un `<details>`, donc sans JavaScript aussi ; caché à l'impression et en mode mission, où chaque écran
+    de question montre déjà la ressource de l'exercice, ouverte (n°331). Rien de neuf dedans : la copie de
+    la situation et des documents de l'exercice, mot pour mot (n°341)."""
+    docs = ex.get("documents", [])
+    # le document d'abord (c'est lui que les questions interrogent), puis le cas ; une étiquette d'une ligne au téléphone.
+    # Un exercice sans document ni situation épingle sa consigne (les quatre familles d'interacteurs, par exemple).
+    quoi = ("le cas et le document" if ex.get("intro") and docs else "le document" if docs else "le cas"
+            if ex.get("intro") else "la consigne")
+    corps = [figure(doc, base_img) for doc in docs]
+    if ex.get("intro"):
+        corps.append('<div>%s</div>' % ex["intro"])
+    if not corps:
+        corps.append('<div class="consigne">%s</div>' % ex["consigne"])
+    return ('<details class="epingle" data-cas="epingle"><summary>📌 Revoir %s</summary>'
+            # la copie défile dans sa boîte (50 % de l'écran au plus) : elle se prend au clavier (axe-core,
+            # scrollable-region-focusable)
+            '<div class="epingle-corps" tabindex="0" role="region" aria-label="%s, copie épinglée">%s</div></details>'
+            % (quoi, quoi[0].upper() + quoi[1:], suffixer_ids("".join(corps), "-epingle")))
+
+
+def exercice(ex, numero, uid, cle, base_img="", balise="h2", duree_au_titre=True, fiche_repliee=False, niveau=None,
+             rapprocher=False):
     """Rend la carte d'un exercice ; renvoie (html, def_json).
     `balise` : le niveau du titre (h2 dans une page d'atelier, plus bas quand l'exercice est
     incrusté dans une activité de séquence). `niveau` (facultatif) : le niveau que le titre a dans la page, quand il
     n'est pas celui de la balise (`niveau_aria`).
     `fiche_repliee` : dans une séquence (incrustations.py), la fiche de l'exercice (objectif, compétence, ce que tu
     produis, durée) se range dans un dépliant fermé, comme la fiche de chaque activité (décision de Pascal du
-    15/11/2026, _outils/replier_fiches_activite.py, qui écrit la même chose) ; la page d'atelier la garde ouverte."""
+    15/11/2026, _outils/replier_fiches_activite.py, qui écrit la même chose) ; la page d'atelier la garde ouverte.
+    `rapprocher` (n°375, 29/11/2026 ; pages d'atelier et cahiers) : le document se pose juste au-dessus des questions,
+    et la situation et le document s'épinglent pendant les questions (`epingle`). Une séquence ne le demande pas
+    encore : son mode mission montre déjà la ressource à chaque question (n°331)."""
     r = Rendu(uid)
     corps = []
     for w in ex["widgets"]:
@@ -520,14 +570,21 @@ def exercice(ex, numero, uid, cle, base_img="", balise="h2", duree_au_titre=True
          if duree_au_titre else ('<%s id="%s-titre"%s>%s</%s>' % (balise, uid, niveau_aria(balise, niveau), titre_ex, balise)),
          fiche,
          mots(ex.get("mots"))]
-    for doc in ex.get("documents", []):
-        corps_doc = figure(doc, base_img)
-        h.append(corps_doc)
+    # Règle d'or n°375 (28/11/2026) : le document se lit dans la même fenêtre que les questions qu'il sert. Il venait
+    # avant la situation, la consigne et le critère — 500 à 900 px au téléphone le séparaient de la première question.
+    # Dans une page d'atelier (`rapprocher`), il se pose juste au-dessus d'elle (n°331 : la question juste dessous).
+    if not rapprocher:
+        for doc in ex.get("documents", []):
+            h.append(figure(doc, base_img))
     if ex.get("intro"):
         h.append('<div>%s</div>' % ex["intro"])
     h.append('<div class="consigne">%s</div>' % ex["consigne"])
     if ex.get("critere"):
         h.append('<p class="critere"><b>✅ Tu as réussi si…</b> %s</p>' % ex["critere"])
+    if rapprocher:
+        for doc in ex.get("documents", []):
+            h.append(figure(doc, base_img))
+        h.append(epingle(ex, uid, base_img))
     h.extend(corps)
     h.append('<p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p>')
     h.append('<div class="retour" data-retour aria-live="polite"></div>')
@@ -628,8 +685,8 @@ LOUPE = loupe()
 
 
 def fin_page(donnees):
-    return ('<script type="application/json" id="donnees-page">%s</script>\n<script>\n%s</script>\n%s</body>\n</html>\n'
-            % (json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"), KIT_JS, LOUPE))
+    return ('<script type="application/json" id="donnees-page">%s</script>\n<script>\n%s%s</script>\n%s</body>\n</html>\n'
+            % (json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"), KIT_JS, EPINGLE_JS, LOUPE))
 
 
 def avant_de_commencer(liste, cle):
@@ -707,7 +764,7 @@ def page_atelier(at, niv, chemins):
     for i, ex in enumerate(N["exercices"]):
         uid = "%s_%s_%s" % (at.COURT, niv, ex["id"])
         cle = "rep_%s_%s_%s" % (slug, niv, ex["id"])
-        h, d = exercice(ex, noms[i], uid, cle)
+        h, d = exercice(ex, noms[i], uid, cle, rapprocher=True)
         defs[uid] = d
         onglets.append(('%s<span class="etat" id="onglet-etat-%s">à faire</span>' % (noms[i], uid), "p-" + uid))
         suivant_lib = noms[i + 1] if i + 1 < len(N["exercices"]) else "Pour finir"
@@ -725,7 +782,7 @@ def page_atelier(at, niv, chemins):
     titre = "%s %s" % (at.EMOJI, at.TITRE)
     h = [entete("Thème 1 · %s — Atelier : %s (%s)" % (niv, at.TITRE_COURT, " · ".join(codes)),
                 "Atelier de %s : %s — exercices corrigés, %s." % (niv, at.TITRE_COURT, " · ".join(codes)),
-                _replier_outil()["CSS"]),       # la feuille du dépliant (n°298 amendée), sur la page élève seulement
+                _replier_outil()["CSS"] + EPINGLE_CSS),   # la feuille du dépliant (n°298 amendée), sur la page élève seulement ; l'épinglé (n°375)
          '<body>\n<a class="evitement" href="#contenu">Aller au contenu</a>\n',
          navigation(chemins, niv),
          '<main id="contenu" class="page">',
@@ -795,7 +852,8 @@ def bonus_vivant(pid, i, b):
     h = ['<div class="bonus-vivant">',
          '<div class="consigne-ecran">%s</div>' % b["ecran"],
          '<div class="consigne-papier">%s</div>' % b["papier"],
-         '<figure class="figure schema-vivant">%s<figcaption>%s</figcaption></figure>' % (b["schema"], b["legende"]),
+         # n°375 : les champs du défi s'écrivent dans ce schéma, juste au-dessus d'eux — c'est leur contexte
+         '<figure class="figure schema-vivant" data-cas="schema">%s<figcaption>%s</figcaption></figure>' % (b["schema"], b["legende"]),
          '<div class="bonus-champs">']
     # un champ sans `groupe` (le centre) prend toute la largeur ; ceux d'un même `groupe` (une branche) vont dans un
     # cadre à son nom, et les cadres se rangent côte à côte, dans l'ordre des branches du schéma
@@ -859,7 +917,8 @@ def cloture(at, niv, chemins):
              'Ce n\'est pas une note&nbsp;: c\'est ce qui t\'aide, toi et ton professeur, à savoir quoi reprendre.</p>')
     for c in N["codes"]:
         name = "pos_%s" % c.replace(".", "_")
-        h.append('<fieldset class="qcm-groupe"><legend>%s <span class="note">(%s)</span>&nbsp;: où en suis-je&nbsp;?</legend><div class="options">'
+        # n°375 : la compétence est écrite dans la question, avec son code — elle se lit seule
+        h.append('<fieldset class="qcm-groupe" data-cas="dans-la-question"><legend>%s <span class="note">(%s)</span>&nbsp;: où en suis-je&nbsp;?</legend><div class="options">'
                  % (avec_sigles(formulation(c)), e(c)))
         for j, niveau in enumerate(LSU):
             ident = "%s__%s-%d" % (pid, name, j)
