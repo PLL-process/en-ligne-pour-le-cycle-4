@@ -39611,3 +39611,15 @@ page ne change.
 530 / 530.
 
 **Thème par thème** (n°302) : thème 1 seulement — `ateliers-representations/_generation/build_qcm.py`.
+
+## 28/11/2026 — Thème 1, C3 : les dernières corrections cousues décousues (thème 1)
+
+Pascal : « enchaîne sur un autre thème ». Mesure du jour sur `main` : `controle_question_seule.py --chantiers` est à 0
+sur les thèmes 1 et 3 (D1 et P1 faits), comme sur le thème 2. Ce qui restait au thème 1 : huit lignes de correction
+à aérer (`audit_aeration.py --strict`), dans les trois séquences C3.
+- `4e_C3.1` (Hangzhou) : la fiche F5 et l'étape ④ de l'essai de l'antivol.
+- `5e_C3.1` (Shanghai) : les colonnes de S2 et le relief du cahier des charges.
+- `3e_C3.1` (Shenzhen) : les deux réponses sans S6, une ligne pour l'écart de température, une pour le coût, une
+  pour l'énergie.
+Aucun nombre ne change. `audit_aeration.py --strict` sur les 14 séquences du thème 1 : 0. Bancs des trois lots (Python
+et n°311) et mode mission : verts. Thème 1 seulement.
