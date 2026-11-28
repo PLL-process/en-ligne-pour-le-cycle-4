@@ -39701,3 +39701,12 @@ tableau comme contexte) :
 - Captures avant/après à 390 px, envoyées à Pascal.
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages et `3e_C9.2/generer_les_quatre_pages.py`.
+
+## 2026-11-28 (suite) — Skill `question-qui-se-lit-seule` : l'épinglé, remède de la n°375 (Fable, branche `fable/skill-n375-epingle`)
+
+Le § 4 bis du skill nomme un troisième remède à la règle d'or n°375. Pour une série longue sous un document plus haut
+que la fenêtre, le document se pose juste au-dessus des questions, et un épinglé « 📌 Revoir le cas et le document » le
+suit. Modèle : `moteur.epingle` (PR #1004). Le paragraphe dit aussi comment la mesure compte ces questions, à part
+(PR #1005), et que le mode mission montre déjà la ressource à chaque question (n°331).
+
+**Thème par thème** (n°302) : aucun thème ; `.claude/skills/` seulement.
