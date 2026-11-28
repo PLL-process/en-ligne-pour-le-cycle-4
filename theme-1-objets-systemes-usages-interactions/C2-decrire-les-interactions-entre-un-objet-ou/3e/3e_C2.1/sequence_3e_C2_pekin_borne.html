@@ -72,6 +72,11 @@
   .feedback.show{display:block}
   .feedback.ok{background:rgba(129,251,161,.14);color:var(--ok)}
   .feedback.mixte{background:rgba(255,214,107,.14);color:var(--warn)}
+/* n°369 (en essai) : la reprise en tête des séances 2 et 3 — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .retenir{border-left:3px solid var(--ok);padding-left:11px;color:var(--ok)}
   .piege{border-left:3px solid var(--err);padding-left:11px;color:#ffb0b8}
@@ -2093,7 +2098,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="act1">
   <h2>🔍 Activité 1 — Ce que le chiffre ne dit pas <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> retrouver, derrière un chiffre global, ce qu'il agrège ·
   <b>Compétence</b> 3e_C2.1 · <b>Production</b> le taux d'abandon par profil, et la phrase qui en découle</div></details>
@@ -2189,7 +2194,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> À la cantine, un relevé dit&nbsp;: «&nbsp;en moyenne, un élève met 60&nbsp;secondes à passer à la caisse&nbsp;». Les élèves avec une carte mettent 30&nbsp;secondes, ceux qui paient en monnaie 120&nbsp;secondes.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que vaut cette moyenne de 60&nbsp;s&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="elle est fausse : 30 et 120 ne donnent pas 60"><label for="rp2_1__1">elle est fausse : 30 et 120 ne donnent pas 60</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="elle est exacte, mais elle cache deux groupes très différents"><label for="rp2_1__2">elle est exacte, mais elle cache deux groupes très différents</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="elle suffit pour décider ce qu'il faut changer à la caisse"><label for="rp2_1__3">elle suffit pour décider ce qu'il faut changer à la caisse</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="elle est inutile : il faudrait observer plus d'élèves"><label for="rp2_1__4">elle est inutile : il faudrait observer plus d'élèves</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une autre borne&nbsp;: «&nbsp;20&nbsp;% des usagers abandonnent&nbsp;». Dans le détail, 0&nbsp;% des habitués abandonnent, et 50&nbsp;% des personnes âgées.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Quelle conclusion est juste&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="un usager sur cinq n'arrive jamais à se servir de la borne"><label for="rp2_2__1">un usager sur cinq n'arrive jamais à se servir de la borne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="les personnes âgées sont moins douées que les habitués"><label for="rp2_2__2">les personnes âgées sont moins douées que les habitués</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="la borne gêne surtout certains profils, pas tout le monde"><label for="rp2_2__3">la borne gêne surtout certains profils, pas tout le monde</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="le relevé est faux, puisque 0 et 50 ne font pas 20"><label for="rp2_2__4">le relevé est faux, puisque 0 et 50 ne font pas 20</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+<section class="card" id="act2">
   <h2>🎯 Activité 2 — Six modes, trois destinataires <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2>
 <!-- roles: 3e_C2-1 -->
 <section class="roles" id="roles-3e_C2-1" aria-label="Répartition des rôles dans le groupe">
@@ -2396,8 +2424,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   sait le mieux faire, et fabriquer la justification après.</p>
 </section>
 
-<section class="card">
-  <h2>🔀 Activité 3 — L'incident que seul un algorigramme montre <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
+<section class="card" id="act3">
+  <h2>🔀 Activité 3 — L'incident que seul un algorigramme montre <span style="color:var(--sub);font-size:.8em">(~22 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> produire la représentation destinée au technicien ·
   <b>Compétence</b> 3e_C2.1 · <b>Production</b> l'algorigramme corrigé de l'achat · <span style="color:var(--warn)">🎓 geste <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr></span></div></details>
 
@@ -2509,8 +2537,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une borne de recharge encaisse d'abord le paiement, puis vérifie qu'une prise est libre. Parfois, aucune prise n'est libre&nbsp;: l'usager a payé pour rien.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quel est le défaut, et comment le corriger&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="une prise est en panne : il faut la réparer"><label for="rp3_1__1">une prise est en panne : il faut la réparer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="l'ordre des étapes : vérifier la prise AVANT d'encaisser"><label for="rp3_1__2">l'ordre des étapes : vérifier la prise AVANT d'encaisser</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="il manque des prises : il faut en ajouter une"><label for="rp3_1__3">il manque des prises : il faut en ajouter une</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="l'usager s'est trompé : il faut l'avertir sur l'écran"><label for="rp3_1__4">l'usager s'est trompé : il faut l'avertir sur l'écran</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une borne affiche «&nbsp;92&nbsp;% de paiements réussis&nbsp;». Tu dois montrer ce chiffre à l'élue qui décide.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que te demandes-tu d'abord, avant de le lui montrer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="comment l'arrondir à 90 %, pour qu'il se lise mieux"><label for="rp3_2__1">comment l'arrondir à 90 %, pour qu'il se lise mieux</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="quelle couleur lui donner sur le graphique"><label for="rp3_2__2">quelle couleur lui donner sur le graphique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="si une borne est en panne en ce moment"><label for="rp3_2__3">si une borne est en panne en ce moment</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="ce qu'il additionne : quels usagers, quels profils"><label for="rp3_2__4">ce qu'il additionne : quels usagers, quels profils</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
 <section class="card">
-  <h2>✍️ Activité 4 — Produire, et défendre <span style="color:var(--sub);font-size:.8em">(~43 min)</span></h2>
+  <h2>✍️ Activité 4 — Produire, et défendre <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> réaliser une représentation choisie et la défendre ·
   <b>Compétence</b> 3e_C2.1 · <b>Production</b> six questions reliées à leur mode de représentation,
   puis une représentation au choix, et sa défense en trois points</div></details>
@@ -2726,8 +2777,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <ul><li>«&nbsp;J'ai appris qu'un chiffre global ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'un mode de représentation ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris que représenter, c'est aussi ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan2">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan2" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan2">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea id="bilan2" data-flou aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li></ul></details>
@@ -4490,5 +4541,40 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script>
+/* ══════ La reprise des séances 2 et 3 (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+const REPRISES = {
+  S2: [
+    {id:"rp2_1", bon:"elle est exacte, mais elle cache deux groupes très différents", pourquoi:"une moyenne peut être juste et ne décrire personne : 30 s pour les uns, 120 s pour les autres. Avant de la montrer, demande-toi ce qu'elle additionne.", ancre:"act1", lien:"l'activité 1, ce que le chiffre ne dit pas"},
+    {id:"rp2_2", bon:"la borne gêne surtout certains profils, pas tout le monde", pourquoi:"les habitués n'abandonnent jamais, la moitié des personnes âgées abandonne : le chiffre global mélange les deux.", ancre:"act1", lien:"l'activité 1, le taux d'abandon par profil"}
+  ],
+  S3: [
+    {id:"rp3_1", bon:"l'ordre des étapes : vérifier la prise AVANT d'encaisser", pourquoi:"on ne prend jamais l'argent d'un usager avant d'être sûr de pouvoir le servir. Réparer ou ajouter une prise ne change pas l'ordre.", ancre:"act3", lien:"l'activité 3, l'incident que seul un algorigramme montre"},
+    {id:"rp3_2", bon:"ce qu'il additionne : quels usagers, quels profils", pourquoi:"un chiffre global peut cacher un profil qui échoue souvent. On regarde d'abord ce qu'il agrège.", ancre:"act1", lien:"l'activité 1, ce que le chiffre ne dit pas"}
+  ]
+};
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.dataset.repriseVerif, fb = document.getElementById("fbReprise" + s); if (!fb || !REPRISES[s]) return;
+  fb.innerHTML = "";
+  var justes = 0, vides = 0;
+  REPRISES[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else {
+      p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a);
+    }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + REPRISES[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === REPRISES[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

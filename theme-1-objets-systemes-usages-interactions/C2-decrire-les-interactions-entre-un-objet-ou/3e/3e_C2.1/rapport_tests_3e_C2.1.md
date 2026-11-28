@@ -136,3 +136,16 @@ aides reposées). `q.py` à l'identique : 0 écart. « Mon bilan personnel » à
 
 Exécuté : banc 59 / 59 ; n°311 34 / 34 ; `controle_question_seule.py --strict` 0 refus ;
 `balayer_questions_qcm.mjs --apres` sur le lot, 0 écart ; la question regardée à 390 px.
+
+## 28/11/2026 — Pilote de la reprise espacée (n°369, n°372, en essai)
+
+- `controle_reprise_espacee.py --strict` sur la page : 2 séances n°2 et suivantes, 0 sans reprise, 0 bilan sans
+  « flou ».
+- `python3 tests_3e_C2.1_pekin.py` : **59 / 59**. `node tests_regle_311_3e_C2.1.mjs` : **34 / 34**. Mode mission
+  (`banc_generique.mjs`) : aucun refus. `audit_aeration.py --strict` : vert.
+- Joué au navigateur à 390 px : une mauvaise réponse en séance 2 donne son pourquoi et le lien « ↩ Relis
+  l'activité 1 », qui ouvre bien l'activité 1 (dans la séance 1) ; deux bonnes réponses en séance 3 donnent
+  « 2 / 2 » ; aucun défilement de côté (390 px) ; aucune erreur dans la console.
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
