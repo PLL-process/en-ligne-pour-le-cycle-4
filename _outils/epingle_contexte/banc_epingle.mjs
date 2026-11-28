@@ -7,7 +7,8 @@
  *   courte    deux petites questions sous leur consigne → l'épinglé existe mais reste caché ;
  *   parties   « a) » avec sa consigne, « b) » sans rien à lire → deux épinglés ; celui de b) reprend le document du bloc ;
  *   etiquette une étiquette posée avant son champ → l'épinglé passe avant l'étiquette, jamais entre elle et son champ ;
- *   exclus    billet d'entrée, tableau à remplir, identification (nom, classe) → aucun épinglé ;
+ *   options   les propositions d'une question (boutons d'un même nom) ne font pas une série : pas d'épinglé entre elles ;
+ *   exclus    billet d'entrée, tableau à remplir, identification (nom, classe), constructeur de chaîne → aucun épinglé ;
  *   tardive   des questions écrites par script 300 ms après le chargement → leur épinglé arrive quand même ;
  *   mission et impression → aucun épinglé visible ; zéro erreur JavaScript.
  * Et `poser.py` : posé deux fois = identique ; --verifier sort à 1 sur une page en retard, à 0 à jour ; --retirer ;
@@ -28,7 +29,8 @@ try { ({ chromium } = await import('playwright')); } catch { console.log('⛔ EN
 const D = fs.mkdtempSync(path.join(os.tmpdir(), 'epingle-'));
 const nav = '<nav id="navharm" style="position:sticky;top:0;height:48px;background:#123">⌂ Accueil</nav>';
 const page = (corps, avecHead = true) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t</title><style>body{font:16px sans-serif;margin:0 16px}fieldset{min-height:220px}</style>${avecHead ? '</head>' : ''}<body>${nav}<main><h1>Essai</h1>${corps}</main></body></html>`;
-const fs1 = (n, h = 220) => `<fieldset style="min-height:${h}px"><legend>Question ${n} ?</legend><label><input type="radio" name="q${n}" value="a"> oui</label><label><input type="radio" name="q${n}" value="b"> non</label></fieldset>`;
+// les propositions dans un bloc `.options` : des boutons d'un même nom, qui ne forment pas une série à eux seuls
+const fs1 = (n, h = 220) => `<fieldset style="min-height:${h}px"><legend>Question ${n} ?</legend><div class="options"><label><input type="radio" name="q${n}" value="a"> oui</label><label><input type="radio" name="q${n}" value="b"> non</label><label><input type="radio" name="q${n}" value="c"> peut-être</label></div></fieldset>`;
 const FIG = '<figure id="fig1"><svg viewBox="0 0 10 10" width="200" height="100" aria-labelledby="fig1-t"><title id="fig1-t">Schéma</title><defs><marker id="m1"/></defs><path marker-end="url(#m1)" d="M0 0L9 9"/></svg><figcaption>Le schéma</figcaption></figure>';
 const PAGES = {
   serie: page(`<section class="card"><h2>Activité 1</h2><div class="exo"><p class="consigne-p">La consigne de l'activité.</p>${FIG}${fs1(1)}${fs1(2)}${fs1(3)}${fs1(4)}</div></section>`),
@@ -37,7 +39,8 @@ const PAGES = {
   etiquette: page(`<section class="card"><h2>Activité 4</h2><div class="exo"><p>Le cas.</p>${fs1(13)}${fs1(14)}<h4>c) Écris</h4><label for="t1">Ta phrase</label><textarea id="t1"></textarea>${fs1(15)}</div></section>`),
   exclus: page(`<section class="card" id="billet"><h2>Billet</h2><p>Avant de commencer.</p>${fs1(16)}${fs1(17)}</section>
     <section class="card"><h2>Tableau</h2><p>Remplis.</p><table><tr><th>Essai</th><th>Verdict</th></tr><tr><td>1</td><td>${fs1(18)}</td></tr><tr><td>2</td><td>${fs1(19)}</td></tr></table></section>
-    <div class="identite"><p>Qui es-tu ?</p><label>Nom <input type="text" name="nom"></label><label>Classe <input type="text" name="classe"></label></div>`),
+    <div class="identite"><p>Qui es-tu ?</p><label>Nom <input type="text" name="nom"></label><label>Classe <input type="text" name="classe"></label></div>
+    <div class="cb"><p>Construis ta chaîne.</p><div class="cb-tetes"><label>Objet <select name="obj"><option>a</option></select></label><label>Blocs <select name="nb"><option>2</option></select></label></div></div>`),
   tardive: page(`<section class="card"><h2>Activité 5</h2><div class="exo" id="tard"><p>Le cas écrit avant.</p></div></section>
     <script>setTimeout(function(){ var e = document.getElementById("tard"); for (var i = 20; i < 24; i++) e.insertAdjacentHTML("beforeend", '<fieldset style="min-height:220px"><legend>Q' + i + ' ?</legend><label><input type="radio" name="t' + i + '"> a</label></fieldset>'); }, 300);</script>`),
   sanshead: page(`<section class="card"><h2>A</h2><div class="exo"><p>x</p>${fs1(30)}${fs1(31)}</div></section>`, false),
@@ -81,6 +84,7 @@ const etat = async (p) => { await p.evaluate(() => document.querySelectorAll('de
   const vide = await p.evaluate(() => [...document.querySelectorAll('details.epingle')].map((d) => d.querySelectorAll('.epingle-copie').length + ':' + document.querySelectorAll('svg').length));
   verifier('serie : avant la première ouverture, aucune copie dans la page (rien que ses scripts ou ses bancs puissent compter)', vide.join() === '0:1', vide.join());
   const e = await etat(p);
+  verifier('serie : aucun épinglé entre les propositions d\'une même question', (await p.evaluate(() => document.querySelectorAll('.options details.epingle, fieldset details.epingle').length)) === 0);
   verifier('serie : un épinglé « 📌 Revoir le document et la consigne », montré, avant la 1re question',
     e.length === 1 && !e[0].cache && e[0].label === '📌 Revoir le document et la consigne' && e[0].avant === 'FIELDSET', JSON.stringify(e));
   verifier('serie : ouverte, la copie est inerte, porte la consigne et le schéma ; seuls les ids qu\'elle cite restent, renommés',
@@ -119,7 +123,7 @@ const etat = async (p) => { await p.evaluate(() => document.querySelectorAll('de
 }
 {
   const { ctx, p } = await jouer('exclus'); const e = await etat(p);
-  verifier('exclus : ni le billet d\'entrée, ni le tableau à remplir, ni l\'identification ne reçoivent d\'épinglé', e.length === 0, JSON.stringify(e.map((x) => x.label)));
+  verifier('exclus : ni le billet d\'entrée, ni le tableau à remplir, ni l\'identification, ni un constructeur ne reçoivent d\'épinglé', e.length === 0, JSON.stringify(e.map((x) => x.label)));
   await ctx.close();
 }
 {

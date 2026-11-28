@@ -39702,6 +39702,78 @@ tableau comme contexte) :
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages et `3e_C9.2/generer_les_quatre_pages.py`.
 
+## 2026-11-28 (suite) — Skill `question-qui-se-lit-seule` : l'épinglé, remède de la n°375 (Fable, branche `fable/skill-n375-epingle`)
+
+Le § 4 bis du skill nomme un troisième remède à la règle d'or n°375. Pour une série longue sous un document plus haut
+que la fenêtre, le document se pose juste au-dessus des questions, et un épinglé « 📌 Revoir le cas et le document » le
+suit. Modèle : `moteur.epingle` (PR #1004). Le paragraphe dit aussi comment la mesure compte ces questions, à part
+(PR #1005), et que le mode mission montre déjà la ressource à chaque question (n°331).
+
+**Thème par thème** (n°302) : aucun thème ; `.claude/skills/` seulement.
+
+## 28/11/2026 — 5e_C7.6 : la question 24 du dé reformulée (thème 3)
+
+Pascal : « reformule ». `controle_question_seule.py` lisait « leur somme fait toujours sept : 1 et 6, 2 et 5, 3 et
+4 » comme une liste de sept annoncée (E1) : le « sept » est une somme, pas un compte. La bonne réponse devient « leur
+somme fait toujours 7 points (1 et 6, 2 et 5, 3 et 4) », et les leurres parlent en chiffres comme elle (« 5 points »,
+« 6 »). Même sens, même place, mêmes pourquoi. `controle_question_seule.py --strict --chantiers` sur le thème 3 :
+tout à 0. Thème 3 seulement.
+
+## 28/11/2026 — 3e_C2.1 (Pékin) : pilote de la reprise espacée (thème 1 ; n°369 et n°372, en essai)
+
+Pascal, sur le prochain chantier : « carte blanche ». Mesure du jour : 119 séances n°2 et suivantes sur 124 sans
+reprise conforme, 55 bilans sans « ce qui reste flou ». Le skill `reprise-espacee` demande un pilote avant de
+généraliser.
+- **Pilote** : `3e_C2.1`, la borne de Pékin. Trois séances, des « À retenir » nets, et des 3e, que Pascal a cette
+  année.
+- **Séance 2** : deux questions de mémoire sur la séance 1 (une moyenne qui cache deux groupes ; un taux global qui
+  cache un profil), sur des objets neufs.
+- **Séance 3** : l'ordre des étapes, vu en séance 2 (encaisser avant de vérifier qu'on peut servir), et ce
+  qu'additionne un chiffre, vu en séance 1 (l'espacement).
+- Une réponse fausse dit pourquoi et renvoie à l'activité à relire. La reprise ne valide rien.
+- 3 minutes chacune, comptées dans les 55 (activité 3 : 25 → 22 min ; activité 4 : 43 → 40 min).
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends » (`data-flou`).
+À mesurer en classe avant de généraliser : combien retrouvent sans relire, et si le champ « flou » est rempli.
+Bancs : 59 / 59, n°311 34 / 34, mode mission sans refus, `controle_reprise_espacee.py --strict` vert. Thème 1
+seulement.
+
+## 2026-11-28 (suite) — Thème 2 · L'épinglé du contexte dans 17 séquences, et les propositions d'une question ne font plus une série (n°375) (Fable, branche `fable/theme-2/epingle-sequences-t2`)
+
+**Décision de Pascal (28/11, « 1a »).** Après le thème 3 (#1011), le thème 2.
+
+**Un défaut de l'outil, trouvé sur le thème 2.** Le script prenait les propositions d'une même question (des boutons
+d'un même nom, chacun dans son étiquette, rangés dans un bloc `.options`) pour une série de questions. Il posait alors
+un épinglé entre la légende et les propositions, avec une copie de la légende. Le plus souvent, cet épinglé restait
+caché, parce que sa série tenait dans la fenêtre. Mais la mesure le prenait parfois pour l'épinglé d'une question
+suivante, et la laissait candidate. Ce défaut était déjà dans les 27 pages du thème 3 (#1011), qui sont reposées dans
+une PR du thème 3.
+
+**Ce qui change.**
+- `_outils/epingle_contexte/epingle.js` : une série demande au moins deux questions de noms différents.
+- Un outil qu'on manipule (constructeur de chaîne `.cb`, simulateur, banc d'essai) n'est plus pris pour une série. Ses
+  réglages en avaient reçu un épinglé, et le banc de 5e_C4.1 l'a vu : la touche Tab passait par lui, entre deux
+  menus du constructeur (point 52, 70 / 71 ; 71 / 71 après la correction).
+- `banc_epingle.mjs` : les questions des pages d'essai ont leurs propositions dans un bloc `.options`, et un point neuf
+  vérifie qu'aucun épinglé ne se glisse entre elles. Un constructeur s'ajoute aux exclus.
+- Le bloc est posé sur les 17 pages du thème 2 qui avaient au moins une question loin de son contexte. Aucun texte ne
+  change.
+
+**Mesure n°375 sur ces 17 pages** : 131 candidates avant ; 6 après, dans 3 pages. 132 autres ont le document et la
+consigne épinglés au-dessus d'elles.
+- Les 6 qui restent : deux questions sur la vidéo du Book Train, posées sous un texte en anglais ; deux étapes de
+  Packet Tracer (4e_C4.7) ; deux exercices d'algorigramme, dépassés de 19 px au téléphone.
+
+**Vérifié** (après les deux corrections).
+- `banc_epingle.mjs` : 21 / 21.
+- Les 34 bancs des dossiers de ces pages donnent le même résultat que sur `main`.
+  - Deux bancs de la règle n°311 (3e_C4.3, 3e_C4.7) ont donné 33 / 34 pendant que deux suites tournaient en parallèle.
+    Rejoués seuls : 34 / 34.
+  - `tests_5e_C4.1-C4.8_sequence.mjs` : 71 / 71. Il donnait 70 / 71 avant la correction des outils.
+- Mode mission : 17 pages, aucun refus, comme sur `main`.
+- `controle_axe.mjs` (98 pages du thème 2) et `controle_page_ouverte.mjs --axe` (les 17) : rien à signaler.
+
+**Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
+
 ## 2026-11-28 (suite) — Thème 3 · L'épinglé reposé : plus rien entre les propositions d'une question (n°375) (Fable, branche `fable/theme-3/epingle-propositions`)
 
 **Pourquoi.** Les 27 pages de #1011 portaient un défaut de l'outil, corrigé au thème 2 (PR de l'épinglé du thème 2,

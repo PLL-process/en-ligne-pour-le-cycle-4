@@ -52,9 +52,9 @@ marche est donc écrite **à l'élève**, pas seulement ici.
 
 0. **Billet d'entrée** (5 min, sans note) — moyenne sur groupe varié, test à deux sorties, exigence.
 1. **Ce que le chiffre ne dit pas** (~40 min) — les 40 observations, le taux d'abandon par profil.
-2. **Six modes, trois destinataires** (~30 min) — vocabulaire, élimination, appariement justifié.
-3. **L'algorigramme que seul lui peut montrer** (~25 min) — l'incident du papier. 🎓 *geste DNB.*
-4. **Produire et défendre** (~30 min) — une représentation au choix, et sa défense en trois points.
+2. **🔁 Reprise** (3 min, de mémoire, en tête de séance 2) puis **Six modes, trois destinataires** (~30 min) — vocabulaire, élimination, appariement justifié.
+3. **L'algorigramme que seul lui peut montrer** (~22 min) — l'incident du papier. 🎓 *geste DNB.*
+4. **🔁 Reprise** (3 min, en tête de séance 3) puis **Produire et défendre** (~40 min dans la page) — une représentation au choix, et sa défense en trois points.
 
 ## Le vocabulaire : à ne pas sauter
 
@@ -129,3 +129,20 @@ Fin de la dernière séance, environ 5 minutes, chacun pour soi, sans aide ni do
 Le QCM entraîne ; ce billet montre ce que chaque élève sait faire seul, sur un cas qu'il n'a pas étudié. Il ne
 valide rien dans la page : les deux réponses se relisent, écran ou fiche papier. La version étayée (des phrases à
 compléter) retire l'obstacle de la rédaction, pas l'exigence.
+
+## La reprise espacée — pilote (28/11/2026, règles d'or n°369 et n°372, en essai)
+
+Séquence pilote choisie le 28/11/2026 (« carte blanche ») : trois séances, des acquis « À retenir » nets, et une 3e.
+
+- **En tête des séances 2 et 3**, une reprise de deux questions, résolues de mémoire avant toute relecture, sur des
+  objets neufs (la caisse de la cantine, une borne de recharge). Séance 2 : le chiffre agrégé (séance 1). Séance 3 :
+  l'ordre des étapes de l'algorigramme (séance 2) et, plus loin, ce qu'un chiffre additionne (séance 1).
+- Une réponse fausse dit pourquoi, et renvoie à l'activité à relire. La reprise ne valide rien et ne donne pas
+  d'étoiles : elle dit ce que l'élève a retenu.
+- **Le temps** : 3 minutes chacune, comptées dans les 55. L'activité 3 passe de 25 à 22 minutes, l'activité 4 de 43
+  à 40.
+- **Le bilan** demande maintenant « ce qui reste flou pour moi, et quand je le reprends » (la séance, ou le QCM en
+  mode « Uniquement mes erreurs »).
+- **À regarder en classe** : combien d'élèves retrouvent les deux réponses sans ouvrir la séance précédente, et si le
+  champ « flou » est rempli. C'est cette mesure qui dira s'il faut généraliser.
+
