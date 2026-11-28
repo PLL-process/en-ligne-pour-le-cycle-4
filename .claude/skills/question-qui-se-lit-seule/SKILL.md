@@ -155,11 +155,20 @@ pas d'onglet, ne compte pas sur sa mémoire. Un bandeau collant (titre, onglets)
      avant ses dernières questions.
    - Le contexte est un schéma ou un programme : le rapprocher (n°331) — la question juste dessous, ou le document
      redit en petit à côté d'elle.
+   - Une série longue sous un document plus haut que la fenêtre (un exercice d'atelier : 2 000 px au téléphone) :
+     aucune place ne tient. Le document se pose juste au-dessus des questions, et un **épinglé** le suit —
+     `<details class="epingle" data-cas="epingle"><summary>📌 Revoir le cas et le document</summary>…</details>`,
+     collé en haut de l'écran sous la navigation, avec une copie mot pour mot du document et de la situation
+     (identifiants suffixés), fermé au départ, caché à l'impression et en mode mission. Modèle :
+     `moteur.epingle` des ateliers des représentations (PR #1004, 28/11/2026). La mesure compte ces questions à part
+     (« épinglées ») : à un geste, ni dans la fenêtre, ni candidates.
 3. **Revérifier** : la mesure à 0 pour la page, aucune erreur JavaScript, les bancs du lot ; une capture au téléphone
    de la question et de son rappel, dans la même fenêtre.
 
 Pilote : `4e_C6.2/tp_algorigrammes_domotique.html` (PR #983). Départ sur le site, le 28/11/2026 : 916 questions
-candidates sur 1 203, dans 86 pages.
+candidates sur 1 203, dans 86 pages. Ateliers des représentations (PR #1004, même jour) : 463 candidates sur 495 →
+2 sur 452, et 446 épinglées. En mode mission, chaque écran de question montre déjà la ressource ouverte (n°331) :
+la n°375 porte d'abord sur la page complète.
 
 ## 5. Vérifier, livrer
 
