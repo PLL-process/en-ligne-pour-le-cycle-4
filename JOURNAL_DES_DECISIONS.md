@@ -39465,3 +39465,13 @@ collège (ici, rendu logiciel) et sur tablette ; qu'un élève retrouve les piè
 Train, 3e_C4.1) ; thème 3 — sept lexiques, 3e_C7.5, 3e_C7.7, 3e_C8.1, 5e_C7.4 ; `_outils/` —
 `regenerer_chaines_energie.py` ; `_ressources-communes/` — le dossier neuf `objet3d/` ; `.claude/skills/` et
 `SKILLS_AUDIT.md` — trois skills neufs, un tableau ajouté.
+
+## 28/11/2026 — 4e_C6.2 : le QCM de l'éclairage relié à la séquence de l'arrosage (thème 2)
+
+Pascal, à la question « on le garde tel quel, ou on le relie à la séquence de l'arrosage ? » : « on le relie à la
+séquence de l'arrosage ».
+- Dans la séquence, sous le bouton du QCM de l'arrosage, un lien simple « Pour aller plus loin » vers le QCM de
+  l'éclairage : la même condition, sur une lampe. Le bouton reste seul (règle n°4).
+- Dans le QCM de l'éclairage, le retour vers la séquence : « ← Séquence » dans la navigation, « ⬅ Revenir à la
+  séquence » sous les badges, « séquence associée » au pied, comme le QCM de l'arrosage.
+Bancs : séquence 70 / 70, n°311 34 / 34 ; liens, en-têtes des QCM, aération, mode mission : verts. Thème 2 seulement.
