@@ -145,7 +145,12 @@ produire si une phrase de la page a changé). Les phrases des étapes ①②③ 
 ## Les trois appareils en 3D (activité 1, ajoutés le 26/11/2026)
 
 **Créations originales**, engendrées par un script : `_generation/films_trois_appareils/generer.py` construit les trois scènes
-de zéro dans **Blender 5.1.1** (moteur EEVEE), sur le poste de Pascal, par son connecteur. Aucun fichier `.blend`, aucun modèle,
+de zéro dans **Blender 5.1.1**, sur le poste de Pascal, avec l'outillage commun `_ressources-communes/blender-atelier/`.
+**Refaites le 28/11/2026** (décision de Pascal : « oui si le résultat est plus réaliste et esthétiquement premium ») : moteur
+**Cycles** sur la carte graphique, débruité, dans un Blender lancé en arrière-plan ; ombres posées sur un sol invisible, arêtes
+arrondies, vrai verre ; appareils plus proches des vrais (boîtier vissé, poteau et colliers, module laser, tube de verre sur
+berceaux, moteur à ailettes, capsule marquée du trèfle). Mêmes étapes, mêmes pastilles, mêmes noms de fichiers. La première
+version (EEVEE, 26/11/2026) reste dans l'historique git et dans les captures de comparaison. Aucun fichier `.blend`, aucun modèle,
 aucune texture ni image venus d'ailleurs ; aucun son. Auteur : écosystème Pascal/Claude (Fable), licence **CC0 1.0**, comme
 l'animation. `assembler.sh` (ffmpeg) tire des rendus les fichiers légers ci-dessous. Blender (GPL) n'est pas dans le dépôt :
 ses images ne portent pas sa licence.
@@ -156,21 +161,21 @@ les 24 heures de la pesée passent en quelques secondes. La page l'écrit sous c
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/trois-principes_p1_lumiere.mp4` · `.webm` | P1, étape 2 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (296,9 Ko) et VP9 de secours (260,5 Ko) |
-| `Films/trois-principes_p2_pesee.mp4` · `.webm` | P2, étape 5 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (200,3 Ko) et VP9 de secours (139,5 Ko) |
-| `Films/trois-principes_p3_rayonnement.mp4` · `.webm` | P3, étape 8 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (182,6 Ko) et VP9 de secours (128,2 Ko) |
-| `Images/trois-principes_p1_lumiere_3d.jpg` | la dernière image du film (l'image complète), JPEG, 49,5 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
-| `Images/trois-principes_p2_pesee_3d.jpg` | la dernière image du film (l'image complète), JPEG, 39,8 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
-| `Images/trois-principes_p3_rayonnement_3d.jpg` | la dernière image du film (l'image complète), JPEG, 45,1 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
-| `Images/trois-principes_p1_lumiere_3d_impression.jpg` | la même image sur fond clair, JPEG, 50,2 Ko : la bande imprimée sous la planche (n°102) |
-| `Images/trois-principes_p2_pesee_3d_impression.jpg` | la même image sur fond clair, JPEG, 44,5 Ko : la bande imprimée sous la planche (n°102) |
-| `Images/trois-principes_p3_rayonnement_3d_impression.jpg` | la même image sur fond clair, JPEG, 46,5 Ko : la bande imprimée sous la planche (n°102) |
+| `Films/trois-principes_p1_lumiere.mp4` · `.webm` | P1, étape 2 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (297,4 Ko) et VP9 de secours (271,8 Ko) |
+| `Films/trois-principes_p2_pesee.mp4` · `.webm` | P2, étape 5 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (372,5 Ko) et VP9 de secours (322,9 Ko) |
+| `Films/trois-principes_p3_rayonnement.mp4` · `.webm` | P3, étape 8 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (279,6 Ko) et VP9 de secours (220,0 Ko) |
+| `Images/trois-principes_p1_lumiere_3d.jpg` | la dernière image du film (l'image complète), JPEG, 57,0 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+| `Images/trois-principes_p2_pesee_3d.jpg` | la dernière image du film (l'image complète), JPEG, 64,1 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+| `Images/trois-principes_p3_rayonnement_3d.jpg` | la dernière image du film (l'image complète), JPEG, 61,1 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+| `Images/trois-principes_p1_lumiere_3d_impression.jpg` | la même image sur fond clair, JPEG, 54,9 Ko : la bande imprimée sous la planche (n°102) |
+| `Images/trois-principes_p2_pesee_3d_impression.jpg` | la même image sur fond clair, JPEG, 60,6 Ko : la bande imprimée sous la planche (n°102) |
+| `Images/trois-principes_p3_rayonnement_3d_impression.jpg` | la même image sur fond clair, JPEG, 54,8 Ko : la bande imprimée sous la planche (n°102) |
 
 - **À l'écran** : aux étapes 2, 5 et 8, le film prend la place du dessin ; il se joue une fois et s'arrête sur l'image complète
   (n°175, n°176) ; « ✏️ Voir le schéma » rend le dessin. Rien n'est demandé avant l'étape (`preload="none"`).
 - **À l'impression** (décision de Pascal du 26/11/2026) : sous la planche des trois schémas, une bande montre les trois appareils
   en 3D sur fond clair, environ 6 cm de large chacun, avec leur légende. La séance 1 s'imprime toujours sur 4 pages A4. Ces trois images
-  se chargent avec la page (141 Ko à trois) : retardées, elles pourraient manquer sur le papier.
+  se chargent avec la page (170 Ko à trois depuis le 28/11/2026) : retardées, elles pourraient manquer sur le papier.
 - **Non vérifié** : la lecture des films sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné).
 
 **Les captures de comparaison** de la PR, dans `_generation/films_trois_appareils/captures/` : `avant-390-etape2.png` (l'étape 2
@@ -178,6 +183,9 @@ telle que `main` l'affichait) et `apres-390-etape2.png` (la même, avec le film)
 étapes 2, 5 et 8 à 1 280 px, réduites). Captures du navigateur de ce lot (Chromium), 26/11/2026, 256 couleurs, CC0. Aucune page
 élève ne les affiche.
 S'y ajoute `impression-bande-des-trois-appareils.png` : la bande telle qu'elle s'imprime (même jour, même navigateur).
+Depuis la refonte du 28/11/2026, `refonte-cycles-avant-apres.png` montre, pour chaque appareil, l'affiche EEVEE du 26/11 (à
+gauche) et l'affiche Cycles (à droite), à la même taille : les deux images sont celles du dépôt, avant et après. CC0, aucune
+page élève ne l'affiche.
 
 ## Image générée par IA (Canva) pour la synthèse élève
 
