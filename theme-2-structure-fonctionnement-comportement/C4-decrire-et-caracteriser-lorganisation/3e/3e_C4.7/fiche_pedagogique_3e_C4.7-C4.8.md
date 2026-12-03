@@ -65,3 +65,12 @@ Aides graduées ×2 par activité ; corrections exhaustives repliables ; trois v
 ## Bilan et prolongements
 
 Vers 3e_C4.1/C4.2 (infrastructures : énergie et matériaux des câbles) ; vers P2 (programmer l'envoi de l'alerte) ; EMC : gouvernance ouverte d'Internet ; EDD : dépendance insulaire aux câbles sous-marins et résilience territoriale.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 4 passe de 25 à 22 minutes ; la séance 3 (50 minutes) garde la place des 3 minutes.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
