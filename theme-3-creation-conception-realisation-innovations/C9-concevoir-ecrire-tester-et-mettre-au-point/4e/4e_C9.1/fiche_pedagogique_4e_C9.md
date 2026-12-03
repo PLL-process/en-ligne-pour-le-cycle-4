@@ -143,3 +143,12 @@ paire sur la chaîne d'énergie : la flèche d'ORDRE arrive toujours sur **DISTR
 mais ici DISTRIBUER est un **relais** (la pompe est trop gourmande) ; là-bas, c'est la
 **broche de la carte** (la sortie n'est qu'un voyant). C'est en les comparant que la
 règle devient visible.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité « Tester » passe de 25 à 22 minutes ; la séance 3 garde la place des 3 minutes. La consigne de la reprise prend sa propre classe, pour que le banc lise la consigne de l'activité 3 sans la confondre. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
