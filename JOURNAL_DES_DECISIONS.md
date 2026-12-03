@@ -39846,6 +39846,47 @@ d'impression, captures, sources, manifeste, rapport). Commun : `_ressources-comm
 compositeur, LISEZMOI), `_ressources-communes/README.md`, `.claude/skills/blender-visualisation-pedagogique/`,
 `SKILLS_AUDIT.md`, ce journal, `nouveautes.json`, l'index et l'audit régénérés. Thèmes 2 et 3 : rien.
 
+## 03/12/2026 — 3e_C9.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4, 5, 6, 7 et 8, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les huit séances comptent 30 à 40 minutes d'activité : les 3 minutes de la reprise y tiennent. Les quatre pages découpées sont réengendrées depuis la page tout-en-un ; leurs liens de reprise vers une autre page ouvrent la page tout-en-un. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.2-C8.3.mjs →  ══ 172 / 172 tests réussis · 35 captures dans /tmp/captures_station ══
+- tests_pont_en_h.mjs →  ══ 37 / 37 tests réussis ══
+- tests_regle_311_3e_C9.2.mjs →  ══ 3e_C9.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ | S7:vu,lien ok,l=390,✔ | S8:vu,lien ok,l=390,✔ console vide
+
+## 2026-12-03 — Thème 2 · `_outils/epingle_contexte/` : pas d'épinglé parmi des menus posés sur un dessin (n°375) (Fable, branche `fable/theme-2/epingle-dessin`)
+
+**Pourquoi.** Pascal (03/12, « 1a ») confirme l'épinglé dans les séquences ; restait le thème 1. Posé sur ses pages, il
+a fait échouer un point du banc de 5e_C2.1 (151 / 152) : « 1 280 px, a) second temps : les quatre menus sont posés dans
+leurs formes ».
+- Les quatre menus de la bête à cornes sont posés en position absolue sur le dessin, dans ses cases.
+- Le script les prenait pour une série, et glissait l'épinglé dans le bloc du dessin.
+- L'épinglé y prenait une case de la grille, et les menus sortaient de leurs formes.
+- Même défaut sur les bêtes à cornes incrustées (`.ms-dessin`) de quatre autres pages du thème 1 : au portable zoomé
+  (1 024 px), l'épinglé s'y montrait, au milieu du dessin.
+- Aucune page des thèmes 2 et 3 n'est touchée : une sonde sur les 44 pages qui portent le bloc, à 1 280, 1 024 et
+  390 px, n'en trouve aucune.
+
+**Ce qui change.**
+- `epingle.js` : une série dont une question est en position absolue n'a pas d'épinglé. Ses questions sont posées
+  sur le dessin, qui est leur contexte, juste sous elles.
+- Le choix se fait au chargement. Au téléphone, les menus passent sous le dessin et la série redevient une série.
+- Le bloc mis à jour est reposé sur les 17 pages du thème 2 (`poser.py`). Leur comportement ne change pas.
+
+**Vérifié.**
+- `banc_epingle.mjs` : 23 / 23, dont deux points neufs. À 1 280 px, des menus posés en absolu sur un dessin n'ont pas
+  d'épinglé ; à 390 px, passés dessous, ils en ont un. Avec le script de `main`, le premier échoue (22 / 23).
+- `poser.py --verifier` sur les 17 pages : à jour.
+- Mesure n°375 sur les 17 pages : identique, question par question, avant et après (6 candidates, 132 épinglées).
+
+**Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
+
 ## 03/12/2026 — 3e_C4.3 : la station d'alerte du collège en 3D, quand le vent se lève (thème 2)
 
 **Décision de Pascal (28/11).** « Prochain objet en 3D ? Tu as carte blanche. » Choix : **la station d'alerte
