@@ -39950,3 +39950,16 @@ flou. Mesures :
 - ══ mode mission : 1 page jouée écran par écran, aucun refus ══
 - ✅ audit_aeration.py --strict : aéré
 - navigateur 390 px : S2, S3, S4 visibles, lien vers l'activité à relire valide, 390 px de large, bonne réponse « ✔ Retrouvé », console vide
+
+## 03/12/2026 — 3e_C1.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4 et 5, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 4 passe de 45 à 42 minutes ; séance 5 : l'activité 5 passe de 40 à 37 minutes. Les séances 2 et 3 (50 minutes) gardent la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C1.1.mjs →  ══ 3e_C1.1 : 34 / 34 tests réussis ══
+- tests_3e_C1.1-C1.4_tsinghua.py →  ═══ 51 / 51 contrôles passés ═══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
