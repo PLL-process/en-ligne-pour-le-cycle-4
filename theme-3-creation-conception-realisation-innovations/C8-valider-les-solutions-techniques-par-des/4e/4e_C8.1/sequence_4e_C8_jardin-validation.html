@@ -2429,6 +2429,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_4e_C8_jardin-validation.html">🧠 QCM</a><a href="lexique_4e_C8.1.html">📖 Lexique</a></nav>
@@ -2850,7 +2859,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
 <h2>📐 Activité 1 — Le protocole en diagramme de flux, puis en tableau (C8.1) · trace <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~20 min</span></h2>
 <div class="exo">
 <h4 aria-level="3">1a — Remets le raisonnement de validation en ordre (représentation schématique)</h4>
@@ -2924,8 +2933,32 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <p class="question-directrice">Question directrice : que disent les résultats du banc, exigence par exigence — conforme, non conforme, et pourquoi ?</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① relier chaque exigence à son test, juger la conformité et poser un diagnostic (activité 2, environ 35 min, exercice du diagramme des exigences compris). <br>La séance tient dans 55 min.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu lances un test du jardin.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Par rapport à quoi juges-tu le résultat&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="par rapport à ce que tu espérais, une fois le résultat vu"><label for="rp2_1__1">par rapport à ce que tu espérais, une fois le résultat vu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="par rapport au résultat attendu, écrit à l'avance"><label for="rp2_1__2">par rapport au résultat attendu, écrit à l'avance</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="par rapport au test du voisin"><label for="rp2_1__3">par rapport au test du voisin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="par rapport à rien : on constate"><label for="rp2_1__4">par rapport à rien : on constate</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu écris le protocole de test.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Qu'est-ce qu'un protocole de test&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="une liste de matériel"><label for="rp2_2__1">une liste de matériel</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="le résultat obtenu"><label for="rp2_2__2">le résultat obtenu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="des étapes ordonnées, avec le résultat attendu de chaque étape"><label for="rp2_2__3">des étapes ordonnées, avec le résultat attendu de chaque étape</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="un compte rendu écrit après coup"><label for="rp2_2__4">un compte rendu écrit après coup</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
 
-<section class="card">
+
+<section class="card" id="rp-act2">
 <h2>📊 Activité 2 — Analyser les résultats (C8.2) <span class="chrono">⏱ ~35 min</span></h2>
 <div class="exo">
 <!-- ateliers-representations:debut rc-validation-4e -->
@@ -3117,6 +3150,30 @@ tension ?</span></td></tr></tbody></table></div></div><label class="champ" for=
 <p class="mots-seance"><a href="lexique_4e_C8.1.html#seance-s3">📖 Les mots de cette séance</a></p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① régler une simulation fournie pour vérifier que la console tiendra (activité 2 bis, environ 15 min)&nbsp;; <br>② proposer le protocole de l'essai réel qui le confirmera (activité 2 ter, environ 20 min). <br>La séance tient dans 55 min.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Exigence&nbsp;: 2&nbsp;litres d'eau par jour, flexibilité F0. Mesure&nbsp;: 1,9&nbsp;litre.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que décides-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="validé : l'écart est petit"><label for="rp3_1__1">validé : l'écart est petit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="validé, si on arrondit"><label for="rp3_1__2">validé, si on arrondit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="à améliorer : en F0, aucun écart n'est accepté"><label for="rp3_1__3">à améliorer : en F0, aucun écart n'est accepté</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="on ne décide pas"><label for="rp3_1__4">on ne décide pas</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un test est lancé sans résultat attendu écrit.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que vaut-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="il ne valide rien : on constate seulement"><label for="rp3_2__1">il ne valide rien : on constate seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="il valide toujours"><label for="rp3_2__2">il valide toujours</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="il valide si le résultat semble bon"><label for="rp3_2__3">il valide si le résultat semble bon</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="c'est le plus fiable"><label for="rp3_2__4">c'est le plus fiable</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <!-- debut:act-simulation — engendré par _generation/console_jardiniere.py, ne pas éditer à la main -->
 <style>
@@ -3613,6 +3670,30 @@ window.__bonnesProtocole = {"a7q1": "La simulation calcule une pièce pleine ; u
 <p class="question-directrice">Question directrice : et si un critère change ? Améliorer la solution, refaire un protocole sur un nouvel objet, puis revenir à l'hypothèse.</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① deux améliorations appuyées sur des essais (activité 3, environ 15 min)&nbsp;; <br>② le réinvestissement (environ 15 min)&nbsp;; <br>③ la synthèse, le billet de sortie (environ 5 min, seul et sans aide), le Bonus, le bilan et le renvoi vers le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr>.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu paramètres la simulation de la console du jardin.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quelles valeurs entres-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="des valeurs moyennes"><label for="rp4_1__1">des valeurs moyennes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="celles du cas le plus défavorable : matériau, dimensions, charge la plus forte"><label for="rp4_1__2">celles du cas le plus défavorable : matériau, dimensions, charge la plus forte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="celles qui donnent un bon résultat"><label for="rp4_1__3">celles qui donnent un bon résultat</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="des valeurs au hasard"><label for="rp4_1__4">des valeurs au hasard</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le jardin respecte 5 critères sur 6 ; le sixième, prioritaire, échoue.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Quel verdict&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="validé : 5 sur 6, c'est bien"><label for="rp4_2__1">validé : 5 sur 6, c'est bien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="validé avec une réserve"><label for="rp4_2__2">validé avec une réserve</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="on refait le test jusqu'à ce qu'il passe"><label for="rp4_2__3">on refait le test jusqu'à ce qu'il passe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="à améliorer : un seul échec sur un critère prioritaire suffit"><label for="rp4_2__4">à améliorer : un seul échec sur un critère prioritaire suffit</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="act3">
 <h2>✏️ Activité 3 — Améliorations (C8.3) <span class="chrono">⏱ ~15 min</span></h2>
@@ -3727,6 +3808,8 @@ window.__bonnesProtocole = {"a7q1": "La simulation calcule une pièce pleine ; u
 <div id="rappelHyp" class="rappel-hyp" style="display:none"></div>
 <p><b>Retour à mon hypothèse :</b> le test que je pensais le plus difficile était-il le bon ? <input id="bilanHyp" aria-label="Retour à mon hypothèse" placeholder="Oui / non, et ce que le banc m'a appris"></p>
 <p><b>Comment j'ai travaillé :</b> où ai-je hésité, et qu'est-ce qui m'a surpris dans les résultats du banc ? <input id="bilanMeta" aria-label="Comment j'ai travaillé" placeholder="J'ai hésité sur… / ce qui m'a surpris…"></p>
+<p><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+<textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <p>J'ai appris&nbsp;: <input id="bilan1" aria-label="Auto-positionnement 1"></p><p>Je sais faire&nbsp;: <input id="bilan2" aria-label="Auto-positionnement 2"></p><p>À revoir&nbsp;: <input id="bilan3" aria-label="Auto-positionnement 3"></p>
 <h3>📍 Je me positionne</h3>
 <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : 1 maîtrise insuffisante · 2 maîtrise fragile · 3 maîtrise satisfaisante · 4 très bonne maîtrise.</p>
@@ -5622,5 +5705,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "par rapport au résultat attendu, écrit à l'avance", "pourquoi": "un test ne juge que par rapport à un résultat attendu écrit à l'avance.", "ancre": "act0", "lien": "l'activité 0"}, {"id": "rp2_2", "bon": "des étapes ordonnées, avec le résultat attendu de chaque étape", "pourquoi": "un protocole = des étapes ordonnées + le résultat attendu pour chacune ; il se dessine autant qu'il se tabule.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "à améliorer : en F0, aucun écart n'est accepté", "pourquoi": "le résultat se juge en comparant l'écart à la flexibilité : en F0, aucun écart ne se valide.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "il ne valide rien : on constate seulement", "pourquoi": "sans résultat attendu écrit à l'avance, on ne valide rien.", "ancre": "act0", "lien": "l'activité 0"}], "S4": [{"id": "rp4_1", "bon": "celles du cas le plus défavorable : matériau, dimensions, charge la plus forte", "pourquoi": "une simulation se paramètre avec les vraies valeurs du cas le plus défavorable.", "ancre": "act2bis", "lien": "l'activité 2 bis"}, {"id": "rp4_2", "bon": "à améliorer : un seul échec sur un critère prioritaire suffit", "pourquoi": "on valide seulement si les critères prioritaires sont respectés : un seul échec suffit à dire « à améliorer ».", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

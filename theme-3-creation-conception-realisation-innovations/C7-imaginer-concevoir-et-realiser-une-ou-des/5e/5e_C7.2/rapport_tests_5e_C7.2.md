@@ -50,8 +50,9 @@ la main** — elles ne sont plus.
 
 ## Ce qui n'est pas testé, et ne peut pas l'être ici
 
-- **Les gestes Onshape ne sont pas constatés sur poste.** Le plan décalé et la primitive Sphère
-  en mode Retirer sont décrits d'après la documentation. C'est la limite déclarée de tout
-  l'atelier, et elle pèse plus lourd ici puisque le TP est neuf : à dérouler une fois en salle.
+- **Le temps d'un élève, palier par palier, n'est pas mesuré.** Les gestes, eux, ont été
+  déroulés sur poste le 03/12/2026 : la séance a remplacé « Supprimer la fonction » par
+  **Exclure** (le seul geste qui met de côté sans effacer) et la primitive Sphère, qu'Onshape
+  n'a pas, par un demi-disque de Ø20 qui pivote en mode Retirer (creux mesuré : 10,536 mm).
 - **L'amélioration elle-même n'est pas démontrée.** Le TP le dit à l'élève : elle se juge la
   pièce en main, et cela demande deux impressions.

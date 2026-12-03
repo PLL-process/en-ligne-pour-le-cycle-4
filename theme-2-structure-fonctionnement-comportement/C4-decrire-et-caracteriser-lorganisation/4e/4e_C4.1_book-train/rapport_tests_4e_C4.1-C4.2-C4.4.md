@@ -293,3 +293,15 @@ Non exécuté : un vrai téléphone, Firefox, Safari.
   l'aération, des règles d'or, du squelette, du mode mission, des liens et des statuts : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle, draw.io.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C4.1-C4.2-C4.4_book-train.mjs →  49 / 49
+- tests_regle_311_4e_C4.1_book-train.mjs →  ══ 4e_C4.1 Book Train : 38 / 38 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px :  console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
