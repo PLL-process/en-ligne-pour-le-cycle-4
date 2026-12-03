@@ -1574,7 +1574,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   </div>
     <figure class="objet">
       <img src="Images/synthese_eclairage_preau.png" alt="Une carte électronique bleue coiffée d'une carte de connexion, reliée par des câbles blancs à un petit capteur de lumière et à un module à DEL, avec son câble USB.">
-      <figcaption>📍 L'objet&nbsp;: le prototype de l'éclairage du préau, monté sur l'établi. <br><i>Image générée par IA (Canva).</i></figcaption>
+      <figcaption>📍 Le prototype du préau, sur l'établi. <br><i>Image générée par IA (Canva).</i></figcaption>
     </figure>
   </div>
   <div class="cartes">
@@ -1604,11 +1604,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>Acquérir</b>Le capteur de luminosité mesure la lumière.</div>
     <div><b>Traiter</b>La carte Arduino compare la mesure et décide.</div>
     <div><b>Agir</b>Le module <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> éclaire le préau.</div>
-    <div><b>Alimenter</b>Le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> apporte l'énergie, en 5&nbsp;V (volts).</div>
+    <div><b>Alimenter</b>Le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> apporte l'énergie.</div>
     <div><b>Relier</b>Le Base Shield donne à la carte des ports Grove.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un prototype tient <b>quatre fonctions</b> à la fois. S'il en manque <b>une
-  seule</b>, quelque chose de précis cesse de marcher.</p>
+  seule</b>, une chose précise ne marche plus.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un constituant sans fonction est en trop. Sans le Base Shield, aucun
   module ne se branche.</p>
 </div>
@@ -1649,8 +1649,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>Entrée analogique (A0 à A3)</b>Elle rend un nombre de 0 à 1023. Le capteur de lumière y va&nbsp;: 180 dans la pénombre, 820 en plein jour.</div>
     <div><b>Port numérique (D2 à D8)</b>Il ne connaît que deux états, allumé ou éteint. C'est assez pour la DEL.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un capteur dont la valeur <b>varie</b> va sur une entrée <b>analogique</b>.
-  Un module à <b>deux états</b> va sur un port <b>numérique</b>.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un capteur dont la valeur <b>varie</b> va sur une entrée <b>analogique</b>&nbsp;;
+  un module à <b>deux états</b>, sur un port <b>numérique</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: brancher le capteur sur D4. La carte ne verrait que «&nbsp;clair&nbsp;» ou
   «&nbsp;sombre&nbsp;», sans la nuance du soir qui tombe.</p>
 </div>
@@ -1700,7 +1700,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>5.</b>Masquer le capteur&nbsp;: la DEL s'allume.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on câble <b>hors tension</b>&nbsp;: le câble USB se relie en <b>dernier</b>.
-  Le dernier geste est une <b>vérification</b>, pas un branchement.</p>
+  Le dernier geste est une <b>vérification</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: alimenter d'abord «&nbsp;pour voir si ça marche&nbsp;». Brancher un module sur
   une carte alimentée peut l'abîmer.</p>
 </div>
@@ -1725,10 +1725,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc mots">
   <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
   <dl class="lexique">
-    <div><dt>prototype <span class="en">— prototype</span></dt><dd>un premier objet monté pour vérifier qu'il marche.</dd></div>
+    <div><dt>prototype <span class="en">— prototype</span></dt><dd>un premier objet monté, pour l'essayer.</dd></div>
     <div><dt>constituant <span class="en">— component</span></dt><dd>une des pièces du montage.</dd></div>
     <div><dt>capteur <span class="en">— sensor</span></dt><dd>il mesure une grandeur, comme la lumière.</dd></div>
-    <div><dt>actionneur <span class="en">— actuator</span></dt><dd>il produit l'effet, comme la DEL qui éclaire.</dd></div>
+    <div><dt>actionneur <span class="en">— actuator</span></dt><dd>il produit l'effet&nbsp;: la DEL éclaire.</dd></div>
     <div><dt>carte programmable <span class="en">— microcontroller board</span></dt><dd>elle exécute le programme et décide.</dd></div>
     <div><dt>Base Shield <span class="en">— shield</span></dt><dd>la carte posée sur l'Arduino, qui porte les ports Grove.</dd></div>
     <div><dt>port <span class="en">— port</span></dt><dd>la prise où l'on branche un module.</dd></div>
@@ -1736,7 +1736,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>numérique <span class="en">— digital</span></dt><dd>qui n'a que deux états, 0 ou 1.</dd></div>
     <div><dt>seuil <span class="en">— threshold</span></dt><dd>la valeur où la décision change&nbsp;: 300 ici.</dd></div>
     <div><dt>chaîne d'information <span class="en">— information chain</span></dt><dd>le trajet de la mesure jusqu'à l'ordre.</dd></div>
-    <div><dt>chaîne d'énergie <span class="en">— energy chain</span></dt><dd>le trajet de l'énergie jusqu'à l'effet.</dd></div>
+    <div><dt>chaîne d'énergie <span class="en">— energy chain</span></dt><dd>le trajet de l'énergie vers l'effet.</dd></div>
     <div><dt>hors tension <span class="en">— power off</span></dt><dd>sans alimentation branchée.</dd></div>
     <div><dt>très basse tension <span class="en">— extra-low voltage</span></dt><dd>une tension sans danger, comme 5 volts.</dd></div>
     <div><dt>OST <span class="en">— technical object</span></dt><dd>objet ou système technique.</dd></div>

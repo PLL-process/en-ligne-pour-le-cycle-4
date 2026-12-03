@@ -41039,3 +41039,35 @@ moment, ils ne sauront plus quoi faire. » Puis, après la proposition : « Go e
 - **Le mode mission** (`banc_generique.mjs`, sans argument) : 60 pages jouées écran par écran, aucun refus.
 
 **Non vu.** Un vrai téléphone (le geste du doigt sur le cadre, iOS et Android) : Chromium émule l'écran, pas le doigt.
+
+## 03/12/2026 — Quatre synthèses ramenées à deux pages A4 (n°316) (thèmes 2 et 3)
+
+**La décision de Pascal** (03/12/2026, sur la question laissée ouverte par l'entrée de la n°376) : « un petit lot pour
+les ramener à 2 pages : ok ».
+
+**Le constat.** Quatre synthèses élève s'imprimaient sur trois pages, ici comme sur `main` : `3e_C4.1`, `4e_C4.1`,
+`5e_C4.1`, `5e_C7.5`. La troisième page ne portait que la fin du lexique et la ligne de licence (5 à 17 % de page selon
+la police) ; en Liberation Sans, `5e_C4.1` laissait en plus le titre du lexique seul en bas de page 2.
+
+**La méthode (skill `synthese-vulgarisee`).** Raccourcir, jamais réduire : le corps reste à 8,6 points, l'interligne à
+1,32, les marges et les images à leur taille. On a repéré, à l'impression, les phrases dont la dernière ligne ne portait
+qu'un ou deux mots, puis on les a resserrées d'autant ; aucune notion, aucune case, aucun mot du lexique n'est retiré.
+- `3e_C4.1` : la phrase d'entrée de la partie 2, l'encadré « À retenir » de la partie 5 (« la forme de la pièce » →
+  « la forme »), trois définitions du lexique (autonome, énergie, dimensionner).
+- `4e_C4.1` : la phrase d'entrée de la partie 1, trois encadrés « À retenir » (parties 2, 5 et 6 ; en partie 2, « l'ordre
+  descend » est déjà dit par la ligne de l'ordre, juste au-dessus), cinq définitions du lexique.
+- `5e_C4.1` : la case « Éclairer le parking » (l'infobulle de LED, imprimée en clair dans une case étroite, devient
+  « diode électroluminescente » ; l'anglais reste au lexique), une carte, deux encadrés « À retenir », deux pièges,
+  quatre définitions du lexique.
+- `5e_C7.5` : la case « Alimenter » (« en 5 V (volts) » est redit en partie 2 et en partie 6), la légende de l'image,
+  trois encadrés « À retenir », trois définitions du lexique.
+
+**Mesuré** (`mesurer_impression.py`, police du conteneur et `--police 'Liberation Sans'`) : les quatre tiennent en deux
+pages, sans titre seul en bas de page — `3e_C4.1` 94 / 92 % et 94 / 88 %, `4e_C4.1` 96 / 93 % et 95 / 92 %, `5e_C4.1`
+96 / 94 % et 93 / 94 %, `5e_C7.5` 96 / 92 % et 96 / 92 % (remplissage des pages 1 et 2). Les contrôles de la liste du
+skill (`controle_liens`, `controle_unites`, `controle_sigles`, `controle_sigles_expliques`, `controle_hierarchie`,
+`controle_regles_visibles`, `controle_loupe`, `controle_lexique_a_jour`, `audit_aeration.py --strict` sur les quatre
+pages) donnent la même sortie qu'avant ; `controle_impression.mjs` : vert sur les quatre.
+
+**Ce qui a été touché (n°302).** Thème 2 : les synthèses élève de `3e_C4.1`, `4e_C4.1`, `5e_C4.1`. Thème 3 : celle de
+`5e_C7.5`. Ce journal, l'index et l'audit régénérés. Thème 1 et `_outils/` : rien.
