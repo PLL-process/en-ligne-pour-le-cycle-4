@@ -97,3 +97,12 @@ Les temps du billet sont ceux de `moyens.py` pour la découpe laser et le sciage
 `documents_qcm.py` depuis `moyens.py` — « Cinq moyens pour le support » (ce que le support exige, ce que sait faire
 chaque moyen, les matières qu'il accepte ; q2, q5, q10, q20) et « Le temps de chaque moyen » (préparation, temps par
 pièce, temps disponible ; q12, q13, q14).
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : le « Refaire » passe de 10 à 7 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
