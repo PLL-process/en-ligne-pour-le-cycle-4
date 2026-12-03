@@ -2180,6 +2180,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2544,7 +2552,7 @@ body.ms details.epingle{display:none!important}
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔢 Activité 1 — Le besoin sur 72 heures, et ce qu'il faut de réserve ⏱ ~25 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> passer d'une consommation journalière à une réserve
   dimensionnée. <b>Compétence :</b> 3e_C7.4. <b>Production attendue :</b> 3 calculs +
@@ -2606,13 +2614,37 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card seance-entete" id="seance-2" aria-labelledby="seance-2-titre">
   <h2 id="seance-2-titre">🗓 Séance 2 — Recharger ou tenir, et à quel prix</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · activités 2 et 3, soit 55 minutes d'activités.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis activités 2 et 3, soit 55 minutes d'activités.</p>
   <p><b>Ce dont tu repars&nbsp;:</b> un jour d'alerte, la station consomme 6,04&nbsp;Wh (wattheures)&nbsp;; pour tenir 72&nbsp;heures, il lui faut 18,12&nbsp;Wh, et trois accus en donnent 28,2 (activité 1).</p>
   <p><b>La question de la séance&nbsp;:</b> un panneau solaire rend-il la station autonome, et que coûte chaque source sur toute sa vie&nbsp;?</p>
   <p class="rappel-securite">⚠️ Avec le matériel : côté élève, il n'y a que du 5 V (volts) — le « secteur », c'est l'adaptateur <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> fermé, qu'on n'ouvre pas —, et un accu Li-ion ne se court-circuite pas, ne se perce pas et ne s'écrase pas : s'il gonfle, chauffe ou sent, on le pose au sol, loin de tout, et on prévient un adulte. <i><a href="#securite"><br>L'encadré complet</a> est dans le rappel, en haut de page.</i></p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu dimensionnes l'énergie d'une station météo.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Sur quel jour te fondes-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un jour moyen de l'année"><label for="rp2_1__1">un jour moyen de l'année</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="le jour le plus ensoleillé"><label for="rp2_1__2">le jour le plus ensoleillé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le jour le plus défavorable : sans soleil, quand la station doit tenir"><label for="rp2_1__3">le jour le plus défavorable : sans soleil, quand la station doit tenir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le jour de l'installation"><label for="rp2_1__4">le jour de l'installation</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une station consomme 5&nbsp;Wh (wattheures) par heure. Elle doit tenir 72&nbsp;h (heures) sans recharge.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Quelle énergie lui faut-il, avant la réserve&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="77 Wh"><label for="rp2_2__1">77 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="72 Wh"><label for="rp2_2__2">72 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="5 Wh"><label for="rp2_2__3">5 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="360 Wh"><label for="rp2_2__4">360 Wh</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
 
-<section class="card">
+
+<section class="card" id="rp-act2">
   <h2>☀ Activité 2 — Pourquoi le panneau ne fait pas l'autonomie ⏱ ~25 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> distinguer ce qui <em>recharge</em> de ce qui <em>tient</em>.
   <b>Compétence :</b> 3e_C7.4. <b>Production attendue :</b> 3 réponses + une phrase.</p></details>
@@ -2670,8 +2702,8 @@ body.ms details.epingle{display:none!important}
   </div>
 </section>
 
-<section class="card">
-  <h2>♻️ Activité 3 — Le cycle de vie, pas seulement l'autonomie ⏱ ~30 min</h2>
+<section class="card" id="rp-act3">
+  <h2>♻️ Activité 3 — Le cycle de vie, pas seulement l'autonomie ⏱ ~27 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> argumenter un choix avec le cycle de vie. <b>Compétence :</b>
   3e_C3.2. <b>Production attendue :</b> 5 associations + 1 calcul.</p></details>
   <p>Une source ne commence pas quand on la branche et ne finit pas quand elle est vide.</p>
@@ -2752,10 +2784,34 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card seance-entete" id="seance-3" aria-labelledby="seance-3-titre">
   <h2 id="seance-3-titre">🗓 Séance 3 — L'avis à signer, puis l'îlet</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 4, le REFAIRE et le billet de sortie (environ 5 min, seul et sans aide), soit 55 minutes d'activités, puis la synthèse, le bilan et le renvoi au QCM (questionnaire à choix multiples).</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis l'activité 4, le REFAIRE et le billet de sortie (environ 5 min, seul et sans aide), soit 55 minutes d'activités, puis la synthèse, le bilan et le renvoi au QCM (questionnaire à choix multiples).</p>
   <p><b>Ce dont tu repars&nbsp;:</b> trois accus tiennent 112&nbsp;heures (activité 1)&nbsp;; <br>le panneau recharge, mais il ne tient pas pendant le cyclone (activité 2)&nbsp;; <br>et le cycle de vie se raisonne par usage (activité 3).</p>
   <p><b>La question de la séance&nbsp;:</b> quelle architecture d'alimentation proposer à la mairie, chiffres à l'appui — et que devient-elle sur un îlet sans secteur&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un vendeur dit&nbsp;: «&nbsp;Avec ce panneau solaire, la station est autonome.&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que lui demandes-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="de quelle couleur est le panneau"><label for="rp3_1__1">de quelle couleur est le panneau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="pendant combien de temps, et dans quelles conditions"><label for="rp3_1__2">pendant combien de temps, et dans quelles conditions</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="s'il est fabriqué en France"><label for="rp3_1__3">s'il est fabriqué en France</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="rien : « autonome » suffit"><label for="rp3_1__4">rien : « autonome » suffit</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Pour un même service&nbsp;: un accu au lithium, ou 787 piles jetées par an.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Comment raisonne-t-on le cycle de vie&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="par matériau : le lithium est toujours pire"><label for="rp3_2__1">par matériau : le lithium est toujours pire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="par prix d'achat seulement"><label for="rp3_2__2">par prix d'achat seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="par usage : on compare pour le même service rendu"><label for="rp3_2__3">par usage : on compare pour le même service rendu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="on ne compare pas : les deux se valent"><label for="rp3_2__4">on ne compare pas : les deux se valent</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>✍️ Activité 4 — L'avis à la mairie ⏱ ~30 min</h2>
@@ -2812,7 +2868,7 @@ body.ms details.epingle{display:none!important}
 </section>
 
 <section class="card">
-  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~20 min</h2>
+  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~17 min</h2>
 <p>La mairie veut la <b>même station</b> sur un îlet de la baie du Robert : une
   réserve naturelle, un ponton, aucun bâtiment. <br><b>Pas de secteur du tout</b>, et personne n'y
   va plus d'une fois par mois.</p>
@@ -2969,6 +3025,8 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, je pensais que « un panneau solaire, c'est autonome » ; maintenant je sais que … »</li><li>« Ce que je sais faire : dimensionner une réserve en … ; ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en dimensionnant la réserve, et qu'est-ce qui t'a surpris au banc ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en dimensionnant la réserve au moment de … »</li><li>« Ce qui m'a surpris au banc, c'est que … »</li></ul></details>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
   <fieldset class="qcm-groupe" id="pos">
@@ -3523,5 +3581,29 @@ majEssentiel(); majBandeau();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "le jour le plus défavorable : sans soleil, quand la station doit tenir", "pourquoi": "on dimensionne pour le pire jour : c'est justement quand il n'y a pas de soleil que la station doit tenir.", "ancre": "act0", "lien": "l'activité 0, quel jour dimensionner"}, {"id": "rp2_2", "bon": "360 Wh", "pourquoi": "5 Wh × 72 h = 360 Wh ; on y ajoute ensuite une réserve.", "ancre": "rp-act1", "lien": "l'activité 1, le besoin sur 72 heures"}], "S3": [{"id": "rp3_1", "bon": "pendant combien de temps, et dans quelles conditions", "pourquoi": "« autonome » ne veut rien dire tant qu'on n'a pas dit pendant combien de temps, et dans quelles conditions.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "par usage : on compare pour le même service rendu", "pourquoi": "le cycle de vie se raisonne par usage : à service égal, 787 piles jetées pèsent plus que l'accu.", "ancre": "rp-act3", "lien": "l'activité 3, le cycle de vie"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
