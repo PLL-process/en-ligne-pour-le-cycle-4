@@ -40682,3 +40682,15 @@ flou. Mesures :
 - ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C9.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 et 3 gardent la place des 3 minutes. Le champ « ce qui reste flou » du bilan a sa version étayée (règle n°31), comme les autres zones de rédaction. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_5e_C9.1-C9.3.mjs →  ═══ 75 / 75 tests réussis · captures dans /tmp/captures_5eC91 ═══
+- tests_regle_311_5e_C9.1.mjs →  ══ 5e_C9.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
