@@ -2012,6 +2012,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -2539,6 +2547,30 @@ parce que des classes l'utilisent déjà.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Métiers et économie ›</button></p>
   </section>
 <section class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2" data-titre="Séance 2 — Métiers et économie">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu publies une photo, puis tu la supprimes une heure plus tard.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que reste-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="rien : la suppression efface tout"><label for="rp2_1__1">rien : la suppression efface tout</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="peut-être des copies ou des captures : chaque action en ligne laisse une trace"><label for="rp2_1__2">peut-être des copies ou des captures : chaque action en ligne laisse une trace</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="seulement le texte, pas l'image"><label for="rp2_1__3">seulement le texte, pas l'image</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="rien, si ton compte est privé"><label for="rp2_1__4">rien, si ton compte est privé</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une loi, le RGPD (règlement général sur la protection des données), impose l'accord des personnes photographiées.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que change-t-elle à une application de photos&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="rien : une loi ne touche pas la technique"><label for="rp2_2__1">rien : une loi ne touche pas la technique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="seulement son prix"><label for="rp2_2__2">seulement son prix</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="sa conception : des cases d'accord, un accès réservé, un bouton de retrait"><label for="rp2_2__3">sa conception : des cases d'accord, un accès réservé, un bouton de retrait</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="seulement sa couleur"><label for="rp2_2__4">seulement sa couleur</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <!-- Section 2: Activité professionnelle -->
   
    
@@ -2706,6 +2738,30 @@ parce que des classes l'utilisent déjà.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Ce que ça coûte ›</button></p>
   </section>
 <section class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3" data-titre="Séance 3 — Ce que ça coûte">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu prépares un argumentaire court sur le télétravail.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quel mot introduit l'incidence contraire&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="« donc »"><label for="rp3_1__1">« donc »</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="« de plus »"><label for="rp3_1__2">« de plus »</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="« ensuite »"><label for="rp3_1__3">« ensuite »</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="« cependant »"><label for="rp3_1__4">« cependant »</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu veux protéger ton e-réputation, l'image que les autres se font de toi en ligne.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que fais-tu d'abord&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="tu réfléchis avant de publier, et tu règles la confidentialité"><label for="rp3_2__1">tu réfléchis avant de publier, et tu règles la confidentialité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="tu publies sous un faux nom"><label for="rp3_2__2">tu publies sous un faux nom</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="tu supprimes ton compte chaque mois"><label for="rp3_2__3">tu supprimes ton compte chaque mois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="tu ne publies que le soir"><label for="rp3_2__4">tu ne publies que le soir</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <!-- Section 3: Impact environnemental -->
   <div class='section'>
     <h2>3. Impact environnemental des technologies <span style="font-size:.8em;opacity:.8">(~8 min)</span></h2>
@@ -3049,6 +3105,30 @@ parce que des classes l'utilisent déjà.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — L'argumentaire court ›</button></p>
   </section>
 <section class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4" data-titre="Séance 4 — L'argumentaire court">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un site affiche&nbsp;: «&nbsp;un smartphone, c'est 80 de CO₂&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que manque-t-il pour que ce chiffre se défende&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="une photo du smartphone"><label for="rp4_1__1">une photo du smartphone</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="rien : 80 suffit"><label for="rp4_1__2">rien : 80 suffit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="le prix du smartphone"><label for="rp4_1__3">le prix du smartphone</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="l'unité, qui l'a produit et son année"><label for="rp4_1__4">l'unité, qui l'a produit et son année</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu parles du numérique et des métiers.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Quelle phrase est la plus juste&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="il les supprime tous"><label for="rp4_2__1">il les supprime tous</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="il les transforme plus qu'il ne les supprime"><label for="rp4_2__2">il les transforme plus qu'il ne les supprime</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="il ne change rien au travail"><label for="rp4_2__3">il ne change rien au travail</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="il ne crée que des métiers d'informaticien"><label for="rp4_2__4">il ne crée que des métiers d'informaticien</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <!-- Section 5 : l'argumentaire court (3e_C1.3). Séance ajoutée le 24/10/2026 : la séance 3 dépassait 55 min
      avec la clôture ; celle-ci (Bonus → Bilan → QCM) a suivi la dernière séance. Ids a5_* écrits dans le HTML. -->
 <div class="section argu activite" id="argumentaire-court">
@@ -3567,6 +3647,8 @@ parce que des classes l'utilisent déjà.</p>
   sur le numérique ne vaut rien sans quatre choses. Lesquelles, et
   pourquoi&nbsp;?</label>
   <textarea id="bilan2" rows="3"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 
   <div id="rappelHyp" hidden>
     <p class="note">💭 <b>Ce que tu avais écrit au début</b>&nbsp;:</p>
@@ -3632,7 +3714,7 @@ parce que des classes l'utilisent déjà.</p>
 <!-- 4. SYNTHÈSE & MÉTACOGNITION (alignée) -->
 <!-- ===================================== -->
 <div class="section" id="synthese-meta">
-  <h2>🧠 Synthèse et métacognition <span style="font-size:.8em;opacity:.8">(~8 min)</span></h2>
+  <h2>🧠 Synthèse et métacognition <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
   <p><a href="Synthèses/synthese_eleve_3e_C1.5.html">📄 La synthèse de la séquence — six questions, leurs réponses et les mots à connaître (deux pages A4, à relire avant le QCM)</a></p>
 
   <p id="q_auto_54">1) Ce que j’ai compris de l’<strong>écologie du numérique</strong> et de l’empreinte des équipements / data centers.</p>
@@ -5543,5 +5625,29 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "peut-être des copies ou des captures : chaque action en ligne laisse une trace", "pourquoi": "chaque action en ligne laisse une trace : d'autres ont pu copier, capturer ou partager la photo avant la suppression.", "ancre": "s1", "lien": "l'activité 1, être observé sur Internet"}, {"id": "rp2_2", "bon": "sa conception : des cases d'accord, un accès réservé, un bouton de retrait", "pourquoi": "une contrainte sociétale change la conception d'un objet : l'application gagne des cases d'accord, un accès réservé et un bouton de retrait.", "ancre": "s1", "lien": "l'activité 1 bis, ce que la loi change"}], "S3": [{"id": "rp3_1", "bon": "« cependant »", "pourquoi": "« cependant » est un connecteur d'opposition : il annonce l'incidence contraire. « Donc » conclut, « de plus » ajoute, « ensuite » enchaîne.", "ancre": "s2", "lien": "l'activité 2 et sa carte mentale"}, {"id": "rp3_2", "bon": "tu réfléchis avant de publier, et tu règles la confidentialité", "pourquoi": "l'e-réputation se protège avant de publier, et par les réglages de confidentialité.", "ancre": "s1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'unité, qui l'a produit et son année", "pourquoi": "un chiffre se défend avec sa valeur, son unité (80 kilogrammes ? 80 grammes ?), qui l'a produit et son année.", "ancre": "res-3e-C1-5-empreinte", "lien": "l'activité 3 bis, un chiffre défendable"}, {"id": "rp4_2", "bon": "il les transforme plus qu'il ne les supprime", "pourquoi": "le numérique transforme les métiers plus qu'il ne les supprime : le télétravail, la vente en ligne en sont des exemples.", "ancre": "s2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

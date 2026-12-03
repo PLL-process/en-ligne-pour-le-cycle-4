@@ -135,3 +135,12 @@ l'enseigne.
   professeur dit maintenant le pari de la séquence, ce que l'élève sait faire à la fin et le positionnement.
 - ~~La problématique parle de « protéger sa vie numérique », pas du rôle du numérique dans la société et les métiers~~ —
   **réécrite le 25/11/2026** (décision de Pascal) : elle demande ce que demande le code principal.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 4 : « Synthèse et métacognition » passe de 8 à 5 minutes ; les séances 2 et 3 (49 et 45 minutes) gardent la place des 3 minutes.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
