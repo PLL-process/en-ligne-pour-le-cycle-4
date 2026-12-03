@@ -39791,3 +39791,30 @@ Il prenait aussi les réglages d'un outil qu'on manipule (constructeur, simulate
 - Le reste est dans la PR.
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages.
+
+## 2026-12-03 — Thème 2 · `_outils/epingle_contexte/` : pas d'épinglé parmi des menus posés sur un dessin (n°375) (Fable, branche `fable/theme-2/epingle-dessin`)
+
+**Pourquoi.** Pascal (03/12, « 1a ») confirme l'épinglé dans les séquences ; restait le thème 1. Posé sur ses pages, il
+a fait échouer un point du banc de 5e_C2.1 (151 / 152) : « 1 280 px, a) second temps : les quatre menus sont posés dans
+leurs formes ».
+- Les quatre menus de la bête à cornes sont posés en position absolue sur le dessin, dans ses cases.
+- Le script les prenait pour une série, et glissait l'épinglé dans le bloc du dessin.
+- L'épinglé y prenait une case de la grille, et les menus sortaient de leurs formes.
+- Même défaut sur les bêtes à cornes incrustées (`.ms-dessin`) de quatre autres pages du thème 1 : au portable zoomé
+  (1 024 px), l'épinglé s'y montrait, au milieu du dessin.
+- Aucune page des thèmes 2 et 3 n'est touchée : une sonde sur les 44 pages qui portent le bloc, à 1 280, 1 024 et
+  390 px, n'en trouve aucune.
+
+**Ce qui change.**
+- `epingle.js` : une série dont une question est en position absolue n'a pas d'épinglé. Ses questions sont posées
+  sur le dessin, qui est leur contexte, juste sous elles.
+- Le choix se fait au chargement. Au téléphone, les menus passent sous le dessin et la série redevient une série.
+- Le bloc mis à jour est reposé sur les 17 pages du thème 2 (`poser.py`). Leur comportement ne change pas.
+
+**Vérifié.**
+- `banc_epingle.mjs` : 23 / 23, dont deux points neufs. À 1 280 px, des menus posés en absolu sur un dessin n'ont pas
+  d'épinglé ; à 390 px, passés dessous, ils en ont un. Avec le script de `main`, le premier échoue (22 / 23).
+- `poser.py --verifier` sur les 17 pages : à jour.
+- Mesure n°375 sur les 17 pages : identique, question par question, avant et après (6 candidates, 132 épinglées).
+
+**Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
