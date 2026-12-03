@@ -40465,3 +40465,24 @@ flou. Mesures :
 - ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C5.1 (« SOS station ») : le film de la station, quand tout marche (thème 2)
+
+**Décision de Pascal (03/12).** « 1 et 2 oui » : le film de la station (3e_C4.3) posé aussi dans « SOS station », tel
+quel ; et le prochain objet en 3D sera le lampadaire intelligent de 5e (`5e_C4.1`), lot à venir.
+
+**Où, et pour quoi faire.** Activité 1 (« L'enquête commence : lire les symptômes »), entre le relevé des symptômes et la
+figure « pièce par pièce » : un bloc « La station quand tout marche ». Le texte dit que le film montre la station **avant
+le cyclone, quand tout marche**, et fait **comparer** avec le relevé : ce que la station devait faire, et ce qu'on
+constate après. Il ne nomme aucune panne : c'est l'enquête. Le film reste celui de `3e_C4.3`, **sans copie** (comme la
+figure le 16/11/2026), avec sa légende mot pour mot (n°348). Caché à l'impression : 4 pages, comme avant.
+
+**Ce qui a tourné.** Branche `fable/theme-2/sos-station-film-3d`, partie de `main` du 03/12/2026, avec Chromium :
+`tests_station_3d_sos.py` (neuf) **18 / 18**, et il sait échouer (source absente, numéro retiré : 16 / 18) ;
+`tests_3e_C5.1-C5.4.mjs` 37 / 37 ; `tests_regle_311_3e_C5.1.mjs` 34 / 34 ; contrôles de `_outils/` verts (détail dans
+le rapport du lot). Captures avant/après à 390 px dans `3e_C5.1/_generation/captures_film_station/`.
+
+**Non vérifié** : que la comparaison aide l'élève à poser ses hypothèses (cela se regarde en classe).
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `3e_C5.1` (page, banc, sources, rapport, captures), une ligne des
+sources de `3e_C4.3`, ce journal, `nouveautes.json`, l'index et l'audit régénérés.
