@@ -2104,6 +2104,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2393,7 +2401,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🧭 Séance 1 — Proposer le protocole de diagnostic (4e_C5.1)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment PROUVER l'origine d'une panne — au lieu de la deviner ?</p>
 
@@ -2528,7 +2536,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🔧 Séance 2 — Remplacer la pièce… sans protocole fourni (4e_C5.2)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment remplacer une pièce PROPREMENT quand personne ne te donne la marche à suivre ?</p>
 
@@ -2656,6 +2664,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> remplacement simulé mené jusqu'à 6/6 sans protocole affiché, 8/8 réponses, et ta méthode en 6 gestes recopiée sur une feuille de brouillon.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La pompe du jardin ne démarre plus. Tu proposes un protocole de diagnostic.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Par quoi commences-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="démonter la pompe"><label for="rp2_1__1">démonter la pompe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="commander une pompe neuve"><label for="rp2_1__2">commander une pompe neuve</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="lister les causes possibles, puis tester d'abord les plus rapides"><label for="rp2_1__3">lister les causes possibles, puis tester d'abord les plus rapides</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="changer le programme"><label for="rp2_1__4">changer le programme</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu vas démonter une partie du jardin connecté.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que fais-tu avant tout&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="tu prends un tournevis"><label for="rp2_2__1">tu prends un tournevis</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="tu coupes l'alimentation : la sécurité avant tout démontage"><label for="rp2_2__2">tu coupes l'alimentation : la sécurité avant tout démontage</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="tu vérifies le prix des pièces"><label for="rp2_2__3">tu vérifies le prix des pièces</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="rien de particulier"><label for="rp2_2__4">rien de particulier</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Refabriquer à l'atelier ›</button></p>
 </div>
 
@@ -2808,6 +2840,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 / 4.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu vas remplacer le capteur d'humidité.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que fais-tu avant de le débrancher&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="rien : tu te souviendras"><label for="rp3_1__1">rien : tu te souviendras</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="tu jettes l'ancien"><label for="rp3_1__2">tu jettes l'ancien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="une photo du câblage"><label for="rp3_1__3">une photo du câblage</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="tu rebrancheras au hasard"><label for="rp3_1__4">tu rebrancheras au hasard</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Ton protocole teste deux causes possibles en même temps.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que risques-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="de ne pas savoir laquelle était la bonne"><label for="rp3_2__1">de ne pas savoir laquelle était la bonne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="d'aller trop vite"><label for="rp3_2__2">d'aller trop vite</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="rien"><label for="rp3_2__3">rien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="d'abîmer le multimètre"><label for="rp3_2__4">d'abîmer le multimètre</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
@@ -2951,6 +3007,8 @@ body.ms details.epingle{display:none!important}
       <p class="refs"><a href="Synthèses/synthese_eleve_4e_C5.1-C5.3.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_4e_C5.1-C5.3.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+  <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
 
 <section class="card" style="text-align:center">
@@ -3591,5 +3649,29 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "lister les causes possibles, puis tester d'abord les plus rapides", "pourquoi": "un bon protocole liste les causes possibles, puis les teste une par une, les plus rapides d'abord.", "ancre": "rp-act1", "lien": "la séance 1, proposer le protocole"}, {"id": "rp2_2", "bon": "tu coupes l'alimentation : la sécurité avant tout démontage", "pourquoi": "la sécurité passe avant tout démontage : on coupe l'alimentation.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "une photo du câblage", "pourquoi": "une photo avant tout débranchement : elle guide le remontage, dans l'ordre inverse.", "ancre": "rp-act2", "lien": "la séance 2, remplacer la pièce"}, {"id": "rp3_2", "bon": "de ne pas savoir laquelle était la bonne", "pourquoi": "chaque test doit isoler une cause : deux à la fois, et on ne sait plus laquelle a réparé.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

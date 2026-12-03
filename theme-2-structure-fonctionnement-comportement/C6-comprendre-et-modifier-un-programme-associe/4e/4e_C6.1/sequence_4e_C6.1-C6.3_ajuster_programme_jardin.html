@@ -2122,6 +2122,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2495,7 +2503,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔎 Séance 1 — Analyser les données, déduire les modifications (4e_C6.1)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : que racontent les relevés d'un système — et comment les transformer en corrections du programme ?</p>
 
@@ -2710,7 +2718,7 @@ body.ms details.epingle{display:none!important}
   <p style="color:var(--hl);font-weight:600">Question directrice : comment modifier un système qui marche… sans risquer de le casser ?</p>
 
   <div class="activite" id="act3">
-    <header><span class="num">Activité 3</span><h3>Le banc de test : quatre scénarios avant le vrai jardin</h3><span class="duree">⏱ 40 min</span></header>
+    <header><span class="num">Activité 3</span><h3>Le banc de test : quatre scénarios avant le vrai jardin</h3><span class="duree">⏱ 37 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> appliquer la méthode de validation — sauvegarder, modifier, jouer les 4 scénarios en simulation, puis valider en réel sans régression.</div>
       <div><b>Compétence :</b> 4e_C6.3 — tester et valider, dans un environnement simulé ou réel, une modification du programme.</div>
@@ -2865,6 +2873,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 / 4.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La pompe s'allume et s'éteint vingt fois par heure quand l'humidité tourne autour de 40&nbsp;%.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle modification spécifies-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un seul seuil, à 40 %, comme avant"><label for="rp2_1__1">un seul seuil, à 40 %, comme avant</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %"><label for="rp2_1__2">deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="arrêter le capteur"><label for="rp2_1__3">arrêter le capteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="arroser toutes les heures, sans capteur"><label for="rp2_1__4">arroser toutes les heures, sans capteur</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu analyses les relevés du jardin.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Analyser des données, c'est…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="compter le nombre de mesures"><label for="rp2_2__1">compter le nombre de mesures</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="chercher la mesure la plus haute"><label for="rp2_2__2">chercher la mesure la plus haute</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="comparer le comportement observé au comportement attendu, puis remonter à la règle du programme"><label for="rp2_2__3">comparer le comportement observé au comportement attendu, puis remonter à la règle du programme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="effacer les mesures anormales"><label for="rp2_2__4">effacer les mesures anormales</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
@@ -2985,6 +3017,8 @@ body.ms details.epingle{display:none!important}
       <p class="refs"><a href="Synthèses/synthese_eleve_4e_C6.1-C6.3.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_4e_C6.1-C6.3.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+  <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
 
 <section class="card" style="text-align:center">
@@ -3592,5 +3626,29 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %", "pourquoi": "l'hystérésis : deux seuils écartés de plus que la vibration de la mesure évitent les marche-arrêt répétés.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "comparer le comportement observé au comportement attendu, puis remonter à la règle du programme", "pourquoi": "on compare l'observé à l'attendu, puis on remonte de chaque écart à la règle du programme qui l'autorise.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
