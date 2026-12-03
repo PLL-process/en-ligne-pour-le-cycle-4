@@ -40900,3 +40900,61 @@ pointe » (51 %, un titre seul en bas de page) et « Le boîtier étanche » (36
 demande de Pascal sur le papier ; et les huit écarts d'aération ci-dessus.
 
 **Non exécuté** : la page publiée (lue dans le dépôt, pas sur le site) ; un lecteur d'écran ; un essai en classe.
+
+## 03/12/2026 — Audit externe des trois TP du dé (ChatGPT, daté du 01/12) : relu remarque par remarque, douze corrigées (thème 3)
+
+**Demande de Pascal** : « Voici un audit fait par ChatGPT », puis carte blanche pour le trier. Méthode : skill
+`relire-un-audit-externe` — chaque constat vérifié sur la page rendue, dans les scénarios et les captures, avant toute
+correction. L'audit avait lu le site avant la PR des captures de ce matin : quatre de ses constats sont déjà corrigés.
+
+| Remarque de l'audit | Statut | Preuve, et ce qui est fait |
+|---|---|---|
+| 5e, palier 1 : où ouvrir Onshape, quel identifiant | 💡 | vrai (« connecte-toi avec le compte de la classe ») ; dépend du collège |
+| 5e, paliers 1 et 8 : deux noms de document | ✅ corrigé | `de-5e-PRENOM-NOM` puis `Dé - TES INITIALES` ; le palier 8 reprend le nom du palier 1 ; même défaut en 4e (palier 10), corrigé |
+| 5e, palier 2 : « la couleur est entièrement libre » sous la lecture noir / bleu | ✅ corrigé | note retirée (elle parlait de l'apparence) |
+| 5e, palier 2 : « choisis la tienne » juste avant « Tape 50 » | ✅ corrigé | `exemple: true` retiré ; la légende de la capture dit déjà que son nombre est un exemple |
+| 5e, palier 3 : l'aide parle d'un « plot » et du troisième onglet | ✅ corrigé | trois phrases recopiées du palier 4, fausses ici (on reste sur Nouveau) |
+| 5e, palier 7 : les deux cercles du creux ; la mesure Ø8 prouve un congé de fond | ✅ corrigé | `de_50.py` (« congé de fond 1 mm »), les captures et l'aire 50.265 le confirment : le texte disait « bord » ; il dit maintenant « cercle du fond », et l'astuce « cliquer une face entière » (qui prend les cercles d'entrée) est retirée |
+| 5e, paliers 4-6, 8-9, regard de l'inspecteur | 💡 | dé réel, jalon commun, second exercice, trancheur : choix de Pascal |
+| 5e bis, paliers 1 et 7 : la v1 supposée dans les téléchargements | ✅ corrigé | les deux STL se gardent dans des onglets du document, comme au TP nº1 |
+| 5e bis, palier 2 : « bord vif », contredit par le TP nº1 | ✅ corrigé à la source | le congé du TP nº1 est au fond du creux : l'entrée reste vive, les deux TP le disent |
+| 5e bis, palier 3 : Supprimer / Suppress | ♻️ | corrigé ce matin (« Exclure »), PR des captures |
+| 5e bis, palier 4 : `8,5` avec une virgule, « bords du plan » | ♻️ | corrigé ce matin (`8.5`, « bord extérieur du dé ») |
+| 5e bis, palier 5 : la primitive Sphère, sans capture | ♻️ | corrigé ce matin (Pivoter ; l'outil Sphère n'existe pas) |
+| 5e bis : trois fois la même image | ♻️ | sept images depuis ce matin |
+| 5e bis, palier 6 : bénéfice dit acquis avant l'essai | 💡 | le texte dit « la douceur du fond » ; éprouvettes imprimées : choix de Pascal |
+| 4e, lien de rattrapage `#palier-2` qui montre l'écran 1 | ✅ confirmé, non corrigé | seulement si le mode mission du TP de 5e a déjà servi sur ce navigateur ; cause : `mission.js` ne suit l'ancre que pour les documents à lire ; moteur commun, hors de ce lot |
+| 4e, palier 4 : le profil ne se ferme pas contre l'axe de construction | ✅ corrigé | étape « Ferme le contour » ajoutée ; la capture montre ce trait ; le QCM (Q4) le disait |
+| 4e, palier 10 : « STEP », puis des réglages STL | ✅ corrigé | « STL » ; l'image du résultat et les étapes suivantes sont en STL |
+| 4e, palier 10 et QCM Q21 : deux STL, un par pièce | ⚠️ reste | la case « Exporter des pièces uniques dans des fichiers individuels » est sur la capture ; son effet est à vérifier sur poste |
+| 4e, paliers 2-5, 6-9, 11, bonus, modèle paramétrique, deux repères | 💡 | prédiction avant validation, variante 35 → 30 commune, croquis personnel : choix de Pascal |
+| Écrans marqués « vus » après un saut | ✅ confirmé, non corrigé | écrans 1 à 5 « vus » après un saut de 1 à 6 ; moteur commun |
+| Compteur du mode « 10 questions » | ✅ confirmé, non corrigé | « Question 1 / 30 » et dix boutons (1, 4, 7 … 28), sur les trois QCM ; gabarit commun |
+| QCM 5e, Q1 : « 35 étapes, huit paliers » | ✅ corrigé | décompte retiré ; le même, périmé, dans la séquence du mini-projet (69 étapes, 9 paliers) et la page d'orientation des calottes (35 étapes) |
+| QCM 5e, Q2 : « toujours » | 💡 | laissé : « dans ce TP » ferait une question qui ne se lit pas seule (n°343) |
+| QCM 5e, Q18 : en pouces, « trop grand » | ✅ corrigé | c'est trop petit (50 mm s'écrit 1,97) ; même erreur dans le QCM du mini-projet (trois phrases), le billet de `4e_C7.7` et le TP des calottes |
+| QCM calottes, Q8 | cohérent | après la correction du palier 7 |
+| QCM 4e, Q3 : « contre l'axe », règle trop générale | ✅ corrigé | l'exemple citait une « étape 3 » inexacte ; « à retenir » distingue pièce pleine et anneau ; lexique régénéré |
+| Lien « modèle de démonstration » dans la barre des pages élèves | 💡 | vrai ; à trancher par Pascal |
+
+**Ce qui change** : les scénarios des TP de 5e, 5e bis et 4e (pages régénérées, empreintes recalculées ; le TP de 4e
+passe à 41 étapes) ; la synthèse élève `5e_C7.6` (« au fond des 21 points ») ; les QCM `5e_C7.6`, `5e_C7.1` et
+`4e_C7.6` ; le lexique `4e_C7.6` ; la séquence `4e_C7.7` (billet, correction reposée par `corriger_billet.py`) ; la
+séquence `5e_C7.1` et deux pages d'orientation (décomptes, texte alternatif).
+
+**Vérifié** : `verif_chaine.py`, `verif_effectifs.py` (banc 21 / 21) ; `verif_guidage.py` : les quatre TP sans refus,
+le modèle de démonstration refusé comme sur `main` ; bancs des lots `5e_C7.6` 31 / 31, `5e_C7.2` 31 / 31, `4e_C7.6`
+31 / 31, `5e_C7.1` 65 / 65 et 34 / 34, `4e_C7.7` 43 / 43 et 34 / 34 ; aides des trois QCM à jour ;
+`controle_lexique_a_jour` à 0 après régénération ; les 55 `controle_*.py` : 50 à 0, les cinq mêmes refus que sur
+`main`, aucun sur ce lot ; `controle_page_ouverte --axe` sur les 12 pages : 0 partout ; `banc_generique` sans refus ;
+sur le dossier C7, `controle_axe.mjs` (124 pages), `controle_impression.mjs`, `controle_hors_ligne.mjs`,
+`controle_contraste_liens.mjs`, `controle_indices_qcm.mjs` (21 banques) à 0 ; `banc_loupe.py` à 0 ;
+`mesurer_impression.py` : 45, 12 et 41 pages comme sur `main`, « Le dé, en mieux » garde son plus grand blanc à 9 %
+(le palier 7 a été resserré pour cela) ; revue d'écran à 390 px des deux étapes réécrites.
+
+**Non exécuté** : aucun geste rejoué sur Onshape — le cercle pris par un clic sur une face, le trait de fermeture,
+l'onglet du STL de la v1, la case « pièces uniques » restent à constater sur poste. `_exports/moodle` n'est pas
+régénéré (hors du périmètre du thème 3) : il porte encore les anciennes phrases des trois QCM.
+
+**Reste, pour un lot transversal** : l'ancre ignorée par le mode mission, les écrans « vus », le compteur du mode
+« 10 questions », l'export Moodle.

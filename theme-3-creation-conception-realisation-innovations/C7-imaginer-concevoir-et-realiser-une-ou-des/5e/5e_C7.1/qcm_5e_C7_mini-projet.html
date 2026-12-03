@@ -382,10 +382,10 @@ const QUESTIONS = [
  ret:"Onshape enregistre tout seul. Le nom sert à retrouver, la version sert à revenir en arrière : trois choses différentes."},
 {c:"CON",n:"Sortir la pièce",q:"Pour faire imprimer ta pièce en 3D, tu l'exportes au format…",
  o:["STL, en pouces","STL, en millimètres","STEP, le format d'échange entre logiciels de CAO","PNG, une image de la pièce"],r:1,
- expl:"L'imprimante 3D ne comprend pas ta pièce, elle comprend sa PEAU découpée en triangles : c'est ce que contient un fichier STL. Et l'unité compte autant que le format : en pouces, ta pièce sortirait 25,4 fois trop grande.",
- ex:"Un dé de 25 mm exporté en pouces mesurerait 63,5 cm de côté. Le trancheur ne s'en apercevrait pas.",
+ expl:"L'imprimante 3D ne comprend pas ta pièce, elle comprend sa PEAU découpée en triangles : c'est ce que contient un fichier STL. Et l'unité compte autant que le format : en pouces, ta pièce sortirait 25,4 fois trop petite.",
+ ex:"Un dé de 25 mm exporté en pouces s'écrit 0,98 : lu en millimètres, il mesurerait moins d'un millimètre de côté. Le trancheur ne s'en apercevrait pas.",
  err:"Exporter au bon format sans regarder l'unité — l'erreur ne se voit qu'une fois la pièce imprimée.",
- d:["Bon format, mauvaise unité : la pièce sortirait 25,4 fois trop grande, et rien ne t'aurait prévenu.","","STEP décrit la pièce exactement, et il sert à l'échanger entre logiciels de conception. Mais la plupart des trancheurs attendent des triangles : c'est STL qu'ils lisent.","Une image montre la pièce ; elle ne contient aucune forme en volume. On ne peut rien imprimer avec."],
+ d:["Bon format, mauvaise unité : la pièce sortirait 25,4 fois trop petite, et rien ne t'aurait prévenu.","","STEP décrit la pièce exactement, et il sert à l'échanger entre logiciels de conception. Mais la plupart des trancheurs attendent des triangles : c'est STL qu'ils lisent.","Une image montre la pièce ; elle ne contient aucune forme en volume. On ne peut rien imprimer avec."],
  ret:"Impression 3D : STL, en millimètres. Le format ET l'unité."},
 /* ═══ VAL ═══ */
 {c:"VAL",n:"L'attendu d'abord",q:"Dans un tableau de tests, à quel moment écrit-on le résultat attendu ?",
