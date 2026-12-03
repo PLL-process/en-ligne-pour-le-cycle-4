@@ -12,7 +12,7 @@
  ],
  "objet_fini": {
   "image": "Images/tp5e_R7_de_colore.png",
-  "alt": "Le dé terminé : corps bronze sombre, points dorés au fond des creux, arêtes et bords de points adoucis.",
+  "alt": "Le dé terminé : corps bronze sombre, points dorés au fond des creux, arêtes du cube adoucies.",
   "legende": "Image Onshape.<br>Ton dé fini&nbsp;: six faces, des points creusés, des arêtes adoucies. Les couleurs seront les tiennes."
  },
  "fichier_sortie": "tp_5e_de_onshape.html",
@@ -133,8 +133,7 @@
     },
     {
      "action": "Regarde la couleur des traits.",
-     "voir": "Ce qui est <b>noir</b> est fixé et ne bougera plus. Ce qui est <b>bleu</b> est encore libre : tu peux l'attraper et le déplacer. Le logiciel te dit en permanence où il en est — cette lecture-là te servira dans tous les logiciels de conception.",
-     "exemple": "La couleur est entièrement libre : c'est ton dé."
+     "voir": "Ce qui est <b>noir</b> est fixé et ne bougera plus. Ce qui est <b>bleu</b> est encore libre : tu peux l'attraper et le déplacer. Le logiciel te dit en permanence où il en est — cette lecture-là te servira dans tous les logiciels de conception."
     },
     {
      "action": "Clique sur l'outil <b>Cote</b> — l'icône en double flèche, raccourci <kbd>d</kbd>. Cliquer sur cet outil suffit à quitter le rectangle. Puis clique sur le côté du haut, éloigne la souris, et clique une seconde fois pour poser la cote.",
@@ -142,7 +141,6 @@
      "capture": "Images/tp5e_04_cotation.png",
      "capture_alt": "La cote en cours de placement sur le côté supérieur du rectangle, avec la case de saisie ouverte affichant une valeur décimale.",
      "capture_legende": "Ce nombre est <b>un exemple</b> : c'est la taille de ton rectangle à toi, pas la valeur à saisir.",
-     "exemple": true,
      "avertissement": "Ne cherche pas la case en bas de l'écran&nbsp;: la mention <b>Distance minimale</b> qu'on y lit est un <b>afficheur de mesure</b>, pas un champ de saisie. La case où l'on tape apparaît toujours à côté de la cote, sur le dessin."
     },
     {
@@ -217,7 +215,7 @@
     {
      "action": "Clique <b>à l'intérieur du carré</b>, dans la vue 3D.",
      "voir": "La surface du carré se colore et le champ <b>Faces et zones d'esquisse à extruder</b> se remplit. C'est ça qui va monter.",
-     "avertissement": "Étape la plus sautée du palier, et elle ne pardonne pas : si le champ reste vide, l'extrusion échoue. <b>Extrudeur 1</b> s'écrit alors en <b>rouge</b> dans l'arbre de gauche et la liste indique <b>Pièces (0)</b> — aucune matière n'a été créée. Pour réparer&nbsp;: <b>double-clic</b> sur <b>Extrudeur 1</b> (le clic droit ne propose pas « Modifier »&nbsp;: seulement Renommer, Exclure, Commentaire), puis clique dans le carré — ou, plus sûr, <b>un seul clic sur « Esquisse 1 »</b> dans l'arbre, ce qui prend l'esquisse entière sans avoir à viser. Constaté sur poste réel. <b>Attention juste après ce clic&nbsp;:</b> Onshape bascule tout seul de l'onglet <b>Nouveau</b> vers <b>Ajouter</b>. Si tu ne vas pas ensuite sur le troisième onglet, tu fabriqueras un <b>plot qui sort</b> au lieu d'un creux. Constaté sur poste réel.",
+     "avertissement": "Étape la plus sautée du palier, et elle ne pardonne pas : si le champ reste vide, l'extrusion échoue. <b>Extrudeur 1</b> s'écrit alors en <b>rouge</b> dans l'arbre de gauche et la liste indique <b>Pièces (0)</b> — aucune matière n'a été créée. Pour réparer&nbsp;: <b>double-clic</b> sur <b>Extrudeur 1</b> (le clic droit ne propose pas « Modifier »&nbsp;: seulement Renommer, Exclure, Commentaire), puis clique dans le carré — ou, plus sûr, <b>un seul clic sur « Esquisse 1 »</b> dans l'arbre, ce qui prend l'esquisse entière sans avoir à viser. Constaté sur poste réel.",
      "capture": "Images/tp5e_06b_zone_choisie.png",
      "capture_alt": "Le panneau Extrudeur 1 une fois la zone prise : le champ affiche « Face de Esquisse 1 » et le carré est orange dans la vue.",
      "capture_legende": "Le rouge a disparu et le champ porte un nom&nbsp;: <b>Face de Esquisse 1</b>. L'extrusion sait maintenant quoi faire monter."
@@ -438,7 +436,7 @@
    "type": "geste",
    "titre": "Adoucir : les congés",
    "niveau_aide": "allege",
-   "intro": "Un dé aux arêtes vives ne roule pas et se casse au coin. On les arrondit : c'est un <b>congé</b>. Et pendant qu'on y est, on adoucira aussi le <b>bord des points</b> : c'est ce qui distingue un dé d'un cube percé.",
+   "intro": "Un dé aux arêtes vives ne roule pas et se casse au coin. On les arrondit : c'est un <b>congé</b>. Et pendant qu'on y est, on arrondira aussi le <b>fond des points</b>, là où la paroi du creux rejoint le fond : c'est ce qui distingue un creux moulé d'un trou percé.",
    "etapes": [
     {
      "action": "Clique sur l'outil <b>Congé</b>, règle le rayon à <code>3</code>, puis clique sur les <b>douze arêtes</b> du cube.",
@@ -456,17 +454,17 @@
      "exemple": "Attention en complétant&nbsp;: clique bien l'<b>arête</b>, pas la face à côté. Cliquer une face ajoute d'un coup TOUTES ses arêtes — y compris les cercles des points, qui prendraient 3 mm au lieu de 1. Si la liste grossit trop, retire la ligne fautive avec sa croix <code>×</code>. Et pour vérifier au chiffre&nbsp;: clique la bande arrondie qui a remplacé l'arête — le panneau Mesure doit afficher <b>Rayon&nbsp;: 3&nbsp;mm</b>. Une arête restée vive n'a pas de rayon à offrir."
     },
     {
-     "action": "Relance <b>Congé</b>, puis sélectionne le <b>bord d'un point</b> — le cercle qui délimite le creux, pas le fond.",
-     "voir": "Le cercle se surligne en jaune, et l'aperçu montre le bord du point qui s'arrondit vers l'intérieur.",
-     "avertissement": "Ne clique pas dans le creux : tu sélectionnerais la face du fond, et le logiciel refuserait. C'est bien l'<b>arête</b> circulaire qu'on veut.",
+     "action": "Relance <b>Congé</b>, puis sélectionne le <b>cercle du fond</b> d'un point : le cercle d'en bas, là où la paroi du creux rejoint le fond. Pas le cercle d'en haut, celui de l'entrée, sur la face du dé.",
+     "voir": "Le cercle du fond se surligne en jaune, et l'aperçu montre le pied de la paroi qui s'arrondit : le fond plat rétrécit.",
+     "avertissement": "Un creux a <b>deux cercles</b> : celui de l'entrée, en haut, et celui du fond, en bas. C'est celui du bas qu'on veut. Et ne clique pas au milieu du creux : tu sélectionnerais la face du fond, et le logiciel refuserait. C'est bien l'<b>arête</b> circulaire qu'on veut.",
      "capture": "Images/p7_04_conge1_21aretes.png",
      "capture_alt": "Le panneau Congé ouvert : les cercles des creux se surlignent un à un, et la liste des arêtes s'allonge dans le panneau."
     },
     {
-     "action": "Sans fermer le panneau, sélectionne les <b>vingt autres bords</b>, puis règle le rayon à <code>1</code> et valide.",
-     "voir": "Tous les points perdent leur arête vive : de loin, ils ne ressemblent plus à des trous percés mais à des creux moulés.",
+     "action": "Sans fermer le panneau, sélectionne les <b>vingt autres cercles de fond</b>, puis règle le rayon à <code>1</code> et valide.",
+     "voir": "Au fond de chaque point, l'angle net entre la paroi et le fond a disparu : de loin, les points ne ressemblent plus à des trous percés mais à des creux moulés.",
      "exemple": "1 mm est un exemple, et il est petit exprès : au-delà de 1,5 mm le congé mange le point et le rend flou. Essaie 2 mm pour voir, puis reviens.",
-     "avertissement": "Vingt et un clics, c'est long. Tu peux cliquer sur une <b>face</b> entière : Onshape prend alors toutes ses arêtes d'un coup."
+     "avertissement": "Vingt et un clics, c'est long : travaille une face à la fois, zoomée. Ne clique pas une <b>face</b> entière du dé pour aller plus vite : Onshape prendrait ses cercles d'entrée, pas les cercles de fond."
     },
     {
      "action": "<b>Vérifie tes congés par la mesure, pas à l'œil.</b> Clique dans le vide pour tout désélectionner, puis clique le <b>fond</b> d'un creux&nbsp;: une barre de mesure apparaît <b>en bas à droite</b> de la fenêtre. Clique-y la petite icône « <i>Afficher les détails des mesures</i> » (raccourci <kbd>|</kbd>) pour ouvrir le panneau <b>Mesure</b>&nbsp;: la ligne <b>Aire</b> s'y affiche.",
@@ -488,13 +486,13 @@
     },
     {
      "action": "Regarde ton dé de côté, et compare-le à un vrai dé si tu en as un sous la main.",
-     "voir": "Les points sont des creux à <b>fond plat</b>, adoucis sur le bord par le congé.",
-     "exemple": "Sur un dé du commerce, les points sont des <b>calottes</b>&nbsp;: le fond est arrondi, comme le creux d'une cuillère. Nous faisons plus simple — un cylindre peu profond, adouci au bord — parce qu'une calotte demanderait de soustraire une sphère, et ça, c'est un geste d'après. <b>Un modèle n'est jamais l'objet&nbsp;: c'est une simplification qu'on assume et qu'on sait nommer.</b>"
+     "voir": "Les points sont des creux à <b>fond plat</b>, arrondis au pied de la paroi par le congé. Leur bord d'en haut, sur la face du dé, reste une arête vive.",
+     "exemple": "Sur un dé du commerce, les points sont des <b>calottes</b>&nbsp;: le fond est arrondi, comme le creux d'une cuillère. Nous faisons plus simple — un cylindre peu profond, arrondi au fond — parce qu'une calotte demanderait de soustraire une sphère, et ça, c'est un geste d'après. <b>Un modèle n'est jamais l'objet&nbsp;: c'est une simplification qu'on assume et qu'on sait nommer.</b>"
     }
    ],
    "image_resultat": "Images/tp5e_R6_conges.png",
-   "image_resultat_alt": "Le dé aux douze arêtes arrondies et aux vingt et un points adoucis sur leur bord : plus aucune arête vive sur la pièce.",
-   "critere": "aucune arête vive ne subsiste, et les creux sont intacts.",
+   "image_resultat_alt": "Le dé aux douze arêtes arrondies et aux vingt et un points arrondis au fond : plus aucune arête vive sur le cube, ni au fond des creux.",
+   "critere": "aucune arête du cube n'est restée vive, le fond de chaque creux contrôlé mesure 50.265&nbsp;mm², et les creux sont intacts.",
    "enregistrer": true
   },
   {
@@ -504,9 +502,9 @@
    "intro": "Un travail qu'on ne retrouve pas n'a pas eu lieu. Ce dernier palier ne fabrique rien&nbsp;: il met ta pièce à l'abri et te donne le fichier que la machine attend.",
    "etapes": [
     {
-     "action": "Vérifie le <b>nom du document</b>, en haut à gauche. S'il s'appelle encore « Sans titre », renomme-le maintenant&nbsp;: <code>Dé - TES INITIALES</code>.",
+     "action": "Vérifie le <b>nom du document</b>, en haut à gauche. S'il s'appelle encore « Document sans titre », renomme-le maintenant, comme au palier 1&nbsp;: <code>de-5e-PRENOM-NOM</code>.",
      "voir": "Le nom change dans le bandeau du haut.",
-     "avertissement": "Dans une classe de vingt-huit, vingt-huit fichiers « Partie Studio 1 » ne se distinguent pas. Le nom du travail <b>plus tes initiales</b>, c'est ce qui te permettra de retrouver le tien."
+     "avertissement": "Dans une classe de vingt-huit, vingt-huit fichiers « Partie Studio 1 » ne se distinguent pas. Le nom du travail <b>plus ton nom</b>, c'est ce qui te permettra de retrouver le tien."
     },
     {
      "action": "Clic droit sur ta pièce dans l'arbre, en bas à gauche, puis <b>Exportateur…</b>",
@@ -606,7 +604,7 @@
     }
    ],
    "image_resultat": "Images/tp5e_R7_de_colore.png",
-   "image_resultat_alt": "Le dé terminé : corps bronze sombre, points dorés au fond des creux, arêtes et bords de points adoucis.",
+   "image_resultat_alt": "Le dé terminé : corps bronze sombre, points dorés au fond des creux, arêtes du cube adoucies.",
    "critere": "Ton dé a deux couleurs — corps et points — et tu sais dire la différence entre son apparence et son matériau.",
    "enregistrer": true
   }
