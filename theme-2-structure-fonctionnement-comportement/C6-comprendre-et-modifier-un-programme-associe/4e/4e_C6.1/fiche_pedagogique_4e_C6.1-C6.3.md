@@ -57,3 +57,12 @@ réinvestissement (activité 4) passe de 15 à 10 minutes : la séance tient en 
 Maquette jardin des lots précédents (carte, capteur d'humidité, pompe 12 V), ordinateur avec
 Vittascience ou mBlock, le fichier programme d'origine À SAUVEGARDER avant toute modification,
 un verre d'eau et le plant témoin pour la validation réelle.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 (le banc de test) passe de 40 à 37 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

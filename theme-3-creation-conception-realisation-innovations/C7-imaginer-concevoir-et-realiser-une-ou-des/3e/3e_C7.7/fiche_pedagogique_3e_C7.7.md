@@ -101,3 +101,12 @@ juste).
 `documents_qcm.py` depuis `moyens.py` — « Le dessin du boîtier, face à l'imprimante » (cinq cotes du dessin, et ce que
 tient l'imprimante ; q3, q5, q6, q7, q8, q10, q12). Les q9 et q11 renvoyaient par son code à une autre séquence
 (« 3e_C7.3 », « 3e_C7.6 ») : elles disent ce qui s'y est passé, sans le code.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 à 4 comptent 50, 35 et 30 minutes d'activité : les 3 minutes de la reprise y tiennent. L'en-tête de chaque séance annonce la reprise.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
