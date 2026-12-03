@@ -205,3 +205,15 @@ dans `_outils/captures_v2_3e_2026-11-08/`. Non exécuté : un vrai téléphone, 
   `controle_statut.py` : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.7_sequence.mjs (page, 3e, reponses_3e_C7.7.json) → 82 / 82
+- tests_regle_311_3e_C7.7.mjs → ══ 3e_C7.7 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
