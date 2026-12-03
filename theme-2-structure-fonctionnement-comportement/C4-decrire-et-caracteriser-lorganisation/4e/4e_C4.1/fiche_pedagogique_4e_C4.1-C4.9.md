@@ -187,3 +187,12 @@ en viewport 390×844, hors ligne, aucune erreur JavaScript sur les deux pages.
    porté par « SOS serre » (`4e_C4.7-C4.9`) et l'approfondissement chaîne par le Book Train.
 5. **31 minutes de marge sur les 220 annoncées.** C'est la troisième plus grande marge du thème (après le lampadaire 5ᵉ, +40, et « programmer le lampadaire », +35) :
    la séquence ne déborde pas, contrairement à ce que les trois audits supposaient.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 passe de 35 à 32 minutes ; séance 4 : l'activité 5 passe de 55 à 52 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
