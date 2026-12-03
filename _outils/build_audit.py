@@ -991,12 +991,14 @@ OVERLAY = {
                 "remplace un creux à fond plat par une calotte creusée à la bille Ø20, "
                 "mesure (Ø10,54 contre Ø10) et décide s'il généralise aux 21 points. Toutes "
                 "les cotes des pages sont engendrées par le modèle.",
-        anomalies="Les gestes Onshape (plan décalé, primitive Sphère en mode Retirer) sont "
-                  "décrits d'après la documentation et NON constatés sur poste : à dérouler "
-                  "une fois en salle avant de donner le TP. Cinq paliers sur huit n'ont pas "
-                  "d'image de résultat (règle n°77) ; seul le dessin de coupe existe, et il "
-                  "est original. Aucun parcours hors connexion pour le geste — exception "
-                  "assumée à la règle de conception n°5, annoncée en tête du TP.",
+        anomalies="Gestes Onshape déroulés sur poste le 03/12/2026 : la mise de côté "
+                  "s'appelle Exclure (« Supprimer » efface), et la calotte se creuse avec "
+                  "Pivoter, un demi-disque de Ø20 en mode Retirer — Onshape n'a pas d'outil "
+                  "Sphère ; le TP, le QCM, les synthèses et le lexique sont corrigés. Sept "
+                  "paliers sur huit montrent leur résultat (règle n°77) : le dessin de coupe "
+                  "et cinq captures du 03/12/2026. Aucun parcours hors connexion pour le "
+                  "geste — exception assumée à la règle de conception n°5, annoncée en tête "
+                  "du TP.",
         accessibilite="Vérifiée : aucune boîte modale, SVG avec title et desc, corrections "
                       "dépliables, deux synthèses séparées, lexique imprimable, hors ligne "
                       "intégral pour tout ce qui évalue.",
