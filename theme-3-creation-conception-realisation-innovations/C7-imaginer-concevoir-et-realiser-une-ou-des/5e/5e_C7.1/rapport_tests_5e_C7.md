@@ -173,3 +173,15 @@ décrites ; `documents_qcm.py --verifier` ; la forme et la place du billet ; sa 
 `tests_regle_311_5e_C7.1.mjs` **34 / 34** · `controle_question_seule.py --strict` 0 refus, D1 0, P1 0 ·
 `balayer_questions_qcm.mjs --apres` 0 écart · `controle_schemas.mjs` 0 ✘ · contrôles des QCM, `verif_regles_audit.py`,
 `audit_aeration.py --strict`, `controle_squelette.mjs`, mode mission, `controle_liens.py` : verts.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_5e_C7.mjs →  ═══ 65 / 65 tests réussis · captures dans /tmp/captures_5eC7 ═══
+- tests_regle_311_5e_C7.1.mjs →  ══ 5e_C7.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
