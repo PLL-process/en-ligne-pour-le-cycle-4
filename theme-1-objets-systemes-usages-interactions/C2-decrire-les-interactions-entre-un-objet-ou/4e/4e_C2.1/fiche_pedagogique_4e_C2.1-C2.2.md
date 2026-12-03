@@ -122,3 +122,12 @@ Fin de la dernière séance, environ 5 minutes, chacun pour soi, sans aide ni do
 Le QCM entraîne ; ce billet montre ce que chaque élève sait faire seul, sur un cas qu'il n'a pas étudié. Il ne
 valide rien dans la page : les deux réponses se relisent, écran ou fiche papier. La version étayée (des phrases à
 compléter) retire l'obstacle de la rédaction, pas l'exigence.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; les séances 3 et 4 (45 et 15 minutes) gardent la place des 3 minutes.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
