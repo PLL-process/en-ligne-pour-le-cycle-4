@@ -26,7 +26,7 @@ const lire = (p) => p.evaluate((outils) => {
     sous: !!s && vis(s) && !s.closest('#ouverture'),
     outils: outils.filter((x) => { const o = document.querySelector(x); return !(o && (vis(o) || (!!o.closest('.entete-reglage, .entete-reglage-partiel') && vis(document.querySelector('.entete-bascule')))) && !o.closest('#ouverture')); }),   // visible, ou à un appui derrière « ⚙️ » au téléphone (entete_telephone.py)
     n: banc.length, panneau: e && e.closest('.seance-panel') ? e.closest('.seance-panel').id : null,
-    dansAct0: !!e && !!e.closest('#act0'), avantAct2: !!ap && ap.id === 'act2' && !!av && av.matches('.seance-tete'),
+    dansAct0: !!e && !!e.closest('#act0'), avantAct2: !!ap && ap.id === 'act2' && !!av && (av.matches('.seance-tete') || (av.matches('[data-reprise]') && !!av.previousElementSibling && av.previousElementSibling.matches('.seance-tete'))),   // n°369 : la reprise de mémoire peut s'intercaler sous l'en-tête
     avantBonus: !!ap && ap.id === 'bonus',
     etat: e ? [[...e.querySelectorAll('input[type=checkbox]')].filter((c) => c.checked).length, document.getElementById('img').value,
       document.getElementById('nInd').textContent, document.getElementById('nLoi').textContent, document.getElementById('verdict').children.length] : [],

@@ -2149,6 +2149,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2397,7 +2406,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2 id="activite1-trois-principes">🔎 Activité 1 — Une fonction, trois principes <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
 <!-- ressource: res-5e-C1-2-jante -->
 <section class="ressource" id="res-5e-C1-2-jante" aria-label="Ressource vidéo : Comment freiner un vélo ? 4ème partie : le frein V-brake">
@@ -2726,6 +2735,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu décris un objet avec trois mots : fonction, principe, solution.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>La fonction, c'est&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="le phénomène qui le fait marcher"><label for="rp2_1__1">le phénomène qui le fait marcher</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="ce que l'objet doit faire"><label for="rp2_1__2">ce que l'objet doit faire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le produit qu'on achète"><label for="rp2_1__3">le produit qu'on achète</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="la marque du fabricant"><label for="rp2_1__4">la marque du fabricant</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une fonction est bien écrite.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que laisse-t-elle ouvert&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="tous les principes possibles"><label for="rp2_2__1">tous les principes possibles</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="le prix seulement"><label for="rp2_2__2">le prix seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="rien : elle impose la solution"><label for="rp2_2__3">rien : elle impose la solution</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la couleur de l'objet"><label for="rp2_2__4">la couleur de l'objet</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-tableur">
   <h2 id="gestes-tableur">🧰 Avant l'activité 2 (échauffement) — les quatre gestes du tableur</h2>
@@ -2840,7 +2873,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </li>
   </ol>
 </section>
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>⚖️ Activité 2 — Comparer avec des chiffres <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> exploiter deux tableaux de mesures et découvrir qu'aucune solution
   ne gagne partout. · <b>Compétence</b> 5e_C1.2 · <b>Production</b> le meilleur et le moins bon de
@@ -2970,7 +3003,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un tableau compare trois solutions. Chacune est première sur un critère, et dernière sur un autre.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que dit ce tableau&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="la plus souvent première est la gagnante"><label for="rp3_1__1">la plus souvent première est la gagnante</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="la moins chère gagne, dans tous les cas"><label for="rp3_1__2">la moins chère gagne, dans tous les cas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="il prépare un choix, sans désigner de gagnant"><label for="rp3_1__3">il prépare un choix, sans désigner de gagnant</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="il faut ajouter des critères pour trancher"><label for="rp3_1__4">il faut ajouter des critères pour trancher</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu décris un objet avec trois mots : fonction, principe, solution.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Le principe, c'est&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="ce que l'objet doit faire pour l'usager"><label for="rp3_2__1">ce que l'objet doit faire pour l'usager</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le modèle exact vendu en magasin"><label for="rp3_2__2">le modèle exact vendu en magasin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le prix et la marque de l'objet"><label for="rp3_2__3">le prix et la marque de l'objet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le phénomène qui permet de le faire"><label for="rp3_2__4">le phénomène qui permet de le faire</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act3">
   <h2>🌊 Activité 3 — Choisir pour Sainte-Luce <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> hiérarchiser les critères selon un contexte, et assumer ce qu'on
   perd. · <b>Compétence</b> 5e_C1.2 · <b>Production</b> le principe retenu, deux raisons chiffrées,
@@ -3056,6 +3113,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le même tableau comparatif est lu pour Sainte-Luce, puis pour une commune de montagne. Le gagnant change.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Pourquoi&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="on s'était trompé dans la première lecture"><label for="rp4_1__1">on s'était trompé dans la première lecture</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="les critères ne pèsent pas pareil selon le lieu"><label for="rp4_1__2">les critères ne pèsent pas pareil selon le lieu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="le tableau contient une erreur de calcul"><label for="rp4_1__3">le tableau contient une erreur de calcul</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="un tableau comparatif ne sert à rien ici"><label for="rp4_1__4">un tableau comparatif ne sert à rien ici</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une solution est première sur le prix et dernière sur la solidité.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Est-elle la meilleure&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="oui : le prix passe avant tout le reste"><label for="rp4_2__1">oui : le prix passe avant tout le reste</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="oui, puisqu'elle est première une fois"><label for="rp4_2__2">oui, puisqu'elle est première une fois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="non, une première place ne compte jamais"><label for="rp4_2__3">non, une première place ne compte jamais</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="cela dépend du critère qui compte ici"><label for="rp4_2__4">cela dépend du critère qui compte ici</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2 id="activite4-deux-principes-lea">🌳 Activité 4 — Le vélo-cargo de Léa&nbsp;: deux principes, une fonction <span style="color:var(--sub);font-size:.8em">(~15 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> comparer deux principes de freinage pour un autre vélo et un autre
@@ -3075,7 +3156,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </section>
 
 <section class="card">
-  <h2 id="activite5-grande-descente">⛰️ Activité 5 — Léa dans la grande descente&nbsp;: conseiller avec des chiffres <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
+  <h2 id="activite5-grande-descente">⛰️ Activité 5 — Léa dans la grande descente&nbsp;: conseiller avec des chiffres <span style="color:var(--sub);font-size:.8em">(~22 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> voir ce que la charge et une longue descente changent à la
   comparaison, puis conseiller un principe avec des chiffres. · <b>Compétence</b> 5e_C1.2 ·
   <b>Production</b> un conseil écrit à Léa&nbsp;: un frein, deux chiffres, une perte, et ce qui
@@ -3341,6 +3422,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <label for="bilan2">Pourquoi un tableau comparatif ne peut-il pas désigner un gagnant tout
     seul&nbsp;?</label>
     <textarea id="bilan2" aria-label="Pourquoi un tableau comparatif ne décide pas seul"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
   </div>
   <div class="assoc">
     <label for="meta1">🧠 Qu'est-ce que la <b>manipulation sur le vélo</b> t'a appris que le tableau
@@ -5159,5 +5242,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "ce que l'objet doit faire", "pourquoi": "fonction : ce que l'objet doit FAIRE ; principe : par quel phénomène ; solution : ce qu'on achète.", "ancre": "rp-act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "tous les principes possibles", "pourquoi": "une fonction bien écrite laisse ouverts tous les principes : c'est ce qui rend un choix nécessaire.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "il prépare un choix, sans désigner de gagnant", "pourquoi": "un tableau comparatif ne désigne jamais un gagnant : il prépare un choix.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "le phénomène qui permet de le faire", "pourquoi": "fonction : ce que l'objet doit faire ; principe : par quel phénomène ; solution : ce qu'on achète.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "les critères ne pèsent pas pareil selon le lieu", "pourquoi": "comparer, c'est hiérarchiser des critères selon un contexte : un autre lieu désigne un autre gagnant, sans qu'on se soit trompé.", "ancre": "rp-act3", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "cela dépend du critère qui compte ici", "pourquoi": "chaque solution est première sur un critère et dernière sur un autre : le choix dépend du critère qui compte dans la situation.", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
