@@ -11,17 +11,38 @@ comparer lève la main, et c'est le seul chiffre qui compte.
 
 Toutes les images vont dans `Images/`, avec **exactement** le nom indiqué.
 
-## Les cinq images qui manquent
+## Fait le 03/12/2026
+
+Les cinq images sont prises, sur Onshape en français, en déroulant le TP sur une copie du dé de
+Pascal (`de-5e-PRENOM-NOM`) ; elles sont déclarées au scénario, et la règle n°77 ne refuse plus ce
+TP. Détail et provenance : `SOURCES_MEDIAS.md`, section du 03/12/2026.
+
+La séance a fait ce que ce relevé annonçait plus bas — vérifier que les boutons existent — et deux
+gestes du TP **n'existaient pas** :
+
+- **« Supprimer la fonction »** : dans l'interface française, la mise de côté s'appelle **Exclure** ;
+  « Supprimer », dans le même menu, efface la fonction. Le TP faisait cliquer sur le mauvais.
+  `tp5eb_R2_creux_supprime.png` s'appelle donc **`tp5eb_R2_creux_exclu.png`**.
+- **La primitive Sphère** : Onshape n'a pas d'outil Sphère, ni dans la barre ni dans la recherche
+  d'outils. Le palier 5 creuse désormais la bille en faisant **pivoter** un demi-disque de Ø20 en
+  mode Retirer (outil Pivoter), sur le plan Front, centré sur le point du palier 4. Constaté :
+  le creux mesure **10.536 mm**, la valeur de `calotte.py`.
+
+Et trois retouches : une distance se tape avec un **point** (`8.5` ; `8,5` rend la case rouge) ;
+l'onglet dupliqué s'appelle « … Copy » ; pour coter le point, il faut prendre le bord **extérieur**
+du dé, pas la ligne où commence l'arrondi.
+
+## Les cinq images qui manquaient
 
 | Nom du fichier | Nature | Palier | Ce qu'il faut voir |
 |---|---|---|---|
 | `tp5eb_R1_deux_onglets.png` | capture d'interface | 1 — Ranger avant de commencer | Le bas de l'écran Onshape : **deux onglets** côte à côte, l'original et **Dé v2**, celui de droite actif. C'est la preuve que le témoin n'a pas été écrasé — le geste le plus important du TP, et le moins spectaculaire. |
-| `tp5eb_R2_creux_supprime.png` | résultat du palier | 3 — Mettre l'ancien creux de côté | La face du 1 **redevenue lisse**, et à gauche l'arbre des fonctions où la ligne supprimée est **grisée** et non effacée. Les vingt autres creux sont toujours là : c'est voulu, et l'image doit le montrer. |
+| `tp5eb_R2_creux_exclu.png` | résultat du palier | 3 — Mettre l'ancien creux de côté | La face du 1 **redevenue lisse**, et à gauche l'arbre des fonctions où la ligne exclue est **grisée et barrée**, non effacée. Les vingt autres creux sont toujours là : c'est voulu, et l'image doit le montrer. |
 | `tp5eb_R3_calotte.png` | résultat du palier | 5 — La bille en mode « Retirer » | Le dé en perspective rapprochée sur la face du 1 : un creux **rond**, sans arête vive, le bord descendant en pente douce. À comparer d'un coup d'œil avec `tp5eb_R2`. |
-| `tp5eb_R4_mesure_1054.png` | capture d'interface | 6 — Mesurer, comparer, décider | Le coin bas-droit d'Onshape avec la mesure affichée : **10,54**. C'est le chiffre autour duquel tourne toute la décision du palier ; l'élève doit savoir où il s'affiche. |
+| `tp5eb_R4_mesure_1054.png` | capture d'interface | 6 — Mesurer, comparer, décider | Le coin bas-droit d'Onshape avec la mesure affichée : **10.536 mm**, soit 10,54. C'est le chiffre autour duquel tourne toute la décision du palier ; l'élève doit savoir où il s'affiche. |
 | `tp5eb_R5_v1_v2.png` | résultat du palier | 8 — 🎁 Deux dés, une seule différence | Les **deux** dés côte à côte, de couleurs différentes, cadrés de trois quarts pour que la face du 1 se voie sur les deux. Une seule différence doit sauter aux yeux ; tout le reste doit être identique. |
 
-Les paliers 2, 4 et 7 gardent le dessin de coupe (`coupe_calotte_5e.svg`) : il explique une
+Les paliers 2 et 4 gardent le dessin de coupe (`coupe_calotte_5e.svg`) : il explique une
 géométrie, ce qu'aucune capture ne ferait mieux. Le palier 7 (exporter les deux STL) n'a pas
 besoin d'image — la liste des téléchargements suffit, et son critère de réussite est écrit.
 
