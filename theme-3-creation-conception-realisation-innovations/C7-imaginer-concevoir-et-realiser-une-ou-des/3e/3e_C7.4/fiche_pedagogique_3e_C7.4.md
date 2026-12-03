@@ -199,3 +199,12 @@ Les 9,4 Wh d'un accu et les 2,8 Wh d'une pile 9 V sont ceux de `energie.py`.
 **QCM** : sept questions sur trente se lisent sur un document dessiné pour le téléphone, calculé par
 `documents_qcm.py` depuis `energie.py` — « Ce que consomme la station, un jour d'alerte » (q2, q3, q18) et « Les
 sources de la station » (q4, q5, q8, q26). Deux pourquoi écrivaient « watts-heures » : « wattheures ».
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 passe de 30 à 27 minutes ; séance 3 : le REFAIRE passe de 20 à 17 minutes. L'en-tête de chaque séance annonce la reprise ; le banc de la séquence compte 52 et 47 minutes d'activités (144 en tout, plus 6 de reprise).
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
