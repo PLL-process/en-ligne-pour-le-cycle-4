@@ -149,9 +149,10 @@ plus large que la calotte qu'à partir de 0,16 mm de profondeur.
 
 **Licence** : tracé créé pour ce dépôt, réutilisable sous sa licence.
 
-**Limite déclarée** : ce dessin est le **seul** média du quatrième TP, et il sert à trois
-paliers sur huit. Les cinq autres n'ont aucune image de résultat — la règle n°77 refuse donc ce
-TP, et `RELEVE_DES_CAPTURES_5e-bis.md` dit lesquelles prendre.
+**Limite déclarée** (30/08/2026) : ce dessin était le **seul** média du quatrième TP, et il
+servait à trois paliers sur huit. *Levée le 03/12/2026* : les cinq captures manquantes sont prises
+(section « Captures Onshape des TP 3e et 5e bis — 03/12/2026 », plus bas) ; le dessin garde les
+paliers 2 et 4, où il explique une géométrie mieux qu'une capture.
 
 ## Les 74 captures des quatre TP — famille documentée le 31/08/2026
 
@@ -498,3 +499,53 @@ rectangle (somme des aires = 4 895 = 89 × 55) ; chaque arc commence là où le 
 
 **Réemploi** : `Images/dsp_R9_presse_papier.png` (capture Onshape documentée plus haut) paraît aussi
 dans cette fiche, avec la même légende d'origine que dans les synthèses élève.
+
+## Captures Onshape des TP 3e et 5e bis — 03/12/2026
+
+**Origine** : captures d'écran d'Onshape (version 1.224.94820, interface en **français**, thème sombre),
+prises par l'agent dans le navigateur Chrome de Pascal, sur le compte de l'établissement, en déroulant les
+paliers concernés. Capture de la seule zone de la page, sans barre d'adresse ni élément du poste ;
+aucune retouche du contenu. Seule donnée d'identification : l'identifiant d'établissement « GJEP »,
+affiché par Onshape en haut à droite de deux vues, et dans le nom de deux documents de la page
+Documents (`de-5e-GJEP`, `de-4e-GJEP-monobloc`). Les noms écrits dans les captures sont des **exemples**,
+annoncés comme tels dans les TP (n°75) : `Boitier capteur - CD` (CD, des initiales d'exemple) et
+`de-5e-PRENOM-NOM`.
+
+**Les documents de travail**, laissés dans le compte : `Boitier capteur - CD`, document neuf, où l'onglet
+« Boitier » a été renommé au palier 1, puis où le Part Studio du boîtier du document « TP 3e — Boitier
+capteur » (modèle du 10/08/2026) a été collé et choisi comme vignette du document — c'est cette vignette
+que montre `tp3e_R8` ; et `de-5e-PRENOM-NOM`, copie de l'espace de travail du dé de Pascal (`de-5e-GJEP`),
+où le TP 5e bis a été déroulé geste par geste : onglet dupliqué et renommé « Dé v2 », `Extruder 2`
+exclu, plan décalé de 8,5 mm, point coté à 25 / 25, demi-disque de Ø20 qui pivote en mode Retirer,
+mesure, apparence bleue.
+
+**Licence** : l'interface appartient à PTC (Onshape) ; captures reproduites à des fins d'enseignement,
+au titre de la voie 1 tranchée par Pascal le 24/10/2026 (section des 74 captures, plus haut).
+
+**Ce que la séance a constaté, et qui a changé les TP** : dans l'interface française, la mise de côté
+d'une fonction s'appelle **Exclure** (« Supprimer », dans le même menu, efface) ; Onshape n'a **pas
+d'outil Sphère** (ni dans la barre, ni dans la recherche d'outils) : la calotte se creuse avec
+**Pivoter** ; une distance se tape avec un **point** (`8,5` rend la case rouge) ; l'onglet dupliqué
+s'appelle « … Copy » ; le diamètre mesuré du creux est **10.536 mm**, celui que donne `calotte.py`.
+
+**L'inventaire, nom par nom** — 7 fichiers :
+- `Images/tp3e_R0_onglet_boitier.png` — TP 3e, palier 1 : **montage** de deux bandes de la même capture,
+  le haut de l'écran (le nom du document) et le bas (l'onglet « Boitier »), l'une sous l'autre, chacune
+  annoncée par une ligne de texte ; l'écran entier, réduit à la largeur d'une page, rendait les deux
+  illisibles.
+- `Images/tp3e_R8_retrouve.png` — TP 3e, palier 8 : la page Documents, recadrée sur la bande « Ouvert en
+  dernier par moi » : le boîtier en tête avec sa vignette.
+- `Images/tp5eb_R1_deux_onglets.png` — TP 5e bis, palier 1 : la bande des onglets, « Part Studio 1 »
+  et « Dé v2 », ce dernier ouvert.
+- `Images/tp5eb_R2_creux_exclu.png` — TP 5e bis, palier 3 : l'arbre, `Extruder 2` grisé et barré ; le
+  dé, la face du 1 lisse. La bande vide entre l'arbre et le dé est retirée (un trait sombre marque la
+  coupe).
+- `Images/tp5eb_R3_calotte.png` — TP 5e bis, palier 5 : la calotte de près, à côté d'un ancien creux à
+  fond plat.
+- `Images/tp5eb_R4_mesure_1054.png` — TP 5e bis, palier 6 : le bord du creux surligné, « Diamètre :
+  10.536 mm » en bas à droite.
+- `Images/tp5eb_R5_v1_v2.png` — TP 5e bis, palier 8 : **montage** de deux captures prises sous le même
+  angle (vue isométrique, « zoomer pour ajuster »), l'onglet d'origine et l'onglet « Dé v2 », posées
+  côte à côte et ramenées à la même échelle (la seconde agrandie de 8 %), avec une légende sous
+  chacune. Onshape ne montre pas deux Part Studios ensemble : le montage le dit dans son texte
+  alternatif.
