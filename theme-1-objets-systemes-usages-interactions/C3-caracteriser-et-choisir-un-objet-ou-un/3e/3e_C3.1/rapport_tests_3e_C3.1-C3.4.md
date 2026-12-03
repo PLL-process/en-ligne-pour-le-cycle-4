@@ -94,3 +94,15 @@ Exécuté le 21/11/2026 :
 
 Non testé : que le billet soit fait seul et sans aide — cela se voit en classe ; la lecture des réponses écrites
 revient au professeur.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C3.1.mjs →  ══ 3e_C3.1 : 34 / 34 tests réussis ══
+- tests_3e_C3.1-C3.4_shenzhen.py →  38 / 38 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
