@@ -105,3 +105,15 @@ ligne, « Request timed / out ») : lignes raccourcies, plus aucune ligne coupé
   mission, des liens et des statuts : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle, Packet Tracer.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.8_billet.mjs → ✅ aucune erreur JS 5 / 5
+- tests_regle_311_3e_C4.8.mjs →  ══ 3e_C4.8 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px :  console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
