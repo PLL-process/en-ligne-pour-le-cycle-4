@@ -2574,6 +2574,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2828,7 +2836,7 @@ body.ms details.epingle{display:none!important}
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>⚡ Séance 1 — La chaîne d'énergie du jardin (4e_C4.1 · C4.2)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : d'où vient l'énergie qui arrose les bacs — et sous quelles formes voyage-t-elle ?</p>
 
@@ -3035,7 +3043,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>📡 Séance 2 — De la mesure à la table de données (4e_C4.4 · C4.5 · C4.6)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : que devient la mesure du capteur entre la terre du bac B… et la courbe sur la tablette ?</p>
 
@@ -3101,7 +3109,7 @@ body.ms details.epingle{display:none!important}
   </div>
 
   <div class="activite" id="act3">
-    <header><span class="num">Activité 3</span><h3>Le voyage de la donnée — et la table qui l'attend</h3><span class="duree">⏱ 35 min</span></header>
+    <header><span class="num">Activité 3</span><h3>Le voyage de la donnée — et la table qui l'attend</h3><span class="duree">⏱ 32 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> décrire la transformation d'une donnée téléversée (C4.5) et analyser la structure de la table qui la range (C4.6).</div>
       <div><b>Compétences :</b> 4e_C4.5 et 4e_C4.6.</div>
@@ -3186,11 +3194,35 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 bacs explorés (3/3) et 6 / 6 réponses.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans le jardin, la pompe reçoit de l'énergie électrique et met l'eau en mouvement.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle fonction remplit-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="stocker l'énergie"><label for="rp2_1__1">stocker l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="distribuer l'énergie"><label for="rp2_1__2">distribuer l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="convertir l'énergie électrique en énergie cinétique, celle de l'eau en mouvement"><label for="rp2_1__3">convertir l'énergie électrique en énergie cinétique, celle de l'eau en mouvement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="acquérir une information"><label for="rp2_1__4">acquérir une information</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le jardin est un système connecté.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Qui commande qui&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="la chaîne d'énergie commande la chaîne d'information"><label for="rp2_2__1">la chaîne d'énergie commande la chaîne d'information</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="la chaîne d'information commande la chaîne d'énergie"><label for="rp2_2__2">la chaîne d'information commande la chaîne d'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="aucune ne commande l'autre"><label for="rp2_2__3">aucune ne commande l'autre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la pompe commande le capteur"><label for="rp2_2__4">la pompe commande le capteur</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Le réseau ›</button></p>
 </div>
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act3">
   <h2>🌐 Séance 3 — Le réseau du jardin et ses adresses (4e_C4.7 · C4.8 · C4.9)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : pourquoi la carte du jardin a-t-elle une adresse FIXE — et que faire quand « ça ne communique plus » ?</p>
 
@@ -3313,6 +3345,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le capteur d'humidité envoie 512. Le serveur range&nbsp;: «&nbsp;2026-12-03 10:00&nbsp;; 50&nbsp;%&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Qu'est devenue la mesure brute&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="rien : c'est la même"><label for="rp3_1__1">rien : c'est la même</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="elle a été transformée (calculée en %) et horodatée"><label for="rp3_1__2">elle a été transformée (calculée en %) et horodatée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="elle a été effacée"><label for="rp3_1__3">elle a été effacée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="elle a été doublée"><label for="rp3_1__4">elle a été doublée</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans la chaîne d'énergie du jardin, il y a un relais.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Quelle fonction remplit-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="distribuer : il laisse passer ou coupe l'énergie vers la pompe"><label for="rp3_2__1">distribuer : il laisse passer ou coupe l'énergie vers la pompe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="stocker l'énergie"><label for="rp3_2__2">stocker l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="convertir l'énergie en mouvement"><label for="rp3_2__3">convertir l'énergie en mouvement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="mesurer l'humidité"><label for="rp3_2__4">mesurer l'humidité</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <!-- Le billet de sortie, seul·e et sans aide (règle d'or n°330). Audit externe du 20/11/2026 : « relier les résultats à
      une production individuelle », « une tâche de transfert », « une phrase de preuve » — trois noms pour la même
      demande. Un objet que la séquence n'a pas étudié ; deux réponses écrites, qui reprennent la séance 1 (l'énergie) et
@@ -3386,7 +3442,7 @@ body.ms details.epingle{display:none!important}
   <p style="color:var(--hl);font-weight:600">Question directrice : en regardant une pièce du jardin, peut-on deviner COMMENT elle a été fabriquée ?</p>
 
   <div class="activite" id="act5">
-    <header><span class="num">Activité 5</span><h3>Enquête sur quatre pièces du jardin</h3><span class="duree">⏱ 55 min</span></header><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
+    <header><span class="num">Activité 5</span><h3>Enquête sur quatre pièces du jardin</h3><span class="duree">⏱ 52 min</span></header><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> mettre en relation la FORME d'une pièce (et ses indices de surface) avec son PROCÉDÉ de réalisation.</div>
       <div><b>Compétence :</b> 4e_C4.3 (et 4e_C2.2 pour le cahier des charges).</div>
@@ -3619,6 +3675,30 @@ gardienne</span></td></tr></tbody></table></div></div><fieldset class="qcm-group
     <div class="critere"><b>🎯 Critère de réussite :</b> l'exercice du cahier des charges réussi, puis 6 / 6 et le tableau indices → procédés recopié sur une feuille de brouillon.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Deux appareils du jardin ont la même adresse IP.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="rien"><label for="rp4_1__1">rien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="ils vont deux fois plus vite"><label for="rp4_1__2">ils vont deux fois plus vite</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="un conflit : l'un des deux n'est plus joignable"><label for="rp4_1__3">un conflit : l'un des deux n'est plus joignable</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="le routeur les fusionne"><label for="rp4_1__4">le routeur les fusionne</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu ranges les mesures du jardin dans une table.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Comment la structures-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="toutes les mesures d'un jour en vrac sur une ligne"><label for="rp4_2__1">toutes les mesures d'un jour en vrac sur une ligne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="une colonne par mesure"><label for="rp4_2__2">une colonne par mesure</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="une seule cellule pour tout"><label for="rp4_2__3">une seule cellule pour tout</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="une ligne par mesure, une colonne par information"><label for="rp4_2__4">une ligne par mesure, une colonne par information</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 
 <p>🧪 <a href="atelier_pix_crcn_jardin.html">Atelier Pix — Les données du jardin connecté</a> : prouve 3 compétences CRCN (1.3, 3.4, 5.1) et génère ta trace.</p>
 
@@ -3776,6 +3856,8 @@ gardienne</span></td></tr></tbody></table></div></div><fieldset class="qcm-group
       <p class="refs"><a href="Synthèses/synthese_eleve_4e_C4.1-C4.9.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_4e_C4.1-C4.9.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+  <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
 
 <section class="card" style="text-align:center">
@@ -5877,5 +5959,29 @@ window.CAC_DESSINS.ruche = (function(){
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "convertir l'énergie électrique en énergie cinétique, celle de l'eau en mouvement", "pourquoi": "la pompe convertit : l'énergie change de nature, d'électrique à cinétique.", "ancre": "rp-act1", "lien": "la séance 1, la chaîne d'énergie"}, {"id": "rp2_2", "bon": "la chaîne d'information commande la chaîne d'énergie", "pourquoi": "dans un système connecté, la chaîne d'information commande la chaîne d'énergie : c'est pour cela qu'on la dessine au-dessus.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "elle a été transformée (calculée en %) et horodatée", "pourquoi": "une donnée téléversée est une mesure brute transformée par un calcul, puis horodatée.", "ancre": "rp-act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "distribuer : il laisse passer ou coupe l'énergie vers la pompe", "pourquoi": "le relais distribue : commandé par l'information, il laisse passer ou coupe l'énergie.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "un conflit : l'un des deux n'est plus joignable", "pourquoi": "sur un réseau local, chaque appareil a une adresse IP unique : deux adresses identiques font un conflit.", "ancre": "rp-act3", "lien": "la séance 3"}, {"id": "rp4_2", "bon": "une ligne par mesure, une colonne par information", "pourquoi": "1 ligne = 1 mesure, 1 colonne = 1 information : c'est ce qui permet de trier, filtrer, tracer.", "ancre": "rp-act2", "lien": "la séance 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
