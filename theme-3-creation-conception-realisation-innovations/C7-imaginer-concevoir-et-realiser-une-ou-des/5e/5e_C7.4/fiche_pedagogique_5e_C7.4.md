@@ -166,3 +166,12 @@ q12), calculé par `documents_qcm.py` depuis `energie.py` — « Ce que consomme
 énergie de chaque composant ; total 2,78 Wh) et « Cinq sources pour l'indicateur » (énergie stockée, rendement,
 énergie utile ; le secteur et le panneau). La q4 avait un leurre que personne ne choisit (« sa couleur et sa taille ») :
 il devient « sa tension seule, puisque tout est sous 5 V », une vraie lecture fausse du relevé.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 4 (ce que le banc ne compte pas) passe de 10 à 7 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

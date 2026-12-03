@@ -157,3 +157,12 @@ qu'à la séance 1 (activités 0 et 2). Restent visibles à chaque séance : le 
 « Thème 3 · 5e — … », comme au pilote) et la barre d'outils (🖨 Imprimer / PDF). Le bilan reçoit « Comment j'ai
 travaillé » et « Je me positionne » sur `5e_C3.1`, aux quatre niveaux du livret (le menu existant sur `5e_C8.2` les
 portait déjà).
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- La séance 2 garde la place des 3 minutes (le « Refaire » se fait à la maison). Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

@@ -2430,6 +2430,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2655,7 +2664,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔎 Activité 1 — De quoi ces trois véhicules sont-ils faits&nbsp;? <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> repérer matériaux, sources et formes d'énergie, et traitement de
   l'information · <b>Compétence</b> 5e_C3.1 (et 5e_C3.3 pour le besoin) · <b>Production</b> la lecture
@@ -2886,7 +2895,31 @@ corrections et les compléments si la page te paraît chargée.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Le cycle de vie ›</button></p>
 </div>
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> On caractérise un objet technique par trois entrées.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Lesquelles&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="sa taille, sa masse et sa couleur"><label for="rp2_1__1">sa taille, sa masse et sa couleur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="ses matériaux, son énergie, son information"><label for="rp2_1__2">ses matériaux, son énergie, son information</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="son prix, sa marque, son pays d'origine"><label for="rp2_1__3">son prix, sa marque, son pays d'origine</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="son âge, son usure, sa date de fin"><label for="rp2_1__4">son âge, son usure, sa date de fin</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux vélos sont faits des mêmes matériaux.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Sur quoi se joue la comparaison&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="sur rien : ils sont équivalents"><label for="rp2_2__1">sur rien : ils sont équivalents</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="sur la couleur de leur cadre"><label for="rp2_2__2">sur la couleur de leur cadre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="sur leur énergie et leur information"><label for="rp2_2__3">sur leur énergie et leur information</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="sur le nom de leur fabricant"><label for="rp2_2__4">sur le nom de leur fabricant</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act2">
   <h2>♻️ Activité 2 — Où nos choix pèsent-ils vraiment&nbsp;? <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> identifier les étapes du cycle de vie influencées par les choix de
   matériaux et d'énergie · <b>Compétence</b> 5e_C3.2 · <b>Production</b> trois étapes désignées et
@@ -2995,7 +3028,31 @@ corrections et les compléments si la page te paraît chargée.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Mesurer ›</button></p>
 </div>
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un vélo électrique roule pendant dix ans.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quelle étape de sa vie pèse le plus&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="l'extraction des matières"><label for="rp3_1__1">l'extraction des matières</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="la fabrication en usine"><label for="rp3_1__2">la fabrication en usine</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="son utilisation"><label for="rp3_1__3">son utilisation</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="sa fin de vie"><label for="rp3_1__4">sa fin de vie</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Bête à cornes&nbsp;: à qui&nbsp;? sur quoi&nbsp;? dans quel but&nbsp;?</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Quand un objet répond-il au besoin&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="quand il remplit les trois branches à la fois"><label for="rp3_2__1">quand il remplit les trois branches à la fois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="quand il remplit au moins une branche"><label for="rp3_2__2">quand il remplit au moins une branche</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="quand il est le plus moderne du marché"><label for="rp3_2__3">quand il est le plus moderne du marché</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="quand il plaît à l'usager au premier regard"><label for="rp3_2__4">quand il plaît à l'usager au premier regard</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act3">
   <h2>📏 Activité 3 — Mesurer pour de vrai&nbsp;: le protocole <span style="color:var(--sub);font-size:.8em">(~35 min)</span></h2>
 <!-- roles: 5e_C3-1 -->
 <section class="roles" id="roles-5e_C3-1" aria-label="Répartition des rôles dans le groupe">
@@ -3146,6 +3203,30 @@ corrections et les compléments si la page te paraît chargée.</p>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Choisir ›</button></p>
 </div>
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu mesures l'autonomie d'un vélo un jour sans vent, sur du plat.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que prouve ta mesure&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="l'autonomie dans toutes les conditions"><label for="rp4_1__1">l'autonomie dans toutes les conditions</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="l'autonomie dans ces conditions-là"><label for="rp4_1__2">l'autonomie dans ces conditions-là</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="rien : une mesure ne prouve rien"><label for="rp4_1__3">rien : une mesure ne prouve rien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="l'autonomie en montée aussi"><label for="rp4_1__4">l'autonomie en montée aussi</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Les choix de matériaux et d'énergie pèsent surtout sur trois étapes de la vie d'un objet.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Lesquelles&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="le transport, la vente, la publicité"><label for="rp4_2__1">le transport, la vente, la publicité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="l'extraction, l'utilisation, la fin de vie"><label for="rp4_2__2">l'extraction, l'utilisation, la fin de vie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="le dessin, le prototype, la vente"><label for="rp4_2__3">le dessin, le prototype, la vente</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="l'emballage, la livraison, la garantie"><label for="rp4_2__4">l'emballage, la livraison, la garantie</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-tableur">
   <h2 id="gestes-tableur">🧰 Avant l'activité 4 (échauffement) — les quatre gestes du tableur</h2>
@@ -3261,7 +3342,7 @@ corrections et les compléments si la page te paraît chargée.</p>
   </ol>
 </section>
 <section class="card">
-  <h2>📊 Activité 4 — L'indicateur multicritère, au tableur <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2>
+  <h2>📊 Activité 4 — L'indicateur multicritère, au tableur <span style="color:var(--sub);font-size:.8em">(~27 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> traiter des données pour éclairer un choix · <b>Compétence</b>
   5e_C3.3 · <b><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données, niveau 2</b> · <b>Production</b> un classeur avec une
   colonne d'indicateur, un tri et un filtre · <b>Ressource</b>
@@ -3569,8 +3650,8 @@ corrections et les compléments si la page te paraît chargée.</p>
     <ul><li>«&nbsp;Je sais maintenant repérer ____ dans un objet technique.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant comparer deux solutions en ____.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant justifier un choix en ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan3">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan3" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan3" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li>
@@ -5387,5 +5468,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "ses matériaux, son énergie, son information", "pourquoi": "on caractérise un objet par ses matériaux, son énergie (source et forme), et ce qu'il fait de l'information.", "ancre": "rp-act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "sur leur énergie et leur information", "pourquoi": "quand deux solutions se ressemblent sur une entrée, la comparaison se joue sur les autres : l'énergie, l'information.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "son utilisation", "pourquoi": "sur un objet qui dure des années, c'est l'utilisation qui domine.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "quand il remplit les trois branches à la fois", "pourquoi": "un objet répond au besoin quand il remplit les trois branches de la bête à cornes à la fois.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'autonomie dans ces conditions-là", "pourquoi": "une mesure prouve ce qu'elle a mesuré, dans les conditions où elle l'a mesuré, pas davantage.", "ancre": "rp-act3", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "l'extraction, l'utilisation, la fin de vie", "pourquoi": "les choix pèsent surtout sur l'extraction, l'utilisation et la fin de vie.", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
