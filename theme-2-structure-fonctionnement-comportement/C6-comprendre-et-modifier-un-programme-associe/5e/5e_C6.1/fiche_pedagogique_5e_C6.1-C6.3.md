@@ -56,3 +56,12 @@ tient en 55.
 ## Bilan et prolongements
 
 C4 (8/8) et C6 (3/3) de 5e complets sur le même objet-fil. Vers 4e_C6 (compléter un programme — jardin connecté), 3e_C6 (modifier du Python réel — station). L'arrosage du réinvestissement devient l'objet-fil de 4e.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 3 : l'activité 3 (les paramètres au simulateur) passe de 40 à 37 minutes ; la séance 2 garde la place des 3 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

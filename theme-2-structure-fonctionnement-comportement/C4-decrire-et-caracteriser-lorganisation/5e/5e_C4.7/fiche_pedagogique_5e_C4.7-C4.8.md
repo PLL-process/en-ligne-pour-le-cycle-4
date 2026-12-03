@@ -101,3 +101,12 @@ réelles de Packet Tracer 8.2 effectuées sur poste enseignant (session du 05/08
 24 ports du 2960, SSID, module WPC300N, IP Configuration, transcription ping exacte (`<1ms` filaire,
 `57-260 ms` WiFi), Event List `0.001 PC0 / 0.002 Switch0 / 0.003 PC1`. Le fichier maître
 `5e_reseau_local_TECHNO-C4.pkt` (7 équipements adressés, ping validé) accompagne le lot.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les panneaux de séance s'appellent « seance2 », « seance3 » : le contrôle ne les reconnaît pas, la reprise est posée quand même. Les séances 2 et 3 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

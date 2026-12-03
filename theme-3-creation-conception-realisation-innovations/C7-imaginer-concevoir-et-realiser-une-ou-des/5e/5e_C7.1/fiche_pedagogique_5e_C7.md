@@ -58,3 +58,12 @@ réponses écrites, chacune avec sa version étayée ; aucun bouton. Ce qu'on y 
 **Le QCM se lit sur des documents** : sept questions sur trente s'appuient sur une image. Deux documents neufs, dessinés
 pour le téléphone et LUS dans la séquence par `documents_qcm.py` — le relevé de M. Alvarez (q2) et le planning de
 l'équipe (q7, qui fait maintenant calculer le décalage) ; la chaîne et l'algorigramme servent aussi aux q18 et q24.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 2 (valider) passe de 25 à 22 minutes ; la séance 3 garde la place des 3 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

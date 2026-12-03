@@ -3260,6 +3260,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3467,7 +3476,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 1 ══════ -->
 <div class="seance-panel active" id="s1" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔍 Séance 1 — Qui fait quoi ? Et en quoi c'est fait ?</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quelles fonctions le lampadaire doit-il remplir, et quels éléments (en quels matériaux) s'en chargent ?</p>
 
@@ -3629,8 +3638,32 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>⚡ Séance 2 — Le chemin de l'énergie</h2>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu lis le diagramme FAST du lampadaire vers la droite.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle question te fait avancer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="«&nbsp;pourquoi&nbsp;?&nbsp;»"><label for="rp2_1__1">«&nbsp;pourquoi&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="«&nbsp;comment&nbsp;?&nbsp;»"><label for="rp2_1__2">«&nbsp;comment&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="«&nbsp;combien&nbsp;?&nbsp;»"><label for="rp2_1__3">«&nbsp;combien&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="«&nbsp;quand&nbsp;?&nbsp;»"><label for="rp2_1__4">«&nbsp;quand&nbsp;?&nbsp;»</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> «&nbsp;Éclairer la rue&nbsp;» et «&nbsp;la LED&nbsp;» décrivent le lampadaire.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>«&nbsp;Éclairer la rue&nbsp;» est&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="une solution : l'élément qui la réalise"><label for="rp2_2__1">une solution : l'élément qui la réalise</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="une fonction : une action, avec un verbe"><label for="rp2_2__2">une fonction : une action, avec un verbe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="un matériau choisi pour le lampadaire"><label for="rp2_2__3">un matériau choisi pour le lampadaire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="une contrainte de prix du lampadaire"><label for="rp2_2__4">une contrainte de prix du lampadaire</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : comment l'énergie du soleil de midi devient-elle la lumière de minuit ?</p>
   <!-- chaines_lampadaire_pas_a_pas : début — les deux chaînes animées pas à pas (30/10/2026). L'animation remplace le
        schéma fixe à l'écran : sa dernière étape EST ce schéma, à la même place ; le schéma fixe reste dans son volet
@@ -3900,8 +3933,32 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act3">
   <h2>🧠 Séance 3 — Le lampadaire décide tout seul</h2>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans la chaîne d'énergie du lampadaire, la batterie stocke l'énergie.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Sous quelle forme&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="lumineuse"><label for="rp3_1__1">lumineuse</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="électrique"><label for="rp3_1__2">électrique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="chimique"><label for="rp3_1__3">chimique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="mécanique"><label for="rp3_1__4">mécanique</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le mât du lampadaire est dehors, sous la pluie et l'air salé.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Comment choisit-on son matériau&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le moins cher, dans tous les cas"><label for="rp3_2__1">le moins cher, dans tous les cas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="selon son rôle et son environnement"><label for="rp3_2__2">selon son rôle et son environnement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le plus léger qui existe"><label for="rp3_2__3">le plus léger qui existe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="selon ce qui reste en stock"><label for="rp3_2__4">selon ce qui reste en stock</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : comment le lampadaire « sait-il » qu'il fait nuit et que quelqu'un passe ?</p>
 
   <div class="activite" id="act3">
@@ -4045,8 +4102,32 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 4 ══════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act4">
   <h2>🗂 Séance 4 — Ranger les infos du parc de lampadaires</h2>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans la chaîne d'information, le capteur de luminosité mesure la lumière du jour.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quelle fonction réalise-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="traiter"><label for="rp4_1__1">traiter</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="communiquer"><label for="rp4_1__2">communiquer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="acquérir"><label for="rp4_1__3">acquérir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="distribuer"><label for="rp4_1__4">distribuer</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu dessines la chaîne d'information et la chaîne d'énergie sur un même schéma.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Où places-tu l'information&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="en bas, sous l'énergie"><label for="rp4_2__1">en bas, sous l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="en haut, au-dessus de l'énergie"><label for="rp4_2__2">en haut, au-dessus de l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="à gauche, avant l'énergie"><label for="rp4_2__3">à gauche, avant l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="nulle part : elle ne se dessine pas"><label for="rp4_2__4">nulle part : elle ne se dessine pas</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : comment la mairie surveille-t-elle 6 lampadaires sans se déplacer ?</p>
 
   <div class="activite" id="act4">
@@ -4138,8 +4219,32 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 5 ══════ -->
 <div class="seance-panel" id="s5" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act5">
   <h2>🌐 Séance 5 — Tous en réseau</h2>
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu nommes la colonne de la puissance, dans le tableau du parc de lampadaires.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Quel descripteur est bien écrit&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value="La puissance de la lampe"><label for="rp5_1__1">La puissance de la lampe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value="puissance_W"><label for="rp5_1__2">puissance_W</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value="P"><label for="rp5_1__3">P</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value="puissance de la LED svp"><label for="rp5_1__4">puissance de la LED svp</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> La carte du lampadaire suit la règle «&nbsp;SI la nuit tombe ALORS allumer&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Quelle fonction de la chaîne d'information joue-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="acquérir"><label for="rp5_2__1">acquérir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="traiter"><label for="rp5_2__2">traiter</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="communiquer"><label for="rp5_2__3">communiquer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="alimenter"><label for="rp5_2__4">alimenter</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : comment les équipements du collège se parlent-ils — et comment se reconnaissent-ils ?</p>
 
   <div class="activite cote-a-cote" id="act5">
@@ -4301,6 +4406,30 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s6" role="tabpanel">
 <section class="card">
   <h2>🏁 Séance 6 — Le lampadaire de bout en bout… et le défi final</h2>
+<section class="card reprise" data-reprise id="repriseS6">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Deux ordinateurs du réseau ont la même adresse.</p>
+  <fieldset class="qcm-groupe" id="rp6_1">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__1" value="rien : le réseau choisit pour eux"><label for="rp6_1__1">rien : le réseau choisit pour eux</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__2" value="ils se partagent les messages"><label for="rp6_1__2">ils se partagent les messages</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__3" value="les messages ne se livrent plus"><label for="rp6_1__3">les messages ne se livrent plus</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__4" value="le plus rapide reçoit tout"><label for="rp6_1__4">le plus rapide reçoit tout</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le tableau du parc de lampadaires a des lignes et des colonnes.</p>
+  <fieldset class="qcm-groupe" id="rp6_2">
+  <legend>Que décrit une ligne&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__1" value="une caractéristique de tous"><label for="rp6_2__1">une caractéristique de tous</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__2" value="un lampadaire complet"><label for="rp6_2__2">un lampadaire complet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__3" value="la moyenne du parc"><label for="rp6_2__3">la moyenne du parc</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__4" value="le titre du tableau"><label for="rp6_2__4">le titre du tableau</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S6">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS6" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : sais-tu maintenant expliquer tout le lampadaire, de sa fonction d'usage à ses pièces — et analyser de la même façon un objet que tu n'as jamais vu ?</p>
 
   <div class="activite" id="act9">
@@ -4800,7 +4929,7 @@ body.ms details.epingle{display:none!important}
     <li>Je sais maintenant justifier qu&#x27;un terminal doit porter ____.</li>
   </ul>
 </details></div>
-    <div><label for="bilan3"><b>Ce que je dois encore revoir :</b></label><textarea id="bilan3"></textarea>
+    <div><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label><textarea data-flou id="bilan3" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -7020,5 +7149,29 @@ window.CAC_DESSINS.lampadaire = (function(){
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "«&nbsp;comment&nbsp;?&nbsp;»", "pourquoi": "le FAST se lit « comment ? » vers la droite et « pourquoi ? » vers la gauche.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "une fonction : une action, avec un verbe", "pourquoi": "une fonction technique est une action (un verbe) ; une solution technique est l'élément qui la réalise (un nom).", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "chimique", "pourquoi": "la batterie stocke l'énergie sous forme chimique ; elle circule sous forme électrique.", "ancre": "rp-act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "selon son rôle et son environnement", "pourquoi": "les matériaux sont choisis selon leur rôle ET leur environnement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "acquérir", "pourquoi": "la chaîne d'information : acquérir (capteurs), traiter (carte), communiquer (ordre envoyé).", "ancre": "rp-act3", "lien": "la séance 3"}, {"id": "rp4_2", "bon": "en haut, au-dessus de l'énergie", "pourquoi": "l'information en haut, l'énergie en bas, la flèche d'ordre qui descend.", "ancre": "rp-act2", "lien": "la séance 2"}], "S5": [{"id": "rp5_1", "bon": "puissance_W", "pourquoi": "un descripteur est court, clair, sans espace, avec son unité si besoin.", "ancre": "rp-act4", "lien": "la séance 4"}, {"id": "rp5_2", "bon": "traiter", "pourquoi": "la carte applique la règle SI…ALORS : elle traite l'information.", "ancre": "rp-act3", "lien": "la séance 3"}], "S6": [{"id": "rp6_1", "bon": "les messages ne se livrent plus", "pourquoi": "chaque terminal a une identification unique : deux identiques font un conflit, et les messages ne se livrent plus.", "ancre": "rp-act5", "lien": "la séance 5"}, {"id": "rp6_2", "bon": "un lampadaire complet", "pourquoi": "une ligne décrit UN objet complet ; une colonne, une caractéristique.", "ancre": "rp-act4", "lien": "la séance 4"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

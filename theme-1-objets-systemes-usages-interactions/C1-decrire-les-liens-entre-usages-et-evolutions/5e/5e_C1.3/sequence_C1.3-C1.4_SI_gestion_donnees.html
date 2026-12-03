@@ -1988,6 +1988,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -2165,7 +2174,31 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card" id="act2"><h2>🗃️ Séance 2 — Classer, nommer et retrouver des fichiers</h2><p class="question-directrice">Question directrice : comment ranger et nommer des fichiers pour que n'importe qui les retrouve, et sache lequel est le bon ?</p><p class="programme-seance">Au programme : l'activité 2, environ 40 min : <br>① reconstruire l'arborescence du groupe ; <br>② renommer et ranger les six fichiers du paquet de départ ; <br>③ enregistrer une copie à deux endroits.</p><figure><img src="Images/arborescence_donnees_velos.svg" alt="Arborescence de dossiers avec données brutes, analyses et exports"><figcaption>Une arborescence explicite facilite la recherche, la sauvegarde et le partage.</figcaption></figure><h3>Activité 2 — Reconstruire une arborescence réutilisable <span class="chrono">⏱ ~40 min</span></h3><p><strong>Consigne :</strong> <br>① crée le dossier <code>Hangzhou_velos_groupeXX</code>, puis les sous-dossiers <code>01_donnees_brutes</code>, <code>02_analyses</code>, <code>03_exports</code> et <code>99_archive</code>&nbsp;; <br>② renomme et range les <b>six fichiers du paquet de départ</b> (<a href="paquet_depart/">dossier <code>paquet_depart/</code></a>, et <a href="paquet_depart/LISEZ-MOI_professeur.md">la fiche du professeur</a>).</p><p>Ils arrivent volontairement mal nommés&nbsp;: espaces, accents, majuscules, aucune date. <br>C'est ce désordre qui donne son sens à la règle de nommage.</p><p><strong>Règle de nommage :</strong> <code>AAAA-MM-JJ_type_contenu_version.ext</code>.</p><p><strong>Production attendue :</strong> capture de l’arborescence ouverte et archive ZIP du dossier complet.</p>
+<section class="card" id="act2"><h2>🗃️ Séance 2 — Classer, nommer et retrouver des fichiers</h2><p class="question-directrice">Question directrice : comment ranger et nommer des fichiers pour que n'importe qui les retrouve, et sache lequel est le bon ?</p>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu construis une carte mentale du système d'information.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que porte chaque branche&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une phrase complète, avec un verbe"><label for="rp2_1__1">une phrase complète, avec un verbe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="le nom d'une famille d'idées"><label for="rp2_1__2">le nom d'une famille d'idées</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="une seule donnée chiffrée"><label for="rp2_1__3">une seule donnée chiffrée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le titre de la séquence"><label for="rp2_1__4">le titre de la séquence</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans le réseau de vélos, un capteur mesure, un serveur calcule les trajets, un agent lit le tableau pour décider.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que fait le serveur de l'information&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="il la produit"><label for="rp2_2__1">il la produit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="il la transporte"><label for="rp2_2__2">il la transporte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="il la traite"><label for="rp2_2__3">il la traite</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="il l'utilise pour décider"><label for="rp2_2__4">il l'utilise pour décider</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+<p class="programme-seance">Au programme : l'activité 2, environ 40 min : <br>① reconstruire l'arborescence du groupe ; <br>② renommer et ranger les six fichiers du paquet de départ ; <br>③ enregistrer une copie à deux endroits.</p><figure><img src="Images/arborescence_donnees_velos.svg" alt="Arborescence de dossiers avec données brutes, analyses et exports"><figcaption>Une arborescence explicite facilite la recherche, la sauvegarde et le partage.</figcaption></figure><h3>Activité 2 — Reconstruire une arborescence réutilisable <span class="chrono">⏱ ~40 min</span></h3><p><strong>Consigne :</strong> <br>① crée le dossier <code>Hangzhou_velos_groupeXX</code>, puis les sous-dossiers <code>01_donnees_brutes</code>, <code>02_analyses</code>, <code>03_exports</code> et <code>99_archive</code>&nbsp;; <br>② renomme et range les <b>six fichiers du paquet de départ</b> (<a href="paquet_depart/">dossier <code>paquet_depart/</code></a>, et <a href="paquet_depart/LISEZ-MOI_professeur.md">la fiche du professeur</a>).</p><p>Ils arrivent volontairement mal nommés&nbsp;: espaces, accents, majuscules, aucune date. <br>C'est ce désordre qui donne son sens à la règle de nommage.</p><p><strong>Règle de nommage :</strong> <code>AAAA-MM-JJ_type_contenu_version.ext</code>.</p><p><strong>Production attendue :</strong> capture de l’arborescence ouverte et archive ZIP du dossier complet.</p>
 <div class="exo verif-c13" id="exo2">
 <p class="verif-titre"><b>🔎 Avant de ranger : je prévois</b><span class="pp-ecran"> — 9 réponses, puis « Vérifier ».</span> <br>Ensuite seulement, crée les dossiers et range les fichiers sur l'ordinateur.</p>
 <p>Dans quel dossier va chaque fichier du paquet de départ ?</p>
@@ -2252,7 +2285,31 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card" id="act3"><h2>📊 Séance 3 — Trier et filtrer pour décider</h2><p class="question-directrice">Question directrice : comment trier et filtrer des données pour prendre une décision qu'on peut justifier ?</p><p class="programme-seance">Au programme : <br>① trier et filtrer le jeu de données des vélos (activité 3, environ 40 min) ; <br>② le transfert à la Martinique ; <br>③ le Bonus, le bilan et le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr>.</p><h3>Activité 3 — Exploiter un jeu de données simulées <span class="chrono">⏱ ~40 min</span></h3><p><a class="button" href="donnees_velos_hangzhou_simulees.csv" download>⬇ Télécharger le CSV simulé</a></p><ol><li>Ouvre le CSV dans un tableur avec le séparateur point-virgule.</li><li>Enregistre une copie dans <code>02_analyses</code>.</li><li>Ajoute la colonne <code>statut_maintenance</code>.</li><li>Saisis <code>prioritaire</code> lorsque le nombre d’incidents est supérieur ou égal à 3 ou lorsque l’autonomie est inférieure à 35 %.</li><li>Trie les vélos par nombre d’incidents décroissant.</li><li>Filtre pour afficher uniquement les lignes prioritaires.</li><li>Exporte le résultat au format PDF dans <code>03_exports</code>.</li></ol><p><strong>Production attendue :</strong> tableur transformé, PDF filtré et conclusion de cinq lignes.</p>
+<section class="card" id="act3"><h2>📊 Séance 3 — Trier et filtrer pour décider</h2><p class="question-directrice">Question directrice : comment trier et filtrer des données pour prendre une décision qu'on peut justifier ?</p>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu ranges l'extraction de données reçue le 2 mars, que personne n'a modifiée.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Dans quel dossier va-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="02_analyses"><label for="rp3_1__1">02_analyses</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="99_archive"><label for="rp3_1__2">99_archive</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="03_exports"><label for="rp3_1__3">03_exports</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="01_donnees_brutes"><label for="rp3_1__4">01_donnees_brutes</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu commences une carte mentale.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>D'où part-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="d'une liste numérotée"><label for="rp3_2__1">d'une liste numérotée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="d'une idée centrale"><label for="rp3_2__2">d'une idée centrale</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="d'un tableau à colonnes"><label for="rp3_2__3">d'un tableau à colonnes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="de la dernière idée trouvée"><label for="rp3_2__4">de la dernière idée trouvée</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+<p class="programme-seance">Au programme : <br>① trier et filtrer le jeu de données des vélos (activité 3, environ 40 min) ; <br>② le transfert à la Martinique ; <br>③ le Bonus, le bilan et le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr>.</p><h3>Activité 3 — Exploiter un jeu de données simulées <span class="chrono">⏱ ~40 min</span></h3><p><a class="button" href="donnees_velos_hangzhou_simulees.csv" download>⬇ Télécharger le CSV simulé</a></p><ol><li>Ouvre le CSV dans un tableur avec le séparateur point-virgule.</li><li>Enregistre une copie dans <code>02_analyses</code>.</li><li>Ajoute la colonne <code>statut_maintenance</code>.</li><li>Saisis <code>prioritaire</code> lorsque le nombre d’incidents est supérieur ou égal à 3 ou lorsque l’autonomie est inférieure à 35 %.</li><li>Trie les vélos par nombre d’incidents décroissant.</li><li>Filtre pour afficher uniquement les lignes prioritaires.</li><li>Exporte le résultat au format PDF dans <code>03_exports</code>.</li></ol><p><strong>Production attendue :</strong> tableur transformé, PDF filtré et conclusion de cinq lignes.</p>
 <div class="exo verif-c13" id="exo3">
 <p class="verif-titre"><b>🔎 Je vérifie mes résultats</b><span class="pp-ecran"> — 6 réponses, puis « Vérifier ».</span> <br>Le critère : prioritaire si <b>incidents ≥ 3</b> OU <b>autonomie &lt; 35 %</b>.</p>
 <fieldset class="qcm-groupe" id="a3_v108">
@@ -2413,8 +2470,8 @@ attend dans les blancs est exactement le même.</p></details></label>
 <details><summary>🪜 Version étayée — des phrases à compléter</summary>
 <ul><li>«&nbsp;Je sais maintenant ranger un fichier dans ____ , parce que ____ .&nbsp;»</li>
 <li>«&nbsp;Je sais maintenant retrouver ____ sans demander à personne.&nbsp;»</li></ul></details></label>
-<label>Ce que je n'ai pas compris, ou ce que j'irai revoir&nbsp;:
-<textarea data-save="bilan_revoir" rows="2" aria-label="Ce que je n'ai pas compris"></textarea>
+<label>Ce qui reste flou pour moi, et quand je le reprends (la séance, ou le QCM)&nbsp;:
+<textarea data-flou id="bilanFlou" data-save="bilan_revoir" rows="2" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details><summary>🪜 Si tu ne vois pas quoi écrire</summary>
 <p>Relis les trois activités et cherche le moment où tu as hésité. <br>Écrire «&nbsp;je n'ai pas
 compris pourquoi ____&nbsp;» est une réponse complète&nbsp;: nommer ce qu'on ne sait pas est
@@ -3918,5 +3975,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "le nom d'une famille d'idées", "pourquoi": "une carte mentale part d'une idée centrale ; chaque branche porte le nom d'une famille, chaque feuille une idée ou une donnée, en quelques mots.", "ancre": "act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "il la traite", "pourquoi": "calculer à partir des mesures, c'est traiter l'information ; le capteur la produit, l'agent l'utilise.", "ancre": "act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "01_donnees_brutes", "pourquoi": "un dossier par rôle : une donnée reçue telle quelle, que personne n'a modifiée, va dans les données brutes.", "ancre": "act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "d'une idée centrale", "pourquoi": "une carte mentale part d'une idée centrale ; les branches portent les familles d'idées.", "ancre": "act1", "lien": "la séance 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
