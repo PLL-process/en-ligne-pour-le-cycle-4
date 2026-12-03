@@ -40427,3 +40427,117 @@ flou. Mesures :
 - ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 4e_C7.8 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. La séance 2 garde la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C7.8_sequence.mjs →  51 / 51
+- tests_regle_311_4e_C7.8.mjs →  ══ 4e_C7.8 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 4e_C8.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2, 3 et 4 gardent la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C8.mjs →  ═══ 56 / 56 tests réussis · captures dans /tmp/captures_4eC8 ═══
+- tests_protocole_4e_C8.1.mjs →  ═══ 18 / 18 tests réussis ═══
+- tests_regle_311_4e_C8.1.mjs →  ══ 4e_C8.1 : 34 / 34 tests réussis ══
+- tests_simulation_4e_C8.1.mjs →  ═══ 13 / 13 tests réussis ═══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 4e_C9.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité « Tester » passe de 25 à 22 minutes ; la séance 3 garde la place des 3 minutes. La consigne de la reprise prend sa propre classe, pour que le banc lise la consigne de l'activité 3 sans la confondre. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C9.mjs →  ══ 169 / 169 tests réussis · 30 captures dans /tmp/captures_jardin ══
+- tests_regle_311_4e_C9.1.mjs →  ══ 4e_C9.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C1.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4 et 5, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séances 2 à 4 : les 3 minutes tiennent. Séance 5 : l'activité 5 passe de 45 à 42 minutes (la séance, bilan compris, comptait déjà 60 minutes ; la reprise n'y ajoute rien). Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_5e_C1.1.mjs →  ══ 5e_C1.1 : 34 / 34 tests réussis ══
+- tests_5e_C1.1_chengdu.py →  ═══ 44 / 44 contrôles passés ═══
+- tests_animation_trois_principes.py →  72 / 72 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C1.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 5 (la grande descente) passe de 25 à 22 minutes ; les séances 2 et 3 gardent la place des 3 minutes. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_5e_C1.2.mjs →  ══ 5e_C1.2 : 34 / 34 tests réussis ══
+- tests_5e_C1.2_sainte_luce.py →  ═══ 51 / 51 contrôles passés ═══
+- tests_trois_freins_3d.py →  47 / 47 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C1.3 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. La séance 2 ouvre sur une carte qui porte aussi l'activité : la reprise vient juste sous le titre de la séance. Le champ « ce que j'irai revoir » du bilan devient « ce qui reste flou, et quand je le reprends ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_5e_C1.3-C1.4_sequence.mjs →  45 / 45
+- tests_regle_311_5e_C1.3.mjs →  ══ 5e_C1.3 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C1.5 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 et 3 gardent la place des 3 minutes. Le banc de la règle n°311 accepte la reprise entre l'en-tête de la séance 2 et le banc de publication (avant : le banc devait suivre l'en-tête). Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_5e_C1.5-C1.6_sequence.mjs →  39 / 39
+- tests_regle_311_5e_C1.5.mjs → /tmp/claude-0/-home-claude/e8b29bf1-6ef7-513a-8241-8f60896367dc/scratchpad/rp/lot.sh: line 22: dossier: No such file or directory
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C2.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 4 passe de 35 à 32 minutes ; les séances 2 et 3 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_5e_C2.1.mjs →  ══ 5e_C2.1 : 34 / 34 tests réussis ══
+- tests_5e_C2.1-C2.2_shenzhen.py →  152 / 152 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C3.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 4 (le tableur) passe de 30 à 27 minutes ; les séances 2 et 3 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_5e_C3.1.mjs →  ══ 27 / 27 tests réussis ══
+- tests_5e_C3.1-C3.4_shanghai.py →  36 / 36 tests passés
+- tests_objet3d_velo_cargo.py →  35/35 tests passent
+- tests_voix_velo_cargo.py →  24 / 24 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
