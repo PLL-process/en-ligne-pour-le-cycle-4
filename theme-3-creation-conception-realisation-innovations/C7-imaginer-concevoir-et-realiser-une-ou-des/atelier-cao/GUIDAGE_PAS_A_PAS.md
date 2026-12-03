@@ -96,6 +96,13 @@ Le champ `niveau_aide` d'un palier vaut `detaille`, `allege` ou `resultat`, et l
 contrôle que **le niveau d'aide décroît** au fil du document (n°76). Un TP dont tous les paliers
 sont `detaille` est refusé : il fait exécuter, il n'apprend pas.
 
+Le champ `objet_fini` du scénario (facultatif, 03/12/2026) pose **en tête du TP**, sous les
+étiquettes, l'image de l'objet terminé : « 🎯 Ce que tu vas construire ». Sans lui, l'élève ne
+voyait l'objet fini qu'au dernier palier. Il prend une `image` de `Images/`, un `alt` et une
+`legende` qui dit la nature de l'image (« Capture d'écran », « Image Onshape », « Montage »),
+comme `SOURCES_MEDIAS.md` ; `titre` remplace l'intitulé. L'image ne s'imprime pas : sur le
+papier, l'objet fini reste au dernier palier, et la mise en page ne bouge pas.
+
 ---
 
 ## 4. Le critère de réussite, et comment on le mesure

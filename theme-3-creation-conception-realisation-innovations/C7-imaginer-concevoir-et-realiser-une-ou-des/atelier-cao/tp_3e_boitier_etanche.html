@@ -155,6 +155,18 @@
   .critere{background:var(--panel2);border-left:4px solid var(--hl);
     padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.94em}
 
+  /* L'objet fini, montré avant le premier geste (03/12/2026). */
+  .objet-fini{max-width:520px;margin:14px auto 16px}
+  .objet-fini .capture{margin:8px 0 0;text-align:center}
+  .objet-fini .capture img{max-height:340px;width:auto;max-width:100%;display:block;margin:0 auto}
+  .objet-fini .capture figcaption{text-align:left}
+  /* Sur le papier, l'image de tête ne s'imprime pas : l'objet fini s'imprime déjà au dernier
+     palier. Mesuré le 03/12/2026 avec `_outils/mesurer_impression.py` : imprimée (5,5 cm, puis
+     en vignette de 2,4 cm), elle décalait la mise en page — une page de plus sur un ou deux TP,
+     des pages remplies à 60 % et un titre seul en bas de page sur « Le dé, en mieux ». Pascal
+     veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
+  @media print{.objet-fini{display:none!important}}
+
 .rappel-spiralaire{border-left:5px solid var(--accent,#61dafb)}
 .rappel-spiralaire .change{margin:.6em 0;padding:.6em .8em;border-radius:8px;
  background:rgba(255,255,255,.04);border:1px dashed #274a8a}
@@ -1468,6 +1480,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <p class="sous">Ton capteur va rester dehors. Tu vas dessiner la boîte qui le protège — creuse, refermable, et qui ne laisse pas entrer l'eau là où elle entre toujours : par les trous qu'on a faits exprès.</p>
 <div class="badges"><span class="badge niveau">3e</span>
 <span class="badge code">Onshape</span><span title="Programme 2024 —&#10;3e_C7.2 : Proposer et fabriquer un ensemble de solutions pour produire un nouvel objet ou système technique (croquis, schéma, graphique, algorithme, modélisation).&#10;3e_C7.6 : Modéliser une forme voulue." class="badge theme">3e_C7.2 · 3e_C7.6</span><span class="badge theme">Prolonge les TP de 5e et de 4e</span><span class="badge theme">Nouveau geste : la coque</span></div>
+<div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/tp3e_R7_boitier_fini.png" alt="Le boîtier terminé, coloré, couvercle légèrement soulevé pour montrer la gorge et l&#x27;intérieur."><figcaption>Image Onshape.<br>Ton boîtier fini&nbsp;: une boîte creuse, son couvercle (soulevé ici pour montrer l'intérieur) et le trou rond du câble.</figcaption></figure></div>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.

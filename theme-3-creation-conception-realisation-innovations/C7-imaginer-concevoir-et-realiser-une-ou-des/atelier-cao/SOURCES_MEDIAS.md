@@ -549,3 +549,25 @@ s'appelle « … Copy » ; le diamètre mesuré du creux est **10.536 mm**, celu
   côte à côte et ramenées à la même échelle (la seconde agrandie de 8 %), avec une légende sous
   chacune. Onshape ne montre pas deux Part Studios ensemble : le montage le dit dans son texte
   alternatif.
+
+## Réemploi en tête des TP et sur leurs pages d'orientation — 03/12/2026
+
+Demande de Pascal (« je ne vois pas l'image complète du dé avec le socle complet ») : l'objet fini
+se montre avant le premier geste. Quatre images déjà documentées plus haut ; aucune n'est copiée
+ni retouchée, chaque page pointe vers ce dossier.
+
+- `Images/tp5e_R7_de_colore.png` — en tête de `tp_5e_de_onshape.html` (champ `objet_fini` du scénario)
+  et sur `5e/5e_C7.6/tp_5e_de_onshape.html`. Légende : « Image Onshape ».
+- `Images/tp5eb_R5_v1_v2.png` — en tête de `tp_5e_de_calottes.html` et sur
+  `5e/5e_C7.2/tp_5e_de_calottes.html`. Légende : « Montage de deux captures d'écran d'Onshape ».
+- `Images/dsp_R9_presse_papier.png` — en tête de `tp_4e_socle_assemblage.html` et sur
+  `4e/4e_C7.2/tp_4e_socle_assemblage.html` et `4e/4e_C7.6/tp_4e_socle_assemblage.html`.
+  Légende : « Capture d'écran d'Onshape ».
+- `Images/tp3e_R7_boitier_fini.png` — en tête de `tp_3e_boitier_etanche.html` et sur
+  `3e/3e_C7.2/tp_3e_boitier_etanche.html` et `3e/3e_C7.6/tp_3e_boitier_etanche.html`.
+  Légende : « Image Onshape ».
+
+**Constat sur `dsp_R9_presse_papier.png`** (vérifié en agrandissant l'image) : les huit congés de la
+plinthe y sont, au rayon `#Rsocle` ≈ 4,96 mm du palier 5. Ils se voient à peine, et c'est la
+géométrie : sur un angle d'octogone (135°), ce rayon ne rogne le coin que de 0,4 mm, contre 2 mm
+sur un angle droit. L'étape du palier 5 le dit désormais à l'élève.

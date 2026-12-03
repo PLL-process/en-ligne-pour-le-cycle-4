@@ -40843,3 +40843,60 @@ onglets `seance2`), `controle-qualite-lot`, `cadrage-cles-de-voute`, `_outils/ME
 60 pages, 133 séances, 0 manque (sortie 0) ; sur `main` seul, il sort à 1 sur `3e_C4.8` (2 séances), ce que #1081
 corrige (#1081, fusionnée avant cette PR) ; sur la branche à jour de `main`, 0 manque. `registre_regles.py --verifier`.
 
+
+## 03/12/2026 — Atelier CAO : l'objet fini se montre en tête des quatre TP et de leurs pages d'orientation (thème 3)
+
+**Demande de Pascal**, le 03/12/2026, en lisant un audit externe des trois TP du dé : « Je ne vois pas l'image
+complète du dé avec le socle complet (congé) ». Puis, devant la maquette : « cette image-là est incomplète parce que
+les congés n'ont pas été faits », et carte blanche pour la suite.
+
+**Ce qui a été mesuré** (page rendue, Chromium, mode mission) :
+- dans le TP de 4e, l'image du dé sur son socle fini n'apparaissait qu'à l'**écran 13 sur 17** (palier 11, le palier
+  🎁) ; les écrans 1 et 2 n'avaient aucune image ; les deux pages d'orientation (`4e_C7.2`, `4e_C7.6`) non plus ;
+- les trois autres TP avaient le même manque : aucune image avant le palier 1 ;
+- **les congés sont faits** sur `dsp_R9_presse_papier.png` : en agrandissant l'image, chaque angle de la plinthe
+  montre sa surface arrondie. Ils se voient à peine, par géométrie : au rayon `#Rsocle` ≈ 4,96 mm, sur un angle
+  d'octogone (135°), le coin n'est rogné que de 0,4 mm (2 mm sur un angle droit). Le TP ne demande aucun autre congé
+  sur le socle. Si Pascal s'y est trompé, un élève croira que son congé du palier 5 a échoué.
+
+**Ce qui change** :
+- `atelier-cao/_generation/build_tp.py` : champ facultatif `objet_fini` du scénario (`image`, `alt`, `legende`,
+  `titre`). Il pose sous les étiquettes le bloc « 🎯 Ce que tu vas construire », dans le cadre vert de « Ce que tu
+  dois obtenir ». Une image absente, ou sans texte alternatif ni légende, arrête la génération. Un scénario sans le
+  champ est engendré à l'identique (vérifié par `verif_chaine.py` avant d'écrire le champ).
+- Les quatre scénarios portent le champ, avec l'image de leur dernier palier ; « Le dé, en mieux » titre « Ce que tu
+  vas obtenir » (on n'y construit pas, on améliore). Les légendes disent la nature de l'image, comme
+  `SOURCES_MEDIAS.md`. Pages régénérées, empreintes recalculées.
+- **L'image de tête ne s'imprime pas.** Imprimée (5,5 cm, puis en vignette de 2,4 cm), elle décalait la mise en
+  page : une page de plus sur un ou deux TP, des pages remplies à 60 % et un titre seul en bas de page sur « Le dé,
+  en mieux » (`mesurer_impression.py`). Le papier reste celui d'avant, au nombre de pages près ; l'objet fini s'y
+  imprime au dernier palier.
+- TP de 4e, palier 5, étape du congé : le « voir » dit que la ligne **Congé 1** apparaît dans l'arbre, et que
+  l'arrondi est discret (zoomer sur un angle).
+- Les six pages d'orientation (`5e_C7.6`, `5e_C7.2`, `4e_C7.2`, `4e_C7.6`, `3e_C7.2`, `3e_C7.6`) montrent l'objet à
+  côté du texte : à droite sur grand écran, en premier sur téléphone ; le bouton « Ouvrir le TP » reste au premier
+  écran.
+- `GUIDAGE_PAS_A_PAS.md` (le champ), `SOURCES_MEDIAS.md` (le réemploi, nom par nom, et le constat sur les congés).
+
+**Revue d'écran** : deux tours. Tour 1, les quatre TP à 390 et 1 280 px, page complète et écran 1 du mode mission :
+rien à reprendre. Tour 2, les pages d'orientation : à 1 280 px l'image tombait sous le premier écran et repoussait le
+bouton ; elle passe à côté du texte.
+
+**Vérifié** :
+- `verif_chaine.py` (empreintes recalculées) : chaque page est ce que son scénario produit ; `verif_guidage.py` :
+  mêmes résultats qu'avant ; `verif_effectifs.py` et son banc 21 / 21 ;
+- les 55 `controle_*.py` : 50 à 0 ; les 5 autres (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`,
+  `unites`) refusent des pages des thèmes 1 et 2, aucune de ce lot (les mêmes cinq que ce matin sur `main`) ;
+- au navigateur, les 10 pages : `controle_page_ouverte --axe` L 0 · D 0 · B 0 · C 0 · A 0 · S 0 ; `banc_generique`
+  (mode mission) sans refus ; console vide, aucune image non décodée, aucun défilement de côté à 390 px ;
+- sur le dossier C7 : `controle_axe.mjs` (124 pages), `controle_impression.mjs`, `controle_hors_ligne.mjs`,
+  `controle_contraste_liens.mjs` à 0 ; `banc_loupe.py` sur l'atelier à 0 ;
+- `mesurer_impression.py` : 45, 12, 41 et 16 pages, comme sur `main` ; pages d'orientation, 2 pages, comme sur `main` ;
+- `audit_aeration.py` sur les 10 pages : les mêmes écarts que sur `main` (7 légendes et 1 correction d'un seul
+  tenant, dans les TP de 5e et de 4e), aucun venu de ce lot.
+
+**Vu, non corrigé ici** : sur `main` déjà, l'impression des TP « Le dé » (plus grand blanc 65 %), « Le dé sur sa
+pointe » (51 %, un titre seul en bas de page) et « Le boîtier étanche » (36 %, deux titres seuls) ne tient pas la
+demande de Pascal sur le papier ; et les huit écarts d'aération ci-dessus.
+
+**Non exécuté** : la page publiée (lue dans le dépôt, pas sur le site) ; un lecteur d'écran ; un essai en classe.
