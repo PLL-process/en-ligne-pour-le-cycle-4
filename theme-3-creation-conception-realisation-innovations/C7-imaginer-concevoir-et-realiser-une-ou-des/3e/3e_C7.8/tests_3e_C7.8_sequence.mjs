@@ -141,12 +141,12 @@ const parSeance = await p.evaluate(() => {
   }
   return out;
 });
-for (const [id, m] of Object.entries({ 'seance-1': 45, 'seance-2': 55, 'seance-3': 50 }))
+for (const [id, m] of Object.entries({ 'seance-1': 45, 'seance-2': 52, 'seance-3': 47 }   /* 03/12/2026 : 3 min de reprise (n°369) en tête des séances 2 et 3 */))
   ok(id + ' : ' + m + ' min d’activités annoncées, au plus 55',
      !!parSeance[id] && parSeance[id].min === m && m <= 55,
      parSeance[id] ? parSeance[id].min + ' min — ' + parSeance[id].acts.join(' + ') : 'absente');
-ok('aucune activité avant la séance 1, et 150 min en tout',
-   Object.values(parSeance).reduce((s, x) => s + x.min, 0) === 150
+ok('aucune activité avant la séance 1, et 144 min en tout (plus 6 min de reprise)',
+   Object.values(parSeance).reduce((s, x) => s + x.min, 0) === 144
    && (await p.evaluate(() => { const s1 = document.getElementById('seance-1');
         return [...document.querySelectorAll('section.card h2')].filter(h => /⏱/.test(h.textContent)
           && (h.compareDocumentPosition(s1) & Node.DOCUMENT_POSITION_FOLLOWING)).length; })) === 0);
