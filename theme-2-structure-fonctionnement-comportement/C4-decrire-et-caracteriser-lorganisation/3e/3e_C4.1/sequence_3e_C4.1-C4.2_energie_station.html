@@ -2331,6 +2331,14 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2618,7 +2626,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 })();
 </script>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>⚡ Séance 1 — Élaborer la chaîne d'énergie autonome (3e_C4.1)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quels blocs, dans quel ordre, pour que la station produise et gère SA propre énergie ?</p>
 
@@ -2837,7 +2845,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 </div>
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🔋 Séance 2 — Dimensionner la batterie, lire le site (3e_C4.1 · 3e_C4.2)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : combien d'énergie stocker pour tenir 72 h sans soleil, et que va subir la station au bord de mer ?</p>
 
@@ -2996,6 +3004,30 @@ body.ms .cac-reserve{--cac-bas:84px}
     </details>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans la chaîne d'énergie autonome de la station, il y a un panneau solaire.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle fonction remplit-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="stocker l'énergie"><label for="rp2_1__1">stocker l'énergie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="convertir l'énergie lumineuse en énergie électrique"><label for="rp2_1__2">convertir l'énergie lumineuse en énergie électrique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="distribuer l'énergie aux capteurs"><label for="rp2_1__3">distribuer l'énergie aux capteurs</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="envoyer les mesures au microcontrôleur"><label for="rp2_1__4">envoyer les mesures au microcontrôleur</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> La station a une batterie.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Sous quelle forme l'énergie y est-elle stockée&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="électrique"><label for="rp2_2__1">électrique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="lumineuse"><label for="rp2_2__2">lumineuse</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="chimique"><label for="rp2_2__3">chimique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="cinétique"><label for="rp2_2__4">cinétique</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Justifier les matériaux ›</button></p>
 </div>
 <!-- ══════ SÉANCE 3 ══════ -->
@@ -3164,6 +3196,30 @@ body.ms .cac-reserve{--cac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 4 / 5.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un capteur consomme 2&nbsp;W (watts) pendant 24&nbsp;h (heures).</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quelle énergie, en Wh (wattheures), lui faut-il par jour&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="2 Wh"><label for="rp3_1__1">2 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="12 Wh"><label for="rp3_1__2">12 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="24 Wh"><label for="rp3_1__3">24 Wh</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="48 Wh"><label for="rp3_1__4">48 Wh</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu places la batterie dans la chaîne d'énergie de la station.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Où se place-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="en branche : elle stocke le surplus du jour et le rend la nuit"><label for="rp3_2__1">en branche : elle stocke le surplus du jour et le rend la nuit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="en tête de chaîne, avant le panneau"><label for="rp3_2__2">en tête de chaîne, avant le panneau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="en bout de chaîne, après les capteurs"><label for="rp3_2__3">en bout de chaîne, après les capteurs</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="nulle part : la station s'en passe"><label for="rp3_2__4">nulle part : la station s'en passe</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
@@ -3284,6 +3340,8 @@ body.ms .cac-reserve{--cac-bas:84px}
       <p class="refs"><a href="Synthèses/synthese_eleve_3e_C4.1-C4.2.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_3e_C4.1-C4.2.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+  <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
 
 
@@ -3904,5 +3962,29 @@ window.CAC_DESSINS.alimentation = (function(){
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "convertir l'énergie lumineuse en énergie électrique", "pourquoi": "le panneau solaire convertit : il reçoit de l'énergie lumineuse et rend de l'énergie électrique. C'est la batterie qui stocke.", "ancre": "rp-act1", "lien": "la séance 1, élaborer la chaîne d'énergie"}, {"id": "rp2_2", "bon": "chimique", "pourquoi": "la batterie stocke l'énergie sous forme chimique, et la fournit sous forme électrique.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "48 Wh", "pourquoi": "énergie = puissance × durée : 2 W × 24 h = 48 Wh.", "ancre": "rp-act2", "lien": "la séance 2, dimensionner la batterie"}, {"id": "rp3_2", "bon": "en branche : elle stocke le surplus du jour et le rend la nuit", "pourquoi": "la batterie se place en branche : elle stocke quand le soleil donne plus que le besoin, et rend l'énergie la nuit.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
