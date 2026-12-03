@@ -2148,6 +2148,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2482,7 +2490,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔍 Séance 1 — Du symptôme aux hypothèses</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : que nous apprennent les constats AVANT même d'ouvrir le boîtier ?</p>
 
@@ -2644,7 +2652,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>📋 Séance 2 — Le protocole de dépannage</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment transformer des hypothèses en une suite de tests ordonnée, sûre et convaincante ?</p>
 
@@ -2766,12 +2774,36 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 9 réponses justes + un protocole rédigé comportant observation, test ordonné et vérification finale. Au moins 8 réponses justes sur 9 suffisent à valider.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Constat noté par le gardien&nbsp;: «&nbsp;L'écran de la station est noir.&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Est-ce un symptôme ou une hypothèse&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une hypothèse : une explication supposée"><label for="rp2_1__1">une hypothèse : une explication supposée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="un symptôme : un constat observable"><label for="rp2_1__2">un symptôme : un constat observable</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="ni l'un ni l'autre"><label for="rp2_1__3">ni l'un ni l'autre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="les deux à la fois"><label for="rp2_1__4">les deux à la fois</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Trois hypothèses pour l'écran noir&nbsp;: un câble débranché, une batterie vide, un microcontrôleur grillé.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Laquelle testes-tu en premier&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="le microcontrôleur, la panne la plus grave"><label for="rp2_2__1">le microcontrôleur, la panne la plus grave</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="les trois en même temps"><label for="rp2_2__2">les trois en même temps</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="le câble débranché : le test le plus simple et le plus rapide"><label for="rp2_2__3">le câble débranché : le test le plus simple et le plus rapide</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="aucune : tu remplaces toute la station"><label for="rp2_2__4">aucune : tu remplaces toute la station</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Réparer ! ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act3">
   <h2>🛠 Séance 3 — Réparer ! (simulateur de dépannage)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : sauras-tu localiser la panne en un minimum de mesures, puis remettre la sirène en service ?</p>
 
@@ -2834,6 +2866,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> les 2 pannes résolues au simulateur (bon diagnostic + retest réussi) et les 2 questions justes.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu mesures la tension de proche en proche&nbsp;: point A 12&nbsp;V (volts) correct, point B 12&nbsp;V correct, point C 0&nbsp;V anormal, point D 0&nbsp;V anormal.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Où est la panne&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="au point A"><label for="rp3_1__1">au point A</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="au point D"><label for="rp3_1__2">au point D</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="partout après A"><label for="rp3_1__3">partout après A</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="entre B et C"><label for="rp3_1__4">entre B et C</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Pendant ton diagnostic, tu changes à la fois le câble et la batterie. L'écran se rallume.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que sais-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="que c'était le câble"><label for="rp3_2__1">que c'était le câble</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="que l'un des deux était en cause, sans savoir lequel"><label for="rp3_2__2">que l'un des deux était en cause, sans savoir lequel</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="que c'était la batterie"><label for="rp3_2__3">que c'était la batterie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="que les deux étaient en panne"><label for="rp3_2__4">que les deux étaient en panne</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — La pièce sur mesure + défi ›</button></p>
 </div>
 
@@ -2979,6 +3035,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 5/5 et une décision réellement argumentée (au moins deux critères pesés).</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu as remplacé le fusible en cause. L'écran se rallume.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que fais-tu ensuite&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="rien : c'est réparé"><label for="rp4_1__1">rien : c'est réparé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="tu remplaces aussi la batterie, par sécurité"><label for="rp4_1__2">tu remplaces aussi la batterie, par sécurité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="un retest complet de la station"><label for="rp4_1__3">un retest complet de la station</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="tu notes la panne et tu ranges"><label for="rp4_1__4">tu notes la panne et tu ranges</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un protocole de dépannage mesure de proche en proche, dans l'ordre de la chaîne.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Pourquoi&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="pour localiser la panne entre le dernier point correct et le premier anormal"><label for="rp4_2__1">pour localiser la panne entre le dernier point correct et le premier anormal</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="pour faire le plus de mesures possible"><label for="rp4_2__2">pour faire le plus de mesures possible</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="parce que le multimètre l'impose"><label for="rp4_2__3">parce que le multimètre l'impose</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="pour aller plus vite en sautant des points"><label for="rp4_2__4">pour aller plus vite en sautant des points</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
@@ -3104,7 +3184,7 @@ body.ms details.epingle{display:none!important}
     <li>Je sais maintenant écrire un protocole en 3 ou 4 étapes qui ____.</li>
   </ul>
 </details></div>
-    <div><label for="bilan3"><b>Ce que je dois encore revoir :</b></label><textarea id="bilan3"></textarea>
+    <div><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label><textarea data-flou id="bilan3" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -3760,5 +3840,29 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "un symptôme : un constat observable", "pourquoi": "« écran noir » se constate : c'est un symptôme. « La batterie est vide » serait une hypothèse, une explication à vérifier.", "ancre": "rp-act1", "lien": "la séance 1, du symptôme aux hypothèses"}, {"id": "rp2_2", "bon": "le câble débranché : le test le plus simple et le plus rapide", "pourquoi": "on classe les hypothèses : simple → rapide → probable d'abord. Et on ne change qu'une chose à la fois.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "entre B et C", "pourquoi": "la panne est entre le dernier point correct (B) et le premier point anormal (C).", "ancre": "rp-act2", "lien": "la séance 2, le protocole de dépannage"}, {"id": "rp3_2", "bon": "que l'un des deux était en cause, sans savoir lequel", "pourquoi": "on ne modifie qu'une seule chose à la fois entre deux tests : sinon on ne sait pas laquelle a réparé.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "un retest complet de la station", "pourquoi": "après la réparation du seul élément en cause, on refait un test complet : une panne peut en cacher une autre.", "ancre": "rp-act3", "lien": "la séance 3, réparer"}, {"id": "rp4_2", "bon": "pour localiser la panne entre le dernier point correct et le premier anormal", "pourquoi": "mesurer dans l'ordre localise la panne : elle est entre le dernier point correct et le premier point anormal.", "ancre": "rp-act2", "lien": "la séance 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
