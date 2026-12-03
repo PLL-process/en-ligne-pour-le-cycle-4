@@ -108,3 +108,12 @@ Ce qu'on y regarde :
 2. deux incidences, une dans chaque sens (le GPS sur la société, la société sur le GPS), chacune avec un effet concret.
 
 La correction est dans la page, repliée, avec ses contre-exemples. Aucun bouton : le billet ne valide rien. Le temps est pris sur le bilan si la séance déborde.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3, 4 et 5 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 4 : l'activité 4 passe de 45 à 42 minutes ; séance 5 : l'activité 5 passe de 40 à 37 minutes. Les séances 2 et 3 (50 minutes) gardent la place des 3 minutes.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
