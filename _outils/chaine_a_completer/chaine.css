@@ -7,6 +7,13 @@
 /* au téléphone, le schéma prend toute la largeur de l'écran : les marges des cartes ne le rétrécissent plus */
 @media (max-width:700px){.cac{width:calc(100vw - 16px);margin-inline:calc(50% - 50vw + 8px);box-sizing:border-box}}
 .cac.cac-pret>.cac-questions{display:none}
+/* n°376 : le cadre du schéma ; au téléphone, le schéma garde une taille lisible et ce cadre défile de côté */
+.cac{grid-template-columns:minmax(0,1fr)}
+.cac-defile{width:100%;max-width:100%;justify-self:stretch;display:flex;justify-content:center}
+.cac-defile.cac-defile-actif{display:block;border-radius:14px}
+.cac-defile.cac-defile-actif>.cac-dessin{max-width:none}
+/* la phrase « fais-la glisser » : au téléphone, le schéma déborde la carte ; elle garde un fond, les bords de la carte ne la traversent pas */
+.cac>.cel-indice{margin:0;padding:5px 10px;background:var(--cac-fond);border-radius:10px;justify-self:stretch}
 .cac-dessin{position:relative;max-width:100%;container-type:inline-size;background:var(--cac-fond);border:1px solid #274a8a;border-radius:14px;overflow:hidden}
 .cac-traits{position:absolute;inset:0;display:block}
 .cac-calque{position:absolute;inset:0}

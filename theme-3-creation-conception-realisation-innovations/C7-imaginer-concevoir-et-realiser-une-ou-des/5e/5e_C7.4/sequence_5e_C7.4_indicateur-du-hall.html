@@ -1914,7 +1914,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- mode-mission v1 : fin -->
-<!-- chaine-a-completer v1 : début — les étiquettes posées dans le schéma des chaînes ; source unique : _outils/chaine_a_completer/ (poser.py). Ne pas le modifier dans la page. -->
+<!-- chaine-a-completer v2 : début — les étiquettes posées dans le schéma des chaînes ; source unique : _outils/chaine_a_completer/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Chaîne à compléter — source unique : _outils/chaine_a_completer/chaine.css (poser.py). Ne pas la modifier dans une page.
    Les couleurs sont celles des schémas du dépôt (n°120) : CONVERTIR violet, ALIMENTER/STOCKER jaune, DISTRIBUER cyan ;
@@ -1925,6 +1925,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 /* au téléphone, le schéma prend toute la largeur de l'écran : les marges des cartes ne le rétrécissent plus */
 @media (max-width:700px){.cac{width:calc(100vw - 16px);margin-inline:calc(50% - 50vw + 8px);box-sizing:border-box}}
 .cac.cac-pret>.cac-questions{display:none}
+/* n°376 : le cadre du schéma ; au téléphone, le schéma garde une taille lisible et ce cadre défile de côté */
+.cac{grid-template-columns:minmax(0,1fr)}
+.cac-defile{width:100%;max-width:100%;justify-self:stretch;display:flex;justify-content:center}
+.cac-defile.cac-defile-actif{display:block;border-radius:14px}
+.cac-defile.cac-defile-actif>.cac-dessin{max-width:none}
+/* la phrase « fais-la glisser » : au téléphone, le schéma déborde la carte ; elle garde un fond, les bords de la carte ne la traversent pas */
+.cac>.cel-indice{margin:0;padding:5px 10px;background:var(--cac-fond);border-radius:10px;justify-self:stretch}
 .cac-dessin{position:relative;max-width:100%;container-type:inline-size;background:var(--cac-fond);border:1px solid #274a8a;border-radius:14px;overflow:hidden}
 .cac-traits{position:absolute;inset:0;display:block}
 .cac-calque{position:absolute;inset:0}
@@ -2043,9 +2050,8 @@ body.ms .cac-reserve{--cac-bas:84px}
 
    LA PAGE DÉCLARE
      1. Le dessin, une fois par page (le même dessin sert à toutes les étapes) :
-        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, etroit: {vue: [...], max: 520, ...},
-                                           elements: [ ... ]}};
-        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large` et dans `etroit`) :
+        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, elements: [ ... ]}};
+        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large`) :
           titre  {texte, couleur}                       géométrie {x, y}            (le coin haut gauche du texte)
           bloc   {fonction, composant, stock?, couleur} géométrie {x, y, l, tf?}    (le composant SOUS le bloc ; tf : taille de la fonction)
           fleche {nature, texte, double?}               géométrie {points, ex, ey, ancre, lt?}
@@ -2069,7 +2075,7 @@ body.ms .cac-reserve{--cac-bas:84px}
         acquis : {"id.partie": "id du groupe"} — ce que l'élève a trouvé à une étape d'avant reste écrit dans le
                 dessin (sa réponse, en clair ; en pointillés tant qu'il n'a rien posé) : le schéma se bâtit.
         titres : {id: "autre texte"} pour un titre ou un texte à cette étape (« … à construire en séance 3 »).
-        vue    : {etroit: [x, y, l, h]} — recadrer le dessin à cette étape (au téléphone, la seule chaîne travaillée).
+        vue    : {large: [x, y, l, h]} — recadrer le dessin à cette étape.
         reutilisables : une étiquette peut servir plusieurs fois (CONVERTIR, énergie électrique).
      Sans JavaScript, les questions restent visibles : rien ne se perd.
 
@@ -2077,7 +2083,12 @@ body.ms .cac-reserve{--cac-bas:84px}
    les justes restent, les fausses (classe ms-origine) retournent dans la réserve. Le dessin suit leurs marques.
 
    GESTES : toucher une étiquette, puis toucher sa case ; ou la faire glisser ; au clavier, Entrée sur l'étiquette
-   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste). */
+   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste).
+
+   UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
+   doit être horizontale »). Le schéma se lit de gauche à droite sur tous les écrans, comme au brevet. Au téléphone, il
+   garde une taille lisible (son plus petit texte à 12 px) et son cadre défile de côté (_outils/chaine_en_ligne/,
+   posé dans la page) ; la case visée vient au milieu. La disposition en colonne (15/11 au 02/12/2026) n'existe plus. */
 (function(){
   "use strict";
   if (window.ChaineACompleter) return;
@@ -2086,9 +2097,11 @@ body.ms .cac-reserve{--cac-bas:84px}
   var DEFAUT = {
     large:  {seuil: 760, h: 70, rx: 12, ecart: 10, lt: 170, lc: 20,
              tailles: {titre: 22, fonction: 24, composant: 21, stock: 19, fleche: 20, texte: 21}},
-    etroit: {h: 44, rx: 8, ecart: 6, lt: 104, lc: 12, max: 520,
-             tailles: {titre: 14, fonction: 16, composant: 13.5, stock: 12.5, fleche: 13, texte: 14}}
   };
+  // n°376 : le schéma ne défile pas tant que son plus petit texte garde PLANCHER px ; plus étroit, il prend la largeur
+  // où ce texte fait LISIBLE px, et son cadre défile de côté.
+  // Au-dessus de SEUIL px de large (un ordinateur), le schéma ne défile jamais : comme avant le 03/12/2026.
+  var PLANCHER = 10, LISIBLE = 12, SEUIL = 760;
   function $$(s, r){ return [].slice.call((r || D).querySelectorAll(s)); }
   function cree(nom, attrs, parent){ var e = D.createElementNS(NS, nom); for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function el(t, c, h){ var e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
@@ -2130,7 +2143,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     ordre.forEach(function(k){ valeurs(champs[k]).forEach(function(v){ if (etiquettes.indexOf(v) < 0) { etiquettes.push(v); textes[v] = libelle(champs[k], v); } }); });
     function tx(v){ return textes[v] || v; }
     var reutil = !!conf.reutilisables;
-    var dispo = "", k = 1, zone, svg, calque, reserve, msg, papier;
+    var dispo = "", k = 1, zone, defile, svg, calque, reserve, msg, papier;
 
     racine.classList.add("cac-pret");
     zone = el("div", "cac-dessin"); zone.setAttribute("role", corrige ? "img" : "group");
@@ -2140,8 +2153,10 @@ body.ms .cac-reserve{--cac-bas:84px}
     reserve = el("div", "cac-reserve");
     papier = el("p", "cac-papier pp-papier");
     var q = racine.querySelector(".cac-questions");
-    if (corrige) { racine.appendChild(zone); msg.hidden = reserve.hidden = papier.hidden = true; }
-    else { racine.insertBefore(zone, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
+    defile = el("div", "cac-defile"); defile.appendChild(zone);         // le cadre qui défile de côté au téléphone (n°376)
+    defile.setAttribute("data-cel-nom", corrige ? "Le schéma corrigé, qui défile de côté" : "Le schéma à compléter, qui défile de côté");
+    if (corrige) { racine.appendChild(defile); msg.hidden = reserve.hidden = papier.hidden = true; }
+    else { racine.insertBefore(defile, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
     papier.innerHTML = "<b>Les étiquettes à écrire dans les cases" + (reutil ? " (une étiquette peut servir plusieurs fois)" : "") + "&nbsp;:</b> " + etiquettes.map(function(v){ return esc(tx(v)); }).join(" · ");
 
     function correspond(m, e, partie){
@@ -2159,13 +2174,20 @@ body.ms .cac-reserve{--cac-bas:84px}
 
     function rendre(){
       var w = racine.clientWidth; if (!w) return;
-      var nd = w >= (dessin.seuil || DEFAUT.large.seuil) && dessin.large ? "large" : "etroit";
-      var G = fusion(DEFAUT[nd], dessin[nd]); G.tailles = fusion(DEFAUT[nd].tailles, (dessin[nd] || {}).tailles);
-      var V = (conf.vue && conf.vue[nd]) || G.vue, larg = nd === "etroit" ? Math.min(w, G.max) : w;
+      var nd = "large";                                   // une seule disposition, en ligne (n°376)
+      var G = fusion(DEFAUT.large, dessin.large); G.tailles = fusion(DEFAUT.large.tailles, (dessin.large || {}).tailles);
+      var V = (conf.vue && conf.vue.large) || G.vue, mini = Infinity, t;
+      for (t in G.tailles) if (G.tailles[t] > 0) mini = Math.min(mini, G.tailles[t]);
+      /* trop étroit pour un texte de 10 px, le dessin prend la largeur où son plus petit texte fait 12 px, et son cadre défile */
+      var place = defile.clientWidth || w, deborde = place < Math.min(SEUIL, Math.ceil(V[2] * PLANCHER / mini)) - 1;
+      var larg = deborde ? Math.ceil(V[2] * LISIBLE / mini) : place;
       k = larg / V[2]; dispo = nd;
-      zone.className = "cac-dessin cac-" + nd;
+      zone.className = "cac-dessin cac-large cel-contenu";
       /* le dessin se règle sur sa largeur (unités de conteneur) : il garde ses proportions à l'écran comme sur le papier */
-      zone.style.width = nd === "etroit" ? "min(100%, " + G.max + "px)" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      zone.style.width = deborde ? larg + "px" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      defile.classList.toggle("cac-defile-actif", deborde);
+      if (deborde && window.ChaineEnLigne) window.ChaineEnLigne.suivre(defile);
+      if (defile._celMaj) defile._celMaj();
       zone.innerHTML = "";
       svg = cree("svg", {viewBox: V.join(" "), width: "100%", height: "100%", "aria-hidden": "true", focusable: "false", "class": "cac-traits"}, zone);
       var defs = cree("defs", {}, svg);
@@ -2264,7 +2286,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     }
     function dire(t){ msg.textContent = t || ""; }
     function premiereVide(){ var c = ordre.filter(function(x){ return !lireV(champs[x]); })[0]; return c ? zone.querySelector('[data-cle="' + c + '"]') : null; }
-    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "nearest"}); }
+    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "center"}); }
     function poser(cle, v){
       var f = champs[cle]; if (!f || etat(f) === "juste") return;
       if (!reutil && v) ordre.forEach(function(o){ if (o !== cle && lireV(champs[o]) === v && etat(champs[o]) !== "juste") { ecrire(champs[o], null); champs[o].classList.remove("ms-faux"); } });
@@ -2364,7 +2386,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   window.addEventListener("load", function(){ $$(".cac").forEach(function(r){ if (r._cac) r._cac.rendre(); }); });
 })();
 </script>
-<!-- chaine-a-completer v1 : fin -->
+<!-- chaine-a-completer v2 : fin -->
 <style id="css-qcm-grille">
 /* grilles_radio.py (08/11/2026) : des questions qui partagent leurs réponses se lisent en grille — les réponses une
    fois, lettrées ; chaque question, une rangée de lettres. La valeur de chaque bouton est le texte de la réponse. */
@@ -2631,6 +2653,93 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.css, posée par poser.py.
+   Une chaîne se lit de gauche à droite sur tous les écrans : quand elle est plus large que l'écran, elle garde sa
+   taille et son cadre (.cel) défile de côté ; la page, elle, ne défile pas (n°370). */
+.cel{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;max-width:100%}
+.cel:focus-visible{outline:3px solid #61dafb;outline-offset:-3px}
+/* ce qui dépasse se devine : le bord du côté où la chaîne continue s'estompe (pas quand le cadre a le focus) */
+.cel.cel-d{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.cel.cel-g{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+.cel.cel-g.cel-d{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+                 mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.cel:focus-visible{-webkit-mask-image:none;mask-image:none}
+.cel-indice{display:none;margin:4px 0 10px;font-size:.88em;line-height:1.35;color:var(--sub,#9aa5b8)}
+.cel.cel-deborde+.cel-indice{display:block}
+@media print{
+  .cel{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .cel>svg,.cel>.cel-contenu{min-width:0!important;width:100%!important}
+  .cel-indice{display:none!important}
+}
+</style>
+<script>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.js, posée par poser.py.
+   Ne pas la modifier dans une page.
+
+   Pascal, 03/12/2026 : « adopter une seule convention, la chaîne d'énergie doit être horizontale : si on leur montre
+   des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi faire ». Une chaîne se lit donc
+   de gauche à droite partout, comme au brevet et dans les manuels, téléphone compris. Au téléphone, elle garde une
+   taille lisible et son cadre défile de côté.
+
+   Ce script prend chaque cadre `.cel` de la page (ou celui qu'un moteur lui confie) :
+     · il le rend atteignable au clavier (tabindex 0, rôle « region », un nom) : on le fait défiler avec les flèches ;
+     · il pose dessous une phrase, visible seulement quand la chaîne dépasse : « fais-la glisser, ou tourne ton
+       téléphone » ;
+     · il marque le côté où la chaîne continue (classes cel-g, cel-d : le bord s'estompe).
+   API : ChaineEnLigne.suivre(cadre) ; ChaineEnLigne.montrer(cadre, x0, x1) amène la plage [x0, x1] (en px, dans le
+   contenu du cadre) au milieu, en douceur sauf sous « mouvement réduit » ; ChaineEnLigne.tout(racine). */
+(function(){
+  "use strict";
+  if (window.ChaineEnLigne) return;
+  var INDICE = "⟷ La chaîne est plus large que ton écran : fais-la glisser de côté, ou tourne ton téléphone pour la voir en entier.";
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+
+  function suivre(f){
+    if (!f || f._cel) return;
+    f._cel = true;
+    f.classList.add("cel");
+    if (!f.hasAttribute("tabindex")) f.tabIndex = 0;
+    if (!f.getAttribute("role")) f.setAttribute("role", "region");
+    if (!f.getAttribute("aria-label") && !f.getAttribute("aria-labelledby"))
+      f.setAttribute("aria-label", f.getAttribute("data-cel-nom") || "Le schéma des chaînes, qui défile de côté");
+    var p = f.nextElementSibling;
+    if (!p || !p.classList.contains("cel-indice")) {
+      p = document.createElement("p"); p.className = "cel-indice"; p.textContent = INDICE;
+      f.parentNode.insertBefore(p, f.nextSibling);
+    }
+    function maj(){
+      var deborde = f.scrollWidth > f.clientWidth + 2;
+      f.classList.toggle("cel-deborde", deborde);
+      f.classList.toggle("cel-g", deborde && f.scrollLeft > 2);
+      f.classList.toggle("cel-d", deborde && f.scrollLeft + f.clientWidth < f.scrollWidth - 2);
+    }
+    f.addEventListener("scroll", maj, {passive: true});
+    if (window.ResizeObserver) { var ro = new ResizeObserver(maj); ro.observe(f); if (f.firstElementChild) ro.observe(f.firstElementChild); }
+    else window.addEventListener("resize", maj);
+    f._celMaj = maj;
+    maj();
+  }
+
+  function montrer(f, x0, x1){
+    if (!f || f.scrollWidth <= f.clientWidth + 2) return;
+    var cible = Math.max(0, Math.min(f.scrollWidth - f.clientWidth, (x0 + x1) / 2 - f.clientWidth / 2));
+    if (Math.abs(cible - f.scrollLeft) < 2) return;
+    if (f.scrollTo) f.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else f.scrollLeft = cible;
+  }
+
+  function tout(racine){ [].forEach.call((racine || document).querySelectorAll(".cel"), suivre); }
+
+  window.ChaineEnLigne = {suivre: suivre, montrer: montrer, tout: tout, indice: INDICE};
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ tout(); });
+  else tout();
+})();
+</script>
+<!-- chaine-en-ligne : fin -->
 </head>
 <body>
 
@@ -3725,64 +3834,55 @@ majEssentiel(); majBandeau();
 <script>
 /* Le dessin de la chaîne d'énergie de l'indicateur du hall, pour la chaîne à compléter (_outils/chaine_a_completer/) :
    les cinq sources possibles (ALIMENTER), la carte qui distribue, la DEL qui convertit. L'énergie stockée s'écrit sous
-   son composant (règle d'or n°310) ; celle qui arrive du dehors, sur la flèche qui entre. En ligne à partir de 760 px,
-   en colonne au téléphone. */
+   son composant (règle d'or n°310) ; celle qui arrive du dehors, sur la flèche qui entre. En ligne sur tous les
+   écrans (n°376) : au téléphone, le cadre défile de côté. */
 window.CAC_DESSINS = window.CAC_DESSINS || {};
 window.CAC_DESSINS.hall = (function(){
   var JAUNE = "#ffd66b", CYAN = "#61dafb", VIOLET = "#c68ef2";
   var Y = [60, 210, 360, 510, 660];                     // le haut des cinq blocs de source, en ligne
-  var YE = [52, 182, 312, 442, 572];                    // en colonne
-  function source(id, composant, stock, i, etroitComposant){
+  function source(id, composant, stock, i){
     var b = {id: id, type: "bloc", fonction: "ALIMENTER", composant: composant, couleur: JAUNE,
-             large: {x: 250, y: Y[i], l: 230}, etroit: {x: 200, y: YE[i], l: 170}};
-    if (etroitComposant) b.etroit.composant = etroitComposant;
+             large: {x: 250, y: Y[i], l: 230}};
     if (stock) b.stock = stock;
     return b;
   }
   function versCarte(i){
     var f = {id: "elec" + i, type: "fleche", nature: "energie", texte: "",
-             large: {points: [[480, Y[i] + 35], [540, Y[i] + 35], [540, 395], [716, 395]], ex: 628, ey: 385, ancre: "bas", lt: 10},
-             etroit: {points: [[370, YE[i] + 22], [404, YE[i] + 22], [404, 690], [285, 690], [285, 712]], ex: 344, ey: 682, ancre: "bas", lt: 10}};
-    if (i === 2) { f.texte = "énergie\nélectrique"; f.large.lt = 160; f.etroit.lt = 118; f.etroit.texte = "énergie électrique"; }
+             large: {points: [[480, Y[i] + 35], [540, Y[i] + 35], [540, 395], [716, 395]], ex: 628, ey: 385, ancre: "bas", lt: 10}};
+    if (i === 2) { f.texte = "énergie\nélectrique"; f.large.lt = 160; }
     return f;
   }
   return {
-    seuil: 760,
     large: {vue: [0, 0, 1480, 812]},
-    etroit: {vue: [0, 0, 440, 980], max: 520},
     elements: [
       {id: "titre", type: "titre", texte: "L'INDICATEUR DU HALL : d'où vient l'énergie, où elle va", couleur: JAUNE,
-       large: {x: 20, y: 12}, etroit: {x: 10, y: 8, texte: "L'INDICATEUR DU HALL :\nd'où vient l'énergie, où elle va"}},
+       large: {x: 20, y: 12}},
       source("pile9", "Pile 9 V alcaline", "énergie chimique", 0),
       source("aa", "4 piles AA alcalines", "énergie chimique", 1),
       source("accu", "Accu Li-ion 18650", "énergie chimique", 2),
-      source("secteur", "Secteur, adaptateur USB", null, 3, "Secteur,\nadaptateur USB"),
+      source("secteur", "Secteur, adaptateur USB", null, 3),
       source("panneau", "Panneau solaire\n1 W + accu", null, 4),
       {id: "reseau", type: "texte", texte: "Le réseau\nélectrique", gras: true,
-       large: {x: 60, y: Y[3] + 35, ancre: "centre", l: 120}, etroit: {x: 48, y: YE[3] + 22, ancre: "centre", l: 96}},
+       large: {x: 60, y: Y[3] + 35, ancre: "centre", l: 120}},
       {id: "entree-secteur", type: "fleche", nature: "energie", texte: "énergie électrique",
-       large: {points: [[122, Y[3] + 35], [246, Y[3] + 35]], ex: 184, ey: Y[3] + 26, ancre: "bas", lt: 124},
-       etroit: {points: [[100, YE[3] + 22], [196, YE[3] + 22]], ex: 148, ey: YE[3] + 12, ancre: "bas", lt: 96}},
+       large: {points: [[122, Y[3] + 35], [246, Y[3] + 35]], ex: 184, ey: Y[3] + 26, ancre: "bas", lt: 124}},
       {id: "soleil", type: "texte", texte: "Le soleil", gras: true,
-       large: {x: 60, y: Y[4] + 35, ancre: "centre", l: 120}, etroit: {x: 48, y: YE[4] + 22, ancre: "centre", l: 96}},
+       large: {x: 60, y: Y[4] + 35, ancre: "centre", l: 120}},
       {id: "entree-soleil", type: "fleche", nature: "energie", texte: "énergie lumineuse",
-       large: {points: [[122, Y[4] + 35], [246, Y[4] + 35]], ex: 184, ey: Y[4] + 26, ancre: "bas", lt: 124},
-       etroit: {points: [[100, YE[4] + 22], [196, YE[4] + 22]], ex: 148, ey: YE[4] + 12, ancre: "bas", lt: 96}},
+       large: {points: [[122, Y[4] + 35], [246, Y[4] + 35]], ex: 184, ey: Y[4] + 26, ancre: "bas", lt: 124}},
       versCarte(0), versCarte(1), versCarte(2), versCarte(3), versCarte(4),
       {id: "carte", type: "bloc", fonction: "DISTRIBUER", composant: "Carte Arduino UNO\n(elle allume la DEL)", couleur: CYAN,
-       large: {x: 720, y: 360, l: 220}, etroit: {x: 195, y: 714, l: 180, composant: "Carte Arduino UNO"}},
+       large: {x: 720, y: 360, l: 220}},
       {id: "vers-del", type: "fleche", nature: "energie", texte: "énergie\nélectrique",
-       large: {points: [[940, 395], [1040, 395]], ex: 990, ey: 385, ancre: "bas", lt: 100},
-       etroit: {points: [[285, 780], [285, 814]], ex: 275, ey: 797, ancre: "gauche", lt: 110, texte: "énergie électrique"}},
+       large: {points: [[940, 395], [1040, 395]], ex: 990, ey: 385, ancre: "bas", lt: 100}},
       {id: "del", type: "bloc", fonction: "CONVERTIR", composant: "DEL indicatrice", couleur: VIOLET,
-       large: {x: 1044, y: 360, l: 200}, etroit: {x: 195, y: 818, l: 180}},
+       large: {x: 1044, y: 360, l: 200}},
       {id: "sortie", type: "fleche", nature: "energie", texte: "énergie lumineuse",
-       large: {points: [[1244, 395], [1364, 395]], ex: 1304, ey: 385, ancre: "bas", lt: 116},
-       etroit: {points: [[285, 884], [285, 920]], ex: 275, ey: 902, ancre: "gauche", lt: 130}},
+       large: {points: [[1244, 395], [1364, 395]], ex: 1304, ey: 385, ancre: "bas", lt: 116}},
       {id: "hall", type: "texte", texte: "Le hall voit\nla lumière", gras: true,
-       large: {x: 1422, y: 395, ancre: "centre", l: 110}, etroit: {x: 285, y: 940, ancre: "centre", l: 240, texte: "Le hall voit la lumière"}},
+       large: {x: 1422, y: 395, ancre: "centre", l: 110}},
       {id: "unites", type: "texte", texte: "Unités : V (volts) · W (watts)",
-       large: {x: 1260, y: 790, ancre: "centre", l: 360}, etroit: {x: 220, y: 966, ancre: "centre", l: 300}}
+       large: {x: 1260, y: 790, ancre: "centre", l: 360}}
     ]
   };
 })();

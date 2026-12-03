@@ -455,11 +455,13 @@ def book():
 def _book_deux_chaines(complete):
     """Book Train : les deux chaînes, à lire PENDANT la question (règle d'or n°331, demande de Pascal du 15/11/2026 :
     « à cette question, l'élève ne visualise pas la chaîne d'énergie et d'information »).
-    Disposition étroite (n°310, piège 8) : elle tient dans la colonne du schéma à côté des questions, et s'agrandit au
-    doigt sur téléphone. L'information en haut (trois blocs), l'énergie en bas (quatre blocs, de haut en bas), l'ordre
-    qui descend et arrive sur DISTRIBUER. La version des questions est muette sur les énergies (ce que 2.1 et 2.2
-    demandent) ; la version complète va dans la correction."""
-    W, H = 770, 1275
+    En ligne, comme toutes les chaînes du site (règle d'or n°376, 03/12/2026 — avant, une colonne : l'énergie se lisait
+    de haut en bas). L'information en haut (trois blocs, de gauche à droite), l'énergie en bas (quatre blocs, de gauche à
+    droite), l'ordre qui descend de COMMUNIQUER et arrive sur DISTRIBUER, par un trajet qui ne traverse aucun texte. La
+    version des questions est muette sur les énergies (ce que 2.1 et 2.2 demandent) ; la version complète va dans la
+    correction. Dès 1 000 px, la page la montre sur toute la largeur, au-dessus des questions ; au téléphone, elle
+    s'agrandit au doigt."""
+    W, H = 1640, 790
     if complete:
         entree = 'Réseau du bâtiment : énergie\nélectrique alternative (480 V ~)'
         energies = ['Énergie électrique\ncontinue (24 V ⎓)', 'Énergie électrique\ncontinue, modulée (24 V ⎓)',
@@ -471,40 +473,45 @@ def _book_deux_chaines(complete):
         entree = 'Réseau du bâtiment\nénergie : ?'
         energies = ['énergie : ?'] * 4
         resume = 'Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver.'
-    d = Diagram('Book Train : l’information (en haut)\ncommande l’énergie (en bas)',
-        CONVENTION + ' En haut, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur '
+    d = Diagram('Book Train : l’information (en haut) commande l’énergie (en bas)',
+        CONVENTION + ' En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur '
         'et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, '
-        'écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, la chaîne d’énergie, de haut '
-        'en bas : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), '
+        'écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : '
+        'ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), '
         'CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. ' + resume, H, W)
-    # ── en haut : la chaîne d'information
-    d.section(132, 'CHAÎNE D’INFORMATION — en haut : elle décide', CYAN)
-    d.arrow([(120, 158), (120, 196)], CYAN, 'Demande du lecteur, position du wagonnet', 136, 184, lanchor='start')
-    for x, f, comp, col in [(20, 'ACQUÉRIR', 'Terminal de commande\nCapteurs du rail', CYAN),
-                            (275, 'TRAITER', 'Automate et serveur\nDestination\nprogrammée', VIOLET),
-                            (530, 'COMMUNIQUER', 'Ordres au variateur\nÉcran du comptoir', GREEN)]:
-        d.block(x, 200, f, comp, col, w=212, csize=20)
-    d.arrow([(234, 238), (271, 238)], CYAN)
-    d.arrow([(489, 238), (526, 238)], CYAN)
-    # ── l'ordre descend (par la droite, sans traverser un texte) et arrive sur DISTRIBUER
-    xs, yb = 205, [486, 646, 806, 966]          # la chaîne d'énergie, de haut en bas
-    yd = yb[1] + 38
-    d.arrow([(744, 238), (754, 238), (754, yd), (xs + 214, yd)], GREEN, 'Ordres : démarrer,\nralentir, arrêter', 740, yd - 48, dashed=True, lanchor='end')
-    # ── en bas : la chaîne d'énergie
-    d.section(412, 'CHAÎNE D’ÉNERGIE — en bas : elle obéit', ORANGE)
-    cx = xs + 105
-    d.arrow([(cx, 424), (cx, 480)], ORANGE, entree, cx + 16, 446, lanchor='start')
-    for y, f, comp, col in zip(yb, ['ALIMENTER', 'DISTRIBUER', 'CONVERTIR', 'TRANSMETTRE'],
+    # ── en haut : la chaîne d'information, de gauche à droite
+    d.section(118, 'CHAÎNE D’INFORMATION — en haut : elle décide', CYAN)
+    yi = 168                                     # le haut des blocs d'information
+    d.arrow([(20, yi + 50), (220, yi + 50)], CYAN, 'Demande du lecteur,\nposition du wagonnet', 20, yi - 2, lanchor='start')
+    xi = [(230, 'ACQUÉRIR', 'Terminal de commande\nCapteurs du rail', CYAN),
+          (620, 'TRAITER', 'Automate et serveur\nDestination\nprogrammée', VIOLET),
+          (1010, 'COMMUNIQUER', 'Ordres au variateur\nÉcran du comptoir', GREEN)]
+    for x, f, comp, col in xi:
+        d.block(x, yi, f, comp, col, w=230, csize=20)
+    d.arrow([(466, yi + 38), (610, yi + 38)], CYAN)    # 6 px d'air au départ, 10 au bout : aucune pointe ne touche un bloc
+    d.arrow([(856, yi + 38), (1000, yi + 38)], CYAN)
+    # ── en bas : la chaîne d'énergie, de gauche à droite
+    ye = 498                                     # le haut des blocs d'énergie
+    xe, le = [230, 570, 910, 1250], 200          # quatre blocs de 200, des flèches entre eux
+    cx_dist = xe[1] + le / 2
+    # ── l'ordre descend : il sort de COMMUNIQUER par la droite, passe sous les composants, arrive sur DISTRIBUER
+    yo = 360
+    d.arrow([(1246, yi + 38), (1290, yi + 38), (1290, yo), (cx_dist, yo), (cx_dist, ye - 10)], GREEN,
+            'Ordres : démarrer,\nralentir, arrêter', 1306, yi + 96, dashed=True, lanchor='start')
+    d.section(396, 'CHAÎNE D’ÉNERGIE — en bas : elle obéit', ORANGE)
+    ya, yl = ye + 38, ye - 52                    # la ligne des flèches ; la première ligne de leurs étiquettes
+    d.arrow([(20, ya), (xe[0] - 10, ya)], ORANGE, entree, 20, yl, lanchor='start')
+    for x, f, comp, col in zip(xe, ['ALIMENTER', 'DISTRIBUER', 'CONVERTIR', 'TRANSMETTRE'],
                                ['Convertisseur\n480 V ~ / 24 V ⎓\nRail qui alimente', 'Armoire :\ncontacteurs,\nrelais, variateur',
                                 'Moteur électrique\n24 V ⎓', 'Réducteur\net galets'], [YELLOW, CYAN, VIOLET, GREEN]):
-        d.block(xs, y, f, comp, col, csize=20, cpos='left')
+        d.block(x, ye, f, comp, col, w=le, csize=20)
     for i, lab in enumerate(energies):
-        y0 = yb[i] + 78
-        y1 = yb[i + 1] - 6 if i < 3 else y0 + 70
-        d.arrow([(cx, y0), (cx, y1)], ORANGE, lab, cx + 16, y0 + 30, lanchor='start')
-    d.text(cx, yb[3] + 180, 'Déplacer le wagonnet', WHITE, 22, True)
-    d.text(W / 2, H - 70, 'L’information en haut, l’énergie en bas : l’ordre descend.', BLUE, 18)
-    d.text(W / 2, H - 40, 'Schéma original CC0 — séquence « Book Train ».', BLUE, 16)
+        x0 = xe[i] + le + 6
+        x1 = xe[i + 1] - 10 if i < 3 else W - 40
+        d.arrow([(x0, ya), (x1, ya)], ORANGE, lab, (x0 + x1) / 2 if i < 3 else W - 14, yl, lanchor='middle' if i < 3 else 'end')
+    d.text(W - 90, ye + 128, 'Déplacer\nle wagonnet', WHITE, 22, True)
+    d.text(W / 2, H - 58, 'L’information en haut, l’énergie en bas : l’ordre descend.', BLUE, 18)
+    d.text(W / 2, H - 28, 'Schéma original CC0 — séquence « Book Train ».', BLUE, 16)
     nom = 'chaines_book-train_complete.svg' if complete else 'chaines_book-train_question.svg'
     d.save(C4 / '4e/4e_C4.1_book-train/Images' / nom)
 
@@ -683,7 +690,38 @@ def volet():
     d.text(800,750,PIED_CONVENTION,BLUE,19)
     d.save(C4/'3e/3e_C4.1/Images/chaine_volet_anticyclone.svg')
 
-FIGURES = {f.__name__: f for f in (lampadaire, jardin, gabarit, gabarit_muet, gabarit_corrige, station, ecall, trois_cas, book, jardin_programme, arrosage, barriere, book_deux_chaines, volet)}
+def ventilateur():
+    """5e_C4.1, corrigé du défi maison (n°336) : la chaîne d'énergie du ventilateur, l'exemple 1. Faite main jusqu'au
+    03/12/2026, en colonne ; redessinée EN LIGNE par ce générateur (règle d'or n°376 : une chaîne se lit de gauche à
+    droite, comme au brevet). Une partie de l'énergie se perd en chaleur : une flèche en pointillés, à part."""
+    W, H = 1640, 560
+    d = Diagram('Exemple : la chaîne d’énergie du ventilateur',
+        'Chaîne d’énergie à lire de gauche à droite. En entrée, l’énergie électrique du réseau. Premier bloc ALIMENTER : la prise '
+        'et le câble ; flèche : énergie électrique. Deuxième bloc DISTRIBUER : l’interrupteur et le sélecteur de vitesse ; flèche : '
+        'énergie électrique. Troisième bloc CONVERTIR : le moteur électrique ; une flèche en pointillés part vers le bas : de '
+        'l’énergie thermique perdue, le moteur chauffe ; flèche suivante : énergie cinétique, la rotation. Quatrième bloc '
+        'TRANSMETTRE : l’axe et l’hélice ; flèche de sortie : énergie cinétique. L’action finale : brasser l’air.', H, W)
+    y, xe, le = 190, [250, 590, 930, 1270], 210
+    ya, yl = y + 38, y - 52
+    d.arrow([(20, ya), (xe[0] - 10, ya)], ORANGE, 'Énergie électrique\ndu réseau', 20, yl, lanchor='start')
+    for x, f, comp, col in zip(xe, ['ALIMENTER', 'DISTRIBUER', 'CONVERTIR', 'TRANSMETTRE'],
+                               ['La prise\net le câble', 'L’interrupteur,\nle sélecteur de vitesse', 'Le moteur\nélectrique',
+                                'L’axe et l’hélice'], [YELLOW, CYAN, VIOLET, GREEN]):
+        d.block(x, y, f, comp, col, w=le, csize=20)
+    for i, lab in enumerate(['Énergie\nélectrique', 'Énergie\nélectrique', 'Énergie cinétique\n(rotation)']):
+        x0, x1 = xe[i] + le + 6, xe[i + 1] - 10
+        d.arrow([(x0, ya), (x1, ya)], ORANGE, lab, (x0 + x1) / 2, yl)
+    d.arrow([(xe[3] + le + 6, ya), (W - 40, ya)], ORANGE, 'Énergie\ncinétique', W - 14, yl, lanchor='end')
+    d.text(W - 90, y + 128, 'Brasser l’air', WHITE, 22, True)
+    # la chaleur perdue : à part, en pointillés, sous le bloc CONVERTIR, à droite de son composant
+    d.arrow([(xe[2] + le - 20, y + 82), (xe[2] + le - 20, y + 210)], ORANGE, 'Énergie thermique perdue\n(le moteur chauffe)',
+            xe[2] + le - 4, y + 178, dashed=True, lanchor='start')
+    d.text(W / 2, H - 58, 'La fonction dans le bloc · le composant dessous · la forme d’énergie sur chaque flèche.', BLUE, 18)
+    d.text(W / 2, H - 28, 'Schéma original CC0 — séquence « Lampadaire intelligent », défi maison.', BLUE, 16)
+    d.save(C4 / '5e/5e_C4.1/Images/chaine_ventilateur_corrige.svg')
+
+
+FIGURES = {f.__name__: f for f in (lampadaire, jardin, gabarit, gabarit_muet, gabarit_corrige, station, ecall, trois_cas, book, jardin_programme, arrosage, barriere, book_deux_chaines, volet, ventilateur)}
 
 if __name__=='__main__':
     import sys

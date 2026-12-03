@@ -15,7 +15,7 @@ import re
 import sys
 
 ICI = pathlib.Path(__file__).resolve().parent
-VERSION = "v1"
+VERSION = "v2"
 DEBUT = "<!-- chaine-a-completer %s : début — les étiquettes posées dans le schéma des chaînes ; source unique : " \
         "_outils/chaine_a_completer/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION
 FIN = "<!-- chaine-a-completer %s : fin -->" % VERSION

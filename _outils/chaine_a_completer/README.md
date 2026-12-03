@@ -27,19 +27,22 @@ chaînes, et qu'il y manipule.
   toujours ces groupes. Sans JavaScript, les groupes restent visibles.
 - **Le mode mission** voit l'étape comme un écran : il vérifie les groupes, laisse les justes, rend les fausses à la
   réserve (classe `ms-origine`) et dit leur pourquoi ; le dessin suit leurs marques (✓, ✗).
-- **Deux dispositions** : en ligne à partir de 760 px, en colonne au téléphone (le dessin prend toute la largeur de
-  l'écran ; la réserve tient sur une ligne qui défile de côté). Une étape peut recadrer la colonne sur la seule
-  chaîne travaillée (`vue`).
+- **Une seule disposition, en ligne** (règle d'or n°376, 03/12/2026) : la chaîne se lit de gauche à droite sur tous
+  les écrans. Au téléphone, le dessin garde une taille lisible (son plus petit texte à 12 px) et son cadre défile de
+  côté ; il ne défile pas tant que ce texte garde 10 px. Une phrase sous le cadre le dit (« fais-la glisser, ou tourne
+  ton téléphone ») ; la case de l'étape est amenée au milieu du cadre. Le cadre vient du bloc commun
+  `_outils/chaine_en_ligne/`, posé par `_outils/chaine_en_ligne/poser.py --site`. Une étape peut recadrer le dessin
+  sur la seule chaîne travaillée (`vue: {large: [x, y, l, h]}`).
 - **Sur le papier** : le dessin, en encre, avec ce que l'élève a posé ; les cases vides sont des cases à remplir au
   stylo ; la liste des étiquettes est écrite dessous.
 
 ## Écrire une étape
 
-1. Le dessin, une fois par page, dans un `<script>` : `window.CAC_DESSINS.<nom> = {seuil, large: {vue}, etroit:
-   {vue, max}, elements: [...]}`. Le mode d'emploi des éléments (titre, bloc, flèche, texte) est en tête de
-   `chaine.js`. Modèle : le lampadaire, `5e_C4.1`. Une flèche peut aussi être un simple branchement, sans flux
-   (`nature: "lien"`, gris pointillé : le Base Shield du jardin, `4e_C7.5`) ; un bloc étroit peut réduire sa fonction
-   (`tf`, la taille en unités du dessin).
+1. Le dessin, une fois par page, dans un `<script>` : `window.CAC_DESSINS.<nom> = {large: {vue}, elements: [...]}`
+   (plus de géométrie `etroit` depuis le 03/12/2026 : `_outils/controle_chaines_en_ligne.py` la refuse).
+   Le mode d'emploi des éléments (titre, bloc, flèche, texte) est en tête de `chaine.js`. Modèle : le lampadaire,
+   `5e_C4.1`. Une flèche peut aussi être un simple branchement, sans flux (`nature: "lien"`, gris pointillé : le Base
+   Shield du jardin, `4e_C7.5`) ; un bloc peu large peut réduire sa fonction (`tf`, la taille en unités du dessin).
 2. À la place des questions :
 
 ```html

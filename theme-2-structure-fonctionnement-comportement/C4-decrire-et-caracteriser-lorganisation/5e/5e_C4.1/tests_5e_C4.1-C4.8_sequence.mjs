@@ -476,6 +476,9 @@ const anim = await p.evaluate(sel => {
   for (let k = 1; k <= 9; k++) voix.push('Audio/chaines_lampadaire_etape' + k);
   return { dansS2: !!b && s2.contains(b), avantAct2: !!b && !!(b.compareDocumentPosition(document.getElementById('act2')) & Node.DOCUMENT_POSITION_FOLLOWING),
     dispo: document.getElementById('chlDessin').getAttribute('data-dispo'), blocs: document.querySelectorAll('#chlDessin .chx-bloc').length,
+    defile: (bo => bo.scrollWidth > bo.clientWidth + 2 && bo.classList.contains('cel') && bo.getAttribute('role') === 'region' && bo.tabIndex === 0)(document.getElementById('chlBoite')),
+    lisible: (s => Math.min(...[...s.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize) * s.getBoundingClientRect().width / s.viewBox.baseVal.width)))(document.getElementById('chlDessin')),
+    bandeau: !document.getElementById('chlBandeau').hidden,
     volet: !!vol && !vol.classList.contains('ouvert') && document.getElementById('chlFixeCorps').getBoundingClientRect().height === 0
       && !!vol.querySelector('object[data="Images/chaines_energie_information_lampadaire.svg"]'),
     objetHorsVolet: [...document.querySelectorAll('object[data="Images/chaines_energie_information_lampadaire.svg"]')].filter(o => !o.closest('#chlFixe')).length,
@@ -484,8 +487,8 @@ const anim = await p.evaluate(sel => {
 const voixManquantes = [];
 for (let k = 1; k <= 9; k++) for (const e of ['.ogg', '.mp3'])
   if (!fs.existsSync(path.join(ICI, 'Audio', 'chaines_lampadaire_etape' + k + e))) voixManquantes.push(k + e);
-ok('41 · séance 2 : les deux chaînes animées, avant l\'activité 2, « Étape 1 / 9 », huit blocs ; à 390 px, en colonne, sans défilement de côté ; le schéma fixe dans un volet replié ; neuf prises de voix',
-   anim.dansS2 && anim.avantAct2 && (await cpt()) === 'Étape 1 / 9' && anim.blocs === 8 && anim.dispo === 'etroit' && !anim.large
+ok('41 · séance 2 : les deux chaînes animées, avant l\'activité 2, « Étape 1 / 9 », huit blocs ; à 390 px, EN LIGNE (n°376) : textes ≥ 12 px, la boîte défile de côté (atteignable au clavier), la page non, le dehors en bandeau ; le schéma fixe dans un volet replié ; neuf prises de voix',
+   anim.dansS2 && anim.avantAct2 && (await cpt()) === 'Étape 1 / 9' && anim.blocs === 8 && anim.dispo === 'large' && anim.defile && anim.lisible >= 11.9 && anim.bandeau && !anim.large
    && anim.volet && anim.objetHorsVolet === 0 && voixManquantes.length === 0,
    JSON.stringify(anim) + (voixManquantes.length ? ' · voix absentes : ' + voixManquantes.join(' ') : ''));
 for (let k = 1; k < 4; k++) { await p.click(`${SEL} [data-lpp="suiv"]`); await p.waitForTimeout(80); }
@@ -665,20 +668,21 @@ ok('50 · à l\'impression : les menus disparaissent, le cadre de la chaîne s\'
    !papier.reglages && papier.cadre && !papier.bouton && papier.fond === 'rgb(255, 255, 255)' && papier.bloc === 'rgb(255, 255, 255)' && papier.encre && papier.texte && papier.consigne,
    JSON.stringify(papier));
 
-/* À 390 px : la colonne, sans défilement de côté ; le dessin reste sous les yeux pendant qu'on remplit, et défile jusqu'à la pièce touchée. */
+/* À 390 px : la chaîne en ligne (n°376), son cadre défile de côté, la page non ; le dessin reste sous les yeux pendant qu'on
+   remplit, et défile de côté jusqu'à la pièce touchée. */
 await q.setViewportSize({ width: 390, height: 844 }); await q.waitForTimeout(300);
 await q.focus('#bmC4'); await q.waitForTimeout(700);
 const etroit2 = await q.evaluate(() => {
   const bo = document.getElementById('bmBoite'), s = document.getElementById('bmDessin'), k = s.getBoundingClientRect().width / s.viewBox.baseVal.width;
   const h = sel => [...document.querySelectorAll(sel)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height));
-  const b4 = s.querySelector('[data-id="b4-E"] .chx-cadre').getBoundingClientRect(), rb = bo.getBoundingClientRect();
+  const b4 = s.querySelector('[data-id="b4-L"] .chx-cadre').getBoundingClientRect(), rb = bo.getBoundingClientRect();
   return { dispo: s.getAttribute('data-dispo'), large: document.documentElement.scrollWidth > innerWidth + 1, colle: getComputedStyle(bo).position === 'sticky',
-           vise: b4.top >= rb.top - 1 && b4.bottom <= rb.bottom + 1, defile: bo.scrollTop > 0,
+           vise: b4.left >= rb.left - 1 && b4.right <= rb.right + 1, defile: bo.scrollWidth > bo.clientWidth + 2 && bo.scrollLeft > 0,
            min: Math.min(...[...s.querySelectorAll('text')].map(t => parseFloat(getComputedStyle(t).fontSize) * k)),
            cibles: Math.min(...h('#bmChaine input'), ...h('#bmChaine select'), ...h('#bmVerifier')) };
 });
-ok('51 · à 390 px : la chaîne en colonne, sans défilement de côté, textes ≥ 12 px ; le dessin reste collé sous les yeux et défile jusqu\'au bloc qu\'on remplit ; cases et bouton de 44 px',
-   etroit2.dispo === 'etroit' && !etroit2.large && etroit2.colle && etroit2.vise && etroit2.defile && etroit2.min >= 12 && etroit2.cibles >= 44, JSON.stringify(etroit2));
+ok('51 · à 390 px : la chaîne EN LIGNE (n°376), textes ≥ 12 px, son cadre défile de côté et la page non ; le dessin reste collé sous les yeux et défile jusqu\'au bloc qu\'on remplit ; cases et bouton de 44 px',
+   etroit2.dispo === 'large' && !etroit2.large && etroit2.colle && etroit2.vise && etroit2.defile && etroit2.min >= 12 && etroit2.cibles >= 44, JSON.stringify(etroit2));
 /* au clavier : chaque menu et chaque champ a son étiquette ; Tab suit l'ordre de la chaîne */
 const clavier = await q.evaluate(() => [...document.querySelectorAll('#bmChaine .cb-reglages :is(input,select)')].filter(e => e.offsetParent)
   .map(e => ({ id: e.id, lab: !!document.querySelector(`label[for="${e.id}"]`) })));

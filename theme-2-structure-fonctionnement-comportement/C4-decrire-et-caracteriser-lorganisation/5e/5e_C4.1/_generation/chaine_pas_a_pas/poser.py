@@ -15,7 +15,7 @@ import re
 import sys
 
 ICI = pathlib.Path(__file__).resolve().parent
-VERSION = "v1"
+VERSION = "v2"
 DEBUT = "<!-- chaine-pas-a-pas %s : début — moteur des chaînes animées ; source unique : " \
         "5e_C4.1/_generation/chaine_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION
 FIN = "<!-- chaine-pas-a-pas %s : fin -->" % VERSION
