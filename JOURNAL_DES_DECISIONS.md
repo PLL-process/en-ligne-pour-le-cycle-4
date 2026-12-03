@@ -40367,3 +40367,15 @@ TP passe d'environ 40 à environ 45 minutes ; le badge garde « environ 40 min �
 **Thème par thème** (n°302) : thème 3 — atelier CAO (deux scénarios et leurs pages, sept images, manifeste,
 synthèse élève, fiche, deux relevés, sources), 5e_C7.2 (QCM, aides, lexique, deux synthèses, fiche, matrice,
 rapport) ; `_outils` — `build_audit.py` (une note) ; fichiers communs — audit régénéré, exports Moodle régénérés.
+
+## 03/12/2026 — 4e_C7.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : le « Refaire » passe de 30 à 27 minutes. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C7.mjs →  ═══ 56 / 56 tests réussis · captures dans /tmp/captures_4eC7 ═══
+- tests_regle_311_4e_C7.1.mjs →  ══ 4e_C7.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
