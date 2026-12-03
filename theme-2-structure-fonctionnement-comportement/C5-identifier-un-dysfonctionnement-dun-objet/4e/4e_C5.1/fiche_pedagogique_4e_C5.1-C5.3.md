@@ -58,3 +58,12 @@ automatique de gel de l'entrée, un objet neuf. Question 1 (4e_C5.1) : un protoc
 plus engageant, et ce que prouve le bouton de purge. Question 2 (4e_C5.2, 4e_C5.3) : le procédé pour trente fenêtres
 plates, et les deux premiers gestes du remplacement, piles retirées d'abord. La séance 3 passe de 45 à 50 minutes
 d'activités.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 et 3 comptent 45 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

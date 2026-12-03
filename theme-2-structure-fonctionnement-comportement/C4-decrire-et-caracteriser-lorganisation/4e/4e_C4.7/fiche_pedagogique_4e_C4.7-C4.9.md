@@ -123,3 +123,12 @@ adressés, pings validés), `4e_serre_PANNE_A.pkt` (mauvaise rue, 100% loss vér
 `4e_serre_PANNE_B.pkt` (Port Status Off, triangle rouge), `4e_serre_PANNE_C.pkt` (adressage (masque) : 255.255.255.240,
 100% loss vérifié). La panne « doublon d'adresse » n'a pas pu être fabriquée : Packet Tracer refuse la
 saisie d'une IP déjà utilisée — elle reste traitée à l'oral.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

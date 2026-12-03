@@ -2192,6 +2192,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2560,7 +2568,7 @@ body.ms details.epingle{display:none!important}
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📋 Activité 1 — Le message entre deux machines ⏱ ~25 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> décider ce que deux machines s'échangent. <b>Compétence :</b>
   3e_C7.8. <b>Production attendue :</b> un message valide + 5 réponses.</p></details>
@@ -2646,13 +2654,37 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card seance-entete" id="seance-2" aria-labelledby="seance-2-titre">
   <h2 id="seance-2-titre">🗓 Séance 2 — Se mettre d'accord, et quand l'autre se tait</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · activités 2 et 3, soit 55 minutes d'activités.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis activités 2 et 3, soit 55 minutes d'activités.</p>
   <p><b>Ce dont tu repars&nbsp;:</b> le message utile tient en six champs — identifiant, vitesse, unité, heure, niveau calculé, numéro d'ordre — et ne transporte jamais de secret (activité 1). <a href="#banc"><br>Le banc</a> de l'activité 0 te suit, avec ton message&nbsp;: l'activité 3 en a besoin.</p>
   <p><b>La question de la séance&nbsp;:</b> comment deux machines se mettent-elles d'accord — et que fait chacune quand l'autre se tait&nbsp;?</p>
   <p class="rappel-securite">⚠️ Avec le matériel : aucun secret dans un message — ni clé de réseau, ni mot de passe, ni jeton —, aucune donnée personnelle, et le montage reste en très basse tension, 5 V (volts). <i><a href="#securite"><br>L'encadré complet</a> est dans le rappel, en haut de page.</i></p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une station envoie à l'autre&nbsp;: «&nbsp;vent fort&nbsp;». Un humain comprendrait.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que manque-t-il pour qu'une machine comprenne&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une phrase plus polie"><label for="rp2_1__1">une phrase plus polie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="des champs : l'identité de la station, la date, la valeur et son unité"><label for="rp2_1__2">des champs : l'identité de la station, la date, la valeur et son unité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="des émoticônes"><label for="rp2_1__3">des émoticônes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="rien : « vent fort » suffit"><label for="rp2_1__4">rien : « vent fort » suffit</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux messages d'une station arrivent dans le désordre.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Quel champ permet de les remettre dans l'ordre&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="la couleur du message"><label for="rp2_2__1">la couleur du message</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="la longueur du message"><label for="rp2_2__2">la longueur du message</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="le nom du technicien"><label for="rp2_2__3">le nom du technicien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="un numéro d'ordre, ou l'heure d'envoi"><label for="rp2_2__4">un numéro d'ordre, ou l'heure d'envoi</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
 
-<section class="card">
+
+<section class="card" id="rp-act2">
   <h2>🤝 Activité 2 — Écrire la règle d'accord ⏱ ~25 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> transformer « les deux sont d'accord » en une règle qu'une
   machine peut appliquer. <b>Compétence :</b> 3e_C7.8. <b>Production attendue :</b> 3 réponses
@@ -2718,8 +2750,8 @@ body.ms details.epingle{display:none!important}
   </div>
 </section>
 
-<section class="card">
-  <h2>🔇 Activité 3 — Et quand l'autre se tait ⏱ ~30 min</h2>
+<section class="card" id="rp-act3">
+  <h2>🔇 Activité 3 — Et quand l'autre se tait ⏱ ~27 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> décider du comportement en cas de silence. <b>Compétence :</b>
   3e_C7.8. <b>Production attendue :</b> 4 réponses + une phrase.</p></details>
   <p>C'est la question de la séance. <a href="#banc"><br>Remonte au banc</a>, <b>coupe le lien</b>, essaie les trois
@@ -2797,10 +2829,34 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card seance-entete" id="seance-3" aria-labelledby="seance-3-titre">
   <h2 id="seance-3-titre">🗓 Séance 3 — Prouver que la liaison tient, puis passer à trois</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 4, le REFAIRE et le billet de sortie (environ 5 min, seul et sans aide), soit 55 minutes d'activités, puis la synthèse, le bilan et le renvoi au QCM (questionnaire à choix multiples).</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis l'activité 4, le REFAIRE et le billet de sortie (environ 5 min, seul et sans aide), soit 55 minutes d'activités, puis la synthèse, le bilan et le renvoi au QCM (questionnaire à choix multiples).</p>
   <p><b>Ce dont tu repars&nbsp;:</b> la règle d'accord — au moins le niveau 2 des deux côtés, sur des messages de moins de 15 minutes (activité 2) — et le comportement quand l'autre se tait&nbsp;: déclencher seule et le signaler, après trois messages manqués (activité 3).</p>
   <p><b>La question de la séance&nbsp;:</b> quels essais prouvent que la liaison tient, y compris quand une station tombe — et que change une troisième station&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Règle&nbsp;: «&nbsp;Les deux stations doivent être d'accord sur le vent.&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que manque-t-il à cette règle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="le nom des stations"><label for="rp3_1__1">le nom des stations</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="la tolérance et le délai"><label for="rp3_1__2">la tolérance et le délai</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="la couleur de l'alerte"><label for="rp3_1__3">la couleur de l'alerte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="rien : elle est complète"><label for="rp3_1__4">rien : elle est complète</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> La liaison avec l'autre station est coupée.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que fait la station&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="elle s'éteint"><label for="rp3_2__1">elle s'éteint</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="elle fait comme si de rien n'était"><label for="rp3_2__2">elle fait comme si de rien n'était</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="elle continue en mode dégradé, et annonce qu'elle l'est"><label for="rp3_2__3">elle continue en mode dégradé, et annonce qu'elle l'est</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="elle attend sans rien faire"><label for="rp3_2__4">elle attend sans rien faire</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>🧪 Activité 4 — Écrire les essais qui le prouvent ⏱ ~30 min</h2>
@@ -2888,7 +2944,7 @@ body.ms details.epingle{display:none!important}
 </section>
 
 <section class="card">
-  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~20 min</h2>
+  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~17 min</h2>
 <p>La mairie ajoute une <b>troisième station</b>, au Marin. Trois objets, chacun
   parlant aux deux autres.</p>
   <p>Qu'est-ce qui change <b>dans le message</b>&nbsp;?<br>
@@ -3035,6 +3091,8 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, je pensais que la règle « les deux d'accord » créait le problème suivant : … ; maintenant je sais que … »</li><li>« Ce que je sais faire : … ; ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en écrivant la règle d'accord, et qu'est-ce qui t'a surpris quand tu as coupé le lien au banc ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en écrivant la règle d'accord au moment de … »</li><li>« Ce qui m'a surpris quand j'ai coupé le lien au banc, c'est que … »</li></ul></details>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
   <fieldset class="qcm-groupe" id="pos">
@@ -3611,5 +3669,29 @@ majEssentiel(); majBandeau();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "des champs : l'identité de la station, la date, la valeur et son unité", "pourquoi": "quand le destinataire est une machine, tout ce qu'un humain compensait doit devenir un champ : identité, date, valeur, unité.", "ancre": "rp-act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "un numéro d'ordre, ou l'heure d'envoi", "pourquoi": "l'ordre des messages est un champ : un numéro ou l'heure d'envoi. Un humain s'en passe, une machine non.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "la tolérance et le délai", "pourquoi": "une règle d'accord a trois morceaux : sur quoi, avec quelle tolérance, dans quel délai.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "elle continue en mode dégradé, et annonce qu'elle l'est", "pourquoi": "dégradé, pas éteint : la station continue, et annonce sa dégradation.", "ancre": "rp-act3", "lien": "l'activité 3"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
