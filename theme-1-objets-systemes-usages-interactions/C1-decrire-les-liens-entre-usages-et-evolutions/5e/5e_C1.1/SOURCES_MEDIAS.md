@@ -221,3 +221,18 @@ dessinés pour des activités qui ont changé de forme et n'ont plus de place �
 retirer ; ou bien ils devaient illustrer la séquence et le câblage a été oublié — alors ce sont
 quatre images-objets qui manquent à l'élève. `_outils/controle_medias.py` les compte et les
 nomme sans les refuser : un fichier inemployé est une dette, pas un mensonge.
+
+## « Et en Martinique ? » : Madininair (03/12/2026)
+
+Demande de Pascal du 03/12/2026 (« 1 2 3 oui pour tout » ; « mieux vaut pour tout garder Madininair »). À la fin de
+l'activité 1, un encadré dit, en texte seulement, que Madininair mesure les PM10 et PM2.5 par la lumière (un
+spectromètre optique, le FIDAS) et par la masse (une microbalance à élément oscillant, le TEOM). **Source** : la page
+« Particules en suspension » de Madininair (https://www.madininair.fr/Particules-en-suspension), lue le 03/12/2026 ; la
+page ne parle pas du troisième principe (le rayonnement) : l'encadré ne l'attribue pas à Madininair. Aucun média neuf.
+L'encadré est caché à l'impression (la séance 1 garde ses 4 pages) ; la synthèse élève le dit en une ligne (2 pages).
+Le corrigé du Bonus nomme désormais seulement Madininair (il écrivait « Gwad'Air / Madininair selon les territoires » à
+propos de la Martinique ; Gwad'Air surveille la Guadeloupe).
+
+**Les captures de comparaison** de la PR, dans `_generation/captures_madininair/` : `avant-390-fin-activite1.png` et
+`apres-390-fin-activite1.png` (la fin de l'activité 1, à 390 px, sur `main` puis avec l'encadré). Captures du navigateur
+de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune page élève ne les affiche.

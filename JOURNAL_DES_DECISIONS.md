@@ -40742,6 +40742,32 @@ collège, sous Safari et sur tablette ; l'impression hors Chromium.
 **Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (page, film, affiche, générateur, banc, sources,
 manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
 
+## 03/12/2026 — 5e_C1.1 (Chengdu) : « Et en Martinique ? », Madininair (thème 1)
+
+**Demande de Pascal (03/12).** Dire aux élèves qu'en Martinique, Madininair mesure les PM10 et PM2.5 par la lumière et
+par la masse. Avis donné : oui, avec trois précisions ; réponse : « 1 2 3 oui pour tout » et « mieux vaut pour tout
+garder Madininair ».
+
+**Ce qui change.**
+- Fin de l'activité 1, après le piège : un encadré « 🌴 Et en Martinique ? ». Le principe d'abord, l'appareil entre
+  parenthèses : **par la lumière**, comme P1 (un spectromètre optique, le FIDAS) ; **par la masse**, proche de P2 (une
+  microbalance à élément oscillant, le TEOM, sigle expliqué) : le filtre est posé sur un petit tube qui vibre, plus il se
+  charge plus il vibre lentement, « une pesée en continu, sans balance à lire ». Le troisième principe (le rayonnement)
+  n'est pas attribué à Madininair : sa page n'en parle pas. Aucune question.
+- Synthèse élève, partie 2 : une ligne (« En Martinique, Madininair mesure les poussières de l'air par la lumière ou par
+  la masse… »). Elle tient toujours en 2 pages.
+- Corrigé du Bonus : « Gwad'Air / Madininair selon les territoires » devient « Madininair » (Gwad'Air surveille la
+  Guadeloupe).
+
+**Source.** La page « Particules en suspension » de Madininair (madininair.fr), lue le 03/12/2026.
+
+**Mesuré.** L'encadré imprimé ajoutait une page à la séance 1 (5 au lieu de 4, l'encadré seul en page 5) : il est
+caché à l'impression, la synthèse le dit sur le papier. Bancs : 44 / 44, 72 / 72, 34 / 34 ; contrôles d'impression, de
+page ouverte, d'aération et des sigles verts (détail dans le rapport du lot).
+
+**Ce qui a été touché (n°302).** Thème 1 seulement : `5e_C1.1` (séquence, synthèse élève, sources, rapport, captures),
+ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
 ## 03/12/2026 — Règles d'or n°369 et n°372 adoptées : la reprise espacée et le champ « flou » passent en contrôle (transversal : `_outils`, `.claude/skills`, `SKILLS_AUDIT.md`)
 
 **Carte blanche de Pascal** (03/12/2026, 14 h 11 à La Paz : « Je te laisse carte blanche »), sur les trois décisions
