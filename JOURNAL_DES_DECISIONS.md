@@ -40069,3 +40069,33 @@ flou. Mesures :
 - ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 2026-12-03 (suite) — Thème 1 · L'épinglé du contexte dans 14 séquences et 3 panneaux (n°375) (Fable, branche `fable/theme-1/epingle-sequences`)
+
+**Décision de Pascal (28/11 et 03/12, « 1a »).** Après les thèmes 3 et 2, le thème 1. Posé le 28/11, le bloc a fait
+échouer un point du banc de 5e_C2.1 : des menus posés sur un dessin. L'outil est corrigé (#1022), et le bloc reposé
+partout (#1022 pour le thème 2, #1026 pour le thème 3, ici pour le thème 1).
+
+**Ce qui change.**
+- Le bloc de `_outils/epingle_contexte/` (#1010, corrigé par #1014) est posé sur les 14 séquences du thème 1 qui avaient
+  au moins une question loin de son contexte. Aucun texte ne change. Les exercices incrustés par `incrustations.py`
+  restent à jour (`--verifier` : 0 écart) : le bloc se pose hors de leurs marqueurs.
+- Le générateur des ateliers (`build.py`) pose le même bloc sur un panneau de code qui porte un exercice de rappel.
+  Ce sont les trois `atelier_bete_a_cornes.html` de 4e_C1.3, 3e_C3.1 et 4e_C3.1. Leur exercice est incrusté comme dans
+  la séquence, sans l'épinglé du moteur. Les autres panneaux n'ont pas de question et ne changent pas.
+
+**Mesure n°375 sur ces 17 pages** : 77 candidates avant ; 7 après, dans 3 pages. 76 autres ont le document et la
+consigne épinglés au-dessus d'elles.
+- Les 7 qui restent sont des parties « a) », « b) » dont la première question passe à peine la fenêtre
+  (627 à 1 076 px au téléphone).
+
+**Vérifié** (bloc corrigé, sur le `main` du 03/12).
+- Les 33 bancs des dossiers de ces pages donnent le même résultat que sur `main`, banc par banc. Parmi eux,
+  `tests_5e_C2.1-C2.2_shenzhen.py` donne 152 / 152 ; il donnait 151 / 152 avec le bloc d'avant le correctif.
+- Mode mission (`banc_generique.mjs`) : 17 pages jouées écran par écran, aucun refus.
+- `controle_axe.mjs` (134 pages du thème 1) et `controle_page_ouverte.mjs --axe` (les 17) : rien à signaler.
+- `poser.py --verifier` : les 17 pages sont à jour. `incrustations.py --verifier` : 0 écart.
+- Générateur des ateliers : `banc_ateliers.py` 530 / 530, `tests_epingle.py` 17 / 17.
+- Captures à 390 px, avant/après, sur 5e_C1.3 (« Le tableau de bord : », à 7 000 px de son titre), envoyées à Pascal.
+
+**Thème par thème** (n°302) : thème 1 seulement — 14 séquences, 3 panneaux, `ateliers-representations/_generation/build.py`.
