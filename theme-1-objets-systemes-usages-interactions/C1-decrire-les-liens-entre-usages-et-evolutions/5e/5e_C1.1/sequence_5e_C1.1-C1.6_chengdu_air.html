@@ -135,6 +135,9 @@
   @media(max-width:760px){.p3body{grid-template-columns:1fr}}
   /* Les trois appareils en 3D sur fond clair : une bande pour le papier seulement (à l'écran, ce sont les films). */
   .p3-3d-bande{display:none}
+  /* « Et en Martinique ? » (Madininair, 03/12/2026) : à l'écran seulement. Imprimé, il ajoutait une page à la séance 1
+     (5 au lieu de 4) ; sur le papier, la synthèse élève le dit en une ligne. */
+  @media print{#madininair{display:none!important}}
   @media print{.p3-3d-bande{display:block;break-inside:avoid;margin:3mm 0 2mm;color:#111}
     .p3-3d-titre{margin:0 0 1.5mm;font-size:9.5pt}
     .p3-3d-trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;align-items:start}
@@ -3225,6 +3228,21 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   service attendu, dans les contraintes réelles.</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: choisir l'appareil le plus performant du tableau
   sans regarder ce qu'il exige — argent, compétence, réglementation.</p>
+  <!-- Ajouté le 03/12/2026 (demande de Pascal) : ce que fait Madininair, d'après sa page « Particules en suspension »
+       (madininair.fr, lue le 03/12/2026). Le principe d'abord, le nom de l'appareil entre parenthèses. -->
+  <div class="meta" id="madininair">
+    <p><b>🌴 Et en Martinique&nbsp;?</b> <br>Madininair, l'association qui surveille l'air de l'île, mesure elle aussi
+    les poussières fines (PM10 et PM2.5&nbsp;: les grains de moins de 10 et de moins de 2,5&nbsp;micromètres). <br>Ses
+    stations emploient <b>deux de ces principes</b>&nbsp;:</p>
+    <ul>
+      <li><b>par la lumière</b>, comme P1&nbsp;: un appareil éclaire l'air et compte les grains d'après la lumière
+      qu'ils renvoient (un spectromètre optique, le FIDAS)&nbsp;;</li>
+      <li><b>par la masse</b>, proche de P2&nbsp;: les grains se posent sur un filtre fixé à un petit tube qui vibre.
+      <br>Plus le filtre se charge, plus il vibre lentement&nbsp;: c'est une pesée en continu, sans balance à lire
+      (une microbalance, le <abbr class="sigle" title="Tapered Element Oscillating Microbalance : microbalance à élément oscillant" tabindex="0">TEOM</abbr>).</li>
+    </ul>
+    <p>Un même polluant se mesure donc par l'un ou l'autre principe, selon l'appareil installé dans la station.</p>
+  </div>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Collecter et trier ›</button></p>
 </div>
@@ -4109,8 +4127,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
   <details class="correction"><summary>📖 Corrigé du Bonus — un exemple entièrement traité</summary>
     <p><b>1. Une donnée publique sur la commune.</b><br>Exemple pris&nbsp;: la qualité de l'air en
-    Martinique, publiée par l'association agréée de surveillance (Gwad'Air / Madininair selon les
-    territoires). <br><b>Sept minutes</b> pour trouver la page, et une découverte&nbsp;: la valeur du
+    Martinique, publiée par l'association agréée de surveillance, Madininair. <br><b>Sept minutes</b> pour trouver la page, et une découverte&nbsp;: la valeur du
     jour s'affiche, mais l'historique n'est téléchargeable qu'en demandant.</p>
     <p><b>Ce qu'on apprend en cherchant</b>&nbsp;: une donnée «&nbsp;publique&nbsp;» n'est pas
     toujours <b>réutilisable</b>. Voir un chiffre et pouvoir le traiter sont deux choses
