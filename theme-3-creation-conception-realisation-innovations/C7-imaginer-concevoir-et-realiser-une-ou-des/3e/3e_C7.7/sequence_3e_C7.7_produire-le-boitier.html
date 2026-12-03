@@ -2200,6 +2200,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2371,7 +2379,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
   <p><b>La question de la séance&nbsp;:</b> que fera chaque machine du dessin, et laquelle sait produire le boîtier tel qu'il sort de la modélisation&nbsp;?</p>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔍 Activité 0 — Ce que la machine fera de ton dessin ⏱ ~25 min</h2>
   <p>Aucune machine ne rend le dessin. <br>Chacune y met son accent, toujours le même,
   et cet accent porte un nom : c'est son <b>empreinte</b>. <br>La connaître, c'est pouvoir dessiner
@@ -2531,10 +2539,34 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card seance-entete" id="seance-2" aria-labelledby="seance-2-titre">
   <h2 id="seance-2-titre">🗓 Séance 2 — Corriger le dessin, et rien d'autre</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · la fin de l'activité 1, puis l'activité 2.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis la fin de l'activité 1, puis l'activité 2.</p>
   <p><b>La question de la séance&nbsp;:</b> quelles cotes corriger pour que la buse sache faire le boîtier, sans toucher au cahier des charges ni à ce qui passe déjà&nbsp;?</p>
   <p class="rappel-securite">⚠️ Avec l'imprimante : local ventilé, capot fermé, et on ne se penche pas au-dessus du plateau ; la buse et le plateau restent chauds longtemps — la pièce se décolle à la spatule, plateau refroidi — et les supports se retirent avec des lunettes. <i><a href="#securite"><br>L'encadré complet</a> est dans le rappel, en haut de page.</i></p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une pièce est découpée au laser.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle empreinte la machine y laisse-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="des stries et un bourrelet"><label for="rp2_1__1">des stries et un bourrelet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="un trait de coupe d'environ 0,2 mm (millimètre)"><label for="rp2_1__2">un trait de coupe d'environ 0,2 mm (millimètre)</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="un rayon de 1,5 mm dans les angles intérieurs"><label for="rp2_1__3">un rayon de 1,5 mm dans les angles intérieurs</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="aucune : la machine rend exactement le dessin"><label for="rp2_1__4">aucune : la machine rend exactement le dessin</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une fraiseuse doit creuser un angle intérieur parfaitement vif.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="elle le fait sans problème"><label for="rp2_2__1">elle le fait sans problème</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="elle refuse de démarrer"><label for="rp2_2__2">elle refuse de démarrer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="elle laisse des stries"><label for="rp2_2__3">elle laisse des stries</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="elle laisse un rayon : celui de son outil"><label for="rp2_2__4">elle laisse un rayon : celui de son outil</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="activite-1b">
   <h2>🚫 Activité 1b — Personne ne sait produire ce dessin : ce qui bloque, et ce qui va ⏱ ~10 min</h2>
@@ -2634,7 +2666,7 @@ impératif :
 millimètre</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots du cahier des charges&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b>et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le haut du mât</b> → FC (le support en haut du mât) <br>«&nbsp;Tenir dans la place prévue en haut du mât&nbsp;» <br>critère&nbsp;: Dimensions extérieures du boîtier, en millimètres <br>niveau&nbsp;: 200 × 150 × 90 mm au plus <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FC&nbsp;: <b>un seul</b> interacteur → une condition à respecter → <b>FC</b>. <br>Les pièges&nbsp;: <br>FP → Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet.</div><div class="ligne"><b>Désignation</b> → « Tenir dans la place prévue en haut du mât »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;tenir&nbsp;». <br>Les pièges&nbsp;: <br>« Encombrement du boîtier en haut du mât » → « Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir »&nbsp;; <br>« Le boîtier tient sur le support du mât » → Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Un boîtier imprimé en 3D » → C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Dimensions extérieures du boîtier, en millimètres&nbsp;: on mesure la longueur, la largeur et la hauteur du boîtier. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : dimensions extérieures du boîtier, en millimètres&nbsp;; <br><br>« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; <br>elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br><br>« Profondeur de la rainure de joint » → C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât.</div><div class="ligne"><b>Niveau</b> → 200 × 150 × 90 mm au plus&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« 200 × 150 × 90 au plus » → Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?&nbsp;; <br>« 200 × 150 × 90 cm au plus » → En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau&nbsp;; <br>« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir"><b>📌 À retenir&nbsp;:</b> chaque fonction du cahier des charges (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b>critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_produire_boitier_3e": {"cle": "rep_rappel-cdc_produire-boitier-3e", "widgets": [{"type": "tableau", "name": "rc_produire_boitier_3e__cdcf", "cases": [{"name": "rc_produire_boitier_3e__cdcf_0_0", "bonne": "fc", "indice": null, "retours": {"fp": "Un seul interacteur, le support en haut du mât : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet."}}, {"name": "rc_produire_boitier_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Encombrement » est un nom : une fonction commence par un verbe à l'infinitif, « tenir ».", "sujet": "Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : l'impression est le moyen de fabriquer, pas ce que le boîtier doit faire. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_produire_boitier_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« 200 × 150 × 90 mm au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : dimensions extérieures du boîtier, en millimètres.", "solution": "« Une casquette anti-pluie à 45° » est une solution : c'est une cote du dessin, un moyen ; elle se corrige. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "C'est une cote du dessin, qui se corrige ; elle ne dit pas la place prise en haut du mât."}}, {"name": "rc_produire_boitier_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 200 × 150 × 90 quoi ? Des millimètres, des centimètres ?", "unite": "En centimètres, le boîtier serait dix fois plus grand dans chaque sens : l'unité change tout le niveau.", "vague": "« Assez petit » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_produire_boitier_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
 </details>
 <!-- ateliers-representations:fin rc-produire-boitier-3e -->
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>✏️ Activité 2 — Corriger le dessin, et rien d'autre ⏱ ~40 min</h2>
   <p>Les trois cotes bloquantes se modifient directement dans le tableau. <br>À chaque
   frappe, l'atelier recalcule. <b>L'objectif est double</b> : amener la jauge de gauche à
@@ -2719,9 +2751,33 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card seance-entete" id="seance-3" aria-labelledby="seance-3-titre">
   <h2 id="seance-3-titre">🗓 Séance 3 — Une seule fournée</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 3.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis l'activité 3.</p>
   <p><b>La question de la séance&nbsp;:</b> sans second tirage, que faut-il savoir avant d'imprimer douze boîtiers, et que doit dire la note qui part avec le fichier&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> L'atelier refuse ton dessin&nbsp;: deux cotes ne sont pas réalisables.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que corriges-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="tout le dessin, pour être sûr"><label for="rp3_1__1">tout le dessin, pour être sûr</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="le matériau"><label for="rp3_1__2">le matériau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="les deux cotes qui bloquent, et rien d'autre"><label for="rp3_1__3">les deux cotes qui bloquent, et rien d'autre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="l'atelier : tu en choisis un autre sans regarder"><label for="rp3_1__4">l'atelier : tu en choisis un autre sans regarder</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une pièce est imprimée en 3D.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Quelle empreinte la machine y laisse-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="des stries et un bourrelet"><label for="rp3_2__1">des stries et un bourrelet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="un trait de coupe de 0,2 mm"><label for="rp3_2__2">un trait de coupe de 0,2 mm</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="un rayon de 1,5 mm"><label for="rp3_2__3">un rayon de 1,5 mm</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="aucune"><label for="rp3_2__4">aucune</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <section class="card" id="activite-3">
   <h2>🚚 Activité 3 — Une seule fournée ⏱ ~35 min</h2>
   <p>Le dessin est corrigé, l'atelier retient l'impression 3D. Reste à produire —
@@ -2812,9 +2868,33 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card seance-entete" id="seance-4" aria-labelledby="seance-4-titre">
   <h2 id="seance-4-titre">🗓 Séance 4 — Un autre atelier, puis conclure</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · le REFAIRE, le billet de sortie (environ 5 min, seul et sans aide), puis le bilan de la séquence et le renvoi au QCM (questionnaire à choix multiples).</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis le REFAIRE, le billet de sortie (environ 5 min, seul et sans aide), puis le bilan de la séquence et le renvoi au QCM (questionnaire à choix multiples).</p>
   <p><b>La question de la séance&nbsp;:</b> un atelier libre dès lundi sait-il produire ce boîtier — et que retenir de toute la séquence&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu as corrigé une cote, et l'atelier accepte le dessin.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que vérifies-tu encore&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="que les autres cotes n'ont pas bougé"><label for="rp4_1__1">que les autres cotes n'ont pas bougé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="que la couleur est la bonne"><label for="rp4_1__2">que la couleur est la bonne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="rien : c'est accepté"><label for="rp4_1__3">rien : c'est accepté</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="que le dessin est plus joli"><label for="rp4_1__4">que le dessin est plus joli</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une machine laisse toujours la même trace sur les pièces.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que sont ces traces&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="des défauts à cacher"><label for="rp4_2__1">des défauts à cacher</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="des erreurs de dessin"><label for="rp4_2__2">des erreurs de dessin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="les traces de la façon dont la machine travaille"><label for="rp4_2__3">les traces de la façon dont la machine travaille</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="la preuve que la machine est en panne"><label for="rp4_2__4">la preuve que la machine est en panne</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card" id="activite-refaire">
   <h2>🔄 REFAIRE — Réinvestissement ⏱ ~25 min</h2>
 <p>Le lycée voisin répond : ses quatre machines sont prises pour trois semaines, mais
@@ -2958,6 +3038,8 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ma réponse de départ proposait de changer … ; maintenant je sais que … »</li><li>« Ce que je sais faire : lire un refus d'atelier et … ; ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en corrigeant les cotes, et qu'est-ce qui t'a surpris dans le verdict de l'atelier ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en corrigeant les cotes au moment de … »</li><li>« Ce qui m'a surpris dans le verdict de l'atelier, c'est que … »</li></ul></details>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
   <fieldset class="qcm-groupe" id="pos">
@@ -4378,5 +4460,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "un trait de coupe d'environ 0,2 mm (millimètre)", "pourquoi": "aucune machine ne rend le dessin : le laser laisse un trait de coupe ; les stries sont celles de l'impression 3D, le rayon celui de la fraiseuse.", "ancre": "rp-act1", "lien": "l'activité 0"}, {"id": "rp2_2", "bon": "elle laisse un rayon : celui de son outil", "pourquoi": "l'outil de la fraiseuse est rond : il laisse un rayon dans les angles intérieurs.", "ancre": "rp-act1", "lien": "l'activité 0"}], "S3": [{"id": "rp3_1", "bon": "les deux cotes qui bloquent, et rien d'autre", "pourquoi": "on corrige le dessin, et rien d'autre : seulement les cotes qui bloquent.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "des stries et un bourrelet", "pourquoi": "l'impression 3D dépose des couches : elle laisse des stries et un bourrelet.", "ancre": "rp-act1", "lien": "l'activité 0"}], "S4": [{"id": "rp4_1", "bon": "que les autres cotes n'ont pas bougé", "pourquoi": "corriger le dessin et rien d'autre : on vérifie qu'aucune autre cote n'a changé en route.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp4_2", "bon": "les traces de la façon dont la machine travaille", "pourquoi": "ce ne sont pas des défauts : ce sont les traces de la façon dont la machine travaille, et on les prévoit dans le dessin.", "ancre": "rp-act1", "lien": "l'activité 0"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
