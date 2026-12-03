@@ -185,3 +185,12 @@ que son en-tête cite (NREL), à 70 %.
 `documents_qcm.py` depuis `energie.py` — « Ce que consomme le jardin connecté » (q3, q4, q5, q14) et « Cinq sources pour
 le jardin » (q7, q9, q11). La q3 disait de la pompe qu'elle est « le plus petit poste du montage » : le relais consomme
 moins qu'elle (0,006 Wh contre 0,025) ; ses pourquoi renvoient maintenant aux colonnes à relire.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- La séance 2 garde la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

@@ -124,3 +124,9 @@ présente comme la tension habituelle des grands bâtiments américains. Le 13,2
 *forme* d'énergie (électrique, cinétique) ne change que dans CONVERTIR ; ALIMENTER change le *type de courant*,
 TRANSMETTRE le *type de mouvement*. Le programme de 5e dit « nature » de l'énergie : la page signale que c'est le même
 sens. Le rail porte et amène l'énergie ; c'est la commande de puissance (variateur) qui DISTRIBUE, sur ordre.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- Cette page n'a pas d'onglets de séance que le contrôle reconnaisse : pas de reprise posée ici. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
