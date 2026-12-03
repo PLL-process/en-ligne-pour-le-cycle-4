@@ -39792,10 +39792,319 @@ Il prenait aussi les réglages d'un outil qu'on manipule (constructeur, simulate
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages.
 
+## 03/12/2026 — 3e_C8.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité 3 peut se faire à la maison (pastille déjà présente), ce qui laisse les 3 minutes de la reprise ; séance 3 : le réinvestissement se fait à la maison. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C8.1_sequence.mjs (sequence, attendus_3e.json, 3e) → 64 / 64
+- tests_regle_311_3e_C8.1.mjs →  ══ 3e_C8.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — Les trois appareils de Chengdu refaits en Cycles, et un rendu « premium » pour tous les films (transversal : thème 1, `_ressources-communes`, `.claude/skills`, `SKILLS_AUDIT.md`)
+
+**Décision de Pascal (28/11, rendus le 28/11, livrés le 03/12).** « Refaire les films de
+Chengdu avec l'outillage commun ? Oui si le résultat est plus réaliste et esthétiquement premium. »
+
+**Le rendu soigné, dans l'atelier commun.** `_ressources-communes/blender-atelier/atelier.py` gagne un passage en
+**Cycles** (`soigner` : la carte graphique, le débruitage, le même bruit d'une image à l'autre, le film transparent posé
+par le compositeur sur la couleur exacte du fond), un **sol attrape-ombre** (`sol`), des **finitions** (`affiner` :
+arêtes arrondies à la lumière, rugosité qui varie), un **vrai verre** qui laisse passer la lumière des lampes (`verre`)
+et un **travelling** lent (`travelling`). `composer.py` (Pillow, ffmpeg) assemble vue large, loupe et pastilles pour
+tous les lots. Le rendu se lance **dans un second Blender, en arrière-plan**, depuis le connecteur : la scène et les
+préférences de Pascal ne sont pas touchées, le délai du connecteur ne compte plus.
+
+**Chengdu (5e_C1.1).** Le script des films est branché sur l'atelier (ses copies de fonctions sont retirées) et les
+trois appareils sont plus proches des vrais : boîtier vissé, ouïes et vis qui s'effacent avec la façade, poteau
+galvanisé et ses colliers, module laser à ailettes, piège à lumière en cône, capteur sous une lentille de verre, câble
+dans son presse-étoupe (P1) ; tube de verre épais sur deux berceaux vissés, brides boulonnées, moteur à ailettes et son
+câble (P2) ; capsule de plomb marquée du trèfle, buse d'inox, flasques d'aluminium, pieds de caoutchouc (P3). Mêmes
+étapes, mêmes pastilles, mêmes légendes, mêmes noms de fichiers : la page ne change pas (seul un commentaire de son
+code donne le nouveau poids des images d'impression).
+
+**Comparé avant de livrer.** L'ancienne et la nouvelle image de chaque appareil, côte à côte, dans
+`_generation/films_trois_appareils/captures/` et dans la PR. Deux défauts vus sur ces images et corrigés : une carte
+électronique ajoutée au fond du boîtier se lisait comme le numéro 3 (« l'air et ses grains ») : retirée ; le filtre blanc
+de P2 paraissait gris foncé dès la première image, la lumière ne traversait pas le verre : `verre()` la laisse passer.
+
+**Ce qui a tourné.** Sur la branche `fable/blender-premium-chengdu`, partie de `main` du 03/12/2026, avec Chromium :
+`tests_animation_trois_principes.py` 72 / 72, `tests_5e_C1.1_chengdu.py` 44 / 44, `tests_regle_311_5e_C1.1.mjs`
+34 / 34 ; la page s'imprime en 4 pages A4, comme sur `main` ; `controle_medias.py`, `controle_liens.py`, `controle_licence.py`,
+`controle_impression.mjs` (sur la page), `controle_rapports_tests.py` : verts. Poids : films de 220 à 373 Ko, affiches
+et images d'impression sous 65 Ko. Le rendu (Blender 5.1.1, Cycles, OptiX, RTX 3070) a tourné sur le poste de Pascal :
+3 à 8 s par image.
+
+**Non vérifié** : que les films nouveaux soient plus clairs pour un élève que les anciens (cela se regarde en classe) ;
+leur lecture sur les postes du collège, sous Safari et sur tablette.
+
+**Ce qui a été touché, par périmètre (n°302, n°307).** Thème 1 : `5e_C1.1` (script, films, affiches, images
+d'impression, captures, sources, manifeste, rapport). Commun : `_ressources-communes/blender-atelier/` (atelier,
+compositeur, LISEZMOI), `_ressources-communes/README.md`, `.claude/skills/blender-visualisation-pedagogique/`,
+`SKILLS_AUDIT.md`, ce journal, `nouveautes.json`, l'index et l'audit régénérés. Thèmes 2 et 3 : rien.
+
+## 03/12/2026 — 3e_C9.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4, 5, 6, 7 et 8, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les huit séances comptent 30 à 40 minutes d'activité : les 3 minutes de la reprise y tiennent. Les quatre pages découpées sont réengendrées depuis la page tout-en-un ; leurs liens de reprise vers une autre page ouvrent la page tout-en-un. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.2-C8.3.mjs →  ══ 172 / 172 tests réussis · 35 captures dans /tmp/captures_station ══
+- tests_pont_en_h.mjs →  ══ 37 / 37 tests réussis ══
+- tests_regle_311_3e_C9.2.mjs →  ══ 3e_C9.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ | S7:vu,lien ok,l=390,✔ | S8:vu,lien ok,l=390,✔ console vide
+
+## 2026-12-03 — Thème 2 · `_outils/epingle_contexte/` : pas d'épinglé parmi des menus posés sur un dessin (n°375) (Fable, branche `fable/theme-2/epingle-dessin`)
+
+**Pourquoi.** Pascal (03/12, « 1a ») confirme l'épinglé dans les séquences ; restait le thème 1. Posé sur ses pages, il
+a fait échouer un point du banc de 5e_C2.1 (151 / 152) : « 1 280 px, a) second temps : les quatre menus sont posés dans
+leurs formes ».
+- Les quatre menus de la bête à cornes sont posés en position absolue sur le dessin, dans ses cases.
+- Le script les prenait pour une série, et glissait l'épinglé dans le bloc du dessin.
+- L'épinglé y prenait une case de la grille, et les menus sortaient de leurs formes.
+- Même défaut sur les bêtes à cornes incrustées (`.ms-dessin`) de quatre autres pages du thème 1 : au portable zoomé
+  (1 024 px), l'épinglé s'y montrait, au milieu du dessin.
+- Aucune page des thèmes 2 et 3 n'est touchée : une sonde sur les 44 pages qui portent le bloc, à 1 280, 1 024 et
+  390 px, n'en trouve aucune.
+
+**Ce qui change.**
+- `epingle.js` : une série dont une question est en position absolue n'a pas d'épinglé. Ses questions sont posées
+  sur le dessin, qui est leur contexte, juste sous elles.
+- Le choix se fait au chargement. Au téléphone, les menus passent sous le dessin et la série redevient une série.
+- Le bloc mis à jour est reposé sur les 17 pages du thème 2 (`poser.py`). Leur comportement ne change pas.
+
+**Vérifié.**
+- `banc_epingle.mjs` : 23 / 23, dont deux points neufs. À 1 280 px, des menus posés en absolu sur un dessin n'ont pas
+  d'épinglé ; à 390 px, passés dessous, ils en ont un. Avec le script de `main`, le premier échoue (22 / 23).
+- `poser.py --verifier` sur les 17 pages : à jour.
+- Mesure n°375 sur les 17 pages : identique, question par question, avant et après (6 candidates, 132 épinglées).
+
+**Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
+
+## 03/12/2026 — 3e_C4.3 : la station d'alerte du collège en 3D, quand le vent se lève (thème 2)
+
+**Décision de Pascal (28/11).** « Prochain objet en 3D ? Tu as carte blanche. » Choix : **la station d'alerte
+cyclonique**, l'objet-fil de la 3e (20 des 24 séquences de 3e en parlent). L'audit des skills la proposait déjà comme
+prochain objet le 16/11/2026, et la décision du 26/11/2026 réserve Blender aux objets que l'élève ne voit jamais :
+l'élève ne monte pas sur le toit, il n'ouvre pas le coffret. Première séquence servie : 3e_C4.3, activité 1 (« Décoder
+la station »). Rendu le 28/11 sur le poste de Pascal, livré le 03/12.
+
+**Ce que l'élève voit.** Dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » : un bloc « La
+station quand le vent se lève », un film muet de 7 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176).
+Le calme ; le vent se lève et la pluie tombe, l'anémomètre accélère, la girouette se tourne vers le vent ; l'alerte : le
+gyrophare clignote, la sirène sonne, l'antenne émet ; le coffret s'ouvre et, dans un rond, on voit de près ses sept
+pièces. Seize pastilles portent **les numéros de la figure** (1 à 7, 9, 11, 12 à 18), avec ses mots (n°348) ; la
+légende est repliée sous le film. Le film ne dit jamais à quoi sert chaque pièce dans la chaîne d'information : c'est
+l'activité. La page dit ce qui est dessiné : le vent, la pluie, le son, les ondes radio.
+
+**Fabrication.** `_generation/film_station/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun), `assembler.sh`
+(ffmpeg). Couleurs du schéma annoté (n°120) : capteurs `#61dafb`, panneau `#ffb454`, antenne `#ffd66b`, sirène
+`#ff7b88`, batterie `#81fba1`, cartes du microcontrôleur et du baromètre en violet.
+
+**Ce qui a tourné.** Sur la branche `fable/theme-2/station-alerte-3d`, partie de `main` du 03/12/2026 (après la
+PR #1023 qui livre l'outillage commun), avec Chromium : `tests_station_3d.py` **29 / 29** (il sait échouer : film
+retiré, 23 / 25 ; numéro retiré de la légende, 28 / 29) ; `tests_3e_C4.3-C4.6.mjs` 29 / 29 ; `tests_regle_311_3e_C4.3.mjs`
+34 / 34 ; la séquence s'imprime toujours en 5 pages (le bloc est caché sur le papier) ; `controle_medias.py`,
+`controle_liens.py`, `controle_licence.py`, `controle_tactile.py`, `controle_loupe.py`, et sur la page
+`controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`, `controle_squelette.mjs`,
+`controle_mouvement.py`, `controle_debordement.py` : verts. L'épinglé du contexte (n°375) ne copie pas le film. Poids :
+472 Ko (H.264), 513 Ko (VP9), affiche 87 Ko. Captures avant/après à 390 px dans `_generation/film_station/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `3e_C4.3` (page, film, affiche, générateur, banc, sources, manifeste,
+rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés. L'outillage commun est arrivé par la
+PR #1023.
+
+## 03/12/2026 — 3e_C8.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 35, 50 et 40 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C8.2_sequence.mjs (sequence) → 46 / 46
+- tests_regle_311_3e_C8.2.mjs →  ══ 3e_C8.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C9.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances de 45 minutes d'activité gardent la place des 3 minutes de reprise : aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ controle_reprise_espacee.py --strict : chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.1.mjs → 96 / 96 tests réussis
+- tests_regle_311_3e_C9.1.mjs → 34 / 34 tests réussis
+- tests_tp_mbot2_3e_C9.1.mjs → 104 / 104 points
+- ══ mode mission : 1 page jouée écran par écran, aucun refus ══
+- ✅ audit_aeration.py --strict : aéré
+- navigateur 390 px : S2, S3, S4 visibles, lien vers l'activité à relire valide, 390 px de large, bonne réponse « ✔ Retrouvé », console vide
+
+## 03/12/2026 — 3e_C1.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4 et 5, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 4 passe de 45 à 42 minutes ; séance 5 : l'activité 5 passe de 40 à 37 minutes. Les séances 2 et 3 (50 minutes) gardent la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C1.1.mjs →  ══ 3e_C1.1 : 34 / 34 tests réussis ══
+- tests_3e_C1.1-C1.4_tsinghua.py →  ═══ 51 / 51 contrôles passés ═══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C1.5 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : « Synthèse et métacognition » passe de 8 à 5 minutes ; les séances 2 et 3 (49 et 45 minutes) gardent la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C1.5_questions.mjs →  23 / 23
+- tests_regle_311_3e_C1.5.mjs →  ══ 3e_C1.5 : 34 / 34 tests réussis ══
+- tests_3e_C1.5_seances.py →  ══ 3e_C1.5, séances : 46 / 46 tests réussis — 1 page lue (sequence-numerique-societe-economie-environnement-sante.html) ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C3.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 43, 30 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C3.1.mjs →  ══ 3e_C3.1 : 34 / 34 tests réussis ══
+- tests_3e_C3.1-C3.4_shenzhen.py →  38 / 38 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 2026-12-03 (suite) — Thème 3 · L'épinglé mis à jour sur 27 séquences (n°375) (Fable, branche `fable/theme-3/epingle-dessin`)
+
+**Pourquoi.** `_outils/epingle_contexte/epingle.js` ne pose plus d'épinglé parmi des menus posés sur un dessin
+(PR #1022, même jour). Le bloc des 27 pages du thème 3 qui le portent en est une copie : il est reposé (`poser.py`).
+`3e_C9.2/generer_les_quatre_pages.py`, relancé, rend ses quatre pages identiques aux pages reposées (n°283).
+
+**Ce qui change dans les pages** : les cinq lignes du correctif, dans le bloc. Aucune page du thème 3 n'avait de menus
+posés sur un dessin (sonde du 03/12 à 1 280, 1 024 et 390 px) : le comportement ne change pas.
+
+**Vérifié.**
+- `poser.py --verifier` sur les 27 pages : à jour (27 à mettre à jour avant).
+- Mesure n°375 sur les 27 pages : identique, question par question, avant et après (13 candidates, 165 épinglées).
+
+**Thème par thème** (n°302) : thème 3 seulement — 27 pages.
+
+## 03/12/2026 — 3e_C4.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 et 3 comptent 45 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent. Le bilan reçoit un champ « ce qui reste flou ». Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.1-C4.2.mjs →  30 / 30
+- tests_regle_311_3e_C4.1.mjs →  ══ 3e_C4.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C4.3 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4 et 5, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 4 : l'activité 6 passe de 35 à 32 minutes ; les autres séances (40, 40, 35 minutes) gardent la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.3-C4.6.mjs →  29 / 29
+- tests_regle_311_3e_C4.3.mjs →  ══ 3e_C4.3 : 34 / 34 tests réussis ══
+- tests_station_3d.py →  29 / 29 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C4.7 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité 4 passe de 25 à 22 minutes ; la séance 3 (50 minutes) garde la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.7-C4.8.mjs →  41 / 41
+- tests_regle_311_3e_C4.7.mjs →  ══ 3e_C4.7 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C4.8 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues.  Cette page n'a qu'une séance : pas de reprise. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.8_billet.mjs → ✅ aucune erreur JS 5 / 5
+- tests_regle_311_3e_C4.8.mjs →  ══ 3e_C4.8 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px :  console vide
+
+## 03/12/2026 — 3e_C5.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 40 minutes d'activité en classe (le réinvestissement de la séance 4 se fait à la maison) : les 3 minutes de la reprise y tiennent. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C5.1-C5.4.mjs →  37 / 37
+- tests_regle_311_3e_C5.1.mjs →  ══ 3e_C5.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 2026-12-03 (suite) — Thème 1 · L'épinglé du contexte dans 14 séquences et 3 panneaux (n°375) (Fable, branche `fable/theme-1/epingle-sequences`)
+
+**Décision de Pascal (28/11 et 03/12, « 1a »).** Après les thèmes 3 et 2, le thème 1. Posé le 28/11, le bloc a fait
+échouer un point du banc de 5e_C2.1 : des menus posés sur un dessin. L'outil est corrigé (#1022), et le bloc reposé
+partout (#1022 pour le thème 2, #1026 pour le thème 3, ici pour le thème 1).
+
+**Ce qui change.**
+- Le bloc de `_outils/epingle_contexte/` (#1010, corrigé par #1014) est posé sur les 14 séquences du thème 1 qui avaient
+  au moins une question loin de son contexte. Aucun texte ne change. Les exercices incrustés par `incrustations.py`
+  restent à jour (`--verifier` : 0 écart) : le bloc se pose hors de leurs marqueurs.
+- Le générateur des ateliers (`build.py`) pose le même bloc sur un panneau de code qui porte un exercice de rappel.
+  Ce sont les trois `atelier_bete_a_cornes.html` de 4e_C1.3, 3e_C3.1 et 4e_C3.1. Leur exercice est incrusté comme dans
+  la séquence, sans l'épinglé du moteur. Les autres panneaux n'ont pas de question et ne changent pas.
+
+**Mesure n°375 sur ces 17 pages** : 77 candidates avant ; 7 après, dans 3 pages. 76 autres ont le document et la
+consigne épinglés au-dessus d'elles.
+- Les 7 qui restent sont des parties « a) », « b) » dont la première question passe à peine la fenêtre
+  (627 à 1 076 px au téléphone).
+
+**Vérifié** (bloc corrigé, sur le `main` du 03/12).
+- Les 33 bancs des dossiers de ces pages donnent le même résultat que sur `main`, banc par banc. Parmi eux,
+  `tests_5e_C2.1-C2.2_shenzhen.py` donne 152 / 152 ; il donnait 151 / 152 avec le bloc d'avant le correctif.
+- Mode mission (`banc_generique.mjs`) : 17 pages jouées écran par écran, aucun refus.
+- `controle_axe.mjs` (134 pages du thème 1) et `controle_page_ouverte.mjs --axe` (les 17) : rien à signaler.
+- `poser.py --verifier` : les 17 pages sont à jour. `incrustations.py --verifier` : 0 écart.
+- Générateur des ateliers : `banc_ateliers.py` 530 / 530, `tests_epingle.py` 17 / 17.
+- Captures à 390 px, avant/après, sur 5e_C1.3 (« Le tableau de bord : », à 7 000 px de son titre), envoyées à Pascal.
+
+**Thème par thème** (n°302) : thème 1 seulement — 14 séquences, 3 panneaux, `ateliers-representations/_generation/build.py`.
+
 ## 03/12/2026 — Audit hebdomadaire (celui du dimanche 29/11, repris le jeudi) : 5 ✘ (+2, tous des 27-28/11), 51 séquences propres sur 56 (−1), 0 fichier de dérive (−36) ; plus un rouge bloquant, plus un code à vérifier (transversal : `docs/audits`)
 
 La tâche du dimanche 29/11 (17 h 35) s'est ouverte, a cloné, et s'est arrêtée sans mesurer ; reprise le 03/12 à 11 h 48 sur
-le même `main` (#1015, `945b473` : rien n'a bougé entre-temps). `rapport_audit.py --complet --generateurs` (53 min, Chromium
+le même `main` (#1015, `945b473` : rien n'avait bougé entre-temps ; **pendant la mesure**, 17 PR ont été fusionnées,
+#1019 → #1036, dont 12 « Reprise espacée » de 3e — toutes les lignes valent pour #1015, la n°369 est aussi rejouée après #1036). `rapport_audit.py --complet --generateurs` (53 min, Chromium
 158, `axe-core` 4.10.2 dans le bac à sable) : `docs/audits/RAPPORT_AUDIT_2026-12-03.md`, daté du jour de sa mesure, avec
 « Depuis la semaine dernière », le crible, les règles en essai mesurées, la veille. Rien n'est corrigé, rien n'est fusionné.
 
@@ -39809,7 +40118,8 @@ légende 3D ①②③④ sur une ligne, 5e_C1.1 ; `contraste_liens` : deux liens
 4e_C8.1 ; `code_colore` : le pseudo-code d'un billet de sortie, 4e_C6.1). Tous criblés vrais défauts, petits ; et une cause
 commune : les PR « lot par lot » ne rejouent pas `verif_regles_audit`, `code_colore` ni `contraste_liens`, et quatre entrées
 du journal disent « règles d'or vertes » là où elles ne l'étaient plus (n°299). Règles en essai : n°369/372 117 séances sur
-124 sans reprise (un pilote, 3e_C2.1, #1013) et 54 bilans sans « flou » ; n°371 70 banques sur 70 avec le mode mélangé ;
+124 sans reprise à #1015 (un pilote, 3e_C2.1, #1013) et 54 bilans sans « flou » — **81 et 41 après #1036** (Pascal, ce matin :
+« Fais-le dès maintenant », la généralisation par vagues est en cours) ; n°371 70 banques sur 70 avec le mode mélangé ;
 n°370 **0 page ne défile plus de côté** (9 au départ), 4 coupent du texte (trois composants communs), 290 cibles < 24 px.
 
 **Chantiers proposés, dans l'ordre.** 1) La liste des contrôles rejoués par les PR « lot par lot » (une ligne dans
@@ -39830,5 +40140,5 @@ d'erreur de l'IDE Arduino dans `arduino-grove-college` (wedsamuel1230), `orphans
 et dans `git log -S`. **Non exécuté** : les bancs des lots, un navigateur réel, aucun script des dépôts de la veille.
 
 **Reste à Pascal.** Fusionner cette PR (transversale : la fusion automatique ne vaut que pour les thèmes) ; cocher les
-décisions de la section 6 — le chantier 1 d'abord ; dire quand la reprise espacée se joue en classe sur 3e_C2.1 ; vérifier
+décisions de la section 6 — le chantier 1 d'abord ; dire quand la reprise espacée se mesure en classe sur les pages livrées ; vérifier
 que la tâche du dimanche 06/12 part bien.

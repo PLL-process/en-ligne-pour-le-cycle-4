@@ -84,6 +84,24 @@
   /* sur un téléphone, le cadre laisse trop peu de place à la figure : ses numéros ne se liraient plus ; elle s'ouvre sur sa page */
   .fig-station-lien{display:none;margin:10px 0 4px;font-weight:600}
   @media (max-width:560px){.fig-station-iso{display:none}.fig-station-lien{display:block}}
+  /* La station en 3D (28/11/2026) : film du lot, engendré par _generation/film_station/ (Blender).
+     Il se joue une fois, quand l'élève le demande (n°175) ; l'affiche est sa dernière image (n°176). */
+  .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
+    padding:12px 16px;margin:14px 0}
+  .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
+  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
+  .s3d-regarder{margin:0 0 10px}
+  .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
+  .s3d-outils{margin:10px 0 0}
+  .s3d-outils .btn{min-height:44px}
+  .s3d-legende{margin-top:10px}
+  .s3d-legende summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .s3d-liste{margin:4px 0 0;padding-left:2.2em;columns:2;column-gap:24px}
+  .s3d-liste li{margin:3px 0;break-inside:avoid}
+  .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
+  @media (max-width:560px){.s3d{padding:12px 10px}.s3d-liste{columns:1}}
+  @media print{.s3d{display:none!important}}   /* à l'impression : le schéma annoté et la fiche A4 de la figure suffisent */
   .retenir{background:rgba(129,251,161,.08);border:1px solid #2f6b40;border-radius:10px;padding:10px 14px;margin:10px 0}
   .retenir b{color:var(--ok)}
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
@@ -2521,6 +2539,11 @@ body.ms details.epingle{display:none!important}
       var noms = {};
       qs.forEach(function(q, i){ var c = q.matches(CHAMP) ? q : q.querySelector(CHAMP); noms[(c && (c.name || c.id)) || ("#" + i)] = 1; });
       if (Object.keys(noms).length < 2) return;
+      // des questions posées SUR un dessin (menus placés en position absolue dans les cases d'une bête à cornes) : le
+      // dessin est leur contexte, sous elles ; un épinglé glissé parmi eux prenait une case de la grille et décalait
+      // les menus hors de leurs formes (banc de 5e_C2.1, 03/12/2026). Décidé au chargement : au téléphone, les menus
+      // passent sous le dessin, et la série redevient une série.
+      if (qs.some(function(q){ return getComputedStyle(q).position === "absolute"; })) return;
       series.push(C);
     });
     series.forEach(function(C){
@@ -2606,6 +2629,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2947,7 +2978,7 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔍 Séance 1 — Qui fait quoi dans la station ?</h2>
   <p class="question-directrice" style="color:var(--hl);font-weight:600">Question directrice : de quels éléments la station a-t-elle besoin pour « sentir », « réfléchir » et « prévenir » ?</p>
 
@@ -2960,6 +2991,58 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> schéma annoté ci-dessous.</div>
     </div></details>
     <object class="figure" data="Images/station_alerte_annotee.svg" type="image/svg+xml" aria-label="Schéma annoté de la station d'alerte cyclonique : anémomètre, panneau solaire, pluviomètre, antenne, boîtier électronique, sirène">Schéma annoté de la station (SVG)</object>
+    <!-- la station en 3D : film du lot (_generation/film_station/), lisible sans Internet (n°305) -->
+    <section class="s3d" id="station-3d" aria-labelledby="s3dTitre">
+      <h4 aria-level="4" class="s3d-titre" id="s3dTitre">🎥 La station quand le vent se lève <span class="s3d-duree">film en 3D, 7 secondes, sans son</span></h4>
+      <p class="s3d-regarder"><b>Regarde</b> ce que fait chaque pièce quand le vent forcit&nbsp;: <br>ce qui bouge, ce qui s'allume, ce qui envoie un signal.</p>
+      <figure class="s3d-ecran">
+        <video id="s3dFilm" muted playsinline preload="none" width="960" height="676"
+          poster="Images/station-alerte_3d.jpg"
+          aria-label="Film muet de 7 secondes, en 3D : la station d'alerte sur le toit du collège. Le vent se lève et la pluie tombe : l'anémomètre tourne de plus en plus vite, la girouette se tourne vers le vent. Puis le gyrophare clignote, la sirène sonne et l'antenne émet. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur, le fusible, le convertisseur, le microcontrôleur, le baromètre et le module radio.">
+          <source src="Films/station-alerte_3d.mp4" type="video/mp4">
+          <source src="Films/station-alerte_3d.webm" type="video/webm">
+        </video>
+      </figure>
+      <p class="s3d-outils"><button type="button" class="btn" id="s3dJouer">▶ Lancer le film (7 secondes)</button></p>
+      <details class="s3d-legende">
+        <summary>Les numéros de l'image : ceux de la figure « pièce par pièce »</summary>
+        <ol class="s3d-liste">
+        <li value="1">l'anémomètre</li>
+        <li value="2">la girouette</li>
+        <li value="3">l'antenne radio</li>
+        <li value="4">le gyrophare</li>
+        <li value="5">le panneau solaire</li>
+        <li value="6">le pluviomètre</li>
+        <li value="7">la sirène</li>
+        <li value="9">le coffret</li>
+        <li value="11">le mât</li>
+        <li value="12">le module radio</li>
+        <li value="13">le baromètre</li>
+        <li value="14">le microcontrôleur</li>
+        <li value="15">le convertisseur 12 V → 5 V</li>
+        <li value="16">le fusible</li>
+        <li value="17">le régulateur de charge</li>
+        <li value="18">la batterie 12 V</li>
+        </ol>
+        <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le vent, la pluie, le son et les ondes radio sont dessinés. <br>Le temps est accéléré. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
+      </details>
+      <script>
+      /* La station en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
+         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
+      (function () {
+        var film = document.getElementById("s3dFilm"), bouton = document.getElementById("s3dJouer");
+        if (!film || !bouton) return;
+        function lancer() {
+          try { film.currentTime = 0; } catch (e) {}
+          var essai = film.play();
+          if (essai && essai.catch) essai.catch(function () {});
+        }
+        bouton.addEventListener("click", lancer);
+        film.addEventListener("click", lancer);
+        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
+      })();
+      </script>
+    </section>
     <details class="figure-objet approfondissement pp-ecran" id="a1-figure-station"><summary>🔍 La station en vrai, pièce par pièce&nbsp;: ouvre son coffret (figure à manipuler)</summary>
       <p>Le schéma montre les éléments de la station. <br>La figure les montre à leur place, sur la vraie station, avec ce que cache le coffret.</p>
       <ol>
@@ -3175,7 +3258,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>⚡ Séance 2 — Du signal à la donnée : le CAN</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment une tension électrique « continue » devient-elle un nombre exact dans la mémoire de la station ?</p>
   <object class="figure" data="Images/signal_analogique_vers_donnee.svg" type="image/svg+xml" aria-label="Schéma de la conversion analogique-numérique : courbe de tension continue, convertisseur 10 bits produisant un nombre binaire, donnée exploitable en hectopascals">Schéma de la conversion analogique → numérique (SVG)</object>
@@ -3258,12 +3341,36 @@ body.ms details.epingle{display:none!important}
     </details>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans la station, l'anémomètre mesure la vitesse du vent.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>À quelle fonction de la chaîne d'information appartient-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="traiter"><label for="rp2_1__1">traiter</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="communiquer"><label for="rp2_1__2">communiquer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="acquérir"><label for="rp2_1__3">acquérir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="alimenter"><label for="rp2_1__4">alimenter</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le vent souffle&nbsp;; l'anémomètre produit une tension&nbsp;; le microcontrôleur en fait un nombre&nbsp;; l'écran affiche «&nbsp;85&nbsp;km/h&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Dans quel ordre la nature du signal change-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="grandeur physique → signal électrique → donnée numérique → message"><label for="rp2_2__1">grandeur physique → signal électrique → donnée numérique → message</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="signal électrique → grandeur physique → message → donnée numérique"><label for="rp2_2__2">signal électrique → grandeur physique → message → donnée numérique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="elle ne change pas, du début à la fin"><label for="rp2_2__3">elle ne change pas, du début à la fin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="donnée numérique → signal électrique → grandeur physique → message"><label for="rp2_2__4">donnée numérique → signal électrique → grandeur physique → message</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Représenter en données ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act3">
   <h2>🗂 Séance 3 — Représenter les informations en données</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment décrire TOUT ce que « sait » la station (mesures, lieu, alerte, heure) avec des données bien organisées ?</p>
 
@@ -3372,12 +3479,36 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 typages justes, le bon descripteur, le code du rouge trouvé en comptant en binaire, et le nombre de bits pour 12 niveaux justifié par une puissance de 2. Au moins 8 réponses justes sur 9 suffisent à valider.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un CAN (convertisseur analogique-numérique) code sur 3&nbsp;bits.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Combien de paliers peut-il donner&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="3"><label for="rp3_1__1">3</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="6"><label for="rp3_1__2">6</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="9"><label for="rp3_1__3">9</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="8"><label for="rp3_1__4">8</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans la station, une information arrive des capteurs.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Qui la traite&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le capteur de pression"><label for="rp3_2__1">le capteur de pression</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le microcontrôleur et son programme"><label for="rp3_2__2">le microcontrôleur et son programme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="la sirène"><label for="rp3_2__3">la sirène</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le panneau solaire"><label for="rp3_2__4">le panneau solaire</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Fichiers &amp; enquête ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 4 ══════════════════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act4">
   <h2>📦 Séance 4 — Fichiers : mise en forme, transmission, stockage</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : sous quelle forme les données voyagent-elles et où sont-elles conservées ?</p>
 
@@ -3469,7 +3600,7 @@ body.ms details.epingle{display:none!important}
   </div>
 
   <div class="activite" id="act6">
-    <header><span class="num">Activité 6</span><h3>Enquête dans les données : la nuit du cyclone</h3><span class="duree">⏱ 35 min</span></header>
+    <header><span class="num">Activité 6</span><h3>Enquête dans les données : la nuit du cyclone</h3><span class="duree">⏱ 32 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> exploiter une table de données réaliste pour reconstituer l'événement et vérifier le comportement de la station.</div>
       <div><b>Compétences :</b> 3e_C4.6 (exploiter des fichiers de données) + 3e_C4.5 (lire une table structurée).</div>
@@ -3526,6 +3657,30 @@ body.ms details.epingle{display:none!important}
   </div>
 
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> L'information à représenter&nbsp;: «&nbsp;alarme déclenchée&nbsp;: oui ou non&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quel type de donnée la représente le mieux&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="un entier"><label for="rp4_1__1">un entier</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="un texte (string)"><label for="rp4_1__2">un texte (string)</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="un booléen (vrai ou faux)"><label for="rp4_1__3">un booléen (vrai ou faux)</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="une date"><label for="rp4_1__4">une date</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un CAN code sur 10&nbsp;bits.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Combien de valeurs différentes peut-il donner&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="10"><label for="rp4_2__1">10</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="100"><label for="rp4_2__2">100</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="512"><label for="rp4_2__3">512</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="1 024"><label for="rp4_2__4">1 024</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s5" type="button">Séance 5 — Réinvestir &amp; conclure ›</button></p>
 </div>
 
@@ -3620,6 +3775,30 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 7 réponses justes sur 7 et une justification complète — sans avoir rouvert les corrections des activités 1 à 6.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu veux transmettre un tableau de mesures horodatées, pour le relire dans un tableur.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Quel format choisis-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value=".mp3"><label for="rp5_1__1">.mp3</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value=".csv"><label for="rp5_1__2">.csv</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value=".png"><label for="rp5_1__3">.png</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value=".pdf"><label for="rp5_1__4">.pdf</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une ligne d'un fichier&nbsp;: <code>14:02 ; 85 ; 1002 ; oui</code>.</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Comment appelle-t-on cette ligne, qui regroupe les données d'un même instant&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="un descripteur"><label for="rp5_2__1">un descripteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="un format"><label for="rp5_2__2">un format</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="un enregistrement"><label for="rp5_2__3">un enregistrement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="un bit"><label for="rp5_2__4">un bit</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
@@ -3746,7 +3925,7 @@ body.ms details.epingle{display:none!important}
     <li>Je sais maintenant expliquer pourquoi une mesure numérique est ____.</li>
   </ul>
 </details></div>
-    <div><label for="bilan3"><b>Ce que je dois encore revoir :</b></label><textarea id="bilan3"></textarea>
+    <div><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label><textarea data-flou id="bilan3" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -4476,5 +4655,29 @@ window.CAC_DESSINS = window.CAC_DESSINS || {};
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "acquérir", "pourquoi": "les capteurs acquièrent ; le microcontrôleur traite ; l'écran, la sirène et la transmission communiquent.", "ancre": "rp-act1", "lien": "la séance 1, qui fait quoi dans la station"}, {"id": "rp2_2", "bon": "grandeur physique → signal électrique → donnée numérique → message", "pourquoi": "le vent (grandeur physique) devient une tension (signal électrique), puis un nombre (donnée numérique), puis un affichage (message).", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "8", "pourquoi": "avec n bits, on code 2ⁿ valeurs : 2³ = 8 paliers.", "ancre": "rp-act2", "lien": "la séance 2, le CAN"}, {"id": "rp3_2", "bon": "le microcontrôleur et son programme", "pourquoi": "traiter, c'est le rôle du microcontrôleur et de son programme : il compare, décide, prépare le message.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "un booléen (vrai ou faux)", "pourquoi": "une information à deux valeurs, oui ou non, se représente par un booléen.", "ancre": "rp-act3", "lien": "la séance 3, représenter les informations"}, {"id": "rp4_2", "bon": "1 024", "pourquoi": "2¹⁰ = 1 024 valeurs, de 0 à 1 023.", "ancre": "rp-act2", "lien": "la séance 2"}], "S5": [{"id": "rp5_1", "bon": ".csv", "pourquoi": "un tableau de données se met en forme en .csv : un tableur le relit, ligne par ligne.", "ancre": "rp-act4", "lien": "la séance 4, les fichiers"}, {"id": "rp5_2", "bon": "un enregistrement", "pourquoi": "un enregistrement est une ligne qui regroupe toutes les données d'un même événement ; les descripteurs sont les noms des colonnes.", "ancre": "rp-act3", "lien": "la séance 3"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

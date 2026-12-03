@@ -2222,6 +2222,11 @@ body.ms details.epingle{display:none!important}
       var noms = {};
       qs.forEach(function(q, i){ var c = q.matches(CHAMP) ? q : q.querySelector(CHAMP); noms[(c && (c.name || c.id)) || ("#" + i)] = 1; });
       if (Object.keys(noms).length < 2) return;
+      // des questions posées SUR un dessin (menus placés en position absolue dans les cases d'une bête à cornes) : le
+      // dessin est leur contexte, sous elles ; un épinglé glissé parmi eux prenait une case de la grille et décalait
+      // les menus hors de leurs formes (banc de 5e_C2.1, 03/12/2026). Décidé au chargement : au téléphone, les menus
+      // passent sous le dessin, et la série redevient une série.
+      if (qs.some(function(q){ return getComputedStyle(q).position === "absolute"; })) return;
       series.push(C);
     });
     series.forEach(function(C){
@@ -2307,6 +2312,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2726,7 +2739,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 1 ══════════════════ -->
 <div class="seance-panel active" id="s1" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📞 Séance 1 — « La mairie vous appelle » : du besoin aux deux chaînes</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : que doit décider le programme, et à partir de quoi ?</p>
 
@@ -3103,7 +3116,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🧭 Séance 2 — Du besoin à l'algorithme : l'algorigramme des quatre niveaux</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : dans quel ordre le programme doit-il décider ?</p>
 
@@ -3260,11 +3273,59 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </details>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une fonction du cahier des charges d'une station&nbsp;: «&nbsp;Alerter la population&nbsp;». Critère&nbsp;: le volume de la sirène. Niveau&nbsp;: 90&nbsp;dB (décibels).</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que manque-t-il pour qu'elle soit complète&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un verbe à l'infinitif"><label for="rp2_1__1">un verbe à l'infinitif</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="la flexibilité : l'écart que la mairie accepte"><label for="rp2_1__2">la flexibilité : l'écart que la mairie accepte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le prix de la sirène"><label for="rp2_1__3">le prix de la sirène</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le nom du technicien qui l'installe"><label for="rp2_1__4">le nom du technicien qui l'installe</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux exigences&nbsp;: «&nbsp;Afficher le niveau d'alerte&nbsp;» et «&nbsp;Afficher le niveau en moins de 2&nbsp;secondes&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Laquelle est une exigence de performance&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="la première, car elle dit ce que fait la station"><label for="rp2_2__1">la première, car elle dit ce que fait la station</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="la première, car elle est plus importante"><label for="rp2_2__2">la première, car elle est plus importante</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="la seconde, car elle parle de l'écran"><label for="rp2_2__3">la seconde, car elle parle de l'écran</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la seconde, car elle est chiffrée, donc testable"><label for="rp2_2__4">la seconde, car elle est chiffrée, donc testable</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3">Séance 3 — Programmer en blocs : lire et décider ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une station a trois seuils&nbsp;: tempête au-dessus de 63&nbsp;km/h (kilomètres par heure), ouragan au-dessus de 119&nbsp;km/h, ouragan majeur au-dessus de 178&nbsp;km/h.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Dans des SI / SINON en cascade, quel seuil teste-t-on en premier&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="63 km/h, le plus bas"><label for="rp3_1__1">63 km/h, le plus bas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="178 km/h, le plus haut"><label for="rp3_1__2">178 km/h, le plus haut</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="119 km/h, celui du milieu"><label for="rp3_1__3">119 km/h, celui du milieu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="n'importe lequel : l'ordre ne change rien"><label for="rp3_1__4">n'importe lequel : l'ordre ne change rien</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> La station a un bouton «&nbsp;acquitter&nbsp;», sur lequel le gardien appuie.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Pour le programme, ce bouton est…</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="une sortie : il s'allume en cas d'alerte"><label for="rp3_2__1">une sortie : il s'allume en cas d'alerte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="un capteur de grandeur physique"><label for="rp3_2__2">un capteur de grandeur physique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="une entrée : la décision d'un humain"><label for="rp3_2__3">une entrée : la décision d'un humain</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="un paramètre réglé au démarrage"><label for="rp3_2__4">un paramètre réglé au démarrage</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <section class="card gestes-outil" aria-labelledby="gestes-ardublock">
   <h2 id="gestes-ardublock">🧰 Avant la séance 3 (échauffement) — les cinq gestes de Vittascience</h2>
 <p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B, plus bas (« Pas de connexion ? ») : les planches de paliers, les captures réelles et le banc d'essai de cette page.</p>
@@ -3402,7 +3463,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </li>
   </ol>
 </section>
-<section class="card">
+<section class="card" id="rp-act3">
   <h2>🧱 Séance 3 — Programmer la station en blocs sur Vittascience : lire le vent et décider du niveau</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment traduire notre algorithme en un programme qui commande la vraie carte ?</p>
 
@@ -3516,7 +3577,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
 <!-- ══════════════════ SÉANCE 4 ══════════════════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act4">
   <h2>🧱 Séance 4 — Programmer la station en blocs sur Vittascience : alerter, puis vérifier</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment traduire notre algorithme en un programme qui commande la vraie carte ? (suite)</p>
 
@@ -3677,12 +3738,36 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </details>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu dessines l'algorigramme de la station.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quelle forme porte une décision OUI / NON&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le losange"><label for="rp4_1__1">le losange</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le rectangle"><label for="rp4_1__2">le rectangle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'ovale"><label for="rp4_1__3">l'ovale</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="la flèche qui remonte"><label for="rp4_1__4">la flèche qui remonte</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le capteur donne le vent en m/s (mètres par seconde). Les seuils de la station sont écrits en km/h.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que fais-tu avant de comparer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="tu compares directement : ce sont des nombres"><label for="rp4_2__1">tu compares directement : ce sont des nombres</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="tu arrondis les seuils à la dizaine"><label for="rp4_2__2">tu arrondis les seuils à la dizaine</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="tu convertis, pour que mesure et seuils soient dans la même unité"><label for="rp4_2__3">tu convertis, pour que mesure et seuils soient dans la même unité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="tu changes de capteur"><label for="rp4_2__4">tu changes de capteur</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s5">Séance 5 — L'humain dans la boucle ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 5 ══════════════════ -->
 <div class="seance-panel" id="s5" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act5">
   <h2>🖐 Séance 5 — L'humain dans la boucle : acquitter l'alarme</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment le programme se souvient-il que l'agent a répondu — et comment sait-il l'oublier au bon moment ?</p>
 
@@ -3756,12 +3841,36 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 réponses justes + explication complète + les 2 expériences ✔ au banc (acquitter, puis re-déclencher).</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le sous-programme <code>mode_orange</code> allume seulement le voyant orange. Juste avant, la station était en rouge.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value="le rouge s'éteint tout seul"><label for="rp5_1__1">le rouge s'éteint tout seul</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value="la carte redémarre"><label for="rp5_1__2">la carte redémarre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value="l'orange ne s'allume pas"><label for="rp5_1__3">l'orange ne s'allume pas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value="le rouge reste allumé : la station affiche deux niveaux à la fois"><label for="rp5_1__4">le rouge reste allumé : la station affiche deux niveaux à la fois</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Les seuils de la station sont des variables réglées au démarrage, pas des nombres cachés au fond des tests.</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Pourquoi&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="pour qu'on les retrouve et qu'on les règle à un seul endroit"><label for="rp5_2__1">pour qu'on les retrouve et qu'on les règle à un seul endroit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="pour que le programme aille plus vite"><label for="rp5_2__2">pour que le programme aille plus vite</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="parce que Vittascience refuse les nombres dans les tests"><label for="rp5_2__3">parce que Vittascience refuse les nombres dans les tests</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="pour que les seuils changent tout seuls"><label for="rp5_2__4">pour que les seuils changent tout seuls</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s6">Séance 6 — Lire le C++ et diagnostiquer ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 6 ══════════════════ -->
 <div class="seance-panel" id="s6" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act6">
   <h2>🔧 Séance 6 — Sous le capot : lire le C++ et diagnostiquer une panne</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : qu'exécute vraiment la carte, et comment la trace du moniteur série aide-t-elle à trouver une panne ?</p>
 
@@ -3895,12 +4004,36 @@ vent(km/h)=186  niveau=3</pre>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes et une justification qui utilise la trace pour innocenter le capteur ET désigner le test fautif.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS6">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La station passe de «&nbsp;tempête&nbsp;» à «&nbsp;ouragan&nbsp;» à 14&nbsp;h&nbsp;02, puis reste en ouragan jusqu'à 16&nbsp;h.</p>
+  <fieldset class="qcm-groupe" id="rp6_1">
+  <legend>Qu'est-ce qu'un événement, ici&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__1" value="le niveau « ouragan », de 14 h 02 à 16 h"><label for="rp6_1__1">le niveau « ouragan », de 14 h 02 à 16 h</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__2" value="toute la durée de l'alerte"><label for="rp6_1__2">toute la durée de l'alerte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__3" value="l'instant du passage de tempête à ouragan, à 14 h 02"><label for="rp6_1__3">l'instant du passage de tempête à ouragan, à 14 h 02</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_1" id="rp6_1__4" value="l'heure de fin, 16 h"><label for="rp6_1__4">l'heure de fin, 16 h</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le gardien appuie sur «&nbsp;acquitter&nbsp;» : la sirène se tait, mais elle doit revenir si le niveau monte encore.</p>
+  <fieldset class="qcm-groupe" id="rp6_2">
+  <legend>Qu'est-ce que le programme doit retenir&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__1" value="le nombre d'appuis sur le bouton"><label for="rp6_2__1">le nombre d'appuis sur le bouton</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__2" value="un booléen-mémoire, vrai tant que l'alarme est acquittée"><label for="rp6_2__2">un booléen-mémoire, vrai tant que l'alarme est acquittée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__3" value="l'heure exacte de l'appui"><label for="rp6_2__3">l'heure exacte de l'appui</label></div>
+  <div class="qcm-option"><input type="radio" name="rp6_2" id="rp6_2__4" value="rien : il éteint la sirène pour toujours"><label for="rp6_2__4">rien : il éteint la sirène pour toujours</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S6">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS6" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s7">Séance 7 — Le protocole de test ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 7 ══════════════════ -->
 <div class="seance-panel" id="s7" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act7">
   <h2>📋 Séance 7 — Prouver (1) : rédiger le protocole de test</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quels essais suffisent à PROUVER à la mairie que la station respecte tout le cahier des charges ?</p>
 
@@ -3982,6 +4115,30 @@ vent(km/h)=186  niveau=3</pre>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 choix justes ET un protocole rédigé qui contient les 4 familles d'essais + une règle de décision.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS7">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
+  <fieldset class="qcm-groupe" id="rp7_1">
+  <legend>Quel tronçon reste suspect&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__1" value="le capteur de vent"><label for="rp7_1__1">le capteur de vent</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__2" value="la conversion d'échelle"><label for="rp7_1__2">la conversion d'échelle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__3" value="le calcul du niveau"><label for="rp7_1__3">le calcul du niveau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_1" id="rp7_1__4" value="l'affichage, après le niveau"><label for="rp7_1__4">l'affichage, après le niveau</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu passes des blocs de Vittascience au C++ de la carte.</p>
+  <fieldset class="qcm-groupe" id="rp7_2">
+  <legend>Le bloc «&nbsp;si / sinon si / sinon&nbsp;» devient…</legend>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__1" value="for / while"><label for="rp7_2__1">for / while</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__2" value="if / else if / else"><label for="rp7_2__2">if / else if / else</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__3" value="map()"><label for="rp7_2__3">map()</label></div>
+  <div class="qcm-option"><input type="radio" name="rp7_2" id="rp7_2__4" value="afficherEtat()"><label for="rp7_2__4">afficherEtat()</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S7">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS7" aria-live="polite"></div>
+</section>
+
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s8">Séance 8 — La recette ›</button></p>
 </div>
 
@@ -4176,6 +4333,30 @@ vent(km/h)=186  niveau=3</pre>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 attendus de frontières justes, 13 verdicts remplis, les 6 frontières + le chrono réellement exécutés au banc (coches ✔), et un PV rédigé avec une conclusion explicite.</div>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS8">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: vent au-dessus de 119&nbsp;km/h. Tu écris le protocole de test.</p>
+  <fieldset class="qcm-groupe" id="rp8_1">
+  <legend>Quels essais de frontière prévois-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__1" value="100 et 150 km/h, loin du seuil"><label for="rp8_1__1">100 et 150 km/h, loin du seuil</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__2" value="un seul essai, à 119 km/h"><label for="rp8_1__2">un seul essai, à 119 km/h</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__3" value="119 et 120 km/h, avec le niveau attendu pour chacun"><label for="rp8_1__3">119 et 120 km/h, avec le niveau attendu pour chacun</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_1" id="rp8_1__4" value="les essais qui ont déjà marché en classe"><label for="rp8_1__4">les essais qui ont déjà marché en classe</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le gardien a acquitté l'alarme. Le vent passe alors d'ouragan à ouragan majeur.</p>
+  <fieldset class="qcm-groupe" id="rp8_2">
+  <legend>Que doit faire la sirène&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__1" value="rester muette : l'alarme a été acquittée"><label for="rp8_2__1">rester muette : l'alarme a été acquittée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__2" value="reprendre : le niveau a monté, c'est un nouvel événement"><label for="rp8_2__2">reprendre : le niveau a monté, c'est un nouvel événement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__3" value="sonner seulement à la fin de l'alerte"><label for="rp8_2__3">sonner seulement à la fin de l'alerte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp8_2" id="rp8_2__4" value="s'éteindre jusqu'au lendemain"><label for="rp8_2__4">s'éteindre jusqu'au lendemain</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S8">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS8" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
@@ -4331,7 +4512,7 @@ vent(km/h)=186  niveau=3</pre>
     <li>Je sais maintenant choisir les valeurs d'essai d'une recette : ____.</li>
   </ul>
 </details></div>
-    <div><label for="bilan3"><b>Ce que je dois encore revoir :</b></label><textarea id="bilan3"></textarea>
+    <div><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label><textarea data-flou id="bilan3" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
@@ -6183,5 +6364,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "119 et 120 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

@@ -35,6 +35,8 @@ MODE_MISSION = _iu_mission.module_from_spec(_spec_mission); _spec_mission.loader
 import importlib.util as _iu_lis  # la lisibilité à l'écran, source unique `_outils/lisibilite_ecran/` : posée ici,
 _spec_lis = _iu_lis.spec_from_file_location("poser_lisibilite", next(d / "_outils" / "lisibilite_ecran" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "lisibilite_ecran" / "poser.py").is_file()))
 LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(LISIBILITE)  # une régénération ne l'efface pas (n°283)
+_spec_ep = _iu_lis.spec_from_file_location("poser_epingle", next(d / "_outils" / "epingle_contexte" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "epingle_contexte" / "poser.py").is_file()))
+EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)  # l'épinglé du contexte des panneaux (n°375)
 # la synthèse élève de chaque atelier le porte aussi, une partie par écran (26/11/2026, Pascal : « tout doit être en
 # mode mission » ; du 25 au 26/11, c'était le « mode lecture »)
 
@@ -131,7 +133,7 @@ def preparer(at):
         N["avant"] = [(t, code, resoudre(l, at, niv, depuis), lib) for (t, code, l, lib) in N["avant"]]
 
 
-def ecrire(chemin, contenu, mission=False):
+def ecrire(chemin, contenu, mission=False, epingler=False):
     if chemin.suffix == ".html":
         # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, décision de Pascal du 22/11/2026) ;
         # posé ici, une régénération ne l'efface pas (n°283)
@@ -139,6 +141,8 @@ def ecrire(chemin, contenu, mission=False):
         if mission:          # les pages d'atelier, les cahiers (25/11/2026), les synthèses élève (26/11/2026)
             contenu = MODE_MISSION.poser(contenu)
         contenu = LISIBILITE.poser_page(contenu, chemin)   # la lisibilité à l'écran, en dernier (n°283)
+        if epingler:         # n°375 (28/11/2026) : un panneau incruste son exercice comme la séquence, sans épinglé du
+            contenu = EPINGLE.poser(contenu)   # moteur ; il reçoit celui des séquences (_outils/epingle_contexte/)
     chemin.parent.mkdir(parents=True, exist_ok=True)
     ancien = chemin.read_text(encoding="utf-8") if chemin.exists() else None
     if ancien != contenu:
@@ -295,7 +299,8 @@ def ecrire_panneaux(at):
                          '<a href="%s">🧭 la carte des représentations</a>.</p></div>' % moteur.rel(d, CARTE))
             # Règle d'or n°321 : la mention de licence, posée par le générateur, là où injecter() la met — dans un pied.
             corps.append("</main>%s%s\n</body></html>\n" % (("\n" + kit) if rappel else "", moteur.PIED_LICENCE))
-            ecrire(p, "\n".join(corps), mission=True)          # le panneau aussi, une carte par écran (26/11/2026)
+            # le panneau aussi, une carte par écran (26/11/2026) ; l'épinglé quand il porte un exercice de rappel (n°375)
+            ecrire(p, "\n".join(corps), mission=True, epingler=bool(rappel))
             faits.append(p)
     return faits
 

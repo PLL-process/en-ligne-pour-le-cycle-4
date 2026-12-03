@@ -1875,6 +1875,14 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2244,6 +2252,30 @@ qu'à la question que tu lui as posée.</p>
 <p class="question-directrice">Question directrice : que change au verdict le cas de charge — la poussée du banc ou le vent —, puis la limite à laquelle on compare ?</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme : le vent ne pousse pas comme le banc (activité 2, environ 30 min), puis à quelle limite compares-tu ? (activité 3, environ 25 min). Les deux tiennent dans les 55 minutes de la séance.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu as un nouveau simulateur qui calcule la flèche d'un mât, c'est-à-dire de combien il plie.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Avant de t'en servir sur un mât jamais essayé, que fais-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="tu le lances directement : un calcul ne se trompe pas"><label for="rp2_1__1">tu le lances directement : un calcul ne se trompe pas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="tu le règles sur un mât déjà essayé au banc, dont tu connais le résultat"><label for="rp2_1__2">tu le règles sur un mât déjà essayé au banc, dont tu connais le résultat</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="tu compares deux simulateurs entre eux"><label for="rp2_1__3">tu compares deux simulateurs entre eux</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="tu gardes la valeur la plus prudente qu'il donne"><label for="rp2_1__4">tu gardes la valeur la plus prudente qu'il donne</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Sur le même mât, le simulateur annonce 12&nbsp;mm (millimètres) de flèche ; le banc avait mesuré 30&nbsp;mm.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que conclus-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="le banc s'est trompé : le calcul est plus précis"><label for="rp2_2__1">le banc s'est trompé : le calcul est plus précis</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="on fait la moyenne : 21 mm"><label for="rp2_2__2">on fait la moyenne : 21 mm</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="le simulateur est mal réglé : on ne s'en sert pas tant qu'il ne retrouve pas le banc"><label for="rp2_2__3">le simulateur est mal réglé : on ne s'en sert pas tant qu'il ne retrouve pas le banc</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="l'écart ne compte pas : on garde 12 mm"><label for="rp2_2__4">l'écart ne compte pas : on garde 12 mm</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>🌬️ Activité 2 — Le vent ne pousse pas comme le banc <span class="chrono">⏱ ~30 min</span></h2><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
@@ -2311,7 +2343,7 @@ qu'à la question que tu lui as posée.</p>
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📏 Activité 3 — À quelle limite compares-tu ? <span class="chrono">⏱ ~25 min</span></h2><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, production attendue, ressources</summary><p><b>Objectif :</b> choisir la limite, et savoir ce que ce choix change. <b>Production :</b>
   trois réponses justes. <b>Ressource :</b> le simulateur.</p></details>
@@ -2368,6 +2400,30 @@ qu'à la question que tu lui as posée.</p>
 <p class="question-directrice">Question directrice : quel réglage répond au cahier des charges, quel profilé retient-il — et qu'est-ce qu'aucun des deux instruments ne voit ?</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;:<br>① le bon réglage et ce qu'il ne voit pas (activité 4, environ 30 min)&nbsp;;<br>② la synthèse, le billet de sortie (environ 5 min, seul et sans aide), le Bonus et le bilan.<br>🏠 À la maison, ou en classe s'il reste du temps&nbsp;: le réinvestissement sur le quai du port (environ 20 min), l'écrit «&nbsp;comme au brevet&nbsp;» (environ 10 min) et le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr>.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un rapport dit&nbsp;: «&nbsp;coefficient de sécurité&nbsp;: 2&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que manque-t-il pour que ce nombre veuille dire quelque chose&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="l'unité du coefficient"><label for="rp3_1__1">l'unité du coefficient</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="le nom de celui qui l'a calculé"><label for="rp3_1__2">le nom de celui qui l'a calculé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="rien : 2 suffit"><label for="rp3_1__3">rien : 2 suffit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="la limite par rapport à laquelle il est calculé (rupture, déformation permise…)"><label for="rp3_1__4">la limite par rapport à laquelle il est calculé (rupture, déformation permise…)</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le simulateur retrouve, à 1&nbsp;mm près, les trois mâts déjà essayés au banc.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Qu'as-tu gagné&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le droit de t'en servir sur un mât qui n'a pas encore été essayé"><label for="rp3_2__1">le droit de t'en servir sur un mât qui n'a pas encore été essayé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="la preuve que le mât de la station tiendra"><label for="rp3_2__2">la preuve que le mât de la station tiendra</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="la certitude qu'il ne se trompe jamais"><label for="rp3_2__3">la certitude qu'il ne se trompe jamais</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="plus besoin de banc d'essai, plus jamais"><label for="rp3_2__4">plus besoin de banc d'essai, plus jamais</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <!-- ateliers-representations:debut rc-mat-simulation-3e -->
 <details class="incruste-repliee"><summary>🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu ne sais plus ce qu'est un critère, un niveau, une flexibilité</summary>
@@ -2681,6 +2737,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Maintenant, je dirais que le mât le plus solide est …, et je le prouverais par …. »</li><li>« Au début, mon hypothèse était … ; la correction de l'activité 2 disait … ; je l'avais / ne l'avais pas vue parce que … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en réglant le simulateur, et qu'est-ce qui t'a surpris dans ses verdicts ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en réglant le simulateur au moment de … »</li><li>« Ce qui m'a surpris dans ses verdicts, c'est que … »</li></ul></details>
   <h3>📍 Je me positionne</h3>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
@@ -4002,6 +4060,30 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
   document.addEventListener("input", suivre);
   document.addEventListener("change", suivre);
   if(document.readyState === "complete") setTimeout(tous, 0); else window.addEventListener("load", function(){ setTimeout(tous, 0); });
+})();
+</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "tu le règles sur un mât déjà essayé au banc, dont tu connais le résultat", "pourquoi": "on règle un instrument sur une question dont on connaît déjà la réponse : s'il ne retrouve pas le banc, il ne dira rien de juste sur le reste.", "ancre": "act1", "lien": "l'activité 1, refaire dire au calcul ce que le banc a dit"}, {"id": "rp2_2", "bon": "le simulateur est mal réglé : on ne s'en sert pas tant qu'il ne retrouve pas le banc", "pourquoi": "le banc est la mesure de référence : un instrument qui ne la retrouve pas doit être réglé avant de servir.", "ancre": "act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "la limite par rapport à laquelle il est calculé (rupture, déformation permise…)", "pourquoi": "« 2 fois » se dit par rapport à une limite : 2 fois sous la rupture ou 2 fois sous la déformation permise, ce n'est pas le même mât.", "ancre": "rp-act1", "lien": "l'activité 3, à quelle limite compares-tu"}, {"id": "rp3_2", "bon": "le droit de t'en servir sur un mât qui n'a pas encore été essayé", "pourquoi": "retrouver le banc donne confiance pour une question nouvelle, sans rien prouver d'avance : c'est un instrument réglé, pas une preuve.", "ancre": "act1", "lien": "l'activité 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
 })();
 </script>
 </body>

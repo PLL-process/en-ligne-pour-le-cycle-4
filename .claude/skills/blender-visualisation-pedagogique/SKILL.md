@@ -12,8 +12,11 @@ de Sainte-Luce (5e_C1.2). Exemples complets à lire avant d'en écrire un autre 
 - `theme-1-…/5e/5e_C1.1/_generation/films_trois_appareils/` : un film par étape du lecteur pas à pas ;
 - `theme-1-…/5e/5e_C1.2/_generation/films_trois_freins/` : un bloc à part, deux vues par film (la roue entière, et le
   frein de près en coupe dans un rond), pastilles posées après coup (`habiller.py`) ;
-- l'outillage commun : `_ressources-communes/blender-atelier/atelier.py` (`import atelier as A`), à prendre pour tout
-  nouveau lot plutôt que de recopier des fonctions.
+- `theme-2-…/3e/3e_C4.3/_generation/film_station/` (28/11/2026) : un objet entier en marche (la station d'alerte),
+  rendu en Cycles, deux vues, pastilles aux numéros de la figure Anatomy de la même séquence ;
+- l'outillage commun : `_ressources-communes/blender-atelier/atelier.py` (`import atelier as A`) et `composer.py`,
+  à prendre pour tout nouveau lot plutôt que de recopier des fonctions. Les films de Chengdu y sont branchés depuis
+  leur refonte en Cycles (28/11/2026).
 
 ## Quand s'en servir, quand s'en passer
 
@@ -82,6 +85,22 @@ script se relit et se compare dans git ; un `.blend` non. Aucun modèle, texture
   d'un objet à l'autre (① le levier, ② ce qui transmet…).
 - **Ce qui chauffe** : la couleur de base et l'émission passent ensemble à l'orange ; l'émission seule blanchit la pièce.
 
+## Le rendu soigné : Cycles (décision de Pascal, 28/11/2026)
+
+« Plus réaliste et esthétiquement premium » : depuis le 28/11/2026, les films se rendent en **Cycles** (`A.soigner`) :
+la lumière qui rebondit, les ombres douces, le vrai verre, les reflets du métal. Avec :
+
+- un **sol attrape-ombre** (`A.sol`) sous ce qui est posé : l'ombre assombrit le fond, le fond reste de la couleur exacte ;
+- des **finitions** (`A.affiner`) : arêtes arrondies à la lumière, rugosité qui varie ; des pièces plus proches des
+  vraies (vis, colliers, ailettes, câbles), **sans pièce qui détourne l'œil** : une carte électronique ajoutée au fond
+  d'un boîtier a été retirée, elle se lisait comme le numéro voisin ;
+- un **travelling** lent (`A.travelling`, 4 à 5 % du chemin, sans tourner) ;
+- le **flou de mouvement** pour ce qui tourne vite (anémomètre), obturateur court (0,35) : la pièce reste lisible ;
+- un **verre** avec son épaisseur (`A.verre` sur un `m_anneau`), indice abaissé (1,3) et la lumière principale exclue
+  de ses reflets (`visible_glossy = False`) quand une bande blanche cache ce qu'il y a dedans.
+
+Comparer **avant de livrer** : l'ancienne et la nouvelle image côte à côte, dans la PR. On ne remplace que si c'est mieux.
+
 ## Travailler dans le Blender de Pascal (connecteur)
 
 1. `get_addon_status`, puis un `execute_blender_code` qui imprime la version, le moteur et la carte graphique.
@@ -92,6 +111,17 @@ script se relit et se compare dans git ; un `.blend` non. Aucun modèle, texture
    n'était pas encore à jour à l'appel suivant, et l'ancien script a tourné.
 3. Construire, puis **regarder** avec `look` (mode `frames`, vue `camera`) avant tout rendu : la dernière image d'abord.
 4. Un appel par film : un rendu long dépasse le délai du connecteur. 108 images en EEVEE : 35 à 50 s (RTX 3070).
+   **En Cycles, lancer un second Blender en arrière-plan** depuis le connecteur, et suivre son journal :
+
+   ```python
+   cmd = [bpy.app.binary_path, "-b", "--factory-startup", "-noaudio", "--python", generer, "--", "--sortie", S]
+   p = subprocess.Popen(cmd, stdout=open(journal, "w"), stderr=subprocess.STDOUT, creationflags=0x08000000)
+   ```
+
+   Il ne touche ni la scène de Pascal ni ses préférences (`--factory-startup`), et le délai du connecteur ne compte
+   plus. Le premier rendu OptiX **compile ses noyaux** (≈ 3 min, la carte graphique ne travaille pas encore) ; le flou
+   de mouvement en demande une seconde fois. Ensuite : 3 à 6 s par image en 960 × 676 (128 échantillons). Deux rendus
+   en même temps se partagent la carte : chacun va deux fois moins vite.
 5. Rapporter les rendus par `device_stage_files`, puis `assembler.sh` dans l'espace de travail.
 6. À la fin : `menage()`, et rendre sa scène à la fenêtre.
 
@@ -113,6 +143,9 @@ script se relit et se compare dans git ; un `.blend` non. Aucun modèle, texture
 - Une roue à 32 rayons semble reculer à 24 images/s : seize suffisent, et un repère (valve, catadioptre) montre qu'elle tourne.
 
 ## Rendu, poids, encodage
+
+Cycles, 128 à 160 échantillons adaptatifs, débruiteur OptiX, `use_animated_seed = False` (le même bruit d'une image
+à l'autre : le débruitage ne scintille pas).
 
 960 × 676 (le rapport du dessin du lecteur), 24 images/s, 4,5 s au plus (l'étape la plus courte dure 4,6 s en mode
 « Regarder »). Maître presque sans perte, puis `assembler.sh` : H.264 (`-crf 23`, `yuv420p`, `+faststart`), VP9 en

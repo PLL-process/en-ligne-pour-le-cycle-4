@@ -12,6 +12,19 @@ zéro dans Blender (5.0 ou plus, moteur EEVEE), selon le skill du dépôt `blend
 - `activer`, `rendre_image`, `rendre_film` : la dernière image et le film maître ;
 - `menage` : retire ce que le script a créé, et rien d'autre (tout porte le préfixe `PRE`).
 
+Le **rendu soigné** (28/11/2026, demande de Pascal : « plus réaliste et esthétiquement premium ») :
+
+- `soigner(at, echantillons)` : la scène passe en **Cycles**, sur la carte graphique (`carte_graphique()`, OptiX
+  d'abord), débruitée, le même bruit d'une image à l'autre (pas de scintillement) ; le film est rendu transparent puis
+  posé par le compositeur sur la couleur exacte du fond (`fond_compose`) ;
+- `sol(at, z)` : un sol invisible qui ne garde que les ombres : l'objet se pose, le fond reste uni ;
+- `affiner(mat, arrondi, grain)` : arêtes arrondies à la lumière, rugosité qui varie un peu, comme une vraie surface ;
+- `verre(nom)` : un vrai verre, qui réfracte (donner une épaisseur à la pièce : `m_anneau` pour un tube) ;
+- `travelling(cam, cible, part)` : la caméra avance doucement, sans tourner ; elle s'arrête sur l'image complète.
+
+`composer.py` (sans Blender : Pillow et ffmpeg) assemble la vue large, la loupe dans un rond et les pastilles
+numérotées en 2D ; le `habiller.py` d'un lot n'écrit que son plan (quelles pastilles, où).
+
 ```python
 import atelier as A
 A.PRE = "fr_"                       # le préfixe du lot : rien d'autre n'est touché dans le Blender de Pascal
@@ -25,15 +38,18 @@ A.menage()
 
 | Lot | Script | Depuis |
 |---|---|---|
-| 5e_C1.2, Sainte-Luce : les trois freins | `theme-1-…/5e/5e_C1.2/_generation/films_trois_freins/generer.py` | 28/11/2026 |
-
-Le premier lot (5e_C1.1, les trois appareils de Chengdu, 26/11/2026) garde sa propre copie de ces fonctions : il a été
-vérifié tel quel ; il sera branché ici le jour où ses films seront refaits.
+| 5e_C1.2, Sainte-Luce : les trois freins (EEVEE) | `theme-1-…/5e/5e_C1.2/_generation/films_trois_freins/generer.py` | 28/11/2026 |
+| 5e_C1.1, Chengdu : les trois appareils, refaits en Cycles | `theme-1-…/5e/5e_C1.1/_generation/films_trois_appareils/generer.py` | 28/11/2026 |
+| 3e_C4.3, la station d'alerte du collège (Cycles, `composer.py`) | `theme-2-…/3e/3e_C4.3/_generation/film_station/generer.py` | 28/11/2026 |
 
 ## Ce qu'il faut savoir
 
-- Rien ne se rend dans l'espace de travail du cloud : EEVEE demande une carte graphique. Le rendu se fait dans le Blender
-  de Pascal, par son connecteur ; le skill dit comment.
+- Rien ne se rend dans l'espace de travail du cloud : il n'a pas de carte graphique. Le rendu se fait sur le poste de
+  Pascal : depuis son Blender (connecteur), on **lance un second Blender en arrière-plan**
+  (`blender -b --factory-startup -P generer.py -- …`), qui ne touche ni sa scène ni ses préférences et ne dépend pas
+  du délai du connecteur ; on suit son journal. Le skill dit comment.
+- Cycles avec OptiX **compile ses noyaux la première fois** : environ 3 min, puis encore une fois pour le flou de
+  mouvement ; ensuite, 3 à 6 s par image (960 × 676, 128 échantillons, RTX 3070 portable).
 - `couper()` lit la pose de la caméra (`location`, `rotation_euler`), pas `matrix_world` : juste après sa création,
   Blender n'a pas encore calculé `matrix_world`, et la coupe tombait à 1 mm de l'objectif (mesuré le 27/11/2026).
 - Vérifié avec Blender 5.1.1 (RTX 3070) les 26 et 27/11/2026.
