@@ -186,3 +186,15 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
   `controle_statut.py` : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C7.3_sequence.mjs →  49 / 49
+- tests_regle_311_4e_C7.3.mjs →  ══ 4e_C7.3 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
