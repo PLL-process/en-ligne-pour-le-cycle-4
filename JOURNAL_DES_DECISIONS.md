@@ -40282,6 +40282,18 @@ flou. Mesures :
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
+## 03/12/2026 — 4e_C4.1_book-train : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues.  Cette page n'a pas d'onglets de séance que le contrôle reconnaisse : pas de reprise posée ici. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_4e_C4.1-C4.2-C4.4_book-train.mjs →  49 / 49
+- tests_regle_311_4e_C4.1_book-train.mjs →  ══ 4e_C4.1 Book Train : 38 / 38 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px :  console vide
+
 ## 03/12/2026 — Les captures Onshape des TP 3e et 5e bis, prises sur poste : deux gestes du TP « Le dé, en mieux » n'existaient pas (transversal : thème 3, `_outils`, `_exports`)
 
 **Demande de Pascal** (26/11, « puis faire les captures » ; 03/12, « captures ») : prendre les sept captures que
