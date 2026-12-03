@@ -47,6 +47,37 @@ elle est faite ni ses valeurs (`3e_C4.1` les fait choisir et calculer).
   publication dans la galerie du kit.
 - **Pas à l'échelle** : le coffret est un peu grossi pour qu'on voie dedans ; aucune cote n'est écrite.
 
+## La station en 3D, quand le vent se lève (28/11/2026, Blender)
+
+Demande de Pascal du 28/11/2026 (« Prochain objet en 3D ? Tu as carte blanche ») : la station d'alerte, l'objet-fil de la
+3e (20 des 24 séquences de 3e en parlent). **Création originale**, engendrée par script : `_generation/film_station/generer.py` construit la
+station de zéro dans **Blender 5.1.1** (moteur **Cycles**, sur la carte graphique du poste de Pascal, dans un Blender
+lancé en arrière-plan), avec l'outillage commun `_ressources-communes/blender-atelier/` ; `habiller.py` pose la loupe et
+les pastilles (`composer.py`, Pillow, ffmpeg) ; `assembler.sh` (ffmpeg) tire les fichiers légers. Aucun fichier `.blend`,
+aucun modèle, aucune texture ni image venus d'ailleurs ; aucun son. Auteur : écosystème Pascal/Claude (Fable), licence du
+dépôt **CC BY-NC-SA 4.0** (règle d'or n°321). Blender (GPL) n'est pas dans le dépôt : ses images ne portent pas sa licence.
+
+La station suit la figure « pièce par pièce » (même place pour chaque pièce, mêmes numéros, mêmes mots, n°348) et les
+couleurs du schéma annoté (n°120) : capteurs `#61dafb`, panneau `#ffb454`, antenne `#ffd66b`, sirène et gyrophare
+`#ff7b88`, batterie `#81fba1`, cartes du microcontrôleur et du baromètre en violet. C'est un **modèle simplifié, pas une
+photo** : le vent, la pluie, le son et les ondes radio sont dessinés, le temps est accéléré ; la page l'écrit.
+
+| Fichier | Ce que c'est |
+|---|---|
+| `Films/station-alerte_3d.mp4` · `.webm` | film muet de 7 s, 960 × 676, 24 images/s : la station entière, puis, dans un rond, le coffret ouvert ; H.264 (472,2 Ko) et VP9 de secours (513,3 Ko) |
+| `Images/station-alerte_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 86,8 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+
+- **À l'écran** : activité 1, entre le schéma annoté et la figure à manipuler. L'élève lance le film ; il se joue une fois
+  et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant « Lancer » (`preload="none"`).
+- **À l'impression** : le bloc est caché ; le schéma annoté et la fiche A4 de la figure suffisent (la séquence garde ses
+  cinq pages).
+- **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
+  sa clarté pour un élève.
+
+**Les captures de comparaison** de la PR, dans `_generation/film_station/captures/` : `avant-390-activite1.png` (l'activité 1
+telle que `main` l'affichait, du schéma annoté vers le bas) et `apres-390-activite1.png` (la même zone, avec le bloc du film),
+à 390 px. Captures du navigateur de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune page élève ne les affiche.
+
 ## Image reprise d'un lot voisin pour la situation déclenchante (05/11/2026)
 
 Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/3e/3e_C5.1/Images/synthese_station_alerte.png` (même provenance, mêmes droits) : elle montre le même objet, sans donner la réponse de la séquence. Demande de Pascal du 05/11/2026 : « il manque aussi des images réalistes ».
