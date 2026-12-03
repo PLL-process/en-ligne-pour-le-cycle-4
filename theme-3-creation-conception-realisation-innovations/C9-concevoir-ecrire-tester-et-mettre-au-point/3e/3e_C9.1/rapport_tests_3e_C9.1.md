@@ -166,3 +166,16 @@ Le TP mBot2 n'est plus la « version 🅰 » de l'atelier, mais le prolongement 
   `controle_statut.py` : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ controle_reprise_espacee.py --strict : chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.1.mjs → 96 / 96 tests réussis
+- tests_regle_311_3e_C9.1.mjs → 34 / 34 tests réussis
+- tests_tp_mbot2_3e_C9.1.mjs → 104 / 104 points
+- ══ mode mission : 1 page jouée écran par écran, aucun refus ══
+- ✅ audit_aeration.py --strict : aéré
+- navigateur 390 px : S2, S3, S4 visibles, lien vers l'activité à relire valide, 390 px de large, bonne réponse « ✔ Retrouvé », console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
