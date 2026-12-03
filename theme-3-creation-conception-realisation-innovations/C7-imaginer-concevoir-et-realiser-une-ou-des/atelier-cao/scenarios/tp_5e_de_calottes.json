@@ -2,7 +2,7 @@
  "titre_page": "Thème 3 · 5e — TP : le dé, en mieux — les vraies calottes (5e_C7.2)",
  "titre": "🥄 TP nº1 bis — Le dé, en mieux",
  "sous_titre": "Ton dé existe. Il tourne, il se lit, il s'imprime — et ses points sont des trous à fond plat. Sur un dé du commerce, ce sont des <b>calottes</b> : le fond est rond, comme le creux d'une cuillère. Tu vas améliorer <b>ton</b> objet, sur <b>un</b> point, puis décider si ça vaut la peine de le faire vingt fois de plus.",
- "description": "TP de réinvestissement en 5e : améliorer un objet technique existant. On reprend le dé du TP nº1, on met de côté un creux cylindrique et on le remplace par une calotte sphérique, avec la primitive Sphère en mode Retirer. Plan décalé, esquisse d'un point, soustraction d'une bille de Ø20, mesure du résultat, décision de généraliser ou non.",
+ "description": "TP de réinvestissement en 5e : améliorer un objet technique existant. On reprend le dé du TP nº1, on met de côté un creux cylindrique et on le remplace par une calotte sphérique, en faisant tourner un demi-disque en mode Retirer (outil Pivoter). Plan décalé, esquisse d'un point, demi-disque de Ø20 qui pivote et creuse, mesure du résultat, décision de généraliser ou non.",
  "niveau": "5e",
  "logiciel": "Onshape",
  "badges": [
@@ -29,23 +29,25 @@
      "voir": "La page <b>Documents</b> s'affiche."
     },
     {
-     "action": "Ouvre ton document <b>Dé — TON NOM</b>, celui du TP nº1.",
+     "action": "Ouvre ton document du TP nº1, celui que tu as nommé <code>de-5e-PRENOM-NOM</code> avec ton prénom et ton nom.",
      "voir": "Ton dé apparaît, avec ses vingt et un creux et ses arêtes adoucies."
     },
     {
-     "action": "Tout en bas de l'écran, <b>clic droit</b> sur l'onglet <b>Part Studio 1</b>, puis <b>Dupliquer</b> (<i>Duplicate</i>).",
-     "voir": "Un second onglet apparaît juste à côté, nommé <b>Part Studio 1 (1)</b>. Ton dé y est identique, arbre des fonctions compris.",
-     "avertissement": "Si tu ne trouves pas <b>Dupliquer</b>, <b>survole</b> les entrées du menu : selon le réglage du compte, Onshape affiche <i>Duplicate</i>. Les icônes, elles, sont les mêmes partout."
+     "action": "Tout en bas de l'écran, <b>clic droit</b> sur l'onglet de ton dé (<b>Part Studio 1</b>, ou <b>Partie Studio 1</b> selon le réglage du compte), puis <b>Dupliquer</b>.",
+     "voir": "Un second onglet apparaît juste à côté, avec le même nom suivi de <b>Copy</b> (par exemple <i>Part Studio 1 Copy</i>). Ton dé y est identique, arbre des fonctions compris.",
+     "avertissement": "Le même menu propose <b>Supprimer</b>, tout en haut&nbsp;: ce n'est pas lui. <b>Dupliquer</b> est au milieu de la liste."
     },
     {
-     "action": "<b>Double-clique</b> sur le nom du nouvel onglet et écris <b>Dé v2</b>.",
+     "action": "<b>Double-clique</b> sur le nom du nouvel onglet (ou <b>clic droit</b>, puis <b>Renommer</b>), écris <b>Dé v2</b> et appuie sur <kbd>Entrée</kbd>.",
      "voir": "L'onglet s'appelle maintenant <b>Dé v2</b>. L'onglet d'origine n'a pas bougé : c'est ton témoin."
     },
     {
      "action": "Travaille désormais <b>uniquement</b> dans l'onglet <b>Dé v2</b>.",
      "voir": "Le nom de l'onglet actif est écrit en clair au bas de l'écran."
     }
-   ]
+   ],
+   "image_resultat": "Images/tp5eb_R1_deux_onglets.png",
+   "image_resultat_alt": "Le bas de l'écran d'Onshape : deux onglets côte à côte. À gauche, l'onglet d'origine, « Part Studio 1 ». À droite, « Dé v2 », souligné de bleu parce que c'est lui qui est ouvert."
   },
   {
    "type": "geste",
@@ -78,22 +80,28 @@
    "niveau_aide": "detaille",
    "enregistrer": true,
    "intro": "Une amélioration ne se pose pas <b>par-dessus</b> le défaut : elle le <b>remplace</b>. Il faut donc d'abord retirer l'ancien creux — mais sans le détruire, pour pouvoir revenir en arrière.",
-   "critere": "la face du 1 est redevenue lisse, et l'ancienne fonction est toujours dans l'arbre, grisée",
+   "critere": "la face du 1 est redevenue lisse, et l'ancienne fonction est toujours dans l'arbre, grisée et barrée",
    "etapes": [
     {
      "action": "Dans l'arbre des fonctions, à gauche, trouve l'enlèvement de matière de la face du 1 — il s'appelle <b>Extruder 2</b> (<i>Extrude 2</i>) si tu as suivi l'ordre du TP nº1. Clique-le pour vérifier.",
      "voir": "Le creux du 1 <b>s'affiche en surbrillance</b> sur le dé : c'est bien lui."
     },
     {
-     "action": "<b>Clic droit</b> sur cette ligne, puis <b>Supprimer la fonction</b> (<i>Suppress feature</i>).",
-     "voir": "La ligne <b>devient grisée</b> dans l'arbre, et le creux disparaît : la face du 1 est de nouveau lisse.",
-     "avertissement": "<b>Supprimer la fonction</b> n'est pas <b>Supprimer</b>. La première met de côté — la ligne reste, grisée, et un clic droit la réveille. La seconde efface pour de bon. Quand on essaie une amélioration, on garde toujours le chemin du retour."
+     "action": "<b>Clic droit</b> sur cette ligne, puis <b>Exclure</b> (<i>Suppress</i>, en anglais).",
+     "voir": "La ligne devient <b>grisée et barrée</b> dans l'arbre, et le creux disparaît&nbsp;: la face du 1 est de nouveau lisse.",
+     "avertissement": "<b>Exclure</b> n'est pas <b>Supprimer</b>, et les deux sont dans le même menu. <b>Exclure</b> met de côté&nbsp;: la ligne reste, barrée, et un clic droit puis <b>Inclure</b> la réveille. <b>Supprimer</b>, tout en bas du menu, efface pour de bon. Quand on essaie une amélioration, on garde toujours le chemin du retour."
+    },
+    {
+     "action": "Regarde l'arbre un peu plus bas&nbsp;: un <b>Congé</b> porte peut-être un petit triangle jaune. Passe la souris dessus.",
+     "voir": "Onshape écrit <b>1 sélection manquante</b>. C'est normal&nbsp;: ce congé arrondissait aussi le bord de l'ancien creux, qui n'existe plus. Le dé, lui, est juste."
     },
     {
      "action": "Regarde les autres faces : elles n'ont pas changé.",
      "voir": "Les vingt autres creux sont toujours là, cylindriques. C'est voulu : on améliore <b>un</b> point d'abord, on jugera ensuite."
     }
-   ]
+   ],
+   "image_resultat": "Images/tp5eb_R2_creux_exclu.png",
+   "image_resultat_alt": "À gauche, l'arbre des fonctions : la ligne « Extruder 2 » est grisée et barrée, entre Esquisse 3 et Esquisse 4 — elle n'a pas disparu. À droite, le dé : la face du dessus, celle du 1, est lisse ; les points des autres faces sont toujours là."
   },
   {
    "type": "geste",
@@ -106,17 +114,17 @@
    "image_resultat_alt": "Une coupe de la face du dé : à gauche le creux actuel, un cylindre de Ø10 à fond plat et arête vive ; à droite la calotte, creusée par une bille de Ø20 dont le centre est 8,5 mm au-dessus de la face. Les deux creux ont la même profondeur de 1,5 mm ; la calotte est large de Ø10,54 et son fond est rond.",
    "etapes": [
     {
-     "action": "Dans la barre du haut, clique <b>Plan</b> (<i>Plane</i>). Clique la <b>face du 1</b>, choisis <b>Décalage</b> (<i>Offset</i>) et entre <b>8,5</b>.",
-     "voir": "Un rectangle transparent flotte au-dessus de la face, à la distance demandée.",
+     "action": "Dans la barre du haut, clique <b>Plan</b> (<i>Plane</i>), puis clique la <b>face du 1</b> sur le dé. Le type <b>Décalage</b> (<i>Offset</i>) est déjà choisi&nbsp;: dans <b>Distance de décalage</b>, tape <code>8.5</code>, avec un <b>point</b>.",
+     "voir": "Un rectangle transparent flotte au-dessus de la face, à la distance demandée. Si la case devient <b>rouge</b>, tu as tapé une virgule&nbsp;: Onshape veut un point, <code>8.5</code>.",
      "avertissement": "<b>D'où vient 8,5 ?</b> La bille fait Ø20, donc <b>10</b> de rayon. On veut qu'elle s'enfonce de <b>1,5</b> dans la matière. Son centre est donc à 10 − 1,5 = <b>8,5</b> au-dessus de la face. Une seule soustraction, et toute la suite en dépend."
     },
     {
-     "action": "Si le plan part du mauvais côté (vers l'intérieur du dé), clique le bouton <b>d'inversion</b> dans le panneau.",
+     "action": "Si le plan part du mauvais côté (vers l'intérieur du dé), clique la petite <b>flèche</b> à droite de la distance.",
      "voir": "Le plan repasse au-dessus de la face, à l'extérieur de la matière."
     },
     {
-     "action": "Clique <b>Esquisse</b>, puis clique ce nouveau plan.",
-     "voir": "Le plan se met à plat devant toi : on peut dessiner dessus."
+     "action": "Valide le plan avec la <b>coche verte</b>. Clique <b>Esquisse</b>, puis, dans l'arbre, <b>Plan 1</b>. Appuie sur la touche <kbd>N</kbd>.",
+     "voir": "Le plan se met à plat devant toi, vu de dessus&nbsp;: on peut dessiner dessus."
     },
     {
      "action": "Choisis l'outil <b>Point</b> et pose un point à peu près au milieu.",
@@ -124,9 +132,9 @@
      "avertissement": "Pose-le <b>à peu près</b>. On ne vise pas à l'œil : c'est la cote qui va le fixer, à l'étape suivante."
     },
     {
-     "action": "Cote ce point à <b>25</b> de deux bords voisins du plan.",
-     "voir": "Le point <b>devient noir</b> : il est contraint, et il ne bouge plus quand on essaie de le tirer.",
-     "avertissement": "25, c'est la moitié de 50 : le centre exact de la face. Les points du TP nº1 étaient cotés à 11, 25 ou 39 — celui du milieu vaut 25, comme le 1 du dé."
+     "action": "Avec l'outil <b>Cote</b> (raccourci <kbd>d</kbd>), clique le point, puis le <b>bord extérieur gauche</b> du dé&nbsp;; pose la cote et tape <code>25</code>. Recommence avec le <b>bord extérieur du haut</b>.",
+     "voir": "Le point se place au centre de la face et <b>devient noir</b> (blanc si ton écran est en thème sombre)&nbsp;: il est contraint, et il ne bouge plus quand on essaie de le tirer.",
+     "avertissement": "Le bord de ton dé est arrondi&nbsp;: tu vois <b>deux lignes</b> presque collées, celle du bord et celle où l'arrondi commence. Prends la <b>plus à l'extérieur</b>, sinon le point se décale de quelques millimètres. 25, c'est la moitié de 50&nbsp;: le centre exact de la face, comme le 1 du TP nº1."
     },
     {
      "action": "Ferme l'esquisse.",
@@ -137,25 +145,43 @@
   {
    "type": "geste",
    "titre": "La bille, en mode « Retirer »",
-   "niveau_aide": "allege",
+   "niveau_aide": "detaille",
    "enregistrer": true,
-   "intro": "Le geste neuf de ce TP. Une <b>primitive</b> est une forme toute faite — cube, cylindre, sphère — qu'on pose sans l'esquisser. Et comme toute fonction de matière, elle sait <b>ajouter</b> ou <b>retirer</b>.",
+   "intro": "Le geste neuf de ce TP. Onshape n'a pas d'outil «&nbsp;bille&nbsp;» tout fait&nbsp;: on la fabrique. Un <b>demi-disque</b> qui fait un tour complet autour de son diamètre décrit une <b>bille</b>&nbsp;: c'est l'outil <b>Pivoter</b>, une <i>révolution</i>. Et comme toute fonction de matière, il sait <b>ajouter</b> ou <b>retirer</b>.",
    "critere": "la face du 1 porte un creux rond, et le dé n'a pas disparu",
-   "image_resultat": "Images/coupe_calotte_5e.svg",
-   "image_resultat_alt": "Une coupe de la face du dé : à gauche le creux actuel, un cylindre de Ø10 à fond plat et arête vive ; à droite la calotte, creusée par une bille de Ø20 dont le centre est 8,5 mm au-dessus de la face. Les deux creux ont la même profondeur de 1,5 mm ; la calotte est large de Ø10,54 et son fond est rond.",
+   "image_resultat": "Images/tp5eb_R3_calotte.png",
+   "image_resultat_alt": "Le dé vu de trois quarts, de près. Sur la face du dessus, le nouveau creux est un rond peu profond, sans paroi ni arête vive : la lumière glisse jusqu'au fond. Sur la face de gauche, un ancien point garde sa paroi droite et son fond plat. Au-dessus de la face du 1 flotte encore le petit point du palier 4.",
    "etapes": [
     {
-     "action": "Barre du haut : <b>Primitives</b>, puis <b>Sphère</b> (<i>Sphere</i>).",
-     "voir": "Un panneau s'ouvre et demande un <b>centre</b> et un <b>diamètre</b>."
+     "action": "Clique <b>Esquisse</b>, puis, tout en haut de l'arbre, le plan <b>Front</b>. Appuie sur <kbd>N</kbd>.",
+     "voir": "Tu vois le dé de face. Le plan <b>Front</b> le coupe en son milieu, et le point du palier 4 est juste au-dessus.",
+     "avertissement": "Le plan Front passe par le milieu du dé parce que ton carré du TP nº1 était <b>centré sur l'origine</b>. Si le point n'est pas au milieu du dé, appelle avant de continuer."
     },
     {
-     "action": "Centre : clique le <b>point</b> que tu viens de coter. Diamètre : <b>20</b>. Mode : <b>Retirer</b> (<i>Remove</i>).",
-     "voir": "La face du 1 se creuse d'un rond doux. La bille elle-même disparaît : il ne reste que son empreinte.",
-     "avertissement": "Si <b>tout le dé</b> disparaît, tu es en mode <b>Nouveau</b> ou <b>Ajouter</b>. Rouvre la fonction et choisis <b>Retirer</b> : c'est le même bouton à trois positions que l'extrusion du TP nº1."
+     "action": "Outil <b>Cercle</b>&nbsp;: clique sur le <b>point</b> (il s'allume quand la souris passe dessus), écarte la souris, clique.",
+     "voir": "Un cercle bleu apparaît, centré sur le point."
     },
     {
-     "action": "Tourne le dé et regarde le nouveau creux de profil.",
-     "voir": "Plus d'arête vive : le bord descend en pente douce, et le fond est rond."
+     "action": "Outil <b>Cote</b>&nbsp;: clique le cercle, pose la cote, tape <code>20</code>.",
+     "voir": "Le cercle prend un diamètre de 20&nbsp;: c'est la coupe de la bille. Il descend un peu sous le haut du dé&nbsp;: c'est ce morceau-là qui creusera."
+    },
+    {
+     "action": "Outil <b>Ligne</b>&nbsp;: clique le <b>centre</b> du cercle, monte tout droit jusqu'au cercle, clique. Puis, de nouveau depuis le centre, descends tout droit jusqu'au cercle, et clique.",
+     "voir": "Un trait vertical coupe le disque en deux moitiés. Près de chaque trait, une petite icône <b>|</b>&nbsp;: il est bien vertical.",
+     "avertissement": "Pars toujours <b>du centre</b>, et attends que l'icône <b>|</b> apparaisse avant de cliquer. Un trait penché, même d'un rien, fait échouer l'étape suivante&nbsp;: Onshape écrit alors «&nbsp;la révolution créerait une pièce s'entrecoupant&nbsp;»."
+    },
+    {
+     "action": "Ferme l'esquisse avec la <b>coche verte</b>. Clique <b>Pivoter</b> dans la barre du haut (l'icône juste à droite d'<b>Extruder</b>), puis choisis <b>Retirer</b>.",
+     "voir": "Un panneau <b>Pivoter 1</b> s'ouvre&nbsp;: il demande les <b>zones d'esquisse à pivoter</b> et un <b>axe de révolution</b>."
+    },
+    {
+     "action": "Clique <b>une</b> des deux moitiés du disque. Clique ensuite dans la case <b>Axe de révolution</b>, puis sur le <b>trait vertical</b>. Laisse <b>Pivot complet</b> coché, et coche <b>Fusionner avec tous</b>.",
+     "voir": "La face du 1 se creuse d'un rond doux. Le demi-disque, lui, disparaît&nbsp;: il ne reste que son empreinte.",
+     "avertissement": "Si une bille entière apparaît au lieu d'un creux, tu es en mode <b>Nouveau</b> ou <b>Ajouter</b>&nbsp;: choisis <b>Retirer</b>, le même bouton à trois positions que l'extrusion du TP nº1. Et si la case <b>Étendue de fusion</b> devient rouge, c'est que <b>Fusionner avec tous</b> n'est pas coché."
+    },
+    {
+     "action": "Valide avec la <b>coche verte</b>, puis tourne le dé et regarde le nouveau creux de profil.",
+     "voir": "Plus d'arête vive&nbsp;: le bord descend en pente douce, et le fond est rond."
     }
    ]
   },
@@ -169,7 +195,7 @@
    "etapes": [
     {
      "action": "Clique le <b>bord</b> du nouveau creux.",
-     "voir": "En bas à droite, Onshape <b>s'affiche en</b> clair : le diamètre vaut <b>10,54</b>.",
+     "voir": "En bas à droite, Onshape affiche en clair&nbsp;: <b>Diamètre&nbsp;: 10.536&nbsp;mm</b>, soit <b>10,54</b> en arrondissant au centième.",
      "avertissement": "L'ancien creux faisait Ø10. La calotte est donc plus large de <b>0,54 mm</b> seulement, et sa profondeur n'a pas changé : le dé garde exactement son allure. Il ne gagne qu'une chose — la douceur du fond."
     },
     {
@@ -177,14 +203,16 @@
      "voir": "La différence saute aux yeux de profil, et presque pas de face."
     },
     {
-     "action": "Compte ce que coûterait la même chose partout : un plan et une esquisse par face, soit <b>6</b> plans et <b>6</b> esquisses, et <b>21</b> billes en tout.",
+     "action": "Compte ce que coûterait la même chose partout&nbsp;: pour chacun des <b>21</b> points, un point posé, un demi-disque dessiné et une révolution — et <b>6</b> plans décalés, un par face.",
      "voir": "Le chiffre est là, écrit : c'est le prix de la généralisation."
     },
     {
      "action": "Note sur une feuille de brouillon ce que tu décides — généraliser aux 21 points, ou garder cette v2 comme essai — et la raison en une ligne.",
      "voir": "Ta décision est écrite quelque part. Les deux réponses se défendent ; ce qui ne se défend pas, c'est de ne pas trancher."
     }
-   ]
+   ],
+   "image_resultat": "Images/tp5eb_R4_mesure_1054.png",
+   "image_resultat_alt": "Le coin bas-droit d'Onshape. En haut à gauche, le bord du nouveau creux est surligné en orange ; en bas à droite, la barre de mesure affiche « Diamètre : 10.536 mm »."
   },
   {
    "type": "geste",
@@ -230,7 +258,9 @@
      "action": "Passe d'un onglet à l'autre, plusieurs fois de suite, en regardant la face du 1.",
      "voir": "Un seul creux change. Tout le reste est identique — et c'est exactement ce qu'on voulait : améliorer sans abîmer."
     }
-   ]
+   ],
+   "image_resultat": "Images/tp5eb_R5_v1_v2.png",
+   "image_resultat_alt": "Deux captures du même dé, prises sous le même angle et posées côte à côte. À gauche, la v1, l'onglet d'origine, gris-vert : son 1 est un creux à fond plat, doré. À droite, la v2, l'onglet « Dé v2 », passée en bleu : son 1 est une calotte ronde. Les vingt autres points sont les mêmes."
   }
  ],
  "avant_de_commencer": [
@@ -239,7 +269,7 @@
   "<b>Ce TP ne te note pas</b>&nbsp;: on y apprend l'outil. Ce qui s'évalue vient après — et tout cela fonctionne <b>hors ligne</b>, s'imprime, et ne demande aucun compte&nbsp;: <a href=\"#pret-a-s-entrainer\">le QCM «&nbsp;Le dé, en mieux&nbsp;» (30&nbsp;questions, en bas de cette page)</a>, <a href=\"../5e/5e_C7.2/Synthèses/synthese_eleve_5e_C7.2.html\">la synthèse</a> et <a href=\"../5e/5e_C7.2/lexique_5e_C7.2.html\">le lexique</a>."
  ],
  "et_ensuite": {
-  "acquis": "Tu sais reprendre un objet qui <b>existe déjà</b>, mettre une fonction de côté sans l'effacer, poser un plan là où il n'y a pas de matière, et creuser avec une forme toute faite. Surtout&nbsp;: tu as <b>comparé</b> avant de décider.",
+  "acquis": "Tu sais reprendre un objet qui <b>existe déjà</b>, mettre une fonction de côté sans l'effacer, poser un plan là où il n'y a pas de matière, et creuser une bille en faisant tourner un demi-disque. Surtout&nbsp;: tu as <b>comparé</b> avant de décider.",
   "bouton": "&#8592; Revenir à ta séquence de 5e",
   "note": "Une amélioration ne se juge pas à l'écran. Tes deux fichiers STL sont là pour être imprimés et comparés <b>en main</b>&nbsp;: le vrai critère, c'est le doigt qui passe dans le creux."
  },
@@ -272,7 +302,7 @@
   "    <p><b>Le calcul&nbsp;:</b> <br>· bille de Ø10&nbsp;: son rayon vaut <b>5</b> mm (millimètres)&nbsp;; <br>· on garde la même profondeur de creux&nbsp;: <b>1,5</b> mm&nbsp;; <br>· le centre de la bille est donc à 5 − 1,5 = <b>3,5</b> mm au-dessus de la face (au lieu de 8,5).</p>",
   "    <p><b>La calotte devient plus étroite&nbsp;:</b> environ <b>Ø7,1</b> mm, au lieu de Ø10,5 avec la bille de Ø20. <br>Le point paraît plus petit, et ses bords sont plus raides.</p>",
   "    <p><b>Pour aller plus loin&nbsp;:</b> la largeur vaut 2 × √(5² − 3,5²) = 2 × √12,75 ≈ 7,14 mm.</p>",
-  "    <p><b>Pour vérifier sur le modèle&nbsp;:</b> plan décalé de 3,5, sphère de diamètre 10 en mode Retirer, puis mesure du bord du creux.</p>",
+  "    <p><b>Pour vérifier sur le modèle&nbsp;:</b> plan décalé de 3.5, demi-disque de diamètre 10 qu'on fait pivoter en mode Retirer, puis mesure du bord du creux.</p>",
   "    <p><b>À retenir&nbsp;:</b> avec une petite bille, il faudrait creuser beaucoup plus profond pour garder un point de Ø10 (jusqu'à 5 mm, une demi-bille).</p>",
   "    <p><b>2. Améliorer sans abîmer.</b></p>",
   "    <p><b>Un exemple de réponse&nbsp;:</b> la chaise de la salle. <br>La nouvelle a une assise plus confortable, mais on a gardé sa hauteur et la largeur de son piètement. <br>Pourquoi&nbsp;: elle doit passer sous les mêmes tables et s'empiler avec les anciennes.</p>",
