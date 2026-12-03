@@ -40695,6 +40695,18 @@ flou. Mesures :
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
+## 03/12/2026 — 3e_C4.8 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les onglets de cette page s'appellent « seance2 », « seance3 » : le contrôle ne les voyait pas, la PR #1033 n'avait posé que le champ « flou ». Les reprises des séances 2 et 3 sont posées ici. Séance 3 : l'activité 5 (la simulation saut par saut) passe de 25 à 22 minutes ; « Explique comme au brevet » se fait à la maison. Vérifié aussi avec le contrôle qui reconnaît les onglets « seanceN » (PR transversale à venir) : 2 séances, 0 manque. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.8_billet.mjs → ✅ aucune erreur JS 5 / 5
+- tests_regle_311_3e_C4.8.mjs →  ══ 3e_C4.8 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
 ## 03/12/2026 — Règles d'or n°369 et n°372 adoptées : la reprise espacée et le champ « flou » passent en contrôle (transversal : `_outils`, `.claude/skills`, `SKILLS_AUDIT.md`)
 
 **Carte blanche de Pascal** (03/12/2026, 14 h 11 à La Paz : « Je te laisse carte blanche »), sur les trois décisions

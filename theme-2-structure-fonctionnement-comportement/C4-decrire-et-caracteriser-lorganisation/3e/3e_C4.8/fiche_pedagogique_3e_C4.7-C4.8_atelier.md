@@ -111,3 +111,12 @@ fenêtre Static Routes (`192.168.30.0/24 via 10.0.0.2` et sa route miroir), tran
 
 - Cette page n'a qu'une séance : pas de reprise. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les onglets de cette page s'appellent « seance2 », « seance3 » : le contrôle ne les voyait pas, la PR #1033 n'avait posé que le champ « flou ». Les reprises des séances 2 et 3 sont posées ici. Séance 3 : l'activité 5 (la simulation saut par saut) passe de 25 à 22 minutes ; « Explique comme au brevet » se fait à la maison. Vérifié aussi avec le contrôle qui reconnaît les onglets « seanceN » (PR transversale à venir) : 2 séances, 0 manque.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
