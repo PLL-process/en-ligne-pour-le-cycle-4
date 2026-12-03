@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Banc de `controle_reprise_espacee.py` et de `mesurer_entrelacement.py` (règles d'or n°369, n°371, n°372, en essai).
+"""Banc de `controle_reprise_espacee.py` et de `mesurer_entrelacement.py` (règles d'or n°369 et n°372 en vigueur, n°371 en essai).
 
 Chaque cas est une petite page écrite ici : le banc prouve que la mesure voit ce qu'elle dit voir (n°299).
 Usage : python3 _outils/tests_controle_reprise_espacee.py   — sortie 0 si tous les cas passent.
@@ -34,6 +34,10 @@ CAS = [
     ("une seule séance : rien à exiger", P1 + BILAN_OK, 0, [], True),
     ("panneaux en <section> (4e_C1.4)", P1.replace("<div", "<section").replace("</div>", "</section>")
      + '<section class="seance-panel" id="s2" role="tabpanel">' + REPRISE_OK + "</section>" + BILAN_OK, 1, [], True),
+    ("panneaux « seance2 » sans reprise (5e_C4.7)", P1 + '<div class="seance-panel" id="seance2" role="tabpanel"><p>x</p></div>'
+     + BILAN_OK, 1, ["R1"], True),
+    ("panneaux « seance2 » avec reprise (5e_C4.7)", P1 + '<div class="seance-panel" id="seance2" role="tabpanel">'
+     + REPRISE_OK + "</div>" + BILAN_OK, 1, [], True),
 ]
 
 

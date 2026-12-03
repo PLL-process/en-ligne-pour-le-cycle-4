@@ -1,12 +1,14 @@
 ---
 name: reprise-espacee
-description: Poser en tête de chaque séance, à partir de la deuxième, une « 🔁 Reprise » de deux ou trois questions que l'élève résout DE MÉMOIRE sur les acquis 🔑 des séances précédentes, avant tout rappel déplié ; faire dire au bilan ce qui reste flou et quand on le reprend ; proposer au QCM un « 🔀 Entraînement mélangé ». Règles d'or n°369 (clé de voûte), n°371 et n°372, en essai. À utiliser en écrivant ou en révisant une séquence de plus d'une séance, et en posant les aides d'un QCM.
+description: Poser en tête de chaque séance, à partir de la deuxième, une « 🔁 Reprise » de deux ou trois questions que l'élève résout DE MÉMOIRE sur les acquis 🔑 des séances précédentes, avant tout rappel déplié ; faire dire au bilan ce qui reste flou et quand on le reprend ; proposer au QCM un « 🔀 Entraînement mélangé ». Règles d'or n°369 (clé de voûte) et n°372 en vigueur depuis le 03/12/2026, n°371 en essai. À utiliser en écrivant ou en révisant une séquence de plus d'une séance, et en posant les aides d'un QCM.
 ---
 
 # Ce qui compte revient
 
 Décision de Pascal du 22/11/2026 (« ils seront à installer automatiquement ensuite »), sur la veille de l'audit du
-même jour (PR #867). Règles **en essai** (n°147) : elles s'adoptent après mesure sur l'ensemble.
+même jour (PR #867). En essai du 22/11 au 03/12/2026 (n°147), puis **adoptées** (n°369 et n°372) le 03/12/2026 sur la
+carte blanche de Pascal, après la généralisation aux 60 séquences et une mesure d'ensemble à zéro (voir § 6). La n°371
+reste en essai.
 
 ## Pourquoi
 
@@ -81,8 +83,8 @@ les notions se ressemblent — chaîne d'énergie et d'information, formes d'én
 ## 5. Mesurer
 
 ```bash
-python3 _outils/controle_reprise_espacee.py            # n°369, n°372 : séances sans reprise, bilans sans « flou »
-python3 _outils/controle_reprise_espacee.py --strict   # refuse (pour une séquence révisée)
+python3 _outils/controle_reprise_espacee.py            # n°369, n°372 : refuse (sortie 1) une séance ≥ 2 sans reprise, un bilan sans « flou »
+python3 _outils/controle_reprise_espacee.py --mesure   # compte seulement (sortie 0)
 python3 _outils/mesurer_entrelacement.py               # n°371 : banques par blocs, modes mélangés présents
 python3 _outils/tests_controle_reprise_espacee.py      # le banc des deux outils
 ```
@@ -90,9 +92,20 @@ python3 _outils/tests_controle_reprise_espacee.py      # le banc des deux outils
 Ce que les outils ne voient pas : que la reprise porte sur une séance **précédente** et sur un acquis **qui
 compte**. Relire chaque reprise avec la liste des 🔑 de la séquence.
 
-## Pilote proposé
+## 6. Ce que la généralisation a appris (22/11 → 03/12/2026)
 
-Une séquence de trois séances au moins, qui passe bientôt en classe, et dont les acquis 🔑 sont déjà marqués (n°353 :
-six pages en portent au 22/11). Poser la reprise des séances 2 et 3, le champ `data-flou`, rejouer
-`controle_reprise_espacee.py --strict` sur la page, le banc de la séquence, la revue d'écran à 390 px. Puis
-généraliser par vagues, comme les trois lignes « Avant de commencer » (n°337).
+Pilotes : `4e_C1.4`, puis `3e_C2.1`. Généralisation par vagues : 3e, 4e, 5e, une PR par séquence. Mesure du 03/12/2026
+sur `main` : 60 pages, 133 séances n°2 et suivantes, **0 sans reprise, 0 bilan sans « flou »**.
+
+- **Où poser la reprise** : juste **sous l'en-tête de la séance** (« Séance N — … »), pas au-dessus : les onglets et
+  l'en-tête restent dans le premier écran (n°311). Quand l'en-tête et l'activité partagent la même carte, la reprise
+  vient sous le titre et la question directrice.
+- **La consigne de la reprise** a sa propre classe (`consigne-reprise`) : un banc qui lit « la consigne de
+  l'activité » ne doit pas tomber sur elle (vu sur `4e_C9.1`).
+- **Les 3 minutes se comptent** (n°23) : quand la séance fait déjà 55 minutes, une activité perd 3 minutes (son
+  chiffre affiché, et les constantes du banc s'il les vérifie), ou une partie porte déjà la pastille « 🏠 à la maison ».
+- **Le champ « flou »** : on rebaptise un champ « à revoir » qui existe, ou on en ajoute un ; si la page donne une
+  version étayée à chaque zone de rédaction (n°31), le champ neuf a la sienne.
+- **Les onglets `seance2`** (et non `s2`) existent : le contrôle les lit depuis le 03/12/2026 ; avant, `3e_C4.8` et
+  `5e_C4.7` lui échappaient.
+- **Ce que la machine ne voit pas** reste à relire : la question porte sur une séance précédente, et sur un acquis 🔑.
