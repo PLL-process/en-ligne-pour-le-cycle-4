@@ -2656,7 +2656,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </nav>
 <div id="tachesBandeau" aria-live="polite" aria-label="Tâches de la séance en cours"></div>
 <div class="seance-bloc" id="seance-1">
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📞 Séance 1 — « La mairie vous appelle » : du besoin aux deux chaînes</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : que doit décider le programme, et à partir de quoi ?</p>
 
@@ -3031,7 +3031,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <p class="page-suivante"><a class="btn lien-seance" href="#seance-2">Séance 2 — De l'algorithme à l'algorigramme ›</a></p>
 </div>
 <div class="seance-bloc" id="seance-2">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🧭 Séance 2 — Du besoin à l'algorithme : l'algorigramme des quatre niveaux</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : dans quel ordre le programme doit-il décider ?</p>
 
@@ -3188,6 +3188,30 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </details>
   </div>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une fonction du cahier des charges d'une station&nbsp;: «&nbsp;Alerter la population&nbsp;». Critère&nbsp;: le volume de la sirène. Niveau&nbsp;: 90&nbsp;dB (décibels).</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que manque-t-il pour qu'elle soit complète&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un verbe à l'infinitif"><label for="rp2_1__1">un verbe à l'infinitif</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="la flexibilité : l'écart que la mairie accepte"><label for="rp2_1__2">la flexibilité : l'écart que la mairie accepte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le prix de la sirène"><label for="rp2_1__3">le prix de la sirène</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le nom du technicien qui l'installe"><label for="rp2_1__4">le nom du technicien qui l'installe</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux exigences&nbsp;: «&nbsp;Afficher le niveau d'alerte&nbsp;» et «&nbsp;Afficher le niveau en moins de 2&nbsp;secondes&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Laquelle est une exigence de performance&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="la première, car elle dit ce que fait la station"><label for="rp2_2__1">la première, car elle dit ce que fait la station</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="la première, car elle est plus importante"><label for="rp2_2__2">la première, car elle est plus importante</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="la seconde, car elle parle de l'écran"><label for="rp2_2__3">la seconde, car elle parle de l'écran</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la seconde, car elle est chiffrée, donc testable"><label for="rp2_2__4">la seconde, car elle est chiffrée, donc testable</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 </div>
 
 <p class="page-suivante"><a class="btn" href="sequence_3e_C9.2-C8.3_station_2_programmer.html">Page 2 → Programmer par paliers, séances 3 et 4 ›</a></p>
@@ -4999,5 +5023,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "119 et 120 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

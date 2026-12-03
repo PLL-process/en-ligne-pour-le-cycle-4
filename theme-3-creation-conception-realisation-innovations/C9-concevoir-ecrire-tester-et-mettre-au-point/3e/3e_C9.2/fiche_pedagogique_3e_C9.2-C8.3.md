@@ -196,3 +196,12 @@ déconnexion de module sous tension.
 - DNB : algorigrammes (encart 🎓 en S2, questions illustrées du QCM).
 - EDD : culture du risque cyclonique, rôle des systèmes d'alerte en milieu insulaire.
 - EPI possible : Physique-Chimie (pression, vent), Géographie (risques naturels).
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3, 4, 5, 6, 7 et 8 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les huit séances comptent 30 à 40 minutes d'activité : les 3 minutes de la reprise y tiennent. Les quatre pages découpées sont réengendrées depuis la page tout-en-un ; leurs liens de reprise vers une autre page ouvrent la page tout-en-un.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

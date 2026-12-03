@@ -39792,6 +39792,74 @@ Il prenait aussi les réglages d'un outil qu'on manipule (constructeur, simulate
 
 **Thème par thème** (n°302) : thème 3 seulement — 27 pages.
 
+## 03/12/2026 — 3e_C8.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité 3 peut se faire à la maison (pastille déjà présente), ce qui laisse les 3 minutes de la reprise ; séance 3 : le réinvestissement se fait à la maison. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C8.1_sequence.mjs (sequence, attendus_3e.json, 3e) → 64 / 64
+- tests_regle_311_3e_C8.1.mjs →  ══ 3e_C8.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — Les trois appareils de Chengdu refaits en Cycles, et un rendu « premium » pour tous les films (transversal : thème 1, `_ressources-communes`, `.claude/skills`, `SKILLS_AUDIT.md`)
+
+**Décision de Pascal (28/11, rendus le 28/11, livrés le 03/12).** « Refaire les films de
+Chengdu avec l'outillage commun ? Oui si le résultat est plus réaliste et esthétiquement premium. »
+
+**Le rendu soigné, dans l'atelier commun.** `_ressources-communes/blender-atelier/atelier.py` gagne un passage en
+**Cycles** (`soigner` : la carte graphique, le débruitage, le même bruit d'une image à l'autre, le film transparent posé
+par le compositeur sur la couleur exacte du fond), un **sol attrape-ombre** (`sol`), des **finitions** (`affiner` :
+arêtes arrondies à la lumière, rugosité qui varie), un **vrai verre** qui laisse passer la lumière des lampes (`verre`)
+et un **travelling** lent (`travelling`). `composer.py` (Pillow, ffmpeg) assemble vue large, loupe et pastilles pour
+tous les lots. Le rendu se lance **dans un second Blender, en arrière-plan**, depuis le connecteur : la scène et les
+préférences de Pascal ne sont pas touchées, le délai du connecteur ne compte plus.
+
+**Chengdu (5e_C1.1).** Le script des films est branché sur l'atelier (ses copies de fonctions sont retirées) et les
+trois appareils sont plus proches des vrais : boîtier vissé, ouïes et vis qui s'effacent avec la façade, poteau
+galvanisé et ses colliers, module laser à ailettes, piège à lumière en cône, capteur sous une lentille de verre, câble
+dans son presse-étoupe (P1) ; tube de verre épais sur deux berceaux vissés, brides boulonnées, moteur à ailettes et son
+câble (P2) ; capsule de plomb marquée du trèfle, buse d'inox, flasques d'aluminium, pieds de caoutchouc (P3). Mêmes
+étapes, mêmes pastilles, mêmes légendes, mêmes noms de fichiers : la page ne change pas (seul un commentaire de son
+code donne le nouveau poids des images d'impression).
+
+**Comparé avant de livrer.** L'ancienne et la nouvelle image de chaque appareil, côte à côte, dans
+`_generation/films_trois_appareils/captures/` et dans la PR. Deux défauts vus sur ces images et corrigés : une carte
+électronique ajoutée au fond du boîtier se lisait comme le numéro 3 (« l'air et ses grains ») : retirée ; le filtre blanc
+de P2 paraissait gris foncé dès la première image, la lumière ne traversait pas le verre : `verre()` la laisse passer.
+
+**Ce qui a tourné.** Sur la branche `fable/blender-premium-chengdu`, partie de `main` du 03/12/2026, avec Chromium :
+`tests_animation_trois_principes.py` 72 / 72, `tests_5e_C1.1_chengdu.py` 44 / 44, `tests_regle_311_5e_C1.1.mjs`
+34 / 34 ; la page s'imprime en 4 pages A4, comme sur `main` ; `controle_medias.py`, `controle_liens.py`, `controle_licence.py`,
+`controle_impression.mjs` (sur la page), `controle_rapports_tests.py` : verts. Poids : films de 220 à 373 Ko, affiches
+et images d'impression sous 65 Ko. Le rendu (Blender 5.1.1, Cycles, OptiX, RTX 3070) a tourné sur le poste de Pascal :
+3 à 8 s par image.
+
+**Non vérifié** : que les films nouveaux soient plus clairs pour un élève que les anciens (cela se regarde en classe) ;
+leur lecture sur les postes du collège, sous Safari et sur tablette.
+
+**Ce qui a été touché, par périmètre (n°302, n°307).** Thème 1 : `5e_C1.1` (script, films, affiches, images
+d'impression, captures, sources, manifeste, rapport). Commun : `_ressources-communes/blender-atelier/` (atelier,
+compositeur, LISEZMOI), `_ressources-communes/README.md`, `.claude/skills/blender-visualisation-pedagogique/`,
+`SKILLS_AUDIT.md`, ce journal, `nouveautes.json`, l'index et l'audit régénérés. Thèmes 2 et 3 : rien.
+
+## 03/12/2026 — 3e_C9.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4, 5, 6, 7 et 8, deux questions de mémoire sur les acquis des séances précédentes, chacune avec
+son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les huit séances comptent 30 à 40 minutes d'activité : les 3 minutes de la reprise y tiennent. Les quatre pages découpées sont réengendrées depuis la page tout-en-un ; leurs liens de reprise vers une autre page ouvrent la page tout-en-un. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.2-C8.3.mjs →  ══ 172 / 172 tests réussis · 35 captures dans /tmp/captures_station ══
+- tests_pont_en_h.mjs →  ══ 37 / 37 tests réussis ══
+- tests_regle_311_3e_C9.2.mjs →  ══ 3e_C9.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ | S7:vu,lien ok,l=390,✔ | S8:vu,lien ok,l=390,✔ console vide
+
 ## 2026-12-03 — Thème 2 · `_outils/epingle_contexte/` : pas d'épinglé parmi des menus posés sur un dessin (n°375) (Fable, branche `fable/theme-2/epingle-dessin`)
 
 **Pourquoi.** Pascal (03/12, « 1a ») confirme l'épinglé dans les séquences ; restait le thème 1. Posé sur ses pages, il
