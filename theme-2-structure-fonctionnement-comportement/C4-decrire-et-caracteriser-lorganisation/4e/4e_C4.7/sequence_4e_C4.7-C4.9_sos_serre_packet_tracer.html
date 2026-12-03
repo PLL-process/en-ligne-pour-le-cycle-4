@@ -2153,6 +2153,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -2422,7 +2430,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <p style="font-size:.85em;color:var(--sub)">ℹ Le passeport ne compte pas dans la progression des 5 activités — c'est ton échauffement.</p>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>✏️ Activité 1 — Concevoir TON plan d'adressage <span style="font-size:.7em;color:var(--sub)">(~45 min)</span></h2>
 <!-- roles: 4e_C4-7 -->
 <section class="roles" id="roles-4e_C4-7" aria-label="Répartition des rôles dans le groupe">
@@ -2650,6 +2658,30 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 </div>
 <!-- ═══════════════════════ SÉANCE 2 ═══════════════════════ -->
 <div class="seance-panel" id="seance2" role="tabpanel" aria-labelledby="tab-s2">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Plan d'adressage de la serre&nbsp;: la rue commune est 192.168.20.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle adresse donnes-tu à un nouveau capteur&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="192.168.21.15"><label for="rp2_1__1">192.168.21.15</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="10.0.0.15"><label for="rp2_1__2">10.0.0.15</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="192.168.20.1"><label for="rp2_1__3">192.168.20.1</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="192.168.20.15"><label for="rp2_1__4">192.168.20.15</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans ce plan, l'adresse 192.168.20.1 est réservée.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>À quoi&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="au premier élève connecté"><label for="rp2_2__1">au premier élève connecté</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="à la passerelle"><label for="rp2_2__2">à la passerelle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="au capteur le plus important"><label for="rp2_2__3">au capteur le plus important</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="à rien : c'est une adresse interdite"><label for="rp2_2__4">à rien : c'est une adresse interdite</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-packettracer">
@@ -2665,7 +2697,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <li><b>Sortir.</b> Le fichier <code>.pkt</code> est ton rendu. Ajoutes-y une capture d'écran de la topologie si le compte rendu la demande.</li>
   </ol>
 </section>
-<section class="card">
+<section class="card" id="rp-act4">
   <h2>🧱 Activité 2 — Construire le réseau d'entraînement de la serre <span style="font-size:.7em;color:var(--sub)">(~30 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> monter dans Packet Tracer le réseau sur lequel toute la suite s'appuie — exactement comme le ferait un technicien sur un réseau d'entraînement «&nbsp;déconnecté du réseau pédagogique&nbsp;».</div>
@@ -2797,8 +2829,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bons relevés + le fichier .pkt nommé et sauvegardé.</div>
 </section>
 
-<section class="card">
-  <h2>⭐ Activité 3 — L'adresse fixe du capteur, passerelle comprise <span style="font-size:.7em;color:var(--sub)">(~25 min)</span></h2>
+<section class="card" id="rp-act2">
+  <h2>⭐ Activité 3 — L'adresse fixe du capteur, passerelle comprise <span style="font-size:.7em;color:var(--sub)">(~22 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> appliquer TON plan d'adressage dans le logiciel — et découvrir la ligne que la 5e laissait vide&nbsp;: la passerelle.</div>
     <div><b>Compétence&nbsp;:</b> 4e_C4.7 — Paramétrer une adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> fixe pour ajouter un objet connecté à un réseau local <em>(le cœur du code)</em>.</div>
@@ -2931,9 +2963,33 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 </div>
 <!-- ═══════════════════════ SÉANCE 3 ═══════════════════════ -->
 <div class="seance-panel" id="seance3" role="tabpanel" aria-labelledby="tab-s3">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu viens de donner une adresse fixe au capteur.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Comment vérifies-tu qu'elle marche&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="en regardant si le câble est vert"><label for="rp3_1__1">en regardant si le câble est vert</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche"><label for="rp3_1__2">par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="en redémarrant le commutateur"><label for="rp3_1__3">en redémarrant le commutateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="tu ne vérifies pas : l'adresse est écrite"><label for="rp3_1__4">tu ne vérifies pas : l'adresse est écrite</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux appareils de la serre ont la même adresse&nbsp;: 192.168.20.12.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="rien"><label for="rp3_2__1">rien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="ils partagent la connexion"><label for="rp3_2__2">ils partagent la connexion</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le masque corrige l'erreur"><label for="rp3_2__3">le masque corrige l'erreur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="un conflit : le numéro doit être unique"><label for="rp3_2__4">un conflit : le numéro doit être unique</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
 
-<section class="card">
-  <h2>🩺 Activité 4 — La clinique du réseau : la panne «&nbsp;mauvaise rue&nbsp;» <span style="font-size:.7em;color:var(--sub)">(~35 min)</span></h2>
+
+<section class="card" id="rp-act3">
+  <h2>🩺 Activité 4 — La clinique du réseau : la panne «&nbsp;mauvaise rue&nbsp;» <span style="font-size:.7em;color:var(--sub)">(~32 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> apprendre LA démarche du dépanneur — quatre étapes, toujours les mêmes — sur une panne que nous avons réellement provoquée.</div>
     <div><b>Compétence&nbsp;:</b> 4e_C4.8 — Résoudre des problèmes pour assurer la communication entre les différents terminaux d'un réseau informatique.</div>
@@ -3142,6 +3198,30 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
 <!-- ═══════════════════════ SÉANCE 4 ═══════════════════════ -->
 <div class="seance-panel" id="seance4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Ping vers le capteur&nbsp;: «&nbsp;Request timed out&nbsp;». Le câble est vert, et les voisins répondent.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que suspectes-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le câble"><label for="rp4_1__1">le câble</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le commutateur"><label for="rp4_1__2">le commutateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'adresse du capteur, par exemple une erreur de rue"><label for="rp4_1__3">l'adresse du capteur, par exemple une erreur de rue</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="l'écran de l'ordinateur"><label for="rp4_1__4">l'écran de l'ordinateur</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le réseau de la serre est câblé : toutes les liaisons sont vertes.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Les appareils peuvent-ils déjà se parler&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="oui, forcément"><label for="rp4_2__1">oui, forcément</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="pas encore : câblé n'est pas adressé"><label for="rp4_2__2">pas encore : câblé n'est pas adressé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="oui, si le commutateur est neuf"><label for="rp4_2__3">oui, si le commutateur est neuf</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="non, jamais sans Internet"><label for="rp4_2__4">non, jamais sans Internet</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 
 <section class="card">
   <h2>🧪 Activité 5 — Panne n°2 et validation par la simulation <span style="font-size:.7em;color:var(--sub)">(~35 min)</span></h2>
@@ -3425,7 +3505,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <div class="bilan-grid" style="margin-top:10px">
     <div><label for="bilan1"><b>Ce que j'ai appris&nbsp;:</b></label><textarea id="bilan1"></textarea></div>
     <div><label for="bilan2"><b>Ce que je sais maintenant faire&nbsp;:</b></label><textarea id="bilan2"></textarea></div>
-    <div><label for="bilan3"><b>Ce que je dois encore revoir&nbsp;:</b></label><textarea id="bilan3"></textarea></div>
+    <div><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label><textarea data-flou id="bilan3" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
     <div>
       <span style="font-size:.95em"><b>Mon niveau de confiance&nbsp;:</b></span>
       <div class="confiance" role="radiogroup" aria-label="Niveau de confiance">
@@ -4343,5 +4423,29 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "192.168.20.15", "pourquoi": "même rue (192.168.20), numéro unique (15) ; le .1 est réservé à la passerelle.", "ancre": "rp-act1", "lien": "l'activité 1, le plan d'adressage"}, {"id": "rp2_2", "bon": "à la passerelle", "pourquoi": "le .1 est réservé à la passerelle, celle qui permet de sortir du réseau local.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche", "pourquoi": "on vérifie toujours par un ping, d'abord vers l'objet ajouté : « Reply from » = l'aller-retour marche.", "ancre": "rp-act2", "lien": "l'activité 3"}, {"id": "rp3_2", "bon": "un conflit : le numéro doit être unique", "pourquoi": "dans un plan d'adressage, chaque appareil a un numéro unique : deux fois le même fait un conflit.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'adresse du capteur, par exemple une erreur de rue", "pourquoi": "timeout + câble vert + voisins joignables = suspecter l'adresse : une erreur d'une seule unité dans la rue suffit.", "ancre": "rp-act3", "lien": "l'activité 4, la clinique du réseau"}, {"id": "rp4_2", "bon": "pas encore : câblé n'est pas adressé", "pourquoi": "câblé ≠ adressé : sans adresses, les appareils ne savent pas à qui parler.", "ancre": "rp-act4", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
