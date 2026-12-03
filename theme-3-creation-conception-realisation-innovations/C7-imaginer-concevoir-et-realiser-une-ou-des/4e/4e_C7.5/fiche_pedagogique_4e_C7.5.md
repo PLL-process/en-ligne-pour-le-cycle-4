@@ -96,3 +96,12 @@ Un objet que la séquence n'a pas étudié : **l'aération automatique de la ser
 `documents_qcm.py` — « Trois prototypes livrés » (les trois cas de l'établi : symptôme et constituants montés ; q6, q8,
 q10), « Le courant du jardin connecté » (q7, q11) et « Le programme de la carte » (q9, q12, q18). Les questions qui
 disaient « le cas 2 », « le cas 3 » sans le montrer le montrent.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- La séance 2 garde la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
