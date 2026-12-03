@@ -2055,6 +2055,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2270,7 +2278,7 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>✍️ Activité 1 — Du besoin flou aux caractéristiques mesurables <span style="color:var(--sub);font-size:.8em">(~43 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> identifier les caractéristiques à prendre en compte ·
   <b>Compétence</b> 4e_C3.1 · <b>Production</b> les caractéristiques tirées d'une bête à cornes,
@@ -2394,7 +2402,31 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le besoin&nbsp;: «&nbsp;une batterie qui tient longtemps&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que manque-t-il pour que cette caractéristique se vérifie&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une couleur"><label for="rp2_1__1">une couleur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="un prix"><label for="rp2_1__2">un prix</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="rien : c'est assez clair"><label for="rp2_1__3">rien : c'est assez clair</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="une grandeur, une unité et un seuil, par exemple : autonomie d'au moins 8 heures"><label for="rp2_1__4">une grandeur, une unité et un seuil, par exemple : autonomie d'au moins 8 heures</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un parent achète un vélo pour son enfant.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Qui est l'utilisateur&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="le parent, puisqu'il paie"><label for="rp2_2__1">le parent, puisqu'il paie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="le vendeur"><label for="rp2_2__2">le vendeur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="l'enfant"><label for="rp2_2__3">l'enfant</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="le fabricant"><label for="rp2_2__4">le fabricant</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act2">
   <h2>🌍 Activité 2 — Comparer les incidences, pas seulement les prix <span style="color:var(--sub);font-size:.8em">(~35 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> comparer qualitativement et quantitativement, incidences
   environnementales comprises · <b>Compétence</b> 4e_C3.2 · <b>Production</b> un classement calculé
@@ -2500,7 +2532,31 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Choisir l'instrument ›</button></p>
 </div>
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Vélo A&nbsp;: 50&nbsp;kg (kilogrammes) de CO₂ pour le fabriquer, il dure 5&nbsp;ans. Vélo B&nbsp;: 60&nbsp;kg, il dure 15&nbsp;ans.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Lequel a la plus faible incidence par année de service&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="A, il émet moins"><label for="rp3_1__1">A, il émet moins</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="B : 4 kg par an, contre 10 pour A"><label for="rp3_1__2">B : 4 kg par an, contre 10 pour A</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="ils se valent"><label for="rp3_1__3">ils se valent</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="on ne peut rien dire"><label for="rp3_1__4">on ne peut rien dire</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une caractéristique est écrite sans seuil&nbsp;: «&nbsp;assez léger&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que peut-on en faire&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="la discuter, mais pas la vérifier"><label for="rp3_2__1">la discuter, mais pas la vérifier</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="la vérifier, toujours"><label for="rp3_2__2">la vérifier, toujours</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="la mettre en premier"><label for="rp3_2__3">la mettre en premier</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="rien : elle n'existe pas"><label for="rp3_2__4">rien : elle n'existe pas</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act3">
   <h2>📐 Activité 3 — À chaque grandeur son appareil <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> choisir les appareils de mesure adaptés · <b>Compétence</b>
   4e_C3.3 · <b>Production</b> le tableau grandeur / unité / appareil complété · <b>Ressource</b>
@@ -2607,6 +2663,30 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Deux vélos pèsent 12,3&nbsp;kg et 12,4&nbsp;kg, sur une balance précise à 0,5&nbsp;kg près.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que conclus-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le second est plus lourd"><label for="rp4_1__1">le second est plus lourd</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="la balance est en panne"><label for="rp4_1__2">la balance est en panne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="il faut faire la moyenne"><label for="rp4_1__3">il faut faire la moyenne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="l'écart est plus petit que la précision : c'est du bruit"><label for="rp4_1__4">l'écart est plus petit que la précision : c'est du bruit</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une donnée qualitative&nbsp;: «&nbsp;les pièces de rechange sont introuvables&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que peut-elle peser dans un choix&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="plus lourd qu'un chiffre, parfois"><label for="rp4_2__1">plus lourd qu'un chiffre, parfois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="jamais rien"><label for="rp4_2__2">jamais rien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="toujours moins qu'un chiffre"><label for="rp4_2__3">toujours moins qu'un chiffre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="rien, tant qu'elle n'est pas chiffrée"><label for="rp4_2__4">rien, tant qu'elle n'est pas chiffrée</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>🧭 Activité 4 — Filtrer, puis départager <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> appliquer son propre cahier des charges · <b>Compétences</b>
@@ -2823,8 +2903,8 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
     <ul><li>«&nbsp;Je sais maintenant écrire une exigence avec ____.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant rapporter une émission à ____.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant choisir l'appareil qui correspond à ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan3">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan3" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan3" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li>
@@ -4527,5 +4607,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "une grandeur, une unité et un seuil, par exemple : autonomie d'au moins 8 heures", "pourquoi": "une caractéristique se dit avec une grandeur, une unité et un seuil : sans les trois, elle se discute.", "ancre": "rp-act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "l'enfant", "pourquoi": "celui qui paie, l'acheteur, n'est pas toujours l'utilisateur : ici, c'est l'enfant qui s'en sert.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "B : 4 kg par an, contre 10 pour A", "pourquoi": "on rapporte l'incidence au service rendu : 50 ÷ 5 = 10 kg par an pour A ; 60 ÷ 15 = 4 kg par an pour B.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "la discuter, mais pas la vérifier", "pourquoi": "sans grandeur, unité et seuil, une caractéristique ne se vérifie pas : elle se discute.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'écart est plus petit que la précision : c'est du bruit", "pourquoi": "un écart plus petit que la précision de l'appareil n'est pas un écart : c'est du bruit.", "ancre": "rp-act3", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "plus lourd qu'un chiffre, parfois", "pourquoi": "une donnée qualitative peut peser plus lourd qu'un chiffre : un vélo irréparable ne rend plus de service.", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
