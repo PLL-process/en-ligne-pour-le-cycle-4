@@ -2087,6 +2087,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2304,7 +2312,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>👂 Activité 1 — Écouter, puis schématiser <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> passer du langage naturel à un schéma du parcours ·
   <b>Compétence</b> 4e_C2.1 · <b>Production</b> le parcours en 5 étapes, avec le ressenti dominant de chacune, et le croquis qui dit vraiment un témoignage</div></details>
@@ -2442,7 +2450,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu fais le croquis de l'expérience d'un usager à une borne.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que doit-il montrer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="tous les composants internes de la borne"><label for="rp2_1__1">tous les composants internes de la borne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="la personne, l'objet et le geste, avec des légendes et une flèche de mouvement"><label for="rp2_1__2">la personne, l'objet et le geste, avec des légendes et une flèche de mouvement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="la borne seule, très détaillée"><label for="rp2_1__3">la borne seule, très détaillée</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le paysage autour de la borne"><label for="rp2_1__4">le paysage autour de la borne</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un usager dit&nbsp;: «&nbsp;Je me suis perdu.&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que cherches-tu ensuite&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="son âge exact"><label for="rp2_2__1">son âge exact</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="s'il a raison ou tort"><label for="rp2_2__2">s'il a raison ou tort</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="à quel moment du parcours il le dit"><label for="rp2_2__3">à quel moment du parcours il le dit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la marque de la borne"><label for="rp2_2__4">la marque de la borne</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act2">
   <h2>📊 Activité 2 — Mesurer, et tracer <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> passer du schéma au graphique · <b>Compétence</b> 4e_C2.1 ·
   <b>Production</b> un graphique des durées, et sa lecture en deux phrases</div></details>
@@ -2540,8 +2572,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   se plaint.</p>
 </section>
 
-<section class="card">
-  <h2>🔀 Activité 3 — Écrire l'algorithme du parcours <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
+<section class="card" id="rp-act3">
+  <h2>🔀 Activité 3 — Écrire l'algorithme du parcours <span style="color:var(--sub);font-size:.8em">(~22 min)</span></h2>
 <!-- roles: 4e_C2-1 -->
 <section class="roles" id="roles-4e_C2-1" aria-label="Répartition des rôles dans le groupe">
   <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
@@ -2677,7 +2709,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Temps moyen à une borne&nbsp;: 40&nbsp;s (secondes). L'usager le plus lent met 3&nbsp;min.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que traces-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="la moyenne seule"><label for="rp3_1__1">la moyenne seule</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="le plus rapide seul"><label for="rp3_1__2">le plus rapide seul</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="rien : la moyenne suffit"><label for="rp3_1__3">rien : la moyenne suffit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="le pire cas, à côté de la moyenne"><label for="rp3_1__4">le pire cas, à côté de la moyenne</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans l'algorithme de la borne&nbsp;: «&nbsp;Le paiement est-il accepté&nbsp;?&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Que faut-il pour la sortie «&nbsp;non&nbsp;»&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="rien : on suppose qu'il est accepté"><label for="rp3_2__1">rien : on suppose qu'il est accepté</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="qu'elle mène quelque part : un nouvel essai limité, ou l'abandon"><label for="rp3_2__2">qu'elle mène quelque part : un nouvel essai limité, ou l'abandon</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="qu'elle revienne au même test, sans fin"><label for="rp3_2__3">qu'elle revienne au même test, sans fin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="qu'elle éteigne la borne"><label for="rp3_2__4">qu'elle éteigne la borne</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act4">
   <h2>📐 Activité 4 — Remonter aux exigences <span style="color:var(--sub);font-size:.8em">(~45 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> nommer les contraintes et exigences qui répondent aux attentes ·
   <b>Compétence</b> 4e_C2.2 · <b>Production</b> les fonctions d'un diagramme pieuvre, puis quatre exigences, chacune reliée à une attente d'usager</div></details>
@@ -2881,6 +2937,30 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> «&nbsp;La borne doit résister à la pluie.&nbsp;»</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Fonction principale ou fonction contrainte&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="fonction principale : c'est le service rendu"><label for="rp4_1__1">fonction principale : c'est le service rendu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="fonction contrainte : elle relie la borne à un seul interacteur, la pluie"><label for="rp4_1__2">fonction contrainte : elle relie la borne à un seul interacteur, la pluie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="ni l'une ni l'autre"><label for="rp4_1__3">ni l'une ni l'autre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="les deux à la fois"><label for="rp4_1__4">les deux à la fois</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une boucle «&nbsp;réessayer le paiement&nbsp;» n'a pas de sortie d'échec.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="elle tourne sans fin"><label for="rp4_2__1">elle tourne sans fin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="elle s'arrête seule après trois essais"><label for="rp4_2__2">elle s'arrête seule après trois essais</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="elle va plus vite"><label for="rp4_2__3">elle va plus vite</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="elle n'existe pas"><label for="rp4_2__4">elle n'existe pas</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <p class="programme-seance">Au programme : <br>① le Bonus, si tu veux aller plus loin (facultatif) ; <br>② ton point personnel (environ 10 min) ; <br>③ le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> d'entraînement.</p>
 <!-- Le billet de sortie, seul et sans aide (règle n°330 ; audit du thème 1 du 21/11/2026 : la preuve, c'est un objet
      nouveau, traité seul, sans document de la séquence ni aide). -->
@@ -2989,8 +3069,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
     <ul><li>«&nbsp;J'ai appris qu'un ressenti et une mesure ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'une moyenne ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'une exigence ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan2">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan2" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan2">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan2" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li></ul></details>
@@ -4753,5 +4833,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la personne, l'objet et le geste, avec des légendes et une flèche de mouvement", "pourquoi": "un croquis choisit ce qu'il montre : pour l'expérience d'un usager, la personne, l'objet et le geste, légendés.", "ancre": "rp-act1", "lien": "l'activité 1, écouter puis schématiser"}, {"id": "rp2_2", "bon": "à quel moment du parcours il le dit", "pourquoi": "on part de ce que les gens disent, et on cherche à quel moment ils le disent : le schéma range les mots.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "le pire cas, à côté de la moyenne", "pourquoi": "une moyenne décrit le milieu, et personne ne vit le milieu : on trace toujours le pire cas à côté.", "ancre": "rp-act2", "lien": "l'activité 2, mesurer et tracer"}, {"id": "rp3_2", "bon": "qu'elle mène quelque part : un nouvel essai limité, ou l'abandon", "pourquoi": "un test a toujours deux sorties, et la sortie « non » doit mener quelque part.", "ancre": "rp-act3", "lien": "l'activité 3"}], "S4": [{"id": "rp4_1", "bon": "fonction contrainte : elle relie la borne à un seul interacteur, la pluie", "pourquoi": "la FP relie deux interacteurs par l'objet (le service rendu) ; une FC relie l'objet à un seul interacteur : c'est une condition.", "ancre": "rp-act4", "lien": "l'activité 4"}, {"id": "rp4_2", "bon": "elle tourne sans fin", "pourquoi": "une reprise sans sortie d'échec est une boucle sans fin : il faut prévoir où mène le « non ».", "ancre": "rp-act3", "lien": "l'activité 3"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
