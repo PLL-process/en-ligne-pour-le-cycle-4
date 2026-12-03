@@ -40695,6 +40695,49 @@ flou. Mesures :
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
+## 03/12/2026 — Audit hebdomadaire (celui du dimanche 29/11, repris le jeudi) : 5 ✘ (+2, tous des 27-28/11), 51 séquences propres sur 56 (−1), 0 fichier de dérive (−36) ; plus un rouge bloquant, plus un code à vérifier (transversal : `docs/audits`)
+
+La tâche du dimanche 29/11 (17 h 35) s'est ouverte, a cloné, et s'est arrêtée sans mesurer ; reprise le 03/12 à 11 h 48 sur
+le même `main` (#1015, `945b473` : rien n'avait bougé entre-temps ; **pendant la mesure**, 17 PR ont été fusionnées,
+#1019 → #1036, dont 12 « Reprise espacée » de 3e — toutes les lignes valent pour #1015, la n°369 est aussi rejouée après #1036). `rapport_audit.py --complet --generateurs` (53 min, Chromium
+158, `axe-core` 4.10.2 dans le bac à sable) : `docs/audits/RAPPORT_AUDIT_2026-12-03.md`, daté du jour de sa mesure, avec
+« Depuis la semaine dernière », le crible, les règles en essai mesurées, la veille. Rien n'est corrigé, rien n'est fusionné.
+
+**Ce qui a bougé depuis le 22/11** (155 PR, #861 → #1015 ; règles n°369 → n°375). **Six lignes du résumé passent à zéro** :
+rouge bloquant 1 → 0, codes à vérifier 4 → 0, à améliorer 3 → 0, COUVERT sans preuve 6 → 0, non mesurables 12 → 8, dérive
+des générateurs **36 → 0** (huit générateurs relancés dans une copie, aucun fichier ne diffère), dette d'`axe` 109 nœuds → 0.
+Ce qui remonte vient en entier des 27 et 28/11 : **5 ✘** (n°54 sur quatre cartes « Prêt·e à t'entraîner » qui annoncent un
+nombre d'illustrées dépassé par la vague des questions sur document ; n°23 sur 4e_C9.1, +5 : un billet de sortie compté sans
+les 10 min de service — deuxième fois en une semaine sur cette page), trois rouges non bloquants neufs (`hierarchie` : une
+légende 3D ①②③④ sur une ligne, 5e_C1.1 ; `contraste_liens` : deux liens nus en bleu navigateur sur fond sombre, 4e_C6.2 et
+4e_C8.1 ; `code_colore` : le pseudo-code d'un billet de sortie, 4e_C6.1). Tous criblés vrais défauts, petits ; et une cause
+commune : les PR « lot par lot » ne rejouent pas `verif_regles_audit`, `code_colore` ni `contraste_liens`, et quatre entrées
+du journal disent « règles d'or vertes » là où elles ne l'étaient plus (n°299). Règles en essai : n°369/372 117 séances sur
+124 sans reprise à #1015 (un pilote, 3e_C2.1, #1013) et 54 bilans sans « flou » — **81 et 41 après #1036** (Pascal, ce matin :
+« Fais-le dès maintenant », la généralisation par vagues est en cours) ; n°371 70 banques sur 70 avec le mode mélangé ;
+n°370 **0 page ne défile plus de côté** (9 au départ), 4 coupent du texte (trois composants communs), 290 cibles < 24 px.
+
+**Chantiers proposés, dans l'ordre.** 1) La liste des contrôles rejoués par les PR « lot par lot » (une ligne dans
+`question-qui-se-lit-seule` et `controle-qualite-lot`) — c'est la cause. 2) n°54 : quatre nombres, ou plus de nombre
+d'illustrées sur la carte. 3) n°23 : 5 min reprises dans 4e_C9.1, et « le billet coûte 5 min, la séance se recompte avec
+ses 10 de service ». 4) Les trois rouges d'une ligne, et une règle `a{color}` sur fond sombre dans les gabarits communs.
+5) n°370 : exempter `.sr-seul`, de la marge au dessin de la chaîne, régénérer `tp_5e_de_onshape`. 6) Couverture : deux
+matrices à relire (4e_C8.1, 5e_C9.1), les quatre codes CAO prouvés par leur TP.
+
+**Veille** (huit dépôts clonés en lecture seule, rien exécuté, rien installé ; deux introuvables) : aucun plugin à installer
+(AGPL et CC BY-NC, crochet `SessionStart` qui lance `npm install`, cookie Moodle dans un `.env`, catalogues sans licence) ;
+quatre petites idées à la décision de Pascal — la double négation comptée dans `controle_question_seule.py`
+(owl-listener, isterin), la définition non circulaire mesurée par `generer_lexique.py` (dmccreary), les cinq messages
+d'erreur de l'IDE Arduino dans `arduino-grove-college` (wedsamuel1230), `orphans`/`widows` à 3 dans `papier.css` (mgifford).
+
+**Vérifié.** Le rapport a tourné une fois, complet avec générateurs ; `verif_regles_audit`, `bilan_revision`, `hierarchie`,
+`contraste_liens`, `code_colore`, la dérive, les trois mesures des règles en essai relancés à part ; chaque ✘ lu sur sa page
+et dans `git log -S`. **Non exécuté** : les bancs des lots, un navigateur réel, aucun script des dépôts de la veille.
+
+**Reste à Pascal.** Fusionner cette PR (transversale : la fusion automatique ne vaut que pour les thèmes) ; cocher les
+décisions de la section 6 — le chantier 1 d'abord ; dire quand la reprise espacée se mesure en classe sur les pages livrées ; vérifier
+que la tâche du dimanche 06/12 part bien.
+
 ## 03/12/2026 — 3e_C4.8 : la reprise espacée (n°369 et n°372, en essai)
 
 Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
