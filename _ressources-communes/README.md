@@ -50,8 +50,9 @@ les outils d'évaluation et les images mutualisés dans le dépôt.
 ### L'atelier Blender
 
 - [Atelier Blender](blender-atelier/LISEZMOI.md) : l'outillage commun (un module Python pour Blender) des films en 3D
-  engendrés par script : formes, matières, caméras, vue en coupe, pastilles, rendu. Depuis le 28/11/2026 (les trois
-  freins de 5e_C1.2).
+  engendrés par script : formes, matières, caméras, vue en coupe, pastilles, rendu soigné (Cycles), et `composer.py`
+  qui pose la loupe et les pastilles numérotées. Depuis le 28/11/2026 (les trois freins de 5e_C1.2, Chengdu, la station
+  d'alerte de 3e).
 
 ### Images
 
