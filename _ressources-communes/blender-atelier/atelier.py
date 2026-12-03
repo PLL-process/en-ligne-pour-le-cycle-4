@@ -52,7 +52,7 @@ def menage():
             bpy.data.objects.remove(o, do_unlink=True)
         bpy.data.scenes.remove(sc)
     for famille in (bpy.data.objects, bpy.data.meshes, bpy.data.curves, bpy.data.materials, bpy.data.lights,
-                    bpy.data.cameras, bpy.data.worlds, bpy.data.actions):
+                    bpy.data.cameras, bpy.data.worlds, bpy.data.actions, bpy.data.node_groups):
         for bloc in [b for b in famille if b.name.startswith(PRE) and b.users == 0]:
             famille.remove(bloc)
 
@@ -386,6 +386,155 @@ def projeter(sc, cam, point):
     from bpy_extras.object_utils import world_to_camera_view
     p = world_to_camera_view(sc, cam, Vector(point))
     return [round(p.x * sc.render.resolution_x, 1), round((1 - p.y) * sc.render.resolution_y, 1)]
+
+
+# ───────────────────────────── rendu soigné : Cycles, ombre au sol, fond posé au compositeur
+# Ajouté le 28/11/2026 (Chengdu refait, demande de Pascal : « plus réaliste et esthétiquement premium »).
+# Cycles calcule la lumière qui rebondit, les ombres douces, le verre et les reflets ; EEVEE les imite.
+# Le film est rendu transparent, puis posé sur la couleur exacte du fond par le compositeur : le sol « attrape-ombre »
+# assombrit ce fond là où l'objet fait de l'ombre, sans qu'on voie de sol.
+# À lancer dans un Blender en arrière-plan (`blender -b --factory-startup`) : carte_graphique() règle les préférences.
+
+def carte_graphique():
+    """Branche Cycles sur la carte graphique (OptiX d'abord). Renvoie le type trouvé, ou None (processeur)."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for t in ("OPTIX", "CUDA", "HIP", "METAL", "ONEAPI"):
+        try:
+            prefs.compute_device_type = t
+        except TypeError:
+            continue
+        if hasattr(prefs, "refresh_devices"):
+            prefs.refresh_devices()
+        else:
+            prefs.get_devices()
+        if any(d.type == t for d in prefs.devices):
+            for d in prefs.devices:
+                d.use = d.type == t
+            return t
+    prefs.compute_device_type = 'NONE'
+    return None
+
+
+def fond_compose(sc, couleur):
+    """Le compositeur pose l'image (transparente) sur la couleur exacte du fond."""
+    ng = bpy.data.node_groups.new(PRE + "fond_" + sc.name, 'CompositorNodeTree')
+    ng.interface.new_socket(name="Image", in_out='OUTPUT', socket_type='NodeSocketColor')
+    rl = ng.nodes.new('CompositorNodeRLayers')
+    rl.scene = sc
+    rgb = ng.nodes.new('CompositorNodeRGB')
+    rgb.outputs[0].default_value = hexa(couleur)
+    pose = ng.nodes.new('CompositorNodeAlphaOver')
+    ng.links.new(rgb.outputs[0], pose.inputs['Background'])
+    ng.links.new(rl.outputs['Image'], pose.inputs['Foreground'])
+    sortie = ng.nodes.new('NodeGroupOutput')
+    ng.links.new(pose.outputs['Image'], sortie.inputs[0])
+    sc.compositing_node_group = ng
+    sc.render.use_compositing = True
+    return ng
+
+
+def soigner(at, echantillons=128, ambiance=None, force=1.0):
+    """Passe la scène de l'atelier en Cycles : carte graphique, débruitage, film transparent posé sur le fond.
+    `ambiance` : la couleur du monde, qui éclaire sans être vue (par défaut, un bleu doux ou un gris clair)."""
+    sc = at.sc
+    gpu = carte_graphique()
+    sc.render.engine = 'CYCLES'
+    c = sc.cycles
+    c.device = 'GPU' if gpu else 'CPU'
+    c.samples = echantillons
+    c.use_adaptive_sampling, c.adaptive_threshold = True, 0.01
+    c.use_denoising = True
+    c.denoiser = 'OPTIX' if gpu == 'OPTIX' else 'OPENIMAGEDENOISE'
+    c.use_animated_seed = False                 # le même bruit d'une image à l'autre : le débruitage ne scintille pas
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 8, 3, 4
+    c.transmission_bounces, c.transparent_max_bounces = 8, 32
+    c.caustics_reflective = c.caustics_refractive = False
+    c.sample_clamp_indirect = 6.0
+    sc.render.film_transparent = True
+    if hasattr(c, "film_transparent_glass"):
+        c.film_transparent_glass = True
+    monde = sc.world.node_tree
+    for n in [n for n in monde.nodes if n.bl_idname in ("ShaderNodeLightPath", "ShaderNodeMixShader")]:
+        monde.nodes.remove(n)
+    ciels = [n for n in monde.nodes if n.bl_idname == "ShaderNodeBackground"]
+    for n in ciels[1:]:
+        monde.nodes.remove(n)
+    ciel = ciels[0]
+    ciel.inputs["Color"].default_value = hexa(ambiance or ("#3b4a6b" if at.fond == "sombre" else "#dde3ec"))
+    ciel.inputs["Strength"].default_value = force
+    sortie = next(n for n in monde.nodes if n.bl_idname == "ShaderNodeOutputWorld")
+    monde.links.new(ciel.outputs[0], sortie.inputs["Surface"])
+    fond_compose(sc, FOND[at.fond])
+    at.soigne = gpu or "CPU"
+    return gpu
+
+
+def sol(at, z, taille=30.0):
+    """Un sol invisible qui ne garde que les ombres (Cycles) : l'objet se pose, le fond reste uni."""
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=taille / 2)
+    o = at.objet("sol", _maille("sol", bm), (0, 0, z))
+    if hasattr(o, "is_shadow_catcher"):
+        o.is_shadow_catcher = True
+    else:
+        o.cycles.is_shadow_catcher = True
+    return o
+
+
+def affiner(mat, arrondi=0.0, grain=0.0, echelle=60.0):
+    """Les finitions d'une matière, pour Cycles : arêtes arrondies à la lumière (`arrondi`, en unités) et rugosité
+    qui varie un peu d'un point à l'autre (`grain`, de 0 à 1), comme une vraie surface."""
+    t, b = mat.node_tree, bsdf(mat)
+    if arrondi > 0:
+        bev = t.nodes.new("ShaderNodeBevel")
+        bev.inputs["Radius"].default_value = arrondi
+        bev.samples = 8
+        t.links.new(bev.outputs["Normal"], b.inputs["Normal"])
+    if grain > 0:
+        rug = b.inputs["Roughness"].default_value
+        bruit = t.nodes.new("ShaderNodeTexNoise")
+        bruit.inputs["Scale"].default_value = echelle
+        bruit.inputs["Detail"].default_value = 6.0
+        etale = t.nodes.new("ShaderNodeMapRange")
+        etale.inputs["To Min"].default_value = max(0.0, rug - grain * 0.5)
+        etale.inputs["To Max"].default_value = min(1.0, rug + grain * 0.5)
+        t.links.new(bruit.outputs["Fac"], etale.inputs["Value"])
+        t.links.new(etale.outputs[0], b.inputs["Roughness"])
+    return mat
+
+
+def verre(nom, teinte="#e8f4ff", rug=0.03, ior=1.45):
+    """Un vrai verre pour Cycles : il réfracte et reflète, et il laisse passer la lumière des lampes jusqu'à ce qu'il
+    contient. Sans cela (caustiques coupées), un filtre posé dans un tube de verre reste dans le noir : mesuré le
+    28/11/2026, le filtre blanc de Chengdu (P2) paraissait gris foncé dès la première image."""
+    m = matiere(nom, teinte, rug=rug)
+    b = bsdf(m)
+    b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["IOR"].default_value = ior
+    t = m.node_tree
+    sortie = next(n for n in t.nodes if n.bl_idname == "ShaderNodeOutputMaterial")
+    chemin = t.nodes.new("ShaderNodeLightPath")
+    clair = t.nodes.new("ShaderNodeBsdfTransparent")
+    melange = t.nodes.new("ShaderNodeMixShader")
+    t.links.new(chemin.outputs["Is Shadow Ray"], melange.inputs[0])
+    t.links.new(b.outputs[0], melange.inputs[1])
+    t.links.new(clair.outputs[0], melange.inputs[2])
+    t.links.new(melange.outputs[0], sortie.inputs["Surface"])
+    return m
+
+
+def travelling(cam, cible, part=0.05, debut=1, fin=FIN):
+    """La caméra avance doucement vers `cible` (5 % du chemin par défaut), sans tourner : le film respire, et les
+    pastilles restent face à elle. Elle s'arrête à la dernière image, qui reste l'image complète (n°176)."""
+    depart = cam.location.copy()
+    arrivee = depart.lerp(Vector(cible), part)
+    cle(cam, "location", debut, tuple(depart))
+    cle(cam, "location", fin, tuple(arrivee))
+    for fc in courbes(cam):
+        for k in fc.keyframe_points:
+            k.interpolation = 'SINE'
+            k.easing = 'EASE_IN_OUT'
+    return cam
 
 
 # ───────────────────────────── rendre ─────────────────────────────

@@ -2521,6 +2521,11 @@ body.ms details.epingle{display:none!important}
       var noms = {};
       qs.forEach(function(q, i){ var c = q.matches(CHAMP) ? q : q.querySelector(CHAMP); noms[(c && (c.name || c.id)) || ("#" + i)] = 1; });
       if (Object.keys(noms).length < 2) return;
+      // des questions posées SUR un dessin (menus placés en position absolue dans les cases d'une bête à cornes) : le
+      // dessin est leur contexte, sous elles ; un épinglé glissé parmi eux prenait une case de la grille et décalait
+      // les menus hors de leurs formes (banc de 5e_C2.1, 03/12/2026). Décidé au chargement : au téléphone, les menus
+      // passent sous le dessin, et la série redevient une série.
+      if (qs.some(function(q){ return getComputedStyle(q).position === "absolute"; })) return;
       series.push(C);
     });
     series.forEach(function(C){
