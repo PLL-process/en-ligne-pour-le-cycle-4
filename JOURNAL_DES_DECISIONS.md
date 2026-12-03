@@ -40160,3 +40160,15 @@ flou. Mesures :
 - ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 4e_C1.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4, 5 et 6, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 6 comptent 30 à 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_4e_C1.1.mjs →  ══ 4e_C1.1 : 34 / 34 tests réussis ══
+- tests_4e_C1.1-C1.3_tsinghua.py →  ═══ 72 / 72 contrôles passés ═══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ console vide
