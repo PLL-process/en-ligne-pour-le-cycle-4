@@ -74,3 +74,16 @@ Atelier voisin (ancre `#banc-essai` ajoutée) : `tests_3e_C6.2.py` 22 / 22, `tes
 Lecteur d'écran réel ; appareils Android et Galaxy Tab physiques ; zoom réel du navigateur à 200 % (la largeur de
 320 px, qui lui correspond, est vérifiée) ; impression sur une vraie imprimante (les PDF A4 de Chromium sont vérifiés) ;
 durée réelle de chaque manche ; essai avec des élèves.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C6.2.mjs →  ══ 3e_C6.2 : 34 / 34 tests réussis ══
+- tests_3e_C6.2.py →  27 / 27 tests passés
+- tests_entrainement_dnb.py →  54 / 54 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

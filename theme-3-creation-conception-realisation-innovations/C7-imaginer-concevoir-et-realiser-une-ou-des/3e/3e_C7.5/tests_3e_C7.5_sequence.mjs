@@ -140,8 +140,8 @@ ok(SEANCES + ' en-têtes de séance, dans l’ordre',
 ok('chaque séance tient dans ses 55 min d’activités annoncées',
    parSeance.length === SEANCES && parSeance.every(s => s.min > 0 && s.min <= 55),
    parSeance.map(s => s.id + ' = ' + s.min + ' min').join(' · '));
-ok('le temps total des activités est conservé (150 min)',
-   parSeance.reduce((a, s) => a + s.min, 0) === 150, String(parSeance.reduce((a, s) => a + s.min, 0)));
+ok('le temps total des activités est conservé (147 min, plus 9 min de reprise)',
+   parSeance.reduce((a, s) => a + s.min, 0) === 147, String(parSeance.reduce((a, s) => a + s.min, 0)));
 ok('chaque activité est dans sa séance (0 | 1 | 2, 3 | 4, REFAIRE)',
    parSeance.map(s => s.act.join('+')).join(' | ') ===
    'Activité 0 | Activité 1 | Activité 2+Activité 3 | Activité 4+REFAIRE',
