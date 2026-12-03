@@ -91,3 +91,12 @@ automatique de la salle de classe**, qui se met en marche au-dessus de 28 °C.
 **QCM** : sept questions sur trente se lisent sur un document dessiné pour le téléphone (q3, q8, q10, q11, q12, q14,
 q20), LU dans la séquence par `documents_qcm.py` (les constituants de l'établi, leurs ports, leur courant, et le
 programme téléversé) — « Le prototype de l'éclairage du préau » et « Le programme de la carte ».
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : le « Refaire » passe de 10 à 7 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
