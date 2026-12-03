@@ -2494,6 +2494,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2719,7 +2728,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔬 Activité 1 — Une fonction, trois principes <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> comparer des principes techniques pour une même fonction ·
   <b>Compétence</b> 5e_C1.2 · <b>Production</b> le principe retenu pour le collège, et sa justification</div></details>
@@ -3221,6 +3230,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Pour une même fonction, tu compares plusieurs principes.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Lequel choisis-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="le plus précis, quel que soit l'usage"><label for="rp2_1__1">le plus précis, quel que soit l'usage</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="le plus récent sur le marché"><label for="rp2_1__2">le plus récent sur le marché</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="celui qui sert dans les vraies contraintes"><label for="rp2_1__3">celui qui sert dans les vraies contraintes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le premier qu'on a trouvé en cherchant"><label for="rp2_1__4">le premier qu'on a trouvé en cherchant</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une fonction s'écrit avec un verbe : ce que l'objet doit faire.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Combien de principes peuvent la remplir&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="un seul, toujours"><label for="rp2_2__1">un seul, toujours</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="plusieurs, en général"><label for="rp2_2__2">plusieurs, en général</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="aucun, il faut une solution"><label for="rp2_2__3">aucun, il faut une solution</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="deux, pas plus"><label for="rp2_2__4">deux, pas plus</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-tableur">
   <h2 id="gestes-tableur">🧰 Avant l'activité 2 (échauffement) — les quatre gestes du tableur</h2>
@@ -3324,7 +3357,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </li>
   </ol>
 </section>
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🧹 Activité 2 — Collecter, trier, analyser <span style="color:var(--sub);font-size:.8em">(~45 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> nettoyer un jeu de données avant de l'exploiter ·
   <b>Compétence</b> 5e_C1.1 · <b>Production</b> les anomalies repérées, et les moyennes après nettoyage</div></details>
@@ -3545,7 +3578,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Ton relevé du tableur contient des doublons et des cases vides. Tu veux la moyenne.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que fais-tu d'abord&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="je calcule, puis je regarde"><label for="rp3_1__1">je calcule, puis je regarde</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="je nettoie, puis je calcule"><label for="rp3_1__2">je nettoie, puis je calcule</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="je remplis les vides par 0"><label for="rp3_1__3">je remplis les vides par 0</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="je supprime le tableau"><label for="rp3_1__4">je supprime le tableau</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux principes remplissent la même fonction. Le plus précis ne supporte pas la pluie de la cour.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Lequel est le meilleur choix&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le plus précis, malgré la pluie"><label for="rp3_2__1">le plus précis, malgré la pluie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="aucun : une fonction, un principe"><label for="rp3_2__2">aucun : une fonction, un principe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le plus récent, donc le plus fiable"><label for="rp3_2__3">le plus récent, donc le plus fiable</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="celui qui tient la pluie"><label for="rp3_2__4">celui qui tient la pluie</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act3">
   <h2>🗂️ Activité 3 — Ranger, et retrouver <span style="color:var(--sub);font-size:.8em">(~35 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> concevoir une arborescence et des noms qui se retrouvent ·
   <b>Compétence</b> 5e_C1.4 · <b>Production</b> l'arborescence rangée, et trois règles de nommage</div></details>
@@ -3654,7 +3711,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu enregistres un relevé que tu chercheras dans six mois.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quel nom donnes-tu au fichier&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="releve.xlsx"><label for="rp4_1__1">releve.xlsx</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="nouveau fichier (2).xlsx"><label for="rp4_1__2">nouveau fichier (2).xlsx</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="2026-03-12_cour_temperature.xlsx"><label for="rp4_1__3">2026-03-12_cour_temperature.xlsx</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="Relevé de Jules final FINAL v2.xlsx"><label for="rp4_1__4">Relevé de Jules final FINAL v2.xlsx</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une moyenne est calculée sur des données qu'on n'a pas nettoyées.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Qu'a-t-elle de dangereux&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="elle est fausse, et a l'air juste"><label for="rp4_2__1">elle est fausse, et a l'air juste</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="elle est toujours trop grande"><label for="rp4_2__2">elle est toujours trop grande</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="le tableur refuse de la calculer"><label for="rp4_2__3">le tableur refuse de la calculer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="rien, si on arrondit"><label for="rp4_2__4">rien, si on arrondit</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act4">
   <h2>🔗 Activité 4 — Le chemin de la donnée <span style="color:var(--sub);font-size:.8em">(~35 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> décrire le rôle d'un système d'information dans le partage ·
   <b>Compétence</b> 5e_C1.3 · <b>Production</b> les quatre étages, et qui a le droit de faire quoi</div></details>
@@ -3759,8 +3840,32 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 </div>
 
 <div class="seance-panel" id="s5" role="tabpanel" aria-labelledby="tab-s5">
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> On parle du système d'information du collège.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Qu'est-ce qu'un système d'information&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value="une seule machine qui stocke tout"><label for="rp5_1__1">une seule machine qui stocke tout</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value="le logiciel de tableur installé"><label for="rp5_1__2">le logiciel de tableur installé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value="le réseau Wi-Fi du collège"><label for="rp5_1__3">le réseau Wi-Fi du collège</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value="une chaîne de personnes et d'outils"><label for="rp5_1__4">une chaîne de personnes et d'outils</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu nommes un fichier du projet.</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Pour qui écris-tu ce nom&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="pour l'ordinateur, qui trie seul"><label for="rp5_2__1">pour l'ordinateur, qui trie seul</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="pour qui le cherchera, toi dans six mois"><label for="rp5_2__2">pour qui le cherchera, toi dans six mois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="pour le professeur, qui le note"><label for="rp5_2__3">pour le professeur, qui le note</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="pour personne : seul le dossier compte"><label for="rp5_2__4">pour personne : seul le dossier compte</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
 <section class="card">
-  <h2>🔒 Activité 5 — Protéger, puis répondre <span style="color:var(--sub);font-size:.8em">(~45 min)</span></h2>
+  <h2>🔒 Activité 5 — Protéger, puis répondre <span style="color:var(--sub);font-size:.8em">(~42 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> sécuriser un environnement numérique, puis assumer une
   publication · <b>Compétences</b> 5e_C1.5 et 5e_C1.6 · <b>Production</b> les mesures de sécurité, et
   la décision de publication justifiée</div></details>
@@ -4047,8 +4152,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <ul><li>«&nbsp;J'ai appris qu'une moyenne calculée sur des données sales ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'un nom de fichier s'écrit pour ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'une information exacte peut ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan2">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan2" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan2">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan2" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li></ul></details>
@@ -5619,5 +5724,29 @@ majEssentiel(); majProgress(); majHyp();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "celui qui sert dans les vraies contraintes", "pourquoi": "le meilleur principe n'est pas le plus précis : c'est celui qui rend le service attendu, dans les contraintes réelles.", "ancre": "rp-act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "plusieurs, en général", "pourquoi": "une même fonction se remplit par plusieurs principes : c'est pour cela qu'il faut choisir.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "je nettoie, puis je calcule", "pourquoi": "on nettoie avant de calculer : une moyenne calculée sur des données sales est fausse, et elle a l'air juste.", "ancre": "rp-act2", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "celui qui tient la pluie", "pourquoi": "on choisit le principe qui rend le service attendu dans les contraintes réelles (ici, la pluie), pas le plus précis.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "2026-03-12_cour_temperature.xlsx", "pourquoi": "un nom de fichier s'écrit pour celui qui cherchera, souvent toi-même, dans six mois et sans souvenir : la date, puis ce qu'il contient.", "ancre": "rp-act3", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "elle est fausse, et a l'air juste", "pourquoi": "on nettoie avant de calculer : une moyenne sur des données sales est fausse, et elle a l'air juste.", "ancre": "rp-act2", "lien": "l'activité 2"}], "S5": [{"id": "rp5_1", "bon": "une chaîne de personnes et d'outils", "pourquoi": "un système d'information est une chaîne de personnes et d'outils : chaque étage transforme la donnée, chaque étage a ses droits.", "ancre": "rp-act4", "lien": "l'activité 4"}, {"id": "rp5_2", "bon": "pour qui le cherchera, toi dans six mois", "pourquoi": "un nom de fichier s'écrit pour celui qui cherchera, souvent soi-même, dans six mois et sans souvenir.", "ancre": "rp-act3", "lien": "l'activité 3"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

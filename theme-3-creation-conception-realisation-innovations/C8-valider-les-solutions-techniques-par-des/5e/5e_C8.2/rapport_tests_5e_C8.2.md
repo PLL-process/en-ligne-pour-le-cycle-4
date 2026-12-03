@@ -203,3 +203,15 @@ Exécuté, dans le dossier du lot ou à la racine :
 - `verif_regles_audit.py` sur le lot : n°23 « 85 min annoncés (+10 de service) pour 110 disponibles », sortie 0.
 - `audit_aeration.py --strict`, `controle_squelette.mjs`, `mode_mission/banc_generique.mjs`, `enrichir.py --verifier-tout`,
   `controle_liens.py` : verts.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_5e_C8.2_sequence.mjs →  26 / 26
+- tests_regle_311_5e_C8.2.mjs →  ══ 5e_C8.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

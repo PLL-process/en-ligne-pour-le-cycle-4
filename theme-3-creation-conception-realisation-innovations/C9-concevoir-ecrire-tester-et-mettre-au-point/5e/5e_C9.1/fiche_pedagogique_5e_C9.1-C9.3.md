@@ -49,3 +49,12 @@ réellement ce qui ne concerne pas l'élève, **sans retirer aucune question**.
 > Le tableau de progression du cycle, dépliable dans la carte de référentiel, dit à l'élève de 5e
 > ce qui l'attend : de la 5e à la 3e, on ne donne pas des programmes plus longs, **on retire
 > progressivement ce qu'on fournit au départ**. Cette année, on fournit tout — et on apprend à lire.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 et 3 gardent la place des 3 minutes. Le champ « ce qui reste flou » du bilan a sa version étayée (règle n°31), comme les autres zones de rédaction. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

@@ -59,3 +59,12 @@ connecteur capteur débranché.
 neuf. Question 1 (5e_C5.1) : classer cinq observations et désigner la pièce — on regarde que le câble est désigné, et
 que le voyant éteint est relié à la charge. Question 2 (5e_C5.2, 5e_C5.3) : trois étapes sûres, la prise débranchée
 d'abord, et l'imprimante 3D pour le clip. Le réinvestissement passe de 15 à 10 minutes : la séance tient en 55.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 et 3 gardent la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
