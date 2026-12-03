@@ -39886,3 +39886,40 @@ leurs formes ».
 - Mesure n°375 sur les 17 pages : identique, question par question, avant et après (6 candidates, 132 épinglées).
 
 **Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
+
+## 03/12/2026 — 3e_C4.3 : la station d'alerte du collège en 3D, quand le vent se lève (thème 2)
+
+**Décision de Pascal (28/11).** « Prochain objet en 3D ? Tu as carte blanche. » Choix : **la station d'alerte
+cyclonique**, l'objet-fil de la 3e (20 des 24 séquences de 3e en parlent). L'audit des skills la proposait déjà comme
+prochain objet le 16/11/2026, et la décision du 26/11/2026 réserve Blender aux objets que l'élève ne voit jamais :
+l'élève ne monte pas sur le toit, il n'ouvre pas le coffret. Première séquence servie : 3e_C4.3, activité 1 (« Décoder
+la station »). Rendu le 28/11 sur le poste de Pascal, livré le 03/12.
+
+**Ce que l'élève voit.** Dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » : un bloc « La
+station quand le vent se lève », un film muet de 7 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176).
+Le calme ; le vent se lève et la pluie tombe, l'anémomètre accélère, la girouette se tourne vers le vent ; l'alerte : le
+gyrophare clignote, la sirène sonne, l'antenne émet ; le coffret s'ouvre et, dans un rond, on voit de près ses sept
+pièces. Seize pastilles portent **les numéros de la figure** (1 à 7, 9, 11, 12 à 18), avec ses mots (n°348) ; la
+légende est repliée sous le film. Le film ne dit jamais à quoi sert chaque pièce dans la chaîne d'information : c'est
+l'activité. La page dit ce qui est dessiné : le vent, la pluie, le son, les ondes radio.
+
+**Fabrication.** `_generation/film_station/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun), `assembler.sh`
+(ffmpeg). Couleurs du schéma annoté (n°120) : capteurs `#61dafb`, panneau `#ffb454`, antenne `#ffd66b`, sirène
+`#ff7b88`, batterie `#81fba1`, cartes du microcontrôleur et du baromètre en violet.
+
+**Ce qui a tourné.** Sur la branche `fable/theme-2/station-alerte-3d`, partie de `main` du 03/12/2026 (après la
+PR #1023 qui livre l'outillage commun), avec Chromium : `tests_station_3d.py` **29 / 29** (il sait échouer : film
+retiré, 23 / 25 ; numéro retiré de la légende, 28 / 29) ; `tests_3e_C4.3-C4.6.mjs` 29 / 29 ; `tests_regle_311_3e_C4.3.mjs`
+34 / 34 ; la séquence s'imprime toujours en 5 pages (le bloc est caché sur le papier) ; `controle_medias.py`,
+`controle_liens.py`, `controle_licence.py`, `controle_tactile.py`, `controle_loupe.py`, et sur la page
+`controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`, `controle_squelette.mjs`,
+`controle_mouvement.py`, `controle_debordement.py` : verts. L'épinglé du contexte (n°375) ne copie pas le film. Poids :
+472 Ko (H.264), 513 Ko (VP9), affiche 87 Ko. Captures avant/après à 390 px dans `_generation/film_station/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `3e_C4.3` (page, film, affiche, générateur, banc, sources, manifeste,
+rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés. L'outillage commun est arrivé par la
+PR #1023.
