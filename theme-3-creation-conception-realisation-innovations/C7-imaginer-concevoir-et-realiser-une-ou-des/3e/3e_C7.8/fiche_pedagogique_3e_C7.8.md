@@ -155,3 +155,12 @@ rivière**, en amont et en aval du bourg.
 `documents_qcm.py` — « Ce qu'une station pourrait envoyer » (`const CHAMPS` du banc ; q2, q3, q4, q6, q7) et « Les six
 essais de la recette » (les essais de l'activité 4 ; q24, q25, q26). La q25 disait « parmi les six essais » sans les
 montrer : elle les montre. La q20 perd la notion « Interfacer deux objets », que E1 lisait comme une liste annoncée.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 passe de 30 à 27 minutes ; séance 3 : le REFAIRE passe de 20 à 17 minutes. L'en-tête de chaque séance annonce la reprise ; le banc de la séquence compte 52 et 47 minutes d'activités (144 en tout, plus 6 de reprise).
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
