@@ -83,3 +83,37 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C5-id
 - **Rien n'est chargé depuis Internet** : la page porte son script et ses styles.
 - **Les mots** viennent de la séquence (son FAST, ses chaînes, son simulateur : 80 lux, 10 lux, environ 5 s) ; aucune dimension n'est donnée
   (« pas à l'échelle » sur la fiche).
+
+## Le lampadaire en 3D, du jour à la nuit (03/12/2026, Blender)
+
+Décision de Pascal du 03/12/2026 (« 1 et 2 oui » : le lampadaire intelligent, prochain objet en 3D). **Création
+originale**, engendrée par script : `_generation/film_lampadaire/generer.py` construit le lampadaire de zéro dans
+**Blender 5.1.1** (moteur **Cycles**, sur la carte graphique du poste de Pascal, dans un Blender lancé en
+arrière-plan), avec l'outillage commun `_ressources-communes/blender-atelier/` ; `habiller.py` pose la loupe et les
+pastilles (`composer.py`, Pillow, ffmpeg) ; `assembler.sh` (ffmpeg) tire les fichiers légers. Aucun fichier `.blend`,
+aucun modèle, aucune texture ni image venus d'ailleurs ; aucun son. Auteur : écosystème Pascal/Claude (Fable), licence du
+dépôt **CC BY-NC-SA 4.0** (règle d'or n°321). Blender (GPL) n'est pas dans le dépôt : ses images ne portent pas sa licence.
+
+Le lampadaire suit la figure « pièce par pièce » (même place pour chaque pièce, mêmes numéros, mêmes mots, n°348) et
+les couleurs du schéma annoté (n°120) : panneau `#ffb454`, LED `#ffd66b`, capteur de luminosité `#61dafb`, détecteur
+`#c68ef2`, batterie `#ff7b88`, carte en vert. Le film raconte ce que dit la situation de la séquence : le jour, le
+soleil sur le panneau ; la nuit, la LED en veille ; quelqu'un passe, pleine puissance. C'est un **modèle simplifié, pas
+une photo** : le soleil et ses rayons sont dessinés, le passant est une silhouette, une journée passe en quelques
+secondes ; la page l'écrit.
+
+| Fichier | Ce que c'est |
+|---|---|
+| `Films/lampadaire_3d.mp4` · `.webm` | film muet de 8 s, 960 × 676, 24 images/s : le lampadaire entier, du jour à la nuit, puis, dans un rond, le coffret ouvert ; H.264 (363,6 Ko) et VP9 de secours (333,7 Ko) |
+| `Images/lampadaire_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 76,5 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+
+- **À l'écran** : activité 1, entre le schéma annoté et la figure à manipuler. L'élève lance le film ; il se joue une fois
+  et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant « Lancer » (`preload="none"`).
+- **À l'impression** : le bloc est caché ; le schéma annoté et la fiche A4 de la figure suffisent (la séquence garde ses
+  six pages).
+- **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
+  sa clarté pour un élève.
+
+**Les captures de comparaison** de la PR, dans `_generation/film_lampadaire/captures/` : `avant-390-activite1.png`
+(l'activité 1 telle que `main` l'affichait, du schéma annoté vers le bas) et `apres-390-activite1.png` (la même zone,
+avec le bloc du film), à 390 px. Captures du navigateur de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune
+page élève ne les affiche.
