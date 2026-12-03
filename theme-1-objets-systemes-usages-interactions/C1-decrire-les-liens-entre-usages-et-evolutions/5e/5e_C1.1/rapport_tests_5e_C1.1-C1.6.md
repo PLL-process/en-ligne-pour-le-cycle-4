@@ -217,3 +217,27 @@ l'impression.
 **Non vérifié** : l'impression depuis Firefox, Edge ou un poste du collège ; le rendu sur une imprimante noir et blanc.
 **Vu en passant, non corrigé** : à l'impression, le titre de la carte « P3 · Freiner un rayonnement » reste en bas de la page 2,
 son contenu passe page 3. C'était déjà le cas sur `main`.
+
+## 28/11/2026 — Les trois appareils refaits en Cycles (rendus sur le poste de Pascal, livrés le 03/12/2026)
+
+Décision de Pascal du 28/11/2026 : « Refaire les films de Chengdu avec l'outillage commun ? Oui si le résultat est plus
+réaliste et esthétiquement premium. » Branche `fable/blender-premium-chengdu`, partie de `main` du 03/12/2026. Rendus :
+Blender 5.1.1, Cycles sur la carte graphique (OptiX, RTX 3070), dans un Blender lancé en arrière-plan ; 128 échantillons,
+débruités ; 3 à 8 s par image. Assemblage et bancs dans cette session, avec Chromium, le 03/12/2026.
+
+- **Comparé avant de livrer** : `_generation/films_trois_appareils/captures/refonte-cycles-avant-apres.png`, les trois
+  affiches EEVEE du dépôt (à gauche) et les trois nouvelles (à droite). Deux défauts vus sur les images d'essai, corrigés
+  avant le rendu final : une carte électronique au fond du boîtier P1 se lisait comme le repère 3 (retirée) ; le filtre de
+  P2 paraissait gris dès la première image, la lumière ne traversait pas le verre (`verre()` la laisse passer). Vérifié sur
+  quatre images du film P2 (0,2 s, 2 s, 3,5 s, 4,4 s) : le filtre est blanc au début, les grains s'y posent ensuite.
+- **Poids** : films de 220,0 à 372,5 Ko (seuil du banc : 400 Ko), affiches de 57,0 à 64,1 Ko, images d'impression de 54,8 à
+  60,6 Ko (seuil : 100 Ko). Les trois images d'impression pèsent 170 Ko ensemble (141 Ko avant).
+- `python3 tests_animation_trois_principes.py` : **72 / 72** · `python3 tests_5e_C1.1_chengdu.py` : **44 / 44** ·
+  `node tests_regle_311_5e_C1.1.mjs` : **34 / 34**.
+- **Impression** : la page s'imprime en **4 pages A4**, comme sur `main` (PDF de Chromium, compté avant et après).
+- Contrôles verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py` ; sur la page :
+  `controle_impression.mjs`. `atelier.py`, `composer.py` et `generer.py` se compilent (`py_compile`).
+
+**Non vérifié** : que les nouveaux films soient plus clairs pour un élève (cela se regarde en classe) ; leur lecture sur les
+postes du collège, sous Safari et sur tablette. Le rendu lui-même n'est pas rejoué ici : l'espace de travail n'a pas de
+carte graphique.

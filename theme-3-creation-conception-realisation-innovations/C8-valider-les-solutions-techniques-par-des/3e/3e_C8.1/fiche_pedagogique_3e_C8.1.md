@@ -125,3 +125,12 @@ mission, la barre d'outils (🖨 Imprimer / PDF) et **le simulateur**, sorti de 
 1 à 4 : c'est un seul bloc, que le script des onglets place dans la séance ouverte, juste après son en-tête (sans
 JavaScript, il reste au-dessus des séances). Le bilan reçoit « Comment j'ai travaillé » et « Je me positionne » sur
 `3e_C8.1` (le menu existant passe aux quatre niveaux du livret ; une réponse sur l'ancienne échelle se relit) et `3e_C3.4`.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : l'activité 3 peut se faire à la maison (pastille déjà présente), ce qui laisse les 3 minutes de la reprise ; séance 3 : le réinvestissement se fait à la maison.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
