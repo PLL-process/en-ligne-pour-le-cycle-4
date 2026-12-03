@@ -85,3 +85,12 @@ Les nombres du billet sont ceux de `materiaux.py` pour l'aluminium anodisé (25 
 par `documents_qcm.py` depuis `materiaux.py` — « Six matériaux pour l'assise du banc » (les exigences, puis ce que tient
 chaque matériau) et « Le prix de l'assise » (prix au kilogramme, masse, prix). La q9 fait maintenant lire le tableau :
 chaque leurre est une ligne mal lue (le béton, l'acier), et chaque pourquoi renvoie à la ligne à relire.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 2 : le « Refaire » passe de 10 à 7 minutes. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

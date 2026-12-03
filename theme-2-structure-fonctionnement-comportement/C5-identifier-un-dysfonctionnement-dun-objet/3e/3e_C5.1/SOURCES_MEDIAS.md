@@ -34,3 +34,20 @@ Activité 1 (séance 1), sous le relevé des symptômes, dans un dépliant ferm�
 | Fichier | Ce qu'il montre | Provenance | Droits |
 |---|---|---|---|
 | `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/station_en_pieces.html` | La station d'alerte du collège, avant le cyclone, 18 pièces numérotées ; un bouton ouvre le coffret (ses 7 pièces sortent en colonne, dont le fusible). Elle ne dit pas quelle pièce est en panne. | Dessin original, voir `3e_C4.3/SOURCES_MEDIAS.md` (générateur, kit Anatomy, commit `1482e84`) | Dessin : CC BY-NC-SA 4.0. Code du kit dans la page : licence MIT, © 2026 Ryan |
+
+## La station en 3D, quand tout marche, prise dans `3e_C4.3` (03/12/2026, Blender)
+
+Décision de Pascal du 03/12/2026 (« 1 et 2 oui » : le même film, tel quel). Activité 1 (séance 1), entre le relevé des
+symptômes et la figure : le film de `3e_C4.3`, **sans copie** dans ce dossier, comme la figure. Le texte du bloc dit
+qu'il montre la station avant le cyclone, quand tout marche, et fait comparer avec le relevé ; il ne dit pas quelle
+pièce est en panne.
+
+| Fichier | Ce qu'il montre | Provenance | Droits |
+|---|---|---|---|
+| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d.mp4` · `.webm` | Film muet de 7 s : la station sur le toit, le vent se lève, l'alerte part (gyrophare, sirène, antenne), puis le coffret ouvert dans un rond ; seize pastilles aux numéros de la figure. | Création originale, Blender 5.1.1 (Cycles), voir `3e_C4.3/SOURCES_MEDIAS.md` (`_generation/film_station/`) | CC BY-NC-SA 4.0 |
+| `../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Images/station-alerte_3d.jpg` | La dernière image du film (l'image complète) : son affiche, et ce qui reste sous « mouvement réduit ». | Même film | CC BY-NC-SA 4.0 |
+
+À l'impression, le bloc est caché (la séquence garde ses 4 pages). Captures de comparaison de la PR, à 390 px :
+`_generation/captures_film_station/avant-390-activite1.png` (l'activité 1 telle que `main` l'affichait, du relevé vers le
+bas) et `apres-390-activite1.png` (la même zone, avec le film). Captures du navigateur de ce lot (Chromium), 03/12/2026,
+256 couleurs, CC0. Aucune page élève ne les affiche.

@@ -2224,6 +2224,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2787,9 +2796,33 @@ body.ms details.epingle{display:none!important}
 </div>
 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La bête à cornes pose trois questions sur un objet.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>La réponse à «&nbsp;Dans quel but&nbsp;?&nbsp;», c'est&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="l'utilisateur qui se sert de l'objet"><label for="rp2_1__1">l'utilisateur qui se sert de l'objet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="la matière sur laquelle il agit"><label for="rp2_1__2">la matière sur laquelle il agit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="sa fonction d'usage, avec un verbe"><label for="rp2_1__3">sa fonction d'usage, avec un verbe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="la solution technique choisie"><label for="rp2_1__4">la solution technique choisie</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Pour la station de vélos, tu écris le but&nbsp;: «&nbsp;grâce à une borne et un cadenas&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Ce but est-il bien écrit&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="oui, il est précis et complet"><label for="rp2_2__1">oui, il est précis et complet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="non : il décrit une solution, pas un but"><label for="rp2_2__2">non : il décrit une solution, pas un but</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="oui, s'il prend une majuscule"><label for="rp2_2__3">oui, s'il prend une majuscule</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="non : il faut un nom, pas un verbe"><label for="rp2_2__4">non : il faut un nom, pas un verbe</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_5e_C2.1.html#seance-s2">📖 Les mots de cette séance</a></p>
 <p class="question-seance">❓ La question de la séance&nbsp;: qu'est-ce qui entre en relation avec la station&nbsp;?</p>
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🔎 Activité 2 — Recenser les interacteurs <span style="color:var(--sub);font-size:.8em">(~47 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> faire la liste des interacteurs extérieurs · <b>Compétence</b>
   5e_C2.1 · <b>Production</b> une liste d'au moins six interacteurs de quatre familles différentes</div></details>
@@ -2978,9 +3011,33 @@ body.ms details.epingle{display:none!important}
 </div>
 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu recenses les interacteurs de la station de vélos.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Lequel en est un&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="le cadenas intégré à la borne"><label for="rp3_1__1">le cadenas intégré à la borne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="l'identifiant de l'abonnement de l'usager"><label for="rp3_1__2">l'identifiant de l'abonnement de l'usager</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="l'écran fixé sur la borne"><label for="rp3_1__3">l'écran fixé sur la borne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="la batterie cachée dans la borne"><label for="rp3_1__4">la batterie cachée dans la borne</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> La bête à cornes décrit un objet.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>D'où le regarde-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="de l'intérieur, pièce par pièce"><label for="rp3_2__1">de l'intérieur, pièce par pièce</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="de l'extérieur, par le service rendu"><label for="rp3_2__2">de l'extérieur, par le service rendu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="depuis l'usine, par sa fabrication"><label for="rp3_2__3">depuis l'usine, par sa fabrication</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="depuis le magasin, par son prix"><label for="rp3_2__4">depuis le magasin, par son prix</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_5e_C2.1.html#seance-s3">📖 Les mots de cette séance</a></p>
 <p class="question-seance">❓ La question de la séance&nbsp;: pourquoi la station a-t-elle cette forme&nbsp;?</p>
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🔧 Activité 3 — Lire une décision dans une forme <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> repérer et expliquer des choix de conception · <b>Compétence</b>
   5e_C2.2 · <b>Production</b> quatre choix expliqués, chacun rattaché à un interacteur</div></details>
@@ -3119,10 +3176,34 @@ body.ms details.epingle{display:none!important}
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le toit de la station est incliné.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quelle question ouvre la lecture de cette forme&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="«&nbsp;combien coûte-t-il&nbsp;?&nbsp;»"><label for="rp4_1__1">«&nbsp;combien coûte-t-il&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="«&nbsp;pourquoi pas autrement&nbsp;?&nbsp;»"><label for="rp4_1__2">«&nbsp;pourquoi pas autrement&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="«&nbsp;qui l'a dessiné&nbsp;?&nbsp;»"><label for="rp4_1__3">«&nbsp;qui l'a dessiné&nbsp;?&nbsp;»</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="«&nbsp;est-il joli&nbsp;?&nbsp;»"><label for="rp4_1__4">«&nbsp;est-il joli&nbsp;?&nbsp;»</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans un diagramme pieuvre, l'objet est au centre.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Une fonction principale (FP) relie&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="l'objet à un seul élément qui l'entoure"><label for="rp4_2__1">l'objet à un seul élément qui l'entoure</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="deux éléments extérieurs, en passant par l'objet"><label for="rp4_2__2">deux éléments extérieurs, en passant par l'objet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="deux pièces placées dans l'objet"><label for="rp4_2__3">deux pièces placées dans l'objet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="l'objet à son prix et à sa marque"><label for="rp4_2__4">l'objet à son prix et à sa marque</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_5e_C2.1.html#seance-s4">📖 Les mots de cette séance</a></p>
 <p class="question-seance">❓ La question de la séance&nbsp;: un autre choix était-il possible, et la station marcherait-elle ailleurs&nbsp;?</p>
 <section class="card">
-  <h2>🔁 Activité 4 — Comparer deux stations <span style="color:var(--sub);font-size:.8em">(~35 min)</span></h2>
+  <h2>🔁 Activité 4 — Comparer deux stations <span style="color:var(--sub);font-size:.8em">(~32 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> expliquer des choix différents pour un même besoin ·
   <b>Compétence</b> 5e_C2.2 · <b>Production</b> une comparaison argumentée</div></details>
 
@@ -3306,8 +3387,8 @@ body.ms details.epingle{display:none!important}
     <li>«&nbsp;J'ai appris qu'un interacteur est ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris que chaque forme d'un objet est ____.&nbsp;»</li>
     <li>«&nbsp;J'ai appris qu'un choix technique ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan2">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan2" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan2">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan2" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li></ul></details>
@@ -5265,5 +5346,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "sa fonction d'usage, avec un verbe", "pourquoi": "la réponse à « Dans quel but ? », écrite avec un verbe à l'infinitif et sans solution, est la fonction d'usage.", "ancre": "activite-bac", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "non : il décrit une solution, pas un but", "pourquoi": "le but s'écrit avec un verbe à l'infinitif, sans solution : « grâce à une borne » décrit déjà comment.", "ancre": "activite-bac", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "l'identifiant de l'abonnement de l'usager", "pourquoi": "un interacteur est extérieur à l'objet, et ce n'est pas forcément quelqu'un : une donnée comme l'identifiant agit sur la station.", "ancre": "rp-act1", "lien": "l'activité 2"}, {"id": "rp3_2", "bon": "de l'extérieur, par le service rendu", "pourquoi": "la bête à cornes regarde l'objet de l'extérieur : son but est sa fonction d'usage.", "ancre": "activite-bac", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "«&nbsp;pourquoi pas autrement&nbsp;?&nbsp;»", "pourquoi": "chaque forme est une décision : la question qui ouvre la lecture d'un objet, c'est « pourquoi pas autrement ? ».", "ancre": "rp-act2", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "deux éléments extérieurs, en passant par l'objet", "pourquoi": "une FP relie deux éléments extérieurs en passant par l'objet ; une FC relie l'objet à un seul élément.", "ancre": "rp-act1", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
