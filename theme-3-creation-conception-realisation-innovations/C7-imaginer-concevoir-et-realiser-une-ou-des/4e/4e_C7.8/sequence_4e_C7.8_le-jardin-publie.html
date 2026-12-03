@@ -2181,6 +2181,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2617,6 +2625,30 @@ body.ms details.epingle{display:none!important}
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① qui prend l'initiative, et à quel rythme (activité 2, environ 15 min)&nbsp;; <br>② couper le lien (activité 3, environ 20 min)&nbsp;; <br>③ ce qu'on n'envoie pas (activité 4, environ 10 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide)&nbsp;; <br>⑤ la synthèse, le Bonus et le bilan. <br>🏠 À la maison&nbsp;: le réinvestissement à trois jardins (environ 10 min) et le QCM (questionnaire à choix multiples).</p>
 <p class="rappel-securite">⚠️ Avant d'envoyer : aucune donnée personnelle, aucun mot de passe ni clé Wi-Fi dans un message, et rien ne s'ouvre vers l'extérieur sans l'accord de la personne qui administre le réseau. <br><i>L'encadré complet est dans le rappel, en haut de page.</i></p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le jardin envoie un message au serveur.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Qu'est-ce qu'un message suffisant&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="le message le plus long possible"><label for="rp2_1__1">le message le plus long possible</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="un message avec tous les champs, au cas où"><label for="rp2_1__2">un message avec tous les champs, au cas où</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="un message envoyé le plus souvent possible"><label for="rp2_1__3">un message envoyé le plus souvent possible</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="un message dont le destinataire peut faire quelque chose, sans rien deviner"><label for="rp2_1__4">un message dont le destinataire peut faire quelque chose, sans rien deviner</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le serveur reçoit «&nbsp;32&nbsp;%&nbsp;», sans savoir de quel jardin ni à quelle heure.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que manque-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="l'identité du jardin et l'heure de la mesure"><label for="rp2_2__1">l'identité du jardin et l'heure de la mesure</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="une décimale de plus"><label for="rp2_2__2">une décimale de plus</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="un émoji"><label for="rp2_2__3">un émoji</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la couleur de l'écran"><label for="rp2_2__4">la couleur de l'écran</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="act2">
   <h2>🔁 Activité 2 — Qui prend l'initiative, et à quel rythme ⏱ ~15 min</h2>
@@ -2927,6 +2959,8 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ma liste de départ contenait … ; les cinq champs retenus sont …. »</li><li>« Ce qui manquait à ma liste : …, parce que sans lui le récepteur …. »</li><li>« Ce que je sais faire maintenant : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en composant le message, et qu'est-ce qui t'a surpris quand tu as coupé le lien ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité en composant le message au moment de … »</li><li>« Ce qui m'a surpris quand j'ai coupé le lien : … »</li><li>« La prochaine fois, je penserai d'abord à … »</li></ul></details>
   <h3>📍 Je me positionne</h3>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
@@ -3494,5 +3528,29 @@ majEssentiel(); majBandeau();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "un message dont le destinataire peut faire quelque chose, sans rien deviner", "pourquoi": "un message n'a pas à être long : il doit suffire au destinataire, sans rien deviner.", "ancre": "act1", "lien": "l'activité 1"}, {"id": "rp2_2", "bon": "l'identité du jardin et l'heure de la mesure", "pourquoi": "sans identité ni heure, le serveur ne peut rien faire de 32 % : le message ne suffit pas.", "ancre": "act1", "lien": "l'activité 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

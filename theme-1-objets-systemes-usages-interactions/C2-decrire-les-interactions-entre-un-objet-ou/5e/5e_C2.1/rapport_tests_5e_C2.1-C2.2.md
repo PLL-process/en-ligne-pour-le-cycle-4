@@ -184,3 +184,15 @@ expliquer un choix sur un autre objet, sans renvoi à une autre année ».
 
 Exécuté : banc 152 / 152 ; n°311 34 / 34 ; `controle_question_seule.py --strict` 0 refus ;
 `balayer_questions_qcm.mjs --apres` sur le lot (les deux QCM), 0 écart ; la question regardée à 390 px.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_5e_C2.1.mjs →  ══ 5e_C2.1 : 34 / 34 tests réussis ══
+- tests_5e_C2.1-C2.2_shenzhen.py →  152 / 152 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

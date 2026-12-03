@@ -89,3 +89,12 @@ Ce qu'on y regarde :
 2. les deux accords, celui de Lucas et celui de ses responsables légaux, et par écrit.
 
 La correction est dans la page, repliée, avec ses contre-exemples. Aucun bouton : le billet ne valide rien. Le temps est pris sur le bilan si la séance déborde.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 et 3 gardent la place des 3 minutes. Le banc de la règle n°311 accepte la reprise entre l'en-tête de la séance 2 et le banc de publication (avant : le banc devait suivre l'en-tête). Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
