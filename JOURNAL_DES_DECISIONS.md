@@ -40772,5 +40772,5 @@ onglets `seance2`), `controle-qualite-lot`, `cadrage-cles-de-voute`, `_outils/ME
 
 **Tests exécutés.** `tests_controle_reprise_espacee.py` : 11/11. `controle_reprise_espacee.py` sur `main` + #1081 :
 60 pages, 133 séances, 0 manque (sortie 0) ; sur `main` seul, il sort à 1 sur `3e_C4.8` (2 séances), ce que #1081
-corrige : **fusionner #1081 avant cette PR**. `registre_regles.py --verifier`.
+corrige (#1081, fusionnée avant cette PR) ; sur la branche à jour de `main`, 0 manque. `registre_regles.py --verifier`.
 
