@@ -2106,6 +2106,14 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 <!-- epingle-contexte v1 : début — source unique : _outils/epingle_contexte/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Épinglé du contexte (n°375, 28/11/2026) — source unique : _outils/epingle_contexte/. Collé sous les barres du haut
@@ -2592,7 +2600,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     et il gagne à dire lui-même ce qu'il ne prend pas en compte.</p>
   </details>
 </section>
-  <section class="card">
+  <section class="card" id="rp-act1">
     <h2>🗼 Activité 1 — Ce qui a changé, et ce qui a rompu <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> distinguer une amélioration d'une innovation de rupture, et
     situer une découverte scientifique par rapport à ses usages ·
@@ -2904,6 +2912,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <section class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Une caméra thermique permet de voir un départ de feu la nuit, quand un guetteur ne voyait rien.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Est-ce une amélioration ou une rupture&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une amélioration : elle fait mieux la même chose"><label for="rp2_1__1">une amélioration : elle fait mieux la même chose</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="une rupture : elle rend possible ce qui ne l'était pas"><label for="rp2_1__2">une rupture : elle rend possible ce qui ne l'était pas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="ni l'une ni l'autre : c'est un simple outil"><label for="rp2_1__3">ni l'une ni l'autre : c'est un simple outil</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="une amélioration, car le guetteur garde son métier"><label for="rp2_1__4">une amélioration, car le guetteur garde son métier</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Les tours de guet sont remplacées par des caméras.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Qui décide que les guetteurs disparaissent&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="la technique, dès qu'elle sait le faire"><label for="rp2_2__1">la technique, dès qu'elle sait le faire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="personne : cela arrive tout seul"><label for="rp2_2__2">personne : cela arrive tout seul</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="des personnes et des institutions qui font un choix ; la technique le rend seulement possible"><label for="rp2_2__3">des personnes et des institutions qui font un choix ; la technique le rend seulement possible</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="les caméras elles-mêmes"><label for="rp2_2__4">les caméras elles-mêmes</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_3e_C1.1.html#seance-s2">📖 Les mots de cette séance</a></p>
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-tableur">
@@ -3019,7 +3051,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </li>
   </ol>
 </section>
-  <section class="card">
+  <section class="card" id="rp-act2">
     <h2>📊 Activité 2 — Ce que les données permettent d'affirmer <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, production attendue, ressources</summary><div class="meta"><b>Objectif</b> construire une matrice de comparabilité avant tout calcul ·
     <b>Production</b> le fichier transformé, et quatre décisions justifiées ·
@@ -3125,8 +3157,32 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <section class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Pays A&nbsp;: 120 feux en 2020. Pays B&nbsp;: 95 feux par an, en moyenne de 2010 à 2019, sur une seule de ses régions.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Peut-on comparer ces deux nombres&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="oui : A a plus de feux"><label for="rp3_1__1">oui : A a plus de feux</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="oui, si on les arrondit"><label for="rp3_1__2">oui, si on les arrondit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="non : ce sont deux pays différents"><label for="rp3_1__3">non : ce sont deux pays différents</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="non : la période et le périmètre ne sont pas les mêmes"><label for="rp3_1__4">non : la période et le périmètre ne sont pas les mêmes</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un détecteur de fumée plus sensible repère un feu 10&nbsp;secondes plus tôt que l'ancien.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Amélioration ou rupture&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="une amélioration : il fait mieux la même chose"><label for="rp3_2__1">une amélioration : il fait mieux la même chose</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="une rupture : il rend possible autre chose"><label for="rp3_2__2">une rupture : il rend possible autre chose</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="une rupture, car il est électronique"><label for="rp3_2__3">une rupture, car il est électronique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="ni l'une ni l'autre"><label for="rp3_2__4">ni l'une ni l'autre</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_3e_C1.1.html#seance-s3">📖 Les mots de cette séance</a></p>
-  <section class="card">
+  <section class="card" id="rp-act3">
     <h2>🧮 Activité 3 — Un proxy, et sa critique <span style="color:var(--sub);font-size:.8em">(~50 min)</span></h2>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, production attendue</summary><div class="meta"><b>Objectif</b> construire une estimation, puis en annoncer les limites ·
     <b>Production</b> le ratio, l'estimation, les équivalences et l'avertissement méthodologique</div></details>
@@ -3215,9 +3271,33 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
 <!-- ══════════════════ SÉANCE 4 ══════════════════ -->
 <section class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un rapport annonce «&nbsp;3 tonnes de CO<sub>2</sub> évitées&nbsp;», sans dire comment ce chiffre a été estimé ni ce qu'il laisse de côté.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que lui reproches-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le chiffre est forcément faux"><label for="rp4_1__1">le chiffre est forcément faux</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="il manque un graphique"><label for="rp4_1__2">il manque un graphique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="c'est un proxy tu : le chiffre voyage seul, sans ce qu'il approche ni ses limites"><label for="rp4_1__3">c'est un proxy tu : le chiffre voyage seul, sans ce qu'il approche ni ses limites</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="3 tonnes, c'est trop peu pour compter"><label for="rp4_1__4">3 tonnes, c'est trop peu pour compter</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un graphique compare des surfaces brûlées, en hectares pour un pays, en km² (kilomètres carrés) pour l'autre.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Quel accord manque&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="la même période"><label for="rp4_2__1">la même période</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="la même unité"><label for="rp4_2__2">la même unité</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="le même périmètre"><label for="rp4_2__3">le même périmètre</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="la même couleur"><label for="rp4_2__4">la même couleur</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_3e_C1.1.html#seance-s4">📖 Les mots de cette séance</a></p>
-  <section class="card">
-    <h2>⚖️ Activité 4 — Ce qui ne se convertit pas <span style="color:var(--sub);font-size:.8em">(~45 min)</span></h2>
+  <section class="card" id="rp-act4">
+    <h2>⚖️ Activité 4 — Ce qui ne se convertit pas <span style="color:var(--sub);font-size:.8em">(~42 min)</span></h2>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> reconnaître des grandeurs incommensurables, et refuser une
     conversion abusive · <b>Compétence</b> 3e_C1.4 ·
     <b>Production</b> le calcul du taux, le ratio critiqué, et ce qu'aucun chiffre ne dit</div></details>
@@ -3315,7 +3395,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </details>
   </section>
 
-  <section class="card">
+  <section class="card" id="rp-act5">
     <h2>🌍 Transfert — les métiers d'ici <span style="color:var(--sub);font-size:.8em">(~10 min)</span></h2>
     <div class="assoc">
       <label for="a4_transf">Et en Martinique&nbsp;? Cite <b>trois métiers d'ici</b>. Pour
@@ -3370,9 +3450,33 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 
 <!-- ══════════════════ SÉANCE 5 ══════════════════ -->
 <section class="seance-panel" id="s5" role="tabpanel" aria-labelledby="tab-s5">
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Après un incendie&nbsp;: des cultures détruites, une eau contaminée, des débris.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Que peut-on dire de ces dégâts&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value="on les additionne en un seul chiffre de CO₂"><label for="rp5_1__1">on les additionne en un seul chiffre de CO₂</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value="seul le plus gros compte"><label for="rp5_1__2">seul le plus gros compte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value="on les convertit en euros, et c'est réglé"><label for="rp5_1__3">on les convertit en euros, et c'est réglé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value="ils ne se convertissent pas les uns dans les autres : aucun chiffre unique ne les remplace"><label for="rp5_1__4">ils ne se convertissent pas les uns dans les autres : aucun chiffre unique ne les remplace</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une machine sait trier les colis.</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Que peut-on affirmer du métier de trieur&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="il ne disparaît pas du seul fait que la machine sait le faire : des gens décident"><label for="rp5_2__1">il ne disparaît pas du seul fait que la machine sait le faire : des gens décident</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="il disparaît forcément, puisque la machine sait le faire"><label for="rp5_2__2">il disparaît forcément, puisque la machine sait le faire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="il est protégé par la loi pour toujours"><label for="rp5_2__3">il est protégé par la loi pour toujours</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="il n'a jamais existé"><label for="rp5_2__4">il n'a jamais existé</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
 <p class="mots-seance"><a href="lexique_3e_C1.1.html#seance-s5">📖 Les mots de cette séance</a></p>
   <section class="card">
-    <h2>✍️ Activité 5 — Deux argumentaires courts <span style="color:var(--sub);font-size:.8em">(~40 min)</span></h2>
+    <h2>✍️ Activité 5 — Deux argumentaires courts <span style="color:var(--sub);font-size:.8em">(~37 min)</span></h2>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><div class="meta"><b>Objectif</b> exprimer dans un argumentaire court l'incidence d'un <abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr> sur
     la société, et celle des contraintes sociétales sur l'OST ·
     <b>Compétences</b> 3e_C1.3 · 3e_C1.4 ·
@@ -3608,6 +3712,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <label for="bilan2">En une phrase&nbsp;: pourquoi certaines grandeurs ne se remplacent-elles
     par <b>aucun</b> chiffre unique&nbsp;?</label>
     <textarea id="bilan2" style="min-height:60px" aria-label="Pourquoi certaines grandeurs ne se convertissent pas"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
   </div>
 
   <h3>🧠 Comment j'ai travaillé</h3>
@@ -4709,5 +4815,29 @@ majEssentiel(); majProgress(); majHyp();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "une rupture : elle rend possible ce qui ne l'était pas", "pourquoi": "observer la nuit n'était pas possible à l'œil : la caméra ne fait pas mieux la même chose, elle rend possible autre chose. C'est une rupture.", "ancre": "rp-act1", "lien": "l'activité 1, ce qui a changé et ce qui a rompu"}, {"id": "rp2_2", "bon": "des personnes et des institutions qui font un choix ; la technique le rend seulement possible", "pourquoi": "la technique rend un remplacement possible ; elle ne le décide pas : ce sont des personnes qui décident.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "non : la période et le périmètre ne sont pas les mêmes", "pourquoi": "trois accords sont nécessaires : même unité, même période, même périmètre. Ici, la période et le périmètre diffèrent.", "ancre": "rp-act2", "lien": "l'activité 2, ce que les données permettent d'affirmer"}, {"id": "rp3_2", "bon": "une amélioration : il fait mieux la même chose", "pourquoi": "détecter la fumée était déjà possible : il le fait mieux, plus tôt. C'est une amélioration.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "c'est un proxy tu : le chiffre voyage seul, sans ce qu'il approche ni ses limites", "pourquoi": "un proxy est légitime quand on le dit ; tu, il trompe : le chiffre voyage détaché de la page qui l'expliquait.", "ancre": "rp-act3", "lien": "l'activité 3, un proxy et sa critique"}, {"id": "rp4_2", "bon": "la même unité", "pourquoi": "hectares et kilomètres carrés ne se comparent pas tels quels : il faut la même unité, la même période, le même périmètre.", "ancre": "rp-act2", "lien": "l'activité 2"}], "S5": [{"id": "rp5_1", "bon": "ils ne se convertissent pas les uns dans les autres : aucun chiffre unique ne les remplace", "pourquoi": "certaines grandeurs ne se convertissent pas : des débris, des cultures et une eau contaminée ne se remplacent par aucun chiffre unique.", "ancre": "rp-act4", "lien": "l'activité 4"}, {"id": "rp5_2", "bon": "il ne disparaît pas du seul fait que la machine sait le faire : des gens décident", "pourquoi": "entre le possible et ce qui arrive, il y a des décisions, et des gens qui les prennent.", "ancre": "rp-act5", "lien": "le transfert, les métiers d'ici"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

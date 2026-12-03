@@ -1851,6 +1851,14 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 <!-- epingle-contexte v1 : début — source unique : _outils/epingle_contexte/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Épinglé du contexte (n°375, 28/11/2026) — source unique : _outils/epingle_contexte/. Collé sous les barres du haut
@@ -2296,7 +2304,7 @@ body.ms details.epingle{display:none!important}
   </details>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>🗂️ Activité 1 — Établir la liste des possibles <span style="color:var(--sub);font-size:.8em">(~45 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> établir une liste de solutions possibles · <b>Compétence</b>
   3e_C3.1 · <b>Production</b> une liste d'<abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr> pour l'alerte cyclonique, puis une liste d'au moins
@@ -2422,7 +2430,31 @@ body.ms details.epingle{display:none!important}
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Évaluer ›</button></p>
 </div>
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu établis la liste des objets techniques possibles pour rafraîchir une cour de collège.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Lequel n'est pas un objet technique (OST)&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un brumisateur"><label for="rp2_1__1">un brumisateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="un auvent de toile"><label for="rp2_1__2">un auvent de toile</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le gardien qui arrose la cour"><label for="rp2_1__3">le gardien qui arrose la cour</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="un revêtement clair au sol"><label for="rp2_1__4">un revêtement clair au sol</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Deux listes pour la cour. A&nbsp;: trois ventilateurs de marques différentes. B&nbsp;: un ventilateur, un auvent, des arbres, un revêtement clair.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Laquelle est la meilleure liste&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="A, parce qu'elle compare des modèles précis"><label for="rp2_2__1">A, parce qu'elle compare des modèles précis</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="A, parce qu'elle est plus courte"><label for="rp2_2__2">A, parce qu'elle est plus courte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="B, parce qu'elle va chercher dans des familles différentes"><label for="rp2_2__3">B, parce qu'elle va chercher dans des familles différentes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="elles se valent : quatre contre trois"><label for="rp2_2__4">elles se valent : quatre contre trois</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act2">
   <h2>⚖️ Activité 2 — Évaluer selon des exigences <span style="color:var(--sub);font-size:.8em">(~43 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> évaluer des solutions selon des critères identifiés ·
   <b>Compétence</b> 3e_C3.3 · <b><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données niveau 3</b> · <b>Production</b> la classe de flexibilité
@@ -2614,7 +2646,31 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Définir le protocole ›</button></p>
 </div>
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
-<section class="card">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le client dit&nbsp;: «&nbsp;La température doit baisser d'au moins 5&nbsp;°C (degrés Celsius), aucun écart accepté&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quelle classe de flexibilité&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="F0"><label for="rp3_1__1">F0</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="F1"><label for="rp3_1__2">F1</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="F2"><label for="rp3_1__3">F2</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="F3"><label for="rp3_1__4">F3</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Planter des arbres pour faire de l'ombre, plutôt qu'installer une climatisation, réduit le besoin.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Est-ce une solution technique&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="non : un arbre n'est pas un objet"><label for="rp3_2__1">non : un arbre n'est pas un objet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="oui, et souvent la meilleure"><label for="rp3_2__2">oui, et souvent la meilleure</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="non : c'est une opinion"><label for="rp3_2__3">non : c'est une opinion</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="oui, mais toujours la plus chère"><label for="rp3_2__4">oui, mais toujours la plus chère</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
+<section class="card" id="rp-act3">
   <h2>🔬 Activité 3 — Définir un protocole, puis le mettre en œuvre <span style="color:var(--sub);font-size:.8em">(~30 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta"><b>Objectif</b> définir et mettre en œuvre un protocole · <b>Compétence</b>
   3e_C3.4 · <b>Production</b> un protocole complet, rédigé par l'élève · <b>Ressource</b> aucune —
@@ -2723,6 +2779,30 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
 </div>
 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Ton protocole dit&nbsp;: «&nbsp;Mesurer la température à peu près au milieu de la cour&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Qu'est-ce qui ne va pas&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="rien : c'est assez précis"><label for="rp4_1__1">rien : c'est assez précis</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="il manque le nom de l'élève"><label for="rp4_1__2">il manque le nom de l'élève</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="il faudrait mesurer en degrés Fahrenheit"><label for="rp4_1__3">il faudrait mesurer en degrés Fahrenheit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="il n'est pas exécutable par quelqu'un d'autre : où, quand, avec quoi, combien de fois ?"><label for="rp4_1__4">il n'est pas exécutable par quelqu'un d'autre : où, quand, avec quoi, combien de fois ?</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une grille pondérée donne trois fois plus de poids au coût. Ce poids a été décidé APRÈS avoir vu les résultats.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que vaut cette grille&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="elle est honnête : le coût compte"><label for="rp4_2__1">elle est honnête : le coût compte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="elle n'est pas honnête : les poids s'annoncent avant et se justifient par le besoin"><label for="rp4_2__2">elle n'est pas honnête : les poids s'annoncent avant et se justifient par le besoin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="elle est neutre, comme toute grille"><label for="rp4_2__3">elle est neutre, comme toute grille</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="elle est fausse : une grille n'a jamais de poids"><label for="rp4_2__4">elle est fausse : une grille n'a jamais de poids</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>🌍 Activité 4 — Choisir sur les trois piliers <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
 <!-- roles: 3e_C3-1 -->
@@ -2968,8 +3048,8 @@ négociable.</span></td></tr></tbody></table></div></div><fieldset class="qcm-gr
     <ul><li>«&nbsp;Je sais maintenant établir ____.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant définir ____.&nbsp;»</li>
     <li>«&nbsp;Je sais maintenant argumenter un choix sur ____.&nbsp;»</li></ul></details>
-  <div class="assoc"><label for="bilan3">Ce que je dois encore revoir&nbsp;:</label>
-    <textarea id="bilan3" aria-label="Ce que je dois encore revoir"></textarea></div>
+  <div class="assoc"><label for="bilan3">Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</label>
+    <textarea data-flou id="bilan3" aria-label="Ce qui reste flou pour moi, et quand je le reprends" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea></div>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul><li>«&nbsp;Je dois encore revoir ____, parce que ____.&nbsp;»</li>
     <li>«&nbsp;Ce que je n'arrive pas encore à faire seul·e&nbsp;: ____.&nbsp;»</li>
@@ -4699,5 +4779,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "le gardien qui arrose la cour", "pourquoi": "une personne, une action ou le danger lui-même ne sont pas des OST ; le brumisateur, l'auvent et le revêtement en sont.", "ancre": "rp-act1", "lien": "l'activité 1, établir la liste des possibles"}, {"id": "rp2_2", "bon": "B, parce qu'elle va chercher dans des familles différentes", "pourquoi": "une liste se juge à sa diversité : B explore plusieurs familles de solutions.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "F0", "pourquoi": "aucun écart → F0 ; un écart à une condition → F1 ; un petit écart → F2 ; un écart large → F3.", "ancre": "rp-act2", "lien": "l'activité 2, évaluer selon des exigences"}, {"id": "rp3_2", "bon": "oui, et souvent la meilleure", "pourquoi": "réduire le besoin est une solution technique, souvent la meilleure : elle garde la liste ouverte.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "il n'est pas exécutable par quelqu'un d'autre : où, quand, avec quoi, combien de fois ?", "pourquoi": "définir un protocole, c'est le rendre exécutable par quelqu'un d'autre : le lieu exact, l'heure, l'instrument et le nombre de mesures.", "ancre": "rp-act3", "lien": "l'activité 3, définir un protocole"}, {"id": "rp4_2", "bon": "elle n'est pas honnête : les poids s'annoncent avant et se justifient par le besoin", "pourquoi": "une grille pondérée n'est pas neutre : elle est honnête quand ses poids sont annoncés avant et justifiés par le besoin.", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

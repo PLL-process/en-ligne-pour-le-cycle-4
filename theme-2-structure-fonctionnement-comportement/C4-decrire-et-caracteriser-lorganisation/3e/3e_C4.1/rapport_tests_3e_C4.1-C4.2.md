@@ -135,3 +135,15 @@ mode mission : aucun refus (3 séances) ; `banc_mission.mjs` 50 / 50 ; `controle
   mode mission, des liens et des statuts : verts.
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.1-C4.2.mjs →  30 / 30
+- tests_regle_311_3e_C4.1.mjs →  ══ 3e_C4.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

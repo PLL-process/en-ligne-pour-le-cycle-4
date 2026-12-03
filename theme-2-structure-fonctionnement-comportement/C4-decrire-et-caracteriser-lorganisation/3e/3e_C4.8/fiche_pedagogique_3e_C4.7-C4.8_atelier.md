@@ -105,3 +105,9 @@ fenêtre Static Routes (`192.168.30.0/24 via 10.0.0.2` et sa route miroir), tran
 3 sauts `192.168.10.1 → 10.0.0.2 → 192.168.30.10`, `Trace complete`), Event List horodatée
 (0.000 → 0.010 s, verdict Successful). Le fichier maître `3e_routage_MQ_NY_TECHNO-C4.pkt`
 (montage validé en conditions réelles) accompagne le lot.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- Cette page n'a qu'une séance : pas de reprise. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

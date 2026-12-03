@@ -166,3 +166,63 @@ main (le bouton et la figure s'ouvrent à Espace et à Entrée, vérifié par sc
   hors de ce lot de travail.)
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
+
+## 03/12/2026 — La station en 3D, quand le vent se lève (activité 1)
+
+Décision de Pascal du 28/11/2026 : « Prochain objet en 3D ? Tu as carte blanche. » Branche `fable/theme-2/station-alerte-3d`,
+partie de `main` du 03/12/2026 (après la fusion de l'outillage commun, PR #1023). Rendu le 28/11/2026 sur le poste de
+Pascal (Blender 5.1.1, Cycles, OptiX, RTX 3070, dans un Blender lancé en arrière-plan) ; assemblage, bancs et contrôles
+dans cette session, avec Chromium, le 03/12/2026.
+
+### Banc du film — `python3 tests_station_3d.py` : **29 / 29**
+
+- les fichiers : `.mp4` (H.264) et `.webm` (VP9), 960 × 676, 24 images/s, 7 s, muets ; moins de 600 Ko par film et de
+  100 Ko pour l'affiche (472,2 Ko, 513,3 Ko, 86,8 Ko) ;
+- la page : le bloc est dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » ; rien n'est demandé
+  avant « Lancer » (`preload="none"`) ; le film se joue une fois, sans boucle, et s'arrête sur l'image complète ;
+- la légende repliée porte les seize numéros de l'image, dans l'ordre, avec **les mots de la figure** (n°348) ; la note
+  « modèle simplifié » dit ce qui est dessiné (vent, pluie, son, ondes radio) ;
+- à 390 et 1 280 px : aucun débordement ; aucune ressource distante, aucune erreur JavaScript ;
+- à l'impression : le bloc est caché, la séquence garde ses **5 pages** ; sous « mouvement réduit » : l'affiche, aucun
+  film ne part seul ; en mode mission : le bloc se montre avec l'activité 1 (« Décoder la station »).
+
+**Le banc sait échouer** (essais faits le 03/12/2026, puis défaits) : le film `.webm` retiré du disque donne 23 / 25 et
+la sortie 1 (les contrôles qui ont besoin du film ne se lancent pas) ; la ligne 17 retirée de la légende donne 28 / 29 et
+la sortie 1.
+
+### Bancs existants, rejoués
+
+`node tests_3e_C4.3-C4.6.mjs` : 29 / 29 · `node tests_regle_311_3e_C4.3.mjs` : 34 / 34.
+
+### Contrôles de `_outils/`
+
+Verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py`, `controle_tactile.py`, `controle_loupe.py` ; sur
+la page : `controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`, `controle_squelette.mjs`,
+`controle_mouvement.py` (M1 0, M2 0), `controle_debordement.py`. L'épinglé du contexte (n°375) de l'activité 1 ne copie
+pas le bloc du film (vérifié en l'ouvrant : aucune vidéo dans la copie).
+
+### Revue d'écran
+
+Captures avant/après à 390 px dans `_generation/film_station/captures/`. Pendant la fabrication, sur les images d'essai :
+traits de vent trop lourds (allégés), pluie et panneau inclinés du mauvais côté (redressés), porte du coffret devant la
+loupe (ouverte plus grand), la loupe montrait le coffret fermé pendant 4 s (elle n'apparaît qu'à 4,4 s), haut de la
+station trop serré (focale 45 mm).
+
+### Ce qui n'est pas vérifié
+
+- la lecture du film sur les postes du collège, sous Safari et sur tablette ;
+- que le film soit clair pour un élève de 3e : cela se regarde en classe ;
+- le rendu lui-même n'est pas rejoué ici (l'espace de travail n'a pas de carte graphique).
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.3-C4.6.mjs →  29 / 29
+- tests_regle_311_3e_C4.3.mjs →  ══ 3e_C4.3 : 34 / 34 tests réussis ══
+- tests_station_3d.py →  29 / 29 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.

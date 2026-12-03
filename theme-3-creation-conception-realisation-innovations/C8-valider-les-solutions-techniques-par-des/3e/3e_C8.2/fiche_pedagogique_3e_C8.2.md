@@ -197,3 +197,12 @@ séances 1 et 3 : un seul bloc, placé par le script des onglets dans la séance
 JavaScript, il reste au-dessus des séances ; à l'impression, il ne sort qu'avec les fiches des séances 1 et 3). Le protocole rédigé à la séance 2 est recopié sous l'en-tête de la séance 3, qui
 l'exécute. La clôture reçoit un corrigé par défi du Bonus et, au bilan, « Comment j'ai travaillé » et « Je me positionne »
 sur `3e_C3.4`, aux quatre niveaux du livret (le menu existant sur `3e_C8.2` les portait déjà).
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 à 4 comptent 35, 50 et 40 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
