@@ -40958,6 +40958,7 @@ régénéré (hors du périmètre du thème 3) : il porte encore les anciennes p
 
 **Reste, pour un lot transversal** : l'ancre ignorée par le mode mission, les écrans « vus », le compteur du mode
 « 10 questions », l'export Moodle.
+
 ## 03/12/2026 — Règle d'or n°376 : une chaîne se lit de gauche à droite, sur tous les écrans (thèmes 2 et 3, `_outils/`)
 
 **La demande de Pascal** (03/12/2026, capture du lecteur pas à pas du lampadaire, rangé en colonne sur son téléphone) :
@@ -41023,5 +41024,18 @@ moment, ils ne sauront plus quoi faire. » Puis, après la proposition : « Go e
   Book Train 49 / 49, jardin 75 / 75, 4e_C9 169 / 169, les huit bancs C7 avec leurs arguments…). Un écart sous charge,
   deux bancs lancés en parallèle : `tests_regle_311_5e_C7.5.mjs` à 33 / 34 (« la sauvegarde survit au rechargement »,
   390 px), 34 / 34 rejoué seul deux fois.
+- **Les 56 contrôles** `_outils/controle_*.py` et le registre, sur cette branche et sur `main` : les mêmes codes. Les cinq
+  rouges (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`) le sont aussi sur `main`, avec les
+  mêmes lignes, hors de ce lot.
+- **L'impression des douze synthèses** (`mesurer_impression.py`) : trois passent de 3 à 2 pages A4 (`4e_C4.1_book-train`,
+  `4e_C7.4`, `5e_C7.4` ; avec la police du conteneur et avec `--police 'Liberation Sans'`). La règle qui rangeait la chaîne en colonne valait aussi pour le papier : la largeur imprimable
+  d'une page A4 est sous 760 px. Les neuf autres gardent leur nombre de pages ; aucune chaîne ne déborde de la page,
+  aucun titre seul en bas de page. Quatre synthèses font 3 pages, ici comme sur `main` (`3e_C4.1`, `4e_C4.1`, `5e_C4.1`,
+  `5e_C7.5`) : un écart à la n°316 antérieur à ce lot, non traité ici.
+- **Les 21 pages touchées** : `controle_axe.mjs` (aucune ne porte plus de défauts graves que la référence),
+  `controle_hors_ligne.mjs` (aucune ne dépend du réseau) ; le bloc de lisibilité à jour partout (`lisibilite_ecran/poser.py
+  --verifier --site`) ; le bloc « chaîne en ligne » à jour dans ses seize pages (`chaine_en_ligne/poser.py --verifier
+  --site`).
+- **Le mode mission** (`banc_generique.mjs`, sans argument) : 60 pages jouées écran par écran, aucun refus.
 
 **Non vu.** Un vrai téléphone (le geste du doigt sur le cadre, iOS et Android) : Chromium émule l'écran, pas le doigt.
