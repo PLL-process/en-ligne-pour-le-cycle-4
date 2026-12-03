@@ -39886,3 +39886,18 @@ leurs formes ».
 - Mesure n°375 sur les 17 pages : identique, question par question, avant et après (6 candidates, 132 épinglées).
 
 **Thème par thème** (n°302) : thème 2 seulement — `_outils/epingle_contexte/` et 17 pages.
+
+## 2026-12-03 (suite) — Thème 3 · L'épinglé mis à jour sur 27 séquences (n°375) (Fable, branche `fable/theme-3/epingle-dessin`)
+
+**Pourquoi.** `_outils/epingle_contexte/epingle.js` ne pose plus d'épinglé parmi des menus posés sur un dessin
+(PR #1022, même jour). Le bloc des 27 pages du thème 3 qui le portent en est une copie : il est reposé (`poser.py`).
+`3e_C9.2/generer_les_quatre_pages.py`, relancé, rend ses quatre pages identiques aux pages reposées (n°283).
+
+**Ce qui change dans les pages** : les cinq lignes du correctif, dans le bloc. Aucune page du thème 3 n'avait de menus
+posés sur un dessin (sonde du 03/12 à 1 280, 1 024 et 390 px) : le comportement ne change pas.
+
+**Vérifié.**
+- `poser.py --verifier` sur les 27 pages : à jour (27 à mettre à jour avant).
+- Mesure n°375 sur les 27 pages : identique, question par question, avant et après (13 candidates, 165 épinglées).
+
+**Thème par thème** (n°302) : thème 3 seulement — 27 pages.
