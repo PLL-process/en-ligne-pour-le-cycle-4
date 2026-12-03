@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""controle_reprise_espacee.py — ce qui compte revient (règles d'or n°369 et n°372, en essai).
+"""controle_reprise_espacee.py — ce qui compte revient (règles d'or n°369 et n°372, en vigueur depuis le 03/12/2026).
 
 LE CONSTAT (audit du 22/11/2026, PR #867)
 -----------------------------------------
@@ -19,7 +19,7 @@ n°372 — Le bilan dit ce qui reste flou et quand on le reprend.
 CE QU'IL MESURE
 ---------------
 Dans chaque page de séquence (`sequence*.html`, hors archives et `_outils`) :
-  R1  chaque panneau de séance `id="s2"`, `id="s3"`… contient un bloc `data-reprise` (balise quelconque) ;
+  R1  chaque panneau de séance `id="s2"`, `id="s3"`… (ou `id="seance2"`…, 5e_C4.7) contient un bloc `data-reprise` (balise quelconque) ;
   R2  ce bloc porte au moins deux questions (`fieldset`, ou éléments `data-question`) ;
   R3  il vient AVANT le volet « 📖 Rappel » (`details.rappel-ouverture`) quand la séance en a un ;
   R4  le bilan de la page (un élément `data-bilan`, ou le bloc titré « Bilan ») contient un champ `data-flou`
@@ -27,14 +27,16 @@ Dans chaque page de séquence (`sequence*.html`, hors archives et `_outils`) :
 Ce que la machine ne peut pas juger : que les questions portent bien sur une séance précédente, et sur un acquis
 qui compte (🔑, n°353). Le skill `reprise-espacee` le fait relire.
 
-STATUT : MESURE (règles en essai, n°147)
-----------------------------------------
-Sans option, il compte et sort à 0 : la règle est en essai, la mesure de départ est presque nulle partout, et un
-rouge permanent apprendrait à ne plus regarder. Avec `--strict`, il sort à 1 dès qu'une séance ≥ 2 n'a pas sa
-reprise. Il passera en contrôle (référence datée, n°273) quand Pascal aura adopté la règle.
+STATUT : CONTRÔLE (règles en vigueur depuis le 03/12/2026)
+-----------------------------------------------------------
+En essai du 22/11 au 03/12/2026 (n°147) : mesure de départ 0 séance conforme sur 113, généralisation par vagues
+(3e, 4e, 5e), puis mesure d'ensemble le 03/12 : 60 pages, 124 séances n°2 et suivantes, 0 sans reprise conforme,
+0 bilan sans « ce qui reste flou ». La référence est donc vide : sans option, il sort à 1 dès qu'un manque apparaît
+(une séquence neuve, une séance ajoutée). `--mesure` garde l'ancien comportement (compte, sort à 0) ; `--strict`
+reste accepté et ne change rien.
 
-Sortie : 0 mesure faite (ou rien à redire) · 1 avec --strict, au moins un manque · 2 EN PANNE (aucune page lue, n°299).
-Usage : python3 _outils/controle_reprise_espacee.py [chemins…] [--strict] [--muet]
+Sortie : 0 rien à redire (ou --mesure) · 1 au moins un manque · 2 EN PANNE (aucune page lue, n°299).
+Usage : python3 _outils/controle_reprise_espacee.py [chemins…] [--mesure] [--muet]
 """
 import os
 import re
@@ -43,9 +45,10 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IGNORES = {".git", "node_modules", "_archive-anciennes-versions", "_outils", "_exports"}
 
-#: un panneau de séance est un <div> OU une <section> (4e_C1.4, entre autres : vu au pilote du 22/11/2026)
-PANNEAU = re.compile(r'<(?:div|section)\b[^>]*\bclass="[^"]*\bseance-panel\b[^"]*"[^>]*\bid="s(\d+)"[^>]*>'
-                     r'|<(?:div|section)\b[^>]*\bid="s(\d+)"[^>]*\bclass="[^"]*\bseance-panel\b[^"]*"[^>]*>')
+#: un panneau de séance est un <div> OU une <section> (4e_C1.4, entre autres : vu au pilote du 22/11/2026),
+#: d'identifiant `s2` ou `seance2` (5e_C4.7 : ses panneaux échappaient à la mesure, vu le 03/12/2026)
+PANNEAU = re.compile(r'<(?:div|section)\b[^>]*\bclass="[^"]*\bseance-panel\b[^"]*"[^>]*\bid="(?:s|seance)(\d+)"[^>]*>'
+                     r'|<(?:div|section)\b[^>]*\bid="(?:s|seance)(\d+)"[^>]*\bclass="[^"]*\bseance-panel\b[^"]*"[^>]*>')
 REPRISE = re.compile(r'<(\w+)\b[^>]*\bdata-reprise\b[^>]*>')
 RAPPEL = re.compile(r'<details\b[^>]*\bclass="[^"]*\brappel-ouverture\b')
 QUESTION = re.compile(r'<fieldset\b|\bdata-question\b')
@@ -107,7 +110,7 @@ def mesurer_page(texte):
 
 
 def main(argv):
-    strict, muet = "--strict" in argv, "--muet" in argv
+    mesure, muet = "--mesure" in argv, "--muet" in argv
     departs = [a for a in argv if not a.startswith("--")] or [RACINE]
     lues = seances = sans = 0
     sans_flou, detail = 0, []
@@ -137,12 +140,13 @@ def main(argv):
     print(f"{lues} page(s) de séquence lues · {seances} séance(s) n°2 et suivantes · {sans} sans reprise conforme · "
           f"{sans_flou} bilan(s) sans « ce qui reste flou »")
     print("ℹ Non vu : que la reprise porte sur une séance PRÉCÉDENTE et sur un acquis 🔑 (skill `reprise-espacee`).")
-    if strict and (sans or sans_flou):
-        print("✘ ce qui compte revient : chaque séance ≥ 2 s'ouvre sur une reprise — règles d'or n°369 et n°372 (--strict)")
-        return 1
-    if sans or sans_flou:
-        print("📏 mesure (règles n°369 et n°372 en essai) : rien n'est refusé sans --strict")
+    if (sans or sans_flou) and mesure:
+        print("📏 --mesure : les manques sont comptés, rien n'est refusé")
         return 0
+    if sans or sans_flou:
+        print("✘ ce qui compte revient : chaque séance ≥ 2 s'ouvre sur une reprise, chaque bilan dit ce qui reste flou "
+              "— règles d'or n°369 et n°372")
+        return 1
     print("✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou")
     return 0
 

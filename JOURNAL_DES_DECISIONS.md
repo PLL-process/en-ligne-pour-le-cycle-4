@@ -58,10 +58,10 @@
 | 366 | La séquence est la porte de ses pages | Fable, sur la carte blanche de Pascal (« sur tous les plans », 21/11/2026), après l'audit en 12 axes du TP `4e_C6.2` | ✅ En vigueur — `_outils/controle_porte_sequence.py` (référence vide depuis le 22/11/2026 : 14 pages relevées, 11 faux positifs retirés le 21/11 au soir, les 3 dernières reliées en activité facultative par la PR #862 ; toute page sans porte sort à 1), banc `tests_controle_porte_sequence.py` |
 | 367 | Un exercice aide avant de corriger : un indice, puis la démarche | Fable, sur la carte blanche de Pascal (« sur tous les plans », 21/11/2026), après l'audit en 12 axes du TP `4e_C6.2` | ✅ En vigueur — prolonge la n°339 aux exercices des séquences et des TP ; skill `differenciation-dans-la-page` ; pilote TP 4e_C6.2 (#841) |
 | 368 | Un corrigé fait exactement ce que demande sa consigne | Fable, sur la carte blanche de Pascal (« sur tous les plans », 21/11/2026), après l'audit en 12 axes du TP `4e_C6.2` | ✅ En vigueur — banc de la page qui compte la structure du corrigé (pilote : deux losanges, `tests_tp_algorigrammes_4e_C6.2.mjs`) ; skill `audit-douze-axes` |
-| 369 | 🔑 Ce qui compte revient (clé de voûte) : à partir de la séance 2, une reprise de mémoire avant le rappel | Pascal (22/11/2026, « ils seront à installer automatiquement ensuite »), sur la veille de l'audit du 22/11 (#867) ; écrite par Fable | 🧪 En essai (n°147) — `_outils/controle_reprise_espacee.py` (mesure ; `--strict`), skill `reprise-espacee` ; mesure de départ : 0 séance conforme sur 113 |
+| 369 | 🔑 Ce qui compte revient (clé de voûte) : à partir de la séance 2, une reprise de mémoire avant le rappel | Pascal (22/11/2026, « ils seront à installer automatiquement ensuite »), sur la veille de l'audit du 22/11 (#867) ; écrite par Fable | ✅ En vigueur depuis le 03/12/2026 (en essai du 22/11 au 03/12) — `_outils/controle_reprise_espacee.py` (**refus** : sortie 1 au moindre manque ; `--mesure` pour compter), skill `reprise-espacee` ; départ : 0 séance conforme sur 113 ; 03/12 : 0 manque sur 133 séances (60 pages) |
 | 370 | Une page se lit à 200 % et avec des lettres espacées | idem | 🧪 En essai — `_outils/controle_zoom_espacement.mjs` (mesure ; `--strict`) ; départ : 9 pages sur 395 défilent de côté, 4 coupent du texte |
 | 371 | Le QCM entrelace ses compétences : un « Entraînement mélangé » à côté du parcours complet | idem | 🧪 En essai — `_outils/mesurer_entrelacement.py` ; départ : 69 banques sur 70 par blocs, 0 mode mélangé |
-| 372 | Le bilan dit ce qui reste flou et quand on le reprend | idem | 🧪 En essai — `controle_reprise_espacee.py` (R4) ; départ : 57 bilans sur 60 sans ce champ |
+| 372 | Le bilan dit ce qui reste flou et quand on le reprend | idem | ✅ En vigueur depuis le 03/12/2026 — `controle_reprise_espacee.py` (R4, refus) ; départ : 57 bilans sur 60 sans ce champ ; 03/12 : 0 sur 60 |
 | 373 | Un programme qui change dit sa version | Fable, sur les audits de « Programmer l'alerte » (`3e_C6.1`) — audit externe du 21/11/2026 transmis par Pascal (« fabriquer des […] règles d'or ») et audit Fable du 22/11 | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 6, 12, 20 quater) ; skill `banc-essai-programme` |
 | 374 | On prévoit avant d'essayer, et une prévision juste ne vaut pas un essai | idem | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 17 à 17 quinquies) ; complète n°333 et n°349 ; skill `banc-essai-programme` |
 | 375 | Une question se lit avec son contexte, dans la même fenêtre | Pascal (28/11/2026), sur le Bonus du TP « Algorigrammes de domotique » (`4e_C6.2`) ; écrite par Fable | 🧪 En essai (n°147) — pilote `tp_algorigrammes_domotique` ; `_outils/controle_contexte_fenetre.mjs` (mesure) ; départ : 916 questions candidates sur 1 203, dans 86 pages ; étend n°343 et n°331 |
@@ -40810,3 +40810,36 @@ page ouverte, d'aération et des sigles verts (détail dans le rapport du lot).
 
 **Ce qui a été touché (n°302).** Thème 1 seulement : `5e_C1.1` (séquence, synthèse élève, sources, rapport, captures),
 ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+## 03/12/2026 — Règles d'or n°369 et n°372 adoptées : la reprise espacée et le champ « flou » passent en contrôle (transversal : `_outils`, `.claude/skills`, `SKILLS_AUDIT.md`)
+
+**Carte blanche de Pascal** (03/12/2026, 14 h 11 à La Paz : « Je te laisse carte blanche »), sur les trois décisions
+laissées ouvertes à la fin de la généralisation.
+
+**Décision 1 — adopter.** La n°147 dit qu'une règle s'adopte après mesure sur l'ensemble. La mesure est faite : la
+reprise et le champ « flou » sont posés sur les 60 pages de séquence (une PR par séquence, 3e puis 4e puis 5e, du
+#1013 au #1081), et `controle_reprise_espacee.py`, rejoué sur `main`, trouve **0 séance sans reprise sur 133** et
+**0 bilan sans « flou » sur 60**. Les n°369 et n°372 passent « ✅ En vigueur » au tableau. Le contrôle **refuse**
+désormais sans option (sortie 1 au moindre manque) : la référence est vide, un manque ne peut venir que d'une séquence
+neuve ou d'une séance ajoutée. `--mesure` garde l'ancien comptage ; `--strict` reste accepté et ne change rien. La
+n°371 (l'entraînement mélangé du QCM) reste en essai : elle n'a pas été mesurée de nouveau ici.
+Ce qui n'est pas mesuré, et le reste : un retour de classe. La règle s'adopte sur la mesure du dépôt ; ce que les
+élèves en font se lira dans les bilans « ce qui reste flou » au fil de l'année.
+
+**Décision 2 — le contrôle lit les onglets `seance2`.** Il ne lisait que `id="s2"`. Deux pages ont des onglets
+`id="seance2"` : `5e_C4.7` (reprises posées quand même, #1071) et `3e_C4.8`, qui avait reçu le seul champ « flou »
+(#1033) faute de séance vue. Ses reprises des séances 2 et 3 sont posées par la PR #1081 (thème 2) ; la séance 3 rend
+3 minutes à l'activité 5 (25 → 22 min). Le banc de l'outil gagne deux cas (`seance2` sans et avec reprise) :
+11 sur 11.
+
+**Décision 3 — rien à faire.** La séance 5 de `5e_C1.1`, signalée à 60 minutes, tient en classe : son bilan (10 min)
+porte la pastille « 🏠 Peut se faire à la maison » ; en classe, 3 + 42 + 5 = 50 minutes.
+
+**Skills et méthode.** `reprise-espacee` (statut ; § 5, les commandes ; § 6 nouveau : ce que la généralisation a
+appris — où poser la reprise, la classe `consigne-reprise`, les 3 minutes comptées, le champ « flou » étayé, les
+onglets `seance2`), `controle-qualite-lot`, `cadrage-cles-de-voute`, `_outils/METHODE.md`, `SKILLS_AUDIT.md`.
+
+**Tests exécutés.** `tests_controle_reprise_espacee.py` : 11/11. `controle_reprise_espacee.py` sur `main` + #1081 :
+60 pages, 133 séances, 0 manque (sortie 0) ; sur `main` seul, il sort à 1 sur `3e_C4.8` (2 séances), ce que #1081
+corrige (#1081, fusionnée avant cette PR) ; sur la branche à jour de `main`, 0 manque. `registre_regles.py --verifier`.
+
