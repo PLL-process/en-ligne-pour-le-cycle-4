@@ -150,3 +150,51 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 03/12/2026 — Le lampadaire en 3D, du jour à la nuit (activité 1)
+
+Décision de Pascal du 03/12/2026 (« 1 et 2 oui ») : le lampadaire est le prochain objet en 3D. Branche
+`fable/theme-2/lampadaire-3d`, partie de `main` du 03/12/2026. Rendu le 03/12/2026 sur le poste de Pascal (Blender
+5.1.1, Cycles, OptiX, RTX 3070, dans un Blender lancé en arrière-plan, 160 échantillons : 2 à 3 s par image) ;
+assemblage, bancs et contrôles dans cette session, avec Chromium, le 03/12/2026.
+
+### Banc du film — `python3 tests_lampadaire_3d.py` : **29 / 29**
+
+- les fichiers : `.mp4` (H.264) et `.webm` (VP9), 960 × 676, 24 images/s, 8 s (192 images), muets ; moins de 600 Ko
+  par film et de 100 Ko pour l'affiche (363,6 Ko, 333,7 Ko, 76,5 Ko) ; la dernière image du film est son affiche ;
+- les scripts de fabrication (`generer.py`, `habiller.py`, `assembler.sh`, et l'atelier commun) ;
+- la légende porte les treize numéros de l'image, dans l'ordre, avec **les mots de la figure** (n°348) ;
+- la page : le bloc est dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » ; rien n'est demandé
+  avant « Lancer » (`preload="none"`) ; le film se joue une fois, sans boucle, et s'arrête sur l'image complète ; sa
+  description ne nomme aucune fonction (c'est l'activité) ;
+- à 390 et 1 280 px : aucun débordement ; aucune ressource distante, aucune erreur JavaScript ;
+- à l'impression : le bloc est caché, la séquence garde ses **6 pages** ; « mouvement réduit » : l'affiche, aucun film ne
+  part seul ; mode mission : le bloc se montre avec l'activité 1.
+
+**Le banc sait échouer** (essai fait puis défait) : le `.webm` retiré du disque et la ligne 12 retirée de la légende
+donnent 21 / 25 et la sortie 1. L'épinglé du contexte (n°375) de l'activité 1 ne copie pas le film (vérifié en
+l'ouvrant).
+
+### Bancs existants, rejoués
+
+`node tests_5e_C4.1-C4.8_sequence.mjs` : 71 / 71 · `node tests_regle_311_5e_C4.1.mjs` : 34 / 34.
+
+### Contrôles de `_outils/`
+
+Verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py`, `controle_loupe.py`, `controle_tactile.py` ;
+sur la page : `controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`, `controle_squelette.mjs`,
+`controle_mouvement.py` (M1 0, M2 0), `controle_debordement.py`.
+
+### Revue d'écran
+
+Quatre essais regardés avant le rendu final : le lampadaire trop petit dans l'image (caméra rapprochée) ; le jour qui ne
+se distinguait pas de la nuit (un ciel bleu le jour, qui passe au bleu nuit ; un soleil plus fort) ; le passant visible,
+immobile, dès la première image, puis hors champ au moment où le détecteur le repère (il entre par la droite, absent
+avant). Sur l'affiche : la pastille 13 touchait le bas de l'image, et son trait finissait sur le trottoir (remontée, et
+posée sur la face du socle). Captures avant/après à 390 px dans `_generation/film_lampadaire/captures/`.
+
+### Ce qui n'est pas vérifié
+
+- la lecture du film sur les postes du collège, sous Safari et sur tablette ;
+- que le film soit clair pour un élève de 5e : cela se regarde en classe ;
+- le rendu lui-même n'est pas rejoué ici (l'espace de travail n'a pas de carte graphique).

@@ -40737,3 +40737,76 @@ et dans `git log -S`. **Non exécuté** : les bancs des lots, un navigateur rée
 **Reste à Pascal.** Fusionner cette PR (transversale : la fusion automatique ne vaut que pour les thèmes) ; cocher les
 décisions de la section 6 — le chantier 1 d'abord ; dire quand la reprise espacée se mesure en classe sur les pages livrées ; vérifier
 que la tâche du dimanche 06/12 part bien.
+
+## 03/12/2026 — 3e_C4.8 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les onglets de cette page s'appellent « seance2 », « seance3 » : le contrôle ne les voyait pas, la PR #1033 n'avait posé que le champ « flou ». Les reprises des séances 2 et 3 sont posées ici. Séance 3 : l'activité 5 (la simulation saut par saut) passe de 25 à 22 minutes ; « Explique comme au brevet » se fait à la maison. Vérifié aussi avec le contrôle qui reconnaît les onglets « seanceN » (PR transversale à venir) : 2 séances, 0 manque. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C4.8_billet.mjs → ✅ aucune erreur JS 5 / 5
+- tests_regle_311_3e_C4.8.mjs →  ══ 3e_C4.8 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 5e_C4.1 : le lampadaire solaire du parking en 3D, du jour à la nuit (thème 2)
+
+**Décision de Pascal (03/12).** « 1 et 2 oui » : le prochain objet en 3D est le lampadaire intelligent de 5e, l'objet-fil
+de la 5e, que l'élève voit dans la cour mais jamais ouvert. Première séquence servie : 5e_C4.1, activité 1 (« Fonctions,
+solutions… et matériaux »).
+
+**Ce que l'élève voit.** Dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » : un bloc « Le
+lampadaire, du jour à la nuit », un film muet de 8 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176). Il
+raconte ce que dit la situation de la séquence : le jour, le soleil éclaire le panneau (ciel bleu) ; il se couche, le
+ciel passe au bleu nuit, la LED s'allume en veille ; quelqu'un arrive le long du trottoir, la LED passe à pleine
+puissance ; le coffret s'ouvre et, dans un rond, on voit de près ses quatre pièces. Treize pastilles portent **les
+numéros de la figure** (1 à 13), avec ses mots (n°348) ; la légende est repliée sous le film. Le film ne nomme aucune
+fonction : c'est l'activité. La page dit ce qui est dessiné : le soleil, ses rayons, la silhouette du passant.
+
+**Fabrication.** `_generation/film_lampadaire/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, lancé en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun), `assembler.sh`
+(ffmpeg). Le ciel du jour est une couleur du compositeur, animée : l'affiche garde le fond de la page. Couleurs du schéma
+annoté (n°120) : panneau `#ffb454`, LED `#ffd66b`, capteur de luminosité `#61dafb`, détecteur `#c68ef2`, batterie
+`#ff7b88`. Quatre essais regardés avant le rendu final : lampadaire trop petit (caméra rapprochée), jour qui ne se
+distinguait pas de la nuit (ciel bleu, soleil plus fort), passant immobile visible dès le début puis hors champ au
+moment où le détecteur le repère (il entre par la droite, absent avant).
+
+**Ce qui a tourné.** Branche `fable/theme-2/lampadaire-3d`, partie de `main` du 03/12/2026, avec Chromium :
+`tests_lampadaire_3d.py` (neuf) **29 / 29**, et il sait échouer (film retiré, numéro retiré de la légende : 21 / 25) ;
+`tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71 ; `tests_regle_311_5e_C4.1.mjs` 34 / 34 ; la séquence s'imprime toujours en
+6 pages (le bloc est caché sur le papier) ; contrôles de `_outils/` verts (détail dans le rapport du lot). L'épinglé du
+contexte (n°375) ne copie pas le film. Poids : 364 Ko (H.264), 334 Ko (VP9), affiche 77 Ko. Rendu sur le poste de
+Pascal : 2 à 3 s par image. Captures avant/après à 390 px dans `_generation/film_lampadaire/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (page, film, affiche, générateur, banc, sources,
+manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+## 03/12/2026 — 5e_C1.1 (Chengdu) : « Et en Martinique ? », Madininair (thème 1)
+
+**Demande de Pascal (03/12).** Dire aux élèves qu'en Martinique, Madininair mesure les PM10 et PM2.5 par la lumière et
+par la masse. Avis donné : oui, avec trois précisions ; réponse : « 1 2 3 oui pour tout » et « mieux vaut pour tout
+garder Madininair ».
+
+**Ce qui change.**
+- Fin de l'activité 1, après le piège : un encadré « 🌴 Et en Martinique ? ». Le principe d'abord, l'appareil entre
+  parenthèses : **par la lumière**, comme P1 (un spectromètre optique, le FIDAS) ; **par la masse**, proche de P2 (une
+  microbalance à élément oscillant, le TEOM, sigle expliqué) : le filtre est posé sur un petit tube qui vibre, plus il se
+  charge plus il vibre lentement, « une pesée en continu, sans balance à lire ». Le troisième principe (le rayonnement)
+  n'est pas attribué à Madininair : sa page n'en parle pas. Aucune question.
+- Synthèse élève, partie 2 : une ligne (« En Martinique, Madininair mesure les poussières de l'air par la lumière ou par
+  la masse… »). Elle tient toujours en 2 pages.
+- Corrigé du Bonus : « Gwad'Air / Madininair selon les territoires » devient « Madininair » (Gwad'Air surveille la
+  Guadeloupe).
+
+**Source.** La page « Particules en suspension » de Madininair (madininair.fr), lue le 03/12/2026.
+
+**Mesuré.** L'encadré imprimé ajoutait une page à la séance 1 (5 au lieu de 4, l'encadré seul en page 5) : il est
+caché à l'impression, la synthèse le dit sur le papier. Bancs : 44 / 44, 72 / 72, 34 / 34 ; contrôles d'impression, de
+page ouverte, d'aération et des sigles verts (détail dans le rapport du lot).
+
+**Ce qui a été touché (n°302).** Thème 1 seulement : `5e_C1.1` (séquence, synthèse élève, sources, rapport, captures),
+ce journal, `nouveautes.json`, l'index et l'audit régénérés.
