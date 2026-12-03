@@ -132,3 +132,12 @@ Ce qu'on y regarde :
 2. le nom de fichier dit ce qu'il contient, avec une date qui se trie (année-mois-jour), sans espace ni avis.
 
 La correction est dans la page, repliée, avec ses contre-exemples. Aucun bouton : le billet ne valide rien. Le temps est pris sur le bilan si la séance déborde.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3, 4 et 5 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séances 2 à 4 : les 3 minutes tiennent. Séance 5 : l'activité 5 passe de 45 à 42 minutes (la séance, bilan compris, comptait déjà 60 minutes ; la reprise n'y ajoute rien). Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
