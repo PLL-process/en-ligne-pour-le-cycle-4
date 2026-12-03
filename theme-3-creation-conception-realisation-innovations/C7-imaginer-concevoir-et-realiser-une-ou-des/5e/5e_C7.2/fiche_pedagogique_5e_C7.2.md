@@ -62,7 +62,7 @@ dans la banque, jamais recopié.*
 | Retirer ce qu'on remplace, sans l'effacer | q10, q11 | 2 |
 | Où se place le centre de la bille | q12, q13, q14, q15 | 4 |
 | Ce que la bille laisse dans la matière | q16, q17, q18, q19 | 4 |
-| La primitive, et son mode | q20, q21 | 2 |
+| La révolution, et son mode | q20, q21 | 2 |
 | Essayer sur un exemplaire, puis décider | q22, q23, q24 | 3 |
 | Juger une amélioration | q25, q26 | 2 |
 | Ce qu'une amélioration coûte, et ne garantit pas | q27, q28, q29 | 3 |
