@@ -2241,6 +2241,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
@@ -2517,7 +2525,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act3">
 <h2>🔧 Activité 1 — Concevoir (C7) <span class="chrono">⏱ ~20 min</span></h2>
 <!-- roles: 3e_C7-1 -->
 <section class="roles" id="roles-3e_C7-1" aria-label="Répartition des rôles dans le groupe">
@@ -2573,7 +2581,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act1">
 <h2>🧪 Activité 2 — Valider par des tests (C8) + <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~25 min</span></h2>
 <div class="exo">
 <p>Protocole minimal — <em>trace CRCN 1.3 Traiter des données</em>. <br>Pour chaque scénario, PRÉDIS le comportement attendu, puis VÉRIFIE-le au simulateur de l'activité 0 (règle le curseur sur la valeur du scénario) et note ce que tu observes.</p>
@@ -2643,6 +2651,30 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <p class="seance-duree">Durée&nbsp;: 55 minutes · les gestes de l'éditeur Python, l'activité 3 et le REFAIRE.</p>
 <p><b>La question de la séance&nbsp;:</b> comment écrire la règle « alerter au-dessus du seuil » pour qu'une carte la suive toute seule, sans clignoter près du seuil&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le capteur doit alerter quand la température dépasse 28&nbsp;°C (degrés Celsius). Tu prépares les tests.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quel test est le plus important&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="T = 20 °C"><label for="rp2_1__1">T = 20 °C</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="T = 28 °C, pile sur le seuil"><label for="rp2_1__2">T = 28 °C, pile sur le seuil</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="T = 35 °C"><label for="rp2_1__3">T = 35 °C</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="T = 0 °C"><label for="rp2_1__4">T = 0 °C</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu vas lancer un test du capteur.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Que dois-tu avoir écrit AVANT de le lancer&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="le résultat obtenu"><label for="rp2_2__1">le résultat obtenu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="le nom du programme"><label for="rp2_2__2">le nom du programme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="le résultat attendu"><label for="rp2_2__3">le résultat attendu</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="la date de la séance"><label for="rp2_2__4">la date de la séance</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <!-- gestes-outil-v3 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau ; n°297 : à la porte de l'outil.
      Depuis le 04/11/2026 l'outil est l'éditeur Python INTÉGRÉ à la page (Vittascience devient facultatif).
@@ -2698,7 +2730,7 @@ print("2 + 3 =", 2 + 3)
   <p class="gestes-vitta"><b>Avec Vittascience (facultatif, Internet nécessaire).</b><br>Le lien «&nbsp;Vittascience, si tu préfères&nbsp;» ouvre son éditeur en <b>mode mixte</b> (blocs et Python)&nbsp;: construis, <b>Exécuter</b> → le <b>crayon</b>, <code>3e-CAPTEUR-TON&nbsp;NOM</code> → la <b>disquette</b>, <b>Télécharger</b> → Téléchargements → Documents › ta classe. <br>Pour reprendre&nbsp;: le <b>dossier</b> (Ouvrir) → <b>Depuis votre appareil</b> → <b>Ouvrir…</b> → Documents › ta classe → ton fichier → <b>Oui</b>&nbsp;: les blocs et le Python reviennent.</p>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act2">
 <h2>📐 Activité 3 — L'algorigramme, puis le code (<abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer) <span class="chrono">⏱ ~30 min</span></h2>
 <p class="activite-en-ligne">🌐 <b>Sans connexion, tout se fait dans la page</b>&nbsp;: l'éditeur Python est intégré à l'activité. Seul le lien «&nbsp;Vittascience, si tu préfères&nbsp;» demande Internet.</p>
 <!-- Rappel de l'algorigramme (Pascal, 05/11/2026 : « dans l'exercice suivant, rappeler la définition de l'algorigramme »).
@@ -2849,6 +2881,30 @@ FIN SI</pre>
 <p><b>La question de la séance&nbsp;:</b> avant de fabriquer le boîtier, comment vérifier que le FAST qui le décrit tient debout&nbsp;?</p>
 <p>L'activité s'entraîne sur un autre objet, une <b>station d'alerte cyclonique</b>.<br>Son «&nbsp;À retenir&nbsp;» ramène à ton capteur ce qu'elle t'apprend.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le programme n'alerte pas à 30&nbsp;°C, alors qu'il devrait.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quelle est la suite de la mise au point&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="tout réécrire depuis le début"><label for="rp3_1__1">tout réécrire depuis le début</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="correction → retest → hypothèse"><label for="rp3_1__2">correction → retest → hypothèse</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="changer le capteur, puis voir"><label for="rp3_1__3">changer le capteur, puis voir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="écart observé → hypothèse → test → correction → retest"><label for="rp3_1__4">écart observé → hypothèse → test → correction → retest</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu conçois une solution pour le confort de la salle.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Concevoir, c'est…</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="partir du besoin, chercher plusieurs idées, puis choisir en justifiant"><label for="rp3_2__1">partir du besoin, chercher plusieurs idées, puis choisir en justifiant</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="prendre la première idée qui marche"><label for="rp3_2__2">prendre la première idée qui marche</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="copier une solution existante"><label for="rp3_2__3">copier une solution existante</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="choisir la moins chère, sans comparer"><label for="rp3_2__4">choisir la moins chère, sans comparer</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="activite-6">
 <h2>🧭 Activité 6 — Contrôler un FAST avant de fabriquer (C7.2) <span class="chrono">⏱ ~13 min</span></h2>
@@ -2877,6 +2933,30 @@ FIN SI</pre>
 <p><b>La question de la séance&nbsp;:</b> comment proposer plusieurs solutions, et les représenter pour qu'un autre puisse les relire, les brancher ou les imprimer&nbsp;?</p>
 <p>L'activité s'entraîne sur la même <b>station d'alerte cyclonique</b>.<br>Son «&nbsp;À retenir&nbsp;» ramène à ton capteur ce qu'elle t'apprend.</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans un FAST, une case de fonction dit&nbsp;: «&nbsp;Capteur de température&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Qu'est-ce qui ne va pas&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="rien : c'est juste"><label for="rp4_1__1">rien : c'est juste</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="il manque une couleur"><label for="rp4_1__2">il manque une couleur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="c'est une solution, pas une fonction : une fonction commence par un verbe"><label for="rp4_1__3">c'est une solution, pas une fonction : une fonction commence par un verbe</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="la case devrait être tout à droite"><label for="rp4_1__4">la case devrait être tout à droite</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Pour le capteur, tu as un algorigramme et un code Python.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Que peut-on dire des deux&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="ils disent deux choses différentes"><label for="rp4_2__1">ils disent deux choses différentes</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="ils disent la même chose, en deux langages"><label for="rp4_2__2">ils disent la même chose, en deux langages</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="ils n'ont aucun lien"><label for="rp4_2__3">ils n'ont aucun lien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="l'un remplace toujours l'autre"><label for="rp4_2__4">l'un remplace toujours l'autre</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="activite-7">
 <h2>✏️ Activité 7 — Proposer par des croquis, puis choisir la représentation (C7.2) <span class="chrono">⏱ ~25 min</span></h2>
@@ -3014,6 +3094,8 @@ else:
 <h3>Comment j'ai travaillé</h3>
 <label for="bilanHesite">✍ Où as-tu hésité, ou failli te tromper, pendant ces quatre séances — et qu'est-ce qui t'a aidé à trancher&nbsp;?</label>
 <textarea id="bilanHesite" rows="2" placeholder="J'ai hésité quand… Ce qui m'a aidé…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre : ces débuts
@@ -4780,5 +4862,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "T = 28 °C, pile sur le seuil", "pourquoi": "le cas frontière, T = seuil, est le plus important : c'est là que « > » et « >= » ne disent plus la même chose.", "ancre": "rp-act1", "lien": "l'activité 2, valider par des tests"}, {"id": "rp2_2", "bon": "le résultat attendu", "pourquoi": "sans résultat attendu écrit avant le test, on ne valide rien : on constate seulement.", "ancre": "rp-act1", "lien": "l'activité 2"}], "S3": [{"id": "rp3_1", "bon": "écart observé → hypothèse → test → correction → retest", "pourquoi": "mettre au point, c'est : écart observé → hypothèse → test → correction → retest.", "ancre": "rp-act2", "lien": "l'activité 3"}, {"id": "rp3_2", "bon": "partir du besoin, chercher plusieurs idées, puis choisir en justifiant", "pourquoi": "concevoir = besoin → idées → choix justifié, pas une idée unique.", "ancre": "rp-act3", "lien": "l'activité 1, concevoir"}], "S4": [{"id": "rp4_1", "bon": "c'est une solution, pas une fonction : une fonction commence par un verbe", "pourquoi": "une case de fonction commence par un verbe (« Mesurer la température ») ; le capteur est la solution qui répond au « comment ? ».", "ancre": "activite-6", "lien": "l'activité 6, contrôler un FAST"}, {"id": "rp4_2", "bon": "ils disent la même chose, en deux langages", "pourquoi": "l'algorigramme et le code disent la même chose en deux langages : l'un se lit d'un coup d'œil, l'autre s'exécute.", "ancre": "rp-act2", "lien": "l'activité 3"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
