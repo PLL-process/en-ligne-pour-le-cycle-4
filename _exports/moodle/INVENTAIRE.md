@@ -1,6 +1,6 @@
 # Export Moodle XML des QCM — inventaire
 
-Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 433 images embarquées.
+Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 495 images embarquées.
 
 ## Fichiers à importer dans Éléa (Banque de questions → Importer → Format XML Moodle)
 
@@ -35,29 +35,29 @@ Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 433 ima
 | ateliers | exigences-sysml | Le diagramme des exigences | 30 | 6 |
 | ateliers | fast | Des fonctions aux solutions techniques | 30 | 8 |
 | ateliers | interacteurs-pieuvre | Le diagramme des interacteurs extérieurs | 30 | 6 |
-| 3e | 3e_C4.1 | L'énergie de la station | 30 | 3 |
-| 3e | 3e_C4.3 | La station d'alerte cyclonique | 32 | 0 |
-| 3e | 3e_C4.7 | Internet jusqu'à Sainte-Luce | 30 | 0 |
+| 3e | 3e_C4.1 | L'énergie de la station | 30 | 7 |
+| 3e | 3e_C4.3 | La station d'alerte cyclonique | 32 | 6 |
+| 3e | 3e_C4.7 | Internet jusqu'à Sainte-Luce | 30 | 6 |
 | 3e | 3e_C4.8 | Le pont numérique Martinique → New York | 30 | 6 |
-| 4e | 4e_C4.1 | Le jardin connecté | 30 | 4 |
+| 4e | 4e_C4.1 | Le jardin connecté | 30 | 7 |
 | 4e | 4e_C4.1 | Automatiser le jardin : capteurs, programme, actionneurs | 30 | 7 |
-| 4e | 4e_C4.1_book-train | Un Book Train pour la Schœlcher | 30 | 4 |
+| 4e | 4e_C4.1_book-train | Un Book Train pour la Schœlcher | 30 | 7 |
 | 4e | 4e_C4.4 | eCall : la chaîne d’information d’une voiture | 30 | 3 |
 | 4e | 4e_C4.7 | SOS serre | 30 | 7 |
-| 4e | 4e_C4.7 | Thème 2 — 4e · QCM 2/3 : adresser et identifier sur un réseau | 30 | 0 |
-| 4e | 4e_C4.7 | Thème 2 — 4e · QCM 3/3 : Zigbee et les liaisons sans fil | 30 | 3 |
+| 4e | 4e_C4.7 | Thème 2 — 4e · QCM 2/3 : adresser et identifier sur un réseau | 30 | 6 |
+| 4e | 4e_C4.7 | Thème 2 — 4e · QCM 3/3 : Zigbee et les liaisons sans fil | 30 | 6 |
 | 4e | 4e_C4.7 | Thème 2 — 4e · QCM 1/3 : le réseau local et ses matériels | 30 | 6 |
 | 5e | 5e_C4.1 | Le lampadaire intelligent | 36 | 6 |
 | 5e | 5e_C4.7 | Le réseau de la salle techno | 30 | 6 |
 | 3e | 3e_C5.1 | SOS station — réparer plutôt que jeter | 32 | 10 |
-| 4e | 4e_C5.1 | SOS jardin connecté | 30 | 4 |
-| 5e | 5e_C5.1 | SOS panne — dépanner le lampadaire | 30 | 3 |
+| 4e | 4e_C5.1 | SOS jardin connecté | 30 | 7 |
+| 5e | 5e_C5.1 | SOS panne — dépanner le lampadaire | 30 | 7 |
 | 3e | 3e_C6.1 | Programmer l'alerte | 30 | 6 |
-| 3e | 3e_C6.2 | L’auto-test de la station | 30 | 3 |
-| 4e | 4e_C6.1 | Ajuster le programme du jardin | 30 | 3 |
-| 4e | 4e_C6.2 | Le jardin connecté : arrosage automatique | 30 | 0 |
-| 4e | 4e_C6.2 | l'éclairage automatique | 30 | 0 |
-| 5e | 5e_C6.1 | Programmer le lampadaire | 30 | 3 |
+| 3e | 3e_C6.2 | L’auto-test de la station | 30 | 7 |
+| 4e | 4e_C6.1 | Ajuster le programme du jardin | 30 | 7 |
+| 4e | 4e_C6.2 | Le jardin connecté : arrosage automatique | 30 | 6 |
+| 4e | 4e_C6.2 | l'éclairage automatique | 30 | 6 |
+| 5e | 5e_C6.1 | Programmer le lampadaire | 30 | 7 |
 | 3e | 3e_C7.1 | Le capteur de confort de la salle 214 | 30 | 7 |
 | 3e | 3e_C7.3 | Le boîtier de la station : quand personne ne passe | 30 | 7 |
 | 3e | 3e_C7.4 | La station doit tenir 72 heures : choisir une source | 30 | 7 |
