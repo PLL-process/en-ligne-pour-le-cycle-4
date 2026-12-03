@@ -254,3 +254,21 @@ carte graphique.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 03/12/2026 — « Et en Martinique ? » : Madininair (activité 1, synthèse élève, corrigé du Bonus)
+
+Demande de Pascal du 03/12/2026. Branche `fable/theme-1/chengdu-madininair`, partie de `main` du 03/12/2026. Lancé dans
+cette session, avec Chromium, le 03/12/2026.
+
+- **Vérifié à la source** : la page « Particules en suspension » de Madininair nomme une microbalance à élément oscillant
+  (TEOM) et un spectromètre optique (FIDAS) pour les PM10 et PM2.5 ; elle ne parle pas d'un appareil à rayonnement.
+- **Impression** : l'encadré imprimé ajoutait une page (5 au lieu de 4, l'encadré seul en page 5, PDF de Chromium) ; il
+  est caché à l'impression : **4 pages**, comme sur `main`. La synthèse élève, avec sa ligne en plus, tient toujours en
+  **2 pages**.
+- `python3 tests_5e_C1.1_chengdu.py` : 44 / 44 · `python3 tests_animation_trois_principes.py` : 72 / 72 ·
+  `node tests_regle_311_5e_C1.1.mjs` : 34 / 34.
+- Contrôles verts : `controle_impression.mjs` (séquence et synthèse), `controle_page_ouverte.mjs`, `audit_aeration.py`
+  (0 partout), `controle_sigles_expliques.py` (séquence et synthèse : tous expliqués, TEOM compris).
+- Captures avant/après à 390 px : `_generation/captures_madininair/`.
+
+Non vérifié : que l'encadré soit lu par les élèves (il est hors des questions) ; l'essai en classe.
