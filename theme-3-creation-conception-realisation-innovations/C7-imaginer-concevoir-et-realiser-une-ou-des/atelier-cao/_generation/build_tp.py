@@ -30,6 +30,16 @@ Champ facultatif hors règles n°72-82 :
     (n°81). Il se place après le critère du palier. Un TP sans ce champ est
     engendré à l'identique.
 
+  · `objet_fini` (scénario) — l'image de l'objet terminé, posée EN TÊTE du TP, sous
+    les étiquettes : « 🎯 Ce que tu vas construire ». Demande de Pascal du 03/12/2026
+    (« je ne vois pas l'image complète du dé avec le socle complet ») : l'objet fini
+    ne se voyait qu'au dernier palier, écran 13 sur 17 du TP de 4e. Trois champs :
+    `image` (un fichier de `Images/`, qui doit exister), `alt` (obligatoire), et
+    `legende` (obligatoire : elle dit la nature de l'image, « Capture d'écran » ou
+    « Image Onshape », comme `SOURCES_MEDIAS.md`). `titre` remplace l'intitulé.
+    À l'écran seulement : sur le papier, l'objet fini s'imprime au dernier palier.
+    Un TP sans ce champ est engendré à l'identique.
+
 Usage :
     python3 build_tp.py ../scenarios/<scenario>.json
 """
@@ -98,6 +108,23 @@ STYLE_TP = """
   .recompense{border-color:var(--ok)}
   .critere{background:var(--panel2);border-left:4px solid var(--hl);
     padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.94em}
+"""
+
+# « Ce que tu vas construire » (champ `objet_fini`) — posé seulement si le scénario en a un,
+# pour qu'un TP qui ne s'en sert pas soit engendré à l'identique. L'image est bornée en
+# hauteur : à l'écran, l'introduction tient encore sur le premier écran du mode mission.
+STYLE_OBJET_FINI = """
+  /* L'objet fini, montré avant le premier geste (03/12/2026). */
+  .objet-fini{max-width:520px;margin:14px auto 16px}
+  .objet-fini .capture{margin:8px 0 0;text-align:center}
+  .objet-fini .capture img{max-height:340px;width:auto;max-width:100%;display:block;margin:0 auto}
+  .objet-fini .capture figcaption{text-align:left}
+  /* Sur le papier, l'image de tête ne s'imprime pas : l'objet fini s'imprime déjà au dernier
+     palier. Mesuré le 03/12/2026 avec `_outils/mesurer_impression.py` : imprimée (5,5 cm, puis
+     en vignette de 2,4 cm), elle décalait la mise en page — une page de plus sur un ou deux TP,
+     des pages remplies à 60 % et un titre seul en bas de page sur « Le dé, en mieux ». Pascal
+     veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
+  @media print{.objet-fini{display:none!important}}
 """
 
 # Encart « Côté maths » (champ `cote_maths`) — posé seulement si un palier en a un,
@@ -376,6 +403,25 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
         raise SystemExit("Règle n°88 : « retour_sequence » vise un fichier qui n'existe "
                          "pas : %s" % (D / retour))
 
+    # L'objet fini en tête (champ facultatif `objet_fini`, 03/12/2026). Une image annoncée
+    # et absente, ou sans texte alternatif ni légende, arrête la génération : en tête de
+    # page, un cadre vide serait la première chose que l'élève verrait.
+    of = s.get("objet_fini") or {}
+    objet_bloc = ""
+    if of:
+        manque = [k for k in ("image", "alt", "legende") if not str(of.get(k, "")).strip()]
+        if manque:
+            raise SystemExit("« objet_fini » : champ(s) manquant(s) ou vide(s) : %s.\n"
+                             'Attendu : "objet_fini": {"image": "Images/….png", "alt": "…", '
+                             '"legende": "Capture d\'écran : …"}' % ", ".join(manque))
+        if not (D / of["image"]).exists():
+            raise SystemExit("« objet_fini » vise une image qui n'existe pas : %s" % (D / of["image"]))
+        objet_bloc = ('<div class="attendu objet-fini"><b>%s&nbsp;:</b>'
+                      '<figure class="capture"><img src="%s" alt="%s">'
+                      '<figcaption>%s</figcaption></figure></div>\n'
+                      % (esc(of.get("titre", "🎯 Ce que tu vas construire")), esc(of["image"]),
+                         html.escape(of["alt"]), esc(of["legende"])))
+
     corps = "".join(palier_html(p, i) for i, p in enumerate(paliers, 1))
     badges = "".join('<span class="badge theme">%s</span>' % esc(b) for b in s.get("badges", []))
 
@@ -425,7 +471,7 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
 <p class="sous">%(sous)s</p>
 <div class="badges"><span class="badge niveau">%(niveau)s</span>
 <span class="badge code">%(logiciel)s</span>%(badges)s</div>
-<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
+%(objet)s<p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
 Les encadrés orange préviennent des pièges. À la fin de chaque partie, une image te montre
@@ -442,14 +488,14 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
 </body>
 </html>
 """ % {"desc": html.escape(s.get("description", "")), "titre_page": html.escape(s["titre_page"]),
-       "css": CSS, "css_tp": STYLE_TP + (STYLE_COTE_MATHS if any(p.get("cote_maths") for p in paliers) else ""), "titre": esc(s["titre"]), "sous": esc(s["sous_titre"]),
+       "css": CSS, "css_tp": STYLE_TP + (STYLE_OBJET_FINI if of else "") + (STYLE_COTE_MATHS if any(p.get("cote_maths") for p in paliers) else ""), "titre": esc(s["titre"]), "sous": esc(s["sous_titre"]),
        "niveau": esc(s["niveau"]), "logiciel": esc(s["logiciel"]), "badges": badges,
        "corps": corps, "pied": esc(s.get("pied", "Ressource originale.")), "licence": MENTION_LICENCE,
        # ce qui suit « Et ensuite » : traces à garder, « Prêt·e à t'entraîner », Bonus
        # (règle n°4 §4). HTML brut, ligne à ligne, tel quel — le scénario en est la
        # source ; l'écrire dans la page engendrée s'efface à la régénération (n°283).
        "apres": apres,
-       "retour": retour, "rappel": rappel, "avant": avant_bloc,
+       "retour": retour, "rappel": rappel, "avant": avant_bloc, "objet": objet_bloc,
        "et_ensuite": et_ensuite.replace("@@RETOUR@@", retour)}
 
     sortie = pathlib.Path(sortie_ailleurs) if sortie_ailleurs else D / s["fichier_sortie"]

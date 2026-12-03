@@ -155,6 +155,18 @@
   .critere{background:var(--panel2);border-left:4px solid var(--hl);
     padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.94em}
 
+  /* L'objet fini, montré avant le premier geste (03/12/2026). */
+  .objet-fini{max-width:520px;margin:14px auto 16px}
+  .objet-fini .capture{margin:8px 0 0;text-align:center}
+  .objet-fini .capture img{max-height:340px;width:auto;max-width:100%;display:block;margin:0 auto}
+  .objet-fini .capture figcaption{text-align:left}
+  /* Sur le papier, l'image de tête ne s'imprime pas : l'objet fini s'imprime déjà au dernier
+     palier. Mesuré le 03/12/2026 avec `_outils/mesurer_impression.py` : imprimée (5,5 cm, puis
+     en vignette de 2,4 cm), elle décalait la mise en page — une page de plus sur un ou deux TP,
+     des pages remplies à 60 % et un titre seul en bas de page sur « Le dé, en mieux ». Pascal
+     veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
+  @media print{.objet-fini{display:none!important}}
+
 .rappel-spiralaire{border-left:5px solid var(--accent,#61dafb)}
 .rappel-spiralaire .change{margin:.6em 0;padding:.6em .8em;border-radius:8px;
  background:rgba(255,255,255,.04);border:1px dashed #274a8a}
@@ -1468,6 +1480,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <p class="sous">Tu vas construire un dé de 50 mm dans un logiciel de conception, de la feuille blanche jusqu'à la pièce prête à imprimer. Personne ne doit rester bloqué : chaque étape dit ce que tu dois voir.</p>
 <div class="badges"><span class="badge niveau">5e</span>
 <span class="badge code">Onshape</span><span title="Programme 2024 — 5e_C7.6 : Mettre en œuvre les moyens pour réaliser une forme selon une procédure fournie." class="badge theme">5e_C7.6</span><span class="badge theme">2 séances de 55 min</span><span class="badge theme">Aucun risque électrique</span></div>
+<div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/tp5e_R7_de_colore.png" alt="Le dé terminé : corps bronze sombre, points dorés au fond des creux, arêtes et bords de points adoucis."><figcaption>Image Onshape.<br>Ton dé fini&nbsp;: six faces, des points creusés, des arêtes adoucies. Les couleurs seront les tiennes.</figcaption></figure></div>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
