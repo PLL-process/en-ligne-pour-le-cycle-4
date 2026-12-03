@@ -153,3 +153,12 @@ Ce qu'on y regarde :
 2. l'exigence se contrôle par oui ou par non : ce qui est attendu, pour qui, un délai, un seuil.
 
 La correction est dans la page, repliée, avec ses contre-exemples. Aucun bouton : le billet ne valide rien. Le temps est pris sur le bilan si la séance déborde.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3, 4, 5 et 6 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 à 6 comptent 30 à 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
