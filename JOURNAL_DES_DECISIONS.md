@@ -40099,3 +40099,88 @@ consigne épinglés au-dessus d'elles.
 - Captures à 390 px, avant/après, sur 5e_C1.3 (« Le tableau de bord : », à 7 000 px de son titre), envoyées à Pascal.
 
 **Thème par thème** (n°302) : thème 1 seulement — 14 séquences, 3 panneaux, `ateliers-representations/_generation/build.py`.
+
+## 03/12/2026 — 3e_C6.2 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité 4 (le banc d'essai) passe de 25 à 22 minutes ; la séance 3 (40 minutes) garde la place des 3 minutes. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_3e_C6.2.mjs →  ══ 3e_C6.2 : 34 / 34 tests réussis ══
+- tests_3e_C6.2.py →  27 / 27 tests passés
+- tests_entrainement_dnb.py →  54 / 54 tests passés
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C7.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 45, 13 et 37 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.mjs →  ═══ 102 / 102 tests réussis · captures dans /tmp/captures_3eC7 ═══
+- tests_regle_311_3e_C7.1.mjs →  ══ 3e_C7.1 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C7.3 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 50, 35 et 30 minutes d'activité : les 3 minutes de la reprise y tiennent. L'en-tête de chaque séance annonce la reprise. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.3_sequence.mjs (page, 3e, reponses_3e_C7.3.json) → 73 / 73
+- tests_regle_311_3e_C7.3.mjs → ══ 3e_C7.3 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C7.4 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2 et 3, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 2 : l'activité 3 passe de 30 à 27 minutes ; séance 3 : le REFAIRE passe de 20 à 17 minutes. L'en-tête de chaque séance annonce la reprise ; le banc de la séquence compte 52 et 47 minutes d'activités (144 en tout, plus 6 de reprise). Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.4_sequence.mjs (page, 3e, reponses_3e_C7.4.json) → 59 / 59
+- tests_regle_311_3e_C7.4.mjs → ══ 3e_C7.4 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C7.5 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Séance 3 : l'activité 3 passe de 25 à 22 minutes. L'en-tête de chaque séance annonce la reprise ; le banc compte 147 minutes d'activités, plus 9 de reprise. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.5_sequence.mjs (page, 3e, reponses_3e_C7.5.json) → 59 / 59
+- tests_regle_311_3e_C7.5.mjs → ══ 3e_C7.5 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 4e_C1.1 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3, 4, 5 et 6, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 6 comptent 30 à 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_regle_311_4e_C1.1.mjs →  ══ 4e_C1.1 : 34 / 34 tests réussis ══
+- tests_4e_C1.1-C1.3_tsinghua.py →  ═══ 72 / 72 contrôles passés ═══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ console vide
+
+## 03/12/2026 — 3e_C7.7 : la reprise espacée (n°369 et n°372, en essai)
+
+Pascal, le 03/12/2026 : « Fais-le dès maintenant » — généraliser la reprise du pilote de Pékin (`3e_C2.1`), par
+vagues. En tête des séances 2, 3 et 4, deux questions de mémoire sur les acquis des séances précédentes, chacune avec son pourquoi et le lien vers l'activité à relire ; la reprise ne valide rien. Les séances 2 à 4 comptent 50, 35 et 30 minutes d'activité : les 3 minutes de la reprise y tiennent. L'en-tête de chaque séance annonce la reprise. Le bilan demande ce qui reste
+flou. Mesures :
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C7.7_sequence.mjs (page, 3e, reponses_3e_C7.7.json) → 82 / 82
+- tests_regle_311_3e_C7.7.mjs → ══ 3e_C7.7 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide

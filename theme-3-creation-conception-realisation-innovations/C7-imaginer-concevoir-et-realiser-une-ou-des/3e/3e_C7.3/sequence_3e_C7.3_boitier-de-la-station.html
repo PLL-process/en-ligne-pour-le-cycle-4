@@ -2198,6 +2198,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2534,7 +2542,7 @@ s&#x27;arrête :
 condition.</span></td></tr></tbody></table></div></div><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, dans «&nbsp;Les mots du cahier des charges&nbsp;».</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li><li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li><li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au moins&nbsp;» ou «&nbsp;au plus&nbsp;» est un niveau, pas un critère.</li><li><b>Niveau</b>&nbsp;: un nombre <b>et</b> l'unité du critère&nbsp;: un temps → des secondes ou des minutes&nbsp;; une température → des degrés Celsius.</li><li><b>Flexibilité</b>&nbsp;: aucun écart → F0&nbsp;; <br>un écart à une condition → F1&nbsp;; <br>un petit écart sans condition → F2&nbsp;; <br>un écart large → F3. Elle ne dit pas l'importance de la fonction.</li></ul></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Ligne 1, le vent du cyclone</b> → FC (le vent du cyclone) <br>«&nbsp;Tenir en tête de mât par vent de cyclone&nbsp;» <br>critère&nbsp;: Résistance du matériau, en mégapascals (MPa) <br>niveau&nbsp;: 30 MPa au moins <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FC&nbsp;: <b>un seul</b> interacteur → une condition à respecter → <b>FC</b>. <br>Les pièges&nbsp;: <br>FP → Un seul interacteur, le vent du cyclone : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet.</div><div class="ligne"><b>Désignation</b> → « Tenir en tête de mât par vent de cyclone »&nbsp;: elle commence par le verbe à l'infinitif «&nbsp;tenir&nbsp;». <br>Les pièges&nbsp;: <br>« Tenue du boîtier au vent de cyclone » → « Tenue » est un nom : une fonction commence par un verbe à l'infinitif, « tenir »&nbsp;; <br>« Le boîtier tient en haut du mât » → Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif&nbsp;; <br>« Une paroi de 3 mm en <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr> » → C'est une solution, pas une fonction : la paroi est le moyen choisi pour tenir. La fonction dit ce que l'objet doit faire.</div><div class="ligne"><b>Critère</b> → Résistance du matériau, en mégapascals (MPa)&nbsp;: on mesure la contrainte que le matériau supporte sans casser. <br>Les pièges&nbsp;: <br>« Au moins 30 MPa » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : résistance du matériau, en mégapascals (MPa)&nbsp;; <br><br>« Quatre vis de fixation en inox » est une solution : c'est un moyen de fixer le boîtier. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br>« Coût du boîtier, en euros » → Le coût départage les matériaux retenus ; il ne dit pas si le boîtier tient au vent.</div><div class="ligne"><b>Niveau</b> → 30 MPa au moins&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« 30 au moins » → Un nombre sans unité n'est pas un niveau : 30 quoi ? Des mégapascals, des euros, des années ?&nbsp;; <br>« 30 km/h au moins » → Le kilomètre par heure mesure une vitesse ; <br>le critère est une résistance, en mégapascals (MPa)&nbsp;; <br><br>« Très résistant » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : la sécurité des personnes ne se négocie pas ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne"><b>Ligne 2, le soleil</b> → FC (le soleil) <br>«&nbsp;Ne pas cuire l'électronique au soleil&nbsp;» <br>critère&nbsp;: Température dans le boîtier en plein soleil, en degrés Celsius <br>niveau&nbsp;: 60 °C au plus <br>F0, impératif</div><div class="ligne"><b>Fonction</b> → FC&nbsp;: <b>un seul</b> interacteur → une condition à respecter → <b>FC</b>. <br>Les pièges&nbsp;: <br>FP → Un seul interacteur, le soleil : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet.</div><div class="ligne"><b>Critère</b> → Température dans le boîtier en plein soleil, en degrés Celsius&nbsp;: on mesure la température que l'électronique subit à l'intérieur. <br>Les pièges&nbsp;: <br>« 60 °C au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; <br>ici : température dans le boîtier en plein soleil, en degrés Celsius&nbsp;; <br><br>« Une peinture blanche » est une solution : c'est un moyen de moins chauffer. Le critère dit ce qu'on mesure, pas avec quoi on y arrive&nbsp;; <br>« Tenue au soleil, en années » → C'est une autre exigence : le matériau qui vieillit sous les ultraviolets, pas la chaleur dans la boîte.</div><div class="ligne"><b>Niveau</b> → 60 °C au plus&nbsp;: un nombre et l'unité de son critère. <br>Les pièges&nbsp;: <br>« 60 au plus » → Un nombre sans unité n'est pas un niveau : 60 quoi ? Des degrés Celsius, des années ?&nbsp;; <br>« 60 ans au plus » → L'année mesure une durée ; <br>le critère est une température, en degrés Celsius (°C)&nbsp;; <br><br>« Pas trop chaud » ne se mesure pas : un niveau, c'est un nombre et son unité.</div><div class="ligne"><b>Flexibilité</b> → F0, impératif&nbsp;: «&nbsp;Au-delà de 60 °C, la carte s'arrête : pas un degré de plus&nbsp;» → aucun écart accepté. <br>Les pièges&nbsp;: <br>F1 → « Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : aucun écart, même à une condition. Le niveau est impératif : F0&nbsp;; <br>F2 → « Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : aucun écart n'est accepté ; <br>« négociable » voudrait dire un petit écart sans condition&nbsp;; <br><br>F3 → « Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va ».</div><div class="ligne conclusion">Chaque ligne du cahier des charges a sa <b>fonction</b> (FP ou FC), sa <b>désignation</b> (un verbe à l'infinitif), son <b>critère</b> (ce qu'on mesure), son <b>niveau</b> (un nombre et son unité) et sa <b>flexibilité</b> (l'écart que le client accepte, de F0 impératif à F3 très négociable).</div></div></details><p class="retenir"><b>📌 À retenir&nbsp;:</b> chaque fonction du cahier des charges (FP ou FC) a une <b>désignation</b> qui commence par un <b>verbe à l'infinitif</b>, un <b>critère</b> (ce qu'on mesure), un <b>niveau</b> (un nombre et son unité) et une <b>flexibilité</b> (l'écart que le client accepte, de <b>F0</b> impératif à <b>F3</b> très négociable).</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> prendre le niveau («&nbsp;au moins…&nbsp;») pour le critère, écrire un niveau sans unité, ou choisir la flexibilité d'après l'importance de la fonction au lieu de l'écart que le client accepte.</p></section><script type="application/json">{"exercices": {"rc_boitier_3e": {"cle": "rep_rappel-cdc_boitier-3e", "widgets": [{"type": "tableau", "name": "rc_boitier_3e__cdcf", "cases": [{"name": "rc_boitier_3e__cdcf_0_0", "bonne": "fc", "indice": null, "retours": {"fp": "Un seul interacteur, le vent du cyclone : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet."}}, {"name": "rc_boitier_3e__cdcf_0_1", "bonne": "bon", "indice": null, "retours": {"nom": "« Tenue » est un nom : une fonction commence par un verbe à l'infinitif, « tenir ».", "sujet": "Cette phrase a un sujet, « le boîtier », et un verbe conjugué : une fonction commence directement par son verbe à l'infinitif.", "solution": "C'est une solution, pas une fonction : la paroi est le moyen choisi pour tenir. La fonction dit ce que l'objet doit faire."}}, {"name": "rc_boitier_3e__cdcf_0_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« Au moins 30 MPa » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : résistance du matériau, en mégapascals (MPa).", "solution": "« Quatre vis de fixation en inox » est une solution : c'est un moyen de fixer le boîtier. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "Le coût départage les matériaux retenus ; il ne dit pas si le boîtier tient au vent."}}, {"name": "rc_boitier_3e__cdcf_0_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 30 quoi ? Des mégapascals, des euros, des années ?", "unite": "Le kilomètre par heure mesure une vitesse ; le critère est une résistance, en mégapascals (MPa).", "vague": "« Très résistant » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_boitier_3e__cdcf_0_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Un boîtier qui tombe du mât en plein cyclone, c'est l'alerte qui se tait » : la sécurité des personnes ne se négocie pas ; F3 voudrait dire « n'importe quelle valeur me va »."}}, {"name": "rc_boitier_3e__cdcf_1_0", "bonne": "fc", "indice": null, "retours": {"fp": "Un seul interacteur, le soleil : c'est une FC, une condition à respecter. La FP relie deux interacteurs en passant par l'objet."}}, {"name": "rc_boitier_3e__cdcf_1_2", "bonne": "bon", "indice": null, "retours": {"niveau": "« 60 °C au plus » est un niveau, la valeur à atteindre. Le critère est ce qu'on mesure ; ici : température dans le boîtier en plein soleil, en degrés Celsius.", "solution": "« Une peinture blanche » est une solution : c'est un moyen de moins chauffer. Le critère dit ce qu'on mesure, pas avec quoi on y arrive.", "autre": "C'est une autre exigence : le matériau qui vieillit sous les ultraviolets, pas la chaleur dans la boîte."}}, {"name": "rc_boitier_3e__cdcf_1_3", "bonne": "bon", "indice": null, "retours": {"sans_unite": "Un nombre sans unité n'est pas un niveau : 60 quoi ? Des degrés Celsius, des années ?", "unite": "L'année mesure une durée ; le critère est une température, en degrés Celsius (°C).", "vague": "« Pas trop chaud » ne se mesure pas : un niveau, c'est un nombre et son unité."}}, {"name": "rc_boitier_3e__cdcf_1_4", "bonne": "f0", "indice": null, "retours": {"f1": "« Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : aucun écart, même à une condition. Le niveau est impératif : F0.", "f2": "« Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : aucun écart n'est accepté ; « négociable » voudrait dire un petit écart sans condition.", "f3": "« Au-delà de 60 °C, la carte s'arrête : pas un degré de plus » : rien n'est négociable ici ; F3 voudrait dire « n'importe quelle valeur me va »."}}], "vide": null}]}}}</script></section>
 </details>
 <!-- ateliers-representations:fin rc-boitier-3e -->
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📐 Activité 0 — L'épaisseur n'est pas donnée : elle se déduit ⏱ ~25 min</h2>
   <p>Le cahier des charges donne les dimensions <b>extérieures</b> du boîtier :
   200 × 150 × 90 mm, six faces, soit <b>0,123 m² de paroi</b>. Il ne donne pas l'épaisseur.</p>
@@ -2682,9 +2690,33 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card seance-entete" id="seance-2" aria-labelledby="seance-2-titre">
   <h2 id="seance-2-titre">🗓 Séance 2 — Trois sorties, et qui paie</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · la fin de l'activité 1, puis l'activité 2.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis la fin de l'activité 1, puis l'activité 2.</p>
   <p><b>La question de la séance&nbsp;:</b> puisque personne ne passe, quelle exigence relâcher — et sur qui retombe chaque sortie&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le banc compare quatre matériaux aux exigences d'un boîtier. Aucun ne passe.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Que vaut ce résultat&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="c'est une panne du banc : il faut le relancer"><label for="rp2_1__1">c'est une panne du banc : il faut le relancer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="c'est un résultat : il faut rouvrir le cahier des charges"><label for="rp2_1__2">c'est un résultat : il faut rouvrir le cahier des charges</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="il faut choisir le moins mauvais sans rien dire"><label for="rp2_1__3">il faut choisir le moins mauvais sans rien dire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="il faut ajouter un matériau inventé"><label for="rp2_1__4">il faut ajouter un matériau inventé</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> L'épaisseur de paroi d'un boîtier n'est écrite nulle part dans son cahier des charges.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Comment l'obtiens-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="tu la choisis au hasard"><label for="rp2_2__1">tu la choisis au hasard</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="tu prends la plus épaisse possible"><label for="rp2_2__2">tu prends la plus épaisse possible</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="tu la déduis des exigences qui la contraignent"><label for="rp2_2__3">tu la déduis des exigences qui la contraignent</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="tu demandes au fournisseur ce qu'il a en stock"><label for="rp2_2__4">tu demandes au fournisseur ce qu'il a en stock</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="activite-1b">
   <h2>🚫 Activité 1b — Personne ne passe : ce que ce zéro veut dire ⏱ ~10 min</h2>
@@ -2734,7 +2766,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🔓 Activité 2 — Trois sorties, une seule à la fois ⏱ ~40 min</h2>
   <p>On ne relâche jamais deux exigences en même temps : on ne saurait plus laquelle a
   produit le résultat. <br>La règle du jeu est donc stricte — <b>un seul seuil déplacé à la fois</b>,
@@ -2818,10 +2850,34 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card seance-entete" id="seance-3" aria-labelledby="seance-3-titre">
   <h2 id="seance-3-titre">🗓 Séance 3 — Justifier le matériau et son procédé</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 3.</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis l'activité 3.</p>
   <p><b>La question de la séance&nbsp;:</b> comment écrire un choix qui nomme le matériau, son procédé de mise en forme, et celui qui porte le coût du relâchement&nbsp;?</p>
   <p class="rappel-securite">⚠️ À l'atelier : le <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr> ne se découpe jamais au laser — sciage et perçage seulement, sous aspiration —, l'impression se fait en local ventilé, capot fermé, et l'aluminium et l'inox se percent avec des lunettes, pièce bridée. <i><a href="#securite"><br>L'encadré complet</a> est dans le rappel, en haut de page.</i></p>
 </section>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Pour qu'un matériau passe, tu relâches deux exigences en même temps. Il passe.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que ne sais-tu pas&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="si le banc fonctionne"><label for="rp3_1__1">si le banc fonctionne</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="laquelle des deux l'a fait passer, et ce que coûte chacune"><label for="rp3_1__2">laquelle des deux l'a fait passer, et ce que coûte chacune</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="le prix du boîtier"><label for="rp3_1__3">le prix du boîtier</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="la couleur du matériau"><label for="rp3_1__4">la couleur du matériau</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu relâches une exigence du cahier des charges.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Qu'écris-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le nom du matériau que tu préfères"><label for="rp3_2__1">le nom du matériau que tu préfères</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="rien : on relâche sans le dire"><label for="rp3_2__2">rien : on relâche sans le dire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="une excuse pour le client"><label for="rp3_2__3">une excuse pour le client</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="l'exigence désignée, de combien tu la relâches, et ce que cela coûte"><label for="rp3_2__4">l'exigence désignée, de combien tu la relâches, et ce que cela coûte</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <section class="card" id="activite-3">
   <h2>✍️ Activité 3 — Justifier le matériau ET son procédé ⏱ ~35 min</h2>
   <p>Choisir un matériau n'est pas terminé quand on a écrit son nom. <br>Le code
@@ -2903,9 +2959,33 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card seance-entete" id="seance-4" aria-labelledby="seance-4-titre">
   <h2 id="seance-4-titre">🗓 Séance 4 — Trancher autrement, puis conclure</h2>
-  <p class="seance-duree">Durée&nbsp;: 55 minutes · le REFAIRE, le billet de sortie (environ 5 min, seul et sans aide), puis le bilan de la séquence et le renvoi au QCM (questionnaire à choix multiples).</p>
+  <p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (3 min), puis le REFAIRE, le billet de sortie (environ 5 min, seul et sans aide), puis le bilan de la séquence et le renvoi au QCM (questionnaire à choix multiples).</p>
   <p><b>La question de la séance&nbsp;:</b> si l'on impose de fabriquer le boîtier au collège sans relâcher aucune exigence, que reste-t-il — et que retenir de toute la séquence&nbsp;?</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu justifies le choix du boîtier devant le client.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que dois-tu justifier&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le matériau seulement"><label for="rp4_1__1">le matériau seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le matériau ET le procédé qui lui donne sa forme"><label for="rp4_1__2">le matériau ET le procédé qui lui donne sa forme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="le procédé seulement"><label for="rp4_1__3">le procédé seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="la couleur et la marque"><label for="rp4_1__4">la couleur et la marque</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Trois sorties sont possibles quand aucun matériau ne passe.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Combien en essaies-tu à la fois&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="les trois ensemble, pour gagner du temps"><label for="rp4_2__1">les trois ensemble, pour gagner du temps</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="une seule à la fois"><label for="rp4_2__2">une seule à la fois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="aucune : on attend un nouveau matériau"><label for="rp4_2__3">aucune : on attend un nouveau matériau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="deux, en gardant la troisième en secours"><label for="rp4_2__4">deux, en gardant la troisième en secours</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card" id="activite-refaire">
   <h2>🔄 REFAIRE — Réinvestissement ⏱ ~25 min</h2>
 <p>Le principal tranche autrement. <br>Il ne veut relâcher <b>aucune</b> exigence du
@@ -3046,6 +3126,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, je proposais de … ; maintenant je sais que … »</li><li>« Ce que je sais faire : nommer le seuil relâché, … »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en choisissant le seuil à relâcher, et qu'est-ce qui t'a surpris dans le verdict du banc ?</label></p>
   <textarea id="bilanMeta" rows="2" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« J'ai hésité au moment de choisir … parce que … »</li><li>« Ce qui m'a surpris dans le verdict du banc, c'est que … »</li><li>« La prochaine fois, je commencerai par … »</li></ul></details>
   <p style="font-size:.9em;color:var(--sub)">Les quatre niveaux sont ceux du livret scolaire : <br>maîtrise insuffisante · maîtrise fragile · maîtrise satisfaisante · très bonne maîtrise. <br>Aucun n'est une note : choisis celui qui décrit ce que tu fais aujourd'hui.</p>
   <fieldset class="qcm-groupe" id="pos">
@@ -4424,5 +4506,29 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "c'est un résultat : il faut rouvrir le cahier des charges", "pourquoi": "« aucun candidat » est un résultat, pas une panne : on rouvre le cahier des charges, on désigne une exigence et on dit de combien on la relâche.", "ancre": "activite-1a", "lien": "l'activité 1, le verdict du banc"}, {"id": "rp2_2", "bon": "tu la déduis des exigences qui la contraignent", "pourquoi": "l'épaisseur n'est pas donnée : elle se déduit des exigences (ce que la paroi doit tenir, ce qu'elle peut peser).", "ancre": "rp-act1", "lien": "l'activité 0, l'épaisseur se déduit"}], "S3": [{"id": "rp3_1", "bon": "laquelle des deux l'a fait passer, et ce que coûte chacune", "pourquoi": "on relâche un seul seuil à la fois : sinon on ne sait pas lequel a décidé, ni ce que chacun coûte.", "ancre": "rp-act2", "lien": "l'activité 2, une sortie à la fois"}, {"id": "rp3_2", "bon": "l'exigence désignée, de combien tu la relâches, et ce que cela coûte", "pourquoi": "un relâchement s'écrit : quelle exigence, de combien, et ce que cela coûte. Sans cela, le client ne peut pas décider.", "ancre": "activite-1a", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "le matériau ET le procédé qui lui donne sa forme", "pourquoi": "un matériau ne se choisit pas sans son procédé : l'un et l'autre se justifient ensemble.", "ancre": "activite-3", "lien": "l'activité 3"}, {"id": "rp4_2", "bon": "une seule à la fois", "pourquoi": "une seule sortie à la fois : c'est ce qui permet de dire laquelle a décidé, et ce qu'elle coûte.", "ancre": "rp-act2", "lien": "l'activité 2"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
