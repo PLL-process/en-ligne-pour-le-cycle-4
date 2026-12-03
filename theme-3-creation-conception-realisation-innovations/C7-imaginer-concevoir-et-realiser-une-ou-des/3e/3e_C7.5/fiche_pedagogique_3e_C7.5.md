@@ -105,3 +105,12 @@ toute prise.
 `documents_qcm.py` — « Le carton de la station » (le courant de chaque constituant et ce que fournissent les sources ;
 q6, q12, q17) et « Le programme de la station » (q8, q9, q10, q11, q20). La q25 perd la notion « Deux chaînes qui se
 rencontrent », que E1 lisait comme une liste annoncée.
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Séance 3 : l'activité 3 passe de 25 à 22 minutes. L'en-tête de chaque séance annonce la reprise ; le banc compte 147 minutes d'activités, plus 9 de reprise.
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
