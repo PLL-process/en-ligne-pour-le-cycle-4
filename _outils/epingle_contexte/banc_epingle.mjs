@@ -44,6 +44,16 @@ const PAGES = {
   tardive: page(`<section class="card"><h2>Activité 5</h2><div class="exo" id="tard"><p>Le cas écrit avant.</p></div></section>
     <script>setTimeout(function(){ var e = document.getElementById("tard"); for (var i = 20; i < 24; i++) e.insertAdjacentHTML("beforeend", '<fieldset style="min-height:220px"><legend>Q' + i + ' ?</legend><label><input type="radio" name="t' + i + '"> a</label></fieldset>'); }, 300);</script>`),
   sanshead: page(`<section class="card"><h2>A</h2><div class="exo"><p>x</p>${fs1(30)}${fs1(31)}</div></section>`, false),
+  // des menus posés SUR un dessin, en position absolue (la bête à cornes de 5e_C2.1, 03/12/2026) ; au téléphone, ils
+  // passent sous le dessin
+  dessin: page(`<style>.dess{position:relative;display:grid;grid-template-columns:400px 1fr}.dess .ctl{position:absolute;width:120px}
+    @media (max-width:600px){.dess{display:block}.dess .ctl{position:static;min-height:200px}}</style>
+    <section class="card"><h2>Activité 6</h2><p>Place les mots dans la bête à cornes.</p><div class="dess">
+    <svg viewBox="0 0 400 700" width="400" height="700"><ellipse cx="100" cy="100" rx="80" ry="40"/></svg>
+    <div class="ctl" style="left:40px;top:80px"><label>Case 1 <select name="d1"><option>a</option></select></label></div>
+    <div class="ctl" style="left:240px;top:80px"><label>Case 2 <select name="d2"><option>a</option></select></label></div>
+    <div class="ctl" style="left:140px;top:300px"><label>Case 3 <select name="d3"><option>a</option></select></label></div>
+    <div class="ctl" style="left:140px;top:600px"><label>Case 4 <select name="d4"><option>a</option></select></label></div></div></section>`),
 };
 for (const [k, v] of Object.entries(PAGES)) fs.writeFileSync(path.join(D, `${k}.html`), v);
 const fichier = (k) => path.join(D, `${k}.html`);
@@ -124,6 +134,17 @@ const etat = async (p) => { await p.evaluate(() => document.querySelectorAll('de
 {
   const { ctx, p } = await jouer('exclus'); const e = await etat(p);
   verifier('exclus : ni le billet d\'entrée, ni le tableau à remplir, ni l\'identification, ni un constructeur ne reçoivent d\'épinglé', e.length === 0, JSON.stringify(e.map((x) => x.label)));
+  await ctx.close();
+}
+{
+  const { ctx, p } = await jouer('dessin', 1280, 600); const e = await etat(p);
+  const dans = await p.evaluate(() => document.querySelectorAll('.dess details.epingle').length);
+  verifier('dessin (1 280 px) : des menus posés en absolu sur le dessin ne reçoivent pas d\'épinglé, qui décalerait le dessin', e.length === 0 && dans === 0, JSON.stringify(e.map((x) => x.label)));
+  await ctx.close();
+}
+{
+  const { ctx, p } = await jouer('dessin', 390, 664); const e = await etat(p);
+  verifier('dessin (390 px) : les menus passés sous le dessin redeviennent une série, avec son épinglé', e.length === 1, JSON.stringify(e.map((x) => x.label)));
   await ctx.close();
 }
 {

@@ -334,3 +334,16 @@ tout-en-un, à la séance 8, juste avant le Bonus — le ventilateur automatique
   `poser.py --verifier`, `poser_entrainement_melange --verifier`, `verif_regles_audit.py`, `audit_aeration.py --strict`,
   `controle_squelette.mjs`, `mode_mission/banc_generique.mjs`, `enrichir.py --verifier-tout`,
   `controle_impression_papier.py`, `controle_liens.py` : verts.
+
+
+## 03/12/2026 — Reprise espacée (n°369, n°372, en essai)
+
+- ✅ chaque séance n°2 et suivante s'ouvre sur une reprise, et chaque bilan dit ce qui reste flou
+- tests_3e_C9.2-C8.3.mjs →  ══ 172 / 172 tests réussis · 35 captures dans /tmp/captures_station ══
+- tests_pont_en_h.mjs →  ══ 37 / 37 tests réussis ══
+- tests_regle_311_3e_C9.2.mjs →  ══ 3e_C9.2 : 34 / 34 tests réussis ══
+- ══ mode mission : 1 page(s) jouées écran par écran, aucun refus ══
+- ✅ chaque légende et chaque correction des pages demandées est aérée
+- navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ | S7:vu,lien ok,l=390,✔ | S8:vu,lien ok,l=390,✔ console vide
+
+Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
