@@ -40707,6 +40707,41 @@ flou. Mesures :
 - ✅ chaque légende et chaque correction des pages demandées est aérée
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
+## 03/12/2026 — 5e_C4.1 : le lampadaire solaire du parking en 3D, du jour à la nuit (thème 2)
+
+**Décision de Pascal (03/12).** « 1 et 2 oui » : le prochain objet en 3D est le lampadaire intelligent de 5e, l'objet-fil
+de la 5e, que l'élève voit dans la cour mais jamais ouvert. Première séquence servie : 5e_C4.1, activité 1 (« Fonctions,
+solutions… et matériaux »).
+
+**Ce que l'élève voit.** Dans l'activité 1, entre le schéma annoté et la figure « pièce par pièce » : un bloc « Le
+lampadaire, du jour à la nuit », un film muet de 8 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176). Il
+raconte ce que dit la situation de la séquence : le jour, le soleil éclaire le panneau (ciel bleu) ; il se couche, le
+ciel passe au bleu nuit, la LED s'allume en veille ; quelqu'un arrive le long du trottoir, la LED passe à pleine
+puissance ; le coffret s'ouvre et, dans un rond, on voit de près ses quatre pièces. Treize pastilles portent **les
+numéros de la figure** (1 à 13), avec ses mots (n°348) ; la légende est repliée sous le film. Le film ne nomme aucune
+fonction : c'est l'activité. La page dit ce qui est dessiné : le soleil, ses rayons, la silhouette du passant.
+
+**Fabrication.** `_generation/film_lampadaire/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, lancé en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun), `assembler.sh`
+(ffmpeg). Le ciel du jour est une couleur du compositeur, animée : l'affiche garde le fond de la page. Couleurs du schéma
+annoté (n°120) : panneau `#ffb454`, LED `#ffd66b`, capteur de luminosité `#61dafb`, détecteur `#c68ef2`, batterie
+`#ff7b88`. Quatre essais regardés avant le rendu final : lampadaire trop petit (caméra rapprochée), jour qui ne se
+distinguait pas de la nuit (ciel bleu, soleil plus fort), passant immobile visible dès le début puis hors champ au
+moment où le détecteur le repère (il entre par la droite, absent avant).
+
+**Ce qui a tourné.** Branche `fable/theme-2/lampadaire-3d`, partie de `main` du 03/12/2026, avec Chromium :
+`tests_lampadaire_3d.py` (neuf) **29 / 29**, et il sait échouer (film retiré, numéro retiré de la légende : 21 / 25) ;
+`tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71 ; `tests_regle_311_5e_C4.1.mjs` 34 / 34 ; la séquence s'imprime toujours en
+6 pages (le bloc est caché sur le papier) ; contrôles de `_outils/` verts (détail dans le rapport du lot). L'épinglé du
+contexte (n°375) ne copie pas le film. Poids : 364 Ko (H.264), 334 Ko (VP9), affiche 77 Ko. Rendu sur le poste de
+Pascal : 2 à 3 s par image. Captures avant/après à 390 px dans `_generation/film_lampadaire/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (page, film, affiche, générateur, banc, sources,
+manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
 ## 03/12/2026 — Règles d'or n°369 et n°372 adoptées : la reprise espacée et le champ « flou » passent en contrôle (transversal : `_outils`, `.claude/skills`, `SKILLS_AUDIT.md`)
 
 **Carte blanche de Pascal** (03/12/2026, 14 h 11 à La Paz : « Je te laisse carte blanche »), sur les trois décisions
