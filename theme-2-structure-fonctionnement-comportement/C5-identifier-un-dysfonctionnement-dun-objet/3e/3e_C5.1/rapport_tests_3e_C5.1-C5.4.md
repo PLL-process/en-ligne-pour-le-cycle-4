@@ -164,3 +164,27 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 03/12/2026 — Le film de la station, quand tout marche (activité 1)
+
+Décision de Pascal du 03/12/2026 (« 1 et 2 oui ») : le film de `3e_C4.3` posé tel quel dans l'activité 1, entre le relevé
+des symptômes et la figure, sans copie. Branche `fable/theme-2/sos-station-film-3d`, partie de `main` du 03/12/2026.
+Lancé dans cette session, avec Chromium, le 03/12/2026.
+
+- `python3 tests_station_3d_sos.py` : **18 / 18** — la pose (adresses vers les fichiers de `3e_C4.3`, qui existent ;
+  légende identique à celle de `3e_C4.3`, numéro pour numéro et mot pour mot ; texte « avant le cyclone, quand tout
+  marche », qui fait comparer avec le relevé et ne nomme aucune panne ; bloc entre le relevé et la figure) ; le lecteur
+  (muet, sans boucle ni lecture automatique, `preload="none"`) ; dans Chromium : rien de demandé à l'ouverture, le film
+  joué une fois jusqu'à sa dernière image, seul le `.mp4` demandé, l'épinglé qui ne copie pas le film, aucune erreur ni
+  ressource distante, aucun débordement à 390 et 1 280 px, « mouvement réduit », mode mission ; à l'impression : bloc
+  caché, **4 pages comme avant**.
+- **Le banc sait échouer** (essai fait puis défait) : une source vers un fichier absent et la ligne 17 retirée de la
+  légende donnent 16 / 18 et la sortie 1.
+- `node tests_3e_C5.1-C5.4.mjs` : 37 / 37 · `node tests_regle_311_3e_C5.1.mjs` : 34 / 34.
+- Contrôles verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py`, `controle_loupe.py`,
+  `controle_tactile.py` ; sur la page : `controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`,
+  `controle_squelette.mjs`, `controle_mouvement.py` (M1 0, M2 0), `controle_debordement.py`.
+- Captures avant/après à 390 px : `_generation/captures_film_station/`.
+
+Non vérifié : que la comparaison aide l'élève à poser ses hypothèses (cela se regarde en classe) ; la lecture du film sur
+les postes du collège, sous Safari et sur tablette.

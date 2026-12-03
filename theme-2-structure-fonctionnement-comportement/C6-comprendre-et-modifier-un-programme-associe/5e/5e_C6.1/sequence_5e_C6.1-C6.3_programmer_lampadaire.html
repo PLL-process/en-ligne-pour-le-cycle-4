@@ -2102,6 +2102,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2262,7 +2271,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 1 ══════ -->
 <div class="seance-panel active" id="s1" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act1">
   <h2>📥 Séance 1 — Que lit et que produit le programme ? (5e_C6.1)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quelles données entrent dans le programme, et qu'en sort-il ?</p>
 
@@ -2358,8 +2367,32 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<section class="card">
+<section class="card" id="rp-act2">
   <h2>🗣 Séance 2 — Traduire le programme en français (5e_C6.2)</h2>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le programme du lampadaire lit la lumière et allume la lampe.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>L'état de la lampe (allumée ou éteinte), c'est&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="une donnée d'entrée, lue par un capteur"><label for="rp2_1__1">une donnée d'entrée, lue par un capteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="une donnée produite : la décision"><label for="rp2_1__2">une donnée produite : la décision</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="un paramètre qu'on règle"><label for="rp2_1__3">un paramètre qu'on règle</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="un capteur de plus sur le mât"><label for="rp2_1__4">un capteur de plus sur le mât</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le programme du lampadaire a des paramètres.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Qu'est-ce qu'un paramètre&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="une mesure envoyée par le capteur"><label for="rp2_2__1">une mesure envoyée par le capteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="un réglage modifiable sans réécrire"><label for="rp2_2__2">un réglage modifiable sans réécrire</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="une erreur du programme à corriger"><label for="rp2_2__3">une erreur du programme à corriger</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="l'ordre envoyé à la lampe"><label for="rp2_2__4">l'ordre envoyé à la lampe</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : comment expliquer le programme à la mairie… sans montrer un seul bloc ?</p>
 
   <div class="activite" id="act2">
@@ -2518,10 +2551,34 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card">
   <h2>🎛 Séance 3 — Régler les paramètres et évaluer les effets (5e_C6.3)</h2>
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu traduis le programme en français. Condition&nbsp;: «&nbsp;il fait nuit ET quelqu'un passe&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Quand l'action se déclenche-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="quand l'une des deux est vraie"><label for="rp3_1__1">quand l'une des deux est vraie</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="quand les deux sont vraies à la fois"><label for="rp3_1__2">quand les deux sont vraies à la fois</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="jamais : ET bloque tout"><label for="rp3_1__3">jamais : ET bloque tout</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="seulement s'il fait jour"><label for="rp3_1__4">seulement s'il fait jour</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un programme utilise des données et en produit.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Les ordres envoyés aux actionneurs sont&nbsp;…</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="des données qu'il utilise"><label for="rp3_2__1">des données qu'il utilise</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="des données qu'il produit"><label for="rp3_2__2">des données qu'il produit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="des paramètres à régler"><label for="rp3_2__3">des paramètres à régler</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="des capteurs du système"><label for="rp3_2__4">des capteurs du système</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
   <p style="color:var(--hl);font-weight:600">Question directrice : que se passe-t-il quand on tourne un « bouton » du programme — et comment le prouver ?</p>
 
   <div class="activite" id="act3">
-    <header><span class="num">Activité 3</span><h3>Aux commandes des paramètres — au simulateur</h3><span class="duree">⏱ 40 min</span></header>
+    <header><span class="num">Activité 3</span><h3>Aux commandes des paramètres — au simulateur</h3><span class="duree">⏱ 37 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> modifier SEUIL_NUIT et DURÉE, prédire l'effet, puis le VÉRIFIER au simulateur (mission de la mairie incluse).</div>
       <div><b>Compétence :</b> 5e_C6.3.</div>
@@ -2773,6 +2830,8 @@ body.ms details.epingle{display:none!important}
       <p class="refs"><a href="Synthèses/synthese_eleve_5e_C6.1-C6.3.html">📄 Synthèse élève</a> · <a href="Synthèses/synthese_professeur_5e_C6.1-C6.3.html">👩‍🏫 Synthèse professeur</a></p>
     </div>
   </div>
+  <p style="margin-top:12px"><label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label></p>
+  <textarea id="bilanFlou" data-flou data-save rows="2" style="width:100%" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 </section>
 
 
@@ -3396,5 +3455,29 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "une donnée produite : la décision", "pourquoi": "l'état de la lampe n'est pas une entrée : c'est la DÉCISION du programme, une donnée qu'il produit.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "un réglage modifiable sans réécrire", "pourquoi": "les paramètres sont les réglages encadrés que l'on peut modifier sans réécrire le programme.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "quand les deux sont vraies à la fois", "pourquoi": "ET demande les deux à la fois ; OU, au moins une.", "ancre": "rp-act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "des données qu'il produit", "pourquoi": "un programme UTILISE des données (capteurs, paramètres) et en PRODUIT (ordres aux actionneurs).", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>

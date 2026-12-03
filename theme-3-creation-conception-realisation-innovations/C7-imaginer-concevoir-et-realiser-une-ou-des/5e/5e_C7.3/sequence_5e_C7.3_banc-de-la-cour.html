@@ -2184,6 +2184,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<style>
+/* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
+.reprise{border-left:4px solid var(--hl,#61dafb)}
+.reprise .reprise-duree{font-size:.88em;color:var(--sub,#9fb3d9);margin:4px 0 10px}
+.reprise .reprise-num{margin:12px 0 4px}
+.reprise .consigne-reprise{margin:6px 0}
+.reprise .feedback a{color:inherit;text-decoration:underline}
+.reprise .feedback.show{display:block}
+</style>
 </head>
 <body>
 
@@ -2625,6 +2634,30 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 <p class="question-directrice">Question directrice : que se passe-t-il quand on retire une exigence, et comment trancher entre les deux matériaux qui restent ?</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① retirer une exigence (activité 2, environ 25 min)&nbsp;; <br>② choisir entre les deux qui restent (activité 3, environ 15 min)&nbsp;; <br>③ le réinvestissement (environ 10 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse, le Bonus, le bilan et le QCM (questionnaire à choix multiples).</p>
 </section>
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Pour l'assise d'un banc&nbsp;: l'acier coûte 1,90&nbsp;€ le kilo, le teck 14&nbsp;€ le kilo.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>L'assise en acier est-elle la moins chère&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="oui : son prix au kilo est plus bas"><label for="rp2_1__1">oui : son prix au kilo est plus bas</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="on ne sait pas : il faut sa masse"><label for="rp2_1__2">on ne sait pas : il faut sa masse</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="non : le teck l'est toujours"><label for="rp2_1__3">non : le teck l'est toujours</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="oui, l'acier est toujours économique"><label for="rp2_1__4">oui, l'acier est toujours économique</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un matériau est de loin le plus résistant, mais il chauffe trop au soleil.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Le banc le garde-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="oui : sa résistance rattrape tout"><label for="rp2_2__1">oui : sa résistance rattrape tout</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="non : échouer sur un critère suffit"><label for="rp2_2__2">non : échouer sur un critère suffit</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="oui, si on le peint en blanc"><label for="rp2_2__3">oui, si on le peint en blanc</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="non : le plus résistant est recalé"><label for="rp2_2__4">non : le plus résistant est recalé</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 
 <section class="card" id="act2">
   <h2>➖ Activité 2 — Retirer une exigence, et voir ce qui entre ⏱ ~25 min</h2>
@@ -2741,7 +2774,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 </section>
 
 <section class="card" id="reinvestissement">
-  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~10 min</h2>
+  <h2>🔄 REFAIRE — Réinvestissement ⏱ ~7 min</h2>
 <p>Le même collège veut maintenant <b>une table de pique-nique</b> pour le même
   endroit. <br>Mêmes six matériaux, même cour, même climat. <br>Deux exigences changent&nbsp;: <br>① le plateau reçoit des repas (il doit se nettoyer et ne rien relâcher)&nbsp;; <br>② la table ne se déplace jamais.</p>
   <p>Écris : <b>quelle exigence tu retires</b>, <b>laquelle tu ajoutes</b>, et si cela change le
@@ -2882,6 +2915,8 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   matériau, ou de ce que l'objet doit supporter ?</p>
 
   <textarea aria-label="Ce que je sais faire maintenant, et ce qui me résiste encore…" id="bilan" rows="3" placeholder="Ce que je sais faire maintenant, et ce qui me résiste encore…"></textarea>
+    <label for="bilanFlou"><b>Ce qui reste flou pour moi, et quand je le reprends&nbsp;:</b></label>
+    <textarea id="bilanFlou" data-flou rows="2" placeholder="Je ne sais pas encore… ; je le reprends à la séance… ou dans le QCM, mode « Uniquement mes erreurs »."></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Au départ, pour choisir un matériau, je regardais d'abord … . »</li><li>« Maintenant je pars de … (le cahier des charges / l'endroit où ira l'objet), parce que … »</li><li>« Ce qui me résiste encore : … »</li></ul></details>
   <p style="margin-top:12px"><b>Comment j'ai travaillé :</b> <label for="bilanMeta">où as-tu hésité en lisant le tableau du banc, et qu'est-ce qui t'a surpris quand tu as retiré une exigence ?</label></p>
   <input id="bilanMeta" placeholder="J'ai hésité sur… / ce qui m'a surpris, c'est…">
@@ -3465,5 +3500,29 @@ majEssentiel(); majBandeau();
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "on ne sait pas : il faut sa masse", "pourquoi": "un prix au kilo n'est pas un prix : le prix de la pièce = masse volumique × volume × prix au kilo.", "ancre": "act0", "lien": "l'activité 0"}, {"id": "rp2_2", "bon": "non : échouer sur un critère suffit", "pourquoi": "être excellent sur un critère ne rattrape pas d'échouer sur un autre.", "ancre": "act1", "lien": "l'activité 1"}]}</script>
+<script>
+/* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
+(function(){
+var R = JSON.parse(document.getElementById("reprisesDonnees").textContent);
+function choisi(id){ var f = document.getElementById(id), c = f && f.querySelector("input[type=radio]:checked"); return c ? c.value : ""; }
+document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.addEventListener("click", function(){
+  var s = btn.getAttribute("data-reprise-verif"), fb = document.getElementById("fbReprise" + s); if (!fb || !R[s]) return;
+  fb.innerHTML = ""; var justes = 0, vides = 0;
+  R[s].forEach(function(q, i){
+    var v = choisi(q.id), p = document.createElement("p"); p.style.margin = "4px 0";
+    if (!v){ vides++; p.textContent = (i + 1) + ". Pas de réponse : réponds de mémoire, puis vérifie."; }
+    else if (v === q.bon){ justes++; p.textContent = (i + 1) + ". ✔ Retrouvé."; }
+    else { p.textContent = (i + 1) + ". ✘ Pas encore : " + q.pourquoi + " ";
+      var a = document.createElement("a"); a.href = (document.getElementById(q.ancre) ? "" : (R._page || "")) + "#" + q.ancre; a.textContent = "↩ Relis " + q.lien; p.appendChild(a); }
+    fb.appendChild(p);
+  });
+  var fin = document.createElement("p"); fin.style.margin = "6px 0 0";
+  fin.textContent = vides ? "Reprise à finir." : "Reprise faite : " + justes + " / " + R[s].length + " retrouvée(s) de mémoire. Elle ne valide rien : elle te dit ce que tu as retenu.";
+  fb.appendChild(fin);
+  fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
+}); });
+})();
+</script>
 </body>
 </html>
