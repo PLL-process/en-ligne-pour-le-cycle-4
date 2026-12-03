@@ -71,6 +71,8 @@ photo** : le vent, la pluie, le son et les ondes radio sont dessinés, le temps 
   et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant « Lancer » (`preload="none"`).
 - **À l'impression** : le bloc est caché ; le schéma annoté et la fiche A4 de la figure suffisent (la séquence garde ses
   cinq pages).
+- **Aussi dans `3e_C5.1`** (« SOS station », activité 1, depuis le 03/12/2026) : le même film, sans copie, présenté comme
+  la station avant le cyclone, quand tout marche.
 - **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
   sa clarté pour un élève.
 
