@@ -54,3 +54,12 @@ minutes d'activités.
 ## Bilan et prolongements
 
 La compétence C4 de 3e est complète (C4.1 → C4.8) : la station est comprise, connectée, réparée, programmée et alimentée. Prolongements : 3e_C3 (DD, ACV — Thème 1), maths (grandeurs quotients), projet fil rouge (Thème 3 : réinvestir la démarche de dimensionnement).
+
+
+## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
+
+- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+  précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
+  renvoie à l'activité à relire. La reprise ne valide rien.
+- Les séances 2 et 3 comptent 45 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent. Le bilan reçoit un champ « ce qui reste flou ».
+- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
