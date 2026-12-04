@@ -10,6 +10,16 @@ c'est là qu'un élève lèvera la main, et c'est le seul chiffre qui compte (vo
 
 Toutes les images vont dans `Images/`, avec **exactement** le nom indiqué.
 
+**04/12/2026** — l'élève nomme désormais son document `de-5e-` suivi de **ses initiales** (décision
+de Pascal). Quarante-neuf vues affichent toujours `de-5e-PRENOM-NOM`, et `tp5e_12_export_stl.png`
+le nom de fichier « Dé - GJEP » : le TP les annonce comme des noms d'exemple. **À reprendre** si
+l'on veut des initiales à l'image : renommer le document d'exemple (`de-5e-CD`), puis refaire au
+moins `tp5e_01c_nom_saisi.png` (le champ du nom), `tp5e_01_creer_document.png` et
+`tp5e_13_retrouver.png` (la page Documents) ; les quarante-six autres ne montrent le nom que dans
+la barre du haut. Liste et compte :
+`SOURCES_MEDIAS.md`, section du 04/12/2026. Le même jour, `p4_04_cote_haut.png` a été recadrée
+(bandeau du navigateur retiré).
+
 **Refaites le 11 août 2026.** Le palier des congés adoucit désormais aussi
 le **bord des vingt et un points** : les rendus `R6` et `R7` montrent l'ancien dé, aux points
 percés à arêtes vives. Ils ont été **supprimés** plutôt que laissés en place — une image fausse
