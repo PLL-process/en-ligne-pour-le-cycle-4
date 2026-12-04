@@ -41158,3 +41158,73 @@ Captures avant/après à 390 px dans les deux lots (`_generation/captures_film_l
 **Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (version sans numéros, `habiller.py`, `assembler.sh`,
 sources, rapport), `5e_C5.1` et `5e_C6.1` (page, banc, sources, rapport, captures), ce journal, `nouveautes.json`,
 l'index et l'audit régénérés.
+
+## 04/12/2026 — 3e_C4.5 : « Bit par bit », un entraînement au binaire et à l'hexadécimal, avec « À quoi ça sert ? » (thème 2)
+
+**Demande de Pascal (04/12/2026)** : « J'aimerais que tu ajoutes ce fichier à mon GitHub. La présentation reste
+correcte, par conséquent tu peux la laisser ainsi. Peut-être que les compétences ne correspondent pas au code que j'ai
+établi : ajuste les compétences. Dis-moi où tu l'as mis. […] Je n'aimerais pas retrancher des choses. » Puis, pendant
+le travail : il veut qu'on dise aux élèves à quoi sert de connaître le binaire et l'hexadécimal — « ils me disent que
+ça ne servira à rien » —, carte blanche, « peut-être que ça peut être introduit dans le fichier HTML ».
+
+**Le fichier.** `module-binaire-hexadecimal-3e.html`, écrit hors du dépôt le 03/12/2026 : un cours sur le poids des
+bits, un laboratoire 8 bits, l'hexadécimal, un convertisseur, 20 exercices notés sur 20, un bilan de maîtrise.
+
+**Où il est.** `theme-2-…/C4-…/3e/3e_C4.5/entrainement_3e_C4.5_binaire_et_hexadecimal.html`, dans le dossier du repère
+qu'il travaille. `3e_C4.5` reste « couvert par une séquence mutualisée » (la station d'alerte cyclonique, `3e_C4.3`) :
+la page est un entraînement qui complète l'activité 4 de la séquence. Dans l'index : la ligne `3e_C4.5` (qui garde
+aussi son lien vers la séance 3 de la séquence, marqué ↪), un groupe « Binaire et hexadécimal — 3e » dans l'accès
+rapide, une entrée dans les nouveautés.
+
+**Les compétences, ajustées.** La page affichait « DATA », « 3e », « D1.3 », « CRCN », sans code du référentiel. Elle
+dit maintenant : la compétence C4 (structuration et traitement des données, avec les deux connaissances du programme
+relues dans l'annexe du BO : le bit, les nombres entiers naturels) ; `3e_C4.5`, mot pour mot ; `3e_C4.6`, mot pour
+mot, touché seulement par l'octet, les 3 octets d'une couleur et le débit, avec un lien vers la séquence qui le
+travaille en entier ; le domaine 1.3 du socle en toutes lettres ; « CRCN 1.3 Traiter des données » avec la phrase du
+cadre (n°314). Le mot « hexadécimal » n'est pas dans le programme : la page le disait déjà (« approfondissement »),
+c'est gardé.
+
+**« À quoi ça sert ? » (ajouté, partie 00, juste après l'accueil).** Trois preuves que l'élève manipule : la couleur
+de son écran (trois curseurs, le code à 6 chiffres, ses 3 octets, un défi #FFA500 corrigé), son prénom en octets (code
+ASCII étendu, le terme du programme), des nombres du quotidien (64, 128, 256 gigaoctets ; jamais plus de 255 ; bits ou
+octets, avec le temps de téléchargement d'un jeu calculé ligne par ligne). Un « À retenir » ferme la partie.
+
+**Rien n'est retiré.** Changé sans retirer : une réponse juste écrite avec des zéros devant (`00001001` pour 9) était
+comptée fausse, elle compte ; « Recommencer à zéro » remet aussi à zéro l'échauffement, le convertisseur et les essais ;
+les encres bleue, violette, corail et verte un cran plus foncées en thème clair (25 textes sous 4,5 : 1) ; la table des
+16 symboles en liste ; DNB expliqué ; la note « ordinateur partagé » (n°322) ; la mention de licence (n°321).
+
+**Le mode mission est posé (décision de Pascal du 26/11/2026 : « tout doit être en mode mission »).** Le moteur découpe la page en 9
+écrans, ses 9 parties. Trois réglages dans la page, aucun dans le moteur : « Corriger » reste au-dessus de la barre du
+mode ; après la correction, la page mène à l'écran du bilan ; au téléphone, un lien de la page montre l'écran depuis
+son titre. Limite connue, non corrigée ici : l'encart du bilan écrit « Ta mission : 0 étoile sur 0 », parce que le
+moteur ne vérifie pas des réponses tapées — il l'écrit déjà sur `tp_mbot2_python.html` et
+`tp_algorigrammes_domotique.html`. La correction est dans le moteur (ne rien écrire quand la mission n'a aucune
+question à vérifier), donc transversale : à décider par Pascal.
+
+**L'impression.** Le fichier d'origine s'imprimait sur 11 pages, une partie par page, avec de grands blancs ; avec la
+nouvelle partie, 17. Une feuille d'impression refaite : 7 pages vierge, 8 avec les 20 corrections ; aucun paragraphe
+coupé ; les couleurs qui portent un sens (la pastille, l'anneau de la note, les en-têtes sombres) imprimées ; palette
+claire même si l'élève est en thème sombre. Rien n'est retiré du papier, sauf les boutons.
+
+**Vérifié** : banc du lot `tests_3e_C4.5_binaire_hexadecimal.py` 47 / 47 (les 20 réponses recalculées, le barème, les
+trois essais, la sauvegarde, l'effacement, le mode mission à 390 et 1 280 px, l'impression) ; les 56 `controle_*.py` :
+51 à 0, les cinq refus de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`), aucun sur
+ce dossier ; `controle_axe.mjs`, `controle_page_ouverte.mjs --axe`, `controle_contraste_liens.mjs`,
+`controle_impression.mjs`, `controle_hors_ligne.mjs`, `banc_generique.mjs`, `banc_effacement.mjs`,
+`audit_aeration.py --strict`, `controle_consignes_a_la_ligne.py --strict` à 0 ; `tests_index.py` 31 / 31 ; revue
+d'écran en deux tours. Détail dans `rapport_tests_3e_C4.5_binaire_hexadecimal.md`.
+
+**Non exécuté** : aucun essai en classe ni sur un vrai téléphone ; aucune impression sur papier ; le lien Édubase de la
+page d'origine (fiche 24077) n'a pas pu être ouvert depuis la session, il est gardé tel quel ; `eleve_qui_ne_lit_pas.py`
+ne lit rien sur cette page (réponses tapées).
+
+**Ce qui a été touché (n°302).** Thème 2 : le dossier `3e_C4.5` (la page, son banc, son rapport, le README).
+`_outils/` : `index_complements.json` (accès rapide ; la séquence rattachée à `3e_C4.5`), `make_index.py` (l'accent
+d'« hexadécimal » ; « ancre » lue aussi dans « ranges_ailleurs »), `build_audit.py` (la note de `3e_C4.5`). Fichiers
+communs : `nouveautes.json`, ce journal, l'index et l'audit régénérés. Thèmes 1 et 3 : rien. La séquence de la station
+n'est pas modifiée.
+
+**À décider par Pascal** : relier l'entraînement depuis l'activité 4 de la séquence de la station (n°366) ; un bouton
+« Vérifier » par exercice plutôt qu'une seule correction à la fin ; des exercices en situation (une couleur, une
+adresse, un caractère) ; le bilan seul sur une page à imprimer ; l'encart « 0 étoile sur 0 » du moteur.
