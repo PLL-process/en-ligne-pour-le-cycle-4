@@ -177,15 +177,11 @@
     },
     {
      "action": "À droite de l'axe, trace le contour : de l'origine, 35 vers la droite ; monte de 5 ; un quart de cercle bombé de rayon 5 ; monte de 3 ; un quart de cercle creux de rayon 3 ; monte de 3 ; reviens jusqu'à l'axe à la hauteur 19.",
-     "voir": "Le contour arrive contre l'axe. Le quart de cercle bombé fera un <b>tore</b>, le creux une <b>gorge</b>.",
-     "avertissement": "Dessine à peu près, puis cote : 35 et 19 pour l'ensemble, 5 et 3 pour les deux arrondis. Le profil doit toucher l'axe sur toute sa hauteur, jamais le traverser."
-    },
-    {
-     "action": "Ferme le contour : trace un dernier trait le long de l'axe, de la hauteur 19 jusqu'à l'origine.",
-     "voir": "L'intérieur du profil se teinte : le contour est fermé.",
-     "avertissement": "L'axe en trait mixte ne ferme rien : c'est ce dernier trait, tracé par-dessus lui, qui ferme le contour. Si l'intérieur ne se teinte pas, c'est ce trait qui manque.",
+     "voir": "Le contour se ferme contre l'axe et l'intérieur se teinte. Le quart de cercle bombé fera un <b>tore</b>, le creux une <b>gorge</b>.",
+     "avertissement": "Dessine à peu près, puis cote : 35 et 19 pour l'ensemble, 5 et 3 pour les deux arrondis. Le profil doit toucher l'axe sur toute sa hauteur, jamais le traverser.",
+     "exemple": "L'axe en trait mixte suffit à fermer le profil&nbsp;: inutile de repasser un trait dessus. Si l'intérieur ne se teinte pas, c'est qu'un bout du contour ne touche pas l'axe. Constaté sur poste réel.",
      "capture": "Images/dsp_08_profil_moulure.png",
-     "capture_alt": "Le profil de la moulure coté : 35, 19, et les deux arcs de rayon 5 et 3, contre l'axe de construction."
+     "capture_alt": "Le profil de la moulure, fermé et teinté, contre l'axe de construction en trait mixte : un trait en bas, deux quarts de cercle à droite, un trait en haut."
     }
    ],
    "image_resultat": "Images/dsp_R2_profil.png",
@@ -383,11 +379,16 @@
      "exemple": "<b>Binaire ou texte</b>, c'est la même géométrie écrite de deux façons&nbsp;: le texte se lit dans un éditeur — on y voit chaque triangle avec ses trois sommets — mais pèse cinq à six fois plus lourd. Ouvrir une fois un STL texte dans le Bloc-notes est une belle façon de voir qu'un objet 3D n'est qu'une <b>liste de triangles</b>. La <b>résolution</b> est la finesse de ce maillage&nbsp;: en <i>Grossier</i>, les facettes se voient sur les congés et les creux ronds&nbsp;; en <i>Fin</i>, elles disparaissent, au prix d'un fichier plus gros."
     },
     {
-     "action": "Dans <b>Options</b>, choisis « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> », puis valide.",
-     "voir": "Le fichier descend dans tes téléchargements, et un onglet supplémentaire apparaît en bas de ton document Onshape.",
+     "action": "Dans <b>Options</b>, choisis « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> ».",
+     "voir": "La liste se referme sur ce choix.",
      "avertissement": "C'est le seul des trois choix qui protège ton travail. Sur un poste de collège, le dossier Téléchargements est souvent vidé, et tu ne repasseras pas forcément sur la même machine&nbsp;: un simple « Télécharger » revient à ne rien garder. Là, le fichier reste attaché au document et te suit.",
      "capture": "Images/tp4e_35_options_export.png",
      "capture_alt": "La liste Options ouverte : Télécharger, Télécharger et stocker le fichier dans un nouvel onglet, Stocker le fichier dans un nouvel onglet."
+    },
+    {
+     "action": "Juste en dessous, coche « <b>Exporter des pièces uniques dans des fichiers individuels</b> », puis clique <b>Exporter</b>.",
+     "voir": "Le fichier descend dans tes téléchargements, et un onglet de plus apparaît en bas de ton document. <br>Cet onglet s'appelle <code>Presse-papier.zip</code>&nbsp;: il contient deux fichiers, <code>Presse-papier - Socle.stl</code> et <code>Presse-papier - Dé.stl</code>.",
+     "avertissement": "Ton Presse-papier contient <b>deux pièces</b>. <br>Sans cette case, Onshape les écrit dans un seul fichier STL, le dé planté dans le socle&nbsp;: l'imprimante ne peut rien en faire. <br>Avec elle, chaque pièce a son fichier, rangés dans un <b>.zip</b>&nbsp;: un dossier compressé, qui s'ouvre d'un double-clic. Constaté sur poste réel."
     },
     {
      "action": "Pour une simple <b>image</b> — un compte rendu, le cahier de texte — n'exporte rien.",
@@ -395,10 +396,10 @@
      "avertissement": "Un export n'est pas un enregistrement&nbsp;: c'est une <b>traduction</b> de la pièce vers ce qu'une machine ou un autre logiciel sait lire — et chaque traduction perd quelque chose. L'original, celui qui garde l'histoire complète et les cotes modifiables, reste dans Onshape."
     }
    ],
-   "critere": "ton document porte tes initiales, et le fichier exporté apparaît dans un onglet en bas de ton document.",
+   "critere": "ton document porte tes initiales, et <code>Presse-papier.zip</code> apparaît dans un onglet en bas de ton document.",
    "enregistrer": false,
    "image_resultat": "Images/tp4e_R8_export_stl.png",
-   "image_resultat_alt": "La fenêtre Exporter réglée pour l'imprimante : format STL, Binaire, Millimeter, résolution Fin.",
+   "image_resultat_alt": "La fenêtre Exporter réglée pour l'imprimante : format STL, Binaire, Millimeter, résolution Fin, option « Télécharger et stocker le fichier dans un nouvel onglet », et la case « Exporter des pièces uniques dans des fichiers individuels » cochée.",
    "cote_maths": "Un fichier STL décrit la surface avec des <b>triangles plats</b>&nbsp;: les calottes et la moulure y deviennent des polyèdres à beaucoup de faces. Plus la résolution est fine, plus il y a de triangles, et plus ils se rapprochent de la vraie courbe. Le fichier STEP, lui, garde les vraies sphères et les vrais tores."
   },
   {

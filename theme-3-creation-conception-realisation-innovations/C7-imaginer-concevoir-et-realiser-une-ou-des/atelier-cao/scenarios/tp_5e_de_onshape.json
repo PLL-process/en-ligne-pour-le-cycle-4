@@ -455,24 +455,25 @@
      "exemple": "Attention en complétant&nbsp;: clique bien l'<b>arête</b>, pas la face à côté. Cliquer une face ajoute d'un coup TOUTES ses arêtes — y compris les cercles des points, qui prendraient 3 mm au lieu de 1. Si la liste grossit trop, retire la ligne fautive avec sa croix <code>×</code>. Et pour vérifier au chiffre&nbsp;: clique la bande arrondie qui a remplacé l'arête — le panneau Mesure doit afficher <b>Rayon&nbsp;: 3&nbsp;mm</b>. Une arête restée vive n'a pas de rayon à offrir."
     },
     {
-     "action": "Relance <b>Congé</b>, puis sélectionne le <b>cercle du fond</b> d'un point : le cercle d'en bas, là où la paroi du creux rejoint le fond. Pas le cercle d'en haut, celui de l'entrée, sur la face du dé.",
-     "voir": "Le cercle du fond se surligne en jaune, et l'aperçu montre le pied de la paroi qui s'arrondit : le fond plat rétrécit.",
-     "avertissement": "Un creux a <b>deux cercles</b> : celui de l'entrée, en haut, et celui du fond, en bas. C'est celui du bas qu'on veut. Et ne clique pas au milieu du creux : tu sélectionnerais la face du fond, et le logiciel refuserait. C'est bien l'<b>arête</b> circulaire qu'on veut.",
+     "action": "Relance <b>Congé</b>, puis clique le <b>fond</b> d'un point&nbsp;: la surface plate, tout au fond du creux. Onshape arrondit alors le bord de ce fond&nbsp;: le <b>cercle d'en bas</b>, là où la paroi rejoint le fond.",
+     "voir": "Une ligne <b>Face de…</b> s'ajoute dans le panneau, et l'aperçu montre le pied de la paroi qui s'arrondit&nbsp;: le fond plat rétrécit.",
+     "avertissement": "Un creux a <b>deux cercles</b>&nbsp;: celui de l'entrée, en haut, sur la face du dé, et celui du fond, en bas. C'est celui du bas qu'on arrondit. <br>Cliquer le fond est le plus sûr&nbsp;: la cible est large. <br>Tu peux aussi cliquer le cercle du bas lui-même&nbsp;: la ligne dit alors <b>Arête de…</b>, et le résultat est le même. Constaté sur poste réel.",
      "capture": "Images/p7_04_conge1_21aretes.png",
+     "capture_legende": "Sur cette capture, ce sont les cercles du bas qui ont été cliqués&nbsp;: la liste dit « Arête de… ». <br>Si tu cliques les fonds, elle dit « Face de… ».",
      "capture_alt": "Le panneau Congé ouvert : les cercles des creux se surlignent un à un, et la liste des arêtes s'allonge dans le panneau."
     },
     {
-     "action": "Sans fermer le panneau, sélectionne les <b>vingt autres cercles de fond</b>, puis règle le rayon à <code>1</code> et valide.",
+     "action": "Sans fermer le panneau, clique le fond des <b>vingt autres points</b>, puis règle le rayon à <code>1</code> et valide.",
      "voir": "Au fond de chaque point, l'angle net entre la paroi et le fond a disparu : de loin, les points ne ressemblent plus à des trous percés mais à des creux moulés.",
      "exemple": "1 mm est un exemple, et il est petit exprès : au-delà de 1,5 mm le congé mange le point et le rend flou. Essaie 2 mm pour voir, puis reviens.",
-     "avertissement": "Vingt et un clics, c'est long : travaille une face à la fois, zoomée. Ne clique pas une <b>face</b> entière du dé pour aller plus vite : Onshape prendrait ses cercles d'entrée, pas les cercles de fond."
+     "avertissement": "Vingt et un clics, c'est long&nbsp;: travaille une face à la fois, zoomée. <br>Clique bien <b>au fond</b> de chaque creux, pas sur la <b>face du dé</b> autour&nbsp;: Onshape arrondirait alors les cercles d'entrée et les bords de cette face. Constaté sur poste réel."
     },
     {
      "action": "<b>Vérifie tes congés par la mesure, pas à l'œil.</b> Clique dans le vide pour tout désélectionner, puis clique le <b>fond</b> d'un creux&nbsp;: une barre de mesure apparaît <b>en bas à droite</b> de la fenêtre. Clique-y la petite icône « <i>Afficher les détails des mesures</i> » (raccourci <kbd>|</kbd>) pour ouvrir le panneau <b>Mesure</b>&nbsp;: la ligne <b>Aire</b> s'y affiche.",
      "voir": "Si le panneau affiche <b>Aire : 50.265 mm²</b>, le congé est fait&nbsp;: le fond a rétréci à Ø8. S'il affiche <b>78.540 mm²</b>, c'est le fond d'origine, Ø10&nbsp;: <b>ce point n'a pas de congé</b>, même si l'écran semble montrer un arrondi.",
      "avertissement": "L'œil se trompe ici, et pas qu'un peu&nbsp;: la <b>paroi du creux vue de biais</b> fait un liseré clair qui ressemble exactement à un congé. Constaté sur poste réel — un contrôle visuel a validé vingt congés dont dix-neuf n'existaient pas&nbsp;; la mesure les a démentis un par un. Deux nombres suffisent&nbsp;: <b>78,540</b> c'est π×5², <b>50,265</b> c'est π×4². Contrôle deux ou trois creux au hasard, sur des faces différentes.",
      "exemple": [
-      "Autre piège du même palier&nbsp;: en cliquant le cercle d'un creux, il suffit de 5 pixels d'écart pour attraper la <b>face entière</b> du dé — la sélection passe alors en <b>magenta</b> et le congé tombe en erreur. Travaille <b>face à plat, zoomée</b>, un creux à la fois. Et sache que le panneau peut <b>se valider tout seul</b> pendant une longue sélection&nbsp;: si ça arrive, double-clique sur la fonction pour la rouvrir et continue.",
+      "Autre piège du même palier&nbsp;: en visant le cercle d'un creux, il suffit de 5 pixels d'écart pour attraper la <b>face entière</b> du dé — la sélection passe alors en <b>magenta</b> et le congé tombe en erreur. Clique le <b>fond</b> plutôt que le cercle, <b>face à plat, zoomée</b>, un creux à la fois. Et sache que le panneau peut <b>se valider tout seul</b> pendant une longue sélection&nbsp;: si ça arrive, double-clique sur la fonction pour la rouvrir et continue.",
       "<b>Deux précautions pour la mesure elle-même</b>&nbsp;: le panneau <b>accumule</b> les sélections — un clic dans le vide remet à zéro —, et si les plans de départ sont affichés, ils volent les clics&nbsp;: masque-les d'abord."
      ],
      "capture": "Images/r2_mesure_fond_face1.png",
