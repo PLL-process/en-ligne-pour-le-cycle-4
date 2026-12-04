@@ -41071,3 +41071,58 @@ pages) donnent la même sortie qu'avant ; `controle_impression.mjs` : vert sur l
 
 **Ce qui a été touché (n°302).** Thème 2 : les synthèses élève de `3e_C4.1`, `4e_C4.1`, `5e_C4.1`. Thème 3 : celle de
 `5e_C7.5`. Ce journal, l'index et l'audit régénérés. Thème 1 et `_outils/` : rien.
+
+## 04/12/2026 — Atelier CAO : les quatre TP s'impriment sur 21 pages de moins, et l'élève nomme son document avec ses initiales (thème 3)
+
+**Décisions de Pascal (03/12/2026, réponse « 1a 2a 3a 4a 5a »)** : 4a, « initiales partout » pour le nom des documents
+élèves ; 5a, reprendre l'impression des TP ; 3a, l'image de tête ne s'imprime pas (déjà fait, entrée précédente). Les
+points 1a (lot transversal) et 2a (gestes à constater sur Onshape) ont leurs entrées à part.
+
+**L'impression (5a).** Un bloc `@media print` dans `STYLE_TP` (`_generation/build_tp.py`) : une capture ne dépasse plus
+7,6 cm de haut (6,4 cm dans « Ce que tu dois obtenir », 4,6 cm pour un « où est-ce ? »), un titre ne reste jamais seul
+en bas de page, « ce que tu dois voir » et la note d'exemple ne se détachent pas de leur étape, les encadrés ne se
+coupent pas, les marges des paliers se resserrent. Rien n'est retiré de la page imprimée.
+
+| TP | Pages, avant → après | Plus grand blanc | Titres seuls en bas de page |
+|---|---|---|---|
+| 5e « Construire un dé » | 45 → 39 | 65 % → 29 % | 0 → 0 |
+| 5e « Le dé, en mieux » | 12 → 11 | 9 % → 10 % | 0 → 0 |
+| 4e « Le dé sur sa pointe » | 41 → 29 | 51 % → 30 % | 1 → 0 |
+| 3e « Le boîtier étanche » | 16 → 14 | 36 % → 22 % | 2 → 0 |
+
+Mesure : `mesurer_impression.py`, A4, marges de 10 mm. Les blancs qui restent sont des fins de page devant une capture
+qui ne se coupe pas.
+
+**Les initiales (4a).** Les quatre scénarios disent partout « tes initiales » : `de-5e-` suivi des initiales (exemple
+`de-5e-CD`), `Dé sur sa pointe - TES INITIALES` (tiret simple, comme en 3e : le tiret long ne se tape pas au clavier),
+`de_v2_TES_INITIALES`, `Boitier capteur - TES INITIALES`. Une phrase règle le cas des initiales en double : « Mêmes
+initiales qu'un camarade ? Ajoute un chiffre. » Le TP des calottes ne dit plus comment finit le nom du document du
+TP nº1 (« son nom commence par `de-5e-` ») : un élève qui l'a créé avec son nom le retrouve aussi. Le QCM `5e_C7.2`
+ne parle plus de `de_v1_TON_NOM.stl` « dans le même dossier » : les deux STL restent dans le document, un onglet chacun.
+
+**Les captures ne sont pas reprises.** Elles montrent toujours le nom du document d'exemple — `de-5e-PRENOM-NOM`
+(49 vues du TP de 5e), « Dé sur sa pointe — Camille » (2 vues), `Boitier capteur - CD` (2 vues), et le nom de fichier
+« Dé - GJEP » (1 vue). Chaque TP l'annonce à l'étape où l'élève nomme son document (n°75). Réécrire un nom dans une
+image serait une retouche du contenu, que `SOURCES_MEDIAS.md` interdit : pour des initiales à l'image, il faut
+renommer le document d'exemple dans Onshape et reprendre les vues. Le compte et la liste sont dans `SOURCES_MEDIAS.md`
+(section du 04/12/2026) et dans les relevés de 4e et de 5e.
+
+**Un défaut trouvé en chemin** : `Images/p4_04_cote_haut.png` portait en tête le bandeau du navigateur « Claude a
+démarré le débogage de ce navigateur ». Recadrée (193 lignes retirées, le reste identique au pixel près) ; les 137
+autres images du dossier, passées au même filtre, ne le portent pas.
+
+**Aération** : sept légendes du TP de 5e et une correction du TP de 4e, que `audit_aeration.py --strict` refusait déjà
+sur `main`, reçoivent leurs retours à la ligne ; le texte ne change pas.
+
+**Vérifié** : `verif_chaine.py` et `verif_effectifs.py` à 0 (banc 21 / 21) ; `verif_guidage.py` à 0 sur chacun des
+quatre TP (le modèle de démonstration reste refusé, comme sur `main`) ; bancs des lots `5e_C7.6` 31 / 31, `5e_C7.2`
+31 / 31, `4e_C7.6` 31 / 31, `3e_C7.6` 32 / 32 ; aides du QCM `5e_C7.2` à jour, `controle_lexique_a_jour` à 0 ; les 56
+`controle_*.py` : 51 à 0, cinq refus (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`), aucun
+sur une page de ce lot ; sur les cinq pages : `audit_aeration --strict`, `controle_consignes_a_la_ligne --strict`,
+`controle_page_ouverte --axe` à 0 ; `banc_generique` sur les quatre TP, sans refus ; sur le dossier de l'atelier :
+`controle_axe.mjs`, `controle_impression.mjs`, `controle_hors_ligne.mjs`, `controle_contraste_liens.mjs`,
+`banc_loupe.py` à 0 ; `controle_indices_qcm.mjs` sur `5e_C7.2` à 0 ; revue d'écran à 390 px des étapes réécrites et
+de la capture recadrée ; trois pages imprimées relues à l'œil.
+
+**Non exécuté** : aucune impression sur papier (mesure faite sur le PDF de Chromium) ; aucune capture reprise sur
+Onshape ; aucun essai en classe.

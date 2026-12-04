@@ -108,6 +108,29 @@ STYLE_TP = """
   .recompense{border-color:var(--ok)}
   .critere{background:var(--panel2);border-left:4px solid var(--hl);
     padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.94em}
+
+  /* ── Le papier (demande de Pascal : pas d'espace vide, pas de titre seul en bas de page,
+     le moins de pages possible). Mesuré le 03/12/2026 avec `_outils/mesurer_impression.py` :
+     une fenêtre de dialogue capturée s'imprimait sur une demi-page, et l'image suivante,
+     qui ne tenait plus, laissait jusqu'à 65 % de blanc.
+     · une image ne dépasse pas un tiers de page ; une capture d'écran entière garde toute la
+       largeur (c'est elle qui porte les plus petits textes) ;
+     · un titre ne reste jamais seul en bas de page, ni l'intitulé « Ce que tu dois obtenir » ;
+     · un encadré court ne se coupe pas en deux. ── */
+  @media print{
+    .capture{margin:6px 0;break-inside:avoid}
+    .capture img{max-height:7.6cm;width:auto}
+    .attendu .capture img{max-height:6.4cm}
+    .capture.ou-est-ce img{max-height:4.6cm}
+    h2,h3,.palier > h2,.attendu > b,.card > h2{break-after:avoid}
+    .voir,.exemple-note{break-before:avoid}
+    .critere,.avertir,.rituel,.voir,.exemple-note{break-inside:avoid}
+    .palier{padding:8px 14px;margin:10px 0}
+    ol.etapes > li{margin:8px 0}
+    .avertir{padding:6px 11px;margin:6px 0}
+    .attendu{padding:8px 12px;margin:8px 0}
+    .critere{margin:8px 0}
+  }
 """
 
 # « Ce que tu vas construire » (champ `objet_fini`) — posé seulement si le scénario en a un,

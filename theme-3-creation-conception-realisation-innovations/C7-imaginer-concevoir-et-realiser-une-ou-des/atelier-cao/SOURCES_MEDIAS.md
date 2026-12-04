@@ -571,3 +571,31 @@ ni retouchée, chaque page pointe vers ce dossier.
 plinthe y sont, au rayon `#Rsocle` ≈ 4,96 mm du palier 5. Ils se voient à peine, et c'est la
 géométrie : sur un angle d'octogone (135°), ce rayon ne rogne le coin que de 0,4 mm, contre 2 mm
 sur un angle droit. L'étape du palier 5 le dit désormais à l'élève.
+
+## Noms d'exemple sur les captures, et un recadrage — 04/12/2026
+
+**Décision de Pascal (03/12/2026)** : dans les quatre TP, l'élève nomme son document avec **ses
+initiales**, plus avec son nom. Les textes des TP le disent désormais partout. **Les captures, elles,
+n'ont pas été reprises** : elles montrent toujours le nom du document qui a servi à les prendre, et
+chaque TP l'annonce comme un **nom d'exemple** à l'étape où l'élève nomme son document (n°75).
+
+| TP | Nom lu sur les captures | Captures qui le montrent |
+|---|---|---|
+| 5e « Construire un dé » | `de-5e-PRENOM-NOM` | 49 : le champ de `tp5e_01c_nom_saisi.png` ; la page Documents de `tp5e_01_creer_document.png` et `tp5e_13_retrouver.png` ; la barre du haut de 46 vues de travail (`p4_*` à `p9_01`, `tp5e_02b` à `tp5e_06c`, `tp5e_R1`, `R2`, `R5`) |
+| 5e, export | `Dé - GJEP` (nom du fichier) | 1 : `tp5e_12_export_stl.png` |
+| 4e « Le dé sur sa pointe » | `Dé sur sa pointe — Camille` | 2 : `dsp_01_document_neuf.png`, `dsp_11c_choisir_de.png` |
+| 3e « Le boîtier étanche » | `Boitier capteur - CD` (déjà des initiales) | 2 : `tp3e_R0_onglet_boitier.png`, `tp3e_R8_retrouve.png` |
+
+Le compte a été fait par lecture optique des 138 images du dossier (tesseract) ; les vues qui portent
+le nom ailleurs que dans la barre du haut ont été relues à l'œil. **Pour que les captures montrent des initiales**, il faut renommer le document
+d'exemple dans Onshape (`de-5e-CD`, `Dé sur sa pointe - CD`) et reprendre ces vues en déroulant les
+TP : c'est une séance de captures, pas une retouche — un nom réécrit dans une image serait une
+retouche du contenu, que ce registre interdit.
+
+**Recadrage de `Images/p4_04_cote_haut.png`** (TP 5e, palier 4) : la capture portait en tête le
+bandeau du navigateur « Claude a démarré le débogage de ce navigateur », qui n'appartient pas à
+Onshape. Les 193 lignes du haut sont retirées (3 864 × 1 664 px → 3 864 × 1 471 px) ; le reste de
+l'image est identique au pixel près, vérifié par comparaison. C'est un recadrage, comme les
+captures du 03/12/2026 (« sans barre d'adresse ni élément du poste »), pas une retouche. Les 137
+autres images du dossier ont été passées au même filtre (couleur de la première bande) : aucune
+autre ne porte ce bandeau.
