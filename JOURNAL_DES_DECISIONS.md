@@ -41126,3 +41126,35 @@ de la capture recadrée ; trois pages imprimées relues à l'œil.
 
 **Non exécuté** : aucune impression sur papier (mesure faite sur le PDF de Chromium) ; aucune capture reprise sur
 Onshape ; aucun essai en classe.
+
+## 04/12/2026 — 5e_C5.1 et 5e_C6.1 : le film du lampadaire, version sans numéros (thème 2)
+
+**Décision de Pascal (04/12).** « 1 et 2 OUI » : le film du lampadaire (5e_C4.1, PR #1082) dans les séquences de 5e
+qui font du lampadaire leur objet ; et le prochain objet en 3D sera le jardin connecté de 4e (lot à venir). Neuf
+séquences de 5e parlent du lampadaire ; deux en font leur objet : « SOS panne — dépanner le lampadaire » (5e_C5.1) et
+« Programmer le lampadaire » (5e_C6.1). Les sept autres le citent en passant : rien n'y change.
+
+**Une version sans numéros.** Ces deux séquences ne parlent pas la langue de la figure « pièce par pièce » : 5e_C5.1
+inspecte six zones numérotées 1 à 6 (le détecteur y est la zone 4, la pastille 5 du film) ; 5e_C6.1 parle d'entrées et
+de sorties. Treize numéros qui ne sont pas les leurs y brouilleraient la lecture (n°348). `habiller.py --sans-numeros`
+tire des mêmes rendus la même vue et la même loupe, sans pastilles : `5e_C4.1/Films/lampadaire_3d_sans_numeros.*`.
+Pas de copie : les deux séquences y renvoient.
+
+**Où.** 5e_C5.1, activité 1, avant le dessin des six zones : « Un lampadaire du parking quand tout marche » — le film
+montre un lampadaire qui marche, l'élève compare avec le lampadaire n°3 et ce qu'a constaté le gardien. 5e_C6.1,
+activité 3, avant le document « paramètres et effets » : « Le lampadaire que commande le programme » — le vrai
+lampadaire avec ses réglages d'origine, que le simulateur fait varier. Pas en séance 1 de 5e_C6.1 : le film y
+montrerait les entrées et les sorties que l'activité 1 fait trouver. Caché à l'impression : 3 pages chacune, comme
+avant.
+
+**Ce qui a tourné.** Branche `fable/theme-2/lampadaire-3d-ailleurs`, partie de `main` du 04/12/2026, avec Chromium :
+`tests_lampadaire_3d_depanner.py` et `tests_lampadaire_3d_programme.py` (neufs) **18 / 18** chacun, et ils savent
+échouer (16 / 18) ; `tests_5e_C5.1-C5.3.mjs` 36 / 36, `tests_5e_C6.1-C6.3.mjs` 38 / 38, `tests_regle_311` 34 / 34 pour
+les deux ; `tests_lampadaire_3d.py` (5e_C4.1) 29 / 29 après le changement des scripts ; contrôles de `_outils/` verts.
+Captures avant/après à 390 px dans les deux lots (`_generation/captures_film_lampadaire/`).
+
+**Non vérifié** : que le film aide l'élève (cela se regarde en classe).
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (version sans numéros, `habiller.py`, `assembler.sh`,
+sources, rapport), `5e_C5.1` et `5e_C6.1` (page, banc, sources, rapport, captures), ce journal, `nouveautes.json`,
+l'index et l'audit régénérés.

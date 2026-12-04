@@ -204,6 +204,21 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+  /* Le lampadaire en 3D (posé le 04/12/2026) : le film de 5e_C4.1, sans numéros et sans copie (engendré par
+     5e_C4.1/_generation/film_lampadaire/, Blender).
+     Il se joue une fois, quand l'élève le demande (n°175) ; l'affiche est sa dernière image (n°176). */
+  .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
+    padding:12px 16px;margin:14px 0}
+  .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
+  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
+  .s3d-regarder{margin:0 0 10px}
+  .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
+  .s3d-outils{margin:10px 0 0}
+  .s3d-outils .btn{min-height:44px}
+  .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
+  @media (max-width:560px){.s3d{padding:12px 10px}}
+  @media print{.s3d{display:none!important}}   /* à l'impression : le document « paramètres et effets » suffit */
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -2585,6 +2600,37 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 3 prédictions + la mission mairie réussie au simulateur.</div>
       <div><b>Ressources :</b> le document « paramètres et effets » + le simulateur.</div>
     </div></details>
+    <!-- le lampadaire en 3D : le film de 5e_C4.1, version sans numéros (ceux de la figure n'ont pas cours ici), sans copie, lisible sans Internet (n°305) -->
+    <section class="s3d" id="lampadaire-3d" aria-labelledby="l3dTitre">
+      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire que commande le programme <span class="s3d-duree">film en 3D, 8 secondes, sans son</span></h4>
+      <p class="s3d-regarder">Le film montre le vrai lampadaire, avec ses réglages d'origine&nbsp;: <br>le jour, la nuit, puis quand quelqu'un passe. <br>Au simulateur, tu changes <b>quand</b> il s'allume et <b>combien de temps</b> il reste à pleine puissance.</p>
+      <figure class="s3d-ecran">
+        <video id="l3dFilm" muted playsinline preload="none" width="960" height="676"
+          poster="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_3d_sans_numeros.jpg"
+          aria-label="Film muet de 8 secondes, en 3D : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
+          <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros.mp4" type="video/mp4">
+          <source src="../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros.webm" type="video/webm">
+        </video>
+      </figure>
+      <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer le film (8 secondes)</button></p>
+      <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le soleil et ses rayons sont dessinés ; le passant est une silhouette. <br>Une journée passe en quelques secondes. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
+      <script>
+      /* Le lampadaire en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
+         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
+      (function () {
+        var film = document.getElementById("l3dFilm"), bouton = document.getElementById("l3dJouer");
+        if (!film || !bouton) return;
+        function lancer() {
+          try { film.currentTime = 0; } catch (e) {}
+          var essai = film.play();
+          if (essai && essai.catch) essai.catch(function () {});
+        }
+        bouton.addEventListener("click", lancer);
+        film.addEventListener("click", lancer);
+        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
+      })();
+      </script>
+    </section>
     <figure class="figure">
       <object data="Images/parametres_et_effets.svg" type="image/svg+xml" aria-label="Effets de la modification des paramètres seuil et durée" style="width:100%"></object>
       <figcaption>Chaque paramètre est un compromis : service rendu contre énergie consommée.</figcaption>

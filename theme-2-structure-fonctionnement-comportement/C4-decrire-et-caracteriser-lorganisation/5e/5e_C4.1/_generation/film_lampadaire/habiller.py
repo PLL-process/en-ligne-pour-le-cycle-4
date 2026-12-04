@@ -6,7 +6,11 @@ Les numéros sont ceux de la figure « Le lampadaire, pièce par pièce » (lamp
 passe de l'une à l'autre sans rien réapprendre (règle d'or n°348). Tout le travail est fait par
 `_ressources-communes/blender-atelier/composer.py`.
 
-    python3 habiller.py RENDUS SORTIE
+    python3 habiller.py RENDUS SORTIE [--sans-numeros]
+
+`--sans-numeros` : la même vue large et la même loupe, sans aucune pastille. C'est la version posée dans les
+séquences qui ne parlent pas la langue de la figure (5e_C5.1, ses six zones d'inspection ; 5e_C6.1, son programme) :
+des numéros qui ne seraient pas les leurs y brouilleraient la lecture (règle d'or n°348).
 
 Codes de sortie : 0 fait, 1 un rendu manque ou ffmpeg a échoué, 2 mauvais appel.
 """
@@ -33,13 +37,14 @@ def main(args):
         print(__doc__)
         return 2
     rendus, sortie = args[0], args[1]
+    plan = dict(PLAN, pastilles=[]) if "--sans-numeros" in args[2:] else PLAN
     os.makedirs(sortie, exist_ok=True)
     for vue in ("large", "loupe"):
         if not os.path.exists(os.path.join(rendus, "lampadaire_%s_maitre.mp4" % vue)):
             print("habiller.py : il manque lampadaire_%s_maitre.mp4 dans %s" % (vue, rendus))
             return 1
     try:
-        print("assemblé :", composer("lampadaire", PLAN, rendus, sortie, CADRE))
+        print("assemblé :", composer("lampadaire", plan, rendus, sortie, CADRE))
     except subprocess.CalledProcessError as e:
         print("habiller.py : ffmpeg a échoué (%s)" % e)
         return 1

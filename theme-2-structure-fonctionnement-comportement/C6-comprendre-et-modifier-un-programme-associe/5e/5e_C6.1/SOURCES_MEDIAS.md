@@ -28,3 +28,18 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_algorithme_lampadaire.svg` | Les six étapes de l'algorithme du lampadaire, dans l'ordre, sans verdict. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_5e_C6.1.json`, lui-même LU dans la séquence (correction de l'activité 2, « L'ordre des étapes ») par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q5, q6, q14, q15 |
+
+## Le lampadaire que commande le programme, pris dans `5e_C4.1` (04/12/2026, Blender)
+
+Décision de Pascal du 04/12/2026 (« 1 et 2 OUI » : le film du lampadaire dans les séquences de 5e qui en font leur
+objet). Activité 3, avant le document « paramètres et effets » : « Le lampadaire que commande le programme », le vrai lampadaire avec ses réglages d'origine : le film de `5e_C4.1`, **sans copie** dans ce dossier, dans sa version **sans numéros** — la séquence parle du programme, de ses entrées et de ses sorties, pas des pièces numérotées de la figure (n°348).
+
+| Fichier | Ce qu'il montre | Provenance | Droits |
+|---|---|---|---|
+| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Films/lampadaire_3d_sans_numeros.mp4` · `.webm` | Film muet de 8 s : le lampadaire du parking, du jour à la nuit (le soleil sur le panneau, la LED en veille, un passant, pleine puissance), puis le coffret ouvert dans un rond ; aucune pastille. H.264 (340,1 Ko), VP9 (296,1 Ko). | Création originale, Blender 5.1.1 (Cycles), voir `5e_C4.1/SOURCES_MEDIAS.md` (`_generation/film_lampadaire/`, `assembler.sh … --sans-numeros`) | CC BY-NC-SA 4.0 |
+| `../../../C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/Images/lampadaire_3d_sans_numeros.jpg` | La dernière image du film (l'image complète), JPEG, 54,3 Ko : son affiche, et ce qui reste sous « mouvement réduit ». | Même film | CC BY-NC-SA 4.0 |
+
+À l'impression, le bloc est caché (la séquence garde ses 3 pages). Captures de comparaison de la PR, à 390 px :
+`_generation/captures_film_lampadaire/avant-390.png` (l'activité telle que `main` l'affichait) et `apres-390.png` (la
+même zone, avec le film). Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucune page élève
+ne les affiche.
