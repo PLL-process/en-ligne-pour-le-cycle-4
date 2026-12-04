@@ -86,8 +86,10 @@
   .f.conv,.f.trait{border-color:#c68ef2}.f.alim{border-color:#ffd66b}.f.dist,.f.acq{border-color:#61dafb}.f.comm{border-color:#81fba1}
   .ordre{margin:2px 0 2px 12px;padding:1px 10px;border-left:3px dashed #81fba1;font-size:.88em;color:var(--ok)}
   /* Sur un téléphone, une chaîne de cinq blocs ne tient pas sur une ligne : elle passe en colonne, la flèche vers le bas. */
-  @media (max-width:600px){.ce{flex-direction:column;align-items:center}.ce .fl i{transform:rotate(90deg)}
-    .ce .rang{align-self:stretch}.ce .fl{white-space:normal}}
+  /* n°376 (03/12/2026) : la chaîne reste EN LIGNE sur tous les écrans, comme au brevet (avant, elle passait en colonne
+     sous 600 px). À l'écran, elle ne se coupe pas : plus large que l'écran, son cadre (.cel) défile de côté. */
+  .ce-rang{font-size:.8em;color:var(--sub);font-weight:600;margin:8px 0 -3px}
+  @media screen{.ce{flex-wrap:nowrap;width:max-content;min-width:100%}.ce-cadre>.ce{margin:6px 0}}
   /* Le lexique en colonnes (et non en grille) : une définition longue ne laisse pas de trou à côté d'elle. */
   dl.lexique{columns:2 300px;column-gap:18px;margin:6px 0}
   dl.lexique div{break-inside:avoid;margin-bottom:5px}

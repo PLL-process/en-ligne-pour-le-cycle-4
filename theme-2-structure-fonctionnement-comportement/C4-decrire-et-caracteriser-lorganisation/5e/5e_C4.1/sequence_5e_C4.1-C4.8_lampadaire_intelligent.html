@@ -678,23 +678,8 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 })();
 </script>
 <!-- fiche-papier v1 : fin -->
-<!-- chaine-pas-a-pas v1 : début — moteur des chaînes animées ; source unique : 5e_C4.1/_generation/chaine_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->
-<style>
-/* Chaîne pas à pas — source : 5e_C4.1/_generation/chaine_pas_a_pas/moteur_chaine.css (posée par poser.py). */
-.chx-boite{position:relative}
-.chx-boite>svg{display:block;width:100%;height:auto;margin:0 auto}
-.chx-boite.chx-etroite{max-height:max(320px,54vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.chx-boite.chx-etroite>svg{max-width:var(--chx-max,520px)}
-svg .chx-el{transition:opacity .45s ease}
-svg .chx-retrait{opacity:.36}
-svg .chx-cache{display:none}
-svg .chx-halo{opacity:0;transition:opacity .45s ease}
-svg .chx-actif .chx-halo{opacity:.3}
-svg .chx-actif .chx-trait{stroke-width:5}
-svg[data-dispo="etroit"] .chx-actif .chx-trait{stroke-width:3.6}
-svg .chx-jeton{pointer-events:none}
-@media (prefers-reduced-motion: reduce){svg .chx-el,svg .chx-halo{transition:none!important}}
-</style>
+<!-- Règle d'or n°300 : le groupe de boutons radio porte sa valeur. Sorti du bloc du moteur des chaînes le 03/12/2026 :
+     il y avait été glissé, et reposer le moteur l'effaçait. -->
 <script>
 /* Règle d'or n°300 — le groupe porte sa valeur (vague du 20/09/2026) : tout ce qui
    lisait ou écrivait `champ.value` sur l'ancienne liste déroulante continue de
@@ -715,6 +700,22 @@ svg .chx-jeton{pointer-events:none}
   });
 })();
 </script>
+<!-- chaine-pas-a-pas v2 : début — moteur des chaînes animées ; source unique : 5e_C4.1/_generation/chaine_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne pas à pas — source : 5e_C4.1/_generation/chaine_pas_a_pas/moteur_chaine.css (posée par poser.py). */
+.chx-boite{position:relative}
+.chx-boite>svg{display:block;width:100%;height:auto;margin:0 auto}
+/* n°376 : plus de disposition en colonne ; au téléphone, le dessin garde une taille lisible et la boîte défile de
+   côté (classes .cel de _outils/chaine_en_ligne/, .chx-defile quand elle défile) */
+svg .chx-el{transition:opacity .45s ease}
+svg .chx-retrait{opacity:.36}
+svg .chx-cache{display:none}
+svg .chx-halo{opacity:0;transition:opacity .45s ease}
+svg .chx-actif .chx-halo{opacity:.3}
+svg .chx-actif .chx-trait{stroke-width:5}
+svg .chx-jeton{pointer-events:none}
+@media (prefers-reduced-motion: reduce){svg .chx-el,svg .chx-halo{transition:none!important}}
+</style>
 <script>
 /* Chaîne pas à pas — moteur des chaînes d'énergie et d'information animées (pilote du 30/10/2026, 5e_C4.1).
    Source : 5e_C4.1/_generation/chaine_pas_a_pas/moteur_chaine.js, posé dans la page par poser.py (même dossier) :
@@ -724,13 +725,19 @@ svg .chx-jeton{pointer-events:none}
    « Regarder », mouvement réduit, impression, lien direct. Rien ne bouge sans un geste : le moteur n'a pas de boucle,
    c'est le lecteur qui l'appelle (entrer, maj, fixe).
 
+   UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
+   doit être horizontale »). La chaîne se lit de gauche à droite sur tous les écrans, comme au brevet. Quand la boîte
+   est trop étroite pour le dessin lisible (son plus petit texte à 12 px), le dessin garde cette largeur et la boîte
+   défile de côté (_outils/chaine_en_ligne/, posé dans la page) ; à chaque étape, elle amène ce qui se passe au milieu.
+   (Elle ne défile pas tant que ce texte garde 10 px : sur un ordinateur, le dessin entier reste sous les yeux.)
+   La disposition « etroit » (en colonne au téléphone, 30/10 au 02/12/2026) n'existe plus.
+
    DÉCLARATION (un objet JavaScript dans la page)
-     { seuil: 820,                         // largeur du dessin (px) sous laquelle on passe à la disposition étroite
-       large:  {vue: [x, y, l, h], tailles: {...}, bloc: {...}, particule: {...}, jeton: {...}},
-       etroit: {vue: [...], ...},          // la même chose, en colonne (règle n°310, piège 8)
-       elements: [ ... ],                  // une seule liste : les MOTS sont écrits une fois, pour les deux dispositions
+     { large:  {vue: [x, y, l, h], tailles: {...}, bloc: {...}, particule: {...}, jeton: {...}},
+       lisible: 12,                        // facultatif : la taille, en px, du plus petit texte quand la boîte défile
+       elements: [ ... ],
        etapes: [ ... ] }                   // le tableau SCENES du lecteur, enrichi de ce que montre chaque étape
-   Éléments (chacun : id, type, puis sa géométrie dans `large` et dans `etroit` ; absent d'une disposition = pas dessiné) :
+   Éléments (chacun : id, type, puis sa géométrie dans `large`) :
      section  {texte, couleur}                              géométrie {x, y}
      bloc     {fonction, composant, stock?, couleur}        géométrie {x, y, l}        (le composant SOUS le bloc)
      absent   {fonction, raison}                            géométrie {x, y, l}        (pointillés grisés, n°131)
@@ -743,14 +750,15 @@ svg .chx-jeton{pointer-events:none}
    Étapes : actifs [ids] (mis en valeur ; les autres en retrait), tous (rien en retrait), flux [ids ; « -id » à rebours]
    (des grains d'énergie circulent), jetons [{texte (ou fonction du temps), chemin [ids de flèches], periode, fixe}]
    (un message porté le long des flèches ; entre deux flèches, il traverse le bloc ; fixe : sa place dans l'image fixe,
-   une fraction du trajet ou [x, y] à côté de la flèche, ou {large: …, etroit: …}), vise [ids] (la zone à montrer
-   dans la boîte qui défile, en disposition étroite ; par défaut les actifs).
+   une fraction du trajet ou [x, y] à côté de la flèche, ou {large: …}), vise [ids] (la zone à amener au milieu
+   de la boîte quand elle défile ; par défaut les actifs).
 
    API : ChainePasAPas(svg, declaration, {boite, decor, apres}) → {entrer(n), maj(dt, n, t), fixe(n), dispo(), rendre()}
-     boite : l'élément qui contient le dessin (sa largeur choisit la disposition ; il défile en disposition étroite) ;
-     decor(calque, dispo) : la page dessine ce qui lui est propre (le ciel, le parking…) dans un calque sous la chaîne ;
-     apres(n) : appelé quand la disposition change (le dessin a été refait), pour remettre le décor à l'étape n.
-   Le texte d'un élément « texte » peut avoir une taille par disposition : taille: {large: 52, etroit: 30}.
+     boite : l'élément qui contient le dessin (il défile de côté quand le dessin est plus large que lui) ;
+     decor(calque, dispo, defile) : la page dessine ce qui lui est propre (le ciel, le parking…) dans un calque sous la
+       chaîne ; defile dit si la boîte défile de côté (la page peut alors garder une scène sous les yeux, hors du dessin) ;
+     apres(n) : appelé quand le dessin a été refait, pour remettre le décor à l'étape n.
+   Le texte d'un élément « texte » peut avoir sa taille : taille: {large: 52}.
    Couleurs (n°120, les mêmes que les schémas fixes) : CONVERTIR #c68ef2, ALIMENTER/STOCKER #ffd66b, DISTRIBUER #61dafb ;
    flux d'énergie #ffb454, d'information #61dafb, ordre #81fba1 en pointillés. */
 (function(){
@@ -763,11 +771,11 @@ svg .chx-jeton{pointer-events:none}
   var DEFAUT = {
     large:  {tailles: {section: 23, fonction: 23, composant: 21, stock: 20, fleche: 20, texte: 22, jeton: 20},
              bloc: {h: 76, rx: 12, trait: 3, ecart: 14, interligne: 7, halo: 16},
-             particule: {r: 6, pas: 64, v: 150}, jeton: {h: 30, marge: 14}},
-    etroit: {tailles: {section: 14, fonction: 16, composant: 14, stock: 13, fleche: 13, texte: 15, jeton: 13},
-             bloc: {h: 40, rx: 8, trait: 2.4, ecart: 6, interligne: 4, halo: 10},
-             particule: {r: 3.4, pas: 28, v: 62}, jeton: {h: 21, marge: 9}}
+             particule: {r: 6, pas: 64, v: 150}, jeton: {h: 30, marge: 14}}
   };
+  // n°376 : le dessin ne défile pas tant que son plus petit texte garde PLANCHER px (règle du skill des chaînes) ;
+  // plus étroit, il prend la largeur où ce texte fait LISIBLE px, et la boîte défile de côté.
+  var PLANCHER = 10, LISIBLE = 12;
 
   function cree(nom, attrs, parent){
     var e = document.createElementNS(NS, nom);
@@ -807,10 +815,24 @@ svg .chx-jeton{pointer-events:none}
     var calqueGrains = null, calqueJetons = null, calqueDecor = null;
     var grains = [], jetons = [];
 
-    function choisir(){
-      var w = boite ? boite.clientWidth : 0;
-      if (!w) return dispo || "large";                    // caché (séance fermée) : on garde la disposition
-      return w < (decl.seuil || 820) ? "etroit" : "large";
+    function choisir(){ return "large"; }                // une seule disposition, en ligne (n°376)
+    // La largeur où le plus petit texte du dessin fait `px` pixels.
+    function largeurLisible(px){
+      var T = P ? P.tailles : DEFAUT.large.tailles, mini = Infinity, k;
+      for (k in T) if (T[k] > 0) mini = Math.min(mini, T[k]);
+      ELEMENTS.forEach(function(e){ var g = e.large; if (g && g.taille > 0) mini = Math.min(mini, g.taille); });
+      return Math.ceil(decl.large.vue[2] * px / mini);
+    }
+    function ajuster(){
+      if (!boite) return;
+      var w = boite.clientWidth, L = largeurLisible(decl.lisible || LISIBLE);
+      if (!w) return;
+      var defile = w < largeurLisible(PLANCHER) - 1;
+      svg.style.width = defile ? L + "px" : "";
+      svg.style.maxWidth = defile ? "none" : "";
+      boite.classList.toggle("chx-defile", defile);
+      if (defile && window.ChaineEnLigne) window.ChaineEnLigne.suivre(boite);
+      if (boite._celMaj) boite._celMaj();
     }
     function texteDe(def, geo, cle){                       // mêmes mots dans les deux dispositions, coupés autrement
       var base = def[cle];
@@ -841,11 +863,11 @@ svg .chx-jeton{pointer-events:none}
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       svg.setAttribute("viewBox", D.vue.join(" "));
       svg.setAttribute("data-dispo", dispo);
-      if (boite) { boite.classList.toggle("chx-etroite", dispo === "etroit"); if (D.max) boite.style.setProperty("--chx-max", D.max + "px"); }
+      ajuster();
       var defs = cree("defs", {}, svg);
       Object.keys(NATURE).forEach(function(n){
-        var m = cree("marker", {id: prefixe + n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: dispo === "etroit" ? 8 : 12,
-                                markerHeight: dispo === "etroit" ? 8 : 12, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse"}, defs);
+        var m = cree("marker", {id: prefixe + n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 12,
+                                markerHeight: 12, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse"}, defs);
         cree("path", {d: "M0 0L10 5L0 10Z", fill: NATURE[n]}, m);
       });
       cree("rect", {"class": "chx-papier", x: D.vue[0], y: D.vue[1], width: D.vue[2], height: D.vue[3], fill: PAPIER}, svg);
@@ -861,7 +883,7 @@ svg .chx-jeton{pointer-events:none}
         groupes[def.id] = g; geos[def.id] = geo;
         dessiner(def, geo, g);
       });
-      if (opts.decor) opts.decor(calqueDecor, dispo);
+      if (opts.decor) opts.decor(calqueDecor, dispo, !!(boite && boite.classList.contains("chx-defile")));
       appliquer(etape, true);
     }
 
@@ -873,10 +895,10 @@ svg .chx-jeton{pointer-events:none}
         var l = geo.l, h = B.h, cx = geo.x + l / 2, abs = def.type === "absent", c = abs ? GRIS : def.couleur;
         if (!abs) cree("rect", {"class": "chx-halo", x: geo.x, y: geo.y, width: l, height: h, rx: B.rx, fill: "none", stroke: c, "stroke-width": B.halo}, g);
         cree("rect", {"class": "chx-cadre", x: geo.x, y: geo.y, width: l, height: h, rx: B.rx, fill: abs ? "none" : FOND, stroke: c,
-                      "stroke-width": B.trait, "stroke-dasharray": abs ? (dispo === "etroit" ? "5 4" : "8 6") : null}, g);
+                      "stroke-width": B.trait, "stroke-dasharray": abs ? "8 6" : null}, g);
         var f = texteDe(def, geo, "fonction"), nf = String(f).split("\n").length;
         lignes(g, cx, geo.y + h / 2 + T.fonction * .36 - (nf - 1) * (T.fonction + 2) / 2, f,
-               {fill: c, "font-weight": 700, "text-anchor": "middle", "letter-spacing": dispo === "etroit" ? ".02em" : null}, T.fonction, 2);
+               {fill: c, "font-weight": 700, "text-anchor": "middle", "letter-spacing": null}, T.fonction, 2);
         var y = geo.y + h + B.ecart + T.composant;
         var sous = texteDe(def, geo, abs ? "raison" : "composant");
         if (sous) {
@@ -889,7 +911,7 @@ svg .chx-jeton{pointer-events:none}
         chemins[def.id] = troncons(pts);
         cree("path", {"class": "chx-trait", d: "M" + pts.map(function(p){ return p[0] + " " + p[1]; }).join(" L"), fill: "none",
                       stroke: coul, "stroke-width": B.trait, "stroke-linejoin": "round",
-                      "stroke-dasharray": def.pointilles ? (dispo === "etroit" ? "6 4" : "8 6") : null,
+                      "stroke-dasharray": def.pointilles ? "8 6" : null,
                       "marker-end": "url(#" + prefixe + (def.nature || "energie") + ")",
                       "marker-start": def.double ? "url(#" + prefixe + (def.nature || "energie") + ")" : null}, g);
         if (def.texte) lignes(g, geo.ex, geo.ey, texteDe(def, geo, "texte"), {fill: coul, "text-anchor": geo.ancre || "middle"}, geo.taille || T.fleche, 5);
@@ -935,7 +957,7 @@ svg .chx-jeton{pointer-events:none}
         var def = ELEMENTS.filter(function(e){ return e.id === j.chemin[0]; })[0] || {};
         var coul = j.couleur || NATURE[def.nature] || NATURE.information;
         var g = cree("g", {"class": "chx-jeton"}, calqueJetons);
-        var r = cree("rect", {rx: P.jeton.h / 2, height: P.jeton.h, fill: FOND, stroke: coul, "stroke-width": dispo === "etroit" ? 1.6 : 2.4}, g);
+        var r = cree("rect", {rx: P.jeton.h / 2, height: P.jeton.h, fill: FOND, stroke: coul, "stroke-width": 2.4}, g);
         var t = cree("text", {"text-anchor": "middle", fill: coul, "font-weight": 700, "font-size": P.tailles.jeton}, g);
         var J = {def: j, ids: ids, segs: segs, g: g, r: r, t: t, w: 0, lance: -1};
         texteJeton(J, 0);                                  // sa largeur sert à ses bornes
@@ -1020,28 +1042,32 @@ svg .chx-jeton{pointer-events:none}
       });
     }
 
-    // ── Disposition étroite : la boîte défile jusqu'à ce qui se passe ──
+    // ── La boîte défile de côté (téléphone) : elle amène ce qui se passe au milieu ──
     function viser(s){
-      if (dispo !== "etroit" || !boite || boite.scrollHeight <= boite.clientHeight + 2) return;
-      var ids = s.vise || (s.tous ? [] : s.actifs || []), haut = Infinity, bas = -Infinity;
+      if (!boite || boite.scrollWidth <= boite.clientWidth + 2) return;
+      var ids = s.vise || (s.tous ? [] : s.actifs || []), g0 = Infinity, d0 = -Infinity;
       ids.forEach(function(id){
         var g = groupes[id];
         if (!g || g.classList.contains("chx-cache")) return;
-        try { var b = g.getBBox(); haut = Math.min(haut, b.y); bas = Math.max(bas, b.y + b.height); } catch (e) {}
+        try { var b = g.getBBox(); g0 = Math.min(g0, b.x); d0 = Math.max(d0, b.x + b.width); } catch (e) {}
       });
-      var vue = decl[dispo].vue, rs = svg.getBoundingClientRect(), k = rs.width / vue[2];
-      var haut0 = rs.top - boite.getBoundingClientRect().top + boite.scrollTop;   // le haut du dessin, dans la boîte
-      var cible = haut === Infinity ? 0 : haut0 + ((haut + bas) / 2 - vue[1]) * k - boite.clientHeight / 2;
-      cible = Math.max(0, Math.min(boite.scrollHeight - boite.clientHeight, cible));
-      if (boite.scrollTo) boite.scrollTo({top: cible, behavior: calme.matches ? "auto" : "smooth"}); else boite.scrollTop = cible;
+      if (g0 === Infinity) return;                        // rien à viser (tout est montré) : la boîte reste où elle est
+      var vue = decl.large.vue, k = svg.getBoundingClientRect().width / vue[2];
+      var x0 = (g0 - vue[0]) * k, x1 = (d0 - vue[0]) * k;
+      if (window.ChaineEnLigne) { window.ChaineEnLigne.montrer(boite, x0, x1); return; }
+      var cible = Math.max(0, Math.min(boite.scrollWidth - boite.clientWidth, (x0 + x1) / 2 - boite.clientWidth / 2));
+      if (boite.scrollTo) boite.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else boite.scrollLeft = cible;
     }
 
     if (window.ResizeObserver && boite) new ResizeObserver(function(){
-      if (choisir() === dispo) { viser(ETAPES[etape - 1] || {}); return; }   // la boîte s'ouvre ou change de taille
-      // la disposition change : on redessine
-      rendre();                                           // la page redessine son décor (opts.decor), puis l'état
-      if (opts.apres) opts.apres(etape);                  // de l'étape en cours : image fixe ou premier instant
-      if (calme.matches) fixe(etape); else maj(0, etape, 0);
+      var avant = boite.classList.contains("chx-defile");
+      ajuster();                                          // la boîte s'ouvre ou change de taille : défiler ou non
+      if (opts.decor && avant !== boite.classList.contains("chx-defile")) {
+        rendre();                                         // le décor de la page dépend du défilement : on redessine,
+        if (opts.apres) opts.apres(etape);                // puis on remet l'étape en cours (image fixe ou premier instant)
+        if (calme.matches) fixe(etape); else maj(0, etape, 0);
+      }
+      viser(ETAPES[etape - 1] || {});
     }).observe(boite);
     rendre();
 
@@ -1057,7 +1083,7 @@ svg .chx-jeton{pointer-events:none}
   window.ChainePasAPas = ChainePasAPas;
 })();
 </script>
-<!-- chaine-pas-a-pas v1 : fin -->
+<!-- chaine-pas-a-pas v2 : fin -->
 <!-- lecteur-pas-a-pas v1 : début — lecteur commun des animations pas à pas ; source unique : _outils/lecteur_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Lecteur pas à pas commun — source unique : _outils/lecteur_pas_a_pas/lecteur.css (posée par poser.py). */
@@ -2592,7 +2618,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- mode-mission v1 : fin -->
-<!-- chaine-a-completer v1 : début — les étiquettes posées dans le schéma des chaînes ; source unique : _outils/chaine_a_completer/ (poser.py). Ne pas le modifier dans la page. -->
+<!-- chaine-a-completer v2 : début — les étiquettes posées dans le schéma des chaînes ; source unique : _outils/chaine_a_completer/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Chaîne à compléter — source unique : _outils/chaine_a_completer/chaine.css (poser.py). Ne pas la modifier dans une page.
    Les couleurs sont celles des schémas du dépôt (n°120) : CONVERTIR violet, ALIMENTER/STOCKER jaune, DISTRIBUER cyan ;
@@ -2603,6 +2629,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 /* au téléphone, le schéma prend toute la largeur de l'écran : les marges des cartes ne le rétrécissent plus */
 @media (max-width:700px){.cac{width:calc(100vw - 16px);margin-inline:calc(50% - 50vw + 8px);box-sizing:border-box}}
 .cac.cac-pret>.cac-questions{display:none}
+/* n°376 : le cadre du schéma ; au téléphone, le schéma garde une taille lisible et ce cadre défile de côté */
+.cac{grid-template-columns:minmax(0,1fr)}
+.cac-defile{width:100%;max-width:100%;justify-self:stretch;display:flex;justify-content:center}
+.cac-defile.cac-defile-actif{display:block;border-radius:14px}
+.cac-defile.cac-defile-actif>.cac-dessin{max-width:none}
+/* la phrase « fais-la glisser » : au téléphone, le schéma déborde la carte ; elle garde un fond, les bords de la carte ne la traversent pas */
+.cac>.cel-indice{margin:0;padding:5px 10px;background:var(--cac-fond);border-radius:10px;justify-self:stretch}
 .cac-dessin{position:relative;max-width:100%;container-type:inline-size;background:var(--cac-fond);border:1px solid #274a8a;border-radius:14px;overflow:hidden}
 .cac-traits{position:absolute;inset:0;display:block}
 .cac-calque{position:absolute;inset:0}
@@ -2721,9 +2754,8 @@ body.ms .cac-reserve{--cac-bas:84px}
 
    LA PAGE DÉCLARE
      1. Le dessin, une fois par page (le même dessin sert à toutes les étapes) :
-        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, etroit: {vue: [...], max: 520, ...},
-                                           elements: [ ... ]}};
-        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large` et dans `etroit`) :
+        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, elements: [ ... ]}};
+        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large`) :
           titre  {texte, couleur}                       géométrie {x, y}            (le coin haut gauche du texte)
           bloc   {fonction, composant, stock?, couleur} géométrie {x, y, l, tf?}    (le composant SOUS le bloc ; tf : taille de la fonction)
           fleche {nature, texte, double?}               géométrie {points, ex, ey, ancre, lt?}
@@ -2747,7 +2779,7 @@ body.ms .cac-reserve{--cac-bas:84px}
         acquis : {"id.partie": "id du groupe"} — ce que l'élève a trouvé à une étape d'avant reste écrit dans le
                 dessin (sa réponse, en clair ; en pointillés tant qu'il n'a rien posé) : le schéma se bâtit.
         titres : {id: "autre texte"} pour un titre ou un texte à cette étape (« … à construire en séance 3 »).
-        vue    : {etroit: [x, y, l, h]} — recadrer le dessin à cette étape (au téléphone, la seule chaîne travaillée).
+        vue    : {large: [x, y, l, h]} — recadrer le dessin à cette étape.
         reutilisables : une étiquette peut servir plusieurs fois (CONVERTIR, énergie électrique).
      Sans JavaScript, les questions restent visibles : rien ne se perd.
 
@@ -2755,7 +2787,12 @@ body.ms .cac-reserve{--cac-bas:84px}
    les justes restent, les fausses (classe ms-origine) retournent dans la réserve. Le dessin suit leurs marques.
 
    GESTES : toucher une étiquette, puis toucher sa case ; ou la faire glisser ; au clavier, Entrée sur l'étiquette
-   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste). */
+   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste).
+
+   UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
+   doit être horizontale »). Le schéma se lit de gauche à droite sur tous les écrans, comme au brevet. Au téléphone, il
+   garde une taille lisible (son plus petit texte à 12 px) et son cadre défile de côté (_outils/chaine_en_ligne/,
+   posé dans la page) ; la case visée vient au milieu. La disposition en colonne (15/11 au 02/12/2026) n'existe plus. */
 (function(){
   "use strict";
   if (window.ChaineACompleter) return;
@@ -2764,9 +2801,11 @@ body.ms .cac-reserve{--cac-bas:84px}
   var DEFAUT = {
     large:  {seuil: 760, h: 70, rx: 12, ecart: 10, lt: 170, lc: 20,
              tailles: {titre: 22, fonction: 24, composant: 21, stock: 19, fleche: 20, texte: 21}},
-    etroit: {h: 44, rx: 8, ecart: 6, lt: 104, lc: 12, max: 520,
-             tailles: {titre: 14, fonction: 16, composant: 13.5, stock: 12.5, fleche: 13, texte: 14}}
   };
+  // n°376 : le schéma ne défile pas tant que son plus petit texte garde PLANCHER px ; plus étroit, il prend la largeur
+  // où ce texte fait LISIBLE px, et son cadre défile de côté.
+  // Au-dessus de SEUIL px de large (un ordinateur), le schéma ne défile jamais : comme avant le 03/12/2026.
+  var PLANCHER = 10, LISIBLE = 12, SEUIL = 760;
   function $$(s, r){ return [].slice.call((r || D).querySelectorAll(s)); }
   function cree(nom, attrs, parent){ var e = D.createElementNS(NS, nom); for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function el(t, c, h){ var e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
@@ -2808,7 +2847,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     ordre.forEach(function(k){ valeurs(champs[k]).forEach(function(v){ if (etiquettes.indexOf(v) < 0) { etiquettes.push(v); textes[v] = libelle(champs[k], v); } }); });
     function tx(v){ return textes[v] || v; }
     var reutil = !!conf.reutilisables;
-    var dispo = "", k = 1, zone, svg, calque, reserve, msg, papier;
+    var dispo = "", k = 1, zone, defile, svg, calque, reserve, msg, papier;
 
     racine.classList.add("cac-pret");
     zone = el("div", "cac-dessin"); zone.setAttribute("role", corrige ? "img" : "group");
@@ -2818,8 +2857,10 @@ body.ms .cac-reserve{--cac-bas:84px}
     reserve = el("div", "cac-reserve");
     papier = el("p", "cac-papier pp-papier");
     var q = racine.querySelector(".cac-questions");
-    if (corrige) { racine.appendChild(zone); msg.hidden = reserve.hidden = papier.hidden = true; }
-    else { racine.insertBefore(zone, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
+    defile = el("div", "cac-defile"); defile.appendChild(zone);         // le cadre qui défile de côté au téléphone (n°376)
+    defile.setAttribute("data-cel-nom", corrige ? "Le schéma corrigé, qui défile de côté" : "Le schéma à compléter, qui défile de côté");
+    if (corrige) { racine.appendChild(defile); msg.hidden = reserve.hidden = papier.hidden = true; }
+    else { racine.insertBefore(defile, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
     papier.innerHTML = "<b>Les étiquettes à écrire dans les cases" + (reutil ? " (une étiquette peut servir plusieurs fois)" : "") + "&nbsp;:</b> " + etiquettes.map(function(v){ return esc(tx(v)); }).join(" · ");
 
     function correspond(m, e, partie){
@@ -2837,13 +2878,20 @@ body.ms .cac-reserve{--cac-bas:84px}
 
     function rendre(){
       var w = racine.clientWidth; if (!w) return;
-      var nd = w >= (dessin.seuil || DEFAUT.large.seuil) && dessin.large ? "large" : "etroit";
-      var G = fusion(DEFAUT[nd], dessin[nd]); G.tailles = fusion(DEFAUT[nd].tailles, (dessin[nd] || {}).tailles);
-      var V = (conf.vue && conf.vue[nd]) || G.vue, larg = nd === "etroit" ? Math.min(w, G.max) : w;
+      var nd = "large";                                   // une seule disposition, en ligne (n°376)
+      var G = fusion(DEFAUT.large, dessin.large); G.tailles = fusion(DEFAUT.large.tailles, (dessin.large || {}).tailles);
+      var V = (conf.vue && conf.vue.large) || G.vue, mini = Infinity, t;
+      for (t in G.tailles) if (G.tailles[t] > 0) mini = Math.min(mini, G.tailles[t]);
+      /* trop étroit pour un texte de 10 px, le dessin prend la largeur où son plus petit texte fait 12 px, et son cadre défile */
+      var place = defile.clientWidth || w, deborde = place < Math.min(SEUIL, Math.ceil(V[2] * PLANCHER / mini)) - 1;
+      var larg = deborde ? Math.ceil(V[2] * LISIBLE / mini) : place;
       k = larg / V[2]; dispo = nd;
-      zone.className = "cac-dessin cac-" + nd;
+      zone.className = "cac-dessin cac-large cel-contenu";
       /* le dessin se règle sur sa largeur (unités de conteneur) : il garde ses proportions à l'écran comme sur le papier */
-      zone.style.width = nd === "etroit" ? "min(100%, " + G.max + "px)" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      zone.style.width = deborde ? larg + "px" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      defile.classList.toggle("cac-defile-actif", deborde);
+      if (deborde && window.ChaineEnLigne) window.ChaineEnLigne.suivre(defile);
+      if (defile._celMaj) defile._celMaj();
       zone.innerHTML = "";
       svg = cree("svg", {viewBox: V.join(" "), width: "100%", height: "100%", "aria-hidden": "true", focusable: "false", "class": "cac-traits"}, zone);
       var defs = cree("defs", {}, svg);
@@ -2942,7 +2990,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     }
     function dire(t){ msg.textContent = t || ""; }
     function premiereVide(){ var c = ordre.filter(function(x){ return !lireV(champs[x]); })[0]; return c ? zone.querySelector('[data-cle="' + c + '"]') : null; }
-    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "nearest"}); }
+    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "center"}); }
     function poser(cle, v){
       var f = champs[cle]; if (!f || etat(f) === "juste") return;
       if (!reutil && v) ordre.forEach(function(o){ if (o !== cle && lireV(champs[o]) === v && etat(champs[o]) !== "juste") { ecrire(champs[o], null); champs[o].classList.remove("ms-faux"); } });
@@ -3042,7 +3090,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   window.addEventListener("load", function(){ $$(".cac").forEach(function(r){ if (r._cac) r._cac.rendre(); }); });
 })();
 </script>
-<!-- chaine-a-completer v1 : fin -->
+<!-- chaine-a-completer v2 : fin -->
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
@@ -3287,6 +3335,93 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.css, posée par poser.py.
+   Une chaîne se lit de gauche à droite sur tous les écrans : quand elle est plus large que l'écran, elle garde sa
+   taille et son cadre (.cel) défile de côté ; la page, elle, ne défile pas (n°370). */
+.cel{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;max-width:100%}
+.cel:focus-visible{outline:3px solid #61dafb;outline-offset:-3px}
+/* ce qui dépasse se devine : le bord du côté où la chaîne continue s'estompe (pas quand le cadre a le focus) */
+.cel.cel-d{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.cel.cel-g{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+.cel.cel-g.cel-d{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+                 mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.cel:focus-visible{-webkit-mask-image:none;mask-image:none}
+.cel-indice{display:none;margin:4px 0 10px;font-size:.88em;line-height:1.35;color:var(--sub,#9aa5b8)}
+.cel.cel-deborde+.cel-indice{display:block}
+@media print{
+  .cel{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .cel>svg,.cel>.cel-contenu{min-width:0!important;width:100%!important}
+  .cel-indice{display:none!important}
+}
+</style>
+<script>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.js, posée par poser.py.
+   Ne pas la modifier dans une page.
+
+   Pascal, 03/12/2026 : « adopter une seule convention, la chaîne d'énergie doit être horizontale : si on leur montre
+   des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi faire ». Une chaîne se lit donc
+   de gauche à droite partout, comme au brevet et dans les manuels, téléphone compris. Au téléphone, elle garde une
+   taille lisible et son cadre défile de côté.
+
+   Ce script prend chaque cadre `.cel` de la page (ou celui qu'un moteur lui confie) :
+     · il le rend atteignable au clavier (tabindex 0, rôle « region », un nom) : on le fait défiler avec les flèches ;
+     · il pose dessous une phrase, visible seulement quand la chaîne dépasse : « fais-la glisser, ou tourne ton
+       téléphone » ;
+     · il marque le côté où la chaîne continue (classes cel-g, cel-d : le bord s'estompe).
+   API : ChaineEnLigne.suivre(cadre) ; ChaineEnLigne.montrer(cadre, x0, x1) amène la plage [x0, x1] (en px, dans le
+   contenu du cadre) au milieu, en douceur sauf sous « mouvement réduit » ; ChaineEnLigne.tout(racine). */
+(function(){
+  "use strict";
+  if (window.ChaineEnLigne) return;
+  var INDICE = "⟷ La chaîne est plus large que ton écran : fais-la glisser de côté, ou tourne ton téléphone pour la voir en entier.";
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+
+  function suivre(f){
+    if (!f || f._cel) return;
+    f._cel = true;
+    f.classList.add("cel");
+    if (!f.hasAttribute("tabindex")) f.tabIndex = 0;
+    if (!f.getAttribute("role")) f.setAttribute("role", "region");
+    if (!f.getAttribute("aria-label") && !f.getAttribute("aria-labelledby"))
+      f.setAttribute("aria-label", f.getAttribute("data-cel-nom") || "Le schéma des chaînes, qui défile de côté");
+    var p = f.nextElementSibling;
+    if (!p || !p.classList.contains("cel-indice")) {
+      p = document.createElement("p"); p.className = "cel-indice"; p.textContent = INDICE;
+      f.parentNode.insertBefore(p, f.nextSibling);
+    }
+    function maj(){
+      var deborde = f.scrollWidth > f.clientWidth + 2;
+      f.classList.toggle("cel-deborde", deborde);
+      f.classList.toggle("cel-g", deborde && f.scrollLeft > 2);
+      f.classList.toggle("cel-d", deborde && f.scrollLeft + f.clientWidth < f.scrollWidth - 2);
+    }
+    f.addEventListener("scroll", maj, {passive: true});
+    if (window.ResizeObserver) { var ro = new ResizeObserver(maj); ro.observe(f); if (f.firstElementChild) ro.observe(f.firstElementChild); }
+    else window.addEventListener("resize", maj);
+    f._celMaj = maj;
+    maj();
+  }
+
+  function montrer(f, x0, x1){
+    if (!f || f.scrollWidth <= f.clientWidth + 2) return;
+    var cible = Math.max(0, Math.min(f.scrollWidth - f.clientWidth, (x0 + x1) / 2 - f.clientWidth / 2));
+    if (Math.abs(cible - f.scrollLeft) < 2) return;
+    if (f.scrollTo) f.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else f.scrollLeft = cible;
+  }
+
+  function tout(racine){ [].forEach.call((racine || document).querySelectorAll(".cel"), suivre); }
+
+  window.ChaineEnLigne = {suivre: suivre, montrer: montrer, tout: tout, indice: INDICE};
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ tout(); });
+  else tout();
+})();
+</script>
+<!-- chaine-en-ligne : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3790,7 +3925,7 @@ body.ms details.epingle{display:none!important}
     <div class="exo">
       <h4>a) Qui fait quoi ? Pose chaque fonction dans son bloc</h4>
       <p>Les constituants sont écrits sous les blocs. <br>Pose dans chaque bloc la fonction que son constituant assure. <br>Une étiquette ne va dans aucun bloc.</p>
-<div class="cac" data-cac='{"dessin": "lampadaire", "cases": {"convertir-panneau.fonction": "e2_f1", "alimenter.fonction": "e2_f2", "stocker.fonction": "e2_f3", "distribuer.fonction": "e2_f4", "convertir-led.fonction": "e2_f5"}, "vides": ["g:information", "entree.texte", "conv-alim.texte", "alim-dist.texte", "dist-conv.texte", "sortie.texte", "charge.texte", "stocker.stock"], "titres": {"titre-info": "CHAÎNE D’INFORMATION — tu la construiras en séance 3"}, "reutilisables": true, "vue": {"etroit": [0, 400, 380, 580]}, "nom": "Les deux chaînes du lampadaire : les fonctions à poser dans les blocs du bas"}'>
+<div class="cac" data-cac='{"dessin": "lampadaire", "cases": {"convertir-panneau.fonction": "e2_f1", "alimenter.fonction": "e2_f2", "stocker.fonction": "e2_f3", "distribuer.fonction": "e2_f4", "convertir-led.fonction": "e2_f5"}, "vides": ["g:information", "entree.texte", "conv-alim.texte", "alim-dist.texte", "dist-conv.texte", "sortie.texte", "charge.texte", "stocker.stock"], "titres": {"titre-info": "CHAÎNE D’INFORMATION — tu la construiras en séance 3"}, "reutilisables": true, "nom": "Les deux chaînes du lampadaire : les fonctions à poser dans les blocs du bas"}'>
 <div class="cac-questions">
 <fieldset class="qcm-groupe" id="e2_f1">
   <legend>Quelle fonction remplit le panneau solaire ?</legend>
@@ -3836,7 +3971,7 @@ body.ms details.epingle{display:none!important}
 </div>
       <h4>b) Sous quelle forme voyage l'énergie ? Pose-la sur les flèches</h4>
       <p>Les fonctions que tu as posées restent dans les blocs. <br>Pose sur chaque flèche la forme de l'énergie qui y passe. <br>Sous la batterie, pose la forme sous laquelle elle garde l'énergie.</p>
-<div class="cac" data-cac='{"dessin": "lampadaire", "cases": {"entree.texte": "e2_n1", "conv-alim.texte": "e2_n2", "stocker.stock": "e2_n3", "alim-dist.texte": "e2_n4", "dist-conv.texte": "e2_n5", "sortie.texte": "e2_n6"}, "acquis": {"convertir-panneau.fonction": "e2_f1", "alimenter.fonction": "e2_f2", "stocker.fonction": "e2_f3", "distribuer.fonction": "e2_f4", "convertir-led.fonction": "e2_f5"}, "vides": ["g:information", "charge.texte"], "titres": {"titre-info": "CHAÎNE D’INFORMATION — tu la construiras en séance 3"}, "reutilisables": true, "vue": {"etroit": [0, 400, 380, 580]}, "nom": "Les deux chaînes du lampadaire : les formes d&#x27;énergie à poser sur les flèches du bas"}'>
+<div class="cac" data-cac='{"dessin": "lampadaire", "cases": {"entree.texte": "e2_n1", "conv-alim.texte": "e2_n2", "stocker.stock": "e2_n3", "alim-dist.texte": "e2_n4", "dist-conv.texte": "e2_n5", "sortie.texte": "e2_n6"}, "acquis": {"convertir-panneau.fonction": "e2_f1", "alimenter.fonction": "e2_f2", "stocker.fonction": "e2_f3", "distribuer.fonction": "e2_f4", "convertir-led.fonction": "e2_f5"}, "vides": ["g:information", "charge.texte"], "titres": {"titre-info": "CHAÎNE D’INFORMATION — tu la construiras en séance 3"}, "reutilisables": true, "nom": "Les deux chaînes du lampadaire : les formes d&#x27;énergie à poser sur les flèches du bas"}'>
 <div class="cac-questions">
 <fieldset class="qcm-groupe" id="e2_n1">
   <legend>Sous quelle forme l'énergie entre-t-elle dans le panneau solaire ?</legend>
@@ -4899,8 +5034,8 @@ body.ms details.epingle{display:none!important}
       <br>Une partie de l'énergie se perd en chaleur&nbsp;: le moteur chauffe.</p>
       <p>On dit aussi «&nbsp;mécanique&nbsp;» à la sortie du moteur&nbsp;: c'est le mot qui couvre le mouvement (cinétique)
       et la hauteur (potentielle).</p>
-      <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:460px;text-align:center">
-          <img class="figure" src="Images/chaine_ventilateur_corrige.svg" alt="Chaîne d'énergie du ventilateur, de haut en bas : énergie électrique du réseau ; ALIMENTER, la prise et le câble ; DISTRIBUER, l'interrupteur et le sélecteur de vitesse ; CONVERTIR, le moteur électrique, avec de la chaleur perdue ; TRANSMETTRE, l'axe et l'hélice ; à la sortie, brasser l'air." loading="lazy" style="max-width:100%;height:auto">
+      <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:860px;text-align:center">
+          <img class="figure" src="Images/chaine_ventilateur_corrige.svg" alt="Chaîne d'énergie du ventilateur, de gauche à droite : énergie électrique du réseau ; ALIMENTER, la prise et le câble ; DISTRIBUER, l'interrupteur et le sélecteur de vitesse ; CONVERTIR, le moteur électrique, avec de l'énergie thermique perdue (le moteur chauffe) ; TRANSMETTRE, l'axe et l'hélice ; à la sortie, brasser l'air." loading="lazy" style="max-width:100%;height:auto">
           <figcaption style="font-size:.9em">L'exemple 1, dessiné&nbsp;: la fonction dans le bloc, le composant dessous, la forme d'énergie sur chaque flèche.</figcaption>
           <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/chaine_ventilateur_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
         </figure>
@@ -6254,10 +6389,10 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
      actifs: ["entree", "convertir-panneau", "conv-alim", "alimenter", "charge", "stocker"], flux: ["entree", "conv-alim", "charge"]},
     {t: "Le soir", p: "Le soir, la lumière baisse. Le capteur de luminosité <b>acquiert</b> la luminosité : il la mesure, de 80 lux à 10 lux, et envoie sa mesure à la carte.",
      d: "Le ciel s'assombrit ; la luminosité passe de 80 lux à 10 lux. En haut, dans la chaîne d'information, le bloc ACQUÉRIR, le capteur de luminosité, envoie sa mesure par la flèche Mesures vers le bloc TRAITER.",
-     actifs: ["acquerir", "mesures"], jetons: [{texte: function(t){ return lux(t) + " lux"; }, chemin: ["mesures"], periode: 1.9, fixe: {large: [475, 194], etroit: .6}}]},
+     actifs: ["acquerir", "mesures"], jetons: [{texte: function(t){ return lux(t) + " lux"; }, chemin: ["mesures"], periode: 1.9, fixe: {large: [475, 194]}}]},
     {t: "Un passant", p: "Quelqu'un passe sur le parking. Le détecteur de mouvement <b>acquiert</b> ce passage et l'envoie, lui aussi, à la carte.",
      d: "Un piéton entre sur le parking, sous le lampadaire. Le bloc ACQUÉRIR, le détecteur de mouvement, envoie l'information « passage » par la flèche Mesures vers le bloc TRAITER.",
-     actifs: ["acquerir", "mesures"], jetons: [{texte: "passage", chemin: ["mesures"], periode: 2.2, fixe: {large: [475, 194], etroit: .6}}]},
+     actifs: ["acquerir", "mesures"], jetons: [{texte: "passage", chemin: ["mesures"], periode: 2.2, fixe: {large: [475, 194]}}]},
     {t: "À ton avis ?", p: "Il fait nuit, et quelqu'un passe. <b>Que va faire la carte ?</b> Choisis ta réponse avant de continuer.",
      d: "Sous le bloc TRAITER, la carte électronique, un grand point d'interrogation : que va-t-elle décider ?",
      actifs: ["traiter", "question"]},
@@ -6266,7 +6401,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
      actifs: ["traiter", "verdict"]},
     {t: "L'ordre descend", p: "La carte <b>communique</b> sa décision : l'ordre d'allumage sort par sa sortie de commande et <b>descend</b> vers l'interrupteur commandé.",
      d: "Un message « allumer » part du bloc TRAITER par la flèche Décision, traverse le bloc COMMUNIQUER, la sortie de commande de la carte, puis descend par la flèche verte en pointillés, l'ordre d'allumage, jusqu'au bloc DISTRIBUER, en bas.",
-     actifs: ["decision", "communiquer", "ordre", "distribuer"], jetons: [{texte: "allumer", chemin: ["decision", "ordre"], couleur: "#81fba1", fixe: {large: [879, 340], etroit: .03}}]},
+     actifs: ["decision", "communiquer", "ordre", "distribuer"], jetons: [{texte: "allumer", chemin: ["decision", "ordre"], couleur: "#81fba1", fixe: {large: [879, 340]}}]},
     {t: "L'interrupteur distribue", p: "L'interrupteur commandé reçoit l'ordre : il <b>distribue</b> l'énergie électrique de la batterie vers le bloc de LED.",
      d: "La nuit, le panneau ne reçoit plus de lumière. L'énergie électrique sort de la batterie, bloc STOCKER, passe par le régulateur, bloc ALIMENTER, puis par le bloc DISTRIBUER, l'interrupteur commandé, et va vers le bloc de LED.",
      actifs: ["stocker", "charge", "alimenter", "alim-dist", "distribuer", "dist-conv"], flux: ["-charge", "alim-dist", "dist-conv"]},
@@ -6279,67 +6414,56 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
   ];
   var N = SCENES.length;
   var CYAN = "#61dafb", VIOLET = "#c68ef2", JAUNE = "#ffd66b", VERT = "#81fba1", ORANGE = "#ffb454";
-  // Les deux dispositions : « large » reprend le schéma fixe (Images/chaines_energie_information_lampadaire.svg) ;
-  // « etroit » le range en colonne, l'information en haut, l'énergie en bas, l'ordre qui descend.
+  // Une seule disposition, en ligne (n°376, 03/12/2026) : elle reprend le schéma fixe
+  // (Images/chaines_energie_information_lampadaire.svg). Au téléphone, la boîte défile de côté.
   var CHAINE = {
-    seuil: 820,
     large: {vue: [0, 58, 1600, 776]},
-    etroit: {vue: [0, 78, 384, 998], max: 520},
     etapes: SCENES,
     elements: [
       {id: "titre-info", type: "section", garde: true, texte: "CHAÎNE D’INFORMATION — en haut (elle décide)", couleur: CYAN,
-       large: {x: 35, y: 95}, etroit: {x: 16, y: 96, texte: "CHAÎNE D’INFORMATION —\nen haut (elle décide)"}},
+       large: {x: 35, y: 95}},
       {id: "acquerir", type: "bloc", fonction: "ACQUÉRIR", composant: "Capteur de luminosité\nDétecteur de mouvement", couleur: CYAN,
-       large: {x: 160, y: 125, l: 210}, etroit: {x: 106, y: 128, l: 140}},
+       large: {x: 160, y: 125, l: 210}},
       {id: "traiter", type: "bloc", fonction: "TRAITER", composant: "Carte électronique\nSi nuit et passage : allumer", couleur: VIOLET,
-       large: {x: 590, y: 125, l: 250}, etroit: {x: 106, y: 272, l: 140}},
+       large: {x: 590, y: 125, l: 250}},
       {id: "communiquer", type: "bloc", fonction: "COMMUNIQUER", composant: "Sortie de commande\nde la carte", couleur: VERT,
-       large: {x: 1060, y: 125, l: 240}, etroit: {x: 101, y: 416, l: 150, composant: "Sortie de commande de la carte"}},
+       large: {x: 1060, y: 125, l: 240}},
       {id: "mesures", type: "fleche", nature: "information", texte: "Mesures",
-       large: {points: [[370, 163], [580, 163]], ex: 475, ey: 134},
-       etroit: {points: [[176, 216], [176, 268]], ex: 166, ey: 246, ancre: "end", jeton: [42, 0]}},
+       large: {points: [[370, 163], [580, 163]], ex: 475, ey: 134}},
       {id: "decision", type: "fleche", nature: "information", texte: "Décision",
-       large: {points: [[840, 163], [1050, 163]], ex: 945, ey: 134},
-       etroit: {points: [[176, 360], [176, 412]], ex: 166, ey: 390, ancre: "end", jeton: [42, 0]}},
-      {id: "question", type: "texte", texte: "?", couleur: JAUNE, gras: true, taille: {large: 52, etroit: 30}, de: 4, a: 4,
-       large: {x: 715, y: 324}, etroit: {x: 284, y: 306}},
+       large: {points: [[840, 163], [1050, 163]], ex: 945, ey: 134}},
+      {id: "question", type: "texte", texte: "?", couleur: JAUNE, gras: true, taille: {large: 52}, de: 4, a: 4,
+       large: {x: 715, y: 324}},
       {id: "verdict", type: "texte", texte: "nuit ✓ · passage ✓ → allumer", couleur: VIOLET, gras: true, de: 5, a: 5,
-       large: {x: 715, y: 306}, etroit: {x: 190, y: 380, ancre: "start", texte: "nuit ✓ · passage ✓\n→ allumer"}},
+       large: {x: 715, y: 306}},
       {id: "ordre", type: "fleche", nature: "ordre", pointilles: true, texte: "Ordre d’allumage : l’ordre descend",
-       large: {points: [[1180, 278], [1180, 315], [945, 315], [945, 398]], ex: 1195, ey: 303, ancre: "start"},
-       etroit: {points: [[101, 436], [40, 436], [40, 844], [103, 844]], ex: 52, ey: 508, ancre: "start"}},
+       large: {points: [[1180, 278], [1180, 315], [945, 315], [945, 398]], ex: 1195, ey: 303, ancre: "start"}},
       {id: "titre-energie", type: "section", garde: true, texte: "CHAÎNE D’ÉNERGIE — en bas (elle obéit)", couleur: ORANGE,
-       large: {x: 35, y: 352}, etroit: {x: 52, y: 534, texte: "CHAÎNE D’ÉNERGIE —\nen bas (elle obéit)"}},
+       large: {x: 35, y: 352}},
       {id: "entree", type: "fleche", nature: "energie", texte: "Énergie lumineuse",
-       large: {points: [[15, 448], [145, 448]], ex: 76, ey: 388, texte: "Énergie\nlumineuse"},
-       etroit: {points: [[176, 564], [176, 600]], ex: 166, ey: 578, ancre: "end", texte: "Énergie\nlumineuse"}},
+       large: {points: [[15, 448], [145, 448]], ex: 76, ey: 388, texte: "Énergie\nlumineuse"}},
       {id: "convertir-panneau", type: "bloc", fonction: "CONVERTIR", composant: "Panneau solaire", couleur: VIOLET,
-       large: {x: 155, y: 410, l: 210}, etroit: {x: 106, y: 604, l: 140}},
+       large: {x: 155, y: 410, l: 210}},
       {id: "conv-alim", type: "fleche", nature: "energie", texte: "Énergie électrique",
-       large: {points: [[365, 448], [500, 448]], ex: 432.5, ey: 388, texte: "Énergie\nélectrique"},
-       etroit: {points: [[176, 674], [176, 710]], ex: 166, ey: 688, ancre: "end", texte: "Énergie\nélectrique"}},
+       large: {points: [[365, 448], [500, 448]], ex: 432.5, ey: 388, texte: "Énergie\nélectrique"}},
       {id: "alimenter", type: "bloc", fonction: "ALIMENTER", composant: "Régulateur de charge", couleur: JAUNE,
-       large: {x: 510, y: 410, l: 210}, etroit: {x: 106, y: 714, l: 140}},
+       large: {x: 510, y: 410, l: 210}},
       {id: "charge", type: "fleche", nature: "stock", double: true, texte: "Énergie électrique\nCharge / décharge",
-       large: {points: [[720, 470], [780, 470], [780, 688], [720, 688]], ex: 795, ey: 600, ancre: "start"},
-       etroit: {points: [[247, 734], [334, 734], [334, 784]], ex: 256, ey: 706, ancre: "start", taille: 12.5}},
+       large: {points: [[720, 470], [780, 470], [780, 688], [720, 688]], ex: 795, ey: 600, ancre: "start"}},
       {id: "stocker", type: "bloc", fonction: "STOCKER", composant: "Batterie", stock: "Énergie chimique stockée", couleur: JAUNE,
-       large: {x: 510, y: 650, l: 210, stock: "Énergie chimique\nstockée"}, etroit: {x: 288, y: 788, l: 92, stock: "Énergie\nchimique\nstockée"}},
+       large: {x: 510, y: 650, l: 210, stock: "Énergie chimique\nstockée"}},
       {id: "alim-dist", type: "fleche", nature: "energie", texte: "Énergie électrique",
-       large: {points: [[720, 448], [830, 448]], ex: 775, ey: 388, texte: "Énergie\nélectrique"},
-       etroit: {points: [[176, 784], [176, 820]], ex: 166, ey: 798, ancre: "end", texte: "Énergie\nélectrique"}},
+       large: {points: [[720, 448], [830, 448]], ex: 775, ey: 388, texte: "Énergie\nélectrique"}},
       {id: "distribuer", type: "bloc", fonction: "DISTRIBUER", composant: "Interrupteur commandé", couleur: CYAN,
-       large: {x: 840, y: 410, l: 210}, etroit: {x: 106, y: 824, l: 140}},
+       large: {x: 840, y: 410, l: 210}},
       {id: "dist-conv", type: "fleche", nature: "energie", texte: "Énergie électrique",
-       large: {points: [[1050, 448], [1185, 448]], ex: 1117.5, ey: 388, texte: "Énergie\nélectrique"},
-       etroit: {points: [[176, 894], [176, 930]], ex: 166, ey: 908, ancre: "end", texte: "Énergie\nélectrique"}},
+       large: {points: [[1050, 448], [1185, 448]], ex: 1117.5, ey: 388, texte: "Énergie\nélectrique"}},
       {id: "convertir-led", type: "bloc", fonction: "CONVERTIR", composant: "Bloc de LED", couleur: VIOLET,
-       large: {x: 1195, y: 410, l: 210}, etroit: {x: 106, y: 934, l: 140}},
+       large: {x: 1195, y: 410, l: 210}},
       {id: "sortie", type: "fleche", nature: "energie", texte: "Énergie lumineuse",
-       large: {points: [[1405, 448], [1555, 448]], ex: 1480, ey: 388, texte: "Énergie\nlumineuse"},
-       etroit: {points: [[176, 1004], [176, 1040]], ex: 166, ey: 1018, ancre: "end", texte: "Énergie\nlumineuse"}},
+       large: {points: [[1405, 448], [1555, 448]], ex: 1480, ey: 388, texte: "Énergie\nlumineuse"}},
       {id: "eclairer", type: "texte", texte: "Éclairer la zone", gras: true,
-       large: {x: 1480, y: 500, texte: "Éclairer\nla zone"}, etroit: {x: 176, y: 1062}}
+       large: {x: 1480, y: 500, texte: "Éclairer\nla zone"}}
     ]
   };
 
@@ -6366,17 +6490,18 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     large: {x: 1324, y: 66, l: 264, h: 200, rx: 14, sol: 236, soleil: [1350, 98, 14], lux: [1384, 78, 116, 62, 20, 28],
             mat: [1562, 126, 6], bras: 1528, tete: [1514, 128, 26, 9], panneau: "1546,122 1580,110 1584,117 1550,129",
             cone: "1518,140 1536,140 1574,236 1480,236", passant: [1352, 1512, 1], etoiles: [[1338, 150], [1400, 166], [1452, 154], [1520, 84], [1578, 78], [1466, 190]]},
-    etroit: {x: 6, y: 6, l: 372, h: 64, rx: 10, sol: 58, soleil: [30, 30, 10], lux: [54, 13, 86, 44, 12.5, 17],
+    bandeau: {x: 6, y: 6, l: 372, h: 64, rx: 10, sol: 58, soleil: [30, 30, 10], lux: [54, 13, 86, 44, 12.5, 17],
              mat: [350, 22, 3.5], bras: 330, tete: [320, 22, 15, 5], panneau: "343,20 365,13 367,17 345,24",
              cone: "322,29 334,29 358,58 296,58", passant: [168, 318, .6], etoiles: [[160, 18], [200, 30], [244, 16], [286, 34], [370, 32]]}
   };
   var V = {}, bandeau = $l("chlBandeau"), bandeauSvg = bandeau.querySelector("svg");
-  function decor(g, dispo){
-    // En colonne, le dehors est un bandeau au-dessus de la boîte qui défile : il reste sous les yeux.
-    bandeau.hidden = dispo !== "etroit";
+  function decor(g, dispo, defile){
+    // Quand la boîte défile de côté (téléphone), le dehors est un bandeau au-dessus d'elle : il reste sous les yeux
+    // pendant que la chaîne défile (le ciel, la luminosité, le passant), au lieu d'être au bout du dessin.
+    bandeau.hidden = !defile;
     while (bandeauSvg.firstChild) bandeauSvg.removeChild(bandeauSvg.firstChild);
-    if (dispo === "etroit") g = bandeauSvg;
-    var Q = DEHORS[dispo], id = "chlDehors" + dispo;
+    if (defile) g = bandeauSvg;
+    var cle = defile ? "bandeau" : "large", Q = DEHORS[cle], id = "chlDehors" + cle;
     V = {dispo: dispo, Q: Q};
     var defs = cree("defs", {}, g);
     var grad = cree("linearGradient", {id: id + "Ciel", x1: 0, y1: 0, x2: 0, y2: 1}, defs);
@@ -6384,10 +6509,10 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     V.c2 = cree("stop", {offset: 1, "stop-color": "#8ec1ee"}, grad);
     var clip = cree("clipPath", {id: id + "Cadre"}, defs);
     cree("rect", {x: Q.x, y: Q.y, width: Q.l, height: Q.h, rx: Q.rx}, clip);
-    cree("rect", {x: Q.x, y: Q.y, width: Q.l, height: Q.h, rx: Q.rx, fill: "url(#" + id + "Ciel)", stroke: "#274a8a", "stroke-width": dispo === "etroit" ? 1.5 : 2}, g);
+    cree("rect", {x: Q.x, y: Q.y, width: Q.l, height: Q.h, rx: Q.rx, fill: "url(#" + id + "Ciel)", stroke: "#274a8a", "stroke-width": defile ? 1.5 : 2}, g);
     var dedans = cree("g", {"clip-path": "url(#" + id + "Cadre)"}, g);
     V.etoiles = cree("g", {fill: "#ffffff"}, dedans);
-    Q.etoiles.forEach(function(e, i){ cree("circle", {cx: e[0], cy: e[1], r: (dispo === "etroit" ? 1.1 : 2) + (i % 2) * .6}, V.etoiles); });
+    Q.etoiles.forEach(function(e, i){ cree("circle", {cx: e[0], cy: e[1], r: (defile ? 1.1 : 2) + (i % 2) * .6}, V.etoiles); });
     var s = Q.soleil;
     V.soleil = cree("g", {}, dedans);
     V.rayons = cree("g", {stroke: "#ffd66b", "stroke-width": s[2] / 5, "stroke-linecap": "round"}, V.soleil);
@@ -6402,7 +6527,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     cree("path", {d: "M" + (m[0] + m[2] / 2) + " " + (Q.tete[1] + 2) + " H" + Q.bras, stroke: "#9aa5b8", "stroke-width": m[2] * .7, fill: "none"}, dedans);
     cree("rect", {x: Q.tete[0], y: Q.tete[1], width: Q.tete[2], height: Q.tete[3], rx: Q.tete[3] / 3, fill: "#c9d6ee"}, dedans);
     V.led = cree("rect", {x: Q.tete[0] + 2, y: Q.tete[1] + Q.tete[3], width: Q.tete[2] - 4, height: Q.tete[3] / 3, fill: "#ffd66b", opacity: .3}, dedans);
-    cree("polygon", {points: Q.panneau, fill: "#1f5fbf", stroke: "#9bbefc", "stroke-width": dispo === "etroit" ? .8 : 1.5}, dedans);
+    cree("polygon", {points: Q.panneau, fill: "#1f5fbf", stroke: "#9bbefc", "stroke-width": defile ? .8 : 1.5}, dedans);
     // le passant
     var k = Q.passant[2];
     V.passant = cree("g", {stroke: "#e4eaf5", "stroke-width": 4.5 * k, "stroke-linecap": "round", fill: "none", opacity: 0}, dedans);
@@ -6511,8 +6636,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 .cb-mode{margin:.4em 0 .6em}
 .cb-boite{background:#050f24;border:1px solid var(--border);border-radius:12px;padding:6px;margin:8px 0 10px}
 .cb-boite:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
-#bmBoite.chx-etroite{position:sticky;top:var(--cb-haut,0px);z-index:5;max-height:min(42vh,340px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 6px 14px rgba(0,0,0,.45)}
-#bmBoite.chx-etroite>svg{max-width:var(--chx-max,420px)}
+#bmBoite.chx-defile{position:sticky;top:var(--cb-haut,0px);z-index:5;box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .cb-reglages{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;margin:8px 0}
 .cb-tetes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
 .cb-tetes .cb-champ{margin:0;flex:1 1 160px}
@@ -6637,9 +6761,6 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
   var LARGE = {W: 830, h: 56, g: 32, entree: 40, sortie: 46, abs: 30,
                T: {section: 16, fonction: 15, composant: 14, stock: 14, fleche: 14, texte: 15},
                bloc: {h: 56, rx: 10, trait: 2.6, ecart: 8, interligne: 5, halo: 12}};
-  var ETROIT = {W: 256, h: 44,
-                T: {section: 15, fonction: 15, composant: 14, stock: 14, fleche: 14, texte: 15},
-                bloc: {h: 44, rx: 8, trait: 2.4, ecart: 6, interligne: 4, halo: 10}};
 
   // ── Disposition large : une ligne de gauche à droite ; deux lignes si elle ne tient pas ──
   function disposerLarge(s, els){
@@ -6724,57 +6845,9 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     return [0, 0, D.W, Math.ceil(y + 10)];
   }
 
-  // ── Disposition étroite : une colonne, de haut en bas (le téléphone) ──
-  function disposerEtroit(s, els){
-    var D = ETROIT, T = D.T, B = D.bloc, lh = T.fleche + 5, ch = T.composant + B.interligne, suf = "-E";
-    var esp = ".02em", aw = s.absent ? Math.ceil(mesure(s.absent, T.fonction, true, false, esp) + 18) : 0;
-    var cx = s.absent ? Math.max(140, Math.min(160, aw + 22)) : 140, lx = cx + 10, lmax = D.W - lx - 4;
-    var cmax = 2 * Math.min(cx, D.W - cx) - 16;
-    var bw = 124;
-    s.blocs.forEach(function(b){ bw = Math.max(bw, mesure(b.f || "FONCTION ?", T.fonction, true, false, esp) + 24); });
-    bw = Math.ceil(Math.min(bw, 2 * Math.min(cx, D.W - cx) - 12));
-    var tl = couper(titre(s), D.W - 16, T.section, true);
-    els.push({id: "titre" + suf, type: "section", couleur: ORANGE, texte: tl.join("\n"), etroit: {x: 8, y: 6 + T.section}});
-    var y = 6 + T.section + (tl.length - 1) * (T.section + 5) + 12;
-    if (s.e0 !== AUCUNE) {
-      var et = couper(etiquette(s.e0), lmax, T.fleche, false).concat(s.source ? couper("(" + s.source + ")", lmax, T.fleche, false) : []);
-      var L = Math.max(36, T.fleche + (et.length - 1) * lh + 22);
-      els.push({id: "e0" + suf, type: "fleche", nature: natureDe(s.e0), texte: et.join("\n"),
-                etroit: {points: [[cx, y], [cx, y + L - 2]], ex: lx, ey: y + 6 + T.fleche, ancre: "start"}});
-      y += L;
-    } else y += 4;
-    s.blocs.forEach(function(b, k){
-      var F = FONCTIONS[b.f], dernier = k === s.blocs.length - 1;
-      var comp = couper(b.c || "composant ?", cmax, T.composant, false), nb = comp.length;
-      var def = {id: "b" + b.i + suf, type: "bloc", fonction: b.f || "FONCTION ?", composant: comp.join("\n"),
-                 couleur: F || (b.f ? BLEU : GRIS), etroit: {x: cx - bw / 2, y: y, l: bw}};
-      if (b.f === "STOCKER") { var st = couper("Énergie chimique stockée", cmax, T.stock, false); def.stock = st.join("\n"); nb += st.length; }
-      els.push(def);
-      var y1 = y + D.h + B.ecart + T.composant + (nb - 1) * ch + 9;
-      var t = couper(etiquette(b.e), lmax, T.fleche, false);
-      var L2 = Math.max(36, T.fleche + (t.length - 1) * lh + 22), ab = null;
-      if (dernier && s.absent) {
-        aw = Math.max(cx - 22, aw);
-        var rl = couper(raisonDe(s), aw - 4, T.composant, false, true);
-        ab = {id: "abs" + suf, type: "absent", fonction: s.absent, raison: rl.join("\n"), etroit: {x: 6, y: y1 + 10, l: aw}};
-        L2 = Math.max(L2, D.h + B.ecart + T.composant + (rl.length - 1) * ch + 26);
-      }
-      els.push({id: "f" + b.i + suf, type: "fleche", nature: natureDe(b.e), texte: t.join("\n"),
-                etroit: {points: [[cx, y1], [cx, y1 + L2 - 2]], ex: lx, ey: y1 + 6 + T.fleche, ancre: "start"}});
-      if (ab) els.push(ab);
-      y = y1 + L2;
-    });
-    var al = couper(s.action || "Action finale ?", cmax, T.texte, true);
-    els.push({id: "action" + suf, type: "texte", gras: true, couleur: s.action ? BLANC : GRIS, texte: al.join("\n"),
-              etroit: {x: cx, y: y + 4 + T.texte, ancre: "middle"}});
-    y += 4 + T.texte + (al.length - 1) * (T.texte + 6) + 8;
-    return [0, 0, D.W, Math.ceil(y)];
-  }
-
   // ── La déclaration pour le moteur : une seule étape, tout est montré ──
-  var DECL = {seuil: 600,
-              large: {vue: [0, 0, 830, 260], tailles: LARGE.T, bloc: LARGE.bloc},
-              etroit: {vue: [0, 0, 256, 400], max: 420, tailles: ETROIT.T, bloc: ETROIT.bloc},
+  // Une seule disposition, en ligne (n°376, 03/12/2026) : au téléphone, la boîte défile de côté.
+  var DECL = {large: {vue: [0, 0, 830, 260], tailles: LARGE.T, bloc: LARGE.bloc},
               elements: [], etapes: [{tous: true}]};
   function decrire(s){
     var m = ["Ta chaîne d'énergie" + (s.objet ? ", " + s.objet : "") + ". Entrée : " + (s.e0 === AUCUNE ? "aucune, l'énergie est déjà stockée" : s.e0 || "forme d'énergie à choisir") + (s.source ? " (" + s.source + ")" : "") + "."];
@@ -6790,7 +6863,6 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     var s = lire();
     DECL.elements.length = 0;
     DECL.large.vue = disposerLarge(s, DECL.elements);
-    DECL.etroit.vue = disposerEtroit(s, DECL.elements);
     for (var i = 1; i <= 5; i++) {
       var fs = $c("bmM" + i); if (fs) fs.hidden = i > s.n;
       var le = racine.querySelector('label[for="bmE' + i + '"]');
@@ -6818,7 +6890,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
     var m = /^bm([FCE])(\d)$/.exec(id || ""), cible = VISE[id];
     if (m) cible = (m[1] === "E" && m[2] !== "0" ? "f" : m[2] === "0" ? "e" : "b") + m[2];
     if (!cible) return;
-    DECL.etapes[0].vise = [cible + "-E"];
+    DECL.etapes[0].vise = [cible + "-L"];
     api.entrer(1);
   }
   var attente = null;
@@ -6908,64 +6980,53 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 /* Le dessin des deux chaînes du lampadaire, pour la chaîne à compléter (_outils/chaine_a_completer/).
    Le même que l'animation de la séance 2 et que le schéma fixe : l'information en haut, l'énergie en bas, l'ordre
    qui descend (n°6, n°310). Les fonctions dans les blocs, les composants dessous, les formes d'énergie sur les flèches.
-   Deux dispositions : « large » (en ligne, à partir de 760 px) et « etroit » (en colonne, au téléphone). */
+   Une seule disposition, en ligne (n°376) : au téléphone, le cadre défile de côté. */
 window.CAC_DESSINS = window.CAC_DESSINS || {};
 window.CAC_DESSINS.lampadaire = (function(){
   var CYAN = "#61dafb", VIOLET = "#c68ef2", JAUNE = "#ffd66b", VERT = "#81fba1", ORANGE = "#ffb454";
   return {
-    seuil: 760,
     large: {vue: [0, 0, 1450, 690]},
-    etroit: {vue: [0, 0, 380, 980], max: 520},
     elements: [
       {id: "titre-info", type: "titre", texte: "CHAÎNE D’INFORMATION — en haut (elle décide)", couleur: CYAN,
-       large: {x: 20, y: 14}, etroit: {x: 10, y: 8, texte: "CHAÎNE D’INFORMATION —\nen haut (elle décide)"}},
+       large: {x: 20, y: 14}},
       {id: "acquerir", type: "bloc", groupe: "information", fonction: "ACQUÉRIR", composant: "Capteur de luminosité\nDétecteur de mouvement", couleur: CYAN,
-       large: {x: 130, y: 56, l: 230}, etroit: {x: 120, y: 52, l: 160}},
+       large: {x: 130, y: 56, l: 230}},
       {id: "mesures", type: "fleche", groupe: "information", nature: "information", texte: "Mesures",
-       large: {points: [[360, 91], [538, 91]], ex: 449, ey: 80, ancre: "bas", lt: 150},
-       etroit: {points: [[200, 140], [200, 178]], ex: 190, ey: 159, ancre: "gauche", lt: 96}},
+       large: {points: [[360, 91], [538, 91]], ex: 449, ey: 80, ancre: "bas", lt: 150}},
       {id: "traiter", type: "bloc", groupe: "information", fonction: "TRAITER", composant: "Carte électronique\nSi nuit et passage : allumer", couleur: VIOLET,
-       large: {x: 540, y: 56, l: 230}, etroit: {x: 120, y: 182, l: 160}},
+       large: {x: 540, y: 56, l: 230}},
       {id: "decision", type: "fleche", groupe: "information", nature: "information", texte: "Décision",
-       large: {points: [[770, 91], [948, 91]], ex: 859, ey: 80, ancre: "bas", lt: 150},
-       etroit: {points: [[200, 270], [200, 308]], ex: 190, ey: 289, ancre: "gauche", lt: 96}},
+       large: {points: [[770, 91], [948, 91]], ex: 859, ey: 80, ancre: "bas", lt: 150}},
       {id: "communiquer", type: "bloc", groupe: "information", fonction: "COMMUNIQUER", composant: "Sortie de commande\nde la carte", couleur: VERT,
-       large: {x: 950, y: 56, l: 230}, etroit: {x: 120, y: 312, l: 160}},
+       large: {x: 950, y: 56, l: 230}},
       {id: "ordre", type: "fleche", groupe: "information", nature: "ordre", texte: "Ordre d’allumage :\nl’ordre descend",
-       large: {points: [[1180, 91], [1252, 91], [1252, 252], [845, 252], [845, 320]], ex: 1264, ey: 170, ancre: "droite", lt: 176},
-       etroit: {points: [[120, 334], [30, 334], [30, 744], [116, 744]], ex: 36, ey: 516, ancre: "droite", lt: 78, texte: "Ordre\nd’allumage"}},
+       large: {points: [[1180, 91], [1252, 91], [1252, 252], [845, 252], [845, 320]], ex: 1264, ey: 170, ancre: "droite", lt: 176}},
       {id: "titre-energie", type: "titre", texte: "CHAÎNE D’ÉNERGIE — en bas (elle obéit)", couleur: ORANGE,
-       large: {x: 20, y: 236}, etroit: {x: 46, y: 412, texte: "CHAÎNE D’ÉNERGIE —\nen bas (elle obéit)"}},
+       large: {x: 20, y: 236}},
       {id: "entree", type: "fleche", groupe: "energie", nature: "energie", texte: "Énergie\nlumineuse",
-       large: {points: [[18, 359], [126, 359]], ex: 72, ey: 314, ancre: "bas", lt: 112},
-       etroit: {points: [[200, 452], [200, 490]], ex: 190, ey: 471, ancre: "gauche", lt: 96}},
+       large: {points: [[18, 359], [126, 359]], ex: 72, ey: 314, ancre: "bas", lt: 112}},
       {id: "convertir-panneau", type: "bloc", groupe: "energie", fonction: "CONVERTIR", composant: "Panneau solaire", couleur: VIOLET,
-       large: {x: 130, y: 324, l: 190}, etroit: {x: 120, y: 494, l: 160}},
+       large: {x: 130, y: 324, l: 190}},
       {id: "conv-alim", type: "fleche", groupe: "energie", nature: "energie", texte: "Énergie\nélectrique",
-       large: {points: [[320, 359], [436, 359]], ex: 379, ey: 314, ancre: "bas", lt: 112},
-       etroit: {points: [[200, 566], [200, 604]], ex: 190, ey: 585, ancre: "gauche", lt: 96}},
+       large: {points: [[320, 359], [436, 359]], ex: 379, ey: 314, ancre: "bas", lt: 112}},
       {id: "alimenter", type: "bloc", groupe: "energie", fonction: "ALIMENTER", composant: "Régulateur de charge", couleur: JAUNE,
-       large: {x: 440, y: 324, l: 190}, etroit: {x: 120, y: 608, l: 160}},
+       large: {x: 440, y: 324, l: 190}},
       {id: "charge", type: "fleche", groupe: "energie", nature: "stock", double: true, texte: "Énergie électrique\n(charge / décharge)",
-       large: {points: [[632, 382], [694, 382], [694, 560], [634, 560]], ex: 706, ey: 470, ancre: "droite", lt: 190},
-       etroit: {points: [[282, 630], [334, 630], [334, 700]], ex: 334, ey: 622, ancre: "bas", lt: 92, texte: "Énergie\nélectrique\n(charge /\ndécharge)"}},
+       large: {points: [[632, 382], [694, 382], [694, 560], [634, 560]], ex: 706, ey: 470, ancre: "droite", lt: 190}},
       {id: "stocker", type: "bloc", groupe: "energie", fonction: "STOCKER", composant: "Batterie", stock: "Énergie chimique stockée", couleur: JAUNE,
-       large: {x: 440, y: 525, l: 190, stock: "Énergie chimique\nstockée"}, etroit: {x: 292, y: 704, l: 84, stock: "Énergie\nchimique\nstockée"}},
+       large: {x: 440, y: 525, l: 190, stock: "Énergie chimique\nstockée"}},
       {id: "alim-dist", type: "fleche", groupe: "energie", nature: "energie", texte: "Énergie\nélectrique",
-       large: {points: [[630, 359], [746, 359]], ex: 689, ey: 314, ancre: "bas", lt: 112},
-       etroit: {points: [[200, 680], [200, 718]], ex: 190, ey: 699, ancre: "gauche", lt: 96}},
+       large: {points: [[630, 359], [746, 359]], ex: 689, ey: 314, ancre: "bas", lt: 112}},
       {id: "distribuer", type: "bloc", groupe: "energie", fonction: "DISTRIBUER", composant: "Interrupteur commandé", couleur: CYAN,
-       large: {x: 750, y: 324, l: 190}, etroit: {x: 120, y: 722, l: 160}},
+       large: {x: 750, y: 324, l: 190}},
       {id: "dist-conv", type: "fleche", groupe: "energie", nature: "energie", texte: "Énergie\nélectrique",
-       large: {points: [[940, 359], [1056, 359]], ex: 999, ey: 314, ancre: "bas", lt: 112},
-       etroit: {points: [[200, 794], [200, 832]], ex: 190, ey: 813, ancre: "gauche", lt: 96}},
+       large: {points: [[940, 359], [1056, 359]], ex: 999, ey: 314, ancre: "bas", lt: 112}},
       {id: "convertir-led", type: "bloc", groupe: "energie", fonction: "CONVERTIR", composant: "Bloc de LED", couleur: VIOLET,
-       large: {x: 1060, y: 324, l: 190}, etroit: {x: 120, y: 836, l: 160}},
+       large: {x: 1060, y: 324, l: 190}},
       {id: "sortie", type: "fleche", groupe: "energie", nature: "energie", texte: "Énergie\nlumineuse",
-       large: {points: [[1250, 359], [1348, 359]], ex: 1299, ey: 314, ancre: "bas", lt: 104},
-       etroit: {points: [[200, 908], [200, 946]], ex: 190, ey: 927, ancre: "gauche", lt: 96}},
+       large: {points: [[1250, 359], [1348, 359]], ex: 1299, ey: 314, ancre: "bas", lt: 104}},
       {id: "eclairer", type: "texte", groupe: "energie", texte: "Éclairer\nla zone", gras: true,
-       large: {x: 1400, y: 359, ancre: "centre"}, etroit: {x: 200, y: 964, ancre: "centre", texte: "Éclairer la zone"}}
+       large: {x: 1400, y: 359, ancre: "centre"}}
     ]
   };
 })();

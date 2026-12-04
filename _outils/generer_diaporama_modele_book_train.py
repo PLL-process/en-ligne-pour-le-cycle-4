@@ -95,12 +95,23 @@ def fodp():
             e.append(f'<draw:line draw:style-name="gr_filet" svg:x1="1.5cm" svg:y1="2.9cm" svg:x2="6.5cm" svg:y2="2.9cm"/>')
             if d.get('image'):
                 donnees, ratio = _svg(d['image'])
-                hi = 11.8
-                wi = round(hi * ratio, 2)
-                e.append(f'<draw:frame draw:style-name="gr_image" svg:x="1.5cm" svg:y="3.4cm" svg:width="{wi}cm" svg:height="{hi}cm">'
-                         f'<draw:image><office:binary-data>{donnees}</office:binary-data></draw:image></draw:frame>')
-                x = round(1.5 + wi + 1.2, 2)
-                e.append(_cadre_texte('gr_cadre', x, 4.2, round(L - x - 1.5, 2), 10, ['• ' + p for p in d['points']], 'P_texte'))
+                if ratio > 1.3:
+                    # un dessin en largeur (les deux chaînes, EN LIGNE depuis le 03/12/2026, n°376) : au-dessus, centré,
+                    # le texte dessous ; à côté, il ne laissait au texte qu'une colonne d'une lettre
+                    hi = 6.6
+                    wi = round(min(25.0, hi * ratio), 2); hi = round(wi / ratio, 2)
+                    xi = round((L - wi) / 2, 2)
+                    e.append(f'<draw:frame draw:style-name="gr_image" svg:x="{xi}cm" svg:y="3.3cm" svg:width="{wi}cm" svg:height="{hi}cm">'
+                             f'<draw:image><office:binary-data>{donnees}</office:binary-data></draw:image></draw:frame>')
+                    y = round(3.3 + hi + 0.3, 2)
+                    e.append(_cadre_texte('gr_cadre', 1.5, y, 25, round(H - y - 0.2, 2), ['• ' + p for p in d['points']], 'P_texte'))
+                else:
+                    hi = 11.8
+                    wi = round(hi * ratio, 2)
+                    e.append(f'<draw:frame draw:style-name="gr_image" svg:x="1.5cm" svg:y="3.4cm" svg:width="{wi}cm" svg:height="{hi}cm">'
+                             f'<draw:image><office:binary-data>{donnees}</office:binary-data></draw:image></draw:frame>')
+                    x = round(1.5 + wi + 1.2, 2)
+                    e.append(_cadre_texte('gr_cadre', x, 4.2, round(L - x - 1.5, 2), 10, ['• ' + p for p in d['points']], 'P_texte'))
             else:
                 e.append(_cadre_texte('gr_cadre', 1.5, 3.8, 25, 10.5, ['• ' + p for p in d['points']], 'P_texte'))
         pages.append(f'<draw:page draw:name="Diapo {n}" draw:style-name="dp1" draw:master-page-name="Standard">' + ''.join(e) + '</draw:page>')

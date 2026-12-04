@@ -156,11 +156,13 @@
   .f.trt{border-color:var(--trt)}.f.trt b{color:var(--trt)}
   .f.com{border-color:var(--com)}.f.com b{color:var(--com)}
   .ordre{border-left:4px dashed var(--ok);padding:2px 10px;margin:6px 0}
-  @media (max-width:760px){ /* n°370 (en essai, 22/11/2026) : à 200 % (1 280 px ÷ 2 = 640 px) la page ne défile pas de côté. */
-    .fonctions{display:flex;flex-direction:column;align-items:stretch}
-    .fonctions .fl::after{content:" ⬇";display:inline}
-    .fonctions .fin{text-align:center}
-    .fonctions .sous::after{display:none}.fonctions .fv{flex:0 1 auto}
+  /* n°376 (03/12/2026) : la chaîne reste EN LIGNE sur tous les écrans, comme au brevet (avant, elle passait en colonne
+     sous 760 px). Plus large que l'écran, elle garde des cases lisibles et son cadre (.cel) défile de côté ; la page,
+     elle, ne défile pas (n°370). */
+  @media screen and (max-width:760px){
+    .fonctions .f{min-width:7.4em}
+    .fonctions .fl{min-width:4.4em}
+    .fonctions{padding-bottom:4px;column-gap:10px}  /* les mots d’une flèche ne touchent pas les cases */
   }
   /* Une suite de cinq cases tient sur une ligne. */
   .chaine.cinq div{flex-basis:110px}
@@ -1462,6 +1464,93 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- chaine-en-ligne v1 : début — la chaîne se lit de gauche à droite sur tous les écrans (n°376) ; source unique : _outils/chaine_en_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.css, posée par poser.py.
+   Une chaîne se lit de gauche à droite sur tous les écrans : quand elle est plus large que l'écran, elle garde sa
+   taille et son cadre (.cel) défile de côté ; la page, elle, ne défile pas (n°370). */
+.cel{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+     scrollbar-width:thin;max-width:100%}
+.cel:focus-visible{outline:3px solid #61dafb;outline-offset:-3px}
+/* ce qui dépasse se devine : le bord du côté où la chaîne continue s'estompe (pas quand le cadre a le focus) */
+.cel.cel-d{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.cel.cel-g{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent);
+           mask-image:linear-gradient(to left,#000 calc(100% - 30px),transparent)}
+.cel.cel-g.cel-d{-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);
+                 mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
+.cel:focus-visible{-webkit-mask-image:none;mask-image:none}
+.cel-indice{display:none;margin:4px 0 10px;font-size:.88em;line-height:1.35;color:var(--sub,#9aa5b8)}
+.cel.cel-deborde+.cel-indice{display:block}
+@media print{
+  .cel{overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+  .cel>svg,.cel>.cel-contenu{min-width:0!important;width:100%!important}
+  .cel-indice{display:none!important}
+}
+</style>
+<script>
+/* Chaîne en ligne (règle d'or n°376, 03/12/2026) — source : _outils/chaine_en_ligne/cel.js, posée par poser.py.
+   Ne pas la modifier dans une page.
+
+   Pascal, 03/12/2026 : « adopter une seule convention, la chaîne d'énergie doit être horizontale : si on leur montre
+   des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi faire ». Une chaîne se lit donc
+   de gauche à droite partout, comme au brevet et dans les manuels, téléphone compris. Au téléphone, elle garde une
+   taille lisible et son cadre défile de côté.
+
+   Ce script prend chaque cadre `.cel` de la page (ou celui qu'un moteur lui confie) :
+     · il le rend atteignable au clavier (tabindex 0, rôle « region », un nom) : on le fait défiler avec les flèches ;
+     · il pose dessous une phrase, visible seulement quand la chaîne dépasse : « fais-la glisser, ou tourne ton
+       téléphone » ;
+     · il marque le côté où la chaîne continue (classes cel-g, cel-d : le bord s'estompe).
+   API : ChaineEnLigne.suivre(cadre) ; ChaineEnLigne.montrer(cadre, x0, x1) amène la plage [x0, x1] (en px, dans le
+   contenu du cadre) au milieu, en douceur sauf sous « mouvement réduit » ; ChaineEnLigne.tout(racine). */
+(function(){
+  "use strict";
+  if (window.ChaineEnLigne) return;
+  var INDICE = "⟷ La chaîne est plus large que ton écran : fais-la glisser de côté, ou tourne ton téléphone pour la voir en entier.";
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+
+  function suivre(f){
+    if (!f || f._cel) return;
+    f._cel = true;
+    f.classList.add("cel");
+    if (!f.hasAttribute("tabindex")) f.tabIndex = 0;
+    if (!f.getAttribute("role")) f.setAttribute("role", "region");
+    if (!f.getAttribute("aria-label") && !f.getAttribute("aria-labelledby"))
+      f.setAttribute("aria-label", f.getAttribute("data-cel-nom") || "Le schéma des chaînes, qui défile de côté");
+    var p = f.nextElementSibling;
+    if (!p || !p.classList.contains("cel-indice")) {
+      p = document.createElement("p"); p.className = "cel-indice"; p.textContent = INDICE;
+      f.parentNode.insertBefore(p, f.nextSibling);
+    }
+    function maj(){
+      var deborde = f.scrollWidth > f.clientWidth + 2;
+      f.classList.toggle("cel-deborde", deborde);
+      f.classList.toggle("cel-g", deborde && f.scrollLeft > 2);
+      f.classList.toggle("cel-d", deborde && f.scrollLeft + f.clientWidth < f.scrollWidth - 2);
+    }
+    f.addEventListener("scroll", maj, {passive: true});
+    if (window.ResizeObserver) { var ro = new ResizeObserver(maj); ro.observe(f); if (f.firstElementChild) ro.observe(f.firstElementChild); }
+    else window.addEventListener("resize", maj);
+    f._celMaj = maj;
+    maj();
+  }
+
+  function montrer(f, x0, x1){
+    if (!f || f.scrollWidth <= f.clientWidth + 2) return;
+    var cible = Math.max(0, Math.min(f.scrollWidth - f.clientWidth, (x0 + x1) / 2 - f.clientWidth / 2));
+    if (Math.abs(cible - f.scrollLeft) < 2) return;
+    if (f.scrollTo) f.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else f.scrollLeft = cible;
+  }
+
+  function tout(racine){ [].forEach.call((racine || document).querySelectorAll(".cel"), suivre); }
+
+  window.ChaineEnLigne = {suivre: suivre, montrer: montrer, tout: tout, indice: INDICE};
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ tout(); });
+  else tout();
+})();
+</script>
+<!-- chaine-en-ligne : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../../index.html">⌂ Accueil</a><a href="../sequence_4e_C4.1-C4.9_jardin_connecte.html">← Séquence</a></nav>
@@ -1516,9 +1605,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir" id="chaines">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-1" style="margin-top:0">1. D'où vient l'énergie qui arrose les bacs&nbsp;?</h2>
-  <p>Au jardin, l'énergie du soleil met l'eau en mouvement. Dans chaque case, la fonction et son composant&nbsp;;
+  <p>Au jardin, le soleil met l'eau en mouvement. Dans chaque case, la fonction et son composant&nbsp;;
   sur chaque flèche, l'énergie&nbsp;:</p>
-  <div class="fonctions" style="grid-template-columns:auto 1fr auto 1fr auto 1fr auto 1fr auto minmax(5.8em,.8fr)">
+  <div class="cel fonctions" style="grid-template-columns:auto 1fr auto 1fr auto 1fr auto 1fr auto minmax(5.8em,.8fr)">
     <span class="fl">lumineuse</span>
     <div class="f conv"><b>CONVERTIR</b>Panneau solaire</div>
     <span class="fl">électrique</span>
@@ -1543,7 +1632,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Qui décide d'arroser&nbsp;?</h2>
   <p>Au jardin, la mesure monte des bacs jusqu'à la carte. Sur ces flèches circulent des informations&nbsp;:</p>
-  <div class="fonctions info" style="grid-template-columns:1fr auto 1fr auto 1fr">
+  <div class="cel fonctions info" style="grid-template-columns:1fr auto 1fr auto 1fr">
     <div class="f acq"><b>ACQUÉRIR</b>Capteurs d'humidité, un par bac</div>
     <span class="fl">mesures</span>
     <div class="f trt"><b>TRAITER</b>Carte programmable&nbsp;: elle compare au seuil</div>
@@ -1552,7 +1641,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   </div>
   <p class="ordre">⬇ <b>L'ordre d'arrosage descend</b> de la carte vers DISTRIBUER (les relais), en bas.</p>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la chaîne d'<b>information décide</b>, celle d'<b>énergie
-  obéit</b>. Sur un schéma, l'information est <b>en haut</b>, l'énergie <b>en bas</b>&nbsp;: l'ordre descend.</p>
+  obéit</b>. Sur un schéma, l'information est <b>en haut</b>, l'énergie <b>en bas</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que le capteur arrose. Il <b>mesure</b>, c'est tout&nbsp;: la carte
   décide.</p>
 </div>
@@ -1603,7 +1692,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>Box&nbsp;: <code>192.168.1.1</code></b>La passerelle, porte de sortie.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: chaque appareil du réseau a une <b>adresse IP unique</b>. L'objet
-  qu'on doit joindre reçoit une <b>adresse fixe</b>, libre et hors de la plage du DHCP.</p>
+  à joindre reçoit une <b>adresse fixe</b>, libre et hors de la plage du DHCP.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: choisir l'adresse fixe dans la plage du DHCP. Un jour, la box la donne
   à un autre&nbsp;: conflit.</p>
 </div>
@@ -1618,7 +1707,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div class="ko"><b>«&nbsp;Deux appareils se battent&nbsp;»</b>La tablette a pris <code>.50</code>&nbsp;: conflit.</div>
     <div class="ko"><b>«&nbsp;Rien ne sort du collège&nbsp;»</b>Passerelle <code>192.168.9.1</code> au lieu de <code>192.168.1.1</code>.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: pour dépanner, fais <b>un test à la fois</b>, en commençant par la
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: pour dépanner, fais <b>un test à la fois</b>, d'abord la
   portée. La <b>simulation</b> provoque des pannes sans rien casser.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: tout changer d'un coup. Si ça remarche, tu ne sauras pas pourquoi.</p>
 </div>
@@ -1645,17 +1734,17 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
   <dl class="lexique">
     <div><dt>OST <span class="en">— technical system</span></dt><dd>un objet ou système technique.</dd></div>
-    <div><dt>chaîne d'énergie <span class="en">— power chain</span></dt><dd>les blocs qui mènent l'énergie à l'action.</dd></div>
-    <div><dt>transformation d'énergie <span class="en">— conversion</span></dt><dd>un changement de forme.</dd></div>
+    <div><dt>chaîne d'énergie <span class="en">— power chain</span></dt><dd>elle mène l'énergie à l'action.</dd></div>
+    <div><dt>transformation d'énergie <span class="en">— conversion</span></dt><dd>la forme change.</dd></div>
     <div><dt>flux <span class="en">— flow</span></dt><dd>ce qui circule&nbsp;: énergie, eau ou information.</dd></div>
-    <div><dt>électrovanne <span class="en">— valve</span></dt><dd>un robinet commandé&nbsp;: elle DISTRIBUE l'eau.</dd></div>
+    <div><dt>électrovanne <span class="en">— valve</span></dt><dd>robinet commandé qui DISTRIBUE l'eau.</dd></div>
     <div><dt>chaîne d'information <span class="en">— information chain</span></dt><dd>elle mesure, décide et communique.</dd></div>
     <div><dt>capteur <span class="en">— sensor</span></dt><dd>il mesure, sans rien décider.</dd></div>
-    <div><dt>objet connecté <span class="en">— connected object</span></dt><dd>ses données sortent par un réseau.</dd></div>
+    <div><dt>objet connecté <span class="en">— connected object</span></dt><dd>il communique par réseau.</dd></div>
     <div><dt>horodatage <span class="en">— timestamp</span></dt><dd>la date et l'heure d'une mesure.</dd></div>
     <div><dt>téléverser <span class="en">— to upload</span></dt><dd>envoyer vers un serveur.</dd></div>
     <div><dt>adresse IP <span class="en">— IP address</span></dt><dd>le numéro unique d'un appareil.</dd></div>
-    <div><dt>adresse locale <span class="en">— local address</span></dt><dd>en 192.168…, dans le réseau local.</dd></div>
+    <div><dt>adresse locale <span class="en">— local address</span></dt><dd>192.168…, dans le réseau local.</dd></div>
     <div><dt>DHCP</dt><dd>le service qui donne des adresses automatiques.</dd></div>
     <div><dt>passerelle <span class="en">— gateway</span></dt><dd>la porte de sortie du réseau.</dd></div>
     <div><dt>simulation <span class="en">— simulation</span></dt><dd>un réseau imité, pour tester sans risque.</dd></div>

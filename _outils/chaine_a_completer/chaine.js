@@ -9,9 +9,8 @@
 
    LA PAGE DÉCLARE
      1. Le dessin, une fois par page (le même dessin sert à toutes les étapes) :
-        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, etroit: {vue: [...], max: 520, ...},
-                                           elements: [ ... ]}};
-        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large` et dans `etroit`) :
+        window.CAC_DESSINS = {lampadaire: {large: {vue: [x, y, l, h], ...}, elements: [ ... ]}};
+        Éléments (chacun : id, type, groupe, puis sa géométrie dans `large`) :
           titre  {texte, couleur}                       géométrie {x, y}            (le coin haut gauche du texte)
           bloc   {fonction, composant, stock?, couleur} géométrie {x, y, l, tf?}    (le composant SOUS le bloc ; tf : taille de la fonction)
           fleche {nature, texte, double?}               géométrie {points, ex, ey, ancre, lt?}
@@ -35,7 +34,7 @@
         acquis : {"id.partie": "id du groupe"} — ce que l'élève a trouvé à une étape d'avant reste écrit dans le
                 dessin (sa réponse, en clair ; en pointillés tant qu'il n'a rien posé) : le schéma se bâtit.
         titres : {id: "autre texte"} pour un titre ou un texte à cette étape (« … à construire en séance 3 »).
-        vue    : {etroit: [x, y, l, h]} — recadrer le dessin à cette étape (au téléphone, la seule chaîne travaillée).
+        vue    : {large: [x, y, l, h]} — recadrer le dessin à cette étape.
         reutilisables : une étiquette peut servir plusieurs fois (CONVERTIR, énergie électrique).
      Sans JavaScript, les questions restent visibles : rien ne se perd.
 
@@ -43,7 +42,12 @@
    les justes restent, les fausses (classe ms-origine) retournent dans la réserve. Le dessin suit leurs marques.
 
    GESTES : toucher une étiquette, puis toucher sa case ; ou la faire glisser ; au clavier, Entrée sur l'étiquette
-   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste). */
+   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste).
+
+   UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
+   doit être horizontale »). Le schéma se lit de gauche à droite sur tous les écrans, comme au brevet. Au téléphone, il
+   garde une taille lisible (son plus petit texte à 12 px) et son cadre défile de côté (_outils/chaine_en_ligne/,
+   posé dans la page) ; la case visée vient au milieu. La disposition en colonne (15/11 au 02/12/2026) n'existe plus. */
 (function(){
   "use strict";
   if (window.ChaineACompleter) return;
@@ -52,9 +56,11 @@
   var DEFAUT = {
     large:  {seuil: 760, h: 70, rx: 12, ecart: 10, lt: 170, lc: 20,
              tailles: {titre: 22, fonction: 24, composant: 21, stock: 19, fleche: 20, texte: 21}},
-    etroit: {h: 44, rx: 8, ecart: 6, lt: 104, lc: 12, max: 520,
-             tailles: {titre: 14, fonction: 16, composant: 13.5, stock: 12.5, fleche: 13, texte: 14}}
   };
+  // n°376 : le schéma ne défile pas tant que son plus petit texte garde PLANCHER px ; plus étroit, il prend la largeur
+  // où ce texte fait LISIBLE px, et son cadre défile de côté.
+  // Au-dessus de SEUIL px de large (un ordinateur), le schéma ne défile jamais : comme avant le 03/12/2026.
+  var PLANCHER = 10, LISIBLE = 12, SEUIL = 760;
   function $$(s, r){ return [].slice.call((r || D).querySelectorAll(s)); }
   function cree(nom, attrs, parent){ var e = D.createElementNS(NS, nom); for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function el(t, c, h){ var e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
@@ -96,7 +102,7 @@
     ordre.forEach(function(k){ valeurs(champs[k]).forEach(function(v){ if (etiquettes.indexOf(v) < 0) { etiquettes.push(v); textes[v] = libelle(champs[k], v); } }); });
     function tx(v){ return textes[v] || v; }
     var reutil = !!conf.reutilisables;
-    var dispo = "", k = 1, zone, svg, calque, reserve, msg, papier;
+    var dispo = "", k = 1, zone, defile, svg, calque, reserve, msg, papier;
 
     racine.classList.add("cac-pret");
     zone = el("div", "cac-dessin"); zone.setAttribute("role", corrige ? "img" : "group");
@@ -106,8 +112,10 @@
     reserve = el("div", "cac-reserve");
     papier = el("p", "cac-papier pp-papier");
     var q = racine.querySelector(".cac-questions");
-    if (corrige) { racine.appendChild(zone); msg.hidden = reserve.hidden = papier.hidden = true; }
-    else { racine.insertBefore(zone, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
+    defile = el("div", "cac-defile"); defile.appendChild(zone);         // le cadre qui défile de côté au téléphone (n°376)
+    defile.setAttribute("data-cel-nom", corrige ? "Le schéma corrigé, qui défile de côté" : "Le schéma à compléter, qui défile de côté");
+    if (corrige) { racine.appendChild(defile); msg.hidden = reserve.hidden = papier.hidden = true; }
+    else { racine.insertBefore(defile, q); racine.insertBefore(msg, q); racine.insertBefore(reserve, q); racine.insertBefore(papier, q); }
     papier.innerHTML = "<b>Les étiquettes à écrire dans les cases" + (reutil ? " (une étiquette peut servir plusieurs fois)" : "") + "&nbsp;:</b> " + etiquettes.map(function(v){ return esc(tx(v)); }).join(" · ");
 
     function correspond(m, e, partie){
@@ -125,13 +133,20 @@
 
     function rendre(){
       var w = racine.clientWidth; if (!w) return;
-      var nd = w >= (dessin.seuil || DEFAUT.large.seuil) && dessin.large ? "large" : "etroit";
-      var G = fusion(DEFAUT[nd], dessin[nd]); G.tailles = fusion(DEFAUT[nd].tailles, (dessin[nd] || {}).tailles);
-      var V = (conf.vue && conf.vue[nd]) || G.vue, larg = nd === "etroit" ? Math.min(w, G.max) : w;
+      var nd = "large";                                   // une seule disposition, en ligne (n°376)
+      var G = fusion(DEFAUT.large, dessin.large); G.tailles = fusion(DEFAUT.large.tailles, (dessin.large || {}).tailles);
+      var V = (conf.vue && conf.vue.large) || G.vue, mini = Infinity, t;
+      for (t in G.tailles) if (G.tailles[t] > 0) mini = Math.min(mini, G.tailles[t]);
+      /* trop étroit pour un texte de 10 px, le dessin prend la largeur où son plus petit texte fait 12 px, et son cadre défile */
+      var place = defile.clientWidth || w, deborde = place < Math.min(SEUIL, Math.ceil(V[2] * PLANCHER / mini)) - 1;
+      var larg = deborde ? Math.ceil(V[2] * LISIBLE / mini) : place;
       k = larg / V[2]; dispo = nd;
-      zone.className = "cac-dessin cac-" + nd;
+      zone.className = "cac-dessin cac-large cel-contenu";
       /* le dessin se règle sur sa largeur (unités de conteneur) : il garde ses proportions à l'écran comme sur le papier */
-      zone.style.width = nd === "etroit" ? "min(100%, " + G.max + "px)" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      zone.style.width = deborde ? larg + "px" : "100%"; zone.style.aspectRatio = V[2] + " / " + V[3]; zone.style.height = "";
+      defile.classList.toggle("cac-defile-actif", deborde);
+      if (deborde && window.ChaineEnLigne) window.ChaineEnLigne.suivre(defile);
+      if (defile._celMaj) defile._celMaj();
       zone.innerHTML = "";
       svg = cree("svg", {viewBox: V.join(" "), width: "100%", height: "100%", "aria-hidden": "true", focusable: "false", "class": "cac-traits"}, zone);
       var defs = cree("defs", {}, svg);
@@ -230,7 +245,7 @@
     }
     function dire(t){ msg.textContent = t || ""; }
     function premiereVide(){ var c = ordre.filter(function(x){ return !lireV(champs[x]); })[0]; return c ? zone.querySelector('[data-cle="' + c + '"]') : null; }
-    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "nearest"}); }
+    function montrerCase(c){ if (c && c.scrollIntoView) c.scrollIntoView({block: "nearest", inline: "center"}); }
     function poser(cle, v){
       var f = champs[cle]; if (!f || etat(f) === "juste") return;
       if (!reutil && v) ordre.forEach(function(o){ if (o !== cle && lireV(champs[o]) === v && etat(champs[o]) !== "juste") { ecrire(champs[o], null); champs[o].classList.remove("ms-faux"); } });

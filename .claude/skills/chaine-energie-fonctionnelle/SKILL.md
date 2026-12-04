@@ -11,6 +11,8 @@ Mis à jour le 15/11/2026 : **tous les flux sont animés** (demande de Pascal), 
 Mis à jour le 16/11/2026 : **les formes d'énergie sont celles du programme 2024** (SFC 11, connaissances : « électrique,
 cinétique, potentielle, thermique, lumineuse ») — **cinétique**, plus mécanique, à la sortie d'un moteur, d'une pompe, d'une
 électrovanne (décision de Pascal) ; voir « Les formes d'énergie » plus bas.
+Mis à jour le 03/12/2026 : **une chaîne se lit de gauche à droite, sur tous les écrans** (règle d'or n°376, demande de
+Pascal) — plus aucune colonne au téléphone ni de figure en colonne ; voir le piège 8.
 
 > **Règle d'or n°310 (21/10/2026).** Dans une chaîne d'énergie, les blocs disent ce qui est fait, les flèches disent ce qui circule.
 > Les blocs portent les fonctions techniques, avec un verbe ; sous chaque bloc, le composant qui la réalise ; les formes
@@ -22,6 +24,8 @@ cinétique, potentielle, thermique, lumineuse ») — **cinétique**, plus méca
 Elle **s'ajoute** à la convention de la technologie, qui reste en vigueur : **l'information EN HAUT, l'énergie EN BAS, l'ordre
 qui descend** (la disposition montre qui commande). Une chaîne d'énergie seule n'a pas de chaîne d'information à placer
 au-dessus : la convention ne s'applique alors qu'à l'ordre de lecture (gauche → droite).
+**Chaque chaîne, elle, se lit en ligne, de gauche à droite, sur tous les écrans** (règle d'or n°376, 03/12/2026) : jamais en
+colonne, ni dans une figure, ni au téléphone.
 
 ## Vocabulaire fixe des fonctions (aucun autre verbe dans un bloc)
 
@@ -72,19 +76,26 @@ ALIMENTER : convertisseur 12 V → 5 V ; DISTRIBUER : électrovanne). Pour la ch
    le dire, ne pas le dédoubler en deux composants.
 7. **L'étiquette d'une flèche se place à côté d'elle, jamais dessus ni sous un autre bloc** : sur un trait vertical, l'étiquette
    commence à droite du trait (`lanchor='start'` dans le générateur).
-8. **Un bandeau de cinq blocs ne tient pas sur une ligne à 390 px** : prévoir une disposition large (une ligne) et une disposition
-   étroite (une colonne), choisies selon la largeur affichée ; ne jamais descendre sous 10 px à l'écran.
+8. **Un bandeau de cinq blocs ne tient pas sur une ligne à 390 px — et il reste en ligne** (règle d'or n°376, 03/12/2026, qui
+   remplace la « disposition étroite en colonne » du 15/11/2026). Pascal : « adopter une seule convention, la chaîne d'énergie
+   doit être horizontale : si on leur montre des chaînes horizontales, verticales, etc., à un moment ils ne sauront plus quoi
+   faire ». Au téléphone, la chaîne garde son plus petit texte à 12 px et **son cadre défile de côté** (`.cel`, bloc commun
+   `_outils/chaine_en_ligne/`, posé par `poser.py --site`) ; la page ne défile pas (n°370) ; une phrase dit « fais-la
+   glisser, ou tourne ton téléphone » ; le lecteur pas à pas et la chaîne à compléter amènent le bloc de l'étape au milieu
+   du cadre. Rien ne défile tant que le plus petit texte garde 10 px. Une figure fixe se dessine en ligne (Book Train,
+   ventilateur : 03/12/2026) et s'ouvre à la loupe au téléphone. Le contrôle : `_outils/controle_chaines_en_ligne.py`.
 
 ## Comment le faire
 
-1. **Le générateur d'abord.** `_outils/regenerer_chaines_energie.py` écrit neuf figures : lampadaire (`5e_C4.1`), jardin (`4e_C4.1`),
+1. **Le générateur d'abord.** `_outils/regenerer_chaines_energie.py` écrit les figures de `FIGURES` (quinze au 03/12/2026) : lampadaire (`5e_C4.1`), jardin (`4e_C4.1`),
    chaîne à élaborer (`3e_C4.1`), station et planche des trois cas (`3e_C9.2`), Book Train (`4e_C4.1_book-train`, figure de la page
    et QCM compris), et depuis le 29/10/2026 le jardin programmé (`4e_C9.1`, `chaines_jardin_programme.svg` — nom distinct de celui
    de `4e_C4.1`), l'arrosage (`4e_C6.2`) et la barrière du Cyclone (`5e_C9.1`, avec son banc de tests).
    `python _outils/regenerer_chaines_energie.py jardin_programme` ne produit que la figure nommée (noms dans `FIGURES`).
-   Depuis le 15/11/2026, `book_deux_chaines` : les deux chaînes du Book Train en **disposition étroite** (l'information en
-   haut sur une ligne, l'énergie en colonne, composants à gauche des blocs : `block(…, cpos='left', csize=20)`), en deux
-   versions — muette sur les énergies pour les questions, complète pour la correction (n°331). `incruster(html, svg,
+   `book_deux_chaines` : les deux chaînes du Book Train **en ligne** (depuis le 03/12/2026, n°376 ; en colonne du 15/11 au
+   03/12/2026) — l'information en haut, l'énergie en bas, l'ordre qui descend sur DISTRIBUER —, en deux versions : muette
+   sur les énergies pour les questions, complète pour la correction (n°331). `ventilateur` (03/12/2026) : la chaîne corrigée
+   du ventilateur de `5e_C4.1`, en ligne, avec la perte thermique du moteur en pointillés sous CONVERTIR. `incruster(html, svg,
    marqueur)` pose une figure en ligne dans chaque `<figure data-chaines="marqueur" data-prefixe="P">` d'une page, id
    préfixés : un schéma répété à chaque activité qui le lit.
    **La règle n°331 (15/11/2026), pour toute chaîne montrée avec une question** : la chaîne est dans le bloc de la question
@@ -135,9 +146,11 @@ ALIMENTER : convertisseur 12 V → 5 V ; DISTRIBUER : électrovanne). Pour la ch
 ## Vérifier
 
 ```
-python _outils/regenerer_chaines_energie.py     # écrit les six figures, les sources draw.io, la figure et le QCM du Book Train
+python _outils/regenerer_chaines_energie.py     # écrit toutes les figures de FIGURES, leurs sources draw.io, la figure et le QCM du Book Train
 python3 _outils/animer_flux.py --verifier <fichiers>   # chaque chaîne a ses flux animés
 python _outils/verifier_chaines_energie.py      # textes dans le cadre, énergies hors des blocs, convention dite ET dessinée, impression, objets HTML, scène 6
+python3 _outils/controle_chaines_en_ligne.py    # n°376 : aucune chaîne en colonne (SVG, moteurs, CSS), le cadre qui défile posé et à jour
+python3 _outils/chaine_en_ligne/poser.py --verifier --site
 ```
 
 Puis les contrôles du dépôt (dont `controle_regles_visibles.py`, règle n°309 : aucune trace de la fabrique dans un texte lu par

@@ -6,13 +6,19 @@
    « Regarder », mouvement réduit, impression, lien direct. Rien ne bouge sans un geste : le moteur n'a pas de boucle,
    c'est le lecteur qui l'appelle (entrer, maj, fixe).
 
+   UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
+   doit être horizontale »). La chaîne se lit de gauche à droite sur tous les écrans, comme au brevet. Quand la boîte
+   est trop étroite pour le dessin lisible (son plus petit texte à 12 px), le dessin garde cette largeur et la boîte
+   défile de côté (_outils/chaine_en_ligne/, posé dans la page) ; à chaque étape, elle amène ce qui se passe au milieu.
+   (Elle ne défile pas tant que ce texte garde 10 px : sur un ordinateur, le dessin entier reste sous les yeux.)
+   La disposition « etroit » (en colonne au téléphone, 30/10 au 02/12/2026) n'existe plus.
+
    DÉCLARATION (un objet JavaScript dans la page)
-     { seuil: 820,                         // largeur du dessin (px) sous laquelle on passe à la disposition étroite
-       large:  {vue: [x, y, l, h], tailles: {...}, bloc: {...}, particule: {...}, jeton: {...}},
-       etroit: {vue: [...], ...},          // la même chose, en colonne (règle n°310, piège 8)
-       elements: [ ... ],                  // une seule liste : les MOTS sont écrits une fois, pour les deux dispositions
+     { large:  {vue: [x, y, l, h], tailles: {...}, bloc: {...}, particule: {...}, jeton: {...}},
+       lisible: 12,                        // facultatif : la taille, en px, du plus petit texte quand la boîte défile
+       elements: [ ... ],
        etapes: [ ... ] }                   // le tableau SCENES du lecteur, enrichi de ce que montre chaque étape
-   Éléments (chacun : id, type, puis sa géométrie dans `large` et dans `etroit` ; absent d'une disposition = pas dessiné) :
+   Éléments (chacun : id, type, puis sa géométrie dans `large`) :
      section  {texte, couleur}                              géométrie {x, y}
      bloc     {fonction, composant, stock?, couleur}        géométrie {x, y, l}        (le composant SOUS le bloc)
      absent   {fonction, raison}                            géométrie {x, y, l}        (pointillés grisés, n°131)
@@ -25,14 +31,15 @@
    Étapes : actifs [ids] (mis en valeur ; les autres en retrait), tous (rien en retrait), flux [ids ; « -id » à rebours]
    (des grains d'énergie circulent), jetons [{texte (ou fonction du temps), chemin [ids de flèches], periode, fixe}]
    (un message porté le long des flèches ; entre deux flèches, il traverse le bloc ; fixe : sa place dans l'image fixe,
-   une fraction du trajet ou [x, y] à côté de la flèche, ou {large: …, etroit: …}), vise [ids] (la zone à montrer
-   dans la boîte qui défile, en disposition étroite ; par défaut les actifs).
+   une fraction du trajet ou [x, y] à côté de la flèche, ou {large: …}), vise [ids] (la zone à amener au milieu
+   de la boîte quand elle défile ; par défaut les actifs).
 
    API : ChainePasAPas(svg, declaration, {boite, decor, apres}) → {entrer(n), maj(dt, n, t), fixe(n), dispo(), rendre()}
-     boite : l'élément qui contient le dessin (sa largeur choisit la disposition ; il défile en disposition étroite) ;
-     decor(calque, dispo) : la page dessine ce qui lui est propre (le ciel, le parking…) dans un calque sous la chaîne ;
-     apres(n) : appelé quand la disposition change (le dessin a été refait), pour remettre le décor à l'étape n.
-   Le texte d'un élément « texte » peut avoir une taille par disposition : taille: {large: 52, etroit: 30}.
+     boite : l'élément qui contient le dessin (il défile de côté quand le dessin est plus large que lui) ;
+     decor(calque, dispo, defile) : la page dessine ce qui lui est propre (le ciel, le parking…) dans un calque sous la
+       chaîne ; defile dit si la boîte défile de côté (la page peut alors garder une scène sous les yeux, hors du dessin) ;
+     apres(n) : appelé quand le dessin a été refait, pour remettre le décor à l'étape n.
+   Le texte d'un élément « texte » peut avoir sa taille : taille: {large: 52}.
    Couleurs (n°120, les mêmes que les schémas fixes) : CONVERTIR #c68ef2, ALIMENTER/STOCKER #ffd66b, DISTRIBUER #61dafb ;
    flux d'énergie #ffb454, d'information #61dafb, ordre #81fba1 en pointillés. */
 (function(){
@@ -45,11 +52,11 @@
   var DEFAUT = {
     large:  {tailles: {section: 23, fonction: 23, composant: 21, stock: 20, fleche: 20, texte: 22, jeton: 20},
              bloc: {h: 76, rx: 12, trait: 3, ecart: 14, interligne: 7, halo: 16},
-             particule: {r: 6, pas: 64, v: 150}, jeton: {h: 30, marge: 14}},
-    etroit: {tailles: {section: 14, fonction: 16, composant: 14, stock: 13, fleche: 13, texte: 15, jeton: 13},
-             bloc: {h: 40, rx: 8, trait: 2.4, ecart: 6, interligne: 4, halo: 10},
-             particule: {r: 3.4, pas: 28, v: 62}, jeton: {h: 21, marge: 9}}
+             particule: {r: 6, pas: 64, v: 150}, jeton: {h: 30, marge: 14}}
   };
+  // n°376 : le dessin ne défile pas tant que son plus petit texte garde PLANCHER px (règle du skill des chaînes) ;
+  // plus étroit, il prend la largeur où ce texte fait LISIBLE px, et la boîte défile de côté.
+  var PLANCHER = 10, LISIBLE = 12;
 
   function cree(nom, attrs, parent){
     var e = document.createElementNS(NS, nom);
@@ -89,10 +96,24 @@
     var calqueGrains = null, calqueJetons = null, calqueDecor = null;
     var grains = [], jetons = [];
 
-    function choisir(){
-      var w = boite ? boite.clientWidth : 0;
-      if (!w) return dispo || "large";                    // caché (séance fermée) : on garde la disposition
-      return w < (decl.seuil || 820) ? "etroit" : "large";
+    function choisir(){ return "large"; }                // une seule disposition, en ligne (n°376)
+    // La largeur où le plus petit texte du dessin fait `px` pixels.
+    function largeurLisible(px){
+      var T = P ? P.tailles : DEFAUT.large.tailles, mini = Infinity, k;
+      for (k in T) if (T[k] > 0) mini = Math.min(mini, T[k]);
+      ELEMENTS.forEach(function(e){ var g = e.large; if (g && g.taille > 0) mini = Math.min(mini, g.taille); });
+      return Math.ceil(decl.large.vue[2] * px / mini);
+    }
+    function ajuster(){
+      if (!boite) return;
+      var w = boite.clientWidth, L = largeurLisible(decl.lisible || LISIBLE);
+      if (!w) return;
+      var defile = w < largeurLisible(PLANCHER) - 1;
+      svg.style.width = defile ? L + "px" : "";
+      svg.style.maxWidth = defile ? "none" : "";
+      boite.classList.toggle("chx-defile", defile);
+      if (defile && window.ChaineEnLigne) window.ChaineEnLigne.suivre(boite);
+      if (boite._celMaj) boite._celMaj();
     }
     function texteDe(def, geo, cle){                       // mêmes mots dans les deux dispositions, coupés autrement
       var base = def[cle];
@@ -123,11 +144,11 @@
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       svg.setAttribute("viewBox", D.vue.join(" "));
       svg.setAttribute("data-dispo", dispo);
-      if (boite) { boite.classList.toggle("chx-etroite", dispo === "etroit"); if (D.max) boite.style.setProperty("--chx-max", D.max + "px"); }
+      ajuster();
       var defs = cree("defs", {}, svg);
       Object.keys(NATURE).forEach(function(n){
-        var m = cree("marker", {id: prefixe + n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: dispo === "etroit" ? 8 : 12,
-                                markerHeight: dispo === "etroit" ? 8 : 12, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse"}, defs);
+        var m = cree("marker", {id: prefixe + n, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 12,
+                                markerHeight: 12, orient: "auto-start-reverse", markerUnits: "userSpaceOnUse"}, defs);
         cree("path", {d: "M0 0L10 5L0 10Z", fill: NATURE[n]}, m);
       });
       cree("rect", {"class": "chx-papier", x: D.vue[0], y: D.vue[1], width: D.vue[2], height: D.vue[3], fill: PAPIER}, svg);
@@ -143,7 +164,7 @@
         groupes[def.id] = g; geos[def.id] = geo;
         dessiner(def, geo, g);
       });
-      if (opts.decor) opts.decor(calqueDecor, dispo);
+      if (opts.decor) opts.decor(calqueDecor, dispo, !!(boite && boite.classList.contains("chx-defile")));
       appliquer(etape, true);
     }
 
@@ -155,10 +176,10 @@
         var l = geo.l, h = B.h, cx = geo.x + l / 2, abs = def.type === "absent", c = abs ? GRIS : def.couleur;
         if (!abs) cree("rect", {"class": "chx-halo", x: geo.x, y: geo.y, width: l, height: h, rx: B.rx, fill: "none", stroke: c, "stroke-width": B.halo}, g);
         cree("rect", {"class": "chx-cadre", x: geo.x, y: geo.y, width: l, height: h, rx: B.rx, fill: abs ? "none" : FOND, stroke: c,
-                      "stroke-width": B.trait, "stroke-dasharray": abs ? (dispo === "etroit" ? "5 4" : "8 6") : null}, g);
+                      "stroke-width": B.trait, "stroke-dasharray": abs ? "8 6" : null}, g);
         var f = texteDe(def, geo, "fonction"), nf = String(f).split("\n").length;
         lignes(g, cx, geo.y + h / 2 + T.fonction * .36 - (nf - 1) * (T.fonction + 2) / 2, f,
-               {fill: c, "font-weight": 700, "text-anchor": "middle", "letter-spacing": dispo === "etroit" ? ".02em" : null}, T.fonction, 2);
+               {fill: c, "font-weight": 700, "text-anchor": "middle", "letter-spacing": null}, T.fonction, 2);
         var y = geo.y + h + B.ecart + T.composant;
         var sous = texteDe(def, geo, abs ? "raison" : "composant");
         if (sous) {
@@ -171,7 +192,7 @@
         chemins[def.id] = troncons(pts);
         cree("path", {"class": "chx-trait", d: "M" + pts.map(function(p){ return p[0] + " " + p[1]; }).join(" L"), fill: "none",
                       stroke: coul, "stroke-width": B.trait, "stroke-linejoin": "round",
-                      "stroke-dasharray": def.pointilles ? (dispo === "etroit" ? "6 4" : "8 6") : null,
+                      "stroke-dasharray": def.pointilles ? "8 6" : null,
                       "marker-end": "url(#" + prefixe + (def.nature || "energie") + ")",
                       "marker-start": def.double ? "url(#" + prefixe + (def.nature || "energie") + ")" : null}, g);
         if (def.texte) lignes(g, geo.ex, geo.ey, texteDe(def, geo, "texte"), {fill: coul, "text-anchor": geo.ancre || "middle"}, geo.taille || T.fleche, 5);
@@ -217,7 +238,7 @@
         var def = ELEMENTS.filter(function(e){ return e.id === j.chemin[0]; })[0] || {};
         var coul = j.couleur || NATURE[def.nature] || NATURE.information;
         var g = cree("g", {"class": "chx-jeton"}, calqueJetons);
-        var r = cree("rect", {rx: P.jeton.h / 2, height: P.jeton.h, fill: FOND, stroke: coul, "stroke-width": dispo === "etroit" ? 1.6 : 2.4}, g);
+        var r = cree("rect", {rx: P.jeton.h / 2, height: P.jeton.h, fill: FOND, stroke: coul, "stroke-width": 2.4}, g);
         var t = cree("text", {"text-anchor": "middle", fill: coul, "font-weight": 700, "font-size": P.tailles.jeton}, g);
         var J = {def: j, ids: ids, segs: segs, g: g, r: r, t: t, w: 0, lance: -1};
         texteJeton(J, 0);                                  // sa largeur sert à ses bornes
@@ -302,28 +323,32 @@
       });
     }
 
-    // ── Disposition étroite : la boîte défile jusqu'à ce qui se passe ──
+    // ── La boîte défile de côté (téléphone) : elle amène ce qui se passe au milieu ──
     function viser(s){
-      if (dispo !== "etroit" || !boite || boite.scrollHeight <= boite.clientHeight + 2) return;
-      var ids = s.vise || (s.tous ? [] : s.actifs || []), haut = Infinity, bas = -Infinity;
+      if (!boite || boite.scrollWidth <= boite.clientWidth + 2) return;
+      var ids = s.vise || (s.tous ? [] : s.actifs || []), g0 = Infinity, d0 = -Infinity;
       ids.forEach(function(id){
         var g = groupes[id];
         if (!g || g.classList.contains("chx-cache")) return;
-        try { var b = g.getBBox(); haut = Math.min(haut, b.y); bas = Math.max(bas, b.y + b.height); } catch (e) {}
+        try { var b = g.getBBox(); g0 = Math.min(g0, b.x); d0 = Math.max(d0, b.x + b.width); } catch (e) {}
       });
-      var vue = decl[dispo].vue, rs = svg.getBoundingClientRect(), k = rs.width / vue[2];
-      var haut0 = rs.top - boite.getBoundingClientRect().top + boite.scrollTop;   // le haut du dessin, dans la boîte
-      var cible = haut === Infinity ? 0 : haut0 + ((haut + bas) / 2 - vue[1]) * k - boite.clientHeight / 2;
-      cible = Math.max(0, Math.min(boite.scrollHeight - boite.clientHeight, cible));
-      if (boite.scrollTo) boite.scrollTo({top: cible, behavior: calme.matches ? "auto" : "smooth"}); else boite.scrollTop = cible;
+      if (g0 === Infinity) return;                        // rien à viser (tout est montré) : la boîte reste où elle est
+      var vue = decl.large.vue, k = svg.getBoundingClientRect().width / vue[2];
+      var x0 = (g0 - vue[0]) * k, x1 = (d0 - vue[0]) * k;
+      if (window.ChaineEnLigne) { window.ChaineEnLigne.montrer(boite, x0, x1); return; }
+      var cible = Math.max(0, Math.min(boite.scrollWidth - boite.clientWidth, (x0 + x1) / 2 - boite.clientWidth / 2));
+      if (boite.scrollTo) boite.scrollTo({left: cible, behavior: calme.matches ? "auto" : "smooth"}); else boite.scrollLeft = cible;
     }
 
     if (window.ResizeObserver && boite) new ResizeObserver(function(){
-      if (choisir() === dispo) { viser(ETAPES[etape - 1] || {}); return; }   // la boîte s'ouvre ou change de taille
-      // la disposition change : on redessine
-      rendre();                                           // la page redessine son décor (opts.decor), puis l'état
-      if (opts.apres) opts.apres(etape);                  // de l'étape en cours : image fixe ou premier instant
-      if (calme.matches) fixe(etape); else maj(0, etape, 0);
+      var avant = boite.classList.contains("chx-defile");
+      ajuster();                                          // la boîte s'ouvre ou change de taille : défiler ou non
+      if (opts.decor && avant !== boite.classList.contains("chx-defile")) {
+        rendre();                                         // le décor de la page dépend du défilement : on redessine,
+        if (opts.apres) opts.apres(etape);                // puis on remet l'étape en cours (image fixe ou premier instant)
+        if (calme.matches) fixe(etape); else maj(0, etape, 0);
+      }
+      viser(ETAPES[etape - 1] || {});
     }).observe(boite);
     rendre();
 

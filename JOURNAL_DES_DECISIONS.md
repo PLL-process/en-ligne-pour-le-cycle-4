@@ -40958,3 +40958,116 @@ régénéré (hors du périmètre du thème 3) : il porte encore les anciennes p
 
 **Reste, pour un lot transversal** : l'ancre ignorée par le mode mission, les écrans « vus », le compteur du mode
 « 10 questions », l'export Moodle.
+
+## 03/12/2026 — Règle d'or n°376 : une chaîne se lit de gauche à droite, sur tous les écrans (thèmes 2 et 3, `_outils/`)
+
+**La demande de Pascal** (03/12/2026, capture du lecteur pas à pas du lampadaire, rangé en colonne sur son téléphone) :
+« Ne serait-il pas préférable d'adopter une seule convention, c'est-à-dire que la chaîne d'énergie doit être
+horizontale ? Parce que j'ai l'impression que si on leur montre des chaînes horizontales, verticales, et cetera, à un
+moment, ils ne sauront plus quoi faire. » Puis, après la proposition : « Go et je te laisse carte blanche. »
+
+**Pourquoi c'était ainsi.** Un bandeau de cinq blocs ne tient pas sur une ligne à 390 px sans passer sous 10 px. Le
+15/11/2026, le skill `chaine-energie-fonctionnelle` (piège 8) avait choisi deux dispositions : en ligne sur un grand
+écran, en colonne au téléphone. Relevé du 03/12/2026 : la même chaîne changeait de sens selon l'écran à trois endroits
+— le lecteur pas à pas du lampadaire (`5e_C4.1`, depuis le 30/10), la chaîne à compléter (huit pages), les chaînes
+écrites en HTML de douze synthèses (`.fonctions`, `.ce`, passées en colonne par une règle CSS) — et deux figures fixes
+étaient dessinées en colonne pour tous les écrans : les deux chaînes du Book Train (15/11) et le ventilateur de
+`5e_C4.1`. Au brevet et dans les manuels, une chaîne se lit de gauche à droite.
+
+> **Règle d'or n°376 — Une chaîne se lit de gauche à droite, sur tous les écrans.**
+> Une chaîne d'énergie ou d'information se dessine en ligne, de gauche à droite : à l'ordinateur, au téléphone, sur le
+> papier, dans une figure fixe comme dans un moteur. Au téléphone, elle garde une taille lisible (son plus petit texte à
+> 12 px) et son cadre défile de côté ; la page, elle, ne défile pas (n°370) ; une phrase sous le cadre dit « fais-la
+> glisser de côté, ou tourne ton téléphone », et le bloc ou la case de l'étape est amené au milieu du cadre. Rien ne
+> défile tant que le plus petit texte garde 10 px. La convention de la n°6 reste : l'information en haut, l'énergie en
+> bas, l'ordre qui descend ; une branche reste une branche (la batterie sous son régulateur, plusieurs sources devant un
+> même DISTRIBUER).
+> *Pourquoi* : un élève qui voit la même chaîne tantôt en ligne, tantôt en colonne ne sait plus dans quel sens la lire ;
+> le brevet et les manuels la montrent en ligne. Elle remplace la disposition étroite en colonne du 15/11/2026. Le
+> défilement à deux dimensions d'un schéma dont la disposition porte le sens est admis par WCAG 1.4.10 (Reflow).
+
+**Ce qui a été touché, thème par thème (n°302).**
+- **`_outils/`.** Neuf : `chaine_en_ligne/` (`cel.css`, `cel.js`, `poser.py`, `README.md`) — le cadre `.cel` qui défile
+  de côté, sa phrase, ses bords estompés, joignable au clavier ; posé dans seize pages. `chaine_a_completer/` : une seule
+  disposition (`chaine.js`, `chaine.css`, `poser.py` v2, `README.md`) ; le cadre ne défile pas au-dessus de 760 px.
+  `regenerer_chaines_energie.py` : `book_deux_chaines` redessinée en ligne (1 640 × 790), figure neuve `ventilateur`.
+  `generer_diaporama_modele_book_train.py` : une image large se pose en pleine largeur, le texte dessous. Contrôle neuf :
+  `controle_chaines_en_ligne.py` et son banc `tests_controle_chaines_en_ligne.py` (13 cas).
+- **Thème 2.** `5e_C4.1` : le moteur pas à pas (v2, plus de disposition « etroit »), la page (déclarations ; le décor
+  passe en bandeau quand le cadre défile ; le constructeur reste collé sous le bandeau au téléphone), la figure du
+  ventilateur en ligne (et sa source draw.io), `SOURCES_MEDIAS.md`, le banc de la séquence (tests 41 et 51 : la vue
+  « large » partout, le cadre qui défile, le bloc visé au milieu). `4e_C4.1_book-train` : les deux figures en ligne
+  (question et corrigé, sources draw.io), la page (la figure prend toute la largeur au-dessus de 1 000 px, à la loupe au
+  téléphone), le diaporama modèle régénéré (`.fodp`, `.odp`, aperçu), `SOURCES_MEDIAS.md`. Chaînes à compléter :
+  `3e_C4.1`, `3e_C4.3`, `4e_C4.1`, `5e_C4.1`. Synthèses élève : `3e_C4.1`, `3e_C4.3`, `3e_C4.7`, `3e_C4.8` (atelier),
+  `4e_C4.1`, `4e_C4.1_book-train`, `4e_C4.7`, `5e_C4.1`, `5e_C4.7`.
+- **Thème 3.** Chaînes à compléter : `4e_C7.5`, `5e_C7.4` (l'indicateur du hall perd sa géométrie étroite), `5e_C7.5`,
+  `4e_C9.1`. Synthèses élève : `4e_C7.4`, `5e_C7.4`, `5e_C7.5`.
+- **Thème 1.** Rien.
+- **Skills.** `chaine-energie-fonctionnelle` (piège 8 réécrit, le générateur, la vérification) ; `synthese-vulgarisee`
+  (à 390 px, les cases passent l'une sous l'autre, sauf une chaîne).
+- Ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+**Mesuré (Chromium).**
+- **À 390 px.** Lecteur du lampadaire : dessin de 960 px dans son cadre, plus petit texte à 12 px, la page ne défile pas
+  de côté, le bloc de l'étape amené au milieu à chaque étape (captures des étapes 5 et 8 envoyées à Pascal) ;
+  constructeur : le cadre défile (712 px), la boîte reste sous les yeux. Les huit chaînes à compléter : chaque cadre
+  défile, plus petit texte à 11,98 px au moins, la page ne défile pas, aucune erreur JavaScript. Synthèses : les cadres
+  défilent ; à l'impression, la chaîne tient dans la largeur de la page.
+- **À 1 280 px.** Rien ne défile (lampadaire, huit chaînes à compléter, synthèses). Figure du Book Train : 884 px de
+  large, fonctions à 12,4 px.
+- **Le contrôle neuf** : 65 fichiers qui portent une chaîne (dont 20 SVG), aucune en colonne ; lancé sur `main`, il
+  trouve 56 fautes, exactement celles corrigées ici (n°248 : il est calibré). Son banc : 13 / 13.
+- `verifier_chaines_energie.py` : 90 / 90. Aucun trait ne coupe un texte (Book Train, ventilateur). Diaporama modèle :
+  `--verifier` vert.
+- **Les 34 bancs des lots touchés**, sur cette branche et sur `main` : mêmes scores, tous verts (lampadaire 71 / 71,
+  Book Train 49 / 49, jardin 75 / 75, 4e_C9 169 / 169, les huit bancs C7 avec leurs arguments…). Un écart sous charge,
+  deux bancs lancés en parallèle : `tests_regle_311_5e_C7.5.mjs` à 33 / 34 (« la sauvegarde survit au rechargement »,
+  390 px), 34 / 34 rejoué seul deux fois.
+- **Les 56 contrôles** `_outils/controle_*.py` et le registre, sur cette branche et sur `main` : les mêmes codes. Les cinq
+  rouges (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`) le sont aussi sur `main`, avec les
+  mêmes lignes, hors de ce lot.
+- **L'impression des douze synthèses** (`mesurer_impression.py`) : trois passent de 3 à 2 pages A4 (`4e_C4.1_book-train`,
+  `4e_C7.4`, `5e_C7.4` ; avec la police du conteneur et avec `--police 'Liberation Sans'`). La règle qui rangeait la chaîne en colonne valait aussi pour le papier : la largeur imprimable
+  d'une page A4 est sous 760 px. Les neuf autres gardent leur nombre de pages ; aucune chaîne ne déborde de la page,
+  aucun titre seul en bas de page. Quatre synthèses font 3 pages, ici comme sur `main` (`3e_C4.1`, `4e_C4.1`, `5e_C4.1`,
+  `5e_C7.5`) : un écart à la n°316 antérieur à ce lot, non traité ici.
+- **Les 21 pages touchées** : `controle_axe.mjs` (aucune ne porte plus de défauts graves que la référence),
+  `controle_hors_ligne.mjs` (aucune ne dépend du réseau) ; le bloc de lisibilité à jour partout (`lisibilite_ecran/poser.py
+  --verifier --site`) ; le bloc « chaîne en ligne » à jour dans ses seize pages (`chaine_en_ligne/poser.py --verifier
+  --site`).
+- **Le mode mission** (`banc_generique.mjs`, sans argument) : 60 pages jouées écran par écran, aucun refus.
+
+**Non vu.** Un vrai téléphone (le geste du doigt sur le cadre, iOS et Android) : Chromium émule l'écran, pas le doigt.
+
+## 03/12/2026 — Quatre synthèses ramenées à deux pages A4 (n°316) (thèmes 2 et 3)
+
+**La décision de Pascal** (03/12/2026, sur la question laissée ouverte par l'entrée de la n°376) : « un petit lot pour
+les ramener à 2 pages : ok ».
+
+**Le constat.** Quatre synthèses élève s'imprimaient sur trois pages, ici comme sur `main` : `3e_C4.1`, `4e_C4.1`,
+`5e_C4.1`, `5e_C7.5`. La troisième page ne portait que la fin du lexique et la ligne de licence (5 à 17 % de page selon
+la police) ; en Liberation Sans, `5e_C4.1` laissait en plus le titre du lexique seul en bas de page 2.
+
+**La méthode (skill `synthese-vulgarisee`).** Raccourcir, jamais réduire : le corps reste à 8,6 points, l'interligne à
+1,32, les marges et les images à leur taille. On a repéré, à l'impression, les phrases dont la dernière ligne ne portait
+qu'un ou deux mots, puis on les a resserrées d'autant ; aucune notion, aucune case, aucun mot du lexique n'est retiré.
+- `3e_C4.1` : la phrase d'entrée de la partie 2, l'encadré « À retenir » de la partie 5 (« la forme de la pièce » →
+  « la forme »), trois définitions du lexique (autonome, énergie, dimensionner).
+- `4e_C4.1` : la phrase d'entrée de la partie 1, trois encadrés « À retenir » (parties 2, 5 et 6 ; en partie 2, « l'ordre
+  descend » est déjà dit par la ligne de l'ordre, juste au-dessus), cinq définitions du lexique.
+- `5e_C4.1` : la case « Éclairer le parking » (l'infobulle de LED, imprimée en clair dans une case étroite, devient
+  « diode électroluminescente » ; l'anglais reste au lexique), une carte, deux encadrés « À retenir », deux pièges,
+  quatre définitions du lexique.
+- `5e_C7.5` : la case « Alimenter » (« en 5 V (volts) » est redit en partie 2 et en partie 6), la légende de l'image,
+  trois encadrés « À retenir », trois définitions du lexique.
+
+**Mesuré** (`mesurer_impression.py`, police du conteneur et `--police 'Liberation Sans'`) : les quatre tiennent en deux
+pages, sans titre seul en bas de page — `3e_C4.1` 94 / 92 % et 94 / 88 %, `4e_C4.1` 96 / 93 % et 95 / 92 %, `5e_C4.1`
+96 / 94 % et 93 / 94 %, `5e_C7.5` 96 / 92 % et 96 / 92 % (remplissage des pages 1 et 2). Les contrôles de la liste du
+skill (`controle_liens`, `controle_unites`, `controle_sigles`, `controle_sigles_expliques`, `controle_hierarchie`,
+`controle_regles_visibles`, `controle_loupe`, `controle_lexique_a_jour`, `audit_aeration.py --strict` sur les quatre
+pages) donnent la même sortie qu'avant ; `controle_impression.mjs` : vert sur les quatre.
+
+**Ce qui a été touché (n°302).** Thème 2 : les synthèses élève de `3e_C4.1`, `4e_C4.1`, `5e_C4.1`. Thème 3 : celle de
+`5e_C7.5`. Ce journal, l'index et l'audit régénérés. Thème 1 et `_outils/` : rien.

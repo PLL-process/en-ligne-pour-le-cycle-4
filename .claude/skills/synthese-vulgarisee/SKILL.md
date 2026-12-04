@@ -212,6 +212,8 @@ que trois phrases décrivent.
   `--police 'Liberation Sans'` (les largeurs d'Arial). Si l'une des deux passe à trois pages, raccourcir : une case
   de moins, une définition plus courte, une phrase d'exemple plus serrée.
 - La page tient à 390 px sans défilement de côté : les cases passent l'une sous l'autre, le lexique sur une colonne.
+  **Sauf une chaîne d'énergie ou d'information** (`.fonctions`, `.ce`) : elle reste en ligne, de gauche à droite, dans
+  un cadre `.cel` qui défile de côté (règle d'or n°376, 03/12/2026 ; mode d'emploi : `_outils/chaine_en_ligne/README.md`).
 
 ## Le pilote
 
