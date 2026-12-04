@@ -41158,3 +41158,79 @@ Captures avant/après à 390 px dans les deux lots (`_generation/captures_film_l
 **Ce qui a été touché (n°302).** Thème 2 seulement : `5e_C4.1` (version sans numéros, `habiller.py`, `assembler.sh`,
 sources, rapport), `5e_C5.1` et `5e_C6.1` (page, banc, sources, rapport, captures), ce journal, `nouveautes.json`,
 l'index et l'audit régénérés.
+
+## 04/12/2026 — Quatre animations pas à pas sur les réseaux, vues de la Martinique (thèmes 1 et 2, `_outils/`)
+
+**Décisions de Pascal (03 et 04/12).** À partir du site whatismypublicip.com : « Ok pour les quatre séquences avec
+des animations comme pour la mesure de l'air de Chengdu et tu as carte blanche pour tout y compris la fusion » ;
+« il faudrait aussi que les expériences relatent réellement l'expérience martiniquaise quitte à ne pas utiliser le
+site mais s'inspirer de leurs points de cours. Exemples : ip publique et privée » ; « y intégrer des comparaisons de
+valeurs, de données d'autres pays ».
+
+**Ce que le dépôt portait déjà.** Les quatre séquences proposées existent, ancrées en Martinique : « Le réseau de la
+salle techno » (5e_C4.7), « SOS serre » (4e_C4.7), « Internet jusqu'à Sainte-Luce » (3e_C4.7), « Cybersécurité »
+(4e_C1.4). Aucune séquence n'est donc créée (pas de doublon, skill `mutualisation-couverture`). Mesuré sur `main` :
+aucune des quatre n'avait d'animation pas à pas ; l'adresse publique et l'adresse privée manquaient en 5e et en 3e ;
+aucune ne comparait une valeur avec un autre pays.
+
+**Ce qui est livré : une animation par séquence**, sur le lecteur pas à pas commun, chacune avec une prédiction
+(l'élève choisit avant de voir), une comparaison entre pays et une tâche finale.
+
+| Séquence | Animation | La Martinique | Comparaison |
+|---|---|---|---|
+| 5e_C4.7, séance 3, après l'activité 4 | « Une adresse pour la salle, une adresse pour le monde » (9 étapes) | la salle, la box, le câble sous l'Atlantique jusqu'à Paris | adresses publiques pour 1 000 habitants : Martinique 389, monde 456, Haïti 13, États-Unis 4 691… |
+| 3e_C4.7, fin de la séance 1 | « Pourquoi ça lague ? L'aller-retour d'un message » (9 étapes) | Maëlle, à Sainte-Luce : 69 ms au minimum vers Paris | le même serveur vu de Lyon, Dakar, Montréal, Tokyo, Sydney ; depuis la Martinique vers Miami, New York, Tokyo |
+| 4e_C4.7, fin de la séance 3 | « Trois adresses, trois diagnostics » (8 étapes) | la rue 192.168.20 de la serre | temps de réponse : la serre, Pointe-à-Pitre, Miami, Paris, Tokyo |
+| 4e_C1.4, séance 3, avant 5.a | « Ce qu'un site voit de toi, sans rien te demander » (8 étapes) | un téléphone à Fort-de-France | l'âge pour accepter seul l'usage de ses données : France 15 ans, Autriche 14, Allemagne 16 |
+
+Les trois animations du thème 2 se disent « à regarder à la maison (5 minutes), ou en classe s'il reste du temps » :
+leurs séances font déjà 53 à 55 minutes (décisions d'octobre : séances de 55 min, travail maison sans matériel).
+
+**Un moteur commun, `_outils/animation_scenes/`.** Chengdu et le lampadaire ont chacun leur moteur écrit à la main.
+Ici une animation est une fiche (`animation.json`) et un dessin (`dessin.svg`) rangés dans le `_generation/` du lot ;
+`poser.py` écrit le bloc dans la page, `poser.py --verifier` refuse un bloc qui n'est plus celui de sa fiche. Le
+lecteur pas à pas commun reste la seule source des étapes, de la voix, de « Regarder », du mouvement réduit, de
+l'impression et du lien direct. Le moteur ajoute les trajets (une enveloppe qui voyage, une fois), les textes qui
+changent, la prédiction et la tâche finale. Mode d'emploi : `_outils/animation_scenes/README.md`.
+
+**Les nombres et leurs sources** (`SOURCES_MEDIAS.md` de chaque lot). Adresses publiques par pays : tableau de
+Wikipédia en anglais tiré des registres d'adresses, lu le 03/12/2026. Temps d'aller-retour : **calculés** (distance à
+vol d'oiseau × 2 ÷ 200 000 km/s), présentés comme des minimums — l'animation le dit, et le « Défi mesure » de 3e fait
+la mesure réelle. Âges du consentement : règlement européen, loi « Informatique et Libertés », Agence des droits
+fondamentaux de l'Union européenne. Les points de cours du site sont reformulés, jamais copiés ni traduits (site en
+« tous droits réservés », dépôt en CC BY-NC-SA) ; son article de blog sur les adresses IP est écarté (erreurs).
+
+**Le lexique** (demande de septembre : les mots difficiles au lexique). Douze mots définis et sourcés, rattachés à
+leur séance : adresse privée, adresse publique, routeur, serveur (5e_C4.7) ; latence, milliseconde, débit, fibre de
+verre (3e_C4.7) ; adresse publique, fournisseur d'accès, témoin de connexion, navigateur (4e_C1.4).
+`generer_lexique.py` accepte désormais un panneau nommé `#seanceN` pour une séance « sN » (5e_C4.7 nomme ainsi ses
+panneaux).
+
+**Un outil corrigé en passant.** `banc_lecteur.py` cherchait la séance à ouvrir par
+`closest('[role=tabpanel],.seance,.panel')` : dans 4e_C1.4, l'animation est rangée dans une carte `.panel`, le banc
+prenait la carte pour la séance et n'ouvrait rien. Il cherche maintenant le panneau d'onglet d'abord.
+
+**Ce qui a tourné.** Branche `fable/animations-reseau-martinique` (transversale : `_outils/`, thèmes 1 et 2), partie
+de `main` du 04/12/2026 (056830b), avec Chromium. `poser.py --verifier` : 4 animations, à jour.
+`controle_lecteur_pas_a_pas.py` : 415 pages, 10 animations, lecteur commun à jour. `banc_lecteur.py` sur tout le
+site : les 10 animations se parcourent à 1 280 et 390 px et sous « moins de mouvement », s'impriment et s'ouvrent par
+leur lien. Bancs des quatre lots rejoués après la pose : 5e 25 / 25 et 34 / 34 ; 3e 41 / 41 et 34 / 34 ; 4e_C4.7
+28 / 28 et 34 / 34 ; 4e_C1.4 32 / 32 et 34 / 34. Trente et un contrôles de `_outils/` sur tout le dépôt et neuf
+contrôles au navigateur sur chacune des quatre pages (dont `controle_axe.mjs`, `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `controle_zoom_espacement.mjs`, `controle_schemas.mjs`), comparés à `main` : mêmes
+résultats, aucun refus nouveau. `controle_lexique_a_jour.py` : 58 lexiques, 0 périmé. Mode mission à 390 px : chaque
+animation a son écran (en 4e_C1.4, celui qui ouvre la partie 5). Chaque étape regardée à 390 px : une planche par
+animation, `_generation/…/planche_390.webp`.
+
+**Non vérifié.** La voix : les prises SIWIS (Piper) ne sont pas faites — le modèle est sur le poste de Pascal ; d'ici
+là, la voix française de l'appareil lit les phrases, ou « Regarder » les enchaîne au rythme de la lecture. Les étapes
+autres que la première ne passent pas par `controle_schemas.mjs` (elles sont regardées sur la planche). Un vrai
+téléphone, Firefox, Safari. Que ces animations aident l'élève : cela se regarde en classe.
+
+**À savoir.** En 5e, le routeur et l'adresse publique vont au-delà du repère de 5e (ils relèvent de la 3e dans le
+programme) : l'animation est un prolongement, donné à la maison, que la séquence n'évalue pas.
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/` (neuf), `_outils/lecteur_pas_a_pas/banc_lecteur.py`,
+`_outils/generer_lexique.py`, le skill `controle-qualite-lot` (une ligne) ; thème 2 : `5e_C4.7`, `4e_C4.7`, `3e_C4.7`
+(page, fiche et dessin de l'animation, sources, rapport, lexique et vocabulaire) ; thème 1 : `4e_C1.4` (page, fiche et
+dessin, sources, lexique et vocabulaire) ; ce journal, `nouveautes.json`, l'index et l'audit régénérés.

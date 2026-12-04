@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,6 +32,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1315,9 +1317,22 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence-cybersecurite-protection-donnees.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C1.4</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">4 mots des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>adresse publique</dt>
+  <dd>L&#x27;adresse sous laquelle ta box sort sur Internet. Chaque site que tu ouvres la reçoit, sinon il ne pourrait pas te répondre. <small class="source">Source : « Le rôle et la structure d&#x27;une adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024) ; l&#x27;animation « Ce qu&#x27;un site voit de toi », séance 3</small></dd>
+  <dt>fournisseur d&#x27;accès</dt>
+  <dd>L&#x27;entreprise qui te relie à Internet, contre un abonnement : celle de ta box ou de ton forfait de téléphone. C&#x27;est elle qui donne son adresse publique à ta box. <small class="source">Source : « Le rôle et la structure d&#x27;une adresse IP », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024) ; l&#x27;animation « Ce qu&#x27;un site voit de toi », séance 3</small></dd>
+  <dt>navigateur</dt>
+  <dd>Le logiciel qui affiche les sites web : Firefox, Chrome, Safari, Edge. À chaque page, il dit au site son nom, la langue et la taille de l&#x27;écran. <small class="source">Source : l&#x27;animation « Ce qu&#x27;un site voit de toi », séance 3</small></dd>
+  <dt>témoin de connexion</dt>
+  <dd>Un petit fichier qu&#x27;un site dépose dans ton navigateur pour te reconnaître à ta prochaine visite. En anglais : cookie. Le site doit te demander ton accord avant de déposer ceux qui servent à te suivre. <small class="source">Source : programme de technologie du cycle 4 (Bulletin officiel n°9 du 29/02/2024), « traces numériques (témoins de connexion, géolocalisation) » ; Commission nationale de l&#x27;informatique et des libertés (CNIL), règles sur les cookies</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C1.4 <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1334,7 +1349,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Les paramètres de confidentialité</dt>
   <dd>Avant de publier, on vérifie qui peut voir : public, amis, ou soi seul.</dd>
   <dt id="reconnaitre-une-donnee-personnelle">Reconnaître une donnée personnelle</dt>
-  <dd>Est personnelle toute information qui identifie, même indirectement. L&#x27;<abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> en fait partie.</dd>
+  <dd>Est personnelle toute information qui identifie, même indirectement. L&#x27;IP en fait partie.</dd>
   <dt>Refuser les cookies non essentiels</dt>
   <dd>Refuser les non essentiels : moins de suivi, un site qui marche toujours.</dd>
   <dt>Réutiliser une image trouvée en ligne</dt>
@@ -1395,7 +1410,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_cybersecurite_usage_raisonne.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C1.4.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_cybersecurite_usage_raisonne.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

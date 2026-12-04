@@ -168,3 +168,15 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 |---|---|---|---|---|
 | `Images/doc_plan_adressage_serre.svg` | Le plan d'adressage de la serre : quatre appareils et leur adresse IP, le masque et la passerelle prévue. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.7.json`, lui-même LU dans la séquence par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM d'adressage, q4, q5, q7, q13, q27, q29 |
 | `Images/doc_quatre_liaisons.svg` | Wi-Fi, Bluetooth, Zigbee, NFC : portée, débit, énergie, en ordres de grandeur — sans dire laquelle choisir. | Même chaîne ; les valeurs sont celles des corrections du QCM Zigbee (vérifiées par le script), le débit du Bluetooth et du NFC en ordre de grandeur des normes. | CC0 | QCM Zigbee, q24, q26, q27 |
+
+## Animation « Trois adresses, trois diagnostics » (04/12/2026)
+
+Dessin original du lot (Fable), tracé à la main dans `_generation/trois_adresses/dessin.svg` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucun média extérieur, aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0).
+
+| Donnée | Valeur montrée | Source |
+|---|---|---|
+| Adresse en 169.254 | adresse que l'appareil se donne lui-même quand aucun distributeur d'adresses ne répond | plage 169.254.0.0/16, « lien local », réservée à cet usage |
+| Temps de réponse dans la serre | de 0 à 12 ms | nos pings dans Packet Tracer (transcriptions de l'activité 3) |
+| Temps de réponse depuis la Martinique, au minimum (ms) | Pointe-à-Pitre 2 · Miami 23 · Paris 69 · Tokyo 140 | calcul : distance à vol d'oiseau × 2 ÷ 200 000 km/s, comme dans 3e_C4.7 |
+
+Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).

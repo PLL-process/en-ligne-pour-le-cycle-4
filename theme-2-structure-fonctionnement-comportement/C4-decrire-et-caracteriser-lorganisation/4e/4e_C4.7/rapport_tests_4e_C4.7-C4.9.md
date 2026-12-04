@@ -130,3 +130,17 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle, Pa
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 04/12/2026 — animation pas à pas « Trois adresses, trois diagnostics » (`#trois-adresses-pas-a-pas`)
+
+Branche `fable/animations-reseau-martinique`, partie de `main` du 04/12/2026 (056830b), avec Chromium.
+
+- `_outils/animation_scenes/poser.py --verifier` → 4 animations lues, chaque bloc est celui que sa fiche engendre
+- `_outils/controle_lecteur_pas_a_pas.py` → 415 pages lues, 10 avec une animation : lecteur commun, à jour
+- `_outils/lecteur_pas_a_pas/banc_lecteur.py` (ce lot) → 8 étapes parcourues à 1 280 et 390 px et sous « moins de mouvement », impression, lien direct : ✅
+- bancs du lot rejoués après la pose : tests_4e_C4.7_questions.mjs 28 / 28 ; tests_regle_311_4e_C4.7.mjs 34 / 34
+- mode mission, 390 px : dernier écran de la séance 3 (11 sur 11), seule sur son écran ; « Suivant » y fait avancer l'animation
+- comparés à `main`, page par page : `controle_axe.mjs`, `controle_page_ouverte.mjs`, `controle_squelette.mjs`, `controle_zoom_espacement.mjs`, `controle_schemas.mjs`, `controle_contraste_liens.mjs`, `audit_aeration.py --strict`, `controle_consignes_a_la_ligne.py --strict`, `eleve_qui_ne_lit_pas.py` → mêmes résultats, aucun refus nouveau
+- chaque étape regardée à 390 px : `_generation/…/planche_390.webp`
+
+Non exécuté : la voix (les prises SIWIS ne sont pas faites : voix de l'appareil, ou lecture) ; un vrai téléphone, Firefox, Safari ; l'essai en classe.
