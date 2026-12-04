@@ -2161,6 +2161,458 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- animation-scenes moteur v1 : début — moteur commun des animations par scènes ; source unique : _outils/animation_scenes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Animations « par scènes » — moteur commun, source unique : _outils/animation_scenes/moteur.css (posé par poser.py).
+   Le lecteur pas à pas commun (_outils/lecteur_pas_a_pas/) fait les étapes, la voix, « Regarder », le mouvement réduit ;
+   ce moteur ajoute le cadre du bloc, les formes du dessin, l'enveloppe qui voyage, la prédiction et la tâche finale.
+   Tailles : dessin de 400 unités de large, texte de 16 unités (14 px sur un téléphone de 390 px), petit texte de 13,5. */
+.asc{margin:14px 0;border:1px solid var(--border,#274a8a);border-radius:12px;background:#050f24;color:#e4eaf5;padding:10px 12px 12px;scroll-margin-top:72px}
+.asc-intro{margin:2px 2px 8px;font-size:.95em;color:#9bbefc;line-height:1.5}
+.asc-dessin{width:100%;max-width:540px;height:auto;display:block;margin:0 auto;border-radius:10px;background:#071633}
+.asc-dessin text{fill:#e4eaf5;font-size:16px}
+.asc-dessin .asc-sm{fill:#9bbefc;font-size:13.5px}
+.asc-dessin .asc-gd{font-size:19px;font-weight:700}
+.asc-dessin .asc-gras{font-weight:700}
+.asc-dessin .asc-c{text-anchor:middle}
+.asc-dessin .asc-f{text-anchor:end}
+.asc-dessin .asc-cyan{fill:#61dafb}
+.asc-dessin .asc-vert{fill:#81fba1}
+.asc-dessin .asc-jaune{fill:#ffd66b}
+.asc-dessin .asc-orange{fill:#ffb454}
+.asc-dessin .asc-violet{fill:#c68ef2}
+.asc-dessin .asc-rouge{fill:#ff9aa5}
+.asc-boite{fill:#0d2347;stroke:#3f6bb5;stroke-width:2}
+.asc-boite.cyan{stroke:#61dafb}
+.asc-boite.vert{stroke:#81fba1}
+.asc-boite.jaune{stroke:#ffd66b}
+.asc-boite.orange{stroke:#ffb454}
+.asc-boite.violet{stroke:#c68ef2}
+.asc-boite.rouge{stroke:#ff7b88}
+.asc-zone{fill:rgba(97,218,251,.05);stroke:#7d9bd6;stroke-width:1.5;stroke-dasharray:7 6}
+.asc-mer{fill:#0b3566;stroke:#2e6db5;stroke-width:1.5}
+.asc-trait{fill:none;stroke:#7d9bd6;stroke-width:2.5;stroke-linecap:round}
+.asc-trait.pt{stroke-dasharray:3 7}
+.asc-trait.jaune{stroke:#ffd66b}
+.asc-trait.cyan{stroke:#61dafb}
+.asc-trait.vert{stroke:#81fba1}
+.asc-trait.rouge{stroke:#ff7b88}
+.asc-barre{fill:#3f6bb5}
+.asc-barre.ici{fill:#ffd66b}
+.asc-barre.moy{fill:#c68ef2}
+.asc-barre.vert{fill:#81fba1}
+.asc-barre.orange{fill:#ffb454}
+.asc-barre.rouge{fill:#ff7b88}
+.asc-paquet rect{fill:#ffd66b;stroke:#7a5a00;stroke-width:1}
+.asc-paquet path{fill:none;stroke:#7a5a00;stroke-width:1.5}
+.asc-paquet.cyan rect{fill:#61dafb;stroke:#04506a}
+.asc-paquet.cyan path{stroke:#04506a}
+.asc-paquet.vert rect{fill:#81fba1;stroke:#0d5a26}
+.asc-paquet.vert path{stroke:#0d5a26}
+.asc-paquet.rouge rect{fill:#ff9aa5;stroke:#7a1320}
+.asc-paquet.rouge path{stroke:#7a1320}
+.asc-titre{font-weight:700;color:#61dafb;margin:10px 4px 2px;font-size:1.02em}
+.asc-texte{min-height:6.2em;margin:0 4px;font-size:1.02em;line-height:1.55}
+.asc-texte p{margin:4px 0}
+.asc-prediction{margin:8px 4px 0;padding:10px 12px;border:1px solid #ffd66b;border-radius:10px;background:#0d2347}
+.asc-prediction > p{margin:0 0 8px;font-weight:700;color:#ffd66b}
+.asc-choix{display:grid;gap:8px}
+.asc-retour{margin:8px 4px 0;padding:8px 12px;border-radius:8px;background:#0d2347;border-left:4px solid #ffd66b;line-height:1.5}
+.asc-retour.juste{border-left-color:#81fba1}
+.asc-tache{margin:10px 4px 0;padding:10px 12px;border-radius:10px;background:#0d2347;border:1px solid #81fba1;line-height:1.55}
+.asc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.asc-nav.pas{flex-wrap:nowrap}
+.asc-compte{flex:0 0 auto;min-width:5.6em;text-align:center;color:#9bbefc;font-size:.92em;font-variant-numeric:tabular-nums}
+.asc-b{min-height:44px;margin:0;white-space:nowrap;padding:8px 12px;border-radius:10px;border:1px solid #2966b1;background:#1d4e89;color:#fff;font-family:inherit;font-size:1em;font-weight:600;line-height:1.3;cursor:pointer}
+.asc-b:hover{background:#2966b1}
+.asc-b.sec{background:#0d2347;border-color:#2e5d9f;color:#e4eaf5}
+.asc-b.sec:hover{background:#173666}
+.asc-b:disabled{opacity:.45;cursor:not-allowed}
+.asc-b:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+.asc-choix .asc-b{text-align:left;font-weight:500;white-space:normal}
+.asc-sansvoix,.asc-source{margin:8px 4px 0;font-size:.86em;color:#9bbefc;line-height:1.5}
+.asc-source summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#9bbefc}
+.asc-source p{margin:4px 0 0}
+@media (min-width:700px){
+  .asc-texte{min-height:3.6em}
+}
+@media (max-width:560px){
+  .asc-nav{display:grid;grid-template-columns:1fr 1fr}
+  .asc-nav.pas .asc-compte{grid-column:1 / -1;grid-row:1}
+  .asc-nav [data-lpp="ecouter"]{grid-column:1 / -1}
+}
+@media print{
+  .asc{background:#fff!important;color:#000!important;border:1px solid #888;break-inside:avoid}
+  .asc-intro,.asc-source,.asc-source summary{color:#222!important}
+  .asc-prediction,.asc-retour,.asc-titre{display:none!important}
+  .asc-tache{background:#fff!important;border:1px solid #666;color:#000!important}
+  .asc-dessin{background:#fff!important;border:1px solid #999;max-width:330px}
+  .asc-dessin text,.asc-dessin .asc-sm{fill:#111!important}
+  .asc-boite,.asc-zone,.asc-mer{fill:#fff!important;stroke:#333!important}
+  .asc-trait{stroke:#333!important}
+  .asc-barre{fill:#888!important}
+  .asc-barre.ici{fill:#111!important}
+  .asc-paquet rect{fill:#ddd!important;stroke:#333!important}
+  .asc-paquet path{stroke:#333!important}
+}
+</style>
+<script>
+/* Animations « par scènes » — moteur commun. Source unique : _outils/animation_scenes/moteur.js, posé dans chaque
+   page par _outils/animation_scenes/poser.py — ne pas le modifier dans une page.
+   Le lecteur pas à pas commun (_outils/lecteur_pas_a_pas/) fait les étapes, la voix, « Regarder », le mouvement
+   réduit, l'impression et le lien direct. Ce moteur lit la fiche de l'animation (JSON posé dans le bloc) et ajoute :
+   · les trajets : une enveloppe qui suit une ligne brisée pendant une étape, une seule fois (pas de boucle) ;
+   · les textes qui changent pendant une étape (l'adresse écrite sur l'enveloppe, un compteur) ;
+   · la prédiction : l'élève choisit avant de voir ; « Regarder » s'y arrête, « Suivant » passe (banc du lecteur) ;
+   · la tâche finale, montrée à la dernière étape.
+   Rien ne bouge sans un geste de l'élève ; sous « moins de mouvement », chaque étape montre son image fixe. */
+(function(){
+  "use strict";
+  if (window.AnimationScenes) return;
+
+  function longueurs(points){
+    var L = [0], i, dx, dy;
+    for (i = 1; i < points.length; i++) {
+      dx = points[i][0] - points[i - 1][0]; dy = points[i][1] - points[i - 1][1];
+      L.push(L[i - 1] + Math.sqrt(dx * dx + dy * dy));
+    }
+    return L;
+  }
+  function point(points, L, k){
+    var total = L[L.length - 1], d = Math.max(0, Math.min(1, k)) * total, i = 1, a, b, f;
+    while (i < L.length - 1 && L[i] < d) i++;
+    a = points[i - 1]; b = points[i];
+    f = L[i] === L[i - 1] ? 0 : (d - L[i - 1]) / (L[i] - L[i - 1]);
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  function doux(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }   // part et arrive sans à-coup
+
+  function AnimationScenes(bloc){
+    if (!bloc || typeof LecteurPasAPas !== "function") return null;
+    var fiche = bloc.querySelector('script[data-asc="fiche"]');
+    if (!fiche) return null;
+    var F = JSON.parse(fiche.textContent), S = F.scenes, N = S.length, lpp = null;
+    function q(nom){ return bloc.querySelector('[data-asc="' + nom + '"]'); }
+    var pred = q("prediction"), retour = q("retour"), tache = q("tache");
+    var P = F.prediction || null, reponse = null, attente = false;
+
+    var trajets = (F.trajets || []).map(function(t){
+      var el = bloc.querySelector(t.el);
+      return el ? {t: t, el: el, L: longueurs(t.points)} : null;
+    }).filter(Boolean);
+    var textes = (F.textes || []).map(function(t){
+      var el = bloc.querySelector(t.el);
+      return el ? {t: t, el: el} : null;
+    }).filter(Boolean);
+
+    // L'image d'une étape à l'instant t (secondes depuis l'entrée dans l'étape) ; fixe : l'image sans mouvement.
+    function placer(n, t, fixe){
+      trajets.forEach(function(tr){
+        var d = tr.t, k, p, vu;
+        if (d.etape !== n) return;
+        if (fixe) { k = d.fixe == null ? 1 : d.fixe; vu = true; }
+        else {
+          k = (t - (d.depart || 0)) / (d.duree || 2);
+          vu = !(d.cacheAvant && k < 0) && !(d.cacheApres && k >= 1);
+          k = doux(Math.max(0, Math.min(1, k)));
+        }
+        p = point(d.points, tr.L, k);
+        tr.el.setAttribute("transform", "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")");
+        tr.el.style.opacity = vu ? "" : "0";
+      });
+      textes.forEach(function(tx){
+        var d = tx.t, v = null, i, k;
+        if (d.etape !== n) return;
+        if (d.compte) {                                   // un nombre qui monte : {de, a, suffixe}, sur depart + duree
+          k = fixe ? 1 : Math.max(0, Math.min(1, (t - (d.depart || 0)) / (d.duree || 2)));
+          tx.el.textContent = String(Math.round(d.compte.de + (d.compte.a - d.compte.de) * k)) + (d.compte.suffixe || "");
+          return;
+        }
+        for (i = 0; i < d.valeurs.length; i++) if (fixe || t >= d.valeurs[i][0]) v = d.valeurs[i];
+        if (!v) return;
+        tx.el.textContent = v[1];
+        if (v[2] != null) tx.el.setAttribute("class", v[2]);
+      });
+    }
+
+    function entrer(n, ancienne, auto){
+      if (!auto) attente = false;
+      if (n === 1) reponse = null;                        // on recommence : on prédit de nouveau
+      if (pred) pred.hidden = !P || n !== P.etape;
+      if (retour) {
+        var r = P && n === P.etape + 1 && reponse ? P.choix[reponse] : null;
+        retour.hidden = !r;
+        if (r) {
+          retour.className = "asc-retour " + (r.juste ? "juste" : "faux");
+          retour.innerHTML = (r.juste ? "✔ " : "✘ ") + r.retour;
+        }
+      }
+      if (tache) tache.hidden = n !== N;
+    }
+    if (pred) pred.querySelectorAll("[data-choix]").forEach(function(b){
+      b.addEventListener("click", function(){
+        reponse = b.getAttribute("data-choix");
+        var reprendre = attente;
+        lpp.arreter(); lpp.montrer(P.etape + 1);
+        if (reprendre) lpp.regarder();
+        else { var s = bloc.querySelector('[data-lpp="suiv"]'); if (s) s.focus(); }
+      });
+    });
+
+    lpp = LecteurPasAPas(bloc, {
+      scenes: S, voix: F.voix || undefined, onglet: F.onglet || undefined,
+      avant: function(ancienne, cible, auto){
+        if (P && auto && ancienne === P.etape && !reponse) {   // « Regarder » attend la prédiction
+          attente = true;
+          setTimeout(function(){ var b = pred && pred.querySelector("[data-choix]"); if (b) b.focus(); }, 0);
+          return false;
+        }
+      },
+      entrer: entrer,
+      maj: function(dt, n, t){ placer(n, t, false); },
+      fixe: function(n){ placer(n, 0, true); }
+    });
+    return lpp;
+  }
+
+  window.AnimationScenes = AnimationScenes;
+})();
+</script>
+<!-- animation-scenes moteur v1 : fin -->
+<!-- lecteur-pas-a-pas v1 : début — lecteur commun des animations pas à pas ; source unique : _outils/lecteur_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Lecteur pas à pas commun — source unique : _outils/lecteur_pas_a_pas/lecteur.css (posée par poser.py). */
+/* Mouvement (skill motion-design, 16/11/2026) : une partie du dessin qui apparaît monte de 6 unités en 0,6 s, courbe
+   qui décélère (entrée) ; elle disparaît en 0,4 s, courbe qui accélère, sans bouger (sortie). Ni l'opacité seule
+   ni le mouvement seul ne portent l'information (n°119) : la phrase de l'étape la dit. `translate` se compose avec
+   l'attribut `transform` des éléments SVG au lieu de le remplacer ; un navigateur qui l'ignore garde le fondu. */
+[data-lpp-racine] [data-de],[data-lpp-racine] [data-a],[data-lpp-racine] [data-des],[data-lpp-racine] [data-seul]{translate:0 0;transition:opacity .6s cubic-bezier(.2,0,0,1) calc(var(--i,0) * .12s),translate .6s cubic-bezier(.2,0,0,1) calc(var(--i,0) * .12s),visibility 0s linear 0s}
+[data-lpp-racine] .lpp-cache{opacity:0!important;visibility:hidden;translate:0 6px;transition:opacity .4s cubic-bezier(.3,0,1,1),translate 0s linear .4s,visibility 0s linear .4s}
+[data-lpp-racine] [data-aller][aria-current]{outline:2px solid currentColor;outline-offset:2px}
+.lpp-imprime{display:none}
+@media (prefers-reduced-motion: reduce){
+  [data-lpp-racine] [data-de],[data-lpp-racine] [data-a],[data-lpp-racine] [data-des],[data-lpp-racine] [data-seul],[data-lpp-racine] .lpp-cache{transition:none!important;translate:0 0!important}
+}
+@media print{
+  [data-lpp-racine].lpp-sans-impression{display:none!important}
+  [data-lpp-racine] [data-lpp="controles"],[data-lpp-racine] [data-lpp="chapitres"],
+  [data-lpp-racine] [data-lpp="texte"],[data-lpp-racine] [data-lpp="sansvoix"],[data-lpp-racine] [data-lpp="ouvrir"]{display:none!important}
+  [data-lpp-racine] [data-lpp="panneau"]{display:block!important}
+  [data-lpp-racine] .lpp-imprime{display:block;margin:8px 0 0 1.2em;padding:0;color:#000}
+  [data-lpp-racine] .lpp-imprime li{margin:2px 0;break-inside:avoid}
+}
+</style>
+<script>
+/* Lecteur pas à pas commun (règles d'or n°119 et n°305). Source unique : _outils/lecteur_pas_a_pas/lecteur.js,
+   posé dans chaque page par _outils/lecteur_pas_a_pas/poser.py — ne pas le modifier dans une page.
+   La page garde son dessin et ses scènes ; le lecteur fait le reste : étapes, chapitres, voix, déroulé,
+   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève. */
+(function(){
+  "use strict";
+  if (window.LecteurPasAPas) return;
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+  var lecteurs = [];                                     // un seul lecteur de la page parle à la fois
+
+  function LecteurPasAPas(bloc, o){
+    if (!bloc) return null;
+    o = o || {};
+    bloc.setAttribute("data-lpp-racine", "");
+    if (o.voix) bloc.setAttribute("data-lpp-voix", o.voix);     // lu par le banc : chaque étape a son fichier
+    var S = o.scenes || [], N = S.length, scene = 1, tScene = 0, MOT = o.mot || "Étape";
+    function q(nom){ return bloc.querySelector('[data-lpp="' + nom + '"]'); }
+    var dessin = q("dessin"), titre = q("titre"), texte = q("texte"), compte = q("compte");
+    var prec = q("prec"), suiv = q("suiv"), zero = q("zero");
+    var bRegarder = q("regarder"), bEcouter = q("ecouter"), sansVoix = q("sansvoix");
+    var bOuvrir = q("ouvrir"), panneau = q("panneau");
+    var chapitres = [].slice.call(bloc.querySelectorAll("[data-aller]"));
+    var moi = {};
+
+    // ── L'impression : la liste des étapes (rien n'est porté par le seul mouvement) ──
+    if (o.imprimer !== false) {
+      var liste = document.createElement("ol");
+      liste.className = "lpp-imprime";
+      S.forEach(function(s){
+        var li = document.createElement("li");
+        li.innerHTML = (s.t ? "<b>" + s.t + "</b> — " : "") + s.p;
+        liste.appendChild(li);
+      });
+      bloc.appendChild(liste);
+    } else bloc.classList.add("lpp-sans-impression");
+
+    // ── La boucle : elle ne tourne que si le bloc est à l'écran, l'onglet visible, et le mouvement permis ──
+    var raf = 0, avantT = 0, visible = true;
+    function ouvert(){ return !panneau || !panneau.hidden; }
+    function doitTourner(){
+      if (!o.maj || !visible || document.hidden || !ouvert()) return false;
+      return !calme.matches || !!(o.tourne && o.tourne(scene));
+    }
+    function boucle(ts){
+      raf = 0;
+      if (!doitTourner()) { avantT = 0; return; }
+      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) : 0;
+      avantT = ts; tScene += dt; o.maj(dt, scene, tScene);
+      raf = requestAnimationFrame(boucle);
+    }
+    function relancer(){ if (!raf && doitTourner()) { avantT = 0; raf = requestAnimationFrame(boucle); } }
+    function imageFixe(){ if (o.fixe) o.fixe(scene); else if (o.maj) o.maj(0, scene, tScene); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(e){ visible = e[e.length - 1].isIntersecting; relancer(); }).observe(bloc);
+    }
+    document.addEventListener("visibilitychange", relancer);
+    if (calme.addEventListener) calme.addEventListener("change", function(){ if (calme.matches) imageFixe(); relancer(); });
+
+    // ── Changer d'étape ──
+    // auto : l'étape vient du déroulé (« Regarder »), pas d'un clic de l'élève.
+    function montrer(n, auto){
+      var cible = Math.max(1, Math.min(N, n)), ancienne = scene;
+      if (o.avant && cible > ancienne && o.avant(ancienne, cible, !!auto) === false) return false;   // étape à mériter
+      scene = cible; tScene = 0;
+      bloc.setAttribute("data-scene", String(scene));
+      // data-de / data-a : de l'étape n à l'étape m ; data-des et data-seul : les noms écrits par les générateurs
+      // des premières animations (vélo-cargo), lus tels quels.
+      bloc.querySelectorAll("[data-de],[data-a],[data-des],[data-seul]").forEach(function(el){
+        var de = +(el.getAttribute("data-de") || el.getAttribute("data-des") || el.getAttribute("data-seul") || 1);
+        var a = +(el.getAttribute("data-a") || el.getAttribute("data-seul") || N);
+        el.classList.toggle("lpp-cache", scene < de || scene > a);
+      });
+      var s = S[scene - 1] || {};
+      if (dessin && s.d) dessin.setAttribute("aria-label", s.d);
+      if (titre) titre.textContent = MOT + " " + scene + (s.t ? " — " + s.t : "");
+      if (texte) texte.innerHTML = "<p>" + (s.p || "") + "</p>";
+      if (compte) compte.textContent = MOT + " " + scene + " / " + N;
+      if (prec) prec.disabled = scene === 1;
+      if (suiv) suiv.disabled = scene === N;
+      var courant = null;
+      chapitres.forEach(function(b){ if (+b.getAttribute("data-aller") <= scene) courant = b; });
+      chapitres.forEach(function(b){ if (b === courant) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      if (o.entrer) o.entrer(scene, ancienne, !!auto);
+      if (calme.matches) imageFixe(); else if (o.maj) o.maj(0, scene, tScene);
+      relancer();
+      return true;
+    }
+
+    // ── La voix : les fichiers de la séance (synthèse neuronale hors ligne, jamais le réseau) ; en secours, ──
+    // ── une voix française LOCALE du système (jamais une voix en ligne). ──
+    var regarde = false, minuterie = null, jeton = 0, lecteur = null, ext = "";
+    if (o.voix) {
+      lecteur = new Audio();
+      try { ext = lecteur.canPlayType('audio/ogg; codecs="opus"') ? "ogg" : (lecteur.canPlayType("audio/mpeg") ? "mp3" : ""); }
+      catch (e) { ext = ""; }
+    }
+    var son = !!ext, synth = (bEcouter || bRegarder) ? (window.speechSynthesis || null) : null, voix = null;
+    function choisirVoix(){
+      var fr = (synth ? synth.getVoices() : []).filter(function(v){ return /^fr/i.test(v.lang) && v.localService; });
+      voix = fr.filter(function(v){ return /^fr-FR/i.test(v.lang); })[0] || fr[0] || null;
+      if (bEcouter) bEcouter.hidden = !(son || voix);
+      if (sansVoix) sansVoix.hidden = !!(son || voix);
+    }
+    if (synth && "onvoiceschanged" in synth) synth.addEventListener("voiceschanged", choisirVoix);
+    function brut(i){ var d = document.createElement("div"); d.innerHTML = S[i - 1].p; return d.textContent; }
+    function duree(i){ return Math.max(3500, brut(i).split(/\s+/).length * (o.msParMot || 400)) + 1000; }
+    function parlerSynth(i, finir){
+      var j = ++jeton;
+      if (!voix) { if (finir) minuterie = setTimeout(function(){ if (j === jeton) finir(); }, duree(i)); return; }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(brut(i)), fait = false, secours;
+      u.voice = voix; u.lang = voix.lang; u.rate = .95;
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      u.onend = f; u.onerror = f;
+      secours = setTimeout(f, duree(i) * 2 + 2000);
+      synth.speak(u);
+    }
+    function parler(i, finir){
+      lecteurs.forEach(function(l){ if (l !== moi) l.arreter(); });
+      if (!son) { parlerSynth(i, finir); return; }
+      var j = ++jeton, fait = false, secours;
+      if (synth) synth.cancel();
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function bascule(){
+        if (fait || j !== jeton) return;
+        fait = true; clearTimeout(secours); lecteur.pause();
+        if (!voix) { if (bEcouter) bEcouter.hidden = true; if (sansVoix) sansVoix.hidden = false; }
+        parlerSynth(i, finir);
+      }
+      lecteur.onended = f; lecteur.onerror = bascule;
+      secours = setTimeout(f, duree(i) * 2 + 2000);
+      lecteur.src = o.voix + i + "." + ext;
+      var essai = lecteur.play();
+      if (essai && essai.catch) essai.catch(bascule);
+    }
+    function arreter(){
+      regarde = false; jeton++; clearTimeout(minuterie);
+      if (lecteur) lecteur.pause();
+      if (synth) synth.cancel();
+      if (bRegarder) bRegarder.textContent = "▶ Regarder";
+    }
+    function derouler(){
+      if (!regarde) return;
+      parler(scene, function(){
+        minuterie = setTimeout(function(){
+          if (!regarde) return;
+          if (scene < N && montrer(scene + 1, true)) derouler(); else arreter();
+        }, 1200);
+      });
+    }
+    function demarrer(){
+      if (scene === N) montrer(1);
+      regarde = true; if (bRegarder) bRegarder.textContent = "⏸ Pause"; derouler();
+    }
+    if (prec) prec.addEventListener("click", function(){ arreter(); montrer(scene - 1); });
+    if (suiv) suiv.addEventListener("click", function(){ arreter(); montrer(scene + 1); });
+    if (zero) zero.addEventListener("click", function(){ arreter(); montrer(1); if (suiv) suiv.focus(); });
+    if (bRegarder) bRegarder.addEventListener("click", function(){ if (regarde) arreter(); else demarrer(); });
+    if (bEcouter) bEcouter.addEventListener("click", function(){ arreter(); parler(scene); });
+    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); montrer(+b.getAttribute("data-aller")); }); });
+    if (bOuvrir && panneau) bOuvrir.addEventListener("click", function(){
+      var ouvrir = panneau.hidden;
+      panneau.hidden = !ouvrir;
+      bOuvrir.setAttribute("aria-expanded", String(ouvrir));
+      if (o.ouvrir) o.ouvrir(ouvrir);
+      if (!ouvrir) arreter();
+      relancer();
+    });
+    document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[role=tab]")) arreter(); });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) arreter(); });
+    window.addEventListener("pagehide", arreter);
+
+    // ── Impression : l'étape choisie (la dernière par défaut) le temps d'imprimer ──
+    var avantImpression = null;
+    window.addEventListener("beforeprint", function(){
+      if (o.imprimer === false) return;
+      arreter(); avantImpression = scene;
+      montrer(typeof o.imprimer === "number" ? o.imprimer : N); imageFixe();
+    });
+    window.addEventListener("afterprint", function(){
+      if (avantImpression !== null) { montrer(avantImpression); avantImpression = null; }
+    });
+
+    // ── Lien direct (cahier de textes) : #id du bloc ouvre la séance qui le porte, puis le bloc ──
+    function allerAuLien(){
+      if (!bloc.id || location.hash !== "#" + bloc.id) return;
+      var onglet = o.onglet ? document.getElementById(o.onglet) : null;
+      if (onglet && !onglet.classList.contains("active")) onglet.click();
+      if (bOuvrir && panneau && panneau.hidden) bOuvrir.click();
+      setTimeout(function(){ bloc.scrollIntoView({block: "start"}); }, 450);
+    }
+    window.addEventListener("hashchange", allerAuLien);
+    if (document.readyState === "complete") allerAuLien();
+    else window.addEventListener("load", allerAuLien);
+
+    moi.montrer = montrer;
+    moi.arreter = arreter;
+    moi.regarder = function(){ if (!regarde) demarrer(); };
+    moi.relancer = relancer;
+    moi.scene = function(){ return scene; };
+    moi.calme = function(){ return calme.matches; };
+    lecteurs.push(moi);
+    choisirVoix();
+    montrer(o.depart || 1);
+    return moi;
+  }
+  window.LecteurPasAPas = LecteurPasAPas;
+})();
+</script>
+<!-- lecteur-pas-a-pas v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -3192,6 +3644,119 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <p style="font-size:.85em;color:var(--sub)">🎓 <b>Note pour l'enseignant&nbsp;:</b> ces fichiers servent aussi
   d'évaluation pratique courte — en dix minutes, la fiche d'intervention faisant trace — voir la synthèse professeur. <br>Aucun
   corrigé n'est publié ici.</p>
+</section>
+<section class="card" id="lire-l-adresse">
+  <h3>🎬 Avant la séance 4&nbsp;: lire l'adresse d'abord</h3>
+  <p>🏠 À regarder à la maison (5&nbsp;minutes), ou en classe s'il reste du temps. <br>Tu as dépanné la «&nbsp;mauvaise rue&nbsp;». <br>Il reste une troisième adresse à savoir reconnaître.</p>
+<!-- animation-scenes « trois-adresses-pas-a-pas » : début — trois adresses, trois diagnostics : la bonne rue, une autre rue, l'adresse de secours 169.254, puis le temps de réponse comparé à d'autres pays (04/12/2026). Fiche et dessin : theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.7/_generation/trois_adresses/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
+<div class="asc" id="trois-adresses-pas-a-pas" data-lpp-racine>
+  <p class="asc-intro">🎬 <b>Trois adresses, trois diagnostics.</b> <br>Avance avec «&nbsp;Suivant&nbsp;▶&nbsp;», ou laisse l'animation se dérouler avec «&nbsp;▶&nbsp;Regarder&nbsp;». <br>À l'étape 4, une question t'attend.</p>
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 370" role="img" aria-label="Un cadre en pointillés : la serre, la rue 192.168.20. Dedans : le PC-Prof, 192.168.20.10, relié au Capteur-Serre, 192.168.20.50 ; et la passerelle, 192.168.20.1." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<!-- Étapes 1 à 5 : la serre, la rue 192.168.20 -->
+<g data-de="1" data-a="5">
+  <rect class="asc-zone" x="12" y="32" width="376" height="176" rx="12"/>
+  <text class="asc-sm asc-c" x="200" y="54">La serre : la rue 192.168.20</text>
+  <rect class="asc-boite cyan" x="28" y="66" width="140" height="54" rx="8"/>
+  <text class="asc-c" x="98" y="88">PC-Prof</text>
+  <text class="asc-sm asc-c" x="98" y="109">192.168.20.10</text>
+  <path class="asc-trait" d="M168 93 H232"/>
+  <rect class="asc-boite cyan" x="232" y="66" width="140" height="54" rx="8"/>
+  <text class="asc-c" x="302" y="88">Capteur-Serre</text>
+  <text class="asc-sm asc-c" x="302" y="109" id="taAdr">192.168.20.50</text>
+  <rect class="asc-boite" x="28" y="140" width="140" height="54" rx="8"/>
+  <text class="asc-c" x="98" y="162">Passerelle</text>
+  <text class="asc-sm asc-c" x="98" y="183">192.168.20.1</text>
+</g>
+<g data-de="4" data-a="5">
+  <rect class="asc-boite orange" x="232" y="140" width="140" height="54" rx="8"/>
+  <text class="asc-c" x="302" y="162">Tablette</text>
+  <text class="asc-sm asc-c asc-orange asc-gras" x="302" y="183">169.254.7.12</text>
+</g>
+<g data-de="2" data-a="3">
+  <text class="asc-sm" x="20" y="236">Le PC-Prof envoie un ping au capteur :</text>
+  <text class="asc-gd asc-vert" x="20" y="264" id="taPing">Reply from 192.168.20.50</text>
+</g>
+<text class="asc-sm asc-vert" x="20" y="290" data-de="2" data-a="2">même rue : le capteur répond</text>
+<text class="asc-sm asc-rouge" x="20" y="290" data-de="3" data-a="3">autre rue : aucune réponse ne revient</text>
+<g data-de="5" data-a="5">
+  <text class="asc-sm asc-orange" x="20" y="236">Personne ne lui a donné d'adresse :</text>
+  <text class="asc-sm asc-orange" x="20" y="256">la tablette s'en est donné une elle-même.</text>
+  <text class="asc-sm asc-orange" x="20" y="276">Avec elle, elle ne joint personne.</text>
+</g>
+<g class="asc-paquet vert" id="taP1" data-de="2" data-a="2" transform="translate(176 93)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<g class="asc-paquet rouge" id="taP2" data-de="3" data-a="3" transform="translate(176 93)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<!-- Étape 6 : lire l'adresse -->
+<g data-de="6" data-a="6">
+  <rect class="asc-boite vert" x="20" y="34" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="62">192.168.20.…</text>
+  <text class="asc-sm" x="36" y="88">la bonne rue : chercher ailleurs (câble…)</text>
+</g>
+<g data-de="6" data-a="6" style="--i:2">
+  <rect class="asc-boite rouge" x="20" y="132" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="160">192.168.21.…</text>
+  <text class="asc-sm" x="36" y="186">une autre rue : corriger l'adresse</text>
+</g>
+<g data-de="6" data-a="6" style="--i:4">
+  <rect class="asc-boite orange" x="20" y="230" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="258">169.254.…</text>
+  <text class="asc-sm" x="36" y="284">aucune adresse reçue : vérifier l'automatique</text>
+</g>
+<!-- Étape 7 : le temps de réponse, ici et ailleurs -->
+<g data-de="7" data-a="7">
+  <text class="asc-gras" x="14" y="26">Temps de réponse d'un ping</text>
+  <text class="asc-sm" x="14" y="46">en millisecondes, depuis la Martinique</text>
+</g>
+<g data-de="7" data-a="7"><text class="asc-jaune asc-gras" x="14" y="88">La serre</text><text class="asc-sm asc-jaune" x="14" y="105">la même rue</text><rect class="asc-barre ici" x="130" y="78" width="17.1" height="18" rx="3"/><text class="asc-sm asc-jaune asc-gras" x="155.1" y="92">0 à 12</text></g>
+<g data-de="7" data-a="7" style="--i:1"><text x="14" y="142">Guadeloupe</text><text class="asc-sm" x="14" y="159">Pointe-à-Pitre</text><rect class="asc-barre" x="130" y="132" width="2.9" height="18" rx="1"/><text class="asc-sm" x="140.9" y="146">2</text></g>
+<g data-de="7" data-a="7" style="--i:2"><text x="14" y="196">États-Unis</text><text class="asc-sm" x="14" y="213">Miami</text><rect class="asc-barre" x="130" y="186" width="32.9" height="18" rx="3"/><text class="asc-sm" x="170.9" y="200">23</text></g>
+<g data-de="7" data-a="7" style="--i:3"><text x="14" y="250">France</text><text class="asc-sm" x="14" y="267">Paris</text><rect class="asc-barre" x="130" y="240" width="98.6" height="18" rx="3"/><text class="asc-sm" x="236.6" y="254">69</text></g>
+<g data-de="7" data-a="7" style="--i:4"><text x="14" y="304">Japon</text><text class="asc-sm" x="14" y="321">Tokyo</text><rect class="asc-barre" x="130" y="294" width="200" height="18" rx="3"/><text class="asc-sm" x="338" y="308">140</text></g>
+<text class="asc-sm" x="14" y="352" data-de="7" data-a="7" style="--i:5">villes : temps calculés, au minimum</text>
+<!-- Étape 8 : à retenir -->
+<g data-de="8" data-a="8">
+  <rect class="asc-boite cyan" x="20" y="34" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="62">Avant de toucher un câble</text>
+  <text class="asc-sm" x="36" y="88">lire l'adresse de l'appareil muet</text>
+</g>
+<g data-de="8" data-a="8" style="--i:2">
+  <rect class="asc-boite jaune" x="20" y="132" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="160">La rue dit la panne</text>
+  <text class="asc-sm" x="36" y="186">bonne rue, autre rue, ou 169.254</text>
+</g>
+<g data-de="8" data-a="8" style="--i:4">
+  <rect class="asc-boite violet" x="20" y="230" width="360" height="72" rx="10"/>
+  <text class="asc-gras" x="36" y="258">Un temps long n'est pas une panne</text>
+  <text class="asc-sm" x="36" y="284">c'est la distance ; une panne ne répond pas</text>
+</g>
+  </svg>
+  <p class="asc-titre" data-lpp="titre"></p>
+  <div class="asc-texte" data-lpp="texte" aria-live="polite"></div>
+  <div class="asc-prediction" data-asc="prediction" hidden>
+    <p>Ma prédiction&nbsp;:</p>
+    <div class="asc-choix">
+      <button type="button" class="asc-b sec" data-choix="plan">Du plan de M.&nbsp;Firmin&nbsp;: c'est une adresse fixe.</button>
+      <button type="button" class="asc-b sec" data-choix="seule">De la tablette&nbsp;: elle se l'est donnée seule.</button>
+      <button type="button" class="asc-b sec" data-choix="internet">D'Internet&nbsp;: c'est une adresse publique.</button>
+    </div>
+  </div>
+  <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
+  <div class="asc-tache" data-asc="tache" hidden><b>✍ À toi</b>&nbsp;: à la prochaine séance, commence chaque dépannage par ce geste. <br>1. Ouvre l'appareil muet. <br>2. Lis son adresse. <br>3. Dis laquelle des trois familles tu reconnais.</div>
+  <div class="asc-nav pas" data-lpp="controles">
+    <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
+    <span class="asc-compte" data-lpp="compte">Étape 1 / 8</span>
+    <button type="button" class="asc-b" data-lpp="suiv">Suivant ▶</button>
+  </div>
+  <div class="asc-nav" data-lpp="controles">
+    <button type="button" class="asc-b" data-lpp="regarder">▶ Regarder</button>
+    <button type="button" class="asc-b sec" data-lpp="ecouter" hidden>🔊 Écouter</button>
+    <button type="button" class="asc-b sec" data-lpp="zero">↺ Recommencer</button>
+  </div>
+  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
+  <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Temps de la serre&nbsp;: ceux de nos pings dans Packet Tracer (de 0 à 12 millisecondes). <br>Autres temps&nbsp;: calculés, distance à vol d'oiseau, aller et retour, divisée par 200&nbsp;000 kilomètres par seconde (vitesse de la lumière dans une fibre de verre, valeur arrondie). <br>Ce sont des minimums&nbsp;: une mesure réelle donne toujours plus.</p></details>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"La rue de la serre","p":"La serre est la rue 192.168.20. Le PC-Prof habite au numéro 10, le capteur au numéro 50. La passerelle, au numéro 1, est la porte vers les autres réseaux.","d":"Un cadre en pointillés : la serre, la rue 192.168.20. Dedans : le PC-Prof, 192.168.20.10, relié au Capteur-Serre, 192.168.20.50 ; et la passerelle, 192.168.20.1."},{"t":"Diagnostic 1 : la bonne rue","p":"Le capteur est réglé sur 192.168.20.50 : la <b>même rue<\/b> que le PC-Prof. Le ping fait l'aller-retour. La réponse s'affiche : « Reply from ».","d":"Une enveloppe verte va du PC-Prof au capteur, puis revient. Sous le dessin : le PC-Prof envoie un ping au capteur, Reply from 192.168.20.50. Même rue : le capteur répond."},{"t":"Diagnostic 2 : une autre rue","p":"Le capteur est réglé par erreur sur 192.168.<b>21<\/b>.50 : une autre rue. Le message ne le trouve pas. Rien ne revient : « Request timed out ».","d":"L'adresse du capteur devient 192.168.21.50, en rouge. Une enveloppe rouge part du PC-Prof et disparaît avant d'arriver. Sous le dessin : Request timed out. Autre rue : aucune réponse ne revient."},{"t":"À ton avis ?","p":"Une tablette est réglée sur « automatique ». Elle affiche l'adresse 169.254.7.12. <b>D'où vient cette adresse ?<\/b> Choisis ta réponse avant de continuer.","d":"Dans la serre, un quatrième appareil apparaît : une tablette, avec l'adresse 169.254.7.12, en orange."},{"t":"Diagnostic 3 : l'adresse de secours","p":"En automatique, la tablette demande une adresse à un distributeur d'adresses. Personne ne répond ? Elle s'en donne une <b>elle-même<\/b>, qui commence par 169.254. Avec elle, elle ne joint ni la serre ni Internet.","d":"Sous le dessin : personne n'a donné d'adresse à la tablette, elle s'en est donné une elle-même ; avec elle, elle ne joint personne."},{"t":"Lire l'adresse, c'est déjà dépanner","p":"Une adresse en 192.168.20 : la rue est bonne, la panne est ailleurs. En 192.168.21 : mauvaise rue, on corrige l'adresse. En 169.254 : aucune adresse reçue, on vérifie le réglage automatique.","d":"Trois cadres. 192.168.20 : la bonne rue, chercher ailleurs, le câble par exemple. 192.168.21 : une autre rue, corriger l'adresse. 169.254 : aucune adresse reçue, vérifier l'automatique."},{"t":"Et le temps de réponse ?","p":"Quand un ping répond, il donne un temps. Dans la serre : de 0 à 12 millisecondes. Vers un serveur à Paris : 69 au minimum. Vers Tokyo, au Japon : 140. Un temps long n'est pas une panne : c'est la distance.","d":"Un diagramme en barres : temps de réponse d'un ping, en millisecondes, depuis la Martinique. La serre, même rue : 0 à 12. Pointe-à-Pitre, en Guadeloupe : 2. Miami, aux États-Unis : 23. Paris, en France : 69. Tokyo, au Japon : 140. Pour les villes, les temps sont calculés, au minimum."},{"t":"À retenir","p":"Avant de toucher un câble, <b>lis l'adresse<\/b> de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169.254. Et un ping lent n'est pas une panne : une panne ne répond pas du tout.","d":"Trois cadres. Avant de toucher un câble : lire l'adresse de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169.254. Un temps long n'est pas une panne : c'est la distance ; une panne ne répond pas."}],"trajets":[{"etape":2,"el":"#taP1","points":[[176,93],[224,93],[176,93]],"depart":0.4,"duree":2.6,"fixe":0.5},{"etape":3,"el":"#taP2","points":[[176,93],[212,93]],"depart":0.4,"duree":1.6,"cacheApres":true,"fixe":0.6}],"textes":[{"etape":1,"el":"#taAdr","valeurs":[[0,"192.168.20.50","asc-sm asc-c"]]},{"etape":2,"el":"#taAdr","valeurs":[[0,"192.168.20.50","asc-sm asc-c"]]},{"etape":2,"el":"#taPing","valeurs":[[0,"…","asc-gd asc-vert"],[2.2,"Reply from 192.168.20.50","asc-gd asc-vert"]]},{"etape":3,"el":"#taAdr","valeurs":[[0,"192.168.21.50","asc-sm asc-c asc-rouge asc-gras"]]},{"etape":3,"el":"#taPing","valeurs":[[0,"…","asc-gd asc-rouge"],[2.4,"Request timed out","asc-gd asc-rouge"]]},{"etape":4,"el":"#taAdr","valeurs":[[0,"192.168.20.50","asc-sm asc-c"]]},{"etape":5,"el":"#taAdr","valeurs":[[0,"192.168.20.50","asc-sm asc-c"]]}],"onglet":"tab-s3","prediction":{"etape":4,"choix":{"plan":{"juste":false,"retour":"Tu avais prédit une adresse du plan. <br>Le plan de M. Firmin ne contient que la rue 192.168.20. <br>Cette adresse-là, la tablette se l'est donnée elle-même."},"seule":{"juste":true,"retour":"Tu avais prédit juste. <br>Sans réponse du distributeur d'adresses, la tablette s'est donné une adresse de secours."},"internet":{"juste":false,"retour":"Tu avais prédit une adresse publique. <br>Une adresse en 169.254 ne sort jamais du réseau local. <br>La tablette se l'est donnée elle-même."}}}}</script>
+</div>
+<script>AnimationScenes(document.getElementById("trois-adresses-pas-a-pas"));</script>
+<!-- animation-scenes « trois-adresses-pas-a-pas » : fin -->
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="seance4" type="button">Séance 4 — Valider et évaluer ›</button></p>
 </div>

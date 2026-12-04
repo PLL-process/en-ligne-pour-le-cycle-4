@@ -1,0 +1,51 @@
+{
+  "id": "site-voit-pas-a-pas",
+  "page": "../../sequence-cybersecurite-protection-donnees.html",
+  "note": "ce qu'un site voit de toi sans rien te demander : adresse publique, navigateur, témoin de connexion, et l'âge du consentement comparé entre pays (04/12/2026).",
+  "onglet": "tab-s3",
+  "vue": [0, 0, 400, 370],
+  "intro": "🎬 <b>Ce qu'un site voit de toi, sans rien te demander.</b> <br>Avance avec «&nbsp;Suivant&nbsp;▶&nbsp;», ou laisse l'animation se dérouler avec «&nbsp;▶&nbsp;Regarder&nbsp;». <br>À l'étape 3, une question t'attend.",
+  "scenes": [
+    {"t": "Tu ouvres une page",
+     "p": "À Fort-de-France, tu ouvres un site sur ton téléphone. Tu ne tapes rien, tu n'as pas de compte. Pourtant, le site reçoit déjà des informations.",
+     "d": "De haut en bas, trois cadres reliés : ton téléphone, à Fort-de-France ; la box, dont l'adresse est 203.0.113.7 ; un site web, ailleurs dans le monde."},
+    {"t": "L'adresse publique",
+     "p": "Pour te répondre, le site a besoin d'une adresse. Il reçoit l'<b>adresse publique</b> de ta box : ici, 203.0.113.7.",
+     "d": "Une enveloppe part de la box et arrive au site. À côté du site : le site reçoit 203.0.113.7."},
+    {"t": "À ton avis ?",
+     "p": "Avec cette seule adresse, <b>que peut savoir le site ?</b> Choisis ta réponse avant de continuer.",
+     "d": "Le même dessin : le téléphone, la box, le site, et l'adresse 203.0.113.7 reçue par le site."},
+    {"t": "Ce que dit l'adresse",
+     "p": "L'adresse publique dit quel <b>fournisseur d'accès à Internet</b> tu utilises, et une <b>zone approximative</b>. Elle ne dit ni ton nom, ni ta rue. La zone est parfois fausse : une autre commune.",
+     "d": "À côté du téléphone, quatre lignes. En vert : ton fournisseur d'accès, une zone approximative. En rouge : ni ton nom, ni ta rue."},
+    {"t": "Ce que dit ton navigateur",
+     "p": "Ton navigateur ajoute sa carte de visite : son nom, le modèle de l'appareil, la langue, la taille de l'écran. Mises ensemble, ces informations te distinguent des autres visiteurs.",
+     "d": "Sous le site : ton navigateur ajoute sa carte de visite, son nom, le modèle de l'appareil, la langue, la taille de l'écran."},
+    {"t": "Le témoin de connexion",
+     "p": "Le site peut aussi déposer un petit fichier dans ton navigateur : un <b>témoin de connexion</b>, ou cookie. À ta prochaine visite, il te reconnaît.",
+     "d": "Une enveloppe rouge part du site et remonte vers ton téléphone. En bas : témoin de connexion déposé, visiteur numéro 4821."},
+    {"t": "La loi, ici et ailleurs",
+     "p": "En Martinique, la loi européenne s'applique : le site doit demander ton accord. Tu peux le donner seul à partir de 15 ans, comme partout en France. En Autriche : 14 ans. En Allemagne : 16 ans.",
+     "d": "Un diagramme en barres : âge minimum fixé par la loi pour accepter seul l'usage de ses données. Autriche : 14 ans. France, donc la Martinique : 15 ans. Allemagne : 16 ans. Règle commune de l'Union européenne : chaque pays choisit entre 13 et 16 ans. Avant cet âge, il faut aussi l'accord d'un parent."},
+    {"t": "À retenir",
+     "p": "Sans rien taper, tu laisses déjà des <b>traces</b> : l'adresse publique de ta box, la carte de visite de ton navigateur, les témoins de connexion. Refuser les témoins inutiles, c'est ton droit.",
+     "d": "Trois cadres. Sans rien taper : le site voit déjà l'adresse publique de la box. Il devine une zone, pas ton nom : fournisseur d'accès, zone approximative. Tu gardes la main : refuser les témoins inutiles, c'est ton droit."}
+  ],
+  "prediction": {
+    "etape": 3,
+    "choix": {
+      "nom": {"texte": "Ton nom et ton adresse postale.", "juste": false,
+              "retour": "Tu avais prédit ton nom et ton adresse postale. <br>Le site ne les connaît pas : l'adresse publique est celle de la box, pas la tienne."},
+      "zone": {"texte": "Ton fournisseur d'accès et une zone.", "juste": true,
+               "retour": "Tu avais prédit juste. <br>L'adresse publique révèle le fournisseur d'accès et une zone approximative."},
+      "rien": {"texte": "Rien&nbsp;: une adresse ne dit rien.", "juste": false,
+               "retour": "Tu avais prédit « rien ». <br>L'adresse publique révèle pourtant ton fournisseur d'accès et une zone approximative."}
+    }
+  },
+  "trajets": [
+    {"etape": 2, "el": "#svP1", "points": [[105, 170], [105, 190]], "depart": 0.4, "duree": 1.6, "fixe": 1},
+    {"etape": 6, "el": "#svP2", "points": [[105, 190], [105, 170], [105, 108], [105, 88]], "depart": 0.4, "duree": 3.0, "fixe": 1}
+  ],
+  "tache": "<b>✍ À toi</b>&nbsp;: <br>1. La prochaine fois qu'un site affiche un bandeau de témoins de connexion, cherche le bouton «&nbsp;Tout refuser&nbsp;» ou «&nbsp;Continuer sans accepter&nbsp;». <br>2. Clique dessus. <br>3. Le site fonctionne-t-il quand même&nbsp;? Note ta réponse pour l'activité 5.b.",
+  "source": "Âges de l'étape 7&nbsp;: 16 ans par défaut dans le règlement européen sur la protection des données, que chaque pays peut abaisser jusqu'à 13 ans. <br>15 ans en France (loi «&nbsp;Informatique et Libertés&nbsp;»). <br>Autriche et Allemagne d'après l'Agence des droits fondamentaux de l'Union européenne (page mise à jour le 19/01/2022). <br>203.0.113.7 est une adresse d'exemple."
+}
