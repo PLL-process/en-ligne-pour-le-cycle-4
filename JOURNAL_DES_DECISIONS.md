@@ -41228,3 +41228,59 @@ n'est pas modifiée.
 **À décider par Pascal** : relier l'entraînement depuis l'activité 4 de la séquence de la station (n°366) ; un bouton
 « Vérifier » par exercice plutôt qu'une seule correction à la fin ; des exercices en situation (une couleur, une
 adresse, un caractère) ; le bilan seul sur une page à imprimer ; l'encart « 0 étoile sur 0 » du moteur.
+
+## 04/12/2026 — Atelier CAO : quatre gestes constatés sur Onshape ; deux corrections du 03/12 étaient fausses (thème 3)
+
+**Décision de Pascal** (03/12/2026, réponse « 1a 2a 3a 4a 5a », choix 2a) : vérifier sur Onshape, dans son Chrome, les
+gestes que la relecture de l'audit du 03/12 avait corrigés **sans les rejouer** (son « Non exécuté »). Fait le
+04/12/2026 par l'agent (extension Claude in Chrome), compte de l'établissement, interface en français, sur les
+documents d'exemple `de-5e-PRENOM-NOM` et « Dé sur sa pointe — Camille ».
+
+| Geste | Ce qu'Onshape fait | Ce que disait le TP | Suite |
+|---|---|---|---|
+| 4e, palier 4 : fermer le profil | l'axe mis en **construction** ferme le profil : l'intérieur reste teinté, le contour se surligne au survol, et `Pivoter 1` se recalcule sans erreur (essai sur `Esquisse 2`, annulé ensuite) | « l'axe en trait mixte ne ferme rien », étape « Ferme le contour » ajoutée le 03/12 | ❌ **faux** : étape retirée ; la note dit maintenant que l'axe suffit |
+| 5e, palier 7 : cliquer le fond d'un creux dans Congé | accepté : la liste dit « Face de Extruder 4 », l'aperçu arrondit le bord du fond, à 3 mm comme à 1 mm (fonctions remontées avant les congés des points, puis redescendues) | « le logiciel refuserait » | ❌ **faux** : c'est devenu le geste demandé (cible large) ; le clic sur le cercle reste possible |
+| 5e, palier 7 : cliquer une face du dé | « Face de Extruder 1 » : ses quatre bords et ses cercles d'entrée | « Onshape prendrait ses cercles d'entrée » | ✅ juste ; la note ajoute les bords |
+| 4e, palier 10 : deux STL | case « Exporter des pièces uniques dans des fichiers individuels » **décochée** : un seul `Presse-papier.stl`, 136 356 triangles (25 636 + 110 720, les deux pièces), de z = −13 à 97,6 mm, le dé planté dans le socle ; **cochée** : `Presse-papier.zip`, qui contient `Presse-papier - Socle.stl` et `Presse-papier - Dé.stl` | rien : la case n'était pas demandée, alors que le QCM (Q21) attend « deux STL, un par pièce » | ⚠️ **manque** : nouvelle étape, nouvelle capture |
+| 5e bis, palier 7 : l'onglet du STL | un fichier stocké devient un onglet du document, au nom du fichier (`Part Studio 1 - Part 1.stl` dans le document de 5e, `Presse-papier.stl` à l'essai) | « un onglet de plus apparaît » | ✅ juste |
+
+**Ce que cela corrige dans l'entrée du 03/12** (« Audit externe des trois TP du dé ») : la ligne « 4e, palier 4 : le
+profil ne se ferme pas contre l'axe de construction — ✅ corrigé » était fausse. La remarque de l'audit n'est **pas
+reproduite** sur Onshape ; « la capture montre ce trait » et « le QCM (Q4) le disait » étaient une lecture trop
+rapide : la capture `dsp_08` montre un seul trait, l'axe, en trait mixte. La leçon tient en une ligne : un geste de
+logiciel ne se « confirme » pas sur une capture ni sur un autre texte du dépôt, il se rejoue.
+
+**Ce qui change** :
+- `scenarios/tp_5e_de_onshape.json`, palier 7 : l'étape 3 fait cliquer le **fond** du creux (la ligne « Face de… »),
+  dit les deux cercles, et garde le clic sur le cercle comme second chemin ; la légende de la capture dit pourquoi
+  sa liste montre « Arête de… » ; l'étape 4 et le piège des « 5 pixels » suivent.
+- `scenarios/tp_4e_socle_assemblage.json`, palier 4 : retour à quatre étapes ; la note « l'axe en trait mixte suffit
+  à fermer le profil ». Palier 10 : l'étape des options est scindée — choisir « Télécharger et stocker… », puis
+  cocher « Exporter des pièces uniques dans des fichiers individuels » et cliquer **Exporter** ; le « voir » nomme
+  `Presse-papier.zip` et ses deux fichiers ; « .zip » est dit en clair (un dossier compressé). Le TP garde 41 étapes.
+- `Images/tp4e_R8_export_stl.png` reprise (case cochée, bonne option) ; texte alternatif de
+  `dsp_08_profil_moulure.png` corrigé (il annonçait des cotes que l'image ne montre pas).
+- QCM `4e_C7.6`, question 4 : la bonne réponse dit « sans devenir de la matière » (et non « sans faire partie du
+  contour ») ; l'erreur fréquente ne prétend plus qu'un contour bordé par l'axe « n'est plus fermé ».
+- Pages régénérées, empreintes recalculées ; `RELEVE_DES_CAPTURES_4e.md`, `SOURCES_MEDIAS.md` (section du 04/12).
+
+**Les documents Onshape** sont dans l'état où ils ont été trouvés : essais de congé annulés, liste des fonctions
+redescendue jusqu'à la fin, modification de l'esquisse annulée (bouton Annuler, puis relue : l'axe est de nouveau
+plein), onglet d'essai `Presse-papier.stl` supprimé. Un écart du document d'exemple, vu et laissé : dans
+« Dé sur sa pointe — Camille », l'axe d'`Esquisse 2` est un trait plein, alors que le TP le met en construction.
+L'onglet `Presse-papier.zip` (04/12, 5 h 37) y était déjà.
+
+**Vérifié** : `verif_chaine.py`, `verif_effectifs.py`, `verif_guidage.py` (quatre TP sans refus) ; banc du lot
+`4e_C7.6` 31 / 31, aides du QCM à jour, lexique rejoué (inchangé) ; les 56 `controle_*.py` : 51 à 0, les cinq refus
+de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`), aucun sur ce lot ;
+`controle_fichiers_telechargeables` avait refusé une première rédaction (« Presse-papier.zip » à côté de
+« téléchargements » se lisait comme un fichier promis) : phrase refaite, contrôle à 0 ; sur les trois pages :
+`audit_aeration --strict`, `controle_consignes_a_la_ligne --strict`, `controle_page_ouverte --axe` à 0 ;
+`banc_generique` sur les deux TP, sans refus ; `mesurer_impression.py` : 39 et 29 pages, comme sur `main` ; revue
+d'écran à 390 px des cinq étapes réécrites.
+
+**Non exécuté** : le téléchargement lui-même (les essais ont pris « Stocker le fichier dans un nouvel onglet », sans
+rien faire descendre sur le poste) ; l'ouverture du `.zip` et des deux STL dans un trancheur ; aucun essai en classe.
+
+**Reste** (choix 4a du 03/12) : les captures qui montrent l'ancien nom de document ne sont pas reprises (compte dans
+`SOURCES_MEDIAS.md`, section « Noms d'exemple sur les captures »).

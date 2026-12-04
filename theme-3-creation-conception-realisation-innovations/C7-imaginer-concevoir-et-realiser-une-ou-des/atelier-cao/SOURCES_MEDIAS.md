@@ -599,3 +599,34 @@ l'image est identique au pixel près, vérifié par comparaison. C'est un recadr
 captures du 03/12/2026 (« sans barre d'adresse ni élément du poste »), pas une retouche. Les 137
 autres images du dossier ont été passées au même filtre (couleur de la première bande) : aucune
 autre ne porte ce bandeau.
+
+## Quatre gestes constatés sur Onshape, et la fenêtre Exporter reprise — 04/12/2026
+
+**Demande de Pascal** (03/12/2026, choix « 2a ») : vérifier sur Onshape, dans son Chrome, les gestes que la
+relecture de l'audit du 03/12 avait corrigés sans les rejouer. Fait le 04/12/2026 par l'agent (extension Claude in
+Chrome), compte de l'établissement, interface en français, sur les documents d'exemple `de-5e-PRENOM-NOM` et
+« Dé sur sa pointe — Camille ».
+
+**Une image reprise** : `Images/tp4e_R8_export_stl.png` (TP 4e, palier 10). La fenêtre **Exporter** de l'onglet
+« Presse-papier », réglée comme le palier le demande désormais : STL, Binaire, Millimeter, Fin, « Télécharger et
+stocker le fichier dans un nouvel onglet », case « Exporter des pièces uniques dans des fichiers individuels »
+**cochée** (l'ancienne vue, du 27-28/09/2026, la montrait décochée, avec l'option « Télécharger »). 1 012 × 1 176 px.
+La fenêtre a été réduite à 72 % le temps de la prise, pour tenir en entier dans le navigateur (elle défile, sinon) :
+c'est un changement d'échelle, pas une retouche. Rien n'a été exporté pour cette vue (bouton Annuler).
+**Licence** : interface de PTC (Onshape), voie 1 du 24/10/2026, comme les autres captures.
+
+**Ce que la séance a constaté** (détail au journal, entrée du 04/12/2026) :
+- un **axe de construction ferme** un profil d'esquisse : l'intérieur reste teinté, et la révolution se recalcule
+  sans erreur (essai sur `Esquisse 2`, puis annulé) ;
+- dans l'outil **Congé**, cliquer le **fond** d'un creux est accepté (« Face de Extruder 4 ») et arrondit son bord,
+  le cercle du bas ; cliquer une **face du dé** prend ses bords et ses cercles d'entrée (« Face de Extruder 1 ») ;
+- l'export d'un Part Studio à **deux pièces**, case décochée, donne **un seul** STL (136 356 triangles, la somme
+  des deux pièces) ; case cochée, un `.zip` qui contient `Presse-papier - Socle.stl` et `Presse-papier - Dé.stl` ;
+- un fichier stocké devient un **onglet** du document, au nom du fichier (`Presse-papier.stl`, `Presse-papier.zip`).
+
+**Le texte alternatif de `dsp_08_profil_moulure.png`** disait « coté : 35, 19, 5 et 3 » ; l'image ne montre aucune
+cote. Il décrit maintenant ce qu'on voit : le profil fermé et teinté, contre l'axe en trait mixte.
+
+**Laissé dans le compte** : l'onglet `Presse-papier.zip` du document « Dé sur sa pointe — Camille », créé le
+04/12/2026 à 5 h 37 (il n'est pas de cette séance : il était là à l'ouverture). L'onglet d'essai `Presse-papier.stl`
+de cette séance est supprimé ; les deux documents sont dans l'état où ils ont été trouvés.
