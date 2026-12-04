@@ -151,7 +151,7 @@ MOTS = {"activites": "activités", "ameliore": "amélioré", "bete": "bête", "b
         "chaine": "chaîne", "college": "collège", "connecte": "connecté", "cybersecurite": "cybersécurité",
         "depanner": "dépanner", "donnees": "données", "depart": "départ", "eclairage": "éclairage", "economie": "économie",
         "energie": "énergie", "entrainement": "entraînement", "equiper": "équiper", "etabli": "établi",
-        "etiquetee": "étiquetée", "generer": "générer", "kilometre": "kilomètre", "materiaux": "matériaux",
+        "etiquetee": "étiquetée", "generer": "générer", "hexadecimal": "hexadécimal", "kilometre": "kilomètre", "materiaux": "matériaux",
         "mat": "mât", "numerique": "numérique", "patere": "patère", "poussieres": "poussières", "preau": "préau",
         "publie": "publié", "raisonne": "raisonné", "releves": "relevés", "reparer": "réparer",
         "repartir": "répartir", "reseau": "réseau", "reseaux": "réseaux", "sante": "santé", "simulee": "simulée",
@@ -724,7 +724,9 @@ for theme_n in [1, 2, 3]:
                 for e in COMPLEMENTS.get("ranges_ailleurs", []):
                     if e["code"] == full_code:
                         dossier = e["chemin"].rsplit("/", 1)[0]
-                        peda.append(f'<li>{EMOJI_COMPLEMENT.get(e["type"], "📄")} <a href="{html.escape(e["chemin"])}">'
+                        # 04/12/2026 — comme dans l'accès rapide, « ancre » mène à la séance qui travaille le repère
+                        adresse = e["chemin"] + ("#" + e["ancre"] if e.get("ancre") else "")
+                        peda.append(f'<li>{EMOJI_COMPLEMENT.get(e["type"], "📄")} <a href="{html.escape(adresse)}">'
                                     f'{html.escape(e["titre"])}</a> <span class="ailleurs" title="Rangée ailleurs : '
                                     f'{html.escape(dossier)}">↪</span></li>')
                 n_peda += len(peda)

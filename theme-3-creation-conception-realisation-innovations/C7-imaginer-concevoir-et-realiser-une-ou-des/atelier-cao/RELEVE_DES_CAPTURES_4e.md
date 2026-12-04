@@ -34,7 +34,7 @@ d'exemple, puis refaire ces deux captures.
 | `tp4e_06_plan_front.png` | Séance 1 · Le profil de la moulure | L'esquisse ouverte sur le plan Front, vu de face. |
 | `tp4e_08_bouton_construction.png` | Séance 1 · Le profil de la moulure | L'infobulle du bouton Construction (q). |
 | `dsp_08a_arc_centre.png` | Séance 1 · Le profil de la moulure | Le menu de l'outil arc : Arc 3 points, Arc tangent, Arc à partir du centre, Arc elliptique, Conique. |
-| `dsp_08_profil_moulure.png` | Séance 1 · Le profil de la moulure | Le profil de la moulure coté : 35, 19, et les deux arcs de rayon 5 et 3, contre l'axe de construction. |
+| `dsp_08_profil_moulure.png` | Séance 1 · Le profil de la moulure | Le profil de la moulure, fermé et teinté, contre l'axe de construction en trait mixte : un trait en bas, deux quarts de cercle à droite, un trait en haut. |
 | `dsp_R2_profil.png` | Séance 1 · Le profil de la moulure | Le profil de la moulure entièrement blanc, posé contre l'axe, au-dessus de la plinthe. |
 | `tp4e_14_bouton_pivoter.png` | Séance 1 · Faire tourner la moulure, adoucir la plinthe | L'infobulle du bouton Pivoter. |
 | `dsp_09_pivoter_moulure.png` | Séance 1 · Faire tourner la moulure, adoucir la plinthe | Le panneau Pivoter en mode Ajouter, et l'aperçu du corps mouluré sur la plinthe. |
@@ -61,7 +61,7 @@ d'exemple, puis refaire ces deux captures.
 | `tp4e_32_menu_exporter.png` | Séance 3 · Emporter son travail : exporter, retrouver | Le bas du menu de l'onglet Presse-papier : Déplacer vers le document…, Exporter…, Créer une tâche… |
 | `tp4e_34_liste_formats.png` | Séance 3 · Emporter son travail : exporter, retrouver | La liste Format ouverte : PARASOLID, ACIS, STEP, IGES, PVZ, JT, GLTF, GLB, OBJ, 3MF, URDF, STL. |
 | `tp4e_35_options_export.png` | Séance 3 · Emporter son travail : exporter, retrouver | La liste Options ouverte : Télécharger, Télécharger et stocker le fichier dans un nouvel onglet, Stocker le fichier dans un nouvel onglet. |
-| `tp4e_R8_export_stl.png` | Séance 3 · Emporter son travail : exporter, retrouver | La fenêtre Exporter réglée pour l'imprimante : format STL, Binaire, Millimeter, résolution Fin. |
+| `tp4e_R8_export_stl.png` | Séance 3 · Emporter son travail : exporter, retrouver | La fenêtre Exporter réglée pour l'imprimante : format STL, Binaire, Millimeter, résolution Fin, option « Télécharger et stocker le fichier dans un nouvel onglet », et la case « Exporter des pièces uniques dans des fichiers individuels » cochée. (Reprise le 04/12/2026.) |
 | `dsp_18_apparence_socle.png` | 🎁 Séance 3 · Ton presse-papier, et pas celui du voisin | Le panneau Apparence : la palette, un beige chaud choisi pour le socle. |
 | `tp4e_42_apparence_de.png` | 🎁 Séance 3 · Ton presse-papier, et pas celui du voisin | Le panneau Apparence : la palette, une case dorée cochée, et le dé devenu doré dans l'aperçu. |
 | `tp4e_38_unites_gramme.png` | 🎁 Séance 3 · Ton presse-papier, et pas celui du voisin | Le panneau Unités de l'espace de travail : longueur Millimeter, masse Gram, densité Gram per cubic centimeter. |

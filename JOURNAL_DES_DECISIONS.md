@@ -41159,6 +41159,132 @@ Captures avant/après à 390 px dans les deux lots (`_generation/captures_film_l
 sources, rapport), `5e_C5.1` et `5e_C6.1` (page, banc, sources, rapport, captures), ce journal, `nouveautes.json`,
 l'index et l'audit régénérés.
 
+## 04/12/2026 — 3e_C4.5 : « Bit par bit », un entraînement au binaire et à l'hexadécimal, avec « À quoi ça sert ? » (thème 2)
+
+**Demande de Pascal (04/12/2026)** : « J'aimerais que tu ajoutes ce fichier à mon GitHub. La présentation reste
+correcte, par conséquent tu peux la laisser ainsi. Peut-être que les compétences ne correspondent pas au code que j'ai
+établi : ajuste les compétences. Dis-moi où tu l'as mis. […] Je n'aimerais pas retrancher des choses. » Puis, pendant
+le travail : il veut qu'on dise aux élèves à quoi sert de connaître le binaire et l'hexadécimal — « ils me disent que
+ça ne servira à rien » —, carte blanche, « peut-être que ça peut être introduit dans le fichier HTML ».
+
+**Le fichier.** `module-binaire-hexadecimal-3e.html`, écrit hors du dépôt le 03/12/2026 : un cours sur le poids des
+bits, un laboratoire 8 bits, l'hexadécimal, un convertisseur, 20 exercices notés sur 20, un bilan de maîtrise.
+
+**Où il est.** `theme-2-…/C4-…/3e/3e_C4.5/entrainement_3e_C4.5_binaire_et_hexadecimal.html`, dans le dossier du repère
+qu'il travaille. `3e_C4.5` reste « couvert par une séquence mutualisée » (la station d'alerte cyclonique, `3e_C4.3`) :
+la page est un entraînement qui complète l'activité 4 de la séquence. Dans l'index : la ligne `3e_C4.5` (qui garde
+aussi son lien vers la séance 3 de la séquence, marqué ↪), un groupe « Binaire et hexadécimal — 3e » dans l'accès
+rapide, une entrée dans les nouveautés.
+
+**Les compétences, ajustées.** La page affichait « DATA », « 3e », « D1.3 », « CRCN », sans code du référentiel. Elle
+dit maintenant : la compétence C4 (structuration et traitement des données, avec les deux connaissances du programme
+relues dans l'annexe du BO : le bit, les nombres entiers naturels) ; `3e_C4.5`, mot pour mot ; `3e_C4.6`, mot pour
+mot, touché seulement par l'octet, les 3 octets d'une couleur et le débit, avec un lien vers la séquence qui le
+travaille en entier ; le domaine 1.3 du socle en toutes lettres ; « CRCN 1.3 Traiter des données » avec la phrase du
+cadre (n°314). Le mot « hexadécimal » n'est pas dans le programme : la page le disait déjà (« approfondissement »),
+c'est gardé.
+
+**« À quoi ça sert ? » (ajouté, partie 00, juste après l'accueil).** Trois preuves que l'élève manipule : la couleur
+de son écran (trois curseurs, le code à 6 chiffres, ses 3 octets, un défi #FFA500 corrigé), son prénom en octets (code
+ASCII étendu, le terme du programme), des nombres du quotidien (64, 128, 256 gigaoctets ; jamais plus de 255 ; bits ou
+octets, avec le temps de téléchargement d'un jeu calculé ligne par ligne). Un « À retenir » ferme la partie.
+
+**Rien n'est retiré.** Changé sans retirer : une réponse juste écrite avec des zéros devant (`00001001` pour 9) était
+comptée fausse, elle compte ; « Recommencer à zéro » remet aussi à zéro l'échauffement, le convertisseur et les essais ;
+les encres bleue, violette, corail et verte un cran plus foncées en thème clair (25 textes sous 4,5 : 1) ; la table des
+16 symboles en liste ; DNB expliqué ; la note « ordinateur partagé » (n°322) ; la mention de licence (n°321).
+
+**Le mode mission est posé (décision de Pascal du 26/11/2026 : « tout doit être en mode mission »).** Le moteur découpe la page en 9
+écrans, ses 9 parties. Trois réglages dans la page, aucun dans le moteur : « Corriger » reste au-dessus de la barre du
+mode ; après la correction, la page mène à l'écran du bilan ; au téléphone, un lien de la page montre l'écran depuis
+son titre. Limite connue, non corrigée ici : l'encart du bilan écrit « Ta mission : 0 étoile sur 0 », parce que le
+moteur ne vérifie pas des réponses tapées — il l'écrit déjà sur `tp_mbot2_python.html` et
+`tp_algorigrammes_domotique.html`. La correction est dans le moteur (ne rien écrire quand la mission n'a aucune
+question à vérifier), donc transversale : à décider par Pascal.
+
+**L'impression.** Le fichier d'origine s'imprimait sur 11 pages, une partie par page, avec de grands blancs ; avec la
+nouvelle partie, 17. Une feuille d'impression refaite : 7 pages vierge, 8 avec les 20 corrections ; aucun paragraphe
+coupé ; les couleurs qui portent un sens (la pastille, l'anneau de la note, les en-têtes sombres) imprimées ; palette
+claire même si l'élève est en thème sombre. Rien n'est retiré du papier, sauf les boutons.
+
+**Vérifié** : banc du lot `tests_3e_C4.5_binaire_hexadecimal.py` 47 / 47 (les 20 réponses recalculées, le barème, les
+trois essais, la sauvegarde, l'effacement, le mode mission à 390 et 1 280 px, l'impression) ; les 56 `controle_*.py` :
+51 à 0, les cinq refus de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`), aucun sur
+ce dossier ; `controle_axe.mjs`, `controle_page_ouverte.mjs --axe`, `controle_contraste_liens.mjs`,
+`controle_impression.mjs`, `controle_hors_ligne.mjs`, `banc_generique.mjs`, `banc_effacement.mjs`,
+`audit_aeration.py --strict`, `controle_consignes_a_la_ligne.py --strict` à 0 ; `tests_index.py` 31 / 31 ; revue
+d'écran en deux tours. Détail dans `rapport_tests_3e_C4.5_binaire_hexadecimal.md`.
+
+**Non exécuté** : aucun essai en classe ni sur un vrai téléphone ; aucune impression sur papier ; le lien Édubase de la
+page d'origine (fiche 24077) n'a pas pu être ouvert depuis la session, il est gardé tel quel ; `eleve_qui_ne_lit_pas.py`
+ne lit rien sur cette page (réponses tapées).
+
+**Ce qui a été touché (n°302).** Thème 2 : le dossier `3e_C4.5` (la page, son banc, son rapport, le README).
+`_outils/` : `index_complements.json` (accès rapide ; la séquence rattachée à `3e_C4.5`), `make_index.py` (l'accent
+d'« hexadécimal » ; « ancre » lue aussi dans « ranges_ailleurs »), `build_audit.py` (la note de `3e_C4.5`). Fichiers
+communs : `nouveautes.json`, ce journal, l'index et l'audit régénérés. Thèmes 1 et 3 : rien. La séquence de la station
+n'est pas modifiée.
+
+**À décider par Pascal** : relier l'entraînement depuis l'activité 4 de la séquence de la station (n°366) ; un bouton
+« Vérifier » par exercice plutôt qu'une seule correction à la fin ; des exercices en situation (une couleur, une
+adresse, un caractère) ; le bilan seul sur une page à imprimer ; l'encart « 0 étoile sur 0 » du moteur.
+
+## 04/12/2026 — Atelier CAO : quatre gestes constatés sur Onshape ; deux corrections du 03/12 étaient fausses (thème 3)
+
+**Décision de Pascal** (03/12/2026, réponse « 1a 2a 3a 4a 5a », choix 2a) : vérifier sur Onshape, dans son Chrome, les
+gestes que la relecture de l'audit du 03/12 avait corrigés **sans les rejouer** (son « Non exécuté »). Fait le
+04/12/2026 par l'agent (extension Claude in Chrome), compte de l'établissement, interface en français, sur les
+documents d'exemple `de-5e-PRENOM-NOM` et « Dé sur sa pointe — Camille ».
+
+| Geste | Ce qu'Onshape fait | Ce que disait le TP | Suite |
+|---|---|---|---|
+| 4e, palier 4 : fermer le profil | l'axe mis en **construction** ferme le profil : l'intérieur reste teinté, le contour se surligne au survol, et `Pivoter 1` se recalcule sans erreur (essai sur `Esquisse 2`, annulé ensuite) | « l'axe en trait mixte ne ferme rien », étape « Ferme le contour » ajoutée le 03/12 | ❌ **faux** : étape retirée ; la note dit maintenant que l'axe suffit |
+| 5e, palier 7 : cliquer le fond d'un creux dans Congé | accepté : la liste dit « Face de Extruder 4 », l'aperçu arrondit le bord du fond, à 3 mm comme à 1 mm (fonctions remontées avant les congés des points, puis redescendues) | « le logiciel refuserait » | ❌ **faux** : c'est devenu le geste demandé (cible large) ; le clic sur le cercle reste possible |
+| 5e, palier 7 : cliquer une face du dé | « Face de Extruder 1 » : ses quatre bords et ses cercles d'entrée | « Onshape prendrait ses cercles d'entrée » | ✅ juste ; la note ajoute les bords |
+| 4e, palier 10 : deux STL | case « Exporter des pièces uniques dans des fichiers individuels » **décochée** : un seul `Presse-papier.stl`, 136 356 triangles (25 636 + 110 720, les deux pièces), de z = −13 à 97,6 mm, le dé planté dans le socle ; **cochée** : `Presse-papier.zip`, qui contient `Presse-papier - Socle.stl` et `Presse-papier - Dé.stl` | rien : la case n'était pas demandée, alors que le QCM (Q21) attend « deux STL, un par pièce » | ⚠️ **manque** : nouvelle étape, nouvelle capture |
+| 5e bis, palier 7 : l'onglet du STL | un fichier stocké devient un onglet du document, au nom du fichier (`Part Studio 1 - Part 1.stl` dans le document de 5e, `Presse-papier.stl` à l'essai) | « un onglet de plus apparaît » | ✅ juste |
+
+**Ce que cela corrige dans l'entrée du 03/12** (« Audit externe des trois TP du dé ») : la ligne « 4e, palier 4 : le
+profil ne se ferme pas contre l'axe de construction — ✅ corrigé » était fausse. La remarque de l'audit n'est **pas
+reproduite** sur Onshape ; « la capture montre ce trait » et « le QCM (Q4) le disait » étaient une lecture trop
+rapide : la capture `dsp_08` montre un seul trait, l'axe, en trait mixte. La leçon tient en une ligne : un geste de
+logiciel ne se « confirme » pas sur une capture ni sur un autre texte du dépôt, il se rejoue.
+
+**Ce qui change** :
+- `scenarios/tp_5e_de_onshape.json`, palier 7 : l'étape 3 fait cliquer le **fond** du creux (la ligne « Face de… »),
+  dit les deux cercles, et garde le clic sur le cercle comme second chemin ; la légende de la capture dit pourquoi
+  sa liste montre « Arête de… » ; l'étape 4 et le piège des « 5 pixels » suivent.
+- `scenarios/tp_4e_socle_assemblage.json`, palier 4 : retour à quatre étapes ; la note « l'axe en trait mixte suffit
+  à fermer le profil ». Palier 10 : l'étape des options est scindée — choisir « Télécharger et stocker… », puis
+  cocher « Exporter des pièces uniques dans des fichiers individuels » et cliquer **Exporter** ; le « voir » nomme
+  `Presse-papier.zip` et ses deux fichiers ; « .zip » est dit en clair (un dossier compressé). Le TP garde 41 étapes.
+- `Images/tp4e_R8_export_stl.png` reprise (case cochée, bonne option) ; texte alternatif de
+  `dsp_08_profil_moulure.png` corrigé (il annonçait des cotes que l'image ne montre pas).
+- QCM `4e_C7.6`, question 4 : la bonne réponse dit « sans devenir de la matière » (et non « sans faire partie du
+  contour ») ; l'erreur fréquente ne prétend plus qu'un contour bordé par l'axe « n'est plus fermé ».
+- Pages régénérées, empreintes recalculées ; `RELEVE_DES_CAPTURES_4e.md`, `SOURCES_MEDIAS.md` (section du 04/12).
+
+**Les documents Onshape** sont dans l'état où ils ont été trouvés : essais de congé annulés, liste des fonctions
+redescendue jusqu'à la fin, modification de l'esquisse annulée (bouton Annuler, puis relue : l'axe est de nouveau
+plein), onglet d'essai `Presse-papier.stl` supprimé. Un écart du document d'exemple, vu et laissé : dans
+« Dé sur sa pointe — Camille », l'axe d'`Esquisse 2` est un trait plein, alors que le TP le met en construction.
+L'onglet `Presse-papier.zip` (04/12, 5 h 37) y était déjà.
+
+**Vérifié** : `verif_chaine.py`, `verif_effectifs.py`, `verif_guidage.py` (quatre TP sans refus) ; banc du lot
+`4e_C7.6` 31 / 31, aides du QCM à jour, lexique rejoué (inchangé) ; les 56 `controle_*.py` : 51 à 0, les cinq refus
+de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`, `sigles_expliques`, `unites`), aucun sur ce lot ;
+`controle_fichiers_telechargeables` avait refusé une première rédaction (« Presse-papier.zip » à côté de
+« téléchargements » se lisait comme un fichier promis) : phrase refaite, contrôle à 0 ; sur les trois pages :
+`audit_aeration --strict`, `controle_consignes_a_la_ligne --strict`, `controle_page_ouverte --axe` à 0 ;
+`banc_generique` sur les deux TP, sans refus ; `mesurer_impression.py` : 39 et 29 pages, comme sur `main` ; revue
+d'écran à 390 px des cinq étapes réécrites.
+
+**Non exécuté** : le téléchargement lui-même (les essais ont pris « Stocker le fichier dans un nouvel onglet », sans
+rien faire descendre sur le poste) ; l'ouverture du `.zip` et des deux STL dans un trancheur ; aucun essai en classe.
+
+**Reste** (choix 4a du 03/12) : les captures qui montrent l'ancien nom de document ne sont pas reprises (compte dans
+`SOURCES_MEDIAS.md`, section « Noms d'exemple sur les captures »).
+
 ## 04/12/2026 — Quatre animations pas à pas sur les réseaux, vues de la Martinique (thèmes 1 et 2, `_outils/`)
 
 **Décisions de Pascal (03 et 04/12).** À partir du site whatismypublicip.com : « Ok pour les quatre séquences avec
