@@ -36,3 +36,15 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'elle montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/situation_salle_imprimante.png` | Une salle informatique : des rangées d'écrans, une borne au plafond, une imprimante chargée d'une pile de feuilles, des tablettes et des téléphones au premier plan. PNG 1 536 × 1 024, 2.2 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a secondary-school technology classroom: rows of desktop computers, a network printer in the corner with a pile of duplicate printed pages in its output tray, a wifi access point on the ceiling, a tablet and several smartphones on a table, no people, no readable text, no logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Séquence, situation déclenchante (05/11/2026) |
+
+## Animation « Une adresse pour la salle, une adresse pour le monde » (04/12/2026)
+
+Dessin original du lot (Fable), tracé à la main dans `_generation/deux_adresses/dessin.svg` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucun média extérieur, aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0).
+
+| Donnée | Valeur montrée | Source |
+|---|---|---|
+| Adresses publiques (version 4 du protocole Internet) pour 1 000 habitants | États-Unis 4 691 · France 1 235 · Monde 456 · Martinique 389 · Guadeloupe 331 · Sainte-Lucie 115 · Inde 29 · Haïti 13 | Wikipédia en anglais, « List of countries by IPv4 address allocation » (registres régionaux d'adresses ; population : Nations unies, perspectives 2023), lu le 03/12/2026 — https://en.wikipedia.org/wiki/List_of_countries_by_IPv4_address_allocation |
+| Distance Martinique → Paris | environ 6 900 km | calcul à vol d'oiseau (Fort-de-France 14,60 N 61,07 O ; Paris 48,86 N 2,35 E) : 6 856 km |
+| 203.0.113.7 | adresse d'exemple | plage 203.0.113.0/24, réservée aux exemples et à la documentation |
+
+Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
