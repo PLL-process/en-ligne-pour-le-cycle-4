@@ -113,6 +113,12 @@ secondes ; la page l'écrit.
 - **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
   sa clarté pour un élève.
 
+**La version sans numéros** (04/12/2026) : `Films/lampadaire_3d_sans_numeros.mp4` · `.webm` (H.264 340,1 Ko, VP9
+296,1 Ko) et `Images/lampadaire_3d_sans_numeros.jpg` (54,3 Ko) — les mêmes rendus, la même loupe, aucune pastille
+(`bash assembler.sh RENDUS TRAVAIL --sans-numeros`). Elle est posée, sans copie, dans `5e_C5.1` (activité 1 : un
+lampadaire qui marche, à comparer avec le lampadaire n°3) et `5e_C6.1` (activité 3 : le lampadaire que commande le
+programme), où les numéros de la figure n'ont pas cours. Aucune page de ce lot ne l'affiche.
+
 **Les captures de comparaison** de la PR, dans `_generation/film_lampadaire/captures/` : `avant-390-activite1.png`
 (l'activité 1 telle que `main` l'affichait, du schéma annoté vers le bas) et `apres-390-activite1.png` (la même zone,
 avec le bloc du film), à 390 px. Captures du navigateur de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune

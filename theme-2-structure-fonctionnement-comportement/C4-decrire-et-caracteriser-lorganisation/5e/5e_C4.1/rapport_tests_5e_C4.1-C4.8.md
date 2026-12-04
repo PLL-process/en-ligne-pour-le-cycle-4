@@ -198,3 +198,10 @@ posée sur la face du socle). Captures avant/après à 390 px dans `_generation/
 - la lecture du film sur les postes du collège, sous Safari et sur tablette ;
 - que le film soit clair pour un élève de 5e : cela se regarde en classe ;
 - le rendu lui-même n'est pas rejoué ici (l'espace de travail n'a pas de carte graphique).
+
+## 04/12/2026 — La version sans numéros du film (pour 5e_C5.1 et 5e_C6.1)
+
+`habiller.py --sans-numeros` et `assembler.sh … --sans-numeros` tirent des mêmes rendus une version sans pastilles
+(`Films/lampadaire_3d_sans_numeros.*`, `Images/lampadaire_3d_sans_numeros.jpg`), posée dans 5e_C5.1 et 5e_C6.1 ; aucune
+page de ce lot ne l'affiche. Le film de ce lot n'a pas été réencodé. `python3 tests_lampadaire_3d.py` rejoué après le
+changement des deux scripts : **29 / 29** (04/12/2026).

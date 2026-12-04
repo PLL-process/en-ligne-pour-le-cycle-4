@@ -146,3 +146,25 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 04/12/2026 — Le film du lampadaire, version sans numéros (activité 3)
+
+Décision de Pascal du 04/12/2026 (« 1 et 2 OUI »). Le film de `5e_C4.1`, dans sa version sans numéros, posé sans copie
+avant le document « paramètres et effets ». Branche `fable/theme-2/lampadaire-3d-ailleurs`, partie de `main` du 04/12/2026. Lancé dans cette
+session, avec Chromium, le 04/12/2026.
+
+- `python3 tests_lampadaire_3d_programme.py` (neuf) : **18 / 18** — la pose (adresses vers les fichiers sans numéros de `5e_C4.1`, qui existent ;
+  aucune légende numérotée ; le texte dit le vrai lampadaire, avec ses réglages d'origine, que le simulateur fait varier ; ce que le modèle simplifie) ; le lecteur (muet, sans boucle ni lecture
+  automatique, `preload="none"`) ; dans Chromium : rien de demandé à l'ouverture, le film joué une fois jusqu'à sa
+  dernière image, seul le `.mp4` demandé, l'épinglé qui ne copie pas le film, aucune erreur ni ressource distante, aucun
+  débordement à 390 et 1 280 px, « mouvement réduit », mode mission ; à l'impression : bloc caché, **3 pages comme avant**.
+- **Le banc sait échouer** (essai fait puis défait) : une source vers un fichier absent et une légende numérotée ajoutée
+  donnent 16 / 18 et la sortie 1.
+- `node tests_5e_C6.1-C6.3.mjs` : 38 / 38 · `node tests_regle_311_5e_C6.1.mjs` : 34 / 34.
+- Contrôles verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py` ; sur la page :
+  `controle_impression.mjs`, `controle_page_ouverte.mjs`, `controle_hors_ligne.mjs`, `controle_squelette.mjs`,
+  `controle_mouvement.py` (M1 0, M2 0), `controle_debordement.py`.
+- Captures avant/après à 390 px : `_generation/captures_film_lampadaire/`.
+
+Non vérifié : que le film aide l'élève (cela se regarde en classe) ; sa lecture sur les postes du collège, sous Safari et
+sur tablette.
