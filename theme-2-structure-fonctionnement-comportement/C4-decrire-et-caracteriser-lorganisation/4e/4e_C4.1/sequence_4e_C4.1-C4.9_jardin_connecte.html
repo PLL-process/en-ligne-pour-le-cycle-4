@@ -216,6 +216,24 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+  /* Le jardin en 3D (04/12/2026) : film du lot, engendré par _generation/film_jardin/ (Blender).
+     Il se joue une fois, quand l'élève le demande (n°175) ; l'affiche est sa dernière image (n°176). */
+  .s3d{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:12px;
+    padding:12px 16px;margin:14px 0}
+  .s3d-titre{margin:0 0 6px;color:var(--title);font-size:1.05em}
+  .s3d-duree{display:inline-block;font-weight:400;font-size:.85em;color:var(--sub);margin-left:4px}
+  .s3d-regarder{margin:0 0 10px}
+  .s3d-ecran{margin:0;max-width:720px;background:#071633;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .s3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
+  .s3d-outils{margin:10px 0 0}
+  .s3d-outils .btn{min-height:44px}
+  .s3d-legende{margin-top:10px}
+  .s3d-legende summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+  .s3d-liste{margin:4px 0 0;padding-left:2.2em;columns:2;column-gap:24px}
+  .s3d-liste li{margin:3px 0;break-inside:avoid}
+  .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
+  @media (max-width:560px){.s3d{padding:12px 10px}.s3d-liste{columns:1}}
+  @media print{.s3d{display:none!important}}   /* à l'impression : le schéma des deux chaînes suffit */
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -2957,6 +2975,54 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> les 6 fonctions et les 8 formes d'énergie posées dans le schéma + 2 réponses.</div>
       <div><b>Ressources :</b> le schéma des deux chaînes, à compléter ; le schéma complet, replié après la vérification.</div>
     </div></details>
+    <!-- le jardin en 3D : film du lot (_generation/film_jardin/), lisible sans Internet (n°305) -->
+    <section class="s3d" id="jardin-3d" aria-labelledby="j3dTitre">
+      <h4 aria-level="4" class="s3d-titre" id="j3dTitre">🎥 Le jardin, quand la terre sèche <span class="s3d-duree">film en 3D, 8 secondes, sans son</span></h4>
+      <p class="s3d-regarder"><b>Regarde</b> d'abord le jardin fonctionner&nbsp;: <br>suis l'eau, du réservoir jusqu'aux bacs, <br>et repère les pièces qui s'allument ou qui bougent.</p>
+      <figure class="s3d-ecran">
+        <video id="j3dFilm" muted playsinline preload="none" width="960" height="676"
+          poster="Images/jardin_3d.jpg"
+          aria-label="Film muet de 8 secondes, en 3D : le jardin connecté du collège. Le soleil éclaire le panneau solaire posé sur un poteau. Dans les trois bacs, les capteurs d'humidité s'allument un instant ; des ondes partent de l'antenne du boîtier. La pompe se met en marche, l'électrovanne s'ouvre : l'eau va du réservoir aux bacs, goutte à goutte, et la terre fonce. Les capteurs s'allument de nouveau, la pompe s'arrête. Le boîtier s'ouvre : dans un rond, on voit de près la carte programmable, le module Wi-Fi, le relais, le régulateur de charge et la batterie.">
+          <source src="Films/jardin_3d.mp4" type="video/mp4">
+          <source src="Films/jardin_3d.webm" type="video/webm">
+        </video>
+      </figure>
+      <p class="s3d-outils"><button type="button" class="btn" id="j3dJouer">▶ Lancer le film (8 secondes)</button></p>
+      <details class="s3d-legende">
+        <summary>Les numéros de l'image : les pièces, avec les mots de la séquence</summary>
+        <ol class="s3d-liste">
+        <li value="1">le panneau solaire</li>
+        <li value="2">les capteurs d'humidité (un par bac)</li>
+        <li value="3">l'électrovanne</li>
+        <li value="4">l'électropompe</li>
+        <li value="5">le réservoir</li>
+        <li value="6">les bacs</li>
+        <li value="7">le boîtier de la carte</li>
+        <li value="8">la carte programmable</li>
+        <li value="9">le module Wi-Fi</li>
+        <li value="10">le relais</li>
+        <li value="11">le régulateur de charge</li>
+        <li value="12">la batterie 12 V</li>
+        </ol>
+        <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le soleil, ses rayons, les ondes du Wi-Fi et l'eau dans les tuyaux sont dessinés. <br>Quelques minutes d'arrosage passent en quelques secondes ; une seule électrovanne pour les trois bacs. <br>Dans le rond, le boîtier est ouvert, vu de près.</p>
+      </details>
+      <script>
+      /* Le jardin en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
+         le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
+      (function () {
+        var film = document.getElementById("j3dFilm"), bouton = document.getElementById("j3dJouer");
+        if (!film || !bouton) return;
+        function lancer() {
+          try { film.currentTime = 0; } catch (e) {}
+          var essai = film.play();
+          if (essai && essai.catch) essai.catch(function () {});
+        }
+        bouton.addEventListener("click", lancer);
+        film.addEventListener("click", lancer);
+        film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
+      })();
+      </script>
+    </section>
     <div class="consigne"><b>Consigne :</b><br>a) Pose chaque fonction dans son bloc, dans le schéma.<br>b) Pose la forme de l'énergie sur chaque flèche.<br>c) Réponds aux deux questions.<br>d) Recopie la chaîne d'énergie sur une feuille de brouillon avec les formes d'énergie.</div>
     <div class="retenir"><b>📐 Règle d'or du schéma :</b> l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRE qui descend — le cerveau au-dessus des muscles, la commande au-dessus de la puissance. La disposition EST une leçon : elle montre qui commande, sans un mot.</div>
     <div class="exo">
