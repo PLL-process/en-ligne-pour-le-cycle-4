@@ -38,20 +38,20 @@ Légende : ✅ confirmé · ♻️ déjà là ou déjà corrigé · ❌ non repr
 
 | Page | Manipulation | Lot |
 |---|---|---|
-| `3e_C4.1` | La nuit tombe, le secteur se coupe | thème 2 |
-| `3e_C4.1` | Deux batteries identiques (6 W × 2 h contre 12 W × 1 h) | thème 2 |
-| `5e_C5.1` | D'où vient le trou ? | thème 2 |
-| `3e_C4.8` | La route du retour (extension du poste-frontière) | thème 2 |
-| `4e_C6.2` TP | Deux stores, une rafale | thème 2 |
-| `3e_C6.2` entraînement DNB | La rafale que la station n'a jamais vue | thème 2 |
-| `5e_C1.2` | Freins : mêmes numéros partout, « Arrêt au premier contact » | thème 1 |
-| `5e_C1.1` | Chengdu : trier les valeurs seules ou les lignes entières | thème 1 |
-| `5e_C2.1` | Shenzhen : même téléphone, même vélo, pourquoi verrouillé ? | thème 1 |
-| `4e_C2.1` | Hangzhou : deux bornes, la même durée | thème 1 |
-| `5e_C7.2` | Les deux dés : voir en coupe | thème 3 |
-| `4e_C7.2` | Le socle : quel volume va disparaître ? | thème 3 |
-| `4e_C9.1` | Le jardin : deux parcours qui arrivent à 40 % | thème 3 |
-| `3e_C9.1` | mBot2 : 14, 15 et 16 cm | thème 3 |
+| `3e_C4.1` | La nuit tombe, le secteur se coupe | thème 2, #1095 |
+| `3e_C4.1` | Deux batteries identiques (6 W × 2 h contre 12 W × 1 h) | thème 2, #1095 |
+| `5e_C5.1` | D'où vient le trou ? | thème 2, #1095 |
+| `3e_C4.8` | La route du retour (extension du poste-frontière) | thème 2, #1095 |
+| `4e_C6.2` TP | Deux stores, une rafale | thème 2, #1095 |
+| `3e_C6.2` entraînement DNB | La rafale que la station n'a jamais vue | thème 2, #1095 |
+| `5e_C1.2` | Freins : mêmes numéros partout, « Arrêt au premier contact » | thème 1, #1099 |
+| `5e_C1.1` | Chengdu : trier les valeurs seules ou les lignes entières | thème 1, #1099 |
+| `5e_C2.1` | Shenzhen : même téléphone, même vélo, pourquoi verrouillé ? | thème 1, #1099 |
+| `4e_C2.1` | Hangzhou : deux bornes, la même durée | thème 1, #1099 |
+| `5e_C7.2` (atelier CAO, palier 6) | Les deux dés : voir en coupe, en 2D (TP de prise en main : prévision sans question écrite, n°81) | thème 3, #1098 |
+| `4e_C7.2` (atelier CAO, palier 9) | Le socle : quel volume va disparaître ? Coupe 2D, outil/cible inversés, loupe du jeu (n°81, sans question écrite) | thème 3, #1098 |
+| `4e_C9.1` | Le jardin : deux parcours qui arrivent à 40 % | thème 3, #1098 |
+| `3e_C9.1` | mBot2 : 14, 15 et 16 cm | thème 3, #1098 |
 
 L'idée transversale de l'audit (« garder la prédiction de l'élève visible après l'essai ») est devenue un moteur commun,
 `_outils/essai_predit/` : il applique la n°374, il n'ajoute pas de règle.
