@@ -2,7 +2,11 @@
 
 **Objet-fil** : le jardin connecté du collège (suite de C7 — concevoir le support — et C8 — le valider)
 **Codes** : 4e_C9.1 · 4e_C9.2 · 4e_C9.3
-**Durée** : 3 séances de 55 min — **155 min d'activités annoncées** pour 165 disponibles — 25 + 25 · 30 + 25 · 30 + 20, l'enquête facultative non comptée. Le 22/11/2026 (audit #867, n°23), l'activité 6 passe de 25 à 20 min : l'activité 1 était passée de 20 à 25 min le 19/11 (les deux chaînes bâties par l'élève) sans reprise ailleurs, et les séances 2 et 3 n'avaient plus une minute de service. Le programme du lampadaire reprend la structure que l'activité 5 vient de construire : c'est un transfert, pas une découverte.
+**Durée** : 4 séances de 55 min (depuis le 05/12/2026) — **169 min d'activités annoncées** pour 220 disponibles, plus trois reprises de 3 min et le billet de sortie de 5 min — S1 25 + 25 · S2 3 + 30 + 22 · S3 3 + 12 (enquête) + 30 · S4 3 + 5 (essai prédit) + 20 + 5 (billet), soit 50 · 55 · 45 · 33 min ; la séance 4 garde une vingtaine de minutes pour le bilan, le QCM d'entraînement et le Bonus.
+
+**Pourquoi quatre séances** (05/12/2026, « Oui » de Pascal, pilote de la densité de lecture n°377) : la séance 2 annonçait 64 min avec l'enquête et 2 696 mots visibles ; replier ne suffisait pas. L'enquête, facultative depuis le 19/11 faute de temps, ouvre maintenant la séance 3 en classe et compte dans la progression (7 activités) ; « À 40 % », l'activité 6 et la clôture forment la séance 4. Le classeur de progression de 4e compte une séance de plus pour 4e_C9.
+
+Historique : le 22/11/2026 (audit #867, n°23), l'activité 6 passe de 25 à 20 min : l'activité 1 était passée de 20 à 25 min le 19/11 (les deux chaînes bâties par l'élève) sans reprise ailleurs, et les séances 2 et 3 n'avaient plus une minute de service. Le programme du lampadaire reprend la structure que l'activité 5 vient de construire : c'est un transfert, pas une découverte.
 **Socle évalué** : D1.3 · D2 · D4 — *D5 est du contexte, non évalué (règle n°126)*
 **CRCN** : 3.4 (programmer, niveaux 2-3) · 1.3 (traiter des données, niveau 2)
 
@@ -50,8 +54,9 @@ reste quand tout le reste est oublié.
 | | 2. De la règle à l'algorigramme | 25 min | Numéros des 5 blocs, les deux chemins après le losange + pseudo-code **modifié** |
 | **2** — Écrire et tester | 3. Écrire et exécuter | 30 min | Programme enregistré + journal chiffré |
 | | 4. Le jeu d'essais | 25 min | Tableau à 6 essais, ATTENDU rempli **avant**, OBSERVÉ lu sur l'écran du banc (les six essais réellement exécutés, 250 % compris) |
-| | Enquête **facultative**, en fin de séance. « POMPE ON… et l'eau ne coule pas » | 12 min, pour les rapides ou à la maison ; elle ne compte pas dans la progression | Le maillon en panne de trois jardins (ALIMENTER, DISTRIBUER, le circuit d'eau) + une vérification écrite |
-| **3** — Mettre au point | 5. La pompe qui s'affole | 30 min | Diagnostic + programme à trois cas, construit et exécuté dans l'atelier du programme + démonstration sur le même tremblement |
+| **3** — Enquêter et mettre au point | Enquête. « POMPE ON… et l'eau ne coule pas » (en classe depuis le 05/12/2026) | 12 min ; elle compte dans la progression | Le maillon en panne de trois jardins (ALIMENTER, DISTRIBUER, le circuit d'eau) + une vérification écrite |
+| | 5. La pompe qui s'affole | 30 min | Diagnostic + programme à trois cas, construit et exécuté dans l'atelier du programme + démonstration sur le même tremblement |
+| **4** — Vérifier et réinvestir | Essai prédit « À 40 %, la pompe est-elle allumée ou éteinte ? » | 5 min | La prévision écrite avant l'essai, puis l'essai |
 | | 6. Le lampadaire | 20 min | Les deux chaînes du lampadaire (cinq étiquettes, seul, 2 à 3 min) + programme écrit **sans squelette** + justification chiffrée |
 
 ---
@@ -123,7 +128,7 @@ d'évaluation sommative.
 Deux questions (q9, q21) se lisent sur « La règle et ses six essais », un document dessiné pour le téléphone et lu
 dans la séquence par `documents_qcm.py` (n°345, 27/11/2026) ; la q1 ne parle plus du « programme officiel de 4e ».
 
-Le **billet de sortie** (27/11/2026, n°330), en fin de séance 3, environ 5 minutes, seul et sans aide : le ventilateur
+Le **billet de sortie** (27/11/2026, n°330), en fin de séance 4 (séance 3 avant le 05/12/2026), environ 5 minutes, seul et sans aide : le ventilateur
 de la salle informatique, un objet neuf. Question 1 (4e_C9.1) : ajouter la plage des heures de cours — on regarde que
 l'heure entre dans le SI existant, avec un ET et les deux bornes comprises. Question 2 (4e_C9.3) : corriger le
 ventilateur qui s'affole, et deux essais qui le prouvent — on regarde les deux seuils et la bande morte, et des essais
@@ -147,7 +152,7 @@ règle devient visible.
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 
-- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+- En tête des séances 2, 3 et 4 (la séance 4 depuis le 05/12/2026 : « Que prouve l'écran ? », « Pourquoi essayer aussi H = 40 pile ? ») : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité « Tester » passe de 25 à 22 minutes ; la séance 3 garde la place des 3 minutes. La consigne de la reprise prend sa propre classe, pour que le banc lise la consigne de l'activité 3 sans la confondre. Le bilan reçoit un champ « ce qui reste flou ».

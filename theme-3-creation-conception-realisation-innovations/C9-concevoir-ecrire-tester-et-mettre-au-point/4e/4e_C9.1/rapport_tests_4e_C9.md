@@ -1,5 +1,12 @@
 # Rapport de tests — Lot 4e_C9 « Le jardin connecté se programme »
 
+> **Mise à jour du 05/12/2026 — quatre séances (« Oui » de Pascal).** L'enquête ouvre la séance 3, en classe, et compte
+> dans la progression (7 activités) ; « À 40 % », l'activité 6 et la clôture forment la séance 4, ouverte par une reprise.
+> Suite du lot : `node tests_4e_C9.mjs` → **170 / 170** ; banc n°311 : **34 / 34**. Scénarios — progression : « 0 / 7 »
+> au départ, « 4 / 7 » après la séance 2, « 5 / 7 » avec l'enquête, « 7 / 7 » et quatre onglets cochés à la fin ; le billet
+> de sortie est visible à la séance 4. Mode mission : générique sans refus, 75 écrans (21 · 16 · 23 · 15).
+> **Non exécuté** : un vrai téléphone ; la séance 4 jouée en classe.
+
 > **Mise à jour du 25/11/2026 — le programme de l'activité 3 enfin jugé (règle d'or n°333, `_outils/banc_eleve/`).** L'élève y écrit sa décision dans l'éditeur ; aucune vérification ne la lisait : l'activité se validait sur les menus, le journal et le banc du haut de page. Elle exige maintenant aussi le programme, rejoué sur huit cas (40 % pile, 6 h et 10 h pile, avant et après la plage). Suite du lot : `node tests_4e_C9.mjs .` → **161 / 161** (153 avant ; le parcours écrit et exécute la décision avant de valider l'activité 3) ; banc n°311 : **34 / 34**. Non testé : un vrai téléphone, Safari, Firefox.
 
 Date : 2026-08-26 (**réécriture complète** ; v1 : 2026-07-25, agent Grok) ·
