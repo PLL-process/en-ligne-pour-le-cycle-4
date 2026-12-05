@@ -42771,3 +42771,182 @@ liste du skill (`controle_liens`, `controle_unites`, `controle_sigles`, `control
 `controle_jetons_couleurs`, `audit_aeration.py --strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
 
 **Touché (n°302).** Thème 1 : ces neuf synthèses ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — 4e_C9.1, le jardin programmé : les 17 consignes s'écoutent (n°379, thème 3)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Fait à distance, sur son
+poste, dans une copie de travail à part (`voix-jardin-wt`) pour ne pas toucher à son dépôt local :
+`_outils/voix_consignes/generer.py` avec le Piper de `figures-iso-essais/voix-velo-cargo/venv` et son modèle SIWIS
+medium (accepté depuis #1133). 15 prises en 27 s, 17 boutons posés ; branche poussée depuis son poste.
+
+- Le **« dit »** de 13 consignes est réécrit pour la voix, le texte affiché ne change pas : « a) » → « petit a »,
+  « H < 35 » → « H est inférieur à trente-cinq », « POMPE ON » → « pompe onne », « 0,2 à 20 N » → « zéro virgule deux à
+  vingt newtons », « 4e-JARDIN-TON NOM » épelé, les heures et les pourcentages en lettres, les émojis et ①… retirés.
+- Les prises sont **« à écouter »** : rien n'est dit « validé à l'oreille » avant l'écoute de Pascal.
+- Attribution CC BY 4.0 dans `SOURCES_MEDIAS.md` du lot.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 consignes avec 🔊, aucun bouton sans fichier, aucune lecture
+automatique ; dans Chromium à 390 px, un bouton joue sa prise (`voix/c1fd21ff543.ogg`, 12,1 s), le bouton devient
+« Pause », aucune erreur JS ; `tests_4e_C9.mjs` 170 / 170 ; n°311 34 / 34 ; mode mission sans refus ;
+`tests_voix_consignes.py` 10 / 10.
+**Non exécuté** : l'écoute des 15 prises (Pascal).
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` (le lecteur et 17 boutons, posés par `poser.py`),
+`4e_C9.1/voix/` (nouveau), `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 (soir) — 3e_C1.5 : la voix de « Ce que coûte une vidéo » validée en entier (thème 1)
+
+Pascal, 18 h 22, sur l'étape 8 refaite avec des pauses de 450 ms entre les gestes (#1135) : « Validée ». Les neuf
+étapes sont désormais écoutées et validées (`voix.json`, « prises » ; `SOURCES_MEDIAS.md` du lot). Les pauses entre
+phrases restent une possibilité de `voix.py`, à n'employer qu'à la demande, étape par étape.
+
+**Ce qui a été touché (n°302).** 3e_C1.5 : `voix.json` de l'animation, `SOURCES_MEDIAS.md` ; ce journal.
+
+## 05/12/2026 — 4e_C9.1 : les 15 prises de la voix des consignes, validées à l'oreille (n°379, thème 3)
+
+Pascal (05/12/2026, 18 h 24), après l'écoute des prises du jardin programmé (#1138) : « Enregistrements validés ».
+Les 15 prises passent de « à écouter » à « validée à l'oreille » dans `4e_C9.1/voix/consignes.json` ;
+`SOURCES_MEDIAS.md` du lot le dit. Les fichiers audio et la page ne changent pas.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 ; une nouvelle relève (`extraire.py`) garde l'état des 15 prises
+(aucune fiche réécrite).
+**Touché (n°302)** : `4e_C9.1/voix/consignes.json`, `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 — n°383 : `chantiers_en_cours.py --verifier` ne prend plus un fichier d'un lot pour celui d'un autre (transversal, `_outils/`)
+
+Vu en livrant #1140 : `--verifier` disait `4e_C9.1/SOURCES_MEDIAS.md` « réservé » par la session des animations, qui
+réservait le `SOURCES_MEDIAS.md` de **3e_C1.5**. Le contrôle comparait le seul nom du fichier ; or `SOURCES_MEDIAS.md`,
+`README.md`, `voix.json` existent dans chaque lot. Un faux conflit pousse une session à attendre pour rien, ou à
+apprendre à passer outre — les deux défont la n°383.
+
+**Changé** : quand une réservation nomme ses lots (« 3e_C1.5 : … »), un nom de fichier seul n'y vaut que dans ces lots.
+Un chemin complet, un dossier (`…/`) et une réservation sans code de lot se lisent comme avant.
+**Vérifié** : `tests_chantiers_en_cours.py` 8 / 8, dont un cas neuf (le `SOURCES_MEDIAS.md` de 3e_C1.5 réservé, celui de
+4e_C9.1 libre) ; le même banc refuse l'ancien outil.
+**Touché (n°302)** : `_outils/chantiers_en_cours.py`, `_outils/tests_chantiers_en_cours.py`, ce journal.
+
+## 05/12/2026 (soir) — L'audit « Ultra-premium total », relu remarque par remarque ; règle d'or n°384 : le site se garde hors ligne (transversal : racine du site, `_outils/hors_ligne/`, 369 pages, `make_index.py`, `rapport_audit.py`, `.claude/skills`, `docs/`)
+
+**La demande.** Pascal joint un audit écrit ailleurs (« Audit expert — passage du site en Ultra-premium total » :
+Blender, Three.js, Rive, GSAP, Spline, Figma, DaVinci Resolve, voix off, objets 3D partout) : « Concrétise à cent pour
+cent cet audit. Pourquoi pas, si cela est impératif, créer un comportement en ligne et hors ligne pour le site. » Puis :
+« carte blanche pour les fusions et les décisions » (skill `session-autonome`, même soir).
+
+**La relecture** (skill `relire-un-audit-externe`) : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`, l'audit tel
+quel à côté (`…_source.md`). En bref : la narration « absente » ne l'est pas (Piper, n°379) ; les visuels « Canva / IA »
+ne sont que les photos d'ambiance, par choix de Pascal — les schémas sont des SVG originaux ; le vrai manque est la
+**3D** (un seul objet, le vélo-cargo). **Décisions prises sur la carte blanche du 05/12/2026**, chacune défaisable :
+- **pas d'Adobe** ; Blender (désormais aussi dans la session : `pip install bpy`), three.js (la vue commune) gardés ;
+- **écartés**, raison écrite : Rive et Spline (moteur ou scènes chargés à l'exécution : contraire à n°305), React Three
+  Fiber (pas de chaîne React dans une page autonome), GSAP (décision du 26/11 : le lecteur pas à pas s'en passe),
+  DaVinci Resolve (les films se refont par script), Vercel (GitHub Pages reste), le son dans les QCM (25 postes dans
+  une salle), les transitions et mini-animations des QCM (principe de cohérence de Mayer ; n°175), le chronomètre de
+  l'entraînement DNB (n°378) ;
+- **pas de photoréalisme** : un objet 3D est un modèle simplifié aux couleurs du schéma (n°120) ;
+- **retenus, en vague** : les objets 3D (jardin, mBot2, station, bornes, coupes de composants), l'exécution pas à pas
+  dans l'éditeur Python commun — `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, une PR par objet ;
+- **fait ce soir** : le presse-papier du TP 4e en 3D, avec la coupe (lot du thème 3, PR à part), et la n°384.
+
+> **Règle d'or n°384 — Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau.** Le site
+> s'inscrit comme une application (`sw.js`, `manifeste.webmanifest`). En ligne, l'élève lit toujours la dernière
+> version (le réseau d'abord ; la copie seulement au-delà de 8 s) ; sans réseau, la copie gardée, et la page le dit,
+> avec sa date ; une activité qui demande un outil en ligne porte « 📴 Pas de réseau en ce moment ». Une séquence se
+> garde entière d'un bouton, en bas de sa page — la page, les pages de son dossier qu'elle relie, leurs images et
+> leurs voix. Une page jamais ouverte mène à la page de secours, qui liste ce qui est gardé. Le bloc « réseau » se pose
+> par `_outils/hors_ligne/poser.py`, jamais à la main ; ouverte depuis un fichier (le kit), la page est déjà sans
+> réseau et rien ne s'y montre de plus. *Pourquoi* : n°305 garantit qu'une page ne charge rien du réseau, mais
+> l'élève qui a ouvert sa séquence en classe ne la retrouvait pas chez lui sans connexion ; le « kit hors ligne »
+> du 21/09/2026 (clé USB) n'avait jamais eu sa seconde étape.
+
+**Installé.**
+- Racine du site : `sw.js` (réseau d'abord pour les pages, copie d'abord pour les fichiers, sons par morceaux
+  découpés dans la copie ; cache `cycle4-pages` dont le nom ne change jamais), `hors-ligne.html` (écrite par
+  `page_secours.py`, sans chemin relatif), `manifeste.webmanifest` et deux icônes originales
+  (`_ressources-communes/hors-ligne/`).
+- `_outils/hors_ligne/` : `reseau.css` et `reseau.js` (le bloc), `poser.py` (pose, `--verifier`, et
+  `fichiers.json` : les fichiers de chaque dossier de page, pour garder aussi les voix dont le nom est construit en
+  JavaScript), `en_attente.txt`, `banc_hors_ligne.py` (32 cas), `LISEZMOI.md`.
+- `_outils/controle_site_garde.py` (dans l'audit hebdomadaire), `make_index.py` (manifeste, icône et bloc sur
+  l'accueil), accès rapide : un groupe « Lire sans réseau ».
+- Skill `site-hors-ligne`.
+
+**Posé** sur **394 pages** : 369 d'abord ; 48 attendaient, tenues par trois autres sessions (n°383 ; Pascal : « tu
+pourras y toucher après que la session en question a terminé la sienne ») ; vers 19 h, « Objets 3D » (lampadaire,
+5e_C4.1, 5e_C5.1, 5e_C6.1), « Animations réseau » (3e_C1.5) et le thème 2 des « Synthèses sur deux pages » (#1127)
+étaient finis : 25 pages de plus. **23 en attente** (`en_attente.txt`) : les synthèses élève des thèmes 1 et 3, encore
+en cours ; elles reçoivent le bloc par `poser.py --tout --avec-attente` quand la ligne passe à « fini ».
+
+**Revue d'écran en trois tours** (`banc_hors_ligne.py --captures`, 390 et 1 280 px) : tour 1, trois défauts — une
+phrase ajoutée sous chaque activité en ligne redisait ce que sa mention dit déjà (remplacée par une étiquette de cinq
+mots), un bandeau collant prenait un quart de l'écran d'un téléphone (il est en tête de page), la page de secours
+mêlait la séquence et ses pages reliées (rangées dessous : « Avec : QCM · Lexique ») ; tour 2, le nom des pages reliées
+(« Thème 3 » pour le QCM) → leur genre ; tour 3, rien à reprendre.
+
+**Vérifié.** `banc_hors_ligne.py` **32 / 32** — et il mord : `fichiers.json` ignoré, deux cas tombent (les voix, le son
+par morceaux) ; `controle_site_garde.py` 0 — et 1 quand on retire ou retouche le bloc d'une page ; les 156 bancs des
+thèmes : 44 rouges sur la branche, dont **43 rouges aussi sur `main`** (préexistants, hors de ce lot) et un qui passe
+rejoué seul ; `controle_licence.py`, `controle_jetons_couleurs.py`, `controle_mode_mission.py`, `controle_tactile.py`,
+`controle_medias.py`, `controle_mouvement.py`, `controle_liens.py` verts ; `controle_sauvegarde_locale.py` rouge comme
+sur `main`. **Non vérifié** : Safari (pas de Mac), un vrai téléphone, les postes du collège.
+
+**Touché (n°302)** : `sw.js`, `hors-ligne.html`, `manifeste.webmanifest` (créés), `_outils/hors_ligne/` (créé),
+`_ressources-communes/hors-ligne/` (créé), `_outils/controle_site_garde.py` (créé), `_outils/make_index.py`,
+`_outils/rapport_audit.py`, `_outils/index_complements.json`, `index.html`, 393 pages élèves et enseignant (le bloc,
+en fin de page, rien d'autre), `.claude/skills/site-hors-ligne/` (créé), `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_*`,
+`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, ce journal.
+
+## 05/12/2026 (soir, thème 3) — Le presse-papier du TP 4e en 3D, avec la coupe (audit « Ultra-premium total », C ; atelier CAO, `_ressources-communes/objet3d/`)
+
+**La demande.** L'audit « Ultra-premium total » joint par Pascal (relu : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`)
+demande pour la CAO « un modèle 3D interactif avec coupe animée pour Voir en coupe, et le socle nombre d'or ». Décision
+prise sur la carte blanche du 05/12/2026 : le presse-papier du TP 4e « Le dé sur sa pointe », en tête du TP, sous
+l'objet fini ; la coupe **pilotée par l'élève** (un curseur), pas animée seule (n°175).
+
+**Ce qui est fait.**
+- **Le modèle**, par script dans Blender (`_generation/objet_3d_presse_papier/generer.py`, Blender 5.3 en module
+  Python dans la session) : les cotes **du Variable Studio de l'élève** — plinthe octogonale de 89 mm d'un côté plat à
+  l'autre (M), épaisse de Hsocle = M/φ⁴, congés Rsocle ; la moulure du palier « Le profil de la moulure » tournée
+  autour de l'axe ; le dé de 55 mm de `de_55_calottes.py` (21 calottes), dressé sur sa pointe et monté de 55,8 mm ;
+  l'empreinte creusée avec 0,25 mm de jeu. 215 Ko.
+- **La coupe**, nouvelle option de la vue commune (`objet3d.src.js`, `objet3d-amorce.js`, `objet3d.css`) : bouton
+  « ✂️ Voir en coupe » (à bascule) et curseur « Déplacer la coupe », posés une fois la vue ouverte ; la matière coupée
+  **bouchée et hachurée** (sinon un solide coupé se lit comme une coque vide), deux pièces hachurées dans deux sens,
+  comme sur un dessin technique, l'écart des traits constant à l'écran.
+- **Dans le TP** : un volet replié (n°378) sous l'objet fini, posé par `build_tp.py` depuis un champ `objet_3d` du
+  scénario (un TP sans ce champ est engendré à l'identique) ; légende avec les variables du TP (`#M`, `#Hsocle`,
+  `#Rsocle`, `#C`, `#penetr`) ; la phrase de la coupe nomme l'empreinte. Il complète l'essai prédit du palier 9 (la
+  coupe en 2D, « Quel volume va disparaître ? »), il ne le remplace pas. `build_tp.py` pose aussi le bloc de la
+  n°384 quand il existe.
+
+**Revue d'écran.** Tour 1 : les trois pastilles tombaient au même point (la matrice d'un objet vide n'était pas encore
+calculée dans Blender) ; la coupe montrait l'intérieur des faces au lieu de la matière (bouchons tournés à l'envers) ;
+à 390 px, les hachures se fondaient en gris. Tour 2 : hachures de largeur constante à l'écran, deux sens. Tour 3 : rien.
+
+**Vérifié.** `tests_objet3d_presse_papier.py` **52 / 52** (cotes relues dans le maillage : 89,00 mm, dessus à 19 mm,
+pointe à 14,04 mm ; `file://` réseau coupé ; glisser, flèches, « 0 » ; coupe, curseur, recoller ; impression ; sans
+WebGL) ; `tests_objet3d_velo_cargo.py` **35 / 35** avec la vue reconstruite ; `verif_chaine.py` vert (empreintes
+recalculées) ; `verif_guidage.py` ; `controle_mode_mission.py`, `controle_hors_ligne.mjs` (atelier), `controle_medias.py`
+verts. **Non vérifié** : la fluidité sur les postes du collège (rendu logiciel ici).
+
+**Touché (n°302)** : `atelier-cao/` (`_generation/objet_3d_presse_papier/` créé, `_generation/build_tp.py`,
+`scenarios/tp_4e_socle_assemblage.json`, `tp_4e_socle_assemblage.html`, trois fichiers `Images/presse_papier_3d_*`,
+`tests_objet3d_presse_papier.py` créé, `manifest_cao.json`, `SOURCES_MEDIAS.md`), `_ressources-communes/objet3d/`
+(source, script construit, amorce, CSS, `LISEZMOI.md`), skill `threejs-objet-3d-pedagogique`, accès rapide, ce journal.
+
+## 05/12/2026 — « Automatiquement fusionne les PR » : une PR de thème bloquée par la garde se fusionne comme une transversale (transversal, `.claude/skills/`)
+
+Pascal (05/12/2026, 18 h 37) : « Automatiquement fusionne les PR. Il y aurait actuellement un conflit. » Une seule PR
+était ouverte : #1143 (atelier CAO, le presse-papier du TP 4e en 3D, session de l'audit ultra-premium). Pas de conflit
+git (`main` déjà dans la branche) : la garde `perimetre` était rouge, parce qu'une branche de thème touchait aussi la
+vue 3D commune, un skill et l'accès rapide. Une telle PR ne se fusionne jamais seule.
+
+**Fait** : bancs de la PR rejoués sur sa tête (`tests_objet3d_presse_papier.py` 52 / 52, après installation de
+`trimesh` dans la session ; `tests_objet3d_velo_cargo.py` 35 / 35, la vue commune reconstruite ;
+`controle_mode_mission.py` vert sur le site ; `controle_hors_ligne.mjs` vert sur le TP), puis #1143 fusionnée.
+Aucune poussée sur la branche de l'autre session.
+
+**Décision prise sur la carte blanche du 05/12/2026** : le skill `session-autonome` le dit pour toutes les sessions —
+une PR de thème refusée par la garde parce qu'elle touche des fichiers hors de son thème se traite comme une PR
+transversale (bancs verts, `main` dans la branche, réservations vérifiées), et la session qui la trouve la fusionne.
+
+**Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md`, ce journal.

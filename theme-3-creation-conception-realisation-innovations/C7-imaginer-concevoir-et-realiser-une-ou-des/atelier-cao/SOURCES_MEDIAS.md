@@ -660,3 +660,17 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 |---|---|---|
 | `#ep-de-coupe` (`tp_5e_de_calottes.html`, palier 6) | l'ancien point (Ø10, fond plat) et la calotte (Ø10,54, fond rond), de face puis en coupe, à la même échelle ; cotes reprises de `coupe_calotte_5e.svg` et de `_generation/de_55_calottes.py` | `_generation/essais_predits/ep-de-coupe.ep` |
 | `#ep-socle-volume` (`tp_4e_socle_assemblage.html`, palier 9) | la pointe du dé (arrondi Rde = C/φ⁴ ≈ 8 mm) enfoncée de 5 mm dans le socle, en coupe simplifiée par le plan de symétrie ; la zone commune ; la loupe du jeu de 0,25 mm. Volumes (559 et 636 mm³) repris du « Côté maths » du palier | `_generation/essais_predits/ep-socle-volume.ep` |
+
+## Le presse-papier en 3D, avec la coupe — 05/12/2026
+
+Audit « Ultra-premium total » (§ C : « modèle 3D interactif avec coupe animée pour Voir en coupe, et socle nombre
+d'or »), mis en œuvre sur la carte blanche de Pascal du 05/12/2026.
+
+| Fichier | Ce que c'est | Provenance | Licence |
+|---|---|---|---|
+| `Images/presse_papier_3d_modele.js` | le modèle 3D (glTF binaire en base64) : plinthe, moulure, dé ; trois repères de pastilles | **original**, écrit par `_generation/objet_3d_presse_papier/generer.py` dans Blender 5.3 (module `bpy`) avec les cotes du Variable Studio du TP (M = 89 mm, φ) et le dé de `de_55_calottes.py` | CC BY-NC-SA 4.0 (dépôt) |
+| `Images/presse_papier_3d_affiche.png` (800 × 600, ×2) | l'image fixe : la vue de départ, pastilles comprises, fond transparent | **original**, rendu par la vue commune `objet3d.js` dans Chromium (`assembler.py`) | CC BY-NC-SA 4.0 |
+| `Images/presse_papier_3d_affiche_etroite.png` (360 × 270, ×2) | la même, pour les écrans de 600 px et moins | idem | CC BY-NC-SA 4.0 |
+
+Aucun modèle tiers, aucune capture d'Onshape (la page le dit : « ce n'est pas une capture d'Onshape »). Le moteur 3D
+(three.js 0.187.0, licence MIT) est commun au site : `_ressources-communes/objet3d/`.

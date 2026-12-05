@@ -498,6 +498,9 @@ parts.append("""<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technologie Cycle 4 — Programme 2024 | Compétences, séquences, QCM, socle et CRCN</title>
+<link rel="manifest" href="manifeste.webmanifest">
+<meta name="theme-color" content="#0d2347">
+<link rel="icon" href="_ressources-communes/hors-ligne/icone-192.png">
 <meta name="description" content="Banque pédagogique de technologie pour le cycle 4 (programme 2024) : séquences, QCM, synthèses et évaluations pour la 5e, la 4e et la 3e, classées par thème, compétence de fin de cycle et repère de progressivité.">
 <meta name="color-scheme" content="dark light">
 <style>
@@ -888,8 +891,13 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
 </html>
 """)
 
+# Règle d'or n°384 : l'accueil inscrit le service worker du site et porte le bloc « réseau » (`_outils/hors_ligne/`)
+import importlib.util as _iu  # noqa: E402  (chargé par son chemin : `poser` est aussi le nom du module du mode mission)
+_spec = _iu.spec_from_file_location("hors_ligne_poser", os.path.join(os.path.dirname(os.path.abspath(__file__)), "hors_ligne", "poser.py"))
+_hl = _iu.module_from_spec(_spec); _spec.loader.exec_module(_hl)
+poser_hors_ligne = _hl.poser
 with open(os.path.join(DST, "index.html"), "w", encoding="utf-8") as f:
-    f.write("".join(parts))
+    f.write(poser_hors_ligne("".join(parts), "./"))
 print("index.html généré —", total_peda, "ressources pédagogiques référencées")
 
 # ---------------------------------------------------------------- README.md

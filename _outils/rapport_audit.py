@@ -78,7 +78,9 @@ CONTROLES_PY = ["controle_liens.py", "controle_regles_visibles.py", "controle_ta
                 "registre_regles.py", "controle_consigne_question.py", "controle_mouvement.py",
                 "controle_consignes_a_la_ligne.py",
                 # 05/12/2026 — clé de voûte n°378 (en essai) : mesures, sortie 0 ; la dernière ligne est le bilan
-                "audit_densite_lecture.py", "controle_voix_consignes.py", "controle_jetons_couleurs.py"]
+                "audit_densite_lecture.py", "controle_voix_consignes.py", "controle_jetons_couleurs.py",
+                # 05/12/2026 (soir) — règle d'or n°384 : le site se garde hors ligne (bloc « réseau », page de secours)
+                "controle_site_garde.py"]
 #: `controle_indices_qcm.mjs` et `controle_axe.mjs` inscrits le 15/11/2026 (audit #721). Le second dit « en panne »
 #: (sortie 2) tant qu'`axe-core` manque à la session : c'est la vérité (règle n°299), pas un rouge à cribler.
 CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_impression.mjs",

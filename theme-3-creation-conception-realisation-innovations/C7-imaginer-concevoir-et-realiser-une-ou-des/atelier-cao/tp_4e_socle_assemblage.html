@@ -190,6 +190,14 @@
      veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
   @media print{.objet-fini{display:none!important}}
 
+  /* L'objet en 3D, sous l'objet fini (05/12/2026). */
+  .o3d-volet{max-width:520px;margin:-4px auto 16px;border:1px solid #274a8a;border-radius:12px;padding:6px 12px;background:#0a1b3d}
+  .o3d-volet>summary{cursor:pointer;font-weight:700;color:#9bbefc;min-height:44px;display:flex;align-items:center}
+  .o3d-volet .o3d-legende{margin:6px 0 6px 1.2em;padding:0}
+  .o3d-volet .o3d-legende li{margin:.25em 0}
+  .o3d-volet .o3d-note{font-size:.85em;color:#9bbefc;margin:.4em 0}
+  @media print{.o3d-volet{display:none!important}}
+
   /* Côté maths : un encart de lecture, pas une question (n°81). */
   .cote-maths{background:rgba(129,251,161,.06);border:1px solid #2e6b45;border-left:5px solid #81fba1;
     border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
@@ -220,6 +228,8 @@
 .activite-en-ligne{border-left:4px solid #ffd66b;background:rgba(255,214,107,.12);padding:.55em .85em;border-radius:0 8px 8px 0;margin:.6em 0 .8em;font-size:.95em;line-height:1.45}
 @media print{.activite-en-ligne,.activite-en-ligne b{color:#1a1a1a!important}.activite-en-ligne{background:#fff8e1!important;border-left-color:#8a6400!important}}
 </style>
+<link rel="stylesheet" href="../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 <!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
@@ -1844,6 +1854,17 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="badges"><span class="badge niveau">4e</span>
 <span class="badge code">Onshape</span><span class="badge theme">Thème 3 · C7.2 · C7.6</span><span class="badge theme">3 séances</span><span class="badge theme">Nombre d'or</span></div>
 <div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle à huit côtés couleur pierre."><figcaption>Capture d'écran d'Onshape.<br>Ton presse-papier fini&nbsp;: le dé tient sur sa pointe, dans le creux de son socle à huit côtés.</figcaption></figure></div>
+<details class="o3d-volet" id="pp3dVolet">
+<summary>🔄 Ton presse-papier en 3D — fais-le tourner, coupe-le en deux</summary>
+<p>Fais tourner le presse-papier. Retrouve les trois pièces numérotées. Puis appuie sur <b>✂️ Voir en coupe</b>&nbsp;: tu verras l'empreinte, le creux où la pointe du dé s'enfonce.</p>
+<figure class="o3d" id="pp3d" data-o3d-moteur="../../../_ressources-communes/objet3d/objet3d.js" data-o3d-modele="Images/presse_papier_3d_modele.js" data-o3d-global="MODELE_PRESSE_PAPIER" data-o3d-aide="pp3dAide" data-o3d-options='{&quot;direction&quot;: [0.62, 0.5, 1], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;plinthe&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;moulure&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;de&quot;, &quot;numero&quot;: 3}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;hachures&quot;: 0.0025, &quot;aide&quot;: &quot;La matière coupée est hachurée, comme sur un dessin technique : le socle dans un sens, le dé dans l&#x27;autre. En haut du socle, le creux en pointe, c&#x27;est l&#x27;empreinte : la pointe du dé s&#x27;y enfonce d&#x27;environ 5 mm (penetr), avec 0,25 mm de jeu tout autour.&quot;}}'>
+<picture><source media="(max-width: 600px)" srcset="Images/presse_papier_3d_affiche_etroite.png"><img src="Images/presse_papier_3d_affiche.png" width="800" height="600" loading="lazy" data-loupe="non" alt="Le presse-papier en modèle simplifié, vu de trois quarts : la plinthe octogonale couleur pierre, la moulure ronde au-dessus, et le dé doré posé sur sa pointe. Trois pastilles : 1 sur la plinthe, 2 sur la moulure, 3 sur le dé."></picture>
+</figure>
+<button type="button" class="o3d-btn" aria-controls="pp3d" hidden>🔄 Tourner le presse-papier en 3D</button>
+<p class="o3d-aide" id="pp3dAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+<ol class="o3d-legende"><li><b>La plinthe</b>&nbsp;: l'octogone de 89 mm d'un côté plat à l'autre (<code>#M</code>), épais d'environ 13 mm (<code>#Hsocle</code>), ses huit angles arrondis (<code>#Rsocle</code>).</li><li><b>La moulure</b>&nbsp;: ton profil, tourné autour de l'axe&nbsp;; son dessus est à 19 mm.</li><li><b>Le dé</b> de 55 mm (<code>#C</code>), dressé sur sa pointe&nbsp;: il monte d'environ 55,8 mm et s'enfonce d'environ 5 mm (<code>#penetr</code>) dans l'empreinte.</li></ol>
+<p class="o3d-note">C'est un modèle simplifié, calculé avec les mêmes variables que ton Variable Studio&nbsp;: ce n'est pas une capture d'Onshape.</p>
+</details>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
@@ -2325,5 +2346,247 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
 })();
 </script>
 
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="../../../">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->
 </body>
 </html>

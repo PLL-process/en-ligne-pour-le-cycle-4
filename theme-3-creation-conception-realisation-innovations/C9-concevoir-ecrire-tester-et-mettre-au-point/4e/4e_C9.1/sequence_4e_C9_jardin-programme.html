@@ -4034,7 +4034,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- essai-predit v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#s1">Aller au contenu</a>
 <nav id="navharm" aria-label="Navigation du site">
@@ -4111,7 +4179,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Voix plus lente">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais qu'une variable est une boîte étiquetée : un nom, et une seule valeur, que le signe = remplace. <span class="code-verif">5e_C9.1</span></label></div>
@@ -4319,7 +4387,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> les 6 fonctions et les 7 flèches posées dans le schéma + 2 réponses sur le relais + une justification écrite.</div>
       <div><b>Ressources :</b> le schéma des deux chaînes, à compléter ; le schéma complet, dans la correction.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Pose chaque fonction dans son bloc, dans le schéma.<br>b) Pose sur chaque flèche ce qui circule.<br>c) Réponds aux deux questions sur le relais.<br>d) Explique par écrit pourquoi l'heure est une entrée alors qu'aucun capteur ne la mesure.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca527ef88d4" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Pose chaque fonction dans son bloc, dans le schéma.<br>b) Pose sur chaque flèche ce qui circule.<br>c) Réponds aux deux questions sur le relais.<br>d) Explique par écrit pourquoi l'heure est une entrée alors qu'aucun capteur ne la mesure.</div>
     <div class="retenir"><b>📐 Règle d'or du schéma :</b> l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRE qui descend — le cerveau au-dessus des muscles. <br>Dans un bloc, ce qui est <b>fait</b> (un verbe) ; sous le bloc, <b>qui</b> le fait ; sur une flèche, ce qui <b>circule</b>.</div>
     <div class="exo">
       <h4>a) Chaque constituant a sa fonction</h4>
@@ -4542,7 +4610,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Et la boucle :</b> les deux chemins se rejoignent, et une flèche remonte jusqu'au-dessus du bloc 2. <br>Il n'y a <b>aucun bloc FIN</b>, et c'est voulu : un jardin ne se surveille pas une fois.</p>
     </details>
 
-    <div class="consigne"><b>Consigne :</b><br>a) Retrouve le numéro de chaque bloc de l'algorigramme.<br>b) Réponds aux questions de lecture.<br>c) Écris le pseudo-code complet, plage horaire comprise.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5b31639f75" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Retrouve le numéro de chaque bloc de l'algorigramme.<br>b) Réponds aux questions de lecture.<br>c) Écris le pseudo-code complet, plage horaire comprise.</div>
     <div class="exo">
       <h4>a) L'ordre des blocs</h4>
       <p style="font-size:.92em;color:var(--sub)">Donne à chaque bloc son numéro, de 1 à 5, comme sur la figure : de haut en bas.<br>Attention : les blocs 4 et 5 sont <b>deux chemins</b>. À chaque tour, le programme passe par l'un <b>ou</b> par l'autre, puis il remonte lire les mesures.</p>
@@ -4683,7 +4751,7 @@ FIN SI</div>
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans la chaîne du jardin, la flèche d'ordre part de la chaîne d'information.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -4788,7 +4856,7 @@ print("2 + 3 =", 2 + 3)
       <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
     </aside>
 </details>
-    <div class="consigne"><b>Consigne :</b> dans l'éditeur Python ci-dessous, les réglages et les entrées sont écrits.<br>① <b>Écris la décision</b> (le losange de ton algorigramme).<br>② Clique sur ▶&nbsp;Exécuter.<br>③ Change <code>H</code> et réexécute.<br>④ Change <code>heure</code> et réexécute.<br>⑤ Nomme ton fichier <code>4e-JARDIN-TON NOM</code>.<br>⑥ Télécharge-le (geste 3).<br>⑦ Remplis le journal : ce n'est pas un compte rendu, c'est ta trace de travail.<br>Avec Vittascience (facultatif), tu peux aussi construire la décision en blocs et regarder le Python s'écrire.<br>Dans le volet Python, change seulement ce que la consigne demande.<br>Le reste, fais-le avec les blocs.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c3aa624161c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> dans l'éditeur Python ci-dessous, les réglages et les entrées sont écrits.<br>① <b>Écris la décision</b> (le losange de ton algorigramme).<br>② Clique sur ▶&nbsp;Exécuter.<br>③ Change <code>H</code> et réexécute.<br>④ Change <code>heure</code> et réexécute.<br>⑤ Nomme ton fichier <code>4e-JARDIN-TON NOM</code>.<br>⑥ Télécharge-le (geste 3).<br>⑦ Remplis le journal : ce n'est pas un compte rendu, c'est ta trace de travail.<br>Avec Vittascience (facultatif), tu peux aussi construire la décision en blocs et regarder le Python s'écrire.<br>Dans le volet Python, change seulement ce que la consigne demande.<br>Le reste, fais-le avec les blocs.</div>
 
 <div class="editeur-py" id="edpy-a3" data-fichier="4e-JARDIN-TON NOM">
   <label for="py_a3">🐍 L'éditeur Python de la page — écris la décision, exécute, puis change H et heure</label>
@@ -4914,10 +4982,10 @@ heure = <span class="num">8</span>
       <p><b>Deux avertissements.</b> La colonne ATTENDU se remplit <b>avant</b> de lancer : remplie après, elle ne prouve plus rien. <br>Et la quatrième famille, celle qu'on oublie toujours, est le <b>cas absurde</b> : que fait le programme si le capteur renvoie 250 % ou −5 % ? Un capteur débranché ne renvoie pas « rien », il renvoie n'importe quoi.</p>
     </details>
 
-    <div class="consigne"><b>Consigne :</b><br>a) Remplis la colonne <b>ATTENDU</b> — <u>avant</u> de toucher au banc.<br>b) Exécute chaque essai au banc d'essai de cette page et note dans <b>OBSERVÉ</b> ce que <b>son écran affiche</b> — même si ce n'est pas ce que tu attendais.<br>c) Réponds aux deux questions de méthode.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c17fff57f51" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Remplis la colonne <b>ATTENDU</b> — <u>avant</u> de toucher au banc.<br>b) Exécute chaque essai au banc d'essai de cette page et note dans <b>OBSERVÉ</b> ce que <b>son écran affiche</b> — même si ce n'est pas ce que tu attendais.<br>c) Réponds aux deux questions de méthode.</div>
     <div class="exo">
       <h4>a) et b) Le tableau d'essais</h4>
-      <p class="consigne-tableau">① Choisis le résultat ATTENDU de chaque essai, avant de lancer.<br>② Lance l'essai au banc : règle l'humidité <b>et</b> l'heure de la ligne, sur la règle « UN seuil ».<br>③ Note dans OBSERVÉ ce que l'écran du banc affiche.<br>④ Compare tes deux colonnes : un écart est une information, pas une faute.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8628d75140" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Choisis le résultat ATTENDU de chaque essai, avant de lancer.<br>② Lance l'essai au banc : règle l'humidité <b>et</b> l'heure de la ligne, sur la règle « UN seuil ».<br>③ Note dans OBSERVÉ ce que l'écran du banc affiche.<br>④ Compare tes deux colonnes : un écart est une information, pas une faute.</p>
       <p class="vers-banc"><button type="button" class="btn small ghost" data-vers-banc>🧪 Aller au banc d'essai (en haut de la page)</button></p>
       <table class="recette fiches" aria-label="Tableau d'essais à remplir">
         <tr><th>N°</th><th>Scénario</th><th>Entrées</th><th>ATTENDU (avant)</th><th>OBSERVÉ (pendant)</th></tr>
@@ -5042,7 +5110,7 @@ heure = <span class="num">8</span>
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Règle&nbsp;: arroser si le sol est sec <code>and</code> si c'est le soir.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -5079,7 +5147,7 @@ heure = <span class="num">8</span>
       <div><b>Production attendue :</b> le maillon en panne de trois jardins + une vérification écrite.</div>
       <div><b>Ressources :</b> le schéma « de l'ordre à l'eau » et les relevés des jardins.</div>
     </div></details>
-    <div class="consigne"><b>La situation :</b> quatre jardins du collège ont la même station d'arrosage et le même programme. <br>Ce matin, à <b>8 h</b>, le sol est sec partout : <b>H = 30 %</b>. Les quatre écrans affichent <b>POMPE ON</b>. <br>Pourtant, l'eau ne coule que dans le jardin A.<br><b>Consigne :</b><br>a) Vérifie d'abord la décision du programme.<br>b) Pour chaque jardin en panne, trouve le <b>maillon</b> (l'élément de la chaîne) qui ne fait plus son travail.<br>c) Écris la vérification que tu ferais au jardin D.<br>d) Dis ce que l'écran prouve vraiment.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c61476d1b12" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>La situation :</b> quatre jardins du collège ont la même station d'arrosage et le même programme. <br>Ce matin, à <b>8 h</b>, le sol est sec partout : <b>H = 30 %</b>. Les quatre écrans affichent <b>POMPE ON</b>. <br>Pourtant, l'eau ne coule que dans le jardin A.<br><b>Consigne :</b><br>a) Vérifie d'abord la décision du programme.<br>b) Pour chaque jardin en panne, trouve le <b>maillon</b> (l'élément de la chaîne) qui ne fait plus son travail.<br>c) Écris la vérification que tu ferais au jardin D.<br>d) Dis ce que l'écran prouve vraiment.</div>
     <div class="exo">
       <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" style="margin:.4rem 0 .8rem">
         <div class="cac cac-corrige" data-cac='{"dessin": "jardin_enquete", "corrige": true}'></div>
@@ -5237,7 +5305,7 @@ heure = <span class="num">8</span>
       <div><b>Ressources :</b> la trace d'exécution ci-dessous, le chronogramme, et l'atelier du programme, juste sous l'animation.</div>
     </div></details>
 
-    <div class="consigne"><b>Consigne :</b><br>a) Lis la trace et dis ce qui cloche.<br>b) Comprends pourquoi avec le chronogramme.<br>c) Construis la correction <b>dans l'atelier</b>, sous l'animation.<br>d) <b>Prouve-le</b> : exécute le programme de départ, puis le tien, sur la même mesure qui tremble.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cbfc0ad0180" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Lis la trace et dis ce qui cloche.<br>b) Comprends pourquoi avec le chronogramme.<br>c) Construis la correction <b>dans l'atelier</b>, sous l'animation.<br>d) <b>Prouve-le</b> : exécute le programme de départ, puis le tien, sur la même mesure qui tremble.</div>
     <div class="exo">
       <h4>a) La trace — que raconte-t-elle ?</h4>
       <p>Un binôme a laissé tourner son programme dix minutes près d'un plant. Voici ce que la console a écrit <i>(trace enregistrée)</i> :</p>
@@ -5656,7 +5724,7 @@ pompe_allumee = <span class="kw">False</span>
 <div class="seance-panel" id="s4" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> L'écran affiche POMPE ON, mais l'eau ne coule pas.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -5686,7 +5754,7 @@ pompe_allumee = <span class="kw">False</span>
 <!-- ep:ep-jardin-memoire : début -->
 <div class="activite" id="act5-memoire">
   <header><span class="num">Essai</span><h3>À 40 %, la pompe est-elle allumée ou éteinte&nbsp;?</h3><span class="duree">⏱ 5 min</span></header>
-  <p class="consigne"><b>Consigne :</b><br>La règle corrigée a deux seuils : allumer si H &lt; 35, éteindre si H &gt; 45.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c675678803a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>La règle corrigée a deux seuils : allumer si H &lt; 35, éteindre si H &gt; 45.
   <br>Deux journées arrivent toutes les deux à 40 % d'humidité.
   <br>Avant chaque essai, prévois l'état de la pompe à 40 %. Puis avance mesure par mesure.</p>
   <figure class="ep" id="ep-jardin-memoire">
@@ -5729,7 +5797,7 @@ pompe_allumee = <span class="kw">False</span>
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-jardin-memoire">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils.<br>Allumer si H &lt; 35 ; éteindre si H &gt; 45.<br>Journée A : 30 → 40 %.<br>Journée B : 50 → 40 %.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ceef9e7b7be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils.<br>Allumer si H &lt; 35 ; éteindre si H &gt; 45.<br>Journée A : 30 → 40 %.<br>Journée B : 50 → 40 %.
     <br><b>À 40 % dans les deux cas, pourquoi la pompe reste-t-elle allumée dans la journée A et éteinte dans la journée B&nbsp;?</b></p>
     <label for="ep-jardin-memoire-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-jardin-memoire-rep" rows="4"></textarea>
@@ -5807,11 +5875,11 @@ pompe_allumee = <span class="kw">False</span>
       <div><b>Production attendue :</b> les deux chaînes du lampadaire (cinq étiquettes posées), puis son programme, écrit <b>sans squelette</b>.</div>
       <div><b>Ressources :</b> ce que tu viens d'écrire — et l'éditeur Python de la page, qui simule le lampadaire pendant une nuit.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> un <b>lampadaire</b> de la cour doit s'allumer quand la nuit tombe et s'éteindre au petit jour.<br>Son capteur de luminosité renvoie L, de 0 (nuit noire) à 100 (plein soleil).<br>Au crépuscule, il clignoterait comme la pompe.<br><b>D'abord</b>, pose les cinq étiquettes dans le schéma de ses deux chaînes (2 à 3 minutes).<br><b>Ensuite, son programme :</b><br>① <b>Écris son programme</b> dans l'éditeur Python ci-dessous. Aucun squelette cette fois&nbsp;: à toi de choisir la structure et les valeurs.<br>② Clique sur ▶&nbsp;Exécuter&nbsp;: la page joue une nuit entière, de 18&nbsp;h&nbsp;30 à 6&nbsp;h&nbsp;45.<br>La console dit quand le lampadaire s'allume ou s'éteint, puis le bilan.<br>③ Nomme ton fichier <code>4e-LAMPADAIRE-TON NOM</code>.<br>④ Télécharge-le (geste 3).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4a3df3b723" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> un <b>lampadaire</b> de la cour doit s'allumer quand la nuit tombe et s'éteindre au petit jour.<br>Son capteur de luminosité renvoie L, de 0 (nuit noire) à 100 (plein soleil).<br>Au crépuscule, il clignoterait comme la pompe.<br><b>D'abord</b>, pose les cinq étiquettes dans le schéma de ses deux chaînes (2 à 3 minutes).<br><b>Ensuite, son programme :</b><br>① <b>Écris son programme</b> dans l'éditeur Python ci-dessous. Aucun squelette cette fois&nbsp;: à toi de choisir la structure et les valeurs.<br>② Clique sur ▶&nbsp;Exécuter&nbsp;: la page joue une nuit entière, de 18&nbsp;h&nbsp;30 à 6&nbsp;h&nbsp;45.<br>La console dit quand le lampadaire s'allume ou s'éteint, puis le bilan.<br>③ Nomme ton fichier <code>4e-LAMPADAIRE-TON NOM</code>.<br>④ Télécharge-le (geste 3).</div>
     <div class="exo">
       <!-- Pascal, 19/11/2026 (« Ok » à la proposition) : avant de programmer, l'élève retrouve seul les deux chaînes sur
            un objet nouveau (n°330) — cinq étiquettes, deux à trois minutes, pour rester dans les 55 minutes. -->
-      <p class="consigne-tableau"><b>D'abord, les deux chaînes du lampadaire.</b><br>Cinq étiquettes à poser, seul et sans aide : c'est le raisonnement du jardin, sur un autre objet.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/cebcafb130b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>D'abord, les deux chaînes du lampadaire.</b><br>Cinq étiquettes à poser, seul et sans aide : c'est le raisonnement du jardin, sur un autre objet.</p>
       <div class="cac" data-cac='{"dessin": "lampadaire", "nom": "Les deux chaînes du lampadaire", "cases": {"distribuer.fonction": "a6_c1", "convertir.fonction": "a6_c2", "ordre.texte": "a6_c3", "dist-conv.texte": "a6_c4", "sortie.texte": "a6_c5"}}'>
         <div class="cac-questions">
         <fieldset class="qcm-groupe" id="a6_c1">
@@ -6151,7 +6219,7 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
   <br>Une pince de robot doit saisir un œuf sans le casser.
   <br>Sur un de ses doigts, un capteur de force mesure combien elle serre.
   <br>Le programme ressemble à celui du jardin&nbsp;: une mesure, un seuil, une décision.</p>
-  <p class="consigne">Avant chaque essai, prévois ce que devient l'œuf.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4a6b815abc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Avant chaque essai, prévois ce que devient l'œuf.
   <br>Puis avance mesure par mesure, en regardant les deux jauges.</p>
   <figure class="ep" id="ep-pince">
     <figcaption class="ep-titre">🔬 La pince, l'œuf et ce que lit le capteur</figcaption>
@@ -6187,7 +6255,7 @@ F = <span class="fn">lire_force</span>()
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-pince">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf9d4c3c727" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.
     <br><b>1. Avec SEUIL = 25, pourquoi la pince ne s'arrête-t-elle jamais&nbsp;? Sers-toi de 20 et de 25.</b>
     <br><b>2. Comme au défi « le capteur qui ment », écris la garde qui protège l'œuf quand le capteur répond 20&nbsp;N. Où la places-tu&nbsp;?</b></p>
     <label for="ep-pince-rep">Ta réponse, en trois ou quatre phrases, avec ta garde :</label>
@@ -8509,5 +8577,247 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 }); });
 })();
 </script>
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="../../../../">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->
 </body>
 </html>

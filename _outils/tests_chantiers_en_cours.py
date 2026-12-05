@@ -21,6 +21,7 @@ TABLEAU = """# Chantiers en cours
 |---|---|---|---|---|
 | Session A | voix | `fable/a` | `_outils/voix_consignes/`, `sequence_5e_C4.1.html` | en cours |
 | Session Z | ancien | `fable/z` | `vieux.html` | fini (#1) |
+| Session C | voix d'une animation | `fable/c` | 3e_C1.5 : `voix.json` de l'animation, `SOURCES_MEDIAS.md` | en cours |
 """
 
 
@@ -74,12 +75,19 @@ def main():
         os.makedirs(os.path.join(travail, "_outils", "voix_consignes"))
         open(os.path.join(travail, "_outils", "voix_consignes", "x.py"), "w").write("# x\n")
         open(os.path.join(travail, "libre.html"), "w").write("<p>libre</p>\n")
+        # Session C réserve le SOURCES_MEDIAS.md de 3e_C1.5 : celui de 4e_C9.1 reste libre (faux conflit du 05/12/2026).
+        for lot in ("4e_C9.1", "3e_C1.5"):
+            os.makedirs(os.path.join(travail, "t", lot))
+            open(os.path.join(travail, "t", lot, "SOURCES_MEDIAS.md"), "w").write("# sources\n")
         sh("git", "add", "-A", cwd=travail)
         sh("git", "commit", "-q", "-m", "travail", cwd=travail)
         r = lancer("--verifier")
         if r.returncode != 1 or "_outils/voix_consignes/x.py" not in r.stdout or "libre.html" in r.stdout:
             echecs.append("--verifier : attendu un conflit sur le dossier réservé par A, aucun sur libre.html "
                           "(code %d) : %s" % (r.returncode, r.stdout.strip()))
+        if "t/3e_C1.5/SOURCES_MEDIAS.md" not in r.stdout or "t/4e_C9.1/SOURCES_MEDIAS.md" in r.stdout:
+            echecs.append("--verifier : un nom de fichier réservé dans un lot (3e_C1.5) ne vaut que dans ce lot : %s"
+                          % r.stdout.strip())
 
         # Plus de relais joignable : --ouverture ne bloque jamais, la lecture simple sort à 2 sans copie locale.
         sh("git", "remote", "set-url", "origin", os.path.join(d, "absent.git"), cwd=travail)
@@ -94,7 +102,7 @@ def main():
         for e in echecs:
             print("  - " + e)
         return 1
-    print("✔ tests_chantiers_en_cours : 7 cas verts")
+    print("✔ tests_chantiers_en_cours : 8 cas verts")
     return 0
 
 

@@ -89,6 +89,18 @@ Viser moins de 300 Ko ; pas de texture si une couleur suffit. Le script `generer
   déposé par le pont peut partir avant d'être à jour. Vérifier sur le poste (une ligne, ou l'empreinte) avant de lancer
   Blender ; vérifier le `.glb` ramené (position d'un repère) avant d'assembler.
 
+## La coupe, et Blender sans le PC de Pascal (05/12/2026)
+
+Le presse-papier du TP 4e (atelier CAO) est le modèle à suivre pour un objet **qu'on coupe** : option `coupe` de la vue
+commune (LISEZMOI § « La coupe »), pièces fermées, hachures dans deux sens. Ses cotes sont **celles du Variable Studio
+de l'élève** (M = 89 mm, φ) et le banc les relit dans le maillage (`tests_objet3d_presse_papier.py`) : un objet 3D d'un
+TP de CAO dit les mêmes nombres que le TP (n°338).
+
+Blender tourne aussi **dans une session cloud** : `pip install bpy` (module Python de Blender 5.x), puis
+`python3 generer.py`. `import bpy` d'abord (il rend `bmesh` et `mathutils` importables) ; sans fenêtre, le script
+travaille dans la scène du module. Piège mesuré : la matrice d'un objet vide placé par `location` n'est calculée qu'après
+`bpy.context.view_layer.update()` — sans elle, les trois repères tombaient au même point.
+
 ## Avant de livrer
 
 Banc du lot : la page s'ouvre en `file://` réseau coupé sans requête ; rien de chargé avant le clic ; le clic ouvre

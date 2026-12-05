@@ -164,10 +164,14 @@ def verifier():
         if len(c) < 5 or re.match(r"fini\b", c[4]) or branche in c[2]:
             continue   # ligne finie, ou ligne de cette branche
         reserve = c[3]
+        # Un nom de fichier seul (« SOURCES_MEDIAS.md », « voix.json ») se retrouve dans chaque lot : quand la réserve
+        # nomme ses lots (« 3e_C1.5 : … »), le nom ne vaut que dans ces lots (faux conflit du 05/12/2026, #1140).
+        lots = set(re.findall(r"\b[3-6]e_C\d+(?:\.\d+)?\b", reserve))
+        dossiers = [p for p in re.findall(r"`([^`]+)`", reserve) if p.endswith("/")]
         for f in fichiers:
             nom = os.path.basename(f)
-            dossiers = [p for p in re.findall(r"`([^`]+)`", reserve) if p.endswith("/")]
-            if nom in reserve or f in reserve or any(f.startswith(p) for p in dossiers):
+            dans_ses_lots = not lots or any(re.search(r"(^|/)" + re.escape(l) + r"(/|$)", f) for l in lots)
+            if (nom in reserve and dans_ses_lots) or f in reserve or any(f.startswith(p) for p in dossiers):
                 conflits.append((f, c[0]))
     for f, qui in conflits:
         print("✘ %s est réservé par « %s »" % (f, qui))
