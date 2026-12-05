@@ -8,7 +8,8 @@ reste affiché ; jamais de lecture automatique ; la synthèse du navigateur n'es
 
 LE BOUTON ATTENDU (convention du skill `voix-consignes`, 05/12/2026)
   <button type="button" class="voix-consigne" data-voix="voix/<id>">🔊 Écouter</button>
-  posé DANS l'élément de la consigne ; les fichiers `voix/<id>.opus` et/ou `voix/<id>.mp3` sont à côté de la page.
+  posé DANS l'élément de la consigne (juste AVANT elle quand c'est une liste, un tableau ou un groupe de champs) ; les
+  fichiers `voix/<id>.ogg` (Opus) et/ou `voix/<id>.mp3` sont à côté de la page. Posé par `_outils/voix_consignes/`.
 
 CE QUI EST LU : toute page `.html` sous `theme-*`, hors archive, `_generation/`, QCM (`qcm_*`, `miniquiz_*`), pages
 enseignant (`synthese_professeur*`, `fiche_*`), lexiques et pages de renvoi (`<meta http-equiv="refresh">`).
@@ -16,7 +17,7 @@ Une consigne est un élément dont un jeton de classe est `consigne`, commence p
 (comme `controle_consignes_a_la_ligne.py`) ; une consigne rangée dans une autre ne compte qu'une fois.
 
 CE QUI EST RELEVÉ
-  V  ✘ un bouton `voix-consigne` sans `data-voix`, ou dont aucun fichier (.opus, .mp3) n'existe à côté de la page ;
+  V  ✘ un bouton `voix-consigne` sans `data-voix`, ou dont aucun fichier (.ogg, .opus, .mp3) n'existe à côté de la page ;
   A  ✘ un `<audio autoplay>` : jamais de lecture au chargement ;
   N  ⚠ une page qui ne parle qu'avec la synthèse du navigateur (`speechSynthesis` sans aucun fichier audio ; un
        lecteur qui écrit le début du nom, « Audio/velo-cargo_scene », compte quand un fichier de ce dossier commence
@@ -85,6 +86,7 @@ class Lecteur(html.parser.HTMLParser):
         self.boutons = []           # data-voix (ou None)
         self.autoplay = 0
         self.renvoi = False
+        self.attente = None         # bouton posé juste AVANT une consigne-liste (voix_consignes/poser.py)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -98,8 +100,11 @@ class Lecteur(html.parser.HTMLParser):
             self.boutons.append(a.get("data-voix"))
             if ouverte is not None:
                 self.consignes[ouverte].append(a.get("data-voix"))
+            else:
+                self.attente = a.get("data-voix")
         if ouverte is None and est_consigne(classes):
-            self.consignes.append([])
+            self.consignes.append([self.attente] if self.attente else [])
+            self.attente = None
             ouverte = len(self.consignes) - 1
         if tag not in BALISES_VIDES:
             self.pile.append((tag, ouverte))
@@ -121,7 +126,7 @@ def lire(chemin):
         if not v:
             return False
         base = os.path.join(dossier, v)
-        candidats = [base] if os.path.splitext(v)[1] else [base + ".opus", base + ".mp3"]
+        candidats = [base] if os.path.splitext(v)[1] else [base + ".ogg", base + ".opus", base + ".mp3"]
         return any(os.path.isfile(c) for c in candidats)
     manquants = [v or "(data-voix absent)" for v in lecteur.boutons if not existe(v)]
     audios = sorted(set(AUDIO.findall(source)) | voix_par_prefixe(source, dossier))

@@ -71,6 +71,7 @@
 | 379 | Une consigne s'écoute | idem | 🧪 En essai (n°147) — `_outils/controle_voix_consignes.py` (mesure ; `--strict`), skill `voix-consignes` ; départ : 0 consigne sur 559, 1 page à la seule voix du navigateur |
 | 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | idem | 🧪 En essai (n°147) — `_outils/audit_densite_lecture.py` (blocs muets), skill `un-visuel-par-ecran` ; départ : 82 % des blocs de 60 mots et plus sans visuel (881 sur 1 068) |
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
+| 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -42104,6 +42105,143 @@ cybersécurité 4e, numérique 3e, atelier FAST 4e) : teintes voisines, rien de 
 thème 2 (`4e_C4.1`, `5e_C4.1`, `3e_C6.2`, `4e_C6.2`), thème 3 (C7, C8, `3e_C9.2`, ateliers de planification et de CAO et
 leurs sources), `_outils/dnb_gabarit.html`, `_outils/controle_jetons_couleurs.py`, `docs/chantiers/SUIVI_CLE_378.md`,
 skill `identite-visuelle-commune`, ce journal.
+
+## 05/12/2026 — Les leçons du jour, passées à l'audit : règle d'or n°382 (Windows), le banc mesure les lettres des canvas, un outil pour les conflits des fichiers communs, le skill `labo-simulab` (transversal : `_outils`, les trois thèmes, `.claude/skills`)
+
+**La demande.** Pascal, après les labos SimuLab (#1109, #1110) : « si tu vois aussi des règles d'or, des clés de voûte
+et des skills que tu pourrais installer, tu as carte blanche » — puis : « issus de nos expériences, et par un audit ».
+Chaque incident du jour a donc été cherché dans tout le dépôt avant d'en tirer quoi que ce soit.
+
+**1. Windows — règle d'or n°382 (en vigueur).** *Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se
+tire d'une URL par `fileURLToPath`, jamais par `.pathname`.* L'expérience : SimuLab, installé chez Pascal, plantait
+(`C:\C:\…`). L'audit : le même idiome dans **13 scripts** du dépôt (dont `indices_creux.mjs`, `banc_editeur.mjs`,
+`tests_banc_python.mjs` dans `_outils/`, dix bancs du thème 2). Le balayage du 19/09/2026 en avait compté 12 « faux
+sous Windows », sans contrôle : ils étaient revenus (n°95). Les 13 sont corrigés ; `controle_chemins_windows.py`
+refuse désormais W1 (`.pathname` tiré de `import.meta.url`) et W2 (la garde `file://${process.argv[1]}`).
+Vérifié : 13 refus sur `main`, 0 après ; sortie 2 sur une racine vide ; trois des outils corrigés rejoués
+(`tests_3e_C4.8_billet.mjs` 5 / 5, `indices_creux.mjs` 76 QCM lus, `tests_banc_python.mjs` 25 / 25).
+
+**2. Les lettres des canvas.** L'expérience : au téléphone, les étiquettes du dessin SimuLab tombaient à 5 px, et
+seul l'œil l'a vu. L'audit : `banc_essai_predit.mjs` ne mesurait que le texte des SVG. Il mesure maintenant chaque
+lettre écrite dans un `<canvas>` du dessin, cadres compris (police × échelle du tracé × taille affichée), et refuse
+sous 10 px. Vérifié : le labo du sonar avec ses étiquettes remises au téléphone est refusé (« 5,1 px, « cm » ») ; tel
+qu'il est, accepté ; les 14 figures des 13 pages qui portent un essai : aucune refusée. Une seule autre page écrit dans
+un canvas (`4e_C4.1_book-train`, un losange de 75 px qui se pixellise exprès) : hors de cette mesure, pas un dessin d'essai.
+
+**3. Les conflits des fichiers communs — un outil, pas une règle.** L'expérience : trois conflits de journal dans la
+journée (chaque lot ajoute son entrée à la fin), et deux fusions de `nouveautes.json` et `index_complements.json` faites
+bloc par bloc, sorties illisibles. `_outils/resoudre_conflits_communs.py` résout, pendant une fusion comme pendant un
+rebasage : le journal (main d'abord, puis le lot ; refus si deux lots ont pris le même numéro au registre), les deux
+JSON (la version de main plus ce que le lot a ajouté, lu contre l'ancêtre commun), les fichiers engendrés (la version de
+main, puis régénérés). Banc : `tests_resoudre_conflits_communs.py`, de vrais conflits git dans un dépôt jetable, 18 / 18.
+
+**4. Les bancs qui prenaient le moteur pour un défaut.** L'expérience : le banc de `3e_C7.7` refusait le blanc
+« ________ » du moteur des essais prédits comme un « marqueur de gabarit non remplacé ». L'audit : le même motif dans
+**16 autres bancs** (thèmes 1 et 3) ; tous passent à `__[A-Z0-9][A-Z_0-9]*__` (un marqueur porte des lettres).
+Vérifié : `__TITLE__` toujours refusé, « ________ » non ; `tests_4e_C7.7_sequence.mjs` 43 / 43.
+
+**5. Le registre.** Les n°376 (03/12) et n°377 (05/12) avaient été posées dans leurs entrées sans passer par le
+tableau : elles y sont inscrites, avec la n°382.
+
+**6. Le skill `labo-simulab`** (`.claude/skills/`, au registre de `SKILLS_AUDIT.md`) : quand poser un labo, où (là où
+la séquence dit déjà la chose, n°348 ; sans refaire un essai voisin, n°208), la recette, et les pièges rencontrés.
+
+**7. Le papier des labos** (trouvé en livrant le labo suivant, la pince de `4e_C9.1`). L'expérience :
+`controle_impression.mjs`, qui lit tout le site, refusait les trois pages `Images/labo_*.html` — le lien de licence,
+noir à l'impression, posé sur le fond noir de l'écran (1,09 : 1). Personne ne l'avait passé sur les labos des PR #1109
+et #1110. L'audit : seules les pages SimuLab portent ce fond. Le gabarit `_outils/simulab/kit/index.html` passe la page
+en blanc, texte sombre, à l'impression ; le sonar et la casquette sont reconstruits (deux lignes de CSS en plus, rien
+d'autre). Le skill `labo-simulab` ajoute `controle_impression.mjs` à ses vérifications, et le piège du Bonus
+(`controle_bonus_corrige.py` lit une consigne « 1. … » comme un défi). Vérifié : le refus disparaît pour les deux labos.
+
+**Le numéro.** Réservée n°378 à l'ouverture de la PR, la règle Windows devient la **n°382** : la PR #1116, fusionnée
+entre-temps, a pris la n°378 (clé de voûte « Moins à lire, plus à voir et à entendre ») et les n°379 à 381. Le conflit
+du registre a été résolu à la main (deux lots, un même numéro : `resoudre_conflits_communs.py` le refuse, comme prévu).
+
+**Pas de clé de voûte nouvelle** : aucune leçon du jour ne change ce qu'apprend l'élève ; toutes portent sur la
+fabrique.
+
+**Ce qui a été touché (n°302).** `_outils/` : `controle_chemins_windows.py`, `resoudre_conflits_communs.py` et son
+banc (neufs), `essai_predit/banc_essai_predit.mjs` et son README, `simulab/README.md`, `qcm_aides/indices_creux.mjs`,
+`mode_mission/banc_editeur.mjs`, `banc_python/tests_banc_python.mjs`, `simulab/kit/index.html` (impression) ; thème 1 : un banc (`5e_C1.5`) ; thème 2 : dix
+bancs (chemins) ; thème 3 : quinze bancs (motif), `labo_sonar_mbot2.html` et `labo_casquette_impression.html` reconstruits ; `.claude/skills/labo-simulab/` ; `SKILLS_AUDIT.md` ; ce journal.
+
+**Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
+corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).
+
+## 05/12/2026 (suite) — 4e_C9.1 : « La pince qui écrase », 4ᵉ défi du Bonus, un labo SimuLab (thème 3)
+
+**La demande** : « 2. oui » de Pascal (05/12/2026) à la pince de robot et à l'œuf, l'une des trois idées de départ
+(une autre IA), en 4ᵉ défi du Bonus du jardin programmé. Rien de robotips.app n'est repris : ni code, ni nombre, ni dessin.
+
+**Où, et pourquoi là** (n°348) : le Bonus de la séquence a déjà le défi « le capteur qui ment » (une mesure de 250 %
+passe sans alerte ; la garde se place avant la décision). La pince en est le cas concret : le même programme que le
+jardin (`SEUIL`, `lire_…()`, `if … < SEUIL`, `print("… ON/OFF")`), une mesure, un seuil, une décision — et un capteur
+qui ne ment pas, mais qui plafonne. Le titre du Bonus passe à « Les 4 défis ».
+
+**L'essai** (`#ep-pince`, dessin `Images/labo_pince_oeuf.html`) : sans test (la force est lue, personne ne la regarde :
+l'œuf casse à 37 N) ; `SEUIL = 5` (5 < 5 est faux : la pince s'arrête, l'œuf tient) ; `SEUIL = 25` (le capteur répond
+20 N au-delà de 20 N, 20 < 25 reste vrai : la pince ne s'arrête jamais). Le dessin montre deux jauges, la force réelle
+et la force lue, le plafond du capteur en pointillés et la bande où un œuf casse (23 à 52 N). La question écrite fait
+expliquer le « toujours vrai » avec 20 et 25, puis écrire la garde (`if F >= 20: ALERTE CAPTEUR, PINCE STOP`), placée
+avant la décision. Version étayée, deux aides, correction complète avec le programme en couleurs.
+
+**Les nombres, sourcés** (skill `labo-simulab` : aucun chiffre sans source lue) : la plage du capteur FSR 402
+(Interlink Electronics, 0,2 à 20 N) ; la force de rupture d'un œuf, 37,4 N en moyenne, de 22,6 à 51,8 N (120 œufs,
+*Asian-Australasian Journal of Animal Sciences*, 2015). Supposé et dit : 5 N tiennent l'œuf sans qu'il glisse ; l'œuf
+de l'essai est un œuf moyen. Détail dans `SOURCES_MEDIAS.md` et `_generation/simulab/pince/model.js`.
+
+**Trouvé en livrant** : `controle_bonus_corrige.py` lisait la consigne « 1. Avant chaque essai… » comme un cinquième
+défi (B2, B3) : la consigne n'est plus numérotée. Et `controle_impression.mjs` refusait les trois labos (noir sur noir
+à l'impression) : corrigé dans le gabarit par la PR #1115 ; cette page est construite avec lui.
+
+**Ce qui a été touché (n°302).** Thème 3 : `sequence_4e_C9_jardin-programme.html` (le défi 4, le titre du Bonus),
+`_generation/essais_predits/ep-pince.ep`, `_generation/simulab/pince/`, `Images/labo_pince_oeuf.html` et `_complet.jpg`,
+`SOURCES_MEDIAS.md` ; `nouveautes.json`, l'audit et l'index régénérés ; ce journal. L'accès rapide (`_outils/`) suit
+dans le lot transversal suivant.
+
+**Vérifié** : `banc_essai_predit.mjs` (3 essais, 1 280 et 390 px, moins de mouvement, rechargement, impression, et la
+mesure des lettres des canvas : aucune sous 10 px), `controle_essai_predit.py`, `tests_4e_C9.mjs` 169 / 169,
+`tests_regle_311_4e_C9.1.mjs` 34 / 34, `controle_page_ouverte.mjs`, `eleve_qui_ne_lit_pas.py` (70 groupes, 8 stratégies,
+aucune activité validée), `controle_axe.mjs` sur la page et le labo (aucun défaut grave), `controle_hors_ligne.mjs`,
+`controle_impression.mjs` (0 page refusée), `controle_code_colore.mjs` (5 / 5 listings en couleurs sur la page),
+`banc_generique.mjs` du mode mission (aucun refus), `controle_bonus_corrige.py`, l'adresse `#essai-pince` (l'essai
+visible à 390 et 1 280 px), et les `controle_*.py` comparés à `main` (aucun refus nouveau). Densité : le Bonus est
+replié, la séance 3 reste à 2 374 mots visibles. Revue des quatre états du dessin sur planche de captures.
+**Non vérifié** : un vrai téléphone, Safari, une vraie imprimante, un élève.
+
+## 05/12/2026 — Mise en œuvre de la n°379 (en essai) : la voix des consignes câblée pour tout le site, en une commande sur le poste de Pascal (transversal : `_outils/voix_consignes/`, `_outils/controle_voix_consignes.py`, skill `voix-consignes`)
+
+**La demande.** Pascal (15 h 53) : la mise en œuvre pour tous les thèmes et toutes les séquences.
+
+**Ce qui empêche de tout faire d'ici.** Le modèle `fr_FR-siwis-medium` que Pascal a validé à l'oreille vient de Hugging
+Face, que la session cloud ne joint pas (403). Un ancien modèle « fr-siwis-medium » est publié sur GitHub
+(rhasspy/piper v0.0.2) : essayé en bac à sable, il n'a pas le tilde des voyelles nasales — il prononcerait mal « an »,
+« on », « in ». Il n'est pas employé.
+
+**Installé** (`_outils/voix_consignes/`) :
+- `extraire.py` : relève les consignes de toutes les pages élèves (559 sur 204 pages le 05/12) et tient
+  `voix/consignes.json` à côté de chaque page — « texte », « dit » (prononciation corrigée à la main, gardée d'une
+  relève à l'autre), « prise » (à produire, à écouter, validée à l'oreille). Identifiant = empreinte du texte : une
+  consigne réécrite ne peut plus jouer une voix ancienne.
+- `generer.py` : **une commande sur le PC** — relève, fait dire par Piper ce qui manque (modèle vérifié par son
+  empreinte, réglages et chaîne audio de `_outils/animation_scenes/voix.py`), pose les boutons. `--liste` sans Piper.
+- `poser.py` + `lecteur.js` / `lecteur.css` : un bouton « 🔊 Écouter » par consigne qui a son fichier (dedans, ou juste
+  avant une consigne-liste), un « 🐢 Plus lent » (×0,85) par page, annonces pour les lecteurs d'écran ; rien ne se lit
+  au chargement ; fichier absent → bouton caché ; caché à l'impression ; rejouable à l'octet ; `--retirer`.
+- `controle_voix_consignes.py` : accepte `.ogg` (Opus, comme les animations) et le bouton posé juste avant une liste.
+
+**Vérifié** : `tests_voix_consignes.py` 10/10 (relève, « dit » gardé, pose seulement avec fichier, rejouable, retrait
+exact, contrôle n°379 à 3 sur 4) ; `tests_controle_voix_consignes.py` 8/8 ; essai de bout en bout en bac à sable sur
+`3e_C1.1` avec l'ancien modèle (2 prises, 5 boutons, rien publié) ; lecteur dans Chromium à 390 px : lecture, pause,
+« Plus lent », annonce, aucune erreur JS ; capture regardée.
+**Non exécuté** : la production avec le modèle validé (poste de Pascal) ; l'écoute.
+
+**Reste à Pascal** : sur son PC, `python3 _outils/voix_consignes/generer.py`, écouter, puis livrer (ou demander à une
+session reliée à son PC de le faire).
+
+**Touché (n°302)** : `_outils/voix_consignes/` (nouveau), `_outils/controle_voix_consignes.py`, skill `voix-consignes`,
+ce journal. Aucune page élève (les boutons n'apparaissent qu'avec les fichiers audio).
 
 ## 05/12/2026 — 3e_C4.7 : « À toi de mesurer », la latence mesurée pour de vrai (thème 2)
 

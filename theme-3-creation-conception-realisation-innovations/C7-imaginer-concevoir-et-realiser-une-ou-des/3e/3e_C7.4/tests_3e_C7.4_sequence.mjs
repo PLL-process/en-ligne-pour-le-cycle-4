@@ -128,8 +128,8 @@ ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
 ok('encadré de sécurité TBT présent', src.includes('très basse tension'));
 ok('les trois versions A/B/C sont annoncées',
    ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
-ok('aucun marqueur de gabarit non remplacé', !/__[A-Z_0-9]+__/.test(src),
-   (src.match(/__[A-Z_0-9]+__/g) || []).slice(0, 3).join(' '));
+ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
+   (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 
 // ── les trois séances de 55 min (découpage du 24/10/2026) ──────────────────
 ok('bandeau : 3 séances de 55 min', duree.includes('3 séances de 55 min'), duree);

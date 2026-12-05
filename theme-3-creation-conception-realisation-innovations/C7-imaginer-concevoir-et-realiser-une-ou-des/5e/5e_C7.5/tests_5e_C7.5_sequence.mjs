@@ -100,8 +100,8 @@ ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
 ok('consigne de sécurité très basse tension présente', src.includes(REP.securite));
 ok('le secteur est explicitement écarté', /secteur/i.test(src));
 ok('les trois versions A/B/C sont annoncées', ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
-ok('aucun marqueur de gabarit non remplacé', !/__[A-Z_0-9]+__/.test(src),
-   (src.match(/__[A-Z_0-9]+__/g) || []).slice(0, 3).join(' '));
+ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
+   (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 
 // ── les activités ────────────────────────────────────────────────────────
 // Depuis le passage à onglets (vague n°311, 04/11/2026), une activité de la séance 2 n'est à l'écran qu'une fois son

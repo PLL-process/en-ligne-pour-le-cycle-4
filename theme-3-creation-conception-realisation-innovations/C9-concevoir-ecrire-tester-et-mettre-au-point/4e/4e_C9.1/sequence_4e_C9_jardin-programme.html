@@ -6043,7 +6043,7 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
 
 <section class="card">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
-<details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
+<details class="bonus-replie"><summary>🎁 Les 4 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p>Pour aller plus loin, au choix — chaque défi a son corrigé replié :</p>
 
   <p>🔍 <b>Défi technique — le capteur qui ment.</b><br>À l'activité 4, l'essai n° 6 a montré qu'une mesure de 250 % passait sans que rien ne le signale. <br>Écris la vérification qui manque : si H sort de l'intervalle 0-100, le programme doit <b>afficher une alerte</b> et <b>ne pas arroser</b>. <br>Où placer ce test — avant ou après la décision d'arrosage ?</p>
@@ -6084,6 +6084,161 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
     <p>L'ombre d'une tour déplace les heures fraîches : un toit à l'est est au soleil dès 7 h, un toit encaissé entre deux tours peut rester à l'ombre jusqu'à 11 h. <br>La « bonne » plage horaire n'est donc pas une propriété de la ville, mais <b>de ce toit-là</b>. <br>Quant au vent, il augmente l'évaporation exactement comme la chaleur : par grand vent, arroser revient en partie à humidifier l'air.</p>
     <p><b>La leçon dépasse le jardin :</b> les valeurs d'un programme (seuils, horaires) ne sont pas universelles — elles dépendent du lieu d'installation. <br>C'est pourquoi on les écrit <b>en haut, comme des réglages</b>, et non au milieu des tests. <br>Un programme bien écrit s'adapte à un autre toit en changeant trois lignes.</p>
   </details>
+<!-- ep:ep-pince : début -->
+<div class="defi-pince" id="essai-pince" style="margin-top:16px">
+  <p>🤖 <b>Défi robot — la pince qui écrase.</b>
+  <br>Une pince de robot doit saisir un œuf sans le casser.
+  <br>Sur un de ses doigts, un capteur de force mesure combien elle serre.
+  <br>Le programme ressemble à celui du jardin&nbsp;: une mesure, un seuil, une décision.</p>
+  <p class="consigne">Avant chaque essai, prévois ce que devient l'œuf.
+  <br>Puis avance mesure par mesure, en regardant les deux jauges.</p>
+  <figure class="ep" id="ep-pince">
+    <figcaption class="ep-titre">🔬 La pince, l'œuf et ce que lit le capteur</figcaption>
+    <div class="ep-scene">
+      <div class="eppi-cadre">
+        <img class="eppi-image" src="Images/labo_pince_oeuf_complet.jpg" width="1128" height="546" alt="Une pince de robot serre un œuf posé sur un établi : deux doigts gris à mousse noire, qu'un servomoteur bleu fait tourner. À gauche, deux jauges. La force réelle, 28 N, monte dans la bande hachurée où un œuf casse (23 à 52 N). La force lue par le capteur s'arrête à 20 N, sur la ligne pointillée du plafond du capteur.">
+      </div>
+      <ul class="eppi-etat" aria-label="Ce que montre le dessin">
+        <li id="eppiForce">⚖️ force réelle : 28 N · lue par le capteur : 20 N, le haut de sa plage</li>
+        <li id="eppiOrdre">🤖 le programme : 20 &lt; 25 → vrai → PINCE SERRE</li>
+        <li id="eppiOeuf">🥚 l'œuf : entier</li>
+      </ul>
+      <div class="py" id="eppiProg">SEUIL = <span class="num">25</span>
+F = <span class="fn">lire_force</span>()
+<span class="kw">if</span> F &lt; SEUIL:
+    <span class="fn">print</span>(<span class="str">"PINCE SERRE"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"PINCE STOP"</span>)</div>
+      <p class="eppi-unites">Unités : N (newton), l'unité de force. Tenir un paquet de 1&nbsp;kg demande environ 10&nbsp;N.
+      <br>Le capteur lit de 0,2 à 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.</p>
+      <style>
+        #ep-pince .ep-scene{max-width:760px}
+        #ep-pince .eppi-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
+        #ep-pince .eppi-image{display:block;width:100%;height:auto}
+        #ep-pince .eppi-labo{display:block;width:100%;aspect-ratio:1504/728;border:0;background:#f3eee3}
+        #ep-pince .eppi-etat{list-style:none;margin:6px 0 8px;padding:0;font-weight:600;line-height:1.6}
+        #ep-pince .eppi-unites{margin:6px 0 0;font-size:14px;opacity:.85}
+        @media print{#ep-pince .eppi-labo{display:none!important}#ep-pince .eppi-image{display:block!important}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf moyen casse à 37&nbsp;N. Suis le programme mesure par mesure, avec des forces réelles de 2, 5, 10, 20, 28 puis 37&nbsp;N&nbsp;: avec SEUIL = 5, puis avec SEUIL = 25, à quelle mesure la pince s'arrête-t-elle&nbsp;?</p>
+    <input type="hidden" id="ep-pince-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-pince">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le capteur lit de 0,2 à 20&nbsp;N&nbsp;; au-delà, il répond 20&nbsp;N. Un œuf casse vers 37&nbsp;N en moyenne, de 23 à 52&nbsp;N selon l'œuf.
+    <br><b>1. Avec SEUIL = 25, pourquoi la pince ne s'arrête-t-elle jamais&nbsp;? Sers-toi de 20 et de 25.</b>
+    <br><b>2. Comme au défi « le capteur qui ment », écris la garde qui protège l'œuf quand le capteur répond 20&nbsp;N. Où la places-tu&nbsp;?</b></p>
+    <label for="ep-pince-rep">Ta réponse, en trois ou quatre phrases, avec ta garde :</label>
+    <textarea id="ep-pince-rep" rows="6"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« Le capteur ne lit jamais plus de ____ N. »</li><li>« Le test F &lt; 25 devient donc ____ &lt; 25 : il est toujours ____. »</li><li>« La pince ne reçoit jamais l'ordre ____, et l'œuf ____. »</li><li>« Ma garde : si F &gt;= ____, afficher ____ et ____. Je la place ____ la décision, parce que ____. »</li></ul></details>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Rejoue l'essai 3 et regarde la jauge « lue » après 20&nbsp;N&nbsp;: bouge-t-elle encore&nbsp;? Que vaut alors le test 20 &lt; 25&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Écris ce que lit le capteur quand la force réelle dépasse 20&nbsp;N.
+    <br>2. Dis si le test F &lt; 25 peut devenir faux.
+    <br>3. Relis le corrigé du défi technique&nbsp;: la garde passe avant la décision, et elle arrête la machine.
+    <br>4. Écris ta garde avec le nombre 20.</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p><b>1.</b> Le capteur ne mesure que de 0,2 à 20&nbsp;N&nbsp;: au-delà, il répond 20&nbsp;N, quoi qu'il arrive.
+      <br>Le programme lit donc au plus F = 20, et le test « F &lt; 25 » devient « 20 &lt; 25 »&nbsp;: toujours vrai.
+      <br>La pince ne reçoit jamais l'ordre PINCE STOP&nbsp;: elle serre jusqu'à 37&nbsp;N, et l'œuf casse.
+      <br>Un seuil que le capteur ne peut pas lire ne sera jamais atteint.</p>
+      <p><b>2.</b> La garde se place <b>avant</b> la décision, comme au défi technique&nbsp;:</p>
+      <div class="py">SEUIL = <span class="num">5</span>
+F = <span class="fn">lire_force</span>()
+<span class="kw">if</span> F &gt;= <span class="num">20</span>:
+    <span class="fn">print</span>(<span class="str">"ALERTE CAPTEUR"</span>)
+    <span class="fn">print</span>(<span class="str">"PINCE STOP"</span>)
+<span class="kw">else</span>:
+    <span class="cmt"># ici seulement, la mesure est digne de confiance</span>
+    <span class="kw">if</span> F &lt; SEUIL:
+        <span class="fn">print</span>(<span class="str">"PINCE SERRE"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">"PINCE STOP"</span>)</div>
+      <p>Quand le capteur répond 20&nbsp;N, le haut de sa plage, la force vraie peut être 20, 28 ou 40&nbsp;N&nbsp;: la mesure ne dit plus la vérité.
+      <br>Alors le programme s'arrête et prévient, avant de décider quoi que ce soit.
+      <br>Avec cette garde, même un SEUIL = 25 ne casse plus l'œuf&nbsp;: la pince s'arrête à 20&nbsp;N, sous les 23&nbsp;N qui cassent l'œuf le plus fragile.</p>
+      <p><b>Et le seuil&nbsp;?</b> Il doit rester dans la plage du capteur, et loin sous la force qui casse l'œuf le plus fragile.
+      <br>5&nbsp;N tient l'œuf sans qu'il glisse, et laisse de la marge.</p>
+      <p><b>Phrase à recopier :</b> « Un capteur ne mesure que dans sa plage : un seuil qu'il ne peut pas lire ne sera jamais atteint. La garde vérifie la mesure avant de décider. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  function init() {
+    var f = document.getElementById("ep-pince");
+    if (!f || !window.EssaiPredit || f.getAttribute("data-ep-pret")) return;
+    f.setAttribute("data-ep-pret", "1");
+    function $(id) { return document.getElementById(id); }
+    // le dessin SimuLab (moteur MIT, _outils/simulab/) : une page à part, pilotée par messages ; l'image complète reste
+    // pour le papier et pour une page sans script
+    var cadre = f.querySelector(".eppi-cadre"), img = f.querySelector(".eppi-image"), labo = document.createElement("iframe");
+    labo.className = "eppi-labo"; labo.src = "Images/labo_pince_oeuf.html?pilote"; labo.tabIndex = -1;
+    labo.title = "Dessin de la pince, de l'œuf et des deux jauges de force : il change à chaque pas de l'essai";
+    cadre.appendChild(labo); img.style.display = "none";
+    var pret = false, dernier = null;
+    function envoyer(s) { dernier = s; if (pret && labo.contentWindow) labo.contentWindow.postMessage({type: "simulab:etat", etat: s}, "*"); }
+    window.addEventListener("message", function (e) { if (e.source === labo.contentWindow && e.data && e.data.type === "simulab:pret") { pret = true; if (dernier) envoyer(dernier); } });
+    // les nombres : les mêmes que le dessin (modèle : _generation/simulab/pince/model.js) — le capteur lit de 0,2 à 20 N
+    function lue(F) { return F < 0.2 ? 0 : Math.min(F, 20); }
+    function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    var K = function (t) { return '<span class="kw">' + t + "</span>"; }, FN = function (t) { return '<span class="fn">' + t + "</span>"; },
+        S = function (t) { return '<span class="str">' + esc(t) + "</span>"; }, NUM = function (t) { return '<span class="num">' + t + "</span>"; };
+    function programme(s) {
+      if (!s.prog) return "F = " + FN("lire_force") + "()\n" + '<span class="cmt"># aucun test : la pince serre jusqu\'au bout</span>\n' + FN("print") + "(" + S('"PINCE SERRE"') + ")";
+      return "SEUIL = " + NUM(s.seuil) + "\nF = " + FN("lire_force") + "()\n" + K("if") + " F &lt; SEUIL:\n    " + FN("print") + "(" + S('"PINCE SERRE"') + ")\n" +
+        K("else") + ":\n    " + FN("print") + "(" + S('"PINCE STOP"') + ")";
+    }
+    EssaiPredit(f, {
+      depart: {prog: 0, seuil: 5, ferme: false, F: 0, casse: false},
+      imprimer: {prog: 1, seuil: 25, ferme: true, F: 28, casse: false},
+      appliquer: function (s) {
+        envoyer({ferme: s.ferme, F: s.F, casse: s.casse});
+        var l = lue(s.F);
+        $("eppiProg").innerHTML = programme(s);
+        $("eppiForce").textContent = !s.ferme ? "⚖️ la pince est ouverte : force 0 N"
+          : "⚖️ force réelle : " + s.F + " N · lue par le capteur : " + l + " N" + (s.F > 20 ? ", le haut de sa plage" : "");
+        $("eppiOrdre").textContent = !s.ferme ? "🤖 le programme n'a encore rien mesuré"
+          : !s.prog ? "🤖 le programme : aucun test → PINCE SERRE"
+          : "🤖 le programme : " + l + " < " + s.seuil + " → " + (l < s.seuil ? "vrai → PINCE SERRE" : "faux → PINCE STOP");
+        $("eppiOeuf").textContent = s.casse ? "🥚 l'œuf : cassé, à " + s.F + " N" : "🥚 l'œuf : entier";
+      },
+      essais: [
+        {titre: "Essai 1", reglage: "Le programme lit la force… mais ne s'en sert pas : aucun test. La pince serre jusqu'au bout de sa course.", depart: {prog: 0, seuil: 5, ferme: false, F: 0, casse: false},
+         question: "sans test, que devient l'œuf ?", choix: ["Il tient, entier", "Il glisse entre les doigts", "Il casse"], juste: 2,
+         etapes: [
+           {etat: {ferme: true, F: 5}, texte: "Mesure : 5 N. La mousse touche l'œuf : il tient déjà sans glisser. Mais le programme ne teste rien : PINCE SERRE."},
+           {etat: {F: 20}, texte: "Mesure : 20 N. Le servomoteur pousse encore : rien ne lui dit de s'arrêter. PINCE SERRE."},
+           {etat: {F: 37, casse: true}, texte: "Force réelle : 37 N, la force qui casse un œuf moyen. La coquille cède : crac."}],
+         constat: "Sans test, le programme ne sait pas quand s'arrêter : la force est lue, mais personne ne la regarde. L'œuf casse à 37 N.",
+         regarde: "Regarde la ligne « le programme » : à 5 N, l'œuf tenait déjà, et l'ordre restait PINCE SERRE."},
+        {titre: "Essai 2", reglage: "Le programme compare la force lue à un seuil : SEUIL = 5. Si F < SEUIL, la pince serre ; sinon, elle s'arrête.", depart: {prog: 1, seuil: 5, ferme: false, F: 0, casse: false},
+         question: "avec SEUIL = 5, où la pince s'arrête-t-elle ?", choix: ["À 5 N : l'œuf tient", "Jamais : l'œuf finit par casser", "Avant même de toucher l'œuf"], juste: 0,
+         etapes: [
+           {etat: {ferme: true, F: 2}, texte: "Mesure : 2 N, lue 2 N. 2 < 5 est vrai : PINCE SERRE."},
+           {etat: {F: 5}, texte: "Mesure : 5 N, lue 5 N. 5 < 5 est faux : PINCE STOP. La pince ne serre plus."},
+           {etat: {F: 5}, texte: "L'œuf tient, entier. 5 N, c'est plus de sept fois moins que les 37 N qui cassent un œuf moyen."}],
+         constat: "Avec SEUIL = 5, le test devient faux dès que le capteur lit 5 N : la pince s'arrête, l'œuf tient.",
+         regarde: "Regarde la mesure à 5 N : c'est le test « 5 < 5 », faux, qui arrête la pince."},
+        {titre: "Essai 3", reglage: "Pour que l'œuf ne glisse vraiment jamais, un camarade met SEUIL = 25.", depart: {prog: 1, seuil: 25, ferme: false, F: 0, casse: false},
+         question: "avec SEUIL = 25, que devient l'œuf ?", choix: ["La pince s'arrête à 25 N : il tient", "La pince ne s'arrête pas : il casse", "La pince s'arrête à 20 N : il tient"], juste: 1,
+         etapes: [
+           {etat: {ferme: true, F: 10}, texte: "Mesure : 10 N, lue 10 N. 10 < 25 est vrai : PINCE SERRE."},
+           {etat: {F: 20}, texte: "Mesure : 20 N, lue 20 N. 20 < 25 est vrai : PINCE SERRE."},
+           {etat: {F: 28}, texte: "Force réelle : 28 N. Le capteur répond 20 N : c'est le haut de sa plage, il ne lit pas plus. 20 < 25 est vrai : PINCE SERRE."},
+           {etat: {F: 37, casse: true}, texte: "Force réelle : 37 N, lue toujours 20 N. 20 < 25 reste vrai : la pince ne s'arrête jamais. Crac."}],
+         constat: "Le capteur ne lit pas au-delà de 20 N : avec SEUIL = 25, le test « F < 25 » reste toujours vrai. La pince serre jusqu'à casser l'œuf.",
+         regarde: "Au-dessus de 20 N, compare les deux jauges : la force réelle monte, la force lue ne bouge plus."}
+      ]
+    });
+  }
+  if (document.readyState === "complete") setTimeout(init, 0);
+  else window.addEventListener("load", function () { setTimeout(init, 0); });
+})();
+</script>
+<!-- ep:ep-pince : fin -->
 </details>
 </section>
 

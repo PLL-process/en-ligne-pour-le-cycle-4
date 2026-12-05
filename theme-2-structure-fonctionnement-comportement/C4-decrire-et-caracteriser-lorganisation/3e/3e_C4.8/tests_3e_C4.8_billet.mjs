@@ -2,8 +2,8 @@
  * node tests_3e_C4.8_billet.mjs — sortie 0 si tout passe, 1 sinon. */
 import { chromium } from 'playwright';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-const ICI = path.dirname(new URL(import.meta.url).pathname);
+import { pathToFileURL, fileURLToPath } from 'node:url';
+const ICI = path.dirname(fileURLToPath(import.meta.url));
 const URL0 = pathToFileURL(path.join(ICI, 'sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html')).href;
 const T = []; const ok = (n, c, d = '') => T.push({ n, ok: !!c, d });
 const b = await chromium.launch();
