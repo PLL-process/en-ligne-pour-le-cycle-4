@@ -42381,3 +42381,27 @@ fichier libre, ouverture sans réseau à 0, lecture sans tableau à 2) ; le croc
 
 **Touché (n°302)** : `.claude/settings.json` (nouveau), `CLAUDE.md`, `_outils/chantiers_en_cours.py` et son banc,
 `_outils/METHODE.md`, ce journal (n°383 au registre). Aucune page élève.
+
+## 05/12/2026 — n°378 : les trois derniers Bonus dépliés du site sont repliés (thèmes 1 et 3, `docs/chantiers`)
+
+**Pourquoi.** Mise en œuvre de la clé de voûte n°378 sur toutes les séquences (Pascal, 15 h 53) : avant le travail
+d'écriture séance par séance, les gestes mécaniques et sans perte. Relevé des 60 séquences : `replier_fiches_activite.py
+--etat` → 0 fiche à replier ; `replier_captures.py` → 0 suite de captures ; `replier_bonus.py` → **3 Bonus encore
+dépliés**. Réservés au tableau `CHANTIERS_EN_COURS.md` (n°383) avant d'y toucher.
+
+**Fait** (`replier_bonus.py --ecrire`, rien n'est retiré : le Bonus se déplie à la demande, ses défis comptés dans son
+titre) — mots visibles de la dernière séance, avant → après :
+- `5e_C2.1` Shenzhen, séance 4 : 783 → 698 ;
+- `3e_C7.3` boîtier de la station, séance 4 : 1 110 → 1 012 ;
+- `3e_C7.4` énergie de la station, séance 3 : 1 370 → 1 218 (encore au-dessus de 1 200 : la passe d'écriture suivra).
+
+**Vérifié** : `tests_5e_C2.1-C2.2_shenzhen.py` 152/152 ; `tests_3e_C7.3_sequence.mjs` 73/73 ; `tests_3e_C7.4_sequence.mjs`
+59/59 ; `tests_regle_311_*` 34/34 pour les trois ; `controle_squelette.mjs` et `controle_page_ouverte.mjs` sur les trois
+pages : verts ; `controle_mode_mission.py` : vert. **Non exécuté** : les bancs des QCM (non touchés).
+
+**Ce qui reste** (`docs/chantiers/SUIVI_CLE_378.md`) : le travail d'écriture, séquence par séquence — les gestes
+mécaniques sont faits sur tout le site. Le texte d'une tâche planifiée qui le mène trois séquences par nuit est dans
+`docs/chantiers/VAGUES_CLE_378.md` (sa création depuis la session a été refusée par le contrôle d'autorisation).
+
+**Touché (n°302)** : thème 1 (`5e_C2.1`), thème 3 (`3e_C7.3`, `3e_C7.4`), `docs/chantiers/SUIVI_CLE_378.md`, audit et
+index régénérés, ce journal.
