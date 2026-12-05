@@ -41845,3 +41845,13 @@ hooks, binaires, accès réseau, offre payante) n'est jamais copié ni exécuté
 
 **Touché (n°302)** : `_outils/audit_densite_lecture.py`, `_outils/banc_densite_lecture.py`,
 `.claude/skills/densite-lecture/`, `.claude/skills/voix-consignes/`, `SKILLS_AUDIT.md`, ce journal. Aucune page élève.
+
+## 05/12/2026 — « Bit par bit » (3e_C4.5) : la règle « correction vue = pas de point » est gardée (thème 2)
+
+**Question laissée à Pascal après #1108** : garder la règle (une bonne réponse ne rapporte pas de point si l'élève a vu
+sa correction avant de la trouver) ou compter tout point juste, même après la correction. **Réponse de Pascal
+(05/12/2026) : « Tu as carte blanche ».**
+
+**Choix : la règle est gardée.** Sans elle, deux clics sur « Vérifier » donnent la réponse, et la note sur 20 ne
+mesure plus rien. L'élève garde l'indice et la correction pour apprendre ; le bilan dit à part combien d'exercices ont
+été trouvés du premier coup. Rien ne change dans la page : la règle y est depuis #1108.
