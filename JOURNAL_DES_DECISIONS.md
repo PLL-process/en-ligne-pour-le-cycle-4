@@ -41736,3 +41736,35 @@ ce lot ; les autres `controle_*.py` comme sur `main` (refus connus : `bonus_corr
 `sigles_expliques`, `unites`).
 
 **Non exécuté** : la reprise des 47 vues de travail du TP de 5e ; un essai en classe.
+
+## 05/12/2026 — « Bit par bit » (3e_C4.5) : un bouton « Vérifier » par exercice, 5 exercices en situation, le lien depuis la station (thème 2)
+
+**Choix de Pascal (05/12/2026, « 1a 2a 3abc 4a »)** : garder le mode mission sur la page ; corriger le moteur dans une
+PR à part (#1107, transversale) ; ajouter à la page un bouton « Vérifier » par exercice et 5 exercices en situation, et
+la relier depuis l'activité 4 de la station d'alerte cyclonique ; rien à rendre par l'ENT, la note s'affiche.
+
+**« Vérifier », exercice par exercice.** Juste : « ✔ Juste » (« du premier coup » s'il l'est) et la méthode. Faux une
+fois : « ✘ Pas encore », l'indice s'ouvre. Faux deux fois : la correction s'ouvre. Une réponse changée perd son verdict
+(n°340) ; Entrée vérifie l'exercice du champ, sans envoyer toute la partie. « Corriger et calculer ma note » reste.
+
+**La note.** Une bonne réponse vaut 1 point, sauf si l'élève a vu sa correction avant de la trouver : sans cela,
+« Vérifier » deux fois de suite donnait la réponse, et la note ne mesurait plus rien. Les 25 points sont ramenés sur
+20, au dixième ; le bilan dit aussi combien d'exercices ont été trouvés du premier coup. Les niveaux de maîtrise restent
+0-4, 5-9, 10-14, 15-20 sur 20. C'est un choix de forme, signalé à Pascal.
+
+**Les 5 situations**, le contexte au-dessus de la question, en clair : la couleur d'un site (#1E90FF, le vert = 144),
+l'adresse d'une box (254 = 11111110₂), une lettre de la table ASCII (« K » = 75 = 4B₁₆), une LED d'Arduino
+(11000000₂ = 192), l'humidité envoyée par la station (52₁₆ = 82 pour cent). Indices et corrections rédigés.
+
+**La station.** Sous le critère de réussite de l'activité 4 (séance 3), une ligne « → pas encore sûr·e du binaire, ou
+envie d'aller plus loin ? » mène à la page. Rien d'autre dans la séquence.
+
+**Vérifié** : banc du lot 57 / 57 avec le moteur de #1107 (55 / 57 sur `main` d'ici sa fusion : les deux points du
+« 0 étoile sur 0 ») ; les 57 `controle_*.py` : mêmes refus que `main`, aucun sur ces pages ; `controle_axe.mjs`,
+`controle_page_ouverte.mjs --axe`, `controle_squelette.mjs` (station), `banc_generique.mjs` (page et station),
+`banc_effacement.mjs`, `audit_aeration.py --strict`, `controle_consignes_a_la_ligne.py --strict` à 0 ; index 31 / 31.
+Impression : 8 pages vierge (7 avant), 9 corrigée.
+
+**Touché (n°302).** Thème 2 : la page, son banc, son rapport et le README de `3e_C4.5` ; une ligne dans la séquence
+`3e_C4.3`. `_outils/` : `index_complements.json` (titre de l'accès rapide), `build_audit.py` (note de `3e_C4.5`).
+Fichiers communs : `nouveautes.json`, ce journal, l'index et l'audit régénérés.

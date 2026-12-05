@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cours interactif autonome de 3e sur le poids des bits, le binaire et l’hexadécimal, avec 20 exercices notés.">
+  <meta name="description" content="Cours interactif autonome de 3e sur le poids des bits, le binaire et l’hexadécimal, avec 25 exercices notés : 20 conversions et 5 situations.">
   <title>Bit par bit — Binaire & hexadécimal en 3e</title>
   <style>
     :root {
@@ -131,6 +131,16 @@
     .exercise.incorrect { border-color: var(--coral); box-shadow: inset 5px 0 0 var(--coral); }
     .exercise-meta { display: flex; justify-content: space-between; gap: .8rem; margin-bottom: .65rem; color: var(--muted); font-size: .78rem; font-weight: 850; text-transform: uppercase; }
     .exercise label { display: block; margin-bottom: .6rem; font-weight: 800; }
+    .exercise-context { margin: 0 0 .55rem; line-height: 1.5; }
+    .exercise-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin-top: .6rem; }
+    .exercise-tools .hint-button { margin-top: 0; }
+    .check-button { min-height: 44px; padding: .45rem 1rem; border: 2px solid var(--blue-ink); border-radius: 999px; background: var(--surface); color: var(--blue-ink); font-weight: 850; cursor: pointer; }
+    .check-button:hover { background: var(--blue-soft); }
+    .verdict { margin: .55rem 0 0; font-weight: 800; }
+    .verdict:empty { display: none; }
+    .verdict.good { color: var(--mint-ink); }
+    .verdict.bad { color: var(--coral-ink); }
+    .exercise.situation .exercise-meta span:first-child { color: var(--violet-ink); }
     .hint-button, .toggle-button { margin-top: .55rem; border: 0; background: transparent; color: var(--blue); font-weight: 800; text-decoration: underline; }
     .hint, .correction, .explain { margin: .7rem 0 0; padding: .75rem; border-radius: 11px; background: var(--blue-soft); color: var(--ink); }
     .correction, .explain { background: var(--mint-soft); }
@@ -211,7 +221,7 @@
         --blue-ink: #135cc9; --violet-ink: #6747cc; --coral-ink: #c2362f; --mint-ink: #0a7558;
       }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .topbar, .hero-actions, .button-row, .exercise-actions, .hint-button, .toggle-button, .privacy, [data-note="poste-partage"], #theme-toggle, .subnav, .step-number, .hero::after, .hero-card::before, #save-status, #warmup-form button { display: none !important; }
+      .topbar, .hero-actions, .button-row, .exercise-actions, .hint-button, .toggle-button, .check-button, .privacy, [data-note="poste-partage"], #theme-toggle, .subnav, .step-number, .hero::after, .hero-card::before, #save-status, #warmup-form button { display: none !important; }
       body, .hero { background: white; color: #111; }
       main > section { background: white !important; padding: .5rem 0; break-inside: auto; }
       .hero { padding: 0 0 .4rem; }
@@ -1559,7 +1569,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="#a-quoi-ca-sert">Pourquoi ?</a><a href="#cours-binaire">Binaire</a><a href="#manipulateur-binaire">Manipuler</a>
-        <a href="#cours-hexadecimal">Hexadécimal</a><a href="#exercices">20 exercices</a>
+        <a href="#cours-hexadecimal">Hexadécimal</a><a href="#exercices">25 exercices</a>
         <a href="#bilan">Bilan</a><a href="#competences">Compétences</a>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer de thème">◐</button>
       </nav>
@@ -1577,7 +1587,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
           <div class="hero-actions">
             <a class="button primary" href="#cours-binaire">Commencer le cours →</a>
             <a class="button" href="#a-quoi-ca-sert">À quoi ça sert ?</a>
-            <a class="button" href="#exercices">Aller aux 20 exercices</a>
+            <a class="button" href="#exercices">Aller aux 25 exercices</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Aperçu de conversion binaire">
@@ -1740,11 +1750,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 
     <section id="exercices" style="background:color-mix(in srgb, var(--violet-soft) 38%, var(--paper))">
       <div class="wrap">
-        <header class="section-head"><div><p class="kicker">04 · S’entraîner</p><h2>20 exercices progressifs</h2><p class="section-intro">10 exercices sur le binaire puis 10 sur l’hexadécimal. Chaque bonne réponse vaut 1 point : la note finale est sur 20.</p></div><span class="step-number" aria-hidden="true" data-step="04"></span></header>
+        <header class="section-head"><div><p class="kicker">04 · S’entraîner</p><h2>25 exercices : 20 conversions, 5 situations</h2><p class="section-intro">10 exercices sur le binaire, 10 sur l’hexadécimal, puis 5 situations de la vie réelle.<br>« Vérifier » te dit si ta réponse est juste. Après une erreur, tu reçois un indice ; après deux, la correction.<br>Chaque bonne réponse vaut 1 point, sauf si tu as vu sa correction avant de la trouver.<br>Les 25 points sont ramenés sur 20.</p></div><span class="step-number" aria-hidden="true" data-step="04"></span></header>
         <form id="exercise-form" novalidate>
-          <div class="subnav" aria-label="Filtrer les exercices"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">Tous · 20</button><button class="filter-button" type="button" data-filter="binary" aria-pressed="false">Binaire · 10</button><button class="filter-button" type="button" data-filter="hex" aria-pressed="false">Hexadécimal · 10</button></div>
+          <div class="subnav" aria-label="Filtrer les exercices"><button class="filter-button" type="button" data-filter="all" aria-pressed="true">Tous · 25</button><button class="filter-button" type="button" data-filter="binary" aria-pressed="false">Binaire · 10</button><button class="filter-button" type="button" data-filter="hex" aria-pressed="false">Hexadécimal · 10</button><button class="filter-button" type="button" data-filter="situation" aria-pressed="false">En situation · 5</button></div>
           <div class="exercise-list" id="exercise-list"></div>
-          <div class="exercise-actions"><span class="answered-count" id="answered-count" aria-live="polite">0 réponse sur 20</span><button class="button primary" type="submit">Corriger et calculer ma note</button></div>
+          <div class="exercise-actions"><span class="answered-count" id="answered-count" aria-live="polite">0 réponse sur 25</span><button class="button primary" type="submit">Corriger et calculer ma note</button></div>
         </form>
       </div>
     </section>
@@ -1758,7 +1768,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
           </div></fieldset>
           <div class="result-panel" id="result-panel" aria-live="polite">
             <div class="score-ring" id="score-ring"><div class="score-value"><span id="score-value">0/20</span><small>Note obtenue</small></div></div>
-            <div><span class="mastery" id="mastery-label">À compléter</span><h3 id="result-title" style="margin-top:.8rem">Ton bilan apparaîtra ici</h3><p id="result-message"></p><p id="self-comparison"></p></div>
+            <div><span class="mastery" id="mastery-label">À compléter</span><h3 id="result-title" style="margin-top:.8rem">Ton bilan apparaîtra ici</h3><p id="result-message"></p><p id="result-points" class="result-lines"></p><p id="self-comparison"></p></div>
           </div>
           <div class="mastery-scale" aria-label="Échelle des niveaux de maîtrise">
             <div class="mastery-step" data-mastery="insufficient"><strong>0–4</strong><br>Maîtrise insuffisante</div><div class="mastery-step" data-mastery="fragile"><strong>5–9</strong><br>Maîtrise fragile</div><div class="mastery-step" data-mastery="satisfactory"><strong>10–14</strong><br>Maîtrise satisfaisante</div><div class="mastery-step" data-mastery="very-good"><strong>15–20</strong><br>Très bonne maîtrise</div>
@@ -1827,14 +1837,37 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       { id:'h7', group:'hex', level:'Approfondissement', prompt:'Écris AC₁₆ en binaire sur 8 bits.', answer:'10101100', hint:'A = 1010 et C = 1100.', correction:'A correspond à 1010 et C à 1100. En les accolant : AC₁₆ = 10101100₂.' },
       { id:'h8', group:'hex', level:'Raisonnement', prompt:'Écris 01111011₂ en hexadécimal.', answer:'7B', hint:'Découpe en deux paquets : 0111 et 1011.', correction:'0111₂ = 7 et 1011₂ = 11, soit B. Donc 01111011₂ = 7B₁₆.' },
       { id:'h9', group:'hex', level:'Raisonnement', prompt:'Convertis FFF₁₆ en décimal.', answer:'4095', hint:'Calcule 15×256 + 15×16 + 15.', correction:'FFF₁₆ = 15×16² + 15×16 + 15 = 3840 + 240 + 15 = 4095₁₀.' },
-      { id:'h10', group:'hex', level:'Défi', prompt:'Écris 60₁₀ en hexadécimal.', answer:'3C', hint:'60 = 3×16 + 12 et 12 s’écrit C.', correction:'60 ÷ 16 donne 3 reste 12. Comme 12 = C, la réponse est 3C₁₆.' }
+      { id:'h10', group:'hex', level:'Défi', prompt:'Écris 60₁₀ en hexadécimal.', answer:'3C', hint:'60 = 3×16 + 12 et 12 s’écrit C.', correction:'60 ÷ 16 donne 3 reste 12. Comme 12 = C, la réponse est 3C₁₆.' },
+      { id:'s1', group:'situation', level:'Une couleur', context:'Sur un site web, le titre est écrit avec la couleur <b>#1E90FF</b>.<br>Le code se lit par paires : <b>1E</b> pour le rouge, <b>90</b> pour le vert, <b>FF</b> pour le bleu.', prompt:'Combien vaut le vert, 90₁₆, en décimal ?', answer:'144', hint:'Le 9 pèse 16 : calcule 9×16 + 0.', correction:'90₁₆ = 9×16 + 0 = 144.<br>Le vert vaut 144 sur 255 ; le bleu, FF, vaut 255 : c’est un bleu vif.' },
+      { id:'s2', group:'situation', level:'Une adresse', context:'La box de la maison a l’adresse <b>192.168.1.254</b>.<br>Chaque nombre d’une adresse tient sur 1 octet.', prompt:'Écris le dernier nombre, 254, en binaire sur 8 bits.', answer:'11111110', hint:'254 = 255 − 1 : tous les bits valent 1, sauf celui de poids 1.', correction:'255 = 11111111₂.<br>254 vaut un de moins : le bit de poids 1 passe à 0.<br>254₁₀ = 11111110₂.' },
+      { id:'s3', group:'situation', level:'Un caractère', context:'Dans la table ASCII (le code des caractères), la lettre « K » porte le numéro <b>75</b>.', prompt:'Écris ce numéro en hexadécimal.', answer:'4B', hint:'75 = 4×16 + 11, et 11 s’écrit B.', correction:'75 ÷ 16 donne 4, reste 11.<br>11 s’écrit B.<br>« K » = 75₁₀ = 4B₁₆.' },
+      { id:'s4', group:'situation', level:'Une LED', context:'Une carte Arduino règle la luminosité d’une LED (diode électroluminescente) avec un nombre de 0 (éteinte) à 255 (pleine lumière).<br>Le programme envoie l’octet <b>11000000₂</b>.', prompt:'Quel nombre décimal reçoit la LED ?', answer:'192', hint:'Les deux bits à 1 ont les poids 128 et 64.', correction:'11000000₂ = 128 + 64 = 192.<br>192 sur 255, c’est environ les trois quarts : la LED brille fort, sans être au maximum.' },
+      { id:'s5', group:'situation', level:'Un capteur', context:'La station d’alerte cyclonique envoie l’humidité de l’air sur 1 octet.<br>Elle transmet <b>52₁₆</b>.', prompt:'Quelle humidité a-t-elle mesurée, en pour cent ?<br>Écris seulement le nombre.', answer:'82', hint:'Le 5 pèse 16 : calcule 5×16 + 2.', correction:'52₁₆ = 5×16 + 2 = 82.<br>La station a mesuré 82 pour cent d’humidité : un air très humide, fréquent en Martinique.' }
     ];
+    const GROUP_LABELS = { binary:'Binaire', hex:'Hexadécimal', situation:'En situation' };
 
-    const gradeAnswers = (answers = {}) => {
-      // Les zéros de tête ne changent pas un nombre : 00001001 vaut 1001, 05 vaut 5.
-      const significant = (value) => normalize(value).replace(/^0+(?=.)/, '');
-      const details = exercises.map((exercise) => ({ id: exercise.id, correct: significant(answers[exercise.id]) === significant(exercise.answer), given: normalize(answers[exercise.id]), expected: exercise.answer }));
-      return { score: details.filter((detail) => detail.correct).length, details };
+    // Les zéros de tête ne changent pas un nombre : 00001001 vaut 1001, 05 vaut 5.
+    const significant = (value) => normalize(value).replace(/^0+(?=.)/, '');
+    const isCorrect = (exercise, value) => !!normalize(value) && significant(value) === significant(exercise.answer);
+    // Une bonne réponse vaut 1 point, sauf si l’élève a vu sa correction (deux erreurs à « Vérifier ») avant de la trouver.
+    // Les points sur 25 sont ramenés sur 20, au dixième.
+    const gradeAnswers = (answers = {}, checks = {}) => {
+      const details = exercises.map((exercise) => {
+        const correct = isCorrect(exercise, answers[exercise.id]), seen = !!checks[exercise.id]?.seen;
+        return { id: exercise.id, correct, seen, counted: correct && !seen, given: normalize(answers[exercise.id]), expected: exercise.answer };
+      });
+      const points = details.filter((detail) => detail.counted).length, total = exercises.length;
+      const firstTry = exercises.filter((exercise) => checks[exercise.id]?.first === true).length;
+      return { points, total, score: Math.round(points * 200 / total) / 10, firstTry, seen: details.filter((detail) => detail.seen).length, details };
+    };
+    // Ce que dit « Vérifier » : le verdict, et l’aide qui suit (indice après une erreur, correction après deux).
+    const verifyAnswer = (exercise, value, state = {}) => {
+      const next = { tries: state.tries || 0, first: state.first ?? null, seen: !!state.seen };
+      if (!normalize(value)) return { state: next, verdict: 'empty' };
+      if (isCorrect(exercise, value)) { if (next.first === null) next.first = true; return { state: next, verdict: 'right' }; }
+      next.tries += 1; if (next.first === null) next.first = false;
+      if (next.tries >= 2) next.seen = true;
+      return { state: next, verdict: next.tries >= 2 ? 'correction' : 'hint' };
     };
     const masteryForScore = (score) => score < 5
       ? { key:'insufficient', label:'Maîtrise insuffisante', title:'Les bases sont à consolider', message:'Reprends le tableau des poids et utilise les manipulateurs avant de retenter les exercices.' }
@@ -1870,7 +1903,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       return `${total} s`;
     };
 
-    globalThis.ModuleNumeration = { binaryToDecimal, decimalToBinary, hexToDecimal, decimalToHex, exercises, gradeAnswers, masteryForScore, selfAssessmentMessage, clampByte, rgbToHex, textToBytes, downloadTime, formatDuration };
+    globalThis.ModuleNumeration = { binaryToDecimal, decimalToBinary, hexToDecimal, decimalToHex, exercises, gradeAnswers, verifyAnswer, isCorrect, masteryForScore, selfAssessmentMessage, clampByte, rgbToHex, textToBytes, downloadTime, formatDuration };
 
     function init() {
       const $ = (selector, root = document) => root.querySelector(selector);
@@ -1879,6 +1912,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       let saveEnabled = false;
       let currentBits = Array(8).fill(0);
       let lastScore = null;
+      let lastResult = null;
+      const checks = {};
 
       const safeStorage = {
         read() { try { return JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { return null; } },
@@ -1887,15 +1922,22 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       };
 
       function renderExercises() {
-        $('#exercise-list').innerHTML = exercises.map((exercise, index) => `
-          <article class="exercise" data-group="${exercise.group}" data-id="${exercise.id}">
-            <div class="exercise-meta"><span>${exercise.group === 'binary' ? 'Binaire' : 'Hexadécimal'} · ${exercise.level}</span><span>${index + 1}/20</span></div>
+        // Pas de gabarit imbriqué dans un autre : le lecteur de JavaScript des contrôles du dépôt (sans_modale.py) s'y perd.
+        $('#exercise-list').innerHTML = exercises.map((exercise, index) => {
+          const context = exercise.context ? '<p class="exercise-context" id="context-' + exercise.id + '">' + exercise.context + '</p>' : '';
+          const described = (exercise.context ? 'context-' + exercise.id + ' ' : '') + 'verdict-' + exercise.id + ' hint-' + exercise.id + ' correction-' + exercise.id;
+          return `
+          <article class="exercise${exercise.group === 'situation' ? ' situation' : ''}" data-group="${exercise.group}" data-id="${exercise.id}">
+            <div class="exercise-meta"><span>${GROUP_LABELS[exercise.group]} · ${exercise.level}</span><span>${index + 1}/${exercises.length}</span></div>
+            ${context}
             <label for="answer-${exercise.id}">${exercise.prompt}</label>
-            <input id="answer-${exercise.id}" name="${exercise.id}" type="text" inputmode="text" autocomplete="off" aria-describedby="hint-${exercise.id} correction-${exercise.id}">
-            <button class="hint-button" type="button" aria-expanded="false" aria-controls="hint-${exercise.id}">Voir un indice</button>
+            <input id="answer-${exercise.id}" name="${exercise.id}" type="text" inputmode="text" autocomplete="off" aria-describedby="${described}">
+            <div class="exercise-tools"><button class="check-button" type="button" data-verify="${exercise.id}">Vérifier</button><button class="hint-button" type="button" aria-expanded="false" aria-controls="hint-${exercise.id}">Voir un indice</button></div>
+            <p class="verdict" id="verdict-${exercise.id}" aria-live="polite"></p>
             <p class="hint" id="hint-${exercise.id}" hidden>${exercise.hint}</p>
             <p class="correction" id="correction-${exercise.id}" hidden></p>
-          </article>`).join('');
+          </article>`;
+        }).join('');
       }
 
       function updateBits() {
@@ -1930,6 +1972,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
         return {
           enabled: true,
           answers: Object.fromEntries(exercises.map((q) => [q.id, $(`#answer-${q.id}`).value])),
+          checks,
           selfEval: $('input[name="self-eval"]:checked')?.value || '',
           bits: currentBits,
           theme: document.documentElement.dataset.theme
@@ -1938,13 +1981,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       function persist() { if (saveEnabled) safeStorage.write(collectState()); }
       function updateAnswered() {
         const count = exercises.filter((q) => normalize($(`#answer-${q.id}`).value)).length;
-        $('#answered-count').textContent = `${count} réponse${count > 1 ? 's' : ''} sur 20`;
-        $('#progress-bar').style.width = `${count * 5}%`;
+        $('#answered-count').textContent = `${count} réponse${count > 1 ? 's' : ''} sur ${exercises.length}`;
+        $('#progress-bar').style.width = `${Math.round(count * 100 / exercises.length)}%`;
         persist();
       }
       function applyGrade() {
         const answers = Object.fromEntries(exercises.map((q) => [q.id, $(`#answer-${q.id}`).value]));
-        const result = gradeAnswers(answers);
+        const result = gradeAnswers(answers, checks);
         result.details.forEach((detail) => {
           const exercise = exercises.find((q) => q.id === detail.id);
           const card = $(`.exercise[data-id="${detail.id}"]`);
@@ -1953,8 +1996,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
           card.classList.add(detail.correct ? 'correct' : 'incorrect');
           correction.hidden = false;
           correction.className = `correction${detail.correct ? '' : ' wrong'}`;
-          correction.innerHTML = `<strong>${detail.correct ? 'Correct.' : `Réponse attendue : ${exercise.answer}.`}</strong> ${exercise.correction}`;
+          const verdictText = detail.counted ? 'Correct.' : detail.correct ? 'Juste, sans point : tu avais vu la correction.' : 'Réponse attendue : ' + exercise.answer + '.';
+          correction.innerHTML = `<strong>${verdictText}</strong><br>${exercise.correction}`;
         });
+        lastResult = result;
         showResult(result.score);
         persist();
         const bilan = $('#bilan');
@@ -1965,7 +2010,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
         lastScore = score;
         const mastery = masteryForScore(score);
         $('#result-panel').classList.add('visible');
-        $('#score-value').textContent = `${score}/20`;
+        $('#score-value').textContent = `${String(score).replace('.', ',')}/20`;
         $('#score-ring').style.setProperty('--score-angle', `${score * 18}deg`);
         $('#mastery-label').textContent = mastery.label;
         $('#result-title').textContent = mastery.title;
@@ -1973,12 +2018,48 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
         $$('.mastery-step').forEach((step) => step.classList.toggle('active', step.dataset.mastery === mastery.key));
         const self = $('input[name="self-eval"]:checked')?.value || '';
         $('#self-comparison').textContent = selfAssessmentMessage(self, score);
+        const r = lastResult;
+        $('#result-points').textContent = r ? `${r.points} point${r.points > 1 ? 's' : ''} sur ${r.total}, ramené${r.points > 1 ? 's' : ''} sur 20.`
+          + (r.firstTry ? `\nTrouvé${r.firstTry > 1 ? 's' : ''} du premier coup avec « Vérifier » : ${r.firstTry}.` : '')
+          + (r.seen ? `\nCorrection vue avant la réponse : ${r.seen} exercice${r.seen > 1 ? 's' : ''}, sans point.` : '') : '';
+      }
+      // « Vérifier », exercice par exercice
+      function verifyOne(id) {
+        const exercise = exercises.find((q) => q.id === id), card = $(`.exercise[data-id="${id}"]`), verdict = $(`#verdict-${id}`);
+        const { state, verdict: kind } = verifyAnswer(exercise, $(`#answer-${id}`).value, checks[id]);
+        if (kind === 'empty') { verdict.textContent = 'Écris d’abord ta réponse, puis clique sur « Vérifier ».'; verdict.className = 'verdict bad'; return; }
+        checks[id] = state;
+        card.classList.remove('correct', 'incorrect');
+        card.classList.add(kind === 'right' ? 'correct' : 'incorrect');
+        const correction = $(`#correction-${id}`);
+        if (kind === 'right') {
+          verdict.textContent = state.first && !state.tries ? '✔ Juste, du premier coup.' : '✔ Juste.'; verdict.className = 'verdict good';
+          correction.hidden = false; correction.className = 'correction';
+          correction.innerHTML = `<strong>${state.seen ? 'Juste. Tu avais vu la correction : cet exercice ne rapporte pas de point.' : 'La méthode :'}</strong><br>${exercise.correction}`;
+        } else if (kind === 'hint') {
+          verdict.textContent = '✘ Pas encore. Lis l’indice, puis corrige ta réponse.'; verdict.className = 'verdict bad';
+          const button = $(`.hint-button[aria-controls="hint-${id}"]`); button.setAttribute('aria-expanded', 'true'); button.textContent = 'Masquer l’indice'; $(`#hint-${id}`).hidden = false;
+        } else {
+          verdict.textContent = '✘ Pas encore. Lis la correction, puis écris la bonne réponse.'; verdict.className = 'verdict bad';
+          correction.hidden = false; correction.className = 'correction wrong';
+          correction.innerHTML = `<strong>Réponse attendue : ${exercise.answer}.</strong><br>${exercise.correction}<br>Cet exercice ne rapportera pas de point : tu as vu sa correction.`;
+        }
+        persist();
+      }
+      // Une réponse changée perd son verdict (règle d’or n°340) : la carte redevient neutre jusqu’au prochain « Vérifier ».
+      function clearVerdict(id) {
+        const verdict = $(`#verdict-${id}`); if (!verdict) return;
+        verdict.textContent = ''; verdict.className = 'verdict';
+        $(`.exercise[data-id="${id}"]`).classList.remove('correct', 'incorrect');
       }
       function resetAll() {
         $('#exercise-form').reset();
         $$('input[name="self-eval"]').forEach((input) => { input.checked = false; });
         $$('.exercise').forEach((card) => card.classList.remove('correct', 'incorrect'));
         $$('.correction, .hint').forEach((item) => { item.hidden = true; });
+        Object.keys(checks).forEach((id) => delete checks[id]); lastResult = null;
+        $$('.verdict').forEach((item) => { item.textContent = ''; item.className = 'verdict'; });
+        $('#result-points').textContent = '';
         $$('.hint-button').forEach((button) => { button.setAttribute('aria-expanded', 'false'); button.textContent = 'Voir un indice'; });
         currentBits = Array(8).fill(0); updateBits();
         $('#warmup-form').reset(); $('#warmup-feedback').textContent = ''; $('#warmup-feedback').className = 'feedback';
@@ -2008,11 +2089,14 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       });
       [['#conv-dec','dec'],['#conv-bin','bin'],['#conv-hex','hex']].forEach(([selector, source]) => $(selector).addEventListener('input', (event) => setConverter(event.target.value, source)));
       $('#exercise-list').addEventListener('click', (event) => {
+        const check = event.target.closest('.check-button'); if (check) { verifyOne(check.dataset.verify); return; }
         const button = event.target.closest('.hint-button'); if (!button) return;
         const hint = document.getElementById(button.getAttribute('aria-controls')); const open = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', String(!open)); button.textContent = open ? 'Voir un indice' : 'Masquer l’indice'; hint.hidden = open;
       });
-      $('#exercise-list').addEventListener('input', updateAnswered);
+      $('#exercise-list').addEventListener('input', (event) => { if (event.target.name) clearVerdict(event.target.name); updateAnswered(); });
+      // Entrée dans un champ vérifie cet exercice, au lieu d’envoyer toute la partie à la correction
+      $('#exercise-list').addEventListener('keydown', (event) => { if (event.key === 'Enter' && event.target.name) { event.preventDefault(); verifyOne(event.target.name); } });
       $('#exercise-form').addEventListener('submit', (event) => { event.preventDefault(); applyGrade(); });
       $$('.filter-button').forEach((button) => button.addEventListener('click', () => {
         $$('.filter-button').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
@@ -2109,6 +2193,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       if (saved?.enabled) {
         saveEnabled = true; $('#save-toggle').checked = true;
         exercises.forEach((q) => { if (saved.answers?.[q.id] != null) $(`#answer-${q.id}`).value = saved.answers[q.id]; });
+        if (saved.checks && typeof saved.checks === 'object') exercises.forEach((q) => {
+          const c = saved.checks[q.id]; if (!c) return;
+          checks[q.id] = { tries: Number(c.tries) || 0, first: c.first === true ? true : c.first === false ? false : null, seen: !!c.seen };
+          if (checks[q.id].seen) { const correction = $(`#correction-${q.id}`); correction.hidden = false; correction.className = 'correction wrong'; correction.innerHTML = `<strong>Réponse attendue : ${q.answer}.</strong><br>${q.correction}<br>Cet exercice ne rapportera pas de point : tu as vu sa correction.`; }
+        });
         if (saved.selfEval) { const choice = $(`input[name="self-eval"][value="${saved.selfEval}"]`); if (choice) choice.checked = true; }
         if (Array.isArray(saved.bits) && saved.bits.length === 8) currentBits = saved.bits.map((bit) => bit ? 1 : 0);
         if (saved.theme === 'dark') { document.documentElement.dataset.theme = 'dark'; $('#theme-toggle').setAttribute('aria-label', 'Activer le mode clair'); }

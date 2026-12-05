@@ -9,7 +9,39 @@ Ce rapport ne déclare **que des tests réellement exécutés**. Le banc se rejo
 python3 tests_3e_C4.5_binaire_hexadecimal.py     # Playwright + Chromium ; sortie 2 si Playwright manque (n°299)
 ```
 
-## Résultat du banc : 47 / 47 points justes
+## Mise à jour du 05/12/2026 — « Vérifier », 5 situations, lien depuis la station
+
+Choix de Pascal du 05/12/2026 (« 1a 2a 3abc 4a »).
+
+- **Un bouton « Vérifier » par exercice.** Juste : « ✔ Juste » et la méthode. Faux une fois : « ✘ Pas encore » et
+  l'indice s'ouvre. Faux deux fois : la correction s'ouvre. Une réponse changée perd son verdict (n°340). Entrée dans
+  un champ vérifie cet exercice seul.
+- **La note reste honnête.** Une bonne réponse vaut 1 point, sauf si l'élève a vu sa correction avant de la trouver.
+  Les 25 points sont ramenés sur 20, au dixième (22 points → 17,6 / 20). Le bilan dit aussi combien d'exercices ont été
+  trouvés du premier coup.
+- **5 exercices en situation**, le contexte au-dessus de la question : la couleur d'un site (#1E90FF), l'adresse d'une
+  box (192.168.1.254), une lettre de la table ASCII (« K »), une LED d'Arduino (11000000₂), l'humidité envoyée par la
+  station (52₁₆).
+- **L'activité 4 de la station** (`3e_C4.3`, séance 3) renvoie à la page, sous son critère de réussite.
+
+**Banc : 57 / 57 avec le moteur corrigé de la PR #1107 ; 55 / 57 sur `main` tant qu'elle n'est pas fusionnée** — les
+deux points restants sont « le bilan n'écrit pas « Ta mission : 0 étoile sur 0 » », à 390 et à 1 280 px.
+
+| Contrôle (05/12/2026) | Sortie | Périmètre |
+|---|---|---|
+| les 57 `controle_*.py` | 51 à 0 ; 6 à 1, les mêmes que sur `main` (`bonus_corrige`, `hierarchie`, `marqueurs`, `sauvegarde_locale` — l'atelier CAO —, `sigles_expliques`, `unites` — « 12 V » de la station, déjà là) | tout le dépôt |
+| `controle_axe.mjs` · `controle_page_ouverte.mjs --axe` (page et station) | 0 · 0 | |
+| `controle_contraste_liens.mjs` · `controle_impression.mjs` · `controle_hors_ligne.mjs` · `controle_verrous.mjs` | 0 | le dossier |
+| `controle_squelette.mjs` sur la station | 0 | |
+| `mode_mission/banc_generique.mjs` (page et station) · `banc_effacement.mjs` | 0 · 0 | |
+| `audit_aeration.py --strict` · `controle_consignes_a_la_ligne.py --strict` · `controle_sigles_expliques.py` | 0 | la page |
+| banc de l'index | 31 / 31 | |
+| `mesurer_impression.py` | 8 pages vierge (7 avant), 9 avec les corrections ; plus grand blanc 6 % ; aucun titre seul | |
+
+Un défaut trouvé en route et corrigé : deux gabarits de texte imbriqués (`` ` `` dans `` ` ``) faisaient planter le
+lecteur de JavaScript des contrôles (`sans_modale.py`, « expression régulière non fermée ») ; écrits autrement.
+
+## Résultat du banc du 04/12/2026 : 47 / 47 points justes
 
 | Ce que le banc vérifie | Résultat |
 |---|---|
