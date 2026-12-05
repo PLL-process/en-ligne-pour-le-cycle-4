@@ -1,0 +1,67 @@
+{
+ "commentaire": "La voix de l'animation « Ce qu'un site voit de toi, sans rien te demander » : celle des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : une adresse se dit « 192 point 168 » (la phonétisation automatique disait « cent quatre-vingt-douze mille »), « millisecondes » s'écrit « milli-secondes » (elle disait « millizgonde »), « ping », « box », « cookie » et les deux messages en anglais s'écrivent comme ils se disent, et le calcul de l'aller-retour est écrit en mots (« fois », « égale », « divisé par »). Générateur : _outils/animation_scenes/voix.py.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "verification": "les deux empreintes ont été recalculées le 04/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json)"
+ },
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "chaine_audio": {
+  "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+  "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+  "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+  "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+ },
+ "prises": {
+  "etat": "PRODUITES LE 04/12/2026, NON ÉCOUTÉES : à faire écouter à Pascal.",
+  "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "À Fort-de-France, tu ouvres un site sur ton téléphone. Tu ne tapes rien, tu n'as pas de compte. Pourtant, le site reçoit déjà des informations."
+  },
+  {
+   "n": 2,
+   "dit": "Pour te répondre, le site a besoin d'une adresse. Il reçoit l'adresse publique de ta box : ici, 203.0.113.7.",
+   "envoye": "Pour te répondre, le site a besoin d'une adresse. Il reçoit l'adresse publique de ta boxe : ici, 203 point 0 point 113 point 7."
+  },
+  {
+   "n": 3,
+   "dit": "Avec cette seule adresse, que peut savoir le site ? Choisis ta réponse avant de continuer."
+  },
+  {
+   "n": 4,
+   "dit": "L'adresse publique dit quel fournisseur d'accès à Internet tu utilises, et une zone approximative. Elle ne dit ni ton nom, ni ta rue. La zone est parfois fausse : une autre commune."
+  },
+  {
+   "n": 5,
+   "dit": "Ton navigateur ajoute sa carte de visite : son nom, le modèle de l'appareil, la langue, la taille de l'écran. Mises ensemble, ces informations te distinguent des autres visiteurs."
+  },
+  {
+   "n": 6,
+   "dit": "Le site peut aussi déposer un petit fichier dans ton navigateur : un témoin de connexion, ou cookie. À ta prochaine visite, il te reconnaît.",
+   "envoye": "Le site peut aussi déposer un petit fichier dans ton navigateur : un témoin de connexion, ou couki. À ta prochaine visite, il te reconnaît."
+  },
+  {
+   "n": 7,
+   "dit": "En Martinique, la loi européenne s'applique : le site doit demander ton accord. Tu peux le donner seul à partir de 15 ans, comme partout en France. En Autriche : 14 ans. En Allemagne : 16 ans."
+  },
+  {
+   "n": 8,
+   "dit": "Sans rien taper, tu laisses déjà des traces : l'adresse publique de ta box, la carte de visite de ton navigateur, les témoins de connexion. Refuser les témoins inutiles, c'est ton droit.",
+   "envoye": "Sans rien taper, tu laisses déjà des traces : l'adresse publique de ta boxe, la carte de visite de ton navigateur, les témoins de connexion. Refuser les témoins inutiles, c'est ton droit."
+  }
+ ]
+}

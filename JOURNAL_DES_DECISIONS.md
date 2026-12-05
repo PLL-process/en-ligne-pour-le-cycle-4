@@ -41401,3 +41401,35 @@ collège, sous Safari et sur tablette ; l'impression hors Chromium.
 
 **Ce qui a été touché (n°302).** Thème 2 seulement : `4e_C4.1` (page, film, affiche, générateur, banc, sources,
 manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+## 04/12/2026 (suite) — La voix des quatre animations réseau (thèmes 1 et 2, `_outils/`)
+
+**Ce qui manquait.** La PR #1092 a livré les quatre animations sans voix : le modèle SIWIS n'était pas sur le poste
+de la session. Il vient de la même archive que pour le lampadaire et le jardin (version « tts-models » du dépôt
+GitHub k2-fsa/sherpa-onnx) : téléchargée le 04/12/2026, ses deux empreintes sont celles de
+`5e_C4.1/_generation/voix_chaines/voix.json`. Le modèle reste hors du dépôt.
+
+**Ce qui est livré.** `_outils/animation_scenes/voix.py` : la voix d'une animation « par scènes », avec les réglages
+et la chaîne audio du lampadaire (SIWIS medium, vitesse 1.15, silences coupés puis marges, -16 LUFS, Opus et MP3).
+Il refuse un « dit » qui n'est plus la phrase de la fiche, et un modèle d'une autre empreinte. 34 étapes, 68
+fichiers, 4 Mo en tout : `Audio/` de 5e_C4.7, 3e_C4.7, 4e_C4.7 et 4e_C1.4. Le crédit « Voix de synthèse : SIWIS
+(CC BY 4.0) » s'affiche sous chaque animation.
+
+**La prononciation, relue avant la prise** (`voix.py --phonemes`). La phonétisation automatique disait
+« 192.168.10.40 » « cent quatre-vingt-douze mille cent soixante-huit… », « millisecondes » « millizgonde », et
+sautait le « = » du calcul. Les adresses s'écrivent pour la voix « 192 point 168 point 10 point 40 »,
+« millisecondes » « milli-secondes », le calcul en mots ; « ping », « box », « cookie », « Reply from » et « Request
+timed out » s'écrivent comme ils se disent. Le texte affiché ne change pas. Tableau : `_outils/animation_scenes/README.md`.
+
+**Ce qui a tourné.** `mesurer_voix.py` (qui lit désormais aussi les animations par scènes) : 143 à 153 mots/min en
+moyenne pour les quatre, dans la cible de 140 à 170 ; six étapes courtes entre 176 et 182. Volume mesuré sur un
+fichier par animation : de -15,7 à -16,6 LUFS. `banc_lecteur.py` sur les quatre lots : chaque étape a ses deux
+fichiers, les animations se parcourent à 1 280 et 390 px et sous « moins de mouvement ». `poser.py --verifier` : 4
+animations à jour. Bancs des quatre lots et contrôles de `_outils/` rejoués, comparés à `main`.
+
+**Non vérifié.** L'écoute : **aucune prise n'est écoutée** (`voix.json`, « prises »). Seule l'écoute de Pascal les
+valide ; une étape qui sonne mal se refait seule (`voix.py <dossier> --scene N`).
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/` (`voix.py`, moteur, poseur, README),
+`_outils/mesurer_voix.py` ; `Audio/`, `voix.json`, fiche, page et sources de `5e_C4.7`, `3e_C4.7`, `4e_C4.7`
+(thème 2) et `4e_C1.4` (thème 1) ; ce journal, l'index et l'audit régénérés.

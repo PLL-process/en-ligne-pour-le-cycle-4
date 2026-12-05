@@ -1,0 +1,74 @@
+{
+ "commentaire": "La voix de l'animation « Pourquoi ça « lague » ? L'aller-retour d'un message » : celle des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : une adresse se dit « 192 point 168 » (la phonétisation automatique disait « cent quatre-vingt-douze mille »), « millisecondes » s'écrit « milli-secondes » (elle disait « millizgonde »), « ping », « box », « cookie » et les deux messages en anglais s'écrivent comme ils se disent, et le calcul de l'aller-retour est écrit en mots (« fois », « égale », « divisé par »). Générateur : _outils/animation_scenes/voix.py.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "verification": "les deux empreintes ont été recalculées le 04/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json)"
+ },
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "chaine_audio": {
+  "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+  "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+  "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+  "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+ },
+ "prises": {
+  "etat": "PRODUITES LE 04/12/2026, NON ÉCOUTÉES : à faire écouter à Pascal.",
+  "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "À Sainte-Luce, Maëlle clique sur un lien. Son message part vers un serveur, à Paris. La réponse revient jusqu'à elle. C'est un aller-retour."
+  },
+  {
+   "n": 2,
+   "dit": "Dans le câble sous-marin, le message est de la lumière qui court dans une fibre de verre. Elle parcourt environ 200 000 kilomètres par seconde."
+  },
+  {
+   "n": 3,
+   "dit": "Paris est à environ 6 900 kilomètres. Combien de temps dure l'aller-retour, au minimum ? Choisis ta réponse avant de continuer."
+  },
+  {
+   "n": 4,
+   "dit": "Aller-retour : 2 × 6 900 = 13 800 kilomètres. 13 800 ÷ 200 000 = 0,069 seconde. Soit 69 millisecondes : 69 millièmes de seconde.",
+   "envoye": "Aller-retour : 2 fois 6900 égale 13800 kilomètres. 13800 divisé par 200000 égale zéro virgule zéro soixante-neuf seconde. Soit 69 milli-secondes : 69 millièmes de seconde."
+  },
+  {
+   "n": 5,
+   "dit": "Le câble ne va pas tout droit, et chaque routeur traversé fait attendre un peu. Le temps mesuré est donc plus grand que 69 millisecondes. Ce temps s'appelle la latence.",
+   "envoye": "Le câble ne va pas tout droit, et chaque routeur traversé fait attendre un peu. Le temps mesuré est donc plus grand que 69 milli-secondes. Ce temps s'appelle la latence."
+  },
+  {
+   "n": 6,
+   "dit": "Plus on est loin du serveur, plus l'aller-retour est long. Depuis Lyon, en France : 4 millisecondes. Depuis la Martinique : 69. Depuis Sydney, en Australie : 170.",
+   "envoye": "Plus on est loin du serveur, plus l'aller-retour est long. Depuis Lyon, en France : 4 milli-secondes. Depuis la Martinique : 69. Depuis Sydney, en Australie : 170."
+  },
+  {
+   "n": 7,
+   "dit": "Depuis la Martinique, un serveur à Miami, aux États-Unis, répond en 23 millisecondes au minimum. À Paris : 69. À Tokyo : 140. Les services en ligne installent donc des serveurs sur plusieurs continents.",
+   "envoye": "Depuis la Martinique, un serveur à Miami, aux États-Unis, répond en 23 milli-secondes au minimum. À Paris : 69. À Tokyo : 140. Les services en ligne installent donc des serveurs sur plusieurs continents."
+  },
+  {
+   "n": 8,
+   "dit": "Des repères. Moins de 30 millisecondes : on ne sent rien. De 30 à 150 : un léger retard. Plus de 150 : dans un jeu ou un appel vidéo, la réponse arrive en retard. On dit que ça « lague ».",
+   "envoye": "Des repères. Moins de 30 milli-secondes : on ne sent rien. De 30 à 150 : un léger retard. Plus de 150 : dans un jeu ou un appel vidéo, la réponse arrive en retard. On dit que ça « lague »."
+  },
+  {
+   "n": 9,
+   "dit": "La latence est le temps d'un aller-retour, en millisecondes. Elle grandit avec la distance. Ce n'est pas le débit : le débit, c'est la quantité de données qui passe chaque seconde.",
+   "envoye": "La latence est le temps d'un aller-retour, en milli-secondes. Elle grandit avec la distance. Ce n'est pas le débit : le débit, c'est la quantité de données qui passe chaque seconde."
+  }
+ ]
+}
