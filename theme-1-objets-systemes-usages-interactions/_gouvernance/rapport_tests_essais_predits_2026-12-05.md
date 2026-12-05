@@ -1,6 +1,6 @@
 # Rapport de tests — essais prédits et freins, thème 1 (05/12/2026)
 
-Branche `fable/theme-1/essais-predits-audit-chatgpt`, partie de `main` (0c6a36e, après #1097). Chromium (Playwright),
+Branche `fable/theme-1/essais-predits-audit-chatgpt`, partie de `main` (8235cc0, après #1097 et #1098). Chromium (Playwright),
 axe-core 4.10.2. Moteur commun : `_outils/essai_predit/`, inchangé par ce lot.
 
 ## Pages du lot
@@ -16,7 +16,7 @@ axe-core 4.10.2. Moteur commun : `_outils/essai_predit/`, inchangé par ce lot.
 
 | Contrôle ou banc | Sortie | Périmètre |
 |---|---|---|
-| `python3 _outils/controle_essai_predit.py` | 0 | 416 pages lues, 9 avec le moteur (les 5 du thème 2, les 3 de ce lot, le moteur à jour) |
+| `python3 _outils/controle_essai_predit.py` | 0 | 416 pages lues, 12 avec le moteur (5 du thème 2, 4 du thème 3, les 3 de ce lot), le moteur à jour partout ; la page des freins n'en porte plus (posé sans essai, retiré) |
 | `node _outils/essai_predit/banc_essai_predit.mjs <3 pages>` | 0 | 3 figures jouées à 1 280 et 390 px (mouvement réduit à 390), rechargement, impression, erreurs de console, plus petite lettre ≥ 10 px ; à Hangzhou, le banc appuie sur les boutons du dessin |
 | film des freins, au navigateur : « Arrêt au premier contact » sur les patins et le tambour | — | le film s'arrête à 1,458 s (35 images sur 24 par seconde), la phrase s'affiche, « ▶ Reprendre le film » repart jusqu'à la fin ; aucune erreur de console |
 | bancs n°311 des quatre séquences, lancés dans leur dossier | 0 | 34 / 34 chacun |
