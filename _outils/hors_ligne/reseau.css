@@ -1,0 +1,19 @@
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
