@@ -4483,7 +4483,7 @@ body.ms details.epingle{display:none!important}
 </fieldset></div>
 
       <h4>d) Une entrée sans capteur</h4>
-      <label for="a1_just" style="display:block">Le programme a <b>deux</b> entrées : l'humidité et l'heure. La première vient d'un capteur, la seconde non. Explique en quelques lignes pourquoi l'heure est quand même une <b>entrée</b> du système — et ce qui se passerait si on la retirait.</label>
+      <label for="a1_just" style="display:block">Le programme a <b>deux</b> entrées : l'humidité et l'heure.<br>La première vient d'un capteur, la seconde non.<br>① Explique pourquoi l'heure est quand même une <b>entrée</b> du système.<br>② Dis ce qui se passerait si on la retirait.</label>
       <textarea id="a1_just" placeholder="L'heure est une entrée parce que…"></textarea>
       <details class="etayage">
         <summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4861,7 +4861,7 @@ heure = <span class="num">8</span>
 </fieldset></div>
 
       <h4>b) Mon journal d'exécution</h4>
-      <label for="a3_journal" style="display:block">Note ce que tu as <b>fait</b> et ce que tu as <b>vu</b> : les valeurs que tu as essayées, ce que la console a affiché, et ce qui t'a surpris. Pas « ça marche » — des valeurs et des résultats.</label>
+      <label for="a3_journal" style="display:block">Note ce que tu as <b>fait</b> et ce que tu as <b>vu</b> :<br>① les valeurs que tu as essayées ;<br>② ce que la console a affiché ;<br>③ ce qui t'a surpris.<br>Pas « ça marche » : des valeurs et des résultats.</label>
       <textarea id="a3_journal" style="min-height:110px" placeholder="J'ai mis H = … et heure = … , la console a affiché …&#10;Puis j'ai essayé …&#10;Ce qui m'a surpris : …"></textarea>
       <details class="etayage">
         <summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -4990,7 +4990,7 @@ heure = <span class="num">8</span>
   <div class="qcm-option"><input type="radio" name="a4_o6" id="a4_o6__3" value="pompe OFF, avec une alerte à l&#x27;écran" data-pourquoi="Relis les deux lignes de l'écran du banc : y vois-tu un message d'alerte ?"><label for="a4_o6__3">pompe OFF, avec une alerte à l'écran</label></div>
 </fieldset></td></tr>
       </table>
-      <p style="font-size:.9em;color:var(--sub)">Le banc d'essai de cette page accepte la <b>valeur exacte</b> : c'est ce qui permet de viser 39 puis 40 sans trembler, et d'écrire <b>250</b> pour l'essai 6 — ce que renvoie un capteur débranché. <br>Le banc coche ✔ chaque essai du tableau que tu as réellement exécuté.</p>
+      <p style="font-size:.9em;color:var(--sub)">Le banc d'essai de cette page accepte la <b>valeur exacte</b>.<br>Tu peux viser 39 puis 40 sans trembler.<br>Pour l'essai 6, écris <b>250</b> : c'est ce que renvoie un capteur débranché. <br>Le banc coche ✔ chaque essai du tableau que tu as réellement exécuté.</p>
 
       <h4>c) Deux questions de méthode</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a4_m1" data-melange="1">
@@ -5642,7 +5642,7 @@ pompe_allumee = <span class="kw">False</span>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">chercher un bug dans le code alors qu'il n'y en a pas ; écrire <code>SINON éteindre</code> à la place du troisième cas, ce qui supprime la bande morte — le tremblement ne le montre pas, la vraie matinée si ; inverser les seuils (allumer à 45, éteindre à 35) — le système devient alors instable au lieu de se calmer ; croire le programme juste parce qu'il passe le tremblement ; corriger sans re-tester.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> <b>mettre au point</b> = observer l'écart, en trouver la cause, corriger, <b>re-tester dans les mêmes conditions</b> — on exécute l'ancien et le nouveau programme sur la même mesure. Un programme peut être <b>juste et inutilisable</b> : la pompe qui s'affole n'est pas un bug, c'est une règle mal choisie. L'<b>hystérésis</b> (deux seuils et une bande morte) stabilise une décision près d'une frontière — au prix d'une mémoire de l'état.</div>
-    <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes sur 5, un diagnostic qui nomme au moins deux conséquences concrètes, un programme construit dans l'atelier qui passe ses <b>deux essais</b> (au plus un basculement sur le tremblement ; sur la vraie matinée, la pompe s'allume quand le sol sèche, reste allumée dans la bande et s'éteint une fois le sol humide), les deux compteurs relevés, et la démonstration dans l'atelier : ✔ programme de départ affolé, ✔ ton programme calme, sur le même tremblement.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b><br>① 5 réponses justes sur 5 ;<br>② un diagnostic qui nomme au moins deux conséquences concrètes ;<br>③ ton programme, construit dans l'atelier, passe ses <b>deux essais</b> ;<br>④ les deux compteurs relevés ;<br>⑤ la démonstration dans l'atelier : ✔ programme de départ affolé, ✔ ton programme calme, sur le même tremblement.<details class="repli-lecture"><summary>Les deux essais de ③, en détail</summary><p>Sur le tremblement : au plus un basculement.<br>Sur la vraie matinée : la pompe s'allume quand le sol sèche, reste allumée dans la bande, et s'éteint une fois le sol humide.</p></details></div>
   </div>
 
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4">Séance 4 — Vérifier et réinvestir ›</button></p>
@@ -5729,7 +5729,7 @@ pompe_allumee = <span class="kw">False</span>
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-jardin-memoire">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils, allumer si H &lt; 35, éteindre si H &gt; 45. Journée A : 30 → 40 %. Journée B : 50 → 40 %.
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils.<br>Allumer si H &lt; 35 ; éteindre si H &gt; 45.<br>Journée A : 30 → 40 %.<br>Journée B : 50 → 40 %.
     <br><b>À 40 % dans les deux cas, pourquoi la pompe reste-t-elle allumée dans la journée A et éteinte dans la journée B&nbsp;?</b></p>
     <label for="ep-jardin-memoire-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-jardin-memoire-rep" rows="4"></textarea>
@@ -5807,7 +5807,7 @@ pompe_allumee = <span class="kw">False</span>
       <div><b>Production attendue :</b> les deux chaînes du lampadaire (cinq étiquettes posées), puis son programme, écrit <b>sans squelette</b>.</div>
       <div><b>Ressources :</b> ce que tu viens d'écrire — et l'éditeur Python de la page, qui simule le lampadaire pendant une nuit.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> un <b>lampadaire</b> de la cour doit s'allumer quand la nuit tombe et s'éteindre au petit jour. Il est équipé d'un capteur de luminosité qui renvoie L, de 0 (nuit noire) à 100 (plein soleil). Le même problème de clignotement se poserait au crépuscule.<br><b>D'abord</b>, pose les cinq étiquettes dans le schéma de ses deux chaînes (2 à 3 minutes).<br><b>Ensuite, son programme :</b><br>① <b>Écris son programme</b> dans l'éditeur Python ci-dessous. Aucun squelette cette fois&nbsp;: c'est à toi de choisir la structure — et les valeurs.<br>② Clique sur ▶&nbsp;Exécuter&nbsp;: la page joue une nuit entière, de 18&nbsp;h&nbsp;30 à 6&nbsp;h&nbsp;45, et la console dit chaque fois que le lampadaire s'allume ou s'éteint, puis le bilan.<br>③ Nomme ton fichier <code>4e-LAMPADAIRE-TON NOM</code>.<br>④ Télécharge-le (geste 3).</div>
+    <div class="consigne"><b>Consigne :</b> un <b>lampadaire</b> de la cour doit s'allumer quand la nuit tombe et s'éteindre au petit jour.<br>Son capteur de luminosité renvoie L, de 0 (nuit noire) à 100 (plein soleil).<br>Au crépuscule, il clignoterait comme la pompe.<br><b>D'abord</b>, pose les cinq étiquettes dans le schéma de ses deux chaînes (2 à 3 minutes).<br><b>Ensuite, son programme :</b><br>① <b>Écris son programme</b> dans l'éditeur Python ci-dessous. Aucun squelette cette fois&nbsp;: à toi de choisir la structure et les valeurs.<br>② Clique sur ▶&nbsp;Exécuter&nbsp;: la page joue une nuit entière, de 18&nbsp;h&nbsp;30 à 6&nbsp;h&nbsp;45.<br>La console dit quand le lampadaire s'allume ou s'éteint, puis le bilan.<br>③ Nomme ton fichier <code>4e-LAMPADAIRE-TON NOM</code>.<br>④ Télécharge-le (geste 3).</div>
     <div class="exo">
       <!-- Pascal, 19/11/2026 (« Ok » à la proposition) : avant de programmer, l'élève retrouve seul les deux chaînes sur
            un objet nouveau (n°330) — cinq étiquettes, deux à trois minutes, pour rester dans les 55 minutes. -->
@@ -6029,11 +6029,34 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
 
 <section class="card">
   <h2>📝 Ce qu'il faut retenir de toute la séquence</h2>
-  <p><b>Concevoir</b>, c'est traduire une règle en variables, conditions et actions — et le faire d'abord <b>en dessin</b> : l'algorigramme dit la même chose que le code, en montrant la structure au lieu de l'écrire. <br>Trois formes suffisent : le terminal commence, le rectangle fait, le losange demande.</p>
-  <p><b>Écrire</b>, c'est poser les <b>réglages</b> en haut (les constantes), lire les <b>entrées</b> — qui ne viennent pas toutes d'un capteur : l'heure en est une —, puis décider. <br>Un <code>and</code> exige que tout soit vrai ; un <code>or</code> se contente d'une seule condition, et la confusion des deux ne fait pas planter le programme : elle le fait <b>mentir</b>.</p>
-  <p><b>Tester</b>, c'est écrire le résultat <b>attendu avant</b> l'exécution, puis comparer. Quatre familles d'essais : nominaux, <b>frontières</b>, exclusions, <b>absurdes</b>. Les frontières sont les seules à distinguer <code>&lt;</code> de <code>&lt;=</code>.</p>
-  <p><b>Mettre au point</b>, c'est observer un écart, en trouver la cause, corriger, <b>re-tester dans les mêmes conditions</b>. <br>Et c'est là qu'on apprend la chose la plus utile de l'année : <b>un programme peut être parfaitement juste et parfaitement inutilisable</b>. <br>La pompe qui s'affolait n'était pas un bug — c'était une règle mal choisie. <br>L'<b>hystérésis</b> la répare : deux seuils, une bande morte, et une mémoire de l'état.</p>
-  <p>Enfin, la structure « deux seuils + bande morte » ne s'arrête pas au jardin. <br>Tu viens de la réemployer sur un lampadaire ; tu la retrouveras dans un thermostat, un régulateur, un chargeur de batterie. <br><b>Ce que tu as appris n'est pas un programme, c'est une forme.</b></p>
+<figure class="schema-retenir" style="margin:.6em auto 1em;max-width:380px">
+  <svg viewBox="-29 0 659 194" width="100%" role="img" aria-labelledby="frise-retenir-t" style="display:block;height:auto">
+    <title id="frise-retenir-t">Les quatre gestes de la séquence, de gauche à droite : concevoir, écrire, tester, mettre au point.</title>
+    <g style="fill:var(--panel2);stroke:var(--border)" stroke-width="2"><rect x="2" y="4" width="116" height="92" rx="14"/><rect x="168" y="4" width="116" height="92" rx="14"/><rect x="334" y="4" width="116" height="92" rx="14"/><rect x="500" y="4" width="116" height="92" rx="14"/></g>
+    <g style="stroke:var(--sub);fill:none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M126 50 H160 M153 43 L161 50 L153 57"/><path d="M292 50 H326 M319 43 L327 50 L319 57"/><path d="M458 50 H492 M485 43 L493 50 L485 57"/></g>
+    <path d="M60 22 L88 50 L60 78 L32 50 Z" style="fill:none;stroke:var(--hl)" stroke-width="3"/>
+    <text x="60" y="61" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--hl)">?</text>
+    <g stroke-width="8" stroke-linecap="round">
+      <path d="M188 30 H210" style="stroke:var(--head)"/><path d="M220 30 H264" style="stroke:var(--hl)"/>
+      <path d="M204 50 H234" style="stroke:var(--head)"/><path d="M244 50 H264" style="stroke:var(--warn)"/>
+      <path d="M204 70 H254" style="stroke:var(--hl)"/>
+    </g>
+    <text x="370" y="62" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--ok)">✔</text>
+    <text x="414" y="62" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--err)">✘</text>
+    <rect x="512" y="34" width="92" height="32" style="fill:var(--hl)" fill-opacity=".18"/>
+    <path d="M512 34 H604 M512 66 H604" style="stroke:var(--sub)" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M516 52 l9 -6 l9 10 l9 -8 l9 6 l9 -6 l9 8 l9 -6 l9 6 l9 -2" style="fill:none;stroke:var(--hl)" stroke-width="3" stroke-linejoin="round"/>
+    <g font-size="34" font-weight="700" text-anchor="middle" style="fill:var(--text)">
+      <text x="60" y="142">Concevoir</text><text x="226" y="142">Écrire</text><text x="392" y="142">Tester</text>
+      <text x="558" y="142">Mettre</text><text x="558" y="180">au point</text>
+    </g>
+  </svg>
+</figure>
+  <p><b>Concevoir</b>, c'est traduire une règle en variables, conditions et actions.<br>On le fait d'abord <b>en dessin</b> : l'algorigramme montre la structure que le code écrit.<br>Trois formes suffisent : le terminal commence, le rectangle fait, le losange demande.</p>
+  <p><b>Écrire</b>, c'est poser les <b>réglages</b> en haut (les constantes), lire les <b>entrées</b>, puis décider.<br>Une entrée ne vient pas toujours d'un capteur : l'heure en est une.<br>Un <code>and</code> exige que tout soit vrai ; un <code>or</code> se contente d'une seule condition.<br>Les confondre ne fait pas planter le programme : cela le fait <b>mentir</b>.</p>
+  <p><b>Tester</b>, c'est écrire le résultat <b>attendu avant</b> l'exécution, puis comparer.<br>Quatre familles d'essais : nominaux, <b>frontières</b>, exclusions, <b>absurdes</b>.<br>Seules les frontières distinguent <code>&lt;</code> de <code>&lt;=</code>.</p>
+  <p><b>Mettre au point</b>, c'est observer un écart, en trouver la cause, corriger, puis <b>re-tester dans les mêmes conditions</b>.<br><b>Un programme peut être parfaitement juste et parfaitement inutilisable.</b><br>La pompe qui s'affolait n'était pas un bug : c'était une règle mal choisie.<br>L'<b>hystérésis</b> la répare : deux seuils, une bande morte, et une mémoire de l'état.</p>
+  <p>La structure « deux seuils + bande morte » sert aussi au lampadaire, à un thermostat, à un chargeur de batterie.<br><b>Ce que tu as appris n'est pas un programme, c'est une forme.</b></p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -6041,7 +6064,7 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
   <p>Un objet nouveau&nbsp;: <b>le ventilateur de la salle informatique</b> du collège.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p>Son algorithme&nbsp;: <code>SI T &gt; 28 ALORS ventilateur ON SINON ventilateur OFF</code>, où T est la température de la salle, en °C (degrés Celsius).</p>
-  <p><label for="bs_4e_C9_1_1"><b>1.</b> Le principal veut qu'il ne tourne que pendant les heures de cours, de 7 h à 17 h. Modifie l'algorithme&nbsp;: écris la nouvelle règle, et dis ce que tu n'as pas touché.</label></p>
+  <p><label for="bs_4e_C9_1_1"><b>1.</b> Le principal veut qu'il ne tourne que pendant les heures de cours, de 7 h à 17 h.<br>Modifie l'algorithme&nbsp;: écris la nouvelle règle, et dis ce que tu n'as pas touché.</label></p>
   <textarea id="bs_4e_C9_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
@@ -6050,7 +6073,7 @@ SEUIL_HAUT = <span class="num">60</span>     <span class="cmt"># il fait vraimen
       <li>Je n'ai pas touché à ____ , parce que ____ .</li>
     </ul>
   </details>
-  <p><label for="bs_4e_C9_1_2"><b>2.</b> En classe, la température tremble autour de 28 °C&nbsp;: le ventilateur s'allume et s'éteint sans arrêt. Propose une correction, puis deux essais qui prouvent qu'elle marche, avec leur résultat attendu.</label></p>
+  <p><label for="bs_4e_C9_1_2"><b>2.</b> En classe, la température tremble autour de 28 °C&nbsp;: le ventilateur s'allume et s'éteint sans arrêt.<br>Propose une correction.<br>Puis donne deux essais qui prouvent qu'elle marche, avec leur résultat attendu.</label></p>
   <textarea id="bs_4e_C9_1_2" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
