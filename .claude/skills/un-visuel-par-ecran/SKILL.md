@@ -44,6 +44,7 @@ mode mission recopie (posés par script).
 | un programme en blocs | **capture réelle** de Vittascience, jamais un bloc dessiné (n°308) | capture |
 | un geste dans un logiciel | capture de l'écran du geste (encart « échauffement ») | capture |
 | un fonctionnement qui se déroule | animation pas à pas avec voix (lecteur commun) | `motion-design`, `remotion-film-pedagogique` |
+| un mécanisme qui bouge pendant qu'un nombre change (une distance, une force, un angle), sur un objet que l'élève n'a pas sous la main | labo SimuLab : l'objet en perspective, piloté pas à pas par un essai prédit (prévoir, essayer, constater) ; au téléphone, le dessin se tait et la page écrit l'état juste dessous | `labo-simulab` (sonar `3e_C9.1`, casquette `3e_C7.7`, pince `4e_C9.1`) |
 | des données, une mesure | graphique ou tableau lisible à 390 px | — |
 | une représentation (bête à cornes, pieuvre, FAST) | le modèle exact de Pascal | `ateliers-representations-depot` |
 
@@ -69,6 +70,8 @@ touchent pas, simples, lisibles par un élève de 6e.
 - Une image qui donne la réponse à la question posée sur le même écran (n°341, n°348).
 - Un schéma sous la question qu'il faut faire défiler pour lire (n°331, n°375).
 - Le schéma replié alors que la question en dépend.
+- Un deuxième visuel animé pour ce qu'un banc, un établi, un film ou un objet 3D de la page montre déjà (n°208) :
+  améliorer celui qui existe.
 
 ## 5. Livrer
 
