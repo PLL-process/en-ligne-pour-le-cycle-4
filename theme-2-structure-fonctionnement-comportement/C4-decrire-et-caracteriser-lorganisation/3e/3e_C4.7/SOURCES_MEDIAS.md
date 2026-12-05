@@ -64,3 +64,15 @@ Points de cours relus sur whatismypublicip.com (pages « IP address checker » e
 Prises du 04/12/2026, **écoutées et validées par Pascal le 05/12/2026** (`voix.json`, « prises »). Avant la
 prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
 et les mots anglais sont écrits pour la voix comme ils se disent.
+
+## Activité « À toi de mesurer » (05/12/2026)
+
+| Donnée | Valeur montrée | Source |
+|---|---|---|
+| Mesures de référence (barres jaunes) | Virginie 107 · Montréal 105 · São Paulo 181 · Paris 151 · Tokyo 347 · Sydney 276 millisecondes | **mesurées** le 05/12/2026 à 16 h 02 depuis l'ordinateur de Pascal, à Fort-de-France (réseau Orange) : requête HTTPS vers le point d'entrée régional d'Amazon Web Services de chaque ville, connexion gardée ouverte, premier essai écarté, le plus petit de six ; essais bruts dans `_generation/mesure_latence/mesures_fort-de-france_2026-12-05.json` |
+| Minimum calculé (barres grises) | 32 · 36 · 45 · 69 · 140 · 161 millisecondes | distance à vol d'oiseau depuis Fort-de-France × 2 ÷ 200 000 kilomètres par seconde |
+| Lieu des serveurs | Virginie (us-east-1), Montréal (ca-central-1), São Paulo (sa-east-1), Paris (eu-west-3), Tokyo (ap-northeast-1), Sydney (ap-southeast-2) | régions publiées par Amazon Web Services |
+
+Graphe : dessin original du lot, engendré par `_generation/mesure_latence/generer.py`. La mesure de l'élève part au
+clic seulement (règle n°305) ; les serveurs contactés voient l'adresse publique de son réseau, et la page le dit.
+

@@ -3248,6 +3248,137 @@ body.ms details.epingle{display:none!important}
 <script>AnimationScenes(document.getElementById("aller-retour-pas-a-pas"));</script>
 <!-- animation-scenes « aller-retour-pas-a-pas » : fin -->
 </section>
+<!-- mesure-latence : début — activité « À toi de mesurer » ; source : _generation/mesure_latence/ (generer.py). Ne pas modifier dans la page. -->
+<section class="card" id="mesure-latence">
+  <style>#ml-graphe text{font-size:16.5px}#ml-graphe .asc-sm{font-size:15px}#ml-go{min-height:44px}</style>
+  <h3>🧪 À toi de mesurer&nbsp;: combien de temps pour un aller-retour&nbsp;?</h3>
+  <p class="activite-en-ligne">🌐 Cette activité demande une connexion Internet. <br>Sans connexion, travaille avec les mesures de Fort-de-France (barres jaunes).</p>
+  <p>🏠 En salle C1 ou à la maison (10&nbsp;minutes). <br>Clique sur «&nbsp;Mesurer&nbsp;»&nbsp;: ton ordinateur chronomètre un aller-retour vers six serveurs, sur quatre continents.</p>
+  <p><button type="button" class="btn" id="ml-go">▶ Mesurer depuis mon ordinateur</button></p>
+  <p class="asc-source" id="ml-etat" aria-live="polite">Les serveurs contactés sont ceux d'Amazon&nbsp;: ils voient l'adresse publique de ton réseau, comme n'importe quel site.</p>
+  <svg class="asc-dessin" id="ml-graphe" viewBox="0 0 400 514" role="img" data-loupe="non" aria-label="Temps d&#x27;aller-retour, en millisecondes, depuis la Martinique. Virginie (États-Unis) : 3156 kilomètres, minimum calculé 32, mesuré à Fort-de-France 107. Montréal (Canada) : 3630 kilomètres, minimum calculé 36, mesuré à Fort-de-France 105. São Paulo (Brésil) : 4524 kilomètres, minimum calculé 45, mesuré à Fort-de-France 181. Paris (France) : 6856 kilomètres, minimum calculé 69, mesuré à Fort-de-France 151. Tokyo (Japon) : 14014 kilomètres, minimum calculé 140, mesuré à Fort-de-France 347. Sydney (Australie) : 16130 kilomètres, minimum calculé 161, mesuré à Fort-de-France 276." font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+  <g>
+  <text x="8" y="22"><tspan class="asc-gras">Virginie</tspan><tspan class="asc-sm"> · États-Unis · 3 156 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="30" width="30.4" height="12" rx="3"/>
+  <text class="asc-sm " x="44.4" y="41">32</text>
+  <rect class="asc-barre ici" x="8" y="45" width="101.6" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="115.6" y="56">107</text>
+  <rect class="asc-barre vert" id="ml-b-us-east-1" x="8" y="60" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-us-east-1" x="16.0" y="71" style="opacity:0">0</text>
+  </g>
+  <g>
+  <text x="8" y="96"><tspan class="asc-gras">Montréal</tspan><tspan class="asc-sm"> · Canada · 3 630 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="104" width="34.2" height="12" rx="3"/>
+  <text class="asc-sm " x="48.2" y="115">36</text>
+  <rect class="asc-barre ici" x="8" y="119" width="99.8" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="113.8" y="130">105</text>
+  <rect class="asc-barre vert" id="ml-b-ca-central-1" x="8" y="134" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-ca-central-1" x="16.0" y="145" style="opacity:0">0</text>
+  </g>
+  <g>
+  <text x="8" y="170"><tspan class="asc-gras">São Paulo</tspan><tspan class="asc-sm"> · Brésil · 4 524 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="178" width="42.8" height="12" rx="3"/>
+  <text class="asc-sm " x="56.8" y="189">45</text>
+  <rect class="asc-barre ici" x="8" y="193" width="171.9" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="185.9" y="204">181</text>
+  <rect class="asc-barre vert" id="ml-b-sa-east-1" x="8" y="208" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-sa-east-1" x="16.0" y="219" style="opacity:0">0</text>
+  </g>
+  <g>
+  <text x="8" y="244"><tspan class="asc-gras">Paris</tspan><tspan class="asc-sm"> · France · 6 856 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="252" width="65.5" height="12" rx="3"/>
+  <text class="asc-sm " x="79.5" y="263">69</text>
+  <rect class="asc-barre ici" x="8" y="267" width="143.4" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="157.4" y="278">151</text>
+  <rect class="asc-barre vert" id="ml-b-eu-west-3" x="8" y="282" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-eu-west-3" x="16.0" y="293" style="opacity:0">0</text>
+  </g>
+  <g>
+  <text x="8" y="318"><tspan class="asc-gras">Tokyo</tspan><tspan class="asc-sm"> · Japon · 14 014 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="326" width="133.0" height="12" rx="3"/>
+  <text class="asc-sm " x="147.0" y="337">140</text>
+  <rect class="asc-barre ici" x="8" y="341" width="329.6" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="343.6" y="352">347</text>
+  <rect class="asc-barre vert" id="ml-b-ap-northeast-1" x="8" y="356" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-ap-northeast-1" x="16.0" y="367" style="opacity:0">0</text>
+  </g>
+  <g>
+  <text x="8" y="392"><tspan class="asc-gras">Sydney</tspan><tspan class="asc-sm"> · Australie · 16 130 kilomètres</tspan></text>
+  <rect class="asc-barre " x="8" y="400" width="152.9" height="12" rx="3"/>
+  <text class="asc-sm " x="166.9" y="411">161</text>
+  <rect class="asc-barre ici" x="8" y="415" width="262.2" height="12" rx="3"/>
+  <text class="asc-sm asc-jaune" x="276.2" y="426">276</text>
+  <rect class="asc-barre vert" id="ml-b-ap-southeast-2" x="8" y="430" width="2.0" height="12" rx="3" style="opacity:0"/>
+  <text class="asc-sm asc-vert" id="ml-v-ap-southeast-2" x="16.0" y="441" style="opacity:0">0</text>
+  </g>
+  <rect class="asc-barre" x="8" y="456" width="18" height="12" rx="3"/><text class="asc-sm" x="34" y="467">minimum calculé (la lumière en ligne droite)</text>
+  <rect class="asc-barre ici" x="8" y="476" width="18" height="12" rx="3"/><text class="asc-sm asc-jaune" x="34" y="487">mesuré à Fort-de-France, le 5 décembre 2026</text>
+  <rect class="asc-barre vert" x="8" y="496" width="18" height="12" rx="3"/><text class="asc-sm asc-vert" x="34" y="507">mesuré depuis ton ordinateur</text>
+  </svg>
+  <div class="exo">
+    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la barre jaune (mesurée) à la barre grise (minimum calculé). Que remarques-tu&nbsp;? Explique.</label>
+    <textarea id="ml_q1" placeholder="La barre jaune est…"></textarea>
+    <label for="ml_q2" style="display:block;margin-top:10px"><b>2.</b> São Paulo, au Brésil, est plus près de la Martinique que Paris. <br>Pourtant, Paris a répondu plus vite. Propose une explication.</label>
+    <textarea id="ml_q2" placeholder="Le message ne va pas…"></textarea>
+    <label for="ml_q3" style="display:block;margin-top:10px"><b>3.</b> Sydney est plus loin que Tokyo, mais il a répondu plus vite. Que montre ce résultat&nbsp;?</label>
+    <textarea id="ml_q3" placeholder="Ce qui compte, c'est…"></textarea>
+  <details class="correction"><summary>✅ Correction complète (à ouvrir après tes réponses)</summary>
+    <p><b>1. La mesure est toujours plus grande que le minimum calculé.</b> <br>À Fort-de-France, de 1,7 à 4 fois plus&nbsp;: Virginie 107 contre 32, Paris 151 contre 69, Sydney 276 contre 161. <br>Le minimum suppose une fibre tendue en ligne droite. <br>En vrai, le câble fait des détours, chaque routeur traversé fait attendre un peu, et le serveur met un peu de temps à répondre. <br>Aucune mesure ne descend sous le minimum calculé&nbsp;: la lumière ne va pas plus vite.</p>
+    <p><b>2. São Paulo est plus près que Paris, mais il a répondu moins vite</b> (181 contre 151). <br>Le message ne suit pas la ligne droite de la carte&nbsp;: il suit les câbles qui existent et les accords entre opérateurs. <br>Il peut, par exemple, monter jusqu'aux États-Unis avant de redescendre vers le Brésil&nbsp;: son vrai chemin est bien plus long que 4&nbsp;524 kilomètres. <br>C'est une hypothèse&nbsp;: le «&nbsp;Défi mesure&nbsp;» du Bonus (la commande <code>tracert</code>) montre les routeurs traversés et permet de la vérifier.</p>
+    <p><b>3. Sydney est plus loin que Tokyo, mais il a répondu plus vite</b> (276 contre 347). <br>Même leçon&nbsp;: ce qui compte, c'est la longueur du chemin réel et le nombre de routeurs, pas la distance sur la carte. <br>Ce jour-là, le chemin vers Tokyo faisait un plus grand détour.</p>
+    <p><b>Et tes mesures&nbsp;?</b> <br>Elles changent d'un jour à l'autre, d'un réseau à l'autre&nbsp;: c'est normal. <br>Mais elles restent toujours au-dessus des barres grises.</p>
+  </details>
+  </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  var R = [{"r": "us-east-1", "v": "Virginie"}, {"r": "ca-central-1", "v": "Montréal"}, {"r": "sa-east-1", "v": "São Paulo"}, {"r": "eu-west-3", "v": "Paris"}, {"r": "ap-northeast-1", "v": "Tokyo"}, {"r": "ap-southeast-2", "v": "Sydney"}], X0 = 8, K = 0.95, MAXI = 400;
+  var bouton = document.getElementById("ml-go"), etat = document.getElementById("ml-etat");
+  if (!bouton || !window.fetch) return;
+  function une(adresse){
+    var c = new AbortController(), t = setTimeout(function(){ c.abort(); }, 6000), t0 = performance.now();
+    return fetch(adresse, {mode: "no-cors", cache: "no-store", signal: c.signal})
+      .then(function(){ clearTimeout(t); return performance.now() - t0; },
+            function(e){ clearTimeout(t); throw e; });
+  }
+  function mesurer(region){
+    var adresse = "https://dynamodb." + region + ".amazonaws.com/ping", best = Infinity, n = 0;
+    function suite(){
+      if (n === 4) return Math.round(best);
+      n++;
+      return une(adresse).then(function(ms){ if (ms < best) best = ms; return suite(); });
+    }
+    return une(adresse).then(suite);          // le premier essai ouvre la connexion : il est écarté
+  }
+  function poser(region, ms){
+    var b = document.getElementById("ml-b-" + region), v = document.getElementById("ml-v-" + region);
+    var w = Math.max(2, Math.min(ms, MAXI) * K);
+    b.setAttribute("width", w.toFixed(1)); b.style.opacity = "";
+    v.textContent = String(ms); v.style.opacity = "";
+    if (X0 + w + 6 > 352) { v.setAttribute("x", (X0 + w - 6).toFixed(1)); v.setAttribute("text-anchor", "end"); v.style.fill = "#05220f"; }
+    else { v.setAttribute("x", (X0 + w + 6).toFixed(1)); v.removeAttribute("text-anchor"); v.style.fill = ""; }
+  }
+  bouton.addEventListener("click", function(){
+    var i = 0, reussies = 0;
+    bouton.disabled = true;
+    function suivante(){
+      if (i === R.length) {
+        bouton.disabled = false; bouton.textContent = "↺ Mesurer de nouveau";
+        etat.textContent = reussies === R.length ? "Mesures terminées : compare tes barres vertes aux barres jaunes."
+          : reussies ? "Mesures terminées, sauf " + (R.length - reussies) + " serveur(s) qui n'a (ont) pas répondu."
+          : "La mesure n'a pas abouti : pas de connexion, ou le réseau la bloque. Travaille avec les mesures de Fort-de-France.";
+        return;
+      }
+      var r = R[i++];
+      etat.textContent = "Mesure vers " + r.v + "… (" + i + " sur " + R.length + ")";
+      mesurer(r.r).then(function(ms){ reussies++; poser(r.r, ms); }, function(){}).then(suivante);
+    }
+    suivante();
+  });
+})();
+</script>
+<!-- mesure-latence : fin -->
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Paquets et routage ›</button></p>
 </div>
 

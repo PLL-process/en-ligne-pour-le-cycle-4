@@ -42211,6 +42211,65 @@ visible à 390 et 1 280 px), et les `controle_*.py` comparés à `main` (aucun r
 replié, la séance 3 reste à 2 374 mots visibles. Revue des quatre états du dessin sur planche de captures.
 **Non vérifié** : un vrai téléphone, Safari, une vraie imprimante, un élève.
 
+## 05/12/2026 — Mise en œuvre de la n°379 (en essai) : la voix des consignes câblée pour tout le site, en une commande sur le poste de Pascal (transversal : `_outils/voix_consignes/`, `_outils/controle_voix_consignes.py`, skill `voix-consignes`)
+
+**La demande.** Pascal (15 h 53) : la mise en œuvre pour tous les thèmes et toutes les séquences.
+
+**Ce qui empêche de tout faire d'ici.** Le modèle `fr_FR-siwis-medium` que Pascal a validé à l'oreille vient de Hugging
+Face, que la session cloud ne joint pas (403). Un ancien modèle « fr-siwis-medium » est publié sur GitHub
+(rhasspy/piper v0.0.2) : essayé en bac à sable, il n'a pas le tilde des voyelles nasales — il prononcerait mal « an »,
+« on », « in ». Il n'est pas employé.
+
+**Installé** (`_outils/voix_consignes/`) :
+- `extraire.py` : relève les consignes de toutes les pages élèves (559 sur 204 pages le 05/12) et tient
+  `voix/consignes.json` à côté de chaque page — « texte », « dit » (prononciation corrigée à la main, gardée d'une
+  relève à l'autre), « prise » (à produire, à écouter, validée à l'oreille). Identifiant = empreinte du texte : une
+  consigne réécrite ne peut plus jouer une voix ancienne.
+- `generer.py` : **une commande sur le PC** — relève, fait dire par Piper ce qui manque (modèle vérifié par son
+  empreinte, réglages et chaîne audio de `_outils/animation_scenes/voix.py`), pose les boutons. `--liste` sans Piper.
+- `poser.py` + `lecteur.js` / `lecteur.css` : un bouton « 🔊 Écouter » par consigne qui a son fichier (dedans, ou juste
+  avant une consigne-liste), un « 🐢 Plus lent » (×0,85) par page, annonces pour les lecteurs d'écran ; rien ne se lit
+  au chargement ; fichier absent → bouton caché ; caché à l'impression ; rejouable à l'octet ; `--retirer`.
+- `controle_voix_consignes.py` : accepte `.ogg` (Opus, comme les animations) et le bouton posé juste avant une liste.
+
+**Vérifié** : `tests_voix_consignes.py` 10/10 (relève, « dit » gardé, pose seulement avec fichier, rejouable, retrait
+exact, contrôle n°379 à 3 sur 4) ; `tests_controle_voix_consignes.py` 8/8 ; essai de bout en bout en bac à sable sur
+`3e_C1.1` avec l'ancien modèle (2 prises, 5 boutons, rien publié) ; lecteur dans Chromium à 390 px : lecture, pause,
+« Plus lent », annonce, aucune erreur JS ; capture regardée.
+**Non exécuté** : la production avec le modèle validé (poste de Pascal) ; l'écoute.
+
+**Reste à Pascal** : sur son PC, `python3 _outils/voix_consignes/generer.py`, écouter, puis livrer (ou demander à une
+session reliée à son PC de le faire).
+
+**Touché (n°302)** : `_outils/voix_consignes/` (nouveau), `_outils/controle_voix_consignes.py`, skill `voix-consignes`,
+ce journal. Aucune page élève (les boutons n'apparaissent qu'avec les fichiers audio).
+
+## 05/12/2026 — 3e_C4.7 : « À toi de mesurer », la latence mesurée pour de vrai (thème 2)
+
+**Décision de Pascal.** « Tu as carte blanche pour toutes les fusions et pour la suite » : la suite proposée le matin,
+la mesure en salle C1, après l'animation « Pourquoi ça lague ? ».
+
+**Ce qui est livré.** Séance 1, après l'animation : une activité de 10 minutes, en salle C1 ou à la maison. L'élève
+clique sur « Mesurer » ; sa page chronomètre un aller-retour vers six serveurs dont le lieu est publié (Virginie,
+Montréal, São Paulo, Paris, Tokyo, Sydney) et pose ses mesures (barres vertes) à côté de deux références : le minimum
+calculé (barres grises) et des mesures prises **à Fort-de-France le 05/12/2026** (barres jaunes), depuis le poste de
+Pascal. Trois questions écrites, une correction complète : la mesure dépasse toujours le minimum (de 1,7 à 4 fois) ;
+São Paulo, plus près que Paris, répond moins vite ; Sydney, plus loin que Tokyo, répond plus vite — le chemin réel
+compte, pas la carte.
+
+**Règle n°305.** Rien n'est chargé à l'ouverture : la requête ne part qu'au clic, et l'activité porte la mention 🌐.
+Sans connexion, ou si le réseau du collège bloque la mesure, la page le dit et l'activité se fait avec les mesures de
+Fort-de-France. La page dit aussi que les serveurs contactés voient l'adresse publique du réseau.
+
+**Ce qui a tourné.** Voir `rapport_tests_3e_C4.7-C4.8.md` : serveurs simulés et réseau bloqué au navigateur (390 et
+1 280 px), contrôles hors ligne, axe, page ouverte, schémas, aération, consignes, bancs 41 / 41 et 34 / 34. Séance 1 :
+1 038 mots (repère 1 200).
+
+**Non vérifié.** La mesure réelle depuis la salle C1.
+
+**Ce qui a été touché (n°302).** 3e_C4.7 : page, `_generation/mesure_latence/` (mesures et générateur), sources,
+rapport ; ce journal.
+
 ## 05/12/2026 — Règle d'or n°383 : une session dit ce qu'elle prend, et lit ce que les autres ont pris (transversal : `_outils/`, `CLAUDE.md`, accès rapide)
 
 **La demande.** Pascal, le 05/12/2026, pendant que plusieurs sessions livraient : « Il y a d'autres sessions actives en
