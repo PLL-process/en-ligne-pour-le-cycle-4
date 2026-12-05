@@ -102,8 +102,8 @@ ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
 ok('encadré de règle de la séquence présent', src.includes(REP.securite));
 ok('le numéro national est indiqué', src.includes('3018'));
 ok('les trois versions A/B/C sont annoncées', ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
-ok('aucun marqueur de gabarit non remplacé', !/__[A-Z_0-9]+__/.test(src),
-   (src.match(/__[A-Z_0-9]+__/g) || []).slice(0, 3).join(' '));
+ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
+   (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 
 // ── les activités ────────────────────────────────────────────────────────
 // Depuis le 04/11/2026 (vague n°311), la page a trois séances à onglets : une activité qui n'est pas dans la séance

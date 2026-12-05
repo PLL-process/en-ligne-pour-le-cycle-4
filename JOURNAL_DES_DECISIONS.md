@@ -71,6 +71,7 @@
 | 379 | Une consigne s'écoute | idem | 🧪 En essai (n°147) — `_outils/controle_voix_consignes.py` (mesure ; `--strict`), skill `voix-consignes` ; départ : 0 consigne sur 559, 1 page à la seule voix du navigateur |
 | 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | idem | 🧪 En essai (n°147) — `_outils/audit_densite_lecture.py` (blocs muets), skill `un-visuel-par-ecran` ; départ : 82 % des blocs de 60 mots et plus sans visuel (881 sur 1 068) |
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
+| 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -42104,3 +42105,66 @@ cybersécurité 4e, numérique 3e, atelier FAST 4e) : teintes voisines, rien de 
 thème 2 (`4e_C4.1`, `5e_C4.1`, `3e_C6.2`, `4e_C6.2`), thème 3 (C7, C8, `3e_C9.2`, ateliers de planification et de CAO et
 leurs sources), `_outils/dnb_gabarit.html`, `_outils/controle_jetons_couleurs.py`, `docs/chantiers/SUIVI_CLE_378.md`,
 skill `identite-visuelle-commune`, ce journal.
+
+## 05/12/2026 — Les leçons du jour, passées à l'audit : règle d'or n°382 (Windows), le banc mesure les lettres des canvas, un outil pour les conflits des fichiers communs, le skill `labo-simulab` (transversal : `_outils`, les trois thèmes, `.claude/skills`)
+
+**La demande.** Pascal, après les labos SimuLab (#1109, #1110) : « si tu vois aussi des règles d'or, des clés de voûte
+et des skills que tu pourrais installer, tu as carte blanche » — puis : « issus de nos expériences, et par un audit ».
+Chaque incident du jour a donc été cherché dans tout le dépôt avant d'en tirer quoi que ce soit.
+
+**1. Windows — règle d'or n°382 (en vigueur).** *Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se
+tire d'une URL par `fileURLToPath`, jamais par `.pathname`.* L'expérience : SimuLab, installé chez Pascal, plantait
+(`C:\C:\…`). L'audit : le même idiome dans **13 scripts** du dépôt (dont `indices_creux.mjs`, `banc_editeur.mjs`,
+`tests_banc_python.mjs` dans `_outils/`, dix bancs du thème 2). Le balayage du 19/09/2026 en avait compté 12 « faux
+sous Windows », sans contrôle : ils étaient revenus (n°95). Les 13 sont corrigés ; `controle_chemins_windows.py`
+refuse désormais W1 (`.pathname` tiré de `import.meta.url`) et W2 (la garde `file://${process.argv[1]}`).
+Vérifié : 13 refus sur `main`, 0 après ; sortie 2 sur une racine vide ; trois des outils corrigés rejoués
+(`tests_3e_C4.8_billet.mjs` 5 / 5, `indices_creux.mjs` 76 QCM lus, `tests_banc_python.mjs` 25 / 25).
+
+**2. Les lettres des canvas.** L'expérience : au téléphone, les étiquettes du dessin SimuLab tombaient à 5 px, et
+seul l'œil l'a vu. L'audit : `banc_essai_predit.mjs` ne mesurait que le texte des SVG. Il mesure maintenant chaque
+lettre écrite dans un `<canvas>` du dessin, cadres compris (police × échelle du tracé × taille affichée), et refuse
+sous 10 px. Vérifié : le labo du sonar avec ses étiquettes remises au téléphone est refusé (« 5,1 px, « cm » ») ; tel
+qu'il est, accepté ; les 14 figures des 13 pages qui portent un essai : aucune refusée. Une seule autre page écrit dans
+un canvas (`4e_C4.1_book-train`, un losange de 75 px qui se pixellise exprès) : hors de cette mesure, pas un dessin d'essai.
+
+**3. Les conflits des fichiers communs — un outil, pas une règle.** L'expérience : trois conflits de journal dans la
+journée (chaque lot ajoute son entrée à la fin), et deux fusions de `nouveautes.json` et `index_complements.json` faites
+bloc par bloc, sorties illisibles. `_outils/resoudre_conflits_communs.py` résout, pendant une fusion comme pendant un
+rebasage : le journal (main d'abord, puis le lot ; refus si deux lots ont pris le même numéro au registre), les deux
+JSON (la version de main plus ce que le lot a ajouté, lu contre l'ancêtre commun), les fichiers engendrés (la version de
+main, puis régénérés). Banc : `tests_resoudre_conflits_communs.py`, de vrais conflits git dans un dépôt jetable, 18 / 18.
+
+**4. Les bancs qui prenaient le moteur pour un défaut.** L'expérience : le banc de `3e_C7.7` refusait le blanc
+« ________ » du moteur des essais prédits comme un « marqueur de gabarit non remplacé ». L'audit : le même motif dans
+**16 autres bancs** (thèmes 1 et 3) ; tous passent à `__[A-Z0-9][A-Z_0-9]*__` (un marqueur porte des lettres).
+Vérifié : `__TITLE__` toujours refusé, « ________ » non ; `tests_4e_C7.7_sequence.mjs` 43 / 43.
+
+**5. Le registre.** Les n°376 (03/12) et n°377 (05/12) avaient été posées dans leurs entrées sans passer par le
+tableau : elles y sont inscrites, avec la n°382.
+
+**6. Le skill `labo-simulab`** (`.claude/skills/`, au registre de `SKILLS_AUDIT.md`) : quand poser un labo, où (là où
+la séquence dit déjà la chose, n°348 ; sans refaire un essai voisin, n°208), la recette, et les pièges rencontrés.
+
+**7. Le papier des labos** (trouvé en livrant le labo suivant, la pince de `4e_C9.1`). L'expérience :
+`controle_impression.mjs`, qui lit tout le site, refusait les trois pages `Images/labo_*.html` — le lien de licence,
+noir à l'impression, posé sur le fond noir de l'écran (1,09 : 1). Personne ne l'avait passé sur les labos des PR #1109
+et #1110. L'audit : seules les pages SimuLab portent ce fond. Le gabarit `_outils/simulab/kit/index.html` passe la page
+en blanc, texte sombre, à l'impression ; le sonar et la casquette sont reconstruits (deux lignes de CSS en plus, rien
+d'autre). Le skill `labo-simulab` ajoute `controle_impression.mjs` à ses vérifications, et le piège du Bonus
+(`controle_bonus_corrige.py` lit une consigne « 1. … » comme un défi). Vérifié : le refus disparaît pour les deux labos.
+
+**Le numéro.** Réservée n°378 à l'ouverture de la PR, la règle Windows devient la **n°382** : la PR #1116, fusionnée
+entre-temps, a pris la n°378 (clé de voûte « Moins à lire, plus à voir et à entendre ») et les n°379 à 381. Le conflit
+du registre a été résolu à la main (deux lots, un même numéro : `resoudre_conflits_communs.py` le refuse, comme prévu).
+
+**Pas de clé de voûte nouvelle** : aucune leçon du jour ne change ce qu'apprend l'élève ; toutes portent sur la
+fabrique.
+
+**Ce qui a été touché (n°302).** `_outils/` : `controle_chemins_windows.py`, `resoudre_conflits_communs.py` et son
+banc (neufs), `essai_predit/banc_essai_predit.mjs` et son README, `simulab/README.md`, `qcm_aides/indices_creux.mjs`,
+`mode_mission/banc_editeur.mjs`, `banc_python/tests_banc_python.mjs`, `simulab/kit/index.html` (impression) ; thème 1 : un banc (`5e_C1.5`) ; thème 2 : dix
+bancs (chemins) ; thème 3 : quinze bancs (motif), `labo_sonar_mbot2.html` et `labo_casquette_impression.html` reconstruits ; `.claude/skills/labo-simulab/` ; `SKILLS_AUDIT.md` ; ce journal.
+
+**Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
+corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).

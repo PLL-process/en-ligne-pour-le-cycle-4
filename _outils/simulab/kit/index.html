@@ -59,6 +59,8 @@ body.embed #steps button { flex: 0 0 auto; font-weight: 400; }
 body.pilote footer.simulab-pied { display: none; }
 footer.simulab-pied { width: min(100%, 1600px); color: #8b909a; }
 body.embed footer.simulab-pied { color: #545867; padding: 0 12px 12px; }
+/* sur le papier, le fond noir de l'écran ne s'imprime pas : page blanche, texte sombre (controle_impression.mjs, 05/12/2026) */
+@media print { html, body { background: #fff !important; color: #1d2033 !important; } footer.simulab-pied { color: #3a3d4a !important; } }
 /* ?pilote (dépôt en-ligne-pour-le-cycle-4) : le dessin seul, piloté par la page qui l'accueille (essai prédit) */
 body.pilote #bar, body.pilote #note { display: none; }
 body.pilote { background: #f3eee3; overflow: hidden; }
