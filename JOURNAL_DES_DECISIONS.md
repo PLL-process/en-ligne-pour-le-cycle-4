@@ -42442,3 +42442,50 @@ nouveau labo — chaque candidat a déjà son animation.
    `FETCH_HEAD` devenait `relais` : 659 commits et 4 068 fichiers « à soi ». Il compare maintenant à
    `refs/remotes/origin/main`, qu'il met à jour lui-même. Pendant une fusion, il ne compte plus ce que `main` apporte
    (arbre de travail comparé à `MERGE_HEAD`) : 6 fichiers, les vrais.
+
+## 05/12/2026 — 4e_C9.1, le jardin programmé : moins à lire, plus à voir et à entendre (n°378)
+
+Passe n°378 sur la séquence, juste après son découpage en quatre séances (#1122). Réservée dans
+`CHANTIERS_EN_COURS.md` (branche `relais`) avant de commencer.
+
+**Alléger (n°377), sans rien retirer.**
+- Les erreurs fréquentes des activités 1, 2, 5 et 6 se replient (« ⚠ Erreurs fréquentes — les pièges de cette
+  activité »), comme celles des activités 3, 4 et de l'enquête depuis le pilote (#1113).
+- Neuf textes d'un seul tenant passent en lignes : la justification de l'activité 1, le journal de l'activité 3, la
+  note du banc (valeur exacte), le rappel de l'essai « À 40 % », la consigne du lampadaire, les deux questions du
+  billet de sortie, le critère de l'activité 5. Ce dernier passe en cinq points ; le détail des deux essais de
+  l'atelier se replie juste dessous (« Les deux essais de ③, en détail »), mots et seuils inchangés (n°340).
+- « Ce qu'il faut retenir de toute la séquence » : une idée par ligne ; une phrase d'ambiance retirée (« c'est là
+  qu'on apprend la chose la plus utile de l'année »), la phrase qu'elle annonçait reste en gras.
+
+**Montrer (n°380).** Le bloc « Ce qu'il faut retenir » (238 mots, sans visuel) s'ouvre sur une frise dessinée des
+quatre gestes, de gauche à droite (n°376) : Concevoir (le losange), Écrire (trois lignes de code en couleurs),
+Tester (✔ ✘), Mettre au point (deux seuils, la bande, la mesure qui tremble sans affoler). Les mots sont sur l'image ;
+15,3 px à 390 px (n°325) ; couleurs de la palette commune (n°381).
+
+**Entendre (n°379).** 17 consignes, 0 bouton 🔊 : Piper et le modèle validé ne sont pas joignables depuis la session
+cloud. La voix de cette page se fait avec les autres, sur le PC de Pascal (`_outils/voix_consignes/generer.py`).
+
+**Mesures** (`mesurer_charge.mjs`, 390 px) :
+
+| Séance | Avant (#1122) | Après |
+|---|---|---|
+| 1 | 1 778 | 1 599 |
+| 2 | 2 252 | 2 252 |
+| 3 | 2 483 | 2 397 |
+| 4 | 1 803 | 1 712 |
+
+Textes de plus de 30 mots d'un seul tenant : 10 → 2 (les deux du bloc des gestes de l'éditeur, partagé par six
+pages). Aucune séance ne passe sous 1 200 mots : ce qui reste est fait de questions (23 champs en séance 3, 25 en
+séance 2), de leurs propositions, des relevés de l'enquête et de l'atelier. Les retirer toucherait le fond. **Écart
+gardé** : le mode mission montre ces séances écran par écran (75 écrans), et c'est l'écran qui porte le repère de
+150 mots (n°377). Le bloc des quatre gestes de l'éditeur (séance 2, 449 mots) vit dans six pages : son repli se
+décide pour les six, pas ici.
+
+**Vérifié** : `tests_4e_C9.mjs` 170 / 170 ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; mode mission sans refus
+(75 écrans) et `controle_mode_mission.py` vert sur le site ; `controle_squelette.mjs` et `controle_page_ouverte.mjs`
+verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.py --strict` 0 ; `verif_regles_audit.py`
+0 ✘ ; reprise espacée verte ; lexique à jour ; palette : 0 écart ; frise regardée à 390 et 1 280 px, aucune erreur JS.
+**Non exécuté** : la voix (Piper) ; un vrai téléphone.
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
