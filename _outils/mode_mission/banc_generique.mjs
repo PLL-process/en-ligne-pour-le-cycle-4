@@ -8,7 +8,8 @@
 // montre pas depuis son début, page complète non rétablie, titre qui saute un niveau (un h4 sous le h2 de l'activité :
 // le mode l'annonce au niveau 3 — 19/11/2026).
 // Signalé sans refus : les réponses attendues qu'aucun écran ne vérifie (elles restent vérifiées par la page).
-// 20/11/2026 — refus : une carte « bilan » existe, mais aucune ne porte le bilan de la mission (« Ta mission : … ») ;
+// 20/11/2026 — refus : une carte « bilan » existe, mais aucune ne porte le bilan de la mission (« Ta mission : … ») —
+// 05/12/2026 : seulement s'il y a des étoiles à compter ; et refus du « Ta mission : 0 étoile sur 0 » sur une page sans question vérifiée ;
 // signalé : les écrans restés sans nom (« Suite », « À lire »).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -174,7 +175,10 @@ for (const PAGE of pages) {
       if (f.classList.contains('qcm-grille')) { total++; if (ind) avec++; } });
     return { surBonne, total, avec }; }, cles);
   if (sansNom.length) notes.push(`écran(s) sans nom (« Suite », « À lire ») : ${sansNom.length} — ${sansNom.slice(0, 6).join(' ; ')}`);
-  if (carteBilan && !bilanDessine) refus.push('une carte « bilan » existe, mais aucune ne porte le bilan de la mission (« Ta mission : … »)');
+  // 05/12/2026 : le bilan de la mission ne s'écrit que s'il y a des étoiles à compter — jamais « 0 étoile sur 0 »
+  const nParties = await p.evaluate(() => document.documentElement._mission.parties());
+  if (carteBilan && !bilanDessine && nParties) refus.push('une carte « bilan » existe, mais aucune ne porte le bilan de la mission (« Ta mission : … »)');
+  if (!nParties && await p.evaluate(() => [...document.querySelectorAll('.ms-bilan')].some(x => /Ta mission :/.test(x.textContent)))) refus.push('le bilan écrit « Ta mission : … » alors que la page n\'a aucune question que le mode vérifie (« 0 étoile sur 0 »)');
   if (pq.surBonne.length) refus.push(`un « pourquoi » est posé sur la bonne réponse : ${pq.surBonne.join(', ')}`);
   if (pq.avec) notes.push(`pourquoi des erreurs : ${pq.avec} / ${pq.total} (mauvaises propositions et lignes de grille)`);
   if (croise.sans) notes.push('pas de table CHECKS visible : croisement fait sur les marques « ok / ko » que la page pose à sa vérification');

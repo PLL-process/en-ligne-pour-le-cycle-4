@@ -1922,6 +1922,10 @@ function bilan(s){
      4e_C6.2), le parent de son titre — l'écran n'en montre alors que le début, et il est de type « intro » */
   var titre = s.n[0].matches("h2,h3,h4"), C = titre ? s.n[0].parentNode : s.n[0];
   if (s.t === "intro" ? !(titre && C.id === "bilan") : !(C.id === "bilan" || $("#je-me-positionne, fieldset.positionnement", C) || C === bilanParTitre())) return;
+  /* Une page sans question que le mode vérifie (réponses tapées, TP à suivre pas à pas) n'a pas d'étoiles à compter :
+     pas de « Ta mission : 0 étoile sur 0 » au bilan, comme la barre ne montre pas « ⭐ 0 / 0 » (Pascal, 05/12/2026,
+     sur « Bit par bit », 3e_C4.5 ; même encart vide sur tp_mbot2_python et tp_algorigrammes_domotique). */
+  if (!parties().length) return;
   var b = s._msBilan || $(".ms-bilan", C);
   if (!b){
     b = el("div", "ms-bilan ms-seul");
@@ -2010,7 +2014,7 @@ window.addEventListener("pointerup", function(ev){ lache(ev, false); });
 window.addEventListener("pointercancel", function(ev){ lache(ev, true); });
 
 /* pour les bancs : la réponse que le mode retient pour un groupe, et l'écran en cours */
-D.documentElement._mission = { cle: cle, gabarit: function(){ return G ? { P:G.panneau, T:G.onglet, A:G.actif || null, de:G.attr || null, actif:selActif(), page:!!G.page, kit:!!G.kit, phases:!!G.phases, lecture:!!G.lecture } : null; },
+D.documentElement._mission = { cle: cle, parties: function(){ return construit ? parties().length : null; }, gabarit: function(){ return G ? { P:G.panneau, T:G.onglet, A:G.actif || null, de:G.attr || null, actif:selActif(), page:!!G.page, kit:!!G.kit, phases:!!G.phases, lecture:!!G.lecture } : null; },
   /* TP à phases : les cartes hors des phases que montre la phase `id` (« Avant de commencer », le Bonus…) */
   rattaches: function(id){ var P = D.getElementById(id); if (!G || !G.phases || !P) return []; var R = rattaches(P); return R.avant.concat(R.apres); }, ecran: function(){ var s = ecrans[k]; return s ? { t:s.t, id:s.id || "", dernier:!!s.dernier, check:!!s.check, fb:s.fb ? s.fb.id || "" : null } : null; } };
 function init(){
