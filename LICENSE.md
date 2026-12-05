@@ -32,6 +32,8 @@ originales, générateurs, contrôles, journal des décisions — est mis à dis
 
 - Les **médias de tiers** (voix de synthèse, polices, photos, icônes) gardent leur licence propre ;
   elles sont consignées dans les fichiers `SOURCES_MEDIAS.md` de chaque dossier.
+- Les **bibliothèques de tiers** copiées dans `_ressources-communes/` gardent aussi la leur : three.js (MIT, en fin
+  de `objet3d/objet3d.js`), GSAP (licence Standard « no charge » de Webflow, `gsap/LISEZMOI.md`).
 - Les **extraits du programme officiel** (BO n°9 du 29 février 2024) et des documents Éduscol
   cités restent sous leur régime propre.
 - Les **noms, logos et marques** mentionnés (Vittascience, Arduino, Onshape, Pix…) appartiennent à

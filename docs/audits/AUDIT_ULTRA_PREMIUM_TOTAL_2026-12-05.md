@@ -17,6 +17,23 @@ Statuts : ✅ confirmé (vrai aujourd'hui) · ♻️ déjà fait (le dépôt l'a
 | Le presse-papier « dé sur socle » en 3D, avec la coupe | atelier CAO (4 TP) | PR `fable/theme-3/objet3d-presse-papier` |
 | Les objets 3D qui restent, en vague | `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md` | suivi |
 
+## Installé le 05/12/2026 au soir (Pascal : « Il faudrait installer ce que préconise l'audit », « Installe tout automatiquement »)
+
+| Outil | Où | État | Ce qu'il en sort pour le site |
+|---|---|---|---|
+| Blender | PC de Pascal (5.1.1) ; session cloud (`pip install bpy`, 5.3) | déjà là | des modèles glTF et des films, par script |
+| three.js | `_ressources-communes/objet3d/` (0.187.0, MIT) | déjà là ; option « coupe » ajoutée | la vue 3D commune |
+| GSAP 3.15.1 | `_ressources-communes/gsap/gsap.min.js` (copie locale, licence Webflow à part) | **installé** | une chronologie d'animation, chargée en local (n°305) |
+| Figma 126.12.8 | PC de Pascal (winget `Figma.Figma`) | **installé** | maquettes ; le système de design du site reste `palette.json` (n°381) |
+| Rive 1.9 | PC de Pascal (MSIX officiel, signé Rive Inc.) | **installé** | à n'entrer dans une page que si son moteur tient en copie locale et en `file://` (à éprouver) ; sinon une vidéo exportée |
+| Spline 0.20.52 | PC de Pascal (installeur officiel, SHA-512 conforme au manifeste de Spline ; non signé) | **installé** | des objets exportés en glTF, lus par la vue commune ; jamais une scène hébergée chez Spline |
+| DaVinci Resolve | — | **à faire par Pascal** : Blackmagic exige un formulaire d'inscription (nom, courriel) que la session ne remplit pas | des vidéos (mp4) |
+| Voix | Piper (`fr_FR-siwis-medium`, n°379) | déjà là | le connecteur « voix » du registre (ElevenLabs) gère des agents téléphoniques, pas une voix off : écarté |
+
+Rive, Spline et Figma demandent un compte : Pascal s'y connecte lui-même. La règle qui tient : **un outil de
+fabrication peut tout, une page ne charge rien du réseau** (n°305) — ce qui sort de ces outils entre dans le site
+comme un fichier local.
+
 ## 1. Le diagnostic
 
 | Remarque | Statut | Preuve |

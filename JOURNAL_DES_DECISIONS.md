@@ -42994,3 +42994,30 @@ de `controle_hierarchie`, deux lexiques écrits à la main, le bilan des jetons)
 Segoe UI, la police de Pascal, n'est pas mesurée ici : Inter et Liberation Sans l'encadrent.
 
 **Touché (n°302).** Thème 3 : ces quatorze synthèses ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 (soir) — Les outils de l'audit « Ultra-premium total » installés : Figma, Rive, Spline sur le PC de Pascal ; GSAP en copie locale (transversal : `_ressources-communes/gsap/`, `LICENSE.md`, `docs/audits/`)
+
+**La demande.** Pascal (18 h 34) : « Il faudrait installer ce que préconise l'audit » ; (18 h 40) « Installe tout
+automatiquement ».
+
+**Installé** (détail et provenances : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`, § « Installé ») :
+- sur le PC de Pascal : **Figma** 126.12.8 (winget) ; **Rive** 1.9 (MSIX de releases.rive.app, signature Rive Inc.
+  valide) ; **Spline** 0.20.52 (installeur du dépôt de versions de Spline, empreinte SHA-512 identique à celle de son
+  manifeste officiel ; le fichier n'est pas signé) ; Blender 5.1.1 déjà présent (la 5.3 est proposée par winget : pas
+  mise à jour, pour ne pas casser le connecteur Blender de Pascal, réglé sur la 5.1) ;
+- dans le dépôt : **GSAP** 3.15.1, cœur seul, en copie locale `_ressources-communes/gsap/` (n°305 : jamais d'un
+  CDN) ; sa licence (Standard « no charge » de Webflow) n'est pas celle du dépôt : `LICENSE.md` dit désormais que les
+  bibliothèques de tiers copiées dans `_ressources-communes/` gardent la leur (three.js MIT, GSAP).
+- **Pas installé** : DaVinci Resolve — Blackmagic exige un formulaire d'inscription (nom, courriel, pays) que la
+  session ne remplit pas pour Pascal. Lien : https://www.blackmagicdesign.com/products/davinciresolve.
+- **Voix** : Piper reste la voix (n°379) ; le seul connecteur « voix » du registre (ElevenLabs) gère des agents
+  vocaux, pas une voix off.
+
+**La règle qui tient** (décision prise sur la carte blanche du 05/12/2026) : un outil de fabrication peut tout ; une
+page ne charge rien du réseau (n°305). Ce qui sort de Rive, Spline, Figma ou DaVinci entre dans le site comme un
+fichier local (glTF, mp4, SVG, PNG) ; un moteur d'exécution (celui de Rive) n'y entre qu'en copie locale et après
+essai en `file://`.
+
+**Touché (n°302)** : `_ressources-communes/gsap/` (créé), `LICENSE.md`, `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`,
+ce journal. Sur le PC de Pascal : trois applications installées pour son compte, deux installeurs laissés dans
+Téléchargements (`rive_editor.msix`, `Spline-0.20.52.win.exe`).
