@@ -3360,6 +3360,8 @@ CARD.h = 760; VIEW.cy = 430;                  // carte plus basse : pas de panne
 const LAB = { MUR_H: 13, Z_SON: 6.4, OEIL: 2.1, VOL: 1.5 };   // VOL : secondes pour un trajet du son à l'écran
 const COUL = { aller: '#1f9e8f', retour: '#e0457f', zone: 'rgba(229,72,77,', vert: '#2fbf71', orange: '#f59e0b', calc: '#c8372d' };
 
+// au téléphone (moins de 560 px), le dessin n'écrit rien : la page écrit tout en HTML sous lui
+const ETROIT = () => !RENDER && window.innerWidth < 560;
 function etat() {
   const E = window.EXT || {};
   return { d: E.d ?? 20, seuil: E.seuil ?? 15, phase: E.phase || 'pret', led: E.led || 'aucune', mvt: E.mvt || '' };
@@ -3393,9 +3395,9 @@ function drawPiste(G, E) {
       for (let k = 0; k <= 40; k++) {
         const L = k % 10 === 0 ? 1.8 : k % 5 === 0 ? 1.2 : 0.6, chaud = k === E.d;
         cc.beginPath(); cc.moveTo(k, 10); cc.lineTo(k, 10 + L); sp(k % 10 === 0 ? 1.6 : 0.9, chaud ? COUL.calc : INK);
-        if (k % 10 === 0) ptxt(cc, String(k), k, 12.6, 2.4, INK, 700, 'center');
+        if (k % 10 === 0 && !ETROIT()) ptxt(cc, String(k), k, 12.6, 2.4, INK, 700, 'center');
       }
-      ptxt(cc, 'cm', 41.8, 12.4, 1.8, INK, 700, 'left');
+      if (!ETROIT()) ptxt(cc, 'cm', 41.8, 12.4, 1.8, INK, 700, 'left');
       // repère de la mesure sur la règle
       cc.fillStyle = COUL.calc; cc.beginPath(); cc.moveTo(E.d, 9.8); cc.lineTo(E.d - 0.9, 8.3); cc.lineTo(E.d + 0.9, 8.3); cc.closePath(); cc.fill(); sp(1.2);
       // flèche de mouvement, côté élève
@@ -3411,7 +3413,7 @@ function drawPiste(G, E) {
 function drawMur(G) {
   drawBox(G, new Xf(), [-5, -14, 0], [0, 20, LAB.MUR_H], M.steel, {
     lw: 2.2,
-    px: (cc) => { ptxt(cc, 'MUR', 7.5, LAB.MUR_H * 0.5, 5.6, 'rgba(29,32,51,0.85)', 700, 'center'); },
+    px: (cc) => { if (!ETROIT()) ptxt(cc, 'MUR', 7.5, LAB.MUR_H * 0.5, 5.6, 'rgba(29,32,51,0.85)', 700, 'center'); },
   });
 }
 
@@ -3512,7 +3514,9 @@ const DEMO = {
     drawRobot(G, E);
     return new Xf();
   },
-  drawNotes(G) { drawLegendes(G, etat()); },
+  // sous 560 px de large (le téléphone), le dessin n'écrit rien : ses lettres tomberaient sous 10 px, et la page
+  // écrit déjà tout en HTML sous le dessin
+  drawNotes(G) { if (ETROIT()) return; drawLegendes(G, etat()); },
 };
 
 // ==== kit/main.js

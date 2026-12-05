@@ -19,6 +19,8 @@ au téléphone. D'où le montage retenu :
 - le dessin SimuLab est une **page à part** (`Images/labo_<nom>.html`), ouverte dans un cadre `?pilote` ;
 - l'**essai prédit** de la page (prévoir, essayer, constater, n°374) le **pilote** : à chaque pas, il envoie l'état à
   dessiner ; tout le texte utile (phrases, mesures, code) reste en **HTML lisible** sous le dessin ;
+- sous 560 px de large, le dessin **n'écrit rien** (`drawNotes` s'arrête) : ses lettres tomberaient sous 10 px, et la page
+  écrit déjà tout sous le dessin ;
 - une **image fixe** du dessin complet (`Images/labo_<nom>_complet.jpg`) sert au papier et à la page sans script.
 
 ## Ce qui a été changé dans le moteur (licence MIT : modifications permises, notice gardée)
