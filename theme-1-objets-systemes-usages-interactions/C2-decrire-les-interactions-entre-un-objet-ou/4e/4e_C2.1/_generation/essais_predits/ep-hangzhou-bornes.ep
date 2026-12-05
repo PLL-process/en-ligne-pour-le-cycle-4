@@ -1,0 +1,121 @@
+<div class="ep-bloc" id="essai-deux-bornes">
+  <h3>🔬 Avant les exigences : deux bornes, la même attente</h3>
+  <p class="consigne"><b>Consigne :</b><br>Deux bornes de Hangzhou, imaginées pour l'essai. Elles libèrent le vélo au bout du même temps : 8 secondes (au relevé, déverrouiller dure 29 s en moyenne ; ici, l'attente est raccourcie).
+  <br>1. Essaie la borne A, puis la borne B.
+  <br>2. À chaque borne, demande le vélo.
+  <br>3. Retire-le quand tu penses qu'il est libre.
+  <br>Ensuite, compare avec le chronomètre.</p>
+  <figure class="ep" id="ep-hangzhou-bornes">
+    <figcaption class="ep-titre">🔬 Borne A, borne B</figcaption>
+    <div class="ep-scene">
+      <div class="epbo">
+        <div class="epbo-b" id="epboA"><p class="epbo-nom">Borne A</p><p class="epbo-ecran" id="epboEA" aria-live="polite">(écran muet)</p><p class="epbo-verrou" id="epboVA">🔓 vélo retiré</p>
+          <button type="button" class="ep-btn epbo-retirer" id="epboRA" data-ep-action hidden>🚲 Je retire le vélo</button></div>
+        <div class="epbo-b" id="epboB"><p class="epbo-nom">Borne B</p><p class="epbo-ecran" id="epboEB" aria-live="polite">✅ Retire ton vélo.</p><p class="epbo-verrou" id="epboVB">🔓 vélo retiré</p>
+          <button type="button" class="ep-btn epbo-retirer" id="epboRB" data-ep-action hidden>🚲 Je retire le vélo</button></div>
+      </div>
+      <p class="epbo-chrono" id="epboChrono">⏱ Chronomètre : borne A, 8,0 s · borne B, 8,0 s.</p>
+      <style>
+        #ep-hangzhou-bornes .ep-scene{max-width:560px}
+        #ep-hangzhou-bornes .epbo{display:flex;flex-wrap:wrap;gap:10px}
+        #ep-hangzhou-bornes .epbo-b{flex:1 1 220px;padding:10px 12px;border:1.5px solid var(--border,#274a8a);border-radius:12px;background:var(--panel,#0d2347)}
+        #ep-hangzhou-bornes .epbo-b.actif{border-color:var(--hl,#61dafb);box-shadow:0 0 0 2px var(--hl,#61dafb)}
+        #ep-hangzhou-bornes .epbo-nom{margin:0;font-weight:700}
+        #ep-hangzhou-bornes .epbo-ecran{margin:6px 0;min-height:3em;padding:8px;border-radius:8px;background:#03101f;color:#cdeefe;font-family:Consolas,monospace}
+        #ep-hangzhou-bornes .epbo-verrou{margin:0 0 6px;font-weight:600}
+        #ep-hangzhou-bornes .epbo-chrono{margin:8px 0 0;font-weight:700;color:var(--hl,#61dafb)}
+        @media print{#ep-hangzhou-bornes .epbo-ecran{background:#fff;color:#000;border:1px solid #999}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, les bornes ne fonctionnent pas. La borne A reste muette pendant 8 secondes ; la borne B confirme tout de suite, compte les secondes, puis dit « retire ton vélo ». Les deux mettent 8 secondes.</p>
+    <textarea hidden id="ep-hangzhou-bornes-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-hangzhou-bornes">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la borne A reste muette ; la borne B confirme la demande, affiche le temps restant, puis dit quand retirer le vélo. Les deux mettent exactement 8 secondes.
+    <br><b>Qu'est-ce que la borne B change pour l'usager, si ce n'est pas la durée&nbsp;? Quel usager de la séquence cela rejoint-il&nbsp;?</b></p>
+    <label for="ep-hangzhou-bornes-rep">Ta réponse, en deux phrases :</label>
+    <textarea id="ep-hangzhou-bornes-rep" rows="3"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« La borne B ne change pas ____ : les deux mettent ____. »</li><li>« Elle dit à l'usager que ____, combien ____ et quand ____. »</li><li>« Cela rejoint ____, qui ne supporte pas ____. »</li></ul></details>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Devant laquelle des deux bornes as-tu essayé de retirer le vélo trop tôt&nbsp;? Pourquoi&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Dis ce que l'usager sait, devant A, pendant les 8 secondes.
+    <br>2. Dis ce qu'il sait devant B.
+    <br>3. Cherche, dans les verbatims de l'activité 1, l'usager qui parle de ne pas savoir combien de temps ça va durer.</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>La borne B ne raccourcit pas l'attente : les deux mettent 8 secondes, le chronomètre le prouve.</p>
+      <p>Elle supprime <b>l'incertitude</b> :
+      <br>· elle confirme tout de suite que la demande est reçue ;
+      <br>· elle affiche le temps qui reste ;
+      <br>· elle dit quand retirer le vélo.</p>
+      <p>Devant A, on ne sait ni si la demande est partie, ni combien de temps attendre : on tire sur le vélo trop tôt, ou on recommence.</p>
+      <p>Cela rejoint <b>Feng (V12)</b> : attendre en le sachant, ce n'est pas la même chose qu'attendre sans le savoir.</p>
+      <p><b>Phrase à recopier :</b> « Une même durée peut sembler plus courte quand l'objet dit ce qu'il fait : le retour d'information réduit l'incertitude, pas le temps. »</p>
+      <p>Dans la suite de l'activité, tu en tires une exigence, avec ce qu'on mesure et le niveau à atteindre.</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-hangzhou-bornes");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  var DUREE = 8, tot = {A: 0, B: 0};
+  function borne(q, etat) {
+    var e = $("epboE" + q), v = $("epboV" + q);
+    $("epbo" + q).classList.toggle("actif", etat === "attente");
+    if (etat === "repos") { e.textContent = q === "A" ? "Touche pour demander un vélo." : "Touche pour demander un vélo."; v.textContent = "🔒 verrouillé"; }
+    if (etat === "libre") { e.textContent = q === "A" ? "(écran muet)" : "✅ Retire ton vélo."; v.textContent = "🔓 vélo retiré"; }
+  }
+  // un essai en temps réel : la borne attend 8 s ; l'élève retire le vélo quand il pense qu'il est libre
+  function essaiBorne(q) {
+    return function (ctx, fini) {
+      var t0 = Date.now(), libre = false, b = $("epboR" + q), e = $("epboE" + q), v = $("epboV" + q), tic = null;
+      tot[q] = 0; $("epbo" + q).classList.add("actif"); b.hidden = false; b.focus();
+      e.textContent = q === "A" ? "…" : "✓ Demande reçue. Déverrouillage dans " + DUREE + " s…";
+      ctx.dire("Tu as demandé le vélo à la borne " + q + ". Retire-le quand tu penses qu'il est libre.");
+      tic = setInterval(function () {
+        var reste = Math.max(0, DUREE - Math.floor((Date.now() - t0) / 1000));
+        if (q === "B" && !libre) e.textContent = "✓ Demande reçue. Déverrouillage dans " + reste + " s…";
+        if (!libre && Date.now() - t0 >= DUREE * 1000) {
+          libre = true;
+          if (q === "B") { e.textContent = "✅ Retire ton vélo."; v.textContent = "🔓 libre"; }
+          else { e.textContent = "…"; }   // la borne A libère le vélo sans rien dire : son écran ne change pas
+        }
+      }, 200);
+      function retirer() {
+        if (!libre) { tot[q]++; ctx.dire("Le vélo est encore verrouillé. (" + tot[q] + " essai" + (tot[q] > 1 ? "s" : "") + " trop tôt)"); return; }
+        clearInterval(tic); b.hidden = true; b.removeEventListener("click", retirer);
+        $("epbo" + q).classList.remove("actif"); v.textContent = "🔓 libre";
+        ctx.dire("Tu as retiré le vélo de la borne " + q + ".");
+        fini();
+      }
+      b.addEventListener("click", retirer);
+    };
+  }
+  EssaiPredit(f, {
+    depart: {a: "repos", b: "repos", chrono: false},
+    imprimer: {a: "libre", b: "libre", chrono: true},
+    appliquer: function (s) {
+      borne("A", s.a); borne("B", s.b);
+      $("epboChrono").textContent = s.chrono ? "⏱ Chronomètre : borne A, 8,0 s · borne B, 8,0 s." + (tot.A + tot.B ? " Essais trop tôt : " + tot.A + " devant A, " + tot.B + " devant B." : "") : "⏱ Chronomètre : caché pour l'instant.";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Borne A. Tu touches l'écran pour demander le vélo.", bouton: "▶ Demander le vélo à la borne A",
+       jouer: essaiBorne("A"), final: {a: "libre"}, juste: null,
+       observe: "La borne A n'a rien affiché ; le vélo s'est libéré sans signal",
+       constat: "Pendant l'attente, rien ne t'a dit si la demande était partie, ni combien de temps attendre."},
+      {titre: "Essai 2", reglage: "Borne B. Tu touches l'écran pour demander le vélo.", bouton: "▶ Demander le vélo à la borne B",
+       jouer: essaiBorne("B"), final: {b: "libre"}, juste: null,
+       observe: "La borne B a confirmé, compté les secondes, puis dit « retire ton vélo »",
+       constat: "Tu savais, à chaque instant, que la demande était reçue et combien de temps il restait."},
+      {titre: "Essai 3", reglage: "Le chronomètre a mesuré les deux attentes.",
+       question: "laquelle des deux bornes a mis le plus de temps à libérer le vélo ?", choix: ["La borne A, la muette", "La borne B, celle qui parle", "Les deux, autant"], juste: 2,
+       etapes: [{etat: {chrono: true}, texte: "Le chronomètre : borne A, 8,0 s ; borne B, 8,0 s. Exactement la même durée."}],
+       constat: "Même durée. Si l'une t'a paru plus longue, ce n'est pas le temps qui a changé : c'est ce que tu savais pendant l'attente.",
+       regarde: "Lis le chronomètre sous les deux bornes."}
+    ]
+  });
+})();
+</script>

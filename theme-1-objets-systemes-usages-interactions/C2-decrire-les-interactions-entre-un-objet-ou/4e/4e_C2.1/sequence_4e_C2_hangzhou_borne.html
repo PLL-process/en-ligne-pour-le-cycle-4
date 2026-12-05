@@ -2103,6 +2103,327 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
+   (--panel2, --border, --hl, --ok, --warn, --err, --text), avec un repli. Cibles de 44 px ; jamais la couleur seule
+   (n°119) : le bouton choisi porte « ✓ », le constat dit « ✔ » ou « ✘ » en toutes lettres. */
+.ep{margin:14px 0;padding:14px 14px 10px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d)}
+.ep>figcaption,.ep .ep-titre{font-weight:700;color:var(--hl,#61dafb);margin:0 0 8px}
+.ep .ep-scene{margin:0 auto 10px;max-width:760px}
+.ep .ep-scene svg{display:block;width:100%;height:auto}
+.ep .ep-scene .cel{margin:0 auto}
+.ep .ep-scene *{transition:opacity .5s cubic-bezier(.2,0,0,1),fill .5s,stroke .5s,transform .7s cubic-bezier(.65,0,.35,1)}
+.ep .ep-panneau{display:grid;gap:8px}
+.ep .ep-tete{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ep .ep-tete:focus{outline:2px dashed var(--hl,#61dafb);outline-offset:3px}
+.ep .ep-num{font-weight:700;color:var(--hl,#61dafb)}
+.ep .ep-reglage{flex:1 1 220px}
+.ep .ep-prevision{margin:0}
+.ep .ep-question{margin:0 0 6px;font-weight:600}
+.ep .ep-choix,.ep .ep-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ep .ep-c,.ep .ep-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;font:inherit;font-size:.95em;cursor:pointer;
+  border:1.5px solid var(--border,#274a8a);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);text-align:left}
+.ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
+.ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
+.ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
+.ep button:disabled{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
+.ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
+.ep .ep-constat p{margin:4px 0}
+.ep .ep-ok{color:var(--ok,#81fba1);font-weight:700}
+.ep .ep-ko{color:var(--warn,#ffd66b);font-weight:700}
+.ep .ep-regarde{font-weight:600}
+.ep .ep-fin{color:var(--hl,#61dafb);font-weight:600}
+.ep .ep-journal{border-collapse:collapse;width:100%;font-size:.92em}
+.ep .ep-journal caption{text-align:left;font-weight:700;margin:4px 0}
+.ep .ep-journal th,.ep .ep-journal td{border:1px solid var(--border,#274a8a);padding:5px 7px;text-align:left;vertical-align:top}
+.ep .ep-journal th[scope=row]{width:3em}
+.ep .ep-compte{margin:0;font-size:.92em;opacity:.9}
+.ep .ep-sansjs{font-style:italic}
+.ep .ep-imprime{display:none}
+@media (max-width:600px){.ep{padding:10px 6px;margin-left:-6px;margin-right:-6px}.ep .ep-c,.ep .ep-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ep .ep-scene *,.ep .ep-scene *::before,.ep .ep-scene *::after{transition:none!important;animation:none!important}}
+@media print{
+  .ep{background:#fff!important;border:1px solid #999!important;break-inside:avoid}
+  .ep .ep-panneau{display:none!important}
+  .ep .ep-imprime{display:block;margin:6px 0 0 1.2em;padding:0;color:#000}
+  .ep .ep-imprime li{margin:3px 0;break-inside:avoid}
+  .ep .ep-scene *{transition:none!important;animation:none!important}
+}
+</style>
+<script>
+/* Essai prédit v1 — prévoir, essayer, constater. Source unique : _outils/essai_predit/essai-predit.js (posé par poser.py).
+   Né le 05/12/2026 de l'audit ChatGPT des animations (relu point par point) : « garder la prédiction de l'élève visible
+   après l'essai ». Règles servies : n°374 (on prévoit avant d'essayer ; prévisions justes et essais se comptent à part),
+   n°175 (rien ne se joue seul : l'élève lance chaque pas), n°176 (l'état final est l'image complète), n°177 (l'animation
+   prépare la réponse écrite, elle ne la donne pas), n°119 et n°178 (une phrase dit toujours ce qui change), n°305 (aucun
+   réseau), n°358 (on imprime ce qu'on vient de faire).
+
+   LA PAGE FOURNIT                                         LE MOTEUR
+   · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
+     dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
+     sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
+     id="ep-…"> (la sauvegarde de la page le ramasse ;
+     un <textarea hidden> si elle ne ramasse que ceux-là) ;        puis la fige ;
+   · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
+     imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
+   · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
+     juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
+     fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+(function () {
+  "use strict";
+  if (window.EssaiPredit) return;
+
+  function el(nom, attrs, texte) {
+    var e = document.createElement(nom);
+    if (attrs) for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  function fusion(a, b) { var r = {}, k; for (k in a) r[k] = a[k]; if (b) for (k in b) r[k] = b[k]; return r; }
+  function valeur(x, arg) { return typeof x === "function" ? x(arg) : x; }
+
+  function EssaiPredit(racine, o) {
+    if (typeof racine === "string") racine = document.getElementById(racine);
+    if (!racine || racine.__ep) return null;
+    racine.__ep = true;
+    racine.classList.add("ep-actif");
+    var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
+    var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    essais.forEach(function () { etat.push({p: null, f: false}); });
+
+    // ── le panneau ──
+    var panneau = racine.querySelector(".ep-panneau") || racine.appendChild(el("div", {"class": "ep-panneau"}));
+    panneau.innerHTML = "";
+    var tete = panneau.appendChild(el("p", {"class": "ep-tete", tabindex: "-1"}));
+    var num = tete.appendChild(el("span", {"class": "ep-num"}));
+    var reglage = tete.appendChild(el("span", {"class": "ep-reglage"}));
+    var prev = panneau.appendChild(el("div", {"class": "ep-prevision", role: "group"}));
+    var qid = (racine.id || "ep") + "-q";
+    var question = prev.appendChild(el("p", {"class": "ep-question", id: qid}));
+    prev.setAttribute("aria-labelledby", qid);
+    var choixBox = prev.appendChild(el("div", {"class": "ep-choix"}));
+    var actions = panneau.appendChild(el("div", {"class": "ep-actions"}));
+    var bPas = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-pas"}, "⏭ Un pas"));
+    var bTout = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-tout"}, "▶ Jouer l'essai"));
+    var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
+    var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
+    var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
+    var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
+    journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
+    var corps = journal.appendChild(el("tbody"));
+    var compte = panneau.appendChild(el("p", {"class": "ep-compte"}));
+    var imprime = racine.appendChild(el("ol", {"class": "ep-imprime"}));
+
+    // ── états ──
+    function etapesDe(j) { var e = valeur(essais[j].etapes, etat[j].p); return e || []; }
+    function etatJusque(j, kk) {
+      var s = fusion(o.depart || {});
+      for (var a = 0; a <= j; a++) {
+        if (essais[a].depart) s = fusion(s, essais[a].depart);
+        var et = etapesDe(a), fin = a < j ? et.length - 1 : kk;
+        for (var b = 0; b <= fin && b < et.length; b++) s = fusion(s, et[b].etat);
+        if (a < j && essais[a].final) s = fusion(s, essais[a].final);
+      }
+      if (kk >= etapesDe(j).length - 1 && etat[j].f && essais[j].final) s = fusion(s, essais[j].final);
+      return s;
+    }
+    function rendre(s) { try { o.appliquer(s, ctx); } catch (e) { if (window.console) console.error(e); } }
+    // au téléphone, une chaîne garde sa taille et son cadre .cel défile de côté (n°376) : le pas montre sa zone
+    function voir(z) {
+      var cadre = racine.querySelector(".ep-scene .cel"), svg = cadre && cadre.querySelector("svg");
+      if (!z || !svg || !window.ChaineEnLigne || !svg.viewBox || !svg.viewBox.baseVal) return;
+      var e = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
+      window.ChaineEnLigne.montrer(cadre, z[0] * e, z[1] * e);
+    }
+    function libelle(j, p) { return p === null || p === undefined ? "—" : essais[j].choix[p]; }
+    function estJuste(j) {
+      var J = essais[j].juste, p = etat[j].p;
+      if (J === null || J === undefined || p === null) return null;
+      return typeof J === "function" ? !!J(p) : p === J;
+    }
+    function observe(j) {
+      var x = valeur(essais[j].observe, etat[j].p);
+      if (x !== undefined && x !== null) return x;
+      var J = essais[j].juste;
+      return typeof J === "number" ? essais[j].choix[J] : "";
+    }
+
+    // ── mémoire (le champ caché, que la sauvegarde de la page ramasse) ──
+    // une page qui ne ramasse pas ses champs (un TP) donne sa clé (o.cle, au préfixe que son « Effacer » efface) :
+    // la trace et la réponse écrite y sont gardées aussi
+    var ecrites = [].slice.call(document.querySelectorAll('.ep-question-ecrite[data-ep="' + racine.id + '"] textarea[id]'));
+    function garderCle() {
+      if (!o.cle) return;
+      var d = {m: memoire ? memoire.value : "", r: {}};
+      ecrites.forEach(function (t) { d.r[t.id] = t.value; });
+      try { localStorage.setItem(o.cle, JSON.stringify(d)); } catch (e) {}
+    }
+    if (o.cle) {
+      var lu = null; try { lu = JSON.parse(localStorage.getItem(o.cle) || "null"); } catch (e) {}
+      if (lu) { if (memoire && lu.m && !memoire.value) memoire.value = lu.m; ecrites.forEach(function (t) { if (lu.r && lu.r[t.id] && !t.value) t.value = lu.r[t.id]; }); }
+      ecrites.forEach(function (t) { t.addEventListener("input", garderCle); });
+    }
+    function ecrire() {
+      if (!memoire) return;
+      memoire.value = JSON.stringify({v: 1, e: etat.map(function (x) { return [x.p, x.f ? 1 : 0]; })});
+      try { memoire.dispatchEvent(new Event("input", {bubbles: true})); memoire.dispatchEvent(new Event("change", {bubbles: true})); } catch (e) {}
+      garderCle();
+    }
+    function lire() {
+      if (!memoire || !memoire.value) return false;
+      var m; try { m = JSON.parse(memoire.value); } catch (e) { return false; }
+      if (!m || !m.e || m.e.length !== N) return false;
+      m.e.forEach(function (x, j) { etat[j].p = x[0] === null || x[0] === undefined || x[0] >= essais[j].choix.length ? null : x[0]; etat[j].f = !!x[1]; });
+      for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
+      i = 0; while (i < N - 1 && etat[i].f) i++;
+      k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      return true;
+    }
+
+    // ── affichage ──
+    function majJournal() {
+      corps.innerHTML = ""; imprime.innerHTML = "";
+      var faits = 0, justes = 0, notees = 0;
+      essais.forEach(function (e, j) {
+        var x = etat[j], ok = estJuste(j);
+        if (x.f) { faits++; if (ok !== null) { notees++; if (ok) justes++; } }
+        var li = imprime.appendChild(el("li"));
+        li.appendChild(el("b", null, (e.titre || "Essai " + (j + 1)) + " — "));
+        li.appendChild(document.createTextNode((e.reglage || "") + " Ma prévision : " + (x.p === null ? "________" : libelle(j, x.p)) + ". Ce qui s'est passé : " + (x.f ? observe(j) : "________") + "."));
+        if (x.p === null && !x.f) return;
+        var tr = corps.appendChild(el("tr"));
+        tr.appendChild(el("th", {scope: "row"}, String(j + 1)));
+        tr.appendChild(el("td", null, libelle(j, x.p)));
+        var td = tr.appendChild(el("td", null, x.f ? observe(j) : "pas encore essayé"));
+        if (x.f && ok !== null) td.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ prévu juste" : " ✘ différent de ma prévision"));
+      });
+      journal.hidden = !corps.children.length;
+      compte.textContent = "Essais faits : " + faits + " sur " + N + (notees ? " · Prévisions justes : " + justes + " sur " + notees : "")
+        + (faits === N ? ". Une prévision juste ne remplace pas l'essai : c'est l'essai qui prouve." : ".");
+      racine.classList.toggle("ep-termine", faits === N);
+    }
+    function majPanneau() {
+      var e = essais[i], x = etat[i], et = etapesDe(i), demarre = k >= 0 || x.f;
+      num.textContent = !e.titre || e.titre === "Essai " + (i + 1) ? "Essai " + (i + 1) + " / " + N : e.titre + " · " + (i + 1) + " / " + N;
+      reglage.textContent = e.reglage || "";
+      question.textContent = e.question ? "✍️ Ta prévision, avant d'essayer : " + e.question : "";
+      prev.hidden = !e.question;
+      choixBox.innerHTML = "";
+      (e.choix || []).forEach(function (c, j) {
+        var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
+        if (demarre) b.disabled = true;
+        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+      });
+      var bloque = !!e.question && x.p === null;
+      var fini = x.f;
+      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      bPas.hidden = !!e.jouer;
+      bTout.disabled = bloque || fini;
+      if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
+      bSuiv.hidden = !(fini && i < N - 1);
+      if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
+      else if (!demarre) dit.textContent = !e.question ? "Lance l'essai quand tu es prêt·e." : e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      constat.hidden = !fini;
+      if (fini) {
+        constat.innerHTML = "";
+        var ok = estJuste(i);
+        if (e.question && x.p !== null) {
+          var p1 = constat.appendChild(el("p", {"class": "ep-rappel"}));
+          p1.appendChild(el("b", null, "Ta prévision : "));
+          p1.appendChild(document.createTextNode("« " + libelle(i, x.p) + " »."));
+          if (ok !== null) p1.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ C'est ce qui s'est passé." : " ✘ Ce n'est pas ce qui s'est passé."));
+        }
+        var ob = observe(i);
+        if (ob) { var p2 = constat.appendChild(el("p")); p2.appendChild(el("b", null, "Ce qui s'est passé : ")); p2.appendChild(document.createTextNode(ob + ".")); }
+        var c = valeur(e.constat, x.p);
+        if (c) constat.appendChild(el("p", {"class": "ep-texte"}, c));
+        var r = valeur(e.regarde, x.p);
+        if (r && ok === false) constat.appendChild(el("p", {"class": "ep-regarde"}, "👀 " + r));
+        if (i === N - 1) constat.appendChild(el("p", {"class": "ep-fin"}, o.fin || "Les essais sont faits. Réponds maintenant à la question écrite, sous le dessin."));
+        if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
+      }
+    }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+
+    // ── les gestes ──
+    function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
+    function finir() { etat[i].f = true; enCours = false; ecrire(); tout(); }
+    function unPas() {
+      var et = etapesDe(i);
+      if (etat[i].f || (essais[i].question && etat[i].p === null)) return;
+      touche = true;
+      k = Math.min(k + 1, et.length - 1);
+      rendre(etatJusque(i, k));
+      voir(et[k].voir);
+      dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      if (k >= et.length - 1) finir(); else { majPanneau(); dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte; }
+    }
+    function jouer() {
+      var e = essais[i];
+      if (etat[i].f) return;
+      if (e.jouer) {
+        if (enCours) return;
+        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
+        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        return;
+      }
+      if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
+      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      (function boucle() {
+        unPas();
+        if (etat[i].f) { enCours = false; tout(); return; }
+        minuterie = setTimeout(boucle, PAS);
+      })();
+    }
+    function suivant() {
+      if (i >= N - 1 || !etat[i].f) return;
+      i++; k = -1; tout(); tete.focus({preventScroll: false});
+    }
+    var arme = null;
+    function zero() {
+      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
+      arreter(); enCours = false;
+      etat.forEach(function (x) { x.p = null; x.f = false; });
+      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+    }
+    bPas.addEventListener("click", function () { arreter(); unPas(); });
+    bTout.addEventListener("click", jouer);
+    bSuiv.addEventListener("click", suivant);
+    bZero.addEventListener("click", zero);
+
+    var ctx = {
+      racine: racine, scene: racine.querySelector(".ep-scene"),
+      dire: function (t) { dit.textContent = t; },
+      appliquer: function (delta) { rendre(fusion(etatJusque(i, k), delta)); },
+      essai: function () { return i; }, prevision: function () { return etat[i].p; }
+    };
+
+    // ── impression : l'image complète (n°176) et ce que l'élève a fait (n°358) ──
+    if (o.imprimer) {
+      window.addEventListener("beforeprint", function () { rendre(fusion(etatJusque(i, k), o.imprimer)); });
+      window.addEventListener("afterprint", function () { rendre(etatJusque(i, k)); });
+    }
+
+    var sj = racine.querySelector(".ep-sansjs"); if (sj) sj.hidden = true;
+    lire(); tout();
+    // la sauvegarde de la page peut remplir le champ caché après nous : on la relit tant que l'élève n'a rien touché
+    window.addEventListener("load", function () { if (!touche && lire()) tout(); });
+    return {ctx: ctx, etat: etat, rafraichir: tout};
+  }
+  window.EssaiPredit = EssaiPredit;
+})();
+</script>
+<!-- essai-predit v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -2754,6 +3075,129 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <section class="card atelier-incruste" id="incruste-pv-4e-hangzhou" aria-labelledby="incruste-pv-4e-hangzhou-titre"><h4 id="incruste-pv-4e-hangzhou-titre" aria-level="3">D'abord les contraintes&nbsp;: le diagramme pieuvre d'un autre objet</h4><p>Avant d'écrire des exigences, les concepteurs font le tour de ce qui entoure l'objet&nbsp;: chaque interacteur impose une condition. <br>Entraîne-toi sur un autre objet, le <b>système d'arrosage connecté</b> d'un jardin partagé, avec son <b>diagramme des interacteurs extérieurs</b> — le <b>diagramme pieuvre</b>. <br>Un exercice, environ dix minutes&nbsp;; il se vérifie tout seul et a sa correction complète.</p><details class="cours"><summary>📘 Le cours — ce qu'il faut savoir</summary><div class="cours-corps"><h3 aria-level="4">Du diagramme pieuvre aux contraintes</h3><ul><li>La <b>fonction principale</b> (FP) relie deux interacteurs <b>en passant par l'objet</b>&nbsp;: c'est le service rendu.</li><li>Chaque <b>fonction contrainte</b> (FC) relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une condition à respecter. <br>Devant chaque bulle, on se demande&nbsp;: «&nbsp;quelle condition cet interacteur impose-t-il à l'objet&nbsp;?&nbsp;»</li><li>Chaque fonction commence par un <b>verbe à l'infinitif</b>&nbsp;: «&nbsp;permettre à la gardienne d'arroser…&nbsp;», «&nbsp;résister à la pluie…&nbsp;» — et non «&nbsp;le système doit…&nbsp;», qui est la forme d'une <b>exigence</b>.</li><li>Un même interacteur peut imposer plusieurs contraintes, et porter <b>à la fois la FP et une FC</b>&nbsp;: la gardienne reçoit le service (FP1) et impose une condition (FC4&nbsp;: être facile à régler par elle). <br>Un interacteur oublié, c'est une contrainte que personne n'écrira.</li></ul><h3 aria-level="4">Le cahier des charges fonctionnel</h3><ul><li>Le <b>cahier des charges fonctionnel</b> (CdCF) met par écrit ce que le client attend de l'objet, <b>avant</b> de chercher des solutions. <br>Il rassemble l'expression du besoin, le diagramme pieuvre et le tableau des fonctions.</li><li>Le tableau a cinq colonnes&nbsp;: <b>Fonction</b> (FP1, FC1…) · <b>Désignation</b> (la phrase, verbe à l'infinitif) · <b>Critère</b> · <b>Niveau</b> · <b>Flexibilité</b>.</li></ul><h3 aria-level="4">Critère, niveau, flexibilité</h3><ul><li>Le <b>critère</b> est ce que l'on observe ou mesure pour savoir si la fonction est remplie&nbsp;: un volume d'eau, une durée, un indice de protection. <br>Il a souvent une <b>unité</b>.</li><li>Le <b>niveau</b> est la valeur à atteindre&nbsp;: «&nbsp;10&nbsp;L par jour&nbsp;», «&nbsp;IPX4 au moins&nbsp;», «&nbsp;en moins de 2&nbsp;min&nbsp;». <br>Il peut aussi être une qualité&nbsp;: «&nbsp;couleur&nbsp;: vert&nbsp;».</li><li>La <b>flexibilité</b> dit l'écart que le client accepte autour du niveau. <br>Elle s'écrit soit comme une marge chiffrée («&nbsp;± 1&nbsp;L&nbsp;», «&nbsp;au plus&nbsp;», «&nbsp;au moins&nbsp;»), soit par une classe&nbsp;:</li></ul><div class="defile"><table><tr><th>Classe</th><th>Flexibilité</th><th>Le niveau est…</th><th>Ce que dit le client</th></tr><tr><td>F0</td><td>nulle</td><td>impératif</td><td>«&nbsp;Pas question d'autre chose.&nbsp;»</td></tr><tr><td>F1</td><td>faible</td><td>peu négociable</td><td>«&nbsp;À la rigueur, mais seulement si…&nbsp;»</td></tr><tr><td>F2</td><td>moyenne</td><td>négociable</td><td>«&nbsp;Un peu plus ou un peu moins, ça ira.&nbsp;»</td></tr><tr><td>F3</td><td>forte</td><td>très négociable</td><td>«&nbsp;N'importe quelle valeur me va.&nbsp;»</td></tr></table></div><h3 aria-level="4">D'où vient le niveau</h3><ul><li>D'une <b>norme</b> (un texte officiel, le même pour tous les fabricants&nbsp;: les codes <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr>), d'un <b>label</b> (une qualité garantie&nbsp;: l'économie d'eau), d'une <b>certification</b>, ou de la demande du client écrite dans le cahier des charges.</li></ul><h3 aria-level="4">Les erreurs à éviter</h3><ul><li>Écrire une <b>solution</b> à la place d'un critère&nbsp;: «&nbsp;une électrovanne&nbsp;» n'est pas un critère, «&nbsp;le volume d'eau par jour&nbsp;» en est un.</li><li>Écrire un niveau <b>sans unité</b>, ou un critère qui ne se mesure pas («&nbsp;bien&nbsp;», «&nbsp;joli&nbsp;»).</li><li>Choisir la flexibilité d'après l'<b>importance</b> de la fonction&nbsp;: elle dépend de l'<b>écart accepté</b> par le client.</li><li>Mettre une norme dans une bulle du diagramme&nbsp;: c'est une exigence, qui fixe un niveau.</li></ul></div><p class="note">Le cours complet, avec les schémas et les mots&nbsp;: <a href="../../../ateliers-representations/interacteurs-pieuvre/Synthèses/synthese_eleve_interacteurs-pieuvre.html">la synthèse</a>.</p></details><section class="card exercice" id="pv_4e_e5" data-exo="pv_4e_e5" data-cle="rep_interacteurs-pieuvre_4e_e5" aria-labelledby="pv_4e_e5-titre"><h5 id="pv_4e_e5-titre" aria-level="4">Exercice 1 — Le service rendu et les contraintes</h5><details class="fiche-activite"><summary>🗂 La fiche de l'exercice : objectif, compétence, ce que tu produis, durée</summary><div class="meta"><b>🎯 Objectif&nbsp;:</b> distinguer, dans un diagramme pieuvre, le service rendu (FP) des contraintes (FC).<br><b>🧩 Compétence&nbsp;:</b> <span title="Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." aria-label="4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs.">4e_C2.2</span><br><b>✍ Ce que tu produis&nbsp;:</b> le type de chacun des six traits, et la phrase de trois contraintes.<br><b>Durée&nbsp;:</b> environ 10 minutes, comptées dans celle de l'activité.</div></details><details class="mots"><summary>📖 Les mots de cet exercice</summary><dl><dt>fonction principale (FP)</dt><dd>le service que l'objet rend&nbsp;: elle relie <b>deux</b> interacteurs en passant par l'objet.</dd><dt>fonction contrainte (FC)</dt><dd>une condition que l'objet doit respecter pour s'adapter à <b>un</b> interacteur.</dd><dt>cuve</dt><dd>un grand réservoir&nbsp;; ici, il recueille l'eau de pluie du toit.</dd></dl></details><figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" class="schema" id="pv-jardin" role="img" aria-labelledby="pv-jardin-t pv-jardin-d" font-family="'Segoe UI',system-ui,Arial,sans-serif"><title id="pv-jardin-t">Diagramme des interacteurs extérieurs du système d&#x27;arrosage du jardin, avec six traits numérotés</title><desc id="pv-jardin-d">Au centre, le système d&#x27;arrosage. Six bulles autour : la gardienne, les plantes, la cuve d&#x27;eau de pluie, la pluie et le soleil, le smartphone, l&#x27;heure d&#x27;arrosage choisie. Le trait 1 est une courbe qui part de la gardienne, passe par le système et arrive aux plantes. Les traits 2 à 6 sont droits et relient le système à un seul interacteur : 2 à la pluie et au soleil, 3 à la cuve, 4 au smartphone, 5 à la gardienne, 6 à l&#x27;heure d&#x27;arrosage choisie.</desc><rect x="0" y="0" width="820" height="520" fill="#fbfcff"/><defs><marker id="pv-jardin-pt" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L12,5 L0,10 z" fill="#1b2438"/></marker></defs><line x1="557.6" y1="428.1" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="705.2" y1="266.0" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="262.4" y1="428.1" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="299.6" y1="70.0" x2="429.2" y2="248.5" stroke="#b3261e" stroke-width="3.2"/><line x1="114.8" y1="266.0" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><ellipse cx="410.0" cy="266.0" rx="106" ry="52" fill="#ffffff" stroke="#1b2438" stroke-width="3"/><path d="M262.4,103.9 Q410.0,374.0 557.6,103.9" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round"/><text x="410.0" y="279.0" font-size="19" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="410.0" dy="-0.57em">Le système</tspan><tspan x="410.0" dy="1.15em">d&#x27;arrosage</tspan></text><ellipse cx="557.6" cy="103.9" rx="100" ry="44" fill="#e3f6e9" stroke="#16753a" stroke-width="2.4"/><text x="557.6" y="93.9" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="557.6" dy="-0.00em">les plantes</tspan></text><text x="557.6" y="125.9" font-size="12" fill="#16753a" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="557.6" dy="-0.00em">l&#x27;environnement</tspan></text><ellipse cx="705.2" cy="266.0" rx="100" ry="44" fill="#fff1df" stroke="#b35c00" stroke-width="2.4"/><text x="705.2" y="256.0" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="705.2" dy="-0.57em">la cuve d&#x27;eau de</tspan><tspan x="705.2" dy="1.15em">pluie</tspan></text><text x="705.2" y="288.0" font-size="12" fill="#b35c00" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="705.2" dy="-0.00em">un autre objet</tspan></text><ellipse cx="557.6" cy="428.1" rx="100" ry="44" fill="#e3f6e9" stroke="#16753a" stroke-width="2.4"/><text x="557.6" y="418.1" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="557.6" dy="-0.57em">la pluie et le</tspan><tspan x="557.6" dy="1.15em">soleil</tspan></text><text x="557.6" y="450.1" font-size="12" fill="#16753a" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="557.6" dy="-0.00em">l&#x27;environnement</tspan></text><ellipse cx="262.4" cy="428.1" rx="100" ry="44" fill="#fff1df" stroke="#b35c00" stroke-width="2.4"/><text x="262.4" y="418.1" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="262.4" dy="-0.00em">le smartphone</tspan></text><text x="262.4" y="450.1" font-size="12" fill="#b35c00" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="262.4" dy="-0.00em">un autre objet</tspan></text><ellipse cx="114.8" cy="266.0" rx="100" ry="44" fill="#f2eaff" stroke="#7a3fc7" stroke-width="2.4"/><text x="114.8" y="256.0" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="114.8" dy="-0.57em">l&#x27;heure d&#x27;arrosage</tspan><tspan x="114.8" dy="1.15em">choisie</tspan></text><text x="114.8" y="288.0" font-size="12" fill="#7a3fc7" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="114.8" dy="-0.00em">une donnée</tspan></text><ellipse cx="262.4" cy="103.9" rx="100" ry="44" fill="#e7f0ff" stroke="#1f5fbf" stroke-width="2.4"/><text x="262.4" y="93.9" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="262.4" dy="-0.00em">la gardienne</tspan></text><text x="262.4" y="125.9" font-size="12" fill="#1f5fbf" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="262.4" dy="-0.00em">un usager</tspan></text><rect x="463.8" y="338.4" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="486.8" y="350.4" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="486.8" dy="-0.00em">2</tspan></text><rect x="537.6" y="254.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="560.6" y="266.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="560.6" dy="-0.00em">3</tspan></text><rect x="310.2" y="338.4" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="333.2" y="350.4" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="333.2" dy="-0.00em">4</tspan></text><rect x="350.7" y="160.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="373.7" y="172.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="373.7" dy="-0.00em">5</tspan></text><rect x="236.4" y="254.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="259.4" y="266.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="259.4" dy="-0.00em">6</tspan></text><rect x="475.6" y="178.3" width="46" height="24" rx="6" fill="#ffffff" stroke="#1f5fbf"/><text x="498.6" y="190.3" font-size="13" fill="#1f5fbf" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="498.6" dy="-0.00em">1</tspan></text></svg><figcaption>Le diagramme pieuvre du système d'arrosage, avec six traits numérotés. <span class="note">(clique sur l'image pour l'agrandir)</span></figcaption></figure><details class="description"><summary>📝 Ce que montre le schéma, en mots</summary><p>Au centre, le système d'arrosage. <br>Six interacteurs autour&nbsp;: la gardienne (un usager), les plantes (l'environnement), la cuve d'eau de pluie (un autre objet), la pluie et le soleil (l'environnement), le smartphone (un autre objet), l'heure d'arrosage choisie (une donnée).</p><p>Le trait 1 est une courbe qui part de la gardienne, passe par le système et arrive aux plantes. <br>Les traits 2 à 6 sont droits et relient le système à un seul interacteur&nbsp;: 2 à la pluie et au soleil, 3 à la cuve, 4 au smartphone, 5 à la gardienne, 6 à l'heure d'arrosage choisie.</p></details><div><p>Le jardin partagé du collège s'équipe d'un <b>système d'arrosage connecté</b>&nbsp;: il arrose les plantes à l'heure choisie, avec l'eau d'une cuve qui recueille la pluie, et envoie des nouvelles sur le smartphone de la gardienne, Mme Joseph. <br>Voici son diagramme des interacteurs extérieurs — son <b>diagramme pieuvre</b>.</p></div><div class="consigne"><p>Dans un diagramme pieuvre, on trace deux sortes de traits. <br>Une <b>fonction principale</b> (FP) relie <b>deux</b> interacteurs en passant par l'objet&nbsp;: c'est le <b>service rendu</b>. <br>Une <b>fonction contrainte</b> (FC) relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une <b>condition</b> que l'objet doit respecter. <br>Chaque fonction, FP ou FC, s'écrit avec une phrase qui commence par un <b>verbe à l'infinitif</b>&nbsp;: «&nbsp;permettre…&nbsp;», «&nbsp;résister…&nbsp;».</p><p><b>Un même interacteur peut porter la FP et une FC.</b> C'est souvent le cas de l'usager&nbsp;: la FP dit le service qu'il reçoit, la FC dit ce que l'objet doit respecter pour lui (être facile à régler, par exemple). <br>Ici, deux traits touchent la gardienne.</p><p>① <b>Dis pour chaque trait s'il est une FP ou une FC.<br>② Choisis la phrase des traits 2, 3 et 4.</b></p></div><p class="critere"><b>✅ Tu as réussi si…</b> neuf réponses justes ; tu sais dire pourquoi le trait 1 passe par deux interacteurs.</p><fieldset class="qcm-groupe"><legend>Trait 1 (de la gardienne aux plantes, en passant par le système)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_0"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_0-0"><input type="radio" id="pv_4e_e5__type_0-0" name="pv_4e_e5__type_0" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_0-1"><input type="radio" id="pv_4e_e5__type_0-1" name="pv_4e_e5__type_0" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><fieldset class="qcm-groupe"><legend>Trait 2 (la pluie et le soleil)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_1"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_1-0"><input type="radio" id="pv_4e_e5__type_1-0" name="pv_4e_e5__type_1" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_1-1"><input type="radio" id="pv_4e_e5__type_1-1" name="pv_4e_e5__type_1" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><fieldset class="qcm-groupe"><legend>Trait 3 (la cuve d'eau de pluie)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_2"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_2-0"><input type="radio" id="pv_4e_e5__type_2-0" name="pv_4e_e5__type_2" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_2-1"><input type="radio" id="pv_4e_e5__type_2-1" name="pv_4e_e5__type_2" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><fieldset class="qcm-groupe"><legend>Trait 4 (le smartphone)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_3"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_3-0"><input type="radio" id="pv_4e_e5__type_3-0" name="pv_4e_e5__type_3" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_3-1"><input type="radio" id="pv_4e_e5__type_3-1" name="pv_4e_e5__type_3" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><fieldset class="qcm-groupe"><legend>Trait 5 (la gardienne)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_4"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_4-0"><input type="radio" id="pv_4e_e5__type_4-0" name="pv_4e_e5__type_4" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_4-1"><input type="radio" id="pv_4e_e5__type_4-1" name="pv_4e_e5__type_4" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><fieldset class="qcm-groupe"><legend>Trait 6 (l'heure d'arrosage choisie)&nbsp;: fonction principale ou fonction contrainte&nbsp;? <span class="encoche" data-pour="pv_4e_e5__type_5"></span></legend><div class="options"><label class="option" for="pv_4e_e5__type_5-0"><input type="radio" id="pv_4e_e5__type_5-0" name="pv_4e_e5__type_5" value="fp"><span>une fonction principale (FP) : le service rendu</span></label><label class="option" for="pv_4e_e5__type_5-1"><input type="radio" id="pv_4e_e5__type_5-1" name="pv_4e_e5__type_5" value="fc"><span>une fonction contrainte (FC) : une condition à respecter</span></label></div></fieldset><div class="cles-grille"><p class="cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;:</p><ol><li><b>A</b>Résister à la pluie et au soleil.</li><li><b>B</b>Prendre dans la cuve seulement l'eau dont les plantes ont besoin.</li><li><b>C</b>Envoyer l'état de l'arrosage au smartphone.</li><li><b>D</b>Permettre à la gardienne d'arroser les plantes sans être là.</li></ol></div><fieldset class="qcm-groupe qcm-grille"><legend>Trait 2 — vers la pluie et le soleil : quelle phrase&nbsp;? <span class="encoche" data-pour="pv_4e_e5__phrase_0"></span></legend><div class="options options-grille"><label class="option" for="pv_4e_e5__phrase_0-0" title="Résister à la pluie et au soleil."><input type="radio" id="pv_4e_e5__phrase_0-0" name="pv_4e_e5__phrase_0" value="meteo" aria-label="A — Résister à la pluie et au soleil."><span>A</span></label><label class="option" for="pv_4e_e5__phrase_0-1" title="Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><input type="radio" id="pv_4e_e5__phrase_0-1" name="pv_4e_e5__phrase_0" value="cuve" aria-label="B — Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><span>B</span></label><label class="option" for="pv_4e_e5__phrase_0-2" title="Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><input type="radio" id="pv_4e_e5__phrase_0-2" name="pv_4e_e5__phrase_0" value="tel" aria-label="C — Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><span>C</span></label><label class="option" for="pv_4e_e5__phrase_0-3" title="Permettre à la gardienne d&#x27;arroser les plantes sans être là."><input type="radio" id="pv_4e_e5__phrase_0-3" name="pv_4e_e5__phrase_0" value="fp" aria-label="D — Permettre à la gardienne d&#x27;arroser les plantes sans être là."><span>D</span></label></div></fieldset><fieldset class="qcm-groupe qcm-grille"><legend>Trait 3 — vers la cuve : quelle phrase&nbsp;? <span class="encoche" data-pour="pv_4e_e5__phrase_1"></span></legend><div class="options options-grille"><label class="option" for="pv_4e_e5__phrase_1-0" title="Résister à la pluie et au soleil."><input type="radio" id="pv_4e_e5__phrase_1-0" name="pv_4e_e5__phrase_1" value="meteo" aria-label="A — Résister à la pluie et au soleil."><span>A</span></label><label class="option" for="pv_4e_e5__phrase_1-1" title="Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><input type="radio" id="pv_4e_e5__phrase_1-1" name="pv_4e_e5__phrase_1" value="cuve" aria-label="B — Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><span>B</span></label><label class="option" for="pv_4e_e5__phrase_1-2" title="Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><input type="radio" id="pv_4e_e5__phrase_1-2" name="pv_4e_e5__phrase_1" value="tel" aria-label="C — Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><span>C</span></label><label class="option" for="pv_4e_e5__phrase_1-3" title="Permettre à la gardienne d&#x27;arroser les plantes sans être là."><input type="radio" id="pv_4e_e5__phrase_1-3" name="pv_4e_e5__phrase_1" value="fp" aria-label="D — Permettre à la gardienne d&#x27;arroser les plantes sans être là."><span>D</span></label></div></fieldset><fieldset class="qcm-groupe qcm-grille"><legend>Trait 4 — vers le smartphone : quelle phrase&nbsp;? <span class="encoche" data-pour="pv_4e_e5__phrase_2"></span></legend><div class="options options-grille"><label class="option" for="pv_4e_e5__phrase_2-0" title="Résister à la pluie et au soleil."><input type="radio" id="pv_4e_e5__phrase_2-0" name="pv_4e_e5__phrase_2" value="meteo" aria-label="A — Résister à la pluie et au soleil."><span>A</span></label><label class="option" for="pv_4e_e5__phrase_2-1" title="Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><input type="radio" id="pv_4e_e5__phrase_2-1" name="pv_4e_e5__phrase_2" value="cuve" aria-label="B — Prendre dans la cuve seulement l&#x27;eau dont les plantes ont besoin."><span>B</span></label><label class="option" for="pv_4e_e5__phrase_2-2" title="Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><input type="radio" id="pv_4e_e5__phrase_2-2" name="pv_4e_e5__phrase_2" value="tel" aria-label="C — Envoyer l&#x27;état de l&#x27;arrosage au smartphone."><span>C</span></label><label class="option" for="pv_4e_e5__phrase_2-3" title="Permettre à la gardienne d&#x27;arroser les plantes sans être là."><input type="radio" id="pv_4e_e5__phrase_2-3" name="pv_4e_e5__phrase_2" value="fp" aria-label="D — Permettre à la gardienne d&#x27;arroser les plantes sans être là."><span>D</span></label></div></fieldset><p><button type="button" class="btn verifier">✔ Vérifier mes réponses</button></p><div class="retour" data-retour aria-live="polite"></div><details class="aide"><summary>💡 Aide 1 — pour démarrer</summary><p>Compte les interacteurs que chaque trait touche. Deux → FP. Un seul → FC. Pour la phrase, regarde vers quelle bulle va le trait.</p></details><details class="aide"><summary>💡 Aide 2 — le raisonnement pas à pas</summary><p>Trait 1 → gardienne + plantes → <b>deux</b> → FP → c'est le service&nbsp;: arroser à la place de la gardienne.<br>Traits 2 à 6 → un seul interacteur chacun → FC → ce sont des conditions.<br>La phrase « permettre à la gardienne d'arroser… » est celle du trait 1&nbsp;: elle ne va avec aucun des traits 2, 3, 4.</p><div class="critere"><b>🔁 Exercice jumeau, à faire seul ensuite&nbsp;:</b> Pour une borne de recharge de trottinettes, le trait A relie l'usager à la trottinette en passant par la borne&nbsp;; le trait B relie la borne au réseau électrique. A et B sont-ils des FP ou des FC&nbsp;?</div><label class="champ" for="pv_4e_e5__jumeau">Ma réponse à l'exercice jumeau</label><textarea id="pv_4e_e5__jumeau" name="pv_4e_e5__jumeau" rows="2"></textarea><details class="etayage"><summary>🪜 Version étayée : des débuts de phrase pour t'aider</summary><ul><li>Dans cette nouvelle situation, je pose la même question que dans l'aide 2 : …</li><li>Ma réponse : … parce que …</li></ul></details><details class="correction"><summary>🔍 Correction de l'exercice jumeau</summary>A touche deux interacteurs (l'usager, la trottinette) → <b>FP</b>&nbsp;: recharger la trottinette de l'usager. B touche un seul interacteur → <b>FC</b>&nbsp;: se brancher sur le réseau électrique.</details></details><details class="correction"><summary>🔍 La correction complète, et pourquoi</summary><div class="demo"><div class="ligne"><b>Trait 1</b> → touche la gardienne <b>et</b> les plantes → <b>FP</b> → « permettre à la gardienne d'arroser les plantes sans être là »</div><div class="ligne"><b>Trait 2</b> → un seul interacteur, la météo → <b>FC</b> → « résister à la pluie et au soleil »</div><div class="ligne"><b>Trait 3</b> → un seul interacteur, la cuve → <b>FC</b> → « prendre seulement l'eau dont les plantes ont besoin »</div><div class="ligne"><b>Trait 4</b> → un seul interacteur, le smartphone → <b>FC</b> → « envoyer l'état de l'arrosage au smartphone »</div><div class="ligne"><b>Trait 5</b> → un seul interacteur, la gardienne → <b>FC</b> → « être facile à régler par la gardienne »&nbsp;: la gardienne porte la FP <b>et</b> une FC — c'est normal, un même interacteur peut porter les deux.</div><div class="ligne"><b>Trait 6</b> → un seul interacteur, l'heure choisie (une donnée) → <b>FC</b> → « respecter l'heure d'arrosage choisie »</div><div class="ligne"><b>Le diagramme corrigé</b>, chaque fonction nommée et écrite avec un verbe à l'infinitif&nbsp;:<figure class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" class="schema" id="pv-jardin-c" role="img" aria-labelledby="pv-jardin-c-t pv-jardin-c-d" font-family="'Segoe UI',system-ui,Arial,sans-serif"><title id="pv-jardin-c-t">Diagramme pieuvre du système d&#x27;arrosage, corrigé : FP1 et FC1 à FC5</title><desc id="pv-jardin-c-d">Le même diagramme, avec le nom de chaque fonction. FP1 est la courbe qui part de la gardienne, entre dans le système d&#x27;arrosage et arrive aux plantes. FC1 relie le système à la pluie et au soleil, FC2 à la cuve, FC3 au smartphone, FC4 à la gardienne, FC5 à l&#x27;heure d&#x27;arrosage choisie. La gardienne porte donc deux fonctions : la FP1 et la FC4.</desc><rect x="0" y="0" width="820" height="520" fill="#fbfcff"/><defs><marker id="pv-jardin-c-pt" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L12,5 L0,10 z" fill="#1b2438"/></marker></defs><line x1="557.6" y1="428.1" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="705.2" y1="266.0" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="262.4" y1="428.1" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><line x1="299.6" y1="70.0" x2="429.2" y2="248.5" stroke="#b3261e" stroke-width="3.2"/><line x1="114.8" y1="266.0" x2="410.0" y2="266.0" stroke="#b3261e" stroke-width="3.2"/><ellipse cx="410.0" cy="266.0" rx="106" ry="52" fill="#ffffff" stroke="#1b2438" stroke-width="3"/><path d="M262.4,103.9 Q410.0,374.0 557.6,103.9" fill="none" stroke="#1f5fbf" stroke-width="3.2" stroke-linecap="round"/><text x="410.0" y="279.0" font-size="19" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="410.0" dy="-0.57em">Le système</tspan><tspan x="410.0" dy="1.15em">d&#x27;arrosage</tspan></text><ellipse cx="557.6" cy="103.9" rx="100" ry="44" fill="#e3f6e9" stroke="#16753a" stroke-width="2.4"/><text x="557.6" y="93.9" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="557.6" dy="-0.00em">les plantes</tspan></text><text x="557.6" y="125.9" font-size="12" fill="#16753a" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="557.6" dy="-0.00em">l&#x27;environnement</tspan></text><ellipse cx="705.2" cy="266.0" rx="100" ry="44" fill="#fff1df" stroke="#b35c00" stroke-width="2.4"/><text x="705.2" y="256.0" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="705.2" dy="-0.57em">la cuve d&#x27;eau de</tspan><tspan x="705.2" dy="1.15em">pluie</tspan></text><text x="705.2" y="288.0" font-size="12" fill="#b35c00" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="705.2" dy="-0.00em">un autre objet</tspan></text><ellipse cx="557.6" cy="428.1" rx="100" ry="44" fill="#e3f6e9" stroke="#16753a" stroke-width="2.4"/><text x="557.6" y="418.1" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="557.6" dy="-0.57em">la pluie et le</tspan><tspan x="557.6" dy="1.15em">soleil</tspan></text><text x="557.6" y="450.1" font-size="12" fill="#16753a" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="557.6" dy="-0.00em">l&#x27;environnement</tspan></text><ellipse cx="262.4" cy="428.1" rx="100" ry="44" fill="#fff1df" stroke="#b35c00" stroke-width="2.4"/><text x="262.4" y="418.1" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="262.4" dy="-0.00em">le smartphone</tspan></text><text x="262.4" y="450.1" font-size="12" fill="#b35c00" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="262.4" dy="-0.00em">un autre objet</tspan></text><ellipse cx="114.8" cy="266.0" rx="100" ry="44" fill="#f2eaff" stroke="#7a3fc7" stroke-width="2.4"/><text x="114.8" y="256.0" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="114.8" dy="-0.57em">l&#x27;heure d&#x27;arrosage</tspan><tspan x="114.8" dy="1.15em">choisie</tspan></text><text x="114.8" y="288.0" font-size="12" fill="#7a3fc7" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="114.8" dy="-0.00em">une donnée</tspan></text><ellipse cx="262.4" cy="103.9" rx="100" ry="44" fill="#e7f0ff" stroke="#1f5fbf" stroke-width="2.4"/><text x="262.4" y="93.9" font-size="14.5" fill="#1b2438" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="262.4" dy="-0.00em">la gardienne</tspan></text><text x="262.4" y="125.9" font-size="12" fill="#1f5fbf" text-anchor="middle" dominant-baseline="middle" font-style="italic"><tspan x="262.4" dy="-0.00em">un usager</tspan></text><rect x="463.8" y="338.4" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="486.8" y="350.4" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="486.8" dy="-0.00em">FC1</tspan></text><rect x="537.6" y="254.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="560.6" y="266.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="560.6" dy="-0.00em">FC2</tspan></text><rect x="310.2" y="338.4" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="333.2" y="350.4" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="333.2" dy="-0.00em">FC3</tspan></text><rect x="350.7" y="160.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="373.7" y="172.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="373.7" dy="-0.00em">FC4</tspan></text><rect x="236.4" y="254.0" width="46" height="24" rx="6" fill="#ffffff" stroke="#b3261e"/><text x="259.4" y="266.0" font-size="13" fill="#b3261e" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="259.4" dy="-0.00em">FC5</tspan></text><rect x="475.6" y="178.3" width="46" height="24" rx="6" fill="#ffffff" stroke="#1f5fbf"/><text x="498.6" y="190.3" font-size="13" fill="#1f5fbf" text-anchor="middle" dominant-baseline="middle" font-weight="700"><tspan x="498.6" dy="-0.00em">FP1</tspan></text></svg><figcaption>Le diagramme pieuvre du système d'arrosage, corrigé&nbsp;: FP1, puis FC1 à FC5.</figcaption></figure><ul><li><b>FP1</b>&nbsp;: permettre à la gardienne d'arroser les plantes sans être là.</li><li><b>FC1</b>&nbsp;: résister à la pluie et au soleil.</li><li><b>FC2</b>&nbsp;: prendre dans la cuve seulement l'eau dont les plantes ont besoin.</li><li><b>FC3</b>&nbsp;: envoyer l'état de l'arrosage au smartphone.</li><li><b>FC4</b>&nbsp;: être facile à régler par la gardienne.</li><li><b>FC5</b>&nbsp;: respecter l'heure d'arrosage choisie.</li></ul></div><div class="ligne conclusion"><b>Deux interacteurs</b> reliés par l'objet → le service rendu (FP). <b>Un seul</b> → une condition à respecter (FC). Chaque fonction commence par un verbe à l'infinitif.</div></div></details><p class="retenir"><b>📌 À retenir&nbsp;:</b> la <b>fonction principale</b> (FP) relie deux interacteurs en passant par l'objet&nbsp;: c'est le service rendu. <br>Une <b>fonction contrainte</b> (FC) relie l'objet à un seul interacteur&nbsp;: c'est une condition.</p><p class="piege"><b>⚠ Le piège classique&nbsp;:</b> croire qu'un interacteur ne peut avoir qu'un trait&nbsp;: la gardienne est dans la FP et dans une FC. Autre piège&nbsp;: écrire «&nbsp;le système doit…&nbsp;» au lieu de commencer la fonction par son verbe à l'infinitif.</p></section><p class="note">🐙 Ces exercices viennent de <a href="../../../ateliers-representations/interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html">l'atelier de 4e « Le diagramme des interacteurs extérieurs »</a>&nbsp;: ce que tu fais ici s'y retrouve, avec le cahier des charges avec la flexibilité, les plaintes des usagers, et le QCM (questionnaire à choix multiples) de l'atelier.</p><script type="application/json">{"exercices": {"pv_4e_e5": {"cle": "rep_interacteurs-pieuvre_4e_e5", "widgets": [{"type": "classer", "items": [{"name": "pv_4e_e5__type_0", "bonne": "fp", "indice": "Le trait 1 touche DEUX interacteurs."}, {"name": "pv_4e_e5__type_1", "bonne": "fc", "indice": "Le trait 2 ne touche qu'un interacteur."}, {"name": "pv_4e_e5__type_2", "bonne": "fc", "indice": "Le trait 3 ne touche qu'un interacteur."}, {"name": "pv_4e_e5__type_3", "bonne": "fc", "indice": "Le trait 4 ne touche qu'un interacteur."}, {"name": "pv_4e_e5__type_4", "bonne": "fc", "indice": "Le trait 5 ne touche qu'un interacteur : la gardienne y est seule."}, {"name": "pv_4e_e5__type_5", "bonne": "fc", "indice": "Le trait 6 ne touche qu'un interacteur : une donnée."}]}, {"type": "classer", "items": [{"name": "pv_4e_e5__phrase_0", "bonne": "meteo", "indice": "Le trait 2 va vers la pluie et le soleil."}, {"name": "pv_4e_e5__phrase_1", "bonne": "cuve", "indice": "Le trait 3 va vers la cuve."}, {"name": "pv_4e_e5__phrase_2", "bonne": "tel", "indice": "Le trait 4 va vers le smartphone."}]}]}}}</script></section>
 </details>
 <!-- ateliers-representations:fin pv-4e-hangzhou -->
+<!-- ep:ep-hangzhou-bornes : début -->
+<div class="ep-bloc" id="essai-deux-bornes">
+  <h3>🔬 Avant les exigences : deux bornes, la même attente</h3>
+  <p class="consigne"><b>Consigne :</b><br>Deux bornes de Hangzhou, imaginées pour l'essai. Elles libèrent le vélo au bout du même temps : 8 secondes (au relevé, déverrouiller dure 29 s en moyenne ; ici, l'attente est raccourcie).
+  <br>1. Essaie la borne A, puis la borne B.
+  <br>2. À chaque borne, demande le vélo.
+  <br>3. Retire-le quand tu penses qu'il est libre.
+  <br>Ensuite, compare avec le chronomètre.</p>
+  <figure class="ep" id="ep-hangzhou-bornes">
+    <figcaption class="ep-titre">🔬 Borne A, borne B</figcaption>
+    <div class="ep-scene">
+      <div class="epbo">
+        <div class="epbo-b" id="epboA"><p class="epbo-nom">Borne A</p><p class="epbo-ecran" id="epboEA" aria-live="polite">(écran muet)</p><p class="epbo-verrou" id="epboVA">🔓 vélo retiré</p>
+          <button type="button" class="ep-btn epbo-retirer" id="epboRA" data-ep-action hidden>🚲 Je retire le vélo</button></div>
+        <div class="epbo-b" id="epboB"><p class="epbo-nom">Borne B</p><p class="epbo-ecran" id="epboEB" aria-live="polite">✅ Retire ton vélo.</p><p class="epbo-verrou" id="epboVB">🔓 vélo retiré</p>
+          <button type="button" class="ep-btn epbo-retirer" id="epboRB" data-ep-action hidden>🚲 Je retire le vélo</button></div>
+      </div>
+      <p class="epbo-chrono" id="epboChrono">⏱ Chronomètre : borne A, 8,0 s · borne B, 8,0 s.</p>
+      <style>
+        #ep-hangzhou-bornes .ep-scene{max-width:560px}
+        #ep-hangzhou-bornes .epbo{display:flex;flex-wrap:wrap;gap:10px}
+        #ep-hangzhou-bornes .epbo-b{flex:1 1 220px;padding:10px 12px;border:1.5px solid var(--border,#274a8a);border-radius:12px;background:var(--panel,#0d2347)}
+        #ep-hangzhou-bornes .epbo-b.actif{border-color:var(--hl,#61dafb);box-shadow:0 0 0 2px var(--hl,#61dafb)}
+        #ep-hangzhou-bornes .epbo-nom{margin:0;font-weight:700}
+        #ep-hangzhou-bornes .epbo-ecran{margin:6px 0;min-height:3em;padding:8px;border-radius:8px;background:#03101f;color:#cdeefe;font-family:Consolas,monospace}
+        #ep-hangzhou-bornes .epbo-verrou{margin:0 0 6px;font-weight:600}
+        #ep-hangzhou-bornes .epbo-chrono{margin:8px 0 0;font-weight:700;color:var(--hl,#61dafb)}
+        @media print{#ep-hangzhou-bornes .epbo-ecran{background:#fff;color:#000;border:1px solid #999}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, les bornes ne fonctionnent pas. La borne A reste muette pendant 8 secondes ; la borne B confirme tout de suite, compte les secondes, puis dit « retire ton vélo ». Les deux mettent 8 secondes.</p>
+    <textarea hidden id="ep-hangzhou-bornes-memoire" data-ep-memoire aria-hidden="true" aria-label="Mémoire des essais (champ technique, caché)"></textarea>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-hangzhou-bornes">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la borne A reste muette ; la borne B confirme la demande, affiche le temps restant, puis dit quand retirer le vélo. Les deux mettent exactement 8 secondes.
+    <br><b>Qu'est-ce que la borne B change pour l'usager, si ce n'est pas la durée&nbsp;? Quel usager de la séquence cela rejoint-il&nbsp;?</b></p>
+    <label for="ep-hangzhou-bornes-rep">Ta réponse, en deux phrases :</label>
+    <textarea id="ep-hangzhou-bornes-rep" rows="3"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« La borne B ne change pas ____ : les deux mettent ____. »</li><li>« Elle dit à l'usager que ____, combien ____ et quand ____. »</li><li>« Cela rejoint ____, qui ne supporte pas ____. »</li></ul></details>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Devant laquelle des deux bornes as-tu essayé de retirer le vélo trop tôt&nbsp;? Pourquoi&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Dis ce que l'usager sait, devant A, pendant les 8 secondes.
+    <br>2. Dis ce qu'il sait devant B.
+    <br>3. Cherche, dans les verbatims de l'activité 1, l'usager qui parle de ne pas savoir combien de temps ça va durer.</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>La borne B ne raccourcit pas l'attente : les deux mettent 8 secondes, le chronomètre le prouve.</p>
+      <p>Elle supprime <b>l'incertitude</b> :
+      <br>· elle confirme tout de suite que la demande est reçue ;
+      <br>· elle affiche le temps qui reste ;
+      <br>· elle dit quand retirer le vélo.</p>
+      <p>Devant A, on ne sait ni si la demande est partie, ni combien de temps attendre : on tire sur le vélo trop tôt, ou on recommence.</p>
+      <p>Cela rejoint <b>Feng (V12)</b> : attendre en le sachant, ce n'est pas la même chose qu'attendre sans le savoir.</p>
+      <p><b>Phrase à recopier :</b> « Une même durée peut sembler plus courte quand l'objet dit ce qu'il fait : le retour d'information réduit l'incertitude, pas le temps. »</p>
+      <p>Dans la suite de l'activité, tu en tires une exigence, avec ce qu'on mesure et le niveau à atteindre.</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-hangzhou-bornes");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  var DUREE = 8, tot = {A: 0, B: 0};
+  function borne(q, etat) {
+    var e = $("epboE" + q), v = $("epboV" + q);
+    $("epbo" + q).classList.toggle("actif", etat === "attente");
+    if (etat === "repos") { e.textContent = q === "A" ? "Touche pour demander un vélo." : "Touche pour demander un vélo."; v.textContent = "🔒 verrouillé"; }
+    if (etat === "libre") { e.textContent = q === "A" ? "(écran muet)" : "✅ Retire ton vélo."; v.textContent = "🔓 vélo retiré"; }
+  }
+  // un essai en temps réel : la borne attend 8 s ; l'élève retire le vélo quand il pense qu'il est libre
+  function essaiBorne(q) {
+    return function (ctx, fini) {
+      var t0 = Date.now(), libre = false, b = $("epboR" + q), e = $("epboE" + q), v = $("epboV" + q), tic = null;
+      tot[q] = 0; $("epbo" + q).classList.add("actif"); b.hidden = false; b.focus();
+      e.textContent = q === "A" ? "…" : "✓ Demande reçue. Déverrouillage dans " + DUREE + " s…";
+      ctx.dire("Tu as demandé le vélo à la borne " + q + ". Retire-le quand tu penses qu'il est libre.");
+      tic = setInterval(function () {
+        var reste = Math.max(0, DUREE - Math.floor((Date.now() - t0) / 1000));
+        if (q === "B" && !libre) e.textContent = "✓ Demande reçue. Déverrouillage dans " + reste + " s…";
+        if (!libre && Date.now() - t0 >= DUREE * 1000) {
+          libre = true;
+          if (q === "B") { e.textContent = "✅ Retire ton vélo."; v.textContent = "🔓 libre"; }
+          else { e.textContent = "…"; }   // la borne A libère le vélo sans rien dire : son écran ne change pas
+        }
+      }, 200);
+      function retirer() {
+        if (!libre) { tot[q]++; ctx.dire("Le vélo est encore verrouillé. (" + tot[q] + " essai" + (tot[q] > 1 ? "s" : "") + " trop tôt)"); return; }
+        clearInterval(tic); b.hidden = true; b.removeEventListener("click", retirer);
+        $("epbo" + q).classList.remove("actif"); v.textContent = "🔓 libre";
+        ctx.dire("Tu as retiré le vélo de la borne " + q + ".");
+        fini();
+      }
+      b.addEventListener("click", retirer);
+    };
+  }
+  EssaiPredit(f, {
+    depart: {a: "repos", b: "repos", chrono: false},
+    imprimer: {a: "libre", b: "libre", chrono: true},
+    appliquer: function (s) {
+      borne("A", s.a); borne("B", s.b);
+      $("epboChrono").textContent = s.chrono ? "⏱ Chronomètre : borne A, 8,0 s · borne B, 8,0 s." + (tot.A + tot.B ? " Essais trop tôt : " + tot.A + " devant A, " + tot.B + " devant B." : "") : "⏱ Chronomètre : caché pour l'instant.";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Borne A. Tu touches l'écran pour demander le vélo.", bouton: "▶ Demander le vélo à la borne A",
+       jouer: essaiBorne("A"), final: {a: "libre"}, juste: null,
+       observe: "La borne A n'a rien affiché ; le vélo s'est libéré sans signal",
+       constat: "Pendant l'attente, rien ne t'a dit si la demande était partie, ni combien de temps attendre."},
+      {titre: "Essai 2", reglage: "Borne B. Tu touches l'écran pour demander le vélo.", bouton: "▶ Demander le vélo à la borne B",
+       jouer: essaiBorne("B"), final: {b: "libre"}, juste: null,
+       observe: "La borne B a confirmé, compté les secondes, puis dit « retire ton vélo »",
+       constat: "Tu savais, à chaque instant, que la demande était reçue et combien de temps il restait."},
+      {titre: "Essai 3", reglage: "Le chronomètre a mesuré les deux attentes.",
+       question: "laquelle des deux bornes a mis le plus de temps à libérer le vélo ?", choix: ["La borne A, la muette", "La borne B, celle qui parle", "Les deux, autant"], juste: 2,
+       etapes: [{etat: {chrono: true}, texte: "Le chronomètre : borne A, 8,0 s ; borne B, 8,0 s. Exactement la même durée."}],
+       constat: "Même durée. Si l'une t'a paru plus longue, ce n'est pas le temps qui a changé : c'est ce que tu savais pendant l'attente.",
+       regarde: "Lis le chronomètre sous les deux bornes."}
+    ]
+  });
+})();
+</script>
+<!-- ep:ep-hangzhou-bornes : fin -->
   <p>Le programme en nomme <b>six familles</b>. Ce sont ses mots, pas les nôtres&nbsp;:
   <b>sécurité</b>, <b>incidences environnementales</b>, <b>formes et fonctions</b>,
   <b>ergonomie</b>, <b>qualité</b>, <b>fiabilité</b>.</p>

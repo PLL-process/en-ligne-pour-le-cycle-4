@@ -236,3 +236,11 @@ propos de la Martinique ; Gwad'Air surveille la Guadeloupe).
 **Les captures de comparaison** de la PR, dans `_generation/captures_madininair/` : `avant-390-fin-activite1.png` et
 `apres-390-fin-activite1.png` (la fin de l'activité 1, à 390 px, sur `main` puis avec l'encadré). Captures du navigateur
 de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune page élève ne les affiche.
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-chengdu-tri` | trois relevés de poussières imaginés pour l'essai, dans un petit tableau dont les cellules se déplacent au tri | `_generation/essais_predits/ep-chengdu-tri.ep` |

@@ -41580,3 +41580,38 @@ impression) ; bancs des pages (jardin 169/169 et 34/34, mBot2 104/104) ; page ou
 tableau de rôles de l'activité 5 du jardin, est déjà sur `main`) ; axe-core, schémas, hors ligne, impression,
 consignes, aération, code coloré, effacement, squelette, mode mission. **Non vérifié** : un vrai téléphone, Safari,
 un élève.
+
+## 05/12/2026 (thème 1) — Les freins de `5e_C1.2` numérotés comme leur film ; trois essais prédits de l'audit ChatGPT : Chengdu, Shenzhen, Hangzhou
+
+**La demande.** La suite de l'audit ChatGPT des animations (Pascal, 04/12/2026 : « installe tout et effectue les
+modifications »), pour le thème 1. Le moteur commun `_outils/essai_predit/` (#1095, #1097) sert tel quel.
+
+**Le défaut confirmé** (`5e_C1.2`) : la figure isométrique des freins numérotait la jante 3 et les patins 8, le film
+« Les trois freins, sur la même roue » 5 et 4. Les numéros sont maintenant ceux du film, **les mêmes pour les trois
+freins et sur la fiche papier** : ① le levier, ② ce qui transmet (câble ou durite), ③ ce qui pousse (bras, étrier,
+came), ④ ce qui frotte sans tourner (patins, plaquettes, mâchoires), ⑤ ce qui tourne et frotte (jante, disque,
+tambour) ; puis ⑥ le pneu, ⑦ le moyeu, ⑧ la fourche, ⑨ la jante quand ce n'est pas elle qui frotte. Source :
+`_generation/freins_iso/build.mjs`, figure et planche régénérées. Et le film reçoit le bouton proposé par l'audit,
+**« ⏸ Arrêt au premier contact »** : le film s'arrête quand la pièce qui frotte touche celle qui tourne, une phrase
+dit ce qu'on voit (zone `aria-live`), « ▶ Reprendre le film » repart.
+
+**Trois essais prédits** :
+- `5e_C1.1` (Chengdu), avant le tableur — **Le tableau est bien trié… mais dit-il encore vrai ?** Trois relevés
+  imaginés ; trier la colonne C seule écrit le pic de 68 µg/m³ à côté du vendredi ; « Étendre la sélection » le garde
+  avec le mercredi à 11 h. Question écrite : le capteur n'a rien changé, pourquoi le compte rendu donnerait le mauvais
+  jour.
+- `5e_C2.1` (Shenzhen) — **Même téléphone, même vélo… pourquoi reste-t-il verrouillé ?** Les messages entre le
+  téléphone, le serveur et la borne ; au second essai, l'identifiant manque. Question écrite : ce qui manque, et sa
+  famille d'interacteurs (les données).
+- `4e_C2.1` (Hangzhou), avant les exigences — **Deux bornes, la même attente** : 8 secondes chacune (le relevé dit 29 s
+  en moyenne ; l'attente est raccourcie, et c'est écrit), l'une muette, l'autre qui confirme, compte et dit quand
+  retirer le vélo. L'élève vit les deux attentes en temps réel, puis prévoit laquelle a duré le plus (le chronomètre
+  dit : autant). Question écrite : ce que la borne B change pour l'usager, si ce n'est pas la durée (Feng, V12).
+
+Ces pages ne sauvegardent que leurs zones de texte (Chengdu, Hangzhou) ou leurs `.bac-champ` (Shenzhen) : la trace des
+essais vit dans un champ caché du même type (#1097).
+
+**Vérifié** : contrôle des essais et banc des essais (rechargement, impression, 390 px), bancs n°311 des quatre
+séquences (34/34 chacun), page ouverte à 390 px avec axe-core (0 défaut), axe-core, schémas (0 ✘), mode mission,
+consignes, aération, liens, médias, durées (marges de +14 à +46 min). **Non vérifié** : un vrai téléphone, Safari,
+un élève ; le bouton du film sur un poste du collège.
