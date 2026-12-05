@@ -5,10 +5,13 @@ description: "Poser dans une page du dépôt un labo SimuLab : un objet dessiné
 
 # Labo SimuLab — un dessin piloté par un essai prédit
 
-Né le 05/12/2026 (Pascal : « sers-toi de SimuLab et des autres pour innover et/ou améliorer les séquences »). Deux labos
-au dépôt : le sonar du mBot2 (`3e_C9.1`, PR #1109) et la casquette imprimée (`3e_C7.7`, PR #1110). Moteur :
-`_outils/simulab/` (MIT, @0xKapri) ; mode d'emploi technique : `_outils/simulab/README.md`. Ce skill dit **quand** et
-**comment** poser un labo, avec les leçons de ces deux-là.
+Né le 05/12/2026 (Pascal : « sers-toi de SimuLab et des autres pour innover et/ou améliorer les séquences »). Trois labos
+au dépôt : le sonar du mBot2 (`3e_C9.1`, PR #1109), la casquette imprimée (`3e_C7.7`, PR #1110) et la pince qui écrase
+(`4e_C9.1`, Bonus, PR #1119). Moteur : `_outils/simulab/` (MIT, @0xKapri) ; mode d'emploi technique :
+`_outils/simulab/README.md`. Ce skill dit **quand** et **comment** poser un labo, avec les leçons de ces trois-là.
+
+Un labo est l'un des visuels de la règle n°380 (« l'écran montre ce dont il parle », skill `un-visuel-par-ecran`) :
+il se pose **dans** une révision n°378, sur la séquence que la révision a réservée (n°383), jamais en vague à part.
 
 ## Quand
 
@@ -19,6 +22,11 @@ au dépôt : le sonar du mBot2 (`3e_C9.1`, PR #1109) et la casquette imprimée (
   à projeter (`remotion-film-pedagogique`), un objet à faire tourner (`threejs-objet-3d-pedagogique`).
 - Un essai prédit existe déjà au même endroit ? Le labo le **prolonge** sans le refaire (n°208) : au mBot2, l'un fait
   varier le mur (14, 15, 16 cm), l'autre le seuil.
+- La page a déjà un **banc**, un **établi**, un **film** ou un **objet 3D** qui montre ce mécanisme ? **Pas de labo** :
+  on améliore celui qui existe (n°208). Relevé du 05/12/2026, sur les six séquences qui semblaient l'appeler : la
+  patère (`5e_C8.2`) et le mât (`3e_C8.2`) ont leur banc d'essai, l'indicateur du hall (`5e_C7.4`) son banc d'énergie,
+  l'éclairage du préau (`5e_C7.5`) son établi, le freinage (`5e_C1.2`) ses films, dont les trois freins filmés en 3D, la station
+  cyclonique (`3e_C4.3`) son film et son simulateur de conversion. Aucune n'a reçu de labo.
 
 ## La recette (dans cet ordre)
 
