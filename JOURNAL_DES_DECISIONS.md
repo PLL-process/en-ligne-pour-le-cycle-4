@@ -42168,3 +42168,36 @@ bancs (chemins) ; thème 3 : quinze bancs (motif), `labo_sonar_mbot2.html` et `l
 
 **Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
 corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).
+
+## 05/12/2026 — Mise en œuvre de la n°379 (en essai) : la voix des consignes câblée pour tout le site, en une commande sur le poste de Pascal (transversal : `_outils/voix_consignes/`, `_outils/controle_voix_consignes.py`, skill `voix-consignes`)
+
+**La demande.** Pascal (15 h 53) : la mise en œuvre pour tous les thèmes et toutes les séquences.
+
+**Ce qui empêche de tout faire d'ici.** Le modèle `fr_FR-siwis-medium` que Pascal a validé à l'oreille vient de Hugging
+Face, que la session cloud ne joint pas (403). Un ancien modèle « fr-siwis-medium » est publié sur GitHub
+(rhasspy/piper v0.0.2) : essayé en bac à sable, il n'a pas le tilde des voyelles nasales — il prononcerait mal « an »,
+« on », « in ». Il n'est pas employé.
+
+**Installé** (`_outils/voix_consignes/`) :
+- `extraire.py` : relève les consignes de toutes les pages élèves (559 sur 204 pages le 05/12) et tient
+  `voix/consignes.json` à côté de chaque page — « texte », « dit » (prononciation corrigée à la main, gardée d'une
+  relève à l'autre), « prise » (à produire, à écouter, validée à l'oreille). Identifiant = empreinte du texte : une
+  consigne réécrite ne peut plus jouer une voix ancienne.
+- `generer.py` : **une commande sur le PC** — relève, fait dire par Piper ce qui manque (modèle vérifié par son
+  empreinte, réglages et chaîne audio de `_outils/animation_scenes/voix.py`), pose les boutons. `--liste` sans Piper.
+- `poser.py` + `lecteur.js` / `lecteur.css` : un bouton « 🔊 Écouter » par consigne qui a son fichier (dedans, ou juste
+  avant une consigne-liste), un « 🐢 Plus lent » (×0,85) par page, annonces pour les lecteurs d'écran ; rien ne se lit
+  au chargement ; fichier absent → bouton caché ; caché à l'impression ; rejouable à l'octet ; `--retirer`.
+- `controle_voix_consignes.py` : accepte `.ogg` (Opus, comme les animations) et le bouton posé juste avant une liste.
+
+**Vérifié** : `tests_voix_consignes.py` 10/10 (relève, « dit » gardé, pose seulement avec fichier, rejouable, retrait
+exact, contrôle n°379 à 3 sur 4) ; `tests_controle_voix_consignes.py` 8/8 ; essai de bout en bout en bac à sable sur
+`3e_C1.1` avec l'ancien modèle (2 prises, 5 boutons, rien publié) ; lecteur dans Chromium à 390 px : lecture, pause,
+« Plus lent », annonce, aucune erreur JS ; capture regardée.
+**Non exécuté** : la production avec le modèle validé (poste de Pascal) ; l'écoute.
+
+**Reste à Pascal** : sur son PC, `python3 _outils/voix_consignes/generer.py`, écouter, puis livrer (ou demander à une
+session reliée à son PC de le faire).
+
+**Touché (n°302)** : `_outils/voix_consignes/` (nouveau), `_outils/controle_voix_consignes.py`, skill `voix-consignes`,
+ce journal. Aucune page élève (les boutons n'apparaissent qu'avec les fichiers audio).
