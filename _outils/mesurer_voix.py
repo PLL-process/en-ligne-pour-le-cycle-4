@@ -14,7 +14,8 @@ TOUTES les animations, à chaque fois qu'on le lance.
 
 CE QU'IL MESURE
 ---------------
-Pour chaque dossier `_generation/<voix>/` qui porte un `phrases.json` : étape par étape, le nombre de mots
+Pour chaque dossier `_generation/<voix>/` qui porte un `phrases.json` (ou, pour une animation « par scènes », un
+`voix.json` à côté de sa fiche `animation.json`) : étape par étape, le nombre de mots
 PRONONCÉS (le champ « envoye » quand il existe, sinon « dit »), la durée du fichier `.ogg` de l'étape (lue par
 ffprobe, dans le dossier `Audio/` du lot), et le débit en mots par minute. Il nomme les étapes au-dessus de
 REPERE_DEBIT, et donne pour chaque animation le débit moyen, l'étendue, la durée totale et l'étape la plus longue.
@@ -82,20 +83,27 @@ def sons_de(lot, n, indice):
 
 def mesurer(racine):
     animations, pannes = [], []
-    for phrases in sorted(racine.rglob("phrases.json")):
+    # 04/12/2026 : une animation « par scènes » (_outils/animation_scenes/) range ses phrases dans voix.json, sous
+    # « etapes », à côté de sa fiche animation.json ; les autres, dans phrases.json, sous « phrases ».
+    sources = [(f, "phrases") for f in racine.rglob("phrases.json")]
+    sources += [(f.parent / "voix.json", "etapes") for f in racine.rglob("animation.json") if (f.parent / "voix.json").is_file()]
+    for phrases, cle in sorted(sources):
         if IGNORES & set(phrases.relative_to(racine).parts) or phrases.parent.parent.name != "_generation":
             continue
         try:
-            liste = json.loads(phrases.read_text(encoding="utf-8")).get("phrases")
+            liste = json.loads(phrases.read_text(encoding="utf-8")).get(cle)
         except (ValueError, AttributeError):
             liste = None
         nom = phrases.parent.relative_to(racine).as_posix()
         if not isinstance(liste, list) or not liste:
-            pannes.append((nom, "phrases.json sans liste « phrases »"))
+            pannes.append((nom, "%s sans liste « %s »" % (phrases.name, cle)))
             continue
         lot = phrases.parent.parent.parent
         voix = phrases.parent / "voix.json"
         indice = voix.read_text(encoding="utf-8") if voix.is_file() else ""
+        fiche = phrases.parent / "animation.json"
+        if cle == "etapes" and fiche.is_file():          # le préfixe des fichiers est dans la fiche (« voix »)
+            indice += " " + fiche.read_text(encoding="utf-8")
         sons = sons_de(lot, len(liste), indice)
         if not sons:
             pannes.append((nom, "pas de groupe de %d fichiers .ogg numérotés dans %s/Audio" % (len(liste), lot.name)))

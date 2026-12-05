@@ -180,3 +180,13 @@ Dessin original du lot (Fable), tracé à la main dans `_generation/trois_adress
 | Temps de réponse depuis la Martinique, au minimum (ms) | Pointe-à-Pitre 2 · Miami 23 · Paris 69 · Tokyo 140 | calcul : distance à vol d'oiseau × 2 ÷ 200 000 km/s, comme dans 3e_C4.7 |
 
 Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
+
+## Voix de l'animation « Trois adresses, trois diagnostics » (04/12/2026)
+
+| Fichiers | Ce que c'est | Provenance | Droits | Où |
+|---|---|---|---|---|
+| `Audio/trois_adresses_etape1` à `trois_adresses_etape8` (`.ogg` et `.mp3`) | La voix off, une phrase par étape : la phrase affichée, mot pour mot. | **Voix de synthèse**, jamais une voix humaine enregistrée : Piper (piper-tts 1.8.0), modèle « fr_FR-siwis-medium », engendrée par `_outils/animation_scenes/voix.py` à partir de `_generation/trois_adresses/voix.json`. Mêmes réglages et même chaîne audio que les deux chaînes du lampadaire (5e_C4.1). | Modèle entraîné sur la base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit affiché sous l'animation : « Voix de synthèse : SIWIS (CC BY 4.0) ». | l'animation, boutons « ▶ Regarder » et « 🔊 Écouter » |
+
+Prises du 04/12/2026, **non écoutées** : seule l'écoute de Pascal les valide (`voix.json`, « prises »). Avant la
+prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
+et les mots anglais sont écrits pour la voix comme ils se disent.

@@ -43,9 +43,29 @@ de l'impression et du lien direct.
 - **Une tâche finale**, à la dernière étape.
 - Sous « moins de mouvement », chaque étape montre son image fixe. À l'impression : le dessin et la liste des étapes.
 
+## La voix
+
+`python3 _outils/animation_scenes/voix.py <dossier>` écrit `Audio/<préfixe>1…N` (`.ogg` et `.mp3`) dans le lot :
+voix de synthèse SIWIS (Piper), mêmes réglages et même chaîne audio que le lampadaire (5e_C4.1). Le dossier de
+l'animation porte `voix.json` : pour chaque étape, « dit » (la phrase affichée) et, s'il le faut, « envoye » (le
+texte donné à la voix). Le script refuse un « dit » qui n'est plus la phrase de la fiche, et un modèle d'une autre
+empreinte.
+
+Avant une prise : `voix.py <dossier> --phonemes` montre ce que la voix prononcera. Relevé du 04/12/2026 :
+
+| Écrit | La voix disait | Écrit pour la voix |
+|---|---|---|
+| `192.168.10.40` | « cent quatre-vingt-douze **mille** cent soixante-huit… » | `192 point 168 point 10 point 40` |
+| `millisecondes` | « milli**z**gonde » | `milli-secondes` |
+| `2 × 6 900 = 13 800` | le « = » n'était pas dit | `2 fois 6900 égale 13800` |
+| `ping`, `box`, `cookie` | voyelles anglaises | `pinng`, `boxe`, `couki` |
+| `Reply from`, `Request timed out` | « repli from », phonèmes anglais | `riplaï fromm`, `ricouèste taïmde aoute` |
+
+Après la prise : `python3 _outils/mesurer_voix.py` (débit, étape par étape) et le banc du lecteur (chaque étape a
+ses deux fichiers).
+
 ## Ce qui n'est pas vérifié
 
-- La voix : les prises SIWIS (Piper) ne sont pas faites. D'ici là, le lecteur commun lit avec la voix française de
-  l'appareil, ou enchaîne les phrases au rythme de la lecture.
+- La voix : les prises du 04/12/2026 ne sont pas écoutées. Seule l'écoute de Pascal valide une prise.
 - Les étapes autres que la première ne passent pas par `controle_schemas.mjs` : elles se regardent sur la planche.
 - Que l'animation aide l'élève : cela se regarde en classe.

@@ -114,6 +114,8 @@ def bloc(dossier, fiche, dessin):
     lignes.append("  </div>")
     lignes.append('  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: '
                   "lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>")
+    if fiche.get("voix"):                             # la voix SIWIS est sous CC BY 4.0 : son crédit se lit sous l'animation
+        lignes.append('  <p class="asc-credit">Voix de synthèse&nbsp;: SIWIS (CC BY 4.0)</p>')
     if fiche.get("source"):
         lignes.append('  <details class="asc-source"><summary>ℹ D\'où viennent les nombres&nbsp;?</summary><p>%s</p></details>' % fiche["source"])
     lignes.append('  <script type="application/json" data-asc="fiche">%s</script>'
