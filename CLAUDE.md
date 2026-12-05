@@ -4,6 +4,11 @@ Ce fichier est lu par chaque session Claude qui ouvre le dépôt. Il ne remplace
 (`JOURNAL_DES_DECISIONS.md`, règle d'or n°10), la méthode est dans `_outils/METHODE.md`, les gestes dans
 `.claude/skills/`. Réponses à Pascal : en français.
 
+**Mandat permanent de Pascal (05/12/2026) — skill `session-autonome`** : lire `CHANTIERS_EN_COURS.md` (branche `relais`)
+avant de commencer, et réserver ; carte blanche pour les décisions (écrites au journal) et pour les fusions ; terminer
+tout ce qui a été décidé ; ne toucher un fichier réservé qu'après la fin de la session qui le tient. Il n'a pas à le
+redire.
+
 ## Plusieurs sessions travaillent en même temps (règle d'or n°383, clé de voûte de la fabrique)
 
 Pascal, le 05/12/2026 : « Il y a d'autres sessions actives en parallèle. Attention aux conflits. Ce serait bien si
