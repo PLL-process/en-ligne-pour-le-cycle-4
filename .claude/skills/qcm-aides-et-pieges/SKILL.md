@@ -45,6 +45,18 @@ Règles :
   exigence), une pièce de l'objet, sa couleur » ; « Quel domaine : ergonomie, sécurité ou développement durable ? » ;
 - 4 à 8 pièges pour 30 questions.
 
+### Un piège travaillé sur un exemple erroné (05/12/2026, audit premium)
+
+Pour un piège important, une des trois questions (ou plus) peut montrer **le travail d'un élève qui s'est trompé** et
+demander où est l'erreur : « Noah a classé la pompe dans la chaîne d'information. Quelle étape de son raisonnement est
+fausse ? ». Les propositions sont les étapes de son raisonnement ; l'explication nomme l'erreur, puis l'étape juste.
+Pourquoi : chercher et expliquer l'erreur d'un autre fait réviser la confusion sans la faire commettre (Große et Renkl,
+2007 ; Adams et coll., 2014) ; pour un élève qui débute, l'erreur est **désignée** (« l'erreur est à l'étape 2 :
+pourquoi ? ») plutôt que cherchée dans tout le texte. Règles : un prénom, jamais « un élève nul » ; l'exemple tient
+dans l'écran avec sa question (n°375) ; il ne souffle pas la réponse (n°341) ; sa correction se voit (n°336). Idée
+venue de `GarethManning/education-agent-skills` (CC BY-SA 4.0, incompatible avec la licence du dépôt, n°321) : réécrite
+de zéro et rattachée aux études d'origine, aucun texte repris.
+
 Le plan s'écrit par **numéros de questions**, lus sur `indices_creux.mjs <qcm> --liste` ; `fabriquer.py` recopie les
 notions mot pour mot, refuse une question hors piège ou en double, un piège de moins de trois questions, et met les
 espaces insécables avant « ? » et « : » (sinon « ? » passe seul à la ligne sur téléphone) :

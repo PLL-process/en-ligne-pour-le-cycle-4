@@ -1,6 +1,6 @@
 ---
 name: voix-consignes
-description: Donner une voix off naturelle aux consignes d'une page élève (Piper, voix fr_FR-siwis-medium choisie par Pascal) — bouton 🔊 par consigne, audio pré-généré, hors ligne, texte gardé à l'écran. À utiliser pour les élèves qui lisent mal, en commençant par les écrans du mode mission ; jamais la voix de Pascal.
+description: Donner une voix off naturelle aux consignes d'une page élève (règle d'or n°379, en essai, sous la clé de voûte n°378 ; Piper, voix fr_FR-siwis-medium choisie par Pascal) — bouton 🔊 par consigne, audio pré-généré, hors ligne, texte gardé à l'écran ; mesure `_outils/controle_voix_consignes.py`. À utiliser pour les élèves qui lisent mal, en commençant par les écrans du mode mission ; jamais la voix de Pascal.
 ---
 
 # Voix des consignes — lire pour l'élève qui lit mal
@@ -8,6 +8,26 @@ description: Donner une voix off naturelle aux consignes d'une page élève (Pip
 Une consigne qu'on peut écouter devient accessible sans rien retirer à la page. Le 05/12/2026, la voix naturelle
 n'existe que dans trois pilotes (5e_C1.1, 5e_C3.1, 5e_C4.1) ; la synthèse du navigateur sert sur dix pages.
 Les règles d'or du journal priment toujours sur ce skill.
+
+## La règle (n°379, en essai depuis le 05/12/2026)
+
+> **Une consigne s'écoute.** Chaque consigne d'une page élève porte un bouton 🔊 qui la lit avec la voix naturelle
+> choisie par Pascal ; le texte reste affiché ; jamais de lecture au chargement ni de corrigé lu d'office ; la synthèse
+> du navigateur n'est qu'un secours.
+
+Mesure : `python3 _outils/controle_voix_consignes.py` (banc `tests_controle_voix_consignes.py`). Départ du 05/12/2026 :
+**0 consigne sur 559 s'écoute** ; 9 pages ont une voix naturelle (films et animations) ; 1 page ne parle qu'avec la
+synthèse du navigateur (`3e_C1.1`, Tsinghua) — c'est elle qui passe la première à Piper.
+
+## Le bouton attendu (convention du 05/12/2026, celle que lit le contrôle)
+
+```html
+<button type="button" class="voix-consigne" data-voix="voix/<id>">🔊 Écouter</button>
+```
+
+Posé **dans** l'élément de la consigne (`.consigne`, `.consigne-grille`, `.verif-consigne`…) ; fichiers `voix/<id>.opus`
+et `voix/<id>.mp3` à côté de la page ; `<id>` stable (`s2-a3-c1` : séance, activité, consigne). Le contrôle relève
+V ✘ un bouton sans fichier, A ✘ un `<audio autoplay>`, N ⚠ une page qui ne parle qu'avec le navigateur.
 
 ## Déjà décidé
 

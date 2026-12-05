@@ -26,11 +26,12 @@ au dépôt : le sonar du mBot2 (`3e_C9.1`, PR #1109) et la casquette imprimée (
 2. **Les nombres avant le dessin** : `_generation/simulab/<nom>/model.js`, des fonctions pures. Chaque valeur a sa
    source (de préférence le module du lot : `moyens.py` pour la casquette) ; ce qui n'en a pas est **supposé et dit**
    dans `demo.json` (`note`) et `SOURCES_MEDIAS.md`. **Aucun chiffre sans source vérifiée** : si la page qui le porte
-   ne se lit pas, on s'arrête et on demande (la pince du 05/12 attend la force de rupture d'un œuf).
+   ne se lit pas, on s'arrête et on demande (la pince du 05/12 a attendu de lire la force de rupture d'un œuf dans
+   une étude publiée, 120 œufs mesurés, avant d'avoir son modèle).
 3. **Les mêmes nombres et les mêmes mots que la séquence** (n°338) : ni « 48° » à côté d'un « 45° exactement ».
 4. **Le dessin** : `demo.js` lit l'état piloté (`window.EXT`) ; ce qui voyage (le son, le fil) se règle sur `age()`,
    qui rend l'image finale sous « moins de mouvement ». Copier `3e_C9.1/_generation/simulab/sonar/` ou
-   `3e_C7.7/_generation/simulab/casquette/`.
+   `3e_C7.7/_generation/simulab/casquette/` ou `4e_C9.1/_generation/simulab/pince/` (deux jauges, sans voyage).
 5. **Construire**, puis l'**image fixe** (papier, page sans script, n°176) :
    `node _outils/simulab/tools/build.mjs <lot>/_generation/simulab/<nom> <lot>/Images/labo_<nom>.html`
    `node _outils/simulab/tools/image_fixe.mjs <lot>/Images/labo_<nom>.html <lot>/Images/labo_<nom>_complet.jpg '<état>'`
@@ -49,11 +50,14 @@ au dépôt : le sonar du mBot2 (`3e_C9.1`, PR #1109) et la casquette imprimée (
 | La page du labo ouverte seule échoue aux contrôles (pas de `<h1>`, licence, 16 px au toucher) | le gabarit `kit/index.html` les porte ; ne pas l'alléger |
 | Le crédit du moteur parle du « dépôt » | n°309 : en mots d'élève (`controle_regles_visibles.py`) |
 | Le banc du lot prend le blanc « ________ » du moteur des essais pour un marqueur de gabarit | motif `__[A-Z0-9][A-Z_0-9]*__` (corrigé dans 17 bancs le 05/12/2026) |
-| L'outil plante sous Windows (`C:\C:\…`) | `fileURLToPath`, jamais `.pathname` (n°378, `controle_chemins_windows.py`) |
+| L'outil plante sous Windows (`C:\C:\…`) | `fileURLToPath`, jamais `.pathname` (n°382, `controle_chemins_windows.py`) |
+| La page du labo s'imprime noir sur noir (le lien de licence disparaît) | le gabarit `kit/index.html` passe la page en blanc à l'impression (05/12/2026) ; un labo se vérifie aussi par `controle_impression.mjs` |
+| Le contrôle du Bonus compte un défi de trop | une consigne d'essai posée dans le Bonus ne commence pas par « 1. » : `controle_bonus_corrige.py` y lit un défi |
 
 ## Vérifier avant de livrer
 
 `controle_essai_predit.py` · `banc_essai_predit.mjs <page>` (1 280 et 390 px, moins de mouvement, rechargement,
 impression, lettres des canvas) · le banc du lot · `controle_page_ouverte.mjs --axe` et `controle_axe.mjs` sur la page
 **et** sur `Images/labo_<nom>.html` · `controle_hors_ligne.mjs` · `controle_mode_mission.py` (les `labo_*` en sont
-exemptés) · puis la revue des captures à 390 px.
+exemptés) · `controle_impression.mjs` (il lit tout le site, labos compris) · `controle_bonus_corrige.py` si l'essai
+va dans un Bonus · puis la revue des captures à 390 px.

@@ -29,7 +29,7 @@ au téléphone. D'où le montage retenu :
 |---|---|
 | `kit/main.js` | mode `?pilote` : sans barre, l'état arrive par `postMessage({type: 'simulab:etat', etat})` dans `window.EXT`, la page reçoit `{type: 'simulab:pret'}` ; `?etat=<JSON>` pour une image fixe ; `MOINS_DE_MOUVEMENT` (préférence « moins de mouvement ») |
 | `kit/ui.js` | plaque, pastille, puces et signature facultatives (une page pilotée s'en passe) |
-| `kit/index.html` | `lang="fr"`, `<main>` et `<h1>`, le dessin `role="img"`, la règle des 16 px au toucher (`controle_tactile.py`, 06/11/2026), la mention de licence du dépôt (n°321) et le crédit du moteur, la note lisible (contraste) |
+| `kit/index.html` | `lang="fr"`, `<main>` et `<h1>`, le dessin `role="img"`, la règle des 16 px au toucher (`controle_tactile.py`, 06/11/2026), la mention de licence du dépôt (n°321) et le crédit du moteur, la note lisible (contraste) ; à l'impression, page blanche et texte sombre (`controle_impression.mjs`, 05/12/2026) |
 | `tools/build.mjs` | réécrit : chemins Windows (`fileURLToPath`), page de sortie au choix, mode affiche retiré |
 | `tools/image_fixe.mjs` | nouveau : l'image fixe d'un labo, dans un état donné |
 | `assets/cafe.js` | retiré (la machine à expresso de l'exemple d'origine) |
@@ -64,6 +64,7 @@ node _outils/simulab/tools/image_fixe.mjs <lot>/Images/labo_<nom>.html <lot>/Ima
 |---|---|---|---|
 | `3e_C9.1`, TP mBot2, séance 2 | `#ep-mbot-echo` | `Images/labo_sonar_mbot2.html` | le capteur divise l'aller-retour par 2 ; changer le seuil change la décision, pas la mesure |
 | `3e_C7.7`, séance 3, avant l'activité 3 | `#ep-casquette` | `Images/labo_casquette_impression.html` | au-delà de 45°, le cordon ne repose plus sur la couche du dessous ; redessiner l'angle vaut mieux qu'ajouter des supports |
+| `4e_C9.1`, Bonus, défi 4 | `#ep-pince` | `Images/labo_pince_oeuf.html` | un capteur ne mesure que dans sa plage (0,2 à 20 N) : un seuil qu'il ne peut pas lire n'est jamais atteint ; la garde vérifie la mesure avant de décider |
 
 ## Non vérifié
 

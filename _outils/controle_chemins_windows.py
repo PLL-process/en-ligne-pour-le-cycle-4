@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""controle_chemins_windows.py — un outil du dépôt tourne aussi sur le poste de Pascal (règle d'or n°378).
+"""controle_chemins_windows.py — un outil du dépôt tourne aussi sur le poste de Pascal (règle d'or n°382).
 
 Pourquoi
 ────────
@@ -73,9 +73,9 @@ def main(racine="."):
     if refus:
         for f, i, code, quoi in refus:
             print("  ✘ %s %s:%d — %s" % (code, os.path.relpath(f, racine), i, quoi))
-        print("⛔ %d chemin(s) faux sous Windows (règle d'or n°378 : un outil du dépôt tourne aussi sur le poste de Pascal)" % len(refus))
+        print("⛔ %d chemin(s) faux sous Windows (règle d'or n°382 : un outil du dépôt tourne aussi sur le poste de Pascal)" % len(refus))
         return 1
-    print("✅ aucun chemin faux sous Windows : chaque outil tire ses chemins de fileURLToPath (n°378)")
+    print("✅ aucun chemin faux sous Windows : chaque outil tire ses chemins de fileURLToPath (n°382)")
     return 0
 
 

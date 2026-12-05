@@ -1,6 +1,6 @@
 ---
 name: densite-lecture
-description: Mesurer et alléger la quantité de texte qu'un élève a sous les yeux, écran par écran (règle d'or n°377, en essai : 150 mots visibles par écran du mode mission) et par séance (repère du 08/11/2026 : 1 200 mots), sans rien retirer du fond. Mesure avec `_outils/audit_densite_lecture.py`. À utiliser en fin de rédaction d'un lot, dans l'audit hebdomadaire, et sur toute séance qui « fait trop de texte ».
+description: Mesurer et alléger la quantité de texte qu'un élève a sous les yeux, écran par écran (règle d'or n°377, en essai : 150 mots visibles par écran du mode mission) et par séance (repère du 08/11/2026 : 1 200 mots, soit 9 min de lecture pure), sans rien retirer du fond — sous la clé de voûte n°378 « Moins à lire, plus à voir et à entendre ». Mesure avec `_outils/audit_densite_lecture.py` (mots, minutes, blocs sans visuel). À utiliser en fin de rédaction d'un lot, dans l'audit hebdomadaire, et sur toute séance qui « fait trop de texte ».
 ---
 
 # Densité de lecture — moins de texte d'un coup
@@ -12,6 +12,12 @@ pouvoir agir. Le repère par séance existe depuis le 08/11/2026 (skill `revisio
 sur les 60 séquences : 898 mots visibles par séance en médiane, 48 séances sur 175 au-delà de 1 200, 45 % des blocs
 au-delà de 150 mots, alors que les phrases sont déjà courtes (8 mots en médiane).
 
+Depuis le 05/12/2026 (après-midi), la n°377 se range sous la **clé de voûte n°378, « Moins à lire, plus à voir et à
+entendre »** (en essai), avec la n°379 (une consigne s'écoute, skill `voix-consignes`), la n°380 (l'écran montre ce dont
+il parle, skill `un-visuel-par-ecran`) et la n°381 (une couleur dit la même chose partout, skill
+`identite-visuelle-commune`). La passe complète sur une séquence est le skill `moins-lire-voir-entendre` ; le suivi des
+60 séquences, `docs/chantiers/SUIVI_CLE_378.md`.
+
 Les règles d'or du journal priment toujours sur ce skill.
 
 ## 1. Mesurer
@@ -22,6 +28,12 @@ python3 _outils/audit_densite_lecture.py <page.html> --blocs 8  # une page : sé
 python3 _outils/audit_densite_lecture.py <page.html> --strict   # code 1 au-delà des repères (lot pilote)
 python3 _outils/banc_densite_lecture.py                         # le banc de l'outil
 ```
+
+L'outil dit aussi, par séance, les **minutes de lecture pure** (mots ÷ 128) et, par bloc, les **visuels visibles**
+(⚠ « aucun visuel (n°380) » pour un bloc de 60 mots et plus qui ne montre rien). Sa dernière ligne, « Bilan n°378 »,
+est celle que garde l'audit hebdomadaire. Correction du 05/12/2026 : un panneau de séance se reconnaît aussi sur une
+`section` et par `role="tabpanel"` (23 séquences comptaient une seule séance) ; départ recalculé : **904 mots visibles
+par séance en médiane, 58 séances sur 195 au-delà de 1 200 mots, 82 % des blocs de 60 mots et plus sans visuel**.
 
 Le texte **visible** est ce que l'élève a sous les yeux sans rien ouvrir. Le texte **replié** (`<details>` fermés,
 `[hidden]`, corrigés) est compté à part : il ne pèse pas sur la première lecture. Le code et les SVG ne comptent pas.
