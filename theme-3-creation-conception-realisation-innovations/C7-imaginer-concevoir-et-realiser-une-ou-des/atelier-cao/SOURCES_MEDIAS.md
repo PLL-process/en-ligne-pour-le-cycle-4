@@ -631,6 +631,27 @@ cote. Il décrit maintenant ce qu'on voit : le profil fermé et teinté, contre 
 04/12/2026 à 5 h 37 (il n'est pas de cette séance : il était là à l'ouverture). L'onglet d'essai `Presse-papier.stl`
 de cette séance est supprimé ; les deux documents sont dans l'état où ils ont été trouvés.
 
+## Quatre captures reprises avec des initiales — 05/12/2026
+
+**Décision de Pascal** (« 4a » du 03/12, puis carte blanche le 05/12/2026) : faire montrer aux captures des
+initiales là où le nom est le sujet de l'étape. Reprises le 05/12/2026 par l'agent (extension Claude in Chrome),
+compte de l'établissement, interface en français, thème sombre. **Licence** : interface de PTC (Onshape), voie 1
+du 24/10/2026, comme les autres captures. Aucune retouche : la fenêtre a été réduite (zoom de la page) quand elle
+ne tenait pas dans le navigateur, ce qui change l'échelle, pas le contenu.
+
+| Image | Ce qu'elle montre | Comment |
+|---|---|---|
+| `tp5e_01c_nom_saisi.png` (700 × 636) | « Nouveau document », nom tapé `de-5e-CD` | fenêtre fermée par **Annuler** : aucun document créé |
+| `tp5e_12_export_stl.png` (537 × 522) | « Exporter » : `de-5e-CD`, STL, Binaire, Millimeter, Fin, « Télécharger et stocker… » | **Annuler** : rien exporté |
+| `dsp_01_document_neuf.png` (1 568 × 556) | un document neuf, vide, « Dé sur sa pointe - CD » | document créé pour la vue, puis envoyé à la **Corbeille** d'Onshape (récupérable 30 jours) |
+| `dsp_11c_choisir_de.png` (642 × 470) | « Sélectionner Part Studio », document actif « Dé sur sa pointe - CD » | fonction Dérivé ouverte puis **annulée** |
+
+**Changé dans le compte** : le document d'exemple « Dé sur sa pointe — Camille » s'appelle désormais
+**« Dé sur sa pointe - CD »** ; dans son `Esquisse 2`, l'axe de révolution est passé en **ligne de construction**
+(touche `q`), comme le TP le demande : le profil reste fermé et teinté, la révolution se recalcule sans erreur.
+`de-5e-PRENOM-NOM` n'est pas renommé : ses 47 autres vues le montrent en haut de l'écran, et le TP l'annonce
+comme un ancien nom d'exemple.
+
 ## Essais prédits (05/12/2026)
 
 Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`, posé par `_generation/build_tp.py`.

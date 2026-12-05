@@ -41709,3 +41709,30 @@ pages, aucun titre seul en bas de page. Bancs : 3e_C4.7 41 / 41, 4e_C1.4 32 / 32
 
 **Ce qui a été touché (n°302).** Synthèses élève de 5e_C4.7, 3e_C4.7, 4e_C4.7, 4e_C1.4 ; QCM de 3e_C4.7 et 4e_C1.4
 (une correction chacun) ; lexiques de 3e_C4.7 et 4e_C1.4 régénérés ; ce journal.
+
+## 05/12/2026 — Atelier CAO : quatre captures reprises avec des initiales, l'axe du document d'exemple passé en construction (thème 3)
+
+**Décision de Pascal** (choix « 4a » du 03/12, carte blanche le 05/12/2026) : là où l'élève tape le nom de son
+document ou de son fichier, la capture montre des initiales, pas « PRENOM-NOM » ni un prénom.
+
+**Ce qui change** (`theme-3…/C7…/atelier-cao/`) :
+- TP 5e « Construire un dé » : `tp5e_01c_nom_saisi.png` (le nom tapé `de-5e-CD`) et `tp5e_12_export_stl.png`
+  (le nom de fichier `de-5e-CD`) reprises sur Onshape ; l'encadré du palier 1 dit que les autres vues montrent
+  encore, en haut de l'écran, l'ancien nom d'exemple `de-5e-PRENOM-NOM` (47 vues, non reprises : le nom n'y est
+  qu'un décor, et les refaire, c'est rejouer tout le TP) ;
+- TP 4e « Le dé sur sa pointe » : `dsp_01_document_neuf.png` et `dsp_11c_choisir_de.png` reprises ; le document
+  d'exemple s'appelle désormais « Dé sur sa pointe - CD » : plus aucune vue de ce TP ne montre un prénom ;
+- relevés des captures 4e et 5e, `SOURCES_MEDIAS.md` (section du 05/12/2026), empreintes du manifeste.
+
+**Changé dans le compte Onshape de l'établissement** : « Dé sur sa pointe — Camille » renommé
+« Dé sur sa pointe - CD » ; dans son `Esquisse 2`, l'axe de révolution passé en ligne de construction, comme le TP
+le demande (la révolution se recalcule sans erreur) ; un document vide créé pour la vue `dsp_01`, puis envoyé à la
+Corbeille d'Onshape. Les fenêtres « Nouveau document » et « Exporter » du 5e ont été fermées par Annuler : rien
+créé, rien exporté, aucun téléchargement.
+
+**Vérifié** : `verif_chaine.py` (pages = scénarios, empreintes justes) ; `verif_effectifs.py` et
+`controle_sauvegarde_locale.py` refusent les mêmes points que `main` (5e_C7.4, `tp_5e_de_calottes.html`), hors de
+ce lot ; les autres `controle_*.py` comme sur `main` (refus connus : `bonus_corrige`, `hierarchie`, `marqueurs`,
+`sigles_expliques`, `unites`).
+
+**Non exécuté** : la reprise des 47 vues de travail du TP de 5e ; un essai en classe.
