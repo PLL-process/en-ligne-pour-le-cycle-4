@@ -42771,3 +42771,25 @@ liste du skill (`controle_liens`, `controle_unites`, `controle_sigles`, `control
 `controle_jetons_couleurs`, `audit_aeration.py --strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
 
 **Touché (n°302).** Thème 1 : ces neuf synthèses ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — 4e_C9.1, le jardin programmé : les 17 consignes s'écoutent (n°379, thème 3)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Fait à distance, sur son
+poste, dans une copie de travail à part (`voix-jardin-wt`) pour ne pas toucher à son dépôt local :
+`_outils/voix_consignes/generer.py` avec le Piper de `figures-iso-essais/voix-velo-cargo/venv` et son modèle SIWIS
+medium (accepté depuis #1133). 15 prises en 27 s, 17 boutons posés ; branche poussée depuis son poste.
+
+- Le **« dit »** de 13 consignes est réécrit pour la voix, le texte affiché ne change pas : « a) » → « petit a »,
+  « H < 35 » → « H est inférieur à trente-cinq », « POMPE ON » → « pompe onne », « 0,2 à 20 N » → « zéro virgule deux à
+  vingt newtons », « 4e-JARDIN-TON NOM » épelé, les heures et les pourcentages en lettres, les émojis et ①… retirés.
+- Les prises sont **« à écouter »** : rien n'est dit « validé à l'oreille » avant l'écoute de Pascal.
+- Attribution CC BY 4.0 dans `SOURCES_MEDIAS.md` du lot.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 consignes avec 🔊, aucun bouton sans fichier, aucune lecture
+automatique ; dans Chromium à 390 px, un bouton joue sa prise (`voix/c1fd21ff543.ogg`, 12,1 s), le bouton devient
+« Pause », aucune erreur JS ; `tests_4e_C9.mjs` 170 / 170 ; n°311 34 / 34 ; mode mission sans refus ;
+`tests_voix_consignes.py` 10 / 10.
+**Non exécuté** : l'écoute des 15 prises (Pascal).
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` (le lecteur et 17 boutons, posés par `poser.py`),
+`4e_C9.1/voix/` (nouveau), `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.

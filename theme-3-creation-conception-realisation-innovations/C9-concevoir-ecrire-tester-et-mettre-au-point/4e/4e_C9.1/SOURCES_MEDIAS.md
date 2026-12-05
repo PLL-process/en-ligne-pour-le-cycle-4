@@ -185,3 +185,20 @@ Nombres du modèle (`_generation/simulab/pince/model.js`) :
 - supposé, et dit dans la note du labo : à 5 N, la mousse tient l'œuf sans qu'il glisse ; l'œuf de l'essai est un œuf
   moyen, qui casse à 37 N ;
 - repère de la page : tenir un paquet de 1 kg demande environ 10 N (1 kg × 9,8 N/kg).
+
+## La voix des consignes (règle d'or n°379) — 05/12/2026
+
+Les 17 boutons « 🔊 Écouter » de la séquence lisent 15 fichiers (les trois reprises partagent la même consigne) :
+`voix/<id>.ogg` (Opus mono 32 kb/s) et `voix/<id>.mp3` (MP3 mono 48 kb/s, secours), 3,1 Mo en tout. L'identifiant est
+l'empreinte du texte affiché : une consigne réécrite ne rejoue jamais une voix ancienne. Liste, texte affiché, texte dit
+et état de chaque prise : `voix/consignes.json`.
+
+- **Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.**
+  Modèle original de rhasspy/piper-voices (md5 20e876e8…), celui que Pascal a choisi à l'oreille le 21/10/2026.
+- Produite sur le poste de Pascal le 05/12/2026 par `_outils/voix_consignes/generer.py` (piper-tts 1.8.0, mêmes
+  réglages et même chaîne audio que les animations : vitesse 1,15, silences coupés, -16 LUFS). Piper (GPL-3) et le
+  modèle ne sont pas dans le dépôt.
+- Le « dit » corrige la prononciation sans toucher au texte affiché (« petit a », « inférieur à », « pompe onne »,
+  « newtons », les nombres en lettres).
+- **État : à écouter.** Une prise produite n'est pas une prise validée : Pascal les écoute, puis passe les bonnes à
+  « validée à l'oreille » dans `voix/consignes.json`.
