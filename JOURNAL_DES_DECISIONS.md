@@ -42490,36 +42490,6 @@ verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.
 
 **Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
 
-<<<<<<< HEAD
-## 05/12/2026 — 5e_C5.1, dépanner le lampadaire, en quatre séances : moins à lire (n°378, thème 2)
-
-**La décision** (carte blanche de Pascal du 05/12/2026 ; skill `moins-lire-voir-entendre`, § 2 : une séance qui
-annonce plus de 55 minutes se découpe, et le découpage s'écrit ici). La séance 3 annonçait **64 minutes** : reprise 3,
-essai « D'où vient le trou ? » 6 (posé le même jour), atelier 30, vélo 10, billet 5, bilan 10.
-- **Séance 3 — L'atelier de fabrication** : reprise, essai, activité 3 (39 min).
-- **Séance 4 — Réinvestir, puis faire le point** (nouvelle) : une reprise neuve, l'activité 4 (le vélo), le billet de
-  sortie, le Bonus, le bilan, le QCM (28 min ; le reste pour le QCM).
-
-**La reprise de la séance 4** porte sur la sécurité à l'atelier (séance 3) et sur l'état normal qui sert de repère à
-l'inspection (séance 1). Un premier jet (« une pièce en volume introuvable → l'imprimante 3D » ; « la première étape :
-couper l'alimentation ») soufflait deux questions du vélo, qui suit : remplacé avant livraison.
-
-**Aussi** : les trois « ⚠ Pièges classiques » dans un volet titré (motif du pilote 4e_C9.1), ouverts à l'impression.
-
-**Mesures** (mots visibles à 390 px) : S1 583 → 554 · S2 680 → 662 · **S3 1 714 → 805** · S4 1 068. Plus aucune
-séance au-delà de 1 200 mots.
-
-**Vérifié** : `tests_cle378_5e_C5.1.py` (neuf) 11 / 11, et il sait échouer ; `tests_5e_C5.1-C5.3.mjs` 36 / 36 ;
-`tests_regle_311_5e_C5.1.mjs` 34 / 34 ; `tests_lampadaire_3d_depanner.py` 18 / 18 ; contrôles squelette, reprise
-espacée --strict, page ouverte, élève qui ne lit pas, aération, impression, débordement, tactile, palette, mode mission :
-verts. Captures à 390 px regardées.
-**Non exécuté** : la voix (Piper, poste de Pascal) ; la séance 4 en classe. **À Pascal** : le classeur de progression
-de 5e (`_progressions/5e/…xlsm`, non modifié) compte une séance de plus pour 5e_C5.1.
-
-**Touché (n°302)** : `5e_C5.1/` — la séquence, son banc (deux attentes passées en séance 4), un banc neuf, la fiche
-pédagogique, le manifeste, le rapport, deux captures ; ce journal. La synthèse professeur (« la séance 3 devient une
-visite ») reste juste ; les synthèses sont réservées par une autre session (relais) : non touchées.
-=======
 ## 05/12/2026 — 5e_C4.1, le lampadaire intelligent : moins à lire, plus à voir et à entendre (n°378, thème 2)
 
 **Le cadre.** Pascal, 05/12/2026 : « continue et termine », carte blanche pour les fusions ; la vague n°378 se prend
@@ -42631,4 +42601,32 @@ aucune case, aucun mot du lexique retiré.
 --strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
 
 **Touché (n°302).** Thème 2 : ces trois synthèses ; ce journal, l'index et l'audit régénérés.
->>>>>>> origin/main
+
+## 05/12/2026 — 5e_C5.1, dépanner le lampadaire, en quatre séances : moins à lire (n°378, thème 2)
+
+**La décision** (carte blanche de Pascal du 05/12/2026 ; skill `moins-lire-voir-entendre`, § 2 : une séance qui
+annonce plus de 55 minutes se découpe, et le découpage s'écrit ici). La séance 3 annonçait **64 minutes** : reprise 3,
+essai « D'où vient le trou ? » 6 (posé le même jour), atelier 30, vélo 10, billet 5, bilan 10.
+- **Séance 3 — L'atelier de fabrication** : reprise, essai, activité 3 (39 min).
+- **Séance 4 — Réinvestir, puis faire le point** (nouvelle) : une reprise neuve, l'activité 4 (le vélo), le billet de
+  sortie, le Bonus, le bilan, le QCM (28 min ; le reste pour le QCM).
+
+**La reprise de la séance 4** porte sur la sécurité à l'atelier (séance 3) et sur l'état normal qui sert de repère à
+l'inspection (séance 1). Un premier jet (« une pièce en volume introuvable → l'imprimante 3D » ; « la première étape :
+couper l'alimentation ») soufflait deux questions du vélo, qui suit : remplacé avant livraison.
+
+**Aussi** : les trois « ⚠ Pièges classiques » dans un volet titré (motif du pilote 4e_C9.1), ouverts à l'impression.
+
+**Mesures** (mots visibles à 390 px) : S1 583 → 554 · S2 680 → 662 · **S3 1 714 → 805** · S4 1 068. Plus aucune
+séance au-delà de 1 200 mots.
+
+**Vérifié** : `tests_cle378_5e_C5.1.py` (neuf) 11 / 11, et il sait échouer ; `tests_5e_C5.1-C5.3.mjs` 36 / 36 ;
+`tests_regle_311_5e_C5.1.mjs` 34 / 34 ; `tests_lampadaire_3d_depanner.py` 18 / 18 ; contrôles squelette, reprise
+espacée --strict, page ouverte, élève qui ne lit pas, aération, impression, débordement, tactile, palette, mode mission :
+verts. Captures à 390 px regardées.
+**Non exécuté** : la voix (Piper, poste de Pascal) ; la séance 4 en classe. **À Pascal** : le classeur de progression
+de 5e (`_progressions/5e/…xlsm`, non modifié) compte une séance de plus pour 5e_C5.1.
+
+**Touché (n°302)** : `5e_C5.1/` — la séquence, son banc (deux attentes passées en séance 4), un banc neuf, la fiche
+pédagogique, le manifeste, le rapport, deux captures ; ce journal. La synthèse professeur (« la séance 3 devient une
+visite ») reste juste ; les synthèses sont réservées par une autre session (relais) : non touchées.
