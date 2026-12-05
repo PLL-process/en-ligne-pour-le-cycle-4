@@ -41637,6 +41637,19 @@ le disent. Une prise refaite plus tard redevient « non écoutée » jusqu'à sa
 **Ce qui a été touché (n°302).** Les quatre `voix.json` et `SOURCES_MEDIAS.md`, `_outils/animation_scenes/README.md`,
 ce journal.
 
+## 05/12/2026 (décisions) — L'audit ChatGPT des animations : les quatre questions laissées à Pascal
+
+Pascal répond « 1b 2a 3a 4a » :
+- le jardin de `4e_C9.1` garde son essai « À 40 %, la pompe est-elle allumée ? » et ses autres durées : 168 min
+  déclarées pour 3 × 55, accepté tel quel ;
+- `<model-viewer>` n'est pas installé : il ferait doublon avec `_ressources-communes/objet3d/`, et il charge son modèle
+  par le réseau, ce qui échoue en `file://` (n°305) ;
+- dans un TP de prise en main de l'atelier CAO, un essai prédit reste sans question écrite (n°81) : `data-ep-tp`,
+  vérifié par `build_tp.py` et `verif_guidage.py` ;
+- l'essai des deux bornes de Hangzhou garde ses 8 secondes, l'écart avec les 29 s du relevé étant dit dans la consigne.
+
+`_outils/essai_predit/AUDIT_CHATGPT_2026-12-04.md` porte ces décisions.
+
 ## 05/12/2026 (thème 2) — Le film du jardin reste dans 4e_C4.1 : ni « Dépanner le jardin » ni « Ajuster le programme »
 
 **Décision de Pascal (05/12, « 1, 2, 3 OK »).** Le film en 3D du jardin connecté (`4e_C4.1`, PR #1093) n'est posé ni

@@ -30,7 +30,7 @@ Légende : ✅ confirmé · ♻️ déjà là ou déjà corrigé · ❌ non repr
 |---|---|---|
 | Anatomy, Blender, FFmpeg | ♻️ | déjà installés et employés |
 | Three.js | ♻️ | déjà dans le dépôt : `_ressources-communes/objet3d/` (three.js 0.187.0, hors ligne, `file://`) |
-| `<model-viewer>` | 🔶 | non installé : il ferait doublon avec `objet3d`, et c'est un module ES qui charge son modèle par le réseau (`fetch`), ce qui échoue en `file://` (clé, réseau du collège, n°305). L'intention (faire tourner les pièces Onshape) passe par `objet3d` |
+| `<model-viewer>` | décidé : non | non installé (Pascal, 05/12/2026 : « 2a ») : il ferait doublon avec `objet3d`, et c'est un module ES qui charge son modèle par le réseau (`fetch`), ce qui échoue en `file://` (clé, réseau du collège, n°305). L'intention (faire tourner les pièces Onshape) passe par `objet3d` |
 | Teardown (elvarofficial/teardown) | 💡 | audité (MIT, aucun appel réseau, scripts locaux : ffmpeg, Python, Chromium) et proposé comme skill épinglé sur le commit `a91262a`, comme Anatomy |
 | ThreeRT, React Three Fiber, Babylon.js, particules | 🔶 | l'audit lui-même les laisse « pour plus tard » : non installés |
 
@@ -55,3 +55,12 @@ Légende : ✅ confirmé · ♻️ déjà là ou déjà corrigé · ❌ non repr
 
 L'idée transversale de l'audit (« garder la prédiction de l'élève visible après l'essai ») est devenue un moteur commun,
 `_outils/essai_predit/` : il applique la n°374, il n'ajoute pas de règle.
+
+## Les décisions de Pascal (05/12/2026, « 1b 2a 3a 4a »)
+
+| Question | Décision |
+|---|---|
+| Le jardin `4e_C9.1` passe à 168 min déclarées pour 3 × 55 (−3 min) avec son essai | rien ne change : l'essai reste, les autres durées aussi |
+| `<model-viewer>` | pas installé : doublon d'`objet3d`, échoue en `file://` |
+| Les essais des TP de prise en main (atelier CAO) n'ont pas de question écrite (n°81) | gardé : la prévision porte sur ce que fera le logiciel, le geste dans Onshape répond |
+| Hangzhou : 8 s par borne au lieu des 29 s du relevé | gardé : l'attente raccourcie est dite dans la consigne |
