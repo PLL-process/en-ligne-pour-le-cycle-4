@@ -1,0 +1,170 @@
+<div class="activite" id="act1-nuit">
+  <header><span class="num">Essai</span><h3>La nuit tombe, le secteur se coupe : qui alimente encore la carte&nbsp;?</h3><span class="duree">⏱ 7 min</span></header>
+  <p class="consigne"><b>Consigne :</b><br>Ta chaîne d'énergie est construite.
+  <br>Fais-la fonctionner, en trois essais.
+  <br>Avant chaque essai, prévois quelle source alimentera la carte.
+  <br>Puis avance pas à pas, et suis les flèches.</p>
+  <figure class="ep" id="ep-station-nuit">
+    <figcaption class="ep-titre">🔬 La chaîne d'énergie de la station, en marche</figcaption>
+    <div class="ep-scene"><div class="cel" data-cel-nom="La chaîne d'énergie de la station, qui défile de côté">
+      <svg viewBox="0 0 960 400" role="img" aria-labelledby="epsnT epsnD" data-loupe="non">
+        <title id="epsnT">La chaîne d'énergie de la station, avec ses deux sources</title>
+        <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris.</desc>
+        <style>
+          #ep-station-nuit .bl{fill:#0f2346;stroke:#f5c451;stroke-width:2}
+          #ep-station-nuit .fn{fill:#f5c451;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-station-nuit .co{fill:#e4eaf5;font:14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-station-nuit .pe{fill:#9bbefc;font:13px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-station-nuit .st{fill:#61dafb;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-station-nuit .f{fill:none;stroke-linecap:round}
+          #ep-station-nuit .f.on{stroke:#ffb454;stroke-width:4.5;marker-end:url(#epsnPon)}
+          #ep-station-nuit .f.off{stroke:#6b7a94;stroke-width:2.5;stroke-dasharray:7 7;marker-end:url(#epsnPoff)}
+          #ep-station-nuit .flux{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:.1 26;animation:epsnFlux 1.2s linear infinite;opacity:0}
+          #ep-station-nuit .f.on + .flux{opacity:.9}
+          @keyframes epsnFlux{from{stroke-dashoffset:26.1}to{stroke-dashoffset:0}}
+          #ep-station-nuit .led{stroke:#e4eaf5;stroke-width:2}
+          #ep-station-nuit .led.on{fill:#81fba1}#ep-station-nuit .led.off{fill:#1b2a44}
+          #ep-station-nuit .jauge{fill:#81fba1}
+          #ep-station-nuit .cache{opacity:0}
+          @media (prefers-reduced-motion:reduce){#ep-station-nuit .flux{display:none}}
+          @media (max-width:760px){#ep-station-nuit .cel>svg{min-width:886px}}
+          @media print{#ep-station-nuit .bl{fill:#fff;stroke:#8a5a00}#ep-station-nuit .fn{fill:#8a5a00}#ep-station-nuit .co,#ep-station-nuit .pe,#ep-station-nuit .st{fill:#000}
+            #ep-station-nuit .f.on{stroke:#c25e00}#ep-station-nuit .flux{display:none}}
+        </style>
+        <defs>
+          <marker id="epsnPon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb454"/></marker>
+          <marker id="epsnPoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7a94"/></marker>
+        </defs>
+        <!-- le ciel : jour ou nuit -->
+        <g id="epsnSoleil"><circle cx="40" cy="62" r="13" fill="#ffd66b"/><g stroke="#ffd66b" stroke-width="3" stroke-linecap="round"><path d="M40 40v-8M40 92v-8M18 62h-8M70 62h-8M24 46l-6-6M56 46l6-6M24 78l-6 6M56 78l6 6"/></g></g>
+        <g id="epsnLune" class="cache"><path d="M48 46a17 17 0 1 0 0 32a13 13 0 1 1 0-32z" fill="#c7d2fe"/></g>
+        <text id="epsnCiel" x="80" y="68" class="st" style="text-anchor:start">Jour</text>
+        <text id="epsnSource" x="500" y="100" class="st">Le basculement a choisi : le secteur</text>
+        <!-- les blocs de la ligne -->
+        <rect class="bl" x="70" y="122" width="120" height="56" rx="10"/><text class="fn" x="130" y="156">CONVERTIR</text>
+        <text class="co" x="130" y="198">Panneau</text><text class="co" x="130" y="215">solaire</text>
+        <rect class="bl" x="250" y="122" width="120" height="56" rx="10"/><text class="fn" x="310" y="156">ALIMENTER</text>
+        <text class="co" x="310" y="198">Régulateur</text><text class="co" x="310" y="215">de charge</text>
+        <rect class="bl" x="440" y="122" width="120" height="56" rx="10"/><text class="fn" x="500" y="156">DISTRIBUER</text>
+        <text class="co" x="490" y="198">Basculement</text>
+        <rect class="bl" x="630" y="122" width="120" height="56" rx="10"/><text class="fn" x="690" y="156">ALIMENTER</text>
+        <text class="co" x="690" y="198">Convertisseur</text><text class="co" x="690" y="215">12 V → 5 V</text>
+        <!-- la carte : toujours à la même place -->
+        <rect x="818" y="118" width="128" height="64" rx="10" fill="#10213f" stroke="#9bbefc" stroke-width="2"/>
+        <circle id="epsnLed" class="led on" cx="846" cy="150" r="11"/>
+        <text class="co" x="902" y="145" style="font-weight:700">Carte</text><text id="epsnEtatCarte" class="pe" x="902" y="166">allumée</text>
+        <text class="co" x="882" y="204">la carte (5 V)</text>
+        <!-- la batterie, sous le régulateur -->
+        <rect class="bl" x="250" y="262" width="120" height="56" rx="10"/><text class="fn" x="310" y="296">STOCKER</text>
+        <text class="co" x="310" y="338">Batterie 12 V</text><text class="pe" x="310" y="356">énergie chimique stockée</text>
+        <rect x="190" y="262" width="22" height="56" rx="4" fill="none" stroke="#9bbefc" stroke-width="2"/>
+        <rect id="epsnJauge" class="jauge" x="193" y="265" width="16" height="50" rx="2"/>
+        <text class="pe" x="201" y="338">réserve</text><text id="epsnReserve" class="st" x="201" y="358" style="font-size:14px">100 %</text>
+        <!-- l'alimentation secteur, sous le basculement -->
+        <rect class="bl" x="490" y="262" width="120" height="56" rx="10"/><text class="fn" x="550" y="296">ALIMENTER</text>
+        <text class="co" x="550" y="338">Alimentation secteur</text><text class="pe" x="550" y="356">isolée, 12 V</text>
+        <text id="epsnSecteur" class="st" x="550" y="388">🔌 secteur disponible</text>
+        <!-- les flèches : une pleine orange où l'énergie passe, des pointillés gris ailleurs -->
+        <text class="pe" x="38" y="140">lumineuse</text>
+        <path id="epsnLum" class="f on" d="M8 150H64"/><path class="flux" d="M8 150H64"/>
+        <text class="pe" x="220" y="140">électrique</text>
+        <path id="epsnPan" class="f on" d="M194 150H244"/><path class="flux" d="M194 150H244"/>
+        <path id="epsnCharge" class="f on" d="M262 182V256"/><path class="flux" d="M262 182V256"/>
+        <path id="epsnDecharge" class="f off" d="M358 258V184"/><path class="flux" d="M358 258V184"/>
+        <text class="pe" x="254" y="238" style="text-anchor:end">électrique</text>
+        <text class="pe" x="254" y="254" style="text-anchor:end">charge ↓ décharge ↑</text>
+        <text class="pe" x="405" y="140">électrique</text>
+        <path id="epsnReg" class="f off" d="M374 150H434"/><path class="flux" d="M374 150H434"/>
+        <text class="pe" x="446" y="278">secteur</text>
+        <path id="epsnSectIn" class="f on" d="M418 290H484"/><path class="flux" d="M418 290H484"/>
+        <path id="epsnSect" class="f on" d="M552 258V184"/><path class="flux" d="M552 258V184"/>
+        <text class="pe" x="595" y="140">électrique</text>
+        <path id="epsnDist" class="f on" d="M564 150H624"/><path class="flux" d="M564 150H624"/>
+        <text class="pe" x="784" y="140">5 V</text>
+        <path id="epsnConv" class="f on" d="M754 150H812"/><path class="flux" d="M754 150H812"/>
+      </svg>
+    </div></div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Fais les trois essais en suivant les flèches avec ton doigt : 1) il fait nuit, le secteur est disponible ; 2) il fait nuit, le secteur est coupé ; 3) il fait nuit, le secteur revient. Pour chacun, écris quelle source alimente la carte.</p>
+    <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-station-nuit">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
+    <br>Il fait nuit dans les trois essais, et la carte reste allumée.
+    <br><b>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</b></p>
+    <label for="ep-station-nuit-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-station-nuit-rep" rows="4" data-save="1"></textarea>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Regarde, à chaque essai, la phrase au-dessus du bloc DISTRIBUER : quelle source le basculement a-t-il choisie&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. La nuit, que produit le panneau solaire&nbsp;?
+    <br>2. Quel bloc choisit la source qui alimente la carte&nbsp;?
+    <br>3. Dans quel cas ce bloc choisit-il la batterie&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>La nuit, le panneau solaire ne reçoit pas de lumière : il ne produit rien, dans les trois essais.</p>
+      <p>C'est le <b>basculement</b> (fonction DISTRIBUER) qui choisit la source de la carte :
+      <br>· le secteur, s'il est disponible ;
+      <br>· sinon, la batterie.</p>
+      <p>Essais 1 et 3 : le secteur est disponible. Le basculement le choisit. La batterie reste en réserve : elle ne se vide pas.</p>
+      <p>Essai 2 : le secteur est coupé. Le basculement choisit la batterie. Elle fournit l'énergie (chimique, rendue électrique) : sa réserve baisse.</p>
+      <p>La carte, elle, reste allumée dans les trois essais : sa source a changé, pas son fonctionnement.</p>
+      <p><b>Phrase à recopier :</b> « La batterie ne se décharge que lorsque le basculement la choisit : quand le secteur est coupé et que le panneau ne produit pas. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+  <div class="retenir"><b>🧠 À retenir :</b> une chaîne d'énergie peut avoir plusieurs sources. Le bloc DISTRIBUER choisit laquelle alimente l'objet. Un appareil peut rester allumé alors que sa source a changé.</div>
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-station-nuit");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  function fleche(id, on) { var e = $(id); e.setAttribute("class", "f " + (on ? "on" : "off")); }
+  var SOURCES = {secteur: "le secteur", panneau: "le panneau solaire", batterie: "la batterie"};
+  EssaiPredit(f, {
+    depart: {jour: true, secteur: true, src: "secteur", reserve: 100},
+    imprimer: {jour: false, secteur: false, src: "batterie", trajet: 4, reserve: 97},
+    appliquer: function (s) {
+      var t = typeof s.trajet === "number" ? s.trajet : 4, bat = s.src === "batterie";
+      $("epsnSoleil").setAttribute("class", s.jour ? "" : "cache");
+      $("epsnLune").setAttribute("class", s.jour ? "cache" : "");
+      $("epsnCiel").textContent = s.jour ? "Jour" : "Nuit : pas de lumière";
+      fleche("epsnLum", s.jour); fleche("epsnPan", s.jour); fleche("epsnCharge", s.jour);
+      fleche("epsnDecharge", bat && t >= 1);
+      fleche("epsnReg", (s.src === "panneau") || (bat && t >= 2));
+      fleche("epsnSectIn", s.secteur); fleche("epsnSect", s.src === "secteur");
+      fleche("epsnDist", !!s.src && (!bat || t >= 3)); fleche("epsnConv", !!s.src && (!bat || t >= 4));
+      $("epsnLed").setAttribute("class", "led " + (s.src ? "on" : "off"));
+      $("epsnEtatCarte").textContent = s.src ? "allumée" : "éteinte";
+      $("epsnSecteur").textContent = s.secteur ? "🔌 secteur disponible" : "✖ secteur coupé";
+      $("epsnSource").textContent = s.src ? "Le basculement a choisi : " + SOURCES[s.src] : "Aucune source";
+      $("epsnReserve").textContent = s.reserve + " %";
+      var h = Math.round(50 * s.reserve / 100); $("epsnJauge").setAttribute("y", 315 - h); $("epsnJauge").setAttribute("height", h);
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Le soleil se couche. Le secteur reste disponible.",
+       question: "quelle source va alimenter la carte, la nuit ?", choix: ["Le panneau solaire", "Le secteur", "La batterie"], juste: 1,
+       etapes: [
+         {etat: {jour: false}, voir: [0, 270], texte: "Le soleil se couche : le panneau ne reçoit plus de lumière. Il ne produit plus rien : ses flèches passent en pointillés gris."},
+         {etat: {}, voir: [420, 620], texte: "Le basculement (DISTRIBUER) regarde ses entrées : le secteur est toujours là. Il le garde."},
+         {etat: {}, voir: [620, 960], texte: "La carte reste allumée, à la même place : c'est le secteur qui l'alimente. La batterie ne se charge plus, et ne se vide pas : sa réserve reste à 100 %."}],
+       constat: "Le panneau s'est arrêté, mais la carte n'a rien vu : le basculement a gardé le secteur.",
+       regarde: "Regarde la phrase au-dessus de DISTRIBUER : c'est elle qui dit d'où vient l'énergie."},
+      {titre: "Essai 2", reglage: "Toujours la nuit. Le cyclone coupe le secteur.",
+       question: "quelle source va alimenter la carte maintenant ?", choix: ["Le panneau solaire", "Le secteur", "La batterie"], juste: 2,
+       etapes: [
+         {etat: {secteur: false, src: "batterie", trajet: 0}, voir: [400, 620], texte: "Le secteur est coupé : ses flèches passent en pointillés gris. Le basculement choisit aussitôt l'autre source : la batterie."},
+         {etat: {trajet: 2}, voir: [190, 580], texte: "L'énergie sort de la batterie : la flèche de décharge monte vers le régulateur, puis l'énergie arrive au basculement."},
+         {etat: {trajet: 4}, voir: [600, 960], texte: "Elle traverse le convertisseur 12 V → 5 V, puis arrive à la carte. La carte n'a pas bougé : elle est toujours allumée."},
+         {etat: {reserve: 97}, voir: [180, 400], texte: "Le temps passe : la réserve de la batterie descend, 97 %. C'est elle qui paie la nuit."}],
+       constat: "La carte est restée allumée, mais son énergie fait maintenant un autre chemin : batterie, régulateur, basculement, convertisseur, carte.",
+       regarde: "Suis les flèches orange depuis la carte, en remontant : où commencent-elles ?"},
+      {titre: "Essai 3", reglage: "Toujours la nuit. Le secteur revient.",
+       question: "quelle source va alimenter la carte ?", choix: ["Le panneau solaire", "Le secteur", "La batterie"], juste: 1,
+       etapes: [
+         {etat: {secteur: true}, voir: [400, 620], texte: "Le secteur revient : son entrée passe en orange."},
+         {etat: {src: "secteur"}, voir: [300, 620], texte: "Le basculement repasse sur le secteur. Le chemin qui partait de la batterie s'éteint."},
+         {etat: {}, voir: [180, 400], texte: "La réserve s'arrête à 97 % : la batterie ne se décharge plus. La carte, elle, n'a jamais cessé d'être allumée."}],
+       constat: "Le trajet a encore changé, la carte non. La batterie garde ce qui lui reste pour la prochaine coupure.",
+       regarde: "Compare la réserve à la fin de l'essai 2 et à la fin de l'essai 3."}
+    ]
+  });
+})();
+</script>

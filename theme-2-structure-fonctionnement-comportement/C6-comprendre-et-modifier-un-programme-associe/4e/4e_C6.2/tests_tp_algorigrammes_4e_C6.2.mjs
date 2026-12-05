@@ -49,8 +49,9 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   ok('date du jour : celle du poste (21/11 à 22 h 30 en Martinique), pas la date UTC du lendemain',
      await p.inputValue('#studentDate') === '2026-11-21', await p.inputValue('#studentDate'));
   ok('au départ, toutes les corrections sont fermées', await p.evaluate(() => [...document.querySelectorAll('[data-corr]')].every(x => x.hidden)));
+  // l'essai prédit des deux stores (Bonus, 05/12/2026) a ses propres aides, sous sa question écrite : comptées à part
   ok('aides : deux niveaux pour les 5 exercices construits, un indice pour chacune des 2 questions, toutes repliées',
-     await p.evaluate(() => { const a = [...document.querySelectorAll('details.aide')]; return a.length === 12 && a.every(d => !d.open)
+     await p.evaluate(() => { const a = [...document.querySelectorAll('details.aide')].filter(d => !d.closest('.ep-question-ecrite')); return a.length === 12 && a.every(d => !d.open)
        && a.filter(d => /niveau 1/.test(d.querySelector('summary').textContent)).length === 5 && a.filter(d => /niveau 2/.test(d.querySelector('summary').textContent)).length === 5; }));
   ok('notes d\'auteur retirées (« Précision pédagogique », « Phrase élève », « Pour un débutant »)',
      await p.evaluate(() => !/Précision pédagogique|Phrase élève|Pour un débutant/.test(document.body.innerText)));

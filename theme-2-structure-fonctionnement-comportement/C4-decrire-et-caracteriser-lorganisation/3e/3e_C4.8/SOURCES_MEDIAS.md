@@ -39,3 +39,11 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'elle montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/situation_vers_new_york.png` | Un ordinateur portable sur une table de classe : l'écran montre une carte du monde de nuit, un trait lumineux relie deux points. Par la fenêtre, la mer turquoise et une colline. PNG 1 536 × 1 024, 2.2 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a laptop on a school desk beside a window overlooking the Caribbean sea, the laptop screen showing an abstract glowing world map with a single arc of light from the Caribbean islands to the east coast of the United States, late afternoon light, no people, no readable text, no logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Séquence, situation déclenchante (05/11/2026) |
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321). Aucune image, aucun son, aucune bibliothèque venus d'ailleurs ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-pont-retour` | le pont Martinique–New York en deux rangées (activité 5) : l'aller qui arrive, la réponse détruite à R-NY | `_generation/essais_predits/ep-pont-retour.ep` |
