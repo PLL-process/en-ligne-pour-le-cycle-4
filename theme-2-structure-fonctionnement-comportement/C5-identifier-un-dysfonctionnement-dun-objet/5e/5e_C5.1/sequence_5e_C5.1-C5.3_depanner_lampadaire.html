@@ -2471,6 +2471,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- essai-predit v1 : fin -->
+<style id="css-cle378-replis">
+/* Passe n°378 (05/12/2026) : ce qui n'est pas utile à la première lecture se replie, sous un titre qui dit quoi. */
+details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
+details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
+details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible,details.positionnement-replie>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+details.erreurs-repliees .erreurs{margin:4px 0 8px}
+@media print{details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2534,7 +2542,7 @@ body.ms details.epingle{display:none!important}
   <span title="Programme 2024 — 5e_C5.1 : Repérer visuellement une pièce défectueuse." class="badge code">5e_C5.1</span><span title="Programme 2024 — 5e_C5.2 : Réaliser une réparation en suivant un protocole fourni." class="badge code">5e_C5.2</span><span title="Programme 2024 — 5e_C5.3 : Découvrir les procédés de réalisation présents dans un atelier de fabrication collaboratif." class="badge code">5e_C5.3</span>
   <span class="badge theme">Thème 2 — Structure, fonctionnement, comportement</span>
   <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D1.3, D2, D3, D4, D5</span>
-  <span class="badge duree">⏱ 3 séances de 55 min</span>
+  <span class="badge duree">⏱ 4 séances de 55 min</span>
 </div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
@@ -2616,6 +2624,7 @@ body.ms details.epingle{display:none!important}
   <button class="seance-tab active" role="tab" aria-selected="true" data-panel="s1" id="tab-s1">Séance 1 — Ouvrir l'œil<span id="done-s1"></span></button>
   <button class="seance-tab" role="tab" aria-selected="false" data-panel="s2" id="tab-s2">Séance 2 — Réparer au protocole<span id="done-s2"></span></button>
   <button class="seance-tab" role="tab" aria-selected="false" data-panel="s3" id="tab-s3">Séance 3 — L'atelier de fabrication<span id="done-s3"></span></button>
+  <button class="seance-tab" role="tab" aria-selected="false" data-panel="s4" id="tab-s4">Séance 4 — Réinvestir, puis le bilan<span id="done-s4"></span></button>
 </div>
 <div id="tachesBandeau" aria-live="polite" aria-label="Tâches de la séance en cours"></div>
 
@@ -2755,7 +2764,7 @@ body.ms details.epingle{display:none!important}
       <ul class="refus"><li>Pas «&nbsp;sécher tout de suite le connecteur humide&nbsp;» : sécher vient après : on ne met jamais les mains dans un circuit encore alimenté.</li><li>Pas «&nbsp;tirer doucement sur le câble pour voir s&#x27;il tient&nbsp;» : tirer peut arracher le connecteur, et le circuit est encore alimenté.</li><li>Pas «&nbsp;rebrancher le câble, puisqu&#x27;un clic suffit&nbsp;» : rebrancher, c&#x27;est déjà réparer : on se protège d&#x27;abord, même en très basse tension.</li></ul>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> l'inspection visuelle, c'est examiner zone par zone SANS démonter, comparer à l'état normal, noter ce qu'on VOIT et désigner la pièce suspecte. La panne laisse presque toujours un indice visible.</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> accuser la première saleté venue (le panneau sale n'éteint pas la lampe) ; confondre « la lampe est éteinte » (le symptôme) avec la cause ; toucher avant d'avoir coupé l'alimentation.</div>
+    <details class="erreurs-repliees"><summary>⚠ Pièges classiques de cette activité</summary><div class="erreurs"><b>⚠ Pièges classiques :</b> accuser la première saleté venue (le panneau sale n'éteint pas la lampe) ; confondre « la lampe est éteinte » (le symptôme) avec la cause ; toucher avant d'avoir coupé l'alimentation.</div></details>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 zones examinées (6/6 au carnet), 8/8 réponses, et le tableau d'inspection recopié sur une feuille de brouillon.</div>
   </div>
 </section>
@@ -2913,7 +2922,7 @@ body.ms details.epingle{display:none!important}
       <p>Suivre un protocole fourni, c'est la compétence 5e_C5.2. En 3e, tu apprendras à écrire ces protocoles toi-même.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> un protocole de réparation = des étapes ordonnées, écrites par quelqu'un qui connaît l'objet ET les dangers. On le suit dans l'ordre, sans sauter d'étape, et on finit TOUJOURS par le test.</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> rebrancher avant d'avoir coupé l'alimentation ; oublier le capot (la panne reviendrait) ; déclarer « réparé » sans avoir testé.</div>
+    <details class="erreurs-repliees"><summary>⚠ Pièges classiques de cette activité</summary><div class="erreurs"><b>⚠ Pièges classiques :</b> rebrancher avant d'avoir coupé l'alimentation ; oublier le capot (la panne reviendrait) ; déclarer « réparé » sans avoir testé.</div></details>
     <div class="critere"><b>🎯 Critère de réussite :</b> 8/8 réponses ET la réparation simulée menée jusqu'au « 6/6 — lampadaire réparé ».</div>
   </div>
 </section>
@@ -3158,9 +3167,41 @@ body.ms details.epingle{display:none!important}
       <p><b>Pour aller plus loin :</b> le capot sera imprimé en PETG, un plastique qui supporte le soleil et la pluie. <br>Tu justifieras ce genre de choix en 3e.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> un atelier de fabrication permet de REFAIRE une pièce au lieu de jeter l'objet. Deux familles de procédés : AJOUTER de la matière (impression 3D) ou EN ENLEVER (découper, percer, poncer).</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> croire que l'imprimante 3D fait tout (elle est lente, et le plat se découpe bien mieux) ; oublier la finition ; toucher une machine sans autorisation.</div>
+    <details class="erreurs-repliees"><summary>⚠ Pièges classiques de cette activité</summary><div class="erreurs"><b>⚠ Pièges classiques :</b> croire que l'imprimante 3D fait tout (elle est lente, et le plat se découpe bien mieux) ; oublier la finition ; toucher une machine sans autorisation.</div></details>
     <div class="critere"><b>🎯 Critère de réussite :</b> 7/7 et les deux familles notées sur une feuille de brouillon avec un exemple chacune.</div>
   </div>
+</section>
+<p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Réinvestir, puis le bilan ›</button></p>
+</div>
+<!-- ══════ SÉANCE 4 ══════ -->
+<div class="seance-panel" id="s4" role="tabpanel">
+<section class="card" id="rp-act4">
+  <h2>🚲 Séance 4 — Réinvestir la démarche, puis faire le point (5e_C5.1 → C5.3)</h2>
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans l'atelier, tu vas utiliser une machine.</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Que fais-tu avant de t'en servir&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="je lance un essai à vide pour voir"><label for="rp4_1__1">je lance un essai à vide pour voir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="je demande à un camarade de surveiller"><label for="rp4_1__2">je demande à un camarade de surveiller</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="je m'équipe et j'attends l'accord d'un adulte"><label for="rp4_1__3">je m'équipe et j'attends l'accord d'un adulte</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="je lis la notice tout seul, puis je la mets en marche"><label for="rp4_1__4">je lis la notice tout seul, puis je la mets en marche</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu inspectes un objet en panne, zone par zone.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Pour dire qu'une zone est en anomalie, à quoi la compares-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="à la zone voisine"><label for="rp4_2__1">à la zone voisine</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="à son état normal"><label for="rp4_2__2">à son état normal</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="à ce que dit le gardien"><label for="rp4_2__3">à ce que dit le gardien</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="à ton intuition"><label for="rp4_2__4">à ton intuition</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
+  <p style="color:var(--hl);font-weight:600">Question directrice : la démarche du dépanneur marche-t-elle sur un autre objet&nbsp;?</p>
 
   <div class="activite" id="act4">
     <header><span class="num">Activité 4</span><h3>Réinvestissement — le vélo du collège</h3><span class="duree">⏱ 10 min</span></header><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
@@ -3515,7 +3556,7 @@ function majProgress(){
   $("progTxt").textContent = n + " / 4 activités validées";
   $("progFill").style.width = (n/4*100)+"%";
   $("progBar").setAttribute("aria-valuenow", n);
-  const par = {s1:[1], s2:[2], s3:[3,4]};
+  const par = {s1:[1], s2:[2], s3:[3], s4:[4]};
   Object.entries(par).forEach(([s,acts])=>{ $("done-"+s).textContent = acts.every(a=>v[a]) ? " ✔" : ""; });
 }
 
@@ -3556,7 +3597,8 @@ majInspecteur(); majProgress(); majHyp();
 const TACHES = {
   "s1": {titre:"Séance 1 — Inspecter", taches:[{n:1, libelle:"Mener l'inspection visuelle du lampadaire n°3"}]},
   "s2": {titre:"Séance 2 — Réparer", taches:[{n:2, libelle:"Suivre le protocole de réparation, étape par étape"}]},
-  "s3": {titre:"Séance 3 — Refabriquer", taches:[{n:3, libelle:"Visiter l'atelier de fabrication et nommer les procédés"}, {n:4, libelle:"Réinvestir la méthode sur le vélo du collège"}]}
+  "s3": {titre:"Séance 3 — Refabriquer", taches:[{n:3, libelle:"Visiter l'atelier de fabrication et nommer les procédés"}]},
+  "s4": {titre:"Séance 4 — Réinvestir, puis le bilan", taches:[{n:4, libelle:"Réinvestir la méthode sur le vélo du collège"}]}
 };
 function majTaches(){
   const hote = document.getElementById("tachesBandeau"); if(!hote) return;
@@ -3936,7 +3978,7 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "j'examine zone par zone, sans démonter", "pourquoi": "l'inspection visuelle examine zone par zone SANS démonter, et compare à l'état normal.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "non : la saleté seule n'éteint pas la lampe", "pourquoi": "accuser la première saleté venue est un piège : le panneau sale n'éteint pas la lampe ; on cherche l'indice de la panne.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "tester l'objet", "pourquoi": "on suit le protocole dans l'ordre, sans sauter d'étape, et on finit TOUJOURS par le test.", "ancre": "rp-act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "ce que tu vois", "pourquoi": "on note ce qu'on VOIT, puis on désigne la pièce suspecte.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "j'examine zone par zone, sans démonter", "pourquoi": "l'inspection visuelle examine zone par zone SANS démonter, et compare à l'état normal.", "ancre": "rp-act1", "lien": "la séance 1"}, {"id": "rp2_2", "bon": "non : la saleté seule n'éteint pas la lampe", "pourquoi": "accuser la première saleté venue est un piège : le panneau sale n'éteint pas la lampe ; on cherche l'indice de la panne.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "tester l'objet", "pourquoi": "on suit le protocole dans l'ordre, sans sauter d'étape, et on finit TOUJOURS par le test.", "ancre": "rp-act2", "lien": "la séance 2"}, {"id": "rp3_2", "bon": "ce que tu vois", "pourquoi": "on note ce qu'on VOIT, puis on désigne la pièce suspecte.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "je m'équipe et j'attends l'accord d'un adulte", "pourquoi": "dans l'atelier, on s'équipe (lunettes, cheveux attachés) et on ne lance aucune machine sans l'accord d'un adulte présent, même « pour voir ».", "ancre": "act3", "lien": "l'activité 3 (séance 3)"}, {"id": "rp4_2", "bon": "à son état normal", "pourquoi": "une anomalie, c'est un écart à l'état normal : on compare chaque zone à ce qu'elle devrait être.", "ancre": "rp-act1", "lien": "la séance 1"}]}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){
@@ -3958,6 +4000,16 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   fb.appendChild(fin);
   fb.className = "feedback show " + (!vides && justes === R[s].length ? "ok" : "mixte");
 }); });
+})();
+</script>
+<script id="cle378-impression">
+/* Passe n°378 (05/12/2026) : ce qui est replié à l'écran s'ouvre pour l'impression. */
+(function(){
+  var replis = "details.erreurs-repliees, details.synthese-repliee", etats = null;
+  function ouvrir(){ etats = []; document.querySelectorAll(replis).forEach(function(d){ etats.push([d, d.open]); d.open = true; }); }
+  function refermer(){ if (!etats) return; etats.forEach(function(e){ e[0].open = e[1]; }); etats = null; }
+  window.addEventListener("beforeprint", ouvrir); window.addEventListener("afterprint", refermer);
+  if (window.matchMedia) { var m = window.matchMedia("print"); if (m.addEventListener) m.addEventListener("change", function(e){ if (e.matches) ouvrir(); else refermer(); }); }
 })();
 </script>
 </body>

@@ -118,3 +118,26 @@ session, avec Chromium, le 04/12/2026.
 
 Non vérifié : que le film aide l'élève (cela se regarde en classe) ; sa lecture sur les postes du collège, sous Safari et
 sur tablette.
+
+## 05/12/2026 — Passe n°378 : la séance 3 découpée, les pièges repliés
+
+Branche `fable/theme-2/cle378-lampadaire-c51`, partie de `main` du 05/12/2026 ; Chromium, 390 px.
+
+**Ce qui change.** La séance 3 annonçait 64 minutes (reprise 3, essai 6, atelier 30, vélo 10, billet 5, bilan 10) : la
+n°378 la découpe. **Séance 3** : reprise, essai « D'où vient le trou ? », atelier (39 min). **Séance 4** (nouvelle) :
+une reprise de deux questions (la sécurité à l'atelier ; l'état normal qui sert de repère — choisies pour ne souffler ni
+le vélo ni le billet : un premier jet, « la pièce en volume » et « la première étape », les soufflait, il a été
+remplacé), le vélo, le billet de sortie, le Bonus, le bilan, le QCM. Les trois « ⚠ Pièges classiques » passent dans un
+volet titré, ouvert à l'impression.
+
+**Mesures** (`mesurer_charge.mjs`, mots visibles à 390 px), avant → après : S1 583 → 554 · S2 680 → 662 ·
+**S3 1 714 → 805** · S4 → 1 068. Aucune séance au-delà de 1 200.
+
+**Bancs** : `tests_cle378_5e_C5.1.py` (neuf) **11 / 11**, et il sait échouer (un volet ouvert : 10 / 11) ;
+`tests_5e_C5.1-C5.3.mjs` 36 / 36 (le vélo et le billet attendus en séance 4) ; `tests_regle_311_5e_C5.1.mjs` 34 / 34 ;
+`tests_lampadaire_3d_depanner.py` 18 / 18. **Contrôles** verts : squelette, reprise espacée (--strict), page ouverte,
+élève qui ne lit pas, aération (--strict), impression, débordement, tactile, palette, mode mission (site).
+Captures à 390 px dans `_generation/captures_cle378/` (le vélo avant ; la séance 4 après), regardées.
+
+**Non fait** : la voix des consignes (n°379, sur le poste de Pascal) ; la séance 4 en classe ; le classeur de
+progression de 5e (non modifié).

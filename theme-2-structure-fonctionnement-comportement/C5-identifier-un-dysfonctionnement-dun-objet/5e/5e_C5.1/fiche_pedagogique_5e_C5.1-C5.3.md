@@ -10,7 +10,7 @@
 | **Codes travaillés** | 5e_C5.1 (repérer visuellement une pièce défectueuse) · 5e_C5.2 (réaliser une réparation en suivant un protocole fourni) · 5e_C5.3 (découvrir les procédés d'un atelier de fabrication) |
 | **Socle** | D1.3, D2, D3, D4, D5 |
 | **CRCN / Pix** | 1.3 Traiter des données (carnet d'inspection) — usage léger, transversal |
-| **Durée** | 3 séances de 55 min |
+| **Durée** | 4 séances de 55 min (la séance 3 découpée le 05/12/2026, passe n°378) |
 | **Objet-fil** | « Le lampadaire intelligent » (suite des LOTs 05 et 07) |
 | **Place dans l'année** | Après C4 (structure) et C6 (programme) : l'élève connaît l'objet, il peut donc le dépanner |
 
@@ -25,7 +25,8 @@ et sans rien jeter qui puisse être réparé ?
 |---|---|---|---|
 | 1 — Ouvrir l'œil (C5.1) | Que peut-on découvrir sur une panne SANS rien démonter ? | Act. 1 : inspection visuelle des 6 zones (verrou : 6/6 examinées), classement normal/anomalie, désignation de la pièce, réflexe sécurité | Carnet d'inspection + tableau au cahier |
 | 2 — Réparer au protocole (C5.2) | Pourquoi suivre un protocole À LA LETTRE ? | Act. 2 : protocole à remettre en ordre, puis simulateur de réparation pas à pas (verrou : 6 étapes dans l'ordre + test final), questions sécurité/preuve | Protocole ordonné + réparation simulée 6/6 |
-| 3 — L'atelier de fabrication (C5.3) | Que faire quand la pièce ne se vend plus ? | Act. 3 : les 4 postes de l'atelier (associations procédé/pièce, familles additif/enlèvement, sécurité atelier) · Act. 4 : réinvestissement (feu arrière du vélo, 10 min) · billet de sortie (5 min, seul et sans aide, n°330) : la lampe torche du kit cyclone | Associations + 2 familles au cahier + 4/4 transfert |
+| 3 — L'atelier de fabrication (C5.3) | Que faire quand la pièce ne se vend plus ? | Reprise (3 min) · essai « D'où vient le trou ? » (6 min) · Act. 3 : les 4 postes de l'atelier (associations procédé/pièce, familles additif/enlèvement, sécurité atelier, 30 min) | Associations + 2 familles sur une feuille de brouillon |
+| 4 — Réinvestir, puis faire le point (C5.1 → C5.3) | La démarche du dépanneur marche-t-elle sur un autre objet ? | Reprise (3 min) · Act. 4 : réinvestissement (feu arrière du vélo, 10 min) · billet de sortie (5 min, seul et sans aide, n°330) : la lampe torche du kit cyclone · Bonus · bilan (10 min) · QCM | 4/4 transfert + billet + bilan |
 
 ## Différenciation
 
@@ -55,7 +56,7 @@ Maquette lampadaire des LOTs 05/07 (carte, capteur luminosité, LED, batterie TB
 imprimé de rechange, protocole imprimé. Mise en panne par l'enseignant : capot retiré,
 connecteur capteur débranché.
 
-**Billet de sortie** (28/11/2026, n°330), en fin de séance 3 : la lampe torche rechargeable du kit cyclone, un objet
+**Billet de sortie** (28/11/2026, n°330), en fin de séance 4 (séance 3 jusqu'au 05/12/2026) : la lampe torche rechargeable du kit cyclone, un objet
 neuf. Question 1 (5e_C5.1) : classer cinq observations et désigner la pièce — on regarde que le câble est désigné, et
 que le voyant éteint est relié à la charge. Question 2 (5e_C5.2, 5e_C5.3) : trois étapes sûres, la prise débranchée
 d'abord, et l'imprimante 3D pour le clip. Le réinvestissement passe de 15 à 10 minutes : la séance tient en 55.
@@ -63,8 +64,18 @@ d'abord, et l'imprimante 3D pour le clip. Le réinvestissement passe de 15 à 10
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 
-- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les séances 2 et 3 gardent la place des 3 minutes sans retouche. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+## Quatre séances (05/12/2026, passe n°378)
+
+La séance 3 annonçait 64 minutes : reprise 3, essai « D'où vient le trou ? » 6 (posé le 05/12/2026), atelier 30,
+vélo 10, billet 5, bilan 10. La clé de voûte n°378 découpe une séance qui dépasse 55 minutes (décision prise sur la
+carte blanche de Pascal du 05/12/2026) : **séance 3** = reprise, essai, atelier (39 min) ; **séance 4** = une reprise
+neuve (la sécurité à l'atelier, séance 3 ; l'état normal qui sert de repère, séance 1 — rien que le vélo
+ou le billet demandent), le vélo, le billet, le Bonus, le bilan et le
+QCM (28 min, le reste pour le QCM). Mots visibles à 390 px : séance 3, 1 714 → 805 ; séance 4, 1 068.
+Le classeur de progression de 5e (à macros) n'est pas modifié : il compte une séance de plus pour cette séquence.
