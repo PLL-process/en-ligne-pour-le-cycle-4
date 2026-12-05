@@ -24,7 +24,7 @@ Dessin original du lot (Fable), tracé à la main dans `_generation/ce_que_coute
 | Grammes d'équivalent CO₂ par kilowattheure, cycle de vie, 2024 | Inde 708 · Chine 560 · Monde 473 · États-Unis 384 · Union européenne 213 · Brésil 103 | Ember, Global Electricity Review 2025, « Major countries and regions » — https://ember-energy.org/latest-insights/global-electricity-review-2025/major-countries-and-regions/ |
 | Même grandeur, Martinique | 525 (année 2022, la dernière publiée) | données Ember, lues sur LowCarbonPower — https://lowcarbonpower.org/fr/region/Martinique |
 | Même grandeur, France hexagonale | 30 (30,2 en 2024) ; « environ 17 fois » = 525 ÷ 30,2 = 17,4 | RTE, Bilan électrique 2024, chapitre « Émissions » (cycle de vie : 30,2 g ; émissions directes : 21,7 g) — https://assets.rte-france.com/analyse-et-donnees/2025-03/BE2024%20-%20Chapitre%20Émissions.pdf |
-| Gestes | garder, réparer, acheter reconditionné ; baisser la résolution des vidéos ; éteindre complètement la box | ADEME, même infographie (gestes 1, 2, 3, 6 et 7) |
+| Gestes | garder, réparer, acheter reconditionné ; baisser la définition des vidéos (l’ADEME dit « la résolution » ; la séquence et son QCM disent « la définition ») ; éteindre complètement la box | ADEME, même infographie (gestes 1, 2, 3, 6 et 7) |
 
 Toutes ces pages lues le 05/12/2026. Les années ne sont pas toutes les mêmes (Martinique 2022, autres 2024) : la note « D'où viennent ces nombres » sous l'animation le dit.
 
