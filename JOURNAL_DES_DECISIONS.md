@@ -42533,5 +42533,5 @@ mode mission, médias, licence : verts. Captures avant / après à 390 px (bille
 regardées.
 **Non exécuté** : un vrai téléphone ; la voix.
 
-**Touché (n°302)** : `5e_C4.1/` — la séquence, deux SVG, un banc neuf, l'aide `_ouvrirVolets` du banc de la séquence
-inchangée au final, les sources, le rapport, deux captures ; ce journal.
+**Touché (n°302)** : `5e_C4.1/` — la séquence, deux SVG, un banc neuf, les sources, le rapport, quatre captures ; ce
+journal, l'audit et l'index régénérés.
