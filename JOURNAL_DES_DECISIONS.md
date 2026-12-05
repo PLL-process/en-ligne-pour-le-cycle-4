@@ -42708,6 +42708,44 @@ viennent de l'atelier… », 45 mots, peut entrer dans le volet « 📘 Le cours
 **Touché (n°302)** : `docs/chantiers/SUIVI_CLE_378.md` (régénéré) ; ce journal. L'accès rapide de l'index : rien à
 changer (son seul lien vers ces séquences mène à la séance 2 de 5e_C6.1, inchangée).
 
+## 05/12/2026 — La voix des consignes se produit enfin sur le poste de Pascal : son modèle SIWIS est accepté (transversal, `_outils/`)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Sur son poste,
+`generer.py` (n°379, #1120) refusait le modèle qu'il a choisi à l'oreille le 21/10/2026 : « Ce modèle n'est pas le
+SIWIS medium des autres animations ». Le contrôle d'empreinte (`_outils/animation_scenes/voix.py`) n'acceptait que la
+redistribution de k2-fsa/sherpa-onnx employée par les sessions cloud (sha256 b015076c…), qui ajoute des métadonnées au
+fichier. Le poste de Pascal a l'original de rhasspy/piper-voices.
+
+**Vérifié sur son poste** : `fr_FR-siwis-medium.onnx`, 63 201 294 octets, md5 20e876e8… — l'empreinte du catalogue
+`voices.json` de piper-voices ; son `.onnx.json` a le sha256 39479916…, le même que celui que notent les `voix.json` des
+animations ; 256 symboles (voyelles nasales comprises), voix espeak « fr », jeu SIWIS.
+
+**Changé** : `voix.py` accepte les deux fichiers (`SHA256_ONNX_ACCEPTES`, chacun avec sa provenance) ; tout autre modèle
+reste refusé (essayé : un faux fichier est refusé). `tests_voix_consignes.py` : 10 / 10.
+
+**Touché (n°302)** : `_outils/animation_scenes/voix.py`, ce journal.
+
+## 05/12/2026 (soir) — La voix d'une animation peut marquer des pauses : l'étape 8 de 3e_C1.5, « trop rapide » (transversal : `_outils/animation_scenes/voix.py`, thème 1)
+
+**La demande.** Pascal, 18 h, sur l'étape 8 de « Ce que coûte une vidéo regardée à Fort-de-France » (une
+énumération de gestes) : « Trop rapide ». Les huit autres étapes sont validées (17 h 49).
+
+**Décision prise sur la carte blanche du 05/12/2026.** Ne pas ralentir la voix (les réglages restent ceux de toutes
+les animations), mais lui faire marquer des **pauses** : Piper enchaîne les phrases presque sans souffle, et une liste
+dite d'un trait paraît précipitée. `voix.py` lit désormais, pour une étape, une clé facultative `"pause"` (de 100 à
+1 500 millisecondes) : un silence entre deux phrases de « envoye ». L'étape 8 coupe ses gestes en phrases, avec
+450 ms entre elles : 137 → 119 mots par minute, 17,9 → 20,6 secondes. Raison : la clé de voûte n°378 sert l'élève qui
+lit mal ; une pause entre deux idées l'aide plus qu'une voix étirée. Défaisable : ôter `"pause"` et refaire la prise.
+
+**Ce qui a tourné.** `voix.py --verifier` sur les cinq animations par scènes (aucune ne change) ; silences mesurés
+dans la prise (ffmpeg, cinq pauses de 0,5 à 0,9 s) ; `mesurer_voix.py` ; banc du lecteur sur 3e_C1.5.
+`_outils/voix_consignes/generer.py` n'utilise de `voix.py` que le modèle, les réglages et la chaîne audio : inchangé.
+
+**Non vérifié.** L'écoute de Pascal (fichier d'écoute envoyé).
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/voix.py` et son README ; 3e_C1.5 : `voix.json` de
+l'animation, `Audio/video_coute_etape8.ogg` et `.mp3`, `SOURCES_MEDIAS.md` ; ce journal.
+
 ## 05/12/2026 — Synthèses sur deux pages, thème 1 : neuf synthèses (n°316)
 
 **Pourquoi.** Suite du relevé du 05/12/2026 (26 synthèses sur 69 au-delà de deux pages) ; le thème 2 est passé dans la

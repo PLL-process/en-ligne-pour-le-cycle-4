@@ -34,6 +34,6 @@ Toutes ces pages lues le 05/12/2026. Les années ne sont pas toutes les mêmes (
 |---|---|---|---|---|
 | `Audio/video_coute_etape1` à `video_coute_etape9` (`.ogg` et `.mp3`) | La voix off, une phrase par étape : la phrase affichée, mot pour mot. | **Voix de synthèse**, jamais une voix humaine enregistrée : Piper (piper-tts 1.8.0), modèle « fr_FR-siwis-medium », engendrée par `_outils/animation_scenes/voix.py` à partir de `_generation/ce_que_coute_une_video/voix.json`. Mêmes réglages et même chaîne audio que les autres animations par scènes. | Modèle entraîné sur la base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit affiché sous l'animation : « Voix de synthèse : SIWIS (CC BY 4.0) ». | l'animation, boutons « ▶ Regarder » et « 🔊 Écouter » |
 
-Prises du 05/12/2026 : étapes 1 à 7 et 9 **écoutées et validées par Pascal le 05/12/2026** ; l'étape 8, refaite après l'écoute (« définition » au lieu de « résolution »), est à réécouter (`voix.json`, « prises »). Avant la prise, la prononciation
+Prises du 05/12/2026 : étapes 1 à 7 et 9 **écoutées et validées par Pascal le 05/12/2026** ; l'étape 8, refaite après l'écoute (« définition » au lieu de « résolution »), puis jugée « trop rapide » et refaite avec des pauses de 450 ms entre les gestes, est à réécouter (`voix.json`, « prises »). Avant la prise, la prononciation
 de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : « CO₂ » est écrit pour la voix « cé o deux »,
 « 80 % » « 80 pour cent », « box » « boxe », « Hexagone » « Hexagonne ».
