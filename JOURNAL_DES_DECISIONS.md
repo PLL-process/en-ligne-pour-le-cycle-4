@@ -42793,3 +42793,11 @@ automatique ; dans Chromium à 390 px, un bouton joue sa prise (`voix/c1fd21ff54
 
 **Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` (le lecteur et 17 boutons, posés par `poser.py`),
 `4e_C9.1/voix/` (nouveau), `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 (soir) — 3e_C1.5 : la voix de « Ce que coûte une vidéo » validée en entier (thème 1)
+
+Pascal, 18 h 22, sur l'étape 8 refaite avec des pauses de 450 ms entre les gestes (#1135) : « Validée ». Les neuf
+étapes sont désormais écoutées et validées (`voix.json`, « prises » ; `SOURCES_MEDIAS.md` du lot). Les pauses entre
+phrases restent une possibilité de `voix.py`, à n'employer qu'à la demande, étape par étape.
+
+**Ce qui a été touché (n°302).** 3e_C1.5 : `voix.json` de l'animation, `SOURCES_MEDIAS.md` ; ce journal.
