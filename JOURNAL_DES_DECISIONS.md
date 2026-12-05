@@ -41636,3 +41636,38 @@ le disent. Une prise refaite plus tard redevient « non écoutée » jusqu'à sa
 
 **Ce qui a été touché (n°302).** Les quatre `voix.json` et `SOURCES_MEDIAS.md`, `_outils/animation_scenes/README.md`,
 ce journal.
+
+## 05/12/2026 — Ce que montrent les animations réseau, entré dans les synthèses et les QCM (thèmes 1 et 2)
+
+**Pourquoi.** Les quatre animations du 04/12 (PR #1092, #1094) enseignent l'adresse privée et l'adresse publique, la
+latence, l'adresse de secours en 169.254 et les traces laissées sans rien taper. Sans trace dans la synthèse ni dans
+le QCM, l'élève les voit une fois et ne les révise pas. Pascal, après « après ? », n'a pas choisi entre les trois
+suites proposées : c'est celle recommandée.
+
+**Les synthèses élève (règle n°316 : deux pages A4, une carte par partie, quatre à six parties).**
+- 5e_C4.7 : partie 5, « Pour aller plus loin : sous quelle adresse la salle sort-elle sur Internet ? » (tablette →
+  box → serveur à Paris ; les adresses publiques manquent : 389 pour 1 000 habitants en Martinique, 13 en Haïti),
+  sa carte, et trois mots au lexique (adresse privée, adresse publique, routeur). Marquée « pour aller plus loin » :
+  ce n'est pas un repère de 5e.
+- 3e_C4.7 : la latence entre dans la partie 2, « Par où passe l'alerte jusqu'à Paris, et en combien de temps ? »
+  (69 millisecondes au moins aller-retour ; Lyon 4, Sydney 170), et deux mots au lexique (latence, débit). Une partie
+  7 à part faisait trois pages et dépassait les six parties : elle est retirée.
+- 4e_C4.7 : partie 6, « Que dit l'adresse d'un appareil muet ? » (bonne rue, autre rue, 169.254), sa carte, et
+  « adresse de secours » au lexique. Le piège : prendre un ping lent pour une panne.
+- 4e_C1.4 (synthèse à l'ancien format, sans carte) : la partie 3 devient « Les traces laissées sans rien taper »
+  (l'adresse publique de la box, le fournisseur d'accès ; l'accord seul dès 15 ans en Martinique comme en France,
+  14 en Autriche, 16 en Allemagne).
+
+**Les QCM : 30 questions fixes (décision du 23/10/2026), donc aucune question ajoutée.** Les questions qui portaient
+déjà ces notions disent maintenant les mots des animations : 3e_C4.7 n°15 (le temps Martinique-Paris) nomme la
+latence et donne 69 millisecondes au minimum ; 4e_C1.4 n°15 (les traces sans action visible) cite l'adresse publique
+de la box. 4e_C4.7 : le QCM d'adressage portait déjà l'adresse publique, l'adresse privée et 169.254. 5e_C4.7 : rien,
+la notion n'est pas évaluée en 5e.
+
+**Ce qui a tourné.** `mesurer_impression.py`, en Inter et en Liberation Sans : les quatre synthèses tiennent en deux
+pages, aucun titre seul en bas de page. Bancs : 3e_C4.7 41 / 41, 4e_C1.4 32 / 32. Lexiques régénérés,
+`controle_lexique_a_jour.py` à jour. Seize contrôles de `_outils/` sur tout le dépôt et, sur les six pages touchées,
+`controle_axe.mjs`, `controle_page_ouverte.mjs`, `audit_aeration.py --strict`, comparés à `main` : mêmes résultats.
+
+**Ce qui a été touché (n°302).** Synthèses élève de 5e_C4.7, 3e_C4.7, 4e_C4.7, 4e_C1.4 ; QCM de 3e_C4.7 et 4e_C1.4
+(une correction chacun) ; lexiques de 3e_C4.7 et 4e_C1.4 régénérés ; ce journal.

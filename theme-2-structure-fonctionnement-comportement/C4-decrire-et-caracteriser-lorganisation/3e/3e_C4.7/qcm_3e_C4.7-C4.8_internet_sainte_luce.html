@@ -424,11 +424,11 @@ const QUESTIONS = [
  ret:"Client = demande · Serveur = héberge et répond. Les échanges se font en paquets via les réseaux."},
 {c:"C4.7",n:"Ordre de grandeur du temps",q:"Combien de temps met environ un paquet pour aller de la Martinique à Paris par câble sous-marin ?",
  o:["quelques dizaines de millisecondes","environ une heure, selon la distance","une journée entière, en moyenne","une semaine, s'il faut traverser l'océan"],r:0,
- expl:"La lumière dans la fibre parcourt ~200 000 km/s : les ~7 000 km jusqu'à Paris se franchissent en quelques dizaines de millisecondes (aller-retour perçu : ~70-150 ms).",
+ expl:"La lumière dans la fibre parcourt ~200 000 km/s : les ~6 900 km jusqu'à Paris se franchissent en quelques dizaines de millisecondes. L'aller-retour dure au moins 69 millisecondes, souvent de 70 à 150 : ce temps d'aller-retour s'appelle la latence.",
  ex:"C'est pour cela qu'un appel vidéo Antilles-métropole semble instantané.",
  err:"Confondre le temps de TRANSIT d'un paquet et le temps de téléchargement d'un GROS fichier (qui dépend du débit).",
  d:["","Une heure correspondrait à un transport physique, pas à la lumière dans une fibre.","Une journée, c'est le courrier postal aérien !","Une semaine, c'est un colis maritime."],
- ret:"Transit d'un paquet transatlantique : quelques dizaines de millisecondes (vitesse de la lumière dans la fibre)."},
+ ret:"Transit d'un paquet transatlantique : quelques dizaines de millisecondes (vitesse de la lumière dans la fibre). Le temps d'un aller-retour s'appelle la latence."},
 /* ═══ C4.8 — protocole de routage (15 q) ═══ */
 {c:"C4.8",n:"Table de routage",q:"D'après ce document, qu'est-ce que la table de routage d'un routeur ?",
  img:{src:"Images/doc_table_routage_r2.svg",alt:"La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet."},
