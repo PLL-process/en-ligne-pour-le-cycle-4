@@ -1683,8 +1683,8 @@ OVERLAY = {
         mutualise_avec="3e_C4.3",
         qualite="README pointeur vers la séquence mutualisée 3e_C4.3 (activité 4 : "
                 "types, descripteurs, codage binaire ; 8 questions dédiées au QCM). Depuis le 04/12/2026, le dossier "
-                "porte aussi un entraînement autonome, « Bit par bit — binaire et hexadécimal » (20 exercices notés, "
-                "banc de 47 points) : il complète la séquence, il ne la remplace pas.",
+                "porte aussi un entraînement autonome, « Bit par bit — binaire et hexadécimal » (25 exercices dont 5 en "
+                "situation, un bouton « Vérifier » par exercice, banc de 57 points) : il complète la séquence, il ne la remplace pas.",
         anomalies="Aucune.", accessibilite="s.o.", medias="s.o.",
     ),
     "3e_C4.6": dict(
