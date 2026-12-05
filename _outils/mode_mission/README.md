@@ -119,7 +119,9 @@ Une page **engendrée** reçoit le bloc de son générateur : `ateliers-represen
   **La carte du bilan** est celle qui porte `id="bilan"` ou un positionnement (`#je-me-positionne`,
   `fieldset.positionnement`) ; à défaut, la dernière carte dont le titre dit « bilan » (20/11/2026 : 22 séquences
   n'avaient ni l'un ni l'autre, et jamais de « Ta mission : … »). Tant qu'il reste des questions, le bilan le dit
-  et nomme la séance où reprendre.
+  et nomme la séance où reprendre. Une page sans question que le mode vérifie (réponses tapées, TP à suivre pas à
+  pas) n'a pas de bilan de mission : jamais « Ta mission : 0 étoile sur 0 » (05/12/2026), comme la barre ne montre
+  pas « ⭐ 0 / 0 ».
 - **Allume la barre d'étapes selon ce que l'élève a fait** (Pascal, 16/11/2026, sur `4e_C9.1` : « certaines leds
   n'étaient pas allumées alors que l'élève avait fait le parcours ») : un écran sans question s'allume une fois
   dépassé et le reste, même quand l'élève revient en arrière (l'écran le plus loin atteint se garde, par séance) ;

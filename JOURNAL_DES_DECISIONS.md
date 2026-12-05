@@ -41768,3 +41768,39 @@ Impression : 8 pages vierge (7 avant), 9 corrigée.
 **Touché (n°302).** Thème 2 : la page, son banc, son rapport et le README de `3e_C4.5` ; une ligne dans la séquence
 `3e_C4.3`. `_outils/` : `index_complements.json` (titre de l'accès rapide), `build_audit.py` (note de `3e_C4.5`).
 Fichiers communs : `nouveautes.json`, ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — Mode mission : plus de « Ta mission : 0 étoile sur 0 » (transversal)
+
+**Décision de Pascal (05/12/2026, « 2a »)**, après « Bit par bit » (3e_C4.5) : corriger le moteur du mode mission,
+dans une PR à part, pour qu'une page sans question vérifiée n'affiche plus « Ta mission : 0 étoile sur 0 ».
+
+**Le défaut.** Le mode compte les étoiles sur les questions qu'il vérifie lui-même (boutons radio, menus). Sur une page
+dont les réponses sont tapées, ou sur un TP à suivre pas à pas, il n'en vérifie aucune ; la carte du bilan écrivait
+pourtant « Ta mission : 0 étoile sur 0 — 0 question réussie sur 0 », au-dessus de la vraie note de la page. La barre,
+elle, ne montrait déjà pas « ⭐ 0 / 0 » (25/11/2026).
+
+**Relevé avant la correction** (les 263 pages qui portent le mode, sondées dans Chromium) : 80 pages ont des questions
+que le mode vérifie, 183 n'en ont aucune. Parmi ces 183, parcourues écran par écran en mode mission, **6** écrivaient
+« 0 étoile sur 0 » : `entrainement_3e_C4.5_binaire_et_hexadecimal.html`, `tp_algorigrammes_domotique.html` (4e_C6.2),
+`tp_mbot2_python.html` (3e_C9.1), les trois `atelier_*_C7.1_planification_taches.html`. Après : **0**.
+
+**Ce qui change.**
+- `mission.js` : `bilan()` s'arrête quand la page n'a aucune question que le mode vérifie ; `_mission.parties()` donne
+  ce compte aux bancs. Sur les 80 pages à questions, rien ne change.
+- `banc_generique.mjs` : la carte « Ta mission » n'est exigée que s'il y a des étoiles à compter ; « Ta mission : … »
+  sur une page sans question est refusé.
+- `README.md` du mode ; le bloc reposé sur les 263 pages par `poser.py` (rien d'autre dans les pages).
+
+**Vérifié** : `poser.py --verifier` sur les 263 pages et `controle_mode_mission.py` (262 pages élève, 0 refus) ;
+`banc_generique.mjs` sur les 6 pages et 5 séquences à questions (station d'alerte cyclonique, boîte étiquetée,
+Shanghai, Book Train, jardin programmé) : 11 pages, aucun refus ; `banc_defaut.mjs` filtré sur les 6 pages : vert ;
+`banc_ancre.mjs` : 12 / 12.
+
+**Non exécuté, ou déjà rouge** : `banc_generique.mjs` sur les 263 pages (environ 30 secondes par page, deux heures et
+plus dans la session : lancé, arrêté après 19 pages sans refus) ; `banc_mission.mjs` s'arrête au point 2 sur `main`
+comme sur la branche (« la séance 1 se découpe en écrans », 14 écrans ; puis une trace) : défaut antérieur, non lié ;
+`banc_lecture.mjs` et `banc_editeur.mjs` non menés à leur terme (les documents à lire sortent de `bilan()` avant la
+correction ; les éditeurs n'y passent pas).
+
+**Touché (n°302)** : `_outils/mode_mission/` (moteur, banc, README) ; le bloc du mode dans les 263 pages des trois
+thèmes. Rien d'autre.
