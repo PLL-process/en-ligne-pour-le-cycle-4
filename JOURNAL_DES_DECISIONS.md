@@ -42074,3 +42074,33 @@ pas au tableau du registre : elles y sont (règle n°10).
 **Touché (n°302)** : `_outils/` (trois outils et leurs bancs, `jetons/`, `suivi_cle_378.py`, `rapport_audit.py`,
 `METHODE.md`), `.claude/skills/` (trois créés, six mis à jour), `docs/chantiers/SUIVI_CLE_378.md`, `SKILLS_AUDIT.md`,
 ce journal. Aucune page élève.
+
+## 05/12/2026 — Mise en œuvre de la n°381 (en essai) : une couleur dit la même chose sur toutes les pages — 107 écarts → 0 (transversal : trois thèmes, `_outils`)
+
+**La demande.** Pascal (15 h 53) : les mises en œuvre « impérativement » pour tous les thèmes et toutes les séquences ;
+« carte blanche pour toutes les fusions ». Décision de l'audit prise le même jour : la palette du site est gelée
+(`_outils/jetons/palette.json`), les champs de réponse suivent la majorité, on corrige les générateurs (n°283).
+
+**Fait.**
+- Champs de réponse : `--input-bg #0b1b39 → #173666` et `--input-bd #2f5695 → #2e5d9f` dans les quatre sources qui
+  posaient la variante (`ateliers-representations/_generation/kit.css`, `atelier-planification/_generation/gabarit_style.css`,
+  `atelier-cao/_generation/gabarit_style.css`, `_outils/dnb_gabarit.html`) et dans les pages qu'elles engendrent ou
+  embarquent (69 fichiers, déclarations de ces deux jetons seulement).
+- Six palettes propres alignées sur la palette commune, dans leur `:root` seulement : `3e_C1.5`, `5e_C1.3`, les deux pages
+  de `4e_C1.4` (séquence et activité Bonus), la carte des représentations, le TP des algorigrammes de `4e_C6.2`.
+- `controle_jetons_couleurs.py` : la **dernière** déclaration d'un jeton compte, comme dans la cascade CSS.
+
+**Mesuré** : n°381, J1 **107 écarts dans 48 pages → 0** ; pages sans palette (76) et couleurs isolées (367) inchangées.
+
+**Vérifié** : les générateurs relancés après la correction (ateliers des représentations `build.py`, planification
+`build_atelier.py`, les quatre TP de CAO `build_tp.py`) ne changent rien de plus — et sur `main`, avant, `build.py`
+ne changeait rien non plus ; `controle_contraste_liens.mjs` sur les 69 pages : chaque lien se lit sur son fond ;
+`controle_axe.mjs`, page par page sur les 69 pages : aucune ne porte plus de défauts graves que la référence ;
+`tests_controle_jetons_couleurs.py` 8/8 ; captures à 390 px avant / après regardées (TP des algorigrammes,
+cybersécurité 4e, numérique 3e, atelier FAST 4e) : teintes voisines, rien de cassé.
+**Non exécuté** : les autres contrôles `.mjs` (seules des valeurs de couleur changent).
+
+**Touché (n°302)** : thème 1 (ateliers des représentations et leur source, séquences C1 à C3, carte des représentations),
+thème 2 (`4e_C4.1`, `5e_C4.1`, `3e_C6.2`, `4e_C6.2`), thème 3 (C7, C8, `3e_C9.2`, ateliers de planification et de CAO et
+leurs sources), `_outils/dnb_gabarit.html`, `_outils/controle_jetons_couleurs.py`, `docs/chantiers/SUIVI_CLE_378.md`,
+skill `identite-visuelle-commune`, ce journal.
