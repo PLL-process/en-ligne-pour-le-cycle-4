@@ -190,6 +190,14 @@
      veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
   @media print{.objet-fini{display:none!important}}
 
+  /* L'objet en 3D, sous l'objet fini (05/12/2026). */
+  .o3d-volet{max-width:520px;margin:-4px auto 16px;border:1px solid #274a8a;border-radius:12px;padding:6px 12px;background:#0a1b3d}
+  .o3d-volet>summary{cursor:pointer;font-weight:700;color:#9bbefc;min-height:44px;display:flex;align-items:center}
+  .o3d-volet .o3d-legende{margin:6px 0 6px 1.2em;padding:0}
+  .o3d-volet .o3d-legende li{margin:.25em 0}
+  .o3d-volet .o3d-note{font-size:.85em;color:#9bbefc;margin:.4em 0}
+  @media print{.o3d-volet{display:none!important}}
+
   /* Côté maths : un encart de lecture, pas une question (n°81). */
   .cote-maths{background:rgba(129,251,161,.06);border:1px solid #2e6b45;border-left:5px solid #81fba1;
     border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:.95em}
@@ -220,6 +228,8 @@
 .activite-en-ligne{border-left:4px solid #ffd66b;background:rgba(255,214,107,.12);padding:.55em .85em;border-radius:0 8px 8px 0;margin:.6em 0 .8em;font-size:.95em;line-height:1.45}
 @media print{.activite-en-ligne,.activite-en-ligne b{color:#1a1a1a!important}.activite-en-ligne{background:#fff8e1!important;border-left-color:#8a6400!important}}
 </style>
+<link rel="stylesheet" href="../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 <!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
@@ -1844,6 +1854,17 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="badges"><span class="badge niveau">4e</span>
 <span class="badge code">Onshape</span><span class="badge theme">Thème 3 · C7.2 · C7.6</span><span class="badge theme">3 séances</span><span class="badge theme">Nombre d'or</span></div>
 <div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle à huit côtés couleur pierre."><figcaption>Capture d'écran d'Onshape.<br>Ton presse-papier fini&nbsp;: le dé tient sur sa pointe, dans le creux de son socle à huit côtés.</figcaption></figure></div>
+<details class="o3d-volet" id="pp3dVolet">
+<summary>🔄 Ton presse-papier en 3D — fais-le tourner, coupe-le en deux</summary>
+<p>Fais tourner le presse-papier. Retrouve les trois pièces numérotées. Puis appuie sur <b>✂️ Voir en coupe</b>&nbsp;: tu verras l'empreinte, le creux où la pointe du dé s'enfonce.</p>
+<figure class="o3d" id="pp3d" data-o3d-moteur="../../../_ressources-communes/objet3d/objet3d.js" data-o3d-modele="Images/presse_papier_3d_modele.js" data-o3d-global="MODELE_PRESSE_PAPIER" data-o3d-aide="pp3dAide" data-o3d-options='{&quot;direction&quot;: [0.62, 0.5, 1], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;plinthe&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;moulure&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;de&quot;, &quot;numero&quot;: 3}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;hachures&quot;: 0.0025, &quot;aide&quot;: &quot;La matière coupée est hachurée, comme sur un dessin technique : le socle dans un sens, le dé dans l&#x27;autre. En haut du socle, le creux en pointe, c&#x27;est l&#x27;empreinte : la pointe du dé s&#x27;y enfonce d&#x27;environ 5 mm (penetr), avec 0,25 mm de jeu tout autour.&quot;}}'>
+<picture><source media="(max-width: 600px)" srcset="Images/presse_papier_3d_affiche_etroite.png"><img src="Images/presse_papier_3d_affiche.png" width="800" height="600" loading="lazy" data-loupe="non" alt="Le presse-papier en modèle simplifié, vu de trois quarts : la plinthe octogonale couleur pierre, la moulure ronde au-dessus, et le dé doré posé sur sa pointe. Trois pastilles : 1 sur la plinthe, 2 sur la moulure, 3 sur le dé."></picture>
+</figure>
+<button type="button" class="o3d-btn" aria-controls="pp3d" hidden>🔄 Tourner le presse-papier en 3D</button>
+<p class="o3d-aide" id="pp3dAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+<ol class="o3d-legende"><li><b>La plinthe</b>&nbsp;: l'octogone de 89 mm d'un côté plat à l'autre (<code>#M</code>), épais d'environ 13 mm (<code>#Hsocle</code>), ses huit angles arrondis (<code>#Rsocle</code>).</li><li><b>La moulure</b>&nbsp;: ton profil, tourné autour de l'axe&nbsp;; son dessus est à 19 mm.</li><li><b>Le dé</b> de 55 mm (<code>#C</code>), dressé sur sa pointe&nbsp;: il monte d'environ 55,8 mm et s'enfonce d'environ 5 mm (<code>#penetr</code>) dans l'empreinte.</li></ol>
+<p class="o3d-note">C'est un modèle simplifié, calculé avec les mêmes variables que ton Variable Studio&nbsp;: ce n'est pas une capture d'Onshape.</p>
+</details>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
 En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.

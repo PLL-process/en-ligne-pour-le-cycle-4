@@ -42652,3 +42652,41 @@ supprimer la branche ou la PR d'une autre session, toucher `.github/` et les ré
 dépenser, mettre la voix de Pascal en ligne. Ces gestes ne se défont pas d'une PR : ils restent à Pascal.
 
 **Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md` (créé), `CLAUDE.md`, `SKILLS_AUDIT.md`, ce journal.
+
+## 05/12/2026 (soir, thème 3) — Le presse-papier du TP 4e en 3D, avec la coupe (audit « Ultra-premium total », C ; atelier CAO, `_ressources-communes/objet3d/`)
+
+**La demande.** L'audit « Ultra-premium total » joint par Pascal (relu : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`)
+demande pour la CAO « un modèle 3D interactif avec coupe animée pour Voir en coupe, et le socle nombre d'or ». Décision
+prise sur la carte blanche du 05/12/2026 : le presse-papier du TP 4e « Le dé sur sa pointe », en tête du TP, sous
+l'objet fini ; la coupe **pilotée par l'élève** (un curseur), pas animée seule (n°175).
+
+**Ce qui est fait.**
+- **Le modèle**, par script dans Blender (`_generation/objet_3d_presse_papier/generer.py`, Blender 5.3 en module
+  Python dans la session) : les cotes **du Variable Studio de l'élève** — plinthe octogonale de 89 mm d'un côté plat à
+  l'autre (M), épaisse de Hsocle = M/φ⁴, congés Rsocle ; la moulure du palier « Le profil de la moulure » tournée
+  autour de l'axe ; le dé de 55 mm de `de_55_calottes.py` (21 calottes), dressé sur sa pointe et monté de 55,8 mm ;
+  l'empreinte creusée avec 0,25 mm de jeu. 215 Ko.
+- **La coupe**, nouvelle option de la vue commune (`objet3d.src.js`, `objet3d-amorce.js`, `objet3d.css`) : bouton
+  « ✂️ Voir en coupe » (à bascule) et curseur « Déplacer la coupe », posés une fois la vue ouverte ; la matière coupée
+  **bouchée et hachurée** (sinon un solide coupé se lit comme une coque vide), deux pièces hachurées dans deux sens,
+  comme sur un dessin technique, l'écart des traits constant à l'écran.
+- **Dans le TP** : un volet replié (n°378) sous l'objet fini, posé par `build_tp.py` depuis un champ `objet_3d` du
+  scénario (un TP sans ce champ est engendré à l'identique) ; légende avec les variables du TP (`#M`, `#Hsocle`,
+  `#Rsocle`, `#C`, `#penetr`) ; la phrase de la coupe nomme l'empreinte. Il complète l'essai prédit du palier 9 (la
+  coupe en 2D, « Quel volume va disparaître ? »), il ne le remplace pas. `build_tp.py` pose aussi le bloc de la
+  n°384 quand il existe.
+
+**Revue d'écran.** Tour 1 : les trois pastilles tombaient au même point (la matrice d'un objet vide n'était pas encore
+calculée dans Blender) ; la coupe montrait l'intérieur des faces au lieu de la matière (bouchons tournés à l'envers) ;
+à 390 px, les hachures se fondaient en gris. Tour 2 : hachures de largeur constante à l'écran, deux sens. Tour 3 : rien.
+
+**Vérifié.** `tests_objet3d_presse_papier.py` **52 / 52** (cotes relues dans le maillage : 89,00 mm, dessus à 19 mm,
+pointe à 14,04 mm ; `file://` réseau coupé ; glisser, flèches, « 0 » ; coupe, curseur, recoller ; impression ; sans
+WebGL) ; `tests_objet3d_velo_cargo.py` **35 / 35** avec la vue reconstruite ; `verif_chaine.py` vert (empreintes
+recalculées) ; `verif_guidage.py` ; `controle_mode_mission.py`, `controle_hors_ligne.mjs` (atelier), `controle_medias.py`
+verts. **Non vérifié** : la fluidité sur les postes du collège (rendu logiciel ici).
+
+**Touché (n°302)** : `atelier-cao/` (`_generation/objet_3d_presse_papier/` créé, `_generation/build_tp.py`,
+`scenarios/tp_4e_socle_assemblage.json`, `tp_4e_socle_assemblage.html`, trois fichiers `Images/presse_papier_3d_*`,
+`tests_objet3d_presse_papier.py` créé, `manifest_cao.json`, `SOURCES_MEDIAS.md`), `_ressources-communes/objet3d/`
+(source, script construit, amorce, CSS, `LISEZMOI.md`), skill `threejs-objet-3d-pedagogique`, accès rapide, ce journal.

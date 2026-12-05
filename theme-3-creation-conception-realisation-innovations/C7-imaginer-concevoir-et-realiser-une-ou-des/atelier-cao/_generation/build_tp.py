@@ -48,6 +48,7 @@ _sys_ic.path.insert(0, next(str(d / "_outils") for d in __import__("pathlib").Pa
 import intituler_codes  # noqa: E402
 from expliquer_sigles import infobuller  # noqa: E402  (n°44, décision de Pascal du 22/11/2026)
 import html
+import os
 import json
 import pathlib
 import re
@@ -166,6 +167,18 @@ STYLE_OBJET_FINI = """
      des pages remplies à 60 % et un titre seul en bas de page sur « Le dé, en mieux ». Pascal
      veut le moins de pages possible, sans blanc ni titre isolé : le papier reste celui d'avant. */
   @media print{.objet-fini{display:none!important}}
+"""
+
+# L'objet en 3D (champ `objet_3d`) — posé seulement si le scénario en a un : un TP qui ne s'en sert pas est engendré à
+# l'identique. Le volet suit l'objet fini, replié ; il ne s'imprime pas (l'objet fini s'imprime déjà au dernier palier).
+STYLE_OBJET_3D = """
+  /* L'objet en 3D, sous l'objet fini (05/12/2026). */
+  .o3d-volet{max-width:520px;margin:-4px auto 16px;border:1px solid #274a8a;border-radius:12px;padding:6px 12px;background:#0a1b3d}
+  .o3d-volet>summary{cursor:pointer;font-weight:700;color:#9bbefc;min-height:44px;display:flex;align-items:center}
+  .o3d-volet .o3d-legende{margin:6px 0 6px 1.2em;padding:0}
+  .o3d-volet .o3d-legende li{margin:.25em 0}
+  .o3d-volet .o3d-note{font-size:.85em;color:#9bbefc;margin:.4em 0}
+  @media print{.o3d-volet{display:none!important}}
 """
 
 # Encart « Côté maths » (champ `cote_maths`) — posé seulement si un palier en a un,
@@ -466,6 +479,44 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
                       % (esc(of.get("titre", "🎯 Ce que tu vas construire")), esc(of["image"]),
                          html.escape(of["alt"]), esc(of["legende"])))
 
+    # L'objet fini en 3D (champ facultatif `objet_3d`, 05/12/2026 — audit « Ultra-premium total », C) : sous
+    # l'image de l'objet fini, un volet REPLIÉ (n°378) où l'élève fait tourner l'objet et le coupe. La vue commune
+    # (_ressources-communes/objet3d/) ne charge rien avant le clic ; l'affiche est l'image fixe (impression, sans
+    # WebGL). Les fichiers du modèle et des affiches sont écrits par _generation/objet_3d_<nom>/assembler.py.
+    o3 = s.get("objet_3d") or {}
+    tete_3d = ""
+    if o3:
+        if not of:
+            raise SystemExit("« objet_3d » demande « objet_fini » : la 3D s'ajoute à l'image, elle ne la remplace pas.")
+        for k in ("id", "global", "modele", "affiche", "affiche_etroite", "alt", "resume", "consigne", "bouton", "options", "legende"):
+            if not o3.get(k):
+                raise SystemExit("« objet_3d » : champ manquant ou vide : %s" % k)
+        for k in ("modele", "affiche", "affiche_etroite"):
+            if not (D / o3[k]).exists():
+                raise SystemExit("« objet_3d » vise un fichier qui n'existe pas : %s (lancer assembler.py)" % (D / o3[k]))
+        # relatif au dossier de l'atelier, où vit la page (comme le lien d'accueil « ../../../index.html ») : une
+        # génération ailleurs (verif_chaine.py compare dans un dossier temporaire) doit écrire la même page
+        commun = os.path.relpath(D.parents[2] / "_ressources-communes" / "objet3d", D).replace(os.sep, "/")
+        tete_3d = ('<link rel="stylesheet" href="%s/objet3d.css">\n<script src="%s/objet3d-amorce.js" defer></script>\n'
+                   % (commun, commun))
+        oid = o3["id"]
+        objet_bloc += (
+            '<details class="o3d-volet" id="%(id)sVolet">\n<summary>%(resume)s</summary>\n<p>%(consigne)s</p>\n'
+            '<figure class="o3d" id="%(id)s" data-o3d-moteur="%(commun)s/objet3d.js" data-o3d-modele="%(modele)s" '
+            'data-o3d-global="%(glob)s" data-o3d-aide="%(id)sAide" data-o3d-options=\'%(opts)s\'>\n<picture>'
+            '<source media="(max-width: 600px)" srcset="%(etroite)s"><img src="%(affiche)s" width="800" height="600" '
+            'loading="lazy" data-loupe="non" alt="%(alt)s"></picture>\n</figure>\n'
+            '<button type="button" class="o3d-btn" aria-controls="%(id)s" hidden>%(bouton)s</button>\n'
+            '<p class="o3d-aide" id="%(id)sAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. '
+            'Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>\n'
+            '<ol class="o3d-legende">%(legende)s</ol>\n<p class="o3d-note">C\'est un modèle simplifié, calculé avec '
+            'les mêmes variables que ton Variable Studio&nbsp;: ce n\'est pas une capture d\'Onshape.</p>\n</details>\n'
+            % {"id": oid, "resume": esc(o3["resume"]), "consigne": esc(o3["consigne"]), "commun": commun,
+               "modele": esc(o3["modele"]), "glob": esc(o3["global"]),
+               "opts": html.escape(json.dumps(o3["options"], ensure_ascii=False), quote=True),
+               "etroite": esc(o3["affiche_etroite"]), "affiche": esc(o3["affiche"]), "alt": html.escape(o3["alt"]),
+               "bouton": esc(o3["bouton"]), "legende": "".join("<li>%s</li>" % esc(l) for l in o3["legende"])})
+
     corps = "".join(palier_html(p, i) for i, p in enumerate(paliers, 1))
     badges = "".join('<span class="badge theme">%s</span>' % esc(b) for b in s.get("badges", []))
 
@@ -532,7 +583,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
 </body>
 </html>
 """ % {"desc": html.escape(s.get("description", "")), "titre_page": html.escape(s["titre_page"]),
-       "css": CSS, "css_tp": STYLE_TP + (STYLE_OBJET_FINI if of else "") + (STYLE_COTE_MATHS if any(p.get("cote_maths") for p in paliers) else ""), "titre": esc(s["titre"]), "sous": esc(s["sous_titre"]),
+       "css": CSS, "css_tp": STYLE_TP + (STYLE_OBJET_FINI if of else "") + (STYLE_OBJET_3D if o3 else "") + (STYLE_COTE_MATHS if any(p.get("cote_maths") for p in paliers) else ""), "titre": esc(s["titre"]), "sous": esc(s["sous_titre"]),
        "niveau": esc(s["niveau"]), "logiciel": esc(s["logiciel"]), "badges": badges,
        "corps": corps, "pied": esc(s.get("pied", "Ressource originale.")), "licence": MENTION_LICENCE,
        # ce qui suit « Et ensuite » : traces à garder, « Prêt·e à t'entraîner », Bonus
@@ -550,6 +601,8 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     # glisse dans le <style> de la loupe, là où la retouche du 21/09 l'avait posé à
     # la main dans les pages : l'écrire ici évite qu'une régénération l'efface.
     page = page.replace("@@LOUPE@@", _loupe().replace("</style>", N303 + "</style>", 1))
+    if tete_3d:
+        page = page.replace("</head>", tete_3d + "</head>", 1)
     if "@@LOUPE@@" in page or "loupe-images-v2" not in page:
         raise SystemExit("Règle n°92 : l'agrandisseur d'images n'a pas été posé "
                          "dans la page — arrêt avant écriture.")
@@ -561,6 +614,13 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     # doit être en mode mission ») ; la dispense `"sans_mode_mission"` du scénario est retirée
     page = MODE_MISSION.poser(page)
     page = LISIBILITE.poser_page(page, sortie)   # la lisibilité à l'écran, en dernier (n°283)
+    # règle d'or n°384 (le site se garde hors ligne) : le bloc « réseau », s'il existe déjà dans le dépôt — sans lui, une
+    # régénération effacerait le bloc posé par `_outils/hors_ligne/poser.py`
+    _hl = pathlib.Path(__file__).resolve().parents[4] / "_outils" / "hors_ligne" / "poser.py"
+    if _hl.exists():
+        _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
+        _mod_hl = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(_mod_hl)
+        page = _mod_hl.poser(page, _mod_hl.racine_de(D / s["fichier_sortie"]))
     sortie.write_text(page, encoding="utf-8")
     n_etapes = sum(len(p.get("etapes", [])) for p in paliers)
     print("TP écrit : %s (%d paliers, %d étapes, %d o)"

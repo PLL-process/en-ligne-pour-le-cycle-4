@@ -16,15 +16,111 @@ function webglDispo() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 
+// ── La coupe (05/12/2026, presse-papier de l'atelier CAO) ─────────────────────────────────────────────────────────
+// options.coupe = {normale [x, y, z] (vers la caméra : la moitié de ce côté s'en va), libelle, fermer, curseur, aide}.
+// Un plan coupe l'objet ; la matière coupée est BOUCHÉE et HACHURÉE, comme sur un dessin technique — sans bouchon, un
+// solide coupé se lirait comme une coque vide (« le socle est creux ? »). Technique du pochoir (stencil) de l'exemple
+// three.js webgl_clipping_stencil : pour chaque pièce, ses faces arrière ajoutent 1, ses faces avant retirent 1 ; là
+// où le compte n'est pas nul, on est DANS la matière, et le bouchon s'y dessine. Une pièce = la réunion de ses
+// maillages (le dé en a deux : le corps et le fond des points), sinon le compte serait faux.
+// sens = 1 ou −1 : deux pièces voisines se hachurent dans deux sens, comme sur un dessin technique ; les maillages
+// d'une même pièce (même couleur : la plinthe et la moulure, soudées en un socle) gardent le même sens.
+function hachures(hexa, sens) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = hexa; g.fillRect(0, 0, 64, 64);
+  g.strokeStyle = 'rgba(20,24,36,.8)'; g.lineWidth = 9;
+  for (let k = -64; k <= 128; k += 32) {
+    g.beginPath();
+    if (sens < 0) { g.moveTo(k, 0); g.lineTo(k + 64, 64); } else { g.moveTo(k, 64); g.lineTo(k + 64, 0); }
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;     // des traits nets, même petits
+  return t;
+}
+
+// pxParUnite() : combien de pixels de l'écran fait une unité du modèle, là où regarde la caméra — les hachures gardent
+// le même écart À L'ÉCRAN (un trait tous les 12 px), sur un téléphone comme sur un grand écran, quel que soit le zoom.
+function preparerCoupe(scene, modele, opt, pxParUnite) {
+  const n = new THREE.Vector3(...(opt.normale || [0, 0, 1])).normalize();
+  const plan = new THREE.Plane(n.clone().negate(), 0);            // garde n·p ≤ c : la moitié côté caméra s'en va
+  const boite = new THREE.Box3().setFromObject(modele);
+  const coins = [];
+  for (const x of [boite.min.x, boite.max.x]) for (const y of [boite.min.y, boite.max.y]) for (const z of [boite.min.z, boite.max.z]) coins.push(n.dot(new THREE.Vector3(x, y, z)));
+  const bas = Math.min(...coins), hautN = Math.max(...coins);
+  const taille = boite.getSize(new THREE.Vector3()).length() * 1.2;
+  const pieces = [], visibles = [];
+  modele.children.forEach(piece => {
+    const parts = [];
+    piece.traverse(o => { if (o.isMesh) parts.push(o); });
+    if (!parts.length) return;
+    // la géométrie de la pièce entière, en coordonnées du monde (l'objet ne bouge pas : seule la caméra tourne)
+    const tableaux = parts.map(m => { const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      g.applyMatrix4(m.matrixWorld); return g.attributes.position.array; });
+    const tout = new Float32Array(tableaux.reduce((s, a) => s + a.length, 0));
+    let k = 0; for (const a of tableaux) { tout.set(a, k); k += a.length; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(tout, 3));
+    const couleur = '#' + (parts[0].material.color ? parts[0].material.color.getHexString(THREE.SRGBColorSpace) : 'c0c0c0');
+    pieces.push({geo, couleur});
+    parts.forEach(m => visibles.push(m));
+  });
+  const groupe = new THREE.Group(); groupe.visible = false; scene.add(groupe);
+  const bouchons = [], textures = [], sensDe = {};
+  pieces.forEach(({geo, couleur}, i) => {
+    const base = {depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true,
+      stencilFunc: THREE.AlwaysStencilFunc, clippingPlanes: [plan]};
+    const arr = new THREE.MeshBasicMaterial(Object.assign({}, base, {side: THREE.BackSide,
+      stencilFail: THREE.IncrementWrapStencilOp, stencilZFail: THREE.IncrementWrapStencilOp, stencilZPass: THREE.IncrementWrapStencilOp}));
+    const av = new THREE.MeshBasicMaterial(Object.assign({}, base, {side: THREE.FrontSide,
+      stencilFail: THREE.DecrementWrapStencilOp, stencilZFail: THREE.DecrementWrapStencilOp, stencilZPass: THREE.DecrementWrapStencilOp}));
+    const m0 = new THREE.Mesh(geo, arr), m1 = new THREE.Mesh(geo, av);
+    m0.renderOrder = m1.renderOrder = i + 1;
+    groupe.add(m0, m1);
+    if (!(couleur in sensDe)) sensDe[couleur] = Object.keys(sensDe).length % 2 ? -1 : 1;
+    const tex = hachures(couleur, sensDe[couleur]); textures.push(tex);
+    const bouchon = new THREE.Mesh(new THREE.PlaneGeometry(taille, taille), new THREE.MeshBasicMaterial({map: tex, side: THREE.DoubleSide,
+      stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+      stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp}));
+    bouchon.renderOrder = i + 1.1;
+    bouchon.onAfterRender = r => r.clearStencil();
+    groupe.add(bouchon); bouchons.push(bouchon);
+  });
+  visibles.forEach(m => { m.renderOrder = pieces.length + 2; });
+  let actif = false, t = 0.5;
+  const regler = () => {                          // la texture fait deux traits : un carreau = 24 px à l'écran
+    const r = taille * (pxParUnite() || 1) / 24;
+    textures.forEach(x => x.repeat.set(r, r));
+  };
+  const poser = () => {
+    regler();
+    plan.constant = bas + (hautN - bas) * t;
+    const p = plan.coplanarPoint(new THREE.Vector3());
+    bouchons.forEach(b => { b.position.copy(p); b.lookAt(p.clone().sub(plan.normal)); });   // face au côté retiré, donc à la caméra
+  };
+  const activer = (oui) => {
+    actif = !!oui; groupe.visible = actif;
+    visibles.forEach(m => { m.material.clippingPlanes = actif ? [plan] : []; m.material.clipShadows = true; m.material.needsUpdate = true; });
+    poser();
+  };
+  // une pastille dont le repère est parti avec la moitié retirée ne désigne plus rien : on la retire aussi
+  const retiree = (point) => actif && n.dot(point) > plan.constant + 1e-6;
+  poser();
+  return {activer, placer: (v) => { t = Math.min(1, Math.max(0, v)); poser(); }, retiree, actif: () => actif, regler};
+}
+
 // boite : l'élément qui reçoit la vue ; options : {modele (base64 d'un .glb), etiquettes [{piece, numero}] (la
 // pastille se pose sur l'objet vide « repere_<piece> » s'il existe),
-// direction [x, y, z] : d'où l'on regarde au départ (le cadrage et la distance se calculent)}. Rend une promesse ; rejetée si WebGL manque (la page garde son image fixe).
+// direction [x, y, z] : d'où l'on regarde au départ (le cadrage et la distance se calculent),
+// coupe {normale, hachures} : un plan que l'élève active et déplace (voir preparerCoupe)}. Rend une promesse ; rejetée si WebGL manque (la page garde son image fixe).
 function monter(boite, options) {
   if (!webglDispo()) return Promise.reject(new Error('WebGL indisponible'));
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 200);
-  const rendu = new THREE.WebGLRenderer({antialias: true, alpha: true});
+  const rendu = new THREE.WebGLRenderer({antialias: true, alpha: true, stencil: !!options.coupe});
+  if (options.coupe) rendu.localClippingEnabled = true;
   rendu.setPixelRatio(Math.min(devicePixelRatio || 1, 2));        // au-delà de 2, un téléphone chauffe pour rien
   rendu.outputColorSpace = THREE.SRGBColorSpace;
   boite.appendChild(rendu.domElement);
@@ -67,7 +163,7 @@ function monter(boite, options) {
   controles.enablePan = false;                                      // l'élève tourne et zoome, il ne perd pas l'objet
   // une pastille dont la pièce est cachée par une autre (le bac, vu de face) s'estompe : elle ne désigne plus la
   // mauvaise pièce ; quatre rayons par image, seulement quand l'élève bouge la vue
-  const etiquettes = [], rayon = new THREE.Raycaster(); let modele = null;
+  const etiquettes = [], rayon = new THREE.Raycaster(); let modele = null, coupe = null;
   const appartient = (o, piece) => { for (; o; o = o.parent) if (o === piece) return true; return false; };
   const dessiner = () => {
     for (const {objet, piece} of etiquettes) {
@@ -75,7 +171,9 @@ function monter(boite, options) {
       rayon.set(camera.position, vers.normalize()); rayon.far = dist;
       const t = modele ? rayon.intersectObject(modele, true)[0] : null;
       objet.element.classList.toggle('o3d-cachee', !!t && t.distance < dist - 0.03 && !appartient(t.object, piece));
+      objet.element.classList.toggle('o3d-coupee', !!coupe && coupe.retiree(objet.position));
     }
+    if (coupe && coupe.actif()) coupe.regler();       // le zoom change l'échelle : les hachures gardent leur écart
     rendu.render(scene, camera); etiq.render(scene, camera);
   };
   const taille = () => {
@@ -145,7 +243,11 @@ function monter(boite, options) {
         etiquettes.push({objet: o, piece});
       }
       cadrer(gltf.scene);
-      taille(); ok({dessiner, controles, revenir: () => { revenir(); dessiner(); }});
+      if (options.coupe) coupe = preparerCoupe(scene, gltf.scene, options.coupe, () =>
+        boite.clientHeight / (2 * camera.position.distanceTo(controles.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)));
+      taille(); ok({dessiner, controles, revenir: () => { revenir(); dessiner(); },
+        coupe: coupe ? {activer: (oui) => { coupe.activer(oui); dessiner(); }, placer: (v) => { coupe.placer(v); dessiner(); },
+          actif: coupe.actif} : null});
     }, ko);
   });
 }

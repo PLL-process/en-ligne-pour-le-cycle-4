@@ -1,7 +1,8 @@
 # objet3d — un objet en 3D que l'élève fait tourner
 
 Créé le 28/11/2026 (skill `threejs-objet-3d-pedagogique`). Premier usage : le vélo-cargo de 5e_C3.1
-(`theme-1-…/5e/5e_C3.1/`, volet `#vc3dVolet`). Une seule copie pour tout le site.
+(`theme-1-…/5e/5e_C3.1/`, volet `#vc3dVolet`) ; le 05/12/2026, le presse-papier du TP 4e de l'atelier CAO, avec la
+coupe. Une seule copie pour tout le site.
 
 | Fichier | Rôle | Chargé |
 |---|---|---|
@@ -49,6 +50,23 @@ pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
   devient « ↺ Revenir à la vue de départ ». Le focus passe à la vue, qui se tourne aussi au clavier.
 - **Sans WebGL** : pas de bouton, l'affiche reste, l'aide le dit. **À l'impression** : l'affiche.
 - Rien ne tourne seul ; rendu à la demande ; sous « moins de mouvement », pas d'inertie ; pas de déplacement latéral.
+
+## La coupe (05/12/2026 — presse-papier du TP 4e, atelier CAO)
+
+Option `coupe` dans `data-o3d-options` : `{"normale": [x, y, z], "aide": "…", "libelle": "…", "fermer": "…",
+"curseur": "…"}` (seule `normale` est utile : le reste a ses libellés par défaut). Une fois la vue ouverte — jamais
+avant —, l'amorce pose sous le bouton de la 3D un bouton à bascule **✂️ Voir en coupe** (`aria-pressed`) et un curseur
+**Déplacer la coupe** ; la phrase `aide` s'affiche pendant la coupe.
+
+- **La moitié qui s'en va** est celle du côté de `normale` : la tourner vers la caméra de départ (`direction`).
+- **La matière coupée est bouchée et hachurée** (technique du pochoir de three.js) : sans bouchon, un solide coupé se
+  lit comme une coque vide. Chaque pièce (objet de premier niveau du modèle) doit être **fermée** ; ses maillages sont
+  réunis pour le compte (le dé a deux maillages : le corps et le fond des points).
+- **Deux pièces de couleurs différentes se hachurent dans deux sens**, comme sur un dessin technique ; les traits
+  gardent le même écart **à l'écran** (12 px), quel que soit le zoom ou l'écran.
+- Rien ne bouge seul (n°175) : le plan ne se déplace qu'au curseur. Une pastille dont le repère part avec la moitié
+  retirée se cache. À l'impression : l'affiche, sans la coupe.
+- Banc : `atelier-cao/tests_objet3d_presse_papier.py` (52 cas, dont les cotes du TP lues dans le maillage).
 
 ## Les pièges déjà rencontrés (28/11/2026)
 
