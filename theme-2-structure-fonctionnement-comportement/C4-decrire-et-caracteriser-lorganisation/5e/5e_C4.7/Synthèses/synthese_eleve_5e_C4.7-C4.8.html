@@ -1502,6 +1502,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       <span class="r">Le ping répond «&nbsp;Reply from&nbsp;»&nbsp;; l'enveloppe montre le trajet.</span></a>
     <a href="#partie-4"><span class="q">🛠️ 4. Comment construire le réseau dans le simulateur&nbsp;?</span>
       <span class="r">Le commutateur d'abord, puis les terminaux et leurs liaisons.</span></a>
+    <a href="#partie-5"><span class="q">🌍 5. Pour aller plus loin&nbsp;: sous quelle adresse la salle sort-elle&nbsp;?</span>
+      <span class="r">Sous l'adresse publique du routeur, la même pour toute la salle.</span></a>
   </div>
 </section>
 
@@ -1575,6 +1577,23 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   rien dire&nbsp;: éteins, échange, rallume.</p>
 </div>
 
+<!-- ══ 5 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-5" style="margin-top:0">5. Pour aller plus loin&nbsp;: sous quelle adresse la salle sort-elle sur Internet&nbsp;?</h2>
+  <p>La tablette demande une page à un serveur, à Paris. En route, son adresse change&nbsp;:</p>
+  <div class="chaine etapes">
+    <div><b>1. La tablette</b>192.168.10.40&nbsp;: adresse privée, valable dans la salle.</div>
+    <div><b>2. Le routeur (la box)</b>Il remplace cette adresse par la sienne&nbsp;: 203.0.113.7.</div>
+    <div><b>3. Le serveur, à Paris</b>Il ne voit que 203.0.113.7, l'adresse publique.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: l'adresse <b>privée</b> sert dans la salle seulement. L'adresse
+  <b>publique</b> est celle du <b>routeur</b>, unique au monde&nbsp;: toute la salle sort sur Internet avec elle.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'une adresse en 192.168 est unique au monde. Des millions de
+  réseaux utilisent la même. Et les adresses publiques manquent&nbsp;: 389 pour 1&nbsp;000 habitants en Martinique,
+  13 en Haïti.</p>
+</div>
+
 <!-- ══ Les mots ══ -->
 <div class="bloc mots">
   <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
@@ -1592,7 +1611,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>doublon <span class="en">— duplicate</span></dt><dd>deux terminaux avec la même adresse.</dd></div>
     <div><dt>ping <span class="en">— ping</span></dt><dd>un message-test qui revient avec la réponse.</dd></div>
     <div><dt>mode Simulation <span class="en">— simulation mode</span></dt><dd>le réseau au ralenti, message par message.</dd></div>
-    <div><dt>enveloppe <span class="en">— packet</span></dt><dd>le message qu'on suit pas à pas.</dd></div>
+    <div><dt>adresse privée <span class="en">— private address</span></dt><dd>l'adresse d'un appareil dans la salle&nbsp;; elle ne sort pas du réseau local.</dd>
+    <dt>adresse publique <span class="en">— public address</span></dt><dd>l'adresse du routeur, unique au monde, vue d'Internet.</dd>
+    <dt>routeur <span class="en">— router</span></dt><dd>l'appareil qui relie la salle à Internet&nbsp;; à la maison, c'est la box.</dd>
+    <dt>enveloppe <span class="en">— packet</span></dt><dd>le message qu'on suit pas à pas.</dd></div>
   </dl>
 </div>
 </div>
