@@ -66,8 +66,9 @@ async function jouerFigure(p, id, refus) {
           if (garde === 1 && aQuestion && [...f.querySelectorAll('.ep-c')].some(c => !c.disabled)) out.erreurs.push(`essai ${n + 1} : la prévision reste modifiable après le premier pas`);
         }
       } else {
+        // un essai en temps réel : l'élève agit dans le dessin (boutons [data-ep-action]) ; le banc y appuie, trop tôt d'abord
         q('.ep-tout').click();
-        let garde = 0; while (q('.ep-constat').hidden && garde++ < 400) await attendre(50);
+        let garde = 0; while (q('.ep-constat').hidden && garde++ < 400) { await attendre(50); if (garde % 12 === 0) f.querySelectorAll('[data-ep-action]:not([hidden])').forEach(b => b.click()); }
       }
       if (q('.ep-constat').hidden) { out.erreurs.push(`essai ${n + 1} : ne se termine pas`); break; }
       if (aQuestion && !/Ta prévision/.test(q('.ep-constat').textContent)) out.erreurs.push(`essai ${n + 1} : le constat ne rappelle pas la prévision`);
@@ -76,7 +77,7 @@ async function jouerFigure(p, id, refus) {
     const lignes = f.querySelectorAll('.ep-journal tbody tr').length;
     if (lignes !== out.essais) out.erreurs.push(`journal : ${lignes} ligne(s) pour ${out.essais} essai(s)`);
     if (!/Essais faits : (\d+) sur \1/.test(q('.ep-compte').textContent)) out.erreurs.push('le compte ne dit pas que tout est fait : ' + q('.ep-compte').textContent);
-    const m = q('input[data-ep-memoire]'); let mem = null; try { mem = JSON.parse(m.value); } catch (e) {}
+    const m = q('[data-ep-memoire]'); let mem = null; try { mem = JSON.parse(m.value); } catch (e) {}
     if (!mem || mem.e.some(x => !x[1])) out.erreurs.push('le champ caché ne garde pas les essais');
     const larg = f.scrollWidth - f.clientWidth; if (larg > 1) out.erreurs.push(`déborde de ${larg} px`);
     return out;

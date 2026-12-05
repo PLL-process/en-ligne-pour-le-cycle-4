@@ -2223,7 +2223,8 @@ body.ms details.epingle{display:none!important}
    · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
      dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
      sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
-     id="ep-…"> (la sauvegarde de la page le ramasse) ;        puis la fige ;
+     id="ep-…"> (la sauvegarde de la page le ramasse ;
+     un <textarea hidden> si elle ne ramasse que ceux-là) ;        puis la fige ;
    · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
      imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
@@ -2248,7 +2249,7 @@ body.ms details.epingle{display:none!important}
     if (!racine || racine.__ep) return null;
     racine.__ep = true;
     racine.classList.add("ep-actif");
-    var memoire = racine.querySelector("input[data-ep-memoire]");
+    var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
     var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
@@ -2385,7 +2386,7 @@ body.ms details.epingle{display:none!important}
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
-      else if (!demarre) dit.textContent = e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (!demarre) dit.textContent = !e.question ? "Lance l'essai quand tu es prêt·e." : e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
       else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
       constat.hidden = !fini;
       if (fini) {

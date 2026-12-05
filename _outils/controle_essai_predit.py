@@ -5,7 +5,7 @@
 
 Sortie 0 : chaque page qui appelle `EssaiPredit(` porte le bloc du moteur une fois, identique à la source
            `_outils/essai_predit/` ; chaque figure `.ep` a son dessin (`.ep-scene`), son repli sans script
-           (`.ep-sansjs`), son champ de mémoire (`data-ep-memoire`, avec un id, que la sauvegarde de la page
+           (`.ep-sansjs`), son champ de mémoire (`data-ep-memoire` sur un input ou un textarea caché, avec un id, que la sauvegarde de la page
            ramasse), et une question écrite après elle (`.ep-question-ecrite` : une zone de réponse, une aide,
            une correction) — l'animation prépare la réponse, elle ne la donne pas (n°177).
 Sortie 1 : une page refusée, nommée, avec la raison.
@@ -46,7 +46,7 @@ def defauts(html):
             d.append("#%s : pas de dessin .ep-scene" % ident)
         if 'ep-sansjs' not in corps:
             d.append("#%s : pas de repli sans script .ep-sansjs" % ident)
-        m = re.search(r'<input\b[^>]*data-ep-memoire[^>]*>', corps)
+        m = re.search(r'<(?:input|textarea)\b[^>]*data-ep-memoire[^>]*>', corps)
         if not m or not re.search(r'\bid="[^"]+"', m.group(0)) or not re.search(r'type="hidden"|\bhidden\b(?!=)', m.group(0).replace('data-ep-memoire', '')):
             d.append("#%s : pas de champ caché data-ep-memoire avec un id" % ident)
         apres = sans_bloc.split('id="%s"' % ident, 1)[1]

@@ -67,7 +67,11 @@ EssaiPredit(document.getElementById("ep-mon-essai"), {
 - `voir` (unités du `viewBox`) : au téléphone, le cadre `.cel` d'une chaîne amène cette zone au milieu.
 - `juste` : un rang, une fonction du choix, ou `null` (un ressenti, sans bonne réponse).
 - La mémoire : un champ caché que la sauvegarde de la page ramasse (`input[id]`). Une page qui ne ramasse que les champs
-  texte de `<main>` reçoit `<input type="text" hidden …>` ; une page qui ne ramasse rien (TP) donne `cle`.
+  texte de `<main>` reçoit `<input type="text" hidden …>` ; une page qui ne ramasse que ses `textarea` reçoit
+  `<textarea hidden … aria-hidden="true">` ; une page qui ne ramasse rien (TP) donne `cle`.
+- Un essai **en temps réel** (Hangzhou : attendre devant une borne) donne `jouer(ctx, fini)` à la place de `etapes` ;
+  l'élève agit dans le dessin par des boutons `[data-ep-action]` (le banc y appuie). Sans `question`, l'essai est un
+  ressenti : rien n'est compté juste ou faux.
 
 Puis :
 
