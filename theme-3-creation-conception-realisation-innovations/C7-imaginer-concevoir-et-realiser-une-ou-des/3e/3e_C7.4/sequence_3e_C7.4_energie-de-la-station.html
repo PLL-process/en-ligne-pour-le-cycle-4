@@ -2200,6 +2200,11 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<style id="css-bonus-replie">
+/* replier_bonus.py (08/11/2026) : le Bonus se déplie quand on a fini */
+details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:24px}
+details.bonus-replie[open]>summary{margin-bottom:8px}
+</style>
 </head>
 <body>
 
@@ -2992,6 +2997,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card bonus">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
+<details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p><b>⚡ Défi bascule :</b> cherche comment on fait basculer automatiquement une alimentation
   du secteur vers une batterie sans que l'appareil s'éteigne une seule milliseconde. <br>Écris le
   nom du composant et ce qu'il faudrait tester pour être sûr qu'il marche.</p>
@@ -3024,6 +3030,7 @@ body.ms details.epingle{display:none!important}
     <p><b>Attendus :</b> un chiffre sourcé et daté ; <br>la conclusion que l'argument ne vaut pas tel quel en Martinique ; <br>une comparaison des quantités en jeu.</p>
     <p><b>Erreurs typiques :</b> prendre le chiffre de la France hexagonale, où l'électricité vient surtout du nucléaire et des barrages, et l'appliquer à l'île ; <br>un chiffre sans source ni année ; <br>conclure « les accus sont plus écologiques » sans rien comparer.</p>
   </div></details>
+</details>
 </section>
 
 <section class="card">
