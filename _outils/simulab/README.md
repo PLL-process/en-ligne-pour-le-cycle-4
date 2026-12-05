@@ -63,6 +63,7 @@ node _outils/simulab/tools/image_fixe.mjs <lot>/Images/labo_<nom>.html <lot>/Ima
 | Lot | Essai | Labo | Ce que l'élève conclut |
 |---|---|---|---|
 | `3e_C9.1`, TP mBot2, séance 2 | `#ep-mbot-echo` | `Images/labo_sonar_mbot2.html` | le capteur divise l'aller-retour par 2 ; changer le seuil change la décision, pas la mesure |
+| `3e_C7.7`, séance 3, avant l'activité 3 | `#ep-casquette` | `Images/labo_casquette_impression.html` | au-delà de 45°, le cordon ne repose plus sur la couche du dessous ; redessiner l'angle vaut mieux qu'ajouter des supports |
 
 ## Non vérifié
 

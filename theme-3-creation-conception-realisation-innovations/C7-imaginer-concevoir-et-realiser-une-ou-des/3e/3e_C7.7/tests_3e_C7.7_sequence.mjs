@@ -152,6 +152,7 @@ ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
 ok('consigne de sécurité d’atelier présente', src.includes(REP.securite));
 ok('le secteur est explicitement écarté', /secteur/i.test(src));
 ok('les trois versions A/B/C sont annoncées', ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
+// un marqueur de gabarit porte des lettres (__TITRE__) ; « ________ » est le blanc du moteur des essais prédits (05/12/2026)
 ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
   (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 ok('la formulation officielle est recopiée', src.includes(REP.formulation),

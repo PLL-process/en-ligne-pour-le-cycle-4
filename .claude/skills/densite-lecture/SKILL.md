@@ -27,11 +27,17 @@ Le texte **visible** est ce que l'élève a sous les yeux sans rien ouvrir. Le t
 `[hidden]`, corrigés) est compté à part : il ne pèse pas sur la première lecture. Le code et les SVG ne comptent pas.
 Un bloc (`section`, `.card`, `.exercice`) correspond à peu près à un écran du mode mission.
 
+**Ce que compte le repère par écran** (pilote du 05/12/2026 sur 4e_C9.1, séance 2) : le texte **propre** de l'écran —
+consigne, question, propositions. Il ne compte ni le contexte que les règles d'or font répéter (situation et schéma sous
+les yeux, n°331), ni la correction ouverte de l'écran « je retiens » (n°336) : les retirer pour tenir le repère
+défairait ces règles. Dans le pilote, les écrans pesaient 292 mots en médiane, dont une grande part de ce contexte.
+Tant qu'aucun outil ne fait cette part, le repère par écran reste une mesure en essai, lue écran par écran.
+
 ## 2. Repères
 
 | Unité | Repère | Alerte |
 |---|---|---|
-| Bloc ou écran de mission (n°377, en essai) | ≤ 150 mots visibles | > 300 |
+| Écran de mission, texte propre (n°377, en essai) | ≤ 150 mots | > 300 |
 | Séance (repère du 08/11/2026, `mesurer_charge.mjs`) | ≤ 1 200 mots visibles | — |
 | Phrase | consigne ≤ 20 mots, explication ≤ 25 (`texte-clair-et-aere`) | — |
 
@@ -51,6 +57,9 @@ HTML ; pour une décision sur une séance, la mesure de Chromium fait foi.
 4. **Couper le bloc en deux écrans** (segmentation, d = 0,67) au-delà de 300 mots ou de deux consignes.
 5. **Donner la voix** aux consignes longues (modalité) : skill `voix-consignes`.
 6. **Réécrire** selon `texte-clair-et-aere` ; mot difficile → lexique (`lexique-sequence`).
+
+Le pilote du 05/12/2026 a aussi montré la limite du repli : une séance qui annonce plus de 55 minutes d'activités
+(n°23) ne passe pas sous 1 200 mots en repliant ; elle se découpe, et le découpage est une décision de Pascal.
 
 ## 4. Ne jamais
 

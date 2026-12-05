@@ -1,0 +1,124 @@
+<section class="card" id="essai-casquette" aria-labelledby="essai-casquette-titre">
+  <h2 id="essai-casquette-titre">🔬 Avant la fournée : la casquette tiendra-t-elle&nbsp;? ⏱ ~10 min</h2>
+  <p>Une seule fournée&nbsp;: ce qu'on aurait appris en recommençant, il faut le savoir avant.
+  <br>Ici, on recommence… à la loupe, sans gâcher de plastique.</p>
+  <p class="consigne">1. Regarde la buse poser le bord du boîtier, couche par couche.
+  <br>2. Avant chaque essai, prévois ce que fera la casquette.
+  <br>3. Puis avance pas à pas.</p>
+  <figure class="ep" id="ep-casquette">
+    <figcaption class="ep-titre">🔬 À la loupe : le bord du boîtier et sa casquette, couche par couche</figcaption>
+    <div class="ep-scene">
+      <div class="epca-cadre">
+        <img class="epca-image" src="Images/labo_casquette_impression_complet.jpg" width="1128" height="546" alt="À la loupe, le bord du boîtier imprimé sur le plateau noir de l'imprimante : quatre couches verticales, puis six couches de la casquette, chacune décalée de 0,20 mm vers l'extérieur, en escalier. La buse est au-dessus de la dernière couche. Le texte dit : casquette à 45°, décalage 0,20 mm par couche ; une couche 0,2 mm, un cordon 0,45 mm.">
+      </div>
+      <ul class="epca-etat" aria-label="Ce que montre le dessin">
+        <li id="epcaAngle">📐 casquette à 45° · décalage : 0,20 mm par couche</li>
+        <li id="epcaPose">🧱 couche 4 sur 10 · le mur du boîtier, encore droit</li>
+        <li id="epcaSupport">🪜 supports : aucun</li>
+      </ul>
+      <p class="epca-unites">Unités : mm (millimètre) · ° (degré). Une couche fait 0,2&nbsp;mm&nbsp;; la buse de 0,4&nbsp;mm pose un cordon de 0,45&nbsp;mm de large.</p>
+      <style>
+        #ep-casquette .ep-scene{max-width:760px}
+        #ep-casquette .epca-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
+        #ep-casquette .epca-image{display:block;width:100%;height:auto}
+        #ep-casquette .epca-labo{display:block;width:100%;aspect-ratio:1504/728;border:0;background:#f3eee3}
+        #ep-casquette .epca-etat{list-style:none;margin:6px 0 0;padding:0;font-weight:600;line-height:1.6}
+        #ep-casquette .epca-unites{margin:6px 0 0;font-size:14px;opacity:.85}
+        @media print{#ep-casquette .epca-labo{display:none!important}#ep-casquette .epca-image{display:block!important}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Calcule le décalage d'une couche à 45° (0,20&nbsp;mm) et à 70° (0,55&nbsp;mm), puis compare-le à la largeur du cordon (0,45&nbsp;mm)&nbsp;: dans quel cas le cordon ne touche-t-il plus la couche du dessous&nbsp;?</p>
+    <input type="hidden" id="ep-casquette-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-casquette">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : une couche fait 0,2&nbsp;mm et un cordon 0,45&nbsp;mm de large. À 45°, chaque couche de la casquette se décale de 0,20&nbsp;mm&nbsp;; à 70°, de 0,55&nbsp;mm. Le lycée voisin imprime les douze boîtiers en une seule fournée.
+    <br><b>1. Pourquoi la casquette à 70° pend-elle sans support&nbsp;? Sers-toi de 0,55&nbsp;mm et de 0,45&nbsp;mm.</b>
+    <br><b>2. Pour la fournée, pourquoi redessiner la casquette à 45° vaut-il mieux que lui ajouter des supports&nbsp;?</b></p>
+    <label for="ep-casquette-rep">Ta réponse, en trois ou quatre phrases :</label>
+    <textarea id="ep-casquette-rep" rows="5"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« À 70°, chaque couche se décale de ____ mm, alors qu'un cordon fait ____ mm de large. »</li><li>« Le cordon ne repose donc ____ sur la couche du dessous : il ____. »</li><li>« Avec des supports, la casquette tient, mais ____. »</li><li>« À 45°, ____ ; et la pente écarte toujours la pluie, parce que ____. »</li></ul></details>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Rejoue l'essai 2 et regarde la couche 5&nbsp;: le cordon touche-t-il encore celui du dessous&nbsp;? Puis rejoue l'essai 3 jusqu'au bout.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Compare le décalage d'une couche et la largeur du cordon&nbsp;: lequel est le plus grand&nbsp;?
+    <br>2. Dis ce qui porte le cordon quand il ne touche plus la couche du dessous.
+    <br>3. Dis ce que les supports laissent sur la pièce, une fois arrachés.
+    <br>4. Relis la correction de l'activité 2&nbsp;: ce qui compte pour la pluie, c'est la pente.</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p><b>1.</b> L'imprimante n'imprime pas dans le vide&nbsp;: chaque cordon doit être posé sur la couche du dessous.
+      <br>À 70°, chaque couche se décale de 0,55&nbsp;mm vers l'extérieur.
+      <br>C'est plus que la largeur du cordon (0,45&nbsp;mm)&nbsp;: le nouveau cordon ne touche plus du tout celui du dessous.
+      <br>Rien ne le porte&nbsp;: il pend, et les couches suivantes s'empilent sur un fil qui pend.</p>
+      <p>À 45°, le décalage n'est que de 0,20&nbsp;mm&nbsp;: plus de la moitié du cordon (56&nbsp;%) repose sur celui du dessous. Chaque couche s'appuie encore assez sur la précédente&nbsp;: la casquette tient sans support.</p>
+      <p><b>2.</b> Avec des supports, la casquette à 70° tient… mais, une fois les supports arrachés, son dessous reste velu, comme sur le boîtier de la situation de départ.
+      <br>Les supports demandent aussi du plastique et du temps de machine en plus, sur chacun des douze boîtiers.
+      <br>À 45°, la casquette s'imprime seule, propre, sans rien à arracher.
+      <br>Et elle écarte toujours la pluie&nbsp;: c'est la pente qui compte, pas le nombre de degrés. La fonction est intacte.</p>
+      <p><b>Phrase à recopier :</b> « Une couche ne tient que si elle s'appuie sur celle du dessous : au-delà de 45°, la buse imprime dans le vide. Mieux vaut changer l'angle du dessin que d'ajouter des supports. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</section>
+<script>
+(function () {
+  function init() {
+    var f = document.getElementById("ep-casquette");
+    if (!f || !window.EssaiPredit || f.getAttribute("data-ep-pret")) return;
+    f.setAttribute("data-ep-pret", "1");
+    function $(id) { return document.getElementById(id); }
+    // le dessin SimuLab (moteur MIT, _outils/simulab/) : une page à part, pilotée par messages ; l'image complète reste
+    // pour le papier et pour une page sans script
+    var cadre = f.querySelector(".epca-cadre"), img = f.querySelector(".epca-image"), labo = document.createElement("iframe");
+    labo.className = "epca-labo"; labo.src = "Images/labo_casquette_impression.html?pilote"; labo.tabIndex = -1;
+    labo.title = "Dessin à la loupe de la casquette imprimée : il change à chaque pas de l'essai";
+    cadre.appendChild(labo); img.style.display = "none";
+    var pret = false, dernier = null;
+    function envoyer(s) { dernier = s; if (pret && labo.contentWindow) labo.contentWindow.postMessage({type: "simulab:etat", etat: s}, "*"); }
+    window.addEventListener("message", function (e) { if (e.source === labo.contentWindow && e.data && e.data.type === "simulab:pret") { pret = true; if (dernier) envoyer(dernier); } });
+    // les nombres : les mêmes que le dessin (modèle : _generation/simulab/casquette/model.js)
+    var DEC = {45: "0,20", 70: "0,55"}, POSE = {45: 56, 70: 0};
+    EssaiPredit(f, {
+      depart: {angle: 45, n: 4, support: false, retire: false},
+      imprimer: {angle: 45, n: 10, support: false, retire: false},
+      appliquer: function (s) {
+        envoyer({angle: s.angle, n: s.n, support: s.support, retire: s.retire});
+        $("epcaAngle").textContent = "📐 casquette à " + s.angle + "° · décalage : " + DEC[s.angle] + " mm par couche";
+        var casq = s.n > 4, tombe = casq && s.angle === 70 && !s.support;
+        $("epcaPose").textContent = !casq ? "🧱 couche " + s.n + " sur 10 · le mur du boîtier, encore droit"
+          : tombe ? "🧱 couche " + s.n + " sur 10 · posé sur la couche du dessous : 0 % du cordon — il pend"
+          : s.angle === 70 ? "🧱 couche " + s.n + " sur 10 · posé sur les supports"
+          : "🧱 couche " + s.n + " sur 10 · posé sur la couche du dessous : " + POSE[s.angle] + " % du cordon";
+        $("epcaSupport").textContent = s.retire ? "🪜 supports : arrachés — le dessous est velu" : s.support ? "🪜 supports : des colonnes sous la casquette" : "🪜 supports : aucun";
+      },
+      essais: [
+        {titre: "Essai 1", reglage: "La casquette du dessin corrigé, à 45°, sans support. Le mur du boîtier est déjà posé (4 couches).", depart: {angle: 45, n: 4, support: false, retire: false},
+         question: "à 45°, que fait la casquette ?", choix: ["Elle tient", "Elle pend dans le vide", "Elle ne tient qu'avec des supports"], juste: 0,
+         etapes: [
+           {etat: {n: 5}, texte: "Couche 5 : la buse décale le cordon de 0,20 mm vers l'extérieur. 0,25 mm sur 0,45 mm repose sur la couche du dessous : 56 % du cordon."},
+           {etat: {n: 7}, texte: "Couches 6 et 7 : même décalage, même appui. Chaque couche s'appuie sur la précédente."},
+           {etat: {n: 10}, texte: "Couche 10 : la casquette est finie, sans support. Sur sa face inclinée, l'escalier des couches : ce sont les stries."}],
+         constat: "À 45°, chaque cordon repose à plus de moitié (56 %) sur celui du dessous : la casquette tient sans support.",
+         regarde: "Regarde la couche 5 : plus de la moitié du cordon est posée sur la couche du dessous."},
+        {titre: "Essai 2", reglage: "La casquette du dessin d'origine, à 70°, sans support.", depart: {angle: 70, n: 4, support: false, retire: false},
+         question: "à 70°, sans support, que fait la casquette ?", choix: ["Elle tient", "Elle pend dans le vide", "Elle ne tient qu'avec des supports"], juste: 1,
+         etapes: [
+           {etat: {n: 5}, texte: "Couche 5 : décalage de 0,55 mm, plus large que le cordon (0,45 mm). Le cordon ne touche plus la couche du dessous : 0 % posé. Il pend."},
+           {etat: {n: 7}, texte: "La buse continue : elle ne sait pas que le fil est tombé. Les couches suivantes s'empilent dans le vide."},
+           {etat: {n: 10}, texte: "Couche 10 : des fils de plastique pendent, comme une toile d'araignée. La casquette n'existe pas."}],
+         constat: "À 70°, le décalage (0,55 mm) dépasse la largeur du cordon (0,45 mm) : rien ne le porte, le fil pend.",
+         regarde: "Compare le décalage d'une couche (0,55 mm) et la largeur du cordon (0,45 mm)."},
+        {titre: "Essai 3", reglage: "Toujours à 70°, mais le logiciel de découpe en couches ajoute des supports.", depart: {angle: 70, n: 4, support: true, retire: false},
+         question: "avec des supports, que devient la casquette ?", choix: ["Elle tient, et son dessous est lisse", "Elle tient, mais son dessous est velu", "Elle pend quand même"], juste: 1,
+         etapes: [
+           {etat: {n: 7}, texte: "Le logiciel ajoute des colonnes sous la casquette : chaque cordon s'appuie sur elles."},
+           {etat: {n: 10}, texte: "Couche 10 : la casquette est finie. Les supports la portent."},
+           {etat: {retire: true}, texte: "On arrache les supports : des fibres restent collées. Le dessous est velu, comme sur le boîtier de la situation de départ."}],
+         constat: "Avec des supports, la casquette à 70° tient, mais leur trace reste : un dessous velu, et du plastique en plus.",
+         regarde: "Regarde le dessous de la casquette, une fois les supports arrachés."}
+      ]
+    });
+  }
+  if (document.readyState === "complete") setTimeout(init, 0);
+  else window.addEventListener("load", function () { setTimeout(init, 0); });
+})();
+</script>
