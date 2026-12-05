@@ -158,3 +158,30 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-jardin-memoire` | le chronogramme de deux journées imaginées pour l'essai (30 → 40 % et 50 → 40 %), les seuils 35 et 45 %, la bande « on ne change rien » et l'état de la pompe à chaque mesure | `_generation/essais_predits/ep-jardin-memoire.ep` |
+
+## Essai prédit et labo SimuLab « La pince qui écrase » (Bonus, défi 4 — 05/12/2026)
+
+Dessin isométrique écrit en code par l'écosystème Pascal/Claude (Fable), avec le moteur **SimuLab** (licence MIT,
+© 2026 ecapri-dev, @0xKapri), versé dans `_outils/simulab/`. Une pince de principe (servomoteur, deux doigts à mousse,
+un capteur de force sur un doigt), un œuf, et deux jauges : la force réelle et la force lue par le capteur. Ce n'est pas
+une pince du commerce ; aucun modèle 3D, aucune image téléchargée, rien de repris de robotips.app. Polices JetBrains
+Mono, Silkscreen, Caveat (SIL Open Font License). Licence du dépôt pour le dessin et le texte : **CC BY-NC-SA 4.0**
+(règle d'or n°321) ; moteur commun des essais : `_outils/essai_predit/`.
+
+| Fichier | Nature | Provenance | Licence | Usage |
+|---|---|---|---|---|
+| `#ep-pince` (Bonus, défi 4) | Essai prédit, trois essais : sans test, SEUIL = 5, SEUIL = 25 ; question écrite sur la garde | `_generation/essais_predits/ep-pince.ep` | CC BY-NC-SA 4.0 | la page |
+| `Images/labo_pince_oeuf.html` | Page autonome engendrée (le dessin, piloté par l'essai) | `_outils/simulab/tools/build.mjs` depuis `_generation/simulab/pince/` (`model.js`, `demo.js`, `demo.json`) | CC BY-NC-SA 4.0 ; moteur MIT | cadre de l'essai (~421 Ko) |
+| `Images/labo_pince_oeuf_complet.jpg` | Image fixe : la pince serre à 28 N, le capteur lit 20 N (le haut de sa plage), l'œuf est entier | `_outils/simulab/tools/image_fixe.mjs`, Chromium piloté par Playwright, 1 128 × 546 px, 05/12/2026 | CC BY-NC-SA 4.0 | le papier, et la page sans script (~98 Ko) |
+
+Nombres du modèle (`_generation/simulab/pince/model.js`) :
+- le capteur de force lit de 0,2 à 20 N : plage de mesure de la fiche du capteur FSR 402 (Interlink Electronics,
+  fiche technique du FSR 400 Series, consultée le 05/12/2026) ; au-delà, le modèle répond 20 N (supposé : la lecture
+  plafonne, elle ne redescend pas) ;
+- un œuf de poule casse à 37,4 N en moyenne, de 22,6 à 51,8 N selon l'œuf (120 œufs mesurés : « Prediction of Eggshell
+  Ultrastructure via Some Non-destructive and Destructive Measurements in Fayoumi Breed », *Asian-Australasian Journal
+  of Animal Sciences*, 2015, 28(7), p. 993-998, en accès libre sur PubMed Central, PMC4478509, consulté le 05/12/2026) ;
+  la page arrondit à 37 N, et à 23 et 52 N ;
+- supposé, et dit dans la note du labo : à 5 N, la mousse tient l'œuf sans qu'il glisse ; l'œuf de l'essai est un œuf
+  moyen, qui casse à 37 N ;
+- repère de la page : tenir un paquet de 1 kg demande environ 10 N (1 kg × 9,8 N/kg).
