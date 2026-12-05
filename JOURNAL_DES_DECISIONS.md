@@ -42242,3 +42242,29 @@ session reliée à son PC de le faire).
 
 **Touché (n°302)** : `_outils/voix_consignes/` (nouveau), `_outils/controle_voix_consignes.py`, skill `voix-consignes`,
 ce journal. Aucune page élève (les boutons n'apparaissent qu'avec les fichiers audio).
+
+## 05/12/2026 — 3e_C4.7 : « À toi de mesurer », la latence mesurée pour de vrai (thème 2)
+
+**Décision de Pascal.** « Tu as carte blanche pour toutes les fusions et pour la suite » : la suite proposée le matin,
+la mesure en salle C1, après l'animation « Pourquoi ça lague ? ».
+
+**Ce qui est livré.** Séance 1, après l'animation : une activité de 10 minutes, en salle C1 ou à la maison. L'élève
+clique sur « Mesurer » ; sa page chronomètre un aller-retour vers six serveurs dont le lieu est publié (Virginie,
+Montréal, São Paulo, Paris, Tokyo, Sydney) et pose ses mesures (barres vertes) à côté de deux références : le minimum
+calculé (barres grises) et des mesures prises **à Fort-de-France le 05/12/2026** (barres jaunes), depuis le poste de
+Pascal. Trois questions écrites, une correction complète : la mesure dépasse toujours le minimum (de 1,7 à 4 fois) ;
+São Paulo, plus près que Paris, répond moins vite ; Sydney, plus loin que Tokyo, répond plus vite — le chemin réel
+compte, pas la carte.
+
+**Règle n°305.** Rien n'est chargé à l'ouverture : la requête ne part qu'au clic, et l'activité porte la mention 🌐.
+Sans connexion, ou si le réseau du collège bloque la mesure, la page le dit et l'activité se fait avec les mesures de
+Fort-de-France. La page dit aussi que les serveurs contactés voient l'adresse publique du réseau.
+
+**Ce qui a tourné.** Voir `rapport_tests_3e_C4.7-C4.8.md` : serveurs simulés et réseau bloqué au navigateur (390 et
+1 280 px), contrôles hors ligne, axe, page ouverte, schémas, aération, consignes, bancs 41 / 41 et 34 / 34. Séance 1 :
+1 038 mots (repère 1 200).
+
+**Non vérifié.** La mesure réelle depuis la salle C1.
+
+**Ce qui a été touché (n°302).** 3e_C4.7 : page, `_generation/mesure_latence/` (mesures et générateur), sources,
+rapport ; ce journal.

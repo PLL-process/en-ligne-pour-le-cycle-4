@@ -144,3 +144,17 @@ Branche `fable/animations-reseau-martinique`, partie de `main` du 04/12/2026 (05
 - chaque étape regardée à 390 px : `_generation/…/planche_390.webp`
 
 Non exécuté : la voix (les prises SIWIS ne sont pas faites : voix de l'appareil, ou lecture) ; un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 05/12/2026 — activité « À toi de mesurer » (`#mesure-latence`, séance 1)
+
+Branche `fable/mesure-latence-3e`, partie de `main` du 05/12/2026 (64c131b), avec Chromium.
+
+- `_generation/mesure_latence/generer.py --verifier` → bloc à jour de ses mesures
+- au navigateur, serveurs simulés (390 et 1 280 px) : les six barres vertes se posent, la valeur hors cadre passe dans la barre, aucune erreur JS, pas de défilement de côté
+- au navigateur, réseau bloqué : « La mesure n'a pas abouti… Travaille avec les mesures de Fort-de-France » ; les barres jaunes restent
+- `controle_hors_ligne.mjs` (cette page) : ✅ ; `controle_axe.mjs`, `controle_page_ouverte.mjs`, `controle_schemas.mjs`, `audit_aeration.py --strict`, `controle_consignes_a_la_ligne.py --strict` : ✅
+- bancs du lot : 41 / 41 ; 34 / 34
+- `audit_densite_lecture.py` : séance 1 de 904 à 1 038 mots (repère : 1 200)
+
+Non exécuté : la mesure réelle depuis la salle C1 (le réseau du collège peut la bloquer : la page se replie sur les mesures de Fort-de-France).
+
