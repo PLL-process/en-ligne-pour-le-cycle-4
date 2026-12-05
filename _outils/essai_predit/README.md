@@ -32,7 +32,7 @@ dans l'état `imprimer`. Sans script : le dessin dans son image complète et un 
 | `essai-predit.css` | l'habit (couleurs de la page, cibles de 44 px, 390 px, impression, mouvement réduit) |
 | `poser.py` | pose le moteur (CSS + JS, entre deux marqueurs « essai-predit v1 ») avant `</head>` |
 | `inserer.py` | pose ou met à jour le bloc d'un essai (`_generation/essais_predits/<id>.ep`) dans sa page, puis le moteur |
-| `banc_essai_predit.mjs` | le banc : joue chaque figure comme un élève, à 1 280 et 390 px |
+| `banc_essai_predit.mjs` | le banc : joue chaque figure comme un élève, à 1 280 et 390 px ; à 390 px, aucune lettre du dessin sous 10 px — SVG, et depuis le 05/12/2026 les `<canvas>`, cadres compris (labos SimuLab) |
 | `../controle_essai_predit.py` | le contrôle : moteur à jour, dessin, repli, mémoire, question écrite (aide, correction) |
 
 La source d'un bloc a l'extension `.ep` (un fragment HTML) : les contrôles du site ne la lisent pas comme une page.

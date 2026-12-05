@@ -36,6 +36,8 @@ au téléphone. D'où le montage retenu :
 
 ## Faire un labo
 
+Le geste complet, avec les pièges déjà rencontrés : skill du dépôt `labo-simulab` (`.claude/skills/labo-simulab/`).
+
 1. **Une question, une pièce qui bouge, un nombre** (méthode SimuLab, étape 1) — et la question écrite de l'essai qui
    la fera conclure (n°177).
 2. **Les nombres avant le dessin** : `model.js`, des fonctions pures, chaque valeur avec sa source ; ce qui n'en a pas

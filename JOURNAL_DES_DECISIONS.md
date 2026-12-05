@@ -65,6 +65,9 @@
 | 373 | Un programme qui change dit sa version | Fable, sur les audits de « Programmer l'alerte » (`3e_C6.1`) — audit externe du 21/11/2026 transmis par Pascal (« fabriquer des […] règles d'or ») et audit Fable du 22/11 | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 6, 12, 20 quater) ; skill `banc-essai-programme` |
 | 374 | On prévoit avant d'essayer, et une prévision juste ne vaut pas un essai | idem | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 17 à 17 quinquies) ; complète n°333 et n°349 ; skill `banc-essai-programme` |
 | 375 | Une question se lit avec son contexte, dans la même fenêtre | Pascal (28/11/2026), sur le Bonus du TP « Algorigrammes de domotique » (`4e_C6.2`) ; écrite par Fable | 🧪 En essai (n°147) — pilote `tp_algorigrammes_domotique` ; `_outils/controle_contexte_fenetre.mjs` (mesure) ; départ : 916 questions candidates sur 1 203, dans 86 pages ; étend n°343 et n°331 |
+| 376 | Une chaîne se lit de gauche à droite, sur tous les écrans | Pascal (03/12/2026), écrite par Fable | 📌 Posée le 03/12/2026 — statut et mesure : voir son entrée ; outil `_outils/chaine_en_ligne/` ; **inscrite au registre le 05/12/2026** : posée le 03/12 dans son entrée sans passer par ce tableau (constat de l'audit des leçons du 05/12) |
+| 377 | L'élève lit moins d'un coup : un écran montre au plus 150 mots visibles | Pascal (05/12/2026), écrite par Fable | 🧪 En essai — `_outils/audit_densite_lecture.py` (mesure, ne refuse rien) ; **inscrite au registre le 05/12/2026** (même constat) |
+| 378 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -41900,3 +41903,54 @@ mouvement », rechargement, impression : 2 figures jouées, aucune refusée ; ba
 comparés à `main` : mêmes refus (`bonus_corrige`, `hierarchie`, `marqueurs`, `sauvegarde_locale`, `sigles_expliques`,
 `unites`), aucun nouveau. Revue des captures à 1 280 et 390 px (aucune étiquette sur une autre).
 **Non vérifié** : un vrai téléphone, Safari ; un vieux poste du collège ; un élève.
+
+## 05/12/2026 — Les leçons du jour, passées à l'audit : règle d'or n°378 (Windows), le banc mesure les lettres des canvas, un outil pour les conflits des fichiers communs, le skill `labo-simulab` (transversal : `_outils`, les trois thèmes, `.claude/skills`)
+
+**La demande.** Pascal, après les labos SimuLab (#1109, #1110) : « si tu vois aussi des règles d'or, des clés de voûte
+et des skills que tu pourrais installer, tu as carte blanche » — puis : « issus de nos expériences, et par un audit ».
+Chaque incident du jour a donc été cherché dans tout le dépôt avant d'en tirer quoi que ce soit.
+
+**1. Windows — règle d'or n°378 (en vigueur).** *Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se
+tire d'une URL par `fileURLToPath`, jamais par `.pathname`.* L'expérience : SimuLab, installé chez Pascal, plantait
+(`C:\C:\…`). L'audit : le même idiome dans **13 scripts** du dépôt (dont `indices_creux.mjs`, `banc_editeur.mjs`,
+`tests_banc_python.mjs` dans `_outils/`, dix bancs du thème 2). Le balayage du 19/09/2026 en avait compté 12 « faux
+sous Windows », sans contrôle : ils étaient revenus (n°95). Les 13 sont corrigés ; `controle_chemins_windows.py`
+refuse désormais W1 (`.pathname` tiré de `import.meta.url`) et W2 (la garde `file://${process.argv[1]}`).
+Vérifié : 13 refus sur `main`, 0 après ; sortie 2 sur une racine vide ; trois des outils corrigés rejoués
+(`tests_3e_C4.8_billet.mjs` 5 / 5, `indices_creux.mjs` 76 QCM lus, `tests_banc_python.mjs` 25 / 25).
+
+**2. Les lettres des canvas.** L'expérience : au téléphone, les étiquettes du dessin SimuLab tombaient à 5 px, et
+seul l'œil l'a vu. L'audit : `banc_essai_predit.mjs` ne mesurait que le texte des SVG. Il mesure maintenant chaque
+lettre écrite dans un `<canvas>` du dessin, cadres compris (police × échelle du tracé × taille affichée), et refuse
+sous 10 px. Vérifié : le labo du sonar avec ses étiquettes remises au téléphone est refusé (« 5,1 px, « cm » ») ; tel
+qu'il est, accepté ; les 14 figures des 13 pages qui portent un essai : aucune refusée. Une seule autre page écrit dans
+un canvas (`4e_C4.1_book-train`, un losange de 75 px qui se pixellise exprès) : hors de cette mesure, pas un dessin d'essai.
+
+**3. Les conflits des fichiers communs — un outil, pas une règle.** L'expérience : trois conflits de journal dans la
+journée (chaque lot ajoute son entrée à la fin), et deux fusions de `nouveautes.json` et `index_complements.json` faites
+bloc par bloc, sorties illisibles. `_outils/resoudre_conflits_communs.py` résout, pendant une fusion comme pendant un
+rebasage : le journal (main d'abord, puis le lot ; refus si deux lots ont pris le même numéro au registre), les deux
+JSON (la version de main plus ce que le lot a ajouté, lu contre l'ancêtre commun), les fichiers engendrés (la version de
+main, puis régénérés). Banc : `tests_resoudre_conflits_communs.py`, de vrais conflits git dans un dépôt jetable, 18 / 18.
+
+**4. Les bancs qui prenaient le moteur pour un défaut.** L'expérience : le banc de `3e_C7.7` refusait le blanc
+« ________ » du moteur des essais prédits comme un « marqueur de gabarit non remplacé ». L'audit : le même motif dans
+**16 autres bancs** (thèmes 1 et 3) ; tous passent à `__[A-Z0-9][A-Z_0-9]*__` (un marqueur porte des lettres).
+Vérifié : `__TITLE__` toujours refusé, « ________ » non ; `tests_4e_C7.7_sequence.mjs` 43 / 43.
+
+**5. Le registre.** Les n°376 (03/12) et n°377 (05/12) avaient été posées dans leurs entrées sans passer par le
+tableau : elles y sont inscrites, avec la n°378.
+
+**6. Le skill `labo-simulab`** (`.claude/skills/`, au registre de `SKILLS_AUDIT.md`) : quand poser un labo, où (là où
+la séquence dit déjà la chose, n°348 ; sans refaire un essai voisin, n°208), la recette, et les pièges rencontrés.
+
+**Pas de clé de voûte nouvelle** : aucune leçon du jour ne change ce qu'apprend l'élève ; toutes portent sur la
+fabrique.
+
+**Ce qui a été touché (n°302).** `_outils/` : `controle_chemins_windows.py`, `resoudre_conflits_communs.py` et son
+banc (neufs), `essai_predit/banc_essai_predit.mjs` et son README, `simulab/README.md`, `qcm_aides/indices_creux.mjs`,
+`mode_mission/banc_editeur.mjs`, `banc_python/tests_banc_python.mjs` ; thème 1 : un banc (`5e_C1.5`) ; thème 2 : dix
+bancs (chemins) ; thème 3 : quinze bancs (motif) ; `.claude/skills/labo-simulab/` ; `SKILLS_AUDIT.md` ; ce journal.
+
+**Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
+corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).
