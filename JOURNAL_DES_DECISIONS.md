@@ -42932,3 +42932,21 @@ verts. **Non vérifié** : la fluidité sur les postes du collège (rendu logici
 `scenarios/tp_4e_socle_assemblage.json`, `tp_4e_socle_assemblage.html`, trois fichiers `Images/presse_papier_3d_*`,
 `tests_objet3d_presse_papier.py` créé, `manifest_cao.json`, `SOURCES_MEDIAS.md`), `_ressources-communes/objet3d/`
 (source, script construit, amorce, CSS, `LISEZMOI.md`), skill `threejs-objet-3d-pedagogique`, accès rapide, ce journal.
+
+## 05/12/2026 — « Automatiquement fusionne les PR » : une PR de thème bloquée par la garde se fusionne comme une transversale (transversal, `.claude/skills/`)
+
+Pascal (05/12/2026, 18 h 37) : « Automatiquement fusionne les PR. Il y aurait actuellement un conflit. » Une seule PR
+était ouverte : #1143 (atelier CAO, le presse-papier du TP 4e en 3D, session de l'audit ultra-premium). Pas de conflit
+git (`main` déjà dans la branche) : la garde `perimetre` était rouge, parce qu'une branche de thème touchait aussi la
+vue 3D commune, un skill et l'accès rapide. Une telle PR ne se fusionne jamais seule.
+
+**Fait** : bancs de la PR rejoués sur sa tête (`tests_objet3d_presse_papier.py` 52 / 52, après installation de
+`trimesh` dans la session ; `tests_objet3d_velo_cargo.py` 35 / 35, la vue commune reconstruite ;
+`controle_mode_mission.py` vert sur le site ; `controle_hors_ligne.mjs` vert sur le TP), puis #1143 fusionnée.
+Aucune poussée sur la branche de l'autre session.
+
+**Décision prise sur la carte blanche du 05/12/2026** : le skill `session-autonome` le dit pour toutes les sessions —
+une PR de thème refusée par la garde parce qu'elle touche des fichiers hors de son thème se traite comme une PR
+transversale (bancs verts, `main` dans la branche, réservations vérifiées), et la session qui la trouve la fusionne.
+
+**Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md`, ce journal.

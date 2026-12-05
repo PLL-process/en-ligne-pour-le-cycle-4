@@ -53,6 +53,13 @@ transversale (`fable/<slug>`), la session la **fusionne elle-même** quand :
 gh api -X PUT repos/PLL-process/en-ligne-pour-le-cycle-4/pulls/<n>/merge -f merge_method=merge
 ```
 
+**Une PR de thème que la garde refuse** parce qu'elle touche aussi des fichiers hors de son thème (outil, ressource
+commune, skill, accès rapide) ne se fusionne jamais seule : elle se traite comme une PR transversale, aux trois mêmes
+conditions. Pascal, le 05/12/2026 à 18 h 37 : « Automatiquement fusionne les PR. » Ce jour-là, #1143 (le presse-papier
+en 3D) attendait ainsi, garde rouge, sans conflit ; une autre session l'a fusionnée après avoir rejoué ses bancs.
+Toute session qui ouvre le dépôt et trouve une PR dans cet état la fusionne de la même façon, même si elle n'est pas
+la sienne : bancs de la PR rejoués, `main` déjà dans la branche, aucune poussée sur la branche de l'autre session.
+
 `gh auth status` peut se dire « invalide » en session cloud alors que `gh api` passe (le proxy porte l'accès) :
 essayer l'appel avant de conclure.
 
