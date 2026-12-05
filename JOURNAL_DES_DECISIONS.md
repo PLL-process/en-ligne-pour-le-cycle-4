@@ -42745,3 +42745,29 @@ dans la prise (ffmpeg, cinq pauses de 0,5 à 0,9 s) ; `mesurer_voix.py` ; banc d
 
 **Ce qui a été touché (n°302).** `_outils/animation_scenes/voix.py` et son README ; 3e_C1.5 : `voix.json` de
 l'animation, `Audio/video_coute_etape8.ogg` et `.mp3`, `SOURCES_MEDIAS.md` ; ce journal.
+
+## 05/12/2026 — Synthèses sur deux pages, thème 1 : neuf synthèses (n°316)
+
+**Pourquoi.** Suite du relevé du 05/12/2026 (26 synthèses sur 69 au-delà de deux pages) ; le thème 2 est passé dans la
+PR #1127. Ici, les neuf du thème 1, mesurées avec `mesurer_impression.py` dans la police du conteneur et en Liberation
+Sans.
+
+**Deux gestes.**
+- **Sept synthèses au modèle du skill** (`synthese-vulgarisee`) : raccourcir, jamais réduire. Corps, interligne, marges
+  et images inchangés ; seules les phrases dont la dernière ligne ne portait qu'un ou deux mots sont resserrées ; aucune
+  notion, aucune case, aucun mot du lexique retiré ; les mots de la méthode APTE gardés tels quels. `4e_C1.1`
+  (une case, deux « À retenir », quatre définitions ; « un silence ne prouve rien » reprend le mot du piège),
+  `5e_C1.1` (deux cartes, un « À retenir », une phrase d'exemple, six définitions), `5e_C1.2` (trois « À retenir »,
+  quatre définitions), `5e_C2.1`, l'atelier bête à cornes, l'atelier exigences SysML, l'atelier pieuvre (une case, un
+  « À retenir », des définitions).
+- **Deux synthèses d'un gabarit plus ancien**, en cartes ou en encadrés, où le vide coûtait les pages : `5e_C1.3`
+  passait sur **quatre** pages (cartes insécables, 32 % et 42 % de blanc en bas des pages 1 et 2), `5e_C1.5` sur trois.
+  Un bloc `@media print` resserre les marges des cartes et des titres et l'interligne (1,4 et 1,45, au-dessus du 1,32 du
+  skill) ; le texte garde sa taille ; rien n'est réécrit. Ces deux pages restent à passer au modèle du skill.
+
+**Mesuré.** Les neuf tiennent en deux pages dans les deux polices, aucun titre seul en bas de page. Les contrôles de la
+liste du skill (`controle_liens`, `controle_unites`, `controle_sigles`, `controle_sigles_expliques`,
+`controle_hierarchie`, `controle_regles_visibles`, `controle_loupe`, `controle_lexique_a_jour`,
+`controle_jetons_couleurs`, `audit_aeration.py --strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
+
+**Touché (n°302).** Thème 1 : ces neuf synthèses ; ce journal, l'index et l'audit régénérés.
