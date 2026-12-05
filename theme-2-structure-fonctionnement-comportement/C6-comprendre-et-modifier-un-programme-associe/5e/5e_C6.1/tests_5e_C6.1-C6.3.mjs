@@ -32,7 +32,7 @@
  */
 import { chromium } from 'playwright';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
 /* Règle d'or n°300 (révision de la séquence, 11/11/2026) : les questions de la page sont des groupes de boutons
    radio (fieldset.qcm-groupe) qui portent leur valeur. selectOption et fill visant un groupe cochent la
@@ -66,7 +66,7 @@ function _groupesRadio(page){
 }
 import fs from 'node:fs';
 
-const ICI = path.dirname(new URL(import.meta.url).pathname);
+const ICI = path.dirname(fileURLToPath(import.meta.url));
 const SEQ = path.join(ICI, 'sequence_5e_C6.1-C6.3_programmer_lampadaire.html');
 const QCM = path.join(ICI, 'qcm_5e_C6.1-C6.3_programmer_lampadaire.html');
 

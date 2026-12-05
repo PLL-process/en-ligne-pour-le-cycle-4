@@ -15,14 +15,14 @@
  * Usage : node _outils/mode_mission/banc_editeur.mjs [page.html …]   (sans page : toutes les séquences du dépôt)
  * Sortie : 0 rien à refuser · 1 au moins un refus · 2 rien n'a pu être lu (aucune page, ou Playwright absent).
  */
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch (e) { console.log('✘ Playwright introuvable : rien n\'a été vérifié'); process.exit(2); }
 
-const racine = resolve(new URL('../..', import.meta.url).pathname);
+const racine = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 function toutes(d, o = []) {
   for (const n of readdirSync(d)) {
     if (n.startsWith('_archive') || n === 'node_modules' || n.startsWith('.') || n.startsWith('captures_')) continue;

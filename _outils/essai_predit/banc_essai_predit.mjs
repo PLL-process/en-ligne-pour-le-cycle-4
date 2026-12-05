@@ -90,6 +90,19 @@ for (const PAGE of pages) {
   const nom = path.relative(RACINE, PAGE), refus = [], notes = [];
   for (const largeur of [1280, 390]) {
     const ctx = await b.newContext({ viewport: { width: largeur, height: 900 }, reducedMotion: largeur === 390 ? 'reduce' : 'no-preference' });
+    // les lettres qu'un dessin écrit dans un <canvas>, y compris dans un cadre (labos SimuLab, 05/12/2026) : leur taille
+    // à l'écran = police × échelle verticale du tracé × (largeur affichée du canvas / sa largeur en pixels)
+    await ctx.addInitScript(() => {
+      const P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype; if (!P) return;
+      window.__epLettres = [];
+      const note = (c, t) => { try {
+        const m = /(\d+(?:\.\d+)?)px/.exec(c.font); if (!m || !String(t).trim()) return;
+        const tr = c.getTransform(), cv = c.canvas, w = cv.getBoundingClientRect ? cv.getBoundingClientRect().width : 0;
+        if (!w || !cv.width) return;
+        window.__epLettres.push([parseFloat(m[1]) * Math.hypot(tr.c, tr.d) * (w / cv.width), String(t).slice(0, 30)]);
+      } catch (e) {} };
+      for (const k of ['fillText', 'strokeText']) { const f = P[k]; P[k] = function (t, ...a) { note(this, t); return f.call(this, t, ...a); }; }
+    });
     const p = await ctx.newPage(); const err = []; p.on('pageerror', e => err.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !err.includes(m.text().split('\n')[0])) err.push('console — ' + m.text().split('\n')[0]); });
     await p.goto(pathToFileURL(PAGE).href, { waitUntil: 'load' }); await p.waitForTimeout(300);
     const ids = await p.evaluate(() => [...document.querySelectorAll('figure.ep[id]')].map(f => f.id));
@@ -108,6 +121,18 @@ for (const PAGE of pages) {
           const px = parseFloat(getComputedStyle(t).fontSize) * k, seuil = t.closest('.cel') ? 11.5 : 10;
           if (px - seuil < m[0] - (m[2] || 0)) m = [px, t.textContent.trim().slice(0, 30), seuil]; }); return m; }, id);
         if (petit[0] < petit[2]) refus.push(`#${id} : à 390 px, une lettre du dessin fait ${petit[0].toFixed(1)} px (« ${petit[1]} ») — il en faut ${petit[2]}`);
+        // la même mesure dans les <canvas> du dessin, et dans les cadres qu'il porte (un labo piloté)
+        let lettresCanvas = [];
+        for (const fr of p.frames()) {
+          let dedans = fr === p.mainFrame();
+          if (!dedans) { const el = await fr.frameElement().catch(() => null); dedans = !!(el && await el.evaluate((e, id) => !!e.closest('#' + id + ' .ep-scene'), id)); }
+          if (!dedans) continue;
+          const l = await fr.evaluate(id => (window.__epLettres || []).filter(() => true), id).catch(() => []);
+          if (fr === p.mainFrame()) continue;   // la page elle-même : son texte est mesuré ailleurs (SVG, HTML)
+          lettresCanvas = lettresCanvas.concat(l);
+        }
+        const pc = lettresCanvas.reduce((m, x) => (x[0] < m[0] ? x : m), [99, '']);
+        if (pc[0] < 10) refus.push(`#${id} : à 390 px, le dessin écrit une lettre de ${pc[0].toFixed(1)} px dans son canvas (« ${pc[1]} ») — il en faut 10, ou qu'il se taise et que la page écrive`);
       }
       if (CAP) { const el = await p.$('#' + id); await el.screenshot({ path: path.join(CAP, `${id}_${largeur}.png`) }); }
     }

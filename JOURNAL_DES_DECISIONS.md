@@ -65,6 +65,13 @@
 | 373 | Un programme qui change dit sa version | Fable, sur les audits de « Programmer l'alerte » (`3e_C6.1`) — audit externe du 21/11/2026 transmis par Pascal (« fabriquer des […] règles d'or ») et audit Fable du 22/11 | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 6, 12, 20 quater) ; skill `banc-essai-programme` |
 | 374 | On prévoit avant d'essayer, et une prévision juste ne vaut pas un essai | idem | 🧪 En essai (n°147) — pilote `3e_C6.1` (banc du lot, tests 17 à 17 quinquies) ; complète n°333 et n°349 ; skill `banc-essai-programme` |
 | 375 | Une question se lit avec son contexte, dans la même fenêtre | Pascal (28/11/2026), sur le Bonus du TP « Algorigrammes de domotique » (`4e_C6.2`) ; écrite par Fable | 🧪 En essai (n°147) — pilote `tp_algorigrammes_domotique` ; `_outils/controle_contexte_fenetre.mjs` (mesure) ; départ : 916 questions candidates sur 1 203, dans 86 pages ; étend n°343 et n°331 |
+| 376 | Une chaîne se lit de gauche à droite, sur tous les écrans | Pascal (03/12/2026, « Go et je te laisse carte blanche ») ; écrite par Fable | ✅ En vigueur — `_outils/chaine_en_ligne/`, `_outils/controle_chaines_en_ligne.py` (banc 13 cas) ; **inscrite à ce tableau le 05/12/2026** (oubliée le 03/12) |
+| 377 | L'élève lit moins d'un coup : 150 mots visibles par écran ; 1 200 par séance | Pascal (05/12/2026, carte blanche de l'audit premium) ; écrite par Fable | 🧪 En essai (n°147) — rangée sous la n°378 ; `_outils/audit_densite_lecture.py`, skill `densite-lecture` ; le repère par écran porte sur le texte propre (pilote `4e_C9.1`, PR #1113) ; **inscrite à ce tableau le 05/12/2026** ; départ : 58 séances sur 195 au-delà de 1 200 mots |
+| 378 | 🔑 Moins à lire, plus à voir et à entendre (clé de voûte) | Pascal (05/12/2026 : « tu as carte blanche » sur les décisions de l'audit premium, puis « pour tous les thèmes et pour toutes les séquences ») ; écrite par Fable | 🧪 En essai (n°147) — huitième clé de voûte ; règles n°377, 379, 380, 381 ; skill `moins-lire-voir-entendre`, suivi `docs/chantiers/SUIVI_CLE_378.md` (`_outils/suivi_cle_378.py`) |
+| 379 | Une consigne s'écoute | idem | 🧪 En essai (n°147) — `_outils/controle_voix_consignes.py` (mesure ; `--strict`), skill `voix-consignes` ; départ : 0 consigne sur 559, 1 page à la seule voix du navigateur |
+| 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | idem | 🧪 En essai (n°147) — `_outils/audit_densite_lecture.py` (blocs muets), skill `un-visuel-par-ecran` ; départ : 82 % des blocs de 60 mots et plus sans visuel (881 sur 1 068) |
+| 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
+| 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -41973,3 +41980,191 @@ seul le ✘ n°23, antérieur. Captures à 390 et 1 280 px regardées (volets fe
 **Non exécuté** : les autres contrôles de `_outils/` (seule la séance 2 de cette page change).
 
 **Touché (n°302)** : `sequence_4e_C9_jardin-programme.html` (séance 2 et deux règles CSS) ; ce journal.
+
+## 05/12/2026 — L'audit premium mis à profit : la clé de voûte n°378 « Moins à lire, plus à voir et à entendre » et les règles n°379 à n°381 (en essai), trois skills, trois mesures, le suivi des 60 séquences (transversal : `_outils`, `.claude/skills`, `docs/chantiers`, `SKILLS_AUDIT.md`)
+
+**La demande.** Pascal, sur le document de l'audit premium (Claude Docs, « Audit premium du site Cycle 4 — décembre
+2026 ») : « il y a énormément de clefs de voûte, règles d'or et skills à ajouter au dépôt ou à créer. […] j'aimerais
+en tirer le meilleur et le maximum. Fais-le » ; puis (15 h 48) « La décision de l'audit : tu as carte blanche » ;
+(15 h 53) « les mises en œuvre doivent être impérativement diligentées pour tous les thèmes et pour toutes les
+séquences […] après que tu aies terminé tes tâches » et « Tu as carte blanche pour toutes les fusions ».
+
+**Ce qui était déjà en place le matin** (entrée « Pour les élèves qui lisent mal ») : n°377 en essai, skills
+`densite-lecture` et `voix-consignes`, `audit_densite_lecture.py`, la veille qui installe. Les n°376 et n°377 n'étaient
+pas au tableau du registre : elles y sont (règle n°10).
+
+> **Règle d'or n°378 — 🔑 Moins à lire, plus à voir et à entendre (clé de voûte, en essai).** L'élève qui lit mal
+> suit la séance. Le texte a un budget : à 128 mots lus par minute, une séance de 55 minutes ne demande pas plus de
+> 10 minutes de lecture pure (1 200 mots visibles), et un écran pas plus d'une minute (150 mots, n°377). Ce qui dépasse
+> se replie, se montre (n°380) ou se dit (n°379), dans une forme qui ne change pas d'une page à l'autre (n°381). Le fond
+> ne bouge pas : corrections exhaustives, contexte et schéma sous les yeux (n°331, n°375), lexique, sigles expliqués.
+> *Pourquoi* : à l'entrée en 6e, un élève lit 128 mots par minute en moyenne, et 38,9 % sont fragiles ou à besoins
+> (43,5 % à l'entrée en 4e ; DEPP, note 2026-31) ; une séance du site demandait en médiane 7 minutes de lecture pure.
+> Huitième clé de voûte : elle ne précise aucune des sept, elle se justifie contre elles — les sept supposent que
+> l'élève lit ; celle-ci garde l'accès au texte qu'elles exigent.
+
+> **Règle d'or n°379 — Une consigne s'écoute (en essai).** Chaque consigne d'une page élève porte un bouton 🔊 qui la
+> lit avec la voix naturelle choisie par Pascal (Piper, `fr_FR-siwis-medium`, 21/10/2026). Le texte reste affiché ;
+> jamais de lecture au chargement, ni de corrigé lu d'office ; la synthèse du navigateur n'est qu'un secours.
+> *Pourquoi* : principe de modalité de Mayer (d = 1,00, le texte gardé pour les termes techniques) ; la synthèse vocale
+> aide les élèves en difficulté de lecture (Wood et coll., 22 études, d = 0,35, 0,24 après correction du biais de
+> publication) ; une voix humaine plutôt que synthétique (d = 0,74) : la voix neuronale de Piper est le compromis
+> retenu, jamais celle de Pascal.
+
+> **Règle d'or n°380 — L'écran montre ce dont il parle, et le mot est posé sur l'image (en essai).** Un écran qui
+> décrit, explique ou questionne un objet, un montage, un programme, une interface ou une donnée le montre — schéma,
+> capture, photo, animation, objet 3D, ou l'épinglé du contexte (n°375). Les noms des parties se lisent sur l'image, au
+> bout d'un trait ; une pastille numérotée renvoie à une légende visible dans le même écran. Un visuel remplace du texte.
+> *Pourquoi* : principe multimédia et contiguïté spatiale de Mayer (d = 0,82) ; un écran de description pure fait lire
+> ce que l'élève pourrait voir.
+
+> **Règle d'or n°381 — Une couleur dit la même chose sur toutes les pages (en essai).** Les rôles (fond, carte, texte,
+> titre, réussite, attention, erreur, énergie, fonctions des chaînes, champ de réponse, bouton) ont un nom et une valeur,
+> ceux de `_outils/jetons/palette.json`. Une page qui définit l'un de ces noms lui donne cette valeur ; un rôle nouveau
+> se demande dans la palette, jamais dans une page ; une synthèse pensée pour le papier peut porter la variante claire.
+> *Pourquoi* : ce que Pascal a dit des chaînes (n°376) vaut des couleurs — une convention qui change d'une page à
+> l'autre se réapprend à chaque page.
+
+**Décisions de l'audit, prises sur la carte blanche (05/12/2026, 15 h 48).**
+1. **`4e_C9.1` passe à quatre séances**, selon le découpage du pilote (#1113) : S2 « Écrire » et « Tester » ; S3
+   « L'écran affiche POMPE ON… » et « La pompe qui s'affole » ; S4 « À 40 % » et « Réinvestir », puis la clôture.
+   Lot du thème 3 ; le classeur de progression de 4e suit.
+2. **Voix** : pilote `5e_C3.1` maintenu, puis `3e_C1.1`, la seule page qui ne parle qu'avec le navigateur ; le bouton
+   suit la convention du skill (`voix-consigne`, `data-voix`). Valider une prise à l'oreille reste à Pascal.
+3. **Visuels** : pilote `5e_C4.1` séance 6 (le lampadaire, 2 218 mots), puis l'ordre du suivi.
+4. **Palette** : celle du site, **gelée**, pas une nouvelle (326 pages sur 336 portaient déjà les mêmes valeurs) ; les
+   champs de réponse suivent la majorité (`#173666` / `#2e5d9f`) ; on corrige les générateurs, pas les pages ; pas de
+   feuille de style externe (n°305) : un bloc posé par script, comme le mode mission.
+5. **Police** : inchangée jusqu'à l'essai de Luciole en classe ; protocole dans `identite-visuelle-commune` § 4.
+6. **Capsules** : 45 à 60 s, une question dans les cinq premières secondes, tutoiement, voix Piper, sous-titres, sans
+   musique, fin sur la question ; pilote `3e_C9.2` (skill `situation-declenchante-ancree` § 1 bis).
+7. **n°377** : reste en essai — le repère par écran porte sur le texte propre, que la mesure statique ne sépare pas du
+   contexte recopié par le mode mission.
+8. **Mise en œuvre** : les 60 séquences des trois thèmes, une séquence par PR, de la séance la plus lourde à la plus
+   légère (`docs/chantiers/SUIVI_CLE_378.md`) ; fusions sur la carte blanche du jour.
+
+**Installé.**
+- `_outils/audit_densite_lecture.py` : minutes de lecture pure (÷ 128), visuels visibles par bloc et blocs muets (n°380),
+  dernière ligne « Bilan n°378 » ; **correction** : un panneau de séance se reconnaît aussi sur une `section` et par
+  `role="tabpanel"` (23 séquences comptaient une seule séance). Banc : 6 → 10 cas.
+- `_outils/controle_voix_consignes.py` et `tests_controle_voix_consignes.py` (8 cas) — n°379.
+- `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` et `tests_controle_jetons_couleurs.py`
+  (8 cas) — n°381.
+- `_outils/suivi_cle_378.py` → `docs/chantiers/SUIVI_CLE_378.md` (60 séquences).
+- `_outils/rapport_audit.py` : les trois mesures entrent dans l'audit hebdomadaire.
+- Skills nouveaux : `un-visuel-par-ecran`, `identite-visuelle-commune`, `moins-lire-voir-entendre`. Mis à jour :
+  `densite-lecture`, `voix-consignes`, `cadrage-cles-de-voute` (huit clés, questions 19 à 21, critère 6),
+  `qcm-aides-et-pieges` (un piège travaillé sur un exemple erroné), `situation-declenchante-ancree` (§ 1 bis :
+  l'accroche du quotidien des ados, la question avant l'explication, la capsule), `controle-qualite-lot`.
+- `_outils/METHODE.md` : la grille passe à huit clés.
+
+**Mesures de départ (05/12/2026).**
+- n°377 / n°378 : **904 mots visibles par séance** en médiane (7,1 min) ; **58 séances sur 195** au-delà de 1 200 mots,
+  50 au-delà de 10 min ; 45 % des blocs au-delà de 150 mots.
+- n°380 : **82 % des blocs de 60 mots et plus sans visuel visible** (881 sur 1 068) ; 78 % sans visuel non plus dans le
+  bloc d'avant.
+- n°379 : **0 consigne sur 559** s'écoute ; 9 pages ont une voix naturelle ; 1 ne parle qu'avec le navigateur.
+- n°381 : 412 pages ; 336 portent la palette (5 en variante claire), 76 non ; **107 écarts dans 48 pages** (42 n'ont
+  que la variante des champs de réponse) ; 568 couleurs écrites en dur, dont 367 isolées.
+
+**Vérifié** : `banc_densite_lecture.py` 10/10 (et rouge quand on casse la détection des conteneurs de schéma) ;
+`tests_controle_voix_consignes.py` 8/8 ; `tests_controle_jetons_couleurs.py` 8/8 ; les trois mesures sur tout le site ;
+`suivi_cle_378.py --ecrire` deux fois de suite, même sortie ; `registre_regles.py` sans doublon.
+**Non exécuté** : les contrôles Playwright (aucune page élève n'est touchée) ; Piper (absent de la session).
+
+**Touché (n°302)** : `_outils/` (trois outils et leurs bancs, `jetons/`, `suivi_cle_378.py`, `rapport_audit.py`,
+`METHODE.md`), `.claude/skills/` (trois créés, six mis à jour), `docs/chantiers/SUIVI_CLE_378.md`, `SKILLS_AUDIT.md`,
+ce journal. Aucune page élève.
+
+## 05/12/2026 — Mise en œuvre de la n°381 (en essai) : une couleur dit la même chose sur toutes les pages — 107 écarts → 0 (transversal : trois thèmes, `_outils`)
+
+**La demande.** Pascal (15 h 53) : les mises en œuvre « impérativement » pour tous les thèmes et toutes les séquences ;
+« carte blanche pour toutes les fusions ». Décision de l'audit prise le même jour : la palette du site est gelée
+(`_outils/jetons/palette.json`), les champs de réponse suivent la majorité, on corrige les générateurs (n°283).
+
+**Fait.**
+- Champs de réponse : `--input-bg #0b1b39 → #173666` et `--input-bd #2f5695 → #2e5d9f` dans les quatre sources qui
+  posaient la variante (`ateliers-representations/_generation/kit.css`, `atelier-planification/_generation/gabarit_style.css`,
+  `atelier-cao/_generation/gabarit_style.css`, `_outils/dnb_gabarit.html`) et dans les pages qu'elles engendrent ou
+  embarquent (69 fichiers, déclarations de ces deux jetons seulement).
+- Six palettes propres alignées sur la palette commune, dans leur `:root` seulement : `3e_C1.5`, `5e_C1.3`, les deux pages
+  de `4e_C1.4` (séquence et activité Bonus), la carte des représentations, le TP des algorigrammes de `4e_C6.2`.
+- `controle_jetons_couleurs.py` : la **dernière** déclaration d'un jeton compte, comme dans la cascade CSS.
+
+**Mesuré** : n°381, J1 **107 écarts dans 48 pages → 0** ; pages sans palette (76) et couleurs isolées (367) inchangées.
+
+**Vérifié** : les générateurs relancés après la correction (ateliers des représentations `build.py`, planification
+`build_atelier.py`, les quatre TP de CAO `build_tp.py`) ne changent rien de plus — et sur `main`, avant, `build.py`
+ne changeait rien non plus ; `controle_contraste_liens.mjs` sur les 69 pages : chaque lien se lit sur son fond ;
+`controle_axe.mjs`, page par page sur les 69 pages : aucune ne porte plus de défauts graves que la référence ;
+`tests_controle_jetons_couleurs.py` 8/8 ; captures à 390 px avant / après regardées (TP des algorigrammes,
+cybersécurité 4e, numérique 3e, atelier FAST 4e) : teintes voisines, rien de cassé.
+**Non exécuté** : les autres contrôles `.mjs` (seules des valeurs de couleur changent).
+
+**Touché (n°302)** : thème 1 (ateliers des représentations et leur source, séquences C1 à C3, carte des représentations),
+thème 2 (`4e_C4.1`, `5e_C4.1`, `3e_C6.2`, `4e_C6.2`), thème 3 (C7, C8, `3e_C9.2`, ateliers de planification et de CAO et
+leurs sources), `_outils/dnb_gabarit.html`, `_outils/controle_jetons_couleurs.py`, `docs/chantiers/SUIVI_CLE_378.md`,
+skill `identite-visuelle-commune`, ce journal.
+
+## 05/12/2026 — Les leçons du jour, passées à l'audit : règle d'or n°382 (Windows), le banc mesure les lettres des canvas, un outil pour les conflits des fichiers communs, le skill `labo-simulab` (transversal : `_outils`, les trois thèmes, `.claude/skills`)
+
+**La demande.** Pascal, après les labos SimuLab (#1109, #1110) : « si tu vois aussi des règles d'or, des clés de voûte
+et des skills que tu pourrais installer, tu as carte blanche » — puis : « issus de nos expériences, et par un audit ».
+Chaque incident du jour a donc été cherché dans tout le dépôt avant d'en tirer quoi que ce soit.
+
+**1. Windows — règle d'or n°382 (en vigueur).** *Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se
+tire d'une URL par `fileURLToPath`, jamais par `.pathname`.* L'expérience : SimuLab, installé chez Pascal, plantait
+(`C:\C:\…`). L'audit : le même idiome dans **13 scripts** du dépôt (dont `indices_creux.mjs`, `banc_editeur.mjs`,
+`tests_banc_python.mjs` dans `_outils/`, dix bancs du thème 2). Le balayage du 19/09/2026 en avait compté 12 « faux
+sous Windows », sans contrôle : ils étaient revenus (n°95). Les 13 sont corrigés ; `controle_chemins_windows.py`
+refuse désormais W1 (`.pathname` tiré de `import.meta.url`) et W2 (la garde `file://${process.argv[1]}`).
+Vérifié : 13 refus sur `main`, 0 après ; sortie 2 sur une racine vide ; trois des outils corrigés rejoués
+(`tests_3e_C4.8_billet.mjs` 5 / 5, `indices_creux.mjs` 76 QCM lus, `tests_banc_python.mjs` 25 / 25).
+
+**2. Les lettres des canvas.** L'expérience : au téléphone, les étiquettes du dessin SimuLab tombaient à 5 px, et
+seul l'œil l'a vu. L'audit : `banc_essai_predit.mjs` ne mesurait que le texte des SVG. Il mesure maintenant chaque
+lettre écrite dans un `<canvas>` du dessin, cadres compris (police × échelle du tracé × taille affichée), et refuse
+sous 10 px. Vérifié : le labo du sonar avec ses étiquettes remises au téléphone est refusé (« 5,1 px, « cm » ») ; tel
+qu'il est, accepté ; les 14 figures des 13 pages qui portent un essai : aucune refusée. Une seule autre page écrit dans
+un canvas (`4e_C4.1_book-train`, un losange de 75 px qui se pixellise exprès) : hors de cette mesure, pas un dessin d'essai.
+
+**3. Les conflits des fichiers communs — un outil, pas une règle.** L'expérience : trois conflits de journal dans la
+journée (chaque lot ajoute son entrée à la fin), et deux fusions de `nouveautes.json` et `index_complements.json` faites
+bloc par bloc, sorties illisibles. `_outils/resoudre_conflits_communs.py` résout, pendant une fusion comme pendant un
+rebasage : le journal (main d'abord, puis le lot ; refus si deux lots ont pris le même numéro au registre), les deux
+JSON (la version de main plus ce que le lot a ajouté, lu contre l'ancêtre commun), les fichiers engendrés (la version de
+main, puis régénérés). Banc : `tests_resoudre_conflits_communs.py`, de vrais conflits git dans un dépôt jetable, 18 / 18.
+
+**4. Les bancs qui prenaient le moteur pour un défaut.** L'expérience : le banc de `3e_C7.7` refusait le blanc
+« ________ » du moteur des essais prédits comme un « marqueur de gabarit non remplacé ». L'audit : le même motif dans
+**16 autres bancs** (thèmes 1 et 3) ; tous passent à `__[A-Z0-9][A-Z_0-9]*__` (un marqueur porte des lettres).
+Vérifié : `__TITLE__` toujours refusé, « ________ » non ; `tests_4e_C7.7_sequence.mjs` 43 / 43.
+
+**5. Le registre.** Les n°376 (03/12) et n°377 (05/12) avaient été posées dans leurs entrées sans passer par le
+tableau : elles y sont inscrites, avec la n°382.
+
+**6. Le skill `labo-simulab`** (`.claude/skills/`, au registre de `SKILLS_AUDIT.md`) : quand poser un labo, où (là où
+la séquence dit déjà la chose, n°348 ; sans refaire un essai voisin, n°208), la recette, et les pièges rencontrés.
+
+**7. Le papier des labos** (trouvé en livrant le labo suivant, la pince de `4e_C9.1`). L'expérience :
+`controle_impression.mjs`, qui lit tout le site, refusait les trois pages `Images/labo_*.html` — le lien de licence,
+noir à l'impression, posé sur le fond noir de l'écran (1,09 : 1). Personne ne l'avait passé sur les labos des PR #1109
+et #1110. L'audit : seules les pages SimuLab portent ce fond. Le gabarit `_outils/simulab/kit/index.html` passe la page
+en blanc, texte sombre, à l'impression ; le sonar et la casquette sont reconstruits (deux lignes de CSS en plus, rien
+d'autre). Le skill `labo-simulab` ajoute `controle_impression.mjs` à ses vérifications, et le piège du Bonus
+(`controle_bonus_corrige.py` lit une consigne « 1. … » comme un défi). Vérifié : le refus disparaît pour les deux labos.
+
+**Le numéro.** Réservée n°378 à l'ouverture de la PR, la règle Windows devient la **n°382** : la PR #1116, fusionnée
+entre-temps, a pris la n°378 (clé de voûte « Moins à lire, plus à voir et à entendre ») et les n°379 à 381. Le conflit
+du registre a été résolu à la main (deux lots, un même numéro : `resoudre_conflits_communs.py` le refuse, comme prévu).
+
+**Pas de clé de voûte nouvelle** : aucune leçon du jour ne change ce qu'apprend l'élève ; toutes portent sur la
+fabrique.
+
+**Ce qui a été touché (n°302).** `_outils/` : `controle_chemins_windows.py`, `resoudre_conflits_communs.py` et son
+banc (neufs), `essai_predit/banc_essai_predit.mjs` et son README, `simulab/README.md`, `qcm_aides/indices_creux.mjs`,
+`mode_mission/banc_editeur.mjs`, `banc_python/tests_banc_python.mjs`, `simulab/kit/index.html` (impression) ; thème 1 : un banc (`5e_C1.5`) ; thème 2 : dix
+bancs (chemins) ; thème 3 : quinze bancs (motif), `labo_sonar_mbot2.html` et `labo_casquette_impression.html` reconstruits ; `.claude/skills/labo-simulab/` ; `SKILLS_AUDIT.md` ; ce journal.
+
+**Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
+corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).

@@ -13,7 +13,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
 
-const ICI = path.dirname(new URL(import.meta.url).pathname);
+import { fileURLToPath } from 'node:url';
+const ICI = path.dirname(fileURLToPath(import.meta.url));
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ICI, 'banc_python.js'), 'utf8'), ctx);
 const B = ctx.BancPython;

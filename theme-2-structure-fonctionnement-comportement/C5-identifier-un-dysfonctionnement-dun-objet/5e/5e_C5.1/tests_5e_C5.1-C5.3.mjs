@@ -31,9 +31,9 @@
 import { chromium } from 'playwright';
 import path from 'node:path';
 import fs from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const ICI = path.dirname(new URL(import.meta.url).pathname);
+const ICI = path.dirname(fileURLToPath(import.meta.url));
 const SEQ = path.join(ICI, 'sequence_5e_C5.1-C5.3_depanner_lampadaire.html');
 const QCM = path.join(ICI, 'qcm_5e_C5.1-C5.3_depanner_lampadaire.html');
 

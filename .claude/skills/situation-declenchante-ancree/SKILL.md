@@ -41,6 +41,21 @@ d'une exploitation, régie d'un réseau de la ville du thème. L'élève devient
 l'expert·e qu'on sollicite. Jamais « imagine que… », jamais de problème
 abstrait sans commanditaire.
 
+### 1 bis. L'accroche du quotidien des ados, et la question avant l'explication (05/12/2026)
+Décision prise sur la carte blanche de Pascal (audit premium : ce qui marche chez les profs et les comptes de
+révision sur TikTok). La personne qui appelle à l'aide peut être **un ado** (un cousin, une joueuse, un livreur à
+scooter) et le problème venir de **sa vie** : « combien coûte une partie de 2 h sur ma console ? » pour calculer
+E = P × t ; « pourquoi mon chargeur chauffe ? » pour une conversion d'énergie. Toujours :
+- **la question avant l'explication** : l'élève fait une prévision écrite (n°374) avant de lire la réponse ; une
+  prévision fausse ne coûte rien ;
+- le lieu reste nommé et vrai (§ 2), en Martinique ou dans la ville du thème ;
+- aucune marque mise en avant pour elle-même : on nomme l'objet (« une console », « un téléphone »).
+
+**Capsule d'ouverture (facultative)** — format décidé le 05/12/2026 : 45 à 60 secondes ; une seule question, posée dans
+les cinq premières secondes ; tutoiement ; la voix Piper choisie par Pascal (jamais la sienne), sous-titres à l'image ;
+pas de musique ni de bruitage (cohérence) ; elle finit sur la question à laquelle la séquence répond, jamais sur la
+réponse. Fabrication : `remotion-film-pedagogique`. Pilote : `3e_C9.2`, la station d'alerte cyclonique.
+
 ### 2. Ancrer dans un lieu nommé, avec des faits vrais
 - Thème 2 : commune, quartier ou établissement de Martinique nommés, avec
   un fait vérifiable (relief, saison cyclonique, sargasses, vigilance
