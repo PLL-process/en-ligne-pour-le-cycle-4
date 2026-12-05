@@ -630,3 +630,12 @@ cote. Il décrit maintenant ce qu'on voit : le profil fermé et teinté, contre 
 **Laissé dans le compte** : l'onglet `Presse-papier.zip` du document « Dé sur sa pointe — Camille », créé le
 04/12/2026 à 5 h 37 (il n'est pas de cette séance : il était là à l'ouverture). L'onglet d'essai `Presse-papier.stl`
 de cette séance est supprimé ; les deux documents sont dans l'état où ils ont été trouvés.
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`, posé par `_generation/build_tp.py`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-de-coupe` (`tp_5e_de_calottes.html`, palier 6) | l'ancien point (Ø10, fond plat) et la calotte (Ø10,54, fond rond), de face puis en coupe, à la même échelle ; cotes reprises de `coupe_calotte_5e.svg` et de `_generation/de_55_calottes.py` | `_generation/essais_predits/ep-de-coupe.ep` |
+| `#ep-socle-volume` (`tp_4e_socle_assemblage.html`, palier 9) | la pointe du dé (arrondi Rde = C/φ⁴ ≈ 8 mm) enfoncée de 5 mm dans le socle, en coupe simplifiée par le plan de symétrie ; la zone commune ; la loupe du jeu de 0,25 mm. Volumes (559 et 636 mm³) repris du « Côté maths » du palier | `_generation/essais_predits/ep-socle-volume.ep` |

@@ -1,0 +1,123 @@
+<figure class="ep" id="ep-socle-volume" data-ep-tp="TP de prise en main (n°81) : on prévoit ce que fera le Booléen d'Onshape ; les deux étapes qui suivent, dans le logiciel, tiennent lieu de réponse.">
+  <figcaption class="ep-titre">🔬 Quel volume va disparaître&nbsp;?</figcaption>
+  <div class="ep-scene">
+    <svg viewBox="0 0 300 230" role="img" aria-labelledby="epsvT epsvD" data-loupe="non">
+      <title id="epsvT">La pointe du dé enfoncée dans le dessus du socle, vue en coupe</title>
+      <desc id="epsvD">Une coupe par le milieu du dé et du socle, de près. En haut, le dé posé sur sa pointe arrondie ; en bas, le socle. La pointe s'enfonce de 5 millimètres dans le socle : cette zone commune est hachurée. Selon le réglage du Booléen, c'est le socle qui perd cette zone (il garde un creux), ou le dé (il perd sa pointe).</desc>
+      <style>
+        #ep-socle-volume .t{fill:#e4eaf5;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-socle-volume .de{fill:#8a6a1e;stroke:#ffd66b;stroke-width:2}
+        #ep-socle-volume .socle{fill:#3a4566;stroke:#c9d3ee;stroke-width:2}
+        #ep-socle-volume .zone{fill:url(#epsvH);stroke:#ff7b88;stroke-width:2.5}
+        #ep-socle-volume .cadre{fill:none;stroke:#9bbefc;stroke-width:1.5}
+        @media print{#ep-socle-volume .t{fill:#000}#ep-socle-volume .de{fill:#f3e3b5;stroke:#7a5200}#ep-socle-volume .socle{fill:#dde3ef;stroke:#333}}
+      </style>
+      <defs>
+        <clipPath id="epsvFenetre"><rect x="8" y="8" width="284" height="214"/></clipPath>
+        <pattern id="epsvH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(255,123,136,.25)"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ff7b88" stroke-width="2.5"/></pattern>
+      </defs>
+      <!-- 9 unités = 1 mm. Coupe par le plan de symétrie qui contient la grande diagonale : demi-angle 39,2°, pointe arrondie
+           de rayon Rde = C/φ⁴ ≈ 8,03 mm, enfoncée de 5 mm (penetr) sous le dessus du socle (y = 130). Ouverture ≈ 15,8 mm.
+           Dessin simplifié : la vraie empreinte porte aussi les arrondis des trois arêtes. -->
+      <g clip-path="url(#epsvFenetre)">
+        <path id="epsvSocle" class="socle" d="M8 130H292V222H8Z"/>
+        <g id="epsvDe">
+          <path id="epsvDeForme" class="de" d="M-35.3 -10.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L335.3 -10.0 Z"/>
+        </g>
+        <!-- l'étiquette ne monte pas avec le dé : à y = 62, elle reste dans sa matière, soulevé ou non -->
+        <text id="epsvDeNom" class="t" x="150" y="62">Dé · l'outil</text>
+        <path id="epsvZone" class="zone" d="M79.0 130.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L221.0 130.0 Z"/>
+        <text id="epsvSoNom" class="t" x="150" y="206">Socle · la cible</text>
+      </g>
+      <rect class="cadre" x="8" y="8" width="284" height="214" rx="4"/>
+    </svg>
+    <div id="epsvLoupe">
+      <p class="epsv-loupe-titre">🔍 La loupe, au bord du creux : le jeu, très agrandi</p>
+      <svg viewBox="0 0 300 122" role="img" aria-labelledby="epsvLT" data-loupe="non">
+        <title id="epsvLT">Le dé et la paroi du creux, très agrandis : l'écart entre les deux est le jeu</title>
+        <style>
+          #epsvLoupe .t{fill:#e4eaf5;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #epsvLoupe .c{fill:#ffd66b;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          @media print{#epsvLoupe .t{fill:#000}#epsvLoupe .c{fill:#7a5200}}
+        </style>
+        <defs><marker id="epsvP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker></defs>
+        <text class="t" x="70" y="26">dé</text><text class="t" x="254" y="26">socle</text>
+        <text id="epsvJeuNom" class="c" x="158" y="26">aucun jeu</text>
+        <rect class="de" x="10" y="40" width="130" height="76" fill="#8a6a1e" stroke="#ffd66b" stroke-width="2"/>
+        <line id="epsvAncienne" x1="140" y1="40" x2="140" y2="116" stroke="#c9d3ee" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <rect id="epsvParoi" x="140" y="40" width="150" height="76" fill="#3a4566" stroke="#c9d3ee" stroke-width="2"/>
+        <line id="epsvCote" x1="141" y1="78" x2="169" y2="78" stroke="#ffd66b" stroke-width="2" marker-start="url(#epsvP)" marker-end="url(#epsvP)"/>
+      </svg>
+    </div>
+    <style>
+      #ep-socle-volume .ep-scene{max-width:520px}
+      #ep-socle-volume .ep-scene svg{display:block;width:100%;height:auto}
+      #ep-socle-volume .epsv-loupe-titre{margin:8px 0 4px;font-weight:700}
+    </style>
+  </div>
+  <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. La pointe du dé s'enfonce de 5&nbsp;mm dans le socle. Outil le dé, cible le socle : le socle perd la zone commune et garde un creux. Outil le socle, cible le dé : c'est la pointe du dé qui disparaît. Avec un décalage de 0,25&nbsp;mm, le creux s'élargit de 0,25&nbsp;mm tout autour ; le dé garde sa taille.</p>
+  <input type="hidden" id="ep-socle-volume-memoire" data-ep-memoire>
+  <div class="ep-panneau"></div>
+</figure>
+<script>
+(function () {
+  var f = document.getElementById("ep-socle-volume");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  var FORME = {
+    entier: "M-35.3 -10.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L335.3 -10.0 Z",
+    tronque: "M-35.3 -10.0 L79.0 130.0 H221.0 L335.3 -10.0 Z"
+  };
+  var SOCLE = {
+    plein: "M8 130H292V222H8Z",
+    creux: "M8 130 H79.0 L94.1 148.5 A72.2 72.2 0 0 0 205.9 148.5 L221.0 130 H292 V222 H8 Z"
+  };
+  EssaiPredit(f, {
+    cle: "atelier-cao:essai-socle-volume",
+    fin: "Les essais sont faits. À toi, dans Onshape : le Booléen, juste en dessous.",
+    depart: {outil: "de", lev: 0, creux: false, tronque: false, zone: false, loupe: false, jeu: false},
+    imprimer: {outil: "de", lev: 40, creux: true, tronque: false, zone: false, loupe: true, jeu: true},
+    appliquer: function (s) {
+      $("epsvDe").setAttribute("transform", s.lev ? "translate(0," + (-s.lev) + ")" : "");
+      $("epsvDeForme").setAttribute("d", s.tronque ? FORME.tronque : FORME.entier);
+      $("epsvSocle").setAttribute("d", s.creux ? SOCLE.creux : SOCLE.plein);
+      $("epsvZone").style.display = s.zone ? "" : "none";
+      $("epsvDeNom").textContent = s.outil === "de" ? "Dé · l'outil" : "Dé · la cible";
+      $("epsvSoNom").textContent = s.outil === "de" ? "Socle · la cible" : "Socle · l'outil";
+      $("epsvLoupe").hidden = !s.loupe;
+      $("epsvParoi").setAttribute("x", s.jeu ? 170 : 140);
+      $("epsvParoi").setAttribute("width", s.jeu ? 120 : 150);
+      $("epsvAncienne").style.display = s.jeu ? "" : "none";
+      $("epsvCote").style.display = s.jeu ? "" : "none";
+      $("epsvJeuNom").textContent = s.jeu ? "jeu : 0,25 mm" : "aucun jeu";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Booléen, onglet Soustraire. Outils : le Dé. Cibles : le Socle. « Conserver les outils » est coché.",
+       depart: {outil: "de", lev: 0, creux: false, tronque: false, zone: false, loupe: false, jeu: false},
+       question: "quelle matière va disparaître ?", choix: ["Le morceau du socle où entre la pointe", "La pointe du dé", "Le dé tout entier"], juste: 0,
+       etapes: [
+         {etat: {zone: true}, texte: "La zone hachurée : la pointe du dé et le socle s'y chevauchent, sur 5 mm de profondeur. Environ 559 mm³."},
+         {etat: {zone: false, creux: true, lev: 40}, texte: "Soustraire : la cible, le socle, perd la zone commune. Le dé se soulève, entier : « Conserver les outils » l'a gardé."}],
+       constat: "La cible perd la matière commune ; l'outil sert d'emporte-pièce. Le socle garde un creux à la forme de la pointe.",
+       regarde: "Lis les deux étiquettes : laquelle des deux pièces est la cible ?"},
+      {titre: "Essai 2", reglage: "On inverse les deux mots. Outils : le Socle. Cibles : le Dé.",
+       depart: {outil: "socle", lev: 0, creux: false, tronque: false, zone: false, loupe: false, jeu: false},
+       question: "quelle matière va disparaître ?", choix: ["Le morceau du socle où entre la pointe", "La pointe du dé", "Le dé tout entier"], juste: 1,
+       etapes: [
+         {etat: {zone: true}, texte: "La même zone commune, hachurée. Mais cette fois, la cible, c'est le dé."},
+         {etat: {zone: false, tronque: true, lev: 40}, texte: "Soustraire : c'est le dé qui perd la zone commune. Sa pointe est rabotée à plat ; le socle reste plein."}],
+       constat: "Les mots « outil » et « cible » décident de la pièce entamée : la même zone disparaît, mais pas de la même pièce.",
+       regarde: "Compare avec l'essai 1 : la zone hachurée est la même, la pièce cible a changé."},
+      {titre: "Essai 3", reglage: "Retour au bon réglage (outil le Dé, cible le Socle), avec « Décalage » : 0,25 mm. La loupe montre le bord du creux.",
+       depart: {outil: "de", lev: 0, creux: true, tronque: false, zone: false, loupe: true, jeu: false},
+       question: "avec ce décalage, quelle pièce change de dimensions pour que le dé entre plus facilement ?", choix: ["Le dé : il grossit de 0,25 mm", "Le creux du socle : 0,25 mm plus large tout autour", "Les deux pièces"], juste: 1,
+       etapes: [
+         {etat: {}, texte: "Sans décalage, la paroi du creux colle au dé. Une fois imprimés, les deux pièces forceraient l'une contre l'autre."},
+         {etat: {jeu: true}, texte: "Avec 0,25 mm : la paroi du creux s'écarte de 0,25 mm. Le bord du dé, lui, n'a pas bougé."},
+         {etat: {lev: 40}, texte: "Le dé se soulève : il a gardé sa taille. Le creux passe d'environ 559 à 636 mm³ : c'est le socle qui perd un peu plus de matière."}],
+       constat: "Le décalage grossit le dé le temps de creuser seulement : le creux est plus large de 0,25 mm, le dé reste à ses cotes.",
+       regarde: "Dans la loupe, suis le bord du dé, puis la paroi du socle : lequel des deux a bougé ?"}
+    ]
+  });
+})();
+</script>

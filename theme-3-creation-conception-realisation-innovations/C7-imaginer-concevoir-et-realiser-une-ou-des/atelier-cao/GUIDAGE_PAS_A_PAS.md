@@ -103,6 +103,16 @@ voyait l'objet fini qu'au dernier palier. Il prend une `image` de `Images/`, un 
 comme `SOURCES_MEDIAS.md` ; `titre` remplace l'intitulé. L'image ne s'imprime pas : sur le
 papier, l'objet fini reste au dernier palier, et la mise en page ne bouge pas.
 
+Le champ `essai_predit` d'un palier (facultatif, 05/12/2026, audit ChatGPT des animations) pose,
+avant les étapes, un **essai prédit** : l'élève prévoit ce que fera le logiciel, le voit en
+dessin, puis le fait dans Onshape (n°374). Il prend l'identifiant d'une source écrite à la main,
+`_generation/essais_predits/<id>.ep` ; le générateur pose aussi le moteur commun
+(`_outils/essai_predit/`). La figure porte `data-ep-tp="<raison>"` : un TP de prise en main ne
+pose pas de question de cours (n°81), et c'est le geste suivant, dans le logiciel, qui répond —
+le générateur refuse une source sans cet attribut, `verif_guidage.py` le vérifie (n°374).
+Exemples : le dé de 5e (palier 6, « Voir en coupe »), le socle de 4e (palier 9, « Quel volume
+va disparaître ? »).
+
 ---
 
 ## 4. Le critère de réussite, et comment on le mesure

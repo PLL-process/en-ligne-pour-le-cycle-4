@@ -150,3 +150,11 @@ Les captures de l'Explorateur de fichiers (`geste_vitta_4b`, `4c`, `4d`, `4e`) s
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_regle_essais_arrosage.svg` | La règle d'arrosage avec sa plage horaire, et le tableau des six essais (H, heure, ce que vise chacun) — sans ce que fait la pompe. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C9.1.json`, lui-même LU dans la séquence (pseudo-code de la correction de l'activité 2, tableau d'essais de l'activité 4) par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q9, q21 |
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-jardin-memoire` | le chronogramme de deux journées imaginées pour l'essai (30 → 40 % et 50 → 40 %), les seuils 35 et 45 %, la bande « on ne change rien » et l'état de la pompe à chaque mesure | `_generation/essais_predits/ep-jardin-memoire.ep` |

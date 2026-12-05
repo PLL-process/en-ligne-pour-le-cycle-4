@@ -41543,3 +41543,40 @@ prévision, joué en temps réel, ne dit plus « Ta prévision est notée » ; l
 Et la règle n°31, oubliée dans #1095 : chaque question écrite d'un essai reçoit sa **version étayée** (« 🪜 des phrases à
 compléter », même niveau attendu) ; `controle_essai_predit.py` l'exige désormais. Vu par le banc de `5e_C2.1`, qui
 compte une version étayée par zone de rédaction.
+
+## 05/12/2026 (thème 3) — Quatre essais prédits de l'audit ChatGPT : le jardin, le mBot2, le dé, le socle
+
+**La demande.** La suite de l'audit ChatGPT des animations (Pascal, 04/12/2026 : « installe tout et effectue les
+modifications »), pour le thème 3. Le moteur commun `_outils/essai_predit/` (#1095, #1097) sert tel quel.
+
+- `4e_C9.1`, séance 3, après l'activité 5 — **À 40 %, la pompe est-elle allumée ou éteinte ?** Deux journées imaginées
+  pour l'essai, 30 → 40 % puis 50 → 40 %, rejouées mesure par mesure sur le chronogramme (seuils 35 et 45 %, bande
+  « on ne change rien », état de la pompe à chaque mesure). L'état de la pompe à 40 % reste un « ? » tant que l'élève
+  n'a pas prévu. Question écrite : pourquoi la même humidité donne deux états (la mémoire de l'hystérésis).
+  L'activité 5 garde sa pompe pas à pas : l'essai la prolonge, il ne la refait pas (n°208).
+- `3e_C9.1`, TP mBot2, séance 2, après A7 — **14, 15, 16 cm : le robot s'arrête-t-il ?** L'extrait du programme d'A7,
+  la ligne lue surlignée avec sa réponse (« 15 < 15 ? faux »), le robot vu de dessus devant un mur. Question écrite :
+  pourquoi il avance à 15 cm pile, et quoi changer si le cahier des charges veut qu'il s'arrête aussi à 15 cm
+  (`<=` ; `SEUIL = 16` arrêterait aussi à 15,5 cm). Le TP rend ses champs gardés au chargement (`rendreChamps`, à
+  l'évènement `load`) : l'essai démarre juste après, sinon il lisait sa mémoire encore vide.
+- Atelier CAO, TP « le dé, en mieux » (5e), palier 6 — **Même angle, deux points, et « Voir en coupe »** : de face,
+  Ø10 contre Ø10,54, presque rien ; en coupe, même profondeur (1,5 mm), fond plat contre fond rond.
+- Atelier CAO, TP « le dé sur sa pointe » (4e), palier 9, avant le Booléen — **Quel volume va disparaître ?** La pointe
+  arrondie du dé enfoncée de 5 mm, en coupe simplifiée ; outil le Dé, cible le Socle, puis l'inverse ; puis la loupe du
+  jeu de 0,25 mm : c'est le creux qui s'élargit, le dé garde ses cotes.
+
+**Dans un TP de prise en main** (n°81), pas de question de cours : la figure porte `data-ep-tp="<raison>"`, les
+prévisions portent sur ce que fera Onshape, et les étapes qui suivent, dans le logiciel, répondent. `build_tp.py` lit
+un champ `essai_predit` par palier (la source `_generation/essais_predits/<id>.ep`), refuse une source sans
+`data-ep-tp`, et pose le moteur ; `verif_guidage.py` le vérifie (n°374) ; `GUIDAGE_PAS_A_PAS.md` le documente ; les
+empreintes du manifeste sont recalculées (`verif_chaine.py` vert). La 3D (three.js, `<model-viewer>`) n'est pas
+utilisée : une coupe 2D montre ici ce que la 3D cacherait (le volume commun), et reste lisible au téléphone et sur
+papier.
+
+**Durée.** Le jardin passe à 168 min déclarées pour 3 × 55 min (−3 min, `mesurer_temps_seances.py`) : laissé à Pascal.
+
+**Vérifié** : contrôle des essais (9 pages, 10 figures) et banc des essais (4 figures, 1 280 et 390 px, rechargement,
+impression) ; bancs des pages (jardin 169/169 et 34/34, mBot2 104/104) ; page ouverte à 390 px (le seul défaut, un
+tableau de rôles de l'activité 5 du jardin, est déjà sur `main`) ; axe-core, schémas, hors ligne, impression,
+consignes, aération, code coloré, effacement, squelette, mode mission. **Non vérifié** : un vrai téléphone, Safari,
+un élève.

@@ -107,6 +107,15 @@ def controler(f: pathlib.Path):
       "le TP n'évalue aucune notion" if not quest
       else "%d marque(s) d'évaluation trouvée(s) : un TP d'outil n'évalue pas la notion" % len(quest))
 
+    # n°81 et n°374 — un essai prédit, dans un TP, fait prévoir ce que fera le logiciel, sans question de cours : sa
+    # figure le dit (data-ep-tp="<raison>") ; le contrôle n°81 ci-dessus refuse déjà toute zone de réponse (05/12/2026)
+    figures = re.findall(r'<figure class="ep"[^>]*>', sans_code)   # hors du moteur, dont les commentaires citent la balise
+    sans_raison = [fg for fg in figures if not re.search(r'data-ep-tp="[^"]{20,}"', fg)]
+    if figures:
+        r("n°374", "essai prédit sans question de cours", not sans_raison,
+          "%d essai(s) prédit(s), chacun dit pourquoi il se passe de question écrite" % len(figures) if not sans_raison
+          else "%d essai(s) prédit(s) sans data-ep-tp=\"<raison>\"" % len(sans_raison))
+
     # n°82 — récompense finale
     der = paliers[-1] if paliers else ""
     recomp = "recompense" in der
@@ -123,7 +132,7 @@ def controler(f: pathlib.Path):
 
 PERIMETRE = """
 PÉRIMÈTRE DE CE CONTRÔLE
-  Vérifié mécaniquement : n°72 · n°73 · n°74 · n°75 · n°76 · n°77 · n°78 · n°79 · n°80 · n°81 · n°82
+  Vérifié mécaniquement : n°72 · n°73 · n°74 · n°75 · n°76 · n°77 · n°78 · n°79 · n°80 · n°81 · n°82 · n°374 (essais prédits)
   NON couvert : la justesse des gestes décrits (le bouton existe-t-il vraiment, est-il
   au bon endroit dans cette version du logiciel), la qualité des captures, la durée
   réelle en classe, et le seul critère qui compte : combien d'élèves ont eu besoin
