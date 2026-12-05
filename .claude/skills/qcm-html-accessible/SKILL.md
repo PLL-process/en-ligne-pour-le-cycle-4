@@ -70,6 +70,11 @@ hasard. Détail : skill `reprise-espacee`, § 4. **Posé le 22/11/2026 sur les 7
 `python3 _outils/poser_entrainement_melange.py` (idempotent ; `--verifier` sort à 1 si un QCM ne l'a pas) ; un QCM neuf
 le reçoit en relançant l'outil, et le gabarit des ateliers (`gabarit_qcm.tpl`) le porte déjà.
 
+**Le compteur dit la place dans la liste en cours** (04/12/2026, audit externe du 01/12) : « Question 3 / 10 · n° 7 de la
+banque » en mode « 10 questions », mélangé, erreurs, piège ; « Question 7 / 30 » en parcours complet. Posé sur les 76 QCM
+du gabarit et sur `gabarit_qcm.tpl` par `python3 _outils/poser_compteur_sous_liste.py` (idempotent ; `--verifier` sort à 1
+si un QCM ne l'a pas) ; `node _outils/banc_compteur_qcm.mjs` le joue sur chaque QCM. Un QCM neuf le reçoit en relançant l'outil.
+
 ## Deux portes avant de livrer une question (veille du 15/11/2026)
 
 Idée prise de `anthropics/k12-teacher-skills` (skill `k12-check-for-understanding`, Apache 2.0), réécrite ici de

@@ -403,13 +403,16 @@ function lire(){
   try { M = JSON.parse(brut || "null"); } catch (e) { M = null; } if (!M || M.v !== 1) M = { v:1, on:DEFAUT, k:{}, essais:{}, etoiles:{}, fait:{} };
   /* une mémoire réduite au choix d'affichage (celle d'une page sans bouton d'effacement) se complète : lue telle quelle,
      elle arrêtait le mode au premier écran (« M.k » absent) */
-  ["k", "essais", "etoiles", "fait", "erreurs", "loin"].forEach(function(c){ if (!M[c] || typeof M[c] !== "object") M[c] = {}; });
+  ["k", "essais", "etoiles", "fait", "erreurs", "loin", "vus"].forEach(function(c){ if (!M[c] || typeof M[c] !== "object") M[c] = {}; });
   if (!garde){ var t = null; try { t = JSON.parse(sessionStorage.getItem(CLE) || "null"); } catch (e) {}
-    M = { v:1, on:M.on, k:(t && t.k) || {}, essais:{}, erreurs:{}, etoiles:{}, fait:{}, loin:(t && t.loin) || {} }; if (t && t.ici) M.ici = t.ici; } }
+    M = { v:1, on:M.on, k:(t && t.k) || {}, essais:{}, erreurs:{}, etoiles:{}, fait:{}, loin:(t && t.loin) || {}, vus:(t && t.vus) || {} }; if (t && t.ici) M.ici = t.ici; }
+  /* `vus` : les écrans réellement ouverts, par séance (04/12/2026). Une mémoire d'avant ne les a pas : on y tient pour
+     ouverts tous les écrans jusqu'au plus loin atteint, comme la barre les montrait — rien ne s'éteint chez l'élève. */
+  Object.keys(M.loin).forEach(function(p){ if (!M.vus[p]){ var o = {}; for (var i = 0; i < M.loin[p]; i++) o[i] = 1; M.vus[p] = o; } }); }
 /* `vu` : la page a déjà enregistré quelque chose depuis que la mission tient ses comptes. Sa sauvegarde disparue ensuite,
    c'est « Effacer ma sauvegarde » : on le distingue ainsi d'une page où l'élève n'a encore rien enregistré. */
 function ecrire(){ try { if (typeof KEY === "string" && localStorage.getItem(KEY) !== null) M.vu = true; localStorage.setItem(CLE, JSON.stringify(garde ? M : { v:1, on:M.on }));
-  if (!garde) sessionStorage.setItem(CLE, JSON.stringify({ k:M.k, loin:M.loin, ici:M.ici })); } catch (e) {} }
+  if (!garde) sessionStorage.setItem(CLE, JSON.stringify({ k:M.k, loin:M.loin, vus:M.vus, ici:M.ici })); } catch (e) {} }
 function etoiles(n){ var s = ""; for (var i = 1; i <= 3; i++) s += ET.replace("{on}", i <= n ? " on" : ""); return '<span class="ms-etoiles" role="img" aria-label="' + n + " étoile" + (n > 1 ? "s" : "") + ' sur 3">' + s + "</span>"; }
 /* prévenir la page qu'une réponse a changé, comme le ferait un appui : l'événement part du bouton radio coché (c'est
    lui que certaines pages écoutent pour sauvegarder), ou du groupe quand plus rien n'est coché */
@@ -1029,10 +1032,13 @@ function parties(seul){ var t = []; Object.keys(parPanneau).forEach(function(id)
    un écrit s'allume une fois écrit. Jamais selon que la réponse est juste : la barre ne trahit rien.
    Audit du 17/11/2026 : « la barre emploie "fait" pour un écran visité, le tableau de bord "validé" pour une activité
    réussie ; un élève peut croire avoir réussi ». Un écran allumé se dit donc « vu », « vérifié » ou « écrit », et il
-   s'allume dans la couleur neutre de la page : le vert reste aux étoiles, qui seules disent la réussite. */
+   s'allume dans la couleur neutre de la page : le vert reste aux étoiles, qui seules disent la réussite.
+   Audit externe du 01/12/2026 (décision de Pascal du 03/12, « 1a ») : un saut de l'écran 1 à l'écran 6, par la barre,
+   annonçait « vu » les écrans 2 à 5, jamais ouverts. « Dépassé » ne suffit donc plus : un écran sans question s'allume
+   s'il a été OUVERT (M.vus, par séance) et dépassé. En avançant écran par écran, rien ne change. */
 function textes(e){ var q = "textarea,input[type=text],input[type=number],input:not([type])", o = []; e.n.forEach(function(n){ if (!n.matches) return; if (n.matches(q)) o.push(n); $$(q, n).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); return o; }
 function etatPas(e, j){
-  var passe = j < (M.loin[panneau.id] || 0);
+  var passe = j < (M.loin[panneau.id] || 0) && !!(M.vus[panneau.id] || {})[j];
   if (e.t !== "partie") return passe ? "fait" : "";
   if (M.fait[e.id]) return "fait";
   var avec = e.champs.filter(function(f){ return cle(f) !== undefined; });
@@ -1146,7 +1152,7 @@ function montrer(haut){
   if (G.lecture) D.body.classList.toggle("ms-suite", k > 0);
   /* TP à phases : un écran fait des cartes rattachées (hors de la phase) ne montre pas la phase vide autour */
   if (G.phases) panneau.classList.toggle("ms-cache", !s.n.some(function(n){ return panneau.contains(n); }));          // passé le premier écran, la question de la page et sa barre d'outils attendent
-  M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k);
+  M.loin[panneau.id] = Math.max(M.loin[panneau.id] || 0, k); (M.vus[panneau.id] = M.vus[panneau.id] || {})[k] = 1;
   barre(); M.k[panneau.id] = k; ecrire(); niveaux();
   /* l'écran qui ouvre la séquence commence par son ouverture dépliée — « 🎯 Avant de commencer : trois choses à lire »
      (n°337), la situation, la problématique — et non par la tête de la mission, plus bas : l'élève lit avant de faire
@@ -1413,7 +1419,7 @@ function init(){
   /* « Effacer ma sauvegarde » : la page retire sa clé (ou vide tout) puis se recharge. Certaines pages réécrivent leur clé
      dès le chargement, avant ce script : le geste d'effacer est donc repéré au moment où il a lieu (marque de session). */
   var efface = false; try { efface = sessionStorage.getItem("mission:efface") === "1"; sessionStorage.removeItem("mission:efface"); } catch (e) {}
-  try { if (efface || (typeof KEY === "string" && localStorage.getItem(KEY) === null && (M.vu || Object.keys(M.etoiles).length || Object.keys(M.fait).length || Object.keys(M.k).length || Object.keys(M.erreurs).length))){ M = { v:1, on:((efface || M.vu) ? DEFAUT : M.on), k:{}, essais:{}, erreurs:{}, etoiles:{}, fait:{}, loin:{} }; ecrire(); } } catch (e) {}
+  try { if (efface || (typeof KEY === "string" && localStorage.getItem(KEY) === null && (M.vu || Object.keys(M.etoiles).length || Object.keys(M.fait).length || Object.keys(M.k).length || Object.keys(M.erreurs).length))){ M = { v:1, on:((efface || M.vu) ? DEFAUT : M.on), k:{}, essais:{}, erreurs:{}, etoiles:{}, fait:{}, loin:{}, vus:{} }; ecrire(); } } catch (e) {}
   chrome();
   /* la séance change (onglet, bouton « séance suivante », lien vers une ancre) : le mode suit le panneau ouvert */
   function suivre(){ if (actif && panneauActif() !== panneau) synchroniser(); }
@@ -1431,18 +1437,20 @@ function init(){
   });
   var suite = false; try { suite = sessionStorage.getItem("mission:suite") === "1"; sessionStorage.removeItem("mission:suite"); } catch (e) {}
   if (M.on || suite) entrer();
-  /* un document à lire ouvert par « page.html#ancre » (la séquence renvoie au lexique par « #seance-s2 ») : l'écran de
-     l'ancre, et l'ancre en haut, sous la barre */
-  if (G.lecture){
-    var versAncre = function(nom){
-      var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
-      if (!actif || !but || !panneau || !panneau.contains(but)) return;
-      for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)); })){
-        aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
-    };
-    if (location.hash.length > 1) versAncre(location.hash.slice(1));
-    window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
-  }
+  /* une page ouverte par « page.html#ancre » : l'écran de l'ancre, et l'ancre en haut, sous la barre. D'abord pour les
+     documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
+     page : le TP de 4e renvoie au TP de 5e par « tp_5e_de_onshape.html#palier-2 », et l'élève qui avait déjà ouvert ce TP
+     retrouvait son écran 1 (audit externe du 01/12/2026). L'ancre d'une séance entière (le panneau lui-même, ou ce qui
+     le contient) ne déplace rien : la séance garde l'écran où l'élève s'était arrêté. */
+  var versAncre = function(nom){
+    var but = null; try { but = D.getElementById(decodeURIComponent(nom)); } catch (e) {}
+    if (!actif || !but || !panneau || but === panneau || !panneau.contains(but)) return;
+    if (!G.lecture && but.getClientRects().length) return;          // déjà à l'écran (un lien « Aller au contenu ») : le navigateur y mène seul
+    for (var j = 0; j < ecrans.length; j++) if (ecrans[j].n.some(function(n){ return n === but || (n.contains && n.contains(but)) || (!G.lecture && but.contains(n)); })){
+      aller(j); try { but.scrollIntoView({ block:"start" }); window.scrollBy(0, -((parseFloat(tete.style.top) || 44) + tete.offsetHeight + 10)); } catch (e) {} return; }
+  };
+  if (location.hash.length > 1) versAncre(location.hash.slice(1));
+  window.addEventListener("hashchange", function(){ if (location.hash.length > 1) versAncre(location.hash.slice(1)); });
 }
 if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })();
