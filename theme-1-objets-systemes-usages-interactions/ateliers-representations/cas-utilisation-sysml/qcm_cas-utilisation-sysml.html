@@ -803,7 +803,11 @@ function montrerEcran(quel){
 function rendreQuestion(){
   const i=etat.courante, Q=QUESTIONS[i];
   $("qComp").textContent=COMP_LABELS[Q.c]+"  ·  notion : "+Q.n;
-  $("qNum").textContent=i+1; $("qTot").textContent=N;
+  { /* le compteur dit la place dans la liste en cours (04/12/2026) : « Question 3 / 10 · n° 7 de la banque » */
+    const l=listeActive(), p=l.indexOf(i), sous=!!etat.sousListe&&p>=0;
+    $("qNum").textContent=sous?p+1:i+1; $("qTot").textContent=sous?l.length:N;
+    let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
+    s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
   if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }

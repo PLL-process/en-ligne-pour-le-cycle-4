@@ -168,6 +168,7 @@ après, sur les 5 pages qui portent un éditeur).
 | `enrichir.py` | écrit dans une page le pourquoi des erreurs et les réponses leurres, depuis `mission_<lot>.json` |
 | `tests_enrichir.py` | banc de `enrichir.py` : un leurre ajouté, l'outil relancé sans rien changer, une infobulle de sigle posée après coup dans une légende gardée à l'octet près (22/11/2026) |
 | `banc_defaut.mjs` | sur **toute** page qui porte le bloc, en navigateur d'élève : elle s'ouvre en mission, se quitte et s'en souvient, revient en mission une fois la sauvegarde effacée, s'imprime entière ; sans bouton d'effacement, le navigateur ne garde que le choix d'affichage |
+| `banc_ancre.mjs` | sur deux TP de l'atelier CAO, en navigateur d'élève : une page ouverte par « page.html#ancre » montre l'écran de l'ancre (A1 à A5) ; un écran sans question ne s'annonce « vu » que s'il a été ouvert, pas seulement dépassé par un saut dans la barre (B1 à B4) ; une mémoire d'avant le 04/12/2026 garde sa barre allumée (B5) |
 | `../controle_mode_mission.py` | chaque document élève porte le bloc, celui de la source, une fois (M1 à M4) ; `../tests_controle_mode_mission.py` l'éprouve |
 
 ## Poser le mode mission sur une séquence

@@ -194,7 +194,7 @@ mesure, à citer dans le rapport ; banc `tests_controle_mouvement.py`.
 - **Les bancs des sous-dossiers de `_outils/`**, qui ne s'appellent pas `controle_*` et qu'une boucle sur
   `_outils/controle_*.py` ne lance donc pas (22/11/2026 : deux refus vus seulement après la fusion de #886) :
   `node _outils/qcm_aides/banc_aides.mjs <qcm.html>` · `python3 _outils/impression_papier/banc_papier.py <dossier>` ·
-  `node _outils/mode_mission/banc_generique.mjs <page>` (et `banc_editeur`, `banc_barre`, `banc_defaut`) ·
+  `node _outils/mode_mission/banc_generique.mjs <page>` (et `banc_editeur`, `banc_barre`, `banc_defaut`, `banc_ancre`) ·
   `node _outils/banc_effacement.mjs <pages>` · `python3 _outils/banc_loupe.py <dossier>` · `python3 _outils/tests_ecrit_brevet.py <page>`
   · `python3 _outils/eleve_qui_ne_lit_pas.py <page>` · `node _outils/banc_python/tests_banc_python.mjs` si la page porte le banc-python.
   Pour n'en oublier aucun : `find _outils -name 'banc*' -o -name 'tests_*' | grep -v node_modules`.

@@ -41284,3 +41284,56 @@ rien faire descendre sur le poste) ; l'ouverture du `.zip` et des deux STL dans 
 
 **Reste** (choix 4a du 03/12) : les captures qui montrent l'ancien nom de document ne sont pas reprises (compte dans
 `SOURCES_MEDIAS.md`, section « Noms d'exemple sur les captures »).
+
+## 04/12/2026 — Mode mission : l'ancre est suivie, un écran n'est « vu » que s'il a été ouvert ; QCM : le compteur dit la liste en cours (transversal : `_outils`, les trois thèmes, `_exports`, `.claude/skills`)
+
+**Décision de Pascal** (03/12/2026, réponse « 1a 2a 3a 4a 5a », choix 1a) : corriger dans un lot transversal les trois
+défauts d'interface que l'audit externe du 01/12 avait relevés et que la relecture du 03/12 avait confirmés sans les
+corriger (moteurs communs), et régénérer l'export Moodle.
+
+**1. L'ancre (`_outils/mode_mission/mission.js`).** Le TP de 4e renvoie au TP de 5e par
+`tp_5e_de_onshape.html#palier-2`. Chez un élève dont le mode mission était déjà allumé sur ce TP, la page s'ouvrait
+sur son écran 1, ou sur l'écran où il s'était arrêté : l'ancre n'était suivie que dans les documents à lire
+(synthèses, lexiques). Elle l'est maintenant sur toute page, à l'ouverture et quand elle change. L'ancre d'une séance
+entière (le panneau lui-même) ne déplace rien : la séance garde son écran. Une ancre déjà à l'écran (un renvoi
+« voir plus haut » dans l'écran ouvert) ne change pas d'écran non plus : le navigateur y mène seul.
+
+**2. Les écrans « vus ».** Un écran sans question s'allumait dans la barre dès qu'il était **dépassé** (16/11/2026).
+Un saut de l'écran 1 à l'écran 6 annonçait donc « vu » les écrans 2 à 5, jamais ouverts. Le moteur retient désormais
+les écrans **ouverts**, séance par séance (`M.vus`) : un écran s'allume s'il a été ouvert et dépassé. En avançant
+écran par écran, rien ne change. Une mémoire d'avant ce jour n'a pas `vus` : tous ses écrans jusqu'au plus loin
+atteint sont tenus pour ouverts, et sa barre reste allumée comme elle l'était.
+
+**3. Le compteur des QCM.** En mode « 10 questions », la page montrait dix boutons (1, 4, 7 … 28) et écrivait
+« Question 1 / 30 ». Le compteur dit maintenant la place dans la liste en cours : « Question 2 / 10 · n° 4 de la
+banque » — le numéro de banque est celui du bouton de la grille. Même lecture pour le mélange, les erreurs, une
+compétence, un piège, les questions marquées ; le parcours complet garde « Question 7 / 30 ». Outil :
+`_outils/poser_compteur_sous_liste.py` (idempotent, `--verifier`), sur les 76 QCM du gabarit et sur
+`gabarit_qcm.tpl` ; deux QCM sans ce moteur sont laissés (`4e_C6.2`).
+
+**4. L'export Moodle** (`_exports/moodle/`) est régénéré : il portait encore les phrases des QCM `5e_C7.6`, `5e_C7.1`
+et `4e_C7.6` d'avant les 03 et 04/12.
+
+**Thème par thème** (n°302, n°307) :
+- thème 1 : 91 pages reçoivent le moteur corrigé, 22 QCM le compteur, plus le gabarit des QCM d'ateliers ;
+- thème 2 : 59 pages, 23 QCM ;
+- thème 3 : 112 pages, 31 QCM.
+Dans chaque page, seul le bloc du mode mission change (source unique, `poser.py`) ; dans chaque QCM, une ligne du
+moteur. Aucun texte lu par l'élève n'est modifié, hors la ligne du compteur.
+
+**Outils et skills** : `_outils/mode_mission/banc_ancre.mjs` (neuf, 12 tests), `_outils/banc_compteur_qcm.mjs` (neuf),
+`_outils/poser_compteur_sous_liste.py` (neuf), `_outils/mode_mission/README.md`, skills `qcm-html-accessible` et
+`controle-qualite-lot`.
+
+**Vérifié** :
+- `banc_ancre.mjs` : 5 / 12 sur l'ancien moteur (les sept refus sont les deux défauts), **12 / 12** après ;
+- `banc_compteur_qcm.mjs` : un QCM remis dans son état d'avant est refusé sur trois points ; **76 QCM joués, aucun
+  refus** après ;
+- `controle_mode_mission.py` : 262 pages, chacune porte le bloc de la source, une fois ; `build_qcm.py --verifier`
+  des ateliers : 7 QCM sur 7 reproduits à l'octet ; `controle_effectifs_qcm.py` à 0 ;
+- les 56 `controle_*.py` : 51 à 0, les cinq refus de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`,
+  `sigles_expliques`, `unites`) ;
+- @@BANCS@@
+- revue d'écran à 390 px du compteur (« Question 2 / 10 · n° 4 de la banque », sans débordement).
+
+**Non exécuté** : un lecteur d'écran sur la barre d'étapes ; un essai en classe ; l'import de l'export dans un Moodle.
