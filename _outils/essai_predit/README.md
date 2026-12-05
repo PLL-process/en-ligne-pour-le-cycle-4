@@ -98,6 +98,17 @@ les nomme), puis le banc.
 | `3e_C4.8` activité 5 | La route du retour | « délai dépassé » ne prouve pas que la demande n'est pas arrivée |
 | `4e_C6.2` TP, Bonus | Deux stores, une rafale | choisir l'essai qui peut révéler l'erreur |
 | `3e_C6.2` entraînement DNB | La rafale que la station n'a jamais vue | ce qui se passe entre deux mesures |
+| `5e_C1.1` avant le tableur | Le tableau est bien trié… mais dit-il encore vrai ? | trier une colonne seule sépare la mesure de son jour |
+| `5e_C2.1` | Même téléphone, même vélo… pourquoi reste-t-il verrouillé ? | il manque une donnée (l'identifiant), pas un objet |
+| `4e_C2.1` séance 3 | Deux bornes, la même attente (temps réel, `[data-ep-action]`) | le retour d'information réduit l'incertitude, pas la durée |
+| `4e_C9.1` séance 3 | À 40 %, la pompe est-elle allumée ou éteinte ? | entre les deux seuils, la pompe garde son état (hystérésis) |
+| `3e_C9.1` TP mBot2, séance 2 | 14, 15, 16 cm : le robot s'arrête-t-il ? | `<` exclut le seuil, `<=` l'inclut |
+| atelier CAO, TP du dé (5e), palier 6 | Même angle, deux points, « Voir en coupe » | TP (`data-ep-tp`) : la coupe prouve ce que la vue de face ne montre pas |
+| atelier CAO, TP du socle (4e), palier 9 | Quel volume va disparaître ? | TP (`data-ep-tp`) : la cible perd la matière ; le jeu élargit le creux, pas le dé |
+
+Les deux TP de l'atelier CAO sont engendrés : leur scénario porte `"essai_predit": "<id>"` sur le palier, et
+`build_tp.py` pose le bloc et le moteur. Le TP mBot2 rend ses champs gardés à l'évènement `load` : son essai démarre
+juste après (`setTimeout` dans `load`), sinon le moteur lisait une mémoire encore vide.
 
 ## Non vérifié
 

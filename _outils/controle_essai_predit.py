@@ -98,7 +98,7 @@ def main(racine="."):
     if refus:
         print("⛔ %d page(s) refusée(s)" % len(refus))
         return 1
-    print("✅ moteur commun à jour, chaque essai prédit a sa question écrite")
+    print("✅ moteur commun à jour, chaque essai prédit a sa question écrite (ou, dans un TP de prise en main, dit pourquoi il s'en passe)")
     return 0
 
 

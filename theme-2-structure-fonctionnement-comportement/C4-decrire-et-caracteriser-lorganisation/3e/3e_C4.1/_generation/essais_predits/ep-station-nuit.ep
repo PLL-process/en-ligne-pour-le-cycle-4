@@ -7,13 +7,14 @@
   <figure class="ep" id="ep-station-nuit">
     <figcaption class="ep-titre">🔬 La chaîne d'énergie de la station, en marche</figcaption>
     <div class="ep-scene"><div class="cel" data-cel-nom="La chaîne d'énergie de la station, qui défile de côté">
-      <svg viewBox="0 0 960 400" role="img" aria-labelledby="epsnT epsnD" data-loupe="non">
+      <svg viewBox="0 0 960 430.8" role="img" aria-labelledby="epsnT epsnD" data-loupe="non" data-legende-unites="30.8">
         <title id="epsnT">La chaîne d'énergie de la station, avec ses deux sources</title>
-        <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris.</desc>
+        <desc id="epsnD">Chaîne horizontale, de gauche à droite. CONVERTIR (panneau solaire), ALIMENTER (régulateur de charge), DISTRIBUER (basculement), ALIMENTER (convertisseur 12 V vers 5 V), puis la carte. Sous le régulateur, STOCKER (batterie 12 V), reliée par une double flèche. Sous le basculement, ALIMENTER (alimentation secteur), qui lui envoie l'énergie du secteur. Les flèches où passe l'énergie sont pleines et orange ; les autres sont en pointillés gris. Unités : V (volts).</desc>
         <style>
           #ep-station-nuit .bl{fill:#0f2346;stroke:#f5c451;stroke-width:2}
           #ep-station-nuit .fn{fill:#f5c451;font:700 17px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-station-nuit .co{fill:#e4eaf5;font:14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-station-nuit [data-legende-unites="ligne"]{fill:#e4eaf5}   /* la ligne « Unités » de legende_unites.py (n°312), claire sur le fond sombre */
           #ep-station-nuit .pe{fill:#9bbefc;font:13px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-station-nuit .st{fill:#61dafb;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           #ep-station-nuit .f{fill:none;stroke-linecap:round}
@@ -82,7 +83,7 @@
         <path id="epsnDist" class="f on" d="M564 150H624"/><path class="flux" d="M564 150H624"/>
         <text class="pe" x="784" y="140">5 V</text>
         <path id="epsnConv" class="f on" d="M754 150H812"/><path class="flux" d="M754 150H812"/>
-      </svg>
+      <text data-legende-unites="ligne" x="480" y="419.1" text-anchor="middle" font-size="14" fill="#3d4b66">Unités : V (volts)</text></svg>
     </div></div>
     <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Fais les trois essais en suivant les flèches avec ton doigt : 1) il fait nuit, le secteur est disponible ; 2) il fait nuit, le secteur est coupé ; 3) il fait nuit, le secteur revient. Pour chacun, écris quelle source alimente la carte.</p>
     <input type="hidden" id="ep-station-nuit-memoire" data-ep-memoire>

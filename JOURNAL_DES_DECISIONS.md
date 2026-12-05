@@ -41615,3 +41615,14 @@ essais vit dans un champ caché du même type (#1097).
 séquences (34/34 chacun), page ouverte à 390 px avec axe-core (0 défaut), axe-core, schémas (0 ✘), mode mission,
 consignes, aération, liens, médias, durées (marges de +14 à +46 min). **Non vérifié** : un vrai téléphone, Safari,
 un élève ; le bouton du film sur un poste du collège.
+
+## 05/12/2026 (fin) — Les essais prédits, après les trois thèmes : l'unité de la station, l'accès rapide, la fiche du moteur
+
+- `controle_unites.py` (n°312) refusait le schéma de l'essai « La nuit tombe » de `3e_C4.1` (#1095) : « 12 V → 5 V »
+  sans le nom de l'unité. La ligne « Unités : V (volts) » est posée par `legende_unites.py` dans la source de l'essai,
+  claire sur le fond sombre ; la page reçoit le bloc à jour. Les trois autres écarts du contrôle (`3e_C4.3`, `4e_C4.1`,
+  `3e_C5.1`) sont antérieurs à l'audit, laissés en l'état.
+- Accès rapide (« actualise toujours les liens vers l'accès rapide ») : le TP mBot2 annonce son robot à 14, 15, 16 cm ;
+  les deux TP du dé, « Voir en coupe » et « Quel volume va disparaître ? » (#1098).
+- `_outils/essai_predit/README.md` liste les treize essais des trois thèmes et le champ `essai_predit` des TP de
+  l'atelier CAO ; `AUDIT_CHATGPT_2026-12-04.md` renvoie à #1095, #1098 et #1099 ; le contrôle dit son exception des TP.
