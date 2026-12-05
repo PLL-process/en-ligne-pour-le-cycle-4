@@ -86,10 +86,10 @@ def lire(chemin, palette):
         return None
     css = re.sub(r"/\*.*?\*/", "", "\n".join(STYLE.findall(source)), flags=re.S)
     css = sans_impression(css)
-    jetons = {}
-    for bloc in RACINE_CSS.findall(css):
+    jetons = {}   # la DERNIÈRE déclaration gagne, comme dans la cascade CSS (un bloc posé plus bas, ex. un atelier
+    for bloc in RACINE_CSS.findall(css):   # embarqué, redéfinit les jetons de toute la page)
         for nom, val in DECL.findall(bloc):
-            jetons.setdefault(nom, norme(val))
+            jetons[nom] = norme(val)
     variante_claire = clair(jetons.get("--bg"))
     ecarts = [] if variante_claire else [(n, v, palette[n]) for n, v in sorted(jetons.items())
                                         if n in palette and v.startswith("#") and v != palette[n]]
