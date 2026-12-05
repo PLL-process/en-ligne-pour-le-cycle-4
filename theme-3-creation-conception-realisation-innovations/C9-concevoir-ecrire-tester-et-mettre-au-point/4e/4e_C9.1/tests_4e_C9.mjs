@@ -191,7 +191,7 @@ const run = async () => {
   const billet = await page.textContent("#fbBillet");
   ok("billet d'entrée : feedback affiché, et déclaré hors progression",
      billet.includes("3 / 3") && billet.includes("ne compte pas"), billet.slice(0, 60));
-  ok("billet d'entrée : la progression reste à 0", (await page.textContent("#progTxt")).includes("0 / 6"));
+  ok("billet d'entrée : la progression reste à 0", (await page.textContent("#progTxt")).includes("0 / 7"));
   await shot(page, "billet_entree");
 
   /* identité + hypothèses */
@@ -201,8 +201,8 @@ const run = async () => {
 
   /* ── tableau de bord (règle n°30) ── */
   ok("tableau de bord : les 6 activités et l'enquête listées", await page.locator("#tachesBandeau .tache").count() === 7);
-  ok("tableau de bord : l'enquête porte son nom et « facultative », entre l'activité 4 et l'activité 5",
-     await page.evaluate(() => { const t = [...document.querySelectorAll("#tachesBandeau .tache")].map(x => x.textContent); const i = t.findIndex(x => x.includes("Enquête (facultative)")); return i === 4 && t[3].includes("Activité 4") && t[5].includes("Activité 5"); }));
+  ok("tableau de bord : l'enquête porte son nom, sans « facultative » (quatre séances, 05/12/2026), entre l'activité 4 et l'activité 5",
+     await page.evaluate(() => { const t = [...document.querySelectorAll("#tachesBandeau .tache")].map(x => x.textContent); const i = t.findIndex(x => x.includes("Enquête —")); return i === 4 && !t[4].includes("facultative") && t[3].includes("Activité 4") && t[5].includes("Activité 5"); }));
 
   /* ── règles n°144 et n°198 dans les activités : ni le rang ni la longueur ne désignent la bonne réponse ── */
   const forme = await page.evaluate((B) => Object.entries(B).map(([id, rep]) => {
@@ -364,15 +364,16 @@ const run = async () => {
   await shot(page, "act4_validee");
 
   /* ════════ L'ENQUÊTE — « POMPE ON… et l'eau ne coule pas » (audit du 19/11/2026) ════════ */
-  /* Pascal, 19/11/2026 : « l'enquête à la maison n'est pas une obligation ». Facultative, elle ferme la séance 2 et ne
-     compte pas dans la progression : la séance 3 commence par l'activité 5. */
-  ok("sans l'enquête : la séance 2 est cochée par ses deux activités, et la progression dit 4 / 6",
-     (await page.textContent("#done-s2")).trim() === "✔" && (await page.textContent("#progTxt")) === "4 / 6 activités validées", await page.textContent("#progTxt"));
-  ok("enquête : facultative, elle ferme la séance 2 (après l'activité 4), avec son schéma dessiné (cinq points ① à ⑤) et quatre relevés",
-     await page.evaluate(() => { const a = document.getElementById("act7"), b = document.getElementById("act4"), c = a && a.querySelector("figure.schema-sous-les-yeux .cac-corrige"), t = c ? c.textContent : "";
-       return !!a && a.closest(".seance-panel").id === "s2" && !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING) && a.querySelectorAll(".releve").length === 4
-           && /Facultatif/.test(a.querySelector(".pastille-maison").textContent)
-           && document.querySelector("#s3 .activite").id === "act5"
+  /* Pascal, 19/11/2026 : l'enquête était facultative, faute de temps en séance 2. Le 05/12/2026 (« Oui »), la séquence
+     passe à quatre séances : l'enquête ouvre la séance 3, en classe, et compte dans la progression (7 activités). */
+  ok("la séance 2 est cochée par ses deux activités, et la progression dit 4 / 7",
+     (await page.textContent("#done-s2")).trim() === "✔" && (await page.textContent("#progTxt")) === "4 / 7 activités validées", await page.textContent("#progTxt"));
+  await page.click('.seance-tab[data-panel="s3"]'); await page.waitForTimeout(150);  /* le schéma se dessine à l'ouverture de sa séance */
+  ok("enquête : en classe, elle ouvre la séance 3 (avant l'activité 5), sans pastille « Facultatif », avec son schéma dessiné (cinq points ① à ⑤) et quatre relevés",
+     await page.evaluate(() => { const a = document.getElementById("act7"), b = document.getElementById("act5"), c = a && a.querySelector("figure.schema-sous-les-yeux .cac-corrige"), t = c ? c.textContent : "";
+       return !!a && a.closest(".seance-panel").id === "s3" && !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) && a.querySelectorAll(".releve").length === 4
+           && !a.querySelector(".pastille-maison")
+           && document.querySelector("#s3 .activite").id === "act7"
            && !!c && c.querySelectorAll(".cac-dessin *").length > 40 && ["①", "②", "③", "④", "⑤", "DISTRIBUER", "Ordre"].every(m => t.includes(m)); }));
   for (const id of ["e7_q1","e7_q2","e7_q4","e7_q5","e7_q6"]) await bonne(id);
   await page.selectOption("#e7_q3", "CONVERTIR — la pompe");
@@ -395,8 +396,8 @@ const run = async () => {
   await bonne("e7_q1");
   await page.click('[data-check="7"]');
   await shot(page, "enquete_validee", "#act7");
-  ok("enquête validée : elle se voit dans la progression sans compter dans le total (4 / 6, « enquête facultative ✔ »)",
-     /4 \/ 6 activités validées · enquête facultative ✔/.test(await page.textContent("#progTxt")), await page.textContent("#progTxt"));
+  ok("enquête validée : elle compte dans la progression (5 / 7)",
+     (await page.textContent("#progTxt")) === "5 / 7 activités validées", await page.textContent("#progTxt"));
 
   /* ════════ ACTIVITÉ 5 — la démonstration de l'hystérésis, dans l'atelier du programme (31/10/2026) ════════ */
   await page.click('.seance-tab[data-panel="s3"]');
@@ -455,6 +456,8 @@ const run = async () => {
   await shot(page, "act5_validee", "#atelier");
 
   /* ════════ ACTIVITÉ 6 — réinvestissement sans squelette, dans l'éditeur Python (05/11/2026) ════════ */
+  ok("séance 3 cochée par l'enquête et l'activité 5", (await page.textContent("#done-s3")).trim() === "✔", await page.textContent("#done-s3"));
+  await page.click('.seance-tab[data-panel="s4"]'); await page.waitForTimeout(100);  /* séance 4 depuis le 05/12/2026 */
   const depart6 = await page.evaluate(() => { const i = window.EditeurPython && window.EditeurPython.instance("reinv"); return i ? i.depart : null; });
   ok("act. 6 · l'éditeur Python est monté, avec la carte simulée du lampadaire, et sans squelette (le code de départ n'est que des commentaires)",
      await page.evaluate(() => document.querySelector("#edpy-a6").classList.contains("editeur-py--actif") && document.querySelector("#edpy-a6").dataset.simulation === "carte-lampadaire")
@@ -526,7 +529,7 @@ const run = async () => {
   /* ════════ le billet de sortie (règle d'or n°330, 27/11/2026) : seul, sans aide, sur un objet neuf ════════ */
   {
     const avant = await page.evaluate(() => document.querySelector(".seance-panel.active").id);
-    await page.click('.seance-tab[data-panel="s3"]'); await page.waitForTimeout(100);
+    await page.click('.seance-tab[data-panel="s4"]'); await page.waitForTimeout(100);
     const b = await page.evaluate(() => {
       const s = document.getElementById("billetSortie"); if (!s) return null;
       const corr = s.querySelector("details.correction");
@@ -537,7 +540,7 @@ const run = async () => {
         avantBonus: !!bonus && s.nextElementSibling === bonus.closest("section"),
         panneau: s.closest(".seance-panel") && s.closest(".seance-panel").id };
     });
-    ok("billet de sortie : il existe, visible à la séance 3", !!b && b.visible && b.panneau === "s3", JSON.stringify(b));
+    ok("billet de sortie : il existe, visible à la séance 4", !!b && b.visible && b.panneau === "s4", JSON.stringify(b));
     ok("billet de sortie : deux zones gardées, deux versions étayées", !!b && b.zones === 2 && b.etayages === 2);
     ok("billet de sortie : une correction à deux critères, avec des contre-exemples, et aucun bouton",
        !!b && b.criteres === 2 && b.contre >= 2 && b.boutons === 0, JSON.stringify(b));
@@ -547,9 +550,9 @@ const run = async () => {
   }
 
   /* ════════ progression, persistance ════════ */
-  ok("progression : 6 / 6 activités validées, et l'enquête facultative à part", /6 \/ 6 activités validées · enquête facultative ✔/.test(await page.textContent("#progTxt")), await page.textContent("#progTxt"));
-  const coches = await page.evaluate(() => ["s1","s2","s3"].map(s => document.getElementById("done-" + s).textContent.trim()).join(""));
-  ok("onglets : les 3 séances cochées ✔", coches === "✔✔✔", coches);
+  ok("progression : 7 / 7 activités validées, l'enquête comprise", (await page.textContent("#progTxt")) === "7 / 7 activités validées", await page.textContent("#progTxt"));
+  const coches = await page.evaluate(() => ["s1","s2","s3","s4"].map(s => document.getElementById("done-" + s).textContent.trim()).join(""));
+  ok("onglets : les 4 séances cochées ✔", coches === "✔✔✔✔", coches);
   ok("tableau de bord : les 7 lignes cochées (six activités, et l'enquête)",
      await page.locator("#tachesBandeau .tache.fait").count() === 7);
   await page.fill("#bilan1", "J'ai appris qu'un programme peut être juste et inutilisable.");
@@ -560,7 +563,7 @@ const run = async () => {
 
   await page.waitForTimeout(900);
   await page.reload(); await page.waitForTimeout(700);
-  ok("persistance : progression 6/6 restaurée après rechargement", (await page.textContent("#progTxt")).includes("6 / 6"));
+  ok("persistance : progression 7/7 restaurée après rechargement", (await page.textContent("#progTxt")).includes("7 / 7"));
   ok("persistance : les essais du banc et les réponses de l'enquête reviennent",
      (await page.textContent("#v-essais")).startsWith("✔") && (await page.inputValue("#e7_q5")) === BONNE.e7_q5 && (await page.inputValue("#a1_f6")) === "Énergie cinétique" && (await page.inputValue("#a6_c5")) === "Énergie lumineuse");
   ok("persistance : réponses restaurées (prog3 contient les deux seuils)",
@@ -578,7 +581,7 @@ const run = async () => {
 
   /* ════════ règles d'or vérifiables à l'écran ════════ */
   ok("règle n°4 : UN SEUL bouton QCM dans la séquence", await page.locator("a.btn.qcm").count() === 1);
-  ok("règle n°101 : 2 boutons « séance suivante »", await page.locator("button.vers-seance").count() === 2);
+  ok("règle n°101 : 3 boutons « séance suivante » (quatre séances)", await page.locator("button.vers-seance").count() === 3);
   await page.click('.seance-tab[data-panel="s1"]');
   await page.locator('button.vers-seance[data-vers="s2"]').click();
   await page.waitForTimeout(250);

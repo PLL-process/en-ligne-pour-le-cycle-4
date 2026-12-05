@@ -72,7 +72,7 @@
 | 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | idem | 🧪 En essai (n°147) — `_outils/audit_densite_lecture.py` (blocs muets), skill `un-visuel-par-ecran` ; départ : 82 % des blocs de 60 mots et plus sans visuel (881 sur 1 068) |
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
-| 383 | Une session dit ce qu'elle prend, et lit ce que les autres ont pris | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine |
+| 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -42308,3 +42308,137 @@ direct vers l'essai (`#essai-pince`).
 **Vérifié** : le banc 29 / 29, l'essai réel ci-dessus, `controle_chemins_windows.py` (aucun chemin faux),
 `make_index.py` (l'ancre `essai-pince` existe). **Non vérifié** : l'outil sur le poste de Pascal (il demande `gh`
 connecté ; sans lui, il le dit et sort à 2).
+
+## 05/12/2026 — Thème 3 : le jardin programmé (4e_C9.1) en quatre séances
+
+**Décision de Pascal** (« Oui », 05/12/2026), à la suite du pilote de la densité de lecture (#1113) : la séance 2
+annonçait 64 minutes avec l'enquête, et replier ne suffisait pas à la ramener vers 1 200 mots (skill `densite-lecture`,
+§ 3). La séquence passe de trois à quatre séances de 55 minutes :
+
+- **Séance 2 — Écrire et tester** : activités 3 et 4 (reprise 3 + 30 + 22 min).
+- **Séance 3 — Mettre au point** : l'enquête « L'écran affiche POMPE ON… et l'eau ne coule pas » puis l'activité 5
+  « La pompe qui s'affole » (3 + 12 + 30 min).
+- **Séance 4 — Vérifier et réinvestir** (nouvelle) : une reprise de deux questions (« Que prouve l'écran ? »,
+  « Pourquoi essayer aussi H = 40 pile ? »), l'essai prédit « À 40 % », l'activité 6, le billet de sortie, puis
+  « Ce qu'il faut retenir », le Bonus et le bilan (3 + 5 + 20 + 5 min ; une vingtaine de minutes restent pour le bilan,
+  le QCM et le Bonus).
+
+**L'enquête n'est plus facultative** : elle l'était depuis le 19/11 faute de temps en séance 2. Elle se fait en classe
+et compte dans la progression (7 activités au lieu de 6). Six mots du lexique changent de séance (actionneur,
+luminosité, évaporation, intervalle → séance 4 ; maillon, tension → séance 3).
+
+**Mots visibles par séance** (`mesurer_charge.mjs`, 390 px) : 1 778 · 3 185 · 3 174 → 1 778 · 2 252 · 2 483 · 1 799.
+Le découpage répartit la lecture ; aucune séance ne passe encore sous 1 200 mots : le reste relève de la passe n°378
+(replier, montrer, faire entendre), où jardin-programme figure « à faire ».
+
+**Vérifié** : `tests_4e_C9.mjs` 170 / 170 (progression 0 / 7 → 4 / 7 → 5 / 7 → 7 / 7, quatre onglets cochés, billet
+visible à la séance 4, trois boutons « séance suivante ») ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; mode mission
+générique sans refus (75 écrans : 21 · 16 · 23 · 15) ; `verif_regles_audit.py` 0 ✘ (n°23 : 169 min pour 220) ;
+`controle_reprise_espacee.py` vert (trois séances à reprise) ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ;
+`audit_aeration.py --strict` 0 ; lexique à jour ; captures des séances 3 et 4 à 390 et 1 280 px regardées, aucune
+erreur JS. Les deux bonnes réponses de la nouvelle reprise étaient les plus longues : deux intrus allongés.
+Le défi 4 du Bonus (la pince SimuLab, #1119, posé en parallèle par une autre session) est fusionné sans conflit ; il
+se trouve maintenant dans la séance 4.
+
+**Non exécuté** : un vrai téléphone ; la séance 4 en classe. **À Pascal** : son classeur de progression de 4e
+(`_progressions/4e/…xlsm`, à macros, non modifié) compte une séance de plus pour 4e_C9.
+
+**Touché (n°302)** : `4e_C9.1/` — la séquence, son banc, le vocabulaire et le lexique, la fiche pédagogique, le README,
+le manifeste, la synthèse professeur, le rapport de tests ; ce journal.
+
+## 05/12/2026 — La n°383 devient la clé de voûte de la fabrique : à l'ouverture de chaque session, on lit qui touche quoi (réservations et GitHub), et c'est automatique (transversal : `.claude/settings.json`, `CLAUDE.md`, `_outils`)
+
+**La demande.** Pascal, 16 h 14 : « Créer une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche
+relais avant de commencer, ceci dès que possible ou à l'ouverture de session », puis « et bien sûr d'automatiser cela ».
+Deux sessions l'ont reçue en même temps : la session « coordination des sessions » a livré la n°383 et `CLAUDE.md`
+(#1121, vue GitHub : `qui_touche_quoi.py`) ; la session « audit premium » avait ouvert `CHANTIERS_EN_COURS.md` sur la
+branche `relais` (réservations explicites). Plutôt qu'une seconde règle, la n°383 réunit les deux, par accord écrit sur
+#1121 et dans le tableau.
+
+> **Règle d'or n°383 — 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la
+> fabrique).** À l'ouverture, avant tout travail, une session lit les réservations (`CHANTIERS_EN_COURS.md`, branche
+> `relais`) et les lots en cours sur GitHub ; elle réserve ce qu'elle prend — fichiers, séquences, numéros de règle —
+> avant d'y toucher ; elle vérifie avant de livrer qu'aucune autre ligne ne réserve ses fichiers ; elle passe sa ligne
+> à « fini » avec sa PR. *Pourquoi* : le 05/12/2026, deux lots ont pris le même numéro (n°378), une séquence a reçu deux
+> lots en quelques heures, et deux sessions ont reçu la même demande. Les huit clés de voûte disent ce qu'une séquence
+> doit être ; celle-ci dit comment on travaille à plusieurs sans se marcher dessus.
+
+**Automatique.**
+- `.claude/settings.json` : un crochet **SessionStart** lance `_outils/chantiers_en_cours.py --ouverture` à l'ouverture
+  de chaque session Claude Code ouverte dans le dépôt (poste de Pascal compris : `python3`, sinon `python`) ; il ne
+  bloque jamais (sortie 0) et dit « non vérifié » s'il n'a pas pu lire.
+- `_outils/chantiers_en_cours.py` : lit le tableau de `relais` à jour (copie locale si GitHub ne répond pas, signalée),
+  puis lance `qui_touche_quoi.py` ; `--reserver "Session|Chantier|Branche(s)|Réserve|État"` ajoute ou remplace la ligne
+  de la session et pousse sur `relais` (deux essais) ; `--verifier` : sortie 1 si un fichier de la branche est réservé
+  par une autre ligne en cours.
+- `CLAUDE.md` : l'étape 0 (lire, réserver) et la vérification avant de livrer, pour les sessions qui n'ont pas le crochet.
+
+**Vérifié** : `tests_chantiers_en_cours.py` 7/7 (dépôt git jetable avec sa branche `relais` : lecture sans les lignes
+finies, réservation qui remplace sa ligne, champs manquants refusés, conflit vu sur un dossier réservé et pas sur un
+fichier libre, ouverture sans réseau à 0, lecture sans tableau à 2) ; le crochet lancé tel qu'écrit dans
+`.claude/settings.json` : le tableau et la vue GitHub s'affichent, sortie 0.
+**Non exécuté** : le crochet sur le poste Windows de Pascal (règle n°382 : `python` en repli).
+
+**Touché (n°302)** : `.claude/settings.json` (nouveau), `CLAUDE.md`, `_outils/chantiers_en_cours.py` et son banc,
+`_outils/METHODE.md`, ce journal (n°383 au registre). Aucune page élève.
+
+## 05/12/2026 — n°378 : les trois derniers Bonus dépliés du site sont repliés (thèmes 1 et 3, `docs/chantiers`)
+
+**Pourquoi.** Mise en œuvre de la clé de voûte n°378 sur toutes les séquences (Pascal, 15 h 53) : avant le travail
+d'écriture séance par séance, les gestes mécaniques et sans perte. Relevé des 60 séquences : `replier_fiches_activite.py
+--etat` → 0 fiche à replier ; `replier_captures.py` → 0 suite de captures ; `replier_bonus.py` → **3 Bonus encore
+dépliés**. Réservés au tableau `CHANTIERS_EN_COURS.md` (n°383) avant d'y toucher.
+
+**Fait** (`replier_bonus.py --ecrire`, rien n'est retiré : le Bonus se déplie à la demande, ses défis comptés dans son
+titre) — mots visibles de la dernière séance, avant → après :
+- `5e_C2.1` Shenzhen, séance 4 : 783 → 698 ;
+- `3e_C7.3` boîtier de la station, séance 4 : 1 110 → 1 012 ;
+- `3e_C7.4` énergie de la station, séance 3 : 1 370 → 1 218 (encore au-dessus de 1 200 : la passe d'écriture suivra).
+
+**Vérifié** : `tests_5e_C2.1-C2.2_shenzhen.py` 152/152 ; `tests_3e_C7.3_sequence.mjs` 73/73 ; `tests_3e_C7.4_sequence.mjs`
+59/59 ; `tests_regle_311_*` 34/34 pour les trois ; `controle_squelette.mjs` et `controle_page_ouverte.mjs` sur les trois
+pages : verts ; `controle_mode_mission.py` : vert. **Non exécuté** : les bancs des QCM (non touchés).
+
+**Ce qui reste** (`docs/chantiers/SUIVI_CLE_378.md`) : le travail d'écriture, séquence par séquence — les gestes
+mécaniques sont faits sur tout le site. Le texte d'une tâche planifiée qui le mène trois séquences par nuit est dans
+`docs/chantiers/VAGUES_CLE_378.md` (sa création depuis la session a été refusée par le contrôle d'autorisation).
+
+**Touché (n°302)** : thème 1 (`5e_C2.1`), thème 3 (`3e_C7.3`, `3e_C7.4`), `docs/chantiers/SUIVI_CLE_378.md`, audit et
+index régénérés, ce journal.
+
+## 05/12/2026 (soir) — La vague « animations » se clôt dans la vague n°380 : SimuLab devient l'un de ses visuels (transversal : deux skills)
+
+**La demande.** Pascal avait dit « oui » à une vague d'améliorations d'animations après les labos SimuLab ; le soir,
+« lis CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] Tu as carte blanche pour les fusions et les
+décisions. Continue et termine. »
+
+**Ce qui est fait de la vague** : trois labos SimuLab pilotés par un essai prédit — le sonar du mBot2 (`3e_C9.1`,
+#1109), la casquette imprimée (`3e_C7.7`, #1110), la pince qui écrase (`4e_C9.1`, Bonus, #1119).
+
+**L'audit, avant d'en poser d'autres.** Six séquences semblaient appeler un labo (un objet qui bouge, un nombre qui
+change). Toutes montrent déjà ce mécanisme : la patère (`5e_C8.2`) et le mât (`3e_C8.2`) par leur banc d'essai,
+l'indicateur du hall (`5e_C7.4`) par son banc d'énergie, l'éclairage du préau (`5e_C7.5`) par son établi, le freinage
+(`5e_C1.2`) par ses films, dont les trois freins filmés en 3D, la station cyclonique (`3e_C4.3`) par son film et son
+simulateur de conversion. Un labo de plus les aurait doublés (n°208). Et la vague n°378 d'une autre session (« Moins à
+lire, plus à voir et à entendre », 60 séquences, une par PR, réservées au relais) donne justement un visuel à chaque
+écran muet (n°380) : une seconde vague sur les mêmes pages ne ferait que des conflits (n°383).
+
+**La décision (carte blanche de Pascal)** : la vague « animations » s'arrête là, et SimuLab passe dans la vague n°380.
+- `un-visuel-par-ecran` : le labo SimuLab entre dans le tableau des visuels (un mécanisme qui bouge pendant qu'un
+  nombre change, sur un objet que l'élève n'a pas sous la main), et l'interdit de doubler un banc, un établi, un film
+  ou un objet 3D que la page a déjà.
+- `labo-simulab` : trois labos (la pince ajoutée) ; un labo se pose **dans** une révision n°378, sur la séquence
+  qu'elle a réservée, jamais en vague à part ; le relevé des six séquences ci-dessus, pour ne pas le refaire.
+- `SKILLS_AUDIT.md` : les deux lignes mises à jour.
+
+**Réservé au relais** (n°383) avant de toucher : les deux skills, aucune séquence. **Non fait, et pourquoi** : aucun
+nouveau labo — chaque candidat a déjà son animation.
+
+**Deux défauts de `qui_touche_quoi.py`, trouvés en livrant ce lot** (n°383) :
+1. Pendant la fusion de `main` dans la branche, il plantait : un en-tête de `git diff` coupe un caractère accentué en
+   deux, et le décodage strict refusait l'octet (`UnicodeDecodeError`). Il lit désormais la sortie de git en
+   remplaçant l'octet coupé ; le banc ajoute ce cas (30 / 30).
+2. Il comparait la branche à `FETCH_HEAD`. Or `chantiers_en_cours.py --verifier` récupère la branche `relais`, et
+   `FETCH_HEAD` devenait `relais` : 659 commits et 4 068 fichiers « à soi ». Il compare maintenant à
+   `refs/remotes/origin/main`, qu'il met à jour lui-même. Pendant une fusion, il ne compte plus ce que `main` apporte
+   (arbre de travail comparé à `MERGE_HEAD`) : 6 fichiers, les vrais.
