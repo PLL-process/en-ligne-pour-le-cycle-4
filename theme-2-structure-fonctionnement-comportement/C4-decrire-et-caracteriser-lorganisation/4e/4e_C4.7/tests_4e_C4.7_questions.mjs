@@ -8,7 +8,7 @@
    · les réponses reviennent après rechargement (sauvegarde de la page).
    Usage : node tests_4e_C4.7_questions.mjs */
 import { chromium } from 'playwright';
-import { pathToFileURL } from 'url';
+import { pathToFileURL, fileURLToPath } from 'url';
 import path from 'path';
 
 const URL0 = pathToFileURL(path.join(import.meta.dirname, 'sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html')).href;
@@ -92,7 +92,7 @@ ok('aucune erreur JS', err.length === 0, err.slice(0, 2).join(' | '));
 /* les QCM d'adressage et de Zigbee : au moins six questions sur document (n°345, 28/11/2026) */
 {
   const fs = await import('fs'), cp = await import('child_process');
-  const LOT = path.dirname(new URL(import.meta.url).pathname);
+  const LOT = path.dirname(fileURLToPath(import.meta.url));
   for (const f of ['qcm_4e_C4.7_adressage_ip.html', 'qcm_4e_C4.7_zigbee_domotique.html']) {
     const src = fs.readFileSync(path.join(LOT, f), 'utf8');
     const Q = eval(src.match(/const QUESTIONS\s*=\s*(\[[\s\S]*?\n\]);/)[1]);

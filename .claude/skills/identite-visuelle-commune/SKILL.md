@@ -44,6 +44,12 @@ de réponse, et 6 pages qui ont leur propre palette (`3e_C1.5`, `5e_C1.3`, les d
 représentations, le TP des algorigrammes de `4e_C6.2`) ; **76 pages sans palette** (J2) ; **568 couleurs écrites en dur**
 (hors `:root` et hors impression), dont **367 isolées** (deux pages au plus).
 
+**Fait le 05/12/2026 (mise en œuvre décidée par Pascal)** : les quatre sources (`kit.css` des ateliers des
+représentations, `gabarit_style.css` des ateliers de planification et de CAO, `_outils/dnb_gabarit.html`) et les pages
+qu'elles engendrent passent aux couleurs de la palette pour les champs de réponse ; les six palettes propres sont
+alignées ; générateurs relancés sans aucune autre différence ; **J1 : 107 → 0**. Restent : les 76 pages sans palette
+(à juger) et les 367 couleurs isolées.
+
 ## 2. Corriger, dans cet ordre
 
 1. **Les générateurs** qui posent une variante (les 42 pages des champs) : une correction, une régénération, un banc.

@@ -119,8 +119,8 @@ ok('un seul bouton QCM', (await p.$$eval('a.btn[href*="qcm"]', n => n.length)) =
 ok('hypothèse d’entrée présente', !!(await p.$('#hyp')));
 ok('encadré de sécurité présent', src.includes('donnée personnelle'));
 ok('les trois versions A/B/C sont annoncées', ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
-ok('aucun marqueur de gabarit non remplacé', !/__[A-Z_0-9]+__/.test(src),
-   (src.match(/__[A-Z_0-9]+__/g) || []).slice(0, 3).join(' '));
+ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
+   (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 
 // ── les activités ────────────────────────────────────────────────────────
 for (const [n, champs] of Object.entries(REP.activites)) {

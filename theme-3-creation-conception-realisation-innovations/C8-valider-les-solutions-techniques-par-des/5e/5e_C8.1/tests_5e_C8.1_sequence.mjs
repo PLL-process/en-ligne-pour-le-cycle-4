@@ -124,8 +124,8 @@ ok('sécurité : la version 🅰 dit qu\'aucune charge réelle n\'est manipulée
    dit(REP.securite) && !dit('ne jamais placer une main ni la tête sous une charge suspendue'), REP.securite.slice(0, 40));
 ok('le secteur est explicitement écarté', /secteur/i.test(src));
 ok('les trois versions A/B/C sont annoncées', ['🅰', '🅱', '🅲'].every(x => src.includes(x)));
-ok('aucun marqueur de gabarit non remplacé', !/__[A-Z_0-9]+__/.test(src),
-  (src.match(/__[A-Z_0-9]+__/g) || []).slice(0, 3).join(' '));
+ok('aucun marqueur de gabarit non remplacé', !/__[A-Z0-9][A-Z_0-9]*__/.test(src),
+  (src.match(/__[A-Z0-9][A-Z_0-9]*__/g) || []).slice(0, 3).join(' '));
 ok('bloc bonus présent', src.includes('🎁 Bonus'));
 
 /* ── un verrou fermé refuse, et il le dit ────────────────────────────────── */

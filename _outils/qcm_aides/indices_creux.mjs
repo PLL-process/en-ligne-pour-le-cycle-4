@@ -17,9 +17,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
 const detail = args.includes('--detail'), liste = args.includes('--liste'), strict = args.includes('--strict');
 const EXCLUS = new Set(['_archive-anciennes-versions', '.git', 'node_modules', '_exports', '_generation', '_outils']);
