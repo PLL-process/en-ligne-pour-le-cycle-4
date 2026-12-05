@@ -41900,3 +41900,45 @@ mouvement », rechargement, impression : 2 figures jouées, aucune refusée ; ba
 comparés à `main` : mêmes refus (`bonus_corrige`, `hierarchie`, `marqueurs`, `sauvegarde_locale`, `sigles_expliques`,
 `unites`), aucun nouveau. Revue des captures à 1 280 et 390 px (aucune étiquette sur une autre).
 **Non vérifié** : un vrai téléphone, Safari ; un vieux poste du collège ; un élève.
+
+## 05/12/2026 (suite) — 3e_C7.7 : « La casquette tiendra-t-elle ? », un labo SimuLab avant la fournée (thème 3, `_outils/` : deux README)
+
+**La demande** : la suite de « sers-toi de SimuLab… » (Pascal, 05/12/2026). L'idée de départ (une autre IA) plaçait
+l'imprimante 3D en 5ᵉ ; elle est posée en **3e_C7.7 « Produire le boîtier »**, qui parle déjà exactement cette langue
+(n°348) : une couche de 0,2 mm, la casquette anti-pluie à 70° que l'atelier refuse, 45° « l'angle qu'une buse tient
+sans support », et la casquette « velue là où les supports ont été arrachés » de la situation de départ. Aucun code ni
+aucun nombre de robotips.app n'est repris.
+
+**Où** : séance 3, juste avant l'activité 3 « Une seule fournée » — la page dit déjà « ce qu'on aurait appris en
+recommençant, il faut le savoir avant » ; l'essai fait recommencer à la loupe, sans gâcher de plastique. La séance
+passe de 38 à 48 min annoncées (la reprise 3, l'essai 10, l'activité 3 35) ; le bandeau de la séance le dit.
+
+**L'essai** (`#ep-casquette`, dessin `Images/labo_casquette_impression.html`) : trois essais — à 45° sans support
+(décalage 0,20 mm par couche, 56 % du cordon posé : elle tient), à 70° sans support (0,55 mm, plus que la largeur du
+cordon, 0,45 mm : il pend), à 70° avec supports puis arrachés (elle tient, dessous velu). Question écrite : pourquoi
+70° pend (avec 0,55 et 0,45 mm), et pourquoi redessiner à 45° vaut mieux qu'ajouter des supports pour douze boîtiers
+en une seule fournée. Modèle : `_generation/simulab/casquette/model.js` — la couche et les 45° de `moyens.py`, le cordon
+de 0,45 mm de Prusa Research ; supposé et dit : un cordon tient s'il repose au moins à moitié sur celui du dessous.
+
+**Le crédit du moteur**, sous le dessin, se dit en mots d'élève, sans renvoi au dépôt (`controle_regles_visibles.py`,
+n°309 ; corrigé aussi dans #1109).
+
+**Au téléphone** (les deux labos, et le sonar dans #1109) : sous 560 px de large, le dessin n'écrit plus rien — ses
+lettres tomberaient sous 10 px — ; la page écrit tout en HTML sous lui.
+
+**Le banc du lot, corrigé (n°299 : un contrôle qui refuse à tort est en panne).** `tests_3e_C7.7_sequence.mjs`
+prenait le blanc « ________ » du moteur des essais prédits pour un marqueur de gabarit non remplacé : un marqueur porte
+des lettres (`__TITRE__`), le motif l'exige désormais. `reponses_3e_C7.7.json` : séance 3 à 45 min, 170 min
+d'activités (au lieu de 35 et 160).
+
+**Ce qui a été touché (n°302).** Thème 3 : `sequence_3e_C7.7_produire-le-boitier.html` (le bloc de l'essai, le
+moteur des essais prédits, le bandeau de la séance 3), `_generation/essais_predits/ep-casquette.ep`,
+`_generation/simulab/casquette/`, `Images/labo_casquette_impression.html` et `_complet.jpg`, `SOURCES_MEDIAS.md`,
+`tests_3e_C7.7_sequence.mjs`, `reponses_3e_C7.7.json` ; `_outils/simulab/README.md` et `_outils/essai_predit/README.md`
+(leurs tables) ; `nouveautes.json`, l'audit et l'index régénérés ; ce journal.
+
+**Vérifié** : `banc_essai_predit.mjs` (3 essais, 1 280 et 390 px, moins de mouvement, rechargement, impression),
+`controle_essai_predit.py`, bancs du lot 82 / 82 et 34 / 34, `controle_page_ouverte.mjs --axe` et `controle_axe.mjs`
+sur la séquence et le labo (0 défaut), `controle_hors_ligne.mjs`, `banc_generique.mjs` du mode mission (aucun refus),
+les 57 `controle_*.py` comparés à `main`. Revue des quatre états du dessin sur planche de captures (aucune étiquette
+sur la pièce). **Non vérifié** : un vrai téléphone, Safari, une vraie imprimante, un élève.

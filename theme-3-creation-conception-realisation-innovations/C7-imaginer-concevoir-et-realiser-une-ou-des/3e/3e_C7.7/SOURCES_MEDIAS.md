@@ -24,3 +24,24 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_dessin_boitier.svg` | Cinq cotes du dessin du boîtier (paroi, casquette, rainure, jeu du couvercle, angles internes), et ce que tient l'imprimante 3D pour chacune. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C7.7.json`, lui-même calculé par `documents_qcm.py` depuis `moyens.py` (aucun nombre recopié). | CC0, comme les images du dépôt | QCM, q3, q5, q6, q7, q8, q10, q12 |
+
+## Essai prédit et labo SimuLab « La casquette tiendra-t-elle ? » (05/12/2026)
+
+Dessin isométrique écrit en code par l'écosystème Pascal/Claude (Fable), avec le moteur **SimuLab** (licence MIT,
+© 2026 ecapri-dev, @0xKapri), versé dans `_outils/simulab/`. Vue à la loupe du bord du boîtier (1 unité du dessin =
+0,1 mm). Aucun modèle 3D, aucune image téléchargée ; polices JetBrains Mono, Silkscreen, Caveat (SIL Open Font License).
+Licence du dépôt pour le dessin et le texte : **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun des essais :
+`_outils/essai_predit/`.
+
+| Fichier | Nature | Provenance | Licence | Usage |
+|---|---|---|---|---|
+| `#ep-casquette` (séance 3, avant l'activité 3) | Essai prédit, trois essais : 45° sans support, 70° sans support, 70° avec supports puis arrachés | `_generation/essais_predits/ep-casquette.ep` | CC BY-NC-SA 4.0 | la page |
+| `Images/labo_casquette_impression.html` | Page autonome engendrée (le dessin, piloté par l'essai) | `_outils/simulab/tools/build.mjs` depuis `_generation/simulab/casquette/` (`model.js`, `demo.js`, `demo.json`) | CC BY-NC-SA 4.0 ; moteur MIT | cadre de l'essai (~421 Ko) |
+| `Images/labo_casquette_impression_complet.jpg` | Image fixe : la casquette à 45° finie, sans support | `_outils/simulab/tools/image_fixe.mjs`, Chromium piloté par Playwright, 1 128 × 546 px, 05/12/2026 | CC BY-NC-SA 4.0 | le papier, et la page sans script (~85 Ko) |
+
+Nombres du modèle (`_generation/simulab/casquette/model.js`) : couche de 0,2 mm et surplomb de 45° tirés de
+`moyens.py` du lot ; cordon de 0,45 mm de large pour une buse de 0,4 mm (Prusa Research, « Modeling with 3D printing in
+mind », help.prusa3d.com, consulté le 05/12/2026 — même page : une imprimante tient proprement un surplomb de 45 à
+60° selon la buse et les réglages, et chaque couche doit être posée sur une autre). Décalage d'une couche :
+0,2 mm × tan(angle) — 0,20 mm à 45°, 0,55 mm à 70°. Supposé, et dit dans la note du labo : un cordon tient s'il repose
+au moins à moitié sur la couche du dessous (56 % à 45°, 0 % à 70°).
