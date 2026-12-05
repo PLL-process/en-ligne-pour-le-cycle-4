@@ -41540,3 +41540,6 @@ Avant les PR des thèmes 1 et 3 : la mémoire de l'élève peut vivre dans un `t
 ne sauvegardent que leurs zones de texte : sans lui, la trace se perdait au rechargement, le banc l'a vu) ; un essai sans
 prévision, joué en temps réel, ne dit plus « Ta prévision est notée » ; le banc appuie sur les boutons d'action du dessin
 (`[data-ep-action]`). Les six pages du thème 2 reçoivent le moteur à jour ; banc et contrôle verts.
+Et la règle n°31, oubliée dans #1095 : chaque question écrite d'un essai reçoit sa **version étayée** (« 🪜 des phrases à
+compléter », même niveau attendu) ; `controle_essai_predit.py` l'exige désormais. Vu par le banc de `5e_C2.1`, qui
+compte une version étayée par zone de rédaction.

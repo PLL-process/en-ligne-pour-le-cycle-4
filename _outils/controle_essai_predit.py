@@ -7,7 +7,8 @@ Sortie 0 : chaque page qui appelle `EssaiPredit(` porte le bloc du moteur une fo
            `_outils/essai_predit/` ; chaque figure `.ep` a son dessin (`.ep-scene`), son repli sans script
            (`.ep-sansjs`), son champ de mémoire (`data-ep-memoire` sur un input ou un textarea caché, avec un id, que la sauvegarde de la page
            ramasse), et une question écrite après elle (`.ep-question-ecrite` : une zone de réponse, une aide,
-           une correction) — l'animation prépare la réponse, elle ne la donne pas (n°177).
+           une version étayée, une correction) — l'animation prépare la réponse, elle ne la donne pas (n°177),
+           et l'écrit garde sa version étayée (n°31).
 Sortie 1 : une page refusée, nommée, avec la raison.
 Sortie 2 : aucune page lue (règle n°299).
 
@@ -61,6 +62,8 @@ def defauts(html):
                 d.append("#%s : la question écrite n'a pas de zone de réponse" % ident)
             if 'class="aide' not in bloc_q:
                 d.append("#%s : la question écrite n'a pas d'aide (n°367)" % ident)
+            if 'class="etayage' not in bloc_q:
+                d.append("#%s : la question écrite n'a pas de version étayée (n°31)" % ident)
             if 'class="correction' not in bloc_q:
                 d.append("#%s : la question écrite n'a pas de correction" % ident)
     return d, bool(blocs) or appelle, len(figures)

@@ -18,7 +18,7 @@ n°358 (on imprime ce qu'on vient de faire), n°376 (une chaîne reste en ligne,
 4. Le constat : « Ta prévision : … ✔ / ✘ », « Ce qui s'est passé : … », puis un « 👀 » qui dit où regarder si la
    prévision était fausse.
 5. Le journal des essais, et deux comptes séparés : essais faits, prévisions justes.
-6. Sous la figure, une **question écrite** (zone de réponse, deux aides, correction complète) : c'est elle qui fait
+6. Sous la figure, une **question écrite** (zone de réponse, version étayée n°31, deux aides, correction complète) : c'est elle qui fait
    conclure. L'animation ne donne pas cette réponse.
 
 Sur le papier : le panneau disparaît, la liste des essais (avec ce que l'élève a prévu et vu) s'imprime sous le dessin,
@@ -48,7 +48,7 @@ La source d'un bloc a l'extension `.ep` (un fragment HTML) : les contrôles du s
   <div class="ep-panneau"></div>
 </figure>
 <div class="ep-question-ecrite" data-ep="ep-mon-essai">
-  … la question (avec son rappel 📌), <textarea id="…">, <details class="aide">×2, <details class="correction"> …
+  … la question (avec son rappel 📌), <textarea id="…-rep">, <details class="etayage">, <details class="aide">×2, <details class="correction"> …
 </div><!-- /ep-question-ecrite -->
 <script>
 EssaiPredit(document.getElementById("ep-mon-essai"), {
