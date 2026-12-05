@@ -1,0 +1,92 @@
+/* Animations « par scènes » — moteur commun, source unique : _outils/animation_scenes/moteur.css (posé par poser.py).
+   Le lecteur pas à pas commun (_outils/lecteur_pas_a_pas/) fait les étapes, la voix, « Regarder », le mouvement réduit ;
+   ce moteur ajoute le cadre du bloc, les formes du dessin, l'enveloppe qui voyage, la prédiction et la tâche finale.
+   Tailles : dessin de 400 unités de large, texte de 16 unités (14 px sur un téléphone de 390 px), petit texte de 13,5. */
+.asc{margin:14px 0;border:1px solid var(--border,#274a8a);border-radius:12px;background:#050f24;color:#e4eaf5;padding:10px 12px 12px;scroll-margin-top:72px}
+.asc-intro{margin:2px 2px 8px;font-size:.95em;color:#9bbefc;line-height:1.5}
+.asc-dessin{width:100%;max-width:540px;height:auto;display:block;margin:0 auto;border-radius:10px;background:#071633}
+.asc-dessin text{fill:#e4eaf5;font-size:16px}
+.asc-dessin .asc-sm{fill:#9bbefc;font-size:13.5px}
+.asc-dessin .asc-gd{font-size:19px;font-weight:700}
+.asc-dessin .asc-gras{font-weight:700}
+.asc-dessin .asc-c{text-anchor:middle}
+.asc-dessin .asc-f{text-anchor:end}
+.asc-dessin .asc-cyan{fill:#61dafb}
+.asc-dessin .asc-vert{fill:#81fba1}
+.asc-dessin .asc-jaune{fill:#ffd66b}
+.asc-dessin .asc-orange{fill:#ffb454}
+.asc-dessin .asc-violet{fill:#c68ef2}
+.asc-dessin .asc-rouge{fill:#ff9aa5}
+.asc-boite{fill:#0d2347;stroke:#3f6bb5;stroke-width:2}
+.asc-boite.cyan{stroke:#61dafb}
+.asc-boite.vert{stroke:#81fba1}
+.asc-boite.jaune{stroke:#ffd66b}
+.asc-boite.orange{stroke:#ffb454}
+.asc-boite.violet{stroke:#c68ef2}
+.asc-boite.rouge{stroke:#ff7b88}
+.asc-zone{fill:rgba(97,218,251,.05);stroke:#7d9bd6;stroke-width:1.5;stroke-dasharray:7 6}
+.asc-mer{fill:#0b3566;stroke:#2e6db5;stroke-width:1.5}
+.asc-trait{fill:none;stroke:#7d9bd6;stroke-width:2.5;stroke-linecap:round}
+.asc-trait.pt{stroke-dasharray:3 7}
+.asc-trait.jaune{stroke:#ffd66b}
+.asc-trait.cyan{stroke:#61dafb}
+.asc-trait.vert{stroke:#81fba1}
+.asc-trait.rouge{stroke:#ff7b88}
+.asc-barre{fill:#3f6bb5}
+.asc-barre.ici{fill:#ffd66b}
+.asc-barre.moy{fill:#c68ef2}
+.asc-barre.vert{fill:#81fba1}
+.asc-barre.orange{fill:#ffb454}
+.asc-barre.rouge{fill:#ff7b88}
+.asc-paquet rect{fill:#ffd66b;stroke:#7a5a00;stroke-width:1}
+.asc-paquet path{fill:none;stroke:#7a5a00;stroke-width:1.5}
+.asc-paquet.cyan rect{fill:#61dafb;stroke:#04506a}
+.asc-paquet.cyan path{stroke:#04506a}
+.asc-paquet.vert rect{fill:#81fba1;stroke:#0d5a26}
+.asc-paquet.vert path{stroke:#0d5a26}
+.asc-paquet.rouge rect{fill:#ff9aa5;stroke:#7a1320}
+.asc-paquet.rouge path{stroke:#7a1320}
+.asc-titre{font-weight:700;color:#61dafb;margin:10px 4px 2px;font-size:1.02em}
+.asc-texte{min-height:6.2em;margin:0 4px;font-size:1.02em;line-height:1.55}
+.asc-texte p{margin:4px 0}
+.asc-prediction{margin:8px 4px 0;padding:10px 12px;border:1px solid #ffd66b;border-radius:10px;background:#0d2347}
+.asc-prediction > p{margin:0 0 8px;font-weight:700;color:#ffd66b}
+.asc-choix{display:grid;gap:8px}
+.asc-retour{margin:8px 4px 0;padding:8px 12px;border-radius:8px;background:#0d2347;border-left:4px solid #ffd66b;line-height:1.5}
+.asc-retour.juste{border-left-color:#81fba1}
+.asc-tache{margin:10px 4px 0;padding:10px 12px;border-radius:10px;background:#0d2347;border:1px solid #81fba1;line-height:1.55}
+.asc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.asc-nav.pas{flex-wrap:nowrap}
+.asc-compte{flex:0 0 auto;min-width:5.6em;text-align:center;color:#9bbefc;font-size:.92em;font-variant-numeric:tabular-nums}
+.asc-b{min-height:44px;margin:0;white-space:nowrap;padding:8px 12px;border-radius:10px;border:1px solid #2966b1;background:#1d4e89;color:#fff;font-family:inherit;font-size:1em;font-weight:600;line-height:1.3;cursor:pointer}
+.asc-b:hover{background:#2966b1}
+.asc-b.sec{background:#0d2347;border-color:#2e5d9f;color:#e4eaf5}
+.asc-b.sec:hover{background:#173666}
+.asc-b:disabled{opacity:.45;cursor:not-allowed}
+.asc-b:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+.asc-choix .asc-b{text-align:left;font-weight:500;white-space:normal}
+.asc-sansvoix,.asc-source,.asc-credit{margin:8px 4px 0;font-size:.86em;color:#9bbefc;line-height:1.5}
+.asc-source summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#9bbefc}
+.asc-source p{margin:4px 0 0}
+@media (min-width:700px){
+  .asc-texte{min-height:3.6em}
+}
+@media (max-width:560px){
+  .asc-nav{display:grid;grid-template-columns:1fr 1fr}
+  .asc-nav.pas .asc-compte{grid-column:1 / -1;grid-row:1}
+  .asc-nav [data-lpp="ecouter"]{grid-column:1 / -1}
+}
+@media print{
+  .asc{background:#fff!important;color:#000!important;border:1px solid #888;break-inside:avoid}
+  .asc-intro,.asc-source,.asc-source summary,.asc-credit{color:#222!important}
+  .asc-prediction,.asc-retour,.asc-titre{display:none!important}
+  .asc-tache{background:#fff!important;border:1px solid #666;color:#000!important}
+  .asc-dessin{background:#fff!important;border:1px solid #999;max-width:330px}
+  .asc-dessin text,.asc-dessin .asc-sm{fill:#111!important}
+  .asc-boite,.asc-zone,.asc-mer{fill:#fff!important;stroke:#333!important}
+  .asc-trait{stroke:#333!important}
+  .asc-barre{fill:#888!important}
+  .asc-barre.ici{fill:#111!important}
+  .asc-paquet rect{fill:#ddd!important;stroke:#333!important}
+  .asc-paquet path{stroke:#333!important}
+}

@@ -51,7 +51,7 @@ par ordre alphabétique.
 
 Le script REFUSE alors le lot (sortie ≠ 0, le mot nommé, lexique non écrit) :
   · un mot dont aucune forme n'apparaît dans le texte de sa zone — le panneau
-    `#sN`, ou l'ouverture —, accents et casse ignorés : on ne définit pas un mot
+    `#sN` (ou `#seanceN`, pour les séquences qui nomment ainsi leurs panneaux), ou l'ouverture —, accents et casse ignorés : on ne définit pas un mot
     absent, et un mot d'ouverture qui ne figure que dans une séance est refusé ;
   · une entrée sans source ;
   · un mot qui est aussi une notion de QCM, avec une autre définition que son
@@ -497,6 +497,8 @@ def lire_vocabulaire(dossier, code, retour, par_comp, commun=None):
         zone = "l'ouverture" if seance == OUVERTURE else "#" + seance
         if seance not in panneaux:
             t = texte_ouverture(src) if seance == OUVERTURE else texte_panneau(src, seance)
+            if t is None and m:                       # 04/12/2026 : des séquences nomment leurs panneaux #seanceN
+                t = texte_panneau(src, "seance" + m.group(1))
             panneaux[seance] = None if t is None else pli(t)
         texte = panneaux[seance]
         if texte is None:

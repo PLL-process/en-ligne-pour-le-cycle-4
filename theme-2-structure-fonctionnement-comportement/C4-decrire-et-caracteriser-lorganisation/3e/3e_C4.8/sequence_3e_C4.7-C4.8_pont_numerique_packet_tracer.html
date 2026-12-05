@@ -2160,6 +2160,326 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
+   (--panel2, --border, --hl, --ok, --warn, --err, --text), avec un repli. Cibles de 44 px ; jamais la couleur seule
+   (n°119) : le bouton choisi porte « ✓ », le constat dit « ✔ » ou « ✘ » en toutes lettres. */
+.ep{margin:14px 0;padding:14px 14px 10px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d)}
+.ep>figcaption,.ep .ep-titre{font-weight:700;color:var(--hl,#61dafb);margin:0 0 8px}
+.ep .ep-scene{margin:0 auto 10px;max-width:760px}
+.ep .ep-scene svg{display:block;width:100%;height:auto}
+.ep .ep-scene .cel{margin:0 auto}
+.ep .ep-scene *{transition:opacity .5s cubic-bezier(.2,0,0,1),fill .5s,stroke .5s,transform .7s cubic-bezier(.65,0,.35,1)}
+.ep .ep-panneau{display:grid;gap:8px}
+.ep .ep-tete{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ep .ep-tete:focus{outline:2px dashed var(--hl,#61dafb);outline-offset:3px}
+.ep .ep-num{font-weight:700;color:var(--hl,#61dafb)}
+.ep .ep-reglage{flex:1 1 220px}
+.ep .ep-prevision{margin:0}
+.ep .ep-question{margin:0 0 6px;font-weight:600}
+.ep .ep-choix,.ep .ep-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ep .ep-c,.ep .ep-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;font:inherit;font-size:.95em;cursor:pointer;
+  border:1.5px solid var(--border,#274a8a);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);text-align:left}
+.ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
+.ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
+.ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
+.ep button:disabled{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
+.ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
+.ep .ep-constat p{margin:4px 0}
+.ep .ep-ok{color:var(--ok,#81fba1);font-weight:700}
+.ep .ep-ko{color:var(--warn,#ffd66b);font-weight:700}
+.ep .ep-regarde{font-weight:600}
+.ep .ep-fin{color:var(--hl,#61dafb);font-weight:600}
+.ep .ep-journal{border-collapse:collapse;width:100%;font-size:.92em}
+.ep .ep-journal caption{text-align:left;font-weight:700;margin:4px 0}
+.ep .ep-journal th,.ep .ep-journal td{border:1px solid var(--border,#274a8a);padding:5px 7px;text-align:left;vertical-align:top}
+.ep .ep-journal th[scope=row]{width:3em}
+.ep .ep-compte{margin:0;font-size:.92em;opacity:.9}
+.ep .ep-sansjs{font-style:italic}
+.ep .ep-imprime{display:none}
+@media (max-width:600px){.ep{padding:10px 6px;margin-left:-6px;margin-right:-6px}.ep .ep-c,.ep .ep-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ep .ep-scene *,.ep .ep-scene *::before,.ep .ep-scene *::after{transition:none!important;animation:none!important}}
+@media print{
+  .ep{background:#fff!important;border:1px solid #999!important;break-inside:avoid}
+  .ep .ep-panneau{display:none!important}
+  .ep .ep-imprime{display:block;margin:6px 0 0 1.2em;padding:0;color:#000}
+  .ep .ep-imprime li{margin:3px 0;break-inside:avoid}
+  .ep .ep-scene *{transition:none!important;animation:none!important}
+}
+</style>
+<script>
+/* Essai prédit v1 — prévoir, essayer, constater. Source unique : _outils/essai_predit/essai-predit.js (posé par poser.py).
+   Né le 05/12/2026 de l'audit ChatGPT des animations (relu point par point) : « garder la prédiction de l'élève visible
+   après l'essai ». Règles servies : n°374 (on prévoit avant d'essayer ; prévisions justes et essais se comptent à part),
+   n°175 (rien ne se joue seul : l'élève lance chaque pas), n°176 (l'état final est l'image complète), n°177 (l'animation
+   prépare la réponse écrite, elle ne la donne pas), n°119 et n°178 (une phrase dit toujours ce qui change), n°305 (aucun
+   réseau), n°358 (on imprime ce qu'on vient de faire).
+
+   LA PAGE FOURNIT                                         LE MOTEUR
+   · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
+     dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
+     sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
+     id="ep-…"> (la sauvegarde de la page le ramasse) ;        puis la fige ;
+   · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
+     imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
+   · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
+     juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
+     fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+(function () {
+  "use strict";
+  if (window.EssaiPredit) return;
+
+  function el(nom, attrs, texte) {
+    var e = document.createElement(nom);
+    if (attrs) for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  function fusion(a, b) { var r = {}, k; for (k in a) r[k] = a[k]; if (b) for (k in b) r[k] = b[k]; return r; }
+  function valeur(x, arg) { return typeof x === "function" ? x(arg) : x; }
+
+  function EssaiPredit(racine, o) {
+    if (typeof racine === "string") racine = document.getElementById(racine);
+    if (!racine || racine.__ep) return null;
+    racine.__ep = true;
+    racine.classList.add("ep-actif");
+    var memoire = racine.querySelector("input[data-ep-memoire]");
+    var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    essais.forEach(function () { etat.push({p: null, f: false}); });
+
+    // ── le panneau ──
+    var panneau = racine.querySelector(".ep-panneau") || racine.appendChild(el("div", {"class": "ep-panneau"}));
+    panneau.innerHTML = "";
+    var tete = panneau.appendChild(el("p", {"class": "ep-tete", tabindex: "-1"}));
+    var num = tete.appendChild(el("span", {"class": "ep-num"}));
+    var reglage = tete.appendChild(el("span", {"class": "ep-reglage"}));
+    var prev = panneau.appendChild(el("div", {"class": "ep-prevision", role: "group"}));
+    var qid = (racine.id || "ep") + "-q";
+    var question = prev.appendChild(el("p", {"class": "ep-question", id: qid}));
+    prev.setAttribute("aria-labelledby", qid);
+    var choixBox = prev.appendChild(el("div", {"class": "ep-choix"}));
+    var actions = panneau.appendChild(el("div", {"class": "ep-actions"}));
+    var bPas = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-pas"}, "⏭ Un pas"));
+    var bTout = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-tout"}, "▶ Jouer l'essai"));
+    var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
+    var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
+    var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
+    var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
+    journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
+    var corps = journal.appendChild(el("tbody"));
+    var compte = panneau.appendChild(el("p", {"class": "ep-compte"}));
+    var imprime = racine.appendChild(el("ol", {"class": "ep-imprime"}));
+
+    // ── états ──
+    function etapesDe(j) { var e = valeur(essais[j].etapes, etat[j].p); return e || []; }
+    function etatJusque(j, kk) {
+      var s = fusion(o.depart || {});
+      for (var a = 0; a <= j; a++) {
+        if (essais[a].depart) s = fusion(s, essais[a].depart);
+        var et = etapesDe(a), fin = a < j ? et.length - 1 : kk;
+        for (var b = 0; b <= fin && b < et.length; b++) s = fusion(s, et[b].etat);
+        if (a < j && essais[a].final) s = fusion(s, essais[a].final);
+      }
+      if (kk >= etapesDe(j).length - 1 && etat[j].f && essais[j].final) s = fusion(s, essais[j].final);
+      return s;
+    }
+    function rendre(s) { try { o.appliquer(s, ctx); } catch (e) { if (window.console) console.error(e); } }
+    // au téléphone, une chaîne garde sa taille et son cadre .cel défile de côté (n°376) : le pas montre sa zone
+    function voir(z) {
+      var cadre = racine.querySelector(".ep-scene .cel"), svg = cadre && cadre.querySelector("svg");
+      if (!z || !svg || !window.ChaineEnLigne || !svg.viewBox || !svg.viewBox.baseVal) return;
+      var e = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
+      window.ChaineEnLigne.montrer(cadre, z[0] * e, z[1] * e);
+    }
+    function libelle(j, p) { return p === null || p === undefined ? "—" : essais[j].choix[p]; }
+    function estJuste(j) {
+      var J = essais[j].juste, p = etat[j].p;
+      if (J === null || J === undefined || p === null) return null;
+      return typeof J === "function" ? !!J(p) : p === J;
+    }
+    function observe(j) {
+      var x = valeur(essais[j].observe, etat[j].p);
+      if (x !== undefined && x !== null) return x;
+      var J = essais[j].juste;
+      return typeof J === "number" ? essais[j].choix[J] : "";
+    }
+
+    // ── mémoire (le champ caché, que la sauvegarde de la page ramasse) ──
+    // une page qui ne ramasse pas ses champs (un TP) donne sa clé (o.cle, au préfixe que son « Effacer » efface) :
+    // la trace et la réponse écrite y sont gardées aussi
+    var ecrites = [].slice.call(document.querySelectorAll('.ep-question-ecrite[data-ep="' + racine.id + '"] textarea[id]'));
+    function garderCle() {
+      if (!o.cle) return;
+      var d = {m: memoire ? memoire.value : "", r: {}};
+      ecrites.forEach(function (t) { d.r[t.id] = t.value; });
+      try { localStorage.setItem(o.cle, JSON.stringify(d)); } catch (e) {}
+    }
+    if (o.cle) {
+      var lu = null; try { lu = JSON.parse(localStorage.getItem(o.cle) || "null"); } catch (e) {}
+      if (lu) { if (memoire && lu.m && !memoire.value) memoire.value = lu.m; ecrites.forEach(function (t) { if (lu.r && lu.r[t.id] && !t.value) t.value = lu.r[t.id]; }); }
+      ecrites.forEach(function (t) { t.addEventListener("input", garderCle); });
+    }
+    function ecrire() {
+      if (!memoire) return;
+      memoire.value = JSON.stringify({v: 1, e: etat.map(function (x) { return [x.p, x.f ? 1 : 0]; })});
+      try { memoire.dispatchEvent(new Event("input", {bubbles: true})); memoire.dispatchEvent(new Event("change", {bubbles: true})); } catch (e) {}
+      garderCle();
+    }
+    function lire() {
+      if (!memoire || !memoire.value) return false;
+      var m; try { m = JSON.parse(memoire.value); } catch (e) { return false; }
+      if (!m || !m.e || m.e.length !== N) return false;
+      m.e.forEach(function (x, j) { etat[j].p = x[0] === null || x[0] === undefined || x[0] >= essais[j].choix.length ? null : x[0]; etat[j].f = !!x[1]; });
+      for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
+      i = 0; while (i < N - 1 && etat[i].f) i++;
+      k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      return true;
+    }
+
+    // ── affichage ──
+    function majJournal() {
+      corps.innerHTML = ""; imprime.innerHTML = "";
+      var faits = 0, justes = 0, notees = 0;
+      essais.forEach(function (e, j) {
+        var x = etat[j], ok = estJuste(j);
+        if (x.f) { faits++; if (ok !== null) { notees++; if (ok) justes++; } }
+        var li = imprime.appendChild(el("li"));
+        li.appendChild(el("b", null, (e.titre || "Essai " + (j + 1)) + " — "));
+        li.appendChild(document.createTextNode((e.reglage || "") + " Ma prévision : " + (x.p === null ? "________" : libelle(j, x.p)) + ". Ce qui s'est passé : " + (x.f ? observe(j) : "________") + "."));
+        if (x.p === null && !x.f) return;
+        var tr = corps.appendChild(el("tr"));
+        tr.appendChild(el("th", {scope: "row"}, String(j + 1)));
+        tr.appendChild(el("td", null, libelle(j, x.p)));
+        var td = tr.appendChild(el("td", null, x.f ? observe(j) : "pas encore essayé"));
+        if (x.f && ok !== null) td.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ prévu juste" : " ✘ différent de ma prévision"));
+      });
+      journal.hidden = !corps.children.length;
+      compte.textContent = "Essais faits : " + faits + " sur " + N + (notees ? " · Prévisions justes : " + justes + " sur " + notees : "")
+        + (faits === N ? ". Une prévision juste ne remplace pas l'essai : c'est l'essai qui prouve." : ".");
+      racine.classList.toggle("ep-termine", faits === N);
+    }
+    function majPanneau() {
+      var e = essais[i], x = etat[i], et = etapesDe(i), demarre = k >= 0 || x.f;
+      num.textContent = !e.titre || e.titre === "Essai " + (i + 1) ? "Essai " + (i + 1) + " / " + N : e.titre + " · " + (i + 1) + " / " + N;
+      reglage.textContent = e.reglage || "";
+      question.textContent = e.question ? "✍️ Ta prévision, avant d'essayer : " + e.question : "";
+      prev.hidden = !e.question;
+      choixBox.innerHTML = "";
+      (e.choix || []).forEach(function (c, j) {
+        var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
+        if (demarre) b.disabled = true;
+        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+      });
+      var bloque = !!e.question && x.p === null;
+      var fini = x.f;
+      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      bPas.hidden = !!e.jouer;
+      bTout.disabled = bloque || fini;
+      if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
+      bSuiv.hidden = !(fini && i < N - 1);
+      if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
+      else if (!demarre) dit.textContent = e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      constat.hidden = !fini;
+      if (fini) {
+        constat.innerHTML = "";
+        var ok = estJuste(i);
+        if (e.question && x.p !== null) {
+          var p1 = constat.appendChild(el("p", {"class": "ep-rappel"}));
+          p1.appendChild(el("b", null, "Ta prévision : "));
+          p1.appendChild(document.createTextNode("« " + libelle(i, x.p) + " »."));
+          if (ok !== null) p1.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ C'est ce qui s'est passé." : " ✘ Ce n'est pas ce qui s'est passé."));
+        }
+        var ob = observe(i);
+        if (ob) { var p2 = constat.appendChild(el("p")); p2.appendChild(el("b", null, "Ce qui s'est passé : ")); p2.appendChild(document.createTextNode(ob + ".")); }
+        var c = valeur(e.constat, x.p);
+        if (c) constat.appendChild(el("p", {"class": "ep-texte"}, c));
+        var r = valeur(e.regarde, x.p);
+        if (r && ok === false) constat.appendChild(el("p", {"class": "ep-regarde"}, "👀 " + r));
+        if (i === N - 1) constat.appendChild(el("p", {"class": "ep-fin"}, o.fin || "Les essais sont faits. Réponds maintenant à la question écrite, sous le dessin."));
+        if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
+      }
+    }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+
+    // ── les gestes ──
+    function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
+    function finir() { etat[i].f = true; enCours = false; ecrire(); tout(); }
+    function unPas() {
+      var et = etapesDe(i);
+      if (etat[i].f || (essais[i].question && etat[i].p === null)) return;
+      touche = true;
+      k = Math.min(k + 1, et.length - 1);
+      rendre(etatJusque(i, k));
+      voir(et[k].voir);
+      dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      if (k >= et.length - 1) finir(); else { majPanneau(); dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte; }
+    }
+    function jouer() {
+      var e = essais[i];
+      if (etat[i].f) return;
+      if (e.jouer) {
+        if (enCours) return;
+        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
+        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        return;
+      }
+      if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
+      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      (function boucle() {
+        unPas();
+        if (etat[i].f) { enCours = false; tout(); return; }
+        minuterie = setTimeout(boucle, PAS);
+      })();
+    }
+    function suivant() {
+      if (i >= N - 1 || !etat[i].f) return;
+      i++; k = -1; tout(); tete.focus({preventScroll: false});
+    }
+    var arme = null;
+    function zero() {
+      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
+      arreter(); enCours = false;
+      etat.forEach(function (x) { x.p = null; x.f = false; });
+      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+    }
+    bPas.addEventListener("click", function () { arreter(); unPas(); });
+    bTout.addEventListener("click", jouer);
+    bSuiv.addEventListener("click", suivant);
+    bZero.addEventListener("click", zero);
+
+    var ctx = {
+      racine: racine, scene: racine.querySelector(".ep-scene"),
+      dire: function (t) { dit.textContent = t; },
+      appliquer: function (delta) { rendre(fusion(etatJusque(i, k), delta)); },
+      essai: function () { return i; }, prevision: function () { return etat[i].p; }
+    };
+
+    // ── impression : l'image complète (n°176) et ce que l'élève a fait (n°358) ──
+    if (o.imprimer) {
+      window.addEventListener("beforeprint", function () { rendre(fusion(etatJusque(i, k), o.imprimer)); });
+      window.addEventListener("afterprint", function () { rendre(etatJusque(i, k)); });
+    }
+
+    var sj = racine.querySelector(".ep-sansjs"); if (sj) sj.hidden = true;
+    lire(); tout();
+    // la sauvegarde de la page peut remplir le champ caché après nous : on la relit tant que l'élève n'a rien touché
+    window.addEventListener("load", function () { if (!touche && lire()) tout(); });
+    return {ctx: ctx, etat: etat, rafraichir: tout};
+  }
+  window.EssaiPredit = EssaiPredit;
+})();
+</script>
+<!-- essai-predit v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -3099,6 +3419,130 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   l'aller, 6 au retour, ~1 ms par saut. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
   communication entre réseaux&nbsp;: c'est la justification demandée par le programme, prouvée par l'expérience.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.</div>
+<!-- ep:ep-pont-retour : début -->
+<div class="activite" id="act5-retour">
+  <header><span class="num">Essai</span><h3>La route du retour : le message est-il arrivé&nbsp;?</h3><span class="duree">⏱ 6 min</span></header>
+  <p class="consigne"><b>Consigne :</b><br>Cette fois, la table de R-MQ est complète.
+  <br>Mais R-NY a perdu sa route vers le réseau du collège : la ligne « 192.168.10.0 via 10.0.0.1 » est effacée.
+  <br>Avant chaque essai, prévois. Puis fais voyager le message, un saut à la fois.</p>
+  <figure class="ep" id="ep-pont-retour">
+    <figcaption class="ep-titre">🔬 Un aller, un retour, une route manquante</figcaption>
+    <div class="ep-scene">
+      <p class="eppr-tables"><span class="eppr-t">Table de R-MQ : <code>192.168.30.0 → via 10.0.0.2</code> ✔</span>
+      <span class="eppr-t eppr-manque">Table de R-NY : <code>192.168.10.0 → via 10.0.0.1</code> ✖ effacée</span></p>
+      <svg viewBox="0 0 380 312" role="img" aria-labelledby="epprT epprD" data-loupe="non">
+        <title id="epprT">Le pont numérique entre la Martinique et New York</title>
+        <desc id="epprD">En haut, le réseau du collège en Martinique : PC-MQ, le commutateur Switch-MQ, le routeur R-MQ. Un lien descend de R-MQ vers le routeur R-NY. En bas, le réseau de New York : R-NY, le commutateur Switch-NY, le serveur. Une enveloppe montre où se trouve le message.</desc>
+        <style>
+          #ep-pont-retour .n{fill:#173666;stroke:#2e5d9f;stroke-width:2}
+          #ep-pont-retour .r{fill:#2b1a3f;stroke:#c68ef2;stroke-width:2.5}
+          #ep-pont-retour .s{fill:#1d4e89;stroke:#61dafb;stroke-width:2}
+          #ep-pont-retour .t{fill:#e4eaf5;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-pont-retour .a{fill:#9bbefc;font:16px Consolas,monospace;text-anchor:middle}
+          #ep-pont-retour .z{fill:#9bbefc;font:16px 'Segoe UI',Arial,sans-serif}
+          #ep-pont-retour .l{stroke:#2e5d9f;stroke-width:3}
+          #ep-pont-retour .etat{font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-pont-retour .cache{opacity:0}
+          @media print{#ep-pont-retour .n,#ep-pont-retour .r,#ep-pont-retour .s{fill:#fff}#ep-pont-retour .t,#ep-pont-retour .a,#ep-pont-retour .z{fill:#000}}
+        </style>
+        <text class="z" x="8" y="20">🇲🇶 Martinique — réseau 192.168.10.0</text>
+        <rect class="n" x="8" y="44" width="92" height="54" rx="8"/><text class="t" x="54" y="67">PC-MQ</text><text class="a" x="54" y="88">.10.10</text>
+        <rect class="s" x="132" y="50" width="80" height="42" rx="8"/><text class="t" x="172" y="76">Switch</text>
+        <rect class="r" x="244" y="40" width="100" height="62" rx="10"/><text class="t" x="294" y="76">R-MQ</text>
+        <line class="l" x1="100" y1="71" x2="132" y2="71"/><line class="l" x1="212" y1="71" x2="244" y2="71"/>
+        <line x1="294" y1="102" x2="294" y2="194" stroke="#c68ef2" stroke-width="3" stroke-dasharray="7 5"/>
+        <text class="a" x="302" y="152" style="text-anchor:start">10.0.0.x</text>
+        <rect class="r" x="244" y="194" width="100" height="62" rx="10"/><text class="t" x="294" y="230">R-NY</text>
+        <rect class="s" x="132" y="204" width="80" height="42" rx="8"/><text class="t" x="172" y="230">Switch</text>
+        <rect class="n" x="8" y="198" width="92" height="54" rx="8" style="stroke:#81fba1"/><text class="t" x="54" y="221">Serveur</text><text class="a" x="54" y="242">.30.10</text>
+        <line class="l" x1="212" y1="225" x2="244" y2="225"/><line class="l" x1="100" y1="225" x2="132" y2="225"/>
+        <text class="z" x="8" y="304">🇺🇸 New York — réseau 192.168.30.0</text>
+        <text id="epprPC" class="etat" x="6" y="126" style="fill:#ffd66b;text-anchor:start">⏳ Request timed out</text>
+        <text id="epprSrv" class="etat" x="6" y="276" style="fill:#81fba1;text-anchor:start">📬 demande reçue</text>
+        <g id="epprCroix"><path d="M282 166l24 24M306 166l-24 24" stroke="#ff7b88" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="epprEnv" class="cache">
+          <rect id="epprEnvFond" x="-16" y="-11" width="32" height="22" rx="3" fill="#ffd66b" stroke="#8a6d1d"/>
+          <path d="M-16 -11L0 1L16 -11" fill="none" stroke="#8a6d1d" stroke-width="2"/>
+        </g>
+      </svg>
+      <style>
+        #ep-pont-retour .ep-scene{max-width:520px}
+        #ep-pont-retour .eppr-tables{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.92em}
+        #ep-pont-retour .eppr-manque{color:var(--err,#ff7b88);font-weight:600}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Suis le message avec ton doigt : à l'aller, R-MQ connaît la route, le message arrive au serveur. Au retour, R-NY ne connaît plus la route du collège : la réponse est détruite à R-NY.</p>
+    <input type="hidden" id="ep-pont-retour-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-pont-retour">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la table de R-MQ est complète ; R-NY a perdu sa route vers 192.168.10.0, le réseau du collège.
+    <br>Le poste du collège affiche « Request timed out » (délai dépassé : aucune réponse n'est revenue à temps).
+    <br><b>Cette seule observation prouve-t-elle que le message n'est jamais arrivé à New York&nbsp;? Quel indice te permet de trancher&nbsp;?</b></p>
+    <label for="ep-pont-retour-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-pont-retour-rep" rows="4" data-save="1"></textarea>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>« Request timed out » veut dire : la réponse n'est pas revenue. Combien de voyages faut-il pour qu'une réponse revienne&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Le message a-t-il pu se perdre à l'aller&nbsp;? au retour&nbsp;?
+    <br>2. Qu'a vu le serveur pendant l'essai 1&nbsp;?
+    <br>3. Dans Packet Tracer, quel outil montre où s'arrête le paquet, saut par saut&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p><b>Non</b>, « Request timed out » ne prouve pas que le message n'est jamais arrivé.</p>
+      <p>Ce message dit seulement : <b>la réponse n'est pas revenue</b> au poste du collège.
+      <br>Or un échange, c'est deux voyages : l'aller (la demande) et le retour (la réponse).
+      <br>La panne peut donc être à l'aller, ou au retour.</p>
+      <p>Ici, l'aller marche : R-MQ connaît la route, et le serveur reçoit la demande.
+      <br>C'est au retour que tout s'arrête : R-NY cherche « 192.168.10 » dans sa table, ne trouve aucune ligne, et détruit la réponse.</p>
+      <p><b>L'indice qui tranche</b> : ce que voit le serveur (il a reçu la demande), ou le voyage saut par saut dans l'Event List de Packet Tracer, qui montre où le paquet s'arrête.</p>
+      <p><b>Phrase à recopier :</b> « Délai dépassé veut dire que la réponse n'est pas revenue ; la panne peut être à l'aller ou au retour. Pour trancher, on suit le paquet saut par saut. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-pont-retour");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  var POS = {pc: [54, 30], swmq: [172, 36], rmq: [294, 26], rny: [294, 180], swny: [172, 190], srv: [54, 184]};
+  function env(pos, retour) {
+    if (!pos) { $("epprEnv").setAttribute("class", "cache"); return; }
+    $("epprEnv").setAttribute("class", ""); $("epprEnv").setAttribute("transform", "translate(" + POS[pos][0] + "," + POS[pos][1] + ")");
+    $("epprEnvFond").setAttribute("fill", retour ? "#81fba1" : "#ffd66b");
+  }
+  EssaiPredit(f, {
+    depart: {pos: null, retour: false, recu: false, detruit: false, pc: ""},
+    imprimer: {pos: "rny", retour: true, recu: true, detruit: true, pc: "⏳ Request timed out"},
+    appliquer: function (s) {
+      env(s.pos, s.retour);
+      $("epprCroix").setAttribute("class", s.detruit ? "" : "cache");
+      $("epprSrv").textContent = s.recu ? "📬 demande reçue" : "";
+      $("epprPC").textContent = s.pc || "";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "PC-MQ envoie une demande au serveur de New York (le message jaune).",
+       question: "la demande arrivera-t-elle jusqu'au serveur de New York ?", choix: ["Oui, elle arrive", "Non : elle est détruite à R-MQ", "Non : elle est détruite à R-NY"], juste: 0,
+       etapes: [
+         {etat: {pos: "pc", pc: "⏳ attend la réponse…"}, texte: "PC-MQ envoie la demande. Il se met à attendre la réponse."},
+         {etat: {pos: "swmq"}, texte: "Le commutateur du collège la passe au routeur."},
+         {etat: {pos: "rmq"}, texte: "R-MQ lit sa table : « 192.168.30.0 via 10.0.0.2 ». Il connaît la route : il envoie vers R-NY."},
+         {etat: {pos: "rny"}, texte: "R-NY reçoit la demande. Elle est pour son propre réseau, 192.168.30 : pas besoin de table pour ça."},
+         {etat: {pos: "swny"}, texte: "Le commutateur de New York la passe au serveur."},
+         {etat: {pos: "srv", recu: true}, texte: "Le serveur a bien reçu la demande. L'aller a marché."}],
+       constat: "À l'aller, tout va bien : la demande est arrivée au serveur de New York."},
+      {titre: "Essai 2", reglage: "Le serveur répond (le message vert) : la réponse doit revenir à PC-MQ.",
+       question: "la réponse reviendra-t-elle jusqu'au poste du collège ?", choix: ["Oui, par le même chemin", "Non : elle est détruite à R-NY", "Non : elle est détruite à R-MQ"], juste: 1,
+       etapes: [
+         {etat: {pos: "srv", retour: true}, texte: "Le serveur envoie sa réponse, adressée à 192.168.10.10 : le poste du collège."},
+         {etat: {pos: "swny"}, texte: "Le commutateur de New York la passe au routeur R-NY."},
+         {etat: {pos: "rny"}, texte: "R-NY cherche « 192.168.10 » dans sa table… aucune ligne : il ne sait pas où l'envoyer."},
+         {etat: {detruit: true}, texte: "R-NY détruit la réponse. Elle ne repartira jamais vers la Martinique."},
+         {etat: {pos: null, pc: "⏳ Request timed out"}, texte: "Au collège, PC-MQ attend… puis affiche « Request timed out » : délai dépassé. Il ne sait pas que sa demande, elle, était bien arrivée."}],
+       constat: "La demande est arrivée, la réponse s'est perdue au retour, à R-NY. Le poste du collège, lui, voit seulement que rien n'est revenu.",
+       regarde: "Regarde où se trouve la croix rouge : à l'aller ou au retour ?"}
+    ]
+  });
+})();
+</script>
+<!-- ep:ep-pont-retour : fin -->
 </section>
 <section class="card">
   <h2>✍️ Explique comme au brevet — sans propositions (~10 min)</h2>

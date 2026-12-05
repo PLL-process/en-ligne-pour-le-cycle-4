@@ -38,3 +38,29 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C4-de
 |---|---|---|---|---|
 | `Images/doc_table_routage_r2.svg` | Les trois règles de la table de routage de R2 — sans aucun paquet aiguillé. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C4.7.json`, lui-même LU dans la consigne de l'activité 4 par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q16, q17, q18, q26 |
 | `Images/doc_paquets_arrivee.svg` | Trois paquets d'un message d'alerte, dans leur ordre d'arrivée — sans le message reconstitué. | Même chaîne, lu dans `Images/decoupage_en_paquets.svg`. | CC0 | QCM, q8, q10 |
+
+## Animation « Pourquoi ça lague ? L'aller-retour d'un message » (04/12/2026)
+
+Dessin original du lot (Fable), tracé à la main dans `_generation/aller_retour/dessin.svg` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucun média extérieur, aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0).
+
+| Donnée | Valeur montrée | Source |
+|---|---|---|
+| Vitesse de la lumière dans une fibre de verre | 200 000 km par seconde | valeur arrondie : environ les deux tiers de la vitesse de la lumière dans le vide (299 792 km/s) |
+| Aller-retour vers Paris, au minimum (ms) | Lyon 4 · Dakar 42 · Montréal 55 · Sainte-Luce 69 · Tokyo 97 · Sydney 170 | calcul : distance à vol d'oiseau × 2 ÷ 200 000 km/s (391, 4 205, 5 505, 6 857, 9 712 et 16 961 km) |
+| Aller-retour depuis la Martinique, au minimum (ms) | Pointe-à-Pitre 2 · Miami 23 · New York 32 · Paris 69 · Tokyo 140 | même calcul (189, 2 345, 3 162, 6 856 et 14 014 km depuis Fort-de-France) |
+| Repères « on ne sent rien / léger retard / en retard » | moins de 30 ms · de 30 à 150 ms · plus de 150 ms | ordres de grandeur d'usage courant, regroupés d'après les seuils de la page « Ping test » de whatismypublicip.com (lue le 03/12/2026) |
+
+Ce sont des **minimums calculés**, pas des mesures : le câble ne suit pas la ligne droite et chaque routeur ajoute
+un délai. L'animation le dit à l'étape 5, et le « Défi mesure » du Bonus fait la mesure réelle.
+
+Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
+
+## Voix de l'animation « Pourquoi ça lague ? L'aller-retour d'un message » (04/12/2026)
+
+| Fichiers | Ce que c'est | Provenance | Droits | Où |
+|---|---|---|---|---|
+| `Audio/aller_retour_etape1` à `aller_retour_etape9` (`.ogg` et `.mp3`) | La voix off, une phrase par étape : la phrase affichée, mot pour mot. | **Voix de synthèse**, jamais une voix humaine enregistrée : Piper (piper-tts 1.8.0), modèle « fr_FR-siwis-medium », engendrée par `_outils/animation_scenes/voix.py` à partir de `_generation/aller_retour/voix.json`. Mêmes réglages et même chaîne audio que les deux chaînes du lampadaire (5e_C4.1). | Modèle entraîné sur la base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit affiché sous l'animation : « Voix de synthèse : SIWIS (CC BY 4.0) ». | l'animation, boutons « ▶ Regarder » et « 🔊 Écouter » |
+
+Prises du 04/12/2026, **non écoutées** : seule l'écoute de Pascal les valide (`voix.json`, « prises »). Avant la
+prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
+et les mots anglais sont écrits pour la voix comme ils se disent.

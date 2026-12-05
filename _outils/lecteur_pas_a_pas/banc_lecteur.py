@@ -5,6 +5,7 @@
 
 Pour chaque bloc `[data-lpp-racine]` de chaque page (hors archives) :
   · il s'ouvre (bouton d'ouverture s'il y en a un), commence à « Étape 1 / N », Précédent désactivé ;
+    (sa séance s'ouvre d'abord : le panneau d'onglet qui le porte, même s'il est rangé dans une carte « .panel » — 04/12/2026) ;
   · « Suivant » parcourt toutes les étapes : à chacune, une phrase non vide, le compteur juste, zéro erreur
     JavaScript ; à la dernière, Suivant est désactivé ; « Recommencer » ramène à l'étape 1 ;
   · s'il parle (`data-lpp-voix`), chaque étape a son fichier .ogg ET son .mp3 sur le disque ;
@@ -86,7 +87,7 @@ with sync_playwright() as pw:
             pg.goto(page.as_uri()); pg.wait_for_timeout(400)
             ids = pg.evaluate("[...document.querySelectorAll('[data-lpp-racine]')].map(b => b.id)")
             for bid in ids:
-                pg.evaluate("id => { const b = document.getElementById(id); const p = b.closest('[role=tabpanel],.seance,.panel'); "
+                pg.evaluate("id => { const b = document.getElementById(id); const p = b.closest('[role=tabpanel]') || b.closest('.seance,.panel'); "
                             "if (p && getComputedStyle(p).display === 'none') { const t = document.querySelector('[aria-controls=\"' + p.id + '\"]'); if (t) t.click(); } }", bid)
                 pg.wait_for_timeout(150)
                 n = parcourir(pg, page, bid, largeur)

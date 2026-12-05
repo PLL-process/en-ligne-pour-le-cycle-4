@@ -41285,7 +41285,200 @@ rien faire descendre sur le poste) ; l'ouverture du `.zip` et des deux STL dans 
 **Reste** (choix 4a du 03/12) : les captures qui montrent l'ancien nom de document ne sont pas reprises (compte dans
 `SOURCES_MEDIAS.md`, section « Noms d'exemple sur les captures »).
 
-## 04/12/2026 — Mode mission : l'ancre est suivie, un écran n'est « vu » que s'il a été ouvert ; QCM : le compteur dit la liste en cours (transversal : `_outils`, les trois thèmes, `_exports`, `.claude/skills`)
+## 04/12/2026 — Quatre animations pas à pas sur les réseaux, vues de la Martinique (thèmes 1 et 2, `_outils/`)
+
+**Décisions de Pascal (03 et 04/12).** À partir du site whatismypublicip.com : « Ok pour les quatre séquences avec
+des animations comme pour la mesure de l'air de Chengdu et tu as carte blanche pour tout y compris la fusion » ;
+« il faudrait aussi que les expériences relatent réellement l'expérience martiniquaise quitte à ne pas utiliser le
+site mais s'inspirer de leurs points de cours. Exemples : ip publique et privée » ; « y intégrer des comparaisons de
+valeurs, de données d'autres pays ».
+
+**Ce que le dépôt portait déjà.** Les quatre séquences proposées existent, ancrées en Martinique : « Le réseau de la
+salle techno » (5e_C4.7), « SOS serre » (4e_C4.7), « Internet jusqu'à Sainte-Luce » (3e_C4.7), « Cybersécurité »
+(4e_C1.4). Aucune séquence n'est donc créée (pas de doublon, skill `mutualisation-couverture`). Mesuré sur `main` :
+aucune des quatre n'avait d'animation pas à pas ; l'adresse publique et l'adresse privée manquaient en 5e et en 3e ;
+aucune ne comparait une valeur avec un autre pays.
+
+**Ce qui est livré : une animation par séquence**, sur le lecteur pas à pas commun, chacune avec une prédiction
+(l'élève choisit avant de voir), une comparaison entre pays et une tâche finale.
+
+| Séquence | Animation | La Martinique | Comparaison |
+|---|---|---|---|
+| 5e_C4.7, séance 3, après l'activité 4 | « Une adresse pour la salle, une adresse pour le monde » (9 étapes) | la salle, la box, le câble sous l'Atlantique jusqu'à Paris | adresses publiques pour 1 000 habitants : Martinique 389, monde 456, Haïti 13, États-Unis 4 691… |
+| 3e_C4.7, fin de la séance 1 | « Pourquoi ça lague ? L'aller-retour d'un message » (9 étapes) | Maëlle, à Sainte-Luce : 69 ms au minimum vers Paris | le même serveur vu de Lyon, Dakar, Montréal, Tokyo, Sydney ; depuis la Martinique vers Miami, New York, Tokyo |
+| 4e_C4.7, fin de la séance 3 | « Trois adresses, trois diagnostics » (8 étapes) | la rue 192.168.20 de la serre | temps de réponse : la serre, Pointe-à-Pitre, Miami, Paris, Tokyo |
+| 4e_C1.4, séance 3, avant 5.a | « Ce qu'un site voit de toi, sans rien te demander » (8 étapes) | un téléphone à Fort-de-France | l'âge pour accepter seul l'usage de ses données : France 15 ans, Autriche 14, Allemagne 16 |
+
+Les trois animations du thème 2 se disent « à regarder à la maison (5 minutes), ou en classe s'il reste du temps » :
+leurs séances font déjà 53 à 55 minutes (décisions d'octobre : séances de 55 min, travail maison sans matériel).
+
+**Un moteur commun, `_outils/animation_scenes/`.** Chengdu et le lampadaire ont chacun leur moteur écrit à la main.
+Ici une animation est une fiche (`animation.json`) et un dessin (`dessin.svg`) rangés dans le `_generation/` du lot ;
+`poser.py` écrit le bloc dans la page, `poser.py --verifier` refuse un bloc qui n'est plus celui de sa fiche. Le
+lecteur pas à pas commun reste la seule source des étapes, de la voix, de « Regarder », du mouvement réduit, de
+l'impression et du lien direct. Le moteur ajoute les trajets (une enveloppe qui voyage, une fois), les textes qui
+changent, la prédiction et la tâche finale. Mode d'emploi : `_outils/animation_scenes/README.md`.
+
+**Les nombres et leurs sources** (`SOURCES_MEDIAS.md` de chaque lot). Adresses publiques par pays : tableau de
+Wikipédia en anglais tiré des registres d'adresses, lu le 03/12/2026. Temps d'aller-retour : **calculés** (distance à
+vol d'oiseau × 2 ÷ 200 000 km/s), présentés comme des minimums — l'animation le dit, et le « Défi mesure » de 3e fait
+la mesure réelle. Âges du consentement : règlement européen, loi « Informatique et Libertés », Agence des droits
+fondamentaux de l'Union européenne. Les points de cours du site sont reformulés, jamais copiés ni traduits (site en
+« tous droits réservés », dépôt en CC BY-NC-SA) ; son article de blog sur les adresses IP est écarté (erreurs).
+
+**Le lexique** (demande de septembre : les mots difficiles au lexique). Douze mots définis et sourcés, rattachés à
+leur séance : adresse privée, adresse publique, routeur, serveur (5e_C4.7) ; latence, milliseconde, débit, fibre de
+verre (3e_C4.7) ; adresse publique, fournisseur d'accès, témoin de connexion, navigateur (4e_C1.4).
+`generer_lexique.py` accepte désormais un panneau nommé `#seanceN` pour une séance « sN » (5e_C4.7 nomme ainsi ses
+panneaux).
+
+**Un outil corrigé en passant.** `banc_lecteur.py` cherchait la séance à ouvrir par
+`closest('[role=tabpanel],.seance,.panel')` : dans 4e_C1.4, l'animation est rangée dans une carte `.panel`, le banc
+prenait la carte pour la séance et n'ouvrait rien. Il cherche maintenant le panneau d'onglet d'abord.
+
+**Ce qui a tourné.** Branche `fable/animations-reseau-martinique` (transversale : `_outils/`, thèmes 1 et 2), partie
+de `main` du 04/12/2026 (056830b), avec Chromium. `poser.py --verifier` : 4 animations, à jour.
+`controle_lecteur_pas_a_pas.py` : 415 pages, 10 animations, lecteur commun à jour. `banc_lecteur.py` sur tout le
+site : les 10 animations se parcourent à 1 280 et 390 px et sous « moins de mouvement », s'impriment et s'ouvrent par
+leur lien. Bancs des quatre lots rejoués après la pose : 5e 25 / 25 et 34 / 34 ; 3e 41 / 41 et 34 / 34 ; 4e_C4.7
+28 / 28 et 34 / 34 ; 4e_C1.4 32 / 32 et 34 / 34. Trente et un contrôles de `_outils/` sur tout le dépôt et neuf
+contrôles au navigateur sur chacune des quatre pages (dont `controle_axe.mjs`, `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `controle_zoom_espacement.mjs`, `controle_schemas.mjs`), comparés à `main` : mêmes
+résultats, aucun refus nouveau. `controle_lexique_a_jour.py` : 58 lexiques, 0 périmé. Mode mission à 390 px : chaque
+animation a son écran (en 4e_C1.4, celui qui ouvre la partie 5). Chaque étape regardée à 390 px : une planche par
+animation, `_generation/…/planche_390.webp`.
+
+**Non vérifié.** La voix : les prises SIWIS (Piper) ne sont pas faites — le modèle est sur le poste de Pascal ; d'ici
+là, la voix française de l'appareil lit les phrases, ou « Regarder » les enchaîne au rythme de la lecture. Les étapes
+autres que la première ne passent pas par `controle_schemas.mjs` (elles sont regardées sur la planche). Un vrai
+téléphone, Firefox, Safari. Que ces animations aident l'élève : cela se regarde en classe.
+
+**À savoir.** En 5e, le routeur et l'adresse publique vont au-delà du repère de 5e (ils relèvent de la 3e dans le
+programme) : l'animation est un prolongement, donné à la maison, que la séquence n'évalue pas.
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/` (neuf), `_outils/lecteur_pas_a_pas/banc_lecteur.py`,
+`_outils/generer_lexique.py`, le skill `controle-qualite-lot` (une ligne) ; thème 2 : `5e_C4.7`, `4e_C4.7`, `3e_C4.7`
+(page, fiche et dessin de l'animation, sources, rapport, lexique et vocabulaire) ; thème 1 : `4e_C1.4` (page, fiche et
+dessin, sources, lexique et vocabulaire) ; ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+## 04/12/2026 — 4e_C4.1 : le jardin connecté en 3D, quand la terre sèche (thème 2)
+
+**Décision de Pascal (04/12).** « 1 et 2 OUI » : après la station de 3e et le lampadaire de 5e, le prochain objet en 3D
+est le jardin connecté, l'objet-fil de la 4e. Première séquence servie : 4e_C4.1 (« Le jardin connecté »), activité 1,
+celle qui fait poser les fonctions et les formes d'énergie dans le schéma des deux chaînes.
+
+**Ce que l'élève voit.** Dans l'activité 1, après la fiche de l'activité et avant sa consigne : un bloc « Le jardin,
+quand la terre sèche », un film muet de 8 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176). Il raconte
+la situation de la séquence : le soleil éclaire le panneau ; dans les trois bacs, les capteurs mesurent ; des ondes
+partent de l'antenne du boîtier ; la pompe se met en marche, l'électrovanne s'ouvre, l'eau va du réservoir aux bacs et
+la terre fonce ; les capteurs mesurent de nouveau, la pompe s'arrête ; le boîtier s'ouvre et, dans un rond, on voit de
+près la carte, le module Wi-Fi, le relais, le régulateur et la batterie. Douze pastilles portent **les mots du schéma
+des deux chaînes** (n°348) ; le boîtier, absent du schéma, garde le nom que lui donne la séquence (« le boîtier de la
+carte »). La légende est repliée sous le film. La séquence n'a pas de figure « pièce par pièce » : les numéros naissent
+avec le film. Le film ne nomme aucune fonction ni aucune forme d'énergie : c'est l'activité. La page dit ce qui est
+dessiné (le soleil, ses rayons, les ondes, l'eau) et qu'une seule électrovanne sert les trois bacs.
+
+**Couleurs (n°120).** Celles qui portent un sens sont celles du schéma : la tête des capteurs `#61dafb` (acquérir), les
+ondes et le voyant du module Wi-Fi `#81fba1` (communiquer), l'étiquette de la batterie `#ffd66b` (stocker). Le premier
+rendu complet avait des ondes violettes et une batterie verte, couleurs que le schéma donne à d'autres fonctions : vu
+sur l'affiche, corrigé, rendu de nouveau.
+
+**Fabrication.** `_generation/film_jardin/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, lancé en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun ; loupe de 380 px en
+haut à droite, le jardin est large), `assembler.sh` (ffmpeg). Essais regardés avant le rendu final : une dalle grise
+énorme et un jardin minuscule (sol en attrape-ombre, caméra rapprochée, loupe plus petite) ; tuyaux et câbles en
+boucles (tracés simplifiés) ; soleil trop gros. Un rendu s'est arrêté à l'image 87, sans message d'erreur (le poste a
+redémarré dans la matinée) : relancé.
+
+**Ce qui a tourné.** Branche `fable/theme-2/jardin-3d`, partie de `main` du 04/12/2026, avec Chromium :
+`tests_jardin_3d.py` (neuf) **29 / 29**, et il sait échouer (film retiré, numéro retiré de la légende : 21 / 25) ;
+`tests_4e_C4.1-C4.9.mjs` 75 / 75 ; `tests_regle_311_4e_C4.1.mjs` 34 / 34 ; la séquence s'imprime toujours en 3 pages (le
+bloc est caché sur le papier) ; contrôles de `_outils/` verts (détail dans le rapport du lot). Poids : 450 Ko
+(H.264), 423 Ko (VP9), affiche 79 Ko. Captures avant/après à 390 px dans `_generation/film_jardin/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `4e_C4.1` (page, film, affiche, générateur, banc, sources,
+manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
+## 04/12/2026 (suite) — La voix des quatre animations réseau (thèmes 1 et 2, `_outils/`)
+
+**Ce qui manquait.** La PR #1092 a livré les quatre animations sans voix : le modèle SIWIS n'était pas sur le poste
+de la session. Il vient de la même archive que pour le lampadaire et le jardin (version « tts-models » du dépôt
+GitHub k2-fsa/sherpa-onnx) : téléchargée le 04/12/2026, ses deux empreintes sont celles de
+`5e_C4.1/_generation/voix_chaines/voix.json`. Le modèle reste hors du dépôt.
+
+**Ce qui est livré.** `_outils/animation_scenes/voix.py` : la voix d'une animation « par scènes », avec les réglages
+et la chaîne audio du lampadaire (SIWIS medium, vitesse 1.15, silences coupés puis marges, -16 LUFS, Opus et MP3).
+Il refuse un « dit » qui n'est plus la phrase de la fiche, et un modèle d'une autre empreinte. 34 étapes, 68
+fichiers, 4 Mo en tout : `Audio/` de 5e_C4.7, 3e_C4.7, 4e_C4.7 et 4e_C1.4. Le crédit « Voix de synthèse : SIWIS
+(CC BY 4.0) » s'affiche sous chaque animation.
+
+**La prononciation, relue avant la prise** (`voix.py --phonemes`). La phonétisation automatique disait
+« 192.168.10.40 » « cent quatre-vingt-douze mille cent soixante-huit… », « millisecondes » « millizgonde », et
+sautait le « = » du calcul. Les adresses s'écrivent pour la voix « 192 point 168 point 10 point 40 »,
+« millisecondes » « milli-secondes », le calcul en mots ; « ping », « box », « cookie », « Reply from » et « Request
+timed out » s'écrivent comme ils se disent. Le texte affiché ne change pas. Tableau : `_outils/animation_scenes/README.md`.
+
+**Ce qui a tourné.** `mesurer_voix.py` (qui lit désormais aussi les animations par scènes) : 143 à 153 mots/min en
+moyenne pour les quatre, dans la cible de 140 à 170 ; six étapes courtes entre 176 et 182. Volume mesuré sur un
+fichier par animation : de -15,7 à -16,6 LUFS. `banc_lecteur.py` sur les quatre lots : chaque étape a ses deux
+fichiers, les animations se parcourent à 1 280 et 390 px et sous « moins de mouvement ». `poser.py --verifier` : 4
+animations à jour. Bancs des quatre lots et contrôles de `_outils/` rejoués, comparés à `main`.
+
+**Non vérifié.** L'écoute : **aucune prise n'est écoutée** (`voix.json`, « prises »). Seule l'écoute de Pascal les
+valide ; une étape qui sonne mal se refait seule (`voix.py <dossier> --scene N`).
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/` (`voix.py`, moteur, poseur, README),
+`_outils/mesurer_voix.py` ; `Audio/`, `voix.json`, fiche, page et sources de `5e_C4.7`, `3e_C4.7`, `4e_C4.7`
+(thème 2) et `4e_C1.4` (thème 1) ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — L'audit ChatGPT des animations, relu point par point ; six essais prédits au thème 2, et un moteur commun « prévoir, essayer, constater » (`_outils/essai_predit/`)
+
+**La demande.** Pascal, le 04/12/2026, joint cinq messages de ChatGPT sur les animations du site (outils à installer,
+treize manipulations proposées dans les trois thèmes, un défaut sur les freins de `5e_C1.2`) : « voici un audit de
+chatgpt . installe tout et effectue les modifications ».
+
+**La relecture** (skill `relire-un-audit-externe`, n°167, n°191, n°208) : `_outils/essai_predit/AUDIT_CHATGPT_2026-12-04.md`.
+Tous les constats sont vrais sur `main` ; deux propositions avaient déjà leur base dans le dépôt (le poste-frontière de
+`3e_C4.8`, le chronogramme de l'hystérésis de `4e_C9.1`) et sont prolongées, pas refaites. Outils : three.js, Anatomy,
+Blender et FFmpeg sont déjà là ; `<model-viewer>` n'est pas installé (doublon de `objet3d`, et un module qui charge par le
+réseau : il échoue en `file://`, n°305) — laissé à Pascal ; Teardown est audité (MIT, rien vers le réseau) et proposé
+comme skill épinglé sur son commit ; ThreeRT, React Three Fiber, Babylon.js : l'audit lui-même les laisse pour plus tard.
+
+**Le moteur.** L'idée transversale de l'audit, « garder la prédiction de l'élève visible après l'essai », applique la
+n°374 : elle devient un moteur commun, posé dans chaque page entre deux marqueurs, comme le lecteur pas à pas
+(`poser.py`), avec son contrôle (`controle_essai_predit.py`) et son banc (`banc_essai_predit.mjs`, qui joue chaque
+figure comme un élève, à 1 280 et 390 px, et refuse une erreur de console ou une lettre de dessin sous 10 px). « ⏭ Un
+pas » reste fermé tant que la prévision manque ; la prévision se fige au premier pas ; le constat la rappelle (✔ ou ✘)
+à côté de ce qui s'est passé ; essais faits et prévisions justes se comptent à part ; chaque essai finit sur une
+question écrite (aide en deux niveaux, correction complète) que l'animation ne résout pas (n°177). La trace va dans
+un champ que la sauvegarde de la page ramasse, ou sous une clé que son « Effacer » efface.
+
+**Thème 2, six essais** (rapport : `_outils/essai_predit/rapport_tests_theme2.md`) :
+- `3e_C4.1`, fin de séance 1 — **La nuit tombe, le secteur se coupe** : la chaîne de l'activité 1 en marche, en
+  ligne (cadre `.cel` au téléphone, n°376) ; trois essais ; la batterie ne se vide qu'au deuxième.
+- `3e_C4.1`, séance 2 — **Deux batteries identiques** : 6 W pendant 2 h contre 12 W pendant 1 h, le piège « confondre
+  W et Wh » que la séquence nomme déjà.
+- `5e_C5.1`, avant l'activité 3 — **D'où vient le trou ?** : les deux pièces finies d'abord, identiques, puis la
+  fabrication à rebours ; le trou imprimé n'a jamais été percé.
+- `3e_C4.8`, activité 5 — **La route du retour** : la demande arrive, la réponse meurt à R-NY ; « Request timed out »
+  ne prouve pas que le message n'est pas arrivé. Le poste-frontière existant n'est pas touché.
+- `4e_C6.2`, TP, après le Bonus — **Deux stores, une rafale** : le programme B paraît juste par vent faible ; l'élève
+  choisit sa modification de B et la voit jouer (n°362).
+- `3e_C6.2`, entraînement DNB, après l'exercice 6 — **La rafale que la station n'a jamais vue** : une mesure par minute,
+  puis toutes les 10 s.
+
+**Ce qui a été touché (n°302).** Thème 2 et `_outils/` : les cinq pages, leurs sources `_generation/essais_predits/*.ep`
+(un fragment HTML : l'extension évite que les contrôles du site le lisent comme une page), leurs `SOURCES_MEDIAS.md`,
+le banc du TP de domotique (le compte de ses aides laisse de côté celles de la question des stores) ; `_outils/essai_predit/`
+et `controle_essai_predit.py` ; ce journal, `nouveautes.json`, l'accès rapide (`index_complements.json`) et l'index
+régénérés. Les thèmes 1 et 3 suivent dans leurs PR.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran ; la durée en classe ; un élève.
+
+## 05/12/2026 — Mode mission : l'ancre est suivie, un écran n'est « vu » que s'il a été ouvert ; QCM : le compteur dit la liste en cours (transversal : `_outils`, les trois thèmes, `_exports`, `.claude/skills`)
 
 **Décision de Pascal** (03/12/2026, réponse « 1a 2a 3a 4a 5a », choix 1a) : corriger dans un lot transversal les trois
 défauts d'interface que l'audit externe du 01/12 avait relevés et que la relecture du 03/12 avait confirmés sans les
@@ -41333,7 +41526,10 @@ moteur. Aucun texte lu par l'élève n'est modifié, hors la ligne du compteur.
   des ateliers : 7 QCM sur 7 reproduits à l'octet ; `controle_effectifs_qcm.py` à 0 ;
 - les 56 `controle_*.py` : 51 à 0, les cinq refus de `main` (`bonus_corrige`, `hierarchie`, `marqueurs`,
   `sigles_expliques`, `unites`) ;
-- @@BANCS@@
+- les six bancs du mode mission sur toutes les pages : `banc_barre` 262 pages, 0 refus ; `banc_generique` 60 pages
+  écran par écran, 0 refus ; `banc_lecture` 133 documents, 0 refus ; `banc_defaut` 0 refus ; `banc_editeur` 5 pages,
+  0 refus ; `banc_mission` refuse ses tests 2 et 2b puis s'arrête — **à l'identique sur `main` avec l'ancien moteur**
+  (le banc ne suit plus la séquence du lampadaire qu'il joue ; à reprendre dans un autre lot) ;
 - revue d'écran à 390 px du compteur (« Question 2 / 10 · n° 4 de la banque », sans débordement).
 
 **Non exécuté** : un lecteur d'écran sur la barre d'étapes ; un essai en classe ; l'import de l'export dans un Moodle.

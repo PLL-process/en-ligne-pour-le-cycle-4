@@ -29,3 +29,25 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'elle montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/situation_compte_pirate.png` | Un téléphone posé sur un bureau sombre, l'écran barré d'un triangle rouge avec un cadenas brisé. Au-dessus flottent des icônes rouges de notification. PNG 1 536 × 1 024, 1.7 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 05/11/2026. Demande : « Realistic photo of a smartphone lying on a desk in the evening, its screen showing a large red warning triangle and a broken padlock symbol over a blurred social network feed, notification bubbles, dim lamp light, no people, no readable text, no real app logos » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Séquence, situation déclenchante (05/11/2026) |
+
+## Animation « Ce qu'un site voit de toi, sans rien te demander » (04/12/2026)
+
+Dessin original du lot (Fable), tracé à la main dans `_generation/ce_que_voit_un_site/dessin.svg` et posé dans la page par `_outils/animation_scenes/poser.py`. Aucun média extérieur, aucune image, aucune police chargée. Licence du dépôt (CC BY-NC-SA 4.0).
+
+| Donnée | Valeur montrée | Source |
+|---|---|---|
+| Âge pour consentir seul au traitement de ses données | France 15 ans · Autriche 14 ans · Allemagne 16 ans · règle commune : entre 13 et 16 ans | règlement européen sur la protection des données, article 8 (16 ans, abaissable jusqu'à 13) ; France : loi « Informatique et Libertés », article 45 ; Autriche et Allemagne : Agence des droits fondamentaux de l'Union européenne, page mise à jour le 19/01/2022 — https://fra.europa.eu/en/publication/2017/mapping-minimum-age-requirements-concerning-rights-child-eu/consent-use-data-children |
+| Ce que révèle une adresse publique | le fournisseur d'accès et une zone approximative, parfois fausse | fonctionnement des bases de localisation des adresses ; relu sur whatismypublicip.com (lu le 03/12/2026) |
+| 203.0.113.7 | adresse d'exemple | plage 203.0.113.0/24, réservée aux exemples et à la documentation |
+
+Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
+
+## Voix de l'animation « Ce qu'un site voit de toi, sans rien te demander » (04/12/2026)
+
+| Fichiers | Ce que c'est | Provenance | Droits | Où |
+|---|---|---|---|---|
+| `Audio/site_voit_etape1` à `site_voit_etape8` (`.ogg` et `.mp3`) | La voix off, une phrase par étape : la phrase affichée, mot pour mot. | **Voix de synthèse**, jamais une voix humaine enregistrée : Piper (piper-tts 1.8.0), modèle « fr_FR-siwis-medium », engendrée par `_outils/animation_scenes/voix.py` à partir de `_generation/ce_que_voit_un_site/voix.json`. Mêmes réglages et même chaîne audio que les deux chaînes du lampadaire (5e_C4.1). | Modèle entraîné sur la base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit affiché sous l'animation : « Voix de synthèse : SIWIS (CC BY 4.0) ». | l'animation, boutons « ▶ Regarder » et « 🔊 Écouter » |
+
+Prises du 04/12/2026, **non écoutées** : seule l'écoute de Pascal les valide (`voix.json`, « prises »). Avant la
+prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
+et les mots anglais sont écrits pour la voix comme ils se disent.

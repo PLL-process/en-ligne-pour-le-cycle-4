@@ -2159,6 +2159,458 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- animation-scenes moteur v1 : début — moteur commun des animations par scènes ; source unique : _outils/animation_scenes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Animations « par scènes » — moteur commun, source unique : _outils/animation_scenes/moteur.css (posé par poser.py).
+   Le lecteur pas à pas commun (_outils/lecteur_pas_a_pas/) fait les étapes, la voix, « Regarder », le mouvement réduit ;
+   ce moteur ajoute le cadre du bloc, les formes du dessin, l'enveloppe qui voyage, la prédiction et la tâche finale.
+   Tailles : dessin de 400 unités de large, texte de 16 unités (14 px sur un téléphone de 390 px), petit texte de 13,5. */
+.asc{margin:14px 0;border:1px solid var(--border,#274a8a);border-radius:12px;background:#050f24;color:#e4eaf5;padding:10px 12px 12px;scroll-margin-top:72px}
+.asc-intro{margin:2px 2px 8px;font-size:.95em;color:#9bbefc;line-height:1.5}
+.asc-dessin{width:100%;max-width:540px;height:auto;display:block;margin:0 auto;border-radius:10px;background:#071633}
+.asc-dessin text{fill:#e4eaf5;font-size:16px}
+.asc-dessin .asc-sm{fill:#9bbefc;font-size:13.5px}
+.asc-dessin .asc-gd{font-size:19px;font-weight:700}
+.asc-dessin .asc-gras{font-weight:700}
+.asc-dessin .asc-c{text-anchor:middle}
+.asc-dessin .asc-f{text-anchor:end}
+.asc-dessin .asc-cyan{fill:#61dafb}
+.asc-dessin .asc-vert{fill:#81fba1}
+.asc-dessin .asc-jaune{fill:#ffd66b}
+.asc-dessin .asc-orange{fill:#ffb454}
+.asc-dessin .asc-violet{fill:#c68ef2}
+.asc-dessin .asc-rouge{fill:#ff9aa5}
+.asc-boite{fill:#0d2347;stroke:#3f6bb5;stroke-width:2}
+.asc-boite.cyan{stroke:#61dafb}
+.asc-boite.vert{stroke:#81fba1}
+.asc-boite.jaune{stroke:#ffd66b}
+.asc-boite.orange{stroke:#ffb454}
+.asc-boite.violet{stroke:#c68ef2}
+.asc-boite.rouge{stroke:#ff7b88}
+.asc-zone{fill:rgba(97,218,251,.05);stroke:#7d9bd6;stroke-width:1.5;stroke-dasharray:7 6}
+.asc-mer{fill:#0b3566;stroke:#2e6db5;stroke-width:1.5}
+.asc-trait{fill:none;stroke:#7d9bd6;stroke-width:2.5;stroke-linecap:round}
+.asc-trait.pt{stroke-dasharray:3 7}
+.asc-trait.jaune{stroke:#ffd66b}
+.asc-trait.cyan{stroke:#61dafb}
+.asc-trait.vert{stroke:#81fba1}
+.asc-trait.rouge{stroke:#ff7b88}
+.asc-barre{fill:#3f6bb5}
+.asc-barre.ici{fill:#ffd66b}
+.asc-barre.moy{fill:#c68ef2}
+.asc-barre.vert{fill:#81fba1}
+.asc-barre.orange{fill:#ffb454}
+.asc-barre.rouge{fill:#ff7b88}
+.asc-paquet rect{fill:#ffd66b;stroke:#7a5a00;stroke-width:1}
+.asc-paquet path{fill:none;stroke:#7a5a00;stroke-width:1.5}
+.asc-paquet.cyan rect{fill:#61dafb;stroke:#04506a}
+.asc-paquet.cyan path{stroke:#04506a}
+.asc-paquet.vert rect{fill:#81fba1;stroke:#0d5a26}
+.asc-paquet.vert path{stroke:#0d5a26}
+.asc-paquet.rouge rect{fill:#ff9aa5;stroke:#7a1320}
+.asc-paquet.rouge path{stroke:#7a1320}
+.asc-titre{font-weight:700;color:#61dafb;margin:10px 4px 2px;font-size:1.02em}
+.asc-texte{min-height:6.2em;margin:0 4px;font-size:1.02em;line-height:1.55}
+.asc-texte p{margin:4px 0}
+.asc-prediction{margin:8px 4px 0;padding:10px 12px;border:1px solid #ffd66b;border-radius:10px;background:#0d2347}
+.asc-prediction > p{margin:0 0 8px;font-weight:700;color:#ffd66b}
+.asc-choix{display:grid;gap:8px}
+.asc-retour{margin:8px 4px 0;padding:8px 12px;border-radius:8px;background:#0d2347;border-left:4px solid #ffd66b;line-height:1.5}
+.asc-retour.juste{border-left-color:#81fba1}
+.asc-tache{margin:10px 4px 0;padding:10px 12px;border-radius:10px;background:#0d2347;border:1px solid #81fba1;line-height:1.55}
+.asc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
+.asc-nav.pas{flex-wrap:nowrap}
+.asc-compte{flex:0 0 auto;min-width:5.6em;text-align:center;color:#9bbefc;font-size:.92em;font-variant-numeric:tabular-nums}
+.asc-b{min-height:44px;margin:0;white-space:nowrap;padding:8px 12px;border-radius:10px;border:1px solid #2966b1;background:#1d4e89;color:#fff;font-family:inherit;font-size:1em;font-weight:600;line-height:1.3;cursor:pointer}
+.asc-b:hover{background:#2966b1}
+.asc-b.sec{background:#0d2347;border-color:#2e5d9f;color:#e4eaf5}
+.asc-b.sec:hover{background:#173666}
+.asc-b:disabled{opacity:.45;cursor:not-allowed}
+.asc-b:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+.asc-choix .asc-b{text-align:left;font-weight:500;white-space:normal}
+.asc-sansvoix,.asc-source,.asc-credit{margin:8px 4px 0;font-size:.86em;color:#9bbefc;line-height:1.5}
+.asc-source summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#9bbefc}
+.asc-source p{margin:4px 0 0}
+@media (min-width:700px){
+  .asc-texte{min-height:3.6em}
+}
+@media (max-width:560px){
+  .asc-nav{display:grid;grid-template-columns:1fr 1fr}
+  .asc-nav.pas .asc-compte{grid-column:1 / -1;grid-row:1}
+  .asc-nav [data-lpp="ecouter"]{grid-column:1 / -1}
+}
+@media print{
+  .asc{background:#fff!important;color:#000!important;border:1px solid #888;break-inside:avoid}
+  .asc-intro,.asc-source,.asc-source summary,.asc-credit{color:#222!important}
+  .asc-prediction,.asc-retour,.asc-titre{display:none!important}
+  .asc-tache{background:#fff!important;border:1px solid #666;color:#000!important}
+  .asc-dessin{background:#fff!important;border:1px solid #999;max-width:330px}
+  .asc-dessin text,.asc-dessin .asc-sm{fill:#111!important}
+  .asc-boite,.asc-zone,.asc-mer{fill:#fff!important;stroke:#333!important}
+  .asc-trait{stroke:#333!important}
+  .asc-barre{fill:#888!important}
+  .asc-barre.ici{fill:#111!important}
+  .asc-paquet rect{fill:#ddd!important;stroke:#333!important}
+  .asc-paquet path{stroke:#333!important}
+}
+</style>
+<script>
+/* Animations « par scènes » — moteur commun. Source unique : _outils/animation_scenes/moteur.js, posé dans chaque
+   page par _outils/animation_scenes/poser.py — ne pas le modifier dans une page.
+   Le lecteur pas à pas commun (_outils/lecteur_pas_a_pas/) fait les étapes, la voix, « Regarder », le mouvement
+   réduit, l'impression et le lien direct. Ce moteur lit la fiche de l'animation (JSON posé dans le bloc) et ajoute :
+   · les trajets : une enveloppe qui suit une ligne brisée pendant une étape, une seule fois (pas de boucle) ;
+   · les textes qui changent pendant une étape (l'adresse écrite sur l'enveloppe, un compteur) ;
+   · la prédiction : l'élève choisit avant de voir ; « Regarder » s'y arrête, « Suivant » passe (banc du lecteur) ;
+   · la tâche finale, montrée à la dernière étape.
+   Rien ne bouge sans un geste de l'élève ; sous « moins de mouvement », chaque étape montre son image fixe. */
+(function(){
+  "use strict";
+  if (window.AnimationScenes) return;
+
+  function longueurs(points){
+    var L = [0], i, dx, dy;
+    for (i = 1; i < points.length; i++) {
+      dx = points[i][0] - points[i - 1][0]; dy = points[i][1] - points[i - 1][1];
+      L.push(L[i - 1] + Math.sqrt(dx * dx + dy * dy));
+    }
+    return L;
+  }
+  function point(points, L, k){
+    var total = L[L.length - 1], d = Math.max(0, Math.min(1, k)) * total, i = 1, a, b, f;
+    while (i < L.length - 1 && L[i] < d) i++;
+    a = points[i - 1]; b = points[i];
+    f = L[i] === L[i - 1] ? 0 : (d - L[i - 1]) / (L[i] - L[i - 1]);
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  function doux(k){ return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }   // part et arrive sans à-coup
+
+  function AnimationScenes(bloc){
+    if (!bloc || typeof LecteurPasAPas !== "function") return null;
+    var fiche = bloc.querySelector('script[data-asc="fiche"]');
+    if (!fiche) return null;
+    var F = JSON.parse(fiche.textContent), S = F.scenes, N = S.length, lpp = null;
+    function q(nom){ return bloc.querySelector('[data-asc="' + nom + '"]'); }
+    var pred = q("prediction"), retour = q("retour"), tache = q("tache");
+    var P = F.prediction || null, reponse = null, attente = false;
+
+    var trajets = (F.trajets || []).map(function(t){
+      var el = bloc.querySelector(t.el);
+      return el ? {t: t, el: el, L: longueurs(t.points)} : null;
+    }).filter(Boolean);
+    var textes = (F.textes || []).map(function(t){
+      var el = bloc.querySelector(t.el);
+      return el ? {t: t, el: el} : null;
+    }).filter(Boolean);
+
+    // L'image d'une étape à l'instant t (secondes depuis l'entrée dans l'étape) ; fixe : l'image sans mouvement.
+    function placer(n, t, fixe){
+      trajets.forEach(function(tr){
+        var d = tr.t, k, p, vu;
+        if (d.etape !== n) return;
+        if (fixe) { k = d.fixe == null ? 1 : d.fixe; vu = true; }
+        else {
+          k = (t - (d.depart || 0)) / (d.duree || 2);
+          vu = !(d.cacheAvant && k < 0) && !(d.cacheApres && k >= 1);
+          k = doux(Math.max(0, Math.min(1, k)));
+        }
+        p = point(d.points, tr.L, k);
+        tr.el.setAttribute("transform", "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")");
+        tr.el.style.opacity = vu ? "" : "0";
+      });
+      textes.forEach(function(tx){
+        var d = tx.t, v = null, i, k;
+        if (d.etape !== n) return;
+        if (d.compte) {                                   // un nombre qui monte : {de, a, suffixe}, sur depart + duree
+          k = fixe ? 1 : Math.max(0, Math.min(1, (t - (d.depart || 0)) / (d.duree || 2)));
+          tx.el.textContent = String(Math.round(d.compte.de + (d.compte.a - d.compte.de) * k)) + (d.compte.suffixe || "");
+          return;
+        }
+        for (i = 0; i < d.valeurs.length; i++) if (fixe || t >= d.valeurs[i][0]) v = d.valeurs[i];
+        if (!v) return;
+        tx.el.textContent = v[1];
+        if (v[2] != null) tx.el.setAttribute("class", v[2]);
+      });
+    }
+
+    function entrer(n, ancienne, auto){
+      if (!auto) attente = false;
+      if (n === 1) reponse = null;                        // on recommence : on prédit de nouveau
+      if (pred) pred.hidden = !P || n !== P.etape;
+      if (retour) {
+        var r = P && n === P.etape + 1 && reponse ? P.choix[reponse] : null;
+        retour.hidden = !r;
+        if (r) {
+          retour.className = "asc-retour " + (r.juste ? "juste" : "faux");
+          retour.innerHTML = (r.juste ? "✔ " : "✘ ") + r.retour;
+        }
+      }
+      if (tache) tache.hidden = n !== N;
+    }
+    if (pred) pred.querySelectorAll("[data-choix]").forEach(function(b){
+      b.addEventListener("click", function(){
+        reponse = b.getAttribute("data-choix");
+        var reprendre = attente;
+        lpp.arreter(); lpp.montrer(P.etape + 1);
+        if (reprendre) lpp.regarder();
+        else { var s = bloc.querySelector('[data-lpp="suiv"]'); if (s) s.focus(); }
+      });
+    });
+
+    lpp = LecteurPasAPas(bloc, {
+      scenes: S, voix: F.voix || undefined, onglet: F.onglet || undefined,
+      avant: function(ancienne, cible, auto){
+        if (P && auto && ancienne === P.etape && !reponse) {   // « Regarder » attend la prédiction
+          attente = true;
+          setTimeout(function(){ var b = pred && pred.querySelector("[data-choix]"); if (b) b.focus(); }, 0);
+          return false;
+        }
+      },
+      entrer: entrer,
+      maj: function(dt, n, t){ placer(n, t, false); },
+      fixe: function(n){ placer(n, 0, true); }
+    });
+    return lpp;
+  }
+
+  window.AnimationScenes = AnimationScenes;
+})();
+</script>
+<!-- animation-scenes moteur v1 : fin -->
+<!-- lecteur-pas-a-pas v1 : début — lecteur commun des animations pas à pas ; source unique : _outils/lecteur_pas_a_pas/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Lecteur pas à pas commun — source unique : _outils/lecteur_pas_a_pas/lecteur.css (posée par poser.py). */
+/* Mouvement (skill motion-design, 16/11/2026) : une partie du dessin qui apparaît monte de 6 unités en 0,6 s, courbe
+   qui décélère (entrée) ; elle disparaît en 0,4 s, courbe qui accélère, sans bouger (sortie). Ni l'opacité seule
+   ni le mouvement seul ne portent l'information (n°119) : la phrase de l'étape la dit. `translate` se compose avec
+   l'attribut `transform` des éléments SVG au lieu de le remplacer ; un navigateur qui l'ignore garde le fondu. */
+[data-lpp-racine] [data-de],[data-lpp-racine] [data-a],[data-lpp-racine] [data-des],[data-lpp-racine] [data-seul]{translate:0 0;transition:opacity .6s cubic-bezier(.2,0,0,1) calc(var(--i,0) * .12s),translate .6s cubic-bezier(.2,0,0,1) calc(var(--i,0) * .12s),visibility 0s linear 0s}
+[data-lpp-racine] .lpp-cache{opacity:0!important;visibility:hidden;translate:0 6px;transition:opacity .4s cubic-bezier(.3,0,1,1),translate 0s linear .4s,visibility 0s linear .4s}
+[data-lpp-racine] [data-aller][aria-current]{outline:2px solid currentColor;outline-offset:2px}
+.lpp-imprime{display:none}
+@media (prefers-reduced-motion: reduce){
+  [data-lpp-racine] [data-de],[data-lpp-racine] [data-a],[data-lpp-racine] [data-des],[data-lpp-racine] [data-seul],[data-lpp-racine] .lpp-cache{transition:none!important;translate:0 0!important}
+}
+@media print{
+  [data-lpp-racine].lpp-sans-impression{display:none!important}
+  [data-lpp-racine] [data-lpp="controles"],[data-lpp-racine] [data-lpp="chapitres"],
+  [data-lpp-racine] [data-lpp="texte"],[data-lpp-racine] [data-lpp="sansvoix"],[data-lpp-racine] [data-lpp="ouvrir"]{display:none!important}
+  [data-lpp-racine] [data-lpp="panneau"]{display:block!important}
+  [data-lpp-racine] .lpp-imprime{display:block;margin:8px 0 0 1.2em;padding:0;color:#000}
+  [data-lpp-racine] .lpp-imprime li{margin:2px 0;break-inside:avoid}
+}
+</style>
+<script>
+/* Lecteur pas à pas commun (règles d'or n°119 et n°305). Source unique : _outils/lecteur_pas_a_pas/lecteur.js,
+   posé dans chaque page par _outils/lecteur_pas_a_pas/poser.py — ne pas le modifier dans une page.
+   La page garde son dessin et ses scènes ; le lecteur fait le reste : étapes, chapitres, voix, déroulé,
+   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève. */
+(function(){
+  "use strict";
+  if (window.LecteurPasAPas) return;
+  var calme = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches: false};
+  var lecteurs = [];                                     // un seul lecteur de la page parle à la fois
+
+  function LecteurPasAPas(bloc, o){
+    if (!bloc) return null;
+    o = o || {};
+    bloc.setAttribute("data-lpp-racine", "");
+    if (o.voix) bloc.setAttribute("data-lpp-voix", o.voix);     // lu par le banc : chaque étape a son fichier
+    var S = o.scenes || [], N = S.length, scene = 1, tScene = 0, MOT = o.mot || "Étape";
+    function q(nom){ return bloc.querySelector('[data-lpp="' + nom + '"]'); }
+    var dessin = q("dessin"), titre = q("titre"), texte = q("texte"), compte = q("compte");
+    var prec = q("prec"), suiv = q("suiv"), zero = q("zero");
+    var bRegarder = q("regarder"), bEcouter = q("ecouter"), sansVoix = q("sansvoix");
+    var bOuvrir = q("ouvrir"), panneau = q("panneau");
+    var chapitres = [].slice.call(bloc.querySelectorAll("[data-aller]"));
+    var moi = {};
+
+    // ── L'impression : la liste des étapes (rien n'est porté par le seul mouvement) ──
+    if (o.imprimer !== false) {
+      var liste = document.createElement("ol");
+      liste.className = "lpp-imprime";
+      S.forEach(function(s){
+        var li = document.createElement("li");
+        li.innerHTML = (s.t ? "<b>" + s.t + "</b> — " : "") + s.p;
+        liste.appendChild(li);
+      });
+      bloc.appendChild(liste);
+    } else bloc.classList.add("lpp-sans-impression");
+
+    // ── La boucle : elle ne tourne que si le bloc est à l'écran, l'onglet visible, et le mouvement permis ──
+    var raf = 0, avantT = 0, visible = true;
+    function ouvert(){ return !panneau || !panneau.hidden; }
+    function doitTourner(){
+      if (!o.maj || !visible || document.hidden || !ouvert()) return false;
+      return !calme.matches || !!(o.tourne && o.tourne(scene));
+    }
+    function boucle(ts){
+      raf = 0;
+      if (!doitTourner()) { avantT = 0; return; }
+      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) : 0;
+      avantT = ts; tScene += dt; o.maj(dt, scene, tScene);
+      raf = requestAnimationFrame(boucle);
+    }
+    function relancer(){ if (!raf && doitTourner()) { avantT = 0; raf = requestAnimationFrame(boucle); } }
+    function imageFixe(){ if (o.fixe) o.fixe(scene); else if (o.maj) o.maj(0, scene, tScene); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(e){ visible = e[e.length - 1].isIntersecting; relancer(); }).observe(bloc);
+    }
+    document.addEventListener("visibilitychange", relancer);
+    if (calme.addEventListener) calme.addEventListener("change", function(){ if (calme.matches) imageFixe(); relancer(); });
+
+    // ── Changer d'étape ──
+    // auto : l'étape vient du déroulé (« Regarder »), pas d'un clic de l'élève.
+    function montrer(n, auto){
+      var cible = Math.max(1, Math.min(N, n)), ancienne = scene;
+      if (o.avant && cible > ancienne && o.avant(ancienne, cible, !!auto) === false) return false;   // étape à mériter
+      scene = cible; tScene = 0;
+      bloc.setAttribute("data-scene", String(scene));
+      // data-de / data-a : de l'étape n à l'étape m ; data-des et data-seul : les noms écrits par les générateurs
+      // des premières animations (vélo-cargo), lus tels quels.
+      bloc.querySelectorAll("[data-de],[data-a],[data-des],[data-seul]").forEach(function(el){
+        var de = +(el.getAttribute("data-de") || el.getAttribute("data-des") || el.getAttribute("data-seul") || 1);
+        var a = +(el.getAttribute("data-a") || el.getAttribute("data-seul") || N);
+        el.classList.toggle("lpp-cache", scene < de || scene > a);
+      });
+      var s = S[scene - 1] || {};
+      if (dessin && s.d) dessin.setAttribute("aria-label", s.d);
+      if (titre) titre.textContent = MOT + " " + scene + (s.t ? " — " + s.t : "");
+      if (texte) texte.innerHTML = "<p>" + (s.p || "") + "</p>";
+      if (compte) compte.textContent = MOT + " " + scene + " / " + N;
+      if (prec) prec.disabled = scene === 1;
+      if (suiv) suiv.disabled = scene === N;
+      var courant = null;
+      chapitres.forEach(function(b){ if (+b.getAttribute("data-aller") <= scene) courant = b; });
+      chapitres.forEach(function(b){ if (b === courant) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+      if (o.entrer) o.entrer(scene, ancienne, !!auto);
+      if (calme.matches) imageFixe(); else if (o.maj) o.maj(0, scene, tScene);
+      relancer();
+      return true;
+    }
+
+    // ── La voix : les fichiers de la séance (synthèse neuronale hors ligne, jamais le réseau) ; en secours, ──
+    // ── une voix française LOCALE du système (jamais une voix en ligne). ──
+    var regarde = false, minuterie = null, jeton = 0, lecteur = null, ext = "";
+    if (o.voix) {
+      lecteur = new Audio();
+      try { ext = lecteur.canPlayType('audio/ogg; codecs="opus"') ? "ogg" : (lecteur.canPlayType("audio/mpeg") ? "mp3" : ""); }
+      catch (e) { ext = ""; }
+    }
+    var son = !!ext, synth = (bEcouter || bRegarder) ? (window.speechSynthesis || null) : null, voix = null;
+    function choisirVoix(){
+      var fr = (synth ? synth.getVoices() : []).filter(function(v){ return /^fr/i.test(v.lang) && v.localService; });
+      voix = fr.filter(function(v){ return /^fr-FR/i.test(v.lang); })[0] || fr[0] || null;
+      if (bEcouter) bEcouter.hidden = !(son || voix);
+      if (sansVoix) sansVoix.hidden = !!(son || voix);
+    }
+    if (synth && "onvoiceschanged" in synth) synth.addEventListener("voiceschanged", choisirVoix);
+    function brut(i){ var d = document.createElement("div"); d.innerHTML = S[i - 1].p; return d.textContent; }
+    function duree(i){ return Math.max(3500, brut(i).split(/\s+/).length * (o.msParMot || 400)) + 1000; }
+    function parlerSynth(i, finir){
+      var j = ++jeton;
+      if (!voix) { if (finir) minuterie = setTimeout(function(){ if (j === jeton) finir(); }, duree(i)); return; }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(brut(i)), fait = false, secours;
+      u.voice = voix; u.lang = voix.lang; u.rate = .95;
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      u.onend = f; u.onerror = f;
+      secours = setTimeout(f, duree(i) * 2 + 2000);
+      synth.speak(u);
+    }
+    function parler(i, finir){
+      lecteurs.forEach(function(l){ if (l !== moi) l.arreter(); });
+      if (!son) { parlerSynth(i, finir); return; }
+      var j = ++jeton, fait = false, secours;
+      if (synth) synth.cancel();
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function bascule(){
+        if (fait || j !== jeton) return;
+        fait = true; clearTimeout(secours); lecteur.pause();
+        if (!voix) { if (bEcouter) bEcouter.hidden = true; if (sansVoix) sansVoix.hidden = false; }
+        parlerSynth(i, finir);
+      }
+      lecteur.onended = f; lecteur.onerror = bascule;
+      secours = setTimeout(f, duree(i) * 2 + 2000);
+      lecteur.src = o.voix + i + "." + ext;
+      var essai = lecteur.play();
+      if (essai && essai.catch) essai.catch(bascule);
+    }
+    function arreter(){
+      regarde = false; jeton++; clearTimeout(minuterie);
+      if (lecteur) lecteur.pause();
+      if (synth) synth.cancel();
+      if (bRegarder) bRegarder.textContent = "▶ Regarder";
+    }
+    function derouler(){
+      if (!regarde) return;
+      parler(scene, function(){
+        minuterie = setTimeout(function(){
+          if (!regarde) return;
+          if (scene < N && montrer(scene + 1, true)) derouler(); else arreter();
+        }, 1200);
+      });
+    }
+    function demarrer(){
+      if (scene === N) montrer(1);
+      regarde = true; if (bRegarder) bRegarder.textContent = "⏸ Pause"; derouler();
+    }
+    if (prec) prec.addEventListener("click", function(){ arreter(); montrer(scene - 1); });
+    if (suiv) suiv.addEventListener("click", function(){ arreter(); montrer(scene + 1); });
+    if (zero) zero.addEventListener("click", function(){ arreter(); montrer(1); if (suiv) suiv.focus(); });
+    if (bRegarder) bRegarder.addEventListener("click", function(){ if (regarde) arreter(); else demarrer(); });
+    if (bEcouter) bEcouter.addEventListener("click", function(){ arreter(); parler(scene); });
+    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); montrer(+b.getAttribute("data-aller")); }); });
+    if (bOuvrir && panneau) bOuvrir.addEventListener("click", function(){
+      var ouvrir = panneau.hidden;
+      panneau.hidden = !ouvrir;
+      bOuvrir.setAttribute("aria-expanded", String(ouvrir));
+      if (o.ouvrir) o.ouvrir(ouvrir);
+      if (!ouvrir) arreter();
+      relancer();
+    });
+    document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[role=tab]")) arreter(); });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) arreter(); });
+    window.addEventListener("pagehide", arreter);
+
+    // ── Impression : l'étape choisie (la dernière par défaut) le temps d'imprimer ──
+    var avantImpression = null;
+    window.addEventListener("beforeprint", function(){
+      if (o.imprimer === false) return;
+      arreter(); avantImpression = scene;
+      montrer(typeof o.imprimer === "number" ? o.imprimer : N); imageFixe();
+    });
+    window.addEventListener("afterprint", function(){
+      if (avantImpression !== null) { montrer(avantImpression); avantImpression = null; }
+    });
+
+    // ── Lien direct (cahier de textes) : #id du bloc ouvre la séance qui le porte, puis le bloc ──
+    function allerAuLien(){
+      if (!bloc.id || location.hash !== "#" + bloc.id) return;
+      var onglet = o.onglet ? document.getElementById(o.onglet) : null;
+      if (onglet && !onglet.classList.contains("active")) onglet.click();
+      if (bOuvrir && panneau && panneau.hidden) bOuvrir.click();
+      setTimeout(function(){ bloc.scrollIntoView({block: "start"}); }, 450);
+    }
+    window.addEventListener("hashchange", allerAuLien);
+    if (document.readyState === "complete") allerAuLien();
+    else window.addEventListener("load", allerAuLien);
+
+    moi.montrer = montrer;
+    moi.arreter = arreter;
+    moi.regarder = function(){ if (!regarde) demarrer(); };
+    moi.relancer = relancer;
+    moi.scene = function(){ return scene; };
+    moi.calme = function(){ return calme.matches; };
+    lecteurs.push(moi);
+    choisirVoix();
+    montrer(o.depart || 1);
+    return moi;
+  }
+  window.LecteurPasAPas = LecteurPasAPas;
+})();
+</script>
+<!-- lecteur-pas-a-pas v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
@@ -2965,6 +3417,136 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="retenir"><b>📌 À retenir&nbsp;:</b> l'<b>adresse IP</b> identifie chaque terminal&nbsp;: trois premiers nombres = la «&nbsp;rue&nbsp;» commune au réseau, dernier nombre = le «&nbsp;numéro de maison&nbsp;», <b>unique</b>.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bonnes réponses + une justification qui relie doublon et livraison.</div>
 </div>
+
+<section class="card" id="et-dehors">
+  <h3>🎬 Et dehors&nbsp;? La salle vue d'Internet</h3>
+  <p>🏠 À regarder à la maison (5&nbsp;minutes), ou en classe s'il reste du temps. <br>Tu viens de donner une adresse à chaque appareil de la rue 192.168.10. <br>Mais sous quelle adresse la salle sort-elle sur Internet&nbsp;?</p>
+<!-- animation-scenes « deux-adresses-pas-a-pas » : début — une adresse pour la salle, une adresse pour le monde : adresse privée et adresse publique, puis les adresses publiques par pays, animées pas à pas (04/12/2026). Fiche et dessin : theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.7/_generation/deux_adresses/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
+<div class="asc" id="deux-adresses-pas-a-pas" data-lpp-racine>
+  <p class="asc-intro">🎬 <b>Une adresse pour la salle, une adresse pour le monde.</b> <br>Avance avec «&nbsp;Suivant&nbsp;▶&nbsp;», ou laisse l'animation se dérouler avec «&nbsp;▶&nbsp;Regarder&nbsp;». <br>À l'étape 5, une question t'attend.</p>
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 370" role="img" aria-label="Un cadre en pointillés : la salle techno, la rue 192.168.10. Dedans, deux appareils : la tablette, adresse 192.168.10.40, et l&#x27;ordinateur, adresse 192.168.10.10." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<!-- Étapes 1 à 7 : la salle techno, ses deux appareils, leurs adresses privées -->
+<text class="asc-sm asc-c asc-cyan" x="200" y="22" data-de="2" data-a="7">adresses privées : dans la salle seulement</text>
+<g data-de="1" data-a="7">
+  <rect class="asc-zone" x="12" y="32" width="376" height="108" rx="12"/>
+  <text class="asc-sm asc-c" x="200" y="54">La salle techno : la rue 192.168.10</text>
+  <rect class="asc-boite cyan" x="28" y="66" width="164" height="54" rx="8"/>
+  <text class="asc-c" x="110" y="88">Tablette</text>
+  <text class="asc-sm asc-c" x="110" y="109">192.168.10.40</text>
+  <rect class="asc-boite cyan" x="208" y="66" width="164" height="54" rx="8"/>
+  <text class="asc-c" x="290" y="88">Ordinateur</text>
+  <text class="asc-sm asc-c" x="290" y="109">192.168.10.10</text>
+</g>
+<!-- Étape 3 : la même rue, ailleurs dans le monde -->
+<g data-de="3" data-a="3">
+  <rect class="asc-boite" x="28" y="162" width="344" height="52" rx="8"/>
+  <text x="44" y="184">Une maison à Fort-de-France</text>
+  <text class="asc-sm" x="44" y="204">rue 192.168.1</text>
+</g>
+<g data-de="3" data-a="3" style="--i:2">
+  <rect class="asc-boite" x="28" y="230" width="344" height="52" rx="8"/>
+  <text x="44" y="252">Un collège à Paris</text>
+  <text class="asc-sm" x="44" y="272">rue 192.168.10 : la même que la tienne</text>
+</g>
+<g data-de="3" data-a="3" style="--i:4">
+  <rect class="asc-boite" x="28" y="298" width="344" height="52" rx="8"/>
+  <text x="44" y="320">Un café à Tokyo</text>
+  <text class="asc-sm" x="44" y="340">rue 192.168.1</text>
+</g>
+<!-- Étapes 4 à 7 : le routeur et son adresse publique -->
+<g data-de="4" data-a="7">
+  <path class="asc-trait" d="M110 140 V168"/>
+  <rect class="asc-boite jaune" x="20" y="168" width="180" height="54" rx="8"/>
+  <text class="asc-c" x="110" y="190">Routeur (la box)</text>
+  <text class="asc-sm asc-c asc-jaune" x="110" y="211">203.0.113.7</text>
+</g>
+<g data-de="4" data-a="5" style="--i:3">
+  <text class="asc-sm asc-jaune" x="214" y="190">adresse publique :</text>
+  <text class="asc-sm asc-jaune" x="214" y="209">unique au monde</text>
+</g>
+<!-- Étapes 5 à 7 : l'océan, le serveur -->
+<g data-de="5" data-a="7">
+  <path class="asc-trait" d="M110 222 V246"/>
+  <rect class="asc-mer" x="12" y="246" width="376" height="40" rx="8"/>
+  <path class="asc-trait pt jaune" d="M110 252 V280"/>
+  <text class="asc-sm" x="140" y="271">océan Atlantique : câble sous-marin</text>
+  <path class="asc-trait" d="M110 286 V308"/>
+  <rect class="asc-boite violet" x="20" y="308" width="180" height="50" rx="8"/>
+  <text class="asc-c" x="110" y="330">Serveur à Paris</text>
+  <text class="asc-sm asc-c" x="110" y="349">à environ 6 900 km</text>
+</g>
+<!-- Étapes 6 et 7 : ce qui est écrit sur l'enveloppe, ce que voit le serveur -->
+<g data-de="6" data-a="7">
+  <text class="asc-sm" x="214" y="190">Sur l'enveloppe :</text>
+  <text class="asc-sm asc-cyan asc-gras" x="214" y="209" id="dadEnv">de 192.168.10.40</text>
+</g>
+<g data-de="6" data-a="7" style="--i:6">
+  <text class="asc-sm" x="214" y="330">Le serveur voit :</text>
+  <text class="asc-sm asc-jaune asc-gras" x="214" y="349">203.0.113.7</text>
+</g>
+<g class="asc-paquet cyan" id="dadA" data-de="6" data-a="6" transform="translate(110 144)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<g class="asc-paquet" id="dadB" data-de="6" data-a="6" transform="translate(110 265)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<g class="asc-paquet" id="dadC" data-de="7" data-a="7" transform="translate(110 265)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<g class="asc-paquet cyan" id="dadD" data-de="7" data-a="7" transform="translate(110 144)"><rect x="-13" y="-9" width="26" height="18" rx="3"/><path d="M-13 -9 L0 2 L13 -9"/></g>
+<!-- Étape 8 : les adresses publiques dans le monde -->
+<text class="asc-gras" x="14" y="26" data-de="8" data-a="8">Adresses publiques pour 1 000 habitants</text>
+<g data-de="8" data-a="8"><text x="14" y="64">États-Unis</text><rect class="asc-barre" x="124" y="50" width="200" height="18" rx="3"/><text class="asc-sm" x="332" y="64">4 691</text></g>
+<g data-de="8" data-a="8" style="--i:1"><text x="14" y="104">France</text><rect class="asc-barre" x="124" y="90" width="52.7" height="18" rx="3"/><text class="asc-sm" x="184.7" y="104">1 235</text></g>
+<g data-de="8" data-a="8" style="--i:2"><text class="asc-violet" x="14" y="144">Monde</text><rect class="asc-barre moy" x="124" y="130" width="19.4" height="18" rx="3"/><text class="asc-sm asc-violet" x="151.4" y="144">456</text></g>
+<g data-de="8" data-a="8" style="--i:3"><text class="asc-jaune asc-gras" x="14" y="184">Martinique</text><rect class="asc-barre ici" x="124" y="170" width="16.6" height="18" rx="3"/><text class="asc-sm asc-jaune asc-gras" x="148.6" y="184">389</text></g>
+<g data-de="8" data-a="8" style="--i:4"><text x="14" y="224">Guadeloupe</text><rect class="asc-barre" x="124" y="210" width="14.1" height="18" rx="3"/><text class="asc-sm" x="146.1" y="224">331</text></g>
+<g data-de="8" data-a="8" style="--i:5"><text x="14" y="264">Sainte-Lucie</text><rect class="asc-barre" x="124" y="250" width="4.9" height="18" rx="2"/><text class="asc-sm" x="136.9" y="264">115</text></g>
+<g data-de="8" data-a="8" style="--i:6"><text x="14" y="304">Inde</text><rect class="asc-barre" x="124" y="290" width="2" height="18"/><text class="asc-sm" x="134" y="304">29</text></g>
+<g data-de="8" data-a="8" style="--i:6"><text x="14" y="344">Haïti</text><rect class="asc-barre" x="124" y="330" width="2" height="18"/><text class="asc-sm" x="134" y="344">13</text></g>
+<!-- Étape 9 : à retenir -->
+<g data-de="9" data-a="9">
+  <rect class="asc-boite cyan" x="20" y="34" width="360" height="76" rx="10"/>
+  <text class="asc-gras" x="36" y="62">Dans la salle</text>
+  <text class="asc-sm" x="36" y="88">des adresses privées : 192.168.10.40…</text>
+</g>
+<g data-de="9" data-a="9" style="--i:2">
+  <path class="asc-trait" d="M200 110 V146"/>
+  <rect class="asc-boite jaune" x="20" y="146" width="360" height="76" rx="10"/>
+  <text class="asc-gras" x="36" y="174">Le routeur (la box)</text>
+  <text class="asc-sm" x="36" y="200">une seule adresse publique : 203.0.113.7</text>
+</g>
+<g data-de="9" data-a="9" style="--i:4">
+  <path class="asc-trait" d="M200 222 V258"/>
+  <rect class="asc-boite violet" x="20" y="258" width="360" height="76" rx="10"/>
+  <text class="asc-gras" x="36" y="286">Internet</text>
+  <text class="asc-sm" x="36" y="312">le monde ne voit que l'adresse publique</text>
+</g>
+  </svg>
+  <p class="asc-titre" data-lpp="titre"></p>
+  <div class="asc-texte" data-lpp="texte" aria-live="polite"></div>
+  <div class="asc-prediction" data-asc="prediction" hidden>
+    <p>Ma prédiction&nbsp;:</p>
+    <div class="asc-choix">
+      <button type="button" class="asc-b sec" data-choix="tablette">192.168.10.40&nbsp;: l'adresse de la tablette.</button>
+      <button type="button" class="asc-b sec" data-choix="routeur">203.0.113.7&nbsp;: l'adresse publique du routeur.</button>
+      <button type="button" class="asc-b sec" data-choix="aucune">Aucune adresse&nbsp;: le serveur répond à tout le monde.</button>
+    </div>
+  </div>
+  <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
+  <div class="asc-tache" data-asc="tache" hidden><b>✍ À toi, à la maison</b> (sans rien installer)&nbsp;: <br>1. Ouvre les réglages Wi-Fi d'un téléphone ou d'une tablette. <br>2. Touche le nom de ton réseau. <br>3. Cherche la ligne «&nbsp;Adresse <abbr class="sigle" title="Internet Protocol, l'adresse d'une machine sur le réseau" tabindex="0">IP</abbr>&nbsp;». <br>Elle commence par 192.168 ou par 10&nbsp;? C'est une adresse privée, comme dans la salle.</div>
+  <div class="asc-nav pas" data-lpp="controles">
+    <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
+    <span class="asc-compte" data-lpp="compte">Étape 1 / 9</span>
+    <button type="button" class="asc-b" data-lpp="suiv">Suivant ▶</button>
+  </div>
+  <div class="asc-nav" data-lpp="controles">
+    <button type="button" class="asc-b" data-lpp="regarder">▶ Regarder</button>
+    <button type="button" class="asc-b sec" data-lpp="ecouter" hidden>🔊 Écouter</button>
+    <button type="button" class="asc-b sec" data-lpp="zero">↺ Recommencer</button>
+  </div>
+  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
+  <p class="asc-credit">Voix de synthèse&nbsp;: SIWIS (CC BY 4.0)</p>
+  <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Nombres de l'étape 8&nbsp;: adresses publiques à quatre nombres (la version 4 du protocole Internet) enregistrées dans chaque pays, pour 1&nbsp;000 habitants. <br>Registres d'adresses d'Internet et population de l'Organisation des Nations unies, d'après le tableau des adresses par pays de Wikipédia en anglais, lu le 03/12/2026. <br>203.0.113.7 est une adresse d'exemple.</p></details>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"La rue de la salle","p":"La salle techno est une <b>rue<\/b> : la rue 192.168.10. Chaque appareil y a son numéro de maison : 40 pour la tablette, 10 pour l'ordinateur.","d":"Un cadre en pointillés : la salle techno, la rue 192.168.10. Dedans, deux appareils : la tablette, adresse 192.168.10.40, et l'ordinateur, adresse 192.168.10.10."},{"t":"Des adresses privées","p":"Ces adresses servent <b>dans la salle seulement<\/b>. On les appelle des <b>adresses privées<\/b>.","d":"Au-dessus de la salle, une étiquette apparaît : adresses privées, dans la salle seulement."},{"t":"La même rue, partout","p":"Une maison à Fort-de-France, un collège à Paris, un café à Tokyo : chacun a aussi une rue qui commence par 192.168. Dehors, une adresse privée ne désigne donc <b>personne<\/b>.","d":"Sous la salle, trois autres réseaux : une maison à Fort-de-France, rue 192.168.1 ; un collège à Paris, rue 192.168.10, la même que celle de la salle ; un café à Tokyo, rue 192.168.1."},{"t":"Le routeur","p":"Au bout de la rue, il y a un <b>routeur<\/b> : la box. Lui seul parle avec Internet. Il porte une <b>adresse publique<\/b>, unique au monde. Ici : 203.0.113.7.","d":"Sous la salle, relié à elle par un trait : le routeur, la box. Son adresse : 203.0.113.7. À côté : adresse publique, unique au monde."},{"t":"À ton avis ?","p":"La tablette demande une page à un serveur, à Paris. <b>Quelle adresse le serveur voit-il ?<\/b> Choisis ta réponse avant de continuer.","d":"Sous le routeur : l'océan Atlantique et son câble sous-marin, puis un serveur à Paris, à environ 6 900 kilomètres."},{"t":"Le message sort","p":"Le routeur <b>remplace<\/b> l'adresse de la tablette par la sienne. Le message passe sous l'océan Atlantique, dans un câble. Le serveur voit seulement <b>203.0.113.7<\/b>.","d":"Une enveloppe bleue part de la tablette et entre dans le routeur : elle porte l'adresse 192.168.10.40. Une enveloppe jaune sort du routeur, traverse l'océan et arrive au serveur : elle porte l'adresse 203.0.113.7. Le serveur voit 203.0.113.7."},{"t":"La réponse revient","p":"La réponse revient au routeur. Il a <b>noté<\/b> qui avait demandé la page : il la remet à la tablette, au numéro 40.","d":"Une enveloppe jaune part du serveur, traverse l'océan et entre dans le routeur : elle est pour 203.0.113.7. Une enveloppe bleue sort du routeur et arrive à la tablette : elle est pour 192.168.10.40."},{"t":"Pas assez d'adresses","p":"Pourquoi partager une adresse ? Parce qu'il en manque. Dans le monde : 456 adresses publiques pour 1 000 habitants. En Martinique : 389. En Haïti : 13. Aux États-Unis : 4 691.","d":"Un diagramme en barres : adresses publiques pour 1 000 habitants. États-Unis 4 691. France 1 235. Monde 456. Martinique 389. Guadeloupe 331. Sainte-Lucie 115. Inde 29. Haïti 13."},{"t":"À retenir","p":"<b>Adresse privée<\/b> : dans la salle. <b>Adresse publique<\/b> : celle du routeur, vue du monde entier. Toute la salle sort sur Internet avec une seule adresse publique.","d":"Trois cadres reliés de haut en bas. Dans la salle : des adresses privées, 192.168.10.40 et les autres. Le routeur, la box : une seule adresse publique, 203.0.113.7. Internet : le monde ne voit que l'adresse publique."}],"trajets":[{"etape":6,"el":"#dadA","points":[[110,126],[110,162]],"depart":0.4,"duree":1.2,"cacheApres":true,"fixe":0.5},{"etape":6,"el":"#dadB","points":[[110,230],[110,300]],"depart":2.0,"duree":2.2,"cacheAvant":true,"fixe":0.5},{"etape":7,"el":"#dadC","points":[[110,300],[110,230]],"depart":0.4,"duree":2.2,"cacheApres":true,"fixe":0.5},{"etape":7,"el":"#dadD","points":[[110,162],[110,126]],"depart":3.0,"duree":1.2,"cacheAvant":true,"fixe":0.5}],"textes":[{"etape":6,"el":"#dadEnv","valeurs":[[0,"de 192.168.10.40","asc-sm asc-cyan asc-gras"],[1.7,"de 203.0.113.7","asc-sm asc-jaune asc-gras"]]},{"etape":7,"el":"#dadEnv","valeurs":[[0,"pour 203.0.113.7","asc-sm asc-jaune asc-gras"],[2.7,"pour 192.168.10.40","asc-sm asc-cyan asc-gras"]]}],"onglet":"tab-s3","voix":"Audio/deux_adresses_etape","prediction":{"etape":5,"choix":{"tablette":{"juste":false,"retour":"Tu avais prédit l'adresse de la tablette. <br>C'est une adresse privée : elle ne sort pas de la salle. <br>Le routeur la remplace par la sienne."},"routeur":{"juste":true,"retour":"Tu avais prédit juste. <br>Le serveur voit seulement l'adresse publique du routeur."},"aucune":{"juste":false,"retour":"Tu avais prédit « aucune adresse ». <br>Sans adresse, le serveur ne sait pas où envoyer sa réponse. <br>Il voit l'adresse publique du routeur."}}}}</script>
+</div>
+<script>AnimationScenes(document.getElementById("deux-adresses-pas-a-pas"));</script>
+<!-- animation-scenes « deux-adresses-pas-a-pas » : fin -->
+</section>
 
 <div class="activite">
   <header><span class="num">Activité 5</span><h3>La preuve par le message — ping, enveloppe… et la panne interdite</h3><span class="duree">⏱ ≈ 25 min</span></header>

@@ -1894,6 +1894,326 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
+   (--panel2, --border, --hl, --ok, --warn, --err, --text), avec un repli. Cibles de 44 px ; jamais la couleur seule
+   (n°119) : le bouton choisi porte « ✓ », le constat dit « ✔ » ou « ✘ » en toutes lettres. */
+.ep{margin:14px 0;padding:14px 14px 10px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d)}
+.ep>figcaption,.ep .ep-titre{font-weight:700;color:var(--hl,#61dafb);margin:0 0 8px}
+.ep .ep-scene{margin:0 auto 10px;max-width:760px}
+.ep .ep-scene svg{display:block;width:100%;height:auto}
+.ep .ep-scene .cel{margin:0 auto}
+.ep .ep-scene *{transition:opacity .5s cubic-bezier(.2,0,0,1),fill .5s,stroke .5s,transform .7s cubic-bezier(.65,0,.35,1)}
+.ep .ep-panneau{display:grid;gap:8px}
+.ep .ep-tete{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ep .ep-tete:focus{outline:2px dashed var(--hl,#61dafb);outline-offset:3px}
+.ep .ep-num{font-weight:700;color:var(--hl,#61dafb)}
+.ep .ep-reglage{flex:1 1 220px}
+.ep .ep-prevision{margin:0}
+.ep .ep-question{margin:0 0 6px;font-weight:600}
+.ep .ep-choix,.ep .ep-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ep .ep-c,.ep .ep-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;font:inherit;font-size:.95em;cursor:pointer;
+  border:1.5px solid var(--border,#274a8a);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);text-align:left}
+.ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
+.ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
+.ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
+.ep button:disabled{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
+.ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
+.ep .ep-constat p{margin:4px 0}
+.ep .ep-ok{color:var(--ok,#81fba1);font-weight:700}
+.ep .ep-ko{color:var(--warn,#ffd66b);font-weight:700}
+.ep .ep-regarde{font-weight:600}
+.ep .ep-fin{color:var(--hl,#61dafb);font-weight:600}
+.ep .ep-journal{border-collapse:collapse;width:100%;font-size:.92em}
+.ep .ep-journal caption{text-align:left;font-weight:700;margin:4px 0}
+.ep .ep-journal th,.ep .ep-journal td{border:1px solid var(--border,#274a8a);padding:5px 7px;text-align:left;vertical-align:top}
+.ep .ep-journal th[scope=row]{width:3em}
+.ep .ep-compte{margin:0;font-size:.92em;opacity:.9}
+.ep .ep-sansjs{font-style:italic}
+.ep .ep-imprime{display:none}
+@media (max-width:600px){.ep{padding:10px 6px;margin-left:-6px;margin-right:-6px}.ep .ep-c,.ep .ep-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ep .ep-scene *,.ep .ep-scene *::before,.ep .ep-scene *::after{transition:none!important;animation:none!important}}
+@media print{
+  .ep{background:#fff!important;border:1px solid #999!important;break-inside:avoid}
+  .ep .ep-panneau{display:none!important}
+  .ep .ep-imprime{display:block;margin:6px 0 0 1.2em;padding:0;color:#000}
+  .ep .ep-imprime li{margin:3px 0;break-inside:avoid}
+  .ep .ep-scene *{transition:none!important;animation:none!important}
+}
+</style>
+<script>
+/* Essai prédit v1 — prévoir, essayer, constater. Source unique : _outils/essai_predit/essai-predit.js (posé par poser.py).
+   Né le 05/12/2026 de l'audit ChatGPT des animations (relu point par point) : « garder la prédiction de l'élève visible
+   après l'essai ». Règles servies : n°374 (on prévoit avant d'essayer ; prévisions justes et essais se comptent à part),
+   n°175 (rien ne se joue seul : l'élève lance chaque pas), n°176 (l'état final est l'image complète), n°177 (l'animation
+   prépare la réponse écrite, elle ne la donne pas), n°119 et n°178 (une phrase dit toujours ce qui change), n°305 (aucun
+   réseau), n°358 (on imprime ce qu'on vient de faire).
+
+   LA PAGE FOURNIT                                         LE MOTEUR
+   · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
+     dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
+     sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
+     id="ep-…"> (la sauvegarde de la page le ramasse) ;        puis la fige ;
+   · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
+     imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
+   · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
+     juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
+     fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+(function () {
+  "use strict";
+  if (window.EssaiPredit) return;
+
+  function el(nom, attrs, texte) {
+    var e = document.createElement(nom);
+    if (attrs) for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  function fusion(a, b) { var r = {}, k; for (k in a) r[k] = a[k]; if (b) for (k in b) r[k] = b[k]; return r; }
+  function valeur(x, arg) { return typeof x === "function" ? x(arg) : x; }
+
+  function EssaiPredit(racine, o) {
+    if (typeof racine === "string") racine = document.getElementById(racine);
+    if (!racine || racine.__ep) return null;
+    racine.__ep = true;
+    racine.classList.add("ep-actif");
+    var memoire = racine.querySelector("input[data-ep-memoire]");
+    var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    essais.forEach(function () { etat.push({p: null, f: false}); });
+
+    // ── le panneau ──
+    var panneau = racine.querySelector(".ep-panneau") || racine.appendChild(el("div", {"class": "ep-panneau"}));
+    panneau.innerHTML = "";
+    var tete = panneau.appendChild(el("p", {"class": "ep-tete", tabindex: "-1"}));
+    var num = tete.appendChild(el("span", {"class": "ep-num"}));
+    var reglage = tete.appendChild(el("span", {"class": "ep-reglage"}));
+    var prev = panneau.appendChild(el("div", {"class": "ep-prevision", role: "group"}));
+    var qid = (racine.id || "ep") + "-q";
+    var question = prev.appendChild(el("p", {"class": "ep-question", id: qid}));
+    prev.setAttribute("aria-labelledby", qid);
+    var choixBox = prev.appendChild(el("div", {"class": "ep-choix"}));
+    var actions = panneau.appendChild(el("div", {"class": "ep-actions"}));
+    var bPas = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-pas"}, "⏭ Un pas"));
+    var bTout = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-tout"}, "▶ Jouer l'essai"));
+    var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
+    var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
+    var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
+    var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
+    journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
+    var corps = journal.appendChild(el("tbody"));
+    var compte = panneau.appendChild(el("p", {"class": "ep-compte"}));
+    var imprime = racine.appendChild(el("ol", {"class": "ep-imprime"}));
+
+    // ── états ──
+    function etapesDe(j) { var e = valeur(essais[j].etapes, etat[j].p); return e || []; }
+    function etatJusque(j, kk) {
+      var s = fusion(o.depart || {});
+      for (var a = 0; a <= j; a++) {
+        if (essais[a].depart) s = fusion(s, essais[a].depart);
+        var et = etapesDe(a), fin = a < j ? et.length - 1 : kk;
+        for (var b = 0; b <= fin && b < et.length; b++) s = fusion(s, et[b].etat);
+        if (a < j && essais[a].final) s = fusion(s, essais[a].final);
+      }
+      if (kk >= etapesDe(j).length - 1 && etat[j].f && essais[j].final) s = fusion(s, essais[j].final);
+      return s;
+    }
+    function rendre(s) { try { o.appliquer(s, ctx); } catch (e) { if (window.console) console.error(e); } }
+    // au téléphone, une chaîne garde sa taille et son cadre .cel défile de côté (n°376) : le pas montre sa zone
+    function voir(z) {
+      var cadre = racine.querySelector(".ep-scene .cel"), svg = cadre && cadre.querySelector("svg");
+      if (!z || !svg || !window.ChaineEnLigne || !svg.viewBox || !svg.viewBox.baseVal) return;
+      var e = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
+      window.ChaineEnLigne.montrer(cadre, z[0] * e, z[1] * e);
+    }
+    function libelle(j, p) { return p === null || p === undefined ? "—" : essais[j].choix[p]; }
+    function estJuste(j) {
+      var J = essais[j].juste, p = etat[j].p;
+      if (J === null || J === undefined || p === null) return null;
+      return typeof J === "function" ? !!J(p) : p === J;
+    }
+    function observe(j) {
+      var x = valeur(essais[j].observe, etat[j].p);
+      if (x !== undefined && x !== null) return x;
+      var J = essais[j].juste;
+      return typeof J === "number" ? essais[j].choix[J] : "";
+    }
+
+    // ── mémoire (le champ caché, que la sauvegarde de la page ramasse) ──
+    // une page qui ne ramasse pas ses champs (un TP) donne sa clé (o.cle, au préfixe que son « Effacer » efface) :
+    // la trace et la réponse écrite y sont gardées aussi
+    var ecrites = [].slice.call(document.querySelectorAll('.ep-question-ecrite[data-ep="' + racine.id + '"] textarea[id]'));
+    function garderCle() {
+      if (!o.cle) return;
+      var d = {m: memoire ? memoire.value : "", r: {}};
+      ecrites.forEach(function (t) { d.r[t.id] = t.value; });
+      try { localStorage.setItem(o.cle, JSON.stringify(d)); } catch (e) {}
+    }
+    if (o.cle) {
+      var lu = null; try { lu = JSON.parse(localStorage.getItem(o.cle) || "null"); } catch (e) {}
+      if (lu) { if (memoire && lu.m && !memoire.value) memoire.value = lu.m; ecrites.forEach(function (t) { if (lu.r && lu.r[t.id] && !t.value) t.value = lu.r[t.id]; }); }
+      ecrites.forEach(function (t) { t.addEventListener("input", garderCle); });
+    }
+    function ecrire() {
+      if (!memoire) return;
+      memoire.value = JSON.stringify({v: 1, e: etat.map(function (x) { return [x.p, x.f ? 1 : 0]; })});
+      try { memoire.dispatchEvent(new Event("input", {bubbles: true})); memoire.dispatchEvent(new Event("change", {bubbles: true})); } catch (e) {}
+      garderCle();
+    }
+    function lire() {
+      if (!memoire || !memoire.value) return false;
+      var m; try { m = JSON.parse(memoire.value); } catch (e) { return false; }
+      if (!m || !m.e || m.e.length !== N) return false;
+      m.e.forEach(function (x, j) { etat[j].p = x[0] === null || x[0] === undefined || x[0] >= essais[j].choix.length ? null : x[0]; etat[j].f = !!x[1]; });
+      for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
+      i = 0; while (i < N - 1 && etat[i].f) i++;
+      k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      return true;
+    }
+
+    // ── affichage ──
+    function majJournal() {
+      corps.innerHTML = ""; imprime.innerHTML = "";
+      var faits = 0, justes = 0, notees = 0;
+      essais.forEach(function (e, j) {
+        var x = etat[j], ok = estJuste(j);
+        if (x.f) { faits++; if (ok !== null) { notees++; if (ok) justes++; } }
+        var li = imprime.appendChild(el("li"));
+        li.appendChild(el("b", null, (e.titre || "Essai " + (j + 1)) + " — "));
+        li.appendChild(document.createTextNode((e.reglage || "") + " Ma prévision : " + (x.p === null ? "________" : libelle(j, x.p)) + ". Ce qui s'est passé : " + (x.f ? observe(j) : "________") + "."));
+        if (x.p === null && !x.f) return;
+        var tr = corps.appendChild(el("tr"));
+        tr.appendChild(el("th", {scope: "row"}, String(j + 1)));
+        tr.appendChild(el("td", null, libelle(j, x.p)));
+        var td = tr.appendChild(el("td", null, x.f ? observe(j) : "pas encore essayé"));
+        if (x.f && ok !== null) td.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ prévu juste" : " ✘ différent de ma prévision"));
+      });
+      journal.hidden = !corps.children.length;
+      compte.textContent = "Essais faits : " + faits + " sur " + N + (notees ? " · Prévisions justes : " + justes + " sur " + notees : "")
+        + (faits === N ? ". Une prévision juste ne remplace pas l'essai : c'est l'essai qui prouve." : ".");
+      racine.classList.toggle("ep-termine", faits === N);
+    }
+    function majPanneau() {
+      var e = essais[i], x = etat[i], et = etapesDe(i), demarre = k >= 0 || x.f;
+      num.textContent = !e.titre || e.titre === "Essai " + (i + 1) ? "Essai " + (i + 1) + " / " + N : e.titre + " · " + (i + 1) + " / " + N;
+      reglage.textContent = e.reglage || "";
+      question.textContent = e.question ? "✍️ Ta prévision, avant d'essayer : " + e.question : "";
+      prev.hidden = !e.question;
+      choixBox.innerHTML = "";
+      (e.choix || []).forEach(function (c, j) {
+        var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
+        if (demarre) b.disabled = true;
+        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+      });
+      var bloque = !!e.question && x.p === null;
+      var fini = x.f;
+      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      bPas.hidden = !!e.jouer;
+      bTout.disabled = bloque || fini;
+      if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
+      bSuiv.hidden = !(fini && i < N - 1);
+      if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
+      else if (!demarre) dit.textContent = e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      constat.hidden = !fini;
+      if (fini) {
+        constat.innerHTML = "";
+        var ok = estJuste(i);
+        if (e.question && x.p !== null) {
+          var p1 = constat.appendChild(el("p", {"class": "ep-rappel"}));
+          p1.appendChild(el("b", null, "Ta prévision : "));
+          p1.appendChild(document.createTextNode("« " + libelle(i, x.p) + " »."));
+          if (ok !== null) p1.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ C'est ce qui s'est passé." : " ✘ Ce n'est pas ce qui s'est passé."));
+        }
+        var ob = observe(i);
+        if (ob) { var p2 = constat.appendChild(el("p")); p2.appendChild(el("b", null, "Ce qui s'est passé : ")); p2.appendChild(document.createTextNode(ob + ".")); }
+        var c = valeur(e.constat, x.p);
+        if (c) constat.appendChild(el("p", {"class": "ep-texte"}, c));
+        var r = valeur(e.regarde, x.p);
+        if (r && ok === false) constat.appendChild(el("p", {"class": "ep-regarde"}, "👀 " + r));
+        if (i === N - 1) constat.appendChild(el("p", {"class": "ep-fin"}, o.fin || "Les essais sont faits. Réponds maintenant à la question écrite, sous le dessin."));
+        if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
+      }
+    }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+
+    // ── les gestes ──
+    function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
+    function finir() { etat[i].f = true; enCours = false; ecrire(); tout(); }
+    function unPas() {
+      var et = etapesDe(i);
+      if (etat[i].f || (essais[i].question && etat[i].p === null)) return;
+      touche = true;
+      k = Math.min(k + 1, et.length - 1);
+      rendre(etatJusque(i, k));
+      voir(et[k].voir);
+      dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      if (k >= et.length - 1) finir(); else { majPanneau(); dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte; }
+    }
+    function jouer() {
+      var e = essais[i];
+      if (etat[i].f) return;
+      if (e.jouer) {
+        if (enCours) return;
+        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
+        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        return;
+      }
+      if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
+      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      (function boucle() {
+        unPas();
+        if (etat[i].f) { enCours = false; tout(); return; }
+        minuterie = setTimeout(boucle, PAS);
+      })();
+    }
+    function suivant() {
+      if (i >= N - 1 || !etat[i].f) return;
+      i++; k = -1; tout(); tete.focus({preventScroll: false});
+    }
+    var arme = null;
+    function zero() {
+      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
+      arreter(); enCours = false;
+      etat.forEach(function (x) { x.p = null; x.f = false; });
+      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+    }
+    bPas.addEventListener("click", function () { arreter(); unPas(); });
+    bTout.addEventListener("click", jouer);
+    bSuiv.addEventListener("click", suivant);
+    bZero.addEventListener("click", zero);
+
+    var ctx = {
+      racine: racine, scene: racine.querySelector(".ep-scene"),
+      dire: function (t) { dit.textContent = t; },
+      appliquer: function (delta) { rendre(fusion(etatJusque(i, k), delta)); },
+      essai: function () { return i; }, prevision: function () { return etat[i].p; }
+    };
+
+    // ── impression : l'image complète (n°176) et ce que l'élève a fait (n°358) ──
+    if (o.imprimer) {
+      window.addEventListener("beforeprint", function () { rendre(fusion(etatJusque(i, k), o.imprimer)); });
+      window.addEventListener("afterprint", function () { rendre(etatJusque(i, k)); });
+    }
+
+    var sj = racine.querySelector(".ep-sansjs"); if (sj) sj.hidden = true;
+    lire(); tout();
+    // la sauvegarde de la page peut remplir le champ caché après nous : on la relit tant que l'élève n'a rien touché
+    window.addEventListener("load", function () { if (!touche && lire()) tout(); });
+    return {ctx: ctx, etat: etat, rafraichir: tout};
+  }
+  window.EssaiPredit = EssaiPredit;
+})();
+</script>
+<!-- essai-predit v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -2229,6 +2549,122 @@ Afficher compteur</pre>
         <p class="retenir">🧠 À retenir&nbsp;: Un système qui surveille en continu revient lire son capteur : son parcours n&#x27;atteint pas FIN.</p>
       </details>
     </article>
+<!-- ep:ep-dnb-rafale : début -->
+<div class="card complement" id="exo6-rafale">
+  <h3>🔬 Prolongement de l'exercice 6 — La rafale que la station n'a jamais vue</h3>
+  <p>La station lit son capteur de vent, puis attend une minute avant de recommencer.
+  <br>Elle déclenche la sirène si le vent dépasse 90 km/h.
+  <br>Scénario imaginé pour l'exercice : une rafale passe juste après 10 h.
+  <br>Avant chaque essai, prévois. Puis avance pas à pas.</p>
+  <figure class="ep" id="ep-dnb-rafale">
+    <figcaption class="ep-titre">🔬 Une minute de vent, à partir de 10 h 00 min 00 s</figcaption>
+    <div class="ep-scene">
+      <p class="epra-mes" id="epraMes">Mesures : —</p>
+      <svg viewBox="0 0 360 236" role="img" aria-labelledby="epraT epraD" data-loupe="non">
+        <title id="epraT">La vitesse du vent pendant une minute, et les mesures de la station</title>
+        <desc id="epraD">Une frise du temps, de 0 à 60 secondes après 10 h. Une ligne pointillée marque le seuil de 90 km/h. La courbe du vent reste à 40 km/h, sauf une rafale qui monte à 110 km/h entre 18 et 42 secondes. Des points marquent les instants où la station mesure.</desc>
+        <style>
+          #ep-dnb-rafale .t{fill:#e4eaf5;font:15px 'Segoe UI',Arial,sans-serif}
+          #ep-dnb-rafale .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
+          #ep-dnb-rafale .seuil{stroke:#ff7b88;stroke-width:2;stroke-dasharray:6 5}
+          #ep-dnb-rafale .vent{stroke:#61dafb;stroke-width:3.5;fill:none;stroke-linejoin:round}
+          #ep-dnb-rafale .pt{fill:#ffd66b;stroke:#0a1b3d;stroke-width:2}
+          #ep-dnb-rafale .pt.alerte{fill:#ff7b88}
+          #ep-dnb-rafale .v{fill:#ffd66b;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-dnb-rafale .cache{opacity:0}
+          @media print{#ep-dnb-rafale .t{fill:#000}#ep-dnb-rafale .vent{stroke:#0369a1}#ep-dnb-rafale .v{fill:#7a5200}}
+        </style>
+        <!-- x : 40 (0 s) à 340 (60 s), 5 px par seconde ; y : 196 (0 km/h) à 46 (120 km/h), 1,25 px par km/h -->
+        <path class="ax" d="M40 40V196H346"/>
+        <text class="t" x="34" y="201" style="text-anchor:end">0</text><text class="t" x="34" y="151" style="text-anchor:end">40</text>
+        <text class="t" x="34" y="96" style="text-anchor:end">90</text>
+        <text class="t" x="4" y="24">vent (km/h)</text>
+        <line class="seuil" x1="40" y1="83.5" x2="340" y2="83.5"/><text class="t" x="344" y="78" style="text-anchor:end;fill:#ff7b88">seuil 90</text>
+        <text class="t" x="40" y="218" style="text-anchor:middle">0 s</text><text class="t" x="190" y="218" style="text-anchor:middle">30 s</text>
+        <text class="t" x="336" y="218" style="text-anchor:middle">60 s</text>
+        <text class="t" x="190" y="234" style="text-anchor:middle">temps après 10 h 00 min 00 s</text>
+        <path id="epraVent" class="vent" d="M40 146L130 146L160 58.5L220 58.5L250 146L340 146"/>
+        <g id="epraPts"></g>
+      </svg>
+      <style>
+        #ep-dnb-rafale .ep-scene{max-width:540px}
+        #ep-dnb-rafale .epra-mes{margin:0 0 6px;font-size:.95em}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Lis la courbe : la rafale dure de 18 s à 42 s après 10 h. Une mesure par minute (à 0 s et à 60 s) la manque ; une mesure toutes les 10 s la voit une fois, à 30 s.</p>
+    <input type="text" hidden id="ep-dnb-rafale-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-dnb-rafale">
+    <p><b>✍️ Question :</b>
+    <br>📌 Rappel : à une mesure par minute, la station a mesuré 40 km/h à 10 h 00 min 00 s, puis 40 km/h à 10 h 01 min 00 s. La rafale a duré de 10 h 00 min 18 s à 10 h 00 min 42 s.
+    <br><b>La sirène ne s'est pas déclenchée. Le programme a-t-il mal fonctionné&nbsp;? Explique ce qui s'est passé.</b></p>
+    <label for="ep-dnb-rafale-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-dnb-rafale-rep" rows="4"></textarea>
+    <details class="aide"><summary>💡 Aide 1 — un indice</summary><p>Le programme a-t-il sauté une de ses instructions&nbsp;? À quels instants a-t-il regardé le vent&nbsp;?</p></details>
+    <details class="aide"><summary>💡💡 Aide 2 — la démarche</summary><p>1. Écris les deux instants de mesure.
+    <br>2. Écris le début et la fin de la rafale.
+    <br>3. Compare : la rafale tombe-t-elle sur une mesure, ou entre deux mesures&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète</summary>
+      <p><b>Non</b>, le programme n'a pas mal fonctionné : il a exécuté toutes ses instructions. Il a lu le vent, comparé à 90 km/h, attendu une minute, puis recommencé.</p>
+      <p>Il a mesuré à 10 h 00 min 00 s et à 10 h 01 min 00 s : 40 km/h les deux fois.
+      <br>La rafale, elle, a eu lieu <b>entre deux mesures</b>, de 18 s à 42 s : personne ne regardait.</p>
+      <p>Une mesure ne dit que ce qui se passe à l'instant où elle est prise.
+      <br>Pour voir une rafale de 24 secondes, il faut mesurer plus souvent : toutes les 10 s, la mesure de 30 s la voit.</p>
+      <p><b>✍️ Sur ta copie, on peut écrire :</b> « Le programme a bien exécuté ses instructions, mais la rafale s'est produite entre deux mesures : il faut mesurer plus souvent pour la détecter. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-dnb-rafale");
+  if (!f || !window.EssaiPredit) return;
+  var NS = "http://www.w3.org/2000/svg";
+  // le vent (scénario imaginé) : 40 km/h, rafale de 18 s à 42 s (montée en 6 s, 110 km/h, descente en 6 s)
+  function vent(t) { if (t <= 18 || t >= 42) return 40; if (t < 24) return 40 + 70 * (t - 18) / 6; if (t <= 36) return 110; return 110 - 70 * (t - 36) / 6; }
+  function X(t) { return 40 + 5 * t; } function Y(v) { return 196 - 1.25 * v; }
+  var d = "M" + X(0) + " " + Y(40) + [18, 24, 36, 42, 60].map(function (t) { return "L" + X(t) + " " + Y(vent(t)); }).join("");
+  var courbe = document.getElementById("epraVent"), pts = document.getElementById("epraPts"), mes = document.getElementById("epraMes");
+  courbe.setAttribute("d", d);
+  function hms(t) { return "10 h 0" + Math.floor(t / 60) + " min " + ("0" + (t % 60)).slice(-2) + " s"; }
+  EssaiPredit(f, {
+    depart: {pas: 60, n: 0, courbe: false},
+    imprimer: {pas: 10, n: 7, courbe: true},
+    appliquer: function (s) {
+      courbe.setAttribute("class", "vent" + (s.courbe ? "" : " cache"));
+      pts.innerHTML = ""; var lignes = [];
+      for (var i = 0; i < s.n; i++) {
+        var t = i * s.pas; if (t > 60) break;
+        var v = Math.round(vent(t)), al = v > 90, c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", X(t)); c.setAttribute("cy", Y(v)); c.setAttribute("r", 7); c.setAttribute("class", "pt" + (al ? " alerte" : "")); pts.appendChild(c);
+        var tx = document.createElementNS(NS, "text"); tx.setAttribute("x", Math.min(Math.max(X(t), 52), 330)); tx.setAttribute("y", Y(v) - 12); tx.setAttribute("class", "v"); tx.textContent = v + (al ? " 🔔" : ""); pts.appendChild(tx);
+        lignes.push(t + " s → " + v + " km/h" + (al ? " (sirène)" : ""));
+      }
+      mes.textContent = "Mesures (" + (s.pas === 60 ? "une par minute" : "une toutes les 10 secondes") + ") : " + (lignes.length ? lignes.join(" · ") : "aucune pour l'instant");
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "La station mesure une fois par minute : à 10 h 00 min 00 s, puis à 10 h 01 min 00 s.", depart: {pas: 60, n: 0, courbe: false},
+       question: "ces deux mesures suffisent-elles pour affirmer qu'il n'y a pas eu de rafale ?", choix: ["Oui : les deux mesures sont calmes", "Non : il a pu se passer quelque chose entre les deux"], juste: 1,
+       etapes: [
+         {etat: {n: 1}, texte: hms(0) + " : la station mesure 40 km/h. 40 > 90 ? non : pas de sirène."},
+         {etat: {n: 2}, texte: hms(60) + " : elle mesure 40 km/h. Toujours pas de sirène. Entre les deux, le programme a attendu une minute."},
+         {etat: {courbe: true}, texte: "On montre maintenant la vraie courbe du vent : une rafale à 110 km/h, de 18 s à 42 s après 10 h. La station ne l'a jamais vue."}],
+       constat: "Les deux mesures sont calmes, et pourtant le vent a dépassé 90 km/h entre elles. Deux mesures ne disent rien de ce qui se passe entre elles.",
+       regarde: "Compare les instants des deux points jaunes avec le début et la fin de la rafale."},
+      {titre: "Essai 2", reglage: "On recommence la même minute, avec une mesure toutes les 10 secondes.", depart: {pas: 10, n: 0, courbe: true},
+       question: "combien de mesures verront le vent au-dessus de 90 km/h ?", choix: ["Aucune", "Une seule", "Deux", "Trois"], juste: 1,
+       etapes: [
+         {etat: {n: 2}, texte: "0 s et 10 s : 40 km/h. Pas de sirène."},
+         {etat: {n: 3}, texte: "20 s : 63 km/h. La rafale monte, mais 63 > 90 ? non."},
+         {etat: {n: 4}, texte: "30 s : 110 km/h. 110 > 90 ? oui : la sirène se déclenche."},
+         {etat: {n: 5}, texte: "40 s : 63 km/h. La rafale retombe : 63 > 90 ? non."},
+         {etat: {n: 7}, texte: "50 s et 60 s : 40 km/h. Une seule mesure a vu la rafale : celle de 30 s."}],
+       constat: "En mesurant plus souvent, la station voit la rafale, une fois. Le programme est le même ; seule l'attente entre deux mesures a changé."}
+    ]
+  });
+})();
+</script>
+<!-- ep:ep-dnb-rafale : fin -->
     <article class="exo" id="exo7">
       <div class="exo-tete"><h3>Exercice 7 — Le mot-clé de la répétition</h3><span class="tag rev">🔁 révision</span><span class="etat" id="etat-q7"></span></div>
       

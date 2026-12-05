@@ -1,0 +1,72 @@
+{
+ "commentaire": "La voix de l'animation « Une adresse pour la salle, une adresse pour le monde » : celle des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : une adresse se dit « 192 point 168 » (la phonétisation automatique disait « cent quatre-vingt-douze mille »), « millisecondes » s'écrit « milli-secondes » (elle disait « millizgonde »), « ping », « box », « cookie » et les deux messages en anglais s'écrivent comme ils se disent, et le calcul de l'aller-retour est écrit en mots (« fois », « égale », « divisé par »). Générateur : _outils/animation_scenes/voix.py.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "verification": "les deux empreintes ont été recalculées le 04/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json)"
+ },
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "chaine_audio": {
+  "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+  "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+  "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+  "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+ },
+ "prises": {
+  "etat": "PRODUITES LE 04/12/2026, NON ÉCOUTÉES : à faire écouter à Pascal.",
+  "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "La salle techno est une rue : la rue 192.168.10. Chaque appareil y a son numéro de maison : 40 pour la tablette, 10 pour l'ordinateur.",
+   "envoye": "La salle techno est une rue : la rue 192 point 168 point 10. Chaque appareil y a son numéro de maison : 40 pour la tablette, 10 pour l'ordinateur."
+  },
+  {
+   "n": 2,
+   "dit": "Ces adresses servent dans la salle seulement. On les appelle des adresses privées."
+  },
+  {
+   "n": 3,
+   "dit": "Une maison à Fort-de-France, un collège à Paris, un café à Tokyo : chacun a aussi une rue qui commence par 192.168. Dehors, une adresse privée ne désigne donc personne.",
+   "envoye": "Une maison à Fort-de-France, un collège à Paris, un café à Tokyo : chacun a aussi une rue qui commence par 192 point 168. Dehors, une adresse privée ne désigne donc personne."
+  },
+  {
+   "n": 4,
+   "dit": "Au bout de la rue, il y a un routeur : la box. Lui seul parle avec Internet. Il porte une adresse publique, unique au monde. Ici : 203.0.113.7.",
+   "envoye": "Au bout de la rue, il y a un routeur : la boxe. Lui seul parle avec Internet. Il porte une adresse publique, unique au monde. Ici : 203 point 0 point 113 point 7."
+  },
+  {
+   "n": 5,
+   "dit": "La tablette demande une page à un serveur, à Paris. Quelle adresse le serveur voit-il ? Choisis ta réponse avant de continuer."
+  },
+  {
+   "n": 6,
+   "dit": "Le routeur remplace l'adresse de la tablette par la sienne. Le message passe sous l'océan Atlantique, dans un câble. Le serveur voit seulement 203.0.113.7.",
+   "envoye": "Le routeur remplace l'adresse de la tablette par la sienne. Le message passe sous l'océan Atlantique, dans un câble. Le serveur voit seulement 203 point 0 point 113 point 7."
+  },
+  {
+   "n": 7,
+   "dit": "La réponse revient au routeur. Il a noté qui avait demandé la page : il la remet à la tablette, au numéro 40."
+  },
+  {
+   "n": 8,
+   "dit": "Pourquoi partager une adresse ? Parce qu'il en manque. Dans le monde : 456 adresses publiques pour 1 000 habitants. En Martinique : 389. En Haïti : 13. Aux États-Unis : 4 691."
+  },
+  {
+   "n": 9,
+   "dit": "Adresse privée : dans la salle. Adresse publique : celle du routeur, vue du monde entier. Toute la salle sort sur Internet avec une seule adresse publique."
+  }
+ ]
+}

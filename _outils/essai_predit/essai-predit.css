@@ -1,0 +1,48 @@
+/* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
+   (--panel2, --border, --hl, --ok, --warn, --err, --text), avec un repli. Cibles de 44 px ; jamais la couleur seule
+   (n°119) : le bouton choisi porte « ✓ », le constat dit « ✔ » ou « ✘ » en toutes lettres. */
+.ep{margin:14px 0;padding:14px 14px 10px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d)}
+.ep>figcaption,.ep .ep-titre{font-weight:700;color:var(--hl,#61dafb);margin:0 0 8px}
+.ep .ep-scene{margin:0 auto 10px;max-width:760px}
+.ep .ep-scene svg{display:block;width:100%;height:auto}
+.ep .ep-scene .cel{margin:0 auto}
+.ep .ep-scene *{transition:opacity .5s cubic-bezier(.2,0,0,1),fill .5s,stroke .5s,transform .7s cubic-bezier(.65,0,.35,1)}
+.ep .ep-panneau{display:grid;gap:8px}
+.ep .ep-tete{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ep .ep-tete:focus{outline:2px dashed var(--hl,#61dafb);outline-offset:3px}
+.ep .ep-num{font-weight:700;color:var(--hl,#61dafb)}
+.ep .ep-reglage{flex:1 1 220px}
+.ep .ep-prevision{margin:0}
+.ep .ep-question{margin:0 0 6px;font-weight:600}
+.ep .ep-choix,.ep .ep-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ep .ep-c,.ep .ep-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;font:inherit;font-size:.95em;cursor:pointer;
+  border:1.5px solid var(--border,#274a8a);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);text-align:left}
+.ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
+.ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
+.ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
+.ep button:disabled{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
+.ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
+.ep .ep-constat p{margin:4px 0}
+.ep .ep-ok{color:var(--ok,#81fba1);font-weight:700}
+.ep .ep-ko{color:var(--warn,#ffd66b);font-weight:700}
+.ep .ep-regarde{font-weight:600}
+.ep .ep-fin{color:var(--hl,#61dafb);font-weight:600}
+.ep .ep-journal{border-collapse:collapse;width:100%;font-size:.92em}
+.ep .ep-journal caption{text-align:left;font-weight:700;margin:4px 0}
+.ep .ep-journal th,.ep .ep-journal td{border:1px solid var(--border,#274a8a);padding:5px 7px;text-align:left;vertical-align:top}
+.ep .ep-journal th[scope=row]{width:3em}
+.ep .ep-compte{margin:0;font-size:.92em;opacity:.9}
+.ep .ep-sansjs{font-style:italic}
+.ep .ep-imprime{display:none}
+@media (max-width:600px){.ep{padding:10px 6px;margin-left:-6px;margin-right:-6px}.ep .ep-c,.ep .ep-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ep .ep-scene *,.ep .ep-scene *::before,.ep .ep-scene *::after{transition:none!important;animation:none!important}}
+@media print{
+  .ep{background:#fff!important;border:1px solid #999!important;break-inside:avoid}
+  .ep .ep-panneau{display:none!important}
+  .ep .ep-imprime{display:block;margin:6px 0 0 1.2em;padding:0;color:#000}
+  .ep .ep-imprime li{margin:3px 0;break-inside:avoid}
+  .ep .ep-scene *{transition:none!important;animation:none!important}
+}

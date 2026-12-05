@@ -1,0 +1,61 @@
+{
+  "id": "trois-adresses-pas-a-pas",
+  "page": "../../sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html",
+  "note": "trois adresses, trois diagnostics : la bonne rue, une autre rue, l'adresse de secours 169.254, puis le temps de réponse comparé à d'autres pays (04/12/2026).",
+  "onglet": "tab-s3",
+  "voix": "Audio/trois_adresses_etape",
+  "vue": [0, 0, 400, 370],
+  "intro": "🎬 <b>Trois adresses, trois diagnostics.</b> <br>Avance avec «&nbsp;Suivant&nbsp;▶&nbsp;», ou laisse l'animation se dérouler avec «&nbsp;▶&nbsp;Regarder&nbsp;». <br>À l'étape 4, une question t'attend.",
+  "scenes": [
+    {"t": "La rue de la serre",
+     "p": "La serre est la rue 192.168.20. Le PC-Prof habite au numéro 10, le capteur au numéro 50. La passerelle, au numéro 1, est la porte vers les autres réseaux.",
+     "d": "Un cadre en pointillés : la serre, la rue 192.168.20. Dedans : le PC-Prof, 192.168.20.10, relié au Capteur-Serre, 192.168.20.50 ; et la passerelle, 192.168.20.1."},
+    {"t": "Diagnostic 1 : la bonne rue",
+     "p": "Le capteur est réglé sur 192.168.20.50 : la <b>même rue</b> que le PC-Prof. Le ping fait l'aller-retour. La réponse s'affiche : « Reply from ».",
+     "d": "Une enveloppe verte va du PC-Prof au capteur, puis revient. Sous le dessin : le PC-Prof envoie un ping au capteur, Reply from 192.168.20.50. Même rue : le capteur répond."},
+    {"t": "Diagnostic 2 : une autre rue",
+     "p": "Le capteur est réglé par erreur sur 192.168.<b>21</b>.50 : une autre rue. Le message ne le trouve pas. Rien ne revient : « Request timed out ».",
+     "d": "L'adresse du capteur devient 192.168.21.50, en rouge. Une enveloppe rouge part du PC-Prof et disparaît avant d'arriver. Sous le dessin : Request timed out. Autre rue : aucune réponse ne revient."},
+    {"t": "À ton avis ?",
+     "p": "Une tablette est réglée sur « automatique ». Elle affiche l'adresse 169.254.7.12. <b>D'où vient cette adresse ?</b> Choisis ta réponse avant de continuer.",
+     "d": "Dans la serre, un quatrième appareil apparaît : une tablette, avec l'adresse 169.254.7.12, en orange."},
+    {"t": "Diagnostic 3 : l'adresse de secours",
+     "p": "En automatique, la tablette demande une adresse à un distributeur d'adresses. Personne ne répond ? Elle s'en donne une <b>elle-même</b>, qui commence par 169.254. Avec elle, elle ne joint ni la serre ni Internet.",
+     "d": "Sous le dessin : personne n'a donné d'adresse à la tablette, elle s'en est donné une elle-même ; avec elle, elle ne joint personne."},
+    {"t": "Lire l'adresse, c'est déjà dépanner",
+     "p": "Une adresse en 192.168.20 : la rue est bonne, la panne est ailleurs. En 192.168.21 : mauvaise rue, on corrige l'adresse. En 169.254 : aucune adresse reçue, on vérifie le réglage automatique.",
+     "d": "Trois cadres. 192.168.20 : la bonne rue, chercher ailleurs, le câble par exemple. 192.168.21 : une autre rue, corriger l'adresse. 169.254 : aucune adresse reçue, vérifier l'automatique."},
+    {"t": "Et le temps de réponse ?",
+     "p": "Quand un ping répond, il donne un temps. Dans la serre : de 0 à 12 millisecondes. Vers un serveur à Paris : 69 au minimum. Vers Tokyo, au Japon : 140. Un temps long n'est pas une panne : c'est la distance.",
+     "d": "Un diagramme en barres : temps de réponse d'un ping, en millisecondes, depuis la Martinique. La serre, même rue : 0 à 12. Pointe-à-Pitre, en Guadeloupe : 2. Miami, aux États-Unis : 23. Paris, en France : 69. Tokyo, au Japon : 140. Pour les villes, les temps sont calculés, au minimum."},
+    {"t": "À retenir",
+     "p": "Avant de toucher un câble, <b>lis l'adresse</b> de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169.254. Et un ping lent n'est pas une panne : une panne ne répond pas du tout.",
+     "d": "Trois cadres. Avant de toucher un câble : lire l'adresse de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169.254. Un temps long n'est pas une panne : c'est la distance ; une panne ne répond pas."}
+  ],
+  "prediction": {
+    "etape": 4,
+    "choix": {
+      "plan": {"texte": "Du plan de M.&nbsp;Firmin&nbsp;: c'est une adresse fixe.", "juste": false,
+               "retour": "Tu avais prédit une adresse du plan. <br>Le plan de M. Firmin ne contient que la rue 192.168.20. <br>Cette adresse-là, la tablette se l'est donnée elle-même."},
+      "seule": {"texte": "De la tablette&nbsp;: elle se l'est donnée seule.", "juste": true,
+                "retour": "Tu avais prédit juste. <br>Sans réponse du distributeur d'adresses, la tablette s'est donné une adresse de secours."},
+      "internet": {"texte": "D'Internet&nbsp;: c'est une adresse publique.", "juste": false,
+                   "retour": "Tu avais prédit une adresse publique. <br>Une adresse en 169.254 ne sort jamais du réseau local. <br>La tablette se l'est donnée elle-même."}
+    }
+  },
+  "trajets": [
+    {"etape": 2, "el": "#taP1", "points": [[176, 93], [224, 93], [176, 93]], "depart": 0.4, "duree": 2.6, "fixe": 0.5},
+    {"etape": 3, "el": "#taP2", "points": [[176, 93], [212, 93]], "depart": 0.4, "duree": 1.6, "cacheApres": true, "fixe": 0.6}
+  ],
+  "textes": [
+    {"etape": 1, "el": "#taAdr", "valeurs": [[0, "192.168.20.50", "asc-sm asc-c"]]},
+    {"etape": 2, "el": "#taAdr", "valeurs": [[0, "192.168.20.50", "asc-sm asc-c"]]},
+    {"etape": 2, "el": "#taPing", "valeurs": [[0, "…", "asc-gd asc-vert"], [2.2, "Reply from 192.168.20.50", "asc-gd asc-vert"]]},
+    {"etape": 3, "el": "#taAdr", "valeurs": [[0, "192.168.21.50", "asc-sm asc-c asc-rouge asc-gras"]]},
+    {"etape": 3, "el": "#taPing", "valeurs": [[0, "…", "asc-gd asc-rouge"], [2.4, "Request timed out", "asc-gd asc-rouge"]]},
+    {"etape": 4, "el": "#taAdr", "valeurs": [[0, "192.168.20.50", "asc-sm asc-c"]]},
+    {"etape": 5, "el": "#taAdr", "valeurs": [[0, "192.168.20.50", "asc-sm asc-c"]]}
+  ],
+  "tache": "<b>✍ À toi</b>&nbsp;: à la prochaine séance, commence chaque dépannage par ce geste. <br>1. Ouvre l'appareil muet. <br>2. Lis son adresse. <br>3. Dis laquelle des trois familles tu reconnais.",
+  "source": "Temps de la serre&nbsp;: ceux de nos pings dans Packet Tracer (de 0 à 12 millisecondes). <br>Autres temps&nbsp;: calculés, distance à vol d'oiseau, aller et retour, divisée par 200&nbsp;000 kilomètres par seconde (vitesse de la lumière dans une fibre de verre, valeur arrondie). <br>Ce sont des minimums&nbsp;: une mesure réelle donne toujours plus."
+}

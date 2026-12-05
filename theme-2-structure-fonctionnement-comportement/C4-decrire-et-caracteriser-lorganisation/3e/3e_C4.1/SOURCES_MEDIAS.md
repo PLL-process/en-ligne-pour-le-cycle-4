@@ -41,3 +41,12 @@ Elle montre le problème de la séquence, jamais sa solution. Demande de Pascal 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_dimensionner_batterie.svg` | Le besoin en énergie de la station (6 W, 72 h, 12 V), les deux relations et les batteries du catalogue — sans aucun résultat de calcul. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C4.1.json`, lui-même LU dans l'activité 2 de la séquence par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q8 à q11 |
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321). Aucune image, aucun son, aucune bibliothèque venus d'ailleurs ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-station-nuit` | la chaîne d'énergie de la station en marche (séance 1) : panneau, régulateur, batterie, basculement, alimentation secteur, convertisseur, carte ; jour ou nuit, secteur disponible ou coupé | `_generation/essais_predits/ep-station-nuit.ep` |
+| `#ep-station-batteries` | deux batteries et le graphique de l'énergie fournie (séance 2) : 6 W pendant 2 h contre 12 W pendant 1 h | `_generation/essais_predits/ep-station-batteries.ep` |

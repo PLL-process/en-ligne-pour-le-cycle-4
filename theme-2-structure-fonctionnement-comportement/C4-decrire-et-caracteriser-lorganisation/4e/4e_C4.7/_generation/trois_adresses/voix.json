@@ -1,0 +1,72 @@
+{
+ "commentaire": "La voix de l'animation « Trois adresses, trois diagnostics » : celle des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : une adresse se dit « 192 point 168 » (la phonétisation automatique disait « cent quatre-vingt-douze mille »), « millisecondes » s'écrit « milli-secondes » (elle disait « millizgonde »), « ping », « box », « cookie » et les deux messages en anglais s'écrivent comme ils se disent, et le calcul de l'aller-retour est écrit en mots (« fois », « égale », « divisé par »). Générateur : _outils/animation_scenes/voix.py.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "verification": "les deux empreintes ont été recalculées le 04/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json)"
+ },
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "chaine_audio": {
+  "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+  "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+  "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+  "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+ },
+ "prises": {
+  "etat": "PRODUITES LE 04/12/2026, NON ÉCOUTÉES : à faire écouter à Pascal.",
+  "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "La serre est la rue 192.168.20. Le PC-Prof habite au numéro 10, le capteur au numéro 50. La passerelle, au numéro 1, est la porte vers les autres réseaux.",
+   "envoye": "La serre est la rue 192 point 168 point 20. Le pécé prof habite au numéro 10, le capteur au numéro 50. La passerelle, au numéro 1, est la porte vers les autres réseaux."
+  },
+  {
+   "n": 2,
+   "dit": "Le capteur est réglé sur 192.168.20.50 : la même rue que le PC-Prof. Le ping fait l'aller-retour. La réponse s'affiche : « Reply from ».",
+   "envoye": "Le capteur est réglé sur 192 point 168 point 20 point 50 : la même rue que le pécé prof. Le pinng fait l'aller-retour. La réponse s'affiche : « riplaï fromm »."
+  },
+  {
+   "n": 3,
+   "dit": "Le capteur est réglé par erreur sur 192.168.21.50 : une autre rue. Le message ne le trouve pas. Rien ne revient : « Request timed out ».",
+   "envoye": "Le capteur est réglé par erreur sur 192 point 168 point 21 point 50 : une autre rue. Le message ne le trouve pas. Rien ne revient : « ricouèste taïmde aoute »."
+  },
+  {
+   "n": 4,
+   "dit": "Une tablette est réglée sur « automatique ». Elle affiche l'adresse 169.254.7.12. D'où vient cette adresse ? Choisis ta réponse avant de continuer.",
+   "envoye": "Une tablette est réglée sur « automatique ». Elle affiche l'adresse 169 point 254 point 7 point 12. D'où vient cette adresse ? Choisis ta réponse avant de continuer."
+  },
+  {
+   "n": 5,
+   "dit": "En automatique, la tablette demande une adresse à un distributeur d'adresses. Personne ne répond ? Elle s'en donne une elle-même, qui commence par 169.254. Avec elle, elle ne joint ni la serre ni Internet.",
+   "envoye": "En automatique, la tablette demande une adresse à un distributeur d'adresses. Personne ne répond ? Elle s'en donne une elle-même, qui commence par 169 point 254. Avec elle, elle ne joint ni la serre ni Internet."
+  },
+  {
+   "n": 6,
+   "dit": "Une adresse en 192.168.20 : la rue est bonne, la panne est ailleurs. En 192.168.21 : mauvaise rue, on corrige l'adresse. En 169.254 : aucune adresse reçue, on vérifie le réglage automatique.",
+   "envoye": "Une adresse en 192 point 168 point 20 : la rue est bonne, la panne est ailleurs. En 192 point 168 point 21 : mauvaise rue, on corrige l'adresse. En 169 point 254 : aucune adresse reçue, on vérifie le réglage automatique."
+  },
+  {
+   "n": 7,
+   "dit": "Quand un ping répond, il donne un temps. Dans la serre : de 0 à 12 millisecondes. Vers un serveur à Paris : 69 au minimum. Vers Tokyo, au Japon : 140. Un temps long n'est pas une panne : c'est la distance.",
+   "envoye": "Quand un pinng répond, il donne un temps. Dans la serre : de 0 à 12 milli-secondes. Vers un serveur à Paris : 69 au minimum. Vers Tokyo, au Japon : 140. Un temps long n'est pas une panne : c'est la distance."
+  },
+  {
+   "n": 8,
+   "dit": "Avant de toucher un câble, lis l'adresse de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169.254. Et un ping lent n'est pas une panne : une panne ne répond pas du tout.",
+   "envoye": "Avant de toucher un câble, lis l'adresse de l'appareil muet. La rue dit la panne : bonne rue, autre rue, ou 169 point 254. Et un pinng lent n'est pas une panne : une panne ne répond pas du tout."
+  }
+ ]
+}
