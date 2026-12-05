@@ -1,0 +1,114 @@
+<div class="activite" id="act5-memoire">
+  <header><span class="num">Essai</span><h3>À 40 %, la pompe est-elle allumée ou éteinte&nbsp;?</h3><span class="duree">⏱ 5 min</span></header>
+  <p class="consigne"><b>Consigne :</b><br>La règle corrigée a deux seuils : allumer si H &lt; 35, éteindre si H &gt; 45.
+  <br>Deux journées arrivent toutes les deux à 40 % d'humidité.
+  <br>Avant chaque essai, prévois l'état de la pompe à 40 %. Puis avance mesure par mesure.</p>
+  <figure class="ep" id="ep-jardin-memoire">
+    <figcaption class="ep-titre">🔬 Le chronogramme de deux journées</figcaption>
+    <div class="ep-scene">
+      <svg viewBox="0 0 302 250" role="img" aria-labelledby="epjmT epjmD" data-loupe="non">
+        <title id="epjmT">L'humidité du sol et l'état de la pompe, mesure après mesure</title>
+        <desc id="epjmD">En haut, l'humidité H en pourcentage, avec les seuils de 35 et de 45 % ; entre les deux, une bande « on ne change rien ». Sous le dessin, la valeur de chaque mesure, puis la pompe : allumée ou éteinte à chaque mesure.</desc>
+        <style>
+          #ep-jardin-memoire .t{fill:#e4eaf5;font:15px 'Segoe UI',Arial,sans-serif}
+          #ep-jardin-memoire .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
+          #ep-jardin-memoire .s{stroke:#ffd66b;stroke-width:2;stroke-dasharray:6 5}
+          #ep-jardin-memoire .bande{fill:rgba(155,190,252,.12)}
+          #ep-jardin-memoire .c{fill:none;stroke-width:3.5;stroke-linejoin:round}
+          #ep-jardin-memoire .cA{stroke:#61dafb}#ep-jardin-memoire .cB{stroke:#ffb454;stroke-dasharray:9 6}
+          #ep-jardin-memoire .fantome{opacity:.3}
+          #ep-jardin-memoire .on{fill:#81fba1}#ep-jardin-memoire .off{fill:#3b4a66}
+          #ep-jardin-memoire .v{fill:#fff;font:700 14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}#ep-jardin-memoire .von{fill:#06240f}
+          @media print{#ep-jardin-memoire .t{fill:#000!important}#ep-jardin-memoire .bande{fill:#eef3ff}#ep-jardin-memoire .v{fill:#000!important}#ep-jardin-memoire .off{fill:#d9dee8}#ep-jardin-memoire .on{fill:#b6f5c6}#ep-jardin-memoire .cA{stroke:#0b6e99}#ep-jardin-memoire .cB{stroke:#b35c00}}
+        </style>
+        <!-- H : y = 30 + (55 - H) × 4 ; mesures : x = 60 + 44 × n. Les deux courbes n'entrent dans la bande qu'après x = 165 : la légende de la bande vit à gauche. -->
+        <rect class="bande" x="36" y="70" width="264" height="40"/>
+        <text class="t" x="42" y="95" style="fill:#9bbefc">on ne change rien</text>
+        <line class="s" x1="36" y1="70" x2="300" y2="70"/><line class="s" x1="36" y1="110" x2="300" y2="110"/>
+        <path class="ax" d="M36 22V150H300"/>
+        <text class="t" x="32" y="75" style="text-anchor:end">45</text><text class="t" x="32" y="115" style="text-anchor:end">35</text>
+        <text class="t" x="32" y="55" style="text-anchor:end">50</text><text class="t" x="32" y="135" style="text-anchor:end">30</text>
+        <text class="t" x="2" y="14">H (%)</text>
+        <path id="epjmFantome" class="c cA fantome" d=""/>
+        <path id="epjmCourbe" class="c cA" d=""/>
+        <g id="epjmPts"></g>
+        <g id="epjmValeurs"></g>
+        <text class="t" x="2" y="194">la pompe :</text>
+        <g id="epjmVoie"></g>
+        <text class="t" x="168" y="244" style="text-anchor:middle">mesures, l'une après l'autre →</text>
+      </svg>
+    </div>
+    <p class="ep-sansjs">Sans le script, les deux journées ne se jouent pas. Journée A : 30, 32, 34, 36, 38, puis 40 % (la pompe s'allume sous 35 et ne reçoit plus d'ordre ensuite). Journée B : 50, 48, 46, 44, 42, puis 40 % (la pompe s'éteint au-dessus de 45 et ne reçoit plus d'ordre ensuite). Écris l'état de la pompe à chaque mesure.</p>
+    <input type="hidden" id="ep-jardin-memoire-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-jardin-memoire">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : règle à deux seuils, allumer si H &lt; 35, éteindre si H &gt; 45. Journée A : 30 → 40 %. Journée B : 50 → 40 %.
+    <br><b>À 40 % dans les deux cas, pourquoi la pompe reste-t-elle allumée dans la journée A et éteinte dans la journée B&nbsp;?</b></p>
+    <label for="ep-jardin-memoire-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-jardin-memoire-rep" rows="4"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« Entre 35 et 45 %, le programme ____. »</li><li>« La pompe garde donc l'état ____. »</li><li>« Dans la journée A, elle était ____ parce que ____ ; dans la journée B, elle était ____ parce que ____. »</li></ul></details>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>À 40 %, que répondent les deux tests, « H &lt; 35 ? » et « H &gt; 45 ? »&nbsp;? Le programme donne-t-il un ordre à la pompe&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Trouve la dernière mesure où la pompe a reçu un ordre, dans chaque journée.
+    <br>2. Dis quel ordre c'était.
+    <br>3. Explique pourquoi cet ordre vaut encore à 40 %.</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>À 40 %, les deux tests répondent « non » : 40 n'est pas sous 35, et pas au-dessus de 45.
+      <br>Le programme ne donne <b>aucun ordre</b> : la pompe garde l'état qu'elle avait avant.</p>
+      <p>Journée A : le sol était sec (30 %), la pompe s'est allumée ; depuis, aucun ordre ne l'a éteinte. À 40 %, elle est <b>allumée</b>.</p>
+      <p>Journée B : le sol était trempé (50 %), la pompe s'est éteinte ; depuis, aucun ordre ne l'a rallumée. À 40 %, elle est <b>éteinte</b>.</p>
+      <p>Le système a une <b>mémoire</b> : entre les deux seuils, ce qui compte, c'est d'où l'on vient. C'est l'hystérésis.</p>
+      <p><b>Phrase à recopier :</b> « Entre les deux seuils, le programme ne change rien : la pompe garde son état, qui dépend de la dernière fois où un seuil a été franchi. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-jardin-memoire");
+  if (!f || !window.EssaiPredit) return;
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id) { return document.getElementById(id); }
+  var JOURS = {A: [30, 32, 34, 36, 38, 40], B: [50, 48, 46, 44, 42, 40]};
+  function X(n) { return 60 + 44 * n; } function Y(h) { return 30 + (55 - h) * 4; }
+  // la pompe, mesure après mesure, avec la règle à deux seuils et sa mémoire
+  function pompe(serie) { var on = false; return serie.map(function (h) { if (h < 35) on = true; else if (h > 45) on = false; return on; }); }
+  function chemin(serie, n) { return serie.slice(0, n).map(function (h, i) { return (i ? "L" : "M") + X(i) + " " + Y(h); }).join(""); }
+  function el(nom, a, parent, t) { var e = document.createElementNS(NS, nom); for (var k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; parent.appendChild(e); return e; }
+  EssaiPredit(f, {
+    depart: {jour: "A", n: 0, fantome: false},
+    imprimer: {jour: "B", n: 6, fantome: true},
+    appliquer: function (s) {
+      var serie = JOURS[s.jour], etats = pompe(serie), pts = $("epjmPts"), voie = $("epjmVoie"), val = $("epjmValeurs"), coul = s.jour === "A" ? "#61dafb" : "#ffb454";
+      $("epjmCourbe").setAttribute("d", chemin(serie, s.n)); $("epjmCourbe").setAttribute("class", "c " + (s.jour === "A" ? "cA" : "cB"));
+      $("epjmFantome").setAttribute("d", s.fantome ? chemin(JOURS.A, 6) : "");
+      pts.innerHTML = ""; voie.innerHTML = ""; val.innerHTML = "";
+      for (var i = 0; i < s.n; i++) {
+        el("circle", {cx: X(i), cy: Y(serie[i]), r: 5, fill: coul}, pts);
+        el("text", {"class": "v", x: X(i), y: 172, style: "fill:" + coul}, val, serie[i] + " %");
+        el("rect", {"class": etats[i] ? "on" : "off", x: X(i) - 20, y: 200, width: 40, height: 26, rx: 4}, voie);
+        el("text", {"class": "v" + (etats[i] ? " von" : ""), x: X(i), y: 218}, voie, etats[i] ? "ON" : "OFF");
+      }
+      if (s.n < 6) { el("rect", {x: X(s.n) - 20, y: 200, width: 40, height: 26, rx: 4, fill: "none", stroke: "#9bbefc", "stroke-dasharray": "4 4"}, voie); el("text", {"class": "v", x: X(s.n), y: 218}, voie, "?"); }
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Journée A : le sol est sec le matin (30 %), puis l'arrosage le fait remonter.", depart: {jour: "A", n: 0, fantome: false},
+       question: "à 40 %, la pompe sera-t-elle allumée ou éteinte ?", choix: ["Allumée", "Éteinte"], juste: 0,
+       etapes: [
+         {etat: {n: 3}, texte: "30 % : H < 35 ? oui, la pompe s'allume. Puis 32 et 34 % : toujours sous 35, elle reste allumée."},
+         {etat: {n: 5}, texte: "36 et 38 % : ni sous 35, ni au-dessus de 45. Le programme ne donne aucun ordre : la pompe garde son état, allumée."},
+         {etat: {n: 6}, texte: "40 % : toujours aucun ordre. La pompe reste allumée, comme à la mesure d'avant."}],
+       constat: "À 40 %, la pompe est allumée : le dernier ordre reçu était « allumer », à 30 %."},
+      {titre: "Essai 2", reglage: "Journée B : le sol est trempé après la pluie (50 %), puis il sèche. La courbe de la journée A reste en pâle.", depart: {jour: "B", n: 0, fantome: true},
+       question: "à 40 %, la pompe sera-t-elle allumée ou éteinte ?", choix: ["Allumée", "Éteinte"], juste: 1,
+       etapes: [
+         {etat: {n: 3}, texte: "50 % : H > 45 ? oui, la pompe s'éteint. Puis 48 et 46 % : toujours au-dessus de 45, elle reste éteinte."},
+         {etat: {n: 5}, texte: "44 et 42 % : ni sous 35, ni au-dessus de 45. Aucun ordre : la pompe garde son état, éteinte."},
+         {etat: {n: 6}, texte: "40 % : même valeur que dans la journée A, et pourtant la pompe est éteinte."}],
+       constat: "Même humidité, 40 %, deux états différents : entre les deux seuils, la pompe se souvient d'où l'on vient.",
+       regarde: "Cherche, dans chaque journée, la dernière mesure en dehors de la bande « on ne change rien »."}
+    ]
+  });
+})();
+</script>

@@ -1,0 +1,83 @@
+<figure class="ep" id="ep-de-coupe" data-ep-tp="TP de prise en main (n°81) : on prévoit ce que montrera Onshape ; les étapes qui suivent, dans le logiciel, tiennent lieu de réponse.">
+  <figcaption class="ep-titre">🔬 Même angle, deux points — et « Voir en coupe »</figcaption>
+  <div class="ep-scene">
+    <svg viewBox="0 0 300 192" role="img" aria-labelledby="epdcT epdcD" data-loupe="non">
+      <title id="epdcT">L'ancien point et la calotte, de face puis en coupe</title>
+      <desc id="epdcD">À gauche l'ancien point, à droite la calotte, dessinés à la même échelle (12 unités pour 1 millimètre). De face, deux ronds presque pareils. En coupe, le creux de gauche a un fond plat et des bords droits ; celui de droite, un fond rond. Les deux descendent de 1,5 millimètre.</desc>
+      <style>
+        #ep-de-coupe .t{fill:#e4eaf5;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .c{fill:#ffd66b;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-de-coupe .matiere{fill:#1d3b6e;stroke:#9bbefc;stroke-width:2}
+        #ep-de-coupe .cote{stroke:#ffd66b;stroke-width:2;fill:none}
+        #ep-de-coupe .fond{stroke:#ffb454;stroke-width:5;fill:none;stroke-linecap:round}
+        #ep-de-coupe .plan{stroke:#ff7b88;stroke-width:2.5;stroke-dasharray:8 5}
+        @media print{#ep-de-coupe .t{fill:#000}#ep-de-coupe .c{fill:#7a5200}#ep-de-coupe .matiere{fill:#dfe7f3;stroke:#1d4e89}#ep-de-coupe .cote{stroke:#7a5200}}
+      </style>
+      <defs>
+        <radialGradient id="epdcCuillere" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1b3f75"/><stop offset="1" stop-color="#0f2a55"/></radialGradient>
+        <marker id="epdcP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker>
+      </defs>
+      <!-- 12 unités = 1 mm. Ancien point : Ø10, 1,5 de profondeur. Calotte : bille Ø20 centrée 8,5 au-dessus de la face → Ø10,54. -->
+      <text class="t" x="78" y="18">ancien point</text><text class="t" x="222" y="18">la calotte</text>
+      <g id="epdcFace">
+        <circle cx="78" cy="100" r="60" fill="#0f2a55" stroke="#9bbefc" stroke-width="2.5"/>
+        <circle cx="222" cy="100" r="63.2" fill="url(#epdcCuillere)" stroke="#9bbefc" stroke-width="2"/>
+        <text class="t" x="78" y="186">Ø10</text><text class="t" x="222" y="186">Ø10,54</text>
+        <line id="epdcPlan" class="plan" x1="8" y1="100" x2="292" y2="100"/>
+      </g>
+      <g id="epdcCoupe">
+        <path class="matiere" d="M6 70H18V88H138V70H158.8A120 120 0 0 0 285.2 70H294V140H6Z"/>
+        <path class="cote" d="M18 52H138M158.8 52H285.2" marker-start="url(#epdcP)" marker-end="url(#epdcP)"/>
+        <text class="t" x="78" y="44">Ø10</text><text class="t" x="222" y="44">Ø10,54</text>
+        <g id="epdcProf">
+          <line class="cote" x1="78" y1="71" x2="78" y2="87" marker-start="url(#epdcP)" marker-end="url(#epdcP)"/>
+          <line class="cote" x1="222" y1="71" x2="222" y2="87" marker-start="url(#epdcP)" marker-end="url(#epdcP)"/>
+          <text class="c" x="78" y="162">1,5 mm</text><text class="c" x="222" y="162">1,5 mm</text>
+        </g>
+        <g id="epdcFond">
+          <path class="fond" d="M20 88H136"/><path class="fond" d="M161 71.6A120 120 0 0 0 283 71.6"/>
+          <text class="t" x="78" y="186">fond plat</text><text class="t" x="222" y="186">fond rond</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <p class="ep-sansjs">Sans le script, les vues ne changent pas. De face, l'ancien point (Ø10) et la calotte (Ø10,54) sont deux ronds presque pareils. En coupe, les deux creux descendent de 1,5&nbsp;mm : fond plat à gauche, fond rond à droite.</p>
+  <input type="hidden" id="ep-de-coupe-memoire" data-ep-memoire>
+  <div class="ep-panneau"></div>
+</figure>
+<script>
+(function () {
+  var f = document.getElementById("ep-de-coupe");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  function voir(id, oui) { $(id).style.display = oui ? "" : "none"; }
+  EssaiPredit(f, {
+    cle: "atelier-cao:essai-de-coupe",
+    fin: "Les essais sont faits. Vérifie-le maintenant dans Onshape, avec les étapes juste en dessous.",
+    depart: {vue: "face", plan: false, prof: false, fond: false},
+    imprimer: {vue: "coupe", plan: false, prof: true, fond: true},
+    appliquer: function (s) {
+      voir("epdcFace", s.vue === "face"); voir("epdcCoupe", s.vue === "coupe");
+      voir("epdcPlan", s.plan); voir("epdcProf", s.prof); voir("epdcFond", s.fond);
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Les deux points, vus de face, au même angle.", depart: {vue: "face", plan: false, prof: false, fond: false},
+       question: "de face, verras-tu une différence entre l'ancien point et la calotte ?", choix: ["Oui, nettement", "À peine : deux ronds presque pareils", "Aucune différence"], juste: 1,
+       etapes: [
+         {etat: {}, texte: "De face : deux ronds. Ø10 à gauche, Ø10,54 à droite. Un demi-millimètre d'écart, à peine visible."},
+         {etat: {}, texte: "Seul indice : le rond de droite pâlit un peu vers son centre. Rien ne dit encore la forme du fond."}],
+       constat: "De face, la différence se voit à peine : cette vue ne prouve rien sur la forme du fond.",
+       regarde: "Compare les deux cotes, Ø10 et Ø10,54 : l'écart est d'un demi-millimètre."},
+      {titre: "Essai 2", reglage: "« Voir en coupe » : on coupe le dé par le milieu des deux points.", depart: {vue: "face", plan: false, prof: false, fond: false},
+       question: "en coupe, qu'est-ce qui sera identique entre les deux creux ?", choix: ["Leur largeur", "Leur profondeur", "La forme de leur fond"], juste: 1,
+       etapes: [
+         {etat: {plan: true}, texte: "Le trait rouge pointillé : le plan de coupe passe par le centre des deux points."},
+         {etat: {vue: "coupe", plan: false}, texte: "La coupe : on voit la matière du dé, et les deux creux de profil."},
+         {etat: {prof: true}, texte: "Les deux creux descendent de 1,5 mm : la même profondeur. La bille de Ø20, centrée à 8,5 mm, s'enfonce de 10 − 8,5 = 1,5 mm."},
+         {etat: {fond: true}, texte: "Le fond, lui, change : plat, avec deux arêtes vives, à gauche ; rond, comme le creux d'une cuillère, à droite."}],
+       constat: "En coupe : même profondeur, largeur presque égale, mais fond plat contre fond rond. C'est la vue qui prouve le changement.",
+       regarde: "Lis les deux cotes de profondeur, sous les creux : 1,5 mm des deux côtés."}
+    ]
+  });
+})();
+</script>

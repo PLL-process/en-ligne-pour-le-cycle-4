@@ -1,0 +1,164 @@
+  <section class="card" id="essai-15cm" aria-labelledby="essai-15cm-titre">
+    <h3 id="essai-15cm-titre"><span class="qnum">🔬</span> 14, 15, 16&nbsp;cm : le robot s'arrête-t-il&nbsp;?</h3>
+    <p class="consigne">Le programme d'A7 est juste. <br>On pose le robot devant un mur, à 14&nbsp;cm, puis à 15&nbsp;cm, puis à 16&nbsp;cm. <br>Avant chaque essai, prévois ce que fait le robot. <br>Puis avance ligne par ligne&nbsp;: la ligne lue s'éclaire.</p>
+    <figure class="ep" id="ep-mbot-15cm">
+      <figcaption class="ep-titre">🔬 Le programme lit la distance, puis choisit son cas</figcaption>
+      <div class="ep-scene">
+        <pre class="code epmb-code" data-code-colore="python" aria-label="Extrait du programme d'A7"><span class="epmb-l" data-l="seuil">SEUIL = 15</span><span class="epmb-l" data-l="mes">d = cyberpi.ultrasonic2.<wbr>get(index=PORT)</span><span class="epmb-l" data-l="if">if d is None or d == 0:</span><span class="epmb-l" data-l="c1">    # cas 1 : rouge, arrêt</span><span class="epmb-l" data-l="elif">elif d &lt; SEUIL:</span><span class="epmb-l" data-l="c2">    # cas 2 : orange, recul</span><span class="epmb-l" data-l="else">else:</span><span class="epmb-l" data-l="c3">    # cas 3 : vert, avance</span></pre>
+        <svg class="epmb-robot" viewBox="0 0 300 150" role="img" aria-labelledby="epmbT epmbD" data-loupe="non">
+          <title id="epmbT">Le robot, vu de dessus, devant un mur</title>
+          <desc id="epmbD">À gauche, le robot vu de dessus, ses deux roues et son anneau de lumières. À droite, un mur. Une cote donne la distance entre l'avant du robot et le mur. Une flèche montre son mouvement.</desc>
+          <style>
+            #ep-mbot-15cm .t{fill:#eaf1ff;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+            #ep-mbot-15cm .mur{fill:#3a4566;stroke:#a9b6df;stroke-width:2}
+            #ep-mbot-15cm .corps{fill:#1d3b6e;stroke:#9ad3ff;stroke-width:2}
+            #ep-mbot-15cm .roue{fill:#0b1430;stroke:#a9b6df;stroke-width:1.5}
+            #ep-mbot-15cm .cote{stroke:#f6c549;stroke-width:2;fill:none}
+            #ep-mbot-15cm .fl{stroke-width:5;fill:none;stroke-linecap:round}
+            @media print{#ep-mbot-15cm .t{fill:#000}#ep-mbot-15cm .corps{fill:#dfe8f7;stroke:#000}#ep-mbot-15cm .mur{fill:#ccc;stroke:#000}#ep-mbot-15cm .cote{stroke:#8a6400}}
+          </style>
+          <defs>
+            <marker id="epmbP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f6c549"/></marker>
+            <marker id="epmbV" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+            <marker id="epmbO" viewBox="0 0 10 10" refX="2" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+            <pattern id="epmbH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#a9b6df" stroke-width="2"/></pattern>
+          </defs>
+          <!-- le mur : sa face est à x = 272 ; l'avant du robot à x = 272 - 9 × d -->
+          <rect class="mur" x="272" y="28" width="22" height="114"/><rect x="274" y="30" width="18" height="110" fill="url(#epmbH)"/>
+          <g id="epmbRobot">
+            <rect class="roue" x="0" y="40" width="40" height="12" rx="3"/><rect class="roue" x="0" y="118" width="40" height="12" rx="3"/>
+            <rect class="corps" x="-6" y="52" width="66" height="66" rx="12"/>
+            <circle id="epmbLed" cx="27" cy="85" r="17" fill="#0b1430" stroke="#a9b6df" stroke-width="2"/>
+            <rect x="60" y="70" width="8" height="30" rx="3" fill="#9ad3ff"/>
+          </g>
+          <line id="epmbCote" class="cote" x1="138" y1="22" x2="272" y2="22" marker-start="url(#epmbP)" marker-end="url(#epmbP)"/>
+          <text id="epmbDist" class="t" x="205" y="15">d = 15 cm</text>
+          <path id="epmbFleche" class="fl" d=""/>
+        </svg>
+        <p class="epmb-etat" id="epmbEtat">💡 lumières : éteintes · 🛞 à l'arrêt</p>
+        <style>
+          #ep-mbot-15cm .ep-scene{max-width:560px}
+          #ep-mbot-15cm .epmb-code{margin:0 0 8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+          #ep-mbot-15cm .epmb-l{display:block;padding:1px 6px;border-radius:6px;border:2px solid transparent}
+          #ep-mbot-15cm .epmb-l.lu{background:rgba(246,197,73,.18);border-color:var(--gold,#f6c549)}
+          #ep-mbot-15cm .epmb-l.saute{opacity:.45}
+          #ep-mbot-15cm .epmb-eval{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:#0b2842;color:#fff;font:700 14px 'Segoe UI',Arial,sans-serif;white-space:normal}
+          #ep-mbot-15cm .epmb-eval.vrai{background:#14532d}#ep-mbot-15cm .epmb-eval.faux{background:#7f1d1d}
+          #ep-mbot-15cm .epmb-robot{display:block;width:100%;height:auto}
+          #ep-mbot-15cm .epmb-etat{margin:6px 0 0;font-weight:600;line-height:1.5}
+          @media print{#ep-mbot-15cm .epmb-l.lu{background:#fff3cd}#ep-mbot-15cm .epmb-eval{background:#fff!important;color:#000;border:1px solid #000}}
+        </style>
+      </div>
+      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Pour chaque distance, 14, 15 puis 16&nbsp;cm, remplace d par la mesure dans la ligne <code>elif d &lt; SEUIL:</code>, dis si elle est vraie ou fausse, puis ce que fait le robot.</p>
+      <input type="hidden" id="ep-mbot-15cm-memoire" data-ep-memoire>
+      <div class="ep-panneau"></div>
+    </figure>
+    <div class="ep-question-ecrite" data-ep="ep-mbot-15cm">
+      <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
+      <br><b>À exactement 15&nbsp;cm, pourquoi le robot avance-t-il&nbsp;?</b>
+      <br><b>Le cahier des charges change : le robot doit aussi s'arrêter à 15&nbsp;cm pile. Que modifies-tu dans le programme&nbsp;?</b></p>
+      <label for="ep-mbot-15cm-rep">Ta réponse, en deux ou trois phrases :</label>
+      <textarea id="ep-mbot-15cm-rep" rows="4"></textarea>
+      <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+        <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+        <ul><li>« À 15 cm, la condition ____ est ____, parce que ____. »</li><li>« Le programme passe donc au ____ : le robot ____. »</li><li>« Pour qu'il s'arrête aussi à 15 cm, j'écris la ligne ____. »</li></ul></details>
+      <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>À 15&nbsp;cm, que répond <code>15 &lt; 15</code>&nbsp;? Relis la bulle posée sur la ligne <code>elif</code>.</p></details>
+      <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Écris la condition avec 15 à la place de d.
+      <br>2. Dis si elle est vraie ou fausse.
+      <br>3. Cherche le signe Python qui veut dire « plus petit ou égal » (tu as écrit son cousin <code>&gt;=</code> dans les exercices).</p></details>
+      <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+        <p><code>15 &lt; 15</code> est <b>faux</b> : « plus petit que » exclut l'égalité.
+        <br>Le programme saute le cas 2 et passe au <code>else</code> : lumières vertes, le robot avance.</p>
+        <p>C'est bien ce que demande le cas 2, « un obstacle <b>à moins de</b> 15 centimètres » : 15&nbsp;cm, ce n'est pas moins de 15.</p>
+        <p>Pour qu'il s'arrête aussi à 15&nbsp;cm pile : <code>elif d &lt;= SEUIL:</code>
+        <br><code>&lt;=</code> se lit « plus petit ou égal » : 15 est compris.</p>
+        <p>Écrire <code>SEUIL = 16</code> arrête aussi le robot à 15&nbsp;cm… mais encore à 15,5&nbsp;cm (le capteur donne des décimales) : ce n'est plus la même règle.</p>
+        <p>Sur le vrai robot, la mesure suivante arrive un dixième de seconde plus tard.
+        <br>Il a roulé d'environ 2&nbsp;cm (50 tours par minute, 20&nbsp;cm par tour de roue) : il s'arrête alors.
+        <br>À 15&nbsp;cm pile, c'est la mesure d'après qui l'arrête, pas celle-ci.</p>
+        <p><b>Phrase à recopier :</b> « &lt; exclut la valeur du seuil, &lt;= l'inclut : à la limite, un seul signe change ce que fait le robot. »</p>
+      </details>
+    </div><!-- /ep-question-ecrite -->
+  </section>
+<script>
+(function () {
+  // la page rend ses champs gardés au chargement (rendreChamps) : l'essai démarre juste après, pour relire sa mémoire
+  function init() {
+    var f = document.getElementById("ep-mbot-15cm");
+    if (!f || !window.EssaiPredit || f.getAttribute("data-ep-pret")) return;
+    f.setAttribute("data-ep-pret", "1");
+    function $(id) { return document.getElementById(id); }
+    var lignes = [].slice.call(f.querySelectorAll(".epmb-l"));
+    var LED = {aucune: "#0b1430", vert: "#34d399", orange: "#f59e0b", rouge: "#ef4444"};
+    var ETAT = {
+      aucune: "💡 lumières : éteintes · 🛞 à l'arrêt",
+      vert: "💡 lumières vertes · 🔊 « hello » · 🛞 le robot avance vers le mur",
+      orange: "💡 lumières orange · 🔊 un rire · 🛞 arrêt, recul, puis virage de 135°"
+    };
+    function apresLigne(ligne) {
+      // les lignes que le programme saute, une fois sa décision prise
+      return {c2: ["c1"], else: ["c1", "c2"], c3: ["c1", "c2"], c1: []}[ligne] || [];
+    }
+    EssaiPredit(f, {
+      depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
+      imprimer: {d: 15, ligne: "elif", eval: "15 < 15 ? faux", vrai: false, led: "vert", mvt: "avance"},
+      appliquer: function (s) {
+        var x = 272 - 9 * s.d;
+        $("epmbRobot").setAttribute("transform", "translate(" + (x - 68) + ",0)");
+        $("epmbCote").setAttribute("x1", x + 2);
+        $("epmbDist").setAttribute("x", (x + 272) / 2 - 6);
+        $("epmbDist").textContent = "d = " + s.d + " cm";
+        $("epmbLed").setAttribute("fill", LED[s.led]);
+        var fl = $("epmbFleche");
+        // la flèche vit hors du robot : devant lui quand il avance, derrière lui quand il recule
+        if (s.mvt === "avance") { fl.setAttribute("d", "M" + (x + 10) + " 85H" + (x + 40)); fl.setAttribute("stroke", "#34d399"); fl.setAttribute("marker-end", "url(#epmbV)"); }
+        else if (s.mvt === "recul") { fl.setAttribute("d", "M" + (x - 84) + " 85H" + (x - 112)); fl.setAttribute("stroke", "#f59e0b"); fl.setAttribute("marker-end", "url(#epmbO)"); }
+        else { fl.setAttribute("d", ""); fl.removeAttribute("marker-end"); }
+        $("epmbEtat").textContent = ETAT[s.led] || ETAT.aucune;
+        var sautees = apresLigne(s.ligne);
+        lignes.forEach(function (l) {
+          var n = l.getAttribute("data-l"), b = l.querySelector(".epmb-eval");
+          l.classList.toggle("lu", n === s.ligne);
+          l.classList.toggle("saute", sautees.indexOf(n) >= 0);
+          if (b) b.remove();
+          if (n === s.ligne && s.eval) {
+            b = document.createElement("span");
+            b.className = "epmb-eval" + (s.vrai === true ? " vrai" : s.vrai === false ? " faux" : "");
+            b.textContent = "→ " + s.eval;
+            l.appendChild(b);
+          }
+        });
+      },
+      essais: [
+        {titre: "Essai 1", reglage: "Le robot est posé à 14 cm du mur.", depart: {d: 14, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
+         question: "à 14 cm, que fait le robot ?", choix: ["Il recule et se détourne (orange)", "Il avance (vert)", "Il s'arrête, lumières rouges"], juste: 0,
+         etapes: [
+           {etat: {ligne: "mes", eval: "d vaut 14", vrai: null}, texte: "Le capteur mesure 14 cm : la variable d vaut 14."},
+           {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non. Le programme passe à la suivante."},
+           {etat: {ligne: "elif", eval: "14 < 15 ? vrai", vrai: true}, texte: "Deuxième condition : 14 < 15 ? Vrai. Le programme entre dans le cas 2."},
+           {etat: {ligne: "c2", eval: "", vrai: null, led: "orange", mvt: "recul"}, texte: "Lumières orange, un rire : le robot s'arrête, recule, puis se détourne."}],
+         constat: "À 14 cm, la condition d < SEUIL est vraie : le robot évite le mur."},
+        {titre: "Essai 2", reglage: "Le robot est posé à 15 cm du mur, pile sur le seuil.", depart: {d: 15, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
+         question: "à 15 cm, que fait le robot ?", choix: ["Il recule et se détourne (orange)", "Il avance (vert)", "Il s'arrête, lumières rouges"], juste: 1,
+         etapes: [
+           {etat: {ligne: "mes", eval: "d vaut 15", vrai: null}, texte: "Le capteur mesure 15 cm : la variable d vaut 15."},
+           {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non."},
+           {etat: {ligne: "elif", eval: "15 < 15 ? faux", vrai: false}, texte: "Deuxième condition : 15 < 15 ? Faux. Le programme saute le cas 2."},
+           {etat: {ligne: "else", eval: "", vrai: null, led: "vert", mvt: "avance"}, texte: "Il reste le « sinon » : lumières vertes, le robot avance vers le mur."}],
+         constat: "À 15 cm pile, la condition d < SEUIL est fausse : le robot avance.",
+         regarde: "Lis la bulle posée sur la ligne elif : que répond 15 < 15 ?"},
+        {titre: "Essai 3", reglage: "Le robot est posé à 16 cm du mur.", depart: {d: 16, ligne: "", eval: "", vrai: null, led: "aucune", mvt: ""},
+         question: "à 16 cm, que fait le robot ?", choix: ["Il recule et se détourne (orange)", "Il avance (vert)", "Il s'arrête, lumières rouges"], juste: 1,
+         etapes: [
+           {etat: {ligne: "mes", eval: "d vaut 16", vrai: null}, texte: "Le capteur mesure 16 cm : la variable d vaut 16."},
+           {etat: {ligne: "if", eval: "non", vrai: false}, texte: "Première condition : d est-il vide, ou égal à 0 ? Non."},
+           {etat: {ligne: "elif", eval: "16 < 15 ? faux", vrai: false}, texte: "Deuxième condition : 16 < 15 ? Faux."},
+           {etat: {ligne: "else", eval: "", vrai: null, led: "vert", mvt: "avance"}, texte: "Le « sinon » : lumières vertes, le robot avance."}],
+         constat: "À 16 cm, le robot avance aussi. Entre 14 et 15 cm, une seule chose a changé : la réponse de la condition."}
+      ]
+    });
+  }
+  if (document.readyState === "complete") setTimeout(init, 0);
+  else window.addEventListener("load", function () { setTimeout(init, 0); });
+})();
+</script>

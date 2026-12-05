@@ -72,3 +72,11 @@ Les captures de l'Explorateur de fichiers (`geste_vitta_4b`, `4c`, `4d`, `4e`) s
 | `Images/doc_banc_ventilation.svg` | La fonction `vitesse_ventilation` en trois branches et le banc de quatre tests (air, train_arrive, attendu) — sans ce que la fonction renvoie. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C9.1.json`, lui-même LU dans la séquence (banc de démonstration et document 3 de l'activité 5) par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM de la séquence, q26, q27, q28 |
 | `Images/doc_familles_valeurs.svg` | Les quatre types de Python (int, float, str, bool) : comment leur valeur s'écrit — sans aucune valeur rangée. | Même chaîne, lu dans `vocabulaire_3e_C9.1.json` (la définition, sans l'exemple de la séance). | CC0 | QCM du TP, q8 à q11 |
 | `Images/doc_commandes_mbot2.svg` | Six lignes de l'aide-mémoire du robot mBot2 : ce que fait le robot, et la commande Python. | Même chaîne, lu dans le tableau `#apiTable` de `tp_mbot2_python.html`. | CC0 | QCM du TP, q29, q30 |
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-mbot-15cm` (`tp_mbot2_python.html`) | un extrait du programme d'A7, la ligne lue surlignée ; le robot vu de dessus devant un mur à 14, 15 puis 16 cm, ses lumières et son mouvement | `_generation/essais_predits/ep-mbot-15cm.ep` |

@@ -50,6 +50,7 @@ from expliquer_sigles import infobuller  # noqa: E402  (n°44, décision de Pasc
 import html
 import json
 import pathlib
+import re
 import sys
 
 G = pathlib.Path(__file__).resolve().parent
@@ -70,6 +71,23 @@ MODE_MISSION = _iu_mission.module_from_spec(_spec_mission); _spec_mission.loader
 import importlib.util as _iu_lis  # la lisibilité à l'écran, source unique `_outils/lisibilite_ecran/` : posée ici,
 _spec_lis = _iu_lis.spec_from_file_location("poser_lisibilite", next(d / "_outils" / "lisibilite_ecran" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "lisibilite_ecran" / "poser.py").is_file()))
 LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(LISIBILITE)  # une régénération ne l'efface pas (n°283)
+# Les essais prédits (audit ChatGPT du 05/12/2026, n°374) : un palier peut porter `"essai_predit": "<id>"` ; le bloc vient
+# de `_generation/essais_predits/<id>.ep` (sa source, écrite à la main) et le moteur commun de `_outils/essai_predit/`.
+# Dans un TP de prise en main, la figure porte `data-ep-tp` : on prévoit ce que fera le logiciel, sans question de cours (n°81).
+_spec_ep = _iu_lis.spec_from_file_location("poser_essai_predit", next(d / "_outils" / "essai_predit" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "essai_predit" / "poser.py").is_file()))
+ESSAI_PREDIT = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(ESSAI_PREDIT)
+
+
+def essai_predit_html(ident):
+    """Le bloc d'un essai prédit, lu dans sa source ; refuse une source absente ou sans `data-ep-tp` (n°81)."""
+    src = G / "essais_predits" / (ident + ".ep")
+    if not src.is_file():
+        raise SystemExit("Essai prédit « %s » : source absente (%s)." % (ident, src))
+    bloc = src.read_text(encoding="utf-8").strip()
+    if 'id="%s"' % ident not in bloc or not re.search(r'data-ep-tp="[^"]{20,}"', bloc):
+        raise SystemExit("Essai prédit « %s » : la figure doit porter id=\"%s\" et data-ep-tp=\"<raison>\" "
+                         "(un TP de prise en main ne pose pas de question de cours, n°81)." % (ident, ident))
+    return '<div class="essai-predit-tp">' + bloc + "</div>"
 
 STYLE_TP = """
   .palier{background:var(--panel);border:1px solid var(--border);border-radius:12px;
@@ -281,6 +299,9 @@ def palier_html(p, n):
         # Une liste donne un paragraphe par idée (règle n°307).
         for morceau in (p["intro"] if isinstance(p["intro"], list) else [p["intro"]]):
             out.append("<p>%s</p>" % esc(morceau))
+    if p.get("essai_predit"):
+        # avant les gestes : on prévoit ce que fera le logiciel, puis les étapes le font faire (n°374)
+        out.append(essai_predit_html(p["essai_predit"]))
     if p.get("etapes"):
         out.append('<ol class="etapes">')
         for i, e in enumerate(p["etapes"], 1):
@@ -532,6 +553,8 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if "@@LOUPE@@" in page or "loupe-images-v2" not in page:
         raise SystemExit("Règle n°92 : l'agrandisseur d'images n'a pas été posé "
                          "dans la page — arrêt avant écriture.")
+    if any(p.get("essai_predit") for p in paliers):
+        page = ESSAI_PREDIT.poser(page)   # le moteur commun des essais prédits, une fois, dans <head>
     page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence au survol (17/11/2026)
     page = infobuller(page)   # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, 22/11/2026)
     # le mode mission : un palier par écran — le modèle de démonstration aussi, depuis le 26/11/2026 (Pascal : « tout
