@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 680" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">La fontaine à eau de la cour : ce qu'elle contient</title>
+  <desc id="d">Dessin d'une fontaine à eau, vue avec une fenêtre ouverte sur son intérieur. Sous le bec, un détecteur de présence ; sur la colonne, un voyant vert. Dans la colonne : une petite carte programmée, un relais, une pompe, et le tuyau qui monte de la pompe jusqu'au bec. L'eau coule du bec dans une gourde. En bas, la fontaine est branchée par un câble à un bloc d'alimentation, lui-même branché à une prise du secteur.</desc>
+  <rect width="760" height="680" fill="#050f24"/>
+
+  <!-- la colonne et son bec -->
+  <rect x="300" y="110" width="140" height="440" rx="22" fill="#2b4a74" stroke="#9bbefc" stroke-width="3"/>
+  <rect x="420" y="118" width="150" height="34" rx="14" fill="#2b4a74" stroke="#9bbefc" stroke-width="3"/>
+  <rect x="540" y="150" width="22" height="18" rx="4" fill="#2b4a74" stroke="#9bbefc" stroke-width="3"/>
+  <!-- le détecteur de présence, sous le bec -->
+  <rect x="482" y="150" width="34" height="16" rx="6" fill="#0a1b3d" stroke="#e4eaf5" stroke-width="2"/>
+  <circle cx="499" cy="158" r="4" fill="#e4eaf5"/>
+  <!-- le voyant vert, allumé -->
+  <circle cx="370" cy="168" r="17" fill="#81fba1" opacity=".25"/>
+  <circle cx="370" cy="168" r="10" fill="#81fba1" stroke="#e4eaf5" stroke-width="2"/>
+
+  <!-- la fenêtre ouverte sur l'intérieur -->
+  <rect x="316" y="210" width="108" height="316" rx="10" fill="#0a1b3d" stroke="#9bbefc" stroke-width="2" stroke-dasharray="8 6"/>
+  <!-- la carte programmée -->
+  <rect x="330" y="226" width="80" height="48" rx="5" fill="#1f6b46" stroke="#e4eaf5" stroke-width="2"/>
+  <rect x="342" y="238" width="22" height="22" rx="2" fill="#0a1b3d"/>
+  <rect x="372" y="240" width="10" height="6" fill="#e4eaf5"/>
+  <rect x="388" y="240" width="10" height="6" fill="#e4eaf5"/>
+  <rect x="372" y="254" width="26" height="6" fill="#e4eaf5"/>
+  <!-- le relais -->
+  <rect x="346" y="304" width="48" height="36" rx="5" fill="#d9dee8" stroke="#e4eaf5" stroke-width="2"/>
+  <rect x="356" y="314" width="28" height="16" rx="3" fill="#8a94a6"/>
+  <!-- la pompe -->
+  <circle cx="370" cy="452" r="32" fill="#8a94a6" stroke="#e4eaf5" stroke-width="2"/>
+  <circle cx="370" cy="452" r="10" fill="#2b4a74"/>
+  <path d="M370 424 L370 442 M398 452 L380 452 M370 480 L370 462 M342 452 L360 452" stroke="#2b4a74" stroke-width="5" stroke-linecap="round"/>
+  <!-- les fils : carte → relais → pompe -->
+  <path d="M350 274 L350 304 M380 340 L380 384 L392 384 L392 424" stroke="#ffd66b" stroke-width="3" fill="none"/>
+  <!-- le tuyau : de la pompe au bec -->
+  <path d="M400 440 L412 440 L412 135 L551 135 L551 158" stroke="#61b4ff" stroke-width="7" fill="none" stroke-linejoin="round"/>
+
+  <!-- l'eau qui coule, et la gourde -->
+  <path d="M551 170 Q556 230 590 300" stroke="#61b4ff" stroke-width="6" fill="none" stroke-dasharray="14 9" stroke-linecap="round"/>
+  <rect x="566" y="292" width="20" height="18" rx="4" fill="#6c7fa3"/>
+  <rect x="556" y="306" width="62" height="150" rx="16" fill="#6c7fa3" stroke="#e4eaf5" stroke-width="2"/>
+  <rect x="556" y="360" width="62" height="70" fill="#61b4ff" opacity=".55"/>
+
+  <!-- l'alimentation : fontaine → bloc → prise -->
+  <path d="M320 550 L320 590 L250 590" stroke="#e4eaf5" stroke-width="5" fill="none"/>
+  <rect x="170" y="568" width="80" height="44" rx="8" fill="#0a1b3d" stroke="#e4eaf5" stroke-width="3"/>
+  <path d="M170 590 L110 590" stroke="#e4eaf5" stroke-width="5"/>
+  <rect x="40" y="556" width="70" height="70" rx="10" fill="#d9dee8" stroke="#e4eaf5" stroke-width="2"/>
+  <circle cx="64" cy="591" r="6" fill="#2b4a74"/>
+  <circle cx="86" cy="591" r="6" fill="#2b4a74"/>
+
+  <!-- les étiquettes, au bout d'un trait -->
+  <g stroke="#9bbefc" stroke-width="2" fill="none">
+    <path d="M516 158 L548 100"/>
+    <path d="M353 168 L250 120"/>
+    <path d="M330 250 L250 250"/>
+    <path d="M346 322 L250 330"/>
+    <path d="M338 452 L250 452"/>
+    <path d="M412 300 L470 330"/>
+    <path d="M210 612 L210 622"/>
+    <path d="M75 556 L75 520"/>
+    <path d="M587 456 L587 490"/>
+  </g>
+  <g fill="#e4eaf5" font-size="34">
+    <text x="548" y="52">détecteur</text>
+    <text x="548" y="90">de présence</text>
+    <text x="242" y="118" text-anchor="end">voyant vert</text>
+    <text x="242" y="240" text-anchor="end">carte</text>
+    <text x="242" y="274" text-anchor="end">programmée</text>
+    <text x="242" y="340" text-anchor="end">relais</text>
+    <text x="242" y="462" text-anchor="end">pompe</text>
+    <text x="452" y="364">tuyau</text>
+    <text x="210" y="656" text-anchor="middle">bloc d'alimentation</text>
+    <text x="22" y="510">prise</text>
+    <text x="587" y="522" text-anchor="middle">ta gourde</text>
+  </g>
+</svg>

@@ -123,3 +123,18 @@ programme), où les numéros de la figure n'ont pas cours. Aucune page de ce lot
 (l'activité 1 telle que `main` l'affichait, du schéma annoté vers le bas) et `apres-390-activite1.png` (la même zone,
 avec le bloc du film), à 390 px. Captures du navigateur de ce lot (Chromium), 03/12/2026, 256 couleurs, CC0. Aucune
 page élève ne les affiche.
+
+## Deux dessins pour le billet de sortie et la sonnette (05/12/2026, passe n°378)
+
+Passe « Moins à lire, plus à voir et à entendre » (clé de voûte n°378, règle n°380 en essai) : deux écrans décrivaient
+un objet en une phrase-liste ; ils le montrent maintenant, les mots posés sur le dessin, au bout d'un trait.
+
+| Fichier | Ce que c'est |
+|---|---|
+| `Images/fontaine_de_la_cour.svg` | la fontaine à eau du billet de sortie, ouverte sur son intérieur : détecteur de présence, voyant vert, carte programmée, relais, pompe, tuyau, bloc d'alimentation, prise ; 4,9 Ko |
+| `Images/sonnette_du_portail.svg` | la sonnette connectée de l'activité de réinvestissement : caméra, pile, bouton, Wi-Fi, et à la vie scolaire la sonnerie et l'écran ; 3,8 Ko |
+
+**SVG originaux**, écrits à la main pour ce lot (Fable, 05/12/2026), **CC0** ; `title` et `desc`, et une description
+longue dans l'`alt` de la page. Les noms sont ceux de l'énoncé qu'ils remplacent, mot pour mot (n°348) ; aucun ne dit
+une fonction ni une forme d'énergie, que les questions demandent. Couleurs d'objet neutres, pas celles des fonctions
+des chaînes (n°381) : seul le voyant est vert, comme l'énoncé le dit. Texte d'au moins 13 px à 390 px.

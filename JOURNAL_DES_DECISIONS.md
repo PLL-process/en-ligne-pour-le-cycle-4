@@ -42443,6 +42443,141 @@ nouveau labo — chaque candidat a déjà son animation.
    `refs/remotes/origin/main`, qu'il met à jour lui-même. Pendant une fusion, il ne compte plus ce que `main` apporte
    (arbre de travail comparé à `MERGE_HEAD`) : 6 fichiers, les vrais.
 
+## 05/12/2026 — 4e_C9.1, le jardin programmé : moins à lire, plus à voir et à entendre (n°378)
+
+Passe n°378 sur la séquence, juste après son découpage en quatre séances (#1122). Réservée dans
+`CHANTIERS_EN_COURS.md` (branche `relais`) avant de commencer.
+
+**Alléger (n°377), sans rien retirer.**
+- Les erreurs fréquentes des activités 1, 2, 5 et 6 se replient (« ⚠ Erreurs fréquentes — les pièges de cette
+  activité »), comme celles des activités 3, 4 et de l'enquête depuis le pilote (#1113).
+- Neuf textes d'un seul tenant passent en lignes : la justification de l'activité 1, le journal de l'activité 3, la
+  note du banc (valeur exacte), le rappel de l'essai « À 40 % », la consigne du lampadaire, les deux questions du
+  billet de sortie, le critère de l'activité 5. Ce dernier passe en cinq points ; le détail des deux essais de
+  l'atelier se replie juste dessous (« Les deux essais de ③, en détail »), mots et seuils inchangés (n°340).
+- « Ce qu'il faut retenir de toute la séquence » : une idée par ligne ; une phrase d'ambiance retirée (« c'est là
+  qu'on apprend la chose la plus utile de l'année »), la phrase qu'elle annonçait reste en gras.
+
+**Montrer (n°380).** Le bloc « Ce qu'il faut retenir » (238 mots, sans visuel) s'ouvre sur une frise dessinée des
+quatre gestes, de gauche à droite (n°376) : Concevoir (le losange), Écrire (trois lignes de code en couleurs),
+Tester (✔ ✘), Mettre au point (deux seuils, la bande, la mesure qui tremble sans affoler). Les mots sont sur l'image ;
+15,3 px à 390 px (n°325) ; couleurs de la palette commune (n°381).
+
+**Entendre (n°379).** 17 consignes, 0 bouton 🔊 : Piper et le modèle validé ne sont pas joignables depuis la session
+cloud. La voix de cette page se fait avec les autres, sur le PC de Pascal (`_outils/voix_consignes/generer.py`).
+
+**Mesures** (`mesurer_charge.mjs`, 390 px) :
+
+| Séance | Avant (#1122) | Après |
+|---|---|---|
+| 1 | 1 778 | 1 599 |
+| 2 | 2 252 | 2 252 |
+| 3 | 2 483 | 2 397 |
+| 4 | 1 803 | 1 712 |
+
+Textes de plus de 30 mots d'un seul tenant : 10 → 2 (les deux du bloc des gestes de l'éditeur, partagé par six
+pages). Aucune séance ne passe sous 1 200 mots : ce qui reste est fait de questions (23 champs en séance 3, 25 en
+séance 2), de leurs propositions, des relevés de l'enquête et de l'atelier. Les retirer toucherait le fond. **Écart
+gardé** : le mode mission montre ces séances écran par écran (75 écrans), et c'est l'écran qui porte le repère de
+150 mots (n°377). Le bloc des quatre gestes de l'éditeur (séance 2, 449 mots) vit dans six pages : son repli se
+décide pour les six, pas ici.
+
+**Vérifié** : `tests_4e_C9.mjs` 170 / 170 ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; mode mission sans refus
+(75 écrans) et `controle_mode_mission.py` vert sur le site ; `controle_squelette.mjs` et `controle_page_ouverte.mjs`
+verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.py --strict` 0 ; `verif_regles_audit.py`
+0 ✘ ; reprise espacée verte ; lexique à jour ; palette : 0 écart ; frise regardée à 390 et 1 280 px, aucune erreur JS.
+**Non exécuté** : la voix (Piper) ; un vrai téléphone.
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
+
+## 05/12/2026 — 5e_C4.1, le lampadaire intelligent : moins à lire, plus à voir et à entendre (n°378, thème 2)
+
+**Le cadre.** Pascal, 05/12/2026 : « continue et termine », carte blanche pour les fusions ; la vague n°378 se prend
+séquence par séquence (`docs/chantiers/VAGUES_CLE_378.md`). Cette session a réservé la famille du lampadaire
+(`5e_C4.1`, `5e_C5.1`, `5e_C6.1`) sur le relais (n°383).
+
+**Fait, sans rien retirer.**
+- Les sept « ⚠ Erreurs fréquentes » sont dans un volet titré (le motif du pilote 4e_C9.1, #1113).
+- La « 📝 Synthèse de la séquence » de la clôture garde son titre ; son contenu (5 notions, les mots en anglais) se
+  déplie. Les volets s'ouvrent à l'impression.
+- **Deux dessins remplacent deux phrases-listes (n°380)** : la fontaine à eau du billet de sortie, ouverte sur son
+  intérieur, et la sonnette connectée du réinvestissement (`Images/fontaine_de_la_cour.svg`,
+  `Images/sonnette_du_portail.svg`, SVG originaux CC0). Les mots sont ceux de l'énoncé, posés au bout d'un trait ; aucun
+  ne dit une fonction ni une énergie ; couleurs d'objet neutres (n°381), texte d'au moins 13 px à 390 px. L'épinglé du
+  contexte (n°375) les reprend tout seul (« 📌 Revoir le document et la consigne »).
+
+**Essayé et défait** : replier le positionnement de la clôture. `controle_squelette.mjs` le refuse (n°306, D2 : la
+clôture se voit à la dernière séance) ; il reste visible.
+
+**Mesures** (`mesurer_charge.mjs`, mots visibles à 390 px), avant → après : S1 1 345 → 1 322 · S2 1 116 → 1 067 ·
+S3 723 → 697 · S4 502 → 478 · S5 713 → 657 · **S6 2 582 → 2 263**. Blocs de 60 mots et plus sans visuel : 17 → 14 (les
+14 jugés : reprises, bilan, orientation, la chaîne à compléter dessinée par script, la table des données, les en-têtes
+des ateliers FAST engendrés).
+
+**Ce qui reste, et pourquoi.**
+1. **La séance 6 reste à 2 263 mots.** Ses activités annoncent 48 minutes (reprise 3, chaînes de mémoire 5, FAST 10,
+   sonnette 25, billet 5) : la n°378 ne la découpe pas (elle découpe au-delà de 55 minutes). Ce qui pèse : l'atelier FAST
+   incrusté (~700 mots, engendré par `theme-1…/ateliers-representations/_generation/incrustations.py`, n°283) et la
+   clôture (bilan et huit positionnements, ~550 mots, qui doivent rester visibles). La ramener sous 1 200 demande soit
+   une **séance 7 « billet, bilan, QCM »** (une semaine de plus au classeur de 5e), soit d'alléger les ateliers
+   incrustés dans leur générateur (lot transversal, toutes les séquences qui les portent) : **décision de Pascal**.
+2. **La séance 1 reste à 1 322 mots**, dont ~150 sur le dessin du FAST et 47 dans la note « 🌳 Ces exercices viennent
+   de l'atelier… », engendrée elle aussi.
+3. **La voix des consignes (n°379)** : 16 consignes, aucune avec 🔊. Piper et son modèle validé sont sur le poste de
+   Pascal (skill `voix-consignes`) : `python3 _outils/voix_consignes/generer.py` les fera, avec les autres pages.
+
+**Vérifié** : `tests_cle378_5e_C4.1.py` (neuf) 9 / 9, et il sait échouer (7 / 9) ; `tests_5e_C4.1-C4.8_sequence.mjs`
+71 / 71 ; `tests_regle_311_5e_C4.1.mjs` 34 / 34 ; `tests_lampadaire_3d.py` 29 / 29 ; `tests_5e_C4.1-C4.8_qcm.mjs` 25 / 25 ;
+contrôles squelette, page ouverte, élève qui ne lit pas, aération --strict, impression, débordement, tactile, palette,
+mode mission, médias, licence : verts. Captures avant / après à 390 px (billet, sonnette) et à 1 280 px (billet),
+regardées.
+**Non exécuté** : un vrai téléphone ; la voix.
+
+**Touché (n°302)** : `5e_C4.1/` — la séquence, deux SVG, un banc neuf, les sources, le rapport, quatre captures ; ce
+journal, l'audit et l'index régénérés.
+
+## 05/12/2026 (soir) — 3e_C1.5 : « Ce que coûte une vidéo regardée à Fort-de-France », une animation par scènes (thème 1)
+
+**Décision de Pascal.** « Tu as carte blanche pour toutes les fusions et pour la suite » : la suite des quatre
+animations réseau (#1092), une animation pour une autre séquence, ancrée en Martinique, avec des comparaisons entre
+pays. Chantier réservé dans `CHANTIERS_EN_COURS.md` (n°383) : le dossier `3e/3e_C1.5/` seulement, aucun numéro.
+
+**Ce qui est livré.** Séance 3, partie 3 « Impact environnemental », neuf étapes (`video-coute-pas-a-pas`, moteur
+`_outils/animation_scenes/`) : une vidéo regardée à Fort-de-France fait travailler trois machines (téléphone, réseau,
+centre de données) ; tout consomme de l'électricité ; une prédiction (qu'est-ce qui émet le plus sur la vie d'un
+téléphone ?) ; la fabrication, environ 80 % ; l'électricité de la Martinique, île non reliée, 3 kilowattheures sur 4
+au fioul en 2023 ; le même kilowattheure ailleurs, en grammes de CO₂ (Inde 708, Chine 560, **Martinique 525**,
+monde 473, États-Unis 384, Union européenne 213, Brésil 103, **France hexagonale 30**) ; les gestes de l'ADEME ; à
+retenir. Tâche à la maison : un geste compte-t-il plus en Martinique que dans l'Hexagone ? (éteindre la box : oui,
+17 fois ; garder son téléphone : non, la fabrication a lieu ailleurs).
+
+**Les nombres, vérifiés le 05/12/2026** (`SOURCES_MEDIAS.md` du lot) : ADEME, « 10 gestes de sobriété numérique »
+(2023) ; EDF, Bilan prévisionnel 2024 de la Martinique (75 % fossile en 2023) ; Ember, Global Electricity Review 2025
+(2024, cycle de vie) ; Ember lu sur LowCarbonPower pour la Martinique (2022, la dernière année publiée) ; RTE, Bilan
+électrique 2024 (30,2 g, cycle de vie). « 17 fois » = 525 ÷ 30,2. Les années différentes sont dites sous l'animation.
+Écartés : la part des usages hébergés à l'étranger (lue de seconde main) et le Wi-Fi contre la 4G (absent de
+l'infographie de l'ADEME).
+
+**Deux retouches de la page.** « Baisser la **définition** des vidéos », comme le QCM du lot (l'ADEME dit « la
+résolution ») ; l'encadré de la partie 3 resserré (70 → 38 mots) : l'animation en dit le contenu, et son « 3 % de la
+consommation électrique mondiale » n'avait pas de source. Séance 3 : 1 752 → 1 766 mots visibles.
+
+**Voix.** SIWIS (Piper), mêmes réglages que les autres animations ; « CO₂ », « 80 % », « box » et « Hexagone » écrits
+pour la voix (`voix.json`). **Validée par Pascal le 05/12/2026 à 17 h 49** (« Voix : validée »), sauf l'étape 8,
+refaite après l'envoi du fichier d'écoute (« définition » au lieu de « résolution ») : à réécouter. L'étape 4
+(la question) reste à 188 mots/min au compteur, qui compte « cé o deux » pour trois mots.
+
+**Ce qui a tourné.** `poser.py --verifier` ; banc du lecteur (1 280 et 390 px, mouvement réduit, impression, lien) ;
+bancs du lot 46 / 46, 23 / 23, 34 / 34 ; page ouverte avec axe, axe, schémas, aération, reprise, hiérarchie, sigles,
+unités, liens, règles visibles, boutons, jetons, voix des consignes, densité : comparés à `main`, aucun refus nouveau.
+Lexique : `vocabulaire_3e_C1.5.json` (huit mots de la séance 3) et un lien « Les mots de cette séance ».
+
+**Non vérifié.** La nouvelle prise de l'étape 8 (écoute de Pascal) ; l'animation en classe.
+
+**Ce qui a été touché (n°302).** 3e_C1.5 : page, `_generation/ce_que_coute_une_video/` (fiche, dessin, voix,
+planche), `Audio/video_coute_etape1…9`, `vocabulaire_3e_C1.5.json`, lexique, `SOURCES_MEDIAS.md` ; `nouveautes.json`,
+ce journal, index et audit régénérés.
+
 ## 05/12/2026 — Synthèses sur deux pages, thème 2 : 3e_C5.1, 4e_C6.1, 4e_C6.2 (n°316)
 
 **Pourquoi.** Relevé du 05/12/2026 sur les 69 synthèses élève du site (`mesurer_impression.py`, police du conteneur et
