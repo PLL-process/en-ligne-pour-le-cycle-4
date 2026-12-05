@@ -42652,3 +42652,26 @@ supprimer la branche ou la PR d'une autre session, toucher `.github/` et les ré
 dépenser, mettre la voix de Pascal en ligne. Ces gestes ne se défont pas d'une PR : ils restent à Pascal.
 
 **Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md` (créé), `CLAUDE.md`, `SKILLS_AUDIT.md`, ce journal.
+
+## 05/12/2026 — 5e_C6.1, programmer le lampadaire, en quatre séances : moins à lire (n°378, thème 2)
+
+**La décision** (carte blanche de Pascal du 05/12/2026 ; skill `moins-lire-voir-entendre`, § 2). La séance 3
+annonçait 55 minutes **sans compter le bilan** (reprise 3, paramètres au simulateur 37, arrosage du jardin 10, billet 5)
+et 1 451 mots visibles. Comme 5e_C5.1 le même jour :
+- **Séance 3 — Régler et vérifier** : reprise, film du lampadaire, activité 3 au simulateur (40 min).
+- **Séance 4 — Réinvestir, puis faire le point** (nouvelle) : une reprise neuve (la DURÉE et son compromis, séance 3 ;
+  RÉPÉTER indéfiniment, séance 2), l'activité 4 (l'arrosage du jardin), le billet de sortie, le Bonus, le bilan, le QCM.
+
+**Aussi** : les trois « ⚠ Pièges classiques » dans un volet titré, ouverts à l'impression.
+
+**Mesures** (mots visibles à 390 px) : S1 447 → 421 · S2 699 → 659 · **S3 1 451 → 646** · S4 965.
+
+**Vérifié** : `tests_cle378_5e_C6.1.py` (neuf) 11 / 11, et il sait échouer ; `tests_5e_C6.1-C6.3.mjs` 38 / 38 ;
+`tests_regle_311_5e_C6.1.mjs` 34 / 34 ; `tests_lampadaire_3d_programme.py` 18 / 18 ; contrôles squelette, reprise
+espacée --strict, page ouverte, élève qui ne lit pas, aération, impression, débordement, tactile, palette, mode mission :
+verts. Captures à 390 px regardées.
+**Non exécuté** : la voix (Piper, poste de Pascal) ; la séance 4 en classe. **À Pascal** : le classeur de progression
+de 5e (non modifié) compte une séance de plus pour 5e_C6.1.
+
+**Touché (n°302)** : `5e_C6.1/` — la séquence, son banc (quatre onglets, billet en séance 4), un banc neuf, la fiche
+pédagogique, le manifeste, le rapport, deux captures ; ce journal.

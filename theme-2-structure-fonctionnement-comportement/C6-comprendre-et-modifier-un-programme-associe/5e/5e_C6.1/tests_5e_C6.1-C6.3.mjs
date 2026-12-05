@@ -96,8 +96,8 @@ ok('1 · chargement, titre « Programmer le lampadaire » et les trois codes ann
 await p.click('.seance-tab[data-panel="s3"]'); await p.waitForTimeout(120);
 const s3 = await p.$eval('#s3', e => e.classList.contains('active'));
 await p.click('.seance-tab[data-panel="s1"]'); await p.waitForTimeout(120);
-ok('2 · trois onglets de séance, la bascule vers S3 puis S1 fonctionne',
-   s3 && await p.$eval('#s1', e => e.classList.contains('active')));
+ok('2 · quatre onglets de séance (depuis le 05/12/2026), la bascule vers S3 puis S1 fonctionne',
+   s3 && await p.$eval('#s1', e => e.classList.contains('active')) && (await p.$$('.seance-tab')).length === 4);
 
 /* ── le verrou réparé : rien d'observé avant le premier geste ────────────── */
 const expInitial = await p.evaluate(() => window.__exp || {});
@@ -281,7 +281,7 @@ ok('18 · le tableau de bord des tâches suit l\'onglet actif et coche ce qui es
 /* billet de sortie (règle d'or n°330, 28/11/2026) : seul, sans aide, sur un objet neuf */
 {
   const _avant = await p.evaluate(() => (document.querySelector('.seance-panel.active') || {}).id);
-  await p.click('.seance-tab[data-panel="s3"]'); await p.waitForTimeout(100);
+  await p.click('.seance-tab[data-panel="s4"]'); await p.waitForTimeout(100);   // 05/12/2026 (n°378) : séance 4
   const bs = await p.evaluate(() => {
     const s = document.getElementById('billetSortie'); if (!s) return null;
     const corr = s.querySelector('details.correction');
@@ -292,7 +292,7 @@ ok('18 · le tableau de bord des tâches suit l\'onglet actif et coche ce qui es
       avantBonus: !!bonus && s.nextElementSibling === bonus.closest('section'),
       panneau: (s.closest('.seance-panel') || {}).id };
   });
-  ok('billet de sortie · il existe, visible à sa séance, juste avant le Bonus', !!bs && bs.visible && bs.panneau === 's3' && bs.avantBonus, JSON.stringify(bs));
+  ok('billet de sortie · il existe, visible à sa séance, juste avant le Bonus', !!bs && bs.visible && bs.panneau === 's4' && bs.avantBonus, JSON.stringify(bs));
   ok('billet de sortie · deux zones gardées, deux versions étayées, deux critères, des contre-exemples, aucun bouton',
      !!bs && bs.zones === 2 && bs.etayages === 2 && bs.criteres === 2 && bs.contre >= 2 && bs.boutons === 0, JSON.stringify(bs));
   await p.fill('#bs_5e_C6_1_1', 'ma réponse au billet');
