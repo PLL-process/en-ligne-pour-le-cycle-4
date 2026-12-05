@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Audit premium (05/12 15 h 39) | n°378 mise en œuvre : replier les 3 Bonus restants ; puis les vagues | `fable/cle378-replis-sequences` ; avant : #1116, #1117, #1120, #1123 ✔ | `sequence_5e_C2_shenzhen_station_velos.html`, `sequence_3e_C7.3_boitier-de-la-station.html`, `sequence_3e_C7.4_energie-de-la-station.html` ; n°378 à 381 | en cours (05/12 16 h 40) |
+| Audit premium (05/12 15 h 39) | n°378 à 381 : socle, palette, voix câblée, replis mécaniques ; n°383 automatisée | #1116, #1117, #1120, #1123, #1124 ✔ | plus rien (les 60 séquences sont libres pour les vagues : `docs/chantiers/VAGUES_CLE_378.md`) | fini (05/12 16 h 50) |
 | Leçons du 05/12 (autre session) | n°382 (outil Windows), conflits des fichiers communs, skill `labo-simulab` | `fable/lecons-du-5-12` (#1115 ✔ fusionnée) | n°382 | fini (#1115) |
 | Coordination des sessions (autre session, 05/12 ≈ 16 h) | Règle d'or n°383, `qui_touche_quoi.py`, `CLAUDE.md` | `fable/coordination-sessions` | n°383 | fini (#1121 ✔ ; automatisée par #1123) |
 | Objets 3D (05/12 16 h 25) | n°378 sur la famille du lampadaire (5e) : C4.1, C5.1, C6.1, une séquence par PR | fable/theme-2/cle378-lampadaire-c41, -c51, -c61 | sequence_5e_C4.1-C4.8_lampadaire_intelligent.html, sequence_5e_C5.1-C5.3_depanner_lampadaire.html, sequence_5e_C6.1-C6.3_programmer_lampadaire.html (et leurs dossiers) | en cours (05/12 16 h 30) |
