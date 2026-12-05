@@ -1,9 +1,9 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les sept clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348), une checklist de dix-huit questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les huit clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, et la n°378 « Moins à lire, plus à voir et à entendre », en essai depuis le 05/12/2026), une checklist de vingt et une questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
-# Cadrer, puis auditer, avec sept clés de voûte
+# Cadrer, puis auditer, avec huit clés de voûte
 
 Décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2` : 360 règles ne se lisent plus ; sept
 principes cadrent une séquence, et les autres règles se rangent sous eux. Grille reprise en tête de `_outils/METHODE.md`.
@@ -23,11 +23,22 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
 5. **Preuve écrite (n°346)** : le document inédit et ses quatre questions rédigées (skill `tache-finale-redigee`).
 6. **Retour (n°347)** : comment l'élève saura quoi reprendre après « Vérifier ».
 7. **Langue du cours (n°348)** : la planche de référence des formes, des mots et des nombres.
+8. **Moins à lire, plus à voir et à entendre (n°378, en essai depuis le 05/12/2026)** : combien de mots visibles par
+   séance (≤ 1 200, soit 9 min de lecture pure à 128 mots/min) et par écran (≤ 150, n°377) ; quel visuel pour chaque
+   écran qui parle d'un objet (n°380) ; quelles consignes ont leur 🔊 (n°379) ; la palette commune (n°381). Skill
+   `moins-lire-voir-entendre`.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une
 séquence doit être. Une règle nouvelle qui se dit « clé de voûte » précise l'une des sept, ou se justifie
 contre elles.
+
+**Huit depuis le 05/12/2026 (n°378, en essai ; carte blanche de Pascal sur les décisions de l'audit premium).** La n°378
+ne précise aucune des sept : elle se justifie contre elles. Les sept supposent que l'élève lit — une question qui se lit
+seule, trois lignes, un rappel, un document. Or 38,9 % des élèves entrent en 6e fragiles ou à besoins en fluence
+(43,5 % à l'entrée en 4e, DEPP 2025), et une séance du site demandait en médiane 7 minutes de lecture pure. La n°378
+garde l'accès au texte que les sept exigent ; ses règles (n°377, 379, 380, 381) et les n°331, 342, 375 se rangent sous
+elle. Une neuvième clé devra se justifier contre les huit.
 
 **Si la séquence fait programmer dans la page** (C6, C8, C9) : écrire aussi les versions du programme et leur table
 (n°373), les entrées du banc (sous, à, au-dessus de chaque seuil), et où l'élève écrit sa prévision avant d'essayer
@@ -39,7 +50,7 @@ question 18 ci-dessous.
 Ajouter le critère de recette demandé par Pascal (« avec 6 justes et 2 blancs, la page affiche… »). Sans critère, on
 ne sait pas quand c'est fini.
 
-## 2. Avant de valider : dix-huit questions
+## 2. Avant de valider : vingt et une questions
 
 Chacune se répond par un nombre ou un oui/non constaté.
 
@@ -64,6 +75,12 @@ Chacune se répond par un nombre ou un oui/non constaté.
 18. Si l'élève écrit un programme : chaque vérification l'exécute-t-elle, et une écriture juste différente (apostrophes,
     `is True`) obtient-elle le même verdict ? (`controle_verification_execute.py` : 0 ✘ T ; n°333, skill
     `banc-essai-programme`)
+19. Combien de séances dépassent 1 200 mots visibles, et combien d'écrans 150 ? (`audit_densite_lecture.py`,
+    `mesurer_charge.mjs` ; n°377, n°378)
+20. Combien de blocs de 60 mots et plus ne montrent rien, et chacun a-t-il été jugé à l'œil ? (`audit_densite_lecture.py` ;
+    n°380)
+21. Combien de consignes s'écoutent, et la page parle-t-elle sans la synthèse du navigateur ? Les couleurs sont-elles
+    celles de la palette ? (`controle_voix_consignes.py`, `controle_jetons_couleurs.py` ; n°379, n°381)
 
 ## 3. Noter sur 100
 
@@ -77,7 +94,7 @@ bloque la séquence**, quel que soit le total.
 | 3. Retour qui dit quoi reprendre | 12 | numéros à revoir, indice avant corrigé, corrections exhaustives | un score seul |
 | 4. Cohérence cours, document, énoncé | 12 | mêmes formes, mots, nombres ; aucune hypothèse tue | un document contredit le rappel |
 | 5. Rappel et progression | 10 | prérequis rappelés, exemple guidé, cas neuf, transfert | rien n'est rappelé |
-| 6. Lisibilité au téléphone | 10 | 390 px sans défilement, schémas lisibles, mots par manche comptés | illisible au téléphone |
+| 6. Lire peu, voir, entendre ; téléphone (n°378) | 10 | séances ≤ 1 200 mots, écrans muets jugés, consignes 🔊, 390 px sans défilement, schémas lisibles | illisible au téléphone, ou une séance qui demande plus de 10 min de lecture pure sans voix ni image |
 | 7. Accessibilité | 8 | axe-core sans défaut, contour ≥ 3:1, mode allégé complet (n°29) | le clavier est bloqué |
 | 8. Usage de classe | 8 | 55 min tenues, impression courte, hors ligne, sauvegarde qui avertit | dépend du réseau |
 | 9. Vérification déclarée | 5 | bancs rejouables, revue d'écran, non-vérifié écrit | aucun test rejouable |

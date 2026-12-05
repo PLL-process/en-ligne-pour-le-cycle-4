@@ -14,7 +14,7 @@ Référence des décisions : `JOURNAL_DES_DECISIONS.md` à la racine du dépôt.
 > pratique) — pilier 3 corrigé (il disait une séance de 1 h 30), et toute séquence s'écrit
 > en séances de 55 min.
 
-## La grille de cadrage : sept clés de voûte (21/11/2026)
+## La grille de cadrage : huit clés de voûte (21/11/2026 ; la huitième le 05/12/2026, en essai)
 
 Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces sept principes ; les autres règles du
 registre se rangent sous eux (décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2`).
@@ -29,6 +29,7 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 5 | Choisir n'est pas expliquer | n°346 | une réponse rédigée, sans propositions, sur un document inédit |
 | 6 | Un score dit quoi reprendre | n°347 (n°333) | rempli, réussi et à reprendre séparés ; numéros sans la solution ; le score juge la production réelle — un programme exécuté, pas son texte ; un essai, pas une prévision (n°333, rangée ici le 22/11/2026) |
 | 7 | Le document parle la langue du cours | n°348 | mêmes formes, mots, nombres que le rappel ; aucun document qui porte sa réponse |
+| 8 | Moins à lire, plus à voir et à entendre (en essai) | n°378 (n°377, 379, 380, 381 ; n°331, 342, 375) | séance ≤ 1 200 mots visibles (9 min de lecture pure à 128 mots/min), écran ≤ 150 ; chaque écran qui parle d'un objet le montre, mots posés sur l'image ; chaque consigne s'écoute (Piper) ; la palette commune — skill `moins-lire-voir-entendre`, suivi `docs/chantiers/SUIVI_CLE_378.md` |
 
 Et, côté fabrique : **une règle n'existe que mesurée sur tout le site** (n°95, n°211), **et le contrôle regarde la
 page ouverte** (n°361 : corrections, aides, bilan, onglets, ce qu'un script dessine). L'ancienne page de
@@ -40,6 +41,11 @@ la **n°331** (l'élève répond le schéma sous les yeux) précise la clé 4 �
 ne se lit pas seule s'il est ailleurs ; la **n°361** (un contrôle regarde la page ouverte) est une règle de
 fabrique, à côté des n°95 et n°211 : elle dit comment on vérifie, pas ce qu'une séquence doit être. La n°369
 (« Ce qui compte revient ») précise déjà la clé 2 de la même façon.
+
+**Huit depuis le 05/12/2026** (n°378, en essai ; carte blanche de Pascal sur les décisions de l'audit premium). La
+huitième ne précise aucune des sept : elle se justifie contre elles. Les sept supposent que l'élève lit ; 38,9 % des
+élèves entrent en 6e fragiles ou à besoins en fluence (DEPP 2025), et une séance du site demandait en médiane 7 minutes
+de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 ## Pilier 1 — Produire un lot pédagogique premium
 
