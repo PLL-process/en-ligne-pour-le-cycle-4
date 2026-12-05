@@ -41637,6 +41637,44 @@ le disent. Une prise refaite plus tard redevient « non écoutée » jusqu'à sa
 **Ce qui a été touché (n°302).** Les quatre `voix.json` et `SOURCES_MEDIAS.md`, `_outils/animation_scenes/README.md`,
 ce journal.
 
+## 05/12/2026 (décisions) — L'audit ChatGPT des animations : les quatre questions laissées à Pascal
+
+Pascal répond « 1b 2a 3a 4a » :
+- le jardin de `4e_C9.1` garde son essai « À 40 %, la pompe est-elle allumée ? » et ses autres durées : 168 min
+  déclarées pour 3 × 55, accepté tel quel ;
+- `<model-viewer>` n'est pas installé : il ferait doublon avec `_ressources-communes/objet3d/`, et il charge son modèle
+  par le réseau, ce qui échoue en `file://` (n°305) ;
+- dans un TP de prise en main de l'atelier CAO, un essai prédit reste sans question écrite (n°81) : `data-ep-tp`,
+  vérifié par `build_tp.py` et `verif_guidage.py` ;
+- l'essai des deux bornes de Hangzhou garde ses 8 secondes, l'écart avec les 29 s du relevé étant dit dans la consigne.
+
+`_outils/essai_predit/AUDIT_CHATGPT_2026-12-04.md` porte ces décisions.
+
+## 05/12/2026 (thème 2) — Le film du jardin reste dans 4e_C4.1 : ni « Dépanner le jardin » ni « Ajuster le programme »
+
+**Décision de Pascal (05/12, « 1, 2, 3 OK »).** Le film en 3D du jardin connecté (`4e_C4.1`, PR #1093) n'est posé ni
+dans `4e_C5.1` (« SOS jardin connecté ») ni dans `4e_C6.1` (« Ajuster le programme du jardin »), contrairement au
+lampadaire, posé sans numéros dans `5e_C5.1` et `5e_C6.1`. Aucun film à part n'est fabriqué pour `4e_C5.1`. Les
+séquences de 4e ne sont pas harmonisées entre elles.
+
+**Pourquoi (relu dans les deux pages avant de poser).** Ce n'est pas le même jardin, alors que le lampadaire est le
+même objet dans toutes les séquences de 5e :
+- le film (et `4e_C4.1`) : trois bacs, un capteur par bac, un panneau solaire, une électrovanne, le Wi-Fi ;
+- `4e_C5.1` et `4e_C6.1` : un carré potager, *le* capteur (aucune occurrence de « capteurs », « bacs », « électrovanne »,
+  « Wi-Fi »), un coffret à écran, un goutte-à-goutte, une cuve. Les mots et les nombres ne seraient pas ceux du cours
+  (n°348).
+- Dans `4e_C5.1`, l'électrovanne et les trois capteurs du film entreraient dans la liste des causes possibles, que le
+  poste de diagnostic ne connaît pas.
+- Dans `4e_C6.1`, le film arrose sous le soleil : c'est l'anomalie n°2 de la séquence (« arrosage à 13 h, en plein
+  soleil »), corrigée par la plage horaire (avant 8 h ou après 17 h). Montré comme « le jardin qui marche », il
+  enseignerait le contraire.
+
+**À ne pas refaire** sans relire ces deux points : poser le film du jardin ailleurs qu'en `4e_C4.1`. Les séquences du
+thème 3 sur le jardin (`4e_C7`, `C8`, `C9`) ne sont pas touchées (décision du 04/12).
+
+**Ce qui a été touché (n°302).** Ce journal ; l'audit régénéré, qui était en retard sur `main` (cinq lots des thèmes 1
+et 3 ne comptaient pas encore leur fichier d'essai prédit `.ep`).
+
 ## 05/12/2026 — Ce que montrent les animations réseau, entré dans les synthèses et les QCM (thèmes 1 et 2)
 
 **Pourquoi.** Les quatre animations du 04/12 (PR #1092, #1094) enseignent l'adresse privée et l'adresse publique, la
