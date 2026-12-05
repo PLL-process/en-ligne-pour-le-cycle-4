@@ -42951,6 +42951,50 @@ transversale (bancs verts, `main` dans la branche, réservations vérifiées), e
 
 **Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md`, ce journal.
 
+## 05/12/2026 — Synthèses sur deux pages, thème 3 : quatorze synthèses (n°316)
+
+**Pourquoi.** Dernier tiers du relevé du 05/12/2026 (26 synthèses sur 69 au-delà de deux pages) : le thème 2 est passé
+dans la PR #1127, le thème 1 dans la PR #1137. Ici, les quatorze du thème 3, mesurées avec `mesurer_impression.py` dans
+la police du conteneur et en Liberation Sans.
+
+**Le geste.** Toutes au modèle du skill `synthese-vulgarisee` : raccourcir, jamais réduire. Corps, interligne, marges
+et images inchangés ; aucune notion, aucune case, aucun mot du lexique retiré. Ce qui faisait passer à trois pages,
+c'était presque toujours une dernière ligne d'un ou deux mots, à trois endroits :
+- dans une rangée de cases, où la case la plus haute fixe la hauteur de la rangée : il faut raccourcir celle-là ;
+- dans le lexique, dont les deux colonnes s'équilibrent : ramener à une ligne deux définitions qui en prenaient deux
+  fait gagner une ligne à la plus longue colonne ;
+- dans un piège ou une phrase d'exemple de deux lignes dont la seconde ne portait qu'un mot.
+
+Les quatorze : en C7, `3e_C7.1`, `3e_C7.3`, `3e_C7.5`, `3e_C7.6`, `3e_C7.8`, `4e_C7.3`, `4e_C7.5`, `5e_C7.2`,
+`5e_C7.3`, `5e_C7.6` et l'atelier de planification ; en C8, `3e_C8.1` et `3e_C8.2` ; en C9, `3e_C9.1`. Un
+raccourci qui ne faisait rien gagner a été remis tel quel : le lot ne garde que les retouches qui comptent.
+
+**Trois choix de forme, décision prise sur la carte blanche du 05/12/2026** (chacun se défait en une ligne) :
+1. `3e_C7.1` : sur papier, un sigle se déplie entre parenthèses (n°44, décision du 22/11/2026). Dans une case étroite,
+   « LED (Light-Emitting Diode, diode électroluminescente) » prenait trois lignes ; l'infobulle de cette case dit
+   désormais « diode électroluminescente », ce que `controle_sigles_expliques.py` reconnaît.
+2. `5e_C7.3` : même cas pour le PLA de la case « Polymères » (six lignes, la plus haute des cinq familles). L'infobulle
+   dit « acide polylactique » et le texte de la case garde l'usage : « le PLA des imprimantes 3D ». Raison : l'élève lit
+   toujours ce que le PLA sert à faire, sur l'écran comme sur papier. Les autres pages gardent l'infobulle longue.
+3. `5e_C7.2` : dans la partie 4, la phrase qui pose le calcul (bille de 20 mm, enfoncement de 1,5 mm) passe dans la
+   colonne des étapes, à côté de la coupe, au lieu de toute la largeur au-dessus. Raison : la coupe était plus haute que
+   les étapes, et ce vide portait la phrase sans rien pousser. Au téléphone, la colonne passe au-dessus de la coupe :
+   l'ordre de lecture ne change pas.
+
+**Mesuré.** Les quatorze tiennent en deux pages dans les deux polices, sans titre seul en bas de page ; les PDF de
+`5e_C7.2` et `5e_C7.3` regardés page à page. Les contrôles de la liste du skill (`controle_liens`, `controle_unites`,
+`controle_sigles`, `controle_sigles_expliques`, `controle_hierarchie`, `controle_regles_visibles`, `controle_loupe`,
+`controle_lexique_a_jour`, `controle_jetons_couleurs`, `audit_aeration.py --strict`, `controle_impression.mjs`) :
+verts sur les quatorze pages (sigles expliqués, unités nommées, hiérarchie, aération, impression) ; sur tout le
+site, les mêmes alertes qu'avant le lot, toutes hors de ces pages (`controle_unites` 3 écarts, un DNS nu, deux pages
+de `controle_hierarchie`, deux lexiques écrits à la main, le bilan des jetons).
+
+**Le chantier.** Les 26 synthèses relevées au-delà de deux pages tiennent en deux (#1127, #1137 et ce lot). Restent :
+`5e_C1.3` et `5e_C1.5`, tenues en deux pages par un bloc d'impression, à passer au modèle du skill ; l'impression en
+Segoe UI, la police de Pascal, n'est pas mesurée ici : Inter et Liberation Sans l'encadrent.
+
+**Touché (n°302).** Thème 3 : ces quatorze synthèses ; ce journal, l'index et l'audit régénérés.
+
 ## 05/12/2026 (soir) — Les outils de l'audit « Ultra-premium total » installés : Figma, Rive, Spline sur le PC de Pascal ; GSAP en copie locale (transversal : `_ressources-communes/gsap/`, `LICENSE.md`, `docs/audits/`)
 
 **La demande.** Pascal (18 h 34) : « Il faudrait installer ce que préconise l'audit » ; (18 h 40) « Installe tout
