@@ -42242,3 +42242,40 @@ session reliée à son PC de le faire).
 
 **Touché (n°302)** : `_outils/voix_consignes/` (nouveau), `_outils/controle_voix_consignes.py`, skill `voix-consignes`,
 ce journal. Aucune page élève (les boutons n'apparaissent qu'avec les fichiers audio).
+
+## 05/12/2026 — Thème 3 : le jardin programmé (4e_C9.1) en quatre séances
+
+**Décision de Pascal** (« Oui », 05/12/2026), à la suite du pilote de la densité de lecture (#1113) : la séance 2
+annonçait 64 minutes avec l'enquête, et replier ne suffisait pas à la ramener vers 1 200 mots (skill `densite-lecture`,
+§ 3). La séquence passe de trois à quatre séances de 55 minutes :
+
+- **Séance 2 — Écrire et tester** : activités 3 et 4 (reprise 3 + 30 + 22 min).
+- **Séance 3 — Mettre au point** : l'enquête « L'écran affiche POMPE ON… et l'eau ne coule pas » puis l'activité 5
+  « La pompe qui s'affole » (3 + 12 + 30 min).
+- **Séance 4 — Vérifier et réinvestir** (nouvelle) : une reprise de deux questions (« Que prouve l'écran ? »,
+  « Pourquoi essayer aussi H = 40 pile ? »), l'essai prédit « À 40 % », l'activité 6, le billet de sortie, puis
+  « Ce qu'il faut retenir », le Bonus et le bilan (3 + 5 + 20 + 5 min ; une vingtaine de minutes restent pour le bilan,
+  le QCM et le Bonus).
+
+**L'enquête n'est plus facultative** : elle l'était depuis le 19/11 faute de temps en séance 2. Elle se fait en classe
+et compte dans la progression (7 activités au lieu de 6). Six mots du lexique changent de séance (actionneur,
+luminosité, évaporation, intervalle → séance 4 ; maillon, tension → séance 3).
+
+**Mots visibles par séance** (`mesurer_charge.mjs`, 390 px) : 1 778 · 3 185 · 3 174 → 1 778 · 2 252 · 2 483 · 1 799.
+Le découpage répartit la lecture ; aucune séance ne passe encore sous 1 200 mots : le reste relève de la passe n°378
+(replier, montrer, faire entendre), où jardin-programme figure « à faire ».
+
+**Vérifié** : `tests_4e_C9.mjs` 170 / 170 (progression 0 / 7 → 4 / 7 → 5 / 7 → 7 / 7, quatre onglets cochés, billet
+visible à la séance 4, trois boutons « séance suivante ») ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; mode mission
+générique sans refus (75 écrans : 21 · 16 · 23 · 15) ; `verif_regles_audit.py` 0 ✘ (n°23 : 169 min pour 220) ;
+`controle_reprise_espacee.py` vert (trois séances à reprise) ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ;
+`audit_aeration.py --strict` 0 ; lexique à jour ; captures des séances 3 et 4 à 390 et 1 280 px regardées, aucune
+erreur JS. Les deux bonnes réponses de la nouvelle reprise étaient les plus longues : deux intrus allongés.
+Le défi 4 du Bonus (la pince SimuLab, #1119, posé en parallèle par une autre session) est fusionné sans conflit ; il
+se trouve maintenant dans la séance 4.
+
+**Non exécuté** : un vrai téléphone ; la séance 4 en classe. **À Pascal** : son classeur de progression de 4e
+(`_progressions/4e/…xlsm`, à macros, non modifié) compte une séance de plus pour 4e_C9.
+
+**Touché (n°302)** : `4e_C9.1/` — la séquence, son banc, le vocabulaire et le lexique, la fiche pédagogique, le README,
+le manifeste, la synthèse professeur, le rapport de tests ; ce journal.
