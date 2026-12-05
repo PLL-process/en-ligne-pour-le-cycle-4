@@ -42801,3 +42801,13 @@ Pascal, 18 h 22, sur l'étape 8 refaite avec des pauses de 450 ms entre les gest
 phrases restent une possibilité de `voix.py`, à n'employer qu'à la demande, étape par étape.
 
 **Ce qui a été touché (n°302).** 3e_C1.5 : `voix.json` de l'animation, `SOURCES_MEDIAS.md` ; ce journal.
+
+## 05/12/2026 — 4e_C9.1 : les 15 prises de la voix des consignes, validées à l'oreille (n°379, thème 3)
+
+Pascal (05/12/2026, 18 h 24), après l'écoute des prises du jardin programmé (#1138) : « Enregistrements validés ».
+Les 15 prises passent de « à écouter » à « validée à l'oreille » dans `4e_C9.1/voix/consignes.json` ;
+`SOURCES_MEDIAS.md` du lot le dit. Les fichiers audio et la page ne changent pas.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 ; une nouvelle relève (`extraire.py`) garde l'état des 15 prises
+(aucune fiche réécrite).
+**Touché (n°302)** : `4e_C9.1/voix/consignes.json`, `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.

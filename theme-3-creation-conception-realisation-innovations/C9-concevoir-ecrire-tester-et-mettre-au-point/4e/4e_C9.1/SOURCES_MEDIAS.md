@@ -200,5 +200,4 @@ et état de chaque prise : `voix/consignes.json`.
   modèle ne sont pas dans le dépôt.
 - Le « dit » corrige la prononciation sans toucher au texte affiché (« petit a », « inférieur à », « pompe onne »,
   « newtons », les nombres en lettres).
-- **État : à écouter.** Une prise produite n'est pas une prise validée : Pascal les écoute, puis passe les bonnes à
-  « validée à l'oreille » dans `voix/consignes.json`.
+- **État : validée à l'oreille** (les 15 prises, écoutées par Pascal le 05/12/2026 à 18 h 24 : « Enregistrements validés »).
