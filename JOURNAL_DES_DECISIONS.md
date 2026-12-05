@@ -41433,3 +41433,47 @@ valide ; une étape qui sonne mal se refait seule (`voix.py <dossier> --scene N`
 **Ce qui a été touché (n°302).** `_outils/animation_scenes/` (`voix.py`, moteur, poseur, README),
 `_outils/mesurer_voix.py` ; `Audio/`, `voix.json`, fiche, page et sources de `5e_C4.7`, `3e_C4.7`, `4e_C4.7`
 (thème 2) et `4e_C1.4` (thème 1) ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — L'audit ChatGPT des animations, relu point par point ; six essais prédits au thème 2, et un moteur commun « prévoir, essayer, constater » (`_outils/essai_predit/`)
+
+**La demande.** Pascal, le 04/12/2026, joint cinq messages de ChatGPT sur les animations du site (outils à installer,
+treize manipulations proposées dans les trois thèmes, un défaut sur les freins de `5e_C1.2`) : « voici un audit de
+chatgpt . installe tout et effectue les modifications ».
+
+**La relecture** (skill `relire-un-audit-externe`, n°167, n°191, n°208) : `_outils/essai_predit/AUDIT_CHATGPT_2026-12-04.md`.
+Tous les constats sont vrais sur `main` ; deux propositions avaient déjà leur base dans le dépôt (le poste-frontière de
+`3e_C4.8`, le chronogramme de l'hystérésis de `4e_C9.1`) et sont prolongées, pas refaites. Outils : three.js, Anatomy,
+Blender et FFmpeg sont déjà là ; `<model-viewer>` n'est pas installé (doublon de `objet3d`, et un module qui charge par le
+réseau : il échoue en `file://`, n°305) — laissé à Pascal ; Teardown est audité (MIT, rien vers le réseau) et proposé
+comme skill épinglé sur son commit ; ThreeRT, React Three Fiber, Babylon.js : l'audit lui-même les laisse pour plus tard.
+
+**Le moteur.** L'idée transversale de l'audit, « garder la prédiction de l'élève visible après l'essai », applique la
+n°374 : elle devient un moteur commun, posé dans chaque page entre deux marqueurs, comme le lecteur pas à pas
+(`poser.py`), avec son contrôle (`controle_essai_predit.py`) et son banc (`banc_essai_predit.mjs`, qui joue chaque
+figure comme un élève, à 1 280 et 390 px, et refuse une erreur de console ou une lettre de dessin sous 10 px). « ⏭ Un
+pas » reste fermé tant que la prévision manque ; la prévision se fige au premier pas ; le constat la rappelle (✔ ou ✘)
+à côté de ce qui s'est passé ; essais faits et prévisions justes se comptent à part ; chaque essai finit sur une
+question écrite (aide en deux niveaux, correction complète) que l'animation ne résout pas (n°177). La trace va dans
+un champ que la sauvegarde de la page ramasse, ou sous une clé que son « Effacer » efface.
+
+**Thème 2, six essais** (rapport : `_outils/essai_predit/rapport_tests_theme2.md`) :
+- `3e_C4.1`, fin de séance 1 — **La nuit tombe, le secteur se coupe** : la chaîne de l'activité 1 en marche, en
+  ligne (cadre `.cel` au téléphone, n°376) ; trois essais ; la batterie ne se vide qu'au deuxième.
+- `3e_C4.1`, séance 2 — **Deux batteries identiques** : 6 W pendant 2 h contre 12 W pendant 1 h, le piège « confondre
+  W et Wh » que la séquence nomme déjà.
+- `5e_C5.1`, avant l'activité 3 — **D'où vient le trou ?** : les deux pièces finies d'abord, identiques, puis la
+  fabrication à rebours ; le trou imprimé n'a jamais été percé.
+- `3e_C4.8`, activité 5 — **La route du retour** : la demande arrive, la réponse meurt à R-NY ; « Request timed out »
+  ne prouve pas que le message n'est pas arrivé. Le poste-frontière existant n'est pas touché.
+- `4e_C6.2`, TP, après le Bonus — **Deux stores, une rafale** : le programme B paraît juste par vent faible ; l'élève
+  choisit sa modification de B et la voit jouer (n°362).
+- `3e_C6.2`, entraînement DNB, après l'exercice 6 — **La rafale que la station n'a jamais vue** : une mesure par minute,
+  puis toutes les 10 s.
+
+**Ce qui a été touché (n°302).** Thème 2 et `_outils/` : les cinq pages, leurs sources `_generation/essais_predits/*.ep`
+(un fragment HTML : l'extension évite que les contrôles du site le lisent comme une page), leurs `SOURCES_MEDIAS.md`,
+le banc du TP de domotique (le compte de ses aides laisse de côté celles de la question des stores) ; `_outils/essai_predit/`
+et `controle_essai_predit.py` ; ce journal, `nouveautes.json`, l'accès rapide (`index_complements.json`) et l'index
+régénérés. Les thèmes 1 et 3 suivent dans leurs PR.
+
+**Non vérifié** : un vrai téléphone, Safari, un lecteur d'écran ; la durée en classe ; un élève.

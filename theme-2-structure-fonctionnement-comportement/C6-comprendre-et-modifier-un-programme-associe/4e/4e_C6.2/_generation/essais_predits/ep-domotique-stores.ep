@@ -1,0 +1,157 @@
+<div class="card" id="bonus-stores">
+  <h3>🔬 Deux stores au soleil, une seule rafale</h3>
+  <p>Deux stores identiques, côte à côte, lisent les mêmes capteurs.
+  <br>Le programme A teste le vent en premier. Le programme B teste la lumière en premier.
+  <br>Avant chaque essai, prévois ce que feront les deux stores. Puis avance pas à pas : le chemin suivi s'allume sur chaque algorigramme.</p>
+  <figure class="ep" id="ep-domotique-stores">
+    <figcaption class="ep-titre">🔬 Les deux programmes, à l'essai</figcaption>
+    <div class="ep-scene">
+      <p class="epst-cond" id="epstCond">☀️ Lumière : 900 lux · 💨 Vent : 70 km/h</p>
+      <div class="epst-duo">
+        <svg viewBox="0 0 260 304" role="img" aria-labelledby="epstTA" data-loupe="non" data-prog="A"><title id="epstTA">Programme A : il teste le vent, puis la lumière</title></svg>
+        <svg viewBox="0 0 260 304" role="img" aria-labelledby="epstTB" data-loupe="non" data-prog="B"><title id="epstTB">Programme B : il teste la lumière, puis le vent</title></svg>
+      </div>
+      <style>
+        #ep-domotique-stores .ep-scene{max-width:640px}
+        #ep-domotique-stores .epst-cond{margin:0 0 8px;text-align:center;font-weight:700;color:var(--yellow,#facc15)}
+        #ep-domotique-stores .epst-duo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+        #ep-domotique-stores .epst-duo svg{flex:1 1 250px;max-width:310px}
+        #ep-domotique-stores .bx{fill:#101c30;stroke:#475569;stroke-width:2}
+        #ep-domotique-stores .on .bx{stroke:#38bdf8;stroke-width:4;fill:#0b2a45}
+        #ep-domotique-stores .tx{fill:#cbd5e1;font:14px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+        #ep-domotique-stores .on .tx{fill:#fff;font-weight:700}
+        #ep-domotique-stores .ti{fill:#f8fafc;font:700 16px 'Segoe UI',Arial,sans-serif}
+        #ep-domotique-stores .st{fill:#facc15;font:700 14px 'Segoe UI',Arial,sans-serif}
+        #ep-domotique-stores .fl{stroke:#475569;stroke-width:2;fill:none}
+        #ep-domotique-stores .fl.on{stroke:#38bdf8;stroke-width:4}
+        #ep-domotique-stores .ou.pris{fill:#38bdf8;font:700 15px 'Segoe UI',Arial,sans-serif}
+        #ep-domotique-stores .bt{font-size:13.5px}
+        #ep-domotique-stores .ou{fill:#94a3b8;font:13px 'Segoe UI',Arial,sans-serif}
+        #ep-domotique-stores .toile{fill:#fb923c}
+        @media print{#ep-domotique-stores .bx{fill:#fff}#ep-domotique-stores .tx,#ep-domotique-stores .ti{fill:#000}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Joue les essais sur une feuille de brouillon : 900 lux et 20 km/h, puis 900 lux et 70 km/h. Suis chaque algorigramme du doigt et note ce que fait chaque store.</p>
+    <input type="hidden" id="ep-domotique-stores-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-domotique-stores">
+    <p><b>✍️ Question :</b>
+    <br>📌 Rappel : à 900 lux et 20 km/h, les deux stores descendent ; à 900 lux et 70 km/h, seul le store A remonte.
+    <br><b>Pourquoi le premier essai, avec peu de vent, ne permettait-il pas de savoir si le programme B était correct&nbsp;?</b></p>
+    <label for="ep-domotique-stores-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-domotique-stores-rep" rows="4"></textarea>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Au premier essai, les deux programmes font-ils la même chose&nbsp;? Un essai où les deux font pareil peut-il montrer une erreur&nbsp;?</p></details>
+    <details class="aide"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Dans quelle situation le store risque-t-il de se déchirer&nbsp;?
+    <br>2. Dans cette situation, que répondent les deux losanges&nbsp;?
+    <br>3. Quel essai faut-il donc choisir pour tester le programme&nbsp;?</p></details>
+    <details class="correction aide"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>Avec peu de vent (20 km/h), le losange du vent répond toujours « non ».
+      <br>Les deux programmes arrivent donc au même résultat : le store descend. Ils ont l'air justes tous les deux.</p>
+      <p>L'erreur du programme B ne se voit que dans un cas : <b>beaucoup de soleil ET beaucoup de vent</b>.
+      <br>Là, les deux losanges disent « oui » en même temps, et c'est le premier testé qui décide.
+      <br>B descend le store (il teste la lumière d'abord) : le store se déchire.</p>
+      <p>Un essai qui donne le même résultat avec un bon et un mauvais programme ne prouve rien.
+      <br>Pour tester, on choisit l'essai qui peut faire apparaître l'erreur : ici, plus de 800 lux et plus de 50 km/h.</p>
+      <p><b>Phrase à recopier :</b> « Un programme qui marche une fois n'est pas prouvé : je choisis l'essai qui peut révéler son erreur. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-domotique-stores");
+  if (!f || !window.EssaiPredit) return;
+  var NS = "http://www.w3.org/2000/svg";
+  function el(nom, a, parent, texte) { var e = document.createElementNS(NS, nom); for (var k in a) e.setAttribute(k, a[k]); if (texte !== undefined) e.textContent = texte; if (parent) parent.appendChild(e); return e; }
+  // les programmes : le losange 1, puis l'action du « oui » ; le losange 2, puis ses deux actions
+  var VENT = {l: ["Vent", "> 50 km/h ?"], t: function (s) { return s.vent > 50; }, dit: function (s) { return s.vent + " > 50 ? " + (s.vent > 50 ? "oui" : "non"); }};
+  function LUM(seuil) { return {l: ["Lumière", "> " + seuil + " lux ?"], t: function (s) { return s.lum > seuil; }, dit: function (s) { return s.lum + " > " + seuil + " ? " + (s.lum > seuil ? "oui" : "non"); }}; }
+  var PROGS = {
+    A: {lire: "Lire les capteurs", d1: VENT, b1: "Remonter", d2: LUM(800), b2: "Descendre", b3: "Remonter"},
+    faux: {lire: "Lire les capteurs", d1: LUM(800), b1: "Descendre", d2: VENT, b2: "Remonter", b3: "Remonter"},
+    corrige: {lire: "Lire les capteurs", d1: VENT, b1: "Remonter", d2: LUM(800), b2: "Descendre", b3: "Remonter"},
+    seuil700: {lire: "Lire les capteurs", d1: LUM(700), b1: "Descendre", d2: VENT, b2: "Remonter", b3: "Remonter"},
+    attente: {lire: "Attendre 30 s, lire", d1: LUM(800), b1: "Descendre", d2: VENT, b2: "Remonter", b3: "Remonter"}
+  };
+  function chemin(P, s) { // les noeuds traversés, dans l'ordre, et l'action finale
+    if (P.d1.t(s)) return {n: ["lire", "d1", "b1"], r: {d1: "oui"}, act: P.b1};
+    return P.d2.t(s) ? {n: ["lire", "d1", "d2", "b2"], r: {d1: "non", d2: "oui"}, act: P.b2} : {n: ["lire", "d1", "d2", "b3"], r: {d1: "non", d2: "non"}, act: P.b3};
+  }
+  // dessiner un algorigramme dans son SVG
+  var parts = {};
+  [].forEach.call(f.querySelectorAll(".epst-duo svg"), function (svg) {
+    var q = svg.getAttribute("data-prog"), g = parts[q] = {svg: svg};
+    g.titre = el("text", {"class": "ti", x: 6, y: 20}, svg, "Programme " + q);
+    g.etat = el("text", {"class": "st", x: 6, y: 42}, svg, "");
+    el("rect", {x: 196, y: 4, width: 58, height: 44, rx: 3, fill: "#0b1525", stroke: "#94a3b8", "stroke-width": 2}, svg);
+    g.toile = el("rect", {"class": "toile", x: 199, y: 7, width: 52, height: 8}, svg);
+    var fl = function (id, d) { g["a-" + id] = el("path", {"class": "fl", d: d, "marker-end": "url(#epstP)"}, svg); };
+    if (q === "A") { var defs = el("defs", {}, svg), m = el("marker", {id: "epstP", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto"}, defs); el("path", {d: "M0 0L10 5L0 10z", fill: "#94a3b8"}, m); }
+    fl("d1", "M90 92V112"); fl("b1", "M166 144H184"); fl("d2", "M90 174V192"); fl("b2", "M166 224H184"); fl("b3", "M90 254V266");
+    g.o1 = el("text", {"class": "ou", x: 167, y: 162}, svg, "oui"); g.n1 = el("text", {"class": "ou", x: 96, y: 188}, svg, "non");
+    g.o2 = el("text", {"class": "ou", x: 167, y: 242}, svg, "oui"); g.n2 = el("text", {"class": "ou", x: 96, y: 266}, svg, "non");
+    var noeud = function (id, forme) { var n = el("g", {}, svg); el(forme[0], forme[1], n).setAttribute("class", "bx"); g[id] = n; return n; };
+    g.lire = noeud("lire", ["rect", {x: 22, y: 58, width: 136, height: 34, rx: 6}]); g.lireTx = el("text", {"class": "tx", x: 90, y: 80}, g.lire, "");
+    g.d1 = noeud("d1", ["polygon", {points: "90,114 166,144 90,174 14,144"}]); g.d1a = el("text", {"class": "tx", x: 90, y: 141}, g.d1, ""); g.d1b = el("text", {"class": "tx", x: 90, y: 158}, g.d1, "");
+    g.b1 = noeud("b1", ["rect", {x: 186, y: 126, width: 72, height: 36, rx: 6}]); g.b1Tx = el("text", {"class": "tx bt", x: 222, y: 149}, g.b1, "");
+    g.d2 = noeud("d2", ["polygon", {points: "90,194 166,224 90,254 14,224"}]); g.d2a = el("text", {"class": "tx", x: 90, y: 221}, g.d2, ""); g.d2b = el("text", {"class": "tx", x: 90, y: 238}, g.d2, "");
+    g.b2 = noeud("b2", ["rect", {x: 186, y: 206, width: 72, height: 36, rx: 6}]); g.b2Tx = el("text", {"class": "tx bt", x: 222, y: 229}, g.b2, "");
+    g.b3 = noeud("b3", ["rect", {x: 40, y: 268, width: 100, height: 32, rx: 6}]); g.b3Tx = el("text", {"class": "tx", x: 90, y: 289}, g.b3, "");
+  });
+  function dessiner(q, P, s) {
+    var g = parts[q], c = chemin(P, s), vus = c.n.slice(0, s.k);
+    g.lireTx.textContent = P.lire;
+    // un losange évalué écrit son calcul à la place de sa question : « 70 > 50 : oui »
+    var v1 = vus.indexOf("d1") >= 0, v2 = vus.indexOf("d2") >= 0;
+    g.d1a.textContent = P.d1.l[0]; g.d1b.textContent = v1 ? P.d1.dit(s).replace(" ? ", " : ") : P.d1.l[1];
+    g.d2a.textContent = P.d2.l[0]; g.d2b.textContent = v2 ? P.d2.dit(s).replace(" ? ", " : ") : P.d2.l[1];
+    g.o1.setAttribute("class", "ou" + (vus.indexOf("b1") >= 0 ? " pris" : "")); g.n1.setAttribute("class", "ou" + (vus.indexOf("d2") >= 0 ? " pris" : ""));
+    g.o2.setAttribute("class", "ou" + (vus.indexOf("b2") >= 0 ? " pris" : "")); g.n2.setAttribute("class", "ou" + (vus.indexOf("b3") >= 0 ? " pris" : ""));
+    g.b1Tx.textContent = P.b1; g.b2Tx.textContent = P.b2; g.b3Tx.textContent = P.b3;
+    ["lire", "d1", "d2", "b1", "b2", "b3"].forEach(function (id) { g[id].setAttribute("class", vus.indexOf(id) >= 0 ? "on" : ""); });
+    ["d1", "d2", "b1", "b2", "b3"].forEach(function (id) { g["a-" + id].setAttribute("class", "fl" + (vus.indexOf(id) >= 0 ? " on" : "")); });
+    var bas = s["s" + q] === "bas";
+    g.toile.setAttribute("height", bas ? 38 : 8); g.etat.textContent = "store " + (bas ? "baissé" : "remonté");
+  }
+  function verbe(a, avant) { return a === "Remonter" ? (avant === "haut" ? "reste remonté" : "remonte") : (avant === "bas" ? "reste baissé" : "descend"); }
+  // les pas d'un essai, écrits d'après les deux chemins
+  function pas(s, finA, finB, avA, avB) {
+    var PA = PROGS.A, PB = PROGS[s.vB], cA = chemin(PA, s), cB = chemin(PB, s), out = [];
+    out.push({etat: {k: 1}, voir: null, texte: "Les deux programmes lisent les capteurs : " + s.lum + " lux, " + s.vent + " km/h."});
+    out.push({etat: {k: 2}, texte: "A teste d'abord " + (PA.d1 === VENT ? "le vent" : "la lumière") + " : " + PA.d1.dit(s) + ". B teste d'abord " + (PB.d1 === VENT ? "le vent" : "la lumière") + " : " + PB.d1.dit(s) + "."});
+    function suite(nom, c, P) { return c.n.length === 3 ? nom + " a déjà sa réponse : « " + P.b1.toLowerCase() + " »." : nom + " teste ensuite " + (P.d2 === VENT ? "le vent" : "la lumière") + " : " + P.d2.dit(s) + "."; }
+    out.push({etat: {k: 3}, texte: suite("A", cA, PA) + " " + suite("B", cB, PB)});
+    out.push({etat: {k: 4, sA: finA, sB: finB}, texte: "Le store A " + verbe(cA.act, avA) + ". Le store B " + verbe(cB.act, avB) + "."});
+    return out;
+  }
+  function act(P, s) { return chemin(P, s).act === "Remonter" ? "haut" : "bas"; }
+  var S1 = {lum: 900, vent: 20, vB: "faux"}, S2 = {lum: 900, vent: 70, vB: "faux"};
+  var VARIANTES = ["corrige", "seuil700", "attente"];
+  EssaiPredit(f, {
+    cle: "algoDomotiqueV12Stores",
+    depart: {lum: 900, vent: 20, vB: "faux", k: 0, sA: "haut", sB: "haut"},
+    imprimer: {lum: 900, vent: 70, vB: "faux", k: 4, sA: "haut", sB: "bas"},
+    appliquer: function (s) {
+      document.getElementById("epstCond").textContent = "☀️ Lumière : " + s.lum + " lux · 💨 Vent : " + s.vent + " km/h";
+      dessiner("A", PROGS.A, s); dessiner("B", PROGS[s.vB], s);
+      parts.B.titre.textContent = "Programme B" + (s.vB === "faux" ? "" : " (modifié)");
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Beau soleil : 900 lux. Vent faible : 20 km/h. Les deux stores sont remontés.", depart: {lum: 900, vent: 20, vB: "faux", k: 0},
+       question: "que vont faire les deux stores ?", choix: ["Les deux descendent", "Les deux remontent", "A descend, B reste remonté", "A reste remonté, B descend"], juste: 0,
+       etapes: pas(S1, act(PROGS.A, S1), act(PROGS.faux, S1), "haut", "haut"),
+       constat: "Les deux programmes donnent le même résultat. À ce stade, les deux paraissent corrects."},
+      {titre: "Essai 2", reglage: "Toujours 900 lux. Une rafale : le vent monte à 70 km/h. Les deux stores sont baissés.", depart: {lum: 900, vent: 70, vB: "faux", k: 0},
+       question: "que vont faire les deux stores ?", choix: ["Les deux remontent", "Les deux restent baissés", "A remonte, B reste baissé", "A reste baissé, B remonte"], juste: 2,
+       etapes: pas(S2, act(PROGS.A, S2), act(PROGS.faux, S2), "bas", "bas"),
+       constat: "Une seule donnée a changé, et les deux stores ne font plus la même chose. Dans B, le losange de la lumière commande la descente avant même que le vent soit vérifié : le store B se déchire.",
+       regarde: "Regarde le premier losange de B : que répond-il, et le losange du vent est-il seulement atteint ?"},
+      {titre: "Essai 3", reglage: "Même rafale : 900 lux et 70 km/h. Tu modifies le programme B, puis tu le remets à l'essai.", depart: {lum: 900, vent: 70, k: 0, sA: "bas", sB: "bas"},
+       question: "que changes-tu dans le programme B pour protéger le store ?", choix: ["Je teste le vent en premier, avant la lumière", "Je remplace 800 lux par 700 lux", "J'ajoute « attendre 30 s » avant la lecture"], juste: 0,
+       etapes: function (p) { var v = VARIANTES[p === null ? 0 : p], S = {lum: 900, vent: 70, vB: v}, e = pas(S, act(PROGS.A, S), act(PROGS[v], S), "bas", "bas"); e[0].etat.vB = v; return e; },
+       observe: function (p) { return p === 0 ? "Le store B remonte : il est protégé" : "Le store B reste baissé : cette modification ne le protège pas"; },
+       constat: function (p) { return p === 0 ? "Le losange du vent passe en premier : par grand vent, B remonte avant de regarder la lumière." : "Le programme B teste toujours la lumière en premier : par grand vent ensoleillé, il descend encore le store. Pour essayer une autre modification, clique sur « Tout recommencer »."; }}
+    ]
+  });
+})();
+</script>

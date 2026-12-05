@@ -75,3 +75,10 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 |---|---|---|---|---|
 | `Images/doc_programme_auto_test.svg` | Le programme de l'auto-test, indenté, sans dire ce qu'il produit dans un cas donné. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C6.2.json`, lui-même LU dans la correction de l'activité 3 (« 1. » à « 8. », et l'instruction manquante) par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q7, q17, q18, q19 |
 
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321). Aucune image, aucun son, aucune bibliothèque venus d'ailleurs ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-dnb-rafale` | une minute de vent après 10 h, le seuil de 90 km/h et les mesures de la station (prolongement de l'exercice 6) | `_generation/essais_predits/ep-dnb-rafale.ep` |

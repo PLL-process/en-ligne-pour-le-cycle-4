@@ -97,3 +97,10 @@ Copie, octet pour octet, de `theme-3-creation-conception-realisation-innovations
 | `Images/doc_banc_tests_arrosage.svg` | Les trois tests du banc (humidité, seuil, pompe attendue), sans la colonne « Obtenu ». | SVG original, même chaîne, LU dans le tableau de l'activité 6. | CC0 | QCM de l'arrosage, q21, q22 |
 | `Images/doc_programme_eclairage.svg` | Le programme Arduino de l'éclairage automatique (seuil 400, LDR sur A0, LED). | SVG original, même chaîne ; le programme est celui que la banque du QCM d'éclairage cite par morceaux, chaque morceau vérifié par `documents_qcm.py`. | CC0 | QCM de l'éclairage, q11 à q14, q18, q19 |
 
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321). Aucune image, aucun son, aucune bibliothèque venus d'ailleurs ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-domotique-stores` | deux algorigrammes de store côte à côte (Bonus), dessinés par le script de la page, et deux stores | `_generation/essais_predits/ep-domotique-stores.ep` |

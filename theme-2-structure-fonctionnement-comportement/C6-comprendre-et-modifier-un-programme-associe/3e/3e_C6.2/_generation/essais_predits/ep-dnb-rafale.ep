@@ -1,0 +1,114 @@
+<div class="card complement" id="exo6-rafale">
+  <h3>🔬 Prolongement de l'exercice 6 — La rafale que la station n'a jamais vue</h3>
+  <p>La station lit son capteur de vent, puis attend une minute avant de recommencer.
+  <br>Elle déclenche la sirène si le vent dépasse 90 km/h.
+  <br>Scénario imaginé pour l'exercice : une rafale passe juste après 10 h.
+  <br>Avant chaque essai, prévois. Puis avance pas à pas.</p>
+  <figure class="ep" id="ep-dnb-rafale">
+    <figcaption class="ep-titre">🔬 Une minute de vent, à partir de 10 h 00 min 00 s</figcaption>
+    <div class="ep-scene">
+      <p class="epra-mes" id="epraMes">Mesures : —</p>
+      <svg viewBox="0 0 360 236" role="img" aria-labelledby="epraT epraD" data-loupe="non">
+        <title id="epraT">La vitesse du vent pendant une minute, et les mesures de la station</title>
+        <desc id="epraD">Une frise du temps, de 0 à 60 secondes après 10 h. Une ligne pointillée marque le seuil de 90 km/h. La courbe du vent reste à 40 km/h, sauf une rafale qui monte à 110 km/h entre 18 et 42 secondes. Des points marquent les instants où la station mesure.</desc>
+        <style>
+          #ep-dnb-rafale .t{fill:#e4eaf5;font:15px 'Segoe UI',Arial,sans-serif}
+          #ep-dnb-rafale .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
+          #ep-dnb-rafale .seuil{stroke:#ff7b88;stroke-width:2;stroke-dasharray:6 5}
+          #ep-dnb-rafale .vent{stroke:#61dafb;stroke-width:3.5;fill:none;stroke-linejoin:round}
+          #ep-dnb-rafale .pt{fill:#ffd66b;stroke:#0a1b3d;stroke-width:2}
+          #ep-dnb-rafale .pt.alerte{fill:#ff7b88}
+          #ep-dnb-rafale .v{fill:#ffd66b;font:700 15px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-dnb-rafale .cache{opacity:0}
+          @media print{#ep-dnb-rafale .t{fill:#000}#ep-dnb-rafale .vent{stroke:#0369a1}#ep-dnb-rafale .v{fill:#7a5200}}
+        </style>
+        <!-- x : 40 (0 s) à 340 (60 s), 5 px par seconde ; y : 196 (0 km/h) à 46 (120 km/h), 1,25 px par km/h -->
+        <path class="ax" d="M40 40V196H346"/>
+        <text class="t" x="34" y="201" style="text-anchor:end">0</text><text class="t" x="34" y="151" style="text-anchor:end">40</text>
+        <text class="t" x="34" y="96" style="text-anchor:end">90</text>
+        <text class="t" x="4" y="24">vent (km/h)</text>
+        <line class="seuil" x1="40" y1="83.5" x2="340" y2="83.5"/><text class="t" x="344" y="78" style="text-anchor:end;fill:#ff7b88">seuil 90</text>
+        <text class="t" x="40" y="218" style="text-anchor:middle">0 s</text><text class="t" x="190" y="218" style="text-anchor:middle">30 s</text>
+        <text class="t" x="336" y="218" style="text-anchor:middle">60 s</text>
+        <text class="t" x="190" y="234" style="text-anchor:middle">temps après 10 h 00 min 00 s</text>
+        <path id="epraVent" class="vent" d="M40 146L130 146L160 58.5L220 58.5L250 146L340 146"/>
+        <g id="epraPts"></g>
+      </svg>
+      <style>
+        #ep-dnb-rafale .ep-scene{max-width:540px}
+        #ep-dnb-rafale .epra-mes{margin:0 0 6px;font-size:.95em}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Lis la courbe : la rafale dure de 18 s à 42 s après 10 h. Une mesure par minute (à 0 s et à 60 s) la manque ; une mesure toutes les 10 s la voit une fois, à 30 s.</p>
+    <input type="text" hidden id="ep-dnb-rafale-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-dnb-rafale">
+    <p><b>✍️ Question :</b>
+    <br>📌 Rappel : à une mesure par minute, la station a mesuré 40 km/h à 10 h 00 min 00 s, puis 40 km/h à 10 h 01 min 00 s. La rafale a duré de 10 h 00 min 18 s à 10 h 00 min 42 s.
+    <br><b>La sirène ne s'est pas déclenchée. Le programme a-t-il mal fonctionné&nbsp;? Explique ce qui s'est passé.</b></p>
+    <label for="ep-dnb-rafale-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-dnb-rafale-rep" rows="4"></textarea>
+    <details class="aide"><summary>💡 Aide 1 — un indice</summary><p>Le programme a-t-il sauté une de ses instructions&nbsp;? À quels instants a-t-il regardé le vent&nbsp;?</p></details>
+    <details class="aide"><summary>💡💡 Aide 2 — la démarche</summary><p>1. Écris les deux instants de mesure.
+    <br>2. Écris le début et la fin de la rafale.
+    <br>3. Compare : la rafale tombe-t-elle sur une mesure, ou entre deux mesures&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète</summary>
+      <p><b>Non</b>, le programme n'a pas mal fonctionné : il a exécuté toutes ses instructions. Il a lu le vent, comparé à 90 km/h, attendu une minute, puis recommencé.</p>
+      <p>Il a mesuré à 10 h 00 min 00 s et à 10 h 01 min 00 s : 40 km/h les deux fois.
+      <br>La rafale, elle, a eu lieu <b>entre deux mesures</b>, de 18 s à 42 s : personne ne regardait.</p>
+      <p>Une mesure ne dit que ce qui se passe à l'instant où elle est prise.
+      <br>Pour voir une rafale de 24 secondes, il faut mesurer plus souvent : toutes les 10 s, la mesure de 30 s la voit.</p>
+      <p><b>✍️ Sur ta copie, on peut écrire :</b> « Le programme a bien exécuté ses instructions, mais la rafale s'est produite entre deux mesures : il faut mesurer plus souvent pour la détecter. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-dnb-rafale");
+  if (!f || !window.EssaiPredit) return;
+  var NS = "http://www.w3.org/2000/svg";
+  // le vent (scénario imaginé) : 40 km/h, rafale de 18 s à 42 s (montée en 6 s, 110 km/h, descente en 6 s)
+  function vent(t) { if (t <= 18 || t >= 42) return 40; if (t < 24) return 40 + 70 * (t - 18) / 6; if (t <= 36) return 110; return 110 - 70 * (t - 36) / 6; }
+  function X(t) { return 40 + 5 * t; } function Y(v) { return 196 - 1.25 * v; }
+  var d = "M" + X(0) + " " + Y(40) + [18, 24, 36, 42, 60].map(function (t) { return "L" + X(t) + " " + Y(vent(t)); }).join("");
+  var courbe = document.getElementById("epraVent"), pts = document.getElementById("epraPts"), mes = document.getElementById("epraMes");
+  courbe.setAttribute("d", d);
+  function hms(t) { return "10 h 0" + Math.floor(t / 60) + " min " + ("0" + (t % 60)).slice(-2) + " s"; }
+  EssaiPredit(f, {
+    depart: {pas: 60, n: 0, courbe: false},
+    imprimer: {pas: 10, n: 7, courbe: true},
+    appliquer: function (s) {
+      courbe.setAttribute("class", "vent" + (s.courbe ? "" : " cache"));
+      pts.innerHTML = ""; var lignes = [];
+      for (var i = 0; i < s.n; i++) {
+        var t = i * s.pas; if (t > 60) break;
+        var v = Math.round(vent(t)), al = v > 90, c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", X(t)); c.setAttribute("cy", Y(v)); c.setAttribute("r", 7); c.setAttribute("class", "pt" + (al ? " alerte" : "")); pts.appendChild(c);
+        var tx = document.createElementNS(NS, "text"); tx.setAttribute("x", Math.min(Math.max(X(t), 52), 330)); tx.setAttribute("y", Y(v) - 12); tx.setAttribute("class", "v"); tx.textContent = v + (al ? " 🔔" : ""); pts.appendChild(tx);
+        lignes.push(t + " s → " + v + " km/h" + (al ? " (sirène)" : ""));
+      }
+      mes.textContent = "Mesures (" + (s.pas === 60 ? "une par minute" : "une toutes les 10 secondes") + ") : " + (lignes.length ? lignes.join(" · ") : "aucune pour l'instant");
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "La station mesure une fois par minute : à 10 h 00 min 00 s, puis à 10 h 01 min 00 s.", depart: {pas: 60, n: 0, courbe: false},
+       question: "ces deux mesures suffisent-elles pour affirmer qu'il n'y a pas eu de rafale ?", choix: ["Oui : les deux mesures sont calmes", "Non : il a pu se passer quelque chose entre les deux"], juste: 1,
+       etapes: [
+         {etat: {n: 1}, texte: hms(0) + " : la station mesure 40 km/h. 40 > 90 ? non : pas de sirène."},
+         {etat: {n: 2}, texte: hms(60) + " : elle mesure 40 km/h. Toujours pas de sirène. Entre les deux, le programme a attendu une minute."},
+         {etat: {courbe: true}, texte: "On montre maintenant la vraie courbe du vent : une rafale à 110 km/h, de 18 s à 42 s après 10 h. La station ne l'a jamais vue."}],
+       constat: "Les deux mesures sont calmes, et pourtant le vent a dépassé 90 km/h entre elles. Deux mesures ne disent rien de ce qui se passe entre elles.",
+       regarde: "Compare les instants des deux points jaunes avec le début et la fin de la rafale."},
+      {titre: "Essai 2", reglage: "On recommence la même minute, avec une mesure toutes les 10 secondes.", depart: {pas: 10, n: 0, courbe: true},
+       question: "combien de mesures verront le vent au-dessus de 90 km/h ?", choix: ["Aucune", "Une seule", "Deux", "Trois"], juste: 1,
+       etapes: [
+         {etat: {n: 2}, texte: "0 s et 10 s : 40 km/h. Pas de sirène."},
+         {etat: {n: 3}, texte: "20 s : 63 km/h. La rafale monte, mais 63 > 90 ? non."},
+         {etat: {n: 4}, texte: "30 s : 110 km/h. 110 > 90 ? oui : la sirène se déclenche."},
+         {etat: {n: 5}, texte: "40 s : 63 km/h. La rafale retombe : 63 > 90 ? non."},
+         {etat: {n: 7}, texte: "50 s et 60 s : 40 km/h. Une seule mesure a vu la rafale : celle de 30 s."}],
+       constat: "En mesurant plus souvent, la station voit la rafale, une fois. Le programme est le même ; seule l'attente entre deux mesures a changé."}
+    ]
+  });
+})();
+</script>

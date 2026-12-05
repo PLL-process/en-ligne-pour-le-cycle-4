@@ -1,0 +1,122 @@
+<div class="activite" id="act5-retour">
+  <header><span class="num">Essai</span><h3>La route du retour : le message est-il arrivé&nbsp;?</h3><span class="duree">⏱ 6 min</span></header>
+  <p class="consigne"><b>Consigne :</b><br>Cette fois, la table de R-MQ est complète.
+  <br>Mais R-NY a perdu sa route vers le réseau du collège : la ligne « 192.168.10.0 via 10.0.0.1 » est effacée.
+  <br>Avant chaque essai, prévois. Puis fais voyager le message, un saut à la fois.</p>
+  <figure class="ep" id="ep-pont-retour">
+    <figcaption class="ep-titre">🔬 Un aller, un retour, une route manquante</figcaption>
+    <div class="ep-scene">
+      <p class="eppr-tables"><span class="eppr-t">Table de R-MQ : <code>192.168.30.0 → via 10.0.0.2</code> ✔</span>
+      <span class="eppr-t eppr-manque">Table de R-NY : <code>192.168.10.0 → via 10.0.0.1</code> ✖ effacée</span></p>
+      <svg viewBox="0 0 380 312" role="img" aria-labelledby="epprT epprD" data-loupe="non">
+        <title id="epprT">Le pont numérique entre la Martinique et New York</title>
+        <desc id="epprD">En haut, le réseau du collège en Martinique : PC-MQ, le commutateur Switch-MQ, le routeur R-MQ. Un lien descend de R-MQ vers le routeur R-NY. En bas, le réseau de New York : R-NY, le commutateur Switch-NY, le serveur. Une enveloppe montre où se trouve le message.</desc>
+        <style>
+          #ep-pont-retour .n{fill:#173666;stroke:#2e5d9f;stroke-width:2}
+          #ep-pont-retour .r{fill:#2b1a3f;stroke:#c68ef2;stroke-width:2.5}
+          #ep-pont-retour .s{fill:#1d4e89;stroke:#61dafb;stroke-width:2}
+          #ep-pont-retour .t{fill:#e4eaf5;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-pont-retour .a{fill:#9bbefc;font:16px Consolas,monospace;text-anchor:middle}
+          #ep-pont-retour .z{fill:#9bbefc;font:16px 'Segoe UI',Arial,sans-serif}
+          #ep-pont-retour .l{stroke:#2e5d9f;stroke-width:3}
+          #ep-pont-retour .etat{font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
+          #ep-pont-retour .cache{opacity:0}
+          @media print{#ep-pont-retour .n,#ep-pont-retour .r,#ep-pont-retour .s{fill:#fff}#ep-pont-retour .t,#ep-pont-retour .a,#ep-pont-retour .z{fill:#000}}
+        </style>
+        <text class="z" x="8" y="20">🇲🇶 Martinique — réseau 192.168.10.0</text>
+        <rect class="n" x="8" y="44" width="92" height="54" rx="8"/><text class="t" x="54" y="67">PC-MQ</text><text class="a" x="54" y="88">.10.10</text>
+        <rect class="s" x="132" y="50" width="80" height="42" rx="8"/><text class="t" x="172" y="76">Switch</text>
+        <rect class="r" x="244" y="40" width="100" height="62" rx="10"/><text class="t" x="294" y="76">R-MQ</text>
+        <line class="l" x1="100" y1="71" x2="132" y2="71"/><line class="l" x1="212" y1="71" x2="244" y2="71"/>
+        <line x1="294" y1="102" x2="294" y2="194" stroke="#c68ef2" stroke-width="3" stroke-dasharray="7 5"/>
+        <text class="a" x="302" y="152" style="text-anchor:start">10.0.0.x</text>
+        <rect class="r" x="244" y="194" width="100" height="62" rx="10"/><text class="t" x="294" y="230">R-NY</text>
+        <rect class="s" x="132" y="204" width="80" height="42" rx="8"/><text class="t" x="172" y="230">Switch</text>
+        <rect class="n" x="8" y="198" width="92" height="54" rx="8" style="stroke:#81fba1"/><text class="t" x="54" y="221">Serveur</text><text class="a" x="54" y="242">.30.10</text>
+        <line class="l" x1="212" y1="225" x2="244" y2="225"/><line class="l" x1="100" y1="225" x2="132" y2="225"/>
+        <text class="z" x="8" y="304">🇺🇸 New York — réseau 192.168.30.0</text>
+        <text id="epprPC" class="etat" x="6" y="126" style="fill:#ffd66b;text-anchor:start">⏳ Request timed out</text>
+        <text id="epprSrv" class="etat" x="6" y="276" style="fill:#81fba1;text-anchor:start">📬 demande reçue</text>
+        <g id="epprCroix"><path d="M282 166l24 24M306 166l-24 24" stroke="#ff7b88" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="epprEnv" class="cache">
+          <rect id="epprEnvFond" x="-16" y="-11" width="32" height="22" rx="3" fill="#ffd66b" stroke="#8a6d1d"/>
+          <path d="M-16 -11L0 1L16 -11" fill="none" stroke="#8a6d1d" stroke-width="2"/>
+        </g>
+      </svg>
+      <style>
+        #ep-pont-retour .ep-scene{max-width:520px}
+        #ep-pont-retour .eppr-tables{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.92em}
+        #ep-pont-retour .eppr-manque{color:var(--err,#ff7b88);font-weight:600}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Suis le message avec ton doigt : à l'aller, R-MQ connaît la route, le message arrive au serveur. Au retour, R-NY ne connaît plus la route du collège : la réponse est détruite à R-NY.</p>
+    <input type="hidden" id="ep-pont-retour-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-pont-retour">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la table de R-MQ est complète ; R-NY a perdu sa route vers 192.168.10.0, le réseau du collège.
+    <br>Le poste du collège affiche « Request timed out » (délai dépassé : aucune réponse n'est revenue à temps).
+    <br><b>Cette seule observation prouve-t-elle que le message n'est jamais arrivé à New York&nbsp;? Quel indice te permet de trancher&nbsp;?</b></p>
+    <label for="ep-pont-retour-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-pont-retour-rep" rows="4" data-save="1"></textarea>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>« Request timed out » veut dire : la réponse n'est pas revenue. Combien de voyages faut-il pour qu'une réponse revienne&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Le message a-t-il pu se perdre à l'aller&nbsp;? au retour&nbsp;?
+    <br>2. Qu'a vu le serveur pendant l'essai 1&nbsp;?
+    <br>3. Dans Packet Tracer, quel outil montre où s'arrête le paquet, saut par saut&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p><b>Non</b>, « Request timed out » ne prouve pas que le message n'est jamais arrivé.</p>
+      <p>Ce message dit seulement : <b>la réponse n'est pas revenue</b> au poste du collège.
+      <br>Or un échange, c'est deux voyages : l'aller (la demande) et le retour (la réponse).
+      <br>La panne peut donc être à l'aller, ou au retour.</p>
+      <p>Ici, l'aller marche : R-MQ connaît la route, et le serveur reçoit la demande.
+      <br>C'est au retour que tout s'arrête : R-NY cherche « 192.168.10 » dans sa table, ne trouve aucune ligne, et détruit la réponse.</p>
+      <p><b>L'indice qui tranche</b> : ce que voit le serveur (il a reçu la demande), ou le voyage saut par saut dans l'Event List de Packet Tracer, qui montre où le paquet s'arrête.</p>
+      <p><b>Phrase à recopier :</b> « Délai dépassé veut dire que la réponse n'est pas revenue ; la panne peut être à l'aller ou au retour. Pour trancher, on suit le paquet saut par saut. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-pont-retour");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  var POS = {pc: [54, 30], swmq: [172, 36], rmq: [294, 26], rny: [294, 180], swny: [172, 190], srv: [54, 184]};
+  function env(pos, retour) {
+    if (!pos) { $("epprEnv").setAttribute("class", "cache"); return; }
+    $("epprEnv").setAttribute("class", ""); $("epprEnv").setAttribute("transform", "translate(" + POS[pos][0] + "," + POS[pos][1] + ")");
+    $("epprEnvFond").setAttribute("fill", retour ? "#81fba1" : "#ffd66b");
+  }
+  EssaiPredit(f, {
+    depart: {pos: null, retour: false, recu: false, detruit: false, pc: ""},
+    imprimer: {pos: "rny", retour: true, recu: true, detruit: true, pc: "⏳ Request timed out"},
+    appliquer: function (s) {
+      env(s.pos, s.retour);
+      $("epprCroix").setAttribute("class", s.detruit ? "" : "cache");
+      $("epprSrv").textContent = s.recu ? "📬 demande reçue" : "";
+      $("epprPC").textContent = s.pc || "";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "PC-MQ envoie une demande au serveur de New York (le message jaune).",
+       question: "la demande arrivera-t-elle jusqu'au serveur de New York ?", choix: ["Oui, elle arrive", "Non : elle est détruite à R-MQ", "Non : elle est détruite à R-NY"], juste: 0,
+       etapes: [
+         {etat: {pos: "pc", pc: "⏳ attend la réponse…"}, texte: "PC-MQ envoie la demande. Il se met à attendre la réponse."},
+         {etat: {pos: "swmq"}, texte: "Le commutateur du collège la passe au routeur."},
+         {etat: {pos: "rmq"}, texte: "R-MQ lit sa table : « 192.168.30.0 via 10.0.0.2 ». Il connaît la route : il envoie vers R-NY."},
+         {etat: {pos: "rny"}, texte: "R-NY reçoit la demande. Elle est pour son propre réseau, 192.168.30 : pas besoin de table pour ça."},
+         {etat: {pos: "swny"}, texte: "Le commutateur de New York la passe au serveur."},
+         {etat: {pos: "srv", recu: true}, texte: "Le serveur a bien reçu la demande. L'aller a marché."}],
+       constat: "À l'aller, tout va bien : la demande est arrivée au serveur de New York."},
+      {titre: "Essai 2", reglage: "Le serveur répond (le message vert) : la réponse doit revenir à PC-MQ.",
+       question: "la réponse reviendra-t-elle jusqu'au poste du collège ?", choix: ["Oui, par le même chemin", "Non : elle est détruite à R-NY", "Non : elle est détruite à R-MQ"], juste: 1,
+       etapes: [
+         {etat: {pos: "srv", retour: true}, texte: "Le serveur envoie sa réponse, adressée à 192.168.10.10 : le poste du collège."},
+         {etat: {pos: "swny"}, texte: "Le commutateur de New York la passe au routeur R-NY."},
+         {etat: {pos: "rny"}, texte: "R-NY cherche « 192.168.10 » dans sa table… aucune ligne : il ne sait pas où l'envoyer."},
+         {etat: {detruit: true}, texte: "R-NY détruit la réponse. Elle ne repartira jamais vers la Martinique."},
+         {etat: {pos: null, pc: "⏳ Request timed out"}, texte: "Au collège, PC-MQ attend… puis affiche « Request timed out » : délai dépassé. Il ne sait pas que sa demande, elle, était bien arrivée."}],
+       constat: "La demande est arrivée, la réponse s'est perdue au retour, à R-NY. Le poste du collège, lui, voit seulement que rien n'est revenu.",
+       regarde: "Regarde où se trouve la croix rouge : à l'aller ou au retour ?"}
+    ]
+  });
+})();
+</script>

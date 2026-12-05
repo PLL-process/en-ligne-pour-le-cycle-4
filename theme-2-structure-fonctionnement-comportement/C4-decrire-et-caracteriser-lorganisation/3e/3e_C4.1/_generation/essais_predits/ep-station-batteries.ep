@@ -1,0 +1,116 @@
+<div class="activite" id="act2-batteries">
+  <header><span class="num">Essai</span><h3>Deux batteries identiques : laquelle a fourni le plus d'énergie&nbsp;?</h3><span class="duree">⏱ 7 min</span></header>
+  <p class="consigne"><b>Consigne :</b><br>Deux batteries identiques, pleines, alimentent deux stations.
+  <br>A : la station consomme 6 W (watts) pendant 2 heures.
+  <br>B : la station consomme 12 W pendant 1 heure, puis elle s'arrête.
+  <br>Avant chaque essai, prévois. Puis fais avancer l'horloge, pas à pas.</p>
+  <figure class="ep" id="ep-station-batteries">
+    <figcaption class="ep-titre">🔬 Deux batteries, une horloge accélérée</figcaption>
+    <div class="ep-scene">
+      <p class="epsb-horloge" id="epsbHorloge">⏱ Temps écoulé : 2 h 00</p>
+      <div class="epsb-cartes">
+        <p class="epsb-carte epsb-a"><b>🔋 A — station de 6 W</b><br><span id="epsbPA">puissance : 6 W</span><br><span id="epsbEA">énergie fournie : 12 Wh</span></p>
+        <p class="epsb-carte epsb-b"><b>🔋 B — station de 12 W</b><br><span id="epsbPB">puissance : 0 W (arrêtée)</span><br><span id="epsbEB">énergie fournie : 12 Wh</span></p>
+      </div>
+      <svg viewBox="0 0 360 250" role="img" aria-labelledby="epsbT epsbD" data-loupe="non">
+        <title id="epsbT">Le graphique de l'énergie fournie par les deux batteries</title>
+        <desc id="epsbD">L'énergie fournie, en wattheures, en fonction du temps, de 0 à 2 heures. La courbe de A est une ligne orange pleine, celle de B une ligne bleue en tirets.</desc>
+        <style>
+          #ep-station-batteries .t{fill:#e4eaf5;font:16px 'Segoe UI',Arial,sans-serif}
+          #ep-station-batteries .tb{font:700 18px 'Segoe UI',Arial,sans-serif}
+          #ep-station-batteries .ax{stroke:#9bbefc;stroke-width:1.5;fill:none}
+          #ep-station-batteries .gr{stroke:#274a8a;stroke-width:1;stroke-dasharray:3 4}
+          #ep-station-batteries .cA{stroke:#ffb454;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+          #ep-station-batteries .cB{stroke:#61dafb;stroke-width:4;fill:none;stroke-dasharray:9 6;stroke-linejoin:round}
+          @media print{#ep-station-batteries .t{fill:#000}#ep-station-batteries .cA{stroke:#c25e00}#ep-station-batteries .cB{stroke:#0369a1}}
+        </style>
+        <!-- x de 40 (0 h) à 320 (2 h) : 140 px par heure ; y de 210 (0 Wh) à 30 (15 Wh) : 12 px par Wh -->
+        <text class="t" x="2" y="18" style="font-weight:700">énergie fournie (Wh)</text>
+        <path class="gr" d="M40 138H320M40 66H320M110 30V210M180 30V210M250 30V210M320 30V210"/>
+        <path class="ax" d="M40 26V210H330"/>
+        <text class="t" x="32" y="215" style="text-anchor:end">0</text><text class="t" x="32" y="143" style="text-anchor:end">6</text><text class="t" x="32" y="71" style="text-anchor:end">12</text>
+        <text class="t" x="40" y="230" style="text-anchor:middle">0 h</text><text class="t" x="180" y="230" style="text-anchor:middle">1 h</text>
+        <text class="t" x="320" y="230" style="text-anchor:middle">2 h</text><text class="t" x="250" y="230" style="text-anchor:middle">1 h 30</text>
+        <text class="t" x="110" y="230" style="text-anchor:middle">30 min</text>
+        <text class="t" x="180" y="248" style="text-anchor:middle">temps</text>
+        <polyline id="epsbCA" class="cA" points="40,210 320,66"/>
+        <polyline id="epsbCB" class="cB" points="40,210 180,66 320,66"/>
+        <text id="epsbLA" class="tb" x="326" y="90" style="fill:#ffb454">A</text>
+        <text id="epsbLB" class="tb" x="326" y="58" style="fill:#61dafb">B</text>
+      </svg>
+      <style>
+        #ep-station-batteries .ep-scene{max-width:520px}
+        #ep-station-batteries .epsb-horloge{margin:0 0 6px;text-align:center;font-weight:700;color:var(--hl,#61dafb)}
+        #ep-station-batteries .epsb-cartes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+        #ep-station-batteries .epsb-carte{flex:1 1 180px;margin:0;padding:8px 10px;border:1.5px solid #ffb454;border-radius:10px;background:var(--panel,#0d2347)}
+        #ep-station-batteries .epsb-b{border-color:#61dafb;border-style:dashed}
+        @media print{#ep-station-batteries .epsb-carte{background:#fff;color:#000}}
+      </style>
+    </div>
+    <p class="ep-sansjs">Sans le script, l'animation ne se joue pas. Le graphique montre les deux courbes complètes : lis l'énergie fournie par A et par B au bout de 1 h, puis au bout de 2 h.</p>
+    <input type="hidden" id="ep-station-batteries-memoire" data-ep-memoire>
+    <div class="ep-panneau"></div>
+  </figure>
+  <div class="ep-question-ecrite" data-ep="ep-station-batteries">
+    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : A consomme 6 W pendant 2 h ; B consomme 12 W pendant 1 h, puis s'arrête.
+    <br>Au bout de 2 h, les deux batteries ont fourni la même énergie.
+    <br><b>Qu'est-ce qui les distingue&nbsp;? Réponds avec les mots puissance (en W) et énergie (en Wh, wattheures).</b></p>
+    <label for="ep-station-batteries-rep">Ta réponse, en deux ou trois phrases :</label>
+    <textarea id="ep-station-batteries-rep" rows="4" data-save="1"></textarea>
+    <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Sur le graphique, regarde la pente de chaque courbe pendant la première heure : laquelle monte le plus vite&nbsp;?</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule l'énergie de A : puissance × durée = … W × … h = … Wh.
+    <br>2. Calcule l'énergie de B de la même façon.
+    <br>3. Compare : qu'est-ce qui est pareil, qu'est-ce qui est différent&nbsp;?</p></details>
+    <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+      <p>On calcule l'énergie avec : énergie (Wh) = puissance (W) × durée (h).</p>
+      <p>A : 6 W × 2 h = <b>12 Wh</b>.
+      <br>B : 12 W × 1 h = <b>12 Wh</b>, puis plus rien.</p>
+      <p>La <b>quantité</b> d'énergie est la même : 12 Wh. C'est ce que mesure l'énergie.</p>
+      <p>La <b>vitesse</b> est différente : B tire 12 W, deux fois plus que A. Elle se décharge deux fois plus vite, mais pendant deux fois moins longtemps. C'est ce que mesure la puissance.</p>
+      <p>Sur le graphique : la courbe de B monte deux fois plus vite, puis devient plate quand la station s'arrête.</p>
+      <p><b>Phrase à recopier :</b> « La puissance (en W) dit à quelle vitesse la batterie se vide ; l'énergie (en Wh) dit combien elle a donné. »</p>
+    </details>
+  </div><!-- /ep-question-ecrite -->
+</div>
+<script>
+(function () {
+  var f = document.getElementById("ep-station-batteries");
+  if (!f || !window.EssaiPredit) return;
+  function $(id) { return document.getElementById(id); }
+  function X(t) { return 40 + 140 * t; } function Y(e) { return 210 - 12 * e; }
+  function eA(t) { return 6 * t; } function eB(t) { return 12 * Math.min(t, 1); }
+  function nb(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+  function hm(t) { var m = Math.round(t * 60); return Math.floor(m / 60) + " h " + ("0" + (m % 60)).slice(-2); }
+  EssaiPredit(f, {
+    depart: {t: 0},
+    imprimer: {t: 2},
+    appliquer: function (s) {
+      var t = s.t, pA = [X(0) + "," + Y(0), X(t) + "," + Y(eA(t))], pB = [X(0) + "," + Y(0)];
+      if (t > 1) pB.push(X(1) + "," + Y(12)); pB.push(X(t) + "," + Y(eB(t)));
+      $("epsbCA").setAttribute("points", pA.join(" ")); $("epsbCB").setAttribute("points", pB.join(" "));
+      $("epsbLA").setAttribute("x", Math.min(X(t) + 6, 340)); $("epsbLA").setAttribute("y", Y(eA(t)) + 20);
+      $("epsbLB").setAttribute("x", Math.min(X(t) + 6, 340)); $("epsbLB").setAttribute("y", Y(eB(t)) - 8);
+      $("epsbLA").style.display = $("epsbLB").style.display = t > 0 ? "" : "none";
+      $("epsbHorloge").textContent = "⏱ Temps écoulé : " + hm(t);
+      $("epsbPB").textContent = t > 1 ? "puissance : 0 W (arrêtée)" : "puissance : 12 W";
+      $("epsbEA").textContent = "énergie fournie : " + nb(eA(t)) + " Wh";
+      $("epsbEB").textContent = "énergie fournie : " + nb(eB(t)) + " Wh";
+    },
+    essais: [
+      {titre: "Essai 1", reglage: "Les deux stations démarrent en même temps. On regarde la première heure.",
+       question: "au bout d'1 heure, quelle batterie aura fourni le plus d'énergie ?", choix: ["La batterie A (6 W)", "La batterie B (12 W)", "Les deux autant"], juste: 1,
+       etapes: [
+         {etat: {t: 0.5}, texte: "30 minutes : A a fourni 3 Wh, B en a fourni 6. La courbe de B monte deux fois plus vite."},
+         {etat: {t: 1}, texte: "1 heure : A a fourni 6 Wh, B en a fourni 12. B a tiré une puissance deux fois plus grande."}],
+       constat: "Pendant la première heure, B se vide deux fois plus vite que A : 12 W contre 6 W."},
+      {titre: "Essai 2", reglage: "La station B s'arrête à 1 heure. A continue jusqu'à 2 heures.",
+       question: "au bout de 2 heures, quelle batterie aura fourni le plus d'énergie ?", choix: ["La batterie A (6 W)", "La batterie B (12 W)", "Les deux autant"], juste: 2,
+       etapes: [
+         {etat: {t: 1.5}, texte: "1 h 30 : B est arrêtée, sa courbe devient plate à 12 Wh. A continue de monter : 9 Wh."},
+         {etat: {t: 2}, texte: "2 heures : A a fourni 12 Wh, B aussi. Les deux courbes arrivent à la même hauteur, par deux chemins différents."}],
+       constat: "Même quantité d'énergie, 12 Wh, mais pas à la même vitesse : B a tout donné en 1 heure, A en 2 heures.",
+       regarde: "Lis la hauteur des deux courbes tout à droite, à 2 h."}
+    ]
+  });
+})();
+</script>

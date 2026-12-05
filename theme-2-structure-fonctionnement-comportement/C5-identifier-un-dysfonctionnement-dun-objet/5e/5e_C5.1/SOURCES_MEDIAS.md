@@ -44,3 +44,11 @@ objet). Activité 1, avant le dessin des six zones : « Un lampadaire du parking
 `_generation/captures_film_lampadaire/avant-390.png` (l'activité telle que `main` l'affichait) et `apres-390.png` (la
 même zone, avec le film). Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucune page élève
 ne les affiche.
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (SVG en ligne, aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321). Aucune image, aucun son, aucune bibliothèque venus d'ailleurs ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-lampadaire-trou` | deux pièces percées vues en coupe (séance 3) : la perceuse à colonne et ses copeaux, l'imprimante 3D et ses couches | `_generation/essais_predits/ep-lampadaire-trou.ep` |
