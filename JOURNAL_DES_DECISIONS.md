@@ -42489,3 +42489,25 @@ verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.
 **Non exécuté** : la voix (Piper) ; un vrai téléphone.
 
 **Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
+
+## 05/12/2026 (soir) — Skill `session-autonome` : le mandat permanent de Pascal, écrit une fois pour toutes (transversal : `.claude/skills`, `CLAUDE.md`, `SKILLS_AUDIT.md`)
+
+**La demande.** Pascal, à la session qui met en œuvre l'audit « Ultra-premium total » (17 h 36) : « lis
+CHANTIERS_EN_COURS.md sur la branche relais avant de commencer et continue. Tu as carte blanche pour les fusions et les
+décisions. Continue et termine tout ce que tu as décidé. » (17 h 38) : « Tu pourras y toucher après que la tâche de la
+session en question a terminé la sienne. » (17 h 40) : « Crée-toi un skill pour tout cela, ainsi je n'aurai pas à te le
+redemander. »
+
+**Ce qui est fait.** Un skill de dépôt, `.claude/skills/session-autonome/SKILL.md`, en cinq parties : lire et réserver à
+l'ouverture (n°383) ; la carte blanche — décider sans s'arrêter, écrire chaque décision au journal avec la formule
+« décision prise sur la carte blanche du 05/12/2026 », fusionner soi-même une PR transversale quand ses preuves sont
+vertes (`gh api … /merge`) ; terminer ce qui a été décidé, ou l'écrire là où la session suivante le trouvera ; les
+fichiers réservés, touchés seulement quand la ligne de l'autre session est « fini » (`chantiers_en_cours.py --verifier`
+ignore déjà les lignes finies) ; la fin de session. `CLAUDE.md` le rappelle en tête, pour toute session qui ouvre le
+dépôt.
+
+**Ce que la carte blanche ne couvre pas, écrit dans le skill** : réécrire l'historique de `main` ou forcer une poussée,
+supprimer la branche ou la PR d'une autre session, toucher `.github/` et les réglages du dépôt, publier hors du dépôt,
+dépenser, mettre la voix de Pascal en ligne. Ces gestes ne se défont pas d'une PR : ils restent à Pascal.
+
+**Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md` (créé), `CLAUDE.md`, `SKILLS_AUDIT.md`, ce journal.
