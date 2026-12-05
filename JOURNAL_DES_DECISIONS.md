@@ -42577,3 +42577,27 @@ Lexique : `vocabulaire_3e_C1.5.json` (huit mots de la séance 3) et un lien « L
 **Ce qui a été touché (n°302).** 3e_C1.5 : page, `_generation/ce_que_coute_une_video/` (fiche, dessin, voix,
 planche), `Audio/video_coute_etape1…9`, `vocabulaire_3e_C1.5.json`, lexique, `SOURCES_MEDIAS.md` ; `nouveautes.json`,
 ce journal, index et audit régénérés.
+
+## 05/12/2026 — Synthèses sur deux pages, thème 2 : 3e_C5.1, 4e_C6.1, 4e_C6.2 (n°316)
+
+**Pourquoi.** Relevé du 05/12/2026 sur les 69 synthèses élève du site (`mesurer_impression.py`, police du conteneur et
+`--police 'Liberation Sans'`) : 26 s'impriment sur trois pages ou plus, contre deux pour la n°316. Pascal avait accepté le
+03/12 « un petit lot pour les ramener à 2 pages » pour quatre d'entre elles ; la même méthode passe aux 26, une PR par
+thème (réservé dans `CHANTIERS_EN_COURS.md`, branche `relais`). Ici, les trois du thème 2.
+
+**La méthode** (skill `synthese-vulgarisee`) : raccourcir, jamais réduire — corps, interligne, marges et images
+inchangés ; seules les phrases dont la dernière ligne ne portait qu'un ou deux mots sont resserrées ; aucune notion,
+aucune case, aucun mot du lexique retiré.
+- `3e_C5.1` : la carte 1, deux définitions du lexique (impression 3D, indice de réparabilité).
+- `4e_C6.1` : la carte 7, un « À retenir » (partie 5), six définitions du lexique (« retour arrière » : « revenir à la
+  sauvegarde »).
+- `4e_C6.2` : deux « À retenir » et un piège (parties 1 et 3), cinq définitions du lexique (les deux chaînes, en
+  parallèle : « elle mesure et décide », « elle agit »).
+
+**Mesuré.** Deux pages dans les deux polices, aucun titre seul en bas de page : `3e_C5.1` 96 / 96 % et 96 / 96 %,
+`4e_C6.1` 89 / 94 % et 89 / 90 %, `4e_C6.2` 95 / 94 % et 96 / 89 % (pages 1 et 2). Les contrôles de la liste du skill
+(`controle_liens`, `controle_unites`, `controle_sigles`, `controle_sigles_expliques`, `controle_hierarchie`,
+`controle_regles_visibles`, `controle_loupe`, `controle_lexique_a_jour`, `controle_jetons_couleurs`, `audit_aeration.py
+--strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
+
+**Touché (n°302).** Thème 2 : ces trois synthèses ; ce journal, l'index et l'audit régénérés.
