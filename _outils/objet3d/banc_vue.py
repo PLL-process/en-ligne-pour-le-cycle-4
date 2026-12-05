@@ -8,7 +8,9 @@ ici, écrit une fois (généralisé des bancs du vélo-cargo et du presse-papier
     sys.path.insert(0, str(DEPOT / "_outils" / "objet3d"))
     from banc_vue import Banc
     b = Banc()
-    b.modele(GLB, ["bac", "sonde"], PAGE, "jd3d")       # le modèle, sa copie en base64, les deux affiches
+    g = b.modele(GLB, ["bac", "sonde"], PAGE, "jd3d")   # le modèle, sa copie en base64, les deux affiches
+    b.couleurs(g, {"sonde": "#61dafb"})                   # la couleur de la fonction (n°120)
+    b.coupe_traverse(g, PAGE, "jd3d", ["sonde"])          # la coupe de départ tranche ce qu'elle doit montrer
     b.t("ma vérification propre", condition, "détail")
     b.vue(PAGE, "jd3d", "jd3dVolet", pastilles=6)         # la page dans Chromium, en file://, réseau coupé
     sys.exit(b.fin())
@@ -51,6 +53,31 @@ def _figure(page, ident):
     return {"modele": attr("data-o3d-modele"), "global": attr("data-o3d-global"),
             "options": json.loads(attr("data-o3d-options", r"='([^']*)'") or "{}"),
             "large": attr(r"<img[^>]*?\bsrc"), "etroite": attr(r"<source[^>]*?\bsrcset")}
+
+
+def bornes(gltf, noms=None):
+    """Boîte (min, max) des maillages du modèle, ou des pièces `noms` — lue dans les accesseurs POSITION ; les pièces de
+    l'établi n'ont pas de transformation (leurs sommets sont déjà à leur place)."""
+    lo, hi = [1e9] * 3, [-1e9] * 3
+    for nd in gltf["nodes"]:
+        if "mesh" not in nd or (noms and nd.get("name") not in noms):
+            continue
+        dx = nd.get("translation", [0, 0, 0])
+        for pr in gltf["meshes"][nd["mesh"]]["primitives"]:
+            a = gltf["accessors"][pr["attributes"]["POSITION"]]
+            lo = [min(lo[i], a["min"][i] + dx[i]) for i in range(3)]
+            hi = [max(hi[i], a["max"][i] + dx[i]) for i in range(3)]
+    return lo, hi
+
+
+def _etendue(lo, hi, n):
+    v = [sum(c * k for c, k in zip((x, y, z), n)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    return min(v), max(v)
+
+
+def _hexa(lin):
+    s = [12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in lin[:3]]
+    return "#" + "".join(f"{round(max(0, min(1, c)) * 255):02x}" for c in s)
 
 
 class Banc:
@@ -100,6 +127,37 @@ class Banc:
                "objet3d/objet3d.css" in s and "objet3d/objet3d-amorce.js" in s and 'src="' not in
                "".join(re.findall(r'<script[^>]*objet3d/objet3d\.js[^>]*>', s)))
         return gltf
+
+    def couleurs(self, gltf, attendu):
+        """Chaque pièce porte la couleur de sa fonction dans le schéma (n°120, palette n°381) : {pièce: "#rrggbb"}."""
+        mats = gltf.get("materials", [])
+        faux = []
+        for piece, hexa in attendu.items():
+            nd = next((n for n in gltf["nodes"] if n.get("name") == piece and "mesh" in n), None)
+            vues = set()
+            if nd:
+                for pr in gltf["meshes"][nd["mesh"]]["primitives"]:
+                    if "material" in pr:
+                        vues.add(_hexa(mats[pr["material"]].get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1])))
+            proche = any(all(abs(int(v[i:i + 2], 16) - int(hexa[i:i + 2], 16)) <= 2 for i in (1, 3, 5)) for v in vues)
+            if not proche:
+                faux.append((piece, hexa, sorted(vues)))
+        self.t("chaque pièce porte la couleur de sa fonction dans le schéma (n°120)", not faux, str(faux))
+
+    def coupe_traverse(self, gltf, page, ident, pieces):
+        """La coupe de départ (curseur au milieu) tranche bien les pièces qu'elle doit montrer."""
+        f = _figure(page, ident)
+        n = (f or {}).get("options", {}).get("coupe", {}).get("normale")
+        if not self.t("la figure a une coupe", n):
+            return
+        bas, haut = _etendue(*bornes(gltf), n)
+        plan = (bas + haut) / 2
+        rates = []
+        for p in pieces:
+            a, b = _etendue(*bornes(gltf, [p]), n)
+            if not a < plan < b:
+                rates.append((p, round(a, 3), round(b, 3)))
+        self.t(f"la coupe de départ (plan à {plan:.3f}) tranche {', '.join(pieces)}", not rates, str(rates))
 
     # 2 · la vue, dans Chromium
     def vue(self, page, ident, volet, pastilles, largeurs=(1280, 390)):
