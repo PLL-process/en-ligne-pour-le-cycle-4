@@ -3434,6 +3434,15 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<style id="css-cle378-replis">
+/* Passe n°378 (05/12/2026) : ce qui n'est pas utile à la première lecture se replie, sous un titre qui dit quoi. */
+details.erreurs-repliees,details.synthese-repliee{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
+details.erreurs-repliees>summary,details.synthese-repliee>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
+details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+details.erreurs-repliees .erreurs{margin:4px 0 8px}
+.situation-photo.fig-objet img{max-width:460px}
+@media print{details.erreurs-repliees,details.synthese-repliee{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3842,7 +3851,7 @@ body.ms details.epingle{display:none!important}
       <br>Le choix d'un matériau dépend TOUJOURS de l'endroit où vit la pièce.</p>
       <p><b>Exemple :</b> même logique pour un vélo laissé dehors : cadre alu ou acier peint, jamais d'acier nu.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre fonction (« éclairer ») et solution (« LED ») ; croire que le panneau solaire éclaire (il capte !) ; choisir un matériau sans penser au climat.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre fonction (« éclairer ») et solution (« LED ») ; croire que le panneau solaire éclaire (il capte !) ; choisir un matériau sans penser au climat.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> une <b>fonction technique</b> = ce que l'objet doit faire ; une <b>solution technique</b> = l'élément choisi pour le faire. Les <b>matériaux</b> (acier galvanisé, aluminium, polycarbonate, cuivre…) sont choisis selon leur rôle ET leur environnement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider.</div>
   </div>
@@ -4137,7 +4146,7 @@ body.ms details.epingle{display:none!important}
         <p class="agrandir"><a href="Images/cinq_conversions.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
       </figure>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> mettre la batterie en premier (l'énergie vient du SOLEIL) ; croire que la batterie stocke « de l'électricité » telle quelle (elle stocke sous forme chimique) ; oublier que la LED convertit ; inverser le moteur et la génératrice (le moteur fait du mouvement avec du courant, la génératrice du courant avec du mouvement).</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> mettre la batterie en premier (l'énergie vient du SOLEIL) ; croire que la batterie stocke « de l'électricité » telle quelle (elle stocke sous forme chimique) ; oublier que la LED convertit ; inverser le moteur et la génératrice (le moteur fait du mouvement avec du courant, la génératrice du courant avec du mouvement).</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la <b>chaîne d'énergie</b> du lampadaire : <b>convertir</b> (panneau) → <b>alimenter</b> (régulateur, la batterie <b>stocke</b> en branche) → <b>distribuer</b> (interrupteur commandé) → <b>convertir</b> (LED). À chaque étape on sait dire la <b>nature</b> de l'énergie : lumineuse, électrique, chimique.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5.</div>
   </div>
@@ -4306,7 +4315,7 @@ body.ms details.epingle{display:none!important}
       <p><b>c)</b> SI <b>nuit</b> ET <b>passe</b> → pleine puissance ; nuit sans passage → <b>veille</b>.</p>
       <p><b>Le lien avec la séance 2 :</b> la chaîne d'information COMMANDE la chaîne d'énergie (la flèche verte du schéma) : les capteurs et la carte décident, l'énergie exécute. C'est ça, un objet « intelligent ».</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le capteur décide (il ne fait que mesurer) ; répondre « pleine puissance » pour jour+passage (la règle vérifie D'ABORD la nuit) ; confondre chaîne d'information et chaîne d'énergie.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le capteur décide (il ne fait que mesurer) ; répondre « pleine puissance » pour jour+passage (la règle vérifie D'ABORD la nuit) ; confondre chaîne d'information et chaîne d'énergie.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la <b>chaîne d'information</b> : <b>ACQUÉRIR</b> (capteurs) → <b>TRAITER</b> (carte + règle SI…ALORS) → <b>COMMUNIQUER</b> (ordre envoyé à l'interrupteur de la LED). Elle commande la chaîne d'énergie : c'est elle qui rend l'objet « intelligent ».</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète.</div>
   </div>
@@ -4423,7 +4432,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Pourquoi c'est puissant :</b> avec 5 descripteurs bien choisis, la mairie surveille tout le parc depuis un bureau — et pourrait le faire pour 600 lampadaires aussi facilement que pour 6. Les descripteurs sont le « plan de rangement » des données.</p>
       <p><b>Lien futur :</b> en 3e, tu retrouveras ces tables pour la station météo (48 h de mesures) — mêmes règles, plus de données !</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre L3 (batterie faible mais fonctionne) et L5 (LED morte : priorité !) ; choisir un descripteur avec des espaces ; confondre ligne (un objet) et colonne (une caractéristique).</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre L3 (batterie faible mais fonctionne) et L5 (LED morte : priorité !) ; choisir un descripteur avec des espaces ; confondre ligne (un objet) et colonne (une caractéristique).</div></details>
     <div class="retenir"><b>📌 À retenir :</b> un <b>descripteur</b> = le nom d'une caractéristique (colonne), court, clair, sans espace, avec son unité si besoin. Une <b>ligne</b> décrit UN objet complet. Bien décrits, des objets se surveillent, se trient et se comparent facilement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 7 réponses justes sur 7.</div>
   </div>
@@ -4533,7 +4542,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Version 🅰/🅱 :</b> dans Filius, construis ce réseau (3 PC + switch + serveur) et fais s'envoyer des messages — tu VERRAS les données circuler.</p>
       <p><b>Ouverture :</b> nos lampadaires aussi peuvent rejoindre un réseau (c'est comme ça que la mairie reçoit leur table chaque soir !) — et en 3e, tu verras comment l'information sort du réseau local vers Internet.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et borne Wi-Fi ; croire que « Wi-Fi » = « Internet » (le Wi-Fi est juste l'accès sans fil AU réseau local) ; oublier que l'imprimante est aussi un terminal.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et borne Wi-Fi ; croire que « Wi-Fi » = « Internet » (le Wi-Fi est juste l'accès sans fil AU réseau local) ; oublier que l'imprimante est aussi un terminal.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> un <b>réseau local</b> = des <b>terminaux</b> (PC, tablettes, imprimantes) reliés par un <b>commutateur</b> (câbles) et une <b>borne Wi-Fi</b> (sans fil), souvent avec un <b>serveur</b> qui stocke pour tous.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
@@ -4608,7 +4617,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Justification attendue :</b> pour livrer un message au BON appareil, le réseau doit pouvoir le désigner sans ambiguïté — donc chaque terminal a un nom/une adresse UNIQUE. Deux identiques = le réseau ne peut plus choisir.</p>
       <p><b>En vrai :</b> cette identification unique existe : c'est l'adresse (tu la verras de près en 4e et en 3e). Ton jeu d'enveloppes reproduit exactement le travail du commutateur.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> sur un réseau, chaque terminal a une <b>identification unique</b> (nom, adresse). Sans elle : impossible de livrer les messages — comme un courrier sans adresse. Deux identiques = <b>conflit</b>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes + une justification claire sur l'unicité.</div>
   </div>
@@ -4794,9 +4803,10 @@ body.ms details.epingle{display:none!important}
       <div><b>Objectif :</b> réutiliser TOUTES les notions sur un objet jamais étudié.</div>
       <div><b>Compétences :</b> 5e_C4.1 → C4.5 + C4.7 (bilan).</div>
       <div><b>Production attendue :</b> 6 réponses, sans rouvrir les corrections.</div>
-      <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
+      <div><b>Ressources :</b> uniquement l'énoncé et son dessin — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> le collège installe une sonnette connectée au portail : bouton + petite caméra, alimentée par pile, reliée en Wi-Fi ; quand on appuie, la sonnerie retentit à la vie scolaire et l'image s'affiche. Réponds sans regarder les activités précédentes.</div>
+    <div class="consigne"><b>Consigne :</b> regarde la sonnette connectée que le collège installe au portail. <br>Quand on appuie, la sonnerie retentit à la vie scolaire, et l'image de la caméra s'affiche sur l'écran. <br>Réponds sans regarder les activités précédentes.</div>
+    <figure class="situation-photo fig-objet"><img src="Images/sonnette_du_portail.svg" width="560" height="580" alt="En haut, le portail du collège et, sur son pilier, la sonnette : une petite caméra en haut, une pile dans le boîtier, un bouton en bas. De la sonnette partent des ondes : le Wi-Fi. En bas, le bureau de la vie scolaire, avec la sonnerie et un écran qui affiche l'image de la caméra."></figure>
     <div class="exo">
       <fieldset class="qcm-groupe" id="e7_1" data-melange="1">
   <legend>FONCTION « prévenir la vie scolaire » : quelle est la SOLUTION ?</legend>
@@ -4854,7 +4864,7 @@ body.ms details.epingle{display:none!important}
       <br>La sonnette rejoint le réseau par <b>la borne Wi-Fi</b>, avec un nom unique.</p>
       <p><b>Bilan :</b> tu viens d'analyser un objet inconnu avec TOUS les outils de la séquence — fonctions, chaînes, matériaux, réseau. C'est exactement ce que le conseil du collège demandait pour le lampadaire !</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> dire que la pile « décide » ; oublier que le son est une énergie ; choisir le matériau sans penser à la pluie ; brancher la sonnette « directement au serveur ».</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> dire que la pile « décide » ; oublier que le son est une énergie ; choisir le matériau sans penser à la pluie ; brancher la sonnette « directement au serveur ».</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la démarche marche pour TOUT objet technique : fonctions → solutions, chaîne d'énergie (+ natures), chaîne d'information, matériaux selon l'environnement, place dans le réseau.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6/6 sans avoir rouvert les corrections.</div>
   </div>
@@ -4862,6 +4872,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
+  <details class="synthese-repliee"><summary>📖 Ouvre-la pour relire ce qu'il faut retenir (5 notions et leurs mots en anglais)</summary>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 7.</p>
   <h4 aria-level="3">1. Fonctions, solutions, matériaux (activités 1 et 7)</h4>
   <p><b>Fonction technique</b> = ce que l'objet doit faire. <br><b>Solution technique</b> = l'élément choisi pour le faire. <br>Le <b>diagramme FAST</b> les range de gauche à droite : vers la droite, il répond à « comment ? » (la solution) ; vers la gauche, à « pourquoi ? » (la fonction, jusqu'à la fonction d'usage). <br>Les <b>matériaux</b> se choisissent selon le rôle ET l'environnement (acier galvanisé contre les embruns, aluminium léger, polycarbonate transparent et solide, cuivre conducteur).</p>
@@ -4875,13 +4886,15 @@ body.ms details.epingle{display:none!important}
   <p><b>Terminaux</b> + <b>commutateur</b> (filaire) + <b>borne Wi-Fi</b> (sans fil) + <b>serveur</b>. <br>Chaque terminal a une <b>identification unique</b> — sans elle, impossible de livrer les messages (jeu du courrier !).</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">fonction = function</span><span class="tag">solution = solution</span><span class="tag">énergie = energy</span><span class="tag">batterie = battery</span><span class="tag">capteur = sensor</span><span class="tag">réseau = network</span><span class="tag">sans fil = wireless</span><span class="tag">serveur = server</span></p>
+  </details>
 </section>
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
   <p>Un objet nouveau&nbsp;: <b>la fontaine à eau de la cour</b>. Tu approches ta gourde du bec&nbsp;: l'eau coule, et un voyant vert s'allume.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
-  <p>Ce qu'elle contient&nbsp;: un détecteur de présence près du bec, une petite carte programmée, un voyant vert, une prise branchée au secteur avec un bloc d'alimentation, un relais, une pompe, et le tuyau qui mène l'eau au bec.</p>
+  <p>Ce qu'elle contient&nbsp;: regarde le dessin, ouvert sur l'intérieur de la fontaine.</p>
+  <figure class="situation-photo fig-objet"><img src="Images/fontaine_de_la_cour.svg" width="760" height="680" alt="La fontaine à eau de la cour, ouverte sur son intérieur. Sous le bec, un détecteur de présence ; sur la colonne, un voyant vert. Dans la colonne : une petite carte programmée, un relais, une pompe, et le tuyau qui monte de la pompe jusqu'au bec. L'eau coule du bec dans une gourde. En bas, la fontaine est branchée par un câble à un bloc d'alimentation, lui-même branché à une prise du secteur."></figure>
   <p><label for="bs_5e_C4_1_1"><b>1.</b> Écris la chaîne d'information de la fontaine&nbsp;: pour chaque fonction (acquérir, traiter, communiquer), le composant qui la réalise, et ce qu'il fait.</label></p>
   <textarea id="bs_5e_C4_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -5545,7 +5558,7 @@ let ouvertEnImpression = null;
 window.addEventListener("beforeprint", ()=>{ const v=document.getElementById("ouverture"); if(v){ ouvertEnImpression=v.open; v.open=true; } });
 /* Révision du 11/11/2026 : ce qui est replié à l'écran (Bonus, erreurs fréquentes, synthèse) s'ouvre pour l'impression. */
 (function(){
-  var replis = "details.bonus-replie, details.erreurs-repliees", etats = null;
+  var replis = "details.bonus-replie, details.erreurs-repliees, details.synthese-repliee", etats = null;
   function ouvrir(){ etats = []; document.querySelectorAll(replis).forEach(function(d){ etats.push([d, d.open]); d.open = true; }); }
   function refermer(){ if (!etats) return; etats.forEach(function(e){ e[0].open = e[1]; }); etats = null; }
   window.addEventListener("beforeprint", ouvrir); window.addEventListener("afterprint", refermer);
@@ -7313,5 +7326,247 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 }); });
 })();
 </script>
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="../../../../">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->
 </body>
 </html>

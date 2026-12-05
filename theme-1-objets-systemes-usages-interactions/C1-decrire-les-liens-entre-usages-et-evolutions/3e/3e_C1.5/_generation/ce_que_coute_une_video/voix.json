@@ -1,0 +1,75 @@
+{
+ "commentaire": "La voix de l'animation « Ce que coûte une vidéo regardée à Fort-de-France » : celle des autres animations par scènes et des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : « CO₂ » s'écrit « cé o deux », « 80 % » s'écrit « 80 pour cent », « box » s'écrit « boxe » (voyelle anglaise sinon), « Hexagone » s'écrit « Hexagonne » (sinon un o fermé). Générateur : _outils/animation_scenes/voix.py. À l'étape 4, la question est coupée en deux phrases pour la voix (sinon 200 mots par minute). À l'étape 8, l'énumération des gestes est coupée en phrases dans « envoye », séparées par une pause de 450 ms (« pause » ; Pascal, 05/12/2026 à 18 h : « Trop rapide ») : 137 → 119 mots par minute, mêmes réglages de voix.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "verification": "les deux empreintes recalculées le 05/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json) ; le script refuse une autre empreinte"
+ },
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "chaine_audio": {
+  "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+  "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+  "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+  "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+ },
+ "prises": {
+  "etat": "Produites le 05/12/2026, écoutées et validées par Pascal le 05/12/2026 : étapes 1 à 7 et 9 à 17 h 49 (« Voix : validée »), sur le fichier d'écoute qui enchaîne les neuf étapes ; étape 8, refaite avec des pauses de 450 ms entre les gestes après un « Trop rapide » (18 h), validée à 18 h 22 (« Validée »).",
+  "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "À Fort-de-France, tu regardes une vidéo sur ton téléphone. Pour toi, trois machines travaillent : ton téléphone, le réseau et un centre de données."
+  },
+  {
+   "n": 2,
+   "dit": "Les images partent d'un centre de données : un bâtiment rempli d'ordinateurs, les serveurs. Elles traversent le réseau, parfois dans un câble sous l'océan, puis passent par une antenne jusqu'à ton téléphone."
+  },
+  {
+   "n": 3,
+   "dit": "Les serveurs tournent jour et nuit, et il faut les refroidir. Les antennes et les câbles restent allumés. Ton téléphone se recharge. Or, produire de l'électricité émet souvent du CO₂, le dioxyde de carbone, qui réchauffe le climat.",
+   "envoye": "Les serveurs tournent jour et nuit, et il faut les refroidir. Les antennes et les câbles restent allumés. Ton téléphone se recharge. Or, produire de l'électricité émet souvent du cé o deux, le dioxyde de carbone, qui réchauffe le climat."
+  },
+  {
+   "n": 4,
+   "dit": "Sur toute la vie de ton téléphone, qu'est-ce qui émet le plus de CO₂ ? Choisis ta réponse avant de continuer.",
+   "envoye": "Sur toute la vie de ton téléphone. Qu'est-ce qui émet le plus de cé o deux ? Choisis ta réponse, avant de continuer."
+  },
+  {
+   "n": 5,
+   "dit": "Extraire des métaux dans des mines, fabriquer les puces, assembler : environ 80 % des émissions d'un appareil viennent de sa fabrication, avant même l'achat. L'usage fait le reste.",
+   "envoye": "Extraire des métaux dans des mines, fabriquer les puces, assembler : environ 80 pour cent des émissions d'un appareil viennent de sa fabrication, avant même l'achat. L'usage fait le reste."
+  },
+  {
+   "n": 6,
+   "dit": "La Martinique est une île : son réseau électrique n'est relié à aucun autre. En 2023, 3 kilowattheures sur 4 venaient du fioul, brûlé dans des centrales. Le reste : la biomasse, le soleil, le vent."
+  },
+  {
+   "n": 7,
+   "dit": "Produire un kilowattheure en Martinique émet environ 525 grammes de CO₂. C'est plus que la moyenne du monde, et environ 17 fois plus que dans l'Hexagone, où l'électricité vient surtout du nucléaire et des barrages.",
+   "envoye": "Produire un kilowattheure en Martinique émet environ 525 grammes de cé o deux. C'est plus que la moyenne du monde, et environ 17 fois plus que dans l'Hexagonne, où l'électricité vient surtout du nucléaire et des barrages."
+  },
+  {
+   "n": 8,
+   "dit": "Le geste le plus fort : garder son téléphone longtemps, le faire réparer, ou l'acheter reconditionné. Autres gestes : baisser la définition des vidéos, éteindre complètement la box. Ici, chaque kilowattheure évité épargne 17 fois plus de CO₂ que dans l'Hexagone.",
+   "envoye": "Le geste le plus fort : garder son téléphone longtemps. Le faire réparer. Ou l'acheter reconditionné. Autres gestes : baisser la définition des vidéos. Éteindre complètement la boxe. Ici, chaque kilowattheure évité épargne 17 fois plus de cé o deux que dans l'Hexagonne.",
+   "pause": 450
+  },
+  {
+   "n": 9,
+   "dit": "Une vidéo fait travailler trois machines. La plus grosse part des émissions vient de la fabrication des appareils : on les garde longtemps. En Martinique, l'électricité vient surtout du fioul : chaque kilowattheure émet beaucoup de CO₂.",
+   "envoye": "Une vidéo fait travailler trois machines. La plus grosse part des émissions vient de la fabrication des appareils : on les garde longtemps. En Martinique, l'électricité vient surtout du fioul : chaque kilowattheure émet beaucoup de cé o deux."
+  }
+ ]
+}
