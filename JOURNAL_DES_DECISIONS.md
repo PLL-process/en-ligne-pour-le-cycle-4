@@ -41804,3 +41804,47 @@ correction ; les éditeurs n'y passent pas).
 
 **Touché (n°302)** : `_outils/mode_mission/` (moteur, banc, README) ; le bloc du mode dans les 263 pages des trois
 thèmes. Rien d'autre.
+## 05/12/2026 — SimuLab entre dans le dépôt : un labo dessiné en code, piloté par un essai prédit — le sonar du mBot2 (transversal : `_outils/simulab/`, `_outils/controle_mode_mission.py`, thème 3)
+
+**La demande.** Pascal partage le post de @0xKapri sur SimuLab (16/11/2026 : un skill Claude Code, licence MIT, qui
+fait d'une idée un labo isométrique dessiné en code) et une réponse d'une autre IA qui en tirait trois idées (sonar,
+imprimante 3D, pince à capteur de force). Après vérification (le dépôt GitHub est bien MIT ; l'imprimante et la pince
+ne sont que sur robotips.app, « © 2026 robotips » : rien n'en est repris), Pascal répond « Oui pour tout puis sers-toi
+de SimuLab et des autres pour innover et/ou améliorer les séquences en ajoutant, en améliorant les ou des
+animations ». Ce lot est le pilote : le sonar ; l'imprimante 3D (5ᵉ) et la pince (4ᵉ) suivent dans leurs PR.
+
+**Installé chez Pascal** : SimuLab dans `~/.claude/skills/simulab` (dépendances npm, Python, Chromium de Playwright).
+Deux défauts du paquet corrigés sur son poste : l'en-tête YAML du skill (une description non citée, refusée par
+`npx skills add`) et les chemins `C:\C:\…` des outils sous Windows.
+
+**Le montage** (`_outils/simulab/README.md`). SimuLab dessine pour un grand écran : ses étiquettes tombent sous 3 px
+au téléphone. Le dessin devient donc une page à part (`Images/labo_<nom>.html`), ouverte dans un cadre `?pilote`, et
+l'essai prédit (n°374) le pilote pas à pas par messages ; tout le texte utile (phrases, mesure, code surligné) reste en
+HTML lisible sous le dessin ; une image fixe du dessin complet sert au papier et à la page sans script (n°176). Moteur
+versé : `kit/` et `assets/` (MIT, notice gardée), modifiés pour le mode piloté, la langue, `<main>`/`<h1>`, la règle
+des 16 px au toucher, la mention de licence du dépôt (n°321) ; `tools/build.mjs` réécrit, `tools/image_fixe.mjs`
+neuf. Le mode affiche 3D, la vidéo et le son ne sont pas versés.
+
+**Le labo** : `3e_C9.1`, TP mBot2, séance 2, juste avant l'essai « 14, 15, 16 cm » — **D'où vient le nombre `d` ?**
+Essai 1 : le mur à 20 cm, le son va (20 cm) et revient (20 cm), l'écho après 1 166 µs, 40 ÷ 2 = 20 cm. Essai 2 : le
+seuil passe de 15 à 25 cm, le mur ne bouge pas ; la mesure reste 20 cm, la décision change (`20 < 25` vrai : recul).
+Question écrite : pourquoi diviser par 2, et qui a changé (le programme). Modèle : `_generation/simulab/sonar/model.js`
+(343 m/s à 20 °C ; supposé : air à 20 °C, à 27 °C l'écart est d'environ 1 %). Le robot est un dessin de principe.
+L'essai complète celui des 14, 15, 16 cm sans le refaire (n°208) : l'un fait varier le mur, l'autre le seuil.
+
+**Un contrôle touché.** `controle_mode_mission.py` laisse de côté les pages `labo_*` : un dessin piloté n'a ni écran
+ni exercice à lui.
+
+**Ce qui a été touché (n°302).** `_outils/simulab/` (neuf), `_outils/controle_mode_mission.py`,
+`_outils/essai_predit/README.md`, `_outils/index_complements.json` ; thème 3 : `tp_mbot2_python.html`,
+`_generation/essais_predits/ep-mbot-echo.ep`, `_generation/simulab/sonar/`, `Images/labo_sonar_mbot2.html`,
+`Images/labo_sonar_mbot2_complet.jpg`, `SOURCES_MEDIAS.md` du lot ; `nouveautes.json`, l'audit et l'index régénérés ;
+ce journal.
+
+**Vérifié** : `controle_essai_predit.py` (14 figures) ; `banc_essai_predit.mjs` sur le TP, 1 280 et 390 px, « moins de
+mouvement », rechargement, impression : 2 figures jouées, aucune refusée ; banc du TP 104 / 104 ;
+`controle_page_ouverte.mjs --axe` et `controle_axe.mjs` sur le TP et sur le labo (0 défaut) ; `controle_hors_ligne.mjs`
+(aucun réseau) ; `banc_generique.mjs` du mode mission sur le TP (48 écrans, aucun refus) ; les 57 `controle_*.py`
+comparés à `main` : mêmes refus (`bonus_corrige`, `hierarchie`, `marqueurs`, `sauvegarde_locale`, `sigles_expliques`,
+`unites`), aucun nouveau. Revue des captures à 1 280 et 390 px (aucune étiquette sur une autre).
+**Non vérifié** : un vrai téléphone, Safari ; un vieux poste du collège ; un élève.
