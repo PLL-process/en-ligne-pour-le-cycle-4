@@ -40,6 +40,10 @@ seule, trois lignes, un rappel, un document. Or 38,9 % des élèves entrent en 6
 garde l'accès au texte que les sept exigent ; ses règles (n°377, 379, 380, 381) et les n°331, 342, 375 se rangent sous
 elle. Une neuvième clé devra se justifier contre les huit.
 
+**Côté fabrique, une clé à part (n°383, 05/12/2026)** : elle ne dit pas ce qu'une séquence doit être, mais comment on
+travaille à plusieurs sessions — lire qui touche quoi à l'ouverture (automatique), réserver avant de toucher
+(`_outils/chantiers_en_cours.py`, `CLAUDE.md`). Elle ne compte pas dans la grille sur 100.
+
 **Si la séquence fait programmer dans la page** (C6, C8, C9) : écrire aussi les versions du programme et leur table
 (n°373), les entrées du banc (sous, à, au-dessus de chaque seuil), et où l'élève écrit sa prévision avant d'essayer
 (n°374) — skill `banc-essai-programme`. La n°333 (« une réussite affichée prouve la production réelle ») se range sous

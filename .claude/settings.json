@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" 2>/dev/null; (python3 _outils/chantiers_en_cours.py --ouverture || python _outils/chantiers_en_cours.py --ouverture) 2>/dev/null; exit 0",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

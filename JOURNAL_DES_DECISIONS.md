@@ -72,7 +72,7 @@
 | 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | idem | 🧪 En essai (n°147) — `_outils/audit_densite_lecture.py` (blocs muets), skill `un-visuel-par-ecran` ; départ : 82 % des blocs de 60 mots et plus sans visuel (881 sur 1 068) |
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
-| 383 | Une session dit ce qu'elle prend, et lit ce que les autres ont pris | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine |
+| 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -42345,3 +42345,39 @@ se trouve maintenant dans la séance 4.
 
 **Touché (n°302)** : `4e_C9.1/` — la séquence, son banc, le vocabulaire et le lexique, la fiche pédagogique, le README,
 le manifeste, la synthèse professeur, le rapport de tests ; ce journal.
+
+## 05/12/2026 — La n°383 devient la clé de voûte de la fabrique : à l'ouverture de chaque session, on lit qui touche quoi (réservations et GitHub), et c'est automatique (transversal : `.claude/settings.json`, `CLAUDE.md`, `_outils`)
+
+**La demande.** Pascal, 16 h 14 : « Créer une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche
+relais avant de commencer, ceci dès que possible ou à l'ouverture de session », puis « et bien sûr d'automatiser cela ».
+Deux sessions l'ont reçue en même temps : la session « coordination des sessions » a livré la n°383 et `CLAUDE.md`
+(#1121, vue GitHub : `qui_touche_quoi.py`) ; la session « audit premium » avait ouvert `CHANTIERS_EN_COURS.md` sur la
+branche `relais` (réservations explicites). Plutôt qu'une seconde règle, la n°383 réunit les deux, par accord écrit sur
+#1121 et dans le tableau.
+
+> **Règle d'or n°383 — 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la
+> fabrique).** À l'ouverture, avant tout travail, une session lit les réservations (`CHANTIERS_EN_COURS.md`, branche
+> `relais`) et les lots en cours sur GitHub ; elle réserve ce qu'elle prend — fichiers, séquences, numéros de règle —
+> avant d'y toucher ; elle vérifie avant de livrer qu'aucune autre ligne ne réserve ses fichiers ; elle passe sa ligne
+> à « fini » avec sa PR. *Pourquoi* : le 05/12/2026, deux lots ont pris le même numéro (n°378), une séquence a reçu deux
+> lots en quelques heures, et deux sessions ont reçu la même demande. Les huit clés de voûte disent ce qu'une séquence
+> doit être ; celle-ci dit comment on travaille à plusieurs sans se marcher dessus.
+
+**Automatique.**
+- `.claude/settings.json` : un crochet **SessionStart** lance `_outils/chantiers_en_cours.py --ouverture` à l'ouverture
+  de chaque session Claude Code ouverte dans le dépôt (poste de Pascal compris : `python3`, sinon `python`) ; il ne
+  bloque jamais (sortie 0) et dit « non vérifié » s'il n'a pas pu lire.
+- `_outils/chantiers_en_cours.py` : lit le tableau de `relais` à jour (copie locale si GitHub ne répond pas, signalée),
+  puis lance `qui_touche_quoi.py` ; `--reserver "Session|Chantier|Branche(s)|Réserve|État"` ajoute ou remplace la ligne
+  de la session et pousse sur `relais` (deux essais) ; `--verifier` : sortie 1 si un fichier de la branche est réservé
+  par une autre ligne en cours.
+- `CLAUDE.md` : l'étape 0 (lire, réserver) et la vérification avant de livrer, pour les sessions qui n'ont pas le crochet.
+
+**Vérifié** : `tests_chantiers_en_cours.py` 7/7 (dépôt git jetable avec sa branche `relais` : lecture sans les lignes
+finies, réservation qui remplace sa ligne, champs manquants refusés, conflit vu sur un dossier réservé et pas sur un
+fichier libre, ouverture sans réseau à 0, lecture sans tableau à 2) ; le crochet lancé tel qu'écrit dans
+`.claude/settings.json` : le tableau et la vue GitHub s'affichent, sortie 0.
+**Non exécuté** : le crochet sur le poste Windows de Pascal (règle n°382 : `python` en repli).
+
+**Touché (n°302)** : `.claude/settings.json` (nouveau), `CLAUDE.md`, `_outils/chantiers_en_cours.py` et son banc,
+`_outils/METHODE.md`, ce journal (n°383 au registre). Aucune page élève.

@@ -386,4 +386,4 @@ n°156, n°157, n°158, n°159, n°160, n°161, n°162, n°163, n°164, n°165, 
 | 380 | L'écran montre ce dont il parle, et le mot est posé sur l'image | registre de tête | 72 |
 | 381 | Une couleur dit la même chose sur toutes les pages | registre de tête | 73 |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par fileURLToPath, jamais par .pathname | registre de tête | 74 |
-| 383 | Une session dit ce qu'elle prend, et lit ce que les autres ont pris | registre de tête | 75 |
+| 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | registre de tête | 75 |
