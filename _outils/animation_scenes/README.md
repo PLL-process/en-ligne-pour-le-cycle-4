@@ -66,6 +66,7 @@ ses deux fichiers).
 
 ## Ce qui n'est pas vérifié
 
-- La voix : les prises du 04/12/2026 ne sont pas écoutées. Seule l'écoute de Pascal valide une prise.
+- La voix : les prises du 04/12/2026 ont été écoutées et validées par Pascal le 05/12/2026. Une prise refaite
+  (`voix.py --scene N`) redevient « non écoutée » jusqu'à sa propre écoute.
 - Les étapes autres que la première ne passent pas par `controle_schemas.mjs` : elles se regardent sur la planche.
 - Que l'animation aide l'élève : cela se regarde en classe.
