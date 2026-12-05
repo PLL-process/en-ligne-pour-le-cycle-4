@@ -14,4 +14,12 @@
 .o3d-btn[hidden]{display:none}            /* même piège que l'image : display:block l'emporte sur hidden */
 .o3d-btn:focus-visible{outline:3px solid var(--accent,#61dafb);outline-offset:2px}
 .o3d-aide{font-size:.92em;color:var(--sub,#a9b8d6);margin:0 0 8px}
-@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn{display:none!important}.o3d img{display:block!important}.o3d{aspect-ratio:auto;max-height:none;border:0;background:none}}
+.o3d-coupee .o3d-pastille{display:none}   /* repère parti avec la moitié retirée par la coupe */
+.o3d-coupe{text-align:center;margin:0 0 8px}
+.o3d-coupe .o3d-btn{display:inline-block;margin:0 0 8px}
+.o3d-coupe .o3d-btn[aria-pressed="true"]{border-color:#ffd66b}
+.o3d-curseur{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 6px;font-weight:600}
+.o3d-curseur[hidden]{display:none}
+.o3d-curseur input{width:min(320px,70vw);min-height:44px;accent-color:#ffd66b}
+.o3d-coupe .o3d-aide{text-align:left}
+@media print{.o3d canvas,.o3d-etiquettes,.o3d-btn,.o3d-coupe{display:none!important}.o3d img{display:block!important}.o3d{aspect-ratio:auto;max-height:none;border:0;background:none}}
