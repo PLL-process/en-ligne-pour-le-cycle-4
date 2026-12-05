@@ -3436,11 +3436,12 @@ body.ms details.epingle{display:none!important}
 <!-- chaine-en-ligne : fin -->
 <style id="css-cle378-replis">
 /* Passe n°378 (05/12/2026) : ce qui n'est pas utile à la première lecture se replie, sous un titre qui dit quoi. */
-details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
-details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
-details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible,details.positionnement-replie>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+details.erreurs-repliees,details.synthese-repliee{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
+details.erreurs-repliees>summary,details.synthese-repliee>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
+details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
 details.erreurs-repliees .erreurs{margin:4px 0 8px}
-@media print{details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{display:none}}
+.situation-photo.fig-objet img{max-width:460px}
+@media print{details.erreurs-repliees,details.synthese-repliee{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary{display:none}}
 </style>
 </head>
 <body>
@@ -4802,9 +4803,10 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <div><b>Objectif :</b> réutiliser TOUTES les notions sur un objet jamais étudié.</div>
       <div><b>Compétences :</b> 5e_C4.1 → C4.5 + C4.7 (bilan).</div>
       <div><b>Production attendue :</b> 6 réponses, sans rouvrir les corrections.</div>
-      <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
+      <div><b>Ressources :</b> uniquement l'énoncé et son dessin — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> le collège installe une sonnette connectée au portail : bouton + petite caméra, alimentée par pile, reliée en Wi-Fi ; quand on appuie, la sonnerie retentit à la vie scolaire et l'image s'affiche. Réponds sans regarder les activités précédentes.</div>
+    <div class="consigne"><b>Consigne :</b> regarde la sonnette connectée que le collège installe au portail. <br>Quand on appuie, la sonnerie retentit à la vie scolaire, et l'image de la caméra s'affiche sur l'écran. <br>Réponds sans regarder les activités précédentes.</div>
+    <figure class="situation-photo fig-objet"><img src="Images/sonnette_du_portail.svg" width="560" height="580" alt="En haut, le portail du collège et, sur son pilier, la sonnette : une petite caméra en haut, une pile dans le boîtier, un bouton en bas. De la sonnette partent des ondes : le Wi-Fi. En bas, le bureau de la vie scolaire, avec la sonnerie et un écran qui affiche l'image de la caméra."></figure>
     <div class="exo">
       <fieldset class="qcm-groupe" id="e7_1" data-melange="1">
   <legend>FONCTION « prévenir la vie scolaire » : quelle est la SOLUTION ?</legend>
@@ -4870,7 +4872,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
-  <details class="synthese-repliee"><summary>📖 Ouvre-la pour relire ce qu'il faut retenir (6 notions et leurs mots en anglais)</summary>
+  <details class="synthese-repliee"><summary>📖 Ouvre-la pour relire ce qu'il faut retenir (5 notions et leurs mots en anglais)</summary>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 7.</p>
   <h4 aria-level="3">1. Fonctions, solutions, matériaux (activités 1 et 7)</h4>
   <p><b>Fonction technique</b> = ce que l'objet doit faire. <br><b>Solution technique</b> = l'élément choisi pour le faire. <br>Le <b>diagramme FAST</b> les range de gauche à droite : vers la droite, il répond à « comment ? » (la solution) ; vers la gauche, à « pourquoi ? » (la fonction, jusqu'à la fonction d'usage). <br>Les <b>matériaux</b> se choisissent selon le rôle ET l'environnement (acier galvanisé contre les embruns, aluminium léger, polycarbonate transparent et solide, cuivre conducteur).</p>
@@ -4891,7 +4893,8 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
   <p>Un objet nouveau&nbsp;: <b>la fontaine à eau de la cour</b>. Tu approches ta gourde du bec&nbsp;: l'eau coule, et un voyant vert s'allume.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
-  <p>Ce qu'elle contient&nbsp;: un détecteur de présence près du bec, une petite carte programmée, un voyant vert, une prise branchée au secteur avec un bloc d'alimentation, un relais, une pompe, et le tuyau qui mène l'eau au bec.</p>
+  <p>Ce qu'elle contient&nbsp;: regarde le dessin, ouvert sur l'intérieur de la fontaine.</p>
+  <figure class="situation-photo fig-objet"><img src="Images/fontaine_de_la_cour.svg" width="760" height="680" alt="La fontaine à eau de la cour, ouverte sur son intérieur. Sous le bec, un détecteur de présence ; sur la colonne, un voyant vert. Dans la colonne : une petite carte programmée, un relais, une pompe, et le tuyau qui monte de la pompe jusqu'au bec. L'eau coule du bec dans une gourde. En bas, la fontaine est branchée par un câble à un bloc d'alimentation, lui-même branché à une prise du secteur."></figure>
   <p><label for="bs_5e_C4_1_1"><b>1.</b> Écris la chaîne d'information de la fontaine&nbsp;: pour chaque fonction (acquérir, traiter, communiquer), le composant qui la réalise, et ce qu'il fait.</label></p>
   <textarea id="bs_5e_C4_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -5175,7 +5178,6 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
   </div>
   <h3 id="je-me-positionne">Je me positionne</h3>
   <p>Pour chaque compétence travaillée, coche où tu en es aujourd'hui. <br>Ce n'est pas une note&nbsp;: c'est ce que tu sais faire, et ce qu'il te reste à revoir. <br>Ton choix est enregistré avec ton travail.</p>
-  <details class="positionnement-replie"><summary>🎯 Coche où tu en es, compétence par compétence (8 lignes) — ouvre quand ton bilan est écrit</summary>
   <fieldset class="qcm-groupe positionnement" id="pos_c41">
     <legend>5e_C4.1 — associer une solution à chaque fonction technique&nbsp;: où en suis-je ?</legend>
     <div class="qcm-option"><input type="radio" name="pos_c41" id="pos_c41_1" value="insuffisante"><label for="pos_c41_1">🔴 Maîtrise insuffisante — je confonds encore fonction et solution</label></div>
@@ -5232,7 +5234,6 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
     <div class="qcm-option"><input type="radio" name="pos_c48" id="pos_c48_3" value="satisfaisante"><label for="pos_c48_3">🟢 Maîtrise satisfaisante — je justifie qu'une identification unique est nécessaire pour livrer</label></div>
     <div class="qcm-option"><input type="radio" name="pos_c48" id="pos_c48_4" value="tres-bonne"><label for="pos_c48_4">⭐ Très bonne maîtrise — je prédis ce que donnent deux adresses identiques, et je l'ai vérifié</label></div>
   </fieldset>
-  </details>
 </section>
 
 <section class="card" style="text-align:center">
@@ -5557,7 +5558,7 @@ let ouvertEnImpression = null;
 window.addEventListener("beforeprint", ()=>{ const v=document.getElementById("ouverture"); if(v){ ouvertEnImpression=v.open; v.open=true; } });
 /* Révision du 11/11/2026 : ce qui est replié à l'écran (Bonus, erreurs fréquentes, synthèse) s'ouvre pour l'impression. */
 (function(){
-  var replis = "details.bonus-replie, details.erreurs-repliees, details.synthese-repliee, details.positionnement-replie", etats = null;
+  var replis = "details.bonus-replie, details.erreurs-repliees, details.synthese-repliee", etats = null;
   function ouvrir(){ etats = []; document.querySelectorAll(replis).forEach(function(d){ etats.push([d, d.open]); d.open = true; }); }
   function refermer(){ if (!etats) return; etats.forEach(function(e){ e[0].open = e[1]; }); etats = null; }
   window.addEventListener("beforeprint", ouvrir); window.addEventListener("afterprint", refermer);

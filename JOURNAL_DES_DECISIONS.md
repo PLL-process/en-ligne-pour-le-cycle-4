@@ -42489,3 +42489,49 @@ verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.
 **Non exécuté** : la voix (Piper) ; un vrai téléphone.
 
 **Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
+
+## 05/12/2026 — 5e_C4.1, le lampadaire intelligent : moins à lire, plus à voir et à entendre (n°378, thème 2)
+
+**Le cadre.** Pascal, 05/12/2026 : « continue et termine », carte blanche pour les fusions ; la vague n°378 se prend
+séquence par séquence (`docs/chantiers/VAGUES_CLE_378.md`). Cette session a réservé la famille du lampadaire
+(`5e_C4.1`, `5e_C5.1`, `5e_C6.1`) sur le relais (n°383).
+
+**Fait, sans rien retirer.**
+- Les sept « ⚠ Erreurs fréquentes » sont dans un volet titré (le motif du pilote 4e_C9.1, #1113).
+- La « 📝 Synthèse de la séquence » de la clôture garde son titre ; son contenu (5 notions, les mots en anglais) se
+  déplie. Les volets s'ouvrent à l'impression.
+- **Deux dessins remplacent deux phrases-listes (n°380)** : la fontaine à eau du billet de sortie, ouverte sur son
+  intérieur, et la sonnette connectée du réinvestissement (`Images/fontaine_de_la_cour.svg`,
+  `Images/sonnette_du_portail.svg`, SVG originaux CC0). Les mots sont ceux de l'énoncé, posés au bout d'un trait ; aucun
+  ne dit une fonction ni une énergie ; couleurs d'objet neutres (n°381), texte d'au moins 13 px à 390 px. L'épinglé du
+  contexte (n°375) les reprend tout seul (« 📌 Revoir le document et la consigne »).
+
+**Essayé et défait** : replier le positionnement de la clôture. `controle_squelette.mjs` le refuse (n°306, D2 : la
+clôture se voit à la dernière séance) ; il reste visible.
+
+**Mesures** (`mesurer_charge.mjs`, mots visibles à 390 px), avant → après : S1 1 345 → 1 322 · S2 1 116 → 1 067 ·
+S3 723 → 697 · S4 502 → 478 · S5 713 → 657 · **S6 2 582 → 2 263**. Blocs de 60 mots et plus sans visuel : 17 → 14 (les
+14 jugés : reprises, bilan, orientation, la chaîne à compléter dessinée par script, la table des données, les en-têtes
+des ateliers FAST engendrés).
+
+**Ce qui reste, et pourquoi.**
+1. **La séance 6 reste à 2 263 mots.** Ses activités annoncent 48 minutes (reprise 3, chaînes de mémoire 5, FAST 10,
+   sonnette 25, billet 5) : la n°378 ne la découpe pas (elle découpe au-delà de 55 minutes). Ce qui pèse : l'atelier FAST
+   incrusté (~700 mots, engendré par `theme-1…/ateliers-representations/_generation/incrustations.py`, n°283) et la
+   clôture (bilan et huit positionnements, ~550 mots, qui doivent rester visibles). La ramener sous 1 200 demande soit
+   une **séance 7 « billet, bilan, QCM »** (une semaine de plus au classeur de 5e), soit d'alléger les ateliers
+   incrustés dans leur générateur (lot transversal, toutes les séquences qui les portent) : **décision de Pascal**.
+2. **La séance 1 reste à 1 322 mots**, dont ~150 sur le dessin du FAST et 47 dans la note « 🌳 Ces exercices viennent
+   de l'atelier… », engendrée elle aussi.
+3. **La voix des consignes (n°379)** : 16 consignes, aucune avec 🔊. Piper et son modèle validé sont sur le poste de
+   Pascal (skill `voix-consignes`) : `python3 _outils/voix_consignes/generer.py` les fera, avec les autres pages.
+
+**Vérifié** : `tests_cle378_5e_C4.1.py` (neuf) 9 / 9, et il sait échouer (7 / 9) ; `tests_5e_C4.1-C4.8_sequence.mjs`
+71 / 71 ; `tests_regle_311_5e_C4.1.mjs` 34 / 34 ; `tests_lampadaire_3d.py` 29 / 29 ; `tests_5e_C4.1-C4.8_qcm.mjs` 25 / 25 ;
+contrôles squelette, page ouverte, élève qui ne lit pas, aération --strict, impression, débordement, tactile, palette,
+mode mission, médias, licence : verts. Captures avant / après à 390 px (billet, sonnette) et à 1 280 px (billet),
+regardées.
+**Non exécuté** : un vrai téléphone ; la voix.
+
+**Touché (n°302)** : `5e_C4.1/` — la séquence, deux SVG, un banc neuf, l'aide `_ouvrirVolets` du banc de la séquence
+inchangée au final, les sources, le rapport, deux captures ; ce journal.

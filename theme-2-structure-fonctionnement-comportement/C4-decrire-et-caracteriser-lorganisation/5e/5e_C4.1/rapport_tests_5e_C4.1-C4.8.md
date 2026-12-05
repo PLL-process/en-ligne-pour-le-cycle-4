@@ -205,3 +205,29 @@ posée sur la face du socle). Captures avant/après à 390 px dans `_generation/
 (`Films/lampadaire_3d_sans_numeros.*`, `Images/lampadaire_3d_sans_numeros.jpg`), posée dans 5e_C5.1 et 5e_C6.1 ; aucune
 page de ce lot ne l'affiche. Le film de ce lot n'a pas été réencodé. `python3 tests_lampadaire_3d.py` rejoué après le
 changement des deux scripts : **29 / 29** (04/12/2026).
+
+## 05/12/2026 — Passe n°378 « Moins à lire, plus à voir et à entendre »
+
+Branche `fable/theme-2/cle378-lampadaire-c41`, partie de `main` du 05/12/2026 ; Chromium, 390 et 1 280 px.
+
+**Ce qui change à l'écran** : les sept « ⚠ Erreurs fréquentes » passent dans un volet titré (le motif du pilote
+4e_C9.1) ; la « 📝 Synthèse de la séquence » garde son titre, son contenu se déplie ; le billet de sortie montre la
+fontaine (dessin légendé à la place de la phrase-liste) ; la sonnette du réinvestissement est dessinée. Le
+positionnement reste visible : `controle_squelette.mjs` l'exige à la dernière séance (n°306, D2), un premier essai
+qui le repliait a été refusé et défait. Rien n'est retiré ; à l'impression, les volets s'ouvrent.
+
+**Mesures** (`mesurer_charge.mjs`, mots visibles à 390 px), avant → après : S1 1 345 → 1 322 · S2 1 116 → 1 067 ·
+S3 723 → 697 · S4 502 → 478 · S5 713 → 657 · **S6 2 582 → 2 263**. Blocs de 60 mots et plus sans visuel
+(`audit_densite_lecture.py`) : 17 / 23 → 14 / 22 ; les 14 restants, jugés : cinq reprises « sans regarder » et le bilan
+(réflexion), trois blocs d'orientation hors séance, la chaîne à compléter de la séance 3 (dessinée par script : l'outil
+ne la voit pas), la table des lampadaires (séance 4), les deux en-têtes des ateliers FAST incrustés (engendrés).
+
+**Bancs** : `tests_cle378_5e_C4.1.py` (neuf) **9 / 9**, et il sait échouer (synthèse ouverte, dessin retiré : 7 / 9) ;
+`tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71 ; `tests_regle_311_5e_C4.1.mjs` 34 / 34 ; `tests_lampadaire_3d.py` 29 / 29 ;
+`tests_5e_C4.1-C4.8_qcm.mjs` 25 / 25. **Contrôles** verts : squelette, page ouverte, élève qui ne lit pas, aération
+(--strict), impression, débordement, tactile, palette, mode mission (site), médias, licence.
+Captures avant / après à 390 px dans `_generation/captures_cle378/` (billet de sortie, sonnette), regardées, et le
+billet à 1 280 px.
+
+**Non fait** : la voix des consignes (n°379) — Piper et son modèle validé ne sont que sur le poste de Pascal ; la séance 6
+reste à 2 263 mots (voir le journal) ; un vrai téléphone.
