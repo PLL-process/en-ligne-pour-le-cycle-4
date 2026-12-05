@@ -41805,18 +41805,20 @@ correction ; les éditeurs n'y passent pas).
 **Touché (n°302)** : `_outils/mode_mission/` (moteur, banc, README) ; le bloc du mode dans les 263 pages des trois
 thèmes. Rien d'autre.
 
-## 05/12/2026 — Pour les élèves qui lisent mal : la densité de lecture (n°377, en essai), la voix des consignes, une veille qui installe (transversal)
+## 05/12/2026 — Pour les élèves qui lisent mal : la densité de lecture par écran (n°377, en essai), la voix des consignes, une veille qui installe (transversal)
 
 **La demande.** Pascal a demandé un audit « immédiat et complet » pour rendre les séances « ultra premium », puis :
 « je te laisse carte blanche » et « installe automatiquement ce qui se doit et ce qui sera nécessaire à l'avenir ».
 Le rapport d'audit est un document Claude Docs (« Audit premium du site Cycle 4 — décembre 2026 »).
 
 **Le constat** (60 séquences, `_outils/audit_densite_lecture.py`) : les phrases sont courtes (8 mots en médiane), mais
-l'élève a **898 mots visibles par séance** en médiane ; 140 séances sur 175 dépassent 600 mots, 71 dépassent 1 000 ;
-45 % des blocs dépassent 150 mots. La voix naturelle n'existe que dans trois pilotes (5e_C1.1, 5e_C3.1, 5e_C4.1).
+l'élève a **898 mots visibles par séance** en médiane, et 48 séances sur 175 dépassent encore le repère du 08/11/2026
+(1 200 mots, `revision-sequence`, `mesurer_charge.mjs`) ; surtout, **45 % des blocs dépassent 150 mots**, et le mode
+mission en fait des écrans. La voix naturelle n'existe que dans trois pilotes (5e_C1.1, 5e_C3.1, 5e_C4.1).
 
 > **Règle d'or n°377 (en essai) — L'élève lit moins d'un coup.** Un écran (un bloc du mode mission) montre au plus
-> 150 mots visibles, une séance au plus 600 ; le reste est replié, mis en image ou dit par la voix des consignes.
+> 150 mots visibles ; le reste est replié, mis en image ou dit par la voix des consignes. Le repère par séance reste
+> celui du 08/11/2026 : 1 200 mots visibles.
 > Le fond ne bouge pas : corrections exhaustives, contexte et schéma sous les yeux (n°331), lexique.
 
 Mesurée chaque semaine par l'audit hebdomadaire (`--muet`), elle ne refuse rien tant qu'elle est en essai ; elle
@@ -41832,7 +41834,7 @@ devient un contrôle après le pilote, si Pascal le confirme.
   `education-agent-skills` : idées seulement ; rien de neuf du côté des skills design).
 
 **Choix faits sur la carte blanche.** Premier pilote : l'allègement de la séance 2 de 4e_C9 jardin programmé, la plus
-lourde (2 696 mots visibles). Second : la voix des consignes de 5e_C3.1, où la voix du vélo-cargo existe déjà.
+lourde (2 696 mots visibles, plus du double du repère). Second : la voix des consignes de 5e_C3.1, où la voix du vélo-cargo existe déjà.
 
 **La veille hebdomadaire installe désormais.** Une idée utile trouvée par la veille est réécrite de zéro dans un skill
 ou un outil du dépôt, livrée par sa propre PR et fusionnée quand la garde-périmètre est verte. Le code tiers (scripts,

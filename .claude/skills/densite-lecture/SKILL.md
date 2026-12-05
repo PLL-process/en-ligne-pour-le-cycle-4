@@ -1,13 +1,15 @@
 ---
 name: densite-lecture
-description: Mesurer et alléger la quantité de texte qu'un élève a sous les yeux, par écran et par séance (règle d'or n°377, en essai : 150 mots visibles par bloc, 600 par séance), sans rien retirer du fond. Mesure avec `_outils/audit_densite_lecture.py`. À utiliser en fin de rédaction d'un lot, dans l'audit hebdomadaire, et sur toute séance qui « fait trop de texte ».
+description: Mesurer et alléger la quantité de texte qu'un élève a sous les yeux, écran par écran (règle d'or n°377, en essai : 150 mots visibles par écran du mode mission) et par séance (repère du 08/11/2026 : 1 200 mots), sans rien retirer du fond. Mesure avec `_outils/audit_densite_lecture.py`. À utiliser en fin de rédaction d'un lot, dans l'audit hebdomadaire, et sur toute séance qui « fait trop de texte ».
 ---
 
 # Densité de lecture — moins de texte d'un coup
 
 Beaucoup d'élèves de Pascal lisent mal, même en 3e. Le skill `texte-clair-et-aere` règle la **forme** du texte
 (phrases courtes, une idée par ligne). Celui-ci règle la **quantité** : combien de mots l'élève doit lire avant de
-pouvoir agir. Mesure du 05/12/2026 sur les 60 séquences : 898 mots visibles par séance en médiane, 45 % des blocs
+pouvoir agir. Le repère par séance existe depuis le 08/11/2026 (skill `revision-sequence`, mesuré dans Chromium par
+`_outils/mesurer_charge.mjs`) ; ce skill y ajoute la mesure **par écran**, statique et rapide. Mesure du 05/12/2026
+sur les 60 séquences : 898 mots visibles par séance en médiane, 48 séances sur 175 au-delà de 1 200, 45 % des blocs
 au-delà de 150 mots, alors que les phrases sont déjà courtes (8 mots en médiane).
 
 Les règles d'or du journal priment toujours sur ce skill.
@@ -25,16 +27,18 @@ Le texte **visible** est ce que l'élève a sous les yeux sans rien ouvrir. Le t
 `[hidden]`, corrigés) est compté à part : il ne pèse pas sur la première lecture. Le code et les SVG ne comptent pas.
 Un bloc (`section`, `.card`, `.exercice`) correspond à peu près à un écran du mode mission.
 
-## 2. Repères (n°377, en essai)
+## 2. Repères
 
 | Unité | Repère | Alerte |
 |---|---|---|
-| Bloc ou écran de mission | ≤ 150 mots visibles | > 300 |
-| Séance | ≤ 600 mots visibles | > 1 000 |
+| Bloc ou écran de mission (n°377, en essai) | ≤ 150 mots visibles | > 300 |
+| Séance (repère du 08/11/2026, `mesurer_charge.mjs`) | ≤ 1 200 mots visibles | — |
 | Phrase | consigne ≤ 20 mots, explication ≤ 25 (`texte-clair-et-aere`) | — |
 
 Ordre de grandeur : à l'entrée en 6e, un élève lit 128 mots par minute à voix haute en moyenne, et 38,9 % sont
-« fragiles » ou « à besoins » (DEPP, septembre 2025). 900 mots, c'est 7 minutes de lecture pure pour un lecteur moyen.
+« fragiles » ou « à besoins » (DEPP, septembre 2025). 1 200 mots, c'est 9 minutes de lecture pure pour un lecteur moyen.
+Les deux outils ne comptent pas tout à fait pareil : `mesurer_charge.mjs` lit la page rendue à 390 px, celui-ci lit le
+HTML ; pour une décision sur une séance, la mesure de Chromium fait foi.
 
 ## 3. Alléger, dans cet ordre
 

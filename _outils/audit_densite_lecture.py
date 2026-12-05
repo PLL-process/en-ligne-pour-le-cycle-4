@@ -18,7 +18,8 @@ CE QUE LE SCRIPT COMPTE (Python 3, bibliothèque standard seulement, aucun rése
   · Par unité : mots, phrases (un choix de QCM, une cellule, une ligne de liste ferment une phrase), mots par phrase,
     phrases de plus de 20 mots (plafond d'une consigne) et de plus de 25 (plafond d'une explication), comme dans le
     skill `texte-clair-et-aere` ; un indice de Flesch adapté au français (Kandel et Moles), repère seulement.
-  · Repères n°377 : 150 mots visibles par bloc, 600 par séance.
+  · Repères : 150 mots visibles par bloc (n°377, en essai) ; 1 200 par séance, le repère du 08/11/2026 que mesure
+    aussi `mesurer_charge.mjs` dans Chromium — cet outil-ci, statique et rapide, ajoute la mesure par écran.
 
 CODES DE SORTIE : 0 mesure faite · 1 repère dépassé (avec --strict seulement) · 2 erreur d'usage ou de lecture.
 Règle en essai : sans --strict, le script ne refuse rien (n°277 : un contrôle se trompe dans les deux sens).
@@ -41,7 +42,8 @@ JETONS_REPLIES = {"corrige", "corrigé", "correction", "corrections", "solution"
 CLASSES_BLOC = re.compile(r"\b(card|exercice|activite|activité|mission-ecran|etape|étape)\b", re.I)
 VOYELLES = re.compile(r"[aeiouyàâäéèêëîïôöûùüÿœæ]+", re.I)
 SEUIL_SURVEILLER, SEUIL_LONGUE = 20, 25  # consigne, explication (texte-clair-et-aere)
-REPERE_BLOC, REPERE_SEANCE = 150, 600  # n°377, en essai
+REPERE_BLOC = 150      # n°377, en essai : un écran du mode mission
+REPERE_SEANCE = 1200   # repère du 08/11/2026 (skill revision-sequence, mesurer_charge.mjs)
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THEMES = ("theme-1-objets-systemes-usages-interactions", "theme-2-structure-fonctionnement-comportement",
           "theme-3-creation-conception-realisation-innovations")
@@ -221,10 +223,9 @@ def resume(resultats):
     longues = sum(r["visible"]["phrases_longues"] for r in resultats)
     pc = lambda n, d: round(100 * n / d) if d else 0
     lignes = [
-        "Densité de lecture (n°377, en essai) — %d pages" % len(resultats),
-        "  mots visibles par séance : médiane %d · %d séances sur %d au-delà de %d · %d au-delà de 1 000"
-        % (mediane(seances), sum(x > REPERE_SEANCE for x in seances), len(seances), REPERE_SEANCE,
-           sum(x > 1000 for x in seances)),
+        "Densité de lecture (n°377 en essai : %d mots par écran) — %d pages" % (REPERE_BLOC, len(resultats)),
+        "  mots visibles par séance : médiane %d · %d séances sur %d au-delà de %d (repère du 08/11/2026)"
+        % (mediane(seances), sum(x > REPERE_SEANCE for x in seances), len(seances), REPERE_SEANCE),
         "  mots visibles par bloc : médiane %d · %d %% au-delà de %d · %d %% au-delà de 300"
         % (mediane(blocs), pc(sum(x > REPERE_BLOC for x in blocs), len(blocs)), REPERE_BLOC,
            pc(sum(x > 300 for x in blocs), len(blocs))),
@@ -246,7 +247,7 @@ def main():
     ap.add_argument("--blocs", type=int, default=5, help="nombre de blocs lourds à afficher (défaut 5)")
     ap.add_argument("--strict", action="store_true", help="code 1 si un bloc ou une séance dépasse son repère, ou si une phrase dépasse 25 mots")
     ap.add_argument("--max-mots-bloc", type=int, default=REPERE_BLOC, help="repère de mots visibles par bloc (défaut 150)")
-    ap.add_argument("--max-mots-seance", type=int, default=REPERE_SEANCE, help="repère de mots visibles par séance (défaut 600)")
+    ap.add_argument("--max-mots-seance", type=int, default=REPERE_SEANCE, help="repère de mots visibles par séance (défaut 1 200)")
     a = ap.parse_args()
 
     cibles = a.cibles or [os.path.join(RACINE, t) for t in THEMES]
