@@ -42675,3 +42675,35 @@ de 5e (non modifié) compte une séance de plus pour 5e_C6.1.
 
 **Touché (n°302)** : `5e_C6.1/` — la séquence, son banc (quatre onglets, billet en séance 4), un banc neuf, la fiche
 pédagogique, le manifeste, le rapport, deux captures ; ce journal.
+
+## 05/12/2026 — La famille du lampadaire (5e) passée à la n°378 : bilan de la vague, et une décision (transversal : `docs/chantiers`)
+
+**Fait** (une séquence par PR, toutes fusionnées) : `5e_C4.1` (#1130), `5e_C5.1` (#1132, quatre séances), `5e_C6.1`
+(#1134, quatre séances). `docs/chantiers/SUIVI_CLE_378.md` : les trois lignes passent à « fait », voix à faire.
+
+| Séquence | Séance la plus lourde, avant → après (mots visibles, 390 px) | Blocs muets | Ce qui reste |
+|---|---|---|---|
+| 5e_C4.1 | S6 2 582 → 2 263 | 17 → 14 | S6 au-delà de 1 200 ; la voix |
+| 5e_C5.1 | S3 1 714 → 805 (S4 1 068) | 9 → 10 (une reprise de plus, jugée) | la voix |
+| 5e_C6.1 | S3 1 451 → 646 (S4 965) | 9 → 10 (idem) | la voix |
+
+**Décision prise sur la carte blanche du 05/12/2026** (mandat `session-autonome`) : la question laissée à Pascal dans
+l'entrée « 5e_C4.1, le lampadaire intelligent » est tranchée. **La séance 6 de 5e_C4.1 reste une seule séance** : ses
+activités annoncent 48 minutes et le bilan tient dans le reste ; la n°378 ne découpe qu'au-delà de 55 minutes, et une
+séance 7 « billet, bilan, QCM » coûterait une semaine au classeur de 5e pour quinze minutes d'activité. Ce qui pèse
+encore (~700 mots) est l'atelier FAST incrusté, engendré par
+`theme-1-objets-systemes-usages-interactions/ateliers-representations/_generation/incrustations.py` : l'alléger se fait
+dans le générateur, pour toutes les séquences qui le portent — **lot transversal à prendre** (la note « 🌳 Ces exercices
+viennent de l'atelier… », 45 mots, peut entrer dans le volet « 📘 Le cours » ; l'en-tête de l'atelier passer en lignes).
+
+**Pour les vagues suivantes (leçons de celle-ci).**
+1. Le positionnement de la clôture ne se replie pas : `controle_squelette.mjs` (n°306, D2) l'exige visible.
+2. Un titre de séance qui contient « bilan » est lu comme le bilan par le squelette (D3) : écrire « faire le point ».
+3. Une reprise posée juste avant un réinvestissement ne reprend pas ses questions : la première version de la reprise
+   de 5e_C5.1 soufflait deux questions du vélo.
+4. Après `git merge`, résoudre les fichiers communs avec `_outils/resoudre_conflits_communs.py` **avant** tout
+   `git add -A` : un commit de la branche 5e_C5.1 a porté un instant des marqueurs de conflit dans ce journal (corrigé
+   au commit suivant, avant la PR).
+
+**Touché (n°302)** : `docs/chantiers/SUIVI_CLE_378.md` (régénéré) ; ce journal. L'accès rapide de l'index : rien à
+changer (son seul lien vers ces séquences mène à la séance 2 de 5e_C6.1, inchangée).
