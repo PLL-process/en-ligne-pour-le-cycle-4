@@ -133,7 +133,8 @@ def gh(chemin):
 
 
 def git(*args):
-    r = subprocess.run(["git", "-C", str(RACINE)] + list(args), capture_output=True, text=True, encoding="utf-8")
+    r = subprocess.run(["git", "-C", str(RACINE)] + list(args), capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")       # un en-tête de diff peut couper un caractère accentué en deux
     return r.stdout if r.returncode == 0 else None
 
 
@@ -187,13 +188,23 @@ def lots_en_cours(heures):
 
 
 def ma_branche(sans_fetch):
+    # une référence nommée, jamais FETCH_HEAD : toute autre récupération (la branche relais de chantiers_en_cours.py)
+    # le remplace, et la branche se comparait alors à relais (05/12/2026 : 659 commits « à soi »)
     if not sans_fetch:
-        git("fetch", "-q", "origin", "main")
-    base = "FETCH_HEAD" if git("rev-parse", "-q", "--verify", "FETCH_HEAD") else "origin/main"
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    base = "refs/remotes/origin/main" if git("rev-parse", "-q", "--verify", "refs/remotes/origin/main") else "FETCH_HEAD"
     branche = (git("rev-parse", "--abbrev-ref", "HEAD") or "?").strip()
     commits = git("log", "--name-only", "--format=", "%s..HEAD" % base) or ""
     fichiers = {l for l in commits.splitlines() if l.strip()}
-    for l in (git("status", "--porcelain") or "").splitlines():
+    fusion = git("rev-parse", "-q", "--verify", "MERGE_HEAD")
+    if fusion:
+        # pendant la fusion de main dans la branche, l'index porte aussi tout ce que main apporte : on compare l'arbre de
+        # travail à ce qui est fusionné, pour ne garder que le travail de la branche (05/12/2026 : 4 068 fichiers « à soi »)
+        fichiers |= {l for l in (git("diff", "--name-only", fusion.strip()) or "").splitlines() if l.strip()}
+        statut = [l for l in (git("status", "--porcelain") or "").splitlines() if l.startswith("??")]
+    else:
+        statut = (git("status", "--porcelain") or "").splitlines()
+    for l in statut:
         chemin = l[3:].split(" -> ")[-1].strip().strip('"')
         if chemin:
             fichiers.add(chemin)

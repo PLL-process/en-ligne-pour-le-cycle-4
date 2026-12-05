@@ -42381,3 +42381,111 @@ fichier libre, ouverture sans réseau à 0, lecture sans tableau à 2) ; le croc
 
 **Touché (n°302)** : `.claude/settings.json` (nouveau), `CLAUDE.md`, `_outils/chantiers_en_cours.py` et son banc,
 `_outils/METHODE.md`, ce journal (n°383 au registre). Aucune page élève.
+
+## 05/12/2026 — n°378 : les trois derniers Bonus dépliés du site sont repliés (thèmes 1 et 3, `docs/chantiers`)
+
+**Pourquoi.** Mise en œuvre de la clé de voûte n°378 sur toutes les séquences (Pascal, 15 h 53) : avant le travail
+d'écriture séance par séance, les gestes mécaniques et sans perte. Relevé des 60 séquences : `replier_fiches_activite.py
+--etat` → 0 fiche à replier ; `replier_captures.py` → 0 suite de captures ; `replier_bonus.py` → **3 Bonus encore
+dépliés**. Réservés au tableau `CHANTIERS_EN_COURS.md` (n°383) avant d'y toucher.
+
+**Fait** (`replier_bonus.py --ecrire`, rien n'est retiré : le Bonus se déplie à la demande, ses défis comptés dans son
+titre) — mots visibles de la dernière séance, avant → après :
+- `5e_C2.1` Shenzhen, séance 4 : 783 → 698 ;
+- `3e_C7.3` boîtier de la station, séance 4 : 1 110 → 1 012 ;
+- `3e_C7.4` énergie de la station, séance 3 : 1 370 → 1 218 (encore au-dessus de 1 200 : la passe d'écriture suivra).
+
+**Vérifié** : `tests_5e_C2.1-C2.2_shenzhen.py` 152/152 ; `tests_3e_C7.3_sequence.mjs` 73/73 ; `tests_3e_C7.4_sequence.mjs`
+59/59 ; `tests_regle_311_*` 34/34 pour les trois ; `controle_squelette.mjs` et `controle_page_ouverte.mjs` sur les trois
+pages : verts ; `controle_mode_mission.py` : vert. **Non exécuté** : les bancs des QCM (non touchés).
+
+**Ce qui reste** (`docs/chantiers/SUIVI_CLE_378.md`) : le travail d'écriture, séquence par séquence — les gestes
+mécaniques sont faits sur tout le site. Le texte d'une tâche planifiée qui le mène trois séquences par nuit est dans
+`docs/chantiers/VAGUES_CLE_378.md` (sa création depuis la session a été refusée par le contrôle d'autorisation).
+
+**Touché (n°302)** : thème 1 (`5e_C2.1`), thème 3 (`3e_C7.3`, `3e_C7.4`), `docs/chantiers/SUIVI_CLE_378.md`, audit et
+index régénérés, ce journal.
+
+## 05/12/2026 (soir) — La vague « animations » se clôt dans la vague n°380 : SimuLab devient l'un de ses visuels (transversal : deux skills)
+
+**La demande.** Pascal avait dit « oui » à une vague d'améliorations d'animations après les labos SimuLab ; le soir,
+« lis CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] Tu as carte blanche pour les fusions et les
+décisions. Continue et termine. »
+
+**Ce qui est fait de la vague** : trois labos SimuLab pilotés par un essai prédit — le sonar du mBot2 (`3e_C9.1`,
+#1109), la casquette imprimée (`3e_C7.7`, #1110), la pince qui écrase (`4e_C9.1`, Bonus, #1119).
+
+**L'audit, avant d'en poser d'autres.** Six séquences semblaient appeler un labo (un objet qui bouge, un nombre qui
+change). Toutes montrent déjà ce mécanisme : la patère (`5e_C8.2`) et le mât (`3e_C8.2`) par leur banc d'essai,
+l'indicateur du hall (`5e_C7.4`) par son banc d'énergie, l'éclairage du préau (`5e_C7.5`) par son établi, le freinage
+(`5e_C1.2`) par ses films, dont les trois freins filmés en 3D, la station cyclonique (`3e_C4.3`) par son film et son
+simulateur de conversion. Un labo de plus les aurait doublés (n°208). Et la vague n°378 d'une autre session (« Moins à
+lire, plus à voir et à entendre », 60 séquences, une par PR, réservées au relais) donne justement un visuel à chaque
+écran muet (n°380) : une seconde vague sur les mêmes pages ne ferait que des conflits (n°383).
+
+**La décision (carte blanche de Pascal)** : la vague « animations » s'arrête là, et SimuLab passe dans la vague n°380.
+- `un-visuel-par-ecran` : le labo SimuLab entre dans le tableau des visuels (un mécanisme qui bouge pendant qu'un
+  nombre change, sur un objet que l'élève n'a pas sous la main), et l'interdit de doubler un banc, un établi, un film
+  ou un objet 3D que la page a déjà.
+- `labo-simulab` : trois labos (la pince ajoutée) ; un labo se pose **dans** une révision n°378, sur la séquence
+  qu'elle a réservée, jamais en vague à part ; le relevé des six séquences ci-dessus, pour ne pas le refaire.
+- `SKILLS_AUDIT.md` : les deux lignes mises à jour.
+
+**Réservé au relais** (n°383) avant de toucher : les deux skills, aucune séquence. **Non fait, et pourquoi** : aucun
+nouveau labo — chaque candidat a déjà son animation.
+
+**Deux défauts de `qui_touche_quoi.py`, trouvés en livrant ce lot** (n°383) :
+1. Pendant la fusion de `main` dans la branche, il plantait : un en-tête de `git diff` coupe un caractère accentué en
+   deux, et le décodage strict refusait l'octet (`UnicodeDecodeError`). Il lit désormais la sortie de git en
+   remplaçant l'octet coupé ; le banc ajoute ce cas (30 / 30).
+2. Il comparait la branche à `FETCH_HEAD`. Or `chantiers_en_cours.py --verifier` récupère la branche `relais`, et
+   `FETCH_HEAD` devenait `relais` : 659 commits et 4 068 fichiers « à soi ». Il compare maintenant à
+   `refs/remotes/origin/main`, qu'il met à jour lui-même. Pendant une fusion, il ne compte plus ce que `main` apporte
+   (arbre de travail comparé à `MERGE_HEAD`) : 6 fichiers, les vrais.
+
+## 05/12/2026 — 4e_C9.1, le jardin programmé : moins à lire, plus à voir et à entendre (n°378)
+
+Passe n°378 sur la séquence, juste après son découpage en quatre séances (#1122). Réservée dans
+`CHANTIERS_EN_COURS.md` (branche `relais`) avant de commencer.
+
+**Alléger (n°377), sans rien retirer.**
+- Les erreurs fréquentes des activités 1, 2, 5 et 6 se replient (« ⚠ Erreurs fréquentes — les pièges de cette
+  activité »), comme celles des activités 3, 4 et de l'enquête depuis le pilote (#1113).
+- Neuf textes d'un seul tenant passent en lignes : la justification de l'activité 1, le journal de l'activité 3, la
+  note du banc (valeur exacte), le rappel de l'essai « À 40 % », la consigne du lampadaire, les deux questions du
+  billet de sortie, le critère de l'activité 5. Ce dernier passe en cinq points ; le détail des deux essais de
+  l'atelier se replie juste dessous (« Les deux essais de ③, en détail »), mots et seuils inchangés (n°340).
+- « Ce qu'il faut retenir de toute la séquence » : une idée par ligne ; une phrase d'ambiance retirée (« c'est là
+  qu'on apprend la chose la plus utile de l'année »), la phrase qu'elle annonçait reste en gras.
+
+**Montrer (n°380).** Le bloc « Ce qu'il faut retenir » (238 mots, sans visuel) s'ouvre sur une frise dessinée des
+quatre gestes, de gauche à droite (n°376) : Concevoir (le losange), Écrire (trois lignes de code en couleurs),
+Tester (✔ ✘), Mettre au point (deux seuils, la bande, la mesure qui tremble sans affoler). Les mots sont sur l'image ;
+15,3 px à 390 px (n°325) ; couleurs de la palette commune (n°381).
+
+**Entendre (n°379).** 17 consignes, 0 bouton 🔊 : Piper et le modèle validé ne sont pas joignables depuis la session
+cloud. La voix de cette page se fait avec les autres, sur le PC de Pascal (`_outils/voix_consignes/generer.py`).
+
+**Mesures** (`mesurer_charge.mjs`, 390 px) :
+
+| Séance | Avant (#1122) | Après |
+|---|---|---|
+| 1 | 1 778 | 1 599 |
+| 2 | 2 252 | 2 252 |
+| 3 | 2 483 | 2 397 |
+| 4 | 1 803 | 1 712 |
+
+Textes de plus de 30 mots d'un seul tenant : 10 → 2 (les deux du bloc des gestes de l'éditeur, partagé par six
+pages). Aucune séance ne passe sous 1 200 mots : ce qui reste est fait de questions (23 champs en séance 3, 25 en
+séance 2), de leurs propositions, des relevés de l'enquête et de l'atelier. Les retirer toucherait le fond. **Écart
+gardé** : le mode mission montre ces séances écran par écran (75 écrans), et c'est l'écran qui porte le repère de
+150 mots (n°377). Le bloc des quatre gestes de l'éditeur (séance 2, 449 mots) vit dans six pages : son repli se
+décide pour les six, pas ici.
+
+**Vérifié** : `tests_4e_C9.mjs` 170 / 170 ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; mode mission sans refus
+(75 écrans) et `controle_mode_mission.py` vert sur le site ; `controle_squelette.mjs` et `controle_page_ouverte.mjs`
+verts ; `eleve_qui_ne_lit_pas.py` : aucune activité validée ; `audit_aeration.py --strict` 0 ; `verif_regles_audit.py`
+0 ✘ ; reprise espacée verte ; lexique à jour ; palette : 0 écart ; frise regardée à 390 et 1 280 px, aucune erreur JS.
+**Non exécuté** : la voix (Piper) ; un vrai téléphone.
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` ; ce journal.
