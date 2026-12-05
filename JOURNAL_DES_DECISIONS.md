@@ -42405,3 +42405,40 @@ mécaniques sont faits sur tout le site. Le texte d'une tâche planifiée qui le
 
 **Touché (n°302)** : thème 1 (`5e_C2.1`), thème 3 (`3e_C7.3`, `3e_C7.4`), `docs/chantiers/SUIVI_CLE_378.md`, audit et
 index régénérés, ce journal.
+
+## 05/12/2026 (soir) — La vague « animations » se clôt dans la vague n°380 : SimuLab devient l'un de ses visuels (transversal : deux skills)
+
+**La demande.** Pascal avait dit « oui » à une vague d'améliorations d'animations après les labos SimuLab ; le soir,
+« lis CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] Tu as carte blanche pour les fusions et les
+décisions. Continue et termine. »
+
+**Ce qui est fait de la vague** : trois labos SimuLab pilotés par un essai prédit — le sonar du mBot2 (`3e_C9.1`,
+#1109), la casquette imprimée (`3e_C7.7`, #1110), la pince qui écrase (`4e_C9.1`, Bonus, #1119).
+
+**L'audit, avant d'en poser d'autres.** Six séquences semblaient appeler un labo (un objet qui bouge, un nombre qui
+change). Toutes montrent déjà ce mécanisme : la patère (`5e_C8.2`) et le mât (`3e_C8.2`) par leur banc d'essai,
+l'indicateur du hall (`5e_C7.4`) par son banc d'énergie, l'éclairage du préau (`5e_C7.5`) par son établi, le freinage
+(`5e_C1.2`) par ses films, dont les trois freins filmés en 3D, la station cyclonique (`3e_C4.3`) par son film et son
+simulateur de conversion. Un labo de plus les aurait doublés (n°208). Et la vague n°378 d'une autre session (« Moins à
+lire, plus à voir et à entendre », 60 séquences, une par PR, réservées au relais) donne justement un visuel à chaque
+écran muet (n°380) : une seconde vague sur les mêmes pages ne ferait que des conflits (n°383).
+
+**La décision (carte blanche de Pascal)** : la vague « animations » s'arrête là, et SimuLab passe dans la vague n°380.
+- `un-visuel-par-ecran` : le labo SimuLab entre dans le tableau des visuels (un mécanisme qui bouge pendant qu'un
+  nombre change, sur un objet que l'élève n'a pas sous la main), et l'interdit de doubler un banc, un établi, un film
+  ou un objet 3D que la page a déjà.
+- `labo-simulab` : trois labos (la pince ajoutée) ; un labo se pose **dans** une révision n°378, sur la séquence
+  qu'elle a réservée, jamais en vague à part ; le relevé des six séquences ci-dessus, pour ne pas le refaire.
+- `SKILLS_AUDIT.md` : les deux lignes mises à jour.
+
+**Réservé au relais** (n°383) avant de toucher : les deux skills, aucune séquence. **Non fait, et pourquoi** : aucun
+nouveau labo — chaque candidat a déjà son animation.
+
+**Deux défauts de `qui_touche_quoi.py`, trouvés en livrant ce lot** (n°383) :
+1. Pendant la fusion de `main` dans la branche, il plantait : un en-tête de `git diff` coupe un caractère accentué en
+   deux, et le décodage strict refusait l'octet (`UnicodeDecodeError`). Il lit désormais la sortie de git en
+   remplaçant l'octet coupé ; le banc ajoute ce cas (30 / 30).
+2. Il comparait la branche à `FETCH_HEAD`. Or `chantiers_en_cours.py --verifier` récupère la branche `relais`, et
+   `FETCH_HEAD` devenait `relais` : 659 commits et 4 068 fichiers « à soi ». Il compare maintenant à
+   `refs/remotes/origin/main`, qu'il met à jour lui-même. Pendant une fusion, il ne compte plus ce que `main` apporte
+   (arbre de travail comparé à `MERGE_HEAD`) : 6 fichiers, les vrais.

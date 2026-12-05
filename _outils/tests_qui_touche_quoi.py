@@ -73,6 +73,17 @@ maintenant = dt.datetime(2026, 12, 5, 21, 0, tzinfo=dt.timezone.utc)
 ok("âge en minutes", q.age("2026-12-05T20:48:00Z", maintenant), "il y a 12 min")
 ok("âge en heures", q.age("2026-12-05T15:00:00Z", maintenant), "il y a 6 h")
 
+# une sortie de git coupée au milieu d'un caractère accentué (en-tête de diff pendant un conflit, 05/12/2026) ne plante
+# pas l'outil : un objet git de quelques octets invalides, relu par q.git()
+import subprocess
+blob = subprocess.run(["git", "-C", str(q.RACINE), "hash-object", "-w", "--stdin"], input=b"journal \xc3 coupe",
+                      capture_output=True).stdout.decode().strip()
+try:
+    lu = q.git("cat-file", "-p", blob) if blob else None
+    ok("sortie git en UTF-8 coupé : lue sans planter", isinstance(lu, str) and lu.startswith("journal"), True)
+except UnicodeDecodeError:
+    ok("sortie git en UTF-8 coupé : lue sans planter", "UnicodeDecodeError", True)
+
 rate = [c for c in cas if not c[1]]
 for nom, bon, obtenu, attendu in cas:
     print(("✅ " if bon else "❌ ") + nom + ("" if bon else "  — obtenu %r, attendu %r" % (obtenu, attendu)))
