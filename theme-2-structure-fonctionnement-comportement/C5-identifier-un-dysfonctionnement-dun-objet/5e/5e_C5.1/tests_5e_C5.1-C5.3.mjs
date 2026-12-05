@@ -83,7 +83,7 @@ ok('4 bis · les bonnes réponses sont extraites de la page, pas recopiées ici'
    && Object.values(ATT).every(o => Object.keys(o).length > 0),
    Object.entries(ATT).map(([k, v]) => `${k}:${Object.keys(v).length}`).join(' · '));
 
-const PANNEAU = { 1: 's1', 2: 's2', 3: 's3', 4: 's3' };
+const PANNEAU = { 1: 's1', 2: 's2', 3: 's3', 4: 's4' };   // 05/12/2026 (n°378) : la séance 3 découpée en deux
 /* un groupe de boutons radio (n°300) : on coche le bouton dont la valeur est la réponse */
 const cocher = (id, v) => p.evaluate(([id, v]) => {
   const r = [...document.querySelectorAll(`#${id} input[type=radio]`)].find(x => x.value === v);
@@ -155,7 +155,7 @@ ok('10 · barre de progression : 4 / 4 activités validées',
 /* billet de sortie (règle d'or n°330, 28/11/2026) : seul, sans aide, sur un objet neuf */
 {
   const _avant = await p.evaluate(() => (document.querySelector('.seance-panel.active') || {}).id);
-  await p.click('.seance-tab[data-panel="s3"]'); await p.waitForTimeout(100);
+  await p.click('.seance-tab[data-panel="s4"]'); await p.waitForTimeout(100);
   const bs = await p.evaluate(() => {
     const s = document.getElementById('billetSortie'); if (!s) return null;
     const corr = s.querySelector('details.correction');
@@ -166,7 +166,7 @@ ok('10 · barre de progression : 4 / 4 activités validées',
       avantBonus: !!bonus && s.nextElementSibling === bonus.closest('section'),
       panneau: (s.closest('.seance-panel') || {}).id };
   });
-  ok('billet de sortie · il existe, visible à sa séance, juste avant le Bonus', !!bs && bs.visible && bs.panneau === 's3' && bs.avantBonus, JSON.stringify(bs));
+  ok('billet de sortie · il existe, visible à sa séance, juste avant le Bonus', !!bs && bs.visible && bs.panneau === 's4' && bs.avantBonus, JSON.stringify(bs));
   ok('billet de sortie · deux zones gardées, deux versions étayées, deux critères, des contre-exemples, aucun bouton',
      !!bs && bs.zones === 2 && bs.etayages === 2 && bs.criteres === 2 && bs.contre >= 2 && bs.boutons === 0, JSON.stringify(bs));
   await p.fill('#bs_5e_C5_1_1', 'ma réponse au billet');
