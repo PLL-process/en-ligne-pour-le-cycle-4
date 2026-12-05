@@ -42210,3 +42210,42 @@ aucune activité validée), `controle_axe.mjs` sur la page et le labo (aucun dé
 visible à 390 et 1 280 px), et les `controle_*.py` comparés à `main` (aucun refus nouveau). Densité : le Bonus est
 replié, la séance 3 reste à 2 374 mots visibles. Revue des quatre états du dessin sur planche de captures.
 **Non vérifié** : un vrai téléphone, Safari, une vraie imprimante, un élève.
+
+## 05/12/2026 — Règle d'or n°383 : une session dit ce qu'elle prend, et lit ce que les autres ont pris (transversal : `_outils/`, `CLAUDE.md`, accès rapide)
+
+**La demande.** Pascal, le 05/12/2026, pendant que plusieurs sessions livraient : « Il y a d'autres sessions actives en
+parallèle. Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace. »
+
+**Ce qui s'est passé le même jour** (l'expérience) : deux lots ont pris le même numéro de règle d'or (n°378, PR #1115
+et #1116), découvert seulement à la fusion ; la séquence 4e_C9.1 a reçu deux lots en quelques heures (#1113, #1119),
+et elle est quatrième dans la file de la vague n°378 (`docs/chantiers/SUIVI_CLE_378.md`) ; le journal a été en conflit
+à chaque livraison. **L'audit** : les sessions tournent chacune dans son conteneur et ne peuvent pas se parler
+(vérifié : aucune autre session joignable) ; ce qu'une session fait n'est visible que sur GitHub, par ses PR ouvertes
+et ses branches poussées. Une branche gardée en local jusqu'à la livraison est invisible.
+
+> **Règle d'or n°383 — Une session dit ce qu'elle prend, et lit ce que les autres ont pris.** Avant de commencer,
+> avant de prendre un numéro de règle d'or et avant de livrer, elle lance `_outils/qui_touche_quoi.py` ; dès son
+> premier commit, elle pousse sa branche. Une séquence déjà dans un lot en cours ne se prend pas : on attend sa fusion
+> et on repart de `main`. Les fichiers communs ne comptent pas : `resoudre_conflits_communs.py` les fusionne.
+
+**L'outil** `_outils/qui_touche_quoi.py` lit GitHub en lecture seule (`gh api`) : les PR ouvertes (brouillons compris)
+et les branches poussées depuis 24 h qui ne sont pas dans `main`, leurs dossiers (une séquence = un dossier), les
+numéros qu'elles ajoutent au registre ; puis la branche locale, ses commits absents de `main` et ce qui n'est pas
+commité. Il dit le prochain numéro libre en comptant les lots en cours. Sortie 1 sur un fichier ou un numéro pris
+ailleurs ; un dossier partagé sans fichier commun est signalé, pas refusé ; sortie 2 sans GitHub (n°299 : rien vu
+n'est pas un feu vert). Banc `tests_qui_touche_quoi.py`, 29 / 29, sans réseau. Essai réel : sur la branche de ce lot,
+les deux lots en cours (#1118, #1120) listés ; un fichier de #1118 modifié exprès → « ⚠ #1118 touche aussi … », sortie 1.
+
+**`CLAUDE.md`, à la racine** : chaque session Claude le lit en ouvrant le dépôt. Il ne remplace ni le journal (n°10),
+ni la méthode, ni les skills : il dit les cinq gestes de la n°383 (lire, pousser tôt, numéro, livrer, un chantier long
+une séquence par PR) et renvoie au reste.
+
+**L'accès rapide** : le jardin programmé de 4e annonce son 4ᵉ défi du Bonus, « la pince qui écrase » (#1119), lien
+direct vers l'essai (`#essai-pince`).
+
+**Ce qui a été touché (n°302).** `_outils/qui_touche_quoi.py` et son banc (neufs), `_outils/index_complements.json` ;
+`CLAUDE.md` (neuf) ; l'index régénéré ; ce journal (la n°383 au registre).
+
+**Vérifié** : le banc 29 / 29, l'essai réel ci-dessus, `controle_chemins_windows.py` (aucun chemin faux),
+`make_index.py` (l'ancre `essai-pince` existe). **Non vérifié** : l'outil sur le poste de Pascal (il demande `gh`
+connecté ; sans lui, il le dit et sort à 2).
