@@ -41626,3 +41626,13 @@ un élève ; le bouton du film sur un poste du collège.
   les deux TP du dé, « Voir en coupe » et « Quel volume va disparaître ? » (#1098).
 - `_outils/essai_predit/README.md` liste les treize essais des trois thèmes et le champ `essai_predit` des TP de
   l'atelier CAO ; `AUDIT_CHATGPT_2026-12-04.md` renvoie à #1095, #1098 et #1099 ; le contrôle dit son exception des TP.
+
+## 05/12/2026 — Voix des quatre animations réseau : écoutées et validées
+
+**Décision de Pascal.** Après écoute des quatre fichiers qui enchaînent toutes les étapes (5e_C4.7, 3e_C4.7,
+4e_C4.7, 4e_C1.4) : « nickel ». Les 34 prises du 04/12/2026 (PR #1094) sont validées telles quelles ; aucune étape
+n'est refaite. `voix.json` (« prises »), `SOURCES_MEDIAS.md` des quatre lots et `_outils/animation_scenes/README.md`
+le disent. Une prise refaite plus tard redevient « non écoutée » jusqu'à sa propre écoute.
+
+**Ce qui a été touché (n°302).** Les quatre `voix.json` et `SOURCES_MEDIAS.md`, `_outils/animation_scenes/README.md`,
+ce journal.

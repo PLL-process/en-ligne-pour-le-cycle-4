@@ -55,6 +55,6 @@ Points de cours relus sur whatismypublicip.com (pages « IP address checker » e
 |---|---|---|---|---|
 | `Audio/deux_adresses_etape1` à `deux_adresses_etape9` (`.ogg` et `.mp3`) | La voix off, une phrase par étape : la phrase affichée, mot pour mot. | **Voix de synthèse**, jamais une voix humaine enregistrée : Piper (piper-tts 1.8.0), modèle « fr_FR-siwis-medium », engendrée par `_outils/animation_scenes/voix.py` à partir de `_generation/deux_adresses/voix.json`. Mêmes réglages et même chaîne audio que les deux chaînes du lampadaire (5e_C4.1). | Modèle entraîné sur la base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit affiché sous l'animation : « Voix de synthèse : SIWIS (CC BY 4.0) ». | l'animation, boutons « ▶ Regarder » et « 🔊 Écouter » |
 
-Prises du 04/12/2026, **non écoutées** : seule l'écoute de Pascal les valide (`voix.json`, « prises »). Avant la
+Prises du 04/12/2026, **écoutées et validées par Pascal le 05/12/2026** (`voix.json`, « prises »). Avant la
 prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
 et les mots anglais sont écrits pour la voix comme ils se disent.
