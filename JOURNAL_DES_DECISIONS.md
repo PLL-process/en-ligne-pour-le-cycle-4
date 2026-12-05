@@ -43021,3 +43021,17 @@ essai en `file://`.
 **Touché (n°302)** : `_ressources-communes/gsap/` (créé), `LICENSE.md`, `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`,
 ce journal. Sur le PC de Pascal : trois applications installées pour son compte, deux installeurs laissés dans
 Téléchargements (`rive_editor.msix`, `Spline-0.20.52.win.exe`).
+
+## 05/12/2026 (soir) — n°384 : les 23 dernières pages reçoivent le bloc « réseau », la session des synthèses ayant fini (transversal : 23 synthèses élève des thèmes 1 et 3, `_outils/hors_ligne/en_attente.txt`)
+
+La ligne « Synthèses sur deux pages » de `CHANTIERS_EN_COURS.md` est passée à « fini (#1127 ✔, #1137 ✔, #1145 ✔) » :
+ses 23 synthèses élève, mises en attente par la pose du 05/12/2026 (Pascal : « tu pourras y toucher après que la
+session en question a terminé la sienne » ; skill `session-autonome` § 4), reçoivent le bloc par
+`poser.py --tout --avec-attente`. `en_attente.txt` est vide. **417 pages sur 417** portent le bloc.
+
+**Vérifié** : `controle_site_garde.py` 0 (417 à jour, 0 en attente) ; `controle_mode_mission.py` vert ; les 23
+synthèses **impriment toujours deux pages** (`mesurer_impression.py`, 23 / 23 : le bloc ne s'imprime pas) — c'était
+le travail de la session qui les tenait.
+
+**Touché (n°302)** : 23 `synthese_eleve_*.html` (le bloc, en fin de page), `_outils/hors_ligne/en_attente.txt`,
+`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, ce journal.
