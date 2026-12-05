@@ -105,6 +105,7 @@
   .retenir b{color:var(--ok)}
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
   .erreurs b{color:var(--err)}
+  details.erreurs-repliees>summary{color:var(--err)} details.erreurs-repliees>.erreurs{margin-top:.4em}
   .critere{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);padding-top:8px;margin-top:10px}
   .critere b{color:var(--warn)}
   .feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.9em;display:none}
@@ -265,7 +266,7 @@
   .aide1 summary,.critere b,.duree{color:#946b00!important}
   .palier h4{color:#a145ea!important}
   .aide2 summary{color:#ab6000!important}
-  .erreurs b{color:#eb0017!important}
+  .erreurs b,details.erreurs-repliees>summary{color:#eb0017!important}
 }
 
 /* règle d'or n°305 — une activité qui demande Internet le dit à son début */
@@ -4710,7 +4711,8 @@ FIN SI</div>
      éditeur, un vrai : l'élève fait les quatre gestes sur un programme d'essai, et chaque geste réussi se coche. -->
 <section class="card gestes-outil" aria-labelledby="gestes-editeur-python">
   <h2 id="gestes-editeur-python">🧰 Avant la séance 2 (échauffement) — les quatre gestes de l'éditeur Python</h2>
-  <p class="pourquoi">L'éditeur Python est <b>dans la page</b>, à chaque activité qui fait écrire un programme&nbsp;: rien à ouvrir, rien à installer, et il marche sans Internet. <br><b>Entraîne-toi d'abord ici</b>, sur un petit programme d'essai&nbsp;: l'éditeur d'essai, à côté des gestes, est le même que dans l'activité&nbsp;3. <br>Fais les quatre gestes dans l'ordre&nbsp;: chacun se coche quand il est réussi.</p>
+  <p class="pourquoi"><b>Entraîne-toi d'abord ici</b>, sur un petit programme d'essai. <br>Fais les quatre gestes dans l'ordre&nbsp;: chacun se coche quand il est réussi.</p>
+  <details class="repli-lecture"><summary>Pourquoi un éditeur dans la page&nbsp;?</summary><p>L'éditeur Python est <b>dans la page</b>, à chaque activité qui fait écrire un programme&nbsp;: rien à ouvrir, rien à installer, et il marche sans Internet. <br>L'éditeur d'essai, à côté des gestes, est le même que dans l'activité&nbsp;3.</p></details>
   <div class="gestes-pratique-atelier">
   <ol class="gestes-pratique" data-editeur="py_echauffement" data-bilan="gestes-bilan" aria-label="Les quatre gestes, à faire dans l'éditeur d'essai">
     <li data-geste="1" data-si-inchange="▶ a marché. Pour cocher le geste 1, remplace d'abord Camille par ton prénom, puis ▶ Exécuter encore."><span class="geste-coche" aria-hidden="true">☐</span><span class="geste-texte"><b>1. Écrire et exécuter.</b><br>Dans la zone de code, remplace <code>Camille</code> par ton prénom (garde les guillemets), puis clique <b>▶&nbsp;Exécuter</b>. <b>Tab</b> décale de 4 espaces. <span class="geste-voir"><br><b>Ce que tu dois voir&nbsp;:</b> dans la console, «&nbsp;Bonjour&nbsp;», ton prénom, puis «&nbsp;2 + 3 = 5&nbsp;», puis «&nbsp;✔&nbsp;Terminé&nbsp;». <br><i>La première fois, Python met une seconde à se préparer.</i></span><span class="geste-plus"><b>Et si tu te trompes&nbsp;?</b> Efface un guillemet, puis ▶&nbsp;: la console explique l'erreur, et sa ligne est marquée dans la marge. <br>Remets le guillemet. <b>⏹&nbsp;Arrêter</b> interrompt un programme qui tourne sans fin.</span></span></li>
@@ -4789,7 +4791,8 @@ print("2 + 3 =", 2 + 3)
 
 <div class="editeur-py" id="edpy-a3" data-fichier="4e-JARDIN-TON NOM">
   <label for="py_a3">🐍 L'éditeur Python de la page — écris la décision, exécute, puis change H et heure</label>
-  <p class="editeur-py-note">👉 FAIS : écris le <code>if … and … :</code> et le <code>else :</code>, avec <code>print("POMPE ON")</code> et <code>print("POMPE OFF")</code> à la place de la pompe, puis ▶&nbsp;Exécuter. <br>Sans capteur réel, on fixe les valeurs à la main (<code>H = 25</code>, <code>heure = 8</code>) : change-les, réexécute, et note ce que la console affiche dans ton journal. <br>À chaque ▶, la page essaie aussi ta décision sur huit cas, 40 % et 6 h ou 10 h pile compris : le verdict s'écrit sous l'éditeur. <br>Le banc d'essai, en haut de page, fait réagir la pompe.</p>
+  <p class="editeur-py-note">👉 FAIS : écris le <code>if … and … :</code> et le <code>else :</code>, avec <code>print("POMPE ON")</code> et <code>print("POMPE OFF")</code> à la place de la pompe, puis ▶&nbsp;Exécuter.</p>
+  <details class="repli-lecture"><summary>🔎 Ce que fait la page quand tu exécutes</summary><p>Sans capteur réel, on fixe les valeurs à la main (<code>H = 25</code>, <code>heure = 8</code>) : change-les, réexécute, et note ce que la console affiche dans ton journal. <br>À chaque ▶, la page essaie aussi ta décision sur huit cas, 40 % et 6 h ou 10 h pile compris : le verdict s'écrit sous l'éditeur. <br>Le banc d'essai, en haut de page, fait réagir la pompe.</p></details>
   <textarea id="py_a3" class="editeur-py-code" rows="13" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"># --- les réglages, écrits une seule fois, tout en haut ---
 SEUIL = 40
 HEURE_DEBUT = 6
@@ -4889,7 +4892,7 @@ heure = <span class="num">8</span>
       <p><b>Méthode :</b> écrire la décision, l'exécuter, puis changer UNE valeur et réexécuter : c'est ainsi qu'on vérifie qu'on a compris. <br>Les blocs (l'atelier de l'activité 5, ou Vittascience) disent la même chose dans une autre écriture : les blocs empêchent les fautes de frappe, le texte montre ce que la machine reçoit vraiment.</p>
       <p><b>Limite :</b> tant que <code>H</code> est écrit à la main, tu testes ton <b>raisonnement</b>, pas ton <b>montage</b>. Les deux se testent, mais pas en même temps ni avec les mêmes outils — et c'est en général le montage qui réserve les surprises.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> oublier les deux-points en fin de ligne <code>if</code> ; ne pas indenter la ligne qui suit (en Python, le décalage <b>est</b> la structure) ; écrire <code>=</code> au lieu de <code>==</code> dans un test ; oublier de télécharger son fichier sous son nom — la page garde le programme sur CET ordinateur seulement.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">oublier les deux-points en fin de ligne <code>if</code> ; ne pas indenter la ligne qui suit (en Python, le décalage <b>est</b> la structure) ; écrire <code>=</code> au lieu de <code>==</code> dans un test ; oublier de télécharger son fichier sous son nom — la page garde le programme sur CET ordinateur seulement.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> un programme se compose de <b>réglages</b> (les constantes, en haut), d'<b>entrées</b>, d'une <b>décision</b> et d'<b>actions</b>. <code>and</code> exige que tout soit vrai, <code>or</code> se contente d'une seule : la confusion des deux ne fait pas planter le programme, elle le fait <b>mentir</b>. Les blocs et le texte disent la même chose.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 réponses justes sur 4, un journal qui cite des <b>valeurs</b> et des <b>résultats</b>, et au banc d'essai : l'humidité variée ✔ et l'essai « sol sec hors plage » ✔.</div>
   </div>
@@ -5025,7 +5028,7 @@ heure = <span class="num">8</span>
       <p><b>Méthode :</b> un jeu d'essais complet couvre <b>quatre familles</b> — les cas nominaux (ça marche), les cas frontières (le seuil est-il au bon endroit ?), les cas d'exclusion (l'autre condition bloque-t-elle bien ?), les cas absurdes (que fait-on quand l'entrée est impossible ?). <br>Les trois premières familles vérifient ce que le programme <i>doit</i> faire ; la quatrième vérifie ce qu'il fait quand <b>le monde ne se comporte pas comme prévu</b>.</p>
       <p><b>Limite :</b> six essais réussis prouvent que le programme respecte la règle. <br>Ils ne prouvent pas que la <b>règle</b> est bonne : arroser à 39 % d'humidité, est-ce vraiment nécessaire ? Cette question-là n'est pas informatique, elle est agronomique — et elle se pose au jardin, pas à l'écran.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> remplir « attendu » après avoir vu le résultat (ce n'est plus un test, c'est un compte rendu) ; noter dans « observé » ce qu'on espérait voir, au lieu de ce que l'écran affiche ; ne tester que des valeurs franches et conclure que tout va bien ; oublier le cas où la <b>seconde</b> condition bloque à elle seule ; croire qu'une valeur absurde fera planter le programme — elle passe tranquillement dans le test.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">remplir « attendu » après avoir vu le résultat (ce n'est plus un test, c'est un compte rendu) ; noter dans « observé » ce qu'on espérait voir, au lieu de ce que l'écran affiche ; ne tester que des valeurs franches et conclure que tout va bien ; oublier le cas où la <b>seconde</b> condition bloque à elle seule ; croire qu'une valeur absurde fera planter le programme — elle passe tranquillement dans le test.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> <b>tester</b>, c'est écrire le résultat ATTENDU <b>avant</b> l'exécution, puis comparer. Un jeu d'essais couvre quatre familles : nominaux, <b>frontières</b>, exclusions, <b>absurdes</b>. Les valeurs frontières sont les seules à distinguer <code>&lt;</code> de <code>&lt;=</code> — et une entrée impossible ne fait pas planter un programme : elle le fait se tromper en silence.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 6 attendus justes, les 2 questions de méthode justes, les six essais réellement exécutés au banc ✔, et 6 observés qui disent ce que le banc a affiché.</div>
   </div>
@@ -5153,7 +5156,7 @@ heure = <span class="num">8</span>
       <p><b>Pour aller plus loin :</b> pour que l'écran puisse afficher « l'eau coule », il faudrait un capteur de plus — un capteur de débit (il mesure l'eau qui passe dans le tuyau), relié à la carte. <br>Ce serait une nouvelle entrée de la chaîne d'information : ACQUÉRIR aurait trois mesures au lieu de deux.</p>
       <p><b>Le lien avec la suite :</b> à l'activité 5, la pompe s'affole et le relais bascule sans arrêt. <br>Un relais qui bascule trop finit par s'user : c'est le jardin C.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> accuser le programme dès que l'eau ne coule pas — ici, il a pris la bonne décision dans les quatre jardins ; croire que POMPE ON veut dire « la pompe tourne » ; chercher la panne dans la pompe alors qu'elle ne reçoit rien ; oublier le circuit d'eau, qui n'est dans aucune des deux chaînes.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs">accuser le programme dès que l'eau ne coule pas — ici, il a pris la bonne décision dans les quatre jardins ; croire que POMPE ON veut dire « la pompe tourne » ; chercher la panne dans la pompe alors qu'elle ne reçoit rien ; oublier le circuit d'eau, qui n'est dans aucune des deux chaînes.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> <b>un ordre n'est pas un effet</b>. L'information <b>décide</b> (la carte donne l'ordre), l'énergie <b>suit</b> (alimentation → relais → pompe), la matière <b>circule</b> (l'eau). Pour trouver une panne, on suit la chaîne maillon par maillon, jusqu'à l'endroit où le relevé devient faux.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les trois maillons en panne trouvés (jardins B, C et D), au moins 5 réponses justes sur 6, <b>et</b> une vérification écrite pour le jardin D : une cause, un geste, ce qu'on doit voir.</div>
   </div>

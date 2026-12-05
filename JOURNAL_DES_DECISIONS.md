@@ -41845,3 +41845,34 @@ hooks, binaires, accès réseau, offre payante) n'est jamais copié ni exécuté
 
 **Touché (n°302)** : `_outils/audit_densite_lecture.py`, `_outils/banc_densite_lecture.py`,
 `.claude/skills/densite-lecture/`, `.claude/skills/voix-consignes/`, `SKILLS_AUDIT.md`, ce journal. Aucune page élève.
+
+## 05/12/2026 — Pilote de la densité de lecture : 4e_C9.1, le jardin programmé, séance 2 (thème 3)
+
+**La demande.** Pascal, après l'audit premium du jour : « go pilote ». La séance 2 du jardin programmé est la plus
+lourde du site.
+
+**Fait, sans retirer un mot** : trois volets titrés dans la séance 2 — « Pourquoi un éditeur dans la page ? »,
+« 🔎 Ce que fait la page quand tu exécutes », et les trois « ⚠ Erreurs fréquentes — les pièges de cette activité »
+(neuf blocs d'erreurs étaient déjà repliés ailleurs sur le site). Le titre du volet d'erreurs garde sa couleur, à l'écran
+et sur papier.
+
+**Mesuré** (`mesurer_charge.mjs`, Chromium, 390 px) : séance 2, **3 447 → 3 182 mots visibles** (−8 %) ; séances 1
+(1 778) et 3 (3 174) inchangées.
+
+**Ce que le pilote montre.**
+1. Replier ne suffit pas. La séance 2 annonce 30 + 22 + 12 = 64 minutes d'activités, et la séquence dépasse déjà la
+   n°23 (157 minutes pour 165). Seule une quatrième séance la ramènerait vers 1 200 mots, par exemple : S2 « Écrire » et
+   « Tester » ; S3 « L'écran affiche POMPE ON… » et « La pompe qui s'affole » ; S4 « À 40 % » et « Réinvestir », puis la
+   clôture. C'est la question déjà posée à la révision de 4e_C9.1 (#713) : **décision de Pascal**.
+2. Par écran du mode mission : 292 mots en médiane, 19 écrans sur 25 au-delà de 150. Une grande part vient de ce que les
+   règles d'or exigent : la situation et le schéma sous les yeux (n°331, règle du contexte dans la fenêtre) et la
+   correction ouverte sur l'écran « je retiens » (n°336). **La n°377 (en essai) est précisée** : le repère de 150 mots
+   porte sur le texte propre de l'écran (consigne, question, propositions), hors contexte répété et hors correction
+   ouverte ; il se mesure dans le mode mission avant de devenir un contrôle.
+
+**Vérifié** : `tests_4e_C9.mjs` 169 / 169 ; `tests_regle_311_4e_C9.1.mjs` 34 / 34 ; `banc_generique.mjs` (mode mission,
+72 écrans) sans refus ; `controle_mode_mission.py` 0 refus ; `audit_aeration.py --strict` 0 ; `verif_regles_audit.py` :
+seul le ✘ n°23, antérieur. Captures à 390 et 1 280 px regardées (volets fermés et ouverts).
+**Non exécuté** : les autres contrôles de `_outils/` (seule la séance 2 de cette page change).
+
+**Touché (n°302)** : `sequence_4e_C9_jardin-programme.html` (séance 2 et deux règles CSS) ; ce journal.
