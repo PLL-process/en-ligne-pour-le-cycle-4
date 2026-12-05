@@ -79,7 +79,9 @@ tout, s'arrête juste avant, et le dit.
 ## 4. Les fichiers qu'une autre session tient
 
 - **Ne pas y toucher** tant que sa ligne n'est pas « fini », même pour une ligne de bloc commun posée partout : la
-  pose les **saute** et les compte.
+  pose les **saute** et les compte. Une ligne qui déclare elle-même **une partie finie et fusionnée** (« thème 2
+  fusionné (#1127 ✔) ») libère cette partie-là, et rien de plus ; une PR fusionnée que la ligne n'annonce pas encore
+  finie ne libère rien.
 - Écrire dans sa propre ligne de réservation : « posé après leur fin : <fichiers> ».
 - **Pendant la session**, entre deux lots, relire le tableau (`chantiers_en_cours.py`). Quand la ligne de l'autre
   session passe à « fini » (ou que sa PR est fusionnée) : repartir de `main` à jour, faire le complément dans une PR à

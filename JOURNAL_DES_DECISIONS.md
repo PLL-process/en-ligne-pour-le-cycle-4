@@ -42653,6 +42653,248 @@ dépenser, mettre la voix de Pascal en ligne. Ces gestes ne se défont pas d'une
 
 **Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md` (créé), `CLAUDE.md`, `SKILLS_AUDIT.md`, ce journal.
 
+## 05/12/2026 — 5e_C6.1, programmer le lampadaire, en quatre séances : moins à lire (n°378, thème 2)
+
+**La décision** (carte blanche de Pascal du 05/12/2026 ; skill `moins-lire-voir-entendre`, § 2). La séance 3
+annonçait 55 minutes **sans compter le bilan** (reprise 3, paramètres au simulateur 37, arrosage du jardin 10, billet 5)
+et 1 451 mots visibles. Comme 5e_C5.1 le même jour :
+- **Séance 3 — Régler et vérifier** : reprise, film du lampadaire, activité 3 au simulateur (40 min).
+- **Séance 4 — Réinvestir, puis faire le point** (nouvelle) : une reprise neuve (la DURÉE et son compromis, séance 3 ;
+  RÉPÉTER indéfiniment, séance 2), l'activité 4 (l'arrosage du jardin), le billet de sortie, le Bonus, le bilan, le QCM.
+
+**Aussi** : les trois « ⚠ Pièges classiques » dans un volet titré, ouverts à l'impression.
+
+**Mesures** (mots visibles à 390 px) : S1 447 → 421 · S2 699 → 659 · **S3 1 451 → 646** · S4 965.
+
+**Vérifié** : `tests_cle378_5e_C6.1.py` (neuf) 11 / 11, et il sait échouer ; `tests_5e_C6.1-C6.3.mjs` 38 / 38 ;
+`tests_regle_311_5e_C6.1.mjs` 34 / 34 ; `tests_lampadaire_3d_programme.py` 18 / 18 ; contrôles squelette, reprise
+espacée --strict, page ouverte, élève qui ne lit pas, aération, impression, débordement, tactile, palette, mode mission :
+verts. Captures à 390 px regardées.
+**Non exécuté** : la voix (Piper, poste de Pascal) ; la séance 4 en classe. **À Pascal** : le classeur de progression
+de 5e (non modifié) compte une séance de plus pour 5e_C6.1.
+
+**Touché (n°302)** : `5e_C6.1/` — la séquence, son banc (quatre onglets, billet en séance 4), un banc neuf, la fiche
+pédagogique, le manifeste, le rapport, deux captures ; ce journal.
+
+## 05/12/2026 — La famille du lampadaire (5e) passée à la n°378 : bilan de la vague, et une décision (transversal : `docs/chantiers`)
+
+**Fait** (une séquence par PR, toutes fusionnées) : `5e_C4.1` (#1130), `5e_C5.1` (#1132, quatre séances), `5e_C6.1`
+(#1134, quatre séances). `docs/chantiers/SUIVI_CLE_378.md` : les trois lignes passent à « fait », voix à faire.
+
+| Séquence | Séance la plus lourde, avant → après (mots visibles, 390 px) | Blocs muets | Ce qui reste |
+|---|---|---|---|
+| 5e_C4.1 | S6 2 582 → 2 263 | 17 → 14 | S6 au-delà de 1 200 ; la voix |
+| 5e_C5.1 | S3 1 714 → 805 (S4 1 068) | 9 → 10 (une reprise de plus, jugée) | la voix |
+| 5e_C6.1 | S3 1 451 → 646 (S4 965) | 9 → 10 (idem) | la voix |
+
+**Décision prise sur la carte blanche du 05/12/2026** (mandat `session-autonome`) : la question laissée à Pascal dans
+l'entrée « 5e_C4.1, le lampadaire intelligent » est tranchée. **La séance 6 de 5e_C4.1 reste une seule séance** : ses
+activités annoncent 48 minutes et le bilan tient dans le reste ; la n°378 ne découpe qu'au-delà de 55 minutes, et une
+séance 7 « billet, bilan, QCM » coûterait une semaine au classeur de 5e pour quinze minutes d'activité. Ce qui pèse
+encore (~700 mots) est l'atelier FAST incrusté, engendré par
+`theme-1-objets-systemes-usages-interactions/ateliers-representations/_generation/incrustations.py` : l'alléger se fait
+dans le générateur, pour toutes les séquences qui le portent — **lot transversal à prendre** (la note « 🌳 Ces exercices
+viennent de l'atelier… », 45 mots, peut entrer dans le volet « 📘 Le cours » ; l'en-tête de l'atelier passer en lignes).
+
+**Pour les vagues suivantes (leçons de celle-ci).**
+1. Le positionnement de la clôture ne se replie pas : `controle_squelette.mjs` (n°306, D2) l'exige visible.
+2. Un titre de séance qui contient « bilan » est lu comme le bilan par le squelette (D3) : écrire « faire le point ».
+3. Une reprise posée juste avant un réinvestissement ne reprend pas ses questions : la première version de la reprise
+   de 5e_C5.1 soufflait deux questions du vélo.
+4. Après `git merge`, résoudre les fichiers communs avec `_outils/resoudre_conflits_communs.py` **avant** tout
+   `git add -A` : un commit de la branche 5e_C5.1 a porté un instant des marqueurs de conflit dans ce journal (corrigé
+   au commit suivant, avant la PR).
+
+**Touché (n°302)** : `docs/chantiers/SUIVI_CLE_378.md` (régénéré) ; ce journal. L'accès rapide de l'index : rien à
+changer (son seul lien vers ces séquences mène à la séance 2 de 5e_C6.1, inchangée).
+
+## 05/12/2026 — La voix des consignes se produit enfin sur le poste de Pascal : son modèle SIWIS est accepté (transversal, `_outils/`)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Sur son poste,
+`generer.py` (n°379, #1120) refusait le modèle qu'il a choisi à l'oreille le 21/10/2026 : « Ce modèle n'est pas le
+SIWIS medium des autres animations ». Le contrôle d'empreinte (`_outils/animation_scenes/voix.py`) n'acceptait que la
+redistribution de k2-fsa/sherpa-onnx employée par les sessions cloud (sha256 b015076c…), qui ajoute des métadonnées au
+fichier. Le poste de Pascal a l'original de rhasspy/piper-voices.
+
+**Vérifié sur son poste** : `fr_FR-siwis-medium.onnx`, 63 201 294 octets, md5 20e876e8… — l'empreinte du catalogue
+`voices.json` de piper-voices ; son `.onnx.json` a le sha256 39479916…, le même que celui que notent les `voix.json` des
+animations ; 256 symboles (voyelles nasales comprises), voix espeak « fr », jeu SIWIS.
+
+**Changé** : `voix.py` accepte les deux fichiers (`SHA256_ONNX_ACCEPTES`, chacun avec sa provenance) ; tout autre modèle
+reste refusé (essayé : un faux fichier est refusé). `tests_voix_consignes.py` : 10 / 10.
+
+**Touché (n°302)** : `_outils/animation_scenes/voix.py`, ce journal.
+
+## 05/12/2026 (soir) — La voix d'une animation peut marquer des pauses : l'étape 8 de 3e_C1.5, « trop rapide » (transversal : `_outils/animation_scenes/voix.py`, thème 1)
+
+**La demande.** Pascal, 18 h, sur l'étape 8 de « Ce que coûte une vidéo regardée à Fort-de-France » (une
+énumération de gestes) : « Trop rapide ». Les huit autres étapes sont validées (17 h 49).
+
+**Décision prise sur la carte blanche du 05/12/2026.** Ne pas ralentir la voix (les réglages restent ceux de toutes
+les animations), mais lui faire marquer des **pauses** : Piper enchaîne les phrases presque sans souffle, et une liste
+dite d'un trait paraît précipitée. `voix.py` lit désormais, pour une étape, une clé facultative `"pause"` (de 100 à
+1 500 millisecondes) : un silence entre deux phrases de « envoye ». L'étape 8 coupe ses gestes en phrases, avec
+450 ms entre elles : 137 → 119 mots par minute, 17,9 → 20,6 secondes. Raison : la clé de voûte n°378 sert l'élève qui
+lit mal ; une pause entre deux idées l'aide plus qu'une voix étirée. Défaisable : ôter `"pause"` et refaire la prise.
+
+**Ce qui a tourné.** `voix.py --verifier` sur les cinq animations par scènes (aucune ne change) ; silences mesurés
+dans la prise (ffmpeg, cinq pauses de 0,5 à 0,9 s) ; `mesurer_voix.py` ; banc du lecteur sur 3e_C1.5.
+`_outils/voix_consignes/generer.py` n'utilise de `voix.py` que le modèle, les réglages et la chaîne audio : inchangé.
+
+**Non vérifié.** L'écoute de Pascal (fichier d'écoute envoyé).
+
+**Ce qui a été touché (n°302).** `_outils/animation_scenes/voix.py` et son README ; 3e_C1.5 : `voix.json` de
+l'animation, `Audio/video_coute_etape8.ogg` et `.mp3`, `SOURCES_MEDIAS.md` ; ce journal.
+
+## 05/12/2026 — Synthèses sur deux pages, thème 1 : neuf synthèses (n°316)
+
+**Pourquoi.** Suite du relevé du 05/12/2026 (26 synthèses sur 69 au-delà de deux pages) ; le thème 2 est passé dans la
+PR #1127. Ici, les neuf du thème 1, mesurées avec `mesurer_impression.py` dans la police du conteneur et en Liberation
+Sans.
+
+**Deux gestes.**
+- **Sept synthèses au modèle du skill** (`synthese-vulgarisee`) : raccourcir, jamais réduire. Corps, interligne, marges
+  et images inchangés ; seules les phrases dont la dernière ligne ne portait qu'un ou deux mots sont resserrées ; aucune
+  notion, aucune case, aucun mot du lexique retiré ; les mots de la méthode APTE gardés tels quels. `4e_C1.1`
+  (une case, deux « À retenir », quatre définitions ; « un silence ne prouve rien » reprend le mot du piège),
+  `5e_C1.1` (deux cartes, un « À retenir », une phrase d'exemple, six définitions), `5e_C1.2` (trois « À retenir »,
+  quatre définitions), `5e_C2.1`, l'atelier bête à cornes, l'atelier exigences SysML, l'atelier pieuvre (une case, un
+  « À retenir », des définitions).
+- **Deux synthèses d'un gabarit plus ancien**, en cartes ou en encadrés, où le vide coûtait les pages : `5e_C1.3`
+  passait sur **quatre** pages (cartes insécables, 32 % et 42 % de blanc en bas des pages 1 et 2), `5e_C1.5` sur trois.
+  Un bloc `@media print` resserre les marges des cartes et des titres et l'interligne (1,4 et 1,45, au-dessus du 1,32 du
+  skill) ; le texte garde sa taille ; rien n'est réécrit. Ces deux pages restent à passer au modèle du skill.
+
+**Mesuré.** Les neuf tiennent en deux pages dans les deux polices, aucun titre seul en bas de page. Les contrôles de la
+liste du skill (`controle_liens`, `controle_unites`, `controle_sigles`, `controle_sigles_expliques`,
+`controle_hierarchie`, `controle_regles_visibles`, `controle_loupe`, `controle_lexique_a_jour`,
+`controle_jetons_couleurs`, `audit_aeration.py --strict`, `controle_impression.mjs`) : même sortie qu'avant le lot.
+
+**Touché (n°302).** Thème 1 : ces neuf synthèses ; ce journal, l'index et l'audit régénérés.
+
+## 05/12/2026 — 4e_C9.1, le jardin programmé : les 17 consignes s'écoutent (n°379, thème 3)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Fait à distance, sur son
+poste, dans une copie de travail à part (`voix-jardin-wt`) pour ne pas toucher à son dépôt local :
+`_outils/voix_consignes/generer.py` avec le Piper de `figures-iso-essais/voix-velo-cargo/venv` et son modèle SIWIS
+medium (accepté depuis #1133). 15 prises en 27 s, 17 boutons posés ; branche poussée depuis son poste.
+
+- Le **« dit »** de 13 consignes est réécrit pour la voix, le texte affiché ne change pas : « a) » → « petit a »,
+  « H < 35 » → « H est inférieur à trente-cinq », « POMPE ON » → « pompe onne », « 0,2 à 20 N » → « zéro virgule deux à
+  vingt newtons », « 4e-JARDIN-TON NOM » épelé, les heures et les pourcentages en lettres, les émojis et ①… retirés.
+- Les prises sont **« à écouter »** : rien n'est dit « validé à l'oreille » avant l'écoute de Pascal.
+- Attribution CC BY 4.0 dans `SOURCES_MEDIAS.md` du lot.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 consignes avec 🔊, aucun bouton sans fichier, aucune lecture
+automatique ; dans Chromium à 390 px, un bouton joue sa prise (`voix/c1fd21ff543.ogg`, 12,1 s), le bouton devient
+« Pause », aucune erreur JS ; `tests_4e_C9.mjs` 170 / 170 ; n°311 34 / 34 ; mode mission sans refus ;
+`tests_voix_consignes.py` 10 / 10.
+**Non exécuté** : l'écoute des 15 prises (Pascal).
+
+**Touché (n°302)** : `4e_C9.1/sequence_4e_C9_jardin-programme.html` (le lecteur et 17 boutons, posés par `poser.py`),
+`4e_C9.1/voix/` (nouveau), `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 (soir) — 3e_C1.5 : la voix de « Ce que coûte une vidéo » validée en entier (thème 1)
+
+Pascal, 18 h 22, sur l'étape 8 refaite avec des pauses de 450 ms entre les gestes (#1135) : « Validée ». Les neuf
+étapes sont désormais écoutées et validées (`voix.json`, « prises » ; `SOURCES_MEDIAS.md` du lot). Les pauses entre
+phrases restent une possibilité de `voix.py`, à n'employer qu'à la demande, étape par étape.
+
+**Ce qui a été touché (n°302).** 3e_C1.5 : `voix.json` de l'animation, `SOURCES_MEDIAS.md` ; ce journal.
+
+## 05/12/2026 — 4e_C9.1 : les 15 prises de la voix des consignes, validées à l'oreille (n°379, thème 3)
+
+Pascal (05/12/2026, 18 h 24), après l'écoute des prises du jardin programmé (#1138) : « Enregistrements validés ».
+Les 15 prises passent de « à écouter » à « validée à l'oreille » dans `4e_C9.1/voix/consignes.json` ;
+`SOURCES_MEDIAS.md` du lot le dit. Les fichiers audio et la page ne changent pas.
+
+**Vérifié** : `controle_voix_consignes.py` 17 / 17 ; une nouvelle relève (`extraire.py`) garde l'état des 15 prises
+(aucune fiche réécrite).
+**Touché (n°302)** : `4e_C9.1/voix/consignes.json`, `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 — n°383 : `chantiers_en_cours.py --verifier` ne prend plus un fichier d'un lot pour celui d'un autre (transversal, `_outils/`)
+
+Vu en livrant #1140 : `--verifier` disait `4e_C9.1/SOURCES_MEDIAS.md` « réservé » par la session des animations, qui
+réservait le `SOURCES_MEDIAS.md` de **3e_C1.5**. Le contrôle comparait le seul nom du fichier ; or `SOURCES_MEDIAS.md`,
+`README.md`, `voix.json` existent dans chaque lot. Un faux conflit pousse une session à attendre pour rien, ou à
+apprendre à passer outre — les deux défont la n°383.
+
+**Changé** : quand une réservation nomme ses lots (« 3e_C1.5 : … »), un nom de fichier seul n'y vaut que dans ces lots.
+Un chemin complet, un dossier (`…/`) et une réservation sans code de lot se lisent comme avant.
+**Vérifié** : `tests_chantiers_en_cours.py` 8 / 8, dont un cas neuf (le `SOURCES_MEDIAS.md` de 3e_C1.5 réservé, celui de
+4e_C9.1 libre) ; le même banc refuse l'ancien outil.
+**Touché (n°302)** : `_outils/chantiers_en_cours.py`, `_outils/tests_chantiers_en_cours.py`, ce journal.
+
+## 05/12/2026 (soir) — L'audit « Ultra-premium total », relu remarque par remarque ; règle d'or n°384 : le site se garde hors ligne (transversal : racine du site, `_outils/hors_ligne/`, 369 pages, `make_index.py`, `rapport_audit.py`, `.claude/skills`, `docs/`)
+
+**La demande.** Pascal joint un audit écrit ailleurs (« Audit expert — passage du site en Ultra-premium total » :
+Blender, Three.js, Rive, GSAP, Spline, Figma, DaVinci Resolve, voix off, objets 3D partout) : « Concrétise à cent pour
+cent cet audit. Pourquoi pas, si cela est impératif, créer un comportement en ligne et hors ligne pour le site. » Puis :
+« carte blanche pour les fusions et les décisions » (skill `session-autonome`, même soir).
+
+**La relecture** (skill `relire-un-audit-externe`) : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`, l'audit tel
+quel à côté (`…_source.md`). En bref : la narration « absente » ne l'est pas (Piper, n°379) ; les visuels « Canva / IA »
+ne sont que les photos d'ambiance, par choix de Pascal — les schémas sont des SVG originaux ; le vrai manque est la
+**3D** (un seul objet, le vélo-cargo). **Décisions prises sur la carte blanche du 05/12/2026**, chacune défaisable :
+- **pas d'Adobe** ; Blender (désormais aussi dans la session : `pip install bpy`), three.js (la vue commune) gardés ;
+- **écartés**, raison écrite : Rive et Spline (moteur ou scènes chargés à l'exécution : contraire à n°305), React Three
+  Fiber (pas de chaîne React dans une page autonome), GSAP (décision du 26/11 : le lecteur pas à pas s'en passe),
+  DaVinci Resolve (les films se refont par script), Vercel (GitHub Pages reste), le son dans les QCM (25 postes dans
+  une salle), les transitions et mini-animations des QCM (principe de cohérence de Mayer ; n°175), le chronomètre de
+  l'entraînement DNB (n°378) ;
+- **pas de photoréalisme** : un objet 3D est un modèle simplifié aux couleurs du schéma (n°120) ;
+- **retenus, en vague** : les objets 3D (jardin, mBot2, station, bornes, coupes de composants), l'exécution pas à pas
+  dans l'éditeur Python commun — `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, une PR par objet ;
+- **fait ce soir** : le presse-papier du TP 4e en 3D, avec la coupe (lot du thème 3, PR à part), et la n°384.
+
+> **Règle d'or n°384 — Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau.** Le site
+> s'inscrit comme une application (`sw.js`, `manifeste.webmanifest`). En ligne, l'élève lit toujours la dernière
+> version (le réseau d'abord ; la copie seulement au-delà de 8 s) ; sans réseau, la copie gardée, et la page le dit,
+> avec sa date ; une activité qui demande un outil en ligne porte « 📴 Pas de réseau en ce moment ». Une séquence se
+> garde entière d'un bouton, en bas de sa page — la page, les pages de son dossier qu'elle relie, leurs images et
+> leurs voix. Une page jamais ouverte mène à la page de secours, qui liste ce qui est gardé. Le bloc « réseau » se pose
+> par `_outils/hors_ligne/poser.py`, jamais à la main ; ouverte depuis un fichier (le kit), la page est déjà sans
+> réseau et rien ne s'y montre de plus. *Pourquoi* : n°305 garantit qu'une page ne charge rien du réseau, mais
+> l'élève qui a ouvert sa séquence en classe ne la retrouvait pas chez lui sans connexion ; le « kit hors ligne »
+> du 21/09/2026 (clé USB) n'avait jamais eu sa seconde étape.
+
+**Installé.**
+- Racine du site : `sw.js` (réseau d'abord pour les pages, copie d'abord pour les fichiers, sons par morceaux
+  découpés dans la copie ; cache `cycle4-pages` dont le nom ne change jamais), `hors-ligne.html` (écrite par
+  `page_secours.py`, sans chemin relatif), `manifeste.webmanifest` et deux icônes originales
+  (`_ressources-communes/hors-ligne/`).
+- `_outils/hors_ligne/` : `reseau.css` et `reseau.js` (le bloc), `poser.py` (pose, `--verifier`, et
+  `fichiers.json` : les fichiers de chaque dossier de page, pour garder aussi les voix dont le nom est construit en
+  JavaScript), `en_attente.txt`, `banc_hors_ligne.py` (32 cas), `LISEZMOI.md`.
+- `_outils/controle_site_garde.py` (dans l'audit hebdomadaire), `make_index.py` (manifeste, icône et bloc sur
+  l'accueil), accès rapide : un groupe « Lire sans réseau ».
+- Skill `site-hors-ligne`.
+
+**Posé** sur **394 pages** : 369 d'abord ; 48 attendaient, tenues par trois autres sessions (n°383 ; Pascal : « tu
+pourras y toucher après que la session en question a terminé la sienne ») ; vers 19 h, « Objets 3D » (lampadaire,
+5e_C4.1, 5e_C5.1, 5e_C6.1), « Animations réseau » (3e_C1.5) et le thème 2 des « Synthèses sur deux pages » (#1127)
+étaient finis : 25 pages de plus. **23 en attente** (`en_attente.txt`) : les synthèses élève des thèmes 1 et 3, encore
+en cours ; elles reçoivent le bloc par `poser.py --tout --avec-attente` quand la ligne passe à « fini ».
+
+**Revue d'écran en trois tours** (`banc_hors_ligne.py --captures`, 390 et 1 280 px) : tour 1, trois défauts — une
+phrase ajoutée sous chaque activité en ligne redisait ce que sa mention dit déjà (remplacée par une étiquette de cinq
+mots), un bandeau collant prenait un quart de l'écran d'un téléphone (il est en tête de page), la page de secours
+mêlait la séquence et ses pages reliées (rangées dessous : « Avec : QCM · Lexique ») ; tour 2, le nom des pages reliées
+(« Thème 3 » pour le QCM) → leur genre ; tour 3, rien à reprendre.
+
+**Vérifié.** `banc_hors_ligne.py` **32 / 32** — et il mord : `fichiers.json` ignoré, deux cas tombent (les voix, le son
+par morceaux) ; `controle_site_garde.py` 0 — et 1 quand on retire ou retouche le bloc d'une page ; les 156 bancs des
+thèmes : 44 rouges sur la branche, dont **43 rouges aussi sur `main`** (préexistants, hors de ce lot) et un qui passe
+rejoué seul ; `controle_licence.py`, `controle_jetons_couleurs.py`, `controle_mode_mission.py`, `controle_tactile.py`,
+`controle_medias.py`, `controle_mouvement.py`, `controle_liens.py` verts ; `controle_sauvegarde_locale.py` rouge comme
+sur `main`. **Non vérifié** : Safari (pas de Mac), un vrai téléphone, les postes du collège.
+
+**Touché (n°302)** : `sw.js`, `hors-ligne.html`, `manifeste.webmanifest` (créés), `_outils/hors_ligne/` (créé),
+`_ressources-communes/hors-ligne/` (créé), `_outils/controle_site_garde.py` (créé), `_outils/make_index.py`,
+`_outils/rapport_audit.py`, `_outils/index_complements.json`, `index.html`, 393 pages élèves et enseignant (le bloc,
+en fin de page, rien d'autre), `.claude/skills/site-hors-ligne/` (créé), `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_*`,
+`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, ce journal.
+
 ## 05/12/2026 (soir, thème 3) — Le presse-papier du TP 4e en 3D, avec la coupe (audit « Ultra-premium total », C ; atelier CAO, `_ressources-communes/objet3d/`)
 
 **La demande.** L'audit « Ultra-premium total » joint par Pascal (relu : `docs/audits/AUDIT_ULTRA_PREMIUM_TOTAL_2026-12-05.md`)
