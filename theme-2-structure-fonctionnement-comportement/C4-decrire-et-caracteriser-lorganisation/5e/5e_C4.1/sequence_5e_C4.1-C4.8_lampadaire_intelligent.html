@@ -3434,6 +3434,14 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<style id="css-cle378-replis">
+/* Passe n°378 (05/12/2026) : ce qui n'est pas utile à la première lecture se replie, sous un titre qui dit quoi. */
+details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
+details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
+details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible,details.positionnement-replie>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+details.erreurs-repliees .erreurs{margin:4px 0 8px}
+@media print{details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3842,7 +3850,7 @@ body.ms details.epingle{display:none!important}
       <br>Le choix d'un matériau dépend TOUJOURS de l'endroit où vit la pièce.</p>
       <p><b>Exemple :</b> même logique pour un vélo laissé dehors : cadre alu ou acier peint, jamais d'acier nu.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre fonction (« éclairer ») et solution (« LED ») ; croire que le panneau solaire éclaire (il capte !) ; choisir un matériau sans penser au climat.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre fonction (« éclairer ») et solution (« LED ») ; croire que le panneau solaire éclaire (il capte !) ; choisir un matériau sans penser au climat.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> une <b>fonction technique</b> = ce que l'objet doit faire ; une <b>solution technique</b> = l'élément choisi pour le faire. Les <b>matériaux</b> (acier galvanisé, aluminium, polycarbonate, cuivre…) sont choisis selon leur rôle ET leur environnement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider.</div>
   </div>
@@ -4137,7 +4145,7 @@ body.ms details.epingle{display:none!important}
         <p class="agrandir"><a href="Images/cinq_conversions.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
       </figure>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> mettre la batterie en premier (l'énergie vient du SOLEIL) ; croire que la batterie stocke « de l'électricité » telle quelle (elle stocke sous forme chimique) ; oublier que la LED convertit ; inverser le moteur et la génératrice (le moteur fait du mouvement avec du courant, la génératrice du courant avec du mouvement).</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> mettre la batterie en premier (l'énergie vient du SOLEIL) ; croire que la batterie stocke « de l'électricité » telle quelle (elle stocke sous forme chimique) ; oublier que la LED convertit ; inverser le moteur et la génératrice (le moteur fait du mouvement avec du courant, la génératrice du courant avec du mouvement).</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la <b>chaîne d'énergie</b> du lampadaire : <b>convertir</b> (panneau) → <b>alimenter</b> (régulateur, la batterie <b>stocke</b> en branche) → <b>distribuer</b> (interrupteur commandé) → <b>convertir</b> (LED). À chaque étape on sait dire la <b>nature</b> de l'énergie : lumineuse, électrique, chimique.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5.</div>
   </div>
@@ -4306,7 +4314,7 @@ body.ms details.epingle{display:none!important}
       <p><b>c)</b> SI <b>nuit</b> ET <b>passe</b> → pleine puissance ; nuit sans passage → <b>veille</b>.</p>
       <p><b>Le lien avec la séance 2 :</b> la chaîne d'information COMMANDE la chaîne d'énergie (la flèche verte du schéma) : les capteurs et la carte décident, l'énergie exécute. C'est ça, un objet « intelligent ».</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le capteur décide (il ne fait que mesurer) ; répondre « pleine puissance » pour jour+passage (la règle vérifie D'ABORD la nuit) ; confondre chaîne d'information et chaîne d'énergie.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le capteur décide (il ne fait que mesurer) ; répondre « pleine puissance » pour jour+passage (la règle vérifie D'ABORD la nuit) ; confondre chaîne d'information et chaîne d'énergie.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la <b>chaîne d'information</b> : <b>ACQUÉRIR</b> (capteurs) → <b>TRAITER</b> (carte + règle SI…ALORS) → <b>COMMUNIQUER</b> (ordre envoyé à l'interrupteur de la LED). Elle commande la chaîne d'énergie : c'est elle qui rend l'objet « intelligent ».</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète.</div>
   </div>
@@ -4423,7 +4431,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Pourquoi c'est puissant :</b> avec 5 descripteurs bien choisis, la mairie surveille tout le parc depuis un bureau — et pourrait le faire pour 600 lampadaires aussi facilement que pour 6. Les descripteurs sont le « plan de rangement » des données.</p>
       <p><b>Lien futur :</b> en 3e, tu retrouveras ces tables pour la station météo (48 h de mesures) — mêmes règles, plus de données !</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre L3 (batterie faible mais fonctionne) et L5 (LED morte : priorité !) ; choisir un descripteur avec des espaces ; confondre ligne (un objet) et colonne (une caractéristique).</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre L3 (batterie faible mais fonctionne) et L5 (LED morte : priorité !) ; choisir un descripteur avec des espaces ; confondre ligne (un objet) et colonne (une caractéristique).</div></details>
     <div class="retenir"><b>📌 À retenir :</b> un <b>descripteur</b> = le nom d'une caractéristique (colonne), court, clair, sans espace, avec son unité si besoin. Une <b>ligne</b> décrit UN objet complet. Bien décrits, des objets se surveillent, se trient et se comparent facilement.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 7 réponses justes sur 7.</div>
   </div>
@@ -4533,7 +4541,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Version 🅰/🅱 :</b> dans Filius, construis ce réseau (3 PC + switch + serveur) et fais s'envoyer des messages — tu VERRAS les données circuler.</p>
       <p><b>Ouverture :</b> nos lampadaires aussi peuvent rejoindre un réseau (c'est comme ça que la mairie reçoit leur table chaque soir !) — et en 3e, tu verras comment l'information sort du réseau local vers Internet.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et borne Wi-Fi ; croire que « Wi-Fi » = « Internet » (le Wi-Fi est juste l'accès sans fil AU réseau local) ; oublier que l'imprimante est aussi un terminal.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et borne Wi-Fi ; croire que « Wi-Fi » = « Internet » (le Wi-Fi est juste l'accès sans fil AU réseau local) ; oublier que l'imprimante est aussi un terminal.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> un <b>réseau local</b> = des <b>terminaux</b> (PC, tablettes, imprimantes) reliés par un <b>commutateur</b> (câbles) et une <b>borne Wi-Fi</b> (sans fil), souvent avec un <b>serveur</b> qui stocke pour tous.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
@@ -4608,7 +4616,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Justification attendue :</b> pour livrer un message au BON appareil, le réseau doit pouvoir le désigner sans ambiguïté — donc chaque terminal a un nom/une adresse UNIQUE. Deux identiques = le réseau ne peut plus choisir.</p>
       <p><b>En vrai :</b> cette identification unique existe : c'est l'adresse (tu la verras de près en 4e et en 3e). Ton jeu d'enveloppes reproduit exactement le travail du commutateur.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> sur un réseau, chaque terminal a une <b>identification unique</b> (nom, adresse). Sans elle : impossible de livrer les messages — comme un courrier sans adresse. Deux identiques = <b>conflit</b>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes + une justification claire sur l'unicité.</div>
   </div>
@@ -4854,7 +4862,7 @@ body.ms details.epingle{display:none!important}
       <br>La sonnette rejoint le réseau par <b>la borne Wi-Fi</b>, avec un nom unique.</p>
       <p><b>Bilan :</b> tu viens d'analyser un objet inconnu avec TOUS les outils de la séquence — fonctions, chaînes, matériaux, réseau. C'est exactement ce que le conseil du collège demandait pour le lampadaire !</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> dire que la pile « décide » ; oublier que le son est une énergie ; choisir le matériau sans penser à la pluie ; brancher la sonnette « directement au serveur ».</div>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> dire que la pile « décide » ; oublier que le son est une énergie ; choisir le matériau sans penser à la pluie ; brancher la sonnette « directement au serveur ».</div></details>
     <div class="retenir"><b>📌 À retenir :</b> la démarche marche pour TOUT objet technique : fonctions → solutions, chaîne d'énergie (+ natures), chaîne d'information, matériaux selon l'environnement, place dans le réseau.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6/6 sans avoir rouvert les corrections.</div>
   </div>
@@ -4862,6 +4870,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
+  <details class="synthese-repliee"><summary>📖 Ouvre-la pour relire ce qu'il faut retenir (6 notions et leurs mots en anglais)</summary>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 7.</p>
   <h4 aria-level="3">1. Fonctions, solutions, matériaux (activités 1 et 7)</h4>
   <p><b>Fonction technique</b> = ce que l'objet doit faire. <br><b>Solution technique</b> = l'élément choisi pour le faire. <br>Le <b>diagramme FAST</b> les range de gauche à droite : vers la droite, il répond à « comment ? » (la solution) ; vers la gauche, à « pourquoi ? » (la fonction, jusqu'à la fonction d'usage). <br>Les <b>matériaux</b> se choisissent selon le rôle ET l'environnement (acier galvanisé contre les embruns, aluminium léger, polycarbonate transparent et solide, cuivre conducteur).</p>
@@ -4875,6 +4884,7 @@ body.ms details.epingle{display:none!important}
   <p><b>Terminaux</b> + <b>commutateur</b> (filaire) + <b>borne Wi-Fi</b> (sans fil) + <b>serveur</b>. <br>Chaque terminal a une <b>identification unique</b> — sans elle, impossible de livrer les messages (jeu du courrier !).</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">fonction = function</span><span class="tag">solution = solution</span><span class="tag">énergie = energy</span><span class="tag">batterie = battery</span><span class="tag">capteur = sensor</span><span class="tag">réseau = network</span><span class="tag">sans fil = wireless</span><span class="tag">serveur = server</span></p>
+  </details>
 </section>
 
 <section class="card" id="billetSortie">
@@ -5165,6 +5175,7 @@ body.ms details.epingle{display:none!important}
   </div>
   <h3 id="je-me-positionne">Je me positionne</h3>
   <p>Pour chaque compétence travaillée, coche où tu en es aujourd'hui. <br>Ce n'est pas une note&nbsp;: c'est ce que tu sais faire, et ce qu'il te reste à revoir. <br>Ton choix est enregistré avec ton travail.</p>
+  <details class="positionnement-replie"><summary>🎯 Coche où tu en es, compétence par compétence (8 lignes) — ouvre quand ton bilan est écrit</summary>
   <fieldset class="qcm-groupe positionnement" id="pos_c41">
     <legend>5e_C4.1 — associer une solution à chaque fonction technique&nbsp;: où en suis-je ?</legend>
     <div class="qcm-option"><input type="radio" name="pos_c41" id="pos_c41_1" value="insuffisante"><label for="pos_c41_1">🔴 Maîtrise insuffisante — je confonds encore fonction et solution</label></div>
@@ -5221,6 +5232,7 @@ body.ms details.epingle{display:none!important}
     <div class="qcm-option"><input type="radio" name="pos_c48" id="pos_c48_3" value="satisfaisante"><label for="pos_c48_3">🟢 Maîtrise satisfaisante — je justifie qu'une identification unique est nécessaire pour livrer</label></div>
     <div class="qcm-option"><input type="radio" name="pos_c48" id="pos_c48_4" value="tres-bonne"><label for="pos_c48_4">⭐ Très bonne maîtrise — je prédis ce que donnent deux adresses identiques, et je l'ai vérifié</label></div>
   </fieldset>
+  </details>
 </section>
 
 <section class="card" style="text-align:center">
@@ -5545,7 +5557,7 @@ let ouvertEnImpression = null;
 window.addEventListener("beforeprint", ()=>{ const v=document.getElementById("ouverture"); if(v){ ouvertEnImpression=v.open; v.open=true; } });
 /* Révision du 11/11/2026 : ce qui est replié à l'écran (Bonus, erreurs fréquentes, synthèse) s'ouvre pour l'impression. */
 (function(){
-  var replis = "details.bonus-replie, details.erreurs-repliees", etats = null;
+  var replis = "details.bonus-replie, details.erreurs-repliees, details.synthese-repliee, details.positionnement-replie", etats = null;
   function ouvrir(){ etats = []; document.querySelectorAll(replis).forEach(function(d){ etats.push([d, d.open]); d.open = true; }); }
   function refermer(){ if (!etats) return; etats.forEach(function(e){ e[0].open = e[1]; }); etats = null; }
   window.addEventListener("beforeprint", ouvrir); window.addEventListener("afterprint", refermer);

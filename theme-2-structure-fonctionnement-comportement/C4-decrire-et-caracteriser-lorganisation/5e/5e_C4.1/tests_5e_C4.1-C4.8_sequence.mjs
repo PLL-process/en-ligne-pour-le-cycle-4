@@ -89,7 +89,8 @@ const T = []; const ok = (n, c, d = '') => T.push({ n, ok: !!c, d });
 
 await p.goto(pathToFileURL(PAGE).href, { waitUntil: 'load' });
 /* révision du 11/11/2026 : le Bonus est replié — le banc l'ouvre, comme l'élève qui a fini */
-const _ouvrirVolets = pg => pg.evaluate(() => document.querySelectorAll('details.bonus-replie').forEach(d => { d.open = true; }));
+/* Passe n°378 (05/12/2026) : l'élève ouvre aussi le volet du positionnement pour cocher (le banc fait de même). */
+const _ouvrirVolets = pg => pg.evaluate(() => document.querySelectorAll('details.bonus-replie, details.positionnement-replie').forEach(d => { d.open = true; }));
 await _ouvrirVolets(p);
 await p.waitForTimeout(350);
 
