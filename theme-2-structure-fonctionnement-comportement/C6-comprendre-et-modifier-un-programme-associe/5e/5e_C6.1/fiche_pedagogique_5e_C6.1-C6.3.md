@@ -11,7 +11,7 @@
 | Référentiel | BO n°9 du 29/02/2024 · cahier Nathan 5e (éd. 2024) |
 | Domaines du socle | D1.3, D2, D4 |
 | CRCN | 3.4 Programmer (Niv. 1-2) |
-| Durée | 3 séances de 55 min |
+| Durée | 4 séances de 55 min (la séance 3 découpée le 05/12/2026, passe n°378) |
 
 ## Sous-compétences
 
@@ -46,7 +46,7 @@ Aides ×2 ; corrections exhaustives ; listes déroulantes exclusivement (aucune 
 
 Formative : vérificateurs + verrou expérientiel (mission mairie réellement effectuée). QCM 30 q (10 par code, 7 illustrées, dont quatre sur « L'algorithme du lampadaire », n°345, réponses réparties) → bilan par code → LSU. Sommative à construire (corrigé non publié).
 
-**Billet de sortie** (28/11/2026, n°330), en fin de séance 3 : la sonnerie de récréation du collège, un programme neuf.
+**Billet de sortie** (28/11/2026, n°330), en fin de séance 4 (séance 3 jusqu'au 05/12/2026) : la sonnerie de récréation du collège, un programme neuf.
 Question 1 (5e_C6.1) : ranger les données (utilisées, produites, paramètres) et traduire la ligne « si » — on regarde
 que l'heure et le jour sont lus, que HEURE_RECRE et DURÉE sont des paramètres, et que les deux conditions sont dites.
 Question 2 (5e_C6.2, 5e_C6.3) : modifier un paramètre, prédire l'effet, dire un inconvénient — on regarde que le
@@ -60,8 +60,17 @@ C4 (8/8) et C6 (3/3) de 5e complets sur le même objet-fil. Vers 4e_C6 (complét
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 
-- En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 3 : l'activité 3 (les paramètres au simulateur) passe de 40 à 37 minutes ; la séance 2 garde la place des 3 minutes. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+## Quatre séances (05/12/2026, passe n°378)
+
+La séance 3 annonçait 55 minutes sans compter le bilan (reprise 3, paramètres au simulateur 37, arrosage du jardin 10,
+billet 5), et 1 451 mots visibles. La clé de voûte n°378 la découpe (décision prise sur la carte blanche de Pascal du
+05/12/2026, comme pour 5e_C5.1) : **séance 3** = reprise, film, paramètres au simulateur (40 min) ; **séance 4** = une
+reprise neuve (la DURÉE et son compromis, séance 3 ; RÉPÉTER, séance 2), l'arrosage du jardin, le billet, le Bonus, le
+bilan et le QCM. Mots visibles à 390 px : séance 3, 1 451 → 646 ; séance 4, 965.
+Le classeur de progression de 5e (à macros) n'est pas modifié : il compte une séance de plus pour cette séquence.

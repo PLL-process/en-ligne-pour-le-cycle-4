@@ -42631,6 +42631,83 @@ de 5e (`_progressions/5e/…xlsm`, non modifié) compte une séance de plus pour
 pédagogique, le manifeste, le rapport, deux captures ; ce journal. La synthèse professeur (« la séance 3 devient une
 visite ») reste juste ; les synthèses sont réservées par une autre session (relais) : non touchées.
 
+## 05/12/2026 (soir) — Skill `session-autonome` : le mandat permanent de Pascal, écrit une fois pour toutes (transversal : `.claude/skills`, `CLAUDE.md`, `SKILLS_AUDIT.md`)
+
+**La demande.** Pascal, à la session qui met en œuvre l'audit « Ultra-premium total » (17 h 36) : « lis
+CHANTIERS_EN_COURS.md sur la branche relais avant de commencer et continue. Tu as carte blanche pour les fusions et les
+décisions. Continue et termine tout ce que tu as décidé. » (17 h 38) : « Tu pourras y toucher après que la tâche de la
+session en question a terminé la sienne. » (17 h 40) : « Crée-toi un skill pour tout cela, ainsi je n'aurai pas à te le
+redemander. »
+
+**Ce qui est fait.** Un skill de dépôt, `.claude/skills/session-autonome/SKILL.md`, en cinq parties : lire et réserver à
+l'ouverture (n°383) ; la carte blanche — décider sans s'arrêter, écrire chaque décision au journal avec la formule
+« décision prise sur la carte blanche du 05/12/2026 », fusionner soi-même une PR transversale quand ses preuves sont
+vertes (`gh api … /merge`) ; terminer ce qui a été décidé, ou l'écrire là où la session suivante le trouvera ; les
+fichiers réservés, touchés seulement quand la ligne de l'autre session est « fini » (`chantiers_en_cours.py --verifier`
+ignore déjà les lignes finies) ; la fin de session. `CLAUDE.md` le rappelle en tête, pour toute session qui ouvre le
+dépôt.
+
+**Ce que la carte blanche ne couvre pas, écrit dans le skill** : réécrire l'historique de `main` ou forcer une poussée,
+supprimer la branche ou la PR d'une autre session, toucher `.github/` et les réglages du dépôt, publier hors du dépôt,
+dépenser, mettre la voix de Pascal en ligne. Ces gestes ne se défont pas d'une PR : ils restent à Pascal.
+
+**Touché (n°302)** : `.claude/skills/session-autonome/SKILL.md` (créé), `CLAUDE.md`, `SKILLS_AUDIT.md`, ce journal.
+
+## 05/12/2026 — 5e_C6.1, programmer le lampadaire, en quatre séances : moins à lire (n°378, thème 2)
+
+**La décision** (carte blanche de Pascal du 05/12/2026 ; skill `moins-lire-voir-entendre`, § 2). La séance 3
+annonçait 55 minutes **sans compter le bilan** (reprise 3, paramètres au simulateur 37, arrosage du jardin 10, billet 5)
+et 1 451 mots visibles. Comme 5e_C5.1 le même jour :
+- **Séance 3 — Régler et vérifier** : reprise, film du lampadaire, activité 3 au simulateur (40 min).
+- **Séance 4 — Réinvestir, puis faire le point** (nouvelle) : une reprise neuve (la DURÉE et son compromis, séance 3 ;
+  RÉPÉTER indéfiniment, séance 2), l'activité 4 (l'arrosage du jardin), le billet de sortie, le Bonus, le bilan, le QCM.
+
+**Aussi** : les trois « ⚠ Pièges classiques » dans un volet titré, ouverts à l'impression.
+
+**Mesures** (mots visibles à 390 px) : S1 447 → 421 · S2 699 → 659 · **S3 1 451 → 646** · S4 965.
+
+**Vérifié** : `tests_cle378_5e_C6.1.py` (neuf) 11 / 11, et il sait échouer ; `tests_5e_C6.1-C6.3.mjs` 38 / 38 ;
+`tests_regle_311_5e_C6.1.mjs` 34 / 34 ; `tests_lampadaire_3d_programme.py` 18 / 18 ; contrôles squelette, reprise
+espacée --strict, page ouverte, élève qui ne lit pas, aération, impression, débordement, tactile, palette, mode mission :
+verts. Captures à 390 px regardées.
+**Non exécuté** : la voix (Piper, poste de Pascal) ; la séance 4 en classe. **À Pascal** : le classeur de progression
+de 5e (non modifié) compte une séance de plus pour 5e_C6.1.
+
+**Touché (n°302)** : `5e_C6.1/` — la séquence, son banc (quatre onglets, billet en séance 4), un banc neuf, la fiche
+pédagogique, le manifeste, le rapport, deux captures ; ce journal.
+
+## 05/12/2026 — La famille du lampadaire (5e) passée à la n°378 : bilan de la vague, et une décision (transversal : `docs/chantiers`)
+
+**Fait** (une séquence par PR, toutes fusionnées) : `5e_C4.1` (#1130), `5e_C5.1` (#1132, quatre séances), `5e_C6.1`
+(#1134, quatre séances). `docs/chantiers/SUIVI_CLE_378.md` : les trois lignes passent à « fait », voix à faire.
+
+| Séquence | Séance la plus lourde, avant → après (mots visibles, 390 px) | Blocs muets | Ce qui reste |
+|---|---|---|---|
+| 5e_C4.1 | S6 2 582 → 2 263 | 17 → 14 | S6 au-delà de 1 200 ; la voix |
+| 5e_C5.1 | S3 1 714 → 805 (S4 1 068) | 9 → 10 (une reprise de plus, jugée) | la voix |
+| 5e_C6.1 | S3 1 451 → 646 (S4 965) | 9 → 10 (idem) | la voix |
+
+**Décision prise sur la carte blanche du 05/12/2026** (mandat `session-autonome`) : la question laissée à Pascal dans
+l'entrée « 5e_C4.1, le lampadaire intelligent » est tranchée. **La séance 6 de 5e_C4.1 reste une seule séance** : ses
+activités annoncent 48 minutes et le bilan tient dans le reste ; la n°378 ne découpe qu'au-delà de 55 minutes, et une
+séance 7 « billet, bilan, QCM » coûterait une semaine au classeur de 5e pour quinze minutes d'activité. Ce qui pèse
+encore (~700 mots) est l'atelier FAST incrusté, engendré par
+`theme-1-objets-systemes-usages-interactions/ateliers-representations/_generation/incrustations.py` : l'alléger se fait
+dans le générateur, pour toutes les séquences qui le portent — **lot transversal à prendre** (la note « 🌳 Ces exercices
+viennent de l'atelier… », 45 mots, peut entrer dans le volet « 📘 Le cours » ; l'en-tête de l'atelier passer en lignes).
+
+**Pour les vagues suivantes (leçons de celle-ci).**
+1. Le positionnement de la clôture ne se replie pas : `controle_squelette.mjs` (n°306, D2) l'exige visible.
+2. Un titre de séance qui contient « bilan » est lu comme le bilan par le squelette (D3) : écrire « faire le point ».
+3. Une reprise posée juste avant un réinvestissement ne reprend pas ses questions : la première version de la reprise
+   de 5e_C5.1 soufflait deux questions du vélo.
+4. Après `git merge`, résoudre les fichiers communs avec `_outils/resoudre_conflits_communs.py` **avant** tout
+   `git add -A` : un commit de la branche 5e_C5.1 a porté un instant des marqueurs de conflit dans ce journal (corrigé
+   au commit suivant, avant la PR).
+
+**Touché (n°302)** : `docs/chantiers/SUIVI_CLE_378.md` (régénéré) ; ce journal. L'accès rapide de l'index : rien à
+changer (son seul lien vers ces séquences mène à la séance 2 de 5e_C6.1, inchangée).
+
 ## 05/12/2026 — La voix des consignes se produit enfin sur le poste de Pascal : son modèle SIWIS est accepté (transversal, `_outils/`)
 
 Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Sur son poste,

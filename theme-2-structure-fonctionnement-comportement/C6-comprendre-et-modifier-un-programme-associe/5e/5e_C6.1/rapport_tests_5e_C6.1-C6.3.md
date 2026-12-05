@@ -168,3 +168,25 @@ session, avec Chromium, le 04/12/2026.
 
 Non vérifié : que le film aide l'élève (cela se regarde en classe) ; sa lecture sur les postes du collège, sous Safari et
 sur tablette.
+
+## 05/12/2026 — Passe n°378 : la séance 3 découpée, les pièges repliés
+
+Branche `fable/theme-2/cle378-lampadaire-c61`, partie de `main` du 05/12/2026 ; Chromium, 390 px.
+
+**Ce qui change.** La séance 3 annonçait 55 minutes sans compter le bilan (reprise 3, simulateur 37, arrosage 10,
+billet 5) et 1 451 mots visibles : la n°378 la découpe, comme 5e_C5.1. **Séance 3** : reprise, film, paramètres au
+simulateur (40 min). **Séance 4** (nouvelle) : une reprise de deux questions (la DURÉE et son compromis ; RÉPÉTER),
+l'arrosage du jardin, le billet de sortie, le Bonus, le bilan, le QCM. Les trois « ⚠ Pièges classiques » passent dans
+un volet titré, ouvert à l'impression.
+
+**Mesures** (`mesurer_charge.mjs`, mots visibles à 390 px), avant → après : S1 447 → 421 · S2 699 → 659 ·
+**S3 1 451 → 646** · S4 → 965. Aucune séance au-delà de 1 200.
+
+**Bancs** : `tests_cle378_5e_C6.1.py` (neuf) **11 / 11**, et il sait échouer (un volet ouvert : 10 / 11) ;
+`tests_5e_C6.1-C6.3.mjs` 38 / 38 (quatre onglets ; le billet attendu en séance 4) ; `tests_regle_311_5e_C6.1.mjs`
+34 / 34 ; `tests_lampadaire_3d_programme.py` 18 / 18. **Contrôles** verts : squelette, reprise espacée (--strict), page
+ouverte, élève qui ne lit pas, aération (--strict), impression, débordement, tactile, palette, mode mission (site).
+Captures à 390 px dans `_generation/captures_cle378/` (l'arrosage avant ; la séance 4 après), regardées.
+
+**Non fait** : la voix des consignes (n°379, sur le poste de Pascal) ; la séance 4 en classe ; le classeur de
+progression de 5e (non modifié).
