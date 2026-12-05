@@ -25,9 +25,27 @@ synthèse du navigateur (`3e_C1.1`, Tsinghua) — c'est elle qui passe la premi�
 <button type="button" class="voix-consigne" data-voix="voix/<id>">🔊 Écouter</button>
 ```
 
-Posé **dans** l'élément de la consigne (`.consigne`, `.consigne-grille`, `.verif-consigne`…) ; fichiers `voix/<id>.opus`
-et `voix/<id>.mp3` à côté de la page ; `<id>` stable (`s2-a3-c1` : séance, activité, consigne). Le contrôle relève
+Posé **dans** l'élément de la consigne (`.consigne`, `.consigne-grille`, `.verif-consigne`…), juste **avant** elle quand
+c'est une liste ou un tableau ; fichiers `voix/<id>.ogg` (Opus) et `voix/<id>.mp3` à côté de la page ; `<id>` = « c » +
+10 caractères du SHA-1 du texte lu : une consigne qui change de texte change d'identifiant, sa voix ancienne ne peut
+plus être jouée par erreur. Outillage : `_outils/voix_consignes/` (`extraire.py`, `generer.py`, `poser.py`). Le contrôle relève
 V ✘ un bouton sans fichier, A ✘ un `<audio autoplay>`, N ⚠ une page qui ne parle qu'avec le navigateur.
+
+## En une commande, sur le poste de Pascal (05/12/2026)
+
+```bash
+python3 _outils/voix_consignes/generer.py --liste   # ce qui manque (sans Piper)
+python3 _outils/voix_consignes/generer.py           # relève, produit ce qui manque, pose les boutons — tout le site
+python3 _outils/voix_consignes/tests_voix_consignes.py
+```
+
+`extraire.py` tient `voix/consignes.json` à côté de chaque page (texte lu, « dit » prononcé, état de la prise) ;
+`generer.py` fait dire par Piper chaque consigne sans fichier (modèle vérifié par son empreinte, réglages et chaîne
+audio des animations) ; `poser.py` pose les boutons des seules consignes qui ont leur fichier, et le lecteur
+(`lecteur.js`, `lecteur.css`) avant `</head>`. Une session cloud ne joint pas le modèle validé : la production se fait
+sur le PC. Essai du 05/12/2026 avec l'ancien modèle « fr-siwis-medium » publié sur GitHub (rhasspy/piper v0.0.2) :
+la chaîne tourne de bout en bout, mais ce modèle n'a pas le tilde des voyelles nasales (« Missing phoneme ̃ ») — il
+prononcerait mal « an », « on », « in » : **jamais pour une voix publiée**.
 
 ## Déjà décidé
 
