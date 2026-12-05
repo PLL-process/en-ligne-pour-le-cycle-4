@@ -17,6 +17,13 @@ ul{padding-left:1.2em}footer{margin-top:32px;font-size:.85em;color:#666}
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .box,.box code{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+/* — impression sur deux pages A4 (n°316, 05/12/2026) : moins de vide autour des titres et des encadrés, le texte garde sa taille — */
+  body{margin:0 auto;line-height:1.45}
+  h1{margin:.1em 0 .3em}
+  h2{margin:.7em 0 .3em;break-after:avoid}
+  .box{padding:7px 12px;margin:6px 0}
+  .box p{margin:.3em 0}
+  footer{margin-top:12px}
 }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>

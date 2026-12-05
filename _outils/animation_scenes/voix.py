@@ -12,7 +12,11 @@ voix humaine enregistrée. Même voix, mêmes réglages et même chaîne audio q
 CE QUE LE SCRIPT LIT, dans le dossier de l'animation
   · `animation.json` : les phrases affichées (`scenes[].p`) et le préfixe des fichiers (`voix`, depuis la page) ;
   · `voix.json` : pour chaque étape, « dit » (la phrase affichée, balises ôtées) et, quand la voix a besoin d'un autre
-    texte, « envoye » (une adresse lue « 192 point 168 », un nombre sans espace, un mot anglais écrit comme il se dit).
+    texte, « envoye » (une adresse lue « 192 point 168 », un nombre sans espace, un mot anglais écrit comme il se dit) ;
+    au besoin, « pause » : un silence en millisecondes (de 100 à 1 500) entre deux phrases de « envoye ». Piper enchaîne
+    les phrases presque sans souffle : une énumération dite d'un trait paraît trop rapide (étape 8 de 3e_C1.5, Pascal,
+    05/12/2026 : « Trop rapide »). On coupe alors l'énumération en phrases dans « envoye », et la pause les sépare ;
+    les réglages de la voix ne changent pas.
 
 CE QU'IL REFUSE : un « dit » qui n'est plus la phrase de la fiche, mot pour mot. L'élève entendrait autre chose que
 ce qu'il lit : on corrige `voix.json`, puis on refait la prise de cette étape (`--scene N`).
@@ -70,7 +74,7 @@ def lire(dossier):
 
 
 def verifier(fiche, voix):
-    """Rend la liste (n, dit, envoyé) ; arrête tout si un « dit » n'est plus la phrase de la fiche."""
+    """Rend la liste (n, dit, envoyé, pause en ms) ; arrête tout si un « dit » n'est plus la phrase de la fiche."""
     lues = [propre(s["p"]) for s in fiche["scenes"]]
     etapes = voix["etapes"]
     if len(etapes) != len(lues):
@@ -81,7 +85,10 @@ def verifier(fiche, voix):
             sys.exit("voix.json : l'étape de rang %d porte le numéro %r." % (n, e.get("n")))
         if propre(e["dit"]) != lue:
             ecarts.append((n, e["dit"], lue))
-        sortie.append((n, lue, e.get("envoye", lue)))
+        pause = e.get("pause", 0)
+        if not isinstance(pause, int) or not (pause == 0 or 100 <= pause <= 1500):
+            sys.exit("voix.json, étape %d : « pause » est un entier de 100 à 1 500 (millisecondes), pas %r." % (n, pause))
+        sortie.append((n, lue, e.get("envoye", lue), pause))
     for n, dit, lue in ecarts:
         print("Étape %d : voix.json dit « %s », la fiche écrit « %s »." % (n, dit, lue))
     if ecarts:
@@ -122,7 +129,7 @@ def main():
         sys.exit("Piper est introuvable : pip install piper-tts.")
     v = PiperVoice.load(str(modele()))
     if args.phonemes:
-        for n, _dit, envoye in etapes:
+        for n, _dit, envoye, _pause in etapes:
             if args.scene is None or n == args.scene:
                 print("%2d  %s\n    %s" % (n, envoye, " | ".join("".join(s) for s in v.phonemize(envoye))))
         return
@@ -134,12 +141,23 @@ def main():
     config = SynthesisConfig(**REGLAGES)
     ff = os.environ.get("FFMPEG", "ffmpeg")
     with tempfile.TemporaryDirectory() as tmp:
-        for n, _dit, envoye in etapes:
+        for n, _dit, envoye, pause in etapes:
             if args.scene is not None and n != args.scene:
                 continue
             wav = pathlib.Path(tmp) / ("s%d.wav" % n)
             with wave.open(str(wav), "wb") as w:
-                v.synthesize_wav(envoye, w, syn_config=config)
+                if not pause:
+                    v.synthesize_wav(envoye, w, syn_config=config)
+                else:                                   # une phrase, un silence, la phrase suivante
+                    for k, morceau in enumerate(v.synthesize(envoye, syn_config=config)):
+                        if k == 0:
+                            w.setframerate(morceau.sample_rate)
+                            w.setsampwidth(morceau.sample_width)
+                            w.setnchannels(morceau.sample_channels)
+                        else:
+                            w.writeframes(b"\0" * (morceau.sample_rate * pause // 1000
+                                                     * morceau.sample_width * morceau.sample_channels))
+                        w.writeframes(morceau.audio_int16_bytes)
             cible = str(base) + str(n)
             subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(wav), "-af", COUPE, "-ac", "1", "-ar", "48000",
                             "-c:a", "libopus", "-b:a", "32k", "-application", "voip", "-map_metadata", "-1",
