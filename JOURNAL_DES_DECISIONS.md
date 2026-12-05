@@ -42630,3 +42630,20 @@ de 5e (`_progressions/5e/…xlsm`, non modifié) compte une séance de plus pour
 **Touché (n°302)** : `5e_C5.1/` — la séquence, son banc (deux attentes passées en séance 4), un banc neuf, la fiche
 pédagogique, le manifeste, le rapport, deux captures ; ce journal. La synthèse professeur (« la séance 3 devient une
 visite ») reste juste ; les synthèses sont réservées par une autre session (relais) : non touchées.
+
+## 05/12/2026 — La voix des consignes se produit enfin sur le poste de Pascal : son modèle SIWIS est accepté (transversal, `_outils/`)
+
+Pascal (05/12/2026) : « Pour les 17 boutons, fais-le automatiquement sur mon ordinateur. » Sur son poste,
+`generer.py` (n°379, #1120) refusait le modèle qu'il a choisi à l'oreille le 21/10/2026 : « Ce modèle n'est pas le
+SIWIS medium des autres animations ». Le contrôle d'empreinte (`_outils/animation_scenes/voix.py`) n'acceptait que la
+redistribution de k2-fsa/sherpa-onnx employée par les sessions cloud (sha256 b015076c…), qui ajoute des métadonnées au
+fichier. Le poste de Pascal a l'original de rhasspy/piper-voices.
+
+**Vérifié sur son poste** : `fr_FR-siwis-medium.onnx`, 63 201 294 octets, md5 20e876e8… — l'empreinte du catalogue
+`voices.json` de piper-voices ; son `.onnx.json` a le sha256 39479916…, le même que celui que notent les `voix.json` des
+animations ; 256 symboles (voyelles nasales comprises), voix espeak « fr », jeu SIWIS.
+
+**Changé** : `voix.py` accepte les deux fichiers (`SHA256_ONNX_ACCEPTES`, chacun avec sa provenance) ; tout autre modèle
+reste refusé (essayé : un faux fichier est refusé). `tests_voix_consignes.py` : 10 / 10.
+
+**Touché (n°302)** : `_outils/animation_scenes/voix.py`, ce journal.

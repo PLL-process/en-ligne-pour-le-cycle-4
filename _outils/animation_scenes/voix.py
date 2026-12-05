@@ -42,6 +42,15 @@ import wave
 
 REGLAGES = {"length_scale": 1.15, "noise_scale": 0.667, "noise_w_scale": 0.8}
 SHA256_ONNX = "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed"
+# Deux fichiers du même modèle SIWIS medium (même configuration .onnx.json, sha256 39479916…) sont acceptés (05/12/2026) :
+#   · l'original de rhasspy/piper-voices, celui du poste de Pascal, choisi à l'oreille le 21/10/2026 (md5 20e876e8…,
+#     celui du catalogue voices.json de piper-voices ; 63 201 294 octets) ;
+#   · sa redistribution par k2-fsa/sherpa-onnx (métadonnées ajoutées au fichier), employée par les sessions cloud.
+# Avant, seul le second passait : `generer.py`, fait pour le poste de Pascal, y refusait le modèle validé.
+SHA256_ONNX_ACCEPTES = {
+    SHA256_ONNX: "redistribution k2-fsa/sherpa-onnx (sessions cloud)",
+    "641d1ab097da2b81128c076810edb052b385decc8be3381814802a64a73baf99": "original rhasspy/piper-voices (poste de Pascal)",
+}
 COUPE = ("silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,areverse,"
          "silenceremove=start_periods=1:start_threshold=-45dB:detection=peak,areverse,"
          "adelay=200:all=1,apad=pad_dur=0.3,"
@@ -91,7 +100,7 @@ def modele():
     if not p or not p.exists():
         sys.exit("Modèle SIWIS medium introuvable : PIPER_MODELE=<fichier .onnx> ou PIPER_MODELES=<dossier> (voir l'en-tête).")
     empreinte = hashlib.sha256(p.read_bytes()).hexdigest()
-    if empreinte != SHA256_ONNX:
+    if empreinte not in SHA256_ONNX_ACCEPTES:
         sys.exit("Ce modèle n'est pas le SIWIS medium des autres animations (sha256 %s)." % empreinte)
     return p
 
