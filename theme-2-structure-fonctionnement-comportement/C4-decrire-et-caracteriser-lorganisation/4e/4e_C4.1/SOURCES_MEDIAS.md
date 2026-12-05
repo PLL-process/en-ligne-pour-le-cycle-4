@@ -63,3 +63,41 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_table_mesures_jardin.svg` | Six lignes de la table « mesures_jardin » (id, heure, capteur, humidité, arrosage) et la règle du seuil de 40 % — sans la raison écrite à côté de chaque arrosage. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1.json`, lui-même LU par `documents_qcm.py` dans `Images/table_donnees_jardin.svg` et dans la séquence. | CC0, comme les images du dépôt | QCM, q11, q12, q13 |
+
+## Le jardin en 3D, quand la terre sèche (04/12/2026, Blender)
+
+Décision de Pascal du 04/12/2026 (« 1 et 2 OUI » : le jardin connecté, prochain objet en 3D, après la station de 3e et
+le lampadaire de 5e). **Création originale**, engendrée par script : `_generation/film_jardin/generer.py` construit le
+jardin de zéro dans **Blender 5.1.1** (moteur **Cycles**, sur la carte graphique du poste de Pascal, dans un Blender
+lancé en arrière-plan), avec l'outillage commun `_ressources-communes/blender-atelier/` ; `habiller.py` pose la loupe et
+les pastilles (`composer.py`, Pillow, ffmpeg) ; `assembler.sh` (ffmpeg) tire les fichiers légers. Aucun fichier
+`.blend`, aucun modèle, aucune texture ni image venus d'ailleurs ; aucun son. Auteur : écosystème Pascal/Claude (Fable),
+licence du dépôt **CC BY-NC-SA 4.0** (règle d'or n°321). Blender (GPL) n'est pas dans le dépôt.
+
+Les mots de la légende sont ceux du schéma des deux chaînes (`Images/chaines_jardin_connecte.svg`, n°348), sauf le
+boîtier, absent du schéma, qui garde le nom que lui donne la séquence (« le boîtier de la carte ») ; la séquence n'a pas
+de figure « pièce par pièce » : les numéros naissent avec le film, et la légende sous le film les donne. Les
+couleurs qui portent un sens sont celles du schéma (n°120) : la tête des capteurs `#61dafb` (acquérir), les ondes et le
+voyant du module Wi-Fi `#81fba1` (communiquer), l'étiquette de la batterie `#ffd66b` (stocker) ; le cadre du panneau
+est orange `#ffb454`, la couleur de la chaîne d'énergie ; les autres couleurs (le soleil, l'eau, les voyants) sont
+celles des objets, sans code. Le film suit la
+situation de la séquence : trois bacs, un capteur par bac, une pompe alimentée par un panneau solaire, une électrovanne,
+une carte reliée au Wi-Fi. C'est un **modèle simplifié, pas une photo** : le soleil, ses rayons, les ondes du Wi-Fi et
+l'eau dans les tuyaux sont dessinés ; quelques minutes d'arrosage passent en quelques secondes ; une seule électrovanne
+pour les trois bacs (la « vanne commune » du schéma) ; la page l'écrit.
+
+| Fichier | Ce que c'est |
+|---|---|
+| `Films/jardin_3d.mp4` · `.webm` | film muet de 8 s, 960 × 676, 24 images/s : le jardin entier, les capteurs qui mesurent, le Wi-Fi, l'arrosage, puis, dans un rond, le boîtier ouvert ; H.264 (450,4 Ko) et VP9 de secours (422,6 Ko) |
+| `Images/jardin_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 78,7 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
+
+- **À l'écran** : activité 1, après la fiche de l'activité et avant sa consigne. L'élève lance le film ; il se joue une
+  fois et s'arrête sur l'image complète (n°175, n°176). Rien n'est demandé avant « Lancer » (`preload="none"`). Sa
+  description ne nomme aucune fonction ni aucune forme d'énergie : c'est l'activité.
+- **À l'impression** : le bloc est caché ; le schéma des deux chaînes suffit (la séquence garde ses trois pages).
+- **Non vérifié** : la lecture du film sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
+  sa clarté pour un élève.
+
+**Les captures de comparaison** de la PR, dans `_generation/film_jardin/captures/` : `avant-390-activite1.png`
+(l'activité 1 telle que `main` l'affichait) et `apres-390-activite1.png` (la même zone, avec le bloc du film), à 390 px.
+Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucune page élève ne les affiche.

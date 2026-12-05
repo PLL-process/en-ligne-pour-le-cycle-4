@@ -225,3 +225,51 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 04/12/2026 — Le jardin en 3D, quand la terre sèche (activité 1)
+
+Décision de Pascal du 04/12/2026 (« 1 et 2 OUI ») : le jardin connecté est le prochain objet en 3D. Branche
+`fable/theme-2/jardin-3d`, partie de `main` du 04/12/2026. Rendu le 04/12/2026 sur le poste de Pascal (Blender 5.1.1,
+Cycles, OptiX, RTX 3070, dans un Blender lancé en arrière-plan, 160 échantillons : 3 à 8 s par image pour la vue large) ;
+assemblage, bancs et contrôles dans cette session, avec Chromium, le 04/12/2026.
+
+### Banc du film — `python3 tests_jardin_3d.py` : **29 / 29**
+
+- les fichiers : `.mp4` (H.264) et `.webm` (VP9), 960 × 676, 24 images/s, 8 s (192 images), muets ; moins de 600 Ko
+  par film et de 100 Ko pour l'affiche (450,4 Ko, 422,6 Ko, 78,7 Ko) ; la dernière image du film est son affiche ;
+- les scripts de fabrication (`generer.py`, `habiller.py`, `assembler.sh`, et l'atelier commun) ;
+- la légende porte les douze numéros de l'image, dans l'ordre, avec **les mots du schéma des deux chaînes** (n°348) ;
+  le boîtier, absent du schéma, avec le nom que lui donne la séquence (« le boîtier de la carte ») ;
+- la page : le bloc est dans l'activité 1, avant sa consigne et le schéma à compléter ; rien n'est demandé avant
+  « Lancer » (`preload="none"`) ; le film se joue une fois, sans boucle, et s'arrête sur l'image complète ; sa
+  description ne nomme aucune fonction ni aucune forme d'énergie (c'est l'activité) ;
+- à 390 et 1 280 px : aucun débordement ; aucune ressource distante, aucune erreur JavaScript ;
+- à l'impression : le bloc est caché, la séquence garde ses **3 pages** ; « mouvement réduit » : l'affiche, aucun film
+  ne part seul ; mode mission : le bloc se montre avec l'activité 1.
+
+**Le banc sait échouer** (essai fait puis défait) : le `.webm` retiré du disque et la ligne 12 retirée de la légende
+donnent 21 / 25 et la sortie 1.
+
+### Bancs existants, rejoués
+
+`node tests_4e_C4.1-C4.9.mjs` : 75 / 75 · `node tests_regle_311_4e_C4.1.mjs` : 34 / 34.
+
+### Contrôles de `_outils/`
+
+Verts : `controle_medias.py`, `controle_liens.py`, `controle_licence.py`, `controle_loupe.py`, `controle_tactile.py`,
+`controle_rapports_tests.py` ; sur la page : `controle_impression.mjs`, `controle_page_ouverte.mjs`,
+`controle_hors_ligne.mjs`, `controle_squelette.mjs`, `controle_mouvement.py` (M1 0, M2 0), `controle_debordement.py`.
+
+### Revue d'écran
+
+Essais regardés avant le rendu final : une dalle grise énorme et un jardin minuscule (sol en attrape-ombre, caméra
+rapprochée, loupe de 380 px) ; tuyaux et câbles en boucles (tracés simplifiés) ; soleil trop gros. Sur l'affiche du
+premier rendu complet : des ondes violettes et une batterie verte, couleurs que le schéma donne à d'autres fonctions
+(n°120) — ondes et voyant du module Wi-Fi passés au vert de « communiquer », étiquette de la batterie au jaune de
+« stocker », rendu de nouveau. Captures avant/après à 390 px dans `_generation/film_jardin/captures/`.
+
+### Ce qui n'est pas vérifié
+
+- la lecture du film sur les postes du collège, sous Safari et sur tablette ;
+- que le film soit clair pour un élève de 4e : cela se regarde en classe ;
+- le rendu lui-même n'est pas rejoué ici (l'espace de travail n'a pas de carte graphique).

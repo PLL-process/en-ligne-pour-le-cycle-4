@@ -41361,6 +41361,47 @@ programme) : l'animation est un prolongement, donné à la maison, que la séque
 (page, fiche et dessin de l'animation, sources, rapport, lexique et vocabulaire) ; thème 1 : `4e_C1.4` (page, fiche et
 dessin, sources, lexique et vocabulaire) ; ce journal, `nouveautes.json`, l'index et l'audit régénérés.
 
+## 04/12/2026 — 4e_C4.1 : le jardin connecté en 3D, quand la terre sèche (thème 2)
+
+**Décision de Pascal (04/12).** « 1 et 2 OUI » : après la station de 3e et le lampadaire de 5e, le prochain objet en 3D
+est le jardin connecté, l'objet-fil de la 4e. Première séquence servie : 4e_C4.1 (« Le jardin connecté »), activité 1,
+celle qui fait poser les fonctions et les formes d'énergie dans le schéma des deux chaînes.
+
+**Ce que l'élève voit.** Dans l'activité 1, après la fiche de l'activité et avant sa consigne : un bloc « Le jardin,
+quand la terre sèche », un film muet de 8 s lancé par l'élève (n°175), arrêté sur l'image complète (n°176). Il raconte
+la situation de la séquence : le soleil éclaire le panneau ; dans les trois bacs, les capteurs mesurent ; des ondes
+partent de l'antenne du boîtier ; la pompe se met en marche, l'électrovanne s'ouvre, l'eau va du réservoir aux bacs et
+la terre fonce ; les capteurs mesurent de nouveau, la pompe s'arrête ; le boîtier s'ouvre et, dans un rond, on voit de
+près la carte, le module Wi-Fi, le relais, le régulateur et la batterie. Douze pastilles portent **les mots du schéma
+des deux chaînes** (n°348) ; le boîtier, absent du schéma, garde le nom que lui donne la séquence (« le boîtier de la
+carte »). La légende est repliée sous le film. La séquence n'a pas de figure « pièce par pièce » : les numéros naissent
+avec le film. Le film ne nomme aucune fonction ni aucune forme d'énergie : c'est l'activité. La page dit ce qui est
+dessiné (le soleil, ses rayons, les ondes, l'eau) et qu'une seule électrovanne sert les trois bacs.
+
+**Couleurs (n°120).** Celles qui portent un sens sont celles du schéma : la tête des capteurs `#61dafb` (acquérir), les
+ondes et le voyant du module Wi-Fi `#81fba1` (communiquer), l'étiquette de la batterie `#ffd66b` (stocker). Le premier
+rendu complet avait des ondes violettes et une batterie verte, couleurs que le schéma donne à d'autres fonctions : vu
+sur l'affiche, corrigé, rendu de nouveau.
+
+**Fabrication.** `_generation/film_jardin/generer.py` (Blender 5.1.1, Cycles, sur le poste de Pascal, lancé en
+arrière-plan), `habiller.py` (le plan des pastilles, posé par `composer.py` de l'atelier commun ; loupe de 380 px en
+haut à droite, le jardin est large), `assembler.sh` (ffmpeg). Essais regardés avant le rendu final : une dalle grise
+énorme et un jardin minuscule (sol en attrape-ombre, caméra rapprochée, loupe plus petite) ; tuyaux et câbles en
+boucles (tracés simplifiés) ; soleil trop gros. Un rendu s'est arrêté à l'image 87, sans message d'erreur (le poste a
+redémarré dans la matinée) : relancé.
+
+**Ce qui a tourné.** Branche `fable/theme-2/jardin-3d`, partie de `main` du 04/12/2026, avec Chromium :
+`tests_jardin_3d.py` (neuf) **29 / 29**, et il sait échouer (film retiré, numéro retiré de la légende : 21 / 25) ;
+`tests_4e_C4.1-C4.9.mjs` 75 / 75 ; `tests_regle_311_4e_C4.1.mjs` 34 / 34 ; la séquence s'imprime toujours en 3 pages (le
+bloc est caché sur le papier) ; contrôles de `_outils/` verts (détail dans le rapport du lot). Poids : 450 Ko
+(H.264), 423 Ko (VP9), affiche 79 Ko. Captures avant/après à 390 px dans `_generation/film_jardin/captures/`.
+
+**Non vérifié** : que le film soit clair pour un élève (cela se regarde en classe) ; sa lecture sur les postes du
+collège, sous Safari et sur tablette ; l'impression hors Chromium.
+
+**Ce qui a été touché (n°302).** Thème 2 seulement : `4e_C4.1` (page, film, affiche, générateur, banc, sources,
+manifeste, rapport, captures), ce journal, `nouveautes.json`, l'index et l'audit régénérés.
+
 ## 04/12/2026 (suite) — La voix des quatre animations réseau (thèmes 1 et 2, `_outils/`)
 
 **Ce qui manquait.** La PR #1092 a livré les quatre animations sans voix : le modèle SIWIS n'était pas sur le poste
