@@ -42811,3 +42811,16 @@ Les 15 prises passent de « à écouter » à « validée à l'oreille » dans `
 **Vérifié** : `controle_voix_consignes.py` 17 / 17 ; une nouvelle relève (`extraire.py`) garde l'état des 15 prises
 (aucune fiche réécrite).
 **Touché (n°302)** : `4e_C9.1/voix/consignes.json`, `4e_C9.1/SOURCES_MEDIAS.md`, ce journal.
+
+## 05/12/2026 — n°383 : `chantiers_en_cours.py --verifier` ne prend plus un fichier d'un lot pour celui d'un autre (transversal, `_outils/`)
+
+Vu en livrant #1140 : `--verifier` disait `4e_C9.1/SOURCES_MEDIAS.md` « réservé » par la session des animations, qui
+réservait le `SOURCES_MEDIAS.md` de **3e_C1.5**. Le contrôle comparait le seul nom du fichier ; or `SOURCES_MEDIAS.md`,
+`README.md`, `voix.json` existent dans chaque lot. Un faux conflit pousse une session à attendre pour rien, ou à
+apprendre à passer outre — les deux défont la n°383.
+
+**Changé** : quand une réservation nomme ses lots (« 3e_C1.5 : … »), un nom de fichier seul n'y vaut que dans ces lots.
+Un chemin complet, un dossier (`…/`) et une réservation sans code de lot se lisent comme avant.
+**Vérifié** : `tests_chantiers_en_cours.py` 8 / 8, dont un cas neuf (le `SOURCES_MEDIAS.md` de 3e_C1.5 réservé, celui de
+4e_C9.1 libre) ; le même banc refuse l'ancien outil.
+**Touché (n°302)** : `_outils/chantiers_en_cours.py`, `_outils/tests_chantiers_en_cours.py`, ce journal.
