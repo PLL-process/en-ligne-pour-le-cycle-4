@@ -18,7 +18,7 @@ n°358 (on imprime ce qu'on vient de faire), n°376 (une chaîne reste en ligne,
 4. Le constat : « Ta prévision : … ✔ / ✘ », « Ce qui s'est passé : … », puis un « 👀 » qui dit où regarder si la
    prévision était fausse.
 5. Le journal des essais, et deux comptes séparés : essais faits, prévisions justes.
-6. Sous la figure, une **question écrite** (zone de réponse, deux aides, correction complète) : c'est elle qui fait
+6. Sous la figure, une **question écrite** (zone de réponse, version étayée n°31, deux aides, correction complète) : c'est elle qui fait
    conclure. L'animation ne donne pas cette réponse.
 
 Sur le papier : le panneau disparaît, la liste des essais (avec ce que l'élève a prévu et vu) s'imprime sous le dessin,
@@ -48,7 +48,7 @@ La source d'un bloc a l'extension `.ep` (un fragment HTML) : les contrôles du s
   <div class="ep-panneau"></div>
 </figure>
 <div class="ep-question-ecrite" data-ep="ep-mon-essai">
-  … la question (avec son rappel 📌), <textarea id="…">, <details class="aide">×2, <details class="correction"> …
+  … la question (avec son rappel 📌), <textarea id="…-rep">, <details class="etayage">, <details class="aide">×2, <details class="correction"> …
 </div><!-- /ep-question-ecrite -->
 <script>
 EssaiPredit(document.getElementById("ep-mon-essai"), {
@@ -67,7 +67,15 @@ EssaiPredit(document.getElementById("ep-mon-essai"), {
 - `voir` (unités du `viewBox`) : au téléphone, le cadre `.cel` d'une chaîne amène cette zone au milieu.
 - `juste` : un rang, une fonction du choix, ou `null` (un ressenti, sans bonne réponse).
 - La mémoire : un champ caché que la sauvegarde de la page ramasse (`input[id]`). Une page qui ne ramasse que les champs
-  texte de `<main>` reçoit `<input type="text" hidden …>` ; une page qui ne ramasse rien (TP) donne `cle`.
+  texte de `<main>` reçoit `<input type="text" hidden …>` ; une page qui ne ramasse que ses `textarea` reçoit
+  `<textarea hidden … aria-hidden="true">` ; une page qui ne ramasse rien (TP) donne `cle`.
+- Un essai **en temps réel** (Hangzhou : attendre devant une borne) donne `jouer(ctx, fini)` à la place de `etapes` ;
+  l'élève agit dans le dessin par des boutons `[data-ep-action]` (le banc y appuie). Sans `question`, l'essai est un
+  ressenti : rien n'est compté juste ou faux.
+
+Dans un **TP de prise en main** (atelier CAO), la règle n°81 interdit toute question de cours : la figure porte
+`data-ep-tp="<raison>"`, ses prévisions portent sur ce que fera le logiciel, et il n'y a pas de question écrite — le
+geste dans le logiciel, à l'étape suivante, tient lieu de réponse. `verif_guidage.py` de l'atelier le vérifie aussi.
 
 Puis :
 

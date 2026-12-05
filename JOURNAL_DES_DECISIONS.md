@@ -41533,3 +41533,13 @@ moteur. Aucun texte lu par l'élève n'est modifié, hors la ligne du compteur.
 - revue d'écran à 390 px du compteur (« Question 2 / 10 · n° 4 de la banque », sans débordement).
 
 **Non exécuté** : un lecteur d'écran sur la barre d'étapes ; un essai en classe ; l'import de l'export dans un Moodle.
+
+## 05/12/2026 (suite) — Le moteur des essais prédits apprend deux gestes pour les thèmes 1 et 3 (`_outils/essai_predit/`)
+
+Avant les PR des thèmes 1 et 3 : la mémoire de l'élève peut vivre dans un `textarea` caché (Chengdu, Shenzhen, Hangzhou
+ne sauvegardent que leurs zones de texte : sans lui, la trace se perdait au rechargement, le banc l'a vu) ; un essai sans
+prévision, joué en temps réel, ne dit plus « Ta prévision est notée » ; le banc appuie sur les boutons d'action du dessin
+(`[data-ep-action]`). Les six pages du thème 2 reçoivent le moteur à jour ; banc et contrôle verts.
+Et la règle n°31, oubliée dans #1095 : chaque question écrite d'un essai reçoit sa **version étayée** (« 🪜 des phrases à
+compléter », même niveau attendu) ; `controle_essai_predit.py` l'exige désormais. Vu par le banc de `5e_C2.1`, qui
+compte une version étayée par zone de rédaction.

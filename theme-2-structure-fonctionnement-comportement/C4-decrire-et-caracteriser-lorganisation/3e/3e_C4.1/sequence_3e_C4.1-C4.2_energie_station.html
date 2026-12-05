@@ -2519,7 +2519,8 @@ body.ms .cac-reserve{--cac-bas:84px}
    · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
      dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
      sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
-     id="ep-…"> (la sauvegarde de la page le ramasse) ;        puis la fige ;
+     id="ep-…"> (la sauvegarde de la page le ramasse ;
+     un <textarea hidden> si elle ne ramasse que ceux-là) ;        puis la fige ;
    · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
      imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
@@ -2544,7 +2545,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     if (!racine || racine.__ep) return null;
     racine.__ep = true;
     racine.classList.add("ep-actif");
-    var memoire = racine.querySelector("input[data-ep-memoire]");
+    var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
     var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
@@ -2681,7 +2682,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
-      else if (!demarre) dit.textContent = e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (!demarre) dit.textContent = !e.question ? "Lance l'essai quand tu es prêt·e." : e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
       else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
       constat.hidden = !fini;
       if (fini) {
@@ -3374,6 +3375,9 @@ body.ms .cac-reserve{--cac-bas:84px}
     <br><b>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</b></p>
     <label for="ep-station-nuit-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-station-nuit-rep" rows="4" data-save="1"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« La nuit, le panneau solaire ____. »</li><li>« C'est le basculement, la fonction ____, qui choisit ____. »</li><li>« Aux essais 1 et 3, il choisit ____ ; à l'essai 2, il choisit ____, dont la réserve ____. »</li></ul></details>
     <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Regarde, à chaque essai, la phrase au-dessus du bloc DISTRIBUER : quelle source le basculement a-t-il choisie&nbsp;?</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. La nuit, que produit le panneau solaire&nbsp;?
     <br>2. Quel bloc choisit la source qui alimente la carte&nbsp;?
@@ -3571,6 +3575,9 @@ body.ms .cac-reserve{--cac-bas:84px}
     <br><b>Qu'est-ce qui les distingue&nbsp;? Réponds avec les mots puissance (en W) et énergie (en Wh, wattheures).</b></p>
     <label for="ep-station-batteries-rep">Ta réponse, en deux ou trois phrases :</label>
     <textarea id="ep-station-batteries-rep" rows="4" data-save="1"></textarea>
+    <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+      <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+      <ul><li>« A a fourni ____ W × ____ h = ____ Wh ; B a fourni ____ W × ____ h = ____ Wh. »</li><li>« La quantité d'énergie est ____. »</li><li>« B se vide ____ fois plus vite, parce que sa puissance est ____. »</li></ul></details>
     <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Sur le graphique, regarde la pente de chaque courbe pendant la première heure : laquelle monte le plus vite&nbsp;?</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule l'énergie de A : puissance × durée = … W × … h = … Wh.
     <br>2. Calcule l'énergie de B de la même façon.
