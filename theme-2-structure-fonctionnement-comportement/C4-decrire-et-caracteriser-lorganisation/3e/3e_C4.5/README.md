@@ -10,4 +10,4 @@ Cette sous-compétence est traitée dans la **séquence-projet « Station d'aler
 
 ## Entraînement autonome (ajouté le 04/12/2026)
 
-➡ **[Bit par bit — binaire et hexadécimal](entrainement_3e_C4.5_binaire_et_hexadecimal.html)** : « À quoi ça sert ? » (la couleur d'un écran en hexadécimal, le prénom en octets, les nombres du quotidien), le poids des bits, le laboratoire 8 bits, l'hexadécimal, 20 exercices notés sur 20 et un bilan de maîtrise. Page autonome, hors connexion ; elle complète l'activité 4 de la séquence, elle ne la remplace pas.
+➡ **[Bit par bit — binaire et hexadécimal](entrainement_3e_C4.5_binaire_et_hexadecimal.html)** : « À quoi ça sert ? » (la couleur d'un écran en hexadécimal, le prénom en octets, les nombres du quotidien), le poids des bits, le laboratoire 8 bits, l'hexadécimal, 25 exercices (20 conversions et, depuis le 05/12/2026, 5 situations : une couleur, une adresse, un caractère, une LED, un capteur), chacun avec son bouton « Vérifier », la note sur 20 et un bilan de maîtrise. Page autonome, hors connexion ; elle complète l'activité 4 de la séquence, qui y renvoie depuis le 05/12/2026 ; elle ne la remplace pas.

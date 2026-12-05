@@ -7,6 +7,10 @@ Joue la page dans Chromium (Playwright), telle que le navigateur la rend : d'abo
 test reçoit), puis la page telle qu'un élève la reçoit, mode mission allumé. Les réponses attendues des 20 exercices
 sont RECALCULÉES ici, sans lire le champ `answer` de la page.
 
+05/12/2026 : 25 exercices (20 conversions, 5 en situation), un bouton « Vérifier » par exercice (indice après une
+erreur, correction après deux ; une correction vue ne rapporte pas de point ; une réponse changée perd son verdict),
+la note sur 25 ramenée sur 20 ; en mode mission, pas de « Ta mission : 0 étoile sur 0 ».
+
 Sortie : 0 tout est juste · 1 au moins un point faux · 2 rien n'a pu être vérifié (Playwright ou la page manquent) —
 règle d'or n°299.
 """
@@ -42,6 +46,8 @@ ATTENDU = {
     "h1": str(int("A", 16)), "h2": str(int("F", 16)), "h3": str(int("1A", 16)), "h4": format(47, "X"),
     "h5": format(100, "X"), "h6": format(255, "X"), "h7": format(int("AC", 16), "08b"),
     "h8": format(int("01111011", 2), "X"), "h9": str(int("FFF", 16)), "h10": format(60, "X"),
+    "s1": str(int("90", 16)), "s2": format(254, "08b"), "s3": format(ord("K"), "X"), "s4": str(int("11000000", 2)),
+    "s5": str(int("52", 16)),
 }
 VISIBLES = "[...document.querySelectorAll('main > section')].filter(s => s.getClientRects().length).map(s => s.id || s.getAttribute('aria-labelledby'))"
 DEBORDE = "document.documentElement.scrollWidth - document.documentElement.clientWidth"
@@ -61,19 +67,23 @@ with sync_playwright() as pw:
     p.wait_for_timeout(300)
 
     ex = p.evaluate("ModuleNumeration.exercises.map(e => ({id: e.id, group: e.group, answer: e.answer, hint: e.hint, correction: e.correction}))")
-    point("20 exercices : 10 en binaire, 10 en hexadécimal",
-          len(ex) == 20 and sum(e["group"] == "binary" for e in ex) == 10 and sum(e["group"] == "hex" for e in ex) == 10)
+    point("25 exercices : 10 en binaire, 10 en hexadécimal, 5 en situation",
+          len(ex) == 25 and [sum(e["group"] == g for e in ex) for g in ("binary", "hex", "situation")] == [10, 10, 5])
     faux = [e["id"] for e in ex if ATTENDU.get(e["id"]) != e["answer"]]
-    point("les 20 réponses attendues sont celles que le calcul donne", not faux, faux)
+    point("les 25 réponses attendues sont celles que le calcul donne", not faux, faux)
     point("chaque exercice a son indice et sa correction rédigée", all(e["hint"] and len(e["correction"]) > 15 for e in ex))
 
     note = "(a) => ModuleNumeration.gradeAnswers(a).score"
+    pts = "(a) => ModuleNumeration.gradeAnswers(a).points"
     justes = dict(ATTENDU)
-    point("barème : tout juste 20 / 20, rien 0 / 20, les 10 premiers 10 / 20",
-          [p.evaluate(note, justes), p.evaluate(note, {}), p.evaluate(note, {k: v for k, v in list(justes.items())[:10]})] == [20, 0, 10])
+    point("barème : 25 points → 20 / 20 ; rien → 0 ; les 20 conversions → 16 ; 22 points → 17,6",
+          [p.evaluate(note, justes), p.evaluate(note, {}), p.evaluate(note, {k: v for k, v in list(justes.items())[:20]}),
+           p.evaluate(note, {k: v for k, v in list(justes.items())[:22]})] == [20, 0, 16, 17.6])
     point("une réponse juste écrite en minuscules, avec des espaces ou des zéros devant, compte",
-          p.evaluate(note, {"h4": " 2f ", "h7": "1010 1100", "b4": "00001001", "b1": "05"}) == 4)
-    point("un zéro seul ou un champ vide ne compte pas", p.evaluate(note, {"b4": "0", "b1": "0000", "h1": "  "}) == 0)
+          p.evaluate(pts, {"h4": " 2f ", "h7": "1010 1100", "b4": "00001001", "b1": "05"}) == 4)
+    point("un zéro seul ou un champ vide ne compte pas", p.evaluate(pts, {"b4": "0", "b1": "0000", "h1": "  "}) == 0)
+    point("une correction vue avant la réponse ne rapporte pas de point ; une erreur puis la bonne réponse, si",
+          p.evaluate("(a) => { const g = ModuleNumeration.gradeAnswers(a, {b1: {tries: 2, first: false, seen: true}, b3: {tries: 1, first: false, seen: false}}); return [g.points, g.score, g.seen]; }", justes) == [24, 19.2, 1])
     point("niveaux de maîtrise : 0-4, 5-9, 10-14, 15-20",
           p.evaluate("[0,4,5,9,10,14,15,20].map(n => ModuleNumeration.masteryForScore(n).key)")
           == ["insufficient", "insufficient", "fragile", "fragile", "satisfactory", "satisfactory", "very-good", "very-good"])
@@ -121,35 +131,70 @@ with sync_playwright() as pw:
     p.fill("#conv-dec", "256")
     point("convertisseur : 256 est refusé (0 à 255)", "entre 0 et 255" in p.inner_text("#converter-feedback"))
 
-    # la partie complète : 20 réponses, la note, la remise à zéro
+    # « Vérifier », exercice par exercice
+    def verdict(i):
+        return [p.inner_text("#verdict-" + i), p.get_attribute('.exercise[data-id="%s"]' % i, "class")]
+    p.click('[data-verify="b1"]')
+    point("Vérifier sans réponse : il le dit, sans compter d'essai", "Écris d’abord" in p.inner_text("#verdict-b1")
+          and p.evaluate("!(ModuleNumeration && document.querySelector('#hint-b1').hidden === false)"))
+    p.fill("#answer-b1", "6")
+    p.click('[data-verify="b1"]')
+    point("1re erreur : « Pas encore », la carte en rouge, l'indice s'ouvre",
+          "Pas encore" in verdict("b1")[0] and "incorrect" in verdict("b1")[1] and p.is_visible("#hint-b1") and not p.is_visible("#correction-b1"))
+    p.fill("#answer-b1", "7")
+    point("une réponse changée perd son verdict (n°340)", verdict("b1")[0] == "" and "incorrect" not in verdict("b1")[1])
+    p.press("#answer-b1", "Enter")
+    p.wait_for_timeout(150)
+    point("Entrée vérifie l'exercice (sans envoyer toute la partie) ; 2e erreur : la correction s'ouvre",
+          p.is_visible("#correction-b1") and "Réponse attendue : 5" in p.inner_text("#correction-b1")
+          and not p.locator("#result-panel.visible").count())
+    p.fill("#answer-b1", "5")
+    p.click('[data-verify="b1"]')
+    point("puis la bonne réponse : « Juste », la carte en vert, « pas de point » dit", verdict("b1")[0] == "✔ Juste."
+          and "correct" in verdict("b1")[1] and "pas de point" in p.inner_text("#correction-b1"))
+    p.fill("#answer-b2", "11")
+    p.click('[data-verify="b2"]')
+    point("juste du premier coup : il le dit, et la méthode s'affiche", verdict("b2")[0] == "✔ Juste, du premier coup."
+          and "8 + 2 + 1" in p.inner_text("#correction-b2"))
+    p.click('.filter-button[data-filter="situation"]')
+    point("le filtre « En situation » montre les 5 situations, et elles seules",
+          p.evaluate("[...document.querySelectorAll('.exercise')].filter(c => !c.hidden).map(c => c.dataset.id).join()") == "s1,s2,s3,s4,s5")
+    p.click('.filter-button[data-filter="all"]')
+
+    # la partie complète : 25 réponses, la note, la remise à zéro
     saisie = dict(ATTENDU)
     saisie["b4"], saisie["h4"] = "00001001", "2f"
     for k, v in saisie.items():
         p.fill("#answer-" + k, v)
-    point("le compteur suit la saisie", p.inner_text("#answered-count") == "20 réponses sur 20")
+    point("le compteur suit la saisie", p.inner_text("#answered-count") == "25 réponses sur 25")
     p.click("#exercise-form button[type=submit]")
     p.wait_for_timeout(700)
-    point("correction : 20 / 20, « Très bonne maîtrise », 20 corrections affichées",
+    point("correction : 24 points (b1 : correction vue) → 19,2 / 20, « Très bonne maîtrise », 25 corrections affichées",
           [p.inner_text("#score-value"), p.inner_text("#mastery-label"), p.locator(".exercise.correct").count(),
-           p.locator(".exercise .correction:not([hidden])").count()] == ["20/20", "Très bonne maîtrise", 20, 20])
+           p.locator(".exercise .correction:not([hidden])").count()] == ["19,2/20", "Très bonne maîtrise", 25, 25]
+          and "24 points sur 25" in p.inner_text("#result-points") and "du premier coup avec « Vérifier » : 1" in p.inner_text("#result-points")
+          and "sans point" in p.inner_text("#correction-b1"))
     p.fill("#answer-b6", "160")
     p.fill("#answer-h7", "")
     p.click("#exercise-form button[type=submit]")
     p.wait_for_timeout(700)
-    point("correction : une erreur et un blanc donnent 18 / 20, et la réponse attendue s'affiche",
-          p.inner_text("#score-value") == "18/20" and p.locator(".exercise.incorrect").count() == 2 and "165" in p.inner_text("#correction-b6"))
+    point("correction : une erreur et un blanc de plus → 22 points, 17,6 / 20, et la réponse attendue s'affiche",
+          p.inner_text("#score-value") == "17,6/20" and p.locator(".exercise.incorrect").count() == 2 and "165" in p.inner_text("#correction-b6"))
     p.check("#save-toggle")
     point("sauvegarde : rien n'est gardé avant de l'activer, puis la clé existe", p.evaluate("localStorage.getItem('%s') !== null" % CLE))
     p.reload()
     p.wait_for_timeout(300)
-    point("sauvegarde : au rechargement, les réponses reviennent", p.input_value("#answer-b2") == "11" and p.is_checked("#save-toggle"))
+    point("sauvegarde : au rechargement, les réponses reviennent, et la correction vue reste vue",
+          p.input_value("#answer-b2") == "11" and p.is_checked("#save-toggle") and p.is_visible("#correction-b1")
+          and p.evaluate("ModuleNumeration.gradeAnswers({b1: '5'}).points") == 1)
     p.click("#btnReset")
     etat = p.evaluate("""() => ({cle: localStorage.getItem('%s'), reponses: [...document.querySelectorAll('.exercise input')].filter(i => i.value).length,
+        verdicts: [...document.querySelectorAll('.verdict')].filter(v => v.textContent).length,
         note: !!document.querySelector('#result-panel.visible'), couleur: document.querySelector('#col-hex').textContent,
         prenom: document.querySelector('#name-input').value, bits: document.querySelector('#binary-output').textContent,
         garde: document.querySelector('#save-toggle').checked})""" % CLE)
     point("« Recommencer à zéro » efface tout : réponses, note, sauvegarde, et les essais reviennent au départ",
-          etat == {"cle": None, "reponses": 0, "note": False, "couleur": "#2A7FD4", "prenom": "Léa", "bits": "00000000", "garde": False}, etat)
+          etat == {"cle": None, "reponses": 0, "verdicts": 0, "note": False, "couleur": "#2A7FD4", "prenom": "Léa", "bits": "00000000", "garde": False}, etat)
 
     # ce que la page dit du programme, et ses mentions
     comp = p.inner_text("#competences")
@@ -206,6 +251,8 @@ with sync_playwright() as pw:
         p.wait_for_timeout(800)
         point(nom + "après la correction, l'écran du bilan s'ouvre avec la note",
               p.evaluate(VISIBLES) == ["bilan"] and p.locator("#result-panel").is_visible() and p.inner_text("#score-value") == "20/20")
+        point(nom + "le bilan n'écrit pas « Ta mission : 0 étoile sur 0 » (aucune question que le mode vérifie)",
+              not p.evaluate("[...document.querySelectorAll('.ms-bilan')].some(b => /Ta mission :/.test(b.textContent))"))
         p.click("#msQuitter")
         p.wait_for_timeout(300)
         point(nom + "« Page complète » rend toute la page", len(p.evaluate(VISIBLES)) == 9)
