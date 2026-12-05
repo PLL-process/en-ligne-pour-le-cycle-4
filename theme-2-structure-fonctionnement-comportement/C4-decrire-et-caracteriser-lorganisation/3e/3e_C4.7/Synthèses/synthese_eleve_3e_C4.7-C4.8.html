@@ -1467,8 +1467,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <div class="cartes">
     <a href="#partie-1"><span class="q">🏫 1. Qui relie qui dans le réseau du collège&nbsp;?</span>
       <span class="r">Le commutateur relie à l'intérieur&nbsp;; le routeur ouvre vers les autres réseaux.</span></a>
-    <a href="#partie-2"><span class="q">🌊 2. Par où passe l'alerte jusqu'à Paris&nbsp;?</span>
-      <span class="r">Par une succession de réseaux, et surtout par des câbles sous-marins.</span></a>
+    <a href="#partie-2"><span class="q">🌊 2. Par où passe l'alerte jusqu'à Paris, et en combien de temps&nbsp;?</span>
+      <span class="r">Par une succession de réseaux et des câbles sous-marins&nbsp;; 69 millisecondes au moins, aller-retour.</span></a>
     <a href="#partie-3"><span class="q">📦 3. Comment un long message voyage-t-il&nbsp;?</span>
       <span class="r">En paquets numérotés, remis dans l'ordre à l'arrivée.</span></a>
     <a href="#partie-4"><span class="q">🚦 4. Qui choisit la route d'un paquet&nbsp;?</span>
@@ -1500,7 +1500,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <!-- ══ 2 ══ -->
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
-  <h2 id="partie-2" style="margin-top:0">2. Par où passe l'alerte jusqu'à Paris&nbsp;?</h2>
+  <h2 id="partie-2" style="margin-top:0">2. Par où passe l'alerte jusqu'à Paris, et en combien de temps&nbsp;?</h2>
   <p>L'alerte part de la station pour prévenir la tante de Maëlle, à Paris. Elle change plusieurs fois de réseau&nbsp;:</p>
   <div class="chaine etapes six">
     <div><b>1. Le collège</b>La station envoie l'alerte au routeur.</div>
@@ -1510,8 +1510,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><b>5. La France</b>Ses routeurs mènent à la box parisienne.</div>
     <div><b>6. Le téléphone</b>La notification s'affiche.</div>
   </div>
+  <p>L'aller-retour jusqu'à Paris dure au moins 69 millisecondes (Lyon&nbsp;: 4, Sydney&nbsp;: 170)&nbsp;: plus c'est loin, plus c'est long.</p>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>Internet</b> est le <b>réseau des réseaux</b>&nbsp;: des milliers de réseaux
-  reliés par des routeurs, sans propriétaire unique. Un message traverse une <b>succession de réseaux</b>.</p>
+  reliés par des routeurs, sans propriétaire unique. Un message traverse une <b>succession de réseaux</b>&nbsp;; le temps
+  de son aller-retour s'appelle la <b>latence</b>.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que tout passe par satellite. Environ 99&nbsp;% du trafic entre
   continents passe par des câbles sous-marins.</p>
 </div>
@@ -1597,7 +1599,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>opérateur <span class="en">— network operator</span></dt><dd>l'entreprise dont le réseau achemine les messages.</dd></div>
     <div><dt>câble sous-marin <span class="en">— submarine cable</span></dt><dd>une fibre posée au fond de la mer, entre les continents.</dd></div>
     <div><dt>point d'atterrissage <span class="en">— landing point</span></dt><dd>l'endroit où le câble sort de la mer.</dd></div>
-    <div><dt>octet <span class="en">— byte</span></dt><dd>une petite quantité de données&nbsp;: une photo en compte des millions.</dd></div>
+    <div><dt>latence <span class="en">— latency</span></dt><dd>le temps d'un aller-retour, en millisecondes.</dd>
+    <dt>débit <span class="en">— data rate</span></dt><dd>la quantité de données qui passe chaque seconde.</dd>
+    <dt>octet <span class="en">— byte</span></dt><dd>une petite quantité de données&nbsp;: une photo en compte des millions.</dd></div>
     <div><dt>paquet <span class="en">— packet</span></dt><dd>un morceau numéroté d'un message.</dd></div>
     <div><dt>en-tête <span class="en">— header</span></dt><dd>l'«&nbsp;enveloppe&nbsp;» du paquet&nbsp;: adresses et numéro.</dd></div>
     <div><dt>table de routage <span class="en">— routing table</span></dt><dd>les règles «&nbsp;réseau de destination ➜ prochaine sortie&nbsp;».</dd></div>

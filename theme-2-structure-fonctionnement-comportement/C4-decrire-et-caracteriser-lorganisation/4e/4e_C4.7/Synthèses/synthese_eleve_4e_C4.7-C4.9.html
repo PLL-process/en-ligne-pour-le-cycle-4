@@ -1509,6 +1509,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       <span class="r">Symptôme, hypothèse, test, remède… et re-test.</span></a>
     <a href="#partie-5"><span class="q">🔎 5. Comment reconnaître la famille d'une panne&nbsp;?</span>
       <span class="r">Liens verts&nbsp;: l'adresse. Triangles rouges&nbsp;: la liaison.</span></a>
+    <a href="#partie-6"><span class="q">🔎 6. Que dit l'adresse d'un appareil muet&nbsp;?</span>
+      <span class="r">La bonne rue, une autre rue, ou 169.254&nbsp;: aucune adresse reçue.</span></a>
   </div>
 </section>
 
@@ -1599,6 +1601,22 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   l'adresse et le masque.</p>
 </div>
 
+<!-- ══ 6 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-6" style="margin-top:0">6. Que dit l'adresse d'un appareil muet&nbsp;?</h2>
+  <p>Avant de toucher un câble, lis l'adresse de l'appareil qui ne répond pas&nbsp;:</p>
+  <div class="chaine">
+    <div class="ok"><b>192.168.20.…</b>La bonne rue&nbsp;: la panne est ailleurs.</div>
+    <div class="ko"><b>192.168.21.…</b>Une autre rue&nbsp;: corrige l'adresse.</div>
+    <div class="ko"><b>169.254.…</b>Aucune adresse reçue&nbsp;: vérifie le réglage automatique.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une adresse en <b>169.254</b> est une <b>adresse de secours</b>&nbsp;:
+  l'appareil se l'est donnée lui-même, faute de réponse du distributeur d'adresses. Avec elle, il ne joint personne.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: prendre un ping lent pour une panne. Vers Paris, il faut 69 millisecondes au
+  minimum&nbsp;: c'est la distance. Une panne, elle, ne répond pas du tout.</p>
+</div>
+
 <!-- ══ Les mots ══ -->
 <div class="bloc mots">
   <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
@@ -1612,7 +1630,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>DHCP</dt><dd>le service qui donne des adresses automatiques.</dd></div>
     <div><dt>commutateur <span class="en">— switch</span></dt><dd>le boîtier central de l'étoile.</dd></div>
     <div><dt>ping <span class="en">— ping</span></dt><dd>un message-test avec accusé de réception.</dd></div>
-    <div><dt>délai dépassé <span class="en">— timed out</span></dt><dd>aucune réponse n'est revenue.</dd></div>
+    <div><dt>adresse de secours <span class="en">— link-local address</span></dt><dd>une adresse en 169.254, que l'appareil se donne lui-même quand il n'en reçoit pas.</dd>
+    <dt>délai dépassé <span class="en">— timed out</span></dt><dd>aucune réponse n'est revenue.</dd></div>
     <div><dt>perte <span class="en">— loss</span></dt><dd>la part des messages qui ne reviennent pas.</dd></div>
     <div><dt>simulation <span class="en">— simulation</span></dt><dd>le réseau rejoué au ralenti, sans risque.</dd></div>
     <div><dt>enveloppe (PDU) <span class="en">— packet</span></dt><dd>le message-test qu'on suit pas à pas.</dd></div>

@@ -8,16 +8,15 @@ conséquence (détail dans `SOURCES_MEDIAS.md`, section du 27-28/09/2026).
 
 **04/12/2026** — l'élève nomme désormais son document `Dé sur sa pointe - TES INITIALES`
 (décision de Pascal). Les deux vues qui montrent le nom (`dsp_01_document_neuf.png`,
-`dsp_11c_choisir_de.png`) affichent toujours « Dé sur sa pointe — Camille » : le TP l'annonce comme
-un nom d'exemple. **À reprendre** si l'on veut des initiales à l'image : renommer le document
-d'exemple, puis refaire ces deux captures.
+`dsp_11c_choisir_de.png`) ont été reprises le **05/12/2026** : le document d'exemple s'appelle
+désormais « Dé sur sa pointe - CD » (détail dans `SOURCES_MEDIAS.md`, section du 05/12/2026).
 
 ## Images du TP, dans l'ordre des paliers
 
 | Fichier | Palier | Ce qu'elle montre |
 |---|---|---|
 | `tp4e_01_menu_creer.png` | Séance 1 · Ranger avant de commencer | Le menu Créer ouvert en haut à gauche : Document…, Dossier, Importer des fichiers… |
-| `dsp_01_document_neuf.png` | Séance 1 · Ranger avant de commencer | Le document d'exemple « Dé sur sa pointe — Camille » ouvert, vide : son nom est écrit en haut à gauche. |
+| `dsp_01_document_neuf.png` | Séance 1 · Ranger avant de commencer | Le document d'exemple « Dé sur sa pointe - CD » ouvert, vide : son nom est écrit en haut à gauche. |
 | `tp4e_04_onglet_menu.png` | Séance 1 · Ranger avant de commencer | Le menu du clic droit sur un onglet : Supprimer, Ouvrir dans un nouvel onglet, Renommer… |
 | `dsp_02_variable_studio_vide.png` | Séance 1 · Le nombre d'or dans une boîte à variables | Le Variable Studio vide, prêt à recevoir des variables. |
 | `dsp_03a_type_nombre.png` | Séance 1 · Le nombre d'or dans une boîte à variables | La liste Type de variable ouverte : Longueur (par défaut), Angle, Nombre, Tous, À partir de l'import. |
