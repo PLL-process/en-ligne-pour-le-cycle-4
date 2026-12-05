@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,6 +32,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -1327,9 +1329,30 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence-numerique-societe-economie-environnement-sante.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C1.5</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">8 mots des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>biomasse</dt>
+  <dd>Ici : ce qui vient des plantes et qu&#x27;on brûle pour produire de l&#x27;électricité. En Martinique, la bagasse (ce qui reste de la canne à sucre une fois pressée) et du bois, à la centrale du Galion. <small class="source">Source : EDF, Bilan prévisionnel 2024 de la Martinique (« biomasse-bagasse du Galion »)</small></dd>
+  <dt>centre de données</dt>
+  <dd>Un bâtiment rempli de serveurs, allumés jour et nuit, qu&#x27;il faut alimenter en électricité et refroidir. Le « nuage » où sont rangées tes vidéos et tes photos, ce sont ces bâtiments. <small class="source">Source : ADEME, infographie « 10 gestes de sobriété numérique » (novembre 2023) ; l&#x27;animation « Ce que coûte une vidéo regardée à Fort-de-France », séance 3</small></dd>
+  <dt>dioxyde de carbone</dt>
+  <dd>Un gaz invisible, noté CO₂, rejeté quand on brûle du fioul, du charbon ou du gaz. Il retient la chaleur autour de la Terre : plus il y en a, plus le climat se réchauffe. <small class="source">Source : ADEME, « Le changement climatique », agirpourlatransition.ademe.fr ; l&#x27;animation « Ce que coûte une vidéo regardée à Fort-de-France », séance 3</small></dd>
+  <dt>fioul</dt>
+  <dd>Un combustible tiré du pétrole. En Martinique, on le brûle dans des centrales, à Bellefontaine et à Pointe des Carrières, pour produire environ 3 kilowattheures sur 4. <small class="source">Source : EDF, Bilan prévisionnel 2024 de la Martinique (production de 2023)</small></dd>
+  <dt>Hexagone</dt>
+  <dd>La France du continent européen, appelée ainsi à cause de sa forme à six côtés. La Martinique est en France, mais pas dans l&#x27;Hexagone. <small class="source">Source : Dictionnaire de l&#x27;Académie française, 9e édition, « hexagone »</small></dd>
+  <dt>kilowattheure</dt>
+  <dd>L&#x27;unité de l&#x27;énergie électrique, celle de la facture d&#x27;électricité. Un kilowattheure, c&#x27;est un appareil de 1 000 watts allumé pendant une heure. <small class="source">Source : programme de physique-chimie du cycle 4 (Bulletin officiel n°9 du 29/02/2024) : énergie électrique, puissance et durée</small></dd>
+  <dt>reconditionné</dt>
+  <dd>Un appareil qui a déjà servi, puis a été testé, remis en état et revendu avec une garantie. Ce n&#x27;est pas de l&#x27;occasion simple. <small class="source">Source : ADEME, infographie « 10 gestes de sobriété numérique » (novembre 2023), geste 3 ; « à retenir » du QCM de la séquence</small></dd>
+  <dt>serveur</dt>
+  <dd>Un ordinateur toujours allumé, qui répond aux demandes des autres appareils : il leur envoie des pages, des vidéos, des messages. <small class="source">Source : « Le rôle d&#x27;un terminal, d&#x27;une carte réseau, des liaisons, d&#x27;un commutateur, d&#x27;un routeur, d&#x27;un serveur », fiche de connaissances de l&#x27;académie de Bordeaux (programme 2024)</small></dd>
+ </dl>
+</section>
 <section>
  <h2>C1.3 <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1407,7 +1430,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_numerique_societe.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_3e_C1.5.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_numerique_societe.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
