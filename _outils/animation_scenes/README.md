@@ -51,6 +51,11 @@ l'animation porte `voix.json` : pour chaque étape, « dit » (la phrase affich�
 texte donné à la voix). Le script refuse un « dit » qui n'est plus la phrase de la fiche, et un modèle d'une autre
 empreinte.
 
+**Une étape trop rapide** (Pascal, 05/12/2026, étape 8 de 3e_C1.5 : « Trop rapide ») : Piper enchaîne les phrases
+presque sans souffle. On coupe l'énumération en phrases dans « envoye » et on ajoute `"pause": 450` (millisecondes,
+de 100 à 1 500) : un silence entre deux phrases. Les réglages de la voix ne changent pas ; l'étape passe de 137 à 119
+mots par minute.
+
 Avant une prise : `voix.py <dossier> --phonemes` montre ce que la voix prononcera. Relevé du 04/12/2026 :
 
 | Écrit | La voix disait | Écrit pour la voix |

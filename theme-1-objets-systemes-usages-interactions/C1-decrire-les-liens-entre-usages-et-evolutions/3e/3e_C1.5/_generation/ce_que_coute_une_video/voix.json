@@ -1,5 +1,5 @@
 {
- "commentaire": "La voix de l'animation « Ce que coûte une vidéo regardée à Fort-de-France » : celle des autres animations par scènes et des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : « CO₂ » s'écrit « cé o deux », « 80 % » s'écrit « 80 pour cent », « box » s'écrit « boxe » (voyelle anglaise sinon), « Hexagone » s'écrit « Hexagonne » (sinon un o fermé). Générateur : _outils/animation_scenes/voix.py. À l'étape 4, la question est coupée en deux phrases pour la voix (sinon 200 mots par minute).",
+ "commentaire": "La voix de l'animation « Ce que coûte une vidéo regardée à Fort-de-France » : celle des autres animations par scènes et des deux chaînes du lampadaire (5e_C4.1), mêmes réglages, même chaîne audio. « dit » est la phrase affichée (balises ôtées) ; « envoye », le texte donné à la voix quand il diffère : « CO₂ » s'écrit « cé o deux », « 80 % » s'écrit « 80 pour cent », « box » s'écrit « boxe » (voyelle anglaise sinon), « Hexagone » s'écrit « Hexagonne » (sinon un o fermé). Générateur : _outils/animation_scenes/voix.py. À l'étape 4, la question est coupée en deux phrases pour la voix (sinon 200 mots par minute). À l'étape 8, l'énumération des gestes est coupée en phrases dans « envoye », séparées par une pause de 450 ms (« pause » ; Pascal, 05/12/2026 à 18 h : « Trop rapide ») : 137 → 119 mots par minute, mêmes réglages de voix.",
  "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
  "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
  "modele_utilise": {
@@ -24,7 +24,7 @@
   "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
  },
  "prises": {
-  "etat": "Produites le 05/12/2026. Étapes 1 à 7 et 9 écoutées et validées par Pascal le 05/12/2026 à 17 h 49 (« Voix : validée »), sur le fichier d'écoute qui enchaîne les neuf étapes. L'étape 8 a été refaite après l'envoi de ce fichier (« résolution » devenu « définition », comme le QCM du lot) : sa prise est À RÉÉCOUTER.",
+  "etat": "Produites le 05/12/2026. Étapes 1 à 7 et 9 écoutées et validées par Pascal le 05/12/2026 à 17 h 49 (« Voix : validée »), sur le fichier d'écoute qui enchaîne les neuf étapes. L'étape 8, refaite d'abord pour « définition » au lieu de « résolution », a été jugée « trop rapide » (18 h) ; refaite à 18 h 10 avec des pauses entre les gestes : À RÉÉCOUTER.",
   "controle_automatique": "phonèmes relus étape par étape avant la prise (voix.py --phonemes) ; débit mesuré par _outils/mesurer_voix.py"
  },
  "etapes": [
@@ -63,7 +63,8 @@
   {
    "n": 8,
    "dit": "Le geste le plus fort : garder son téléphone longtemps, le faire réparer, ou l'acheter reconditionné. Autres gestes : baisser la définition des vidéos, éteindre complètement la box. Ici, chaque kilowattheure évité épargne 17 fois plus de CO₂ que dans l'Hexagone.",
-   "envoye": "Le geste le plus fort : garder son téléphone longtemps, le faire réparer, ou l'acheter reconditionné. Autres gestes : baisser la définition des vidéos, éteindre complètement la boxe. Ici, chaque kilowattheure évité épargne 17 fois plus de cé o deux que dans l'Hexagonne."
+   "envoye": "Le geste le plus fort : garder son téléphone longtemps. Le faire réparer. Ou l'acheter reconditionné. Autres gestes : baisser la définition des vidéos. Éteindre complètement la boxe. Ici, chaque kilowattheure évité épargne 17 fois plus de cé o deux que dans l'Hexagonne.",
+   "pause": 450
   },
   {
    "n": 9,
