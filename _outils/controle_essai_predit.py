@@ -12,6 +12,9 @@ Sortie 0 : chaque page qui appelle `EssaiPredit(` porte le bloc du moteur une fo
 Sortie 1 : une page refusée, nommée, avec la raison.
 Sortie 2 : aucune page lue (règle n°299).
 
+Exception : une figure posée dans un TP de prise en main porte `data-ep-tp="<raison>"` (n°81 : aucune question de
+cours dans un TP) ; ses prévisions portent sur ce que fera le logiciel, et le geste qui suit tient lieu de réponse.
+
 Ce qu'il NE vérifie PAS : que les essais se jouent (banc `_outils/essai_predit/banc_essai_predit.mjs`, au
 navigateur), ni la justesse des phrases et des dessins. Les archives ne sont pas lues.
 """
@@ -50,6 +53,11 @@ def defauts(html):
         m = re.search(r'<(?:input|textarea)\b[^>]*data-ep-memoire[^>]*>', corps)
         if not m or not re.search(r'\bid="[^"]+"', m.group(0)) or not re.search(r'type="hidden"|\bhidden\b(?!=)', m.group(0).replace('data-ep-memoire', '')):
             d.append("#%s : pas de champ caché data-ep-memoire avec un id" % ident)
+        # un TP de prise en main ne pose aucune question de cours (n°81) : sa figure le dit (data-ep-tp="raison"), et
+        # c'est le geste dans le logiciel, juste après, qui répond — pas de question écrite exigée
+        tete = re.search(r'<figure\b[^>]*\bid="%s"[^>]*>' % re.escape(ident), sans_bloc).group(0)
+        if re.search(r'data-ep-tp="[^"]{20,}"', tete):
+            continue
         apres = sans_bloc.split('id="%s"' % ident, 1)[1]
         q = re.search(r'class="[^"]*\bep-question-ecrite\b[^"]*"[^>]*data-ep="%s"' % re.escape(ident), apres)
         if not q:

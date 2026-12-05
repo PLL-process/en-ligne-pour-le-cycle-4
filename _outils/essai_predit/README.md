@@ -73,6 +73,10 @@ EssaiPredit(document.getElementById("ep-mon-essai"), {
   l'élève agit dans le dessin par des boutons `[data-ep-action]` (le banc y appuie). Sans `question`, l'essai est un
   ressenti : rien n'est compté juste ou faux.
 
+Dans un **TP de prise en main** (atelier CAO), la règle n°81 interdit toute question de cours : la figure porte
+`data-ep-tp="<raison>"`, ses prévisions portent sur ce que fera le logiciel, et il n'y a pas de question écrite — le
+geste dans le logiciel, à l'étape suivante, tient lieu de réponse. `verif_guidage.py` de l'atelier le vérifie aussi.
+
 Puis :
 
 ```bash
