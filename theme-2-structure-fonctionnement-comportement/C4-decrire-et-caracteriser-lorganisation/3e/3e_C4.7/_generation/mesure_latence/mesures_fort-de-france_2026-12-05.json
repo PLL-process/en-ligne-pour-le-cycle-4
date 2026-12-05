@@ -1,0 +1,14 @@
+{
+ "commentaire": "Mesures de référence de l'activité « À toi de mesurer » (3e_C4.7, séance 1). Prises le 05/12/2026 à 16 h 02 (heure de Martinique) depuis l'ordinateur de Pascal, réseau Orange (AS16028), localisé à Fort-de-France. Méthode : requête HTTPS GET vers https://dynamodb.<région>.amazonaws.com/ping, connexion gardée ouverte (System.Net.Http.HttpClient, PowerShell), 7 essais espacés de 150 ms ; le premier essai (ouverture de la connexion) est écarté ; « min » est le plus petit des 6 suivants. La même méthode est celle de la page (fetch en mode no-cors, un premier essai écarté, le plus petit de 4).",
+ "lieu": "Fort-de-France, Martinique (réseau Orange)",
+ "date": "2026-12-05T16:02-04:00",
+ "regions": [
+  {"ville": "Virginie", "pays": "États-Unis", "region": "us-east-1", "km": 3156, "min_calcule_ms": 32, "essais_ms": [534, 107.3, 114.2, 128.9, 169.7, 121.5, 119.5], "min_ms": 107},
+  {"ville": "Montréal", "pays": "Canada", "region": "ca-central-1", "km": 3630, "min_calcule_ms": 36, "essais_ms": [435.1, 113.7, 124, 135.6, 105, 221, 116.7], "min_ms": 105},
+  {"ville": "São Paulo", "pays": "Brésil", "region": "sa-east-1", "km": 4524, "min_calcule_ms": 45, "essais_ms": [662.4, 301.4, 225.7, 211.1, 181.2, 191.2, 265.6], "min_ms": 181},
+  {"ville": "Paris", "pays": "France", "region": "eu-west-3", "km": 6856, "min_calcule_ms": 69, "essais_ms": [715.8, 160.9, 150.7, 154.9, 241, 166, 153], "min_ms": 151},
+  {"ville": "Tokyo", "pays": "Japon", "region": "ap-northeast-1", "km": 14014, "min_calcule_ms": 140, "essais_ms": [1116.2, 378.9, 349.3, 363.4, 370, 355.5, 346.5], "min_ms": 347},
+  {"ville": "Sydney", "pays": "Australie", "region": "ap-southeast-2", "km": 16130, "min_calcule_ms": 161, "essais_ms": [1052.7, 275.5, 280.8, 281, 1055, 312.2, 292], "min_ms": 276}
+ ],
+ "calcul_du_minimum": "distance à vol d'oiseau depuis Fort-de-France (14,60 N ; 61,07 O) jusqu'à la ville de la région (Virginie : Ashburn, 39,04 N ; 77,49 O), aller et retour, divisée par 200 000 kilomètres par seconde."
+}
