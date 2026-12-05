@@ -51,6 +51,8 @@ _LECTURE_RE = re.compile(r"<!-- mode-lecture [^ ]+ : début.*?<!-- mode-lecture 
 HORS_MISSION = [
     (re.compile(r"^(qcm|miniquiz)", re.I), "QCM : son propre moteur, une question à la fois (Pascal, 26/11/2026 : « garder leur moteur »)"),
     (re.compile(r"^(synthese_professeur|fiche_)", re.I), "document pour l'enseignant"),
+    (re.compile(r"^labo_", re.I), "dessin d'un labo SimuLab, piloté depuis l'essai prédit de la page qui l'accueille "
+                                  "(cadre `?pilote`) : ni écran ni exercice à lui (05/12/2026, `_outils/simulab/`)"),
 ]
 
 
