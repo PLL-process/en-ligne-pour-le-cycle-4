@@ -42168,3 +42168,44 @@ bancs (chemins) ; thème 3 : quinze bancs (motif), `labo_sonar_mbot2.html` et `l
 
 **Vérifié aussi** : les 58 `controle_*.py` comparés à `main` (voir la PR). **Non vérifié** : un vrai poste Windows (les
 corrections suivent l'idiome que SimuLab a dû prendre chez Pascal, où il a marché).
+
+## 05/12/2026 (suite) — 4e_C9.1 : « La pince qui écrase », 4ᵉ défi du Bonus, un labo SimuLab (thème 3)
+
+**La demande** : « 2. oui » de Pascal (05/12/2026) à la pince de robot et à l'œuf, l'une des trois idées de départ
+(une autre IA), en 4ᵉ défi du Bonus du jardin programmé. Rien de robotips.app n'est repris : ni code, ni nombre, ni dessin.
+
+**Où, et pourquoi là** (n°348) : le Bonus de la séquence a déjà le défi « le capteur qui ment » (une mesure de 250 %
+passe sans alerte ; la garde se place avant la décision). La pince en est le cas concret : le même programme que le
+jardin (`SEUIL`, `lire_…()`, `if … < SEUIL`, `print("… ON/OFF")`), une mesure, un seuil, une décision — et un capteur
+qui ne ment pas, mais qui plafonne. Le titre du Bonus passe à « Les 4 défis ».
+
+**L'essai** (`#ep-pince`, dessin `Images/labo_pince_oeuf.html`) : sans test (la force est lue, personne ne la regarde :
+l'œuf casse à 37 N) ; `SEUIL = 5` (5 < 5 est faux : la pince s'arrête, l'œuf tient) ; `SEUIL = 25` (le capteur répond
+20 N au-delà de 20 N, 20 < 25 reste vrai : la pince ne s'arrête jamais). Le dessin montre deux jauges, la force réelle
+et la force lue, le plafond du capteur en pointillés et la bande où un œuf casse (23 à 52 N). La question écrite fait
+expliquer le « toujours vrai » avec 20 et 25, puis écrire la garde (`if F >= 20: ALERTE CAPTEUR, PINCE STOP`), placée
+avant la décision. Version étayée, deux aides, correction complète avec le programme en couleurs.
+
+**Les nombres, sourcés** (skill `labo-simulab` : aucun chiffre sans source lue) : la plage du capteur FSR 402
+(Interlink Electronics, 0,2 à 20 N) ; la force de rupture d'un œuf, 37,4 N en moyenne, de 22,6 à 51,8 N (120 œufs,
+*Asian-Australasian Journal of Animal Sciences*, 2015). Supposé et dit : 5 N tiennent l'œuf sans qu'il glisse ; l'œuf
+de l'essai est un œuf moyen. Détail dans `SOURCES_MEDIAS.md` et `_generation/simulab/pince/model.js`.
+
+**Trouvé en livrant** : `controle_bonus_corrige.py` lisait la consigne « 1. Avant chaque essai… » comme un cinquième
+défi (B2, B3) : la consigne n'est plus numérotée. Et `controle_impression.mjs` refusait les trois labos (noir sur noir
+à l'impression) : corrigé dans le gabarit par la PR #1115 ; cette page est construite avec lui.
+
+**Ce qui a été touché (n°302).** Thème 3 : `sequence_4e_C9_jardin-programme.html` (le défi 4, le titre du Bonus),
+`_generation/essais_predits/ep-pince.ep`, `_generation/simulab/pince/`, `Images/labo_pince_oeuf.html` et `_complet.jpg`,
+`SOURCES_MEDIAS.md` ; `nouveautes.json`, l'audit et l'index régénérés ; ce journal. L'accès rapide (`_outils/`) suit
+dans le lot transversal suivant.
+
+**Vérifié** : `banc_essai_predit.mjs` (3 essais, 1 280 et 390 px, moins de mouvement, rechargement, impression, et la
+mesure des lettres des canvas : aucune sous 10 px), `controle_essai_predit.py`, `tests_4e_C9.mjs` 169 / 169,
+`tests_regle_311_4e_C9.1.mjs` 34 / 34, `controle_page_ouverte.mjs`, `eleve_qui_ne_lit_pas.py` (70 groupes, 8 stratégies,
+aucune activité validée), `controle_axe.mjs` sur la page et le labo (aucun défaut grave), `controle_hors_ligne.mjs`,
+`controle_impression.mjs` (0 page refusée), `controle_code_colore.mjs` (5 / 5 listings en couleurs sur la page),
+`banc_generique.mjs` du mode mission (aucun refus), `controle_bonus_corrige.py`, l'adresse `#essai-pince` (l'essai
+visible à 390 et 1 280 px), et les `controle_*.py` comparés à `main` (aucun refus nouveau). Densité : le Bonus est
+replié, la séance 3 reste à 2 374 mots visibles. Revue des quatre états du dessin sur planche de captures.
+**Non vérifié** : un vrai téléphone, Safari, une vraie imprimante, un élève.
