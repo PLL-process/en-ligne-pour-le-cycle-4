@@ -74,3 +74,11 @@ Copie, octet pour octet, de `theme-1-objets-systemes-usages-interactions/C2-decr
 | Fichier | Nature | Auteur | Licence | Rôle pédagogique |
 |---|---|---|---|---|
 | `Images/bete_a_cornes_de_la_station.svg` | SVG original, tiré du gabarit de la bête à cornes de la page (le modèle de Pascal, cadre `50 150 960 570`) : les trois questions au-dessus de cases vides, « La station de vélos » dans l'ellipse du centre | Claude (Opus 5.5), pour ce dépôt | CC0 1.0 | QCM, question 2 (« dans quelle case va le vélo ? ») : le schéma sous les yeux, muet sur la réponse (n°331). Les questions 24 et 29 reprennent `cinq_choix_sur_la_station.svg` et `station_A_station_B.svg`, déjà décrits plus haut : le QCM passe de 5 à 8 questions illustrées. |
+
+## Essais prédits (05/12/2026)
+
+Dessins originaux, écrits en code dans la page (aucun fichier image), par l'écosystème Pascal/Claude (Fable), sur l'audit ChatGPT du 04/12/2026 relu point par point. Licence du dépôt, **CC BY-NC-SA 4.0** (règle d'or n°321) ; moteur commun `_outils/essai_predit/`.
+
+| Bloc | Ce que montre le dessin | Source |
+|---|---|---|
+| `#ep-shenzhen-identifiant` | le téléphone de Léa, le serveur de la ville, la borne et son cadenas, et les messages échangés | `_generation/essais_predits/ep-shenzhen-identifiant.ep` |

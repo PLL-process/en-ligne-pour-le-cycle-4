@@ -228,6 +228,7 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 .f3d-ecran video{display:block;width:100%;height:auto;aspect-ratio:960/676;cursor:pointer}
 .f3d-outils{margin:10px 0 0}
 .f3d-outils .btn{min-height:44px}
+.f3d-dit{margin:6px 0 0;min-height:1.4em;font-weight:600}
 .f3d-legende{margin-top:12px}
 .f3d-liste{margin:4px 0 0;padding-left:1.7em}
 .f3d-liste li{margin:3px 0}
@@ -240,7 +241,7 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 @media (max-width:520px){.f3d{padding:12px 10px}.f3d-choix button{font-size:.94em}}
 @media print{
   .f3d{background:#fff;border:1px solid #666;border-left:4px solid #111;color:#111;break-inside:avoid;padding:2mm 3mm}
-  .f3d-quel,.f3d-choix,.f3d-ecran,.f3d-outils,.f3d-legende,.f3d-regarder,.f3d .ressource-tete,.f3d .ressource-source{display:none!important}
+  .f3d-quel,.f3d-choix,.f3d-ecran,.f3d-outils,.f3d-dit,.f3d-legende,.f3d-regarder,.f3d .ressource-tete,.f3d .ressource-source{display:none!important}
   .f3d .ressource-titre{color:#111;margin:0 0 1.5mm}
   .f3d .ressource-titre::after{content:" — en 3D (modèles simplifiés : l'écart entre les pièces est grossi)";font-weight:400}
   .f3d-papier{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
@@ -2166,6 +2167,327 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- essai-predit v1 : début — moteur commun « prévoir, essayer, constater » ; source unique : _outils/essai_predit/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Essai prédit v1 — source unique : _outils/essai_predit/essai-predit.css (posée par poser.py). Couleurs de la page
+   (--panel2, --border, --hl, --ok, --warn, --err, --text), avec un repli. Cibles de 44 px ; jamais la couleur seule
+   (n°119) : le bouton choisi porte « ✓ », le constat dit « ✔ » ou « ✘ » en toutes lettres. */
+.ep{margin:14px 0;padding:14px 14px 10px;border:1px solid var(--border,#274a8a);border-radius:14px;background:var(--panel2,#0a1b3d)}
+.ep>figcaption,.ep .ep-titre{font-weight:700;color:var(--hl,#61dafb);margin:0 0 8px}
+.ep .ep-scene{margin:0 auto 10px;max-width:760px}
+.ep .ep-scene svg{display:block;width:100%;height:auto}
+.ep .ep-scene .cel{margin:0 auto}
+.ep .ep-scene *{transition:opacity .5s cubic-bezier(.2,0,0,1),fill .5s,stroke .5s,transform .7s cubic-bezier(.65,0,.35,1)}
+.ep .ep-panneau{display:grid;gap:8px}
+.ep .ep-tete{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ep .ep-tete:focus{outline:2px dashed var(--hl,#61dafb);outline-offset:3px}
+.ep .ep-num{font-weight:700;color:var(--hl,#61dafb)}
+.ep .ep-reglage{flex:1 1 220px}
+.ep .ep-prevision{margin:0}
+.ep .ep-question{margin:0 0 6px;font-weight:600}
+.ep .ep-choix,.ep .ep-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ep .ep-c,.ep .ep-btn{min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;font:inherit;font-size:.95em;cursor:pointer;
+  border:1.5px solid var(--border,#274a8a);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);text-align:left}
+.ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
+.ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
+.ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
+.ep button:disabled{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
+.ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
+.ep .ep-constat p{margin:4px 0}
+.ep .ep-ok{color:var(--ok,#81fba1);font-weight:700}
+.ep .ep-ko{color:var(--warn,#ffd66b);font-weight:700}
+.ep .ep-regarde{font-weight:600}
+.ep .ep-fin{color:var(--hl,#61dafb);font-weight:600}
+.ep .ep-journal{border-collapse:collapse;width:100%;font-size:.92em}
+.ep .ep-journal caption{text-align:left;font-weight:700;margin:4px 0}
+.ep .ep-journal th,.ep .ep-journal td{border:1px solid var(--border,#274a8a);padding:5px 7px;text-align:left;vertical-align:top}
+.ep .ep-journal th[scope=row]{width:3em}
+.ep .ep-compte{margin:0;font-size:.92em;opacity:.9}
+.ep .ep-sansjs{font-style:italic}
+.ep .ep-imprime{display:none}
+@media (max-width:600px){.ep{padding:10px 6px;margin-left:-6px;margin-right:-6px}.ep .ep-c,.ep .ep-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ep .ep-scene *,.ep .ep-scene *::before,.ep .ep-scene *::after{transition:none!important;animation:none!important}}
+@media print{
+  .ep{background:#fff!important;border:1px solid #999!important;break-inside:avoid}
+  .ep .ep-panneau{display:none!important}
+  .ep .ep-imprime{display:block;margin:6px 0 0 1.2em;padding:0;color:#000}
+  .ep .ep-imprime li{margin:3px 0;break-inside:avoid}
+  .ep .ep-scene *{transition:none!important;animation:none!important}
+}
+</style>
+<script>
+/* Essai prédit v1 — prévoir, essayer, constater. Source unique : _outils/essai_predit/essai-predit.js (posé par poser.py).
+   Né le 05/12/2026 de l'audit ChatGPT des animations (relu point par point) : « garder la prédiction de l'élève visible
+   après l'essai ». Règles servies : n°374 (on prévoit avant d'essayer ; prévisions justes et essais se comptent à part),
+   n°175 (rien ne se joue seul : l'élève lance chaque pas), n°176 (l'état final est l'image complète), n°177 (l'animation
+   prépare la réponse écrite, elle ne la donne pas), n°119 et n°178 (une phrase dit toujours ce qui change), n°305 (aucun
+   réseau), n°358 (on imprime ce qu'on vient de faire).
+
+   LA PAGE FOURNIT                                         LE MOTEUR
+   · <figure class="ep" id="…"> avec .ep-scene (le dessin,   · construit le panneau : réglage, prévision, ⏭ Un pas,
+     dans son image complète), .ep-sansjs (ce qui se fait      ▶ Jouer l'essai, essai suivant, journal, compte ;
+     sans script) et <input type="hidden" data-ep-memoire     · garde « Un pas » fermé tant que la prévision manque,
+     id="ep-…"> (la sauvegarde de la page le ramasse ;
+     un <textarea hidden> si elle ne ramasse que ceux-là) ;        puis la fige ;
+   · EssaiPredit(figure, {depart, essais, appliquer,         · rejoue les états (chaque étape est un changement qui
+     imprimer, pas}) ;                                         s'ajoute aux précédents) et appelle appliquer(etat) ;
+   · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
+     juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
+     fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+(function () {
+  "use strict";
+  if (window.EssaiPredit) return;
+
+  function el(nom, attrs, texte) {
+    var e = document.createElement(nom);
+    if (attrs) for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
+    if (texte !== undefined) e.textContent = texte;
+    return e;
+  }
+  function fusion(a, b) { var r = {}, k; for (k in a) r[k] = a[k]; if (b) for (k in b) r[k] = b[k]; return r; }
+  function valeur(x, arg) { return typeof x === "function" ? x(arg) : x; }
+
+  function EssaiPredit(racine, o) {
+    if (typeof racine === "string") racine = document.getElementById(racine);
+    if (!racine || racine.__ep) return null;
+    racine.__ep = true;
+    racine.classList.add("ep-actif");
+    var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
+    var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    essais.forEach(function () { etat.push({p: null, f: false}); });
+
+    // ── le panneau ──
+    var panneau = racine.querySelector(".ep-panneau") || racine.appendChild(el("div", {"class": "ep-panneau"}));
+    panneau.innerHTML = "";
+    var tete = panneau.appendChild(el("p", {"class": "ep-tete", tabindex: "-1"}));
+    var num = tete.appendChild(el("span", {"class": "ep-num"}));
+    var reglage = tete.appendChild(el("span", {"class": "ep-reglage"}));
+    var prev = panneau.appendChild(el("div", {"class": "ep-prevision", role: "group"}));
+    var qid = (racine.id || "ep") + "-q";
+    var question = prev.appendChild(el("p", {"class": "ep-question", id: qid}));
+    prev.setAttribute("aria-labelledby", qid);
+    var choixBox = prev.appendChild(el("div", {"class": "ep-choix"}));
+    var actions = panneau.appendChild(el("div", {"class": "ep-actions"}));
+    var bPas = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-pas"}, "⏭ Un pas"));
+    var bTout = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-tout"}, "▶ Jouer l'essai"));
+    var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
+    var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
+    var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
+    var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
+    journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
+    var corps = journal.appendChild(el("tbody"));
+    var compte = panneau.appendChild(el("p", {"class": "ep-compte"}));
+    var imprime = racine.appendChild(el("ol", {"class": "ep-imprime"}));
+
+    // ── états ──
+    function etapesDe(j) { var e = valeur(essais[j].etapes, etat[j].p); return e || []; }
+    function etatJusque(j, kk) {
+      var s = fusion(o.depart || {});
+      for (var a = 0; a <= j; a++) {
+        if (essais[a].depart) s = fusion(s, essais[a].depart);
+        var et = etapesDe(a), fin = a < j ? et.length - 1 : kk;
+        for (var b = 0; b <= fin && b < et.length; b++) s = fusion(s, et[b].etat);
+        if (a < j && essais[a].final) s = fusion(s, essais[a].final);
+      }
+      if (kk >= etapesDe(j).length - 1 && etat[j].f && essais[j].final) s = fusion(s, essais[j].final);
+      return s;
+    }
+    function rendre(s) { try { o.appliquer(s, ctx); } catch (e) { if (window.console) console.error(e); } }
+    // au téléphone, une chaîne garde sa taille et son cadre .cel défile de côté (n°376) : le pas montre sa zone
+    function voir(z) {
+      var cadre = racine.querySelector(".ep-scene .cel"), svg = cadre && cadre.querySelector("svg");
+      if (!z || !svg || !window.ChaineEnLigne || !svg.viewBox || !svg.viewBox.baseVal) return;
+      var e = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
+      window.ChaineEnLigne.montrer(cadre, z[0] * e, z[1] * e);
+    }
+    function libelle(j, p) { return p === null || p === undefined ? "—" : essais[j].choix[p]; }
+    function estJuste(j) {
+      var J = essais[j].juste, p = etat[j].p;
+      if (J === null || J === undefined || p === null) return null;
+      return typeof J === "function" ? !!J(p) : p === J;
+    }
+    function observe(j) {
+      var x = valeur(essais[j].observe, etat[j].p);
+      if (x !== undefined && x !== null) return x;
+      var J = essais[j].juste;
+      return typeof J === "number" ? essais[j].choix[J] : "";
+    }
+
+    // ── mémoire (le champ caché, que la sauvegarde de la page ramasse) ──
+    // une page qui ne ramasse pas ses champs (un TP) donne sa clé (o.cle, au préfixe que son « Effacer » efface) :
+    // la trace et la réponse écrite y sont gardées aussi
+    var ecrites = [].slice.call(document.querySelectorAll('.ep-question-ecrite[data-ep="' + racine.id + '"] textarea[id]'));
+    function garderCle() {
+      if (!o.cle) return;
+      var d = {m: memoire ? memoire.value : "", r: {}};
+      ecrites.forEach(function (t) { d.r[t.id] = t.value; });
+      try { localStorage.setItem(o.cle, JSON.stringify(d)); } catch (e) {}
+    }
+    if (o.cle) {
+      var lu = null; try { lu = JSON.parse(localStorage.getItem(o.cle) || "null"); } catch (e) {}
+      if (lu) { if (memoire && lu.m && !memoire.value) memoire.value = lu.m; ecrites.forEach(function (t) { if (lu.r && lu.r[t.id] && !t.value) t.value = lu.r[t.id]; }); }
+      ecrites.forEach(function (t) { t.addEventListener("input", garderCle); });
+    }
+    function ecrire() {
+      if (!memoire) return;
+      memoire.value = JSON.stringify({v: 1, e: etat.map(function (x) { return [x.p, x.f ? 1 : 0]; })});
+      try { memoire.dispatchEvent(new Event("input", {bubbles: true})); memoire.dispatchEvent(new Event("change", {bubbles: true})); } catch (e) {}
+      garderCle();
+    }
+    function lire() {
+      if (!memoire || !memoire.value) return false;
+      var m; try { m = JSON.parse(memoire.value); } catch (e) { return false; }
+      if (!m || !m.e || m.e.length !== N) return false;
+      m.e.forEach(function (x, j) { etat[j].p = x[0] === null || x[0] === undefined || x[0] >= essais[j].choix.length ? null : x[0]; etat[j].f = !!x[1]; });
+      for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
+      i = 0; while (i < N - 1 && etat[i].f) i++;
+      k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      return true;
+    }
+
+    // ── affichage ──
+    function majJournal() {
+      corps.innerHTML = ""; imprime.innerHTML = "";
+      var faits = 0, justes = 0, notees = 0;
+      essais.forEach(function (e, j) {
+        var x = etat[j], ok = estJuste(j);
+        if (x.f) { faits++; if (ok !== null) { notees++; if (ok) justes++; } }
+        var li = imprime.appendChild(el("li"));
+        li.appendChild(el("b", null, (e.titre || "Essai " + (j + 1)) + " — "));
+        li.appendChild(document.createTextNode((e.reglage || "") + " Ma prévision : " + (x.p === null ? "________" : libelle(j, x.p)) + ". Ce qui s'est passé : " + (x.f ? observe(j) : "________") + "."));
+        if (x.p === null && !x.f) return;
+        var tr = corps.appendChild(el("tr"));
+        tr.appendChild(el("th", {scope: "row"}, String(j + 1)));
+        tr.appendChild(el("td", null, libelle(j, x.p)));
+        var td = tr.appendChild(el("td", null, x.f ? observe(j) : "pas encore essayé"));
+        if (x.f && ok !== null) td.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ prévu juste" : " ✘ différent de ma prévision"));
+      });
+      journal.hidden = !corps.children.length;
+      compte.textContent = "Essais faits : " + faits + " sur " + N + (notees ? " · Prévisions justes : " + justes + " sur " + notees : "")
+        + (faits === N ? ". Une prévision juste ne remplace pas l'essai : c'est l'essai qui prouve." : ".");
+      racine.classList.toggle("ep-termine", faits === N);
+    }
+    function majPanneau() {
+      var e = essais[i], x = etat[i], et = etapesDe(i), demarre = k >= 0 || x.f;
+      num.textContent = !e.titre || e.titre === "Essai " + (i + 1) ? "Essai " + (i + 1) + " / " + N : e.titre + " · " + (i + 1) + " / " + N;
+      reglage.textContent = e.reglage || "";
+      question.textContent = e.question ? "✍️ Ta prévision, avant d'essayer : " + e.question : "";
+      prev.hidden = !e.question;
+      choixBox.innerHTML = "";
+      (e.choix || []).forEach(function (c, j) {
+        var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
+        if (demarre) b.disabled = true;
+        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+      });
+      var bloque = !!e.question && x.p === null;
+      var fini = x.f;
+      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      bPas.hidden = !!e.jouer;
+      bTout.disabled = bloque || fini;
+      if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
+      bSuiv.hidden = !(fini && i < N - 1);
+      if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
+      else if (!demarre) dit.textContent = !e.question ? "Lance l'essai quand tu es prêt·e." : e.jouer ? "Ta prévision est notée. Lance l'essai." : "Ta prévision est notée. Avance d'un pas, ou joue l'essai en entier.";
+      else if (k >= 0 && et[k] && !fini) dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      constat.hidden = !fini;
+      if (fini) {
+        constat.innerHTML = "";
+        var ok = estJuste(i);
+        if (e.question && x.p !== null) {
+          var p1 = constat.appendChild(el("p", {"class": "ep-rappel"}));
+          p1.appendChild(el("b", null, "Ta prévision : "));
+          p1.appendChild(document.createTextNode("« " + libelle(i, x.p) + " »."));
+          if (ok !== null) p1.appendChild(el("span", {"class": "ep-marque " + (ok ? "ep-ok" : "ep-ko")}, ok ? " ✔ C'est ce qui s'est passé." : " ✘ Ce n'est pas ce qui s'est passé."));
+        }
+        var ob = observe(i);
+        if (ob) { var p2 = constat.appendChild(el("p")); p2.appendChild(el("b", null, "Ce qui s'est passé : ")); p2.appendChild(document.createTextNode(ob + ".")); }
+        var c = valeur(e.constat, x.p);
+        if (c) constat.appendChild(el("p", {"class": "ep-texte"}, c));
+        var r = valeur(e.regarde, x.p);
+        if (r && ok === false) constat.appendChild(el("p", {"class": "ep-regarde"}, "👀 " + r));
+        if (i === N - 1) constat.appendChild(el("p", {"class": "ep-fin"}, o.fin || "Les essais sont faits. Réponds maintenant à la question écrite, sous le dessin."));
+        if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
+      }
+    }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+
+    // ── les gestes ──
+    function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
+    function finir() { etat[i].f = true; enCours = false; ecrire(); tout(); }
+    function unPas() {
+      var et = etapesDe(i);
+      if (etat[i].f || (essais[i].question && etat[i].p === null)) return;
+      touche = true;
+      k = Math.min(k + 1, et.length - 1);
+      rendre(etatJusque(i, k));
+      voir(et[k].voir);
+      dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte;
+      if (k >= et.length - 1) finir(); else { majPanneau(); dit.textContent = "Pas " + (k + 1) + " / " + et.length + " — " + et[k].texte; }
+    }
+    function jouer() {
+      var e = essais[i];
+      if (etat[i].f) return;
+      if (e.jouer) {
+        if (enCours) return;
+        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
+        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        return;
+      }
+      if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
+      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      (function boucle() {
+        unPas();
+        if (etat[i].f) { enCours = false; tout(); return; }
+        minuterie = setTimeout(boucle, PAS);
+      })();
+    }
+    function suivant() {
+      if (i >= N - 1 || !etat[i].f) return;
+      i++; k = -1; tout(); tete.focus({preventScroll: false});
+    }
+    var arme = null;
+    function zero() {
+      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
+      arreter(); enCours = false;
+      etat.forEach(function (x) { x.p = null; x.f = false; });
+      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+    }
+    bPas.addEventListener("click", function () { arreter(); unPas(); });
+    bTout.addEventListener("click", jouer);
+    bSuiv.addEventListener("click", suivant);
+    bZero.addEventListener("click", zero);
+
+    var ctx = {
+      racine: racine, scene: racine.querySelector(".ep-scene"),
+      dire: function (t) { dit.textContent = t; },
+      appliquer: function (delta) { rendre(fusion(etatJusque(i, k), delta)); },
+      essai: function () { return i; }, prevision: function () { return etat[i].p; }
+    };
+
+    // ── impression : l'image complète (n°176) et ce que l'élève a fait (n°358) ──
+    if (o.imprimer) {
+      window.addEventListener("beforeprint", function () { rendre(fusion(etatJusque(i, k), o.imprimer)); });
+      window.addEventListener("afterprint", function () { rendre(etatJusque(i, k)); });
+    }
+
+    var sj = racine.querySelector(".ep-sansjs"); if (sj) sj.hidden = true;
+    lire(); tout();
+    // la sauvegarde de la page peut remplir le champ caché après nous : on la relit tant que l'élève n'a rien touché
+    window.addEventListener("load", function () { if (!touche && lire()) tout(); });
+    return {ctx: ctx, etat: etat, rafraichir: tout};
+  }
+  window.EssaiPredit = EssaiPredit;
+})();
+</script>
+<!-- essai-predit v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -2524,7 +2846,9 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <source src="Films/trois-freins_patins.webm" type="video/webm">
     </video>
   </figure>
-  <p class="f3d-outils"><button type="button" class="btn" id="f3dJouer">▶ Lancer le film (5 secondes)</button></p>
+  <p class="f3d-outils"><button type="button" class="btn" id="f3dJouer">▶ Lancer le film (5 secondes)</button>
+    <button type="button" class="btn" id="f3dContact">⏸ Arrêt au premier contact</button></p>
+  <p class="f3d-dit" id="f3dDit" role="status" aria-live="polite"></p>
   <div class="f3d-legende">
     <p class="ressource-etiq" id="f3dNom">Frein à patins — les numéros de l'image</p>
     <ol class="f3d-liste" id="f3dListe">
@@ -2595,14 +2919,43 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       liste.innerHTML = f.l.map(function (t) { return "<li>" + t + "</li>"; }).join("");
       coupe.textContent = f.coupe;
       bouton.textContent = "▶ Lancer le film (5 secondes)";
+      arret = false; if (dit) dit.textContent = "";
     }
     function lancer() {
+      arret = false; dit.textContent = "";
       try { film.currentTime = 0; } catch (e) {}
       var essai = film.play();
       if (essai && essai.catch) essai.catch(function () {});
     }
+    /* « Arrêt au premier contact » (audit ChatGPT du 04/12/2026, relu le 05/12) : le film s'arrête à l'image où les
+       pièces se touchent (image 36 sur 108 du rendu, T_CONTACT de _generation/films_trois_freins/generer.py), pour
+       regarder dans le rond, avant que la roue ralentisse. Le bouton dit ce qu'il faut regarder, pas la réponse (n°177). */
+    var CONTACT = 35 / 24, arret = false, dit = document.getElementById("f3dDit"), bContact = document.getElementById("f3dContact");
+    function guetter() {
+      if (!arret) return;
+      if (film.currentTime >= CONTACT || film.ended) {
+        film.pause(); try { film.currentTime = CONTACT; } catch (e) {}
+        arret = false; bouton.textContent = "▶ Reprendre le film";
+        dit.textContent = "Arrêt au premier contact. Regarde dans le rond : quelles deux pièces se touchent ? Laquelle tourne avec la roue, laquelle frotte sans tourner ?";
+        return;
+      }
+      requestAnimationFrame(guetter);
+    }
+    function auContact() {
+      arret = true; dit.textContent = "Le film avance jusqu'au premier contact…";
+      try { film.currentTime = 0; } catch (e) {}
+      var essai = film.play();
+      if (essai && essai.catch) essai.catch(function () { arret = false; dit.textContent = ""; });
+      requestAnimationFrame(guetter);
+    }
+    bContact.addEventListener("click", auContact);
     [].forEach.call(choix, function (b) { b.addEventListener("click", function () { montrer(b.getAttribute("data-frein")); }); });
-    bouton.addEventListener("click", lancer);
+    bouton.addEventListener("click", function () {
+      if (film.paused && film.currentTime > 0 && !film.ended && bouton.textContent.indexOf("Reprendre") >= 0) {
+        dit.textContent = ""; var e = film.play(); if (e && e.catch) e.catch(function () {}); return;
+      }
+      lancer();
+    });
     brancher(film);
   })();
   </script>

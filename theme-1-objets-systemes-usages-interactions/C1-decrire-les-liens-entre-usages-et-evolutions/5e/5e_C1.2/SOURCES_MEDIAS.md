@@ -191,3 +191,7 @@ levier) ; mêmes numéros pour les trois freins : ① le levier, ② ce qui tran
   Ces trois images (134 Ko à trois) se chargent avec la page : retardées, elles pourraient manquer sur le papier.
 - **Non vérifié** : la lecture des films sur les postes du collège, sous Safari et sur tablette (seul Chromium a tourné) ;
   la clarté pour un élève.
+
+## 05/12/2026 — mêmes numéros partout, arrêt au premier contact
+
+L'audit ChatGPT du 04/12/2026 (relu point par point) a vu juste : la figure « Trois freins, la même roue » numérotait la jante 3 et les patins 8, le film les numérotait 5 et 4. La figure prend les numéros du film, les mêmes pour les trois freins : ① le levier, ② ce qui transmet, ③ ce qui pousse, ④ ce qui frotte sans tourner, ⑤ ce qui tourne et frotte, puis ⑥ le pneu, ⑦ le moyeu, ⑧ la fourche, ⑨ la jante quand ce n'est pas elle qui frotte. Régénérée par `_generation/freins_iso/build.mjs` (kit Anatomy au commit audité `1482e84`), planche fixe comprise. Le film reçoit un bouton « ⏸ Arrêt au premier contact » : il s'arrête à l'image 36 sur 108 (1,46 s), celle où les pièces se touchent (`T_CONTACT` de `_generation/films_trois_freins/generer.py`). Aucun fichier vidéo n'est changé.

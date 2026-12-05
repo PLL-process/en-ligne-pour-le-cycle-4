@@ -323,30 +323,37 @@ function gaine(P, frein) {
 }
 
 // ── Les numéros (nomenclature) ───────────────────────────────────────────────
+// 05/12/2026 (audit ChatGPT relu : la figure numérotait la jante 3 et les patins 8, le film 5 et 4) : les numéros sont
+// ceux du film « Les trois freins, sur la même roue », les mêmes pour les trois freins — ① le levier, ② ce qui transmet,
+// ③ ce qui pousse, ④ ce qui frotte sans tourner, ⑤ ce qui tourne et frotte ; puis ⑥ le pneu, ⑦ le moyeu, ⑧ la fourche,
+// ⑨ la jante quand ce n'est pas elle qui frotte. Un élève garde le même repère d'une image à l'autre.
+const JANTE = { nom: "la jante (le bord de la roue, en métal)", at: () => W(R_JANTE - 12, -62 * DEG, L_JANTE) };
 const PIECES = {
   commun: [
     { n: 1, nom: "le levier de frein", at: () => levierPts(0)[2] },
-    { n: 3, nom: "la jante (le bord de la roue, en métal)", at: () => W(R_JANTE - 12, -62 * DEG, L_JANTE) },
-    { n: 4, nom: "le pneu", at: () => W(R_PNEU - 16, -105 * DEG, L_PNEU) },
-    { n: 5, nom: "le moyeu (le centre de la roue)", at: () => W(30, 235 * DEG, 0) },
-    { n: 6, nom: "la fourche (elle tient la roue par son axe)", at: () => [0, FOURCHE_Y + 12, TE_Z - 90] },
+    { n: 6, nom: "le pneu", at: () => W(R_PNEU - 16, -105 * DEG, L_PNEU) },
+    { n: 7, nom: "le moyeu (le centre de la roue)", at: () => W(30, 235 * DEG, 0) },
+    { n: 8, nom: "la fourche (elle tient la roue par son axe)", at: () => [0, FOURCHE_Y + 12, TE_Z - 90] },
   ],
   patins: [
     { n: 2, nom: "le câble, dans sa gaine (le tube qui le guide)", at: () => [52, 110, TE_Z + 60] },
-    { n: 7, nom: "les deux bras du frein", at: () => [24, FOURCHE_Y + 2, R_PNEU + 248] },
-    { n: 8, nom: "les patins (deux blocs de caoutchouc)", at: () => [40, L_JANTE + 6, R_PISTE + R_PNEU] },
+    { n: 3, nom: "les deux bras du frein", at: () => [24, FOURCHE_Y + 2, R_PNEU + 248] },
+    { n: 4, nom: "les patins (deux blocs de caoutchouc)", at: () => [40, L_JANTE + 6, R_PISTE + R_PNEU] },
+    { n: 5, ...JANTE },
   ],
   disque: [
     { n: 2, nom: "la durite (un tuyau rempli de liquide de frein)", at: () => [40, 110, TE_Z + 40] },
-    { n: 7, nom: "le disque, fixé au moyeu", at: () => W(DISQUE.rOut - 6, 120 * DEG, DISQUE.s + 1) },
-    { n: 8, nom: "l'étrier (une pince fixée à la fourche)", at: () => [W(DISQUE.piste, ETRIER_A, 0)[0] - 4, DISQUE.s + 14, W(DISQUE.piste, ETRIER_A, 0)[2] + 26] },
-    { n: 9, nom: "les plaquettes (deux pastilles qui frottent), dans l'étrier : voir la loupe", at: null },
+    { n: 3, nom: "l'étrier (une pince fixée à la fourche)", at: () => [W(DISQUE.piste, ETRIER_A, 0)[0] - 4, DISQUE.s + 14, W(DISQUE.piste, ETRIER_A, 0)[2] + 26] },
+    { n: 4, nom: "les plaquettes (deux pastilles qui frottent), dans l'étrier : voir la loupe", at: null },
+    { n: 5, nom: "le disque, fixé au moyeu", at: () => W(DISQUE.rOut - 6, 120 * DEG, DISQUE.s + 1) },
+    { n: 9, ...JANTE },
   ],
   tambour: [
     { n: 2, nom: "le câble, dans sa gaine (le tube qui le guide)", at: () => [40, FOURCHE_Y + 16, TE_Z - 40] },
-    { n: 7, nom: "le tambour, fermé, dans le moyeu", at: () => W(TAMBOUR.rExt + 10, 225 * DEG, TAMBOUR.s1) },
-    { n: 8, nom: "le levier de came (il fait tourner la came, en haut dans la loupe)", at: () => levierCamePts(0)[1] },
-    { n: 9, nom: "les mâchoires (deux pièces en arc, garnies), cachées dans le tambour : voir la loupe", at: null },
+    { n: 3, nom: "la came et son levier (la came tourne en haut, dans la loupe)", at: () => levierCamePts(0)[1] },
+    { n: 4, nom: "les mâchoires (deux pièces en arc, garnies), cachées dans le tambour : voir la loupe", at: null },
+    { n: 5, nom: "le tambour, fermé, dans le moyeu", at: () => W(TAMBOUR.rExt + 10, 225 * DEG, TAMBOUR.s1) },
+    { n: 9, ...JANTE },
   ],
 };
 
@@ -466,9 +473,9 @@ const corps = `<main class="fr"><h1 class="fr-cache">Trois freins, la même roue
       + `<button type="button" class="fr-serrer" aria-pressed="false">✊ Serrer le levier</button>`,
   })
   + legendes
-  + `<div class="fr-legende-papier"><p><b>Pour les trois :</b> 1 levier de frein · 3 jante · 4 pneu · 5 moyeu · 6 fourche</p>`
-  + `<p><b>Patins :</b> 2 câble · 7 bras · 8 patins</p><p><b>Disque :</b> 2 durite · 7 disque · 8 étrier · 9 plaquettes</p>`
-  + `<p><b>Tambour :</b> 2 câble · 7 tambour · 8 levier de came · 9 mâchoires</p></div>`
+  + `<div class="fr-legende-papier"><p><b>Les mêmes numéros pour les trois :</b> 1 levier de frein · 2 ce qui transmet · 3 ce qui pousse · 4 ce qui frotte sans tourner · 5 ce qui tourne et frotte · 6 pneu · 7 moyeu · 8 fourche</p>`
+  + `<p><b>Patins :</b> 2 câble · 3 bras · 4 patins · 5 jante</p><p><b>Disque :</b> 2 durite · 3 étrier · 4 plaquettes · 5 disque · 9 jante</p>`
+  + `<p><b>Tambour :</b> 2 câble · 3 came · 4 mâchoires · 5 tambour · 9 jante</p></div>`
   // la mention du dépôt (règle d'or n°321), recopiée de _outils/licence_cc.py (MENTION), puis celle du kit
   + `<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style>`
   + `<p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> `
