@@ -31,6 +31,11 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 7 | Le document parle la langue du cours | n°348 | mêmes formes, mots, nombres que le rappel ; aucun document qui porte sa réponse |
 | 8 | Moins à lire, plus à voir et à entendre (en essai) | n°378 (n°377, 379, 380, 381 ; n°331, 342, 375) | séance ≤ 1 200 mots visibles (9 min de lecture pure à 128 mots/min), écran ≤ 150 ; chaque écran qui parle d'un objet le montre, mots posés sur l'image ; chaque consigne s'écoute (Piper) ; la palette commune — skill `moins-lire-voir-entendre`, suivi `docs/chantiers/SUIVI_CLE_378.md` |
 
+**Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
+réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
+crochet de `.claude/settings.json` — et réserve ce qu'elle prend avant d'y toucher (`_outils/chantiers_en_cours.py`,
+`_outils/qui_touche_quoi.py`, `CLAUDE.md`).
+
 Et, côté fabrique : **une règle n'existe que mesurée sur tout le site** (n°95, n°211), **et le contrôle regarde la
 page ouverte** (n°361 : corrections, aides, bilan, onglets, ce qu'un script dessine). L'ancienne page de
 l'entraînement DNB enfreignait quatre règles en vigueur (n°137, 144, 300, 340) parce qu'aucun outil ne la relisait.
