@@ -42535,3 +42535,45 @@ regardées.
 
 **Touché (n°302)** : `5e_C4.1/` — la séquence, deux SVG, un banc neuf, les sources, le rapport, quatre captures ; ce
 journal, l'audit et l'index régénérés.
+
+## 05/12/2026 (soir) — 3e_C1.5 : « Ce que coûte une vidéo regardée à Fort-de-France », une animation par scènes (thème 1)
+
+**Décision de Pascal.** « Tu as carte blanche pour toutes les fusions et pour la suite » : la suite des quatre
+animations réseau (#1092), une animation pour une autre séquence, ancrée en Martinique, avec des comparaisons entre
+pays. Chantier réservé dans `CHANTIERS_EN_COURS.md` (n°383) : le dossier `3e/3e_C1.5/` seulement, aucun numéro.
+
+**Ce qui est livré.** Séance 3, partie 3 « Impact environnemental », neuf étapes (`video-coute-pas-a-pas`, moteur
+`_outils/animation_scenes/`) : une vidéo regardée à Fort-de-France fait travailler trois machines (téléphone, réseau,
+centre de données) ; tout consomme de l'électricité ; une prédiction (qu'est-ce qui émet le plus sur la vie d'un
+téléphone ?) ; la fabrication, environ 80 % ; l'électricité de la Martinique, île non reliée, 3 kilowattheures sur 4
+au fioul en 2023 ; le même kilowattheure ailleurs, en grammes de CO₂ (Inde 708, Chine 560, **Martinique 525**,
+monde 473, États-Unis 384, Union européenne 213, Brésil 103, **France hexagonale 30**) ; les gestes de l'ADEME ; à
+retenir. Tâche à la maison : un geste compte-t-il plus en Martinique que dans l'Hexagone ? (éteindre la box : oui,
+17 fois ; garder son téléphone : non, la fabrication a lieu ailleurs).
+
+**Les nombres, vérifiés le 05/12/2026** (`SOURCES_MEDIAS.md` du lot) : ADEME, « 10 gestes de sobriété numérique »
+(2023) ; EDF, Bilan prévisionnel 2024 de la Martinique (75 % fossile en 2023) ; Ember, Global Electricity Review 2025
+(2024, cycle de vie) ; Ember lu sur LowCarbonPower pour la Martinique (2022, la dernière année publiée) ; RTE, Bilan
+électrique 2024 (30,2 g, cycle de vie). « 17 fois » = 525 ÷ 30,2. Les années différentes sont dites sous l'animation.
+Écartés : la part des usages hébergés à l'étranger (lue de seconde main) et le Wi-Fi contre la 4G (absent de
+l'infographie de l'ADEME).
+
+**Deux retouches de la page.** « Baisser la **définition** des vidéos », comme le QCM du lot (l'ADEME dit « la
+résolution ») ; l'encadré de la partie 3 resserré (70 → 38 mots) : l'animation en dit le contenu, et son « 3 % de la
+consommation électrique mondiale » n'avait pas de source. Séance 3 : 1 752 → 1 766 mots visibles.
+
+**Voix.** SIWIS (Piper), mêmes réglages que les autres animations ; « CO₂ », « 80 % », « box » et « Hexagone » écrits
+pour la voix (`voix.json`). **Validée par Pascal le 05/12/2026 à 17 h 49** (« Voix : validée »), sauf l'étape 8,
+refaite après l'envoi du fichier d'écoute (« définition » au lieu de « résolution ») : à réécouter. L'étape 4
+(la question) reste à 188 mots/min au compteur, qui compte « cé o deux » pour trois mots.
+
+**Ce qui a tourné.** `poser.py --verifier` ; banc du lecteur (1 280 et 390 px, mouvement réduit, impression, lien) ;
+bancs du lot 46 / 46, 23 / 23, 34 / 34 ; page ouverte avec axe, axe, schémas, aération, reprise, hiérarchie, sigles,
+unités, liens, règles visibles, boutons, jetons, voix des consignes, densité : comparés à `main`, aucun refus nouveau.
+Lexique : `vocabulaire_3e_C1.5.json` (huit mots de la séance 3) et un lien « Les mots de cette séance ».
+
+**Non vérifié.** La nouvelle prise de l'étape 8 (écoute de Pascal) ; l'animation en classe.
+
+**Ce qui a été touché (n°302).** 3e_C1.5 : page, `_generation/ce_que_coute_une_video/` (fiche, dessin, voix,
+planche), `Audio/video_coute_etape1…9`, `vocabulaire_3e_C1.5.json`, lexique, `SOURCES_MEDIAS.md` ; `nouveautes.json`,
+ce journal, index et audit régénérés.
