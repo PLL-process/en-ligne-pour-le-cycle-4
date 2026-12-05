@@ -88,7 +88,7 @@ node _outils/essai_predit/banc_essai_predit.mjs <page.html> --captures <dossier>
 **Corriger le moteur** : modifier `essai-predit.js` ou `.css`, puis `poser.py` sur chaque page qui le porte (le contrôle
 les nomme), puis le banc.
 
-## Les essais, au 05/12/2026
+## Les essais, au 05/12/2026 (quinze)
 
 | Page | Essai | Ce que l'élève explique |
 |---|---|---|
@@ -102,6 +102,8 @@ les nomme), puis le banc.
 | `5e_C2.1` | Même téléphone, même vélo… pourquoi reste-t-il verrouillé ? | il manque une donnée (l'identifiant), pas un objet |
 | `4e_C2.1` séance 3 | Deux bornes, la même attente (temps réel, `[data-ep-action]`) | le retour d'information réduit l'incertitude, pas la durée |
 | `4e_C9.1` séance 3 | À 40 %, la pompe est-elle allumée ou éteinte ? | entre les deux seuils, la pompe garde son état (hystérésis) |
+| `3e_C9.1` TP mBot2, séance 2 | D'où vient le nombre `d` ? (dessin SimuLab piloté, `_outils/simulab/`) | le capteur divise l'aller-retour par 2 ; le seuil change la décision, pas la mesure |
+| `3e_C7.7` séance 3 | La casquette tiendra-t-elle ? (dessin SimuLab piloté) | au-delà de 45°, le cordon ne repose plus sur la couche du dessous ; l'angle du dessin plutôt que des supports |
 | `3e_C9.1` TP mBot2, séance 2 | 14, 15, 16 cm : le robot s'arrête-t-il ? | `<` exclut le seuil, `<=` l'inclut |
 | atelier CAO, TP du dé (5e), palier 6 | Même angle, deux points, « Voir en coupe » | TP (`data-ep-tp`) : la coupe prouve ce que la vue de face ne montre pas |
 | atelier CAO, TP du socle (4e), palier 9 | Quel volume va disparaître ? | TP (`data-ep-tp`) : la cible perd la matière ; le jeu élargit le creux, pas le dé |

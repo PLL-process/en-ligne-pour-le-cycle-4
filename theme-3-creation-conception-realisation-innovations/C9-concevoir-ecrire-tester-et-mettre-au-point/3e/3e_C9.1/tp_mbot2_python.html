@@ -2556,6 +2556,147 @@ while True:
     </div>
   </section>
 
+<!-- ep:ep-mbot-echo : début -->
+<section class="card" id="essai-echo" aria-labelledby="essai-echo-titre">
+    <h3 id="essai-echo-titre"><span class="qnum">🔬</span> D'où vient le nombre <code>d</code>&nbsp;? Le capteur mesure, le programme décide</h3>
+    <p class="consigne">Dans le programme d'A7, la ligne <code>d = cyberpi.ultrasonic2.get(index=PORT)</code> range une distance dans <code>d</code>.
+    <br>1. Regarde comment le capteur à ultrasons trouve ce nombre.
+    <br>2. Puis change le seuil du programme, sans bouger le mur.
+    <br>Avant chaque essai, prévois. Ensuite, avance pas à pas.</p>
+    <figure class="ep" id="ep-mbot-echo">
+      <figcaption class="ep-titre">🔬 Un robot, un mur à 20&nbsp;cm, et le son qui fait l'aller-retour</figcaption>
+      <div class="ep-scene">
+        <div class="epme-cadre">
+          <img class="epme-image" src="Images/labo_sonar_mbot2_complet.jpg" width="1128" height="546" alt="Le robot, vu en perspective, à 20 centimètres d'un mur. Une règle graduée posée au sol part du mur. Une flèche verte va du capteur au mur (l'aller, 20 cm), une flèche rose revient du mur au capteur (le retour, 20 cm). L'écho revient après 1 166 microsecondes ; 40 cm divisé par 2 donne 20 cm. Une zone hachurée rouge part du mur : elle va jusqu'au seuil du programme.">
+        </div>
+        <pre class="code epme-code" data-code-colore="python" aria-label="Extrait du programme d'A7"><span class="epme-l" data-l="seuil">SEUIL = <span class="epme-seuil">15</span></span><span class="epme-l" data-l="mes">d = cyberpi.ultrasonic2.<wbr>get(index=PORT)</span><span class="epme-l" data-l="elif">elif d &lt; SEUIL:</span><span class="epme-l" data-l="c2">    # cas 2 : orange, recul</span><span class="epme-l" data-l="else">else:</span><span class="epme-l" data-l="c3">    # cas 3 : vert, avance</span></pre>
+        <ul class="epme-etat" aria-label="Ce que montre le dessin">
+          <li id="epmeSon">🔊 son : le capteur attend</li>
+          <li id="epmeMes">📏 mesure <code>d</code> : pas encore lue</li>
+          <li id="epmeRobot">💡 lumières : éteintes · 🛞 à l'arrêt</li>
+        </ul>
+        <p class="epme-unites">Unités : cm (centimètre) · µs (microseconde, un millionième de seconde) · m/s (mètre par seconde).</p>
+        <style>
+          #ep-mbot-echo .ep-scene{max-width:760px}
+          #ep-mbot-echo .epme-cadre{position:relative;border:2px solid #1d2033;border-radius:12px;overflow:hidden;background:#f3eee3;margin:0 0 8px}
+          #ep-mbot-echo .epme-image{display:block;width:100%;height:auto}
+          #ep-mbot-echo .epme-labo{display:block;width:100%;aspect-ratio:1504/728;border:0;background:#f3eee3}
+          #ep-mbot-echo .epme-code{margin:0 0 8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+          #ep-mbot-echo .epme-l{display:block;padding:1px 6px;border-radius:6px;border:2px solid transparent}
+          #ep-mbot-echo .epme-l.lu{background:rgba(246,197,73,.18);border-color:var(--gold,#f6c549)}
+          #ep-mbot-echo .epme-l.change{background:rgba(229,72,77,.16);border-color:#e5484d}
+          #ep-mbot-echo .epme-eval{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:#0b2842;color:#fff;font:700 14px 'Segoe UI',Arial,sans-serif;white-space:normal}
+          #ep-mbot-echo .epme-eval.vrai{background:#14532d}#ep-mbot-echo .epme-eval.faux{background:#7f1d1d}
+          #ep-mbot-echo .epme-etat{list-style:none;margin:6px 0 0;padding:0;font-weight:600;line-height:1.6}
+          #ep-mbot-echo .epme-unites{margin:6px 0 0;font-size:14px;opacity:.85}
+          @media print{#ep-mbot-echo .epme-labo{display:none!important}#ep-mbot-echo .epme-image{display:block!important}#ep-mbot-echo .epme-l.lu,#ep-mbot-echo .epme-l.change{background:#fff3cd}#ep-mbot-echo .epme-eval{background:#fff!important;color:#000;border:1px solid #000}}
+        </style>
+      </div>
+      <p class="ep-sansjs">Sans le script, les essais ne se jouent pas. Lis le dessin&nbsp;: le son va du capteur au mur, puis revient. Calcule la distance qu'il a parcourue, puis ce que vaut <code>d</code>. Ensuite, avec <code>SEUIL = 25</code>, dis si <code>20 &lt; 25</code> est vrai ou faux, et ce que fait le robot.</p>
+      <input type="hidden" id="ep-mbot-echo-memoire" data-ep-memoire>
+      <div class="ep-panneau"></div>
+    </figure>
+    <div class="ep-question-ecrite" data-ep="ep-mbot-echo">
+      <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
+      <br><b>1. Pourquoi le capteur divise-t-il par 2 la distance parcourue par le son&nbsp;?</b>
+      <br><b>2. Le robot a reculé sans que le mur bouge. Qui a changé&nbsp;: le capteur, le programme ou les moteurs&nbsp;? Justifie.</b></p>
+      <label for="ep-mbot-echo-rep">Ta réponse, en trois ou quatre phrases :</label>
+      <textarea id="ep-mbot-echo-rep" rows="5"></textarea>
+      <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
+        <p>Le niveau attendu est <b>exactement le même</b> : on retire l'obstacle de la rédaction, pas l'exigence.</p>
+        <ul><li>« Le son va ____ puis il ____ : il parcourt ____ cm. »</li><li>« Le capteur divise par 2 parce que ____. »</li><li>« Avec SEUIL = 25, la mesure d vaut toujours ____ cm, car ____. »</li><li>« C'est ____ qui a changé : la condition ____ est devenue ____. »</li></ul></details>
+      <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Rejoue l'essai 1 et regarde les deux flèches&nbsp;: combien de fois le son traverse-t-il les 20&nbsp;cm&nbsp;? Dans l'essai 2, regarde la règle graduée&nbsp;: la mesure a-t-elle bougé&nbsp;?</p></details>
+      <details class="aide aide2"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Additionne l'aller et le retour.
+      <br>2. Dis ce que veut le programme&nbsp;: la distance jusqu'au mur, ou le chemin du son&nbsp;?
+      <br>3. Écris la condition <code>elif d &lt; SEUIL:</code> avec 20 et 15, puis avec 20 et 25.
+      <br>4. Range chaque rôle&nbsp;: mesurer, décider, agir.</p></details>
+      <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+        <p><b>1.</b> Le capteur envoie un son très aigu (des ultrasons) et chronomètre le temps jusqu'au retour de l'écho.
+        <br>Pendant ce temps, le son fait l'aller (20&nbsp;cm) <b>et</b> le retour (20&nbsp;cm)&nbsp;: 40&nbsp;cm.
+        <br>Le capteur divise par 2 pour donner la distance jusqu'au mur&nbsp;: 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm. C'est ce nombre que reçoit <code>d</code>.</p>
+        <p>Le calcul complet&nbsp;: 1&nbsp;166&nbsp;µs × 343&nbsp;m/s = 0,40&nbsp;m = 40&nbsp;cm (le son va à 343 mètres par seconde dans l'air à 20&nbsp;°C)&nbsp;; 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm.</p>
+        <p><b>2.</b> Ce n'est ni le capteur ni les moteurs&nbsp;: c'est <b>le programme</b>.
+        <br>Le mur n'a pas bougé, donc le capteur mesure toujours <code>d = 20</code>.
+        <br>Avec <code>SEUIL = 15</code>, la condition <code>20 &lt; 15</code> est <b>fausse</b>&nbsp;: cas 3, le robot avance.
+        <br>Avec <code>SEUIL = 25</code>, la condition <code>20 &lt; 25</code> est <b>vraie</b>&nbsp;: cas 2, le robot recule.
+        <br>Les moteurs ont seulement exécuté l'ordre reçu.</p>
+        <p><b>Phrase à recopier :</b> « Le capteur mesure, le programme décide, les moteurs agissent : changer le seuil change la décision, pas la mesure. »</p>
+      </details>
+    </div><!-- /ep-question-ecrite -->
+  </section>
+<script>
+(function () {
+  // la page rend ses champs gardés au chargement (rendreChamps) : l'essai démarre juste après, pour relire sa mémoire
+  function init() {
+    var f = document.getElementById("ep-mbot-echo");
+    if (!f || !window.EssaiPredit || f.getAttribute("data-ep-pret")) return;
+    f.setAttribute("data-ep-pret", "1");
+    function $(id) { return document.getElementById(id); }
+    // le dessin SimuLab (moteur MIT, _outils/simulab/) : une page à part, pilotée par messages ; l'image complète reste
+    // pour le papier et pour une page sans script
+    var cadre = f.querySelector(".epme-cadre"), img = f.querySelector(".epme-image"), labo = document.createElement("iframe");
+    labo.className = "epme-labo"; labo.src = "Images/labo_sonar_mbot2.html?pilote"; labo.tabIndex = -1;
+    labo.title = "Dessin du robot, du mur et du son : il change à chaque pas de l'essai";
+    cadre.appendChild(labo); img.style.display = "none";
+    var pret = false, dernier = null;
+    function envoyer(s) { dernier = s; if (pret && labo.contentWindow) labo.contentWindow.postMessage({type: "simulab:etat", etat: s}, "*"); }
+    window.addEventListener("message", function (e) { if (e.source === labo.contentWindow && e.data && e.data.type === "simulab:pret") { pret = true; if (dernier) envoyer(dernier); } });
+    var lignes = [].slice.call(f.querySelectorAll(".epme-l"));
+    var SON = {pret: "🔊 son : le capteur attend", aller: "🔊 son : il file vers le mur (aller)", retour: "🔊 son : l'écho revient au capteur (retour)", calcul: "🔊 son : revenu, après 1 166 µs — aller + retour = 40 cm"};
+    var ROBOT = {
+      aucune: "💡 lumières : éteintes · 🛞 à l'arrêt",
+      vert: "💡 lumières vertes · 🛞 le robot avance vers le mur",
+      orange: "💡 lumières orange · 🛞 arrêt, recul, puis virage"
+    };
+    EssaiPredit(f, {
+      depart: {d: 20, seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
+      imprimer: {d: 20, seuil: 25, phase: "calcul", ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul", lu: true},
+      appliquer: function (s) {
+        envoyer({d: s.d, seuil: s.seuil, phase: s.phase, led: s.led, mvt: s.mvt});
+        f.querySelector(".epme-seuil").textContent = s.seuil;
+        $("epmeSon").textContent = SON[s.phase] || SON.pret;
+        $("epmeMes").innerHTML = s.lu ? "📏 mesure <code>d</code> = " + s.d + " cm (" + 2 * s.d + " cm ÷ 2)" : "📏 mesure <code>d</code> : pas encore lue";
+        $("epmeRobot").textContent = ROBOT[s.led] || ROBOT.aucune;
+        lignes.forEach(function (l) {
+          var n = l.getAttribute("data-l"), b = l.querySelector(".epme-eval");
+          l.classList.toggle("lu", n === s.ligne && n !== "seuil");
+          l.classList.toggle("change", n === "seuil" && s.ligne === "seuil");
+          if (b) b.remove();
+          if (n === s.ligne && s.eval) {
+            b = document.createElement("span");
+            b.className = "epme-eval" + (s.vrai === true ? " vrai" : s.vrai === false ? " faux" : "");
+            b.textContent = "→ " + s.eval;
+            l.appendChild(b);
+          }
+        });
+      },
+      essais: [
+        {titre: "Essai 1", reglage: "Le mur est à 20 cm du capteur. Le robot est à l'arrêt.", depart: {seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
+         question: "quand l'écho revient au capteur, quelle distance le son a-t-il parcourue ?", choix: ["20 cm, la distance du mur", "40 cm, l'aller et le retour", "10 cm, la moitié du trajet"], juste: 1,
+         etapes: [
+           {etat: {phase: "aller", ligne: "mes"}, texte: "Le capteur envoie un « clic » d'ultrasons, un son trop aigu pour ton oreille. Son chronomètre démarre. Le son file vers le mur : 20 cm."},
+           {etat: {phase: "retour"}, texte: "Le mur renvoie le son : c'est l'écho. Il refait 20 cm pour revenir au capteur. Le chronomètre s'arrête : 1 166 µs (microsecondes)."},
+           {etat: {phase: "calcul", eval: "d vaut 20", lu: true}, texte: "Pendant ces 1 166 µs, le son a parcouru 40 cm, l'aller et le retour. Le capteur divise par 2 : d = 20 cm."}],
+         constat: "Le son a fait 40 cm : 20 cm pour aller, 20 cm pour revenir. Le capteur divise par 2 : d vaut 20 cm, la distance du mur.",
+         regarde: "Regarde les deux flèches : la verte va au mur, la rose en revient. Chacune fait 20 cm."},
+        {titre: "Essai 2", reglage: "Le mur reste à 20 cm. On change une seule ligne du programme : SEUIL = 15 devient SEUIL = 25.", depart: {seuil: 15, phase: "pret", ligne: "", eval: "", vrai: null, led: "aucune", mvt: "", lu: false},
+         question: "avec SEUIL = 25, que devient la mesure d ?", choix: ["Elle devient 25 cm", "Elle devient 5 cm", "Elle reste 20 cm"], juste: 2,
+         etapes: [
+           {etat: {phase: "calcul", ligne: "mes", eval: "d vaut 20", lu: true}, texte: "Avec SEUIL = 15 : le capteur mesure d = 20 cm."},
+           {etat: {ligne: "elif", eval: "20 < 15 ? faux", vrai: false, led: "vert", mvt: "avance"}, texte: "Le programme teste 20 < 15 : faux. Cas 3 : lumières vertes, le robot avance."},
+           {etat: {seuil: 25, phase: "pret", ligne: "seuil", eval: "", vrai: null, led: "aucune", mvt: "", lu: false}, texte: "On remplace une ligne : SEUIL = 25. La zone hachurée « trop près » s'agrandit jusqu'à 25 cm. Le robot et le mur n'ont pas bougé."},
+           {etat: {phase: "calcul", ligne: "mes", eval: "d vaut 20", lu: true}, texte: "Nouvelle mesure : le son fait toujours 40 cm, d vaut toujours 20 cm."},
+           {etat: {ligne: "elif", eval: "20 < 25 ? vrai", vrai: true, led: "orange", mvt: "recul"}, texte: "Le programme teste 20 < 25 : vrai. Cas 2 : lumières orange, le robot recule et se détourne."}],
+         constat: "La mesure n'a pas changé : 20 cm. C'est la décision du programme qui a changé, parce que le seuil a changé.",
+         regarde: "Compare la règle graduée (le repère reste sur 20) et la zone hachurée : c'est la zone qui a grandi, pas la distance."}
+      ]
+    });
+  }
+  if (document.readyState === "complete") setTimeout(init, 0);
+  else window.addEventListener("load", function () { setTimeout(init, 0); });
+})();
+</script>
+<!-- ep:ep-mbot-echo : fin -->
 <!-- ep:ep-mbot-15cm : début -->
 <section class="card" id="essai-15cm" aria-labelledby="essai-15cm-titre">
     <h3 id="essai-15cm-titre"><span class="qnum">🔬</span> 14, 15, 16&nbsp;cm : le robot s'arrête-t-il&nbsp;?</h3>

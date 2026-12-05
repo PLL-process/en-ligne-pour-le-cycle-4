@@ -80,3 +80,21 @@ Dessins originaux, écrits en code dans la page (aucun fichier image), par l'éc
 | Bloc | Ce que montre le dessin | Source |
 |---|---|---|
 | `#ep-mbot-15cm` (`tp_mbot2_python.html`) | un extrait du programme d'A7, la ligne lue surlignée ; le robot vu de dessus devant un mur à 14, 15 puis 16 cm, ses lumières et son mouvement | `_generation/essais_predits/ep-mbot-15cm.ep` |
+| `#ep-mbot-echo` (`tp_mbot2_python.html`) | le capteur à ultrasons du robot : le son va au mur (aller, 20 cm) et en revient (retour, 20 cm), l'écho après 1 166 µs, 40 cm ÷ 2 = 20 cm ; puis le seuil qui passe de 15 à 25 cm sans que le mur bouge | `_generation/essais_predits/ep-mbot-echo.ep` |
+
+## Labo SimuLab de l'essai `#ep-mbot-echo` (05/12/2026)
+
+Dessin isométrique écrit en code par l'écosystème Pascal/Claude (Fable), avec le moteur **SimuLab** (licence MIT,
+© 2026 ecapri-dev, @0xKapri), versé dans `_outils/simulab/` (licence et modifications : `_outils/simulab/README.md`).
+Le robot est un **dessin de principe** d'un mBot2 (châssis, CyberPi, capteur à deux « yeux »), pas une reproduction
+de la marque. Aucun modèle 3D, aucune image téléchargée. Polices embarquées : JetBrains Mono, Silkscreen, Caveat
+(SIL Open Font License, `_outils/simulab/kit/fonts/`).
+
+| Fichier | Nature | Provenance | Licence | Usage |
+|---|---|---|---|---|
+| `Images/labo_sonar_mbot2.html` | Page autonome engendrée (le dessin, piloté par l'essai) | `_outils/simulab/tools/build.mjs` depuis `_generation/simulab/sonar/` (`model.js`, `demo.js`, `demo.json`) | CC BY-NC-SA 4.0 pour le dessin et le texte ; moteur MIT | cadre de l'essai `#ep-mbot-echo` (~422 Ko) |
+| `Images/labo_sonar_mbot2_complet.jpg` | Image fixe du dessin dans son état complet (seuil 25 cm, aller, retour, calcul) | `_outils/simulab/tools/image_fixe.mjs`, Chromium piloté par Playwright, 1 128 × 546 px, 05/12/2026 | CC BY-NC-SA 4.0 | le papier, et la page sans script (~110 Ko) |
+
+Nombres du modèle (`_generation/simulab/sonar/model.js`) : vitesse du son dans l'air à 20 °C, 343 m/s (valeur de
+référence de physique) ; mur à 20 cm → 40 cm en 1 166 µs. Supposé, et dit dans la note du labo : l'air de la salle à
+20 °C (à 27 °C, 347 m/s : la mesure change d'environ 1 %). Le son voyage au ralenti à l'écran (1,5 s par trajet).
