@@ -9,7 +9,7 @@ Repères : séance ≤ 1 200 mots visibles (≈ 9 min de lecture pure à 128 mot
 un bloc de 60 mots et plus montre ce dont il parle (n°380) ; chaque consigne s'écoute (n°379) ; palette commune
 (n°381, `_outils/jetons/palette.json`).
 
-**60 séquences — 0 faites, 60 à faire.**
+**60 séquences — 1 faites, 59 à faire.**
 
 | Thème | Séquence | Séance la plus lourde (mots) | Séances > 1 200 | Blocs muets (n°380) | Consignes 🔊 (n°379) | Palette (n°381) | État |
 |---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ un bloc de 60 mots et plus montre ce dont il parle (n°380) ; chaque consigne s'
 | 3 | `sequence_3e_C9.2-C8.3_station_3_interaction.html` | 2079 | 1 / 1 | 5 / 6 | 0 / 4 | ✔ | à faire |
 | 1 | `sequence_5e_C1.2_sainte_luce_freinage.html` | 1950 | 2 / 4 | 17 / 23 | 0 / 7 | ✔ | à faire |
 | 2 | `sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html` | 1793 | 1 / 3 | 12 / 18 | 0 / 5 | ✔ | à faire |
-| 3 | `sequence_4e_C9_jardin-programme.html` | 1774 | 4 / 4 | 14 / 19 | 0 / 17 | ✔ | à faire |
+| 3 | `sequence_4e_C9_jardin-programme.html` | 1770 | 4 / 4 | 13 / 19 | 0 / 17 | ✔ | fait 05/12 (#1122 quatre séances, #1126) — voix à faire (PC de Pascal) ; séances > 1 200 : écart écrit au journal |
 | 1 | `sequence-numerique-societe-economie-environnement-sante.html` | 1755 | 4 / 5 | 17 / 20 | 0 / 17 | ✔ | à faire |
 | 1 | `sequence-cybersecurite-protection-donnees.html` | 1746 | 3 / 5 | 15 / 19 | 0 / 5 | ✔ | à faire |
 | 2 | `sequence_3e_C6.1-C6.3_programmer_alerte.html` | 1744 | 1 / 3 | 12 / 16 | 0 / 9 | ✔ | à faire |
