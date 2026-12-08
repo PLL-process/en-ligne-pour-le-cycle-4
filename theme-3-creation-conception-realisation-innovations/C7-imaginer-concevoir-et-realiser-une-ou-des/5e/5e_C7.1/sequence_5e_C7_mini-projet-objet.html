@@ -1993,11 +1993,24 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 </style>
 <style>
 /* Activité 3a : algorigramme et banc d’essai, limités à cette page. */
-#rgt-trajet{max-width:560px;margin:12px auto;padding:10px;border:1px solid var(--border);border-radius:10px}
+#algorigramme-hall{scroll-margin-top:9rem}
+#rgt-trajet{max-width:560px;margin:0 auto 12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.rgt-hall h4{margin-bottom:8px}
+.rgt-liens{display:flex;gap:.45rem 1rem;flex-wrap:wrap;padding:0;list-style:none}
+.rgt-liens a{display:inline-flex;align-items:center;min-height:44px}
+#rgt-trajet .rgt-menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rgt-trajet .rgt-menus label{display:grid;gap:3px;align-content:start;margin:0}
+#rgt-trajet .rgt-menus select{width:100%;min-width:0;min-height:44px;font-size:1rem}
+#rgt-trajet .rgt-fiche-papier{display:none}
+@media (max-width:520px){
+ .rgt-hall.exo{padding-inline:0;border-inline:0}
+ #rgt-trajet{padding:7px}
+ #rgt-trajet .rgt-menus{grid-template-columns:1fr}
+}
 #rgt-trajet h5{font-size:1em;margin:0}
-#rgt-trajet svg{width:100%;height:auto;display:block;color:var(--text);max-width:480px;margin:auto}
-#rgt-trajet svg text{font:600 16px system-ui,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
-#rgt-trajet svg rect,#rgt-trajet .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
+#rgt-trajet svg,#rang-livre-diagramme{width:100%;height:auto;display:block;color:var(--text);max-width:480px;margin:auto}
+#rgt-trajet svg text,#rang-livre-diagramme text{font:650 17px system-ui,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
+#rgt-trajet svg rect,#rgt-trajet .rgt-forme,#rang-livre-diagramme rect,#rang-livre-diagramme .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
 #rgt-trajet .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4;marker-end:url(#rgt-fl)}
 #rgt-trajet .rgt-edge.rgt-plain{marker-end:none}
 #rgt-trajet .rgt-dot{fill:currentColor}
@@ -2015,7 +2028,10 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 #rgt-trajet .rgt-lecture[data-couleur=vert]{border-color:#66cd8a}
 @media print{
  #rgt-trajet .rgt-ui,#rgt-trajet [data-rgt-label]{display:none!important}
- #rgt-trajet svg{color:#222;max-width:100mm}
+ #rgt-trajet{background:#fff!important;color:#111;break-inside:avoid}
+ #rgt-trajet .rgt-ecran{display:none!important}
+ #rgt-trajet .rgt-fiche-papier{display:block}
+ #rgt-trajet svg{color:#222;max-width:88mm}
  #rgt-trajet svg rect,#rgt-trajet .rgt-forme{fill:white!important;stroke:#222!important;stroke-width:2!important}
  #rgt-trajet .rgt-edge.rgt-active{stroke:#222;stroke-width:2.4;stroke-dasharray:none}
  #rgt-trajet [role=button] .rgt-forme{stroke-dasharray:6 4}
@@ -2238,7 +2254,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="outil-commun" id="outilSimu" aria-label="Le simulateur de place">
 <div class="simu">
 <p><button class="btn" id="simBtn" type="button">🎒 Poser / enlever le sac</button></p>
-<p style="margin:10px 0 4px">Place&nbsp;: <b id="simPlace">libre</b> &nbsp;·&nbsp; <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" role="img" aria-label="LED d'état de la place"></span></p>
+<p style="margin:10px 0 4px">Place&nbsp;: <b id="simPlace">libre</b> &nbsp;·&nbsp; <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" aria-hidden="true"></span> <b id="simCouleur">verte</b></p>
 <p style="font-size:.82em;color:var(--sub)">Fais au moins deux allers-retours (poser PUIS enlever, deux fois).</p>
 </div>
 </section>
@@ -2285,13 +2301,14 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   de phrases retirent l'obstacle de la rédaction, pas l'exigence.</p>
   <ul>
     <li>Solution A : ____ . Solution B : ____ .</li>
-    <li>Elles sont vraiment différentes parce que ____ .</li>
-    <li>Je choisis ____ , parce que ____ et parce que ____ .</li>
+    <li>La solution A détecte ____ ; la solution B détecte ____ .</li>
+    <li>Je compare les deux solutions selon ce critère : ____ . Je choisis ____ , parce que ____ .</li>
+    <li>Pour vérifier mon choix, il reste à tester ____ .</li>
   </ul>
 </details>
 <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
 <p class="feedback" id="fb1" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Choix argumenté par un critère nommé (simplicité, prix, solidité dans un hall fréquenté). <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
+<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
 </div>
 </section>
@@ -2306,6 +2323,11 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <h2>🧭 Séance 2 — Valider, puis programmer</h2>
 <p class="question-directrice">Question directrice : le voyant fait-il ce qu'on attend, et comment écrire la règle qui le commande ?</p>
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① les deux essais et la décision (activité 2, environ 22 min)&nbsp;; <br>② un échauffement court sur l’éditeur (5 min), puis la même règle en dessin et en Python (activité 3, environ 25 min). Avec la reprise (3 min), compte 55 min.</p>
+<ul class="rgt-liens" aria-label="Accès direct aux activités de la séance 2">
+ <li><a href="#act2">2 · Tester le voyant</a></li>
+ <li><a href="#algorigramme-hall">3a · Ouvrir l’algorigramme à compléter</a></li>
+ <li><a href="#programme-hall">3b · Programmer en Python</a></li>
+</ul>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -2460,7 +2482,7 @@ print("2 + 3 =", 2 + 3)
 <details class="rappel-algo-repli"><summary id="rappel-algo-t">📌 Rappel — l'algorigramme <span class="rappel-algo-en">(en anglais&nbsp;: <i lang="en">flowchart</i>)</span> — ses cinq repères</summary>
 <aside class="rappel-algo" aria-labelledby="rappel-algo-t">
   
-  <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>On le lit de haut en bas, en suivant les flèches. Chaque forme a un sens&nbsp;:</p>
+  <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>Pars de DÉBUT, puis suis les flèches : une branche peut aller sur le côté et un retour peut remonter. Chaque forme a un sens&nbsp;:</p>
   <ul class="rappel-algo-formes">
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="3" y="5" width="58" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>L'ovale, ou terminal</b>&nbsp;: il commence (ou finit). <i>DÉBUT</i>.</span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il effectue un traitement interne. <i>Ajouter 1 à un compteur.</i></span></li>
@@ -2471,34 +2493,42 @@ print("2 + 3 =", 2 + 3)
   <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
 </aside>
 </details>
-<div class="exo">
+<div class="exo rgt-hall" id="algorigramme-hall">
 <h4 aria-level="3">3a — Complète et lis l’algorigramme</h4>
 <div id="rgt-trajet" aria-labelledby="rgt-titre">
-<h5 id="rgt-titre">Complète le dessin, puis essaie ta règle</h5>
-<p>Choisis une commande dans les formes 4 et 5. Prévois la couleur, puis pose ou enlève le sac et suis le trajet.</p>
-<svg viewBox="0 0 400 355" data-loupe="non" role="group" aria-labelledby="rgt-svg-titre rgt-svg-desc">
+<h5 id="rgt-titre">Algorigramme à compléter : le voyant du hall</h5>
+<svg id="rgt-diagram" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="group" aria-labelledby="rgt-svg-titre rgt-svg-desc">
 <title id="rgt-svg-titre">Algorigramme de la case de rangement</title>
 <desc id="rgt-svg-desc">Après Début, le capteur est relu. Si la place est occupée, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
-<defs><marker id="rgt-fl" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<defs><marker id="rgt-fl" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
 <path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
 <path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
 <path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
 <path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
-<path class="rgt-edge rgt-plain" d="M101 299V318H200 M299 299V318H200"/>
-<path class="rgt-edge" data-rgt-part="e-retour" d="M200 318V339H12V62H200"/>
-<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="318" r="4"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
 <g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
 <g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
 <g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Place</text><text x="200" y="207">occupée ?</text></g>
 <text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
-<g tabindex="0" role="button" aria-label="Case 4, commande Oui à choisir" data-rgt-slot="oui" data-rgt-part="oui"><path class="rgt-forme" d="M37 249H187L165 299H15Z"/><text x="52" y="280">4</text><text x="111" y="280" data-rgt-label="oui">Choisir</text></g>
-<g tabindex="0" role="button" aria-label="Case 5, commande Non à choisir" data-rgt-slot="non" data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="250" y="280">5</text><text x="309" y="280" data-rgt-label="non">Choisir</text></g>
+<g tabindex="0" role="button" aria-label="Case 4, commande Oui à choisir" data-rgt-slot="oui" data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g tabindex="0" role="button" aria-label="Case 5, commande Non à choisir" data-rgt-slot="non" data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
 </svg>
+<p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans sac.</p>
 <div class="rgt-ui">
+<p>① Complète les cases 4 et 5 en touchant le dessin ou avec les deux menus.</p>
+<div class="rgt-menus">
+ <label for="rgtCommandeOui"><strong>4 · Branche Oui</strong><select id="rgtCommandeOui" data-rgt-select="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label>
+ <label for="rgtCommandeNon"><strong>5 · Branche Non</strong><select id="rgtCommandeNon" data-rgt-select="non"><option value="">Choisir…</option><option value="rouge">LED rouge</option><option value="vert">LED verte</option></select></label>
+</div>
 <p hidden data-rgt-menu-label>Choisis une commande</p>
 <div class="rgt-boutons" hidden data-rgt-menu role="group" aria-label="Choisir la commande du voyant">
 <button type="button" class="btn" data-rgt-choice="rouge">LED rouge</button><button type="button" class="btn" data-rgt-choice="vert">LED verte</button>
 </div>
+<p>② Prévois la couleur du voyant. Teste les deux états et suis les flèches.</p>
 <p class="rgt-lecture"><strong data-rgt-result>Voyant : pas encore testé</strong></p>
 <div class="rgt-boutons" role="group" aria-label="État simulé du capteur">
 <button type="button" class="btn" aria-pressed="false" data-rgt-case="occupee">Poser le sac</button>
@@ -2550,11 +2580,11 @@ print("2 + 3 =", 2 + 3)
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__4" value="4"><label for="a3o4__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__5" value="5" data-pourquoi="Le repère 5 se trouve sur la branche Non. Cherche le repère sur la branche Oui."><label for="a3o4__5">5</label></div>
 </fieldset></div>
-<button class="btn check" data-check="3" type="button">✅ Vérifier l'algorigramme</button>
+<button class="btn check" data-check="3" type="button">✅ Vérifier mes 5 repères</button>
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — DÉBUT</b> (un algorigramme commence par un terminal). <br><b>2 — Lire le capteur</b> (parallélogramme&nbsp;: l'ENTRÉE de l'information). <br><b>3 — Place occupée&nbsp;?</b> (losange&nbsp;: la DÉCISION, toujours deux sorties). <br><b>4 — OUI → LED rouge</b> et <b>5 — NON → LED verte</b> sont deux commandes de sortie, en parallélogrammes. Une seule s’exécute par tour. Les deux chemins se rejoignent et la flèche revient juste avant la lecture du capteur : l’indicateur surveille en continu.</p></div></details>
-<h4 aria-level="3" style="margin-top:14px">3b — Écris la règle, puis fais-la vivre en Python</h4>
+<h4 aria-level="3" id="programme-hall" style="margin-top:14px;scroll-margin-top:9rem">3b — Écris la règle, puis fais-la vivre en Python</h4>
 <textarea rows="5" id="prog" placeholder="SI place occupée ALORS&#10;  LED rouge&#10;SINON&#10;  LED verte&#10;FIN SI" aria-label="Mon programme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="5e-HALL-TON NOM">
   <label for="py_regle">🐍 L'éditeur Python de la page — traduis ta règle, puis exécute-la</label>
@@ -2619,6 +2649,7 @@ else:
 <h2>🔄 REFAIRE — Réinvestissement <span class="chrono">⏱ ~15 min</span></h2>
 <div class="exo">
 <p>Le casier de bibliothèque indique si le livre est <b>présent dans la case</b>. Pour cet objet, vert signifie « livre dans la case » : le sens des couleurs change par rapport au hall. Écris ta règle en quatre lignes, puis prédis la couleur avec et sans livre.</p>
+<p>Sur brouillon, refais le dessin en gardant la boucle. Remplace la question du losange par « Livre présent ? » et place les deux commandes. Si tu bloques, <a href="#algorigramme-hall">retrouve le dessin du hall (3a)</a>.</p>
 <label for="reinv">✍ La même règle SI, sur un autre objet — en quatre lignes :</label>
 <textarea rows="4" id="reinv" placeholder="SI livre présent ALORS&#10;  …&#10;SINON&#10;  …" aria-label="Mon réinvestissement"></textarea>
 <details class="etayage">
@@ -2647,6 +2678,26 @@ else:
 SINON
     LED rouge (livre absent de la case)
 FIN SI</pre>
+<svg id="rang-livre-diagramme" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="livre-svg-titre livre-svg-desc">
+<title id="livre-svg-titre">Algorigramme du casier de bibliothèque</title>
+<desc id="livre-svg-desc">Début, lire le capteur, livre présent ? Si Oui, allumer la LED verte ; si Non, allumer la LED rouge. Revenir avant la lecture.</desc>
+<style>#rang-livre-diagramme .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4} #rang-livre-diagramme :not(.rgt-plain).rgt-edge{marker-end:url(#livre-fleche)} #rang-livre-diagramme .rgt-dot{fill:currentColor}</style><defs><marker id="livre-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Livre</text><text x="200" y="207">présent ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" >LED verte</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" >LED rouge</text></g>
+</svg>
 <p>Compare les cas : sac présent → rouge au hall ; livre présent → vert à la bibliothèque. Le raisonnement a la même forme, mais la commande change avec le besoin. Un livre absent a pu être déplacé : le capteur ne sait pas s’il est emprunté.</p></div></details>
 <div class="retenir"><strong>À retenir (REFAIRE)&nbsp;:</strong> réinvestir la règle sur un autre objet, c'est la preuve qu'on l'a comprise.</div>
 </div>
@@ -2837,6 +2888,7 @@ let occupee = false, bascules = 0;
 $("simBtn").addEventListener("click", () => {
   occupee = !occupee; bascules++;
   $("simPlace").textContent = occupee ? "OCCUPÉE" : "libre";
+  $("simCouleur").textContent = occupee ? "rouge" : "verte";
   const led = $("simLed");
   led.classList.toggle("rouge", occupee);
   led.classList.toggle("verte", !occupee);
@@ -4048,6 +4100,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   const commands = { oui: '', non: '' };
   let editing = null, occupied = false, reading = false, branch = null, step = 0;
   const slots = all('slot');
+  const menus = all('select');
   const choices = all('choice');
   const occupancy = all('case');
   const parts = all('part');
@@ -4079,15 +4132,32 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
     });
   });
+  function mettreCommande(branch, value) {
+    commands[branch] = value;
+    const slot = slots.find(item => item.dataset.rgtSlot === branch);
+    const menu = menus.find(item => item.dataset.rgtSelect === branch);
+    const label = value ? 'LED ' + colorLabel(value) : 'À compléter';
+    menu.value = value;
+    slot.querySelector('[data-rgt-label]').textContent = label;
+    slot.setAttribute('aria-label', 'Branche ' + name(branch) + ' : ' + label + '. Modifier la commande');
+    reset();
+    return slot;
+  }
+  menus.forEach(menu => {
+    mettreCommande(menu.dataset.rgtSelect, menu.value);
+    menu.addEventListener('change', () => {
+      mettreCommande(menu.dataset.rgtSelect, menu.value);
+      get('menu-label').hidden = get('menu').hidden = true;
+      editing = null;
+    });
+  });
   choices.forEach(button => button.addEventListener('click', () => {
     if (!editing) return;
-    const value = commands[editing] = button.dataset.rgtChoice;
-    const slot = slots.find(item => item.dataset.rgtSlot === editing);
-    slot.querySelector('[data-rgt-label]').textContent = 'LED ' + colorLabel(value);
-    slot.setAttribute('aria-label', 'Branche ' + name(editing) + ' : LED ' + colorLabel(value) + '. Modifier la commande');
+    const slot = mettreCommande(editing, button.dataset.rgtChoice);
     get('menu-label').hidden = get('menu').hidden = true;
+    const selected = menus.find(item => item.dataset.rgtSelect === editing);
     editing = null;
-    reset();
+    selected.dispatchEvent(new Event('change', {bubbles:true}));
     slot.focus();
   }));
   occupancy.forEach(button => button.addEventListener('click', () => {
@@ -4119,7 +4189,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
         : 'Pour cet essai, la commande ne respecte pas le besoin. Relis la branche suivie.';
       step = 3;
     } else {
-      mark(branch, 'e-' + branch, 'e-retour');
+      mark(branch, 'e-' + branch, 'ret-' + branch, 'e-retour');
       trace.textContent = 'Retour avant la lecture. Au prochain tour, le capteur sera relu.';
       step = 4;
     }

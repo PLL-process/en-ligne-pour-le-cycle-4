@@ -182,6 +182,70 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
      (await page.evaluate(() => [...document.querySelectorAll("details.correction")].filter(e => e.offsetParent !== null).length)) > 0);
 }
 
+/* Algorigrammes : l'élève doit trouver et utiliser le document, y compris au téléphone. */
+{
+  const c = await nav.newContext({ viewport: { width: 390, height: 844 }, offline: true });
+  const p = await c.newPage();
+  const erreurs = [];
+  p.on("pageerror", e => erreurs.push(String(e)));
+  await p.goto(url(CFG.seq) + "#s1");
+  await p.locator("#simBtn").click();
+  const occupe = await p.locator("#simCouleur").textContent();
+  await p.locator("#simBtn").click();
+  ok("séance 1 : le simulateur nomme les deux couleurs, sans dépendre de la couleur du point",
+     occupe === "rouge" && await p.locator("#simCouleur").textContent() === "verte");
+  await p.goto(url(CFG.seq) + "#s2");
+  const lien = p.locator('#s2 .seance-tete a[href="#algorigramme-hall"]');
+  ok("act. 3a : accès direct depuis le plan de séance", await lien.isVisible());
+  if (await lien.count()) await lien.click();
+  const svg = p.locator("#rgt-diagram");
+  ok("act. 3a : dessin visible et d'au moins 300 px à 390 px", await svg.count() === 1 && await svg.isVisible() && (await svg.boundingBox()).width >= 300);
+  if (await svg.count()) {
+    const oui = p.locator("#rgtCommandeOui"), non = p.locator("#rgtCommandeNon");
+    await oui.selectOption("vert"); await non.selectOption("rouge");
+    await p.locator('[data-rgt-case="occupee"]').click();
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : un choix faux est exécuté puis expliqué", /verte/.test(await p.locator("[data-rgt-result]").textContent()) &&
+      /ne respecte pas/.test(await p.locator("[data-rgt-feedback]").textContent()));
+    await p.locator('[data-rgt-slot="oui"]').press("Enter");
+    await p.locator('[data-rgt-choice="rouge"]').click();
+    await non.selectOption("vert");
+    await p.reload();
+    ok("act. 3a : commandes et dessin relus après rechargement", await oui.inputValue() === "rouge" &&
+      await non.inputValue() === "vert" && /verte/.test(await p.locator('[data-rgt-label="non"]').textContent()));
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : branche Non verte après rechargement", /verte/.test(await p.locator("[data-rgt-result]").textContent()));
+    await p.locator('[data-rgt-case="occupee"]').click();
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : branche Oui rouge et retour vers le capteur", /rouge/.test(await p.locator("[data-rgt-result]").textContent()) &&
+       /capteur sera relu/.test(await p.locator("[data-rgt-trace]").textContent()));
+    const reglages = p.locator(".entete-bascule");
+    if (await reglages.isVisible() && await reglages.getAttribute("aria-expanded") === "false") await reglages.click();
+    await p.locator('button[data-choix="c"]').click();
+    ok("act. 3a : schéma visible dans le parcours papier à l’écran", await svg.isVisible());
+    await p.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await p.emulateMedia({media:"print"});
+    ok("act. 3a : le diagramme reste visible sur papier, commandes non dévoilées", await svg.isVisible() &&
+       await p.locator("#rgt-diagram [data-rgt-label]").first().evaluate(n => getComputedStyle(n).display === "none") && await p.locator("#rgtCommandeOui").isHidden());
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  }
+  await p.goto(url(CFG.seq) + "#reinvestissement");
+  const corrige = p.locator("#rang-livre-diagramme");
+  ok("séance 3 : le corrigé du nouveau cas contient un algorigramme masqué avant essai", await corrige.count() === 1 && await corrige.isHidden());
+  if (await corrige.count()) {
+    await p.locator("#reinvestissement .correction summary").click();
+    ok("séance 3 : le corrigé associe Oui à vert et Non à rouge", await corrige.isVisible() &&
+       /LED verte/.test(await corrige.locator('[data-rgt-part="oui"]').textContent()) &&
+       /LED rouge/.test(await corrige.locator('[data-rgt-part="non"]').textContent()));
+    await p.locator('#reinvestissement a[href="#algorigramme-hall"]').click();
+    await svg.waitFor({state:"visible"});
+    ok("séance 3 : le rappel ouvre bien le schéma de séance 2", await p.locator('#s2').isVisible());
+  }
+  ok("algorigrammes : aucune erreur JavaScript hors ligne", erreurs.length === 0, erreurs.join(" · "));
+  await c.close();
+}
+
 /* — n°30 : le tableau de bord — */
 {
   const n = await page.locator("#tachesBandeau .tache").count();
