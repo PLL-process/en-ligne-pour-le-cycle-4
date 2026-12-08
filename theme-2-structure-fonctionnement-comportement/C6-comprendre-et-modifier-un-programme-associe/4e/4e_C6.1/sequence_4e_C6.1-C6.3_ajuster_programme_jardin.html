@@ -2639,7 +2639,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="ag3" id="ag3__6" value="6"><label for="ag3__6">6</label></div>
 </fieldset>
       <fieldset class="qcm-groupe qcm-rangee bloc-algo" id="ag2">
-  <legend>Quel numéro, de 1 à 6, donnes-tu au bloc <span class="forme">▭ traitement</span> Mesurer l'humidité H et lire l'heure ?</legend>
+  <legend>Quel numéro, de 1 à 6, donnes-tu au bloc <span class="forme">▱ entrées</span> Lire l'humidité H et l'heure ?</legend>
   <div class="qcm-option"><input type="radio" name="ag2" id="ag2__1" value="1"><label for="ag2__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="ag2" id="ag2__2" value="2"><label for="ag2__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="ag2" id="ag2__3" value="3"><label for="ag2__3">3</label></div>
@@ -2658,8 +2658,223 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <button class="btn small" data-check="5" type="button">✅ Vérifier l'algorigramme</button>
       <p class="feedback" id="fb5" role="status"></p>
+    <style>
+      #jcross-algo{margin-top:1rem;padding:clamp(8px,2vw,18px);border:1px solid #aac4ba;border-radius:14px;color:#172e37;background:#edf6f1}
+      #jcross-algo h4,#jcross-algo h5{margin:0 0 .4rem;color:#153a36}
+      #jcross-algo .jc-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:start}
+      #jcross-algo .jc-card{min-width:0;background:#fff;border:1px solid #aac4ba;border-radius:10px;padding:8px}
+      #jcross-algo .jc-diag{display:block;width:100%;height:auto;max-width:570px;margin:auto}
+      #jcross-algo .jc-diag text{font:650 16px system-ui,sans-serif;fill:#17353b;text-anchor:middle;pointer-events:none}
+      #jcross-algo .jc-diag .jc-small{font-size:14px}
+      #jcross-algo .shape{stroke:#375965;stroke-width:2;fill:#fff}
+      #jcross-algo .arrow{fill:none;stroke:#375965;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#jc-arrow)}
+      #jcross-algo .active .arrow{stroke:#99400e;stroke-width:4;stroke-dasharray:8 3;marker-end:url(#jc-arrow-active)}
+      #jcross-algo [role=button]{cursor:pointer}
+      #jcross-algo [role=button] .shape{stroke:#0a6450;stroke-width:2.5;stroke-dasharray:6 4;fill:#e2f5eb}
+      #jcross-algo [role=button].selected .shape{stroke-dasharray:none}
+      #jcross-algo [role=button]:focus-visible .shape{stroke:#154fb1;stroke-width:5}
+      #jcross-algo dialog{max-width:min(390px,90vw);border:1px solid #779b90;border-radius:12px;color:#172e37;background:white}
+      #jcross-algo dialog::backdrop{background:#08212688}
+      #jcross-algo button,#jcross-algo input[data-num]{font:inherit;min-height:44px;color:#17353b;background:white;border:1px solid #699188;border-radius:7px;padding:5px 8px}
+      #jcross-algo button{cursor:pointer;white-space:normal}
+      #jcross-algo button:focus-visible,#jcross-algo input:focus-visible{outline:3px solid #1452aa;outline-offset:2px}
+      #jcross-algo button[aria-pressed=true],#jcross-algo button[data-action]{background:#075a48;color:white}
+      #jcross-algo button:disabled{opacity:.55;cursor:not-allowed}
+      #jcross-algo .jc-row{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+      #jcross-algo input[data-num]{width:5.2em;max-width:100%}
+      #jcross-algo .jc-pump{font-size:1.13rem;font-weight:800;display:block;padding:9px;margin:8px 0;border-radius:8px;color:#183037;background:#e6edf0}
+      #jcross-algo .jc-pump[data-state="1"]{color:#16441f;background:#d6f1dc}
+      #jcross-algo .jc-trace{min-height:5rem;margin-top:8px;padding:7px 10px;border-left:4px solid #08795b;background:#f0f7f2}
+      #jcross-algo .jc-paper{display:none}
+      @media(max-width:740px){#jcross-algo .jc-layout{grid-template-columns:minmax(0,1fr)}}
+      @media print{
+        #jcross-algo{background:white;border:0;padding:0}
+        #jcross-algo .jc-layout{display:block}
+        #jcross-algo [data-controls],#jcross-algo [data-choice-line],#jcross-algo .jc-ecran,#jcross-algo dialog{display:none!important}
+        #jcross-algo .jc-paper{display:block}
+        #jcross-algo .jc-diag{max-height:162mm}
+        #jcross-algo [role=button] .shape{fill:#fff;stroke-dasharray:6 4}
+        #jcross-algo .active .arrow{stroke:#375965;stroke-width:2.5;stroke-dasharray:none;marker-end:url(#jc-arrow)}
+      }
+    </style>
+    <section id="jcross-algo" aria-labelledby="jc-title">
+      <h4 id="jc-title">Mettre l’algorigramme à l’essai</h4>
+      <p class="jc-ecran">Choisis les deux conditions et l’action à exécuter quand aucune des deux n’est vraie. Prédis l’état de la pompe, puis suis les flèches du programme que tu as construit. Cet essai ne change pas ton score.</p>
+      <p class="jc-paper">Complète les losanges A et B et le rectangle C. Explique ce que fait la pompe à 35 % puis à 45 %, pour chacun de ses deux états précédents.</p>
+      <div class="jc-layout">
+        <div class="jc-card">
+          <svg class="jc-diag" viewBox="0 0 480 562" role="group" aria-labelledby="jc-diag-title jc-diag-desc">
+            <title id="jc-diag-title">Algorigramme du jardin à compléter</title>
+            <desc id="jc-diag-desc">Début, puis lecture de l’humidité et de l’heure. Oui au test A : commander la pompe en marche. Non : passer au test B. Oui au test B : commander la pompe à l’arrêt. Non : exécuter le bloc C. Les branches se rejoignent puis la boucle revient avant la lecture.</desc>
+            <defs>
+              <marker id="jc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#375965"/></marker>
+              <marker id="jc-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#99400e"/></marker>
+            </defs>
+            <path d="M198 50V64" fill="none" stroke="#375965" stroke-width="2.5"/>
+            <g data-trace="in"><path class="arrow" d="M198 64V82"/><path class="arrow" d="M198 126V154"/></g>
+            <g data-trace="oui1"><path class="arrow" d="M316 201H373V219"/><path class="arrow" d="M373 263H449V499H198"/></g>
+            <g data-trace="non1"><path class="arrow" d="M198 248V274"/></g>
+            <g data-trace="oui2"><path class="arrow" d="M316 321H373V339"/><path class="arrow" d="M373 383H417V499H198"/></g>
+            <g data-trace="non2"><path class="arrow" d="M198 368V401"/><path class="arrow" d="M198 454V499"/></g>
+            <g data-trace="loop"><path class="arrow" d="M198 499V531H28V64H198"/></g>
+            <circle cx="198" cy="64" r="4" fill="#375965"/>
+            <circle cx="417" cy="499" r="4" fill="#375965"/>
+            <circle cx="198" cy="499" r="4" fill="#375965"/>
+            <rect class="shape" x="133" y="12" width="130" height="38" rx="19"/>
+            <text x="198" y="36">DÉBUT</text>
+            <polygon class="shape" points="89,82 329,82 307,126 67,126"/>
+            <text x="198" y="109">Lire H et l’heure</text>
+            <g role="button" tabindex="0" aria-haspopup="dialog" aria-label="A, choisir la condition de démarrage" data-slot="start">
+              <polygon class="shape" points="198,154 316,201 198,248 80,201"/>
+              <text x="198" y="194">A · Démarrage ?</text>
+              <text class="jc-small" x="198" y="216" data-choice-line="start"></text>
+            </g>
+            <g role="button" tabindex="0" aria-haspopup="dialog" aria-label="B, choisir la condition d’arrêt" data-slot="stop">
+              <polygon class="shape" points="198,274 316,321 198,368 80,321"/>
+              <text x="198" y="314">B · Arrêt ?</text>
+              <text class="jc-small" x="198" y="336" data-choice-line="stop"></text>
+            </g>
+            <text class="jc-small" x="348" y="192">Oui</text><text class="jc-small" x="224" y="265">Non</text>
+            <text class="jc-small" x="348" y="312">Oui</text><text class="jc-small" x="224" y="390">Non</text>
+            <polygon class="shape" points="332,219 430,219 414,263 316,263"/>
+            <text x="373" y="247">Pompe ON</text>
+            <polygon class="shape" points="332,339 430,339 414,383 316,383"/>
+            <text x="373" y="367">Pompe OFF</text>
+            <g role="button" tabindex="0" aria-haspopup="dialog" aria-label="C, choisir quoi faire si les deux tests sont faux" data-slot="hold">
+              <rect class="shape" x="91" y="401" width="214" height="53" rx="5"/>
+              <text x="198" y="422">C · Action à choisir</text>
+              <text class="jc-small" x="198" y="442" data-choice-line="hold"></text>
+            </g>
+            <text class="jc-small" x="114" y="523">Revenir à la lecture</text>
+          </svg>
+        </div>
+        <div class="jc-card" data-controls>
+          <h5>Jumeau numérique : la pompe</h5>
+          <div class="jc-row">
+            <label>Humidité (%)<br><input type="number" min="0" max="100" step="1" value="34" data-num="h"></label>
+            <label>Heure (h)<br><input type="number" min="0" max="23" step="1" value="7" data-num="t"></label>
+          </div>
+          <p>Pour tester la mémoire entre deux mesures, fixe l’état précédent ou garde le résultat du cycle précédent.</p>
+          <div class="jc-row" role="group" aria-label="État précédent de la pompe">
+            <button type="button" data-initial="off" aria-pressed="true">Départ : arrêt</button>
+            <button type="button" data-initial="on" aria-pressed="false">Départ : marche</button>
+          </div>
+          <div class="jc-row">
+            <button type="button" data-action="run" disabled>Exécuter un cycle</button>
+          </div>
+          <output class="jc-pump" data-state="0">Pompe à l’arrêt</output>
+          <div class="jc-trace" role="status" aria-live="polite">
+            <div data-result>Complète A, B et C pour lancer un essai.</div>
+            <div data-path></div>
+          </div>
+        </div>
+      </div>
+      <dialog id="jc-dialog" aria-labelledby="jc-dialog-title">
+        <h5 id="jc-dialog-title">Choisir une instruction</h5>
+        <div class="jc-row" data-choices></div>
+        <form method="dialog"><button type="submit">Annuler</button></form>
+      </dialog>
+    </section>
+    <script>
+    (() => {
+      const root = document.querySelector('#jcross-algo');
+      const get = selector => root.querySelector(selector);
+      const all = selector => [...root.querySelectorAll(selector)];
+      const slots = ['start','stop','hold'];
+      const options = {
+        start: {
+          strict: {label:'H < 35 % ET (heure < 8 h OU heure > 17 h)', mini:'< 35 % ET hors 8–17 h', check:(h,t)=>h<35&&(t<8||t>17)},
+          inclusive: {label:'H ≤ 35 % ET (heure < 8 h OU heure > 17 h)', mini:'≤ 35 % ET hors 8–17 h', check:(h,t)=>h<=35&&(t<8||t>17)},
+          anytime: {label:'H < 35 %, quelle que soit l’heure', mini:'< 35 % sans horaire', check:h=>h<35}
+        },
+        stop: {
+          strict: {label:'H > 45 %', mini:'H > 45 %', check:h=>h>45},
+          inclusive: {label:'H ≥ 45 %', mini:'H ≥ 45 %', check:h=>h>=45},
+          tooearly: {label:'H > 35 %', mini:'H > 35 %', check:h=>h>35}
+        },
+        hold: {
+          keep: {label:'Ne rien changer', mini:'Garder l’état', value:before=>before},
+          off: {label:'Commander l’arrêt', mini:'Commander l’arrêt', value:()=>false},
+          on: {label:'Commander la marche', mini:'Commander la marche', value:()=>true}
+        }
+      };
+      const selection = {};
+      const dialog = get('#jc-dialog');
+      let activated = null, pump = false;
+      const run = get('[data-action=run]');
+      const result = get('[data-result]');
+      const path = get('[data-path]');
+      const hInput = get('[data-num=h]');
+      const tInput = get('[data-num=t]');
+      const valid = () => hInput.value !== '' && tInput.value !== '' && hInput.checkValidity() && tInput.checkValidity();
+      function clearTrace() {
+        all('[data-trace]').forEach(node=>node.classList.remove('active'));
+        path.textContent = '';
+        const ready = slots.every(key=>selection[key]);
+        run.disabled = !ready || !valid();
+        result.textContent = !ready ? 'Complète A, B et C pour lancer un essai.' :
+          !valid() ? 'Indique une humidité entre 0 et 100 % et une heure entre 0 et 23 h.' :
+          'Prêt : prédis l’état de la pompe, puis lance un cycle.';
+      }
+      function updatePump(state) {
+        pump = state;
+        const status = get('[data-state]');
+        status.dataset.state = state ? '1' : '0';
+        status.textContent = state ? 'Pompe en marche' : 'Pompe à l’arrêt';
+        all('[data-initial]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.initial==='on')===state)));
+      }
+      function openSlot(node) {
+        activated = node;
+        const key = node.dataset.slot;
+        const choices = get('[data-choices]');
+        choices.replaceChildren();
+        for (const [id,opt] of Object.entries(options[key])) {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.dataset.choice = id; btn.textContent = opt.label;
+          btn.setAttribute('aria-pressed',String(selection[key]===id));
+          btn.addEventListener('click',() => {
+            selection[key] = id;
+            node.classList.add('selected');
+            get('[data-choice-line='+key+']').textContent = opt.mini;
+            node.setAttribute('aria-label','Emplacement '+(slots.indexOf(key)+1)+' : '+opt.label+'. Modifier.');
+            dialog.close();
+            clearTrace();
+          });
+          choices.append(btn);
+        }
+        dialog.showModal();
+        choices.querySelector('button').focus();
+      }
+      all('[data-slot]').forEach(node => {
+        node.addEventListener('click',()=>openSlot(node));
+        node.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();openSlot(node);}});
+      });
+      dialog.addEventListener('close',()=>activated?.focus());
+      all('[data-initial]').forEach(b=>b.addEventListener('click',()=>{updatePump(b.dataset.initial==='on');clearTrace();}));
+      [hInput,tInput].forEach(input=>input.addEventListener('input',clearTrace));
+      run.addEventListener('click',() => {
+        if(run.disabled) return;
+        const before = pump, h = Number(hInput.value), t = Number(tInput.value);
+        const starts = options.start[selection.start].check(h,t);
+        const stops = !starts && options.stop[selection.stop].check(h,t);
+        const after = starts ? true : stops ? false : options.hold[selection.hold].value(before);
+        const expected = h<35&&(t<8||t>17) ? true : h>45 ? false : before;
+        all('[data-trace]').forEach(node=>node.classList.remove('active'));
+        const followed = starts ? ['in','oui1','loop'] : ['in','non1',stops?'oui2':'non2','loop'];
+        followed.forEach(key=>get('[data-trace='+key+']').classList.add('active'));
+        updatePump(after);
+        const step = starts ? 'A : Oui → commander la marche.' :
+          stops ? 'A : Non ; B : Oui → commander l’arrêt.' :
+          'A : Non ; B : Non → '+options.hold[selection.hold].label.toLowerCase()+'.';
+        result.textContent = h+' % à '+t+' h, départ '+(before?'en marche':'à l’arrêt')+' : '+step+
+          (after===expected?' Conforme pour cet essai.':' Différent du cahier des charges.');
+        path.textContent = 'La boucle revient avant la lecture. Le prochain essai garde le nouvel état, sauf si tu changes le départ.';
+      });
+    })();
+    </script>
+
       <details class="correction"><summary>📖 Correction bloc par bloc</summary>
-        <p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Mesurer H et lire l'heure</b> (rectangle&nbsp;: les ENTRÉES). <br><b>3 — Première décision</b> (losange&nbsp;: le ET de la plage horaire vit DANS la question de démarrage). <br><b>4 — Deuxième décision</b> (l'arrêt a SON propre seuil&nbsp;: 45 %). <br><b>5 — Entre les deux, ne rien changer</b> (le rectangle le plus important&nbsp;: l'hystérésis est un NON-changement). <br><b>6 — La boucle</b> qui remonte&nbsp;: le programme repart mesurer. <br>Deux losanges au lieu d'un&nbsp;: c'est ÇA, la modification — et elle se voit mieux en dessin qu'en lignes.</p>
+        <p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Lire H et l'heure</b> (parallélogramme&nbsp;: les entrées). <br><b>3 — Première décision</b> (losange&nbsp;: le ET de la plage horaire vit DANS la question de démarrage). <br><b>4 — Deuxième décision</b> (l'arrêt a SON propre seuil&nbsp;: 45 %). <br><b>5 — Si les deux tests répondent Non, ne rien changer</b> (rectangle : la pompe garde son état précédent). <br><b>6 — La boucle</b> qui remonte&nbsp;: le programme repart mesurer. <br>Deux losanges au lieu d'un&nbsp;: c'est ÇA, la modification — et elle se voit mieux en dessin qu'en lignes.</p>
       </details>
     </div>
     <div class="consigne"><b>Consigne (suite) :</b> complète maintenant l'algorithme corrigé du jardin, ligne par ligne. <br>Les valeurs retenues par le club&nbsp;: <br>démarrage sous <b>35 %</b>&nbsp;; <br>arrêt au-dessus de <b>45 %</b>&nbsp;; <br>arrosage autorisé <b>avant 8 h ou après 17 h</b> uniquement.</div>
