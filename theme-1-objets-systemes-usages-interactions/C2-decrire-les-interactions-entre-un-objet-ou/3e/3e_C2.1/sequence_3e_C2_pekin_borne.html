@@ -2104,6 +2104,8 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 </head>
 <body>
 <style id="navharm-css">
@@ -2226,6 +2228,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
          alt="Une borne de vente de tickets dans une station de métro : un écran tactile, des fentes pour la monnaie et les billets, un bac de sortie.">
     <figcaption>Une borne de vente de tickets, comme celles de Pékin. Un usager sur cinq abandonne devant elle : à qui faut-il le dire, et comment ? <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
+<details class="o3d-volet" id="vue-pekin-3d-volet">
+  <summary>🔍 Explorer en 3D : borne de tickets</summary>
+  <p>Repère la sortie du ticket depuis la face usager. Ouvre la coupe et compare sa position avec l’imprimante et son rouleau, cachés à l’intérieur.</p>
+  <figure class="o3d" id="vue-pekin-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/pekin_3d_modele.js" data-o3d-global="MODELE_PEKIN" data-o3d-aide="vue-pekin-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [0.85, 0.45, 1.65], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;ecran&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;paiement&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;sortie&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;imprimante&quot;, &quot;numero&quot;: 4}, {&quot;piece&quot;: &quot;carte&quot;, &quot;numero&quot;: 5}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;aide&quot;: &quot;Cette coupe montre un agencement possible. Elle ne documente pas la construction exacte d’une borne réelle.&quot;}}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/pekin_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/pekin_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Borne de tickets : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-pekin-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-pekin-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Écran côté usager</li>
+    <li>Fente de paiement</li>
+    <li>Bac de sortie du ticket</li>
+    <li>Imprimante et rouleau de papier</li>
+    <li>Carte interne de commande</li>
+  </ol>
+</details>
+
+
 </section>
 
 <section class="card">
