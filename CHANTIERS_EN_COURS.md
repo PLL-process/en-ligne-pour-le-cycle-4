@@ -36,3 +36,4 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Algorigrammes Pascal (08/12) | Minuterie et tracés du TP de domotique | fable/theme-2/minuterie-traces | Réservation libérée | fini (#1151 fusionnée) |
 | mBot2 Pascal (08/12) | Algorigramme A7 et lecture chronométrée du TP Python | fable/theme-3/mbot2-algorigramme | Réservation libérée | fini (#1152 fusionnée) |
 | Lampadaire Pascal (08/12) | Rétablissement mBot2 et algorigramme existant en 5e C6.1 | fable/theme-2/atelier-lampadaire-5e | Activité de la séance 2, hors 3D | en cours |
+| Sentinelle du Continuum (08/12) | Entraînement DNB de 3e : tracés et auto-test interactif | `dot/theme-2/algorigrammes-dnb` | `entrainement_dnb_algorigrammes.html`, `_outils/dnb_build.py`, `_outils/dnb_schemas.py` | en cours |
