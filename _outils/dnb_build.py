@@ -132,6 +132,74 @@ def corr_doc(x):
     return c["html"]
 
 
+AUTO_TEST_STYLE = r'''#dnb17{--teal:#08645d;--ink:#143842;--accent:#97390c;--line:#b6cccc;color:var(--ink)}
+#dnb17 h1,#dnb17 h2,#dnb17 p{margin-block:0 .6em}#dnb17 h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.05}#dnb17 h2{font-size:1.14rem}#dnb17 .eyebrow{font-weight:750;color:#08645d}#dnb17 .dnb-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}.dnb-card{padding:clamp(10px,2vw,20px);background:#fff;border:1px solid var(--line);border-radius:16px;min-width:0}.dnb-graph{display:block;width:100%;max-width:570px;height:auto;margin:auto}.dnb-graph text{fill:var(--ink);font:600 16px system-ui,sans-serif;text-anchor:middle;pointer-events:none}.dnb-graph .edge{fill:none;stroke:#375965;stroke-width:2;marker-end:url(#dnb17-arrow)}.dnb-graph .plain{marker-end:none}.dnb-graph .shape{stroke:#375965;stroke-width:2;fill:#f4faf9}.dnb-graph .decision{fill:#fff9e4}.dnb-graph .join{fill:#375965}.dnb-graph [role=button]{cursor:pointer}.dnb-graph [role=button] rect{stroke-dasharray:6 4}.dnb-graph [role=button]:focus-visible{outline:none}.dnb-graph [role=button]:focus-visible rect{stroke:#0b4aab;stroke-width:4}.dnb-graph [role=button][aria-pressed=true] rect{fill:#caeee4;stroke:#08645d;stroke-dasharray:none}.dnb-graph .active .shape{fill:#ffe4bb;stroke:var(--accent);stroke-width:4}.dnb-graph .edge.active{stroke:var(--accent);stroke-width:4;stroke-dasharray:8 3;marker-end:url(#dnb17-arrow-active)}.dnb-graph .edge.plain.active{marker-end:none}.dnb-buttonrow{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}.dnb-buttonrow button{font:inherit;padding:5px 9px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;cursor:pointer}.dnb-buttonrow button:focus-visible,#dnb17 input:focus-visible{outline:3px solid #0b4aab;outline-offset:2px}.dnb-buttonrow button[data-dnb-run]{background:#08645d;color:white}.dnb-buttonrow button:disabled{opacity:.55;cursor:not-allowed}.dnb-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.dnb-counter{padding:8px;background:#dceded;border-radius:7px}.dnb-counter strong{display:block;font-size:1.4rem}.dnb-organs{margin:8px 0;padding:0 8px;border:1px solid var(--line);border-radius:8px}.dnb-organs label{display:flex;gap:8px;align-items:center;min-height:44px}.dnb-organs input{width:20px;height:20px;accent-color:#08645d}.dnb-organs label.active{font-weight:bold;background:#fff0d3}.dnb-bilan{padding:10px;background:#f1f7f6;border-left:4px solid #08645d;overflow-wrap:anywhere}.dnb-paper{display:none}.dnb-pred{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dnb-pred input{font:inherit;width:75px;min-height:44px;background:white;color:#143842;border:1px solid #6c9194;border-radius:7px;padding:5px}
+@media(max-width:730px){#dnb17 .dnb-layout{grid-template-columns:minmax(0,1fr)}}
+
+@media print{.dnb17-demo{display:none!important}}
+'''
+
+AUTO_TEST_ATELIER = r'''<details class="dnb17-demo"><summary>🧪 Essayer mon algorigramme sur la station</summary><div id="dnb17"><div class="dnb-layout"><section class="dnb-card" aria-labelledby="dnb17-titre"><h2 id="dnb17-titre">Complète l’algorigramme</h2><p class="dnb-screen">Choisis un emplacement ①, ② ou ③. Puis prédis le bilan et lance un essai.</p><p class="dnb-paper">Inscris « défauts ← 0 » dans une seule case. Si les organes 1 et 3 sont en panne, note le bilan attendu et justifie ta réponse.</p>
+<svg class="dnb-graph" data-loupe="non" viewBox="0 0 480 760" role="group" aria-labelledby="dnb17-svgt dnb17-svgd">
+<title id="dnb17-svgt">Chaîne de décisions de l’auto-test</title><desc id="dnb17-svgd">Trois emplacements possibles : avant la boucle, au début de chaque tour, après la boucle. Si un organe ne répond pas, le compteur augmente. Une fois les quatre essais terminés, le bilan est envoyé.</desc>
+<defs><marker id="dnb17-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#375965"/></marker><marker id="dnb17-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97390c"/></marker></defs>
+<path class="edge" d="M240 48V67"/><path class="edge plain" d="M240 107V128"/><path class="edge" d="M240 128V149"/><path class="edge" d="M240 189V210"/><path class="edge" d="M240 256V272"/><path class="edge" data-dnb-edge="pass" d="M369 321H451V426H240"/><path class="edge" data-dnb-edge="fault" d="M240 370V385"/><path class="edge plain" d="M240 413V426"/><path class="edge" d="M240 426V444"/><path class="edge" data-dnb-edge="loop" d="M111 490H25V128H240"/><path class="edge" data-dnb-edge="exit" d="M240 536V556"/><path class="edge" data-dnb-edge="send" d="M240 596V618"/><path class="edge" d="M240 674V696"/>
+<circle class="join" cx="240" cy="128" r="4"/><circle class="join" cx="240" cy="426" r="4"/>
+<g><rect class="shape" x="170" y="12" width="140" height="36" rx="18"/><text x="240" y="35">DÉBUT · 7 h</text></g>
+<g role="button" tabindex="0" data-dnb-slot="1" data-dnb-highlight="pre" aria-pressed="false" aria-label="Placer la remise à zéro avant la boucle"><rect class="shape" x="111" y="67" width="258" height="40" rx="5"/><text x="143" y="93">①</text><text x="244" y="93" data-dnb-selection="1"></text></g>
+<g role="button" tabindex="0" data-dnb-slot="2" data-dnb-highlight="start" aria-pressed="false" aria-label="Placer la remise à zéro au début de chaque tour"><rect class="shape" x="111" y="149" width="258" height="40" rx="5"/><text x="143" y="175">②</text><text x="244" y="175" data-dnb-selection="2"></text></g>
+<g><rect class="shape" x="111" y="210" width="258" height="46"/><text x="240" y="240">Passer à l’organe suivant</text></g>
+<g data-dnb-highlight="inspect"><polygon class="shape decision" points="240,272 369,321 240,370 111,321"/><text x="240" y="316">L’organe répond-il</text><text x="240" y="338">correctement ?</text></g><text x="401" y="310">Oui</text><text x="270" y="384">Non</text>
+<g><rect class="shape" x="110" y="385" width="260" height="28"/><text x="240" y="405">défauts ← défauts + 1</text></g>
+<g><polygon class="shape decision" points="240,444 369,490 240,536 111,490"/><text x="240" y="496">Reste-t-il un organe ?</text></g><text x="75" y="480">Oui</text><text x="274" y="552">Non</text>
+<g role="button" tabindex="0" data-dnb-slot="3" data-dnb-highlight="end" aria-pressed="false" aria-label="Placer la remise à zéro après la boucle"><rect class="shape" x="111" y="556" width="258" height="40" rx="5"/><text x="143" y="582">③</text><text x="244" y="582" data-dnb-selection="3"></text></g>
+<g data-dnb-highlight="send"><polygon class="shape" points="122,618 383,618 358,674 97,674"/><text x="240" y="642">Envoyer un bilan</text><text x="240" y="662">au gardien</text></g>
+<g><rect class="shape" x="180" y="696" width="120" height="36" rx="18"/><text x="240" y="719">FIN</text></g>
+</svg></section>
+<section class="dnb-card" data-dnb-controls aria-labelledby="dnb17-sim"><h2 id="dnb17-sim">Jumeau numérique · station</h2>
+<p>Coche les organes en panne. Une case décochée signifie que l’organe répond correctement.</p>
+<div class="dnb-buttonrow" aria-label="Cas d’essai"><button type="button" data-dnb-preset="early">Pannes 1 et 3</button><button type="button" data-dnb-preset="last">Panne 4</button><button type="button" data-dnb-preset="none">Aucune panne</button></div>
+<div class="dnb-organs" role="group" aria-labelledby="dnb17-organes"><strong id="dnb17-organes">Organes en panne</strong><label><input type="checkbox" data-dnb-organ="1"> 1. Anémomètre</label><label><input type="checkbox" data-dnb-organ="2"> 2. Gyrophare</label><label><input type="checkbox" data-dnb-organ="3"> 3. Sirène</label><label><input type="checkbox" data-dnb-organ="4"> 4. Liaison radio</label></div>
+<label class="dnb-pred">Ma prévision (facultative) : <input type="number" min="0" max="4" step="1" data-dnb-predict> défaut(s)</label>
+<div class="dnb-buttonrow"><button type="button" data-dnb-run disabled>Jouer l’auto-test</button><button type="button" data-dnb-step disabled>Pas suivant</button><button type="button" data-dnb-reset>Recommencer</button></div>
+<div class="dnb-data"><div class="dnb-counter">Défauts comptés<strong data-dnb-count>—</strong></div><div class="dnb-counter">Organes testés<strong data-dnb-checked>0 / 4</strong></div></div>
+<div class="dnb-bilan" aria-live="polite" aria-atomic="true"><strong data-dnb-phase>En attente</strong><p data-dnb-trace>Place l’instruction de remise à zéro dans le schéma.</p><p data-dnb-feedback></p><p><strong>Message :</strong> <span data-dnb-message>Aucun message envoyé</span></p></div>
+</section></div></div><script id="dnb17-model">
+function dnb17Trace(slot, faults){
+ const names=['Anémomètre','Gyrophare','Sirène','Liaison radio'];
+ let count=0, checked=0;
+ const trace=[];
+ const add=(phase,detail,edge=null,message=null)=>trace.push({phase,detail,edge,message,count,checked});
+ if(slot===1){add('pre','Le compteur est remis à zéro avant le premier organe.');}
+ for(let i=0;i<4;i++){
+  if(i>0)add('loop','Il reste un organe : retour au début du tour suivant.','loop');
+  if(slot===2){count=0;add('start','Début du tour '+(i+1)+' : le compteur repart à zéro.');}
+  checked++;
+  if(faults[i]) count++;
+  add('inspect',names[i]+(faults[i]?' : panne détectée. Le compteur augmente de 1.':' : répond correctement. Le compteur ne change pas.'),faults[i]?'fault':'pass');
+ }
+ add('exit','Il ne reste aucun organe à tester : la boucle se termine.','exit');
+ if(slot===3){count=0;add('end','Après les quatre contrôles, le compteur est remis à zéro.');}
+ add('send','La station a terminé les quatre contrôles et n’envoie qu’un bilan.','send',count?'Défaut sur '+count+' organe(s)':'Station opérationnelle');
+ return trace;
+}
+</script><script>
+(()=>{const root=document.querySelector('#dnb17');
+const el=k=>root.querySelector('[data-dnb-'+k+']'), all=k=>[...root.querySelectorAll('[data-dnb-'+k+']')];
+let selected=0,trace=[],at=0,timer=null;
+const phases={pre:'Avant la boucle',start:'Début du tour',inspect:'Contrôle de l’organe',loop:'Tour suivant',exit:'Sortie de la boucle',end:'Après la boucle',send:'Bilan envoyé'};
+function stop(){if(timer!==null)clearInterval(timer);timer=null;el('run').textContent='Jouer l’auto-test';}
+function reset(){stop();trace=[];at=0;root.querySelectorAll('.active').forEach(n=>n.classList.remove('active'));el('count').textContent='—';el('checked').textContent='0 / 4';el('message').textContent='Aucun message envoyé';el('feedback').textContent='';el('phase').textContent='En attente';el('trace').textContent=selected?'Prédis le bilan, puis lance l’auto-test.':'Place l’instruction de remise à zéro dans le schéma.';el('run').disabled=el('step').disabled=!selected;}
+function advance(){if(!selected)return;if(at>=trace.length){at=0;trace=dnb17Trace(selected,all('organ').map(n=>n.checked));}const step=trace[at++];root.querySelectorAll('.active').forEach(n=>n.classList.remove('active'));root.querySelector('[data-dnb-highlight="'+step.phase+'"]')?.classList.add('active');if(step.edge)root.querySelector('[data-dnb-edge="'+step.edge+'"]')?.classList.add('active');if(step.phase==='inspect')all('organ')[step.checked-1].closest('label').classList.add('active');el('count').textContent=step.count;el('checked').textContent=step.checked+' / 4';el('phase').textContent=phases[step.phase];el('trace').textContent=step.detail;el('message').textContent=step.message||'Aucun message envoyé';el('feedback').textContent='';if(step.message){const field=el('predict');if(field.value && field.validity.valid)el('feedback').textContent=Number(field.value)===step.count?'Ton résultat observé correspond à ta prévision.':'Ta prévision diffère du résultat observé. Rejoue l’essai et repère la remise à zéro.';}if(at===trace.length)stop();}
+all('slot').forEach(node=>{function choose(){selected=Number(node.dataset.dnbSlot);all('slot').forEach(n=>n.setAttribute('aria-pressed',String(n===node))); all('selection').forEach(n=>n.textContent=Number(n.dataset.dnbSelection)===selected?'défauts ← 0':'');reset();}node.addEventListener('click',choose);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});});
+all('preset').forEach(n=>n.addEventListener('click',()=>{all('organ').forEach((input,i)=>input.checked=n.dataset.dnbPreset==='early'?[0,2].includes(i):n.dataset.dnbPreset==='last'&&i===3);reset();}));
+all('organ').forEach(n=>n.addEventListener('change',reset));
+el('run').addEventListener('click',()=>{if(timer!==null){stop();return;}timer=setInterval(advance,650);el('run').textContent='Pause';advance();});
+el('step').addEventListener('click',()=>{stop();advance();});el('reset').addEventListener('click',reset);
+})();
+</script></details>'''
+
+
 def bloc_exercice(i, x):
     qid = f"q{i}"
     bonne = fr(x["bonne"])
@@ -185,7 +253,7 @@ def bloc_exercice(i, x):
         {apres}
         <p class="retenir">🧠 À retenir&nbsp;: {e(fr(x["ret"]))}</p>
       </details>
-    </article>"""
+    {AUTO_TEST_ATELIER if i == 17 else ""}</article>"""
 
 
 SUIVANTE = {1: ("m2", "Manche 2 — Déroulement ›"), 2: ("m3", "Manche 3 — Auto-test ›"),
@@ -341,6 +409,7 @@ def main():
     for k, v in remplace.items():
         assert k in src, k
         src = src.replace(k, v)
+    src = src.replace("</head>", "<style id=\"dnb17-style\">" + AUTO_TEST_STYLE + "</style>\n</head>", 1)
     reste = re.findall(r"@@[A-Z_:a-z]+@@", src)
     assert not reste, reste
     cible = pathlib.Path(sys.argv[1])

@@ -327,7 +327,7 @@ def autotest(variante="complet", ident=None, objet="organe", nb=4, final="bilan"
     return s
 
 
-def boucle_choix(ident, titre, lecture, question, oui, non, desc):
+def boucle_choix(ident, titre, lecture, question, oui, non, desc, attente=False):
     """Lampadaire (24), porte (28), abri à vélos (épreuve) : on lit, on décide, on commande, on recommence."""
     s = Schema(ident, 440, titre, desc)
     cx = 230
@@ -339,20 +339,25 @@ def boucle_choix(ident, titre, lecture, question, oui, non, desc):
     nl = lecture.count("\n") + 1
     l = s.io(cx, 108, 300, 30 + LH * nl, lecture)
     s.fl((cx, l["bot"]), (cx, l["bot"] + 28))
-    q = s.dec(cx, l["bot"] + 28, 114, 56, question)
+    q = s.dec(cx, l["bot"] + 28, 96, 56, question)
     yb = q["cy"] + 74
     r = s.io(340, yb, 168, 58, oui)
     g = s.io(120, yb, 168, 58, non)
-    s.fl((q["r"], q["cy"]), (340, yb))
-    s.fl((q["l"], q["cy"]), (120, yb))
+    s.fl((q["r"], q["cy"]), (340, q["cy"]), (340, yb))
+    s.fl((q["l"], q["cy"]), (120, q["cy"]), (120, yb))
     s.lbl(353, q["cy"] + 36, "oui", "oui", "start")
     s.lbl(107, q["cy"] + 36, "non", "non", "end")
     j2 = r["bot"] + 26
     s.fl((120, g["bot"]), (120, j2), (cx - 6, j2))
     s.fl((340, r["bot"]), (340, j2), (cx + 6, j2))
     s.point(cx, j2)
-    yr = j2 + 30
-    s.fl((cx, j2), (cx, yr), (16, yr), (16, j), (cx - 6, j))
+    depart = j2
+    if attente:
+        w = s.rect(cx, j2 + 28, 174, 42, "Attendre 1 s")
+        s.fl((cx, j2), (cx, w["top"]))
+        depart = w["bot"]
+    yr = depart + 30
+    s.fl((cx, depart), (cx, yr), (16, yr), (16, j), (cx - 6, j))
     s.lbl(28, yr - 14, "on recommence", "sous", "start")
     s.h = yr + 20
     return s.svg()
@@ -360,8 +365,8 @@ def boucle_choix(ident, titre, lecture, question, oui, non, desc):
 
 def chaine(ident, titre, desc, lecture, tests, dernier=None, boucle=True, note_dernier=None):
     """Serre (23) et tri (26) : des tests en cascade ; chaque « oui » commande une action à droite."""
-    s = Schema(ident, 440, titre, desc)
-    cx, xb = 150, 426
+    s = Schema(ident, 480, titre, desc)
+    cx, xb = 134, 460
     d = s.term(cx, 16, 130, 40, "DÉBUT")
     j = 84
     if boucle:
@@ -382,13 +387,13 @@ def chaine(ident, titre, desc, lecture, tests, dernier=None, boucle=True, note_d
         nl = action.count("\n") + 1
         h = 30 + LH * nl
         a = s.io(338, q["cy"] - h / 2, 160, h, action)
-        s.fl((q["r"], q["cy"]), (a["l"] - 4, q["cy"]))
-        s.lbl((q["r"] + a["l"]) / 2 - 2, q["cy"] - 15, "oui", "oui")
+        s.fl((q["r"], q["cy"]), (a["l"], q["cy"]))
+        s.lbl((q["r"] + a["l"]) / 2, q["cy"] - 15, "oui", "oui")
         if bus is None:
-            s.fl((a["r"] + 4, q["cy"]), (xb, q["cy"]), pointe=False)
+            s.fl((a["r"], q["cy"]), (xb, q["cy"]), pointe=False)
             bus = q["cy"]
         else:
-            s.fl((a["r"] + 4, q["cy"]), (xb - 6, q["cy"]))
+            s.fl((a["r"], q["cy"]), (xb - 6, q["cy"]))
             s.point(xb, q["cy"])
         y = q["bot"] + 34
         s.lbl(cx + 13, q["bot"] + 17, "non", "non", "start")
@@ -450,9 +455,9 @@ def abri():
         "allumer\nla lampe", "éteindre\nla lampe",
         "DÉBUT. Point de jonction. Parallélogramme : lire la luminosité L, en lux, et la présence d'un usager. "
         "Losange : L < 80 ET présence ? Branche « oui », à droite : parallélogramme « allumer la lampe ». Branche "
-        "« non », à gauche : parallélogramme « éteindre la lampe ». Les deux chemins se rejoignent, puis une flèche "
-        "repart à gauche, remonte et rejoint le point placé avant la lecture : le contrôleur recommence une mesure "
-        "chaque seconde.")
+        "« non », à gauche : parallélogramme « éteindre la lampe ». Les deux chemins se rejoignent avant le "
+        "rectangle « Attendre 1 s ». La flèche de retour part de ce rectangle et rejoint le point avant la lecture.",
+        attente=True)
 
 
 def serre():
