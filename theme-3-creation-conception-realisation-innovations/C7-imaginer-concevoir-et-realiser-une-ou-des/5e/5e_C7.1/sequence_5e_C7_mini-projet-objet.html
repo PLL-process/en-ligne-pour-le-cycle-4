@@ -2000,7 +2000,26 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 .rgt-liens a{display:inline-flex;align-items:center;min-height:44px}
 #rgt-trajet .rgt-menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #rgt-trajet .rgt-menus label{display:grid;gap:3px;align-content:start;margin:0}
-#rgt-trajet .rgt-menus select{width:100%;min-width:0;min-height:44px;font-size:1rem}
+#rgt-trajet .rgt-menus select,.rgt-local .rgt-menus select{width:100%;min-width:0;min-height:44px;font-size:1rem}
+.rgt-local{margin:8px 0 14px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.rgt-local figcaption{font-weight:750;margin:0 0 4px}
+.rgt-local .rgt-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.rgt-local .rgt-menus label{display:grid;gap:3px;margin:0}
+.rgt-local .rang-boutons button{min-height:44px}
+.rgt-local svg rect,.rgt-local svg .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
+.rgt-local svg [data-rgt-part=oui] .rgt-forme,.rgt-local svg [data-rgt-part=non] .rgt-forme{stroke-dasharray:6 4}
+.rgt-local svg .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4}
+.rgt-local svg .rgt-edge.rgt-active,.rgt-local svg .rgt-active .rgt-forme{stroke:var(--warn);stroke-width:4}
+.rgt-local .rgt-dot{fill:currentColor}
+.rgt-local .rgt-fiche-papier{display:none}
+@media (max-width:520px){.rgt-local{padding:7px}#reinvestissement>.exo{padding-inline:0;border-inline:0}}
+@media print{
+ .rgt-local{break-inside:avoid;background:#fff!important;color:#111}
+ .rgt-local svg{max-width:88mm}
+ .rgt-local .rgt-fiche-papier{display:block}
+ .rgt-local .rgt-ui,.rgt-local [data-rgt-label]{display:none!important}
+ .rgt-local svg .rgt-edge.rgt-active,.rgt-local svg .rgt-active .rgt-forme{stroke:currentColor;stroke-width:2.4}
+}
 #rgt-trajet .rgt-fiche-papier{display:none}
 @media (max-width:520px){
  .rgt-hall.exo{padding-inline:0;border-inline:0}
@@ -2008,8 +2027,8 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
  #rgt-trajet .rgt-menus{grid-template-columns:1fr}
 }
 #rgt-trajet h5{font-size:1em;margin:0}
-#rgt-trajet svg,#rang-livre-diagramme{width:100%;height:auto;display:block;color:var(--text);max-width:480px;margin:auto}
-#rgt-trajet svg text,#rang-livre-diagramme text{font:650 17px system-ui,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
+#rgt-trajet svg,#rang-livre-diagramme,.rgt-local svg{width:100%;height:auto;display:block;color:var(--text);max-width:480px;margin:auto}
+#rgt-trajet svg text,#rang-livre-diagramme text,.rgt-local svg text{font:650 17px system-ui,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
 #rgt-trajet svg rect,#rgt-trajet .rgt-forme,#rang-livre-diagramme rect,#rang-livre-diagramme .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
 #rgt-trajet .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4;marker-end:url(#rgt-fl)}
 #rgt-trajet .rgt-edge.rgt-plain{marker-end:none}
@@ -2585,6 +2604,32 @@ print("2 + 3 =", 2 + 3)
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — DÉBUT</b> (un algorigramme commence par un terminal). <br><b>2 — Lire le capteur</b> (parallélogramme&nbsp;: l'ENTRÉE de l'information). <br><b>3 — Place occupée&nbsp;?</b> (losange&nbsp;: la DÉCISION, toujours deux sorties). <br><b>4 — OUI → LED rouge</b> et <b>5 — NON → LED verte</b> sont deux commandes de sortie, en parallélogrammes. Une seule s’exécute par tour. Les deux chemins se rejoignent et la flèche revient juste avant la lecture du capteur : l’indicateur surveille en continu.</p></div></details>
 <h4 aria-level="3" id="programme-hall" style="margin-top:14px;scroll-margin-top:9rem">3b — Écris la règle, puis fais-la vivre en Python</h4>
+<figure class="rgt-local" id="rgt-python-schema">
+ <figcaption>Ton algorigramme du hall</figcaption>
+ <svg id="rgt-python-dessin" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="rgt-python-svg-titre rgt-python-svg-desc">
+<title id="rgt-python-svg-titre">Algorigramme de la case de rangement</title>
+<desc id="rgt-python-svg-desc">Après Début, le capteur est relu. Si la place est occupée, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
+<style>#rgt-python-dessin .rgt-edge:not(.rgt-plain){marker-end:url(#rgt-python-fleche)}</style><defs><marker id="rgt-python-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Place</text><text x="200" y="207">occupée ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
+</svg>
+ <p class="rgt-fiche-papier">Complète les deux commandes avant d’écrire ta règle.</p>
+ <div class="rgt-ui"><p>Les choix de 3a sont repris ici. Complète ou ajuste les deux commandes si besoin.</p>
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-miroir="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-miroir="non"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div></div>
+</figure>
 <textarea rows="5" id="prog" placeholder="SI place occupée ALORS&#10;  LED rouge&#10;SINON&#10;  LED verte&#10;FIN SI" aria-label="Mon programme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="5e-HALL-TON NOM">
   <label for="py_regle">🐍 L'éditeur Python de la page — traduis ta règle, puis exécute-la</label>
@@ -2648,8 +2693,38 @@ else:
 <section class="card" id="reinvestissement">
 <h2>🔄 REFAIRE — Réinvestissement <span class="chrono">⏱ ~15 min</span></h2>
 <div class="exo">
-<p>Le casier de bibliothèque indique si le livre est <b>présent dans la case</b>. Pour cet objet, vert signifie « livre dans la case » : le sens des couleurs change par rapport au hall. Écris ta règle en quatre lignes, puis prédis la couleur avec et sans livre.</p>
-<p>Sur brouillon, refais le dessin en gardant la boucle. Remplace la question du losange par « Livre présent ? » et place les deux commandes. Si tu bloques, <a href="#algorigramme-hall">retrouve le dessin du hall (3a)</a>.</p>
+<p>À la bibliothèque, <b>vert signifie « livre dans la case »</b>. Complète le schéma. Prévois le résultat avec et sans livre, puis teste les deux cas. Écris ensuite ta règle en quatre lignes.</p>
+<figure class="rgt-local" id="rgt-livre-schema">
+ <figcaption>Algorigramme à compléter : le casier de la bibliothèque</figcaption>
+ <svg id="rgt-livre-dessin" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="rgt-livre-svg-titre rgt-livre-svg-desc">
+<title id="rgt-livre-svg-titre">Algorigramme à compléter du casier de bibliothèque</title>
+<desc id="rgt-livre-svg-desc">Après Début, le capteur est relu. Si le livre est présent, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
+<style>#rgt-livre-dessin .rgt-edge:not(.rgt-plain){marker-end:url(#rgt-livre-fleche)}</style><defs><marker id="rgt-livre-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Livre</text><text x="200" y="207">présent ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
+</svg>
+ <p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans livre.</p>
+ <div class="rgt-ui">
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-livre-select="oui" id="rgtLivreOui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-livre-select="non" id="rgtLivreNon"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div>
+ <p>Prévois le résultat, puis teste le trajet choisi.</p>
+ <div class="rang-boutons"><button class="btn" type="button" data-rgt-livre-essai="oui">Tester avec le livre</button>
+ <button class="btn" type="button" data-rgt-livre-essai="non">Tester sans le livre</button></div>
+ <p id="rgtLivreRetour" role="status">Aucun essai lancé.</p>
+ </div>
+</figure>
 <label for="reinv">✍ La même règle SI, sur un autre objet — en quatre lignes :</label>
 <textarea rows="4" id="reinv" placeholder="SI livre présent ALORS&#10;  …&#10;SINON&#10;  …" aria-label="Mon réinvestissement"></textarea>
 <details class="etayage">
@@ -4101,6 +4176,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   let editing = null, occupied = false, reading = false, branch = null, step = 0;
   const slots = all('slot');
   const menus = all('select');
+  const python = document.getElementById('rgt-python-schema');
+  const miroirs = Array.from(python.querySelectorAll('[data-rgt-miroir]'));
   const choices = all('choice');
   const occupancy = all('case');
   const parts = all('part');
@@ -4138,6 +4215,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
     const menu = menus.find(item => item.dataset.rgtSelect === branch);
     const label = value ? 'LED ' + colorLabel(value) : 'À compléter';
     menu.value = value;
+    miroirs.find(item => item.dataset.rgtMiroir === branch).value = value;
+    python.querySelector('[data-rgt-label="' + branch + '"]').textContent = label;
     slot.querySelector('[data-rgt-label]').textContent = label;
     slot.setAttribute('aria-label', 'Branche ' + name(branch) + ' : ' + label + '. Modifier la commande');
     reset();
@@ -4151,6 +4230,11 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
       editing = null;
     });
   });
+  miroirs.forEach(miroir => miroir.addEventListener('change', () => {
+    const menu = menus.find(item => item.dataset.rgtSelect === miroir.dataset.rgtMiroir);
+    menu.value = miroir.value;
+    menu.dispatchEvent(new Event('change', {bubbles:true}));
+  }));
   choices.forEach(button => button.addEventListener('click', () => {
     if (!editing) return;
     const slot = mettreCommande(editing, button.dataset.rgtChoice);
@@ -4194,6 +4278,31 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
       step = 4;
     }
   }
+  const livre = document.getElementById('rgt-livre-schema');
+  const menusLivre = Array.from(livre.querySelectorAll('[data-rgt-livre-select]'));
+  const morceauxLivre = Array.from(livre.querySelectorAll('[data-rgt-part]'));
+  const retourLivre = document.getElementById('rgtLivreRetour');
+  function afficherLivre() {
+    menusLivre.forEach(menu => {
+      livre.querySelector('[data-rgt-label="' + menu.dataset.rgtLivreSelect + '"]').textContent =
+        menu.value ? 'LED ' + colorLabel(menu.value) : 'À compléter';
+    });
+    morceauxLivre.forEach(x => x.classList.remove('rgt-active'));
+    retourLivre.textContent = 'Aucun essai lancé.';
+  }
+  afficherLivre();
+  menusLivre.forEach(menu => menu.addEventListener('change', afficherLivre));
+  livre.querySelectorAll('[data-rgt-livre-essai]').forEach(button => button.addEventListener('click', () => {
+    const incomplet = menusLivre.find(menu => !menu.value);
+    if (incomplet) { retourLivre.textContent = 'Complète les deux commandes avant de tester.'; incomplet.focus(); return; }
+    const route = button.dataset.rgtLivreEssai;
+    const couleur = menusLivre.find(menu => menu.dataset.rgtLivreSelect === route).value;
+    const conforme = couleur === (route === 'oui' ? 'vert' : 'rouge');
+    morceauxLivre.forEach(x => x.classList.toggle('rgt-active',
+      ['e-lecture','lecture','e-test','test','e-' + route,route,'ret-' + route,'e-retour'].includes(x.dataset.rgtPart)));
+    retourLivre.textContent = (route === 'oui' ? 'Livre présent' : 'Livre absent') + ' → branche ' + name(route) +
+      ' → LED ' + colorLabel(couleur) + '. Ta commande ' + (conforme ? 'respecte le besoin.' : 'ne respecte pas le besoin. Relis le rôle du voyant.');
+  }));
   get('next').addEventListener('click', advance);
   get('run').addEventListener('click', () => { reset(); for (let i = 0; i < 4; i++) advance(); });
 })();

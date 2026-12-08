@@ -212,7 +212,7 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
     await non.selectOption("vert");
     await p.reload();
     ok("act. 3a : commandes et dessin relus après rechargement", await oui.inputValue() === "rouge" &&
-      await non.inputValue() === "vert" && /verte/.test(await p.locator('[data-rgt-label="non"]').textContent()));
+      await non.inputValue() === "vert" && /verte/.test(await svg.locator('[data-rgt-label="non"]').textContent()));
     await p.locator('[data-rgt-run]').click();
     ok("act. 3a : branche Non verte après rechargement", /verte/.test(await p.locator("[data-rgt-result]").textContent()));
     await p.locator('[data-rgt-case="occupee"]').click();
@@ -229,8 +229,39 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
        await p.locator("#rgt-diagram [data-rgt-label]").first().evaluate(n => getComputedStyle(n).display === "none") && await p.locator("#rgtCommandeOui").isHidden());
     await p.emulateMedia({media:"screen"});
     await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await p.goto(url(CFG.seq) + "#programme-hall");
+    const pythonSchema = p.locator("#rgt-python-schema svg");
+    ok("3b : le diagramme est affiché avant le champ pseudo-code", await pythonSchema.count() === 1 && await pythonSchema.isVisible() &&
+       await p.locator("#rgt-python-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#prog")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    if (await pythonSchema.count()) {
+      ok("3b : le dessin reprend les choix de 3a", /LED rouge/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+      await p.locator('#rgt-python-schema [data-rgt-miroir="oui"]').selectOption("vert");
+      ok("3b : modifier le schéma synchronise la même commande en 3a", await oui.inputValue() === "vert" &&
+         /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+      await p.reload();
+      ok("3b : le schéma synchronisé est restauré après rechargement", /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+    }
+
   }
   await p.goto(url(CFG.seq) + "#reinvestissement");
+  const livre = p.locator("#rgt-livre-schema svg");
+  ok("séance 3 : le schéma à compléter précède la réponse et ne révèle pas les couleurs", await livre.count() === 1 &&
+     await livre.isVisible() && await livre.locator("[data-rgt-label]").allTextContents().then(x=>x.every(t=>/À compléter/.test(t))) &&
+     await p.locator("#rgt-livre-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#reinv")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  if (await livre.count()) {
+    await p.locator("#rgtLivreOui").selectOption("rouge");
+    await p.locator("#rgtLivreNon").selectOption("vert");
+    await p.locator('[data-rgt-livre-essai="oui"]').click();
+    ok("séance 3 : le banc exécute la commande fausse choisie", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       /ne respecte pas/.test(await p.locator("#rgtLivreRetour").textContent()));
+    await p.locator("#rgtLivreOui").selectOption("vert");
+    await p.locator("#rgtLivreNon").selectOption("rouge");
+    await p.reload();
+    await p.locator('[data-rgt-livre-essai="non"]').click();
+    ok("séance 3 : le tracé du livre absent suit le choix sauvegardé", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       /respecte le besoin/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       await livre.locator('[data-rgt-part="e-non"]').evaluate(n=>n.classList.contains("rgt-active")));
+  }
   const corrige = p.locator("#rang-livre-diagramme");
   ok("séance 3 : le corrigé du nouveau cas contient un algorigramme masqué avant essai", await corrige.count() === 1 && await corrige.isHidden());
   if (await corrige.count()) {
@@ -238,9 +269,14 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
     ok("séance 3 : le corrigé associe Oui à vert et Non à rouge", await corrige.isVisible() &&
        /LED verte/.test(await corrige.locator('[data-rgt-part="oui"]').textContent()) &&
        /LED rouge/.test(await corrige.locator('[data-rgt-part="non"]').textContent()));
-    await p.locator('#reinvestissement a[href="#algorigramme-hall"]').click();
-    await svg.waitFor({state:"visible"});
-    ok("séance 3 : le rappel ouvre bien le schéma de séance 2", await p.locator('#s2').isVisible());
+  }
+  if (await livre.count()) {
+    await p.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await p.emulateMedia({media:"print"});
+    ok("séance 3 : sur papier, le schéma à compléter est présent sans solution", await livre.isVisible() &&
+       await livre.locator("[data-rgt-label]").first().evaluate(n=>getComputedStyle(n).display === "none"));
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
   }
   ok("algorigrammes : aucune erreur JavaScript hors ligne", erreurs.length === 0, erreurs.join(" · "));
   await c.close();
