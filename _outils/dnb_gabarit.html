@@ -543,7 +543,7 @@ function restore(){
 $("btnPrint").addEventListener("click", ()=>window.print());
 $("btnReset").addEventListener("click", ()=>{
   if(demande("effacer-definitivement-tes-reponses","Effacer définitivement tes réponses enregistrées dans ce navigateur ?")){
-    try{ localStorage.removeItem(KEY); localStorage.removeItem(ANCIENNE);
+    try{ localStorage.removeItem(KEY); document.querySelectorAll(".ag-atelier").forEach(a=>a.agEffacer?.()); localStorage.removeItem(ANCIENNE);
          localStorage.removeItem("seance-active:"+location.pathname); }catch(err){}
     location.reload(); }
 });

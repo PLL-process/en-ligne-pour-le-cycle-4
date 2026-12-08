@@ -73,6 +73,7 @@
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 | 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
+| 385 | L’élève complète le schéma et exécute ses choix | Pascal (07/12/2026), sur le TP de domotique | En application · [spécification et recette](docs/specifications/regle-or-385-algorigrammes.md) · clés n°343, 347 et 348 |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -43055,3 +43056,12 @@ modèle octet pour octet (la copie de travail rendue ensuite) ; l'établi a fabr
 
 **Touché (n°302)** : `_outils/objet3d/` (créé : trois outils et leur `LISEZMOI.md`), le skill
 `threejs-objet-3d-pedagogique` (§ « Les outils communs »), ce journal.
+
+
+## 07/12/2026 — Construire et exécuter les algorigrammes du cycle 4
+
+> **Règle d'or n°385 — L’élève complète le schéma et exécute ses choix.** Une séquence simple peut descendre en ligne droite. Tout test montre ses sorties Oui et Non. Une boucle ramène à la prochaine lecture ou au prochain test.
+
+Décision prise sur la carte blanche du 05/12/2026, confirmée par Pascal le 07/12 après essai du prototype du hall. La production de l’élève se fait dans les formes. Le moteur évalue les étiquettes posées et la réponse visible de l’objet. La prévision et la justification écrite gardent des fonctions distinctes. Les figures de référence et les activités de dessin autonome restent disponibles. La norme ISO et la question 6 du DNB de Polynésie 2021 sont référencées dans la [spécification](docs/specifications/regle-or-385-algorigrammes.md).
+
+Fabrication locale dans `_outils/atelier_algorigramme/`. La pose embarque le SVG, les commandes, les essais et la mise en page dans chaque page publiée. La recette vérifie les cas limites de chaque séquence, y compris les deux conventions distinctes du vent en 3e (C6.1 et C9.2). Les scénarios sont des modèles d’exercices du cours.

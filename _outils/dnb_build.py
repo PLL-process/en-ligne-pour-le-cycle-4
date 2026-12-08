@@ -344,6 +344,22 @@ def main():
     reste = re.findall(r"@@[A-Z_:a-z]+@@", src)
     assert not reste, reste
     cible = pathlib.Path(sys.argv[1])
+    # Incruster les ateliers hors ligne à côté du document de leur question, après la génération du sujet.
+    sys.path.insert(0, str(ICI / "atelier_algorigramme"))  # Résoudre l'outil depuis le dépôt, y compris sous Windows.
+    from poser import poser  # Partager la même source avec le TP de 4e.
+    def atelier(code):  # Garder le parcours QCM utilisable sans ouvrir l'entraînement.
+        return f'<details class="ag-transfert"><summary>S’entraîner sur le schéma interactif</summary><!-- atelier-algorigramme : {code} --><!-- /atelier-algorigramme --></details>'
+    for numero, code in {2:"ventilateur",8:"compter",14:"avant",17:"autotest",23:"serre",24:"nuit",26:"tri",28:"porte"}.items():  # Documents de ces exercices.
+        debut = src.index(f'id="etat-q{numero}"')  # Désigner la question d'origine.
+        suite = src.index(f'id="etat-q{numero+1}"',debut)  # Borner la recherche au seul document.
+        fin = src.find("</figure>",debut,suite)  # La figure inclut sa légende.
+        fin = fin+9 if fin>=0 else src.index("</svg>",debut,suite)+6  # SVG directement dans le bloc document.
+        src = src[:fin]+atelier(code)+src[fin:]  # Préserver l'énoncé et sa validation.
+    debut = src.index('id="ep"')  # Comparer l'abri après l'épreuve écrite.
+    corr = re.search(r'<details[^>]*class="[^"]*correction[^"]*"[^>]*>\s*<summary>.*?</summary>',src[debut:],re.S)  # Correction existante.
+    if corr:  # Certaines versions du gabarit présentent une correction distincte.
+        fin=debut+corr.end();src=src[:fin]+atelier("abri")+src[fin:]  # Respecter l'autonomie de l'épreuve.
+    src=poser(src,"entrainement_dnb_algorigrammes")  # Fonctionnement autonome après téléchargement.
     cible.write_text(src, encoding="utf-8")
     comptes = [PLACES.count(k) for k in range(4)]
     print(f"{cible.name} — {NB} exercices, {len(MANCHES)} manches + l'épreuve écrite, {len(src)} octets")
