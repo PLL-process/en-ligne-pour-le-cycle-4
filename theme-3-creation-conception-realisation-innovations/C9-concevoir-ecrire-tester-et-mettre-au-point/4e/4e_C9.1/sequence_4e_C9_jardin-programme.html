@@ -4102,7 +4102,10 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
+</head>
 <body>
 <a class="skip-link" href="#s1">Aller au contenu</a>
 <nav id="navharm" aria-label="Navigation du site">
@@ -4389,6 +4392,33 @@ body.ms details.epingle{display:none!important}
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca527ef88d4" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Pose chaque fonction dans son bloc, dans le schéma.<br>b) Pose sur chaque flèche ce qui circule.<br>c) Réponds aux deux questions sur le relais.<br>d) Explique par écrit pourquoi l'heure est une entrée alors qu'aucun capteur ne la mesure.</div>
     <div class="retenir"><b>📐 Règle d'or du schéma :</b> l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRE qui descend — le cerveau au-dessus des muscles. <br>Dans un bloc, ce qui est <b>fait</b> (un verbe) ; sous le bloc, <b>qui</b> le fait ; sur une flèche, ce qui <b>circule</b>.</div>
+
+<details class="o3d-volet" id="vue-jardin-3d-volet">
+  <summary>🔍 Explorer en 3D : jardin connecté</summary>
+  <p>Suis le tuyau du réservoir au bac. Repère ensuite la sonde plantée dans la terre et distingue la carte du relais.</p>
+  <figure class="o3d" id="vue-jardin-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/jardin_3d_modele.js" data-o3d-global="MODELE_JARDIN" data-o3d-aide="vue-jardin-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [1, 0.77, 1.75], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;bac&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;sonde&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;reservoir&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;pompe&quot;, &quot;numero&quot;: 4}, {&quot;piece&quot;: &quot;tuyau&quot;, &quot;numero&quot;: 5}, {&quot;piece&quot;: &quot;carte&quot;, &quot;numero&quot;: 6}, {&quot;piece&quot;: &quot;relais&quot;, &quot;numero&quot;: 7}]}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/jardin_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/jardin_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Jardin connecté : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-jardin-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-jardin-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Bac et terre</li>
+    <li>Sonde d’humidité (partie basse dans la terre)</li>
+    <li>Réservoir d’eau</li>
+    <li>Pompe dans le réservoir</li>
+    <li>Tuyau vers le bac</li>
+    <li>Carte programmable</li>
+    <li>Relais qui commande l’alimentation de la pompe</li>
+  </ol>
+</details>
+
     <div class="exo">
       <h4>a) Chaque constituant a sa fonction</h4>
       <p>Les constituants sont écrits sous les blocs. <br>Pose dans chaque bloc la fonction que son constituant assure. <br>Une étiquette ne va dans aucun bloc.</p>
