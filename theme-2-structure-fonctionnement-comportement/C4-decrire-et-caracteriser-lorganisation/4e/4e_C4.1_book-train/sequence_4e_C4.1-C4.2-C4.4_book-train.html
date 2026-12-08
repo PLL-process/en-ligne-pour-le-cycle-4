@@ -408,6 +408,29 @@ footer{border-top:1px dashed var(--border);color:#5b7bb8}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+#bt-atelier{margin-block:1rem}
+#bt-atelier h4{margin:.75rem 0 .45rem}
+#bt-atelier .bt-atelier-grille{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem;align-items:start}
+#bt-atelier .bt-atelier-svg{width:100%;height:auto;max-width:385px;margin:auto;background:#f2f8f8;border:1px solid #58767c;border-radius:12px;padding:.2rem}
+#bt-atelier .bt-atelier-svg text{fill:#193739;font:700 15px system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+#bt-atelier .bt-edge{fill:none;stroke:#597680;stroke-width:2.6;marker-end:url(#bt-arrow)}
+#bt-atelier .bt-plain{marker-end:none}
+#bt-atelier .bt-jonction{fill:#375661}
+#bt-atelier .bt-shape{fill:#fff;stroke:#597680;stroke-width:2.2}
+#bt-atelier .bt-question{fill:#fff4d5}
+#bt-atelier .bt-slot{fill:#dbf4ea;stroke:#096753;stroke-dasharray:6 4}
+#bt-atelier [data-bt-slot]{cursor:pointer}
+#bt-atelier [data-bt-slot]:focus-visible .bt-slot{stroke:#153de1;stroke-width:4}
+#bt-atelier .bt-actif .bt-shape{fill:#ffd995;stroke:#8b4200;stroke-width:3}
+#bt-atelier .bt-edge.bt-actif{stroke:#8b4200;stroke-width:4;stroke-dasharray:9 3}
+#bt-atelier .bt-atelier-console label{display:block;min-height:44px;padding:.25rem .4rem}
+#bt-atelier .bt-atelier-console fieldset{margin:.5rem 0;padding:.4rem;border:1px solid var(--border);border-radius:.5rem;min-width:0}
+#bt-atelier button{min-height:44px}
+#bt-atelier button:disabled{opacity:.6}
+#bt-atelier .bt-etat{border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:.35rem;padding:.65rem}
+#bt-atelier .bt-etat p{margin:0}
+@media(max-width:700px){#bt-atelier .bt-atelier-grille{grid-template-columns:minmax(0,1fr)}}
+@media print{#bt-atelier{display:none!important}}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -4222,6 +4245,57 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <h3>Activité 3.2 — Construire l'algorigramme dans draw.io <span style="font-size:.7em;font-weight:normal;opacity:.8">(~38 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.4 Programmer</strong> — lire et construire un algorigramme normalisé (niveau 2).</p>
     <div class="consigne">📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
+    <details class="guide-replie" id="bt-atelier">
+      <summary>🚃 Entraînement facultatif : complète deux branches et joue le trajet</summary>
+      <section aria-labelledby="bt-atelier-titre">
+        <h4 id="bt-atelier-titre">Faire arriver le livre au bon moment</h4>
+        <p>Pour chaque losange, choisis si la flèche qui descend correspond à <strong>Oui</strong> ou à <strong>Non</strong>. L’autre branche prend automatiquement la réponse inverse. Prédis ce que fera le wagonnet avant de lancer ton essai.</p>
+        <div class="bt-atelier-grille">
+          <svg class="bt-atelier-svg" role="group" aria-labelledby="bt-svg-titre bt-svg-desc" viewBox="0 0 370 690">
+            <title id="bt-svg-titre">Deux tests du trajet du livre à compléter</title>
+            <desc id="bt-svg-desc">Après la commande du lecteur, le premier losange teste si un wagonnet est vacant. La branche verticale charge le livre ; l’autre revient au test. Après la montée, le second losange teste l’arrivée au troisième étage. La branche verticale remet le livre ; l’autre revient à la montée.</desc>
+            <defs><marker id="bt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0H10L0 10L0 0Z" fill="#597680" /></marker></defs>
+            <path class="bt-edge" d="M205 50V70" />
+            <path class="bt-edge bt-plain" d="M205 122V140" />
+            <path class="bt-edge" d="M205 140V153" />
+            <path class="bt-edge" data-bt-track="attendre" d="M88 195H28V140H205" />
+            <path class="bt-edge" data-bt-track="charger" d="M205 237V307" />
+            <path class="bt-edge bt-plain" d="M205 350V365" />
+            <path class="bt-edge" d="M205 365V380" />
+            <path class="bt-edge" d="M205 426V454" />
+            <path class="bt-edge" data-bt-track="rouler" d="M88 498H28V365H205" />
+            <path class="bt-edge" data-bt-track="remettre" d="M205 542V614" />
+            <path class="bt-edge" d="M205 654V670" />
+            <circle class="bt-jonction" cx="205" cy="140" r="4" />
+            <circle class="bt-jonction" cx="205" cy="365" r="4" />
+            <rect class="bt-shape" x="143" y="12" width="124" height="38" rx="19" /><text x="205" y="36">DÉBUT</text>
+            <path class="bt-shape" d="M117 70H309L293 122H101Z" /><text x="205" y="91">Commande</text><text x="205" y="111">du lecteur</text>
+            <g data-bt-track="vacance"><path class="bt-shape bt-question" d="M205 153L322 195L205 237L88 195Z" /><text x="205" y="193">Wagonnet</text><text x="205" y="212">vacant ?</text></g>
+            <text data-bt-out="vacance" x="60" y="184">?</text>
+            <g role="button" tabindex="0" data-bt-slot="vacance" aria-label="Étiquette de la branche qui descend au test du wagonnet : à compléter" aria-describedby="bt-atelier-gestes"><rect class="bt-shape bt-slot" x="224" y="242" width="95" height="57" rx="8" /><text data-bt-label="vacance" x="272" y="277">Choisir</text></g>
+            <g><rect class="bt-shape" x="113" y="307" width="184" height="43"/><text x="205" y="334">Charger le livre</text></g>
+            <g><rect class="bt-shape" x="113" y="380" width="184" height="46"/><text x="205" y="409">Avancer vers le 3ᵉ</text></g>
+            <g data-bt-track="arrivee"><path class="bt-shape bt-question" d="M205 454L322 498L205 542L88 498Z" /><text x="205" y="495">Arrivé au</text><text x="205" y="516">3ᵉ étage ?</text></g>
+            <text data-bt-out="arrivee" x="60" y="487">?</text>
+            <g role="button" tabindex="0" data-bt-slot="arrivee" aria-label="Étiquette de la branche qui descend au test d’arrivée : à compléter" aria-describedby="bt-atelier-gestes"><rect class="bt-shape bt-slot" x="224" y="549" width="95" height="57" rx="8" /><text data-bt-label="arrivee" x="272" y="584">Choisir</text></g>
+            <path class="bt-shape" d="M123 614H304L287 654H106Z" /><text x="205" y="640">Livre remis au lecteur</text>
+            <rect class="bt-shape" x="143" y="670" width="124" height="18" rx="9" /><text x="205" y="684">FIN DU MODÈLE</text>
+          </svg>
+          <div class="bt-atelier-console">
+            <p id="bt-atelier-gestes">Touche une case « Choisir » ou active-la avec <kbd>Entrée</kbd> ou <kbd>Espace</kbd> pour passer de Oui à Non.</p>
+            <fieldset>
+              <legend>Quel cas veux-tu essayer ?</legend>
+              <label><input type="radio" name="bt-atelier-scenario" value="occupe" checked> Aucun wagonnet vacant</label>
+              <label><input type="radio" name="bt-atelier-scenario" value="tunnel"> Wagonnet vacant, puis livre dans le tunnel</label>
+              <label><input type="radio" name="bt-atelier-scenario" value="arrive"> Wagonnet vacant, puis arrivé au 3ᵉ étage</label>
+            </fieldset>
+            <p><button type="button" data-bt-run disabled>Jouer le trajet</button> <button type="button" data-bt-step disabled>Pas suivant</button></p>
+            <div class="bt-etat" data-bt-status role="status" aria-atomic="true"><strong data-bt-state>À compléter</strong><p data-bt-trace>Place les deux étiquettes avant de lancer un essai.</p></div>
+            <p><small>Ce modèle s’arrête après la décision observée. Le trajet complet et le retour à vide restent à représenter dans draw.io.</small></p>
+          </div>
+        </div>
+      </section>
+    </details>
     <details class="guide-replie" id="guide-drawio"><summary>🧭 Guide draw.io pas à pas (étapes A à H) — ouvre-le si tu ne sais pas faire : personne ne reste sur le quai !</summary>
 
     <p><strong>Étape A — Ouvrir draw.io</strong> (aucun compte nécessaire, aucun envoi de tes fichiers sur internet) :</p>
@@ -5989,5 +6063,81 @@ function signale(msg){
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script id="bt-atelier-modele">
+function btEvaluer(vacance, arrivee, scenario) {
+  if (!['oui','non'].includes(vacance) || !['oui','non'].includes(arrivee) ||
+      !['occupe','tunnel','arrive'].includes(scenario)) return [];
+  const libre = scenario !== 'occupe';
+  const monte = scenario === 'arrive';
+  const result = [{ track:'vacance', code:libre?'wagon libre':'wagon occupé',
+    text:'Test « Wagonnet vacant ? » → ' + (libre?'Oui.':'Non.') }];
+  const charge = vacance === (libre?'oui':'non');
+  if (!charge) return result.concat({track:'attendre', code:libre?'attente inutile':'attente',
+    text:libre?'Ton retour reboucle, même si un wagonnet est libre.':'Le wagonnet n’est pas disponible : la branche revient au test sans charger le livre.'});
+  if (!libre) return result.concat({track:'charger', code:'chargement refuse',
+    text:'Ton schéma demande un chargement sans wagonnet vacant. Dans ce modèle, le système ne peut pas charger le livre.'});
+  result.push({track:'charger', code:'livre chargé', text:'Le livre est chargé dans le wagonnet.'});
+  result.push({track:'arrivee', code:monte?'wagon au 3ᵉ étage':'wagon en déplacement',
+    text:'Test « Arrivé au 3ᵉ étage ? » → ' + (monte?'Oui.':'Non.')});
+  if (arrivee === (monte?'oui':'non')) {
+    return result.concat({track:'remettre', code:monte?'livre remis':'remise refusee',
+      text:monte?'Le wagonnet est au 3ᵉ étage : le livre est remis au lecteur.':'Ton schéma demande de remettre le livre avant l’arrivée : le livre est encore en route.'});
+  }
+  return result.concat({track:'rouler', code:monte?'relance refusee':'transit',
+    text:monte?'Le capteur confirme l’arrivée, mais ton schéma repart vers la montée au lieu de remettre le livre.':'Le wagonnet poursuit sa montée et contrôle à nouveau sa position.'});
+}
+</script>
+<script>
+(() => {
+  const box = document.getElementById('bt-atelier');
+  const get = selector => box.querySelector(selector);
+  const items = [...box.querySelectorAll('[data-bt-slot]')];
+  const choices = {vacance:null, arrivee:null};
+  const run = get('[data-bt-run]'), step = get('[data-bt-step]');
+  let trajet = [], index = 0, timer = null;
+  const labels = {oui:'Oui', non:'Non'};
+  const titres = {vacance:'du wagonnet', arrivee:'d’arrivée'};
+  const resultats = {attente:'En attente d’un wagonnet', 'attente inutile':'Attente inutile', 'chargement refuse':'Chargement impossible', transit:'En déplacement', 'remise refusee':'Remise impossible', 'relance refusee':'Retour inutile', 'livre remis':'Livre remis au lecteur'};
+  const stop = () => { if (timer !== null) clearInterval(timer); timer = null; run.textContent = 'Jouer le trajet'; };
+  const clean = () => box.querySelectorAll('.bt-actif').forEach(node => node.classList.remove('bt-actif'));
+  const ready = () => Object.values(choices).every(Boolean);
+  function reset(){
+    stop(); clean(); trajet=[]; index=0;
+    run.disabled=step.disabled=!ready();
+    get('[data-bt-state]').textContent=ready()?'Prêt à jouer':'À compléter';
+    get('[data-bt-trace]').textContent=ready()?'Prédis le résultat, puis démarre.':'Place les deux étiquettes avant de lancer un essai.';
+  }
+  for(const item of items){
+    const id=item.dataset.btSlot;
+    const change=()=>{
+      const v=choices[id]=choices[id]==='oui'?'non':'oui';
+      get('[data-bt-label="'+id+'"]').textContent=labels[v];
+      get('[data-bt-out="'+id+'"]').textContent=labels[v==='oui'?'non':'oui'];
+      item.setAttribute('aria-label','Branche qui descend au test '+titres[id]+' : '+labels[v]+'. Activer pour changer.');
+      reset();
+    };
+    item.addEventListener('click',change);
+    item.addEventListener('keydown',evt=>{if(evt.key==='Enter'||evt.key===' '){evt.preventDefault();change();}});
+  }
+  box.querySelectorAll('input[name="bt-atelier-scenario"]').forEach(input=>input.addEventListener('change',reset));
+  function next(){
+    if(!ready())return;
+    if(index>=trajet.length){
+      trajet=btEvaluer(choices.vacance,choices.arrivee,get('input[name="bt-atelier-scenario"]:checked').value);index=0;
+    }
+    const event=trajet[index++];
+    clean();get('[data-bt-track="'+event.track+'"]').classList.add('bt-actif');
+    get('[data-bt-state]').textContent=resultats[event.code]||event.code;
+    get('[data-bt-trace]').textContent=event.text;
+    if(index>=trajet.length)stop();
+  }
+  run.addEventListener('click',()=>{
+    if(timer!==null){stop();return;}
+    timer=setInterval(next,950);run.textContent='Pause';next();
+  });
+  step.addEventListener('click',()=>{stop();next();});
+  box.addEventListener('toggle',()=>{if(!box.open)stop();});
+})();
+</script>
 </body>
 </html>
