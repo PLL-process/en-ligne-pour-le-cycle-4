@@ -11,8 +11,11 @@ def fabriquer():
     a = Atelier({"ambre":"#b95d17","rouge":"#b84342","ocre":"#cab489","gris":"#9faab5","vert":"#287361",
                  "or":"#d78b2b","bleu":"#4268a4","noir":"#283447","substrat":"#d8c686"})
     p = a.piece("del")
-    p.cylindre(.137,.234,(-.85,0,.40),"rouge")
-    p.sphere(.137,(-.85,0,.517),"rouge",aplati=.95)
+    # Profil de l'enveloppe visible ; l'intérieur est laissé lisible pour la maquette de coupe.
+    angles = [tau*i/48 for i in range(12)]
+    profil = [(.137,-.234)] + [(.137*cos(t), .137*sin(t)) for t in angles]
+    profil += [(.123*cos(t), .123*sin(t)) for t in reversed(angles)] + [(.123,-.234)]
+    p.tour(profil,(-.85,0,.517),"rouge",segments=24)
     a.repere("del",(-.98,-.10,.44))
     p = a.piece("del_interne")
     p.boite((.11,.043,.037),(-.83,0,.399),"gris")
@@ -21,9 +24,9 @@ def fabriquer():
         p.cylindre(.016,z*1.6,(x,0,z),"gris",segments=12)
     p.tube([(-.90,0,.359),(-.882,0,.459),(-.843,0,.478),(-.82,0,.438)],.007,"or")
     p = a.piece("resistance")
-    p.cylindre(.114,.40,(-.28,0,.40),"ocre",axe="X")
+    p.tour([(.086,-.20),(.114,-.20),(.114,.20),(.086,.20)],(-.28,0,.40),"ocre",axe="X",segments=24)
     for x,c in [(-.421,"ambre"),(-.363,"noir"),(-.305,"rouge"),(-.125,"or")]:
-        p.cylindre(.116,.025,(x,0,.40),c,axe="X")
+        p.tour([(.114,-.0125),(.116,-.0125),(.116,.0125),(.114,.0125)],(x,0,.40),c,axe="X",segments=24)
     a.repere("resistance",(-.30,-.116,.41))
     p = a.piece("resistance_interne")
     p.cylindre(.066,.371,(-.28,0,.40),"substrat",axe="X")

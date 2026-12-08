@@ -16,7 +16,11 @@ def lampadaire(A):
     b=B("bloc_led"); b.boite((.38,.25,.084),(.70,0,2.118),"coque",.014)
     b.boite((.27,.17,.025),(.73,0,2.062),"clair",.006); C("bloc_led",(.78,-.105,2.06))
     b=B("detecteur"); b.sphere(.050,(.522,0,2.041),"vert",aplati=.55); C("detecteur",(.52,-.041,2.018))
-    b=B("coffret"); b.boite((.36,.28,.62),(0,0,.58),"coque",.014); C("coffret",(.07,-.147,.73))
+    b=B("coffret")
+    for x in (-.171,.171): b.boite((.018,.28,.62),(x,0,.58),"coque")
+    for y in (-.131,.131): b.boite((.324,.018,.62),(0,y,.58),"coque")
+    for z in (.279,.881): b.boite((.324,.244,.018),(0,0,z),"coque")
+    C("coffret",(.07,-.147,.73))
     b=B("batterie"); b.boite((.19,.13,.25),(-.052,0,.525),"rouge",.009); C("batterie",(-.067,-.072,.52))
 
 
