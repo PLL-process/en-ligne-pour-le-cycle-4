@@ -2758,6 +2758,8 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3171,6 +3173,30 @@ body.ms details.epingle{display:none!important}
         <li>Regarde les pièces qui sortent du coffret.</li>
         <li>Cherche chaque numéro dans la liste sous la figure.</li>
       </ol>
+
+<details class="o3d-volet" id="vue-station-3d-volet">
+  <summary>🔍 Explorer en 3D : station d’alerte cyclonique</summary>
+  <p>Tourne autour du mât. Retrouve l’anémomètre qui mesure la vitesse du vent, puis la girouette qui indique sa direction. Ils ne mesurent pas la même chose.</p>
+  <figure class="o3d" id="vue-station-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/station_3d_modele.js" data-o3d-global="MODELE_STATION" data-o3d-aide="vue-station-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [0.75, 0.34, 1.6], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;anemometre&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;girouette&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;mat&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;boitier&quot;, &quot;numero&quot;: 4}]}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/station_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/station_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Station d’alerte cyclonique : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-station-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-station-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Anémomètre à coupelles : vitesse du vent</li>
+    <li>Girouette : direction du vent</li>
+    <li>Mât qui élève les capteurs</li>
+    <li>Boîtier qui protège l’électronique</li>
+  </ol>
+</details>
+
       <p class="fig-station-lien">📱 Sur un téléphone, la figure s'ouvre en grand, sur sa page&nbsp;: <br><a href="station_en_pieces.html" target="_blank" rel="noopener">🔍 La station pièce par pièce</a>.</p>
       <iframe class="fig-station-iso" src="station_en_pieces.html" loading="lazy"
         title="La station d'alerte du collège, pièce par pièce : figure à manipuler"></iframe>
