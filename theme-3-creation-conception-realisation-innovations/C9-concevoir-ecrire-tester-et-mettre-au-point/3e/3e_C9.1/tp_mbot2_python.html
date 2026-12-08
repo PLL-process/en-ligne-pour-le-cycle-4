@@ -2002,6 +2002,8 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 })();
 </script>
 <!-- essai-predit v1 : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 </head>
   
 <!-- ===================== Fin SECTION 1 — HEAD + CSS ===================== -->
@@ -2563,6 +2565,30 @@ while True:
     <br>1. Regarde comment le capteur à ultrasons trouve ce nombre.
     <br>2. Puis change le seuil du programme, sans bouger le mur.
     <br>Avant chaque essai, prévois. Ensuite, avance pas à pas.</p>
+
+<details class="o3d-volet" id="vue-mbot-3d-volet">
+  <summary>🔍 Explorer en 3D : robot mbot2</summary>
+  <p>Tourne le robot et regarde sa face avant : les deux ouvertures du capteur à ultrasons servent à l’émission et à la réception. Repère ensuite qui mesure et qui commande les moteurs.</p>
+  <figure class="o3d" id="vue-mbot-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/mbot_3d_modele.js" data-o3d-global="MODELE_MBOT" data-o3d-aide="vue-mbot-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [1, 0.65, 1.78], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;capteur&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;cyberpi&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;carte_mbot2&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;moteurs&quot;, &quot;numero&quot;: 4}]}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/mbot_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/mbot_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Robot mBot2 : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-mbot-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-mbot-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Capteur à ultrasons : émission et réception</li>
+    <li>CyberPi : exécute le programme</li>
+    <li>Carte mBot2 : interface avec les moteurs</li>
+    <li>Moteurs des roues</li>
+  </ol>
+</details>
+
     <figure class="ep" id="ep-mbot-echo">
       <figcaption class="ep-titre">🔬 Un robot, un mur à 20&nbsp;cm, et le son qui fait l'aller-retour</figcaption>
       <div class="ep-scene">
