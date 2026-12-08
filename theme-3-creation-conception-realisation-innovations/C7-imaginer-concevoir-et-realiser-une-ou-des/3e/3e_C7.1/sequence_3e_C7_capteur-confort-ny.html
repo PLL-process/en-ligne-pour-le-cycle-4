@@ -5310,5 +5310,26 @@ get('run').addEventListener('click',()=>{
 });
 })();
 </script>
+<!-- Les liens directs vers les schémas sont relus une fois l’onglet restauré par la page. -->
+<script>
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  if (!document.body.classList.contains("ms")) return;
+  const dessins = new Map(Object.entries({"cf-python-algo":"#cf-python-dessin","confort-algo":"#confort-algo svg"}));
+  let ancre; try { ancre = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const dessin = dessins.get(ancre);
+  if (!dessin) return;
+  const figure = document.querySelector(dessin);
+  if (!figure || figure.getClientRects().length) return;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    if (figure.getClientRects().length) {
+      const repere = document.getElementById(ancre);
+      const prochain = repere && repere.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (prochain ? repere : figure).scrollIntoView({block:"start"});
+      window.scrollBy(0, -((document.querySelector(".ms-tete")?.getBoundingClientRect().height || 0) + 52));
+    }
+  });
+}));
+</script>
 </body>
 </html>
