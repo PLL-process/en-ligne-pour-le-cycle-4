@@ -365,8 +365,10 @@ def boucle_choix(ident, titre, lecture, question, oui, non, desc, attente=False)
 
 def chaine(ident, titre, desc, lecture, tests, dernier=None, boucle=True, note_dernier=None):
     """Serre (23) et tri (26) : des tests en cascade ; chaque « oui » commande une action à droite."""
-    s = Schema(ident, 480, titre, desc)
-    cx, xb = 134, 460
+    # La serre a besoin d’un couloir de retour à gauche, hors des formes.
+    marge = 30 if boucle else 0
+    s = Schema(ident, 480 + marge, titre, desc)
+    cx, xb = 134 + marge, 460 + marge
     d = s.term(cx, 16, 130, 40, "DÉBUT")
     j = 84
     if boucle:
@@ -382,19 +384,26 @@ def chaine(ident, titre, desc, lecture, tests, dernier=None, boucle=True, note_d
     y = l["bot"] + 28
     s.fl((cx, l["bot"]), (cx, y))
     bus = None
+    bus_suivant = None
     for i, (question, action) in enumerate(tests):
         q = s.dec(cx, y, 88, 48, question)
         nl = action.count("\n") + 1
         h = 30 + LH * nl
-        a = s.io(338, q["cy"] - h / 2, 160, h, action)
+        a = s.io(338 + marge, q["cy"] - h / 2, 160, h, action)
         s.fl((q["r"], q["cy"]), (a["l"], q["cy"]))
         s.lbl((q["r"] + a["l"]) / 2, q["cy"] - 15, "oui", "oui")
         if bus is None:
-            s.fl((a["r"], q["cy"]), (xb, q["cy"]), pointe=False)
+            if boucle:
+                s.fl((a["r"], q["cy"]), (xb - 6, q["cy"]))
+                s.fl((xb - 6, q["cy"]), (xb, q["cy"]), pointe=False)
+            else:
+                s.fl((a["r"], q["cy"]), (xb, q["cy"]), pointe=False)
             bus = q["cy"]
         else:
             s.fl((a["r"], q["cy"]), (xb - 6, q["cy"]))
             s.point(xb, q["cy"])
+            if bus_suivant is None:
+                bus_suivant = q["cy"]
         y = q["bot"] + 34
         s.lbl(cx + 13, q["bot"] + 17, "non", "non", "start")
         if i < len(tests) - 1:
@@ -408,14 +417,25 @@ def chaine(ident, titre, desc, lecture, tests, dernier=None, boucle=True, note_d
         s.fl((cx, z["bot"]), (cx, jb), pointe=False)
     else:
         jb = dernier_bas + (104 if note_dernier else 40)
-        s.fl((cx, dernier_bas), (cx, jb), pointe=False)
+        if boucle:
+            s.fl((cx, dernier_bas), (cx, jb - 6))
+            s.fl((cx, jb - 6), (cx, jb), pointe=False)
+        else:
+            s.fl((cx, dernier_bas), (cx, jb), pointe=False)
         if note_dernier:
             s.lbl(cx + 12, dernier_bas + 62, note_dernier, "note", "start")
-    s.fl((xb, bus), (xb, jb), (cx + 6, jb))
+    if boucle and bus_suivant is not None:
+        bas = (bus + bus_suivant) / 2
+        s.fl((xb, bus), (xb, bas))
+        s.fl((xb, bas), (xb, jb), (cx + 6, jb))
+    else:
+        s.fl((xb, bus), (xb, jb), (cx + 6, jb))
     s.point(cx, jb)
     if boucle:
         yr = jb + 30
-        s.fl((cx, jb), (cx, yr), (18, yr), (18, j), (cx - 6, j))
+        haut = (yr + j) / 2
+        s.fl((cx, jb), (cx, yr), (18, yr), (18, haut))
+        s.fl((18, haut), (18, j), (cx - 6, j))
         s.lbl(30, yr - 14, "on recommence", "sous", "start")
         s.h = yr + 20
     else:
