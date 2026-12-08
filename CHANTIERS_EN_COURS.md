@@ -37,7 +37,8 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | mBot2 Pascal (08/12) | Algorigramme A7 et lecture chronométrée du TP Python | fable/theme-3/mbot2-algorigramme | Réservation libérée | fini (#1152 fusionnée) |
 | Lampadaire Pascal (08/12) | Rétablissement mBot2 et algorigramme existant en 5e C6.1 | fable/theme-2/atelier-lampadaire-5e | Activité de la séance 2, hors 3D | en cours |
 | Sentinelle du Continuum (08/12) | Entraînement DNB de 3e : tracés et auto-test interactif | `dot/theme-2/algorigrammes-dnb` | `entrainement_dnb_algorigrammes.html`, `_outils/dnb_build.py`, `_outils/dnb_schemas.py` | fini (#1154 fusionnée) |
-| Sentinelle du Continuum (08/12) | Rangement 5e : algorigramme et voyant | `dot/theme-3/atelier-rangement` | `sequence_5e_C7_mini-projet-objet.html`, activité 3a | en cours |
-| Sentinelle du Continuum (08/12) | Capteur de confort 3e : algorigramme et voyant | `dot/theme-3/atelier-capteur-confort` | `sequence_3e_C7_capteur-confort-ny.html`, activité 3a | en cours |
-| Sentinelle du Continuum (08/12) | Book Train 4e : entraînement avant la production draw.io | `dot/theme-2/atelier-book-train` | `sequence_4e_C4.1-C4.2-C4.4_book-train.html`, séance 3 | en cours |
-| Sentinelle du Continuum (08/12) | Jardin 4e C6.1 : tracés et essais à deux seuils | `dot/theme-2/atelier-jardin-ajuster` | `sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html`, séance 1 | en cours |
+| Sentinelle du Continuum (08/12) | Rangement 5e : algorigramme et voyant | `dot/theme-3/atelier-rangement` | `sequence_5e_C7_mini-projet-objet.html`, activité 3a | fini (#1155 fusionnée) |
+| Sentinelle du Continuum (08/12) | Capteur de confort 3e : algorigramme et voyant | `dot/theme-3/atelier-capteur-confort` | `sequence_3e_C7_capteur-confort-ny.html`, activité 3a | fini (#1156 fusionnée) |
+| Sentinelle du Continuum (08/12) | Book Train 4e : entraînement avant la production draw.io | `dot/theme-2/atelier-book-train` | `sequence_4e_C4.1-C4.2-C4.4_book-train.html`, séance 3 | fini (#1158 fusionnée) |
+| Sentinelle du Continuum (08/12) | Jardin 4e C6.1 : tracés et essais à deux seuils | `dot/theme-2/atelier-jardin-ajuster` | `sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html`, séance 1 | fini (#1157 fusionnée) |
+| Sentinelle du Continuum (08/12) | DNB 3e : exercice 26 et défi de maîtrise inédit, questions conservées | `dot/theme-2/atelier-tri-dnb` | `entrainement_dnb_algorigrammes.html`, `_outils/dnb_build.py` | en cours |
