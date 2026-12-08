@@ -2736,6 +2736,10 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   décalées vers la droite sont à l'intérieur de la boucle ou du test.</div>
 
   <div class="exo">
+    <aside aria-labelledby="e3_source_titre" style="border:1px solid var(--border,#5e7289);border-radius:.5rem;padding:.7rem;margin:0 0 .85rem">
+      <b id="e3_source_titre">Ton algorigramme de l’activité 2, sous les yeux</b>
+      <p id="e3_source_production" style="margin:.45rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere">Si tu as travaillé sur papier, garde ton propre dessin à côté de toi. Ta rédaction en ligne s’affiche ici quand elle est renseignée.</p>
+    </aside>
     <fieldset class="qcm-groupe" id="e3_a">
   <legend>Quel rang d'exécution, de 1 à 8, donnes-tu à cette ligne ?<br>&nbsp;&nbsp;&nbsp;&nbsp;<code>defauts = defauts + 1</code> <span style="color:var(--sub);font-size:.85em">(dans le SI, dans la boucle)</span></legend>
   <div class="qcm-option"><input type="radio" name="e3_a" id="e3_a__1" value="1"><label for="e3_a__1">1</label></div>
@@ -3516,6 +3520,14 @@ $("btnEssentiel").addEventListener("click", ()=>{
 
 /* ══════ Init ══════ */
 restore();
+{
+  const source = $("e2_prod");
+  const copie = $("e3_source_production");
+  const attente = copie.textContent;
+  const synchroniser = () => { copie.textContent = source.value.trim() ? source.value : attente; };
+  source.addEventListener("input", synchroniser);
+  synchroniser();
+}
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
 majEssentiel(); majProgress(); majHyp();
 
