@@ -613,6 +613,43 @@ await ctx.close();
       && x.d.every((t, i) => i === x.r ? (typeof t === "string" && t.trim() === "") : plein(t)))).length;
     return { n: q.length, rep, sansExp, sansQuatre, sansRefutation };
   }, fs.readFileSync(path.join(LOT, CFG.qcm), "utf8"));
+  // Chaque question qui parle de « cet algorigramme » déplie un vrai document.
+  {
+    const mobile = await nav.newContext({viewport:{width:390,height:844},offline:true});
+    const p = await mobile.newPage();
+    await p.goto(url(CFG.qcm));
+    const banque = await p.evaluate(() => QUESTIONS.map(q => q.n));
+    const qnum = n => banque.indexOf(n) + 1;
+    const noms = ["Le losange", "Lire le capteur", "La flèche qui remonte"];
+    const rendus = [];
+    for (const n of noms) {
+      await p.locator('#grille button[aria-label="Question '+qnum(n)+'"]').click();
+      const img = p.locator('#qImg');
+      rendus.push(await img.isVisible() && await img.evaluate(n => n.complete && n.naturalWidth > 0) &&
+          (await img.boundingBox()).width >= 280);
+    }
+    ok("QCM : les trois questions sur l’algorigramme affichent le document hors ligne à 390 px", rendus.every(Boolean), rendus.join(", "));
+    await p.locator('#grille button[aria-label="Question '+qnum("Lire le capteur")+'"]').click();
+    const choix = p.locator("#qOptions .option").filter({hasText:"un parallélogramme"});
+    if (await choix.count()) {
+      await choix.click(); await p.locator("#btnValider").click();
+    }
+    ok("QCM : le parallélogramme est la réponse validée pour la lecture du capteur",
+       await p.locator("#qOptions .bonne").count() === 1 &&
+       /parallélogramme/.test(await p.locator("#qOptions .bonne").textContent()));
+    await p.evaluate(({a,b}) => {
+      const o=JSON.parse(localStorage.getItem(KEY) || "{}");
+      o.reponses=Array(QUESTIONS.length).fill(null); o.validees=o.reponses.map(()=>false); o.premiers=o.reponses.slice();
+      for(const i of [a,b]){o.reponses[i]=3; o.validees[i]=true; o.premiers[i]=3;}
+      delete o.schemaHallRev; localStorage.setItem(KEY,JSON.stringify(o));
+    },{a:qnum("Lire le capteur")-1,b:qnum("Le losange")-1});
+    await p.reload();
+    ok("QCM : une ancienne copie ne reprend que l’item dont la réponse a changé", await p.evaluate(({a,b}) =>
+      !etat.validees[a] && etat.reponses[a] === null && premiersEssais()[a] === null &&
+      etat.validees[b] && etat.reponses[b] === 3 && premiersEssais()[b] === 3,
+      {a:qnum("Lire le capteur")-1,b:qnum("Le losange")-1}));
+    await mobile.close();
+  }
   if (meta) {
     ok("QCM : le tableau des questions est lisible et chargé", meta.n > 0, meta.n + " questions");
     ok("QCM : chaque question a 4 propositions", meta.sansQuatre === 0, meta.sansQuatre + " anomalies");
