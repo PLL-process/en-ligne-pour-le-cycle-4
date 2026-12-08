@@ -430,7 +430,15 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 #bt-atelier .bt-etat{border:1px solid var(--border);border-left:4px solid var(--hl);border-radius:.35rem;padding:.65rem}
 #bt-atelier .bt-etat p{margin:0}
 @media(max-width:700px){#bt-atelier .bt-atelier-grille{grid-template-columns:minmax(0,1fr)}}
-@media print{#bt-atelier{display:none!important}}
+@media print{
+ #bt-atelier{break-inside:avoid}
+ #bt-atelier .bt-atelier-grille{display:block}
+ #bt-atelier .bt-atelier-svg{max-height:122mm;width:auto;max-width:100%;display:block}
+ #bt-atelier .bt-atelier-console,#bt-atelier .bt-atelier-ecran,
+ #bt-atelier [data-bt-label],#bt-atelier [data-bt-out]{display:none!important}
+ #bt-atelier .bt-actif .bt-shape{fill:#fff;stroke:#597680}
+ #bt-atelier .bt-edge.bt-actif{stroke:#597680;stroke-width:2.6;stroke-dasharray:none}
+}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -4244,14 +4252,11 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 3.2 — Construire l'algorigramme dans draw.io <span style="font-size:.7em;font-weight:normal;opacity:.8">(~38 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.4 Programmer</strong> — lire et construire un algorigramme normalisé (niveau 2).</p>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
-    <details class="guide-replie" id="bt-atelier">
-      <summary>🚃 Entraînement facultatif : complète deux branches et joue le trajet</summary>
-      <section aria-labelledby="bt-atelier-titre">
-        <h4 id="bt-atelier-titre">Faire arriver le livre au bon moment</h4>
-        <p>Pour chaque losange, choisis si la flèche qui descend correspond à <strong>Oui</strong> ou à <strong>Non</strong>. L’autre branche prend automatiquement la réponse inverse. Prédis ce que fera le wagonnet avant de lancer ton essai.</p>
+    <section id="bt-atelier" aria-labelledby="bt-atelier-titre">
+        <h4 id="bt-atelier-titre">🚃 Avant draw.io : deux branches à compléter (facultatif)</h4>
+        <p>Pour chaque losange, indique <strong>Oui</strong> ou <strong>Non</strong> sur la flèche qui descend. L’autre branche reçoit l’étiquette inverse. <span class="bt-atelier-ecran">Prédis le trajet avant de lancer ton essai.</span></p>
         <div class="bt-atelier-grille">
-          <svg class="bt-atelier-svg" role="group" aria-labelledby="bt-svg-titre bt-svg-desc" viewBox="0 0 370 690">
+          <svg class="bt-atelier-svg" data-loupe="non" role="group" aria-labelledby="bt-svg-titre bt-svg-desc" viewBox="0 0 370 690">
             <title id="bt-svg-titre">Deux tests du trajet du livre à compléter</title>
             <desc id="bt-svg-desc">Après la commande du lecteur, le premier losange teste si un wagonnet est vacant. La branche verticale charge le livre ; l’autre revient au test. Après la montée, le second losange teste l’arrivée au troisième étage. La branche verticale remet le livre ; l’autre revient à la montée.</desc>
             <defs><marker id="bt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0H10L0 10L0 0Z" fill="#597680" /></marker></defs>
@@ -4294,8 +4299,8 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
             <p><small>Ce modèle s’arrête après la décision observée. Le trajet complet et le retour à vide restent à représenter dans draw.io.</small></p>
           </div>
         </div>
-      </section>
-    </details>
+    </section>
+    <div class="consigne">📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
     <details class="guide-replie" id="guide-drawio"><summary>🧭 Guide draw.io pas à pas (étapes A à H) — ouvre-le si tu ne sais pas faire : personne ne reste sur le quai !</summary>
 
     <p><strong>Étape A — Ouvrir draw.io</strong> (aucun compte nécessaire, aucun envoi de tes fichiers sur internet) :</p>
