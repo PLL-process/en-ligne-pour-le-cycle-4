@@ -499,6 +499,12 @@ def main():
         assert k in src, k
         src = src.replace(k, v)
     src = src.replace("</head>", "<style id=\"dnb17-style\">" + AUTO_TEST_STYLE + "</style>\n</head>", 1)
+    lien = (
+        '<p class="sous"><a href="atelier_toulouse_algorigrammes.html">'
+        '🧩 Atelier complémentaire : algorigrammes et tableaux, 9 situations</a>'
+        ' · avec jumeaux numériques, sans effet sur la note.</p>\n'
+    )
+    src = src.replace('<div class="badges">', lien + '<div class="badges">', 1)
     reste = re.findall(r"@@[A-Z_:a-z]+@@", src)
     assert not reste, reste
     cible = pathlib.Path(sys.argv[1])

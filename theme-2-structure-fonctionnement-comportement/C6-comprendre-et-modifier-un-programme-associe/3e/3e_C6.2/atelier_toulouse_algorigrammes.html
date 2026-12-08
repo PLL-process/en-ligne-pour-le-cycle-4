@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier logique · Le schéma à l’épreuve</title>
+<style>
+:root{color-scheme:light;--ink:#173246;--body:#273f50;--sea:#09695e;--deep:#102c40;--line:#c6d6d5;--paper:#fbfcf8;--gold:#ffdf8d;--ring:#1d5296;background:#edf3f2;color:var(--ink);font:1rem/1.53 system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}body{margin:0}a{color:var(--sea)}[hidden]{display:none!important}.frame{max-width:1390px;margin:auto;padding-inline:clamp(12px,4vw,48px)}
+.hero{background:var(--deep);color:#fff;padding-block:22px 26px;border-bottom:5px solid #26a68a}.hero a{color:#b9efe1}.hero p{margin-block:5px 0}.eyebrow{font-weight:760;letter-spacing:.07em;color:#9be2d5;text-transform:uppercase;font-size:.78rem}
+h1,h2,h3{line-height:1.13;margin:.1em 0 .45em}h1{font-size:clamp(2rem,4.7vw,3.8rem);letter-spacing:-.05em}h2{font-size:clamp(1.43rem,2.4vw,2.1rem);letter-spacing:-.03em}h3{font-size:1.12rem}
+.controls{margin:14px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px}
+button,input,select{font:inherit;color:var(--ink);max-width:100%}button,select{min-height:44px;background:white;border:1px solid #789591;border-radius:8px;padding:7px 10px}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+button[aria-pressed=true],button.primary{color:white;background:var(--sea);border-color:var(--sea)}:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.label{display:block;font-weight:720;margin-bottom:4px}.controls select{width:100%;min-width:0}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.controls .row button{flex:1}
+.caseintro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 0 14px}.caseintro p{margin:0;max-width:86ch}.pill{display:inline-block;border:1px solid #a7c7c1;border-radius:999px;padding:2px 9px;background:#eff8f2;font-size:.86rem;color:#164e48;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(9px,1.5vw,17px);min-width:0}.card p{margin:.25em 0 .8em}.card.is-source{background:#f8fbf8}.work-label{margin-bottom:5px;font-weight:730;font-size:.78rem;color:var(--sea);letter-spacing:.06em;text-transform:uppercase}
+.graph-scroll{overflow:auto;max-height:620px;border:1px solid #dce5e1;border-radius:8px;background:#f8fbfa}.graph-scroll svg{display:block;min-width:440px;width:100%;height:auto}.shape{fill:#fff;stroke:#215467;stroke-width:2}.test-shape{fill:#fff3cf}.io-shape{fill:#e3f6ec}.slot-outline{stroke-dasharray:6 4}.edge{fill:none;stroke:#526d7d;stroke-width:2;marker-end:url(#fl)}.junction{fill:#315265}.edge.active{stroke:#9b400e;stroke-width:4;stroke-dasharray:8 3;marker-end:url(#fa)}.edge.merge{marker-end:none}.edge.active.merge{marker-end:none}.edge-label{font-size:13px;font-weight:800;fill:#253d50;paint-order:stroke;stroke:#f8fbfa;stroke-width:4;stroke-linejoin:round}.node-group text{fill:#153344;text-anchor:middle;font-weight:630;pointer-events:none}.node-group[role=button]{cursor:pointer}.node-group:focus-visible .shape,.node-group.active .shape{stroke:#a24a11;stroke-width:4;fill:#ffe6bb}.node-code{font-size:12px;fill:#365b72!important}.small{font-size:.875rem;color:var(--body)}
+.table-scroll{overflow:auto}.sheet{width:100%;border-collapse:collapse;font-size:.91rem}.sheet th,.sheet td{padding:7px 5px;text-align:left;border-bottom:1px solid #dce6e3;vertical-align:top}.sheet th{font-weight:760}.sheet td:first-child{width:29%;font-weight:650}.cell{width:100%;text-align:left;color:#164d58}.cell.is-empty{border-style:dashed}.active-row{background:#fff0ca}.routes{font-size:.83rem;color:#405c6a;display:block;padding-top:3px}
+.scene svg{display:block;width:100%;height:auto;border-radius:8px}.presets,.field-grid{margin:.4em 0 0}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.field-grid label{display:flex;gap:8px;align-items:center;min-height:44px;min-width:0;flex-wrap:wrap;overflow-wrap:anywhere}.field-grid input[type=checkbox]{width:19px;height:19px;accent-color:var(--sea);flex:none}.field-grid input[type=number]{width:99px;max-width:100%;min-height:44px;border:1px solid #789591;border-radius:8px;padding:3px 6px}.field-grid label:has(select){grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}.scriptless{color:#802900}
+.twin-actions{margin-top:8px}.twin-actions button{flex:auto}.status{border-left:4px solid #087063;background:#edf6f1;padding:8px;min-height:50px;margin-top:8px}.log{max-height:175px;overflow:auto;padding-left:23px;margin:.3em 0}.log li{margin:.15em 0}.feedback{background:#fcf2d5;border-left:4px solid #97610d;padding:8px;margin:.55em 0;font-weight:650}.hints{margin:15px 0}.hints summary{font-weight:700;cursor:pointer}.copy{margin:18px 0 26px;color:#375469;font-size:.87rem}
+dialog{max-width:min(95vw,500px);border:1px solid var(--line);border-radius:15px;padding:16px;background:white;color:var(--ink)}dialog::backdrop{background:#0d293e9c}.palette{display:grid;gap:6px;max-height:55vh;overflow:auto;margin-block:8px}.palette button{text-align:left}.palette button[aria-pressed=true]{color:white}
+@media(max-width:1160px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.twin{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}.twin h3,.twin>.work-label{grid-column:span 2}.twin .scene{grid-row:span 2}}
+@media(max-width:690px){.controls,.grid,.caseintro,.twin{display:block}.grid .card,.controls>div{margin-bottom:8px}.twin .scene{margin-bottom:7px}.graph-scroll{max-height:530px}.mode-description{margin-top:4px}.controls .row button{font-size:.9rem}.caseintro .pill{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{body{background:white;color:black}.hero{background:white;color:black;border-bottom:1px solid #111;padding:0}.hero a,.eyebrow{color:black}.frame{padding:0}.controls,.twin,.checks,.hints,dialog,.mininav{display:none!important}.grid{display:block}.card{border:0}.graph-scroll{max-height:none;overflow:visible}.graph-scroll svg{min-width:0;width:115mm;margin:auto}.edge{stroke:#333!important}.node-group text{fill:#111}.caseintro{display:block}.sheet{font-size:11pt}.print-only{display:block!important}}
+.print-only{display:none}
+</style></head>
+<body><header class="hero"><div class="frame"><p class="mininav"><a href="https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/entrainement_dnb_algorigrammes.html">← Entraînement DNB</a></p><p class="eyebrow">Cycle 4 · Technologie · S’entraîner pour le DNB</p><h1>Le schéma à l’épreuve</h1><p>Neuf situations, deux façons de les résoudre. Construis, prédis, puis observe ce que ton programme fait réellement.</p></div></header>
+<main class="frame">
+ <noscript><p class="scriptless">Active JavaScript pour faire fonctionner le jumeau. Le corrigé d’origine reste disponible par le lien en bas de page.</p></noscript>
+ <nav class="controls" aria-label="Choisir le travail">
+  <div><label class="label" for="case">Situation</label><select id="case"></select></div>
+  <div><span class="label">Sens de travail</span><div class="row"><button id="mode-graph" type="button" aria-pressed="true">Tableau → Schéma</button><button id="mode-table" type="button" aria-pressed="false">Schéma → Tableau</button></div></div>
+ </nav>
+ <section class="caseintro" aria-labelledby="titre"><div><h2 id="titre"></h2><p id="brief"></p></div><a id="page-link" class="pill" href="#sources">Source</a></section>
+ <div class="grid">
+  <section class="card" id="graph-card" aria-labelledby="titre-graph"><div class="work-label" id="graph-label">Construction</div><h3 id="titre-graph">Algorigramme</h3><div id="graph" class="graph-scroll" tabindex="0" role="region" aria-label="Schéma, défilement si nécessaire"></div><p class="small" id="graph-help"></p></section>
+  <section class="card" id="table-card" aria-labelledby="titre-table"><div class="work-label" id="table-label">Document de départ</div><h3 id="titre-table">Événements et actions</h3><div id="table" class="table-scroll"></div></section>
+  <section class="card twin" aria-labelledby="titre-twin"><div class="work-label">Banc d’essai</div><h3 id="titre-twin">Jumeau numérique</h3>
+   <div id="scene" class="scene"></div>
+   <div><div class="row presets" id="presets" aria-label="Cas d’essai"></div><div class="field-grid" id="fields" role="group" aria-label="Entrées du système"></div>
+   <label class="small row" for="acc"><input type="checkbox" id="acc"> Temps accéléré ×60 (attentes uniquement)</label>
+   <div class="row twin-actions"><button type="button" class="primary" id="play">Jouer</button><button type="button" id="step">Pas suivant</button><button type="button" id="reset">Nouvel essai</button></div></div>
+   <div><p class="status" id="status" role="status">Choisis les éléments à compléter avant de lancer un essai.</p><details><summary>Journal des instructions</summary><ol id="log" class="log"></ol></details></div>
+  </section>
+ </div>
+ <div class="row checks"><button id="check" type="button">Vérifier ma construction</button><button id="clear" type="button">Repartir d’une fiche vierge</button><button id="print" type="button">Imprimer une fiche vierge</button></div>
+ <p class="feedback" id="feedback" role="status" hidden></p>
+ <details class="hints"><summary>Un indice, puis la démarche</summary><p id="hint"></p><p>Lis le repère du premier bloc. Pour chaque question, annonce à voix basse « Oui » ou « Non », puis suis une seule flèche. Compare ta prédiction à l’état affiché. Change une seule réponse et refais le même essai.</p></details>
+ <p class="print-only">Prédis deux résultats, dont un cas limite. Justifie-les en écrivant les réponses Oui/Non suivies et la commande finale.</p>
+ <footer id="sources" class="copy">Scénarios adaptés de <a href="https://pedagogie.ac-toulouse.fr/sii/sites/default/files/ressources/ressources-eleves/programmation/exo-logique-niv2-correction.pdf">N. Tourreau et P. Pujades, exercices de logique niveau 2, académie de Toulouse, novembre 2017</a>. Textes, schémas, illustrations et simulations redessinés pour cet atelier. Les jumeaux sont des modèles d’apprentissage, pas des dispositifs réels.</footer>
+</main>
+<dialog id="picker" aria-labelledby="pick-title"><h3 id="pick-title">Choisir un bloc</h3><div id="choices" class="palette"></div><button type="button" id="picker-close">Fermer</button></dialog>
+<script id="data">(()=>{'use strict';
+const C=window.toulouseCases??=[];
+const B=(key,label,value=false)=>({key,label,type:'bool',value});
+const N=(key,label,value,min,max,step=1)=>({key,label,type:'number',value,min,max,step});
+const I=(id,label,next,run)=>({id,kind:'input',label,next,run});
+const A=(id,label,next,run)=>({id,kind:'action',label,next,run});
+const T=(id,label,yes,no,run)=>({id,kind:'test',label,yes,no,run});
+const P=(name,values,expected)=>({name,values,expected});
+C.push({id:'radar-vitesse',title:'Radar : le seuil de 90',theme:'radar',pages:1,pauseAt:'read',pauseFrom:['over','send'],distractors:{over:[{id:'seuil-inclusif',kind:'test',label:'Véhicule à 90 km/h ou plus ?',run:s=>s.vehicle&&s.speed>=90}]},brief:'Construis un cycle qui n’envoie un relevé qu’en cas de dépassement strict de 90 km/h.',fields:[B('vehicle','Véhicule présent',true),N('speed','Vitesse du véhicule (km/h)',90,0,180)],scenes:{vehicle:false,speed:0,plate:false,flash:false,sent:false},nodes:[I('read','Relever la présence et la vitesse','over',(s,e)=>{s.vehicle=e.vehicle;s.speed=+e.speed;s.plate=s.flash=s.sent=false;}),T('over','Véhicule détecté au-delà de 90 km/h ?','prepare','read',s=>s.vehicle&&s.speed>90),A('prepare','Préparer l’acquisition de la plaque','flash',s=>{s.plate=true;}),A('flash','Déclencher le flash','send',s=>{s.flash=true;}),A('send','Transmettre le relevé au poste central','read',s=>{s.sent=s.plate&&s.flash;})],presets:[P('89 km/h',{vehicle:true,speed:89},{plate:false,flash:false,sent:false}),P('90 km/h',{vehicle:true,speed:90},{plate:false,flash:false,sent:false}),P('91 km/h',{vehicle:true,speed:91},{plate:true,flash:true,sent:true}),P('Voie vide',{vehicle:false,speed:91},{plate:false,flash:false,sent:false})],trials:'Compare 89, 90 et 91 km/h. Un essai isole un seul passage ; le radar réel continue de surveiller.'});
+C.push({id:'escalator-minute',title:'Escalator : une minute de marche',theme:'stairs',pages:2,pauseAt:'read',pauseFrom:['person','stop'],brief:'À l’arrivée d’une personne en bas, l’escalator démarre pour la montée. Après 60 secondes de temps modèle, il s’arrête.',fields:[B('bottom','Personne détectée en bas',true)],scenes:{motor:false,bottom:false,top:false,progress:0},onWait:(s,e,op)=>{if(s.motor)s.progress=Math.min(100,s.progress+op.seconds/60*100);},nodes:[A('init','Initialiser le moteur à l’arrêt','read',s=>{s.motor=false;s.progress=0;}),I('read','Lire le détecteur du bas','person',(s,e)=>{s.bottom=e.bottom;}),T('person','Une personne attend-elle en bas ?','start','read',s=>s.bottom),A('start','Mettre le moteur en marche','ride',s=>{s.motor=true;}),{id:'ride',kind:'wait',label:'Laisser passer 60 secondes',seconds:60,next:'stop'},A('stop','Arrêter le moteur après le trajet','read',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false},{motor:false,progress:0}),P('Trajet complet',{bottom:true},{motor:false,progress:100})],trials:'Compare le trajet atteint avec 30 et 60 secondes. Les essais isolent une montée ; en service, le capteur du bas est relu.'});
+C.push({id:'escalator-capteur',title:'Escalator : arrêt au capteur haut',theme:'stairs',pages:3,pauseAt:'readBottom',pauseFrom:['atBottom','stop'],brief:'Le détecteur du bas commande le démarrage. Après le démarrage, seule la détection en haut peut commander l’arrêt, sans attendre une minute.',fields:[B('bottom','Personne détectée en bas',true),B('top','Personne détectée en haut')],scenes:{motor:false,bottom:false,top:false,progress:0},nodes:[I('readBottom','Lire le détecteur du bas','atBottom',(s,e)=>{s.bottom=e.bottom;}),T('atBottom','Une personne est-elle détectée en bas ?','start','readBottom',s=>s.bottom),A('start','Démarrer la montée','readTop',s=>{s.motor=true;s.progress=0;}),I('readTop','Lire le détecteur du haut','atTop',(s,e)=>{s.top=e.top;if(s.motor)s.progress=e.top?100:Math.min(89,s.progress+16);}),T('atTop','La personne a-t-elle atteint le haut ?','stop','readTop',s=>s.top),A('stop','Arrêter la montée','readBottom',s=>{s.motor=false;})],presets:[P('Escalator vide',{bottom:false,top:false},{motor:false,progress:0}),P('Arrivée détectée en haut',{bottom:true,top:true},{motor:false,progress:100}),P('En cours de montée',{bottom:true,top:false},{motor:true,progress:89})],trials:'Commence avec le haut libre : le moteur reste en marche. Active ensuite la détection du haut avant la lecture suivante. Chaque essai porte sur une montée.'});
+C.push({id:'distance-securite',title:'Distance : vert ou rouge ?',theme:'distance',pages:4,pauseAt:'sample',pauseFrom:['red','green'],distractors:{near:[{id:'distance-inclusive',kind:'test',label:'Écart inférieur ou égal à deux bandes ?',run:s=>s.storedGap<=2}]},brief:'Dans cet exercice, un écart inférieur à deux bandes déclenche le rouge. À deux bandes ou davantage, le voyant est vert. Un autotest au départ est facultatif.',fields:[N('gap','Écart entre les véhicules (bandes)',2,0,5,.5),B('selfCheck','Tester le rouge au démarrage')],scenes:{gap:2,sampleGap:0,storedGap:0,lamp:''},nodes:[T('startup','Autotest du voyant demandé ?','selfCheck','sample',(s,e)=>e.selfCheck),A('selfCheck','Allumer le rouge pour vérifier le voyant','sample',s=>{s.lamp='rouge';}),I('sample','Lire la distance mesurée','store',(s,e)=>{s.sampleGap=+e.gap;s.gap=s.sampleGap;}),A('store','Mémoriser la distance dans une variable','near',s=>{s.storedGap=s.sampleGap;}),T('near','La distance est-elle inférieure à deux bandes ?','red','green',s=>s.storedGap<2),A('red','Commander le voyant rouge','sample',s=>{s.lamp='rouge';}),A('green','Commander le voyant vert','sample',s=>{s.lamp='vert';})],presets:[P('1,5 bande',{gap:1.5,selfCheck:false},{gap:1.5,lamp:'rouge'}),P('2 bandes',{gap:2,selfCheck:false},{gap:2,lamp:'vert'}),P('2,5 bandes',{gap:2.5,selfCheck:false},{gap:2.5,lamp:'vert'}),P('Voyant testé au départ',{gap:2,selfCheck:true},{gap:2,lamp:'vert'})],trials:'À deux bandes, compare les essais avec et sans l’autotest. L’essai évalue un seul relevé. Les bandes sont une unité du modèle, pas des mètres.'});
+})();
+
+(() => {
+  'use strict';
+  const cases = (window.toulouseCases ??= []);
+  const LIMIT = 3 * 60 * 60;
+  const seconds = (value) => Math.max(0, Math.min(21600, Math.trunc(Number(value) || 0)));
+  const seed = (label, value = 0) => ({key:'seed',label,type:'number',value,min:0,max:21600,step:1});
+  const standby = {key:'standby',label:'Appui sur la touche Veille',type:'bool',value:false};
+
+  cases.push({
+    id:'tv-veille', title:'Téléviseur : choisir la mise en veille', theme:'tv', pages:5,
+    brief:'La télévision est allumée. Prévois si elle se met en veille après une demande à la télécommande ou après trois heures d’inactivité. La durée saisie est celle déjà écoulée au moment du contrôle.',
+    fields:[standby,seed('Inactivité mesurée au moment du contrôle (s)',10799)],
+    scenes:{standby:false,seconds:0},
+    nodes:[
+      {id:'read',kind:'input',label:'Lire la touche Veille et l’inactivité',next:'pressed',run:(s,e)=>{s.seconds=seconds(e.seed);s._standby=!!e.standby;}},
+      {id:'pressed',kind:'test',label:'La touche Veille est-elle pressée ?',yes:'sleep',no:'limit',run:(s)=>s._standby},
+      {id:'limit',kind:'test',label:'Inactivité ≥ 10 800 s ?',yes:'sleep',no:'END',run:(s)=>s.seconds>=LIMIT},
+      {id:'sleep',kind:'action',label:'Mettre le téléviseur en veille',next:'END',run:(s)=>{s.standby=true;}},
+    ],
+    presets:[
+      {name:'Veille demandée, sans attendre',values:{standby:true,seed:0},expected:{standby:true,seconds:0}},
+      {name:'10 799 s : juste avant le seuil',values:{standby:false,seed:10799},expected:{standby:false,seconds:10799}},
+      {name:'10 800 s : au seuil',values:{standby:false,seed:10800},expected:{standby:true,seconds:10800}},
+      {name:'10 801 s : seuil dépassé',values:{standby:false,seed:10801},expected:{standby:true,seconds:10801}},
+    ],
+    trials:'Essaie 10 799 puis 10 800 secondes sans appui. Quel cas distingue « au moins » de « strictement plus de » ?',
+  });
+
+  cases.push({
+    id:'tv-compteur', title:'Téléviseur : faire tourner le compteur', theme:'tv', pages:6, pauseAt:'read', pauseFrom:['reset','limit'],
+    brief:'Construis un cycle de surveillance d’une seconde. Pour essayer les cas limites sans attendre trois heures, le banc initialise le compteur à la valeur indiquée. Un appui sur Veille agit de suite. Toute autre touche réinitialise l’inactivité.',
+    fields:[
+      {key:'remote',label:'Événement reçu au début du cycle',type:'select',value:'aucun',options:[
+        {value:'aucun',label:'Aucune touche'},
+        {value:'veille',label:'Touche Veille'},
+        {value:'autre',label:'Autre touche (par exemple Volume +)'},
+      ]},
+      seed('Inactivité déjà comptée avant le cycle (s)',10799),
+    ],
+    scenes:{standby:false,seconds:0},
+    nodes:[
+      {id:'read',kind:'input',label:'Lire la télécommande et le compteur initial',next:'pressed',run:(s,e)=>{s.seconds=seconds(e.seed);s._remote=e.remote;}},
+      {id:'pressed',kind:'test',label:'Touche Veille pressée ?',yes:'sleep',no:'active',run:(s)=>s._remote==='veille'},
+      {id:'active',kind:'test',label:'Une autre touche a-t-elle été pressée ?',yes:'reset',no:'prior',run:(s)=>s._remote==='autre'},
+      {id:'reset',kind:'action',label:'Remettre le compteur à 0',next:'read',run:(s)=>{s.seconds=0;}},
+      {id:'prior',kind:'test',label:'Trois heures sont-elles déjà atteintes ?',yes:'sleep',no:'wait',run:(s)=>s.seconds>=LIMIT},
+      {id:'wait',kind:'wait',label:'Attendre 1 seconde',seconds:1,next:'tick'},
+      {id:'tick',kind:'action',label:'Augmenter le compteur de 1',next:'limit',run:(s)=>{s.seconds+=1;}},
+      {id:'limit',kind:'test',label:'Compteur ≥ 10 800 s ?',yes:'sleep',no:'read',run:(s)=>s.seconds>=LIMIT},
+      {id:'sleep',kind:'action',label:'Mettre en veille et remettre le compteur à 0',next:'END',run:(s)=>{s.standby=true;s.seconds=0;}},
+    ],
+    presets:[
+      {name:'Un cycle avant le seuil',values:{remote:'aucun',seed:10798},expected:{standby:false,seconds:10799}},
+      {name:'Une seconde pour atteindre 3 h',values:{remote:'aucun',seed:10799},expected:{standby:true,seconds:0}},
+      {name:'Seuil déjà atteint',values:{remote:'aucun',seed:10800},expected:{standby:true,seconds:0}},
+      {name:'Baisser le volume juste avant 3 h',values:{remote:'autre',seed:10799},expected:{standby:false,seconds:0}},
+      {name:'Demander la veille immédiatement',values:{remote:'veille',seed:40},expected:{standby:true,seconds:0}},
+    ],
+    trials:'Regarde la valeur exacte avant la mise en veille, puis la remise à zéro. Que change un essai à 10 799 s avec une touche de volume au lieu d’aucune intervention ?',
+  });
+
+  cases.push({
+    id:'portique', title:'Portique de métro : contrôler le passage', theme:'gate', pages:7,
+    brief:'La porte est fermée au départ. Le lecteur rend le titre dans les deux cas. Un titre accepté autorise le passage ; la fermeture ne survient qu’après la détection du franchissement. Chaque essai observe les événements indiqués, sans inventer un deuxième voyageur.',
+    fields:[
+      {key:'ticket',label:'Ticket présenté au lecteur',type:'select',value:'valide',options:[
+        {value:'absent',label:'Aucun ticket'},
+        {value:'valide',label:'Ticket valide'},
+        {value:'invalide',label:'Ticket invalide'},
+      ]},
+      {key:'passed',label:'Le capteur confirme le passage après l’ouverture',type:'bool',value:false},
+    ],
+    scenes:{open:false,ticket:'absent',returned:false,passed:false},
+    nodes:[
+      {id:'initial',kind:'action',label:'Fermer le portique au départ',next:'read',run:(s)=>{s.open=false;}},
+      {id:'read',kind:'input',label:'Relever le ticket présenté',next:'present',run:(s,e)=>{
+        s._pending = !s._consumed && e.ticket !== 'absent';
+        if(s._pending){s.ticket=e.ticket;s._consumed=true;}
+      }},
+      {id:'present',kind:'test',label:'Un nouveau ticket est-il présent ?',yes:'valid',no:'END',run:(s)=>s._pending},
+      {id:'valid',kind:'test',label:'Le ticket est-il valide ?',yes:'open',no:'reject',run:(s)=>s.ticket==='valide'},
+      {id:'reject',kind:'action',label:'Restituer le ticket sans ouvrir',next:'read',run:(s)=>{s.returned=true;}},
+      {id:'open',kind:'action',label:'Ouvrir le portique',next:'return',run:(s)=>{s.open=true;}},
+      {id:'return',kind:'action',label:'Restituer le ticket accepté',next:'passage',run:(s)=>{s.returned=true;}},
+      {id:'passage',kind:'input',label:'Lire le capteur après le portique',next:'passed',run:(s,e)=>{s.passed=!!e.passed;}},
+      {id:'passed',kind:'test',label:'Le passage est-il confirmé ?',yes:'close',no:'END',run:(s)=>s.passed},
+      {id:'close',kind:'action',label:'Fermer après le passage',next:'read',run:(s)=>{s.open=false;}},
+    ],
+    presets:[
+      {name:'Aucun ticket',values:{ticket:'absent',passed:false},expected:{open:false,returned:false,passed:false}},
+      {name:'Ticket invalide : restitution',values:{ticket:'invalide',passed:false},expected:{open:false,returned:true,passed:false}},
+      {name:'Ticket valide, voyageur en attente',values:{ticket:'valide',passed:false},expected:{open:true,returned:true,passed:false}},
+      {name:'Ticket valide et passage confirmé',values:{ticket:'valide',passed:true},expected:{open:false,returned:true,passed:true}},
+      {name:'Ticket invalide, signal de passage sans ouverture',values:{ticket:'invalide',passed:true},expected:{open:false,returned:true,passed:false}},
+    ],
+    trials:'Compare un ticket invalide rendu porte fermée et un ticket valide rendu porte ouverte. Avec un ticket valide, à quel moment déclenches-tu la fermeture ?',
+  });
+})();
+
+/* Progression Toulouse, p. 8–9 : adaptations originales du distributeur. */
+(() => {
+  const cases = (window.toulouseCases ??= []);
+  const fields = () => [
+    {key:'selection',label:'Choix de la boisson',type:'select',value:'eau',options:[
+      {value:'aucune',label:'Aucune sélection'},{value:'eau',label:'Eau'},{value:'jus',label:'Jus'}
+    ]},
+    {key:'piece',label:'Pièce présentée',type:'select',value:'100',options:[
+      {value:'',label:'Aucune pièce'},{value:'0',label:'Jeton non reconnu (0 centime)'},{value:'50',label:'0,50 €'},
+      {value:'100',label:'1 €'},{value:'200',label:'2 €'},{value:'500',label:'Autre : 5 €'}
+    ]}
+  ];
+  const montant = c => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(c/100);
+  const scene = () => ({display:'Choisis une boisson.',coin:0,refund:0,drink:'',rejected:false});
+
+  function tronc() {
+    return [
+      {id:'lireChoix',kind:'input',label:'Lire la sélection',next:'choixFait',run:(s,e)=>{
+        if(s.transactionRefusee){
+          // La sélection précédente est consommée : un autre achat demande un nouveau choix.
+          s.selection='';
+          return;
+        }
+        s.selection = e.selection === 'aucune' ? '' : (e.selection || '');
+        s.coin=0; s.refund=0; s.drink=''; s.rejected=false;
+      }},
+      {id:'choixFait',kind:'test',label:'Une boisson choisie ?',yes:'afficherPrix',no:'demanderChoix',run:s=>Boolean(s.selection)},
+      {id:'demanderChoix',kind:'action',label:'Demander une sélection',next:'END',run:s=>{
+        s.display=s.transactionRefusee ? s.display+' Choisis à nouveau une boisson.' : 'Sélection d’abord. La pièce n’a pas été lue.';
+      }},
+      {id:'afficherPrix',kind:'action',label:'Afficher le prix : 1 €',next:'lirePiece',run:s=>{
+        s.prix=100; s.display='Prix : 1 €. Présente une pièce.';
+      }},
+      {id:'lirePiece',kind:'input',label:'Lire la valeur de la pièce',next:'pieceInseree',run:(s,e)=>{
+        s.pieceInseree=e.piece != null && e.piece!=='';
+        s.coin = s.pieceInseree ? Number(e.piece) : 0;
+      }},
+      {id:'pieceInseree',kind:'test',label:'Une pièce est-elle présente ?',yes:'vautCent',no:'attendrePiece',run:s=>s.pieceInseree===true},
+      {id:'attendrePiece',kind:'action',label:'Attendre une pièce sans distribuer',next:'END',run:s=>{
+        s.display='Prix : 1 €. En attente d’une pièce.';
+      }}
+    ];
+  }
+  const cent = no => ({id:'vautCent',kind:'test',label:'La pièce vaut-elle exactement 1 € ?',yes:'servir',no,run:s=>s.coin===100});
+  function rendre() {
+    return {id:'rendre',kind:'action',label:'Refuser et restituer la pièce',next:'lireChoix',run:s=>{
+      s.refund=s.coin; s.rejected=true; s.drink='';
+      s.transactionRefusee=true;
+      s.display=s.coin===0 ? 'Jeton non reconnu, restitué.' : 'Pièce refusée : '+montant(s.coin)+' rendu.';
+    }};
+  }
+  function servir() {
+    return {id:'servir',kind:'action',label:'Distribuer la boisson choisie',next:'END',run:s=>{
+      s.drink=s.selection;
+      s.display=(s.drink==='eau'?'Eau':'Jus')+' distribué'+(s.drink==='eau'?'e':'')+
+        (s.refund ? ' ; monnaie rendue : '+montant(s.refund)+'.' : ' ; pas de monnaie à rendre.');
+    }};
+  }
+  const essaisCommuns = [
+    {name:'Pas de sélection, pièce de 1 € présentée',values:{selection:'aucune',piece:'100'},expected:{coin:0,refund:0,drink:'',rejected:false}},
+    {name:'Eau choisie, aucune pièce présentée',values:{selection:'eau',piece:''},expected:{coin:0,refund:0,drink:'',rejected:false}},
+    {name:'Eau choisie et pièce de 1 €',values:{selection:'eau',piece:'100'},expected:{coin:100,refund:0,drink:'eau',rejected:false}},
+    {name:'Jus choisi et pièce de 0,50 €',values:{selection:'jus',piece:'50'},expected:{coin:50,refund:50,drink:'',rejected:true}},
+    {name:'Jus choisi et jeton non reconnu',values:{selection:'jus',piece:'0'},expected:{coin:0,refund:0,drink:'',rejected:true}}
+  ];
+  cases.push({
+    id:'toulouse-p8-distributeur-1e',title:'Distributeur : une pièce de 1 €',theme:'vending',pages:8,
+    brief:'Choisis d’abord une boisson. Le distributeur affiche son prix de 1 €, puis lit la pièce. Il ne distribue la boisson que si la pièce vaut exactement 1 € ; toute autre pièce est rendue.',
+    fields:fields(),scenes:scene(),
+    nodes:[...tronc(),cent('rendre'),rendre(),servir()],
+    presets:[
+      ...essaisCommuns,
+      {name:'Jus choisi et pièce de 2 €',values:{selection:'jus',piece:'200'},expected:{coin:200,refund:200,drink:'',rejected:true}}
+    ],
+    trials:'Compare 1 € et 2 € : payer davantage n’autorise pas l’achat. Sans sélection, vérifie que la lecture de la pièce n’est pas exécutée.'
+  });
+  cases.push({
+    id:'toulouse-p9-distributeur-monnaie',title:'Distributeur : 1 € ou 2 € avec rendu',theme:'vending',pages:9,
+    brief:'Choisis d’abord une boisson. Le prix est de 1 €. La pièce de 1 € donne la boisson seule ; la pièce de 2 € donne la boisson et 1 € de monnaie. Les autres pièces sont refusées et rendues intégralement.',
+    fields:fields(),scenes:scene(),
+    nodes:[
+      ...tronc(),cent('vautDeuxCents'),
+      {id:'vautDeuxCents',kind:'test',label:'La pièce vaut-elle exactement 2 € ?',yes:'monnaie',no:'rendre',run:s=>s.coin===200},
+      {id:'monnaie',kind:'action',label:'Rendre 1 € de monnaie',next:'servir',run:s=>{s.refund=s.coin-s.prix;}},
+      rendre(),servir()
+    ],
+    presets:[
+      ...essaisCommuns,
+      {name:'Jus choisi et pièce de 2 €',values:{selection:'jus',piece:'200'},expected:{coin:200,refund:100,drink:'jus',rejected:false}},
+      {name:'Eau choisie et pièce de 5 €',values:{selection:'eau',piece:'500'},expected:{coin:500,refund:500,drink:'',rejected:true}}
+    ],
+    trials:'Essaie 0,50 €, 1 €, 2 € et 5 €. Compare le rendu de monnaie lors d’une vente avec la restitution intégrale d’une pièce refusée.'
+  });
+})();
+</script>
+<script id="engine">(()=>{'use strict';
+const fallbacks={
+ input:[{id:'ignore-input',label:'Ne pas actualiser la lecture',kind:'input',run:()=>{}}],
+ test:[{id:'force-yes',label:'Emprunter toujours Oui',kind:'test',run:()=>true},{id:'force-no',label:'Emprunter toujours Non',kind:'test',run:()=>false}],
+ action:[{id:'no-action',label:'Ne donner aucune commande',kind:'action',run:()=>{}}],
+ wait:[15,30,1,60].map(sec=>({id:'wait-'+sec,label:'Temporiser '+sec+' s',kind:'wait',seconds:sec}))
+};
+function options(c,n){
+ return [...c.nodes.filter(k=>k.kind===n.kind),...(c.distractors?.[n.id]||[]),...(fallbacks[n.kind]||[]).filter(o=>n.kind!=='wait'||!c.nodes.some(v=>v.kind==='wait'&&v.seconds===o.seconds))].sort((a,b)=>a.label.localeCompare(b.label,'fr'));
+}
+function create(c,answers={},initial={}){
+ const by=Object.fromEntries(c.nodes.map(n=>[n.id,n]));
+ const s=structuredClone(c.scenes||{});if(c.init)c.init(s,initial);
+ let here=c.nodes[0].id,count=0,reason='',cycleDone=false;
+ const api={get done(){return here==='END'||count>=32||cycleDone},get reason(){return reason},get state(){return s;},get here(){return here;},get count(){return count;},
+ operation(){const n=by[here];return n&&(options(c,n).find(x=>x.id===answers[here])||n);},
+ step(e){
+  if(api.done)return null;
+  const n=by[here], op=api.operation();let branch=null;
+  if(n.kind==='test'){branch=!!op.run(s,e);here=n[branch?'yes':'no'];}
+  else {if(n.kind==='wait'){s.elapsed=(s.elapsed||0)+op.seconds;if(c.onWait)c.onWait(s,e,op);}
+  else if(op.run)op.run(s,e);here=n.next;}
+  count++;if(here==='END')reason='Cycle terminé.';else if(here===c.pauseAt&&(!c.pauseFrom||c.pauseFrom.includes(n.id))){cycleDone=true;reason='Retour à la lecture : un cycle a été observé.';}else if(count>=32)reason='Pause de sécurité de la simulation après 32 pas. Tu peux reprendre un nouvel essai.';
+  return {id:n.id,kind:n.kind,label:op.label,branch,next:here,seconds:op.seconds};
+ }
+ };return api;
+}
+window.toulouseEngine={create,options};
+})();
+</script>
+<script id="scenes">/* Vignettes originales du banc d'essai : dessin et rendu uniquement. */
+(() => {
+  'use strict';
+  const C = { white:'#fff4df', paper:'#ffedca', blue:'#172d56', ink:'#213766', light:'#304e81', cyan:'#87e9e3',
+    road:'#344a6e', sky:'#243b62', pink:'#ffad9e', yellow:'#ffda7c', green:'#a6e5ad', muted:'#bed6ef', red:'#ff8e88' };
+  const names = {radar:'Le radar routier',stairs:'L’escalier mécanique',distance:'Le véhicule qui suit',
+    tv:'Le téléviseur en veille',gate:'Le portillon à ticket',vending:'Le distributeur de boissons'};
+  const esc = x => String(x ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const num = (x,def=0) => x === undefined || x === null || x === '' || !Number.isFinite(Number(x)) ? def : Number(x);
+  const on = x => x === true || x === 1 || /^(true|1|oui|actif|active|allumé|ouvert|détecté|en marche|en mouvement|running|on|marche)$/i.test(String(x).trim());
+  const shown = (x,def) => x == null || x === '' ? def : x;
+  const hasTicket = x => Boolean(x) && !/^(?:non|absent|aucun|false|0)$/i.test(String(x));
+  const cash = x => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(num(x)/100);
+  const toDescribe = {
+    radar:s=>[s.vehicle===false?'voie vide':shown(s.speed,'—')+' km/h',s.plate?'acquisition de la plaque préparée':'',on(s.flash)?'flash déclenché':'pas de flash',on(s.sent)?'données transmises':'aucun envoi'],
+    stairs:s=>[on(s.motor)?'moteur en marche':'moteur à l’arrêt',Math.round(num(s.progress))+' % du trajet',on(s.bottom)?'capteur bas détecté':'capteur bas libre',on(s.top)?'capteur haut détecté':'capteur haut libre'],
+    distance:s=>['Écart : '+shown(s.gap,'—')+' bande(s)','voyant : '+shown(s.lamp,'non réglé')],
+    tv:s=>[on(s.standby)?'en veille':'actif','temps : '+num(s.seconds)+' s'],
+    gate:s=>[on(s.open)?'ouvert':'fermé',on(s.returned)?'ticket rendu':hasTicket(s.ticket)?'ticket '+(s.ticket===true?'présenté':s.ticket):'aucun ticket',on(s.passed)?'usager passé':'passage en attente'],
+    vending:s=>[shown(s.display,'En attente'),s.drink?'boisson distribuée : '+s.drink:'aucune boisson',s.refund?'rendu : '+cash(s.refund):'']
+  };
+  const txt = (x,y,value,o={}) => '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.anchor||'start')+'" fill="'+(o.fill||C.white)+'" font-size="'+(o.size||13)+'" font-weight="'+(o.weight||650)+'">'+esc(value)+'</text>';
+  const badge = (x,y,w,caption,theme=C.cyan) => `<rect x="${x}" y="${y}" width="${w}" height="28" rx="8" fill="#121e37" stroke="${theme}" stroke-width="1"/>${txt(x+w/2,y+18,caption,{anchor:'middle',fill:theme,size:11,weight:750})}`;
+  const led = (x,y,color) => `<circle cx="${x}" cy="${y}" r="11" fill="${color}" opacity=".17"/><circle cx="${x}" cy="${y}" r="5" fill="${color}" stroke="#fff4df" stroke-width="1"/>`;
+  const person = (x,y,color=C.yellow,klass='') => `<g transform="translate(${x} ${y})"><g class="${klass}"><circle cy="-22" r="7" fill="#f3b797"/><path d="M-7 -26Q0 -35 7 -25L8 -21H-7Z" fill="#122540"/><path d="M-9 -12Q0 -17 9 -12L10 6H-10Z" fill="${color}"/><path d="M-8 -8l-7 12m23-12l7 12" stroke="#f3b797" stroke-width="4" stroke-linecap="round"/><path d="M-5 5l-3 15m13-15l3 15" stroke="#0f2039" stroke-width="4.5" stroke-linecap="round"/><path d="M-13 20h6m12 0h6" stroke="#fdf2d5" stroke-width="3" stroke-linecap="round"/></g></g>`;
+  const car = (x,y,color=C.pink,klass='') => `<g transform="translate(${x} ${y})"><g class="${klass}"><ellipse cx="70" cy="33" rx="75" ry="12" fill="#142244" opacity=".6"/><path d="M5 5L19 2l20-22q5-4 16-4h39q13 0 20 9l13 15 18 7q4 2 4 8v11H1V13q0-6 4-8z" fill="${color}" stroke="#151e33" stroke-width="2"/><path d="M29 2l15-18q4-3 10-3h40q10 0 14 7l12 14Z" fill="#26446e" stroke="#101c33" stroke-width="2"/><path d="M79-18v19" stroke="#151e33" stroke-width="2"/><path d="M8 11h20m35 0h31m42 0h9" stroke="#fff4df" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="25" r="13" fill="#14233c"/><circle cx="34" cy="25" r="6" fill="#acc0d3"/><circle cx="114" cy="25" r="13" fill="#14233c"/><circle cx="114" cy="25" r="6" fill="#acc0d3"/></g></g>`;
+  const hills = `<path d="M0 104Q65 44 131 103T277 100T455 91T640 89V181H0Z" fill="#2b5470"/><path d="M0 125Q71 91 142 121T312 124T468 119T640 116V183H0Z" fill="#387274"/><circle cx="529" cy="74" r="22" fill="#ffda7c" opacity=".92"/><path d="M20 86h46m-25 8h51m256-33h56m-32 8h64" stroke="#c5e1e8" stroke-opacity=".56" stroke-width="3" stroke-linecap="round"/>`;
+  const road = '<path d="M0 155H640V237H0Z" fill="#344a6e"/><path d="M0 157H640m-640 76h640" stroke="#d7e1ef" stroke-width="3"/><path d="M0 197H640" stroke="#ffda7c" stroke-width="2" stroke-dasharray="34 17"/>';
+  const stage = `<rect width="640" height="260" rx="17" fill="#243b62"/><path d="M0 220H640V260H0Z" fill="#182c50"/><path d="M0 219H640" stroke="#7793b8" stroke-opacity=".64" stroke-width="2"/>`;
+  const draw = {
+    radar(s) {
+      const speed = num(s.speed,0), flash = on(s.flash), sent = on(s.sent);
+      return hills+road+(s.vehicle===false?'':car(113,169,C.pink,'tl-drive'))+
+        `<path d="M480 204V125" stroke="#101e38" stroke-width="13"/><path d="M457 206h47" stroke="#111e36" stroke-width="9" stroke-linecap="round"/>
+        <rect x="443" y="82" width="72" height="58" rx="12" fill="#b9cada" stroke="#132641" stroke-width="3"/><path d="M451 108h56v17h-56z" fill="#ebbb63"/>
+        <circle cx="459" cy="101" r="9" fill="#1a2e52"/><circle cx="459" cy="101" r="4" fill="#9eeaff"/><rect x="480" y="94" width="23" height="12" rx="3" fill="#304e81"/>
+        ${flash ? '<g class="tl-rays" fill="none" stroke="#fff6c1" stroke-width="4" stroke-linecap="round"><path d="M441 97l-65-29m66 44l-86 7m94 6l-74 32"/></g>':''}
+        ${sent ? '<g class="tl-data" fill="none" stroke="#87e9e3" stroke-width="3" stroke-linecap="round"><path d="M508 85l36-54h84" stroke-dasharray="4 7"/><path d="M559 42h46v31h-46z m1-30l22 17 22-17"/></g>':''}
+        ${txt(476,155,'RADAR',{anchor:'middle',size:10,fill:C.ink,weight:850})}`+
+        badge(19,22,126,s.vehicle===false?'Voie vide':speed+' km/h')+badge(153,22,126,flash?'Flash déclenché':'Pas de flash',flash?C.yellow:C.muted)+
+        (s.plate ? badge(20,225,176,s.plate===true?'Plaque : capture préparée':'Plaque : '+String(s.plate).slice(0,20),C.muted):'')+
+        badge(427,225,192,sent?'Données transmises':'Aucun envoi',sent?C.green:C.muted);
+    },
+    stairs(s) {
+      const moving=on(s.motor), progress=Math.max(0,Math.min(100,num(s.progress,0))), cx=160+2.55*progress, cy=193-1.10*progress;
+      const steps=Array.from({length:10},(_,i)=>'M'+(141+i*27)+' '+(194-i*12)+'h33v9').join(' ');
+      return `<path d="M40 43H600V218H40Z" fill="#2c4672"/><path d="M52 59H588V166H52Z" fill="#375884"/>
+        <path d="M76 59V166m67-107v107m67-107v107m67-107v107m67-107v107m67-107v107m67-107v107m67-107v107" stroke="#597ba5" stroke-width="2"/>
+        <path d="M100 210L430 66H540V88H435L118 228Z" fill="#101c38" stroke="#8eb1cd" stroke-width="2"/>
+        <path d="M115 183L421 52H538" fill="none" stroke="#bce6ed" stroke-opacity=".8" stroke-width="6" stroke-linecap="round"/>
+        <path d="M120 210L427 77H539" fill="none" stroke="#74c9c9" stroke-width="3"/>
+        <path class="${moving?'tl-step':''}" d="${steps}" fill="none" stroke="#c4d4d9" stroke-width="2.5"/>
+        <path d="M92 218h78m258-137h127" stroke="#ffda7c" stroke-width="3" stroke-dasharray="5 5"/>
+        ${moving||progress>0||on(s.bottom)||on(s.top)?person(cx,cy-5,C.pink,moving?'tl-rider':''):''}
+        ${led(98,182,on(s.bottom)?C.green:C.muted)}${led(525,102,on(s.top)?C.green:C.muted)}
+        ${badge(16,18,151,moving?'Moteur en marche':'Moteur à l’arrêt',moving?C.green:C.muted)}
+        ${badge(20,226,181,on(s.bottom)?'Capteur bas détecté':'Capteur bas libre',on(s.bottom)?C.green:C.muted)}
+        ${badge(440,226,180,on(s.top)?'Capteur haut détecté':'Capteur haut libre',on(s.top)?C.green:C.muted)}
+        ${badge(251,226,138,Math.round(progress)+' % du trajet')}`;
+    },
+    distance(s) {
+      const gap=num(s.gap,0), isRed=/^(rouge|red)$/i.test(String(s.lamp)), bar=isRed?C.red:C.green;
+      const gx=Math.max(0,Math.min(5,gap)), x2=256+gx*33;
+      return hills+road+car(67,167,C.pink,'tl-drive')+car(x2,167,C.cyan,'tl-drive2')+
+        `<path d="M218 139H${x2-4}" stroke="${bar}" stroke-width="3" stroke-dasharray="7 5" class="tl-data"/>
+        <path d="M218 132v14m${x2-222} -14v14" stroke="${bar}" stroke-width="2"/>
+        ${txt((218+x2-4)/2,129,shown(s.gap,'—')+' bande(s)',{anchor:'middle',fill:C.paper,size:16})}
+        <path d="M500 223h73" stroke="#b8c5dc" stroke-width="3" stroke-linecap="round"/>
+        ${led(509,66,bar)}${txt(527,70,isRed?'Alerte distance':s.lamp?'Distance surveillée':'Voyant non réglé',{size:12})}`+
+        badge(18,20,157,'Écart : '+shown(s.gap,'—')+' bande(s)')+badge(184,20,162,'Voyant : '+shown(s.lamp,'—'),s.lamp?bar:C.muted);
+    },
+    tv(s) {
+      const standby=on(s.standby), secs=Math.max(0,num(s.seconds,0));
+      return `<path d="M30 48H610V221H30Z" fill="#2e4a77"/><path d="M517 47v162m26-162v162m28-162v162" stroke="#435f90" stroke-width="2"/>
+        <rect x="132" y="47" width="335" height="150" rx="15" fill="#0c1a32" stroke="#b3cde0" stroke-width="3"/>
+        <rect x="146" y="61" width="307" height="121" rx="8" fill="${standby?'#151d34':'#406da3'}"/>
+        ${standby ? txt(300,126,'ÉCRAN EN VEILLE',{anchor:'middle',fill:C.muted,size:15,weight:800}) : '<path d="M146 154l54-36 56 21 45-44 56 39 40-20 56 32v36H146z" fill="#6ec0b4"/><circle cx="365" cy="94" r="17" fill="#ffda7c"/><path d="M146 154l73-15 58 16 72-12 104 17v22H146z" fill="#234e7e"/>'}
+        <path d="M278 196v13h44v-13m-61 20h78" stroke="#111f39" stroke-width="7" stroke-linecap="round" fill="none"/>
+        ${led(439,189,standby?C.red:C.green)}
+        <g transform="translate(507 154) rotate(21)"><rect x="-15" y="-35" width="30" height="63" rx="9" fill="#152744" stroke="#c4deee" stroke-width="2"/><circle cy="-20" r="6" fill="#ff9789"/><path d="M-7-7h14m-14 9h14m-14 10h14" stroke="#a8d7e0" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="73" cy="124" r="34" fill="#182f56" stroke="#bed6ef" stroke-width="2"/><path d="M73 105v20l12 8" stroke="#ffda7c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        ${txt(73,173,secs+' s',{anchor:'middle',fill:C.paper,size:15})}
+        ${badge(20,15,175,standby?'Téléviseur en veille':'Téléviseur actif',standby?C.pink:C.green)}${badge(408,225,209,'Temps : '+secs+' s')}`;
+    },
+    gate(s) {
+      const opened=on(s.open), passed=on(s.passed), returned=on(s.returned);
+      const ticketPlaced=hasTicket(s.ticket);
+      return `<path d="M28 52H612V225H28Z" fill="#31547a"/><path d="M48 154V72h544v82m-550 0h556" stroke="#7ea8c0" stroke-width="3" fill="none"/>
+        <path d="M65 72v82m67-82v82m67-82v82m67-82v82m67-82v82m67-82v82m67-82v82m67-82v82" stroke="#5279a0" stroke-width="2"/>
+        <path d="M37 213h566" stroke="#f5d490" stroke-width="5" stroke-dasharray="14 12"/>
+        <rect x="297" y="131" width="71" height="94" rx="10" fill="#a5bbd2" stroke="#152945" stroke-width="3"/><path d="M309 146h43v11h-43z" fill="#17284b"/>
+        ${led(333,174,opened?C.green:C.red)}
+        <g class="${opened?'tl-gate-open':'tl-gate-shut'}"><path d="${opened?'M369 184v-57':'M369 184h107'}" stroke="#fbcc72" stroke-width="13" stroke-linecap="round"/></g>
+        <rect x="482" y="149" width="22" height="73" rx="5" fill="#9db2d0" stroke="#152945" stroke-width="2"/>
+        ${person(passed?541:212,192,C.cyan,passed?'tl-rider':'')}
+        ${returned||ticketPlaced ? '<path class="tl-ticket" d="M312 132l31-5 3 19-33 4z" fill="#fff1ba" stroke="#502f3b" stroke-width="1.5"/><path d="M318 139l16-3" stroke="#30425d" stroke-width="2"/>':''}
+        ${badge(17,17,163,opened?'Portillon ouvert':'Portillon fermé',opened?C.green:C.pink)}
+        ${badge(189,17,170,returned?'Ticket rendu':ticketPlaced?'Ticket présenté':'Aucun ticket',returned?C.yellow:C.muted)}
+        ${badge(449,225,170,passed?'Usager passé':'Passage en attente',passed?C.green:C.muted)}`;
+    },
+    vending(s) {
+      const delivery=Boolean(s.drink)&&!/^non|aucun|false|0$/i.test(String(s.drink));
+      const reject=on(s.rejected), refund=Boolean(s.refund)&&!/^non|aucun|false|0$/i.test(String(s.refund));
+      const jeton=reject&&!refund&&num(s.coin)===0&&on(s.pieceInseree);
+      const coinIn=Boolean(s.coin)||on(s.pieceInseree);
+      const screen=String(shown(s.display,'En attente')).slice(0,27);
+      return `<path d="M80 53H560V224H80Z" fill="#31547a"/><path d="M98 71h444m-444 22h444m-444 22h444m-444 22h444m-444 22h444m-444 22h444" stroke="#547ba0" stroke-width="2"/>
+        <rect x="173" y="26" width="294" height="204" rx="13" fill="#3c7286" stroke="#152945" stroke-width="4"/>
+        <rect x="189" y="45" width="149" height="125" rx="8" fill="#182d50" stroke="#91cad1" stroke-width="2.7"/>
+        <path d="M191 104h146m-146 45h146" stroke="#7296ac" stroke-width="2"/>
+        ${[219,267,314].map((x,i)=>'<rect x="'+(x-10)+'" y="68" width="20" height="30" rx="5" fill="'+[C.pink,C.yellow,C.cyan][i]+'"/><path d="M'+(x-8)+' 75h16m-16 14h16" stroke="#243b62" stroke-width="2"/>').join('')}
+        ${[220,272,312].map((x,i)=>'<rect x="'+(x-8)+'" y="118" width="16" height="27" rx="4" fill="'+[C.green,C.cyan,C.pink][i]+'"/><path d="M'+(x-5)+' 124h10" stroke="#243b62" stroke-width="2"/>').join('')}
+        <rect x="350" y="56" width="100" height="29" rx="6" fill="#132743" stroke="#a5c5d4" stroke-width="1.5"/>
+        ${txt(400,74,screen.length>14?screen.slice(0,13)+'…':screen,{anchor:'middle',size:10,fill:C.cyan})}
+        <path d="M375 103h50m-50 13h50" stroke="#182d50" stroke-width="7" stroke-linecap="round"/><rect x="369" y="140" width="61" height="19" rx="5" fill="#ffda7c"/>
+        <rect x="204" y="184" width="128" height="28" rx="7" fill="#172a4a" stroke="#89a8bf" stroke-width="2"/>
+        ${delivery?'<g class="tl-drop"><rect x="247" y="184" width="46" height="18" rx="7" fill="#f9aa90" stroke="#fff0c8" stroke-width="2"/><path d="M261 187v13" stroke="#803c41" stroke-width="3"/></g>':''}
+        ${refund||jeton?'<circle cx="424" cy="181" r="9" fill="#ffda7c" stroke="#fff1cd" stroke-width="2" class="tl-drop"/>':''}
+        ${reject?led(442,145,C.red):''}
+        ${badge(16,20,144,reject?'Pièce refusée':coinIn?(num(s.coin)?'Pièce : '+cash(s.coin):'Jeton présenté'):'Aucune pièce',reject?C.pink:C.muted)}
+        ${badge(482,20,138,refund?'Rendu : '+cash(s.refund):jeton?'Jeton restitué':'Pas de rendu',refund||jeton?C.yellow:C.muted)}
+        ${badge(425,226,193,delivery?(typeof s.drink==='string'?(s.drink==='eau'?'Eau distribuée':s.drink.charAt(0).toUpperCase()+s.drink.slice(1)+' distribué'):'Boisson distribuée'):'Aucune boisson',delivery?C.green:C.muted)}
+        ${txt(24,245,screen,{size:11,fill:C.cyan})}`;
+    }
+  };
+  window.toulouseScene = (theme,state={}) => {
+    if (theme === 'Distributeur') theme = 'vending';
+    if (!Object.hasOwn(draw,theme)) return '';
+    const s = state && typeof state === 'object' ? state : {};
+    return `<svg class="tl-scene" viewBox="0 0 640 260" role="img" aria-label="${esc(names[theme]+'. '+toDescribe[theme](s).filter(Boolean).join(' · '))}" xmlns="http://www.w3.org/2000/svg" width="640" height="260">
+    <title>${esc(names[theme])}</title>
+    <style>
+    svg.tl-scene{display:block;width:100%;height:auto;max-height:23rem;background:#243b62;border-radius:17px;font-family:system-ui,Arial,sans-serif}
+    .tl-scene .tl-drive{animation:tl-drive 2.4s ease-in-out infinite alternate}.tl-scene .tl-drive2{animation:tl-drive 2.2s ease-in-out infinite alternate-reverse}
+    .tl-scene .tl-step,.tl-scene .tl-data{animation:tl-travel 1.35s linear infinite}.tl-scene .tl-ticket,.tl-scene .tl-drop{animation:tl-drop .42s ease-out both}
+    .tl-scene .tl-rays{animation:tl-focus .8s ease-out both}.tl-scene .tl-gate-open{animation:tl-focus .36s ease-out both}.tl-scene .tl-rider{animation:tl-drop .35s ease-out both}
+    @keyframes tl-drive{from{transform:translateX(-1px)}to{transform:translateX(5px)}}@keyframes tl-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
+    @keyframes tl-drop{from{transform:translateY(-5px);opacity:.5}to{transform:translateY(0);opacity:1}}@keyframes tl-focus{from{opacity:.52}to{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.tl-scene *{animation:none!important;transition:none!important}}
+    </style>
+    ${stage}${draw[theme](s)}</svg>`;
+  };
+})();
+</script>
+<script id="ui">(()=>{'use strict';
+const by=id=>document.getElementById(id), E=window.toulouseEngine,
+ SOURCE='https://pedagogie.ac-toulouse.fr/sii/sites/default/files/ressources/ressources-eleves/programmation/exo-logique-niv2-correction.pdf';
+const cases=[...window.toulouseCases].sort((a,b)=>a.pages-b.pages), names={input:'Lecture',test:'Événement / test',action:'Action',wait:'Temporisation'},
+ letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+ esc=t=>String(t??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+let current=cases[0], mode='graph',env={},all={},sim=null,active=null,last=null,playing=false,timer=null,waitUntil=0,waited=0,waitingStart=0,waitingSpeed=1,edit='',printing=false,log=[];
+const storage='tls-logique-v1';try{all=JSON.parse(localStorage.getItem(storage))||{};}catch{}
+const chosen=()=>all[current.id]?.[mode]||{}, code=id=>id==='END'?'Fin':letters[current.nodes.findIndex(n=>n.id===id)]||'—';
+const findOp=n=>E.options(current,n).find(o=>o.id===chosen()[n.id]);
+const defaults=()=>Object.fromEntries(current.fields.map(f=>[f.key,f.value]));
+function save(n,value){
+ all[current.id]??={};all[current.id][mode]??={}; if(value)all[current.id][mode][n]=value;else delete all[current.id][mode][n];
+ try{localStorage.setItem(storage,JSON.stringify(all));}catch{}
+}
+const matchMediaPrint=()=>printing;
+function display(n,where){
+ if(where!==mode)return n.label;
+ const op=matchMediaPrint()?null:findOp(n);return op?.label||'À compléter';
+}
+function confirmCell(n){if(mode!=='graph'||printing)return '';return ' tabindex="0" role="button" aria-haspopup="dialog" aria-label="'+esc(code(n.id)+' · '+names[n.kind]+' : '+display(n,'graph'))+'" data-node="'+esc(n.id)+'"';}
+function split(t,lim=23){let out=[''];for(let w of t.split(/\s+/)){const i=out.length-1;if(out[i]&&out[i].length+w.length>lim)out.push(w);else out[i]+=(out[i]?' ':'')+w;}return out.length>4?[...out.slice(0,3),out.slice(3).join(' ').slice(0,21)+'…']:out;}
+function graph(){
+ const ns=current.nodes, lookup=Object.fromEntries(ns.map((n,i)=>[n.id,102+110*i])), endY=102+ns.length*110,
+  cx=265, left=150,right=380,top=y=>y-37,bot=y=>y+37, terms=new Set(),
+  getY=id=>id==='END'?endY:lookup[id], helps={};
+ const edges=[];let li=0,ri=0;
+ const draw=(n,to,branch)=>{
+  if(!to)return;
+  const from=lookup[n.id], dest=getY(to);if(dest===undefined)return;
+  const direct=(dest-from===110)&&(!branch||branch==='Oui'||(branch==='Non'&&n.no!==n.yes));
+  let d,labelX,labelY;
+  if(direct){d='M'+cx+' '+bot(from)+'V'+top(dest);labelX=cx+15;labelY=bot(from)+21;}
+  else {
+   const backward=dest<=from, atLeft=branch==='Non'||(branch==null&&backward);
+   const lane=atLeft?60-(li++%4)*11:466+(ri++%4)*12, gate=top(dest)-15;
+   const inset=n.kind==='input'?8:0,startX=atLeft?left+inset:right-inset;
+   d='M'+startX+' '+from+'H'+lane+'V'+gate+'H'+cx;
+   labelX=atLeft?startX-40:startX+22;labelY=from-7;
+   terms.add(to);helps[to]=gate;
+  }
+  edges.push('<path class="edge'+(!direct?' merge':'')+(last?.id===n.id&&last?.next===to&&(branch==null||((branch==='Oui')===last.branch))?' active':'')+'" d="'+d+'"/>');
+  if(branch)edges.push('<text class="edge-label" x="'+labelX+'" y="'+labelY+'">'+branch+'</text>');
+ };
+ for(const n of ns){if(n.kind==='test'){draw(n,n.yes,'Oui');draw(n,n.no,'Non');}else draw(n,n.next,null);}
+ const terminator=(y,t)=>'<g class="node-group"><rect class="shape" x="211" y="'+(y-19)+'" width="108" height="38" rx="19"/><text x="265" y="'+(y+5)+'" font-size="16">'+t+'</text></g>';
+ const body=ns.map(n=>{const y=lookup[n.id], K=n.kind, slot=mode==='graph'&&!findOp(n), t=split(display(n,'graph'),K==='test'?19:25);
+  const css='shape '+(K==='test'?'test-shape':K==='input'?'io-shape':'')+(slot||printing&&mode==='graph'?' slot-outline':'');
+  let shape= K==='test'?'<polygon points="'+cx+','+top(y)+' '+right+','+y+' '+cx+','+bot(y)+' '+left+','+y+'" class="'+css+'"/>':
+   K==='input'?'<polygon points="166,'+top(y)+' '+right+','+top(y)+' 364,'+bot(y)+' '+left+','+bot(y)+'" class="'+css+'"/>':
+   '<rect class="'+css+'" x="'+left+'" y="'+top(y)+'" width="230" height="74" rx="4"/>';
+  const labels=t.map((line,i)=>'<text x="'+cx+'" y="'+(y-((t.length-1)*15)/2+15*i+5)+'" font-size="14">'+esc(line)+'</text>').join('');
+  return '<g class="node-group'+(active===n.id?' active':'')+'"'+confirmCell(n)+'>'+shape+labels+'<text class="node-code" x="124" y="'+(y+28)+'">'+code(n.id)+'</text></g>';
+ }).join('');
+ edges.unshift('<path d="M265 44V'+(terms.has(ns[0].id)?helps[ns[0].id]:65)+'" class="edge'+(terms.has(ns[0].id)?' merge':'')+'"/>');
+ const joins=[...terms].map(id=>'<circle class="junction" cx="'+cx+'" cy="'+helps[id]+'" r="3.7"/><path class="edge" d="M'+cx+' '+helps[id]+'V'+top(getY(id))+'"/>').join('');
+ const useEnd=ns.some(n=>[n.next,n.yes,n.no].includes('END'));
+ // Endpoints are drawn after routes so shapes remain readable even at a junction.
+ by('graph').innerHTML='<svg viewBox="0 0 530 '+(useEnd?endY+29:bot(lookup[ns.at(-1).id])+24)+'" role="group" aria-label="Algorigramme. Les repères des blocs correspondent aux lignes du tableau."><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#526d7d"/></marker><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#9b400e"/></marker></defs>'+edges.join('')+joins+terminator(25,'Début')+body+(useEnd?terminator(endY-18,'Fin'):'')+'</svg>';
+ by('graph').querySelectorAll('[data-node]').forEach(n=>{
+   n.onclick=()=>open(n.dataset.node);n.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();open(n.dataset.node);}};
+ });
+}
+function table(){
+ by('table').innerHTML='<table class="sheet"><thead><tr><th scope="col">Repère</th><th scope="col">Événement ou action</th></tr></thead><tbody>'+current.nodes.map(n=>{
+  const label=esc(display(n,'table'));let content=label;
+  if(mode==='table')content=printing?'<span>................................</span>':'<button type="button" class="cell'+(findOp(n)?'':' is-empty')+'" data-cell="'+esc(n.id)+'" aria-label="'+esc(code(n.id)+' · '+names[n.kind]+' : '+display(n,'table'))+'">'+label+'</button>';
+  const routes=n.kind==='test'?'Oui → '+code(n.yes)+' · Non → '+code(n.no):'Puis → '+code(n.next);
+  return '<tr class="'+(active===n.id?'active-row':'')+'"><td>'+code(n.id)+'<br><span class="small">'+names[n.kind]+'</span></td><td>'+content+'<span class="routes">'+routes+'</span></td></tr>';
+ }).join('')+'</tbody></table>';
+ by('table').querySelectorAll('[data-cell]').forEach(n=>n.onclick=()=>open(n.dataset.cell));
+}
+function redraw(){
+ graph();table();
+ if(active){const pane=by('graph'), node=pane.querySelector('.node-group.active');
+  if(node){const g=node.getBoundingClientRect(), r=pane.getBoundingClientRect();if(g.top<r.top+8||g.bottom>r.bottom-8)pane.scrollTop+=g.top-r.top-(r.height-g.height)/2;}
+ }
+}
+function scene(patch={}){
+ const state={...env,...(sim?.state||current.scenes||{}),...patch};
+ by('scene').innerHTML=window.toulouseScene?.(current.theme,state)||'<p class="small">État : '+esc(JSON.stringify(state))+'</p>';
+}
+function setStatus(s){by('status').textContent=s;}
+function setFeedback(s){by('feedback').hidden=!s;by('feedback').textContent=s;}
+function halt(keep=false){
+ if(keep&&waitUntil)waited+=(performance.now()-waitingStart)*waitingSpeed;
+ else if(!keep)waited=0;
+ clearTimeout(timer);timer=null;playing=false;waitUntil=0;by('play').textContent='Jouer';
+}
+function reset(preserve=false){halt();sim=null;active=null;last=null;log=[];by('log').replaceChildren();redraw();scene();if(!preserve)setFeedback('');
+ setStatus(current.nodes.every(n=>chosen()[n.id])?'Modèle prêt. Prédis un résultat puis choisis un cas d’essai.':'Tu peux faire un essai partiel : il s’arrêtera à la première case vide rencontrée.');}
+function updateLabels(){
+ by('graph-label').textContent=mode==='graph'?'À compléter':'Document de départ';
+ by('table-label').textContent=mode==='table'?'À compléter':'Document de départ';
+ by('mode-graph').setAttribute('aria-pressed',mode==='graph');by('mode-table').setAttribute('aria-pressed',mode==='table');
+ by('graph-help').textContent=mode==='graph'?'Sélectionne un bloc en pointillés pour le compléter. Sur petit écran, défile dans le cadre.':'Lis les blocs dans l’ordre des flèches. Sur petit écran, défile dans le cadre.';
+}
+function open(id){
+ if(printing)return;halt();edit=id;
+ const n=current.nodes.find(n=>n.id===id);
+ by('pick-title').textContent=code(id)+' · '+names[n.kind];
+ by('choices').innerHTML=E.options(current,n).map(op=>'<button type="button" data-option="'+esc(op.id)+'" aria-pressed="'+(op.id===chosen()[id])+'">'+esc(op.label)+'</button>').join('')+'<button type="button" data-option="">Laisser la case vide</button>';
+ by('choices').querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{save(id,b.dataset.option);by('picker').close();reset();(by('graph').querySelector('[data-node="'+CSS.escape(id)+'"]')||by('table').querySelector('[data-cell="'+CSS.escape(id)+'"]'))?.focus();});
+ by('picker').showModal();by('choices').querySelector('button').focus();
+}
+function inputs(){
+ by('fields').innerHTML=current.fields.map((f,i)=>{
+ const id='input-'+i,label=esc(f.label);
+ if(f.type==='select')return '<label for="'+id+'">'+label+' <select id="'+id+'">'+f.options.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')+'</select></label>';
+ if(f.type==='bool')return '<label for="'+id+'"><input id="'+id+'" type="checkbox"> '+label+'</label>';
+ return '<label for="'+id+'">'+label+' <input id="'+id+'" type="number" min="'+esc(f.min??0)+'" max="'+esc(f.max??1e6)+'" step="'+esc(f.step??1)+'"></label>';
+ }).join('');
+ current.fields.forEach((f,i)=>{const el=by('input-'+i);if(f.type==='bool')el.checked=!!env[f.key];else el.value=env[f.key];
+ el.onchange=()=>{
+  if(f.type==='number'&&!el.checkValidity()){setStatus('Corrige « '+f.label+' » avant d’exécuter le prochain pas.');return;}
+  env[f.key]=f.type==='bool'?el.checked:f.type==='number'?Number(el.value):el.value;scene();
+ };});
+ by('presets').innerHTML=current.presets.map((p,i)=>'<button type="button" data-preset="'+i+'">'+esc(p.name)+'</button>').join('');
+ by('presets').querySelectorAll('button').forEach(n=>n.onclick=()=>{
+  env={...defaults(),...current.presets[n.dataset.preset].values}; inputs();reset();by('presets').querySelector('[data-preset="'+n.dataset.preset+'"]')?.focus();});
+}
+function selectCase(){
+ current=cases.find(c=>c.id===by('case').value)||cases[0];
+ by('titre').textContent=current.title;by('brief').textContent=current.brief;
+ by('page-link').textContent='Toulouse · p. '+current.pages;by('page-link').href=SOURCE+'#page='+current.pages;
+ by('hint').textContent=current.trials||'Un cas qui ne traverse pas ton bloc n’en prouve pas le fonctionnement. Choisis des essais qui empruntent chaque branche.';
+ env=defaults();inputs();updateLabels();reset();
+}
+function stepNow(manual=false){
+ if(!sim||sim.done)sim=E.create(current,chosen(),env);
+ if(!chosen()[sim.here]){halt();active=sim.here;redraw();setStatus('Pause au bloc '+code(sim.here)+' : complète cette case pour poursuivre ton essai.');return false;}
+ last=sim.step(env);if(!last)return false;
+ active=last.id;const msg=code(last.id)+' · '+last.label+(last.branch!==null?' → '+(last.branch?'Oui':'Non'):'')+(manual&&last.kind==='wait'?' · délai simulé en un pas':'');
+ log.push(msg);if(log.length>32)log.shift();by('log').innerHTML=log.map(t=>'<li>'+esc(t)+'</li>').join('');
+ redraw();scene();setStatus(msg+(sim.done?' · '+sim.reason:''));if(sim.done){halt();return false;}return true;
+}
+function cycle(){
+ if(!playing)return;
+ if(!sim||sim.done)sim=E.create(current,chosen(),env);
+ const op=sim.operation();
+ if(chosen()[sim.here]&&op?.kind==='wait'&&op.seconds>0){
+  active=sim.here;redraw();const speed=by('acc').checked?60:1,total=op.seconds*1000;
+  waitingStart=performance.now();waitingSpeed=speed;
+  const until=waitingStart+Math.max(0,total-waited)/speed;waitUntil=until;
+  const t=()=>{ if(!playing||waitUntil!==until)return;const d=Math.max(0,until-performance.now());setStatus('Attente : '+Math.ceil(d*speed/1000)+' s de temps simulé'+(speed===1?' (temps réel).':' (×60).'));
+   if(sim.state.motor)scene({progress:Math.min(100,(sim.state.progress||0)+Math.round((total-d*speed)/600))});
+   if(d>0){timer=setTimeout(t,Math.min(250,d));return;}
+   waited=0;waitUntil=0;if(stepNow())timer=setTimeout(cycle,520);
+  };t();return;
+ }
+ if(stepNow())timer=setTimeout(cycle,520);
+}
+by('case').innerHTML=cases.map(c=>'<option value="'+esc(c.id)+'">'+String(c.pages).padStart(2,'0')+' · '+esc(c.title)+'</option>').join('');
+by('case').onchange=selectCase;
+for(const m of ['graph','table'])by('mode-'+m).onclick=()=>{if(mode===m)return;mode=m;updateLabels();reset();};
+by('picker-close').onclick=()=>{by('picker').close();(by('graph').querySelector('[data-node="'+CSS.escape(edit)+'"]')||by('table').querySelector('[data-cell="'+CSS.escape(edit)+'"]'))?.focus();};
+by('play').onclick=()=>{if(playing){halt(true);return;}playing=true;by('play').textContent='Pause';cycle();};
+by('step').onclick=()=>{halt();stepNow(true);};by('reset').onclick=()=>reset();
+by('clear').onclick=()=>{for(const n of current.nodes)save(n.id,'');reset();};
+by('check').onclick=()=>{const bad=current.nodes.filter(n=>!chosen()[n.id]||chosen()[n.id]!==n.id);
+ setFeedback(bad.length?'À reprendre : '+bad.map(n=>code(n.id)).join(', ')+'. Rejoue un cas qui traverse ces blocs.':'Les '+current.nodes.length+' entrées sont cohérentes. Prouve-le avec un cas où une branche Oui est prise et un cas où elle ne l’est pas.');
+};
+by('print').onclick=()=>{halt();window.print();};
+window.addEventListener('beforeprint',()=>{printing=true;redraw();});
+window.addEventListener('afterprint',()=>{printing=false;redraw();});
+selectCase();
+})();
+</script>
+</body></html>
