@@ -220,6 +220,38 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   ok('la séquence 4e_C6.2 renvoie au TP, à côté de sa définition de l\'algorigramme', /un algorigramme est un dessin[^]*?href="tp_algorigrammes_domotique\.html"/.test(s) && fs.existsSync(TP));
 }
 
+// Chronométrer la lampe avec une horloge réelle dans la page que les élèves ouvrent.
+{
+  const page = await b.newPage(); // Isoler la copie de cette mesure.
+  await page.goto(URL); // Charger le TP hors connexion.
+  await page.click('#btnP1'); // Entrer dans la minuterie.
+  const atelier = page.locator('[data-ag="couloir"]'); // Utiliser les commandes de l’atelier.
+  for (const [id, label] of [['a','Allumer la lampe'],['b','Attendre 10 s'],['c','Éteindre la lampe']]) { // Construire le programme attendu.
+    await atelier.locator('[data-place="'+id+'"]').click(); // Ouvrir la forme.
+    await atelier.getByRole('button',{name:label,exact:true}).click(); // Placer l’étiquette.
+  } // La minuterie est prête à être essayée.
+  await atelier.locator('.ag-prevision').fill('La lampe reste allumée dix secondes.'); // Formuler la prévision.
+  const duree = await atelier.evaluate(a => new Promise(resolve => { // Mesurer le changement de classe réellement affiché.
+    const lampe = a.querySelector('.ag-lampe'); // Observer le voyant.
+    let debut; // Retenir l’instant de l’allumage.
+    const garde = setTimeout(()=>{observateur.disconnect();resolve(-1)},18000); // Détecter un trajet bloqué.
+    const observateur = new MutationObserver(()=>{ // Lire les changements d’état du voyant.
+      if(lampe.classList.contains('ag-allumee')) debut ??= performance.now(); // Démarrer à la première lumière.
+      else if(debut !== undefined){clearTimeout(garde);observateur.disconnect();resolve(performance.now()-debut)} // Arrêter à l’extinction.
+    }); // Fin de l’observation des transitions.
+    observateur.observe(lampe,{attributes:true,attributeFilter:['class']}); // Mesurer la simulation à vitesse normale.
+    a.querySelector('.ag-lire').click(); // Lancer la lecture continue.
+  })); // Durée mesurée en millisecondes.
+  ok('minuterie réelle entre allumage et extinction',duree >= 9990 && duree < 11000,Math.round(duree)+' ms'); // Tolérer la précision de l’horloge du navigateur.
+  console.log('Lampe allumée pendant '+Math.round(duree)+' ms'); // Donner la mesure observée.
+  const orthogonal = await page.locator('[data-ag="lumiere"],[data-ag="presence"]').evaluateAll(ateliers=>ateliers.every(a=>Array.from(a.querySelectorAll('.ag-edge path')).every(p=>{ // Vérifier chaque segment des deux schémas.
+    const pts=p.getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number); // Relire les coordonnées du SVG livré.
+    return !/[CQASTHV]/i.test(p.getAttribute('d')) && pts.every((v,i)=>i<2 || i%2===1 || v===pts[i-2] || pts[i+1]===pts[i-1]); // Exiger une ligne horizontale ou verticale.
+  }))); // Fin du contrôle géométrique.
+  ok('les liaisons des phases 2 et 3 sont orthogonales',orthogonal); // Détecter la réintroduction d’une courbe ou d’une diagonale.
+  await page.close(); // Libérer la copie de vérification.
+}
+
 const n = T.filter(t => t.ok).length;
 console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''}`).join('\n'));
 console.log(`\n${n} / ${T.length}`);
