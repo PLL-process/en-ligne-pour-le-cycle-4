@@ -397,7 +397,7 @@ if (!CFG.essaisBanc) {
      fausses sont lues dans les menus de la page ; seules les bonnes réponses sont écrites ici. — */
 {
   await page.click("#tab-s2");   // la grille est dans la séance 2 (onglets, 04/11/2026)
-  const BONNES = [["#a2a1", "LED rouge"], ["#a2c1", "Oui"], ["#a2a2", "LED verte"], ["#a2c2", "Oui"], ["#a2c3", "Oui"], ["#a2dec", "Validée"]];
+  const BONNES = [["#a2a1", "LED rouge"], ["#a2c1", "Oui"], ["#a2a2", "LED verte"], ["#a2c2", "Oui"], ["#a2c3", "Non vérifiable ici"], ["#a2dec", "Validation incomplète"]];
   const grille = await page.evaluate(ids => ids.map(id => {
     const s = document.querySelector(id);
     /* n°300 (révision du 15/11/2026) : chaque case est un groupe de boutons radio ; son nom est sa légende */
@@ -429,9 +429,26 @@ if (!CFG.essaisBanc) {
     }
   }
   ok(`act. 2 : les ${retours.length} options fausses de la grille ont chacune SON retour, écrit sous la case (✘ et pourquoi)`,
-     retours.length === 7 && retours.every(r => r.visible && r.marque === "✘" && /^✘ .{40,}/.test(r.texte))
-     && new Set(retours.map(r => r.texte)).size === 7, (retours[0] || {}).texte?.slice(0, 60));
+     retours.length === 9 && retours.every(r => r.visible && r.marque === "✘" && /^✘ .{40,}/.test(r.texte))
+     && new Set(retours.map(r => r.texte)).size === 9, (retours[0] || {}).texte?.slice(0, 60));
+  await page.evaluate(() => { const f = document.getElementById("a2a1"); f.value = ""; });
+  await page.click("[data-rang-essai=pose]");
+  ok("act. 2 : pas d’essai enregistré sans prédiction", /Prédit|Prédis/i.test(await page.locator("#rangEssaiEtat").textContent())
+     && /pas encore testé/.test(await page.locator("#rangTracePose").textContent()));
   for (const [id, v] of BONNES) await page.selectOption(id, v);
+  await page.click('.btn.check[data-check="2"]');
+  ok("act. 2 : les cases cochées ne prouvent pas les essais", /🔒/.test(await page.locator("#fb2").textContent()));
+  await page.click("[data-rang-essai=pose]");
+  await page.click("[data-rang-essai=retrait]");
+  ok("act. 2 : les deux états observés sont inscrits en texte et le jumeau réagit au retrait",
+     /rouge/.test(await page.locator("#rangTracePose").textContent()) &&
+     /verte/.test(await page.locator("#rangTraceRetrait").textContent()) &&
+     /libre/.test(await page.locator("#rangEssaiEtat").textContent()));
+  await page.selectOption("#a2a1", "LED verte");
+  await page.selectOption("#a2a1", "LED rouge");
+  await page.click('.btn.check[data-check="2"]');
+  ok("act. 2 : une prédiction changée impose de refaire l’essai", /🔒/.test(await page.locator("#fb2").textContent()));
+  await page.click("[data-rang-essai=pose]");
   await page.click('.btn.check[data-check="2"]');
   await page.waitForTimeout(120);
   ok("act. 2 : remplie juste, validée 6/6, et plus aucun retour sous les cases",

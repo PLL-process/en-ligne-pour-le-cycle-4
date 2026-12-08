@@ -266,6 +266,15 @@ body.essentiel details.referentiel-replie{display:none}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+
+/* Banc de preuve et transfert : ne pas appliquer ces styles aux autres simulateurs. */
+.rang-essais{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:10px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);margin:10px 0}
+.rang-essais h3{margin:.05em 0 .45em}.rang-essais svg{display:block;width:100%;max-width:235px;height:auto;margin:auto}
+.rang-boutons{display:flex;flex-wrap:wrap;gap:7px}.rang-boutons button{min-height:44px}
+.rang-trace{font-size:.87em;padding-top:4px;color:var(--text);overflow-wrap:anywhere}
+.rang-papier{display:none}.rang-transfert{margin:.8em 0}.rang-transfert summary{cursor:pointer}
+@media(max-width:620px){.rang-essais{grid-template-columns:minmax(0,1fr)}.rang-essais svg{max-width:155px}}
+@media print{.rang-essais,.rang-transfert{display:none!important}.rang-papier{display:block}}
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -2018,7 +2027,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 
 <main id="principal">
 <h1>🎒 Mini-projet — l'indicateur de rangement du hall</h1>
-<div class="subtitle">🎯 Ta mission : imaginer le voyant d'une case du hall de la Brooklyn Middle School, le valider par des tests, puis écrire la règle SI qui l'allume en rouge ou en vert.</div>
+<div class="subtitle">🎯 Ta mission : imaginer le voyant d’une case d’un collège fictif à Brooklyn, vérifier son fonctionnement, puis écrire la règle SI qui l'allume en rouge ou en vert.</div>
 <div class="identite" id="identite">
 <label>Nom&nbsp;: <input id="eleveNom" aria-label="Nom" autocomplete="family-name"></label>
 <label>Prénom&nbsp;: <input id="elevePrenom" aria-label="Prénom" autocomplete="given-name"></label>
@@ -2064,8 +2073,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <details class="referentiel-replie">
   <summary>📚 Les trois compétences travaillées — en toutes lettres</summary>
 <div class="bloc referentiel-eleve">
-<p>Ce ne sont pas des familles, ce sont <b>trois compétences précises</b> du programme 2024,
-citées mot pour mot&nbsp;:</p>
+<p>Voici les trois repères du référentiel du site, reliés au programme de technologie 2024&nbsp;:</p>
 <table class="refs">
 <tr><td><b>5e_C7.1</b></td><td>Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.</td></tr>
 <tr><td><b>5e_C8.3</b></td><td>Vérifier le comportement et les performances d'un objet technique en suivant un protocole fourni.</td></tr>
@@ -2082,7 +2090,7 @@ fourni relèvent d'autres codes, qui restent à créer.</p>
 
 <section class="card">
 <h2>📖 Situation déclenchante</h2>
-<p><b>Le hall de la Brooklyn Middle School, huit heures moins dix.</b><br>Deux cents élèves entrent en
+<p><b>Mise en situation fictive : dans le hall d’un collège de Brooklyn, il est huit heures moins dix.</b><br>Deux cents élèves entrent en
 huit minutes. <br>Contre le mur, vingt casiers ouverts pour poser les sacs — pas de porte, pas de
 serrure, juste des cases carrées. <br>Le problème n'est pas qu'il n'y a pas de place&nbsp;: c'est qu'on
 ne <b>voit pas</b> laquelle est libre. <br>Il faut s'approcher, se pencher, regarder dedans. Alors les
@@ -2222,7 +2230,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card seance-tete">
 <h2>🧭 Séance 1 — Faire, puis imaginer</h2>
 <p class="question-directrice">Question directrice : comment un voyant peut-il savoir qu'une case est occupée, et quelles solutions imaginer pour le construire ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① le simulateur de place (activité 0, environ 10 min)&nbsp;; <br>② deux solutions imaginées et un choix argumenté (activité 1, environ 30 min). <br>Avec l'ouverture, la séance tient dans 55 min.</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① le simulateur de place (activité 0, environ 10 min)&nbsp;; <br>② deux solutions imaginées et un choix argumenté (activité 1, environ 30 min). <br>Avec l’ouverture, la séance tient dans 55 min. Garde une trace : deux idées de détection et une raison de retenir l’une d’elles.</p>
 </section>
 
 <!-- Un outil n'est pas du décor (n°311) : le simulateur de place sert aux séances 1 et 2 (activités 0 et 2, le verrou
@@ -2254,7 +2262,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
 <p class="feedback" id="fb0" role="status"></p>
 <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary><div>
-<p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> joue le rôle du capteur&nbsp;: il DÉTECTE l'état (sac posé ou non). <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
+<p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> simule le signal qu’enverrait un capteur de présence. C’est toi qui changes l’état du modèle. <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
 <div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b>capteur</b> détecte un état, une <b>règle SI</b> décide, un <b>actionneur</b> (LED) montre la décision. Tu l'as vécu avant de le nommer.</div>
 </div>
 </section>
@@ -2262,13 +2270,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act1">
 <h2>🔧 Activité 1 — Imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Ton planning</h4>
+<h4 aria-level="3">1a — Ton planning de projet</h4><p>Le planning couvre plusieurs séances, pas seulement l’heure d’aujourd’hui. Indique les tâches dans l’ordre où elles rendent le prototype possible.</p>
 <table class="refs"><tr><th>#</th><th>Tâche</th><th>min</th></tr>
 <tr><td>1</td><td><input id="a1t1" placeholder="Besoin" aria-label="Tâche 1 du planning"></td><td>20</td></tr>
 <tr><td>2</td><td><input id="a1t2" placeholder="2 solutions" aria-label="Tâche 2 du planning"></td><td>25</td></tr>
 <tr><td>3</td><td><input id="a1t3" placeholder="Matériau" aria-label="Tâche 3 du planning"></td><td>20</td></tr>
 <tr><td>4</td><td><input id="a1t4" placeholder="Prototype" aria-label="Tâche 4 du planning"></td><td>40</td></tr></table>
-<h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4>
+<h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
 <label for="a1sol">✍ Deux solutions vraiment différentes, puis ton choix justifié :</label>
 <textarea rows="3" id="a1sol" placeholder="Solution A… / Solution B… / Je choisis… parce que…" aria-label="Mes deux solutions et mon choix"></textarea>
 <details class="etayage">
@@ -2297,7 +2305,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card seance-tete">
 <h2>🧭 Séance 2 — Valider, puis programmer</h2>
 <p class="question-directrice">Question directrice : le voyant fait-il ce qu'on attend, et comment écrire la règle qui le commande ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① la grille de validation, au simulateur (activité 2, environ 25 min)&nbsp;; <br>② les quatre gestes de l'éditeur Python, puis la règle SI en algorigramme et en programme (activité 3, environ 30 min).</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① les deux essais et la décision (activité 2, environ 22 min)&nbsp;; <br>② un échauffement court sur l’éditeur (5 min), puis la même règle en dessin et en Python (activité 3, environ 25 min). Avec la reprise (3 min), compte 55 min.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -2327,7 +2335,26 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act2">
 <h2>🧪 Activité 2 — Valider <span style="font-size:.72em;opacity:.85">(5e_C8.3)</span> <span class="chrono">⏱ ~22 min</span></h2>
 <div class="exo">
-<p>Pour chaque ligne de la grille&nbsp;: <br>① PRÉDIS&nbsp;: écris d'abord l'attendu&nbsp;; <br>② VÉRIFIE au simulateur de place (<a class="lien-outil" href="#outilSimu">en tête de la séance</a>&nbsp;: pose / enlève le sac)&nbsp;; <br>③ dis si c'est <b>conforme</b>&nbsp;: ce que tu observes est ce que tu attendais. <br>Prends enfin la décision globale, sur la dernière ligne.</p>
+<p><b>Mission :</b> apporte une preuve pour chaque essai possible, puis dis ce qu’il reste à vérifier.</p>
+<ol><li>Dans la grille, choisis la couleur attendue <b>avant</b> chaque essai.</li><li>Lance les deux essais du banc. Lis la couleur observée, puis indique si le fonctionnement est conforme au besoin.</li><li>Conclue sans inventer de résultat pour les trois mètres.</li></ol>
+<div class="rang-essais" aria-labelledby="titreRangEssais">
+  <div>
+    <h3 id="titreRangEssais">Banc d’essai du voyant</h3>
+    <p>Ce modèle montre l’état de la case et la commande du voyant. Il ne mesure pas sa visibilité réelle depuis le hall.</p>
+    <div class="rang-boutons"><button class="btn" type="button" data-rang-essai="pose">1 · Tester avec le sac</button>
+    <button class="btn" type="button" data-rang-essai="retrait">2 · Tester sans le sac</button></div>
+    <p id="rangEssaiEtat" role="status">Choisis d’abord un résultat attendu dans la grille.</p>
+  </div>
+  <svg id="rangEssaiDessin" viewBox="0 0 260 155" data-loupe="non" role="img" aria-labelledby="rangEssaiTitre rangEssaiDesc">
+    <title id="rangEssaiTitre">Case de rangement et voyant d’état</title><desc id="rangEssaiDesc">Le résultat est aussi annoncé en texte dans le banc.</desc>
+    <rect x="34" y="12" width="192" height="132" rx="12" fill="#604b38" stroke="#f1ca98" stroke-width="2"/>
+    <rect x="51" y="45" width="158" height="77" rx="5" fill="#122842" stroke="#a9c5e0" stroke-width="2"/>
+    <circle id="rangEssaiLed" cx="70" cy="28" r="8" fill="#9ba8b5" stroke="#f2f6ff" stroke-width="2"/>
+    <text id="rangEssaiLegende" x="86" y="33" fill="#fff" font-size="13" font-weight="700">Pas d’essai</text>
+    <g id="rangEssaiSac" style="visibility:hidden"><path d="M104 71q4-15 24-15t24 15l6 38h-62Z" fill="#e9a443" stroke="#ffe2a8" stroke-width="2"/><path d="M120 59v-7h18v7" fill="none" stroke="#ffe2a8" stroke-width="3"/><rect x="113" y="84" width="32" height="17" rx="4" fill="#b56931"/></g>
+  </svg>
+</div>
+<p class="rang-papier">Sur papier : indique l’attendu, relève les deux observations du banc montré en classe, puis justifie ce que tu ne peux pas conclure.</p>
 <div class="grille-conforme"><div class="defile"><table class="refs grille">
 <caption>La grille de validation de la place de rangement, à compléter</caption>
 <thead><tr><th scope="col">Test</th><th scope="col">Attendu</th><th scope="col">Le simulateur confirme-t-il&nbsp;?</th></tr></thead>
@@ -2340,7 +2367,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <legend class="visually-hidden">Ligne 1, poser le sac — le simulateur confirme-t-il ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c1" id="a2c1__1" value="Oui"><label for="a2c1__1">Oui</label></div>
   <div class="qcm-option"><input type="radio" name="a2c1" id="a2c1__2" value="Non" data-pourquoi="Pose le sac au simulateur : la LED devient bien rouge, comme attendu."><label for="a2c1__2">Non</label></div>
-</fieldset><span class="retour-case" id="a2c1-retour"></span></td></tr>
+</fieldset><div class="rang-trace" id="rangTracePose">Observé : pas encore testé.</div><span class="retour-case" id="a2c1-retour"></span></td></tr>
 <tr><td data-col="Test">Enlever le sac</td><td data-col="Attendu" class="case-menu"><fieldset class="qcm-groupe" id="a2a2" aria-describedby="a2a2-retour">
   <legend class="visually-hidden">Ligne 2, enlever le sac — résultat attendu</legend>
   <div class="qcm-option"><input type="radio" name="a2a2" id="a2a2__1" value="LED rouge" data-pourquoi="Sac enlevé, rien n'appuie plus sur le capteur : la place redevient libre."><label for="a2a2__1">LED rouge</label></div>
@@ -2349,11 +2376,12 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <legend class="visually-hidden">Ligne 2, enlever le sac — le simulateur confirme-t-il ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c2" id="a2c2__1" value="Oui"><label for="a2c2__1">Oui</label></div>
   <div class="qcm-option"><input type="radio" name="a2c2" id="a2c2__2" value="Non" data-pourquoi="Enlève le sac au simulateur : la LED redevient bien verte, comme attendu."><label for="a2c2__2">Non</label></div>
-</fieldset><span class="retour-case" id="a2c2-retour"></span></td></tr>
+</fieldset><div class="rang-trace" id="rangTraceRetrait">Observé : pas encore testé.</div><span class="retour-case" id="a2c2-retour"></span></td></tr>
 <tr><td data-col="Test">Visible à 3 m</td><td data-col="Attendu">Oui (<abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> assez brillante)</td><td data-col="Le simulateur confirme-t-il ?" class="case-menu"><fieldset class="qcm-groupe" id="a2c3" aria-describedby="a2c3-retour">
-  <legend class="visually-hidden">Ligne 3, visible à 3 mètres — le simulateur confirme-t-il ?</legend>
+  <legend class="visually-hidden">Ligne 3, visible à 3 mètres — peux-tu vérifier le critère ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__1" value="Oui"><label for="a2c3__1">Oui</label></div>
-  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non" data-pourquoi="Rien ne contredit l'attendu : la LED se voit depuis le hall, à 3 mètres."><label for="a2c3__2">Non</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non"><label for="a2c3__2">Non, le voyant a échoué</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__3" value="Non vérifiable ici"><label for="a2c3__3">Non vérifiable ici</label></div>
 </fieldset><span class="retour-case" id="a2c3-retour"></span></td></tr>
 </tbody>
 <tfoot><tr><th scope="row" colspan="2">Décision globale sur la place de rangement</th><td data-col="Décision globale" class="case-menu"><fieldset class="qcm-groupe" id="a2dec" aria-describedby="a2dec-retour" data-melange="1">
@@ -2361,22 +2389,17 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__1" value="Validée"><label for="a2dec__1">Validée</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__2" value="À améliorer" data-pourquoi="Aucun test n'a échoué : il n'y a rien à corriger pour l'instant."><label for="a2dec__2">À améliorer</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__3" value="Rejetée" data-pourquoi="Aucune ligne n'échoue : rien ne justifie de rejeter la place."><label for="a2dec__3">Rejetée</label></div>
+<div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__4" value="Validation incomplète"><label for="a2dec__4">Validation incomplète</label></div>
 </fieldset><span class="retour-case" id="a2dec-retour"></span></td></tr></tfoot>
 </table></div></div>
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
 <p class="feedback" id="fb2" role="status"></p>
 <details class="correction"><summary>📖 Correction complète</summary><div>
-<p><b>La grille, ligne par ligne</b>&nbsp;: <br>ligne 1, LED rouge, puis Oui&nbsp;; <br>ligne 2, LED verte, puis Oui&nbsp;; <br>ligne 3, Oui&nbsp;; <br>la décision globale, <b>Validée</b>. <br>Chaque test a son résultat attendu ÉCRIT AVANT d'essayer.</p>
-<ul>
-<li><b>Poser le sac</b> → la place devient occupée. <br>Attendu&nbsp;: <b>LED rouge</b> (rouge&nbsp;: la place est prise). <br>Le simulateur montre rouge&nbsp;: <b>Oui</b>, conforme.<br>Piège «&nbsp;LED verte&nbsp;» → le vert dit «&nbsp;libre, tu peux poser ton sac&nbsp;»&nbsp;: c'est l'inverse d'une place occupée.</li>
-<li><b>Enlever le sac</b> → la place redevient libre. <br>Attendu&nbsp;: <b>LED verte</b>. <br>Le simulateur montre vert&nbsp;: <b>Oui</b>.<br>Piège «&nbsp;LED rouge&nbsp;» → une fois le sac enlevé, plus rien n'appuie sur le capteur&nbsp;: la place est libre.</li>
-<li><b>Visible à 3 m</b> → attendu&nbsp;: la LED se voit depuis le hall → elle est assez brillante → <b>Oui</b>.</li>
-<li>Piège «&nbsp;Non&nbsp;», sur une ligne où l'observé est l'attendu → «&nbsp;conforme&nbsp;» veut dire&nbsp;: ce que j'observe est ce que j'attendais. Si ta prédiction était fausse, c'est elle qu'on corrige, pas le simulateur.</li>
-<li><b>Décision globale</b> → les trois tests sont conformes → <b>Validée</b>.<br>Piège «&nbsp;À améliorer&nbsp;» → aucun test n'a échoué&nbsp;: il n'y a rien à corriger pour l'instant.<br>Piège «&nbsp;Rejetée&nbsp;» → on rejette un objet qui échoue à un test important&nbsp;; ici, tout passe.</li>
-</ul>
-<p><b>Conclusion</b>&nbsp;: on valide si les tests importants réussissent — attendu d'abord, observé ensuite.</p>
+<p><b>Les deux essais du modèle sont conformes :</b> avec sac, le voyant est rouge ; sans sac, il est vert. Le banc inscrit ce que tu as observé, pas ce que tu avais prédit.</p>
+<p><b>À trois mètres : non vérifiable ici.</b> Tu vois une LED sur l’écran, mais l’écran n’est pas le prototype. L’essai réel reste à faire : place le voyant dans les conditions d’éclairage du hall ; à trois mètres, fais identifier les deux états sans annoncer lequel tu as choisi.</p>
+<p><b>Décision : validation incomplète.</b> « Non vérifiable » ne signifie pas « en panne ». Tu peux valider la logique du voyant dans le modèle, pas la visibilité du prototype.</p>
 </div></details>
-<div class="retenir"><strong>À retenir&nbsp;:</strong> on valide si les tests importants réussissent — attendu d'abord, observé ensuite.</div>
+<div class="retenir"><strong>À retenir&nbsp;:</strong> attendu d’abord, observé ensuite. Un critère non testé reste non validé.</div>
 </div>
 </section>
 
@@ -2430,7 +2453,7 @@ print("2 + 3 =", 2 + 3)
 </section>
 
 <section class="card" id="act3">
-<h2>💻 Activité 3 — La règle SI en schéma, puis en programme <span style="font-size:.72em;opacity:.85">(5e_C9.3)</span> <span class="chrono">⏱ ~30 min</span></h2>
+<h2>💻 Activité 3 — La règle SI en schéma, puis en programme <span style="font-size:.72em;opacity:.85">(5e_C9.3)</span> <span class="chrono">⏱ ~25 min</span></h2>
 <p class="activite-en-ligne">🌐 <b>Sans connexion, tout se fait dans la page.</b> Seul le lien «&nbsp;Vittascience, si tu préfères&nbsp;» demande Internet.</p>
 <!-- Rappel de l'algorigramme (Pascal, 05/11/2026 : « dans l'exercice suivant, rappeler la définition de l'algorigramme »).
      Définition : celle du lexique de 4e_C9.1 (Grand dictionnaire terminologique, OQLF, « algorigramme »). -->
@@ -2550,7 +2573,7 @@ if occupee:
     print("ROUGE")
 else:
     print("VERT")</pre>
-<p>La règle SI a exactement la forme du losange de l'algorigramme&nbsp;: une question, deux chemins. Schéma et code disent LA MÊME CHOSE en deux langages.</p></div></details>
+<p>Le losange devient <code>if</code> ; la branche Oui correspond au bloc indenté sous <code>if</code>, la branche Non au bloc sous <code>else</code>. La console affiche un texte : elle simule la commande du voyant sans piloter une vraie LED. Un lancement représente une seule lecture ; l’indicateur réel répète ce cycle.</p></div></details>
 <p class="py-legende">🎨 Lis le code en couleurs&nbsp;: <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> SI + action&nbsp;; tester avec des cas concrets. L'algorigramme et le programme sont deux habits du même raisonnement.</div>
 </div>
@@ -2595,7 +2618,7 @@ else:
 <section class="card" id="reinvestissement">
 <h2>🔄 REFAIRE — Réinvestissement <span class="chrono">⏱ ~15 min</span></h2>
 <div class="exo">
-<p>Même logique pour un <b>casier de bibliothèque</b> (livre présent / absent). Écris la règle SI (4 lignes)&nbsp;:</p>
+<p>Le casier de bibliothèque indique si le livre est <b>présent dans la case</b>. Pour cet objet, vert signifie « livre dans la case » : le sens des couleurs change par rapport au hall. Écris ta règle en quatre lignes, puis prédis la couleur avec et sans livre.</p>
 <label for="reinv">✍ La même règle SI, sur un autre objet — en quatre lignes :</label>
 <textarea rows="4" id="reinv" placeholder="SI livre présent ALORS&#10;  …&#10;SINON&#10;  …" aria-label="Mon réinvestissement"></textarea>
 <details class="etayage">
@@ -2610,21 +2633,28 @@ else:
   </ul>
 </details>
 <button class="btn check" data-check="5" type="button">✅ Vérifier le réinvestissement</button>
+<details class="rang-transfert">
+ <summary>Comparer mes deux prédictions au modèle de la bibliothèque</summary>
+ <p>Ce modèle montre la règle demandée ; il ne lit pas ton texte. Explique à voix haute pourquoi le voyant change.</p>
+ <div class="rang-boutons"><button class="btn" type="button" data-rang-livre="oui">Tester avec le livre</button>
+ <button class="btn" type="button" data-rang-livre="non">Tester sans le livre</button></div>
+ <p id="rangLivreRetour" role="status">Aucun essai lancé.</p>
+</details>
 <p class="feedback" id="fb5" role="status"></p>
 <details class="correction"><summary>📖 Correction complète</summary><div>
 <pre class="codebox">SI livre présent ALORS
-    LED verte (disponible)
+    LED verte (livre dans la case)
 SINON
-    LED rouge (emprunté)
+    LED rouge (livre absent de la case)
 FIN SI</pre>
-<p>Ce que tu viens de refaire avec le <b>casier</b>, tu l'avais déjà fait avec la <b>place de rangement</b> — le concept commun s'appelle la <b>règle SI (condition à deux chemins)</b>. Change le capteur, garde la règle.</p></div></details>
+<p>Compare les cas : sac présent → rouge au hall ; livre présent → vert à la bibliothèque. Le raisonnement a la même forme, mais la commande change avec le besoin. Un livre absent a pu être déplacé : le capteur ne sait pas s’il est emprunté.</p></div></details>
 <div class="retenir"><strong>À retenir (REFAIRE)&nbsp;:</strong> réinvestir la règle sur un autre objet, c'est la preuve qu'on l'a comprise.</div>
 </div>
 </section>
 
 <section class="card">
 <h2>📝 Synthèse</h2>
-<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d'un vrai besoin de l'école à New York. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Puis tu as <b>REFAIT</b> (le casier de bibliothèque). <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b>règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
+<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d’un besoin concret, dans la situation de Brooklyn. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Enfin, tu as <b>TRANSFÉRÉ</b> la règle vers un casier de bibliothèque : le test est comparable, mais la couleur qui répond au besoin change. <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b>règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -2944,15 +2974,56 @@ window.addEventListener("load", () => Object.keys(BANC_ELEVE).forEach(beAfficher
 function qmark(e, state){ let m = e.previousElementSibling; if(!(m && m.classList && m.classList.contains("qmark"))){ m = document.createElement("span"); m.className = "qmark"; e.insertAdjacentElement("beforebegin", m); } if(state === null){ m.textContent = ""; m.className = "qmark"; } else { m.textContent = state ? "✔" : "✘"; m.className = "qmark " + (state ? "ok" : "ko"); } }
 function sv(id, ok){ const e = $(id); if(!e) return 0; const good = Array.isArray(ok) ? ok.includes(e.value) : e.value === ok; e.classList.toggle("ok", good && !!e.value); e.classList.toggle("ko", !good && !!e.value); qmark(e, e.value ? good : null); return good ? 1 : 0; }
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15); e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim()); qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
+/* Preuve de C8.3 : chaque valeur est observée après la prédiction de la ligne. */
+const RANG_ESSAIS = {pose:{id:"a2a1",trace:"rangTracePose",occupee:true},retrait:{id:"a2a2",trace:"rangTraceRetrait",occupee:false}};
+function rangTrace(key){ return (window.__exp.rangEssais || {})[key]; }
+function rangPreuves(){
+  return Object.entries(RANG_ESSAIS).every(([key,e]) => {
+    const t = rangTrace(key);
+    return !!t && !!t.attendu && t.attendu === $(e.id).value && t.vu === (e.occupee ? "LED rouge" : "LED verte");
+  });
+}
+function rangRendreTraces(){
+  Object.entries(RANG_ESSAIS).forEach(([key,e]) => {
+    const t = rangTrace(key);
+    $(e.trace).textContent = t ? "Observé : " + t.vu + "." : "Observé : pas encore testé.";
+  });
+}
+function rangInvalider(){ const i = par.s.indexOf("2"); if(i !== -1){par.s.splice(i,1);updateProg();} }
+document.querySelectorAll("[data-rang-essai]").forEach(b => b.addEventListener("click", () => {
+  const key = b.dataset.rangEssai, e = RANG_ESSAIS[key], attendu = $(e.id).value;
+  if(!attendu){$("rangEssaiEtat").textContent = "Prédis d’abord la couleur dans la ligne correspondante."; $(e.id).querySelector("input").focus(); return;}
+  const vu = e.occupee ? "LED rouge" : "LED verte";
+  (window.__exp.rangEssais ||= {})[key] = {attendu,vu};
+  $("rangEssaiSac").style.visibility = e.occupee ? "visible" : "hidden";
+  $("rangEssaiLed").setAttribute("fill", e.occupee ? "#ff7070" : "#7bfd9a");
+  $("rangEssaiLegende").textContent = vu;
+  $("rangEssaiEtat").textContent = "Case " + (e.occupee ? "occupée" : "libre") + " : " + vu + ".";
+  rangRendreTraces();save();
+}));
+Object.entries(RANG_ESSAIS).forEach(([key,e]) => $(e.id).addEventListener("change", () => {
+  const essai = rangTrace(key);
+  if(essai && essai.attendu !== $(e.id).value){
+    delete window.__exp.rangEssais[key];rangInvalider();rangRendreTraces();
+    $("rangEssaiEtat").textContent = "Prédiction modifiée : refais cet essai pour obtenir une nouvelle trace.";
+    save();
+  }
+}));
+document.querySelectorAll("[data-rang-livre]").forEach(b => b.addEventListener("click", () => {
+  $("rangLivreRetour").textContent = b.dataset.rangLivre === "oui"
+    ? "Livre détecté dans la case : voyant vert."
+    : "Aucun livre détecté dans la case : voyant rouge. Le modèle ne sait pas si le livre est emprunté.";
+}));
 /* la grille de validation (règle d'or n°317) : un retour par option fausse, écrit sous sa case après « Vérifier » */
 const RETOURS_GRILLE = {
   a2a1: {"LED verte": "Un sac posé occupe la place. Le vert dit « libre, tu peux poser ton sac » : c'est l'inverse. Relis la règle du simulateur."},
   a2a2: {"LED rouge": "Une fois le sac enlevé, plus rien n'appuie sur le capteur : la place redevient libre. Quelle couleur dit « libre » ?"},
   a2c1: {Non: "Pose le sac au simulateur : la LED devient bien rouge, comme attendu. Ce que tu observes est ce que tu attendais : c'est conforme."},
   a2c2: {Non: "Enlève le sac au simulateur : la LED redevient bien verte, comme attendu. L'observé égale l'attendu : c'est conforme."},
-  a2c3: {Non: "L'attendu le dit : la LED est assez brillante pour se voir depuis le hall, à 3 mètres. Rien ne la contredit : c'est conforme."},
-  a2dec: {"À améliorer": "Aucun test n'a échoué : il n'y a rien à corriger pour l'instant. On améliore quand un test important rate.",
-          "Rejetée": "On rejette un objet qui échoue à un test important. Ici, les trois tests sont conformes."}
+  a2c3: {Oui: "L’écran ne reproduit ni la distance ni l’éclairage du hall. Il faut observer le vrai voyant à trois mètres.", Non: "Non vérifié ne veut pas dire non conforme. Le banc n’a pas mesuré la visibilité réelle."},
+  a2dec: {"Validée": "La logique est vérifiée, mais la visibilité à trois mètres reste à tester sur le prototype réel.",
+          "À améliorer": "Aucun échec n’est établi. Il manque un essai, ce qui ne veut pas encore dire que l’objet doit être modifié.",
+          "Rejetée": "On ne rejette pas le prototype sans preuve d’un échec. Il reste à faire l’essai de visibilité."}
 };
 function retoursGrille(){
   Object.keys(RETOURS_GRILLE).forEach(id => {
@@ -2969,10 +3040,10 @@ const CHECKS = {
   0(){ let s = 0; s += sv("a0q1","rouge"); s += sv("a0q2","Le bouton qu'on presse");
     return {score: s, total: 2, exp: !!window.__exp.sim, expMsg: "Pose et enlève d'abord le sac (deux allers-retours complets) — c'est l'expérience qui fait foi."}; },
   1(){ let s = 0; s += pres("a1t1", 5); s += pres("a1t2", 5); s += pres("a1t3", 5); s += pres("a1t4", 5); s += pres("a1sol", 30);
-    return {score: s, total: 5, exp: true}; },
-  2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Oui"); s += sv("a2dec","Validée");
+    return {score: s, total: 5, exp: true, trace: true}; },
+  2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Non vérifiable ici"); s += sv("a2dec","Validation incomplète");
     retoursGrille();
-    return {score: s, total: 6, exp: true}; },
+    return {score: s, total: 6, exp: rangPreuves(), expMsg: "Enregistre un essai avec sac et un essai sans sac, après avoir choisi l’attendu de chaque ligne."}; },
   3(){ let s = 0; s += sv("a3o1","1"); s += sv("a3o2","2"); s += sv("a3o3","3"); s += sv("a3o4","4"); s += sv("a3o5","5");
     return {score: s, total: 5, exp: true}; },
   4(){ return {score: pres("prog", 25), total: 1, exp: beOk("vs1"), expMsg: beMsg("vs1")}; },
@@ -2982,7 +3053,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
-  if(ratio === 1){ fb.textContent = "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok"; 
+  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Trace déposée : 5 éléments renseignés. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
     if(!par.s.includes(n)){ par.s.push(n); } updateProg(); }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : complète ta réponse (la correction reste à portée), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
@@ -3008,7 +3079,8 @@ function restore(){
   Object.entries(o.inputs || {}).forEach(([id, v]) => { const e = $(id); if(e) e.value = v; });
   Object.entries(o.radios || {}).forEach(([name, v]) => { const r = document.querySelector('.positionnement input[name="' + name + '"][value="' + v + '"]'); if(r) r.checked = true; });
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
-  (o.par && o.par.s || []).forEach(x => { if(!par.s.includes(x)) par.s.push(x); });
+  (o.par && o.par.s || []).forEach(x => { if(!par.s.includes(x) && (String(x) !== "2" || rangPreuves())) par.s.push(x); });
+  rangRendreTraces();
   updateProg(); majHyp();
   // l'onglet en cours : un lien direct vers une ancre l'emporte sur lui
   if(!location.hash && ongletActif && $(ongletActif)) montrerSeance(ongletActif, false);
