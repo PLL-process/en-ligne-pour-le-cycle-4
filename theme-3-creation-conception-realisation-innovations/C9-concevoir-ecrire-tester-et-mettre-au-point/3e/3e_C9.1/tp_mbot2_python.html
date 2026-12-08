@@ -2002,6 +2002,163 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 })();
 </script>
 <!-- essai-predit v1 : fin -->
+<!-- atelier-algorigramme : moteur -->
+<style>
+/* Atelier autonome inclus dans les pages par poser.py ; couleurs distinctes des états et du fond. */
+.ag-atelier{display:block;background:#fffefa;color:#182a36;border:1px solid #9faeae;border-radius:12px;padding:clamp(10px,2vw,20px);margin:1rem 0;min-width:0;max-width:100%;box-sizing:border-box;font:1rem/1.5 system-ui,sans-serif}
+.ag-atelier *{box-sizing:border-box} /* Empêcher les champs de dépasser. */
+.ag-atelier h3,.ag-atelier h4,.ag-atelier p{color:#182a36;margin:.4rem 0}.ag-atelier h4{font-size:1.12rem} /* Titre et cahier des charges. */
+.ag-atelier .ag-plan{max-width:100%;overflow:auto;background:white;border:1px solid #aeb9bd;border-radius:7px}.ag-atelier .ag-dessin{display:block;margin:auto;width:100%;min-width:var(--ag-largeur);max-width:790px;height:auto;color:#182a36} /* Préserver le texte du diagramme sur téléphone. */
+.ag-dessin text{fill:#132e35;font:600 13px sans-serif;text-anchor:middle}.ag-node>polygon,.ag-node>ellipse,.ag-node>path{fill:#fffefa;stroke:#324f53;stroke-width:1.65} /* Formes et textes permanents. */
+.ag-node[data-place]{cursor:pointer}.ag-node[data-place]>:is(polygon,ellipse,path){fill:#e2f1e9;stroke:#245c47;stroke-dasharray:5 3}.ag-node.ag-rempli>:is(polygon,ellipse,path){stroke-dasharray:none} /* Case vide ou renseignée. */
+.ag-edge path{fill:none;stroke:#324f53;stroke-width:1.65}.ag-edge polygon{fill:#324f53;stroke:#324f53} /* Liaisons orientées. */
+.ag-dessin .ag-actif>:is(path,ellipse,polygon){stroke:#983a00;stroke-width:3}.ag-node.ag-actif>:is(ellipse,polygon,path){fill:#fff0d6}.ag-edge.ag-actif path{stroke-dasharray:5 2}.ag-atelier :focus-visible{outline:3px solid #2450bd;outline-offset:2px}.ag-node:focus-visible>:is(ellipse,polygon,path){stroke:#2450bd;stroke-width:4} /* Trajet et focus visibles sans dépendre de la couleur. */
+.ag-atelier button,.ag-atelier dialog button{min-height:44px;background:white;color:#163943;border:1px solid #8da49a;border-radius:8px;font:600 .94rem/1.25 system-ui;padding:.45rem .7rem;cursor:pointer;margin:.18rem}.ag-atelier button.ag-lire{background:#14574a;color:white} /* Commandes tactiles. */
+.ag-atelier fieldset{margin:.65rem 0;padding:.4rem .55rem;border:1px solid #aab8b6;border-radius:8px;background:white;color:#182a36}.ag-atelier legend{font-weight:bold;color:#182a36}.ag-atelier label{color:#182a36}.ag-atelier .ag-cas label{display:inline-flex!important;align-items:center;gap:.24rem;min-height:42px;width:auto;margin:.14rem;padding:.24rem .45rem;border:1px solid #aebbb7;border-radius:8px;background:white;color:#182a36} /* Options visibles et clavier natif. */
+.ag-atelier .ag-cas input{width:auto;min-height:auto;margin:0}.ag-atelier .ag-prevision{display:block;width:100%;min-height:44px;color:#182a36;background:#fff;border:1px solid #7f9990;border-radius:6px;padding:.45rem;font:inherit}.ag-atelier .ag-etat{color:#234e40;font-weight:bold}.ag-atelier .ag-bilan:empty,.ag-atelier .ag-trace:empty{display:none} /* Retour de l'actionneur et résultat. */
+.ag-atelier dialog{position:fixed;inset:0;width:min(92vw,390px);max-height:80vh;overflow:auto;margin:auto;padding:17px;border-radius:12px;border:2px solid #427266;background:#fffefa;color:#172e35;z-index:10001}.ag-atelier dialog::backdrop{background:#10282996}.ag-atelier dialog button{display:block;width:100%}.ag-atelier .ag-options button[aria-pressed=true]{border:2px solid #22654a;background:#e4f2e7} /* Palette modale. */
+@media print{.ag-atelier{break-inside:avoid;color:black;background:white}.ag-atelier .ag-commandes,.ag-atelier dialog{display:none}.ag-atelier .ag-plan{border:0;overflow:visible}.ag-atelier .ag-dessin{width:100%;min-width:0;max-height:170mm}} /* Le bouton de fiche fournit séparément le tracé vierge. */
+
+.ag-atelier .ag-lampe{display:flex;align-items:center;gap:.65rem;background:#173d42;color:#fff;padding:.55rem .8rem;border-radius:8px;margin:.3rem 0}.ag-lampe svg{stroke:#dbeae7;stroke-width:2;fill:none}.ag-lampe .ag-rayons{visibility:hidden}.ag-lampe.ag-allumee .ag-verre{fill:#ffdc79}.ag-lampe.ag-allumee .ag-rayons{visibility:visible;stroke:#ffdc79} /* Rendre l'état du hall directement visible. */
+.ag-capteur{display:block;font-weight:650}.ag-capteur output{margin-left:.5rem}.ag-capteur input{display:block;width:100%;height:44px;accent-color:#14574a}.ag-plan{min-width:0} /* Le capteur et sa valeur restent associés. */
+@media(min-width:950px){.ag-atelier .ag-disposition{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:1rem;align-items:start}} /* Voir le dessin et l'actionneur ensemble. */
+</style>
+<script>
+/* Le graphe affiché et le moteur emploient les mêmes identifiants de nœuds et de liaisons. */
+(() => { // Isoler le moteur du script de chaque séance.
+  "use strict"; // Signaler les erreurs de saisie.
+  function lire(op, s) { // Évaluer une condition avec les entrées de cet essai.
+    const [nom,champ,valeur,limite] = op; // Décomposer l'expression déclarative.
+    switch(nom) { // Une opération explicite par symbole de décision.
+      case "non": return !lire(champ,s); // Inverser le résultat.
+      case "et": return lire(champ,s) && lire(valeur,s); // Les deux conditions sont nécessaires.
+      case "ou": return lire(champ,s) || lire(valeur,s); // Une condition suffit.
+      case "val": return Boolean(s[champ]); // Lire une présence.
+      case "<": return s[champ] < valeur; // Seuil strict inférieur.
+      case "<=": return s[champ] <= valeur; // Inclure la borne supérieure.
+      case ">": return s[champ] > valeur; // Seuil strict supérieur.
+      case ">=": return s[champ] >= valeur; // Inclure la borne inférieure.
+      case "eq": return s[champ] === valeur; // Reconnaître un matériau.
+      default: throw Error("Condition inconnue : "+nom); // Rendre explicite toute erreur de fabrication.
+    } // Fin de l'évaluation.
+  } // Fin du lecteur de conditions.
+  function parcours(cfg, reponses, essai) { // Exécuter un tour sans consulter son corrigé.
+    const s={n:0,d:0,indices:{},...essai.entree}; // Réinitialiser les entrées et les compteurs.
+    const pas=[],sorties=[]; // Garder le trajet et les commandes effectivement produites.
+    let id="start", arc="", arrive=false; // Commencer au terminal.
+    while(id && pas.length < 65) { // Borner les constructions qui ne sortent jamais d'une boucle.
+      const bloc=cfg.noeuds[id]; // Retrouver la forme active.
+      const cle=bloc.choix.length ? reponses[id] : bloc.texte; // Utiliser exclusivement l'étiquette déposée.
+      const [texte,op]=cfg.etiquettes[cle] || [cle,null]; // Les libellés fixes sans opération sont descriptifs.
+      let suivant=bloc.suite, detail=texte, direction=""; // Préparer le pas courant.
+      if(bloc.forme==="diamond") { // Évaluer le test dans le losange.
+        const oui=lire(op,s); suivant=bloc.suite[oui?0:1]; direction=oui?"oui":"non"; detail+=" → "+(oui?"Oui":"Non"); // Choisir une seule liaison.
+      } else if(op) { // Exécuter l'opération du rectangle.
+        if(op[0]==="sortie") sorties.push(op[1]); // Mémoriser l'effet de la commande.
+      } // Fin de l'instruction.
+      pas.push({id,arc,detail,sorties:[...sorties]}); // Photo du système après ce pas.
+      arc=suivant ? id+"-"+(direction || "suite") : ""; // Même identifiant que celui du dessin.
+      if(suivant && suivant===cfg.boucle && arrive) { // Une surveillance fait un tour et revient à la lecture.
+        pas.push({id:suivant,arc,detail:"Retour à la lecture du capteur.",sorties:[...sorties]}); id=null; // Marquer le retour.
+      } else { id=suivant; if(id===cfg.boucle) arrive=true } // Continuer sur la branche réellement choisie.
+    } // Fin du tour ou du programme ponctuel.
+    return {pas,sorties,bloque:Boolean(id),compteur:s.d}; // Rendre les observations, sans interpréter la réponse.
+  } // Fin de l'exécution.
+  function conforme(cfg,execution,essai) { // Comparer les effets, pas les mots posés sur le schéma.
+    return !execution.bloque && JSON.stringify(execution.sorties)===JSON.stringify(essai.sorties); // Accepter les solutions équivalentes.
+  } // Fin de la validation comportementale.
+  function installer(root) { // Un espace autonome par algorigramme.
+    const cfg=JSON.parse(root.querySelector("script[type='application/json']").textContent); // Données issues du cours.
+    const get=s=>root.querySelector(s), tous=s=>Array.from(root.querySelectorAll(s)); // Limiter les sélecteurs à cet atelier.
+    const rep={}, boutons={}, cle=cfg.stockage; // Sauvegarder chaque construction avec sa séance.
+    const boite=get("dialog"), options=get(".ag-options"), retour=get(".ag-trace"), bilan=get(".ag-bilan"); // Contrôles accessibles.
+    let cas=0, prevision="", execution=null, index=0, timer=null, joue=false; // État de l'essai.
+    const charger=()=>{try{return JSON.parse(localStorage.getItem(cle)||"{}")||{}}catch{return {}}}; // Accepter un stockage vide ou indisponible.
+    const precedent=charger(); // Lire les étiquettes déjà déposées.
+    cas=Number.isInteger(precedent.cas)&&cfg.essais[precedent.cas]?precedent.cas:0; // Restaurer un scénario valide.
+    prevision=typeof precedent.prevision==="string"?precedent.prevision:""; // Restaurer la prévision.
+    joue=precedent.joue===true; // Restaurer la preuve du dernier trajet dans le même scénario.
+    function sauver(){try{localStorage.setItem(cle,JSON.stringify({rep,cas,prevision,joue}))}catch{/* L'atelier reste utilisable sans stockage. */}} // Enregistrer chaque geste.
+    function nom(k){return cfg.etiquettes[k]?.[0] || k} // Nommer une commande et une condition.
+    let restant=0, echeance=0; // Conserver le temps restant lorsque la lecture est suspendue.
+    function arreter(){if(timer!==null) restant=Math.max(0,echeance-performance.now());clearTimeout(timer);timer=null;get(".ag-lire").textContent="Jouer le trajet"} // Pause sans perte de la position.
+    function effacerTrace(){arreter();restant=0; execution=null;index=0;joue=false;tous(".ag-actif").forEach(e=>e.classList.remove("ag-actif"));retour.textContent="";bilan.textContent="";get(".ag-etat").textContent="Aucune commande exécutée.";} // Un essai ne survit pas à une modification.
+    function etiqueter(g, lignes){ // Centrer les lignes d'une étiquette sans modifier la taille du symbole.
+      const txt=g.querySelector("text"); const x=txt.getAttribute("x"), y=Number(g.dataset.cy); txt.replaceChildren(); // Réutiliser la zone de texte du dessin.
+      lignes.forEach((v,i)=>{const t=document.createElementNS("http://www.w3.org/2000/svg","tspan");t.setAttribute("x",x);t.setAttribute("y",y+(i-(lignes.length-1)/2)*15+4);t.textContent=v;txt.append(t)}); // Centrer sur le nœud.
+    } // Fin de l'étiquetage.
+    function dessiner(id){ // Mettre à jour la représentation de la réponse.
+      const g=boutons[id], choix=rep[id], lettre=g.dataset.lettre; // Retrouver la case.
+      etiqueter(g,choix?cfg.lignes[choix]:[lettre+" · Compléter"]); // Afficher le texte dans la forme même.
+      g.classList.toggle("ag-rempli",Boolean(choix)); // Rendre l'emplacement vide reconnaissable.
+      g.setAttribute("aria-label",lettre+" · "+g.dataset.role+" · "+(choix?nom(choix):"Choisir une étiquette")); // Nom accessible.
+    } // Fin du dessin d'une case.
+    function ouvrir(id){ // Ouvrir la palette au toucher ou au clavier.
+      arreter();options.replaceChildren();get(".ag-titre-palette").textContent=boutons[id].dataset.lettre+" · "+boutons[id].dataset.role; // Désigner la case.
+      cfg.noeuds[id].choix.forEach(k=>{ // Toutes les propositions ont la même présentation.
+        const b=document.createElement("button");b.type="button";b.textContent=nom(k);b.setAttribute("aria-pressed",String(rep[id]===k)); // Une option par étiquette.
+        b.addEventListener("click",()=>{rep[id]=k;dessiner(id);effacerTrace();sauver();boite.close();retour.textContent="Étiquette posée. "+Object.keys(rep).length+" / "+Object.keys(boutons).length+" formes complétées.";root.dispatchEvent(new CustomEvent("ag-modification",{bubbles:true}))}); // Modifier puis revenir à la forme.
+        options.append(b); // Compléter la palette.
+      }); // Fin des propositions.
+      boutons[id].focus();boite.showModal();options.firstElementChild.focus(); // Placer le focus dans la palette.
+    } // Fin de l'ouverture d'une palette.
+    tous("g[data-place]").forEach(g=>{ // Activer les seules formes à compléter.
+      const id=g.dataset.place;boutons[id]=g;if(cfg.noeuds[id].choix.includes(precedent.rep?.[id]))rep[id]=precedent.rep[id]; // Restaurer une réponse encore proposée.
+      dessiner(id);g.addEventListener("click",()=>ouvrir(id)); // Toucher ou cliquer dans la forme.
+      g.addEventListener("keydown",ev=>{if(["Enter"," "].includes(ev.key)){ev.preventDefault();ouvrir(id)}}); // Accès clavier.
+    }); // Fin de pose des contrôles.
+    get(".ag-fermer").onclick=()=>boite.close(); // La boîte native rend le focus à la forme dès sa fermeture.
+    const situation=()=>cfg.essais[cas]; // Capteur sélectionné pour ce tour.
+    const effets={rouge:"DEL rouges · moteurs arrêtés · son buzzing",orange:"DEL orange · arrêt, recul de 0,4 s, virage de 135° · son laugh",vert:"DEL vertes · avance à 50 tr/min · son hello"}; // Sous-programmes décrits dans A7.
+    const radios=tous(".ag-cas input");radios[cas].checked=true; // Préparer le sélecteur d'essais.
+    radios.forEach((el,i)=>el.addEventListener("change",()=>{cas=i;prevision="";get(".ag-prevision").value="";effacerTrace();sauver()})); // Une nouvelle situation appelle une nouvelle prévision.
+    get(".ag-prevision").value=prevision;get(".ag-prevision").oninput=e=>{prevision=e.target.value;sauver()}; // Prévoir en quelques mots.
+    function complet(){const manque=Object.keys(boutons).find(k=>!rep[k]);if(manque){retour.textContent="Complète la forme "+boutons[manque].dataset.lettre+" avant de lancer un essai.";boutons[manque].focus();return false}return true} // Refuser une copie vide.
+    function avancer(){ // Montrer un pas de l'essai courant.
+      if(!complet())return false; // Chaque case doit être renseignée.
+      if(!prevision.trim()){retour.textContent="Écris ta prévision avant d’essayer.";get(".ag-prevision").focus();return false} // Distinguer prévision et essai.
+      if(!execution || index>=execution.pas.length){execution=parcours(cfg,rep,situation());index=0;bilan.textContent=""} // Rejouer depuis le début.
+      const courant=execution.pas[index++];tous(".ag-actif").forEach(e=>e.classList.remove("ag-actif")); // Effacer la surbrillance précédente.
+      get('[data-noeud="'+courant.id+'"]').classList.add("ag-actif");if(["orange-suite","vert-suite","rouge-suite"].includes(courant.arc))get('[data-arc="attente"]').classList.add("ag-actif"); // Montrer la jonction commune avant la pause.
+      if(["start-suite","pause-suite"].includes(courant.arc))get('[data-arc="lecture"]').classList.add("ag-actif"); // Retour à la mesure.
+      if(courant.arc)get('[data-arc="'+courant.arc+'"]').classList.add("ag-actif"); // Montrer la liaison et la forme atteintes.
+      retour.textContent=index+" / "+execution.pas.length+" · "+courant.detail; // Annoncer le pas courant.
+      get(".ag-etat").textContent=courant.sorties.length?courant.sorties.map(k=>effets[k]).join(" → "):"Aucune commande exécutée."; // Afficher les effets dans l'ordre.
+      if(index===execution.pas.length){arreter();joue=true;sauver();const ok=conforme(cfg,execution,situation());bilan.textContent=execution.bloque?"Le trajet se répète encore après 65 étapes. Vérifie comment le compteur et la condition permettent de sortir de la boucle.":ok?"Ce trajet respecte le besoin pour cet essai. Essaie une autre situation.":"Ce trajet ne produit pas le résultat demandé. Compare la sortie suivie et l’action atteinte avec ta prévision."} // Retour formatif sans donner le corrigé.
+      return true; // Pas effectivement joué.
+    } // Fin de la lecture pas à pas.
+    get(".ag-pas").onclick=()=>{arreter();restant=0;avancer()}; // Un clic, une instruction.
+    function lecture(){ // Lire les commandes et respecter la durée de l’étiquette choisie.
+      timer=null;restant=0; // Le délai précédent est écoulé.
+      if(!avancer() || index>=execution.pas.length)return; // S’arrêter à la fin ou si la prévision manque.
+      const id=execution.pas[index-1].id; // Une pause sépare les lectures du capteur.
+      const duree=id==="pause"?100:850; // Reproduire le dixième de seconde du programme A7.
+      programmer(duree); // Laisser l’actionneur dans son état pendant toute cette durée.
+    } // Fin d’une étape de lecture.
+    function programmer(duree){echeance=performance.now()+duree;timer=setTimeout(lecture,duree);get(".ag-lire").textContent="Pause"} // Un seul réveil actif.
+    get(".ag-lire").onclick=()=>{if(timer!==null){arreter();return}if(restant>0)programmer(restant);else lecture()}; // Reprendre le délai interrompu.
+    root.verifierConstruction=()=>{if(!complet())return null;if(!joue){retour.textContent="Joue un trajet jusqu’à son terme avant de vérifier ta construction.";return null}const e=cfg.essais.find(v=>!conforme(cfg,parcours(cfg,rep,v),v));bilan.textContent=e?"À reprendre. Essaie le cas « "+e.titre+" » et suis les flèches.":"Tous les essais respectent le besoin.";return !e}; // Vérifier par exécution de tous les cas.
+    get(".ag-verifier").onclick=()=>{const ok=root.verifierConstruction();if(ok!==null)root.dispatchEvent(new CustomEvent("ag-verifie",{bubbles:true,detail:{ok}}))}; // Transmettre le résultat au bilan de la séance.
+    get(".ag-papier").onclick=()=>{ // Imprimer une version vierge sans modifier la copie élève.
+      arreter();const frame=document.createElement("iframe");frame.title="Fiche élève à imprimer";frame.style.cssText="position:fixed;left:-200vw;width:800px;height:900px";document.body.append(frame); // Ouvrir un document d'impression local.
+      const d=frame.contentDocument;d.open();d.write('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Fiche élève</title><style>@page{size:A4;margin:13mm}body{font:15px Arial;color:black}svg{display:block;width:100%;height:auto;max-height:190mm}svg text{font:13px Arial}g.ag-node polygon,g.ag-node ellipse{fill:white;stroke:black}g.ag-edge path{fill:none;stroke:black}g.ag-edge polygon{fill:black}p{line-height:1.55}</style><body></body></html>');d.close(); // Mise en page papier.
+      const h=d.createElement("h1");h.textContent=cfg.titre;d.body.append(h);const p=d.createElement("p");p.textContent=cfg.mission;d.body.append(p);const svg=get(".ag-dessin").cloneNode(true); // Copier le dessin.
+      svg.querySelectorAll("[data-place]").forEach(g=>{g.querySelector("text").textContent=g.dataset.lettre+" · ……………"});svg.querySelectorAll("[tabindex]").forEach(g=>g.removeAttribute("tabindex"));d.body.append(svg); // Vider les étiquettes.
+      const q=d.createElement("p");q.textContent="Pour le cas « "+situation().titre+" », indique le chemin suivi, puis explique l’effet de la commande.\n";d.body.append(q);frame.contentWindow.addEventListener("afterprint",()=>frame.remove(),{once:true});frame.contentWindow.focus();frame.contentWindow.print(); // Imprimer le cas sélectionné.
+    }; // Fin de la fiche vierge.
+    root.agTrace=()=>Object.entries(boutons).map(([id,g])=>g.dataset.lettre+" · "+(rep[id]?nom(rep[id]):"à compléter")).join(" / "); // Le bilan reprend les étiquettes réellement visibles.
+    root.agEffacer=()=>{try{localStorage.removeItem(cle)}catch{ /* Une séance privée peut interdire la persistance. */ }}; // Participer à l’effacement volontaire de la page.
+    root.agPret=true; // Repère pour les contrôles du dépôt.
+  } // Fin de l'installation.
+  document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll(".ag-atelier").forEach(installer)); // Installer tous les ateliers de la page après construction du document.
+})(); // Fin du moteur partagé.
+</script>
+<!-- /atelier-algorigramme : moteur -->
+<style>
+.direct-ecran:not(:empty){white-space:pre-wrap;padding:.6rem;background:#112030;color:#f4fffe} /* Écran du CyberPi pendant la lecture. */
+.direct-piste{width:140px;height:40px;display:grid;place-items:center;background:#e6eeed;border-radius:8px} /* Repère local du mouvement. */
+.direct-robot{display:grid;place-items:center;width:34px;height:22px;border-radius:6px;border-block:5px solid #253943;background:#47869d;color:white} /* Robot vu du dessus avec ses roues. */
+</style>
 </head>
   
 <!-- ===================== Fin SECTION 1 — HEAD + CSS ===================== -->
@@ -2555,6 +2712,20 @@ while True:
       </div>
     </div>
   </section>
+<div class="ag-atelier card" id="schema-mbot2" data-ag="obstacles" style="--ag-largeur:532px">
+<h3>Choisir la manœuvre du mBot2</h3>
+<p>Programme un tour de surveillance. Une mesure absente ou nulle provoque un arrêt rouge. Sous 15 cm, le robot évite l’obstacle. Dès 15 cm, il avance.</p>
+<p>Choisis une étiquette dans chaque forme en pointillés. Tu peux modifier tes choix.</p>
+<div class="ag-disposition"><div class="ag-plan" tabindex="0" role="region" aria-label="Algorigramme de Choisir la manœuvre du mBot2 · dessin défilable"><svg class="ag-dessin" role="group" aria-label="Choisir la manœuvre du mBot2 · suivre les flèches" data-loupe="non" viewBox="0 0 532 496"><g class="ag-edge" data-arc="start-suite"><path d="M116 36 L116 55" fill="none" stroke="#324f53"></path></g><g class="ag-edge" data-arc="lecture"><path d="M116 55 L116 76" fill="none" stroke="#324f53"></path><polygon points="116,76 119,69 113,69"></polygon></g><g class="ag-edge" data-arc="lire-suite"><path d="M116 118 L116 145" fill="none" stroke="#324f53"></path><polygon points="116,145 119,138 113,138"></polygon></g><g class="ag-edge" data-arc="t0-oui"><path d="M116 211 L116 238" fill="none" stroke="#324f53"></path><text x="138" y="230">Oui</text><polygon points="116,238 119,231 113,231"></polygon></g><g class="ag-edge" data-arc="t0-non"><path d="M207 178 L443 178 L443 335" fill="none" stroke="#324f53"></path><text x="243" y="168">Non</text><polygon points="443,335 446,328 440,328"></polygon></g><g class="ag-edge" data-arc="t1-oui"><path d="M116 304 L116 335" fill="none" stroke="#324f53"></path><text x="138" y="325">Oui</text><polygon points="116,335 119,328 113,328"></polygon></g><g class="ag-edge" data-arc="t1-non"><path d="M207 271 L280 271 L280 335" fill="none" stroke="#324f53"></path><text x="243" y="261">Non</text><polygon points="280,335 283,328 277,328"></polygon></g><g class="ag-edge" data-arc="orange-suite"><path d="M116 381 L116 404 L280 404" fill="none" stroke="#324f53"></path></g><g class="ag-edge" data-arc="vert-suite"><path d="M280 381 L280 404" fill="none" stroke="#324f53"></path></g><g class="ag-edge" data-arc="rouge-suite"><path d="M443 381 L443 404 L280 404" fill="none" stroke="#324f53"></path></g><g class="ag-edge" data-arc="attente"><path d="M280 404 L280 425" fill="none" stroke="#324f53"></path><polygon points="280,425 283,418 277,418"></polygon></g><g class="ag-edge" data-arc="pause-suite"><path d="M280 459 L280 480 L12 480 L12 55 L116 55" fill="none" stroke="#324f53"></path><polygon points="116,55 109,52 109,58"></polygon></g><circle cx="116" cy="55" r="3" fill="#324f53"></circle><circle cx="280" cy="404" r="3" fill="#324f53"></circle><g class="ag-node" data-noeud="start" data-cy="21"><ellipse cx="116" cy="21" rx="40" ry="15"></ellipse><text x="116"><tspan x="116" y="25.0">Début</tspan></text></g><g class="ag-node" data-noeud="lire" data-cy="97"><polygon points="60,76 191,76 172,118 41,118"></polygon><text x="116"><tspan x="116" y="93.5">Lire la distance</tspan><tspan x="116" y="108.5">d</tspan></text></g><g class="ag-node" data-noeud="t0" data-cy="178" data-place="t0" data-lettre="A" data-role="Test" role="button" tabindex="0" aria-haspopup="dialog" aria-label="A · Compléter"><polygon points="116,145 207,178 116,211 25,178"></polygon><text x="116"><tspan x="116" y="182.0">A · Compléter</tspan></text></g><g class="ag-node" data-noeud="t1" data-cy="271" data-place="t1" data-lettre="B" data-role="Test" role="button" tabindex="0" aria-haspopup="dialog" aria-label="B · Compléter"><polygon points="116,238 207,271 116,304 25,271"></polygon><text x="116"><tspan x="116" y="275.0">B · Compléter</tspan></text></g><g class="ag-node" data-noeud="orange" data-cy="358" data-place="orange" data-lettre="C" data-role="Commande" role="button" tabindex="0" aria-haspopup="dialog" aria-label="C · Compléter"><polygon points="42,335 190,335 190,381 42,381"></polygon><text x="116"><tspan x="116" y="362.0">C · Compléter</tspan></text></g><g class="ag-node" data-noeud="vert" data-cy="358" data-place="vert" data-lettre="D" data-role="Commande" role="button" tabindex="0" aria-haspopup="dialog" aria-label="D · Compléter"><polygon points="206,335 354,335 354,381 206,381"></polygon><text x="280"><tspan x="280" y="362.0">D · Compléter</tspan></text></g><g class="ag-node" data-noeud="rouge" data-cy="358" data-place="rouge" data-lettre="E" data-role="Commande" role="button" tabindex="0" aria-haspopup="dialog" aria-label="E · Compléter"><polygon points="369,335 517,335 517,381 369,381"></polygon><text x="443"><tspan x="443" y="362.0">E · Compléter</tspan></text></g><g class="ag-node" data-noeud="pause" data-cy="442"><polygon points="216,425 344,425 344,459 216,459"></polygon><text x="280"><tspan x="280" y="446.0">Attendre 0,1 s</tspan></text></g></svg></div>
+<div class="ag-commandes"><fieldset class="ag-cas"><legend>Choisir une situation d’essai</legend><label><input type="radio" name="ag-cas-obstacles" value="0"> Sans écho</label><label><input type="radio" name="ag-cas-obstacles" value="1"> 0 cm</label><label><input type="radio" name="ag-cas-obstacles" value="2"> 14 cm</label><label><input type="radio" name="ag-cas-obstacles" value="3"> 15 cm</label><label><input type="radio" name="ag-cas-obstacles" value="4"> 16 cm</label></fieldset>
+<label>Que feront les moteurs et les DEL ? <input class="ag-prevision" type="text" placeholder="Ma prévision" autocomplete="off"></label>
+<button type="button" class="ag-pas">Pas suivant</button> <button type="button" class="ag-lire">Jouer le trajet</button>
+<p class="ag-trace" role="status"></p><p class="ag-etat" aria-live="polite">Aucune commande exécutée.</p>
+<button type="button" class="ag-verifier">Vérifier ma construction</button> <button type="button" class="ag-papier">Fiche vierge à imprimer</button>
+<p class="ag-bilan" role="status"></p></div></div>
+<dialog aria-label="Choisir une étiquette"><h4 class="ag-titre-palette">Étiquettes</h4><div class="ag-options"></div><button type="button" class="ag-fermer">Fermer</button></dialog>
+<script type="application/json">{"titre": "Choisir la manœuvre du mBot2", "mission": "Programme un tour de surveillance. Une mesure absente ou nulle provoque un arrêt rouge. Sous 15 cm, le robot évite l’obstacle. Dès 15 cm, il avance.", "noeuds": {"start": {"forme": "oval", "texte": "Début", "suite": "lire", "choix": []}, "lire": {"forme": "parallelogram", "texte": "Lire la distance d", "suite": "t0", "choix": []}, "t0": {"forme": "diamond", "texte": "valide", "suite": ["t1", "rouge"], "choix": ["existe", "valide"]}, "t1": {"forme": "diamond", "texte": "proche", "suite": ["orange", "vert"], "choix": ["proche", "egal"]}, "rouge": {"forme": "box", "texte": "rouge", "suite": "pause", "choix": ["rouge", "vert", "orange"]}, "orange": {"forme": "box", "texte": "orange", "suite": "pause", "choix": ["vert", "orange", "rouge"]}, "vert": {"forme": "box", "texte": "vert", "suite": "pause", "choix": ["rouge", "orange", "vert"]}, "pause": {"forme": "box", "texte": "Attendre 0,1 s", "suite": "lire", "choix": []}}, "etiquettes": {"valide": ["Mesure valide ?", ["non", ["ou", ["eq", "d", null], ["eq", "d", 0]]]], "existe": ["Mesure reçue ?", ["non", ["eq", "d", null]]], "proche": ["d \u003c 15 cm ?", ["\u003c", "d", 15]], "egal": ["d ≤ 15 cm ?", ["\u003c=", "d", 15]], "rouge": ["Signaler le défaut", ["sortie", "rouge"]], "orange": ["Éviter l’obstacle", ["sortie", "orange"]], "vert": ["Avancer", ["sortie", "vert"]]}, "essais": [{"titre": "Sans écho", "entree": {"d": null}, "sorties": ["rouge"]}, {"titre": "0 cm", "entree": {"d": 0}, "sorties": ["rouge"]}, {"titre": "14 cm", "entree": {"d": 14}, "sorties": ["orange"]}, {"titre": "15 cm", "entree": {"d": 15}, "sorties": ["vert"]}, {"titre": "16 cm", "entree": {"d": 16}, "sorties": ["vert"]}], "boucle": "lire", "code": "obstacles", "stockage": "ag385:tp_mbot2_python:obstacles", "lignes": {"valide": ["Mesure valide ?"], "existe": ["Mesure reçue ?"], "proche": ["d \u003c 15 cm ?"], "egal": ["d ≤ 15 cm ?"], "rouge": ["Signaler le", "défaut"], "orange": ["Éviter l’obstacle"], "vert": ["Avancer"]}}</script></div>
+
 
 <!-- ep:ep-mbot-echo : début -->
 <section class="card" id="essai-echo" aria-labelledby="essai-echo-titre">
@@ -2868,7 +3039,7 @@ while True:
     <p class="consigne">Pas de robot libre, ou tu travailles chez toi&nbsp;? <br>Écris ton programme dans la zone. <br>Clique sur ▶&nbsp;Exécuter&nbsp;: la console raconte ce que ferait le robot, ordre après ordre.</p>
     <details class="aide"><summary>🔌 Ce que le robot simulé sait faire, et ce qu’il ne sait pas</summary>
       <p>Il connaît les commandes de l’aide-mémoire. <br>
-      Il compte le temps sans l’attendre&nbsp;: une pause de 2 secondes est comptée, pas attendue. <br>
+      Le journal calcule les temps. La lecture animée les reproduit&nbsp;: deux messages séparés par une pause de 2 secondes apparaissent à 2 secondes d’intervalle. <br>
       Il roule vers un obstacle placé à 60 centimètres. Un tour de roue le fait avancer de 20 centimètres (une valeur arrondie). <br>
       Quand ton programme regarde une touche, quelqu’un la presse au troisième regard. <br>
       Un programme sans fin est arrêté après 30 secondes comptées, ou trois virages. <br>
@@ -2900,7 +3071,7 @@ def _installer():
         def mur(self):
             return self.murs[self.virages % len(self.murs)]
         def rouler(self, vitesse, duree):
-            if duree <= 0 or vitesse == 0:
+            if duree <= 0:
                 return
             avant = self.x
             self.x = self.x + vitesse * duree / 3.0
@@ -3001,6 +3172,7 @@ def _installer():
                 _m.dire("moteurs", "🛞 " + verbe + " pendant " + str(d) + " s, vitesse " + str(speed) + " tr/min, puis s'arrête")
                 _m.v = 0.0
                 _m.rouler(sens * speed, d)
+                _m.dire("moteurs", "🛞 moteurs arrêtés")  # La durée de déplacement est écoulée.
                 _m.finir_si_besoin()
         def forward(self, speed=50, run_time="null", t=None):
             self._bouger("avance", 1, speed, run_time, t)
@@ -3015,6 +3187,7 @@ def _installer():
             else:
                 _m.dire("moteurs", "🛞 tourne sur place vers la " + cote + " pendant " + str(d) + " s, puis s'arrête")
                 _m.t = _m.t + d
+                _m.dire("moteurs", "🛞 moteurs arrêtés")  # Fin du pivot temporisé.
             _m.virages = _m.virages + 1
             _m.x = 0.0
             _m.finir_si_besoin()
@@ -3029,6 +3202,7 @@ def _installer():
             _m.dire("moteurs", "🛞 " + sens + " de " + str(abs(distance)) + " cm, vitesse " + str(speed) + " tr/min, puis s'arrête")
             v = abs(speed) if speed != 0 else 50
             _m.rouler((1 if distance >= 0 else -1) * v, abs(distance) * 3.0 / v)
+            _m.dire("moteurs", "🛞 moteurs arrêtés")  # Fin du trajet de distance imposée.
             _m.finir_si_besoin()
         def turn(self, angle, speed=50):
             _nombre(angle, "l'angle", -100000, 100000); _nombre(speed, "la vitesse", -200, 200)
@@ -3038,6 +3212,7 @@ def _installer():
             cote = "droite" if angle > 0 else "gauche"
             _m.dire(None, "🛞 tourne de " + str(abs(angle)) + "° vers la " + cote + ", vitesse " + str(speed) + " tr/min, puis s'arrête")
             _m.t = _m.t + abs(angle) / 180.0
+            _m.dire("moteurs", "🛞 moteurs arrêtés")  # Fin du virage.
             _m.virages = _m.virages + 1
             _m.x = 0.0
             _m.finir_si_besoin()
@@ -4208,12 +4383,61 @@ document.addEventListener("click", function (ev) {
 /* ══════════════ Le robot simulé ══════════════ */
 function simuler(z) {
   const boite = $id("sim-" + z), code = codeDe(z); boite.hidden = false;
+  boite.annulerLecture?.(); // Interrompre la lecture précédente avant un nouvel essai.
+  const essai=Symbol(); boite.essai=essai; // Ignorer un ancien calcul qui se terminerait plus tard.
   if (!code.trim()) { boite.innerHTML = "<p class=\"sim-note\">Ton programme est vide : place d’abord des étiquettes.</p>"; return; }
   if (/____/.test(code)) { boite.innerHTML = "<p class=\"sim-note\">Il reste des trous : le robot simulé ne peut pas lire un programme incomplet.</p>"; return; }
   if (!window.EditeurPython) { boite.innerHTML = "<p class=\"sim-note\">Le robot simulé ne s’est pas chargé. Recharge la page ; sinon, teste sur le vrai robot.</p>"; return; }
   boite.innerHTML = "<p class=\"sim-note\" role=\"status\">⏳ Le robot simulé lit ton programme…</p>";
-  window.EditeurPython.executer(code, { simulation: $id("robot-simule").textContent.replace(/^\s*\n/, ""), limiteActive: 4000, limiteTotale: 12000 }).then(function (r) { boite.innerHTML = journalHTML(r, code); }, function () { boite.innerHTML = "<p class=\"sim-note\">Le robot simulé n’a pas pu démarrer. Recharge la page.</p>"; });
+  window.EditeurPython.executer(code, { simulation: $id("robot-simule").textContent.replace(/^\s*\n/, ""), limiteActive: 4000, limiteTotale: 12000 }).then(function (r) { if(boite.essai!==essai)return; boite.innerHTML = journalHTML(r, code); lectureRobot(boite,r.sortie); }, function () { if(boite.essai!==essai)return; boite.innerHTML = "<p class=\"sim-note\">Le robot simulé n’a pas pu démarrer. Recharge la page.</p>"; });
 }
+function lectureRobot(boite, sortie) { // Rejouer uniquement les événements produits par le programme de l’élève.
+  const evenements=String(sortie||"").split("\n").map(l=>/^\[([\d.]+) s\] (.*)$/.exec(l)).filter(Boolean); // Horloge du modèle Python.
+  if(!evenements.length)return; // Les erreurs de syntaxe conservent leur diagnostic.
+  const panneau=document.createElement("div"); // Affichage à côté du journal complet.
+  panneau.className="sim-bilan"; // Reprendre la présentation du TP.
+  panneau.innerHTML='<h4>Le CyberPi en temps réel</h4><p><span class="sim-pastille"></span> <strong>Lumières éteintes</strong></p><pre class="direct-ecran"></pre><div class="direct-piste" aria-hidden="true"><span class="direct-robot">▸</span></div><p class="mouvement"></p><p class="ordre"></p><button class="btn small" type="button">Arrêter la lecture</button>'; // Textes statiques du panneau.
+  boite.prepend(panneau); // Le premier état est visible près de la commande de lancement.
+  const chercher=s=>panneau.querySelector(s), bouton=chercher("button"); // Limiter les sélecteurs au lecteur courant.
+  let timer, indice, debut, ecran; // Position du lecteur indépendant de la notation.
+  let orientation=0, mouvement; // Indiquer le sens du mouvement, sans prétendre mesurer un trajet sur le sol.
+  function animer(texte){ // Représenter les commandes du journal sur le robot vu du dessus.
+    const robot=chercher(".direct-robot"); // Corps et roues du modèle.
+    mouvement?.cancel(); // Ne conserver que le dernier mouvement demandé.
+    const angle=/tourne de ([\d.]+)° vers la (droite|gauche)/.exec(texte); // Reprendre l’angle du modèle Python.
+    if(angle){const avant=orientation;orientation+=Number(angle[1])*(angle[2]==="droite"?1:-1);mouvement=robot.animate([{transform:"rotate("+avant+"deg)"},{transform:"rotate("+orientation+"deg)"}],{duration:Number(angle[1])*1000/180,fill:"forwards"})} // Même durée de virage que dans le modèle.
+    else if(/(avance|recule)/.test(texte)){const sens=texte.includes("recule")?-1:1;mouvement=robot.animate([{transform:"rotate("+orientation+"deg) translateX(0)"},{transform:"rotate("+orientation+"deg) translateX("+sens*16+"px)"}],{duration:500,iterations:Infinity})} // Illustrer la marche avant ou arrière.
+    robot.style.transform="rotate("+orientation+"deg)"; // Conserver le cap à l’arrêt.
+  } // Fin de la représentation des moteurs.
+  function montrer(texte){ // Reproduire les sorties telles que le module du robot les a enregistrées.
+    const rgb=/^💡 lumières allumées : rouge (\d+), vert (\d+), bleu (\d+)$/.exec(texte); // Lire les composantes effectivement programmées.
+    if(rgb || texte==="💡 lumières éteintes"){chercher(".sim-pastille").style.backgroundColor=rgb?"rgb("+rgb.slice(1).join(",")+")":"#202938";chercher("strong").textContent=rgb?"Lumières allumées · RVB "+rgb.slice(1).join(", "):"Lumières éteintes"} // Garder la couleur jusqu’à la prochaine commande.
+    const message=/^📟 écran : « (.*) », (.*)$/.exec(texte); // Retrouver les messages des activités A1 et A4.
+    if(message)ecran+=message[1]+(message[2].startsWith("puis")?"\n":""); // Distinguer print et println.
+    if(texte==="📟 écran effacé")ecran=""; // Appliquer clear.
+    chercher("pre").textContent=ecran; // Afficher le texte de l’élève en toute sécurité.
+    if(/^(🛞|💥)/u.test(texte)){chercher(".mouvement").textContent=texte;animer(texte)} // Rendre observable la dernière commande des moteurs.
+    chercher(".ordre").textContent=texte; // Garder aussi la dernière mesure ou le dernier son.
+  } // Fin d’une instruction.
+  function suite(){ // Regrouper les événements simultanés puis attendre la prochaine échéance.
+    const ecoule=performance.now()-debut; // Éviter la dérive lors d’une longue boucle.
+    while(indice<evenements.length && Number(evenements[indice][1])*1000<=ecoule)montrer(evenements[indice++][2]); // État à cet instant.
+    if(indice===evenements.length){timer=null;bouton.textContent="Rejouer au même rythme";return} // Fin au dernier événement observé.
+    timer=setTimeout(suite,Math.max(1,Number(evenements[indice][1])*1000-ecoule)); // Respecter les durées entre deux commandes.
+  } // Fin du pas de lecture.
+  function commencer(){orientation=0;animer("");indice=0;ecran="";chercher(".mouvement").textContent="";montrer("💡 lumières éteintes");bouton.textContent="Arrêter la lecture";debut=performance.now();suite()} // Repartir d’un CyberPi éteint.
+  boite.annulerLecture=()=>{clearTimeout(timer);mouvement?.cancel();timer=null}; // Le prochain programme annule toute échéance restante.
+  bouton.onclick=()=>{if(timer==null){commencer();return}boite.annulerLecture();bouton.textContent="Rejouer au même rythme"}; // Interrompre ou rejouer.
+  commencer(); // Démarrer avec le bouton existant « Essayer sur le robot simulé ».
+}
+
+document.addEventListener("editeur-py:fin",ev=>{ // Rejouer aussi les programmes modifiés dans l’éditeur Python du TP.
+  const editeur=ev.target.closest('.editeur-py[data-simulation="robot-simule"]'); // Écouter uniquement le module mBot2.
+  if(!editeur)return; // Les exercices de console utilisent leur propre affichage.
+  let zone=editeur.querySelector(".direct-python"); // Réutiliser la zone à chaque exécution.
+  if(!zone){zone=document.createElement("div");zone.className="direct-python";editeur.append(zone)} // Garder le résultat près du code.
+  zone.annulerLecture?.();zone.replaceChildren();lectureRobot(zone,ev.detail.sortie); // Rejouer la sortie du calcul qui vient de se terminer.
+}); // Fin de l’intégration à l’éditeur commun.
 function journalHTML(r, code) {
   const lignes = String(r.sortie || "").split("\n").filter(function (l) { return l.trim(); });
   const ev = [], ecran = [""]; let mesures = null, del = null, roule = 0;
@@ -4238,7 +4462,7 @@ function journalHTML(r, code) {
   const texteEcran = ecran.join("\n").replace(/\n$/, "");
   if (texteEcran) h += "<p class=\"sim-bilan\">📟 À la fin, l’écran du robot montre : <br><span class=\"ecran-robot\">" + echapper(texteEcran) + "</span></p>";
   h += "<p class=\"sim-bilan\">💡 À la fin, les lumières sont " + (del ? "allumées<span class=\"sim-pastille\" style=\"background:rgb(" + del.join(",") + ")\"></span>" : "éteintes") + ".</p>";
-  h += "<p class=\"sim-note\">Compare avec la consigne. Le robot simulé compte le temps sans l’attendre, et ne remplace pas l’essai sur le vrai robot.</p>";
+  h += "<p class=\"sim-note\">Le journal donne les temps calculés. La lecture animée suit ces temps sur ton écran.</p>";
   return h;
 }
 
@@ -4305,7 +4529,7 @@ function rendreChamps() {
 (function () {
   const b = $id("btnEffacer"); let arme = 0;
   b.addEventListener("click", function () {
-    if (Date.now() - arme < 6000) { clearTimeout(_attente); try { localStorage.removeItem(KEY); } catch (x) {} E = etatNeuf(); location.reload(); return; }
+    if (Date.now() - arme < 6000) { clearTimeout(_attente); try { localStorage.removeItem(KEY); document.getElementById("schema-mbot2")?.agEffacer?.(); } catch (x) {} E = etatNeuf(); location.reload(); return; }
     arme = Date.now(); b.textContent = "🗑 Clique encore pour tout effacer"; $id("noteSauvegarde").textContent = "Un second clic efface ton nom, tes réponses et tes points. Sans second clic, rien ne s’efface.";
     setTimeout(function () { arme = 0; b.textContent = "🗑 Effacer ma sauvegarde"; }, 6000);
   });

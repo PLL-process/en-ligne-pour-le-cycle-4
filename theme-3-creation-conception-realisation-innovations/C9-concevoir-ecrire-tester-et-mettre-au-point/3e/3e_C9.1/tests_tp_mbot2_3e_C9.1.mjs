@@ -35,7 +35,7 @@ const A7 = ['a7t1', 'a7t2', 'a7t3', 'a7t4', 'a7t5', 'a7t6', 'a7t7', 'a7t8', 'a7t
 const LIGNES = { b1: 'while True:', b2: 'time.sleep(0.05)', b3: 'for i in range(5):', b4: 'break', b5: 'continue', b6: 'for i in range(10):', b7: 'for i in range(1, 6):', b8: 'while d >= 15:', b9: "while not cyberpi.controller.is_press('a'):", b10: 'print(i)', b11: 's = 0', b12: 's = s + i', b13: 'for x in [2, 4, 6]:', b14: 'for c in "ABC":', b15: 'while d is None:', b16: "while not (cyberpi.controller.is_press('a') or cyberpi.controller.is_press('b')):", b17: 'for i in [3, 2, 1]:', b18: 'for i in range(0, 9, 2):', b19: 'for i, v in enumerate(sons):', b20: 'for _ in range(3):' };
 
 let nav;
-try { nav = await chromium.launch(); } catch (e) { console.log('⛔ EN PANNE : Chromium ne démarre pas — ' + e.message); process.exit(2); }
+try { nav = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined}); } catch (e) { console.log('⛔ EN PANNE : Chromium ne démarre pas — ' + e.message); process.exit(2); }
 const ouvrir = async (opts = {}) => {
   const ctx = await nav.newContext({ viewport: { width: 1280, height: 900 }, ...opts }); const p = await ctx.newPage();
   const erreurs = []; p.on('pageerror', e => erreurs.push(e.message)); p.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()); });
@@ -177,6 +177,43 @@ try {
   const sim = (code) => p.evaluate(code => window.EditeurPython.executer(code, { simulation: document.getElementById('robot-simule').textContent.replace(/^\s*\n/, ''), limiteActive: 4000, limiteTotale: 12000 }), code);
   await poserTout(p, SOLUTIONS[1]); await p.click('[data-simuler="1"]'); await p.waitForSelector('#sim-1 .sim-journal', { timeout: 30000 });
   point('A1 sur le robot simulé : l’écran montre Y, puis XZ', (await p.innerText('#sim-1 .ecran-robot')) === 'Y\nXZ', await p.innerText('#sim-1'));
+  // Lancer l’activité A2 depuis ses étiquettes, puis chronométrer la DEL sur l’écran de l’élève.
+  await poserTout(p,SOLUTIONS[2]); // Placer les commandes dans leur ordre normal.
+  const tempsDEL=await p.evaluate(()=>new Promise(resolve=>{ // Observer les deux changements visibles.
+    const zone=document.querySelector('#sim-2'); // Résultat de l’activité A2.
+    let allumage; // Instant réellement observé.
+    const secours=setTimeout(()=>{observateur.disconnect();resolve(-1)},12000); // Échec explicite si aucun changement.
+    const observateur=new MutationObserver(()=>{ // Suivre le panneau vivant et son texte.
+      const texte=zone.querySelector('.sim-bilan strong')?.textContent || ''; // Lire l’état de la DEL.
+      if(texte.startsWith('Lumières allumées'))allumage??=performance.now(); // Démarrer à l’allumage effectif.
+      if(texte==='Lumières éteintes' && allumage!==undefined){clearTimeout(secours);observateur.disconnect();resolve(performance.now()-allumage)} // Mesurer jusqu’à l’extinction.
+    }); // Fin de l’observateur.
+    observateur.observe(zone,{subtree:true,childList:true,characterData:true}); // Le panneau apparaît après le calcul Python.
+    document.querySelector('[data-simuler="2"]').click(); // Exécuter le programme de l’élève.
+  })); // Fin du chronométrage.
+  point('A2 : la DEL reste allumée une seconde réelle',tempsDEL>=980 && tempsDEL<1150,tempsDEL); // Accepter la précision normale de Chromium.
+  console.log('  DEL du CyberPi : '+Math.round(tempsDEL)+' ms'); // Documenter la mesure.
+  const graphe=p.locator('#schema-mbot2'); // Vérifier la construction avec les interactions ordinaires.
+  async function choisir(id,nom){ // Placer une étiquette au clavier.
+    await graphe.locator('[data-place="'+id+'"]').focus();await p.keyboard.press('Enter'); // Ouvrir la palette dans la forme.
+    await graphe.getByRole('button',{name:nom,exact:true}).click(); // Choisir la condition ou la commande.
+  } // Fin du choix.
+  async function trajet(indice){ // Tester un tour puis vérifier le résultat global.
+    await graphe.locator('.ag-cas input').nth(indice).check(); // Fixer la mesure ultrasonore.
+    await graphe.locator('.ag-prevision').fill('Je prévois la manœuvre avant de jouer.'); // Première étape de l’essai.
+    for(let i=0;i<12 && !await graphe.locator('.ag-bilan').textContent();i++)await graphe.locator('.ag-pas').click(); // Suivre les flèches du parcours.
+    return graphe.locator('.ag-etat').textContent(); // Lire les sorties du robot.
+  } // Fin du trajet.
+  for(const [id,nom] of [['t0','Mesure valide ?'],['t1','d ≤ 15 cm ?'],['rouge','Signaler le défaut'],['orange','Éviter l’obstacle'],['vert','Avancer']])await choisir(id,nom); // Introduire une erreur de seuil.
+  point('A7 : à 15 cm le comparateur inclusif posé par l’élève fait reculer',/recul/.test(await trajet(3))); // L’erreur a un effet observable.
+  await graphe.locator('.ag-verifier').click(); // Refuser une construction qui échoue au seuil.
+  point('A7 : le retour propose le cas qui distingue les deux comparateurs',/15 cm/.test(await graphe.locator('.ag-bilan').textContent())); // Contre-exemple concret.
+  await choisir('t1','d < 15 cm ?'); // Corriger uniquement le test fautif.
+  for(const [i,action] of ['arrêtés','arrêtés','recul','avance','avance'].entries())point('A7 : sortie du scénario '+(i+1),(await trajet(i)).includes(action)); // Sans écho, zéro et trois voisins du seuil.
+  await graphe.locator('.ag-verifier').click(); // Valider l’ensemble des branches.
+  point('A7 : la construction rectifiée satisfait les cinq essais',/Tous les essais/.test(await graphe.locator('.ag-bilan').textContent())); // Contrôler le retour global.
+  await ctx.close(); // Isoler les essais suivants de la construction qui vient d’être chronométrée.
+  ({ctx,p,erreurs}=await ouvrir()); // Repartir avec des réserves d’étiquettes complètes.
   let r = await sim('import cyberpi, time\ncyberpi.led.on(255,20,30,"all")\ntime.sleep(1)\ncyberpi.led.off()');
   point('A2 : allumer, attendre 1 s (comptée, pas attendue), éteindre', !r.erreur && /lumières allumées : rouge 255, vert 20, bleu 30/.test(r.sortie) && /\[1\.0 s\] 💡 lumières éteintes/.test(r.sortie), r.sortie);
   r = await sim("import cyberpi, time\nwhile not cyberpi.controller.is_press('up'):\n    time.sleep(0.05)\ncyberpi.mbot2.forward(speed=40, run_time=1)");
