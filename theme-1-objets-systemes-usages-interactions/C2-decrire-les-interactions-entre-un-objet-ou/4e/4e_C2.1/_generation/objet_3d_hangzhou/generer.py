@@ -8,7 +8,12 @@ from atelier_blender import Atelier
 
 def borne(A, pekin):
     B,C=A.piece,A.repere
-    b=B("coque"); b.boite((.72,.47,1.53),(0,0,.782),"coque",.025)
+    b=B("coque")
+    for x in (-.347,.347): b.boite((.026,.47,1.53),(x,0,.782),"coque")
+    for y in (-.222,.222): b.boite((.668,.026,1.53),(0,y,.782),"coque")
+    for z in (.030,1.534): b.boite((.668,.418,.026),(0,0,z),"coque")
+    b.boite((.36,.183,.034),(0,.100,1.13),"coque")
+    if pekin: b.boite((.42,.206,.033),(0,.098,.62),"coque")
     b.boite((.86,.57,.07),(0,0,.035),"gris",.016)
     b=B("ecran"); b.boite((.50,.048,.29),(0,-.246,1.22),"fonce",.012)
     b.boite((.425,.012,.232),(0,-.276,1.22),"bleu",.009); C("ecran",(-.11,-.287,1.24))
