@@ -2799,7 +2799,7 @@ print("2 + 3 =", 2 + 3)
 <h5 id="cf-h">Construis et fais tourner ton algorigramme</h5>
 <p>Choisis le test et les deux commandes. Prédis l’état de la LED (diode électroluminescente), puis compare ta prévision au résultat du jumeau numérique.</p>
 <div class="cf-grid">
-<svg viewBox="0 0 430 405" class="cf-svg" role="group" aria-labelledby="cf-svg-title cf-svg-desc">
+<svg viewBox="0 0 430 405" data-loupe="non" class="cf-svg" role="group" aria-labelledby="cf-svg-title cf-svg-desc">
 <title id="cf-svg-title">Algorigramme à compléter du capteur de confort</title>
 <desc id="cf-svg-desc">Après le démarrage, lire la température, puis tester une condition. Les branches Oui et Non commandent la LED. Leur jonction revient avant la lecture.</desc>
 <defs><marker id="cf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
@@ -2876,6 +2876,33 @@ print("2 + 3 =", 2 + 3)
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
 <p><b>1 — DÉBUT</b> (ellipse&nbsp;: un algorigramme commence toujours par un terminal). <br><b>2 — Mesurer T</b> (parallélogramme&nbsp;: entrée de la température lue par le capteur). <br><b>3 — T &gt; 28&nbsp;?</b> (losange&nbsp;: une DÉCISION a toujours deux sorties, OUI et NON — jamais une seule). <br><b>4 — OUI → LED allumée</b> (parallélogramme&nbsp;: commande de sortie). <br><b>5 — NON → LED éteinte</b> (commande de sortie). Après <strong>l’une ou l’autre branche</strong>, la flèche revient à la mesure&nbsp;: le capteur surveille en continu. <br>Entrée → décision → sorties → boucle&nbsp;: les quatre familles de blocs y sont.</p></div></details>
 <h4 style="margin-top:16px">3b — Écris le pseudo-code, puis fais-le vivre en Python</h4>
+<figure id="cf-python-algo" class="cf-python-algo" data-cle="385"><figcaption><strong>Ton algorigramme, pour écrire le programme</strong></figcaption>
+<svg viewBox="0 0 430 405" data-loupe="non" class="cf-svg" role="img" id="cf-python-dessin" aria-labelledby="cf-python-title cf-python-desc">
+<title id="cf-python-title">Ton algorigramme du capteur de confort</title>
+<desc id="cf-python-desc">Après le démarrage, lire la température, puis tester une condition. Les branches Oui et Non commandent la LED. Leur jonction revient avant la lecture.</desc>
+<style>#cf-python-dessin .cf-edge:not(.cf-no-arrow){marker-end:url(#cf-python-arrow)}</style><defs><marker id="cf-python-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
+<path class="cf-edge cf-no-arrow" d="M214 48 V70"/><path class="cf-edge" d="M214 70 V95"/>
+<path class="cf-edge" data-cf-path="lecture" d="M214 139 V161"/>
+<path class="cf-edge" data-cf-path="oui" d="M126 211 H104 V277"/><path class="cf-edge" data-cf-path="non" d="M302 211 H320 V277"/>
+<path class="cf-edge cf-no-arrow" data-cf-path="jonction-oui" d="M104 330 V352 H214"/><path class="cf-edge cf-no-arrow" data-cf-path="jonction-non" d="M320 330 V352 H214"/>
+<path class="cf-edge" data-cf-path="boucle" d="M214 352 V382 H422 V70 H214"/>
+<circle cx="214" cy="70" r="4" class="cf-point"/><circle cx="214" cy="352" r="4" class="cf-point"/>
+<rect x="149" y="12" width="130" height="36" rx="18" class="cf-node"/><text x="214" y="35">DÉBUT</text>
+<polygon points="137,95 311,95 291,139 117,139" class="cf-node"/><text x="214" y="123">Lire T (en °C)</text>
+<g data-cf-node="decision">
+<polygon points="214,161 302,211 214,261 126,211" class="cf-node cf-slot"/><text x="214" y="217" data-cf-selected="decision">À compléter</text></g>
+<text x="74" y="251">Oui</text><text x="351" y="251">Non</text>
+<g data-cf-node="oui">
+<polygon points="38,277 187,277 169,330 20,330" class="cf-node cf-slot"/><text x="104" y="309" data-cf-selected="oui">À compléter</text></g>
+<g data-cf-node="non">
+<polygon points="254,277 403,277 385,330 236,330" class="cf-node cf-slot"/><text x="320" y="309" data-cf-selected="non">À compléter</text></g>
+</svg>
+<p class="cf-paper">Indique le test et les deux commandes avant d’écrire le pseudo-code.</p>
+<div class="cf-python-menus cf-control" aria-label="Choix partagés avec le dessin de 3a">
+ <label>Test <select data-cf-python="decision" aria-label="Test du capteur"><option value="0">Choisir…</option><option value="1">T &gt; 28 °C ?</option><option value="2">T ≥ 28 °C ?</option><option value="3">T &lt; 28 °C ?</option></select></label>
+ <label>Branche Oui <select data-cf-python="oui" aria-label="Commande de la branche Oui"><option value="0">Choisir…</option><option value="1">Allumer la LED</option><option value="2">Éteindre la LED</option></select></label>
+ <label>Branche Non <select data-cf-python="non" aria-label="Commande de la branche Non"><option value="0">Choisir…</option><option value="1">Allumer la LED</option><option value="2">Éteindre la LED</option></select></label>
+</div></figure>
 <textarea rows="5" id="algo" placeholder="SEUIL = 28&#10;mesurer T&#10;SI T &gt; SEUIL ALORS&#10;  allumer LED alerte&#10;SINON&#10;  éteindre LED&#10;FIN SI" aria-label="Mon algorigramme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="3e-CAPTEUR-TON NOM">
   <label for="py_alerte">🐍 L'éditeur Python de la page — traduis ton pseudo-code, puis exécute ton alerte</label>
@@ -5210,12 +5237,41 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<style>
+#cf-python-algo{margin:.5rem 0 1rem;padding:.65rem;border:1px solid var(--border);border-radius:12px}
+#cf-python-algo svg{display:block;width:100%;height:auto;max-width:430px;margin:auto}
+#cf-python-algo .cf-edge{fill:none;stroke:currentColor;stroke-width:2}
+#cf-python-algo .cf-node{fill:var(--panel2);stroke:currentColor;stroke-width:2}
+#cf-python-algo .cf-slot{stroke-dasharray:6 4}
+#cf-python-algo .cf-point,#cf-python-dessin marker path{fill:currentColor}
+#cf-python-algo text{fill:currentColor;font:650 16px system-ui,sans-serif;text-anchor:middle}
+#cf-python-algo .cf-python-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.5rem}
+#cf-python-algo label{display:grid;gap:.2rem;margin:0}
+#cf-python-algo select{min-height:44px;width:100%;min-width:0}
+#cf-python-algo .cf-paper{display:none}
+@media print{#cf-python-algo{break-inside:avoid;color:#111}#cf-python-algo .cf-python-menus,#cf-python-algo [data-cf-selected]{display:none!important}#cf-python-algo .cf-paper{display:block}#cf-python-algo svg{max-width:88mm}}
+</style>
 <script id="confort-algo-js">
 (()=>{'use strict';
 const widget=document.getElementById('confort-algo'), get=k=>widget.querySelector('[data-cf-'+k+']'), all=k=>[...widget.querySelectorAll('[data-cf-'+k+']')];
 const captions={decision:'Choisir la comparaison',oui:'Choisir la commande si Oui',non:'Choisir la commande si Non'};
 const slots={decision:0,oui:0,non:0}, options={decision:['T > 28 °C ?','T ≥ 28 °C ?','T < 28 °C ?'],oui:['Allumer la LED','Éteindre la LED'],non:['Allumer la LED','Éteindre la LED']};
 const picker=widget.querySelector('#cf-picker');
+const miroir=document.getElementById('cf-python-algo');
+const menusPython=[...miroir.querySelectorAll('[data-cf-python]')];
+const vides=Object.fromEntries(all('selected').map(n=>[n.dataset.cfSelected,n.textContent]));
+function choisir(slot,index){
+ if(!Object.hasOwn(slots,slot)||index<0||index>options[slot].length)return;
+ const node=widget.querySelector('[data-cf-node="'+slot+'"]');
+ slots[slot]=index;
+ node.toggleAttribute('data-chosen',Boolean(index));
+ const label=index?options[slot][index-1]:vides[slot];
+ node.setAttribute('aria-label',captions[slot]+(index?' : '+label:''));
+ widget.querySelector('[data-cf-selected="'+slot+'"]').textContent=label;
+ miroir.querySelector('[data-cf-selected="'+slot+'"]').textContent=index?label:'À compléter';
+ menusPython.find(m=>m.dataset.cfPython===slot).value=String(index);
+}
+for(const menu of menusPython)menu.addEventListener('change',()=>{choisir(menu.dataset.cfPython,Number(menu.value));clearTrace();});
 let current=null,temperature=28;
 function clearTrace(){
  widget.querySelectorAll('.cf-path-active,.cf-node-active').forEach(n=>n.classList.remove('cf-path-active','cf-node-active'));
@@ -5229,7 +5285,7 @@ function show(node){
  for(const [i,label] of options[slot].entries()){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.cfOption=String(i);
   b.setAttribute('aria-pressed',String(slots[slot]===i+1));
-  b.addEventListener('click',()=>{slots[slot]=i+1;node.dataset.chosen='';node.setAttribute('aria-label',captions[slot]+' : '+label);widget.querySelector('[data-cf-selected="'+slot+'"]').textContent=label;close(true);clearTrace();});get('options').append(b);
+  b.addEventListener('click',()=>{choisir(slot,i+1);close(true);clearTrace();});get('options').append(b);
  }
  picker.hidden=false;current.setAttribute('aria-expanded','true');get('options').querySelector('button').focus();
 }
