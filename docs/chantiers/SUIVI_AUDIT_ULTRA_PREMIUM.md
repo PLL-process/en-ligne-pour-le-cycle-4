@@ -12,13 +12,13 @@ Modèle à suivre : le presse-papier de l'atelier CAO (`atelier-cao/_generation/
 | # | Quoi | Où | Pourquoi tourner l'objet apprend quelque chose | État |
 |---|---|---|---|---|
 | 1 | Presse-papier « dé sur socle », avec la coupe | atelier CAO, quatre TP | voir le dé enfoncé dans le socle, les points creusés, le profil du socle : ce que « Voir en coupe » montre dans Onshape | fait 05/12/2026 (#1143) |
-| 2 | Jardin connecté : bac, sonde, pompe, relais, carte, réservoir | 4e_C9.1 (puis 4e_C4.1, 4e_C5.1 par lien) | où est la sonde dans la terre, où passe l'eau, ce que le relais commande | à faire |
-| 3 | Lampadaire solaire | 5e_C4.1, 5e_C5.1, 5e_C6.1 | la batterie cachée dans le mât, le capteur sous la tête | à faire (la session « Objets 3D » a traité la n°378 sur ces trois séquences, #1130-#1136, sans objet 3D) |
-| 4 | mBot2 : capteur ultrason, cartes, moteurs | 3e_C9.1 (TP mBot2 Python) | situer le capteur et ses deux « yeux » (émetteur, récepteur) | à faire |
-| 5 | Station d'alerte cyclonique | 3e_C4.3 (avec `station_en_pieces`) | le mât, l'anémomètre, la girouette, le boîtier | à faire |
-| 6 | Bornes de Hangzhou et de Pékin | 4e et 3e, thème 1 | ce que l'usager voit et ce que la borne cache | à faire |
-| 7 | Coupes de composants : DEL, résistance, capteur, carte | thème 2, C4 | l'intérieur d'un composant ne se voit qu'en coupe | à faire (skill `anatomy` pour la vue éclatée) |
-| 8 | Exécution pas à pas dans l'éditeur Python commun : la ligne en cours, la valeur des variables | `_ressources-communes/editeur-python/` (transversal), puis 3e_C9.1 et 4e_C9.1 | voir la variable changer à chaque ligne (la « boîte » de 5e_C9.1) | à faire |
+| 2 | Jardin connecté : bac, sonde, pompe, relais, carte, réservoir | 4e_C9.1 (puis 4e_C4.1, 4e_C5.1 par lien) | où est la sonde dans la terre, où passe l'eau, ce que le relais commande | fait 08/12 (#1176 ; liens #1180) |
+| 3 | Lampadaire solaire | 5e_C4.1, 5e_C5.1, 5e_C6.1 | la batterie dans le coffret fixé au mât, le capteur sous la tête | fait 08/12 (#1177 ; liens #1179) |
+| 4 | mBot2 : capteur ultrason, cartes, moteurs | 3e_C9.1 (TP mBot2 Python) | situer le capteur et ses deux « yeux » (émetteur, récepteur) | fait 08/12 (#1175) |
+| 5 | Station d'alerte cyclonique | 3e_C4.3 (avec `station_en_pieces`) | le mât, l'anémomètre, la girouette, le boîtier | fait 08/12 (#1174) |
+| 6 | Bornes de Hangzhou et de Pékin | 4e et 3e, thème 1 | ce que l'usager voit et ce que la borne cache | fait 08/12 (#1172 Pékin, #1173 Hangzhou) |
+| 7 | Coupes de composants : DEL, résistance, capteur, carte | thème 2, C4 | l'intérieur d'un composant ne se voit qu'en coupe | fait 08/12 (#1178 ; accès #1181) |
+| 8 | Exécution pas à pas dans l'éditeur Python commun : la ligne en cours, la valeur des variables | `_ressources-communes/editeur-python/` (transversal), puis 3e_C9.1 et 4e_C9.1 | voir la variable changer à chaque ligne (la « boîte » de 5e_C9.1) | hors du relais 3D du 08/12 ; non repris |
 | 9 | Règle n°384 : poser le bloc dans les pages tenues par d'autres sessions le 05/12/2026 | `_outils/hors_ligne/en_attente.txt` (48 pages) | — | fait 05/12/2026 (25 avec #1142, 23 avec la PR `fable/hors-ligne-complement`) |
 
 ## Relais du 8 décembre — modélisations 3D
@@ -49,3 +49,5 @@ Même lecteur que Claude, sans changement transversal ; aucune modification des 
 algorigrammes, films ou simulations. L'éditeur Python pas à pas (n°8) est un chantier distinct ; il n'a pas été modifié.
 Le fil X de synthèse n'a pas pu être consulté directement ; le parti pris reste une question d'observation par geste
 et le repérage au même endroit que la vue.
+
+**Non-régression mBot2** : 104/104 contrôles sur le TP Python existant, en plus du contrôle 3D.
