@@ -2428,6 +2428,8 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- essai-predit v1 : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 </head>
 <body>
 <style id="navharm-css">
@@ -2549,6 +2551,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
          alt="Une borne de vélos en libre-service sur un trottoir mouillé : un poteau avec un écran, et une rangée de vélos accrochés à côté.">
     <figcaption>Une borne de vélos en libre-service, comme celles de Hangzhou. Les usagers la trouvent lente ; le service technique la dit en bon état. <br><i>Image générée par IA (Canva).</i></figcaption>
   </figure>
+<details class="o3d-volet" id="vue-hangzhou-3d-volet">
+  <summary>🔍 Explorer en 3D : borne de retrait de vélo</summary>
+  <p>Compare ce que touche l’usager et ce que le système ouvre. Tourne vers le côté du verrou, puis ouvre la coupe pour repérer la carte derrière l’écran.</p>
+  <figure class="o3d" id="vue-hangzhou-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/hangzhou_3d_modele.js" data-o3d-global="MODELE_HANGZHOU" data-o3d-aide="vue-hangzhou-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [0.92, 0.52, 1.65], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;ecran&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;lecteur&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;verrou&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;carte&quot;, &quot;numero&quot;: 4}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;aide&quot;: &quot;Cette coupe montre un agencement possible. Elle ne documente pas la construction exacte d’une borne réelle.&quot;}}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/hangzhou_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/hangzhou_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Borne de retrait de vélo : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-hangzhou-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-hangzhou-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Écran côté usager</li>
+    <li>Lecteur de carte</li>
+    <li>Verrou du point d’attache, rapproché sur ce modèle</li>
+    <li>Carte interne de commande</li>
+  </ol>
+</details>
+
+
 </section>
 
 <section class="card">
