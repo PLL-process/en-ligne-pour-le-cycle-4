@@ -361,6 +361,7 @@ const QUESTIONS = [
  ret:"Est une entrée tout ce qui entre dans la décision — le monde, le temps, ou l'humain."},
 
 {c:"C9.1",n:"Lire un algorigramme",q:"Dans l'algorigramme de l'arrosage, quelle est la seule forme qui possède DEUX sorties ?",
+  img:{src:"Images/algorigramme_arrosage.svg",alt:"Schéma de l’arrosage : départ, lecture de l’humidité et de l’heure, puis test à deux branches vers les deux commandes de la pompe. Les branches se rejoignent et une flèche revient à la lecture."},
  o:["Le rectangle de traitement","Le terminal DÉBUT","La flèche de retour","Le losange de décision"],r:3,
  expl:"Le losange pose une question et oriente : une sortie OUI, une sortie NON. Toutes les autres formes n'ont qu'une suite possible.",
  ex:"« H &lt; 40 ET 6 ≤ heure ≤ 10 ? » → OUI vers « allumer », NON vers « éteindre ».",
@@ -378,6 +379,7 @@ const QUESTIONS = [
  ret:"Traitement = rectangle. Le losange demande, le terminal borne."},
 
 {c:"C9.1",n:"L'absence de FIN",q:"L'algorigramme de l'arrosage n'a aucun bloc FIN. Est-ce un oubli ?",
+  img:{src:"Images/algorigramme_arrosage.svg",alt:"Schéma de l’arrosage : départ, lecture de l’humidité et de l’heure, puis test à deux branches vers les deux commandes de la pompe. Les branches se rejoignent et une flèche revient à la lecture."},
  o:["non : la flèche qui remonte est la boucle de surveillance","oui, mais on peut le laisser tel quel sans conséquence","non : un algorigramme d'arrosage est un cas particulier","oui : tout algorigramme doit se terminer par un bloc FIN"],r:0,
  expl:"Un système de surveillance tourne en continu. La flèche de retour est un élément à part entière de l'algorigramme : elle dit « recommencer ».",
  ex:"Un jardin ne se surveille pas une fois. Si le programme s'arrêtait après une décision, la pompe garderait cet état pour toujours.",
@@ -420,6 +422,7 @@ const QUESTIONS = [
  ret:"Les réglages en haut, nommés. Un chiffre au milieu d'un test est un piège pour plus tard."},
 
 {c:"C9.2",n:"Du dessin au code",q:"Dans le programme ci-dessous, quelle ligne correspond au <b>losange</b> de l'algorigramme ?<div class=\"py\">SEUIL = 40\nH = 25\nheure = 8\nif H &lt; SEUIL and heure &gt;= 6 and heure &lt;= 10:\n    print(\"POMPE ON\")\nelse:\n    print(\"POMPE OFF\")</div>",
+  img:{src:"Images/algorigramme_arrosage.svg",alt:"Schéma de l’arrosage : départ, lecture de l’humidité et de l’heure, puis test à deux branches vers les deux commandes de la pompe. Les branches se rejoignent et une flèche revient à la lecture."},
  o:["La ligne SEUIL = 40","La ligne H = 25","La ligne print(\"POMPE ON\")","La ligne if …"],r:3,
  expl:"Le losange pose la question ; le <code>if</code> pose exactement la même. Les deux ont deux issues : la branche du dessous et la branche <code>else</code>.",
  ex:"Le OUI du losange, c'est le bloc indenté sous le if ; le NON, c'est le bloc sous le else.",
