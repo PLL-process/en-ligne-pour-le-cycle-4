@@ -39,6 +39,12 @@ Dans chaque question (les « refus » : --strict sort à 1) :
 Par QCM et par séquence (les « chantiers » : toujours ⚠, jamais un refus) :
   D1  moins de six questions sur document dans un QCM rattaché à une séquence (n°345) ;
   P1  une séquence sans billet de sortie (n°330 : la preuve faite seul, sur un objet nouveau).
+En mesure seulement (jamais un refus ; veille du 09/12/2026, idée du skill `plain-language-design` de
+`owl-listener/inclusive-design-skills`, MIT, réécrite ici : « pas de double négation ») :
+  N1  une question négative — l'énoncé demande ce qui n'est PAS (« lequel ne … pas », « n'est pas », « sauf »,
+      « jamais », « aucun ») : l'élève qui lit vite coche ce qui EST ; à garder rare, et la négation en gras ;
+  N2  une double négation — deux négations dans l'énoncé, ou un énoncé négatif dont la bonne réponse est elle-même
+      négative (« lequel ne … pas ? » → « celui qui ne … pas ») : à réécrire au positif.
 
 NON LU, à lire (skill `question-qui-se-lit-seule`) : qu'une donnée dont dépend la réponse manque à l'énoncé sans qu'un
 mot la trahisse (« combien de solutions passent ? ») ; qu'une question évalue bien le code qu'elle porte, et pas le
@@ -47,7 +53,7 @@ convention de la maison rende un leurre défendable (l'énergie chimique sous la
 la réponse au lieu de la faire trouver.
 
 Usage : python3 _outils/controle_question_seule.py [--strict] [--muet] [--chantiers] [chemin…]
-  --chantiers  détaille aussi D1 et P1 (sinon ils ne sont que comptés).
+  --chantiers  détaille aussi D1, P1, N1 et N2 (sinon ils ne sont que comptés).
 Sortie : 0 (mesure) · 1 au moins un refus (S1 à S4, E1) avec --strict · 2 rien lu (n°299 : un outil qui ne lit rien
 est en panne).
 """
@@ -75,6 +81,35 @@ NOMMANT = re.compile(r"\b(?:port|ports|broche|broches|routeur|routeurs|lampadair
 # connus sans leur nom : formats de papier, domaines du socle, classes de flexibilité d'un cahier des charges (F0 à F3,
 # vocabulaire enseigné), formules chimiques.
 CODES_CONNUS = {"A3", "A4", "A5", "D1", "D2", "D3", "D4", "D5", "F0", "F1", "F2", "F3", "H2", "O2"}
+# N1/N2 : une négation — « ne … pas », « n'… pas/plus/jamais/rien/aucun », « sauf », « ni », « non » en tête d'un adjectif
+# (« non conforme ») ; pas le « pas » du « pas à pas » ni le « non » d'une réponse.
+NEGATION = re.compile(r"\b(?:ne|n['’])\s*\w+(?:\s+\w+)?\s+(?:pas|plus|jamais|rien|aucune?|guère)\b(?!\s+à\s+pas)"
+                      r"|\bsauf\b|\bhormis\b|\bexcepté\b|\bni\b|\bjamais\b|\baucune?\b|\bnon[- ](?=\w)", re.I)
+
+
+def negations(texte: str) -> int:
+    """Le nombre de négations d'un texte (une par marque, « ne … pas » comptant pour une)."""
+    return len(NEGATION.findall(texte))
+
+
+def question_propre(enonce: str) -> str:
+    """La question elle-même : la dernière phrase de l'énoncé (la situation décrite avant elle peut dire « ne … plus »
+    sans que la question soit négative)."""
+    phrases = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«(])", enonce) if x.strip()]
+    if len(phrases) >= 2 and len(phrases[-1].split()) <= 3:      # « … sauf un. Lequel ? » : la question tient sur deux phrases
+        return phrases[-2] + " " + phrases[-1]
+    return phrases[-1] if phrases else enonce
+
+
+def mesurer_negations(enonce: str, bonne: str):
+    """[(code, ce qui est dit)] : N1 question négative, N2 double négation (mesure, jamais un refus)."""
+    q = question_propre(enonce)
+    n = negations(q)
+    if not n:
+        return []
+    if n >= 2 or negations(bonne):
+        return [("N2", "double négation : « %s » → « %s »" % (q[:60], bonne[:50]))]
+    return [("N1", "question négative : « %s »" % q[:70])]
 RENVOI = re.compile(
     r"\bdu tableau\b|\ble tableau (?:donne|montre|indique|dit)\b|\bsur (?:le|ce) (?:graphique|schéma)\b"
     r"|\bsur la planche\b|\bci-dess(?:us|ous)\b|\bdans ce projet\b|\b(?:de|dans) la séquence\b"
@@ -231,6 +266,8 @@ def main(argv) -> int:
             for i, (notion, enonce, props, r, doc) in enumerate(qs, 1):
                 for code, dit in juger(notion, enonce, props, r, doc, niveau):
                     refus.append((code, rel, "Q%d « %s » — %s" % (i, enonce[:60], dit)))
+                for code, dit in mesurer_negations(enonce, props[r] if r < len(props) else ""):
+                    travaux.append((code, rel, "Q%d %s" % (i, dit)))
             docs = sum(1 for q in qs if q[4])
             a_sequence = any(f.startswith("sequence") and f.endswith(".html") for f in os.listdir(os.path.dirname(p)))
             if a_sequence and docs < 6:
@@ -256,8 +293,9 @@ def main(argv) -> int:
                 print("  ⚠ %s %s — %s" % (code, ou, dit))
     print("%d QCM lus (%d questions), %d séquence(s) · S1 code sans nom : %d · S2 renvoi sans document : %d · "
           "S3 autre année : %d · S4 notion qui souffle : %d · E1 liste tronquée : %d · chantiers : D1 moins de six "
-          "questions sur document : %d · P1 séquence sans billet de sortie : %d"
-          % (nqcm, nq, nseq, par["S1"], par["S2"], par["S3"], par["S4"], par["E1"], par["D1"], par["P1"]))
+          "questions sur document : %d · P1 séquence sans billet de sortie : %d · mesure : N1 question négative : %d · "
+          "N2 double négation : %d"
+          % (nqcm, nq, nseq, par["S1"], par["S2"], par["S3"], par["S4"], par["E1"], par["D1"], par["P1"], par["N1"], par["N2"]))
     print("     NON LU : une donnée qui manque sans qu'un mot la trahisse, une question hors de sa compétence, un leurre\n"
           "     d'une autre grandeur, un document qui donne la réponse — cela se lit, question par question\n"
           "     (skill `question-qui-se-lit-seule`).")

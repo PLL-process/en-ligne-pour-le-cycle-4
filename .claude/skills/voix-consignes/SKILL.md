@@ -47,6 +47,13 @@ sur le PC. Essai du 05/12/2026 avec l'ancien modèle « fr-siwis-medium » publi
 la chaîne tourne de bout en bout, mais ce modèle n'a pas le tilde des voyelles nasales (« Missing phoneme ̃ ») — il
 prononcerait mal « an », « on », « in » : **jamais pour une voix publiée**.
 
+**Relire le « dit » avant la prise** (veille du 09/12/2026, idée du skill `accessibilite-dys` de
+`brissonjo-sudo/Skills-accessibilite`, MIT, réécrite dans `relire_dit.py`) : une voix saute les pictogrammes (« coche ✔ »
+devient « coche »), épelle « °C » ou « % », lit un sigle comme un mot (« LED »). `python3 _outils/voix_consignes/relire_dit.py
+<pages>` relève P1 pictogramme, P2 unité ou symbole, P3 sigle, P4 abréviation, P5 parenthèse à juger ; `--proposer`
+écrit un « dit » en toutes lettres pour les consignes encore à produire (jamais une prise faite, jamais un « dit »
+déjà corrigé à la main) ; un sigle se décide à la main (« la DEL », ou « L E D »). Banc : `tests_relire_dit.py`.
+
 ## Déjà décidé
 
 - Voix : Piper, modèle `fr_FR-siwis-medium`, choisie par Pascal le 21/10/2026. Jamais sa voix enregistrée ; la synthèse

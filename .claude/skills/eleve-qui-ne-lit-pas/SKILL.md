@@ -28,6 +28,15 @@ retour. Sortie 0 : aucune validation ; 1 : au moins une ; 2 : rien lu (n°299).
 Dans un banc de page : `from eleve_qui_ne_lit_pas import mesurer`, puis `mesurer(page)` dans un contexte neuf
 (exemple : `3e_C6.2/tests_entrainement_dnb.py`).
 
+**La suite des bonnes réponses** (veille du 09/12/2026, idée du skill `no-answer-patterns` de
+`kal-eficia/ai-teaching-skills`, MIT, réécrite dans `controle_cle_reponses.py`) : l'élève qui a vu « B, C, D » coche A.
+`python3 _outils/controle_cle_reponses.py [--detail] [--strict] <pages>` écrit la clé de chaque QCM (champ `r`) et de
+chaque séquence à boutons radio (`const att`) comme un mot (« CADBDACB ») et y compte les motifs forts — M1 série de 4,
+M2 escalier de 4, M3 alternance de 5, M4 bloc de 3 répété, M5 lettre majoritaire — contre le repère du hasard qu'il
+recalcule (une clé au sort en porte 1,3 en moyenne). ⚠ au-delà de 95 % des clés au sort : une habitude d'écriture, pas
+un hasard ; un escalier inhérent à l'exercice (six étapes à remettre dans l'ordre) se lit sur la page avant toute
+correction. Mesure en essai, jamais un refus. Banc : `tests_controle_cle_reponses.py`.
+
 **Ce qu'il ne voit pas (n°47).** Les listes déroulantes, les champs à écrire, les simulateurs. Une page encore en
 `<select>` (avant la conversion n°300) répond « rien lu » : la convertir d'abord. Une activité mixte (radios + texte)
 ne peut pas être validée par les radios seuls ; la tester aussi à la main, champs remplis, pour voir si les radios

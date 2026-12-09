@@ -24,7 +24,7 @@ tableau, pas sa compétence.
 ## 0. Mesurer d'abord
 
 ```bash
-python3 _outils/controle_question_seule.py --chantiers <lot ou thème>   # S1 à S4, E1 (refus) ; D1, P1 (chantiers)
+python3 _outils/controle_question_seule.py --chantiers <lot ou thème>   # S1 à S4, E1 (refus) ; D1, P1 (chantiers) ; N1, N2 (mesure)
 node _outils/mesures_qcm.mjs ; python3 _outils/controle_longueurs.py     # place et longueur (n°137, n°144)
 node _outils/controle_indices_qcm.mjs --muet                            # les mots qui désignent (n°341)
 node _outils/balayer_questions_qcm.mjs --apres <lot ou thème>           # chaque question jouée à 390 px, avant et après une réponse fausse
@@ -43,10 +43,10 @@ node _outils/balayer_questions_qcm.mjs --apres <lot ou thème>           # chaqu
 
 Un outil qui ne lit rien est en panne, pas vert (n°299). Et zéro refus ne dit pas que le QCM est bon : la suite se lit.
 
-## 1. Lire question par question — les sept lectures
+## 1. Lire question par question — les huit lectures
 
 Sortir la banque en clair, bonne réponse marquée, et la lire d'un trait, comme un élève puis comme un inspecteur.
-Pour chaque question, sept vérifications ; la première qui échoue suffit à la reprendre.
+Pour chaque question, huit vérifications ; la première qui échoue suffit à la reprendre.
 
 1. **Seule (n°343).** Cacher la séquence. Les objets sont-ils nommés ? Les nombres dont dépend la réponse sont-ils
    dans l'énoncé ou dans le document affiché ? « La solution la plus performante du tableau est aussi… » : quel
@@ -65,6 +65,12 @@ Pour chaque question, sept vérifications ; la première qui échoue suffit à l
    température. Et la notion affichée (`n`, écrite sur l'écran de la question) ne dit pas la réponse.
 7. **Le document fait trouver.** Une figure sous une question de rappel ne montre pas ce qu'on demande (elle est
    muette, ou elle part). Une figure sous une question de lecture donne les données, jamais le verdict.
+8. **Au positif.** (Veille du 09/12/2026, idée du skill `plain-language-design` d'`owl-listener/inclusive-design-skills`,
+   MIT.) Une question négative (« lequel ne … pas ? », « sauf », « que ne montre pas… ») se lit de travers par l'élève
+   qui lit vite : il coche ce qui EST. La garder rare, et la négation en gras (« ne … **pas** »). Une double négation
+   (deux négations dans la question, ou une question négative dont la bonne réponse est négative : « lequel ne … pas ? »
+   → « celui qui n'a pas… ») se réécrit au positif. `controle_question_seule.py` les compte (N1, N2 : mesure, jamais
+   un refus ; le 09/12/2026, 69 questions négatives et 14 doubles sur 2 301).
 
 **Remonter à la séquence.** Une question qui cloche vient souvent d'une phrase de la séquence qui cloche : chercher
 l'énoncé d'origine dans la page, et vérifier son nombre dans le fichier de données du lot. C'est ainsi qu'ont été

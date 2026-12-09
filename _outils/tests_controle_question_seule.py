@@ -166,6 +166,31 @@ def main():
         sortie("P1 : sans la déclaration de découpe, le billet d'une autre séquence du dossier ne compte pas", 0,
                ["--strict", isolee], "P1 séquence sans billet de sortie : 1")
 
+    # ── N1, N2 : la question négative, la double négation (mesure, veille du 09/12/2026) ──
+    def mesure(titre, attendu, enonce, bonne):
+        nonlocal controles
+        controles += 1
+        rendus = [c for c, _ in CQ.mesurer_negations(enonce, bonne)]
+        if rendus != attendu:
+            echecs.append("%s : attendu %s, rendu %s" % (titre, attendu or "rien", rendus or "rien"))
+
+    mesure("N1 : « lequel n'est pas … ? »", ["N1"], "Dans le projet, lequel n'est pas une donnée ?", "la lampe")
+    mesure("N1 : « Que ne montre PAS … ? »", ["N1"], "Que ne montre PAS un diagramme ?", "l'ordre des actions")
+    mesure("N1 : « sauf »", ["N1"], "Tous ces capteurs mesurent la lumière, sauf un. Lequel ?", "le capteur de son")
+    mesure("N2 : question négative, bonne réponse négative", ["N2"], "Lequel ne mesure pas la lumière ?", "celui qui n'a pas de cellule")
+    mesure("N2 : deux négations dans la question", ["N2"], "Pourquoi aucune flèche ne va jamais vers la lampe ?", "elle est en sortie")
+    mesure("N1 : « aucune … ne va » est une seule négation", ["N1"], "Pourquoi aucune flèche ne va vers la lampe ?", "elle est en sortie")
+    mesure("rien : la situation est négative, la question ne l'est pas", [], "Le lampadaire n'éclaire plus. Quelle pièce vérifier d'abord ?", "la batterie")
+    mesure("rien : « pas à pas » n'est pas une négation", [], "Que fait le programme pas à pas ?", "il allume la lampe")
+    mesure("rien : une bonne réponse négative sous une question positive", [], "Que fait le capteur la nuit ?", "il ne mesure rien")
+    with tempfile.TemporaryDirectory() as d:
+        page = os.path.join(d, "qcm_negations.html")
+        with open(page, "w", encoding="utf-8") as f:
+            f.write(qcm(dict(SAINE), {"q": "Lequel n'est pas un capteur ?", "o": ["la lampe", "le bouton", "le thermomètre", "la cellule"]},
+                        {"q": "Lequel ne mesure pas ?", "o": ["celui qui n'a pas de cellule", "a", "b", "c"]}))
+        sortie("N1, N2 comptés dans le bilan", 0, ["--strict", page], "N1 question négative : 1 · N2 double négation : 1")
+        sortie("N1, N2 ne sont jamais un refus", 0, ["--strict", page])
+
     print("%d / %d tests passés" % (controles - len(echecs), controles))
     for e in echecs:
         print("  ✘ " + e)
