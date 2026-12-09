@@ -2261,6 +2261,41 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<style id="confort-algo-css">
+#confort-algo{margin:16px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2,var(--panel));color:var(--text);min-width:0}
+#confort-algo h5{font-size:1.04rem;margin:.25rem 0;color:var(--title)}#confort-algo p{margin:6px 0}
+#confort-algo .cf-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:start}
+#confort-algo .cf-svg{display:block;width:100%;height:auto;color:var(--sub)}
+#confort-algo .cf-node{fill:var(--panel);stroke:var(--sub);stroke-width:2}
+#confort-algo .cf-slot{stroke-dasharray:6 4}
+#confort-algo .cf-svg text{fill:var(--text);text-anchor:middle;font:600 14px system-ui,sans-serif;pointer-events:none}
+#confort-algo .cf-point,#cf-arrow path{fill:var(--sub)}
+#confort-algo [data-cf-node]{cursor:pointer}
+#confort-algo [data-cf-node]:focus-visible{outline:none}
+#confort-algo [data-cf-node]:focus-visible .cf-slot,#confort-algo .cf-node-active .cf-slot{stroke:var(--warn);stroke-width:4}
+#confort-algo [data-cf-node][data-chosen] .cf-slot{stroke-dasharray:none}
+#confort-algo .cf-edge{stroke:var(--sub);stroke-width:2;fill:none;stroke-linejoin:round;marker-end:url(#cf-arrow)}
+#confort-algo .cf-no-arrow{marker-end:none}
+#confort-algo .cf-path-active{stroke:var(--warn);stroke-width:3.5;stroke-dasharray:7 3}
+#confort-algo .cf-twin{display:flex;align-items:center;gap:8px;min-height:44px}
+#confort-algo [data-cf-lamp]{width:21px;height:21px;flex:none;border-radius:50%;border:2px solid var(--sub)}
+#confort-algo [data-cf-lamp].cf-lit{background:#ffce42;box-shadow:0 0 8px #fbc442}
+#confort-algo button{min-height:44px;padding:4px 8px;margin:2px;border-radius:6px;border:1px solid var(--sub);background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+#confort-algo button[aria-pressed=true]{border:2px solid var(--warn);font-weight:bold}
+#confort-algo button:focus-visible{outline:2px solid var(--warn);outline-offset:1px}
+#confort-algo .cf-paper{display:none}
+@media(max-width:730px){#confort-algo .cf-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{#confort-algo{break-inside:avoid;color:#222;background:white;border-color:#aaa}
+#confort-algo .cf-control,#confort-algo [data-cf-selected]{display:none!important}
+#confort-algo .cf-paper{display:block}
+#confort-algo .cf-svg{max-height:73mm}
+#confort-algo .cf-svg text{fill:#111}
+#confort-algo .cf-grid{display:block}
+#confort-algo .cf-node,#confort-algo [data-cf-node] .cf-slot,#confort-algo .cf-edge{fill:none;stroke:#111;stroke-width:2}
+#confort-algo [data-cf-node] .cf-slot{stroke-dasharray:6 4}
+#confort-algo .cf-edge{stroke-dasharray:none}
+#confort-algo .cf-point,#cf-arrow path{fill:#111}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
@@ -2759,8 +2794,43 @@ print("2 + 3 =", 2 + 3)
   <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
 </aside>
 <div class="exo">
-<h4>3a — Remets l'algorigramme en ordre (représentation schématique)</h4>
-<p>Le raisonnement que tu as FAIT à la main au simulateur se dessine. <br>Les blocs sont mélangés. <br>Numérote-les de 1 à 5, dans l'ordre où le capteur les exécute&nbsp;:</p>
+<h4>3a — Construis un algorigramme et vérifie ses repères</h4>
+<section id="confort-algo" aria-labelledby="cf-h">
+<h5 id="cf-h">Construis et fais tourner ton algorigramme</h5>
+<p>Choisis le test et les deux commandes. Prédis l’état de la LED (diode électroluminescente), puis compare ta prévision au résultat du jumeau numérique.</p>
+<div class="cf-grid">
+<svg viewBox="0 0 430 405" data-loupe="non" class="cf-svg" role="group" aria-labelledby="cf-svg-title cf-svg-desc">
+<title id="cf-svg-title">Algorigramme à compléter du capteur de confort</title>
+<desc id="cf-svg-desc">Après le démarrage, lire la température, puis tester une condition. Les branches Oui et Non commandent la LED. Leur jonction revient avant la lecture.</desc>
+<defs><marker id="cf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
+<path class="cf-edge cf-no-arrow" d="M214 48 V70"/><path class="cf-edge" d="M214 70 V95"/>
+<path class="cf-edge" data-cf-path="lecture" d="M214 139 V161"/>
+<path class="cf-edge" data-cf-path="oui" d="M126 211 H104 V277"/><path class="cf-edge" data-cf-path="non" d="M302 211 H320 V277"/>
+<path class="cf-edge cf-no-arrow" data-cf-path="jonction-oui" d="M104 330 V352 H214"/><path class="cf-edge cf-no-arrow" data-cf-path="jonction-non" d="M320 330 V352 H214"/>
+<path class="cf-edge" data-cf-path="boucle" d="M214 352 V382 H422 V70 H214"/>
+<circle cx="214" cy="70" r="4" class="cf-point"/><circle cx="214" cy="352" r="4" class="cf-point"/>
+<rect x="149" y="12" width="130" height="36" rx="18" class="cf-node"/><text x="214" y="35">DÉBUT</text>
+<polygon points="137,95 311,95 291,139 117,139" class="cf-node"/><text x="214" y="123">Lire T (en °C)</text>
+<g role="button" tabindex="0" aria-label="Choisir le test" aria-controls="cf-picker" aria-expanded="false" data-cf-node="decision">
+<polygon points="214,161 302,211 214,261 126,211" class="cf-node cf-slot"/><text x="214" y="217" data-cf-selected="decision">Choisir le test</text></g>
+<text x="74" y="251">Oui</text><text x="351" y="251">Non</text>
+<g role="button" tabindex="0" aria-label="Choisir la commande sur Oui" aria-controls="cf-picker" aria-expanded="false" data-cf-node="oui">
+<polygon points="38,277 187,277 169,330 20,330" class="cf-node cf-slot"/><text x="104" y="309" data-cf-selected="oui">Choisir la commande</text></g>
+<g role="button" tabindex="0" aria-label="Choisir la commande sur Non" aria-controls="cf-picker" aria-expanded="false" data-cf-node="non">
+<polygon points="254,277 403,277 385,330 236,330" class="cf-node cf-slot"/><text x="320" y="309" data-cf-selected="non">Choisir la commande</text></g>
+</svg>
+<div class="cf-control">
+<div role="group" aria-label="Autre façon de choisir les étiquettes"><button type="button" data-cf-open="decision">Test</button><button type="button" data-cf-open="oui">Commande Oui</button><button type="button" data-cf-open="non">Commande Non</button></div>
+<div id="cf-picker" hidden><p><strong data-cf-picker-title></strong></p><div data-cf-options></div><button type="button" data-cf-close>Fermer les choix</button></div>
+<p class="cf-twin"><span data-cf-lamp aria-hidden="true"></span><strong>LED : <output data-cf-led>Non testée</output></strong></p>
+<div class="cf-temps" role="group" aria-label="Température testée"><button type="button" data-cf-degree="27" aria-pressed="false">27 °C</button><button type="button" data-cf-degree="28" aria-pressed="true">28 °C</button><button type="button" data-cf-degree="29" aria-pressed="false">29 °C</button></div>
+<button type="button" data-cf-run>Exécuter un tour</button>
+<p data-cf-log role="status" aria-live="polite">Complète les trois formes avant d’exécuter.</p>
+</div></div>
+<p class="cf-paper">Indique le test et les commandes pour Oui et Non. Justifie l’état de la LED à 27 °C, 28 °C et 29 °C.</p>
+</section>
+
+<p>Numérote les blocs du tronc commun dans l’ordre. Utilise ensuite le repère 4 pour la branche Oui et le repère 5 pour la branche Non. Ces numéros désignent deux trajets possibles : un tour n’en emprunte qu’un seul.</p>
 <div class="algostep"><span class="algoshape">◇ décision</span><span class="algotexte">T &gt; 28&nbsp;?</span><fieldset class="qcm-groupe algorang" id="a3o3">
   <legend class="visually-hidden">Rang du bloc « T &gt; 28&nbsp;? »</legend>
   <div class="qcm-option"><input type="radio" name="a3o3" id="a3o3__1" value="1" data-pourquoi="On compare après avoir mesuré, et avant d'agir."><label for="a3o3__1">1</label></div>
@@ -2777,15 +2847,15 @@ print("2 + 3 =", 2 + 3)
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__4" value="4" data-pourquoi="Rien ne se fait avant le début : ce bloc ouvre l'algorigramme."><label for="a3o1__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__5" value="5" data-pourquoi="Rien ne se fait avant le début : ce bloc ouvre l'algorigramme."><label for="a3o1__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ action NON</span><span class="algotexte">NON → éteindre la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>, puis revenir à la mesure</span><fieldset class="qcm-groupe algorang" id="a3o5">
+<div class="algostep"><span class="algoshape">▱ commande NON</span><span class="algotexte">NON → éteindre la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>, puis revenir à la mesure</span><fieldset class="qcm-groupe algorang" id="a3o5">
   <legend class="visually-hidden">Quel rang donnes-tu au bloc « NON → éteindre la LED, puis revenir à la mesure » ?</legend>
-  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__1" value="1" data-pourquoi="C'est l'autre réponse à la question : elle vient en dernier, puis on revient à la mesure."><label for="a3o5__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__2" value="2" data-pourquoi="C'est l'autre réponse à la question : elle vient en dernier, puis on revient à la mesure."><label for="a3o5__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__3" value="3" data-pourquoi="C'est l'autre réponse à la question : elle vient en dernier, puis on revient à la mesure."><label for="a3o5__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__4" value="4" data-pourquoi="C'est l'autre réponse à la question : elle vient en dernier, puis on revient à la mesure."><label for="a3o5__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__1" value="1" data-pourquoi="Le repère 5 désigne la branche Non. Elle ne s’exécute pas après la branche Oui : les deux rejoignent la même boucle."><label for="a3o5__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__2" value="2" data-pourquoi="Le repère 5 désigne la branche Non. Elle ne s’exécute pas après la branche Oui : les deux rejoignent la même boucle."><label for="a3o5__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__3" value="3" data-pourquoi="Le repère 5 désigne la branche Non. Elle ne s’exécute pas après la branche Oui : les deux rejoignent la même boucle."><label for="a3o5__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__4" value="4" data-pourquoi="Le repère 5 désigne la branche Non. Elle ne s’exécute pas après la branche Oui : les deux rejoignent la même boucle."><label for="a3o5__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__5" value="5"><label for="a3o5__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ traitement</span><span class="algotexte">Mesurer la température T de la salle</span><fieldset class="qcm-groupe algorang" id="a3o2">
+<div class="algostep"><span class="algoshape">▱ entrée</span><span class="algotexte">Mesurer la température T de la salle</span><fieldset class="qcm-groupe algorang" id="a3o2">
   <legend class="visually-hidden">Quel rang donnes-tu au bloc « Mesurer la température T de la salle » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__1" value="1" data-pourquoi="On mesure juste après le début : sans mesure, rien à comparer."><label for="a3o2__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__2" value="2"><label for="a3o2__2">2</label></div>
@@ -2793,7 +2863,7 @@ print("2 + 3 =", 2 + 3)
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__4" value="4" data-pourquoi="On mesure juste après le début : sans mesure, rien à comparer."><label for="a3o2__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__5" value="5" data-pourquoi="On mesure juste après le début : sans mesure, rien à comparer."><label for="a3o2__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ action OUI</span><span class="algotexte">OUI → allumer la LED d'alerte</span><fieldset class="qcm-groupe algorang" id="a3o4">
+<div class="algostep"><span class="algoshape">▱ commande OUI</span><span class="algotexte">OUI → allumer la LED d'alerte</span><fieldset class="qcm-groupe algorang" id="a3o4">
   <legend class="visually-hidden">Quel rang donnes-tu au bloc « OUI → allumer la LED d'alerte » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__1" value="1" data-pourquoi="Allumer vient après la question : c'est l'une de ses deux réponses."><label for="a3o4__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__2" value="2" data-pourquoi="Allumer vient après la question : c'est l'une de ses deux réponses."><label for="a3o4__2">2</label></div>
@@ -2804,8 +2874,35 @@ print("2 + 3 =", 2 + 3)
 <button class="btn check" data-check="3" type="button">✅ Vérifier l'algorigramme</button>
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
-<p><b>1 — DÉBUT</b> (ellipse&nbsp;: un algorigramme commence toujours par un terminal). <br><b>2 — Mesurer T</b> (rectangle&nbsp;: un traitement — c'est l'ENTRÉE de la donnée). <br><b>3 — T &gt; 28&nbsp;?</b> (losange&nbsp;: une DÉCISION a toujours deux sorties, OUI et NON — jamais une seule). <br><b>4 — OUI → LED allumée</b> (rectangle&nbsp;: la SORTIE côté alerte). <br><b>5 — NON → LED éteinte puis retour à la mesure</b> (la flèche qui REMONTE fait la boucle&nbsp;: le capteur surveille en continu). <br>Entrée → décision → sorties → boucle&nbsp;: les quatre familles de blocs y sont.</p></div></details>
+<p><b>1 — DÉBUT</b> (ellipse&nbsp;: un algorigramme commence toujours par un terminal). <br><b>2 — Mesurer T</b> (parallélogramme&nbsp;: entrée de la température lue par le capteur). <br><b>3 — T &gt; 28&nbsp;?</b> (losange&nbsp;: une DÉCISION a toujours deux sorties, OUI et NON — jamais une seule). <br><b>4 — OUI → LED allumée</b> (parallélogramme&nbsp;: commande de sortie). <br><b>5 — NON → LED éteinte</b> (commande de sortie). Après <strong>l’une ou l’autre branche</strong>, la flèche revient à la mesure&nbsp;: le capteur surveille en continu. <br>Entrée → décision → sorties → boucle&nbsp;: les quatre familles de blocs y sont.</p></div></details>
 <h4 style="margin-top:16px">3b — Écris le pseudo-code, puis fais-le vivre en Python</h4>
+<figure id="cf-python-algo" class="cf-python-algo" data-cle="385"><figcaption><strong>Ton algorigramme, pour écrire le programme</strong></figcaption>
+<svg viewBox="0 0 430 405" data-loupe="non" class="cf-svg" role="img" id="cf-python-dessin" aria-labelledby="cf-python-title cf-python-desc">
+<title id="cf-python-title">Ton algorigramme du capteur de confort</title>
+<desc id="cf-python-desc">Après le démarrage, lire la température, puis tester une condition. Les branches Oui et Non commandent la LED. Leur jonction revient avant la lecture.</desc>
+<style>#cf-python-dessin .cf-edge:not(.cf-no-arrow){marker-end:url(#cf-python-arrow)}</style><defs><marker id="cf-python-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
+<path class="cf-edge cf-no-arrow" d="M214 48 V70"/><path class="cf-edge" d="M214 70 V95"/>
+<path class="cf-edge" data-cf-path="lecture" d="M214 139 V161"/>
+<path class="cf-edge" data-cf-path="oui" d="M126 211 H104 V277"/><path class="cf-edge" data-cf-path="non" d="M302 211 H320 V277"/>
+<path class="cf-edge cf-no-arrow" data-cf-path="jonction-oui" d="M104 330 V352 H214"/><path class="cf-edge cf-no-arrow" data-cf-path="jonction-non" d="M320 330 V352 H214"/>
+<path class="cf-edge" data-cf-path="boucle" d="M214 352 V382 H422 V70 H214"/>
+<circle cx="214" cy="70" r="4" class="cf-point"/><circle cx="214" cy="352" r="4" class="cf-point"/>
+<rect x="149" y="12" width="130" height="36" rx="18" class="cf-node"/><text x="214" y="35">DÉBUT</text>
+<polygon points="137,95 311,95 291,139 117,139" class="cf-node"/><text x="214" y="123">Lire T (en °C)</text>
+<g data-cf-node="decision">
+<polygon points="214,161 302,211 214,261 126,211" class="cf-node cf-slot"/><text x="214" y="217" data-cf-selected="decision">À compléter</text></g>
+<text x="74" y="251">Oui</text><text x="351" y="251">Non</text>
+<g data-cf-node="oui">
+<polygon points="38,277 187,277 169,330 20,330" class="cf-node cf-slot"/><text x="104" y="309" data-cf-selected="oui">À compléter</text></g>
+<g data-cf-node="non">
+<polygon points="254,277 403,277 385,330 236,330" class="cf-node cf-slot"/><text x="320" y="309" data-cf-selected="non">À compléter</text></g>
+</svg>
+<p class="cf-paper">Indique le test et les deux commandes avant d’écrire le pseudo-code.</p>
+<div class="cf-python-menus cf-control" aria-label="Choix partagés avec le dessin de 3a">
+ <label>Test <select data-cf-python="decision" aria-label="Test du capteur"><option value="0">Choisir…</option><option value="1">T &gt; 28 °C ?</option><option value="2">T ≥ 28 °C ?</option><option value="3">T &lt; 28 °C ?</option></select></label>
+ <label>Branche Oui <select data-cf-python="oui" aria-label="Commande de la branche Oui"><option value="0">Choisir…</option><option value="1">Allumer la LED</option><option value="2">Éteindre la LED</option></select></label>
+ <label>Branche Non <select data-cf-python="non" aria-label="Commande de la branche Non"><option value="0">Choisir…</option><option value="1">Allumer la LED</option><option value="2">Éteindre la LED</option></select></label>
+</div></figure>
 <textarea rows="5" id="algo" placeholder="SEUIL = 28&#10;mesurer T&#10;SI T &gt; SEUIL ALORS&#10;  allumer LED alerte&#10;SINON&#10;  éteindre LED&#10;FIN SI" aria-label="Mon algorigramme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="3e-CAPTEUR-TON NOM">
   <label for="py_alerte">🐍 L'éditeur Python de la page — traduis ton pseudo-code, puis exécute ton alerte</label>
@@ -5140,5 +5237,99 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<style>
+#cf-python-algo{margin:.5rem 0 1rem;padding:.65rem;border:1px solid var(--border);border-radius:12px}
+#cf-python-algo svg{display:block;width:100%;height:auto;max-width:430px;margin:auto}
+#cf-python-algo .cf-edge{fill:none;stroke:currentColor;stroke-width:2}
+#cf-python-algo .cf-node{fill:var(--panel2);stroke:currentColor;stroke-width:2}
+#cf-python-algo .cf-slot{stroke-dasharray:6 4}
+#cf-python-algo .cf-point,#cf-python-dessin marker path{fill:currentColor}
+#cf-python-algo text{fill:currentColor;font:650 16px system-ui,sans-serif;text-anchor:middle}
+#cf-python-algo .cf-python-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.5rem}
+#cf-python-algo label{display:grid;gap:.2rem;margin:0}
+#cf-python-algo select{min-height:44px;width:100%;min-width:0}
+#cf-python-algo .cf-paper{display:none}
+@media print{#cf-python-algo{break-inside:avoid;color:#111}#cf-python-algo .cf-python-menus,#cf-python-algo [data-cf-selected]{display:none!important}#cf-python-algo .cf-paper{display:block}#cf-python-algo svg{max-width:88mm}}
+</style>
+<script id="confort-algo-js">
+(()=>{'use strict';
+const widget=document.getElementById('confort-algo'), get=k=>widget.querySelector('[data-cf-'+k+']'), all=k=>[...widget.querySelectorAll('[data-cf-'+k+']')];
+const captions={decision:'Choisir la comparaison',oui:'Choisir la commande si Oui',non:'Choisir la commande si Non'};
+const slots={decision:0,oui:0,non:0}, options={decision:['T > 28 °C ?','T ≥ 28 °C ?','T < 28 °C ?'],oui:['Allumer la LED','Éteindre la LED'],non:['Allumer la LED','Éteindre la LED']};
+const picker=widget.querySelector('#cf-picker');
+const miroir=document.getElementById('cf-python-algo');
+const menusPython=[...miroir.querySelectorAll('[data-cf-python]')];
+const vides=Object.fromEntries(all('selected').map(n=>[n.dataset.cfSelected,n.textContent]));
+function choisir(slot,index){
+ if(!Object.hasOwn(slots,slot)||index<0||index>options[slot].length)return;
+ const node=widget.querySelector('[data-cf-node="'+slot+'"]');
+ slots[slot]=index;
+ node.toggleAttribute('data-chosen',Boolean(index));
+ const label=index?options[slot][index-1]:vides[slot];
+ node.setAttribute('aria-label',captions[slot]+(index?' : '+label:''));
+ widget.querySelector('[data-cf-selected="'+slot+'"]').textContent=label;
+ miroir.querySelector('[data-cf-selected="'+slot+'"]').textContent=index?label:'À compléter';
+ menusPython.find(m=>m.dataset.cfPython===slot).value=String(index);
+}
+for(const menu of menusPython)menu.addEventListener('change',()=>{choisir(menu.dataset.cfPython,Number(menu.value));clearTrace();});
+let current=null,temperature=28;
+function clearTrace(){
+ widget.querySelectorAll('.cf-path-active,.cf-node-active').forEach(n=>n.classList.remove('cf-path-active','cf-node-active'));
+ get('lamp').classList.remove('cf-lit');get('led').textContent='Non testée';
+ get('log').textContent=Object.values(slots).every(Boolean)?'Tu peux prédire et exécuter un tour.':'Complète les trois formes avant d’exécuter.';
+}
+function close(refocus){if(!current)return;current.setAttribute('aria-expanded','false');picker.hidden=true;const previous=current;current=null;if(refocus)previous.focus();}
+function show(node){
+ close(false);current=node;const slot=node.dataset.cfNode;
+ get('picker-title').textContent=captions[slot];get('options').replaceChildren();
+ for(const [i,label] of options[slot].entries()){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.cfOption=String(i);
+  b.setAttribute('aria-pressed',String(slots[slot]===i+1));
+  b.addEventListener('click',()=>{choisir(slot,i+1);close(true);clearTrace();});get('options').append(b);
+ }
+ picker.hidden=false;current.setAttribute('aria-expanded','true');get('options').querySelector('button').focus();
+}
+for(const n of all('node')){
+ n.addEventListener('click',()=>show(n));
+ n.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();show(n);}});
+}
+for(const b of all('open')) b.addEventListener('click',()=>show(widget.querySelector('[data-cf-node="'+b.dataset.cfOpen+'"]')));
+picker.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(true);}});
+get('close').addEventListener('click',()=>close(true));
+for(const n of all('degree')) n.addEventListener('click',()=>{temperature=Number(n.dataset.cfDegree);for(const d of all('degree'))d.setAttribute('aria-pressed',String(d===n));clearTrace();});
+get('run').addEventListener('click',()=>{
+ clearTrace();const missing=all('node').find(n=>!slots[n.dataset.cfNode]);
+ if(missing){missing.focus();return;}
+ const verdict=[t=>t>28,t=>t>=28,t=>t<28][slots.decision-1](temperature);
+ const branch=verdict?'oui':'non', lit=slots[branch]===1;
+ for(const p of all('path'))if(['lecture',branch,'jonction-'+branch,'boucle'].includes(p.dataset.cfPath))p.classList.add('cf-path-active');
+ for(const n of all('node'))if(['decision',branch].includes(n.dataset.cfNode))n.classList.add('cf-node-active');
+ get('lamp').classList.toggle('cf-lit',lit);get('led').textContent=lit?'Allumée':'Éteinte';
+ const attendu=temperature>28;
+ get('log').textContent=temperature+' °C → réponse '+(verdict?'Oui':'Non')+' → '+options[branch][slots[branch]-1]+'. Puis le système revient à la mesure. '+(lit===attendu?'Ce cas respecte le cahier des charges.':'Ce cas ne respecte pas le cahier des charges : revois le test et la commande de cette branche.');
+});
+})();
+</script>
+<!-- Les liens directs vers les schémas sont relus une fois l’onglet restauré par la page. -->
+<script>
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  if (!document.body.classList.contains("ms")) return;
+  const dessins = new Map(Object.entries({"cf-python-algo":"#cf-python-dessin","confort-algo":"#confort-algo svg"}));
+  let ancre; try { ancre = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const dessin = dessins.get(ancre);
+  if (!dessin) return;
+  const figure = document.querySelector(dessin);
+  if (!figure || figure.getClientRects().length) return;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    if (figure.getClientRects().length) {
+      const repere = document.getElementById(ancre);
+      const prochain = repere && repere.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (prochain ? repere : figure).scrollIntoView({block:"start"});
+      window.scrollBy(0, -((document.querySelector(".ms-tete")?.getBoundingClientRect().height || 0) + 52));
+    }
+  });
+}));
+</script>
 </body>
 </html>

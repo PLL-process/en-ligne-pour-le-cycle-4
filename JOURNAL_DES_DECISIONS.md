@@ -73,6 +73,7 @@
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 | 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
+| 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -43035,3 +43036,34 @@ le travail de la session qui les tenait.
 
 **Touché (n°302)** : 23 `synthese_eleve_*.html` (le bloc, en fin de page), `_outils/hors_ligne/en_attente.txt`,
 `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`, ce journal.
+
+## 05/12/2026 (soir) — Objets 3D de l'audit, vague 2 à 8 : l'établi commun (transversal : `_outils/objet3d/`, `.claude/skills/threejs-objet-3d-pedagogique`)
+
+Pascal, 19 h 42 : « Oui lance automatiquement la vague suivante et les autres automatiquement et fusionne-les.
+Termine toutes tes tâches et ce que tu as projeté automatiquement. Tu as carte blanche. » La vague du suivi
+`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md` (n°2 à 8) part : jardin, lampadaire, mBot2, station, bornes, coupes de
+composants, puis le pas à pas de l'éditeur Python.
+
+**Décision prise sur la carte blanche du 05/12/2026** : avant six objets, un **établi commun** dans `_outils/objet3d/`
+— chaque objet n'écrit plus que ses pièces. `atelier_blender.py` (matières non métalliques aux couleurs du schéma,
+boîte, cylindre, sphère, tube, pièce de révolution, repères, export `.glb`), `assembler.py` (le modèle en base64 et les
+deux affiches, **lus dans la figure de la page** : une seule source), `banc_vue.py` (ce que toute vue 3D du site doit
+tenir, écrit une fois ; le banc du lot n'ajoute que ce qui est propre à l'objet). Raison : six copies de l'assembleur et
+du banc du vélo-cargo, c'est six endroits à corriger le jour où la vue change.
+
+**Vérifié** : le banc commun redonne sur le vélo-cargo (5e_C3.1) ses 35 résultats sur 35 ; l'assembleur réécrit son
+modèle octet pour octet (la copie de travail rendue ensuite) ; l'établi a fabriqué le jardin de 4e_C9.1 (164 Ko).
+
+**Touché (n°302)** : `_outils/objet3d/` (créé : trois outils et leur `LISEZMOI.md`), le skill
+`threejs-objet-3d-pedagogique` (§ « Les outils communs »), ce journal.
+
+## 08/12/2026 — Neuvième clé de voûte : travailler l’algorigramme dans son exercice
+
+> **Règle d’or n°385 — L’algorigramme se travaille là où la consigne se lit.** Décision de Pascal : chaque activité portant sur un algorigramme à compléter le montre là où l’élève en a besoin, pour lui éviter les allers-retours et limiter la charge cognitive inutile.
+
+- **La figure reste dans l’exercice.** Si l’élève doit lire, compléter, corriger ou traduire un algorigramme donné, afficher le schéma exact dès le bloc de consigne, avec la zone de réponse à portée. Le montrer avant tout essai, sans changer de page ou d’onglet, rouvrir le rappel ou déplier un corrigé. Un lien peut aider à naviguer, mais ne remplace jamais le schéma de travail.
+- **L’élève fait le travail demandé.** Pour un schéma à compléter, laisser les zones attendues vierges et repérer clairement les champs associés à chaque forme ou branche. Pour lire un document (QCM compris), afficher le document demandé sans donner la réponse dans le dessin ni dans sa description. Pour une construction autonome de zéro, fournir les données et un espace de tracé, pas un squelette qui répond à la consigne.
+- **Chaque activité retrouve son support.** Si une production est réutilisée (par exemple, du schéma au programme), la montrer près de la nouvelle consigne en reprenant les choix de l’élève quand ils existent, sans seconde saisie. Donner le schéma du nouveau cas quand on transfère sur un autre système ; séparer le corrigé de la production initiale.
+- **Contrôle dans le parcours réel.** À 390 px, en mode essentiel ou mission s’il existe, hors ligne et sur papier lorsque ce parcours est prévu : vérifier que consigne et schéma sont dans le même exercice et lisibles sans défilement horizontal. L’ordre visuel suit le geste demandé ; les flèches indiquent le sens, Oui/Non sont lisibles et les retours ne traversent pas les blocs. Ne pas compter les rappels, les corrigés seuls ni un lien sortant comme support de l’exercice.
+
+La n°385 ne remplace ni la clé 4 (une question donne son contexte) ni la clé 8 (on montre au lieu d’ajouter du texte) : elle fixe où l’élève travaille une représentation et ce qui doit rester à compléter. Le [registre d’audit](docs/chantiers/AUDIT_ALGORIGRAMMES_AU_PIED_DE_LA_CONSIGNE.md) distingue les exercices conformes, les écarts corrigés et les cas encore à vérifier.

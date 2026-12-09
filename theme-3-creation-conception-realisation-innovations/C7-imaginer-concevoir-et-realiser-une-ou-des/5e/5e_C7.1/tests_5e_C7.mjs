@@ -182,6 +182,106 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
      (await page.evaluate(() => [...document.querySelectorAll("details.correction")].filter(e => e.offsetParent !== null).length)) > 0);
 }
 
+/* Algorigrammes : l'élève doit trouver et utiliser le document, y compris au téléphone. */
+{
+  const c = await nav.newContext({ viewport: { width: 390, height: 844 }, offline: true });
+  const p = await c.newPage();
+  const erreurs = [];
+  p.on("pageerror", e => erreurs.push(String(e)));
+  await p.goto(url(CFG.seq) + "#s1");
+  await p.locator("#simBtn").click();
+  const occupe = await p.locator("#simCouleur").textContent();
+  await p.locator("#simBtn").click();
+  ok("séance 1 : le simulateur nomme les deux couleurs, sans dépendre de la couleur du point",
+     occupe === "rouge" && await p.locator("#simCouleur").textContent() === "verte");
+  await p.goto(url(CFG.seq) + "#s2");
+  const lien = p.locator('#s2 .seance-tete a[href="#algorigramme-hall"]');
+  ok("act. 3a : accès direct depuis le plan de séance", await lien.isVisible());
+  if (await lien.count()) await lien.click();
+  const svg = p.locator("#rgt-diagram");
+  ok("act. 3a : dessin visible et d'au moins 300 px à 390 px", await svg.count() === 1 && await svg.isVisible() && (await svg.boundingBox()).width >= 300);
+  if (await svg.count()) {
+    const oui = p.locator("#rgtCommandeOui"), non = p.locator("#rgtCommandeNon");
+    await oui.selectOption("vert"); await non.selectOption("rouge");
+    await p.locator('[data-rgt-case="occupee"]').click();
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : un choix faux est exécuté puis expliqué", /verte/.test(await p.locator("[data-rgt-result]").textContent()) &&
+      /ne respecte pas/.test(await p.locator("[data-rgt-feedback]").textContent()));
+    await p.locator('[data-rgt-slot="oui"]').press("Enter");
+    await p.locator('[data-rgt-choice="rouge"]').click();
+    await non.selectOption("vert");
+    await p.reload();
+    ok("act. 3a : commandes et dessin relus après rechargement", await oui.inputValue() === "rouge" &&
+      await non.inputValue() === "vert" && /verte/.test(await svg.locator('[data-rgt-label="non"]').textContent()));
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : branche Non verte après rechargement", /verte/.test(await p.locator("[data-rgt-result]").textContent()));
+    await p.locator('[data-rgt-case="occupee"]').click();
+    await p.locator('[data-rgt-run]').click();
+    ok("act. 3a : branche Oui rouge et retour vers le capteur", /rouge/.test(await p.locator("[data-rgt-result]").textContent()) &&
+       /capteur sera relu/.test(await p.locator("[data-rgt-trace]").textContent()));
+    const reglages = p.locator(".entete-bascule");
+    if (await reglages.isVisible() && await reglages.getAttribute("aria-expanded") === "false") await reglages.click();
+    await p.locator('button[data-choix="c"]').click();
+    ok("act. 3a : schéma visible dans le parcours papier à l’écran", await svg.isVisible());
+    await p.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await p.emulateMedia({media:"print"});
+    ok("act. 3a : le diagramme reste visible sur papier, commandes non dévoilées", await svg.isVisible() &&
+       await p.locator("#rgt-diagram [data-rgt-label]").first().evaluate(n => getComputedStyle(n).display === "none") && await p.locator("#rgtCommandeOui").isHidden());
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+    await p.goto(url(CFG.seq) + "#programme-hall");
+    const pythonSchema = p.locator("#rgt-python-schema svg");
+    ok("3b : le diagramme est affiché avant le champ pseudo-code", await pythonSchema.count() === 1 && await pythonSchema.isVisible() &&
+       await p.locator("#rgt-python-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#prog")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    if (await pythonSchema.count()) {
+      ok("3b : le dessin reprend les choix de 3a", /LED rouge/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+      await p.locator('#rgt-python-schema [data-rgt-miroir="oui"]').selectOption("vert");
+      ok("3b : modifier le schéma synchronise la même commande en 3a", await oui.inputValue() === "vert" &&
+         /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+      await p.reload();
+      ok("3b : le schéma synchronisé est restauré après rechargement", /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
+    }
+
+  }
+  await p.goto(url(CFG.seq) + "#reinvestissement");
+  const livre = p.locator("#rgt-livre-schema svg");
+  ok("séance 3 : le schéma à compléter précède la réponse et ne révèle pas les couleurs", await livre.count() === 1 &&
+     await livre.isVisible() && await livre.locator("[data-rgt-label]").allTextContents().then(x=>x.every(t=>/À compléter/.test(t))) &&
+     await p.locator("#rgt-livre-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#reinv")) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  if (await livre.count()) {
+    await p.locator("#rgtLivreOui").selectOption("rouge");
+    await p.locator("#rgtLivreNon").selectOption("vert");
+    await p.locator('[data-rgt-livre-essai="oui"]').click();
+    ok("séance 3 : le banc exécute la commande fausse choisie", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       /ne respecte pas/.test(await p.locator("#rgtLivreRetour").textContent()));
+    await p.locator("#rgtLivreOui").selectOption("vert");
+    await p.locator("#rgtLivreNon").selectOption("rouge");
+    await p.reload();
+    await p.locator('[data-rgt-livre-essai="non"]').click();
+    ok("séance 3 : le tracé du livre absent suit le choix sauvegardé", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       /respecte le besoin/.test(await p.locator("#rgtLivreRetour").textContent()) &&
+       await livre.locator('[data-rgt-part="e-non"]').evaluate(n=>n.classList.contains("rgt-active")));
+  }
+  const corrige = p.locator("#rang-livre-diagramme");
+  ok("séance 3 : le corrigé du nouveau cas contient un algorigramme masqué avant essai", await corrige.count() === 1 && await corrige.isHidden());
+  if (await corrige.count()) {
+    await p.locator("#reinvestissement .correction summary").click();
+    ok("séance 3 : le corrigé associe Oui à vert et Non à rouge", await corrige.isVisible() &&
+       /LED verte/.test(await corrige.locator('[data-rgt-part="oui"]').textContent()) &&
+       /LED rouge/.test(await corrige.locator('[data-rgt-part="non"]').textContent()));
+  }
+  if (await livre.count()) {
+    await p.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+    await p.emulateMedia({media:"print"});
+    ok("séance 3 : sur papier, le schéma à compléter est présent sans solution", await livre.isVisible() &&
+       await livre.locator("[data-rgt-label]").first().evaluate(n=>getComputedStyle(n).display === "none"));
+    await p.emulateMedia({media:"screen"});
+    await p.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  }
+  ok("algorigrammes : aucune erreur JavaScript hors ligne", erreurs.length === 0, erreurs.join(" · "));
+  await c.close();
+}
+
 /* — n°30 : le tableau de bord — */
 {
   const n = await page.locator("#tachesBandeau .tache").count();
@@ -397,7 +497,7 @@ if (!CFG.essaisBanc) {
      fausses sont lues dans les menus de la page ; seules les bonnes réponses sont écrites ici. — */
 {
   await page.click("#tab-s2");   // la grille est dans la séance 2 (onglets, 04/11/2026)
-  const BONNES = [["#a2a1", "LED rouge"], ["#a2c1", "Oui"], ["#a2a2", "LED verte"], ["#a2c2", "Oui"], ["#a2c3", "Oui"], ["#a2dec", "Validée"]];
+  const BONNES = [["#a2a1", "LED rouge"], ["#a2c1", "Oui"], ["#a2a2", "LED verte"], ["#a2c2", "Oui"], ["#a2c3", "Non vérifiable ici"], ["#a2dec", "Validation incomplète"]];
   const grille = await page.evaluate(ids => ids.map(id => {
     const s = document.querySelector(id);
     /* n°300 (révision du 15/11/2026) : chaque case est un groupe de boutons radio ; son nom est sa légende */
@@ -429,9 +529,26 @@ if (!CFG.essaisBanc) {
     }
   }
   ok(`act. 2 : les ${retours.length} options fausses de la grille ont chacune SON retour, écrit sous la case (✘ et pourquoi)`,
-     retours.length === 7 && retours.every(r => r.visible && r.marque === "✘" && /^✘ .{40,}/.test(r.texte))
-     && new Set(retours.map(r => r.texte)).size === 7, (retours[0] || {}).texte?.slice(0, 60));
+     retours.length === 9 && retours.every(r => r.visible && r.marque === "✘" && /^✘ .{40,}/.test(r.texte))
+     && new Set(retours.map(r => r.texte)).size === 9, (retours[0] || {}).texte?.slice(0, 60));
+  await page.evaluate(() => { const f = document.getElementById("a2a1"); f.value = ""; });
+  await page.click("[data-rang-essai=pose]");
+  ok("act. 2 : pas d’essai enregistré sans prédiction", /Prédit|Prédis/i.test(await page.locator("#rangEssaiEtat").textContent())
+     && /pas encore testé/.test(await page.locator("#rangTracePose").textContent()));
   for (const [id, v] of BONNES) await page.selectOption(id, v);
+  await page.click('.btn.check[data-check="2"]');
+  ok("act. 2 : les cases cochées ne prouvent pas les essais", /🔒/.test(await page.locator("#fb2").textContent()));
+  await page.click("[data-rang-essai=pose]");
+  await page.click("[data-rang-essai=retrait]");
+  ok("act. 2 : les deux états observés sont inscrits en texte et le jumeau réagit au retrait",
+     /rouge/.test(await page.locator("#rangTracePose").textContent()) &&
+     /verte/.test(await page.locator("#rangTraceRetrait").textContent()) &&
+     /libre/.test(await page.locator("#rangEssaiEtat").textContent()));
+  await page.selectOption("#a2a1", "LED verte");
+  await page.selectOption("#a2a1", "LED rouge");
+  await page.click('.btn.check[data-check="2"]');
+  ok("act. 2 : une prédiction changée impose de refaire l’essai", /🔒/.test(await page.locator("#fb2").textContent()));
+  await page.click("[data-rang-essai=pose]");
   await page.click('.btn.check[data-check="2"]');
   await page.waitForTimeout(120);
   ok("act. 2 : remplie juste, validée 6/6, et plus aucun retour sous les cases",
@@ -532,6 +649,43 @@ await ctx.close();
       && x.d.every((t, i) => i === x.r ? (typeof t === "string" && t.trim() === "") : plein(t)))).length;
     return { n: q.length, rep, sansExp, sansQuatre, sansRefutation };
   }, fs.readFileSync(path.join(LOT, CFG.qcm), "utf8"));
+  // Chaque question qui parle de « cet algorigramme » déplie un vrai document.
+  {
+    const mobile = await nav.newContext({viewport:{width:390,height:844},offline:true});
+    const p = await mobile.newPage();
+    await p.goto(url(CFG.qcm));
+    const banque = await p.evaluate(() => QUESTIONS.map(q => q.n));
+    const qnum = n => banque.indexOf(n) + 1;
+    const noms = ["Le losange", "Lire le capteur", "La flèche qui remonte"];
+    const rendus = [];
+    for (const n of noms) {
+      await p.locator('#grille button[aria-label="Question '+qnum(n)+'"]').click();
+      const img = p.locator('#qImg');
+      rendus.push(await img.isVisible() && await img.evaluate(n => n.complete && n.naturalWidth > 0) &&
+          (await img.boundingBox()).width >= 280);
+    }
+    ok("QCM : les trois questions sur l’algorigramme affichent le document hors ligne à 390 px", rendus.every(Boolean), rendus.join(", "));
+    await p.locator('#grille button[aria-label="Question '+qnum("Lire le capteur")+'"]').click();
+    const choix = p.locator("#qOptions .option").filter({hasText:"un parallélogramme"});
+    if (await choix.count()) {
+      await choix.click(); await p.locator("#btnValider").click();
+    }
+    ok("QCM : le parallélogramme est la réponse validée pour la lecture du capteur",
+       await p.locator("#qOptions .bonne").count() === 1 &&
+       /parallélogramme/.test(await p.locator("#qOptions .bonne").textContent()));
+    await p.evaluate(({a,b}) => {
+      const o=JSON.parse(localStorage.getItem(KEY) || "{}");
+      o.reponses=Array(QUESTIONS.length).fill(null); o.validees=o.reponses.map(()=>false); o.premiers=o.reponses.slice();
+      for(const i of [a,b]){o.reponses[i]=3; o.validees[i]=true; o.premiers[i]=3;}
+      delete o.schemaHallRev; localStorage.setItem(KEY,JSON.stringify(o));
+    },{a:qnum("Lire le capteur")-1,b:qnum("Le losange")-1});
+    await p.reload();
+    ok("QCM : une ancienne copie ne reprend que l’item dont la réponse a changé", await p.evaluate(({a,b}) =>
+      !etat.validees[a] && etat.reponses[a] === null && premiersEssais()[a] === null &&
+      etat.validees[b] && etat.reponses[b] === 3 && premiersEssais()[b] === 3,
+      {a:qnum("Lire le capteur")-1,b:qnum("Le losange")-1}));
+    await mobile.close();
+  }
   if (meta) {
     ok("QCM : le tableau des questions est lisible et chargé", meta.n > 0, meta.n + " questions");
     ok("QCM : chaque question a 4 propositions", meta.sansQuatre === 0, meta.sansQuatre + " anomalies");

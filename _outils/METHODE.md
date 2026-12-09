@@ -14,9 +14,9 @@ Référence des décisions : `JOURNAL_DES_DECISIONS.md` à la racine du dépôt.
 > pratique) — pilier 3 corrigé (il disait une séance de 1 h 30), et toute séquence s'écrit
 > en séances de 55 min.
 
-## La grille de cadrage : huit clés de voûte (21/11/2026 ; la huitième le 05/12/2026, en essai)
+## La grille de cadrage : neuf clés de voûte (21/11/2026 ; huitième en essai le 05/12, neuvième le 08/12)
 
-Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces sept principes ; les autres règles du
+Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces neuf principes ; les autres règles du
 registre se rangent sous eux (décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2`).
 Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 
@@ -30,6 +30,7 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 6 | Un score dit quoi reprendre | n°347 (n°333) | rempli, réussi et à reprendre séparés ; numéros sans la solution ; le score juge la production réelle — un programme exécuté, pas son texte ; un essai, pas une prévision (n°333, rangée ici le 22/11/2026) |
 | 7 | Le document parle la langue du cours | n°348 | mêmes formes, mots, nombres que le rappel ; aucun document qui porte sa réponse |
 | 8 | Moins à lire, plus à voir et à entendre (en essai) | n°378 (n°377, 379, 380, 381 ; n°331, 342, 375) | séance ≤ 1 200 mots visibles (9 min de lecture pure à 128 mots/min), écran ≤ 150 ; chaque écran qui parle d'un objet le montre, mots posés sur l'image ; chaque consigne s'écoute (Piper) ; la palette commune — skill `moins-lire-voir-entendre`, suivi `docs/chantiers/SUIVI_CLE_378.md` |
+| 9 | L’algorigramme se travaille là où la consigne se lit | n°385 | schéma exact visible dans chaque exercice concerné ; champs et repères associés ; production reprise sans seconde saisie ; pas de corrigé révélé |
 
 **Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
 réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
@@ -51,6 +52,8 @@ fabrique, à côté des n°95 et n°211 : elle dit comment on vérifie, pas ce q
 huitième ne précise aucune des sept : elle se justifie contre elles. Les sept supposent que l'élève lit ; 38,9 % des
 élèves entrent en 6e fragiles ou à besoins en fluence (DEPP 2025), et une séance du site demandait en médiane 7 minutes
 de lecture pure. Elle garde l'accès au texte que les sept exigent.
+
+**Neuf depuis le 08/12/2026 (n°385, décision de Pascal).** La question donne le contexte (clé 4), le texte s’appuie sur le visible (clé 8), et le schéma de travail se trouve désormais dans chaque exercice où l’élève doit s’en servir : à compléter sur place, ou repris avec sa production, sans révéler la correction.
 
 ## Pilier 1 — Produire un lot pédagogique premium
 

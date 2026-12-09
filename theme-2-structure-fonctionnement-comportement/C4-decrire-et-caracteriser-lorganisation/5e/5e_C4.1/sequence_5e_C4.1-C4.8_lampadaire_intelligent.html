@@ -3443,6 +3443,8 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
 .situation-photo.fig-objet img{max-width:460px}
 @media print{details.erreurs-repliees,details.synthese-repliee{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary{display:none}}
 </style>
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3679,6 +3681,33 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
         </video>
       </figure>
       <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer le film (8 secondes)</button></p>
+
+<details class="o3d-volet" id="vue-lampadaire-3d-volet">
+  <summary>🔍 Explorer en 3D : lampadaire solaire</summary>
+  <p>Place-toi sous la tête pour retrouver le détecteur de mouvement. Ouvre ensuite la coupe du coffret fixé au mât pour localiser la batterie : il n’y a pas besoin de démonter un vrai lampadaire.</p>
+  <figure class="o3d" id="vue-lampadaire-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/lampadaire_3d_modele.js" data-o3d-global="MODELE_LAMPADAIRE" data-o3d-aide="vue-lampadaire-3d-aide"
+    data-o3d-options='{&quot;direction&quot;: [0.72, 0.25, 1.7], &quot;etiquettes&quot;: [{&quot;piece&quot;: &quot;panneau&quot;, &quot;numero&quot;: 1}, {&quot;piece&quot;: &quot;bloc_led&quot;, &quot;numero&quot;: 2}, {&quot;piece&quot;: &quot;detecteur&quot;, &quot;numero&quot;: 3}, {&quot;piece&quot;: &quot;mat&quot;, &quot;numero&quot;: 4}, {&quot;piece&quot;: &quot;coffret&quot;, &quot;numero&quot;: 5}, {&quot;piece&quot;: &quot;batterie&quot;, &quot;numero&quot;: 6}], &quot;coupe&quot;: {&quot;normale&quot;: [0, 0, 1], &quot;aide&quot;: &quot;Le plan retire l’avant. Déplace-le pour traverser le coffret et y repérer la batterie.&quot;}}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/lampadaire_3d_affiche_etroite.png">
+      <img data-loupe="non" src="Images/lampadaire_3d_affiche.png" width="800" height="600" loading="lazy"
+        alt="Lampadaire solaire : modèle d’étude avec repères numérotés, décrits dans la légende suivante.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-lampadaire-3d" hidden>🔄 Tourner l’objet en 3D</button>
+  <p class="o3d-aide" id="vue-lampadaire-3d-aide">Fais glisser pour tourner ; molette ou deux doigts pour zoomer. Au clavier : flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
+  <p>Maquette simplifiée, sans échelle. Les numéros restent les mêmes dans cette légende.</p>
+  <ol>
+    <li>Panneau solaire</li>
+    <li>Bloc de LED</li>
+    <li>Détecteur de mouvement</li>
+    <li>Mât</li>
+    <li>Coffret fixé au mât</li>
+    <li>Batterie, cachée dans le coffret</li>
+  </ol>
+  <p><a href="atelier_coupes_composants.html#vue-composants-3d-volet">🔍 Prolongement : observer la DEL et trois autres composants en coupe</a>.</p>
+</details>
+
       <details class="s3d-legende">
         <summary>Les numéros de l'image : ceux de la figure « pièce par pièce »</summary>
         <ol class="s3d-liste">

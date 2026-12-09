@@ -3212,7 +3212,8 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__4" value="un capteur, qui envoie sa mesure au programme" data-pourquoi="Un algorigramme ne dessine pas les composants : il dessine les étapes."><label for="a2_q4__4">un capteur, qui envoie sa mesure au programme</label></div>
 </fieldset></div>
 
-      <h4 style="margin-top:18px">c) Lire l'algorigramme au millimètre — six questions de plus</h4>
+      <h4 id="lecture-algorigramme-detail" style="margin-top:18px">c) Lire l'algorigramme au millimètre — six questions de plus</h4>
+      <img class="figure" data-cle="385" src="Images/algorigramme_alerte.svg" alt="Schéma de la station : lecture du vent, puis trois losanges et quatre niveaux d’alerte." aria-describedby="desc-algo">
       <p style="font-size:.92em;color:var(--sub)">Les quatre premières questions t'ont fait suivre un chemin. Ces six-là te font <b>lire les symboles</b> et <b>tester les frontières</b> : c'est exactement le geste demandé au DNB.</p>
       <div class="assoc"><fieldset class="qcm-groupe" id="a2_q5" data-melange="1">
   <legend>Le vent souffle à <b>178 km/h PILE</b>. Où l'algorigramme t'emmène-t-il ?</legend>
@@ -6642,5 +6643,26 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<!-- Les liens directs vers les schémas sont relus une fois l’onglet restauré par la page. -->
+<script>
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  if (!document.body.classList.contains("ms")) return;
+  const dessins = new Map(Object.entries({"a2_q5":"#act2 img[data-cle=\"385\"]","lecture-algorigramme-detail":"#act2 img[data-cle=\"385\"]"}));
+  let ancre; try { ancre = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const dessin = dessins.get(ancre);
+  if (!dessin) return;
+  const figure = document.querySelector(dessin);
+  if (!figure || figure.getClientRects().length) return;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    if (figure.getClientRects().length) {
+      const repere = document.getElementById(ancre);
+      const prochain = repere && repere.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (prochain ? repere : figure).scrollIntoView({block:"start"});
+      window.scrollBy(0, -((document.querySelector(".ms-tete")?.getBoundingClientRect().height || 0) + 52));
+    }
+  });
+}));
+</script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 | Fichier | Origine | Licence | Ce qu'il donne à LIRE |
 |---|---|---|---|
 | `Images/chaine_indicateur_hall.svg` | Création originale Fable (2026) | CC0 | la chaîne capteur → décision → actionneur, et les deux cas complets (sac posé, case vide) |
-| `Images/algorigramme_indicateur.svg` | Création originale Fable (2026) | CC0 | l'algorigramme de l'indicateur, la légende des symboles, et la même règle en Python |
+| `Images/algorigramme_indicateur.svg` | Création originale Fable, schéma harmonisé par Sentinelle du Continuum (2026) | CC0 | lecture du schéma de l’indicateur : décision, entrée du capteur et boucle |
 | `Images/tableau_tests_indicateur.svg` | Création originale Fable (2026) | CC0 | le tableau attendu / observé / conforme, avec un test non conforme et sa décision |
 
 Trois documents originaux, tracés à la main en SVG dans la palette du dépôt.

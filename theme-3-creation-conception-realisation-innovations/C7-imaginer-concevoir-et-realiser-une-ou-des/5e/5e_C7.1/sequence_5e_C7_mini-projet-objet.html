@@ -266,6 +266,15 @@ body.essentiel details.referentiel-replie{display:none}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+
+/* Banc de preuve et transfert : ne pas appliquer ces styles aux autres simulateurs. */
+.rang-essais{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:10px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);margin:10px 0}
+.rang-essais h3{margin:.05em 0 .45em}.rang-essais svg{display:block;width:100%;max-width:235px;height:auto;margin:auto}
+.rang-boutons{display:flex;flex-wrap:wrap;gap:7px}.rang-boutons button{min-height:44px}
+.rang-trace{font-size:.87em;padding-top:4px;color:var(--text);overflow-wrap:anywhere}
+.rang-papier{display:none}.rang-transfert{margin:.8em 0}.rang-transfert summary{cursor:pointer}
+@media(max-width:620px){.rang-essais{grid-template-columns:minmax(0,1fr)}.rang-essais svg{max-width:155px}}
+@media print{.rang-essais,.rang-transfert{display:none!important}.rang-papier{display:block}}
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -1982,13 +1991,78 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<style>
+/* Activité 3a : algorigramme et banc d’essai, limités à cette page. */
+#algorigramme-hall{scroll-margin-top:9rem}
+#rgt-trajet{max-width:560px;margin:0 auto 12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.rgt-hall h4{margin-bottom:8px}
+.rgt-liens{display:flex;gap:.45rem 1rem;flex-wrap:wrap;padding:0;list-style:none}
+.rgt-liens a{display:inline-flex;align-items:center;min-height:44px}
+#rgt-trajet .rgt-menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rgt-trajet .rgt-menus label{display:grid;gap:3px;align-content:start;margin:0}
+#rgt-trajet .rgt-menus select,.rgt-local .rgt-menus select{width:100%;min-width:0;min-height:44px;font-size:1rem}
+.rgt-local{margin:8px 0 14px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--panel2)}
+.rgt-local figcaption{font-weight:750;margin:0 0 4px}
+.rgt-local .rgt-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}
+.rgt-local .rgt-menus label{display:grid;gap:3px;margin:0}
+.rgt-local .rang-boutons button{min-height:44px}
+.rgt-local svg rect,.rgt-local svg .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
+.rgt-local svg [data-rgt-part=oui] .rgt-forme,.rgt-local svg [data-rgt-part=non] .rgt-forme{stroke-dasharray:6 4}
+.rgt-local svg .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4}
+.rgt-local svg .rgt-edge.rgt-active,.rgt-local svg .rgt-active .rgt-forme{stroke:var(--warn);stroke-width:4}
+.rgt-local .rgt-dot{fill:currentColor}
+.rgt-local .rgt-fiche-papier{display:none}
+@media (max-width:520px){.rgt-local{padding:7px}#reinvestissement>.exo{padding-inline:0;border-inline:0}}
+@media print{
+ .rgt-local{break-inside:avoid;background:#fff!important;color:#111}
+ .rgt-local svg{max-width:88mm}
+ .rgt-local .rgt-fiche-papier{display:block}
+ .rgt-local .rgt-ui,.rgt-local [data-rgt-label]{display:none!important}
+ .rgt-local svg .rgt-edge.rgt-active,.rgt-local svg .rgt-active .rgt-forme{stroke:currentColor;stroke-width:2.4}
+}
+#rgt-trajet .rgt-fiche-papier{display:none}
+@media (max-width:520px){
+ .rgt-hall.exo{padding-inline:0;border-inline:0}
+ #rgt-trajet{padding:7px}
+ #rgt-trajet .rgt-menus{grid-template-columns:1fr}
+}
+#rgt-trajet h5{font-size:1em;margin:0}
+#rgt-trajet svg,#rang-livre-diagramme,.rgt-local svg{width:100%;height:auto;display:block;color:var(--text);max-width:480px;margin:auto}
+#rgt-trajet svg text,#rang-livre-diagramme text,.rgt-local svg text{font:650 17px system-ui,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
+#rgt-trajet svg rect,#rgt-trajet .rgt-forme,#rang-livre-diagramme rect,#rang-livre-diagramme .rgt-forme{stroke:currentColor;stroke-width:2;fill:var(--panel2)}
+#rgt-trajet .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4;marker-end:url(#rgt-fl)}
+#rgt-trajet .rgt-edge.rgt-plain{marker-end:none}
+#rgt-trajet .rgt-dot{fill:currentColor}
+#rgt-trajet [role=button]{cursor:pointer}
+#rgt-trajet [role=button] .rgt-forme{stroke-dasharray:6 4}
+#rgt-trajet :is([role=button]:focus-visible,.rgt-active) :is(rect,.rgt-forme){stroke:var(--warn);stroke-width:4}
+#rgt-trajet .rgt-edge.rgt-active{stroke:var(--warn);stroke-width:4.5;stroke-dasharray:8 3}
+#rgt-trajet .rgt-boutons{display:flex;gap:7px;flex-wrap:wrap;margin:.45em 0}
+#rgt-trajet [hidden]{display:none}
+#rgt-trajet .btn{min-height:44px}
+#rgt-trajet .btn[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-4px}
+#rgt-trajet .btn:disabled{opacity:.75;cursor:not-allowed}
+#rgt-trajet .rgt-lecture{padding-left:9px;border-left:5px solid var(--border)}
+#rgt-trajet .rgt-lecture[data-couleur=rouge]{border-color:#ee766b}
+#rgt-trajet .rgt-lecture[data-couleur=vert]{border-color:#66cd8a}
+@media print{
+ #rgt-trajet .rgt-ui,#rgt-trajet [data-rgt-label]{display:none!important}
+ #rgt-trajet{background:#fff!important;color:#111;break-inside:avoid}
+ #rgt-trajet .rgt-ecran{display:none!important}
+ #rgt-trajet .rgt-fiche-papier{display:block}
+ #rgt-trajet svg{color:#222;max-width:88mm}
+ #rgt-trajet svg rect,#rgt-trajet .rgt-forme{fill:white!important;stroke:#222!important;stroke-width:2!important}
+ #rgt-trajet .rgt-edge.rgt-active{stroke:#222;stroke-width:2.4;stroke-dasharray:none}
+ #rgt-trajet [role=button] .rgt-forme{stroke-dasharray:6 4}
+}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_5e_C7_mini-projet.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.1.html">📖 Lexique</a></nav>
 
 <main id="principal">
 <h1>🎒 Mini-projet — l'indicateur de rangement du hall</h1>
-<div class="subtitle">🎯 Ta mission : imaginer le voyant d'une case du hall de la Brooklyn Middle School, le valider par des tests, puis écrire la règle SI qui l'allume en rouge ou en vert.</div>
+<div class="subtitle">🎯 Ta mission : imaginer le voyant d’une case d’un collège fictif à Brooklyn, vérifier son fonctionnement, puis écrire la règle SI qui l'allume en rouge ou en vert.</div>
 <div class="identite" id="identite">
 <label>Nom&nbsp;: <input id="eleveNom" aria-label="Nom" autocomplete="family-name"></label>
 <label>Prénom&nbsp;: <input id="elevePrenom" aria-label="Prénom" autocomplete="given-name"></label>
@@ -2034,8 +2108,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <details class="referentiel-replie">
   <summary>📚 Les trois compétences travaillées — en toutes lettres</summary>
 <div class="bloc referentiel-eleve">
-<p>Ce ne sont pas des familles, ce sont <b>trois compétences précises</b> du programme 2024,
-citées mot pour mot&nbsp;:</p>
+<p>Voici les trois repères du référentiel du site, reliés au programme de technologie 2024&nbsp;:</p>
 <table class="refs">
 <tr><td><b>5e_C7.1</b></td><td>Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.</td></tr>
 <tr><td><b>5e_C8.3</b></td><td>Vérifier le comportement et les performances d'un objet technique en suivant un protocole fourni.</td></tr>
@@ -2052,7 +2125,7 @@ fourni relèvent d'autres codes, qui restent à créer.</p>
 
 <section class="card">
 <h2>📖 Situation déclenchante</h2>
-<p><b>Le hall de la Brooklyn Middle School, huit heures moins dix.</b><br>Deux cents élèves entrent en
+<p><b>Mise en situation fictive : dans le hall d’un collège de Brooklyn, il est huit heures moins dix.</b><br>Deux cents élèves entrent en
 huit minutes. <br>Contre le mur, vingt casiers ouverts pour poser les sacs — pas de porte, pas de
 serrure, juste des cases carrées. <br>Le problème n'est pas qu'il n'y a pas de place&nbsp;: c'est qu'on
 ne <b>voit pas</b> laquelle est libre. <br>Il faut s'approcher, se pencher, regarder dedans. Alors les
@@ -2192,7 +2265,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card seance-tete">
 <h2>🧭 Séance 1 — Faire, puis imaginer</h2>
 <p class="question-directrice">Question directrice : comment un voyant peut-il savoir qu'une case est occupée, et quelles solutions imaginer pour le construire ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① le simulateur de place (activité 0, environ 10 min)&nbsp;; <br>② deux solutions imaginées et un choix argumenté (activité 1, environ 30 min). <br>Avec l'ouverture, la séance tient dans 55 min.</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① le simulateur de place (activité 0, environ 10 min)&nbsp;; <br>② deux solutions imaginées et un choix argumenté (activité 1, environ 30 min). <br>Avec l’ouverture, la séance tient dans 55 min. Garde une trace : deux idées de détection et une raison de retenir l’une d’elles.</p>
 </section>
 
 <!-- Un outil n'est pas du décor (n°311) : le simulateur de place sert aux séances 1 et 2 (activités 0 et 2, le verrou
@@ -2200,7 +2273,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="outil-commun" id="outilSimu" aria-label="Le simulateur de place">
 <div class="simu">
 <p><button class="btn" id="simBtn" type="button">🎒 Poser / enlever le sac</button></p>
-<p style="margin:10px 0 4px">Place&nbsp;: <b id="simPlace">libre</b> &nbsp;·&nbsp; <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" role="img" aria-label="LED d'état de la place"></span></p>
+<p style="margin:10px 0 4px">Place&nbsp;: <b id="simPlace">libre</b> &nbsp;·&nbsp; <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>&nbsp;: <span class="led verte" id="simLed" aria-hidden="true"></span> <b id="simCouleur">verte</b></p>
 <p style="font-size:.82em;color:var(--sub)">Fais au moins deux allers-retours (poser PUIS enlever, deux fois).</p>
 </div>
 </section>
@@ -2224,7 +2297,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
 <p class="feedback" id="fb0" role="status"></p>
 <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary><div>
-<p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> joue le rôle du capteur&nbsp;: il DÉTECTE l'état (sac posé ou non). <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
+<p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> simule le signal qu’enverrait un capteur de présence. C’est toi qui changes l’état du modèle. <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
 <div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b>capteur</b> détecte un état, une <b>règle SI</b> décide, un <b>actionneur</b> (LED) montre la décision. Tu l'as vécu avant de le nommer.</div>
 </div>
 </section>
@@ -2232,13 +2305,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act1">
 <h2>🔧 Activité 1 — Imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Ton planning</h4>
+<h4 aria-level="3">1a — Ton planning de projet</h4><p>Le planning couvre plusieurs séances, pas seulement l’heure d’aujourd’hui. Indique les tâches dans l’ordre où elles rendent le prototype possible.</p>
 <table class="refs"><tr><th>#</th><th>Tâche</th><th>min</th></tr>
 <tr><td>1</td><td><input id="a1t1" placeholder="Besoin" aria-label="Tâche 1 du planning"></td><td>20</td></tr>
 <tr><td>2</td><td><input id="a1t2" placeholder="2 solutions" aria-label="Tâche 2 du planning"></td><td>25</td></tr>
 <tr><td>3</td><td><input id="a1t3" placeholder="Matériau" aria-label="Tâche 3 du planning"></td><td>20</td></tr>
 <tr><td>4</td><td><input id="a1t4" placeholder="Prototype" aria-label="Tâche 4 du planning"></td><td>40</td></tr></table>
-<h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4>
+<h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
 <label for="a1sol">✍ Deux solutions vraiment différentes, puis ton choix justifié :</label>
 <textarea rows="3" id="a1sol" placeholder="Solution A… / Solution B… / Je choisis… parce que…" aria-label="Mes deux solutions et mon choix"></textarea>
 <details class="etayage">
@@ -2247,13 +2320,14 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   de phrases retirent l'obstacle de la rédaction, pas l'exigence.</p>
   <ul>
     <li>Solution A : ____ . Solution B : ____ .</li>
-    <li>Elles sont vraiment différentes parce que ____ .</li>
-    <li>Je choisis ____ , parce que ____ et parce que ____ .</li>
+    <li>La solution A détecte ____ ; la solution B détecte ____ .</li>
+    <li>Je compare les deux solutions selon ce critère : ____ . Je choisis ____ , parce que ____ .</li>
+    <li>Pour vérifier mon choix, il reste à tester ____ .</li>
   </ul>
 </details>
 <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
 <p class="feedback" id="fb1" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Choix argumenté par un critère nommé (simplicité, prix, solidité dans un hall fréquenté). <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
+<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
 </div>
 </section>
@@ -2267,7 +2341,12 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card seance-tete">
 <h2>🧭 Séance 2 — Valider, puis programmer</h2>
 <p class="question-directrice">Question directrice : le voyant fait-il ce qu'on attend, et comment écrire la règle qui le commande ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① la grille de validation, au simulateur (activité 2, environ 25 min)&nbsp;; <br>② les quatre gestes de l'éditeur Python, puis la règle SI en algorigramme et en programme (activité 3, environ 30 min).</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① les deux essais et la décision (activité 2, environ 22 min)&nbsp;; <br>② un échauffement court sur l’éditeur (5 min), puis la même règle en dessin et en Python (activité 3, environ 25 min). Avec la reprise (3 min), compte 55 min.</p>
+<ul class="rgt-liens" aria-label="Accès direct aux activités de la séance 2">
+ <li><a href="#act2">2 · Tester le voyant</a></li>
+ <li><a href="#algorigramme-hall">3a · Ouvrir l’algorigramme à compléter</a></li>
+ <li><a href="#programme-hall">3b · Programmer en Python</a></li>
+</ul>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -2297,7 +2376,26 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <section class="card" id="act2">
 <h2>🧪 Activité 2 — Valider <span style="font-size:.72em;opacity:.85">(5e_C8.3)</span> <span class="chrono">⏱ ~22 min</span></h2>
 <div class="exo">
-<p>Pour chaque ligne de la grille&nbsp;: <br>① PRÉDIS&nbsp;: écris d'abord l'attendu&nbsp;; <br>② VÉRIFIE au simulateur de place (<a class="lien-outil" href="#outilSimu">en tête de la séance</a>&nbsp;: pose / enlève le sac)&nbsp;; <br>③ dis si c'est <b>conforme</b>&nbsp;: ce que tu observes est ce que tu attendais. <br>Prends enfin la décision globale, sur la dernière ligne.</p>
+<p><b>Mission :</b> apporte une preuve pour chaque essai possible, puis dis ce qu’il reste à vérifier.</p>
+<ol><li>Dans la grille, choisis la couleur attendue <b>avant</b> chaque essai.</li><li>Lance les deux essais du banc. Lis la couleur observée, puis indique si le fonctionnement est conforme au besoin.</li><li>Conclue sans inventer de résultat pour les trois mètres.</li></ol>
+<div class="rang-essais" aria-labelledby="titreRangEssais">
+  <div>
+    <h3 id="titreRangEssais">Banc d’essai du voyant</h3>
+    <p>Ce modèle montre l’état de la case et la commande du voyant. Il ne mesure pas sa visibilité réelle depuis le hall.</p>
+    <div class="rang-boutons"><button class="btn" type="button" data-rang-essai="pose">1 · Tester avec le sac</button>
+    <button class="btn" type="button" data-rang-essai="retrait">2 · Tester sans le sac</button></div>
+    <p id="rangEssaiEtat" role="status">Choisis d’abord un résultat attendu dans la grille.</p>
+  </div>
+  <svg id="rangEssaiDessin" viewBox="0 0 260 155" data-loupe="non" role="img" aria-labelledby="rangEssaiTitre rangEssaiDesc">
+    <title id="rangEssaiTitre">Case de rangement et voyant d’état</title><desc id="rangEssaiDesc">Le résultat est aussi annoncé en texte dans le banc.</desc>
+    <rect x="34" y="12" width="192" height="132" rx="12" fill="#604b38" stroke="#f1ca98" stroke-width="2"/>
+    <rect x="51" y="45" width="158" height="77" rx="5" fill="#122842" stroke="#a9c5e0" stroke-width="2"/>
+    <circle id="rangEssaiLed" cx="70" cy="28" r="8" fill="#9ba8b5" stroke="#f2f6ff" stroke-width="2"/>
+    <text id="rangEssaiLegende" x="86" y="33" fill="#fff" font-size="13" font-weight="700">Pas d’essai</text>
+    <g id="rangEssaiSac" style="visibility:hidden"><path d="M104 71q4-15 24-15t24 15l6 38h-62Z" fill="#e9a443" stroke="#ffe2a8" stroke-width="2"/><path d="M120 59v-7h18v7" fill="none" stroke="#ffe2a8" stroke-width="3"/><rect x="113" y="84" width="32" height="17" rx="4" fill="#b56931"/></g>
+  </svg>
+</div>
+<p class="rang-papier">Sur papier : indique l’attendu, relève les deux observations du banc montré en classe, puis justifie ce que tu ne peux pas conclure.</p>
 <div class="grille-conforme"><div class="defile"><table class="refs grille">
 <caption>La grille de validation de la place de rangement, à compléter</caption>
 <thead><tr><th scope="col">Test</th><th scope="col">Attendu</th><th scope="col">Le simulateur confirme-t-il&nbsp;?</th></tr></thead>
@@ -2310,7 +2408,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <legend class="visually-hidden">Ligne 1, poser le sac — le simulateur confirme-t-il ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c1" id="a2c1__1" value="Oui"><label for="a2c1__1">Oui</label></div>
   <div class="qcm-option"><input type="radio" name="a2c1" id="a2c1__2" value="Non" data-pourquoi="Pose le sac au simulateur : la LED devient bien rouge, comme attendu."><label for="a2c1__2">Non</label></div>
-</fieldset><span class="retour-case" id="a2c1-retour"></span></td></tr>
+</fieldset><div class="rang-trace" id="rangTracePose">Observé : pas encore testé.</div><span class="retour-case" id="a2c1-retour"></span></td></tr>
 <tr><td data-col="Test">Enlever le sac</td><td data-col="Attendu" class="case-menu"><fieldset class="qcm-groupe" id="a2a2" aria-describedby="a2a2-retour">
   <legend class="visually-hidden">Ligne 2, enlever le sac — résultat attendu</legend>
   <div class="qcm-option"><input type="radio" name="a2a2" id="a2a2__1" value="LED rouge" data-pourquoi="Sac enlevé, rien n'appuie plus sur le capteur : la place redevient libre."><label for="a2a2__1">LED rouge</label></div>
@@ -2319,11 +2417,12 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <legend class="visually-hidden">Ligne 2, enlever le sac — le simulateur confirme-t-il ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c2" id="a2c2__1" value="Oui"><label for="a2c2__1">Oui</label></div>
   <div class="qcm-option"><input type="radio" name="a2c2" id="a2c2__2" value="Non" data-pourquoi="Enlève le sac au simulateur : la LED redevient bien verte, comme attendu."><label for="a2c2__2">Non</label></div>
-</fieldset><span class="retour-case" id="a2c2-retour"></span></td></tr>
+</fieldset><div class="rang-trace" id="rangTraceRetrait">Observé : pas encore testé.</div><span class="retour-case" id="a2c2-retour"></span></td></tr>
 <tr><td data-col="Test">Visible à 3 m</td><td data-col="Attendu">Oui (<abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> assez brillante)</td><td data-col="Le simulateur confirme-t-il ?" class="case-menu"><fieldset class="qcm-groupe" id="a2c3" aria-describedby="a2c3-retour">
-  <legend class="visually-hidden">Ligne 3, visible à 3 mètres — le simulateur confirme-t-il ?</legend>
+  <legend class="visually-hidden">Ligne 3, visible à 3 mètres — peux-tu vérifier le critère ?</legend>
   <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__1" value="Oui"><label for="a2c3__1">Oui</label></div>
-  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non" data-pourquoi="Rien ne contredit l'attendu : la LED se voit depuis le hall, à 3 mètres."><label for="a2c3__2">Non</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non"><label for="a2c3__2">Non, le voyant a échoué</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__3" value="Non vérifiable ici"><label for="a2c3__3">Non vérifiable ici</label></div>
 </fieldset><span class="retour-case" id="a2c3-retour"></span></td></tr>
 </tbody>
 <tfoot><tr><th scope="row" colspan="2">Décision globale sur la place de rangement</th><td data-col="Décision globale" class="case-menu"><fieldset class="qcm-groupe" id="a2dec" aria-describedby="a2dec-retour" data-melange="1">
@@ -2331,22 +2430,17 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__1" value="Validée"><label for="a2dec__1">Validée</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__2" value="À améliorer" data-pourquoi="Aucun test n'a échoué : il n'y a rien à corriger pour l'instant."><label for="a2dec__2">À améliorer</label></div>
   <div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__3" value="Rejetée" data-pourquoi="Aucune ligne n'échoue : rien ne justifie de rejeter la place."><label for="a2dec__3">Rejetée</label></div>
+<div class="qcm-option"><input type="radio" name="a2dec" id="a2dec__4" value="Validation incomplète"><label for="a2dec__4">Validation incomplète</label></div>
 </fieldset><span class="retour-case" id="a2dec-retour"></span></td></tr></tfoot>
 </table></div></div>
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
 <p class="feedback" id="fb2" role="status"></p>
 <details class="correction"><summary>📖 Correction complète</summary><div>
-<p><b>La grille, ligne par ligne</b>&nbsp;: <br>ligne 1, LED rouge, puis Oui&nbsp;; <br>ligne 2, LED verte, puis Oui&nbsp;; <br>ligne 3, Oui&nbsp;; <br>la décision globale, <b>Validée</b>. <br>Chaque test a son résultat attendu ÉCRIT AVANT d'essayer.</p>
-<ul>
-<li><b>Poser le sac</b> → la place devient occupée. <br>Attendu&nbsp;: <b>LED rouge</b> (rouge&nbsp;: la place est prise). <br>Le simulateur montre rouge&nbsp;: <b>Oui</b>, conforme.<br>Piège «&nbsp;LED verte&nbsp;» → le vert dit «&nbsp;libre, tu peux poser ton sac&nbsp;»&nbsp;: c'est l'inverse d'une place occupée.</li>
-<li><b>Enlever le sac</b> → la place redevient libre. <br>Attendu&nbsp;: <b>LED verte</b>. <br>Le simulateur montre vert&nbsp;: <b>Oui</b>.<br>Piège «&nbsp;LED rouge&nbsp;» → une fois le sac enlevé, plus rien n'appuie sur le capteur&nbsp;: la place est libre.</li>
-<li><b>Visible à 3 m</b> → attendu&nbsp;: la LED se voit depuis le hall → elle est assez brillante → <b>Oui</b>.</li>
-<li>Piège «&nbsp;Non&nbsp;», sur une ligne où l'observé est l'attendu → «&nbsp;conforme&nbsp;» veut dire&nbsp;: ce que j'observe est ce que j'attendais. Si ta prédiction était fausse, c'est elle qu'on corrige, pas le simulateur.</li>
-<li><b>Décision globale</b> → les trois tests sont conformes → <b>Validée</b>.<br>Piège «&nbsp;À améliorer&nbsp;» → aucun test n'a échoué&nbsp;: il n'y a rien à corriger pour l'instant.<br>Piège «&nbsp;Rejetée&nbsp;» → on rejette un objet qui échoue à un test important&nbsp;; ici, tout passe.</li>
-</ul>
-<p><b>Conclusion</b>&nbsp;: on valide si les tests importants réussissent — attendu d'abord, observé ensuite.</p>
+<p><b>Les deux essais du modèle sont conformes :</b> avec sac, le voyant est rouge ; sans sac, il est vert. Le banc inscrit ce que tu as observé, pas ce que tu avais prédit.</p>
+<p><b>À trois mètres : non vérifiable ici.</b> Tu vois une LED sur l’écran, mais l’écran n’est pas le prototype. L’essai réel reste à faire : place le voyant dans les conditions d’éclairage du hall ; à trois mètres, fais identifier les deux états sans annoncer lequel tu as choisi.</p>
+<p><b>Décision : validation incomplète.</b> « Non vérifiable » ne signifie pas « en panne ». Tu peux valider la logique du voyant dans le modèle, pas la visibilité du prototype.</p>
 </div></details>
-<div class="retenir"><strong>À retenir&nbsp;:</strong> on valide si les tests importants réussissent — attendu d'abord, observé ensuite.</div>
+<div class="retenir"><strong>À retenir&nbsp;:</strong> attendu d’abord, observé ensuite. Un critère non testé reste non validé.</div>
 </div>
 </section>
 
@@ -2400,28 +2494,73 @@ print("2 + 3 =", 2 + 3)
 </section>
 
 <section class="card" id="act3">
-<h2>💻 Activité 3 — La règle SI en schéma, puis en programme <span style="font-size:.72em;opacity:.85">(5e_C9.3)</span> <span class="chrono">⏱ ~30 min</span></h2>
+<h2>💻 Activité 3 — La règle SI en schéma, puis en programme <span style="font-size:.72em;opacity:.85">(5e_C9.3)</span> <span class="chrono">⏱ ~25 min</span></h2>
 <p class="activite-en-ligne">🌐 <b>Sans connexion, tout se fait dans la page.</b> Seul le lien «&nbsp;Vittascience, si tu préfères&nbsp;» demande Internet.</p>
 <!-- Rappel de l'algorigramme (Pascal, 05/11/2026 : « dans l'exercice suivant, rappeler la définition de l'algorigramme »).
      Définition : celle du lexique de 4e_C9.1 (Grand dictionnaire terminologique, OQLF, « algorigramme »). -->
-<details class="rappel-algo-repli"><summary id="rappel-algo-t">📌 Rappel — l'algorigramme <span class="rappel-algo-en">(en anglais&nbsp;: <i lang="en">flowchart</i>)</span> — ses quatre formes</summary>
+<details class="rappel-algo-repli"><summary id="rappel-algo-t">📌 Rappel — l'algorigramme <span class="rappel-algo-en">(en anglais&nbsp;: <i lang="en">flowchart</i>)</span> — ses cinq repères</summary>
 <aside class="rappel-algo" aria-labelledby="rappel-algo-t">
   
-  <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>On le lit de haut en bas, en suivant les flèches. Chaque forme a un sens&nbsp;:</p>
+  <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>Pars de DÉBUT, puis suis les flèches : une branche peut aller sur le côté et un retour peut remonter. Chaque forme a un sens&nbsp;:</p>
   <ul class="rappel-algo-formes">
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="3" y="5" width="58" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>L'ovale, ou terminal</b>&nbsp;: il commence (ou finit). <i>DÉBUT</i>.</span></li>
-    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il fait une action, puis on passe à la suite. <i>Mesurer, allumer une lampe.</i></span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il effectue un traitement interne. <i>Ajouter 1 à un compteur.</i></span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><polygon points="32,2 61,17 32,32 3,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le losange</b>&nbsp;: il pose une question, et il a toujours <b>deux sorties</b>, OUI et NON. <i>Fait-il nuit&nbsp;?</i></span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M15 5H61L49 29H3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le parallélogramme</b>&nbsp;: une donnée entre ou un ordre sort. <i>Lire le capteur, commander un voyant.</i></span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M32 3 V24" stroke="currentColor" stroke-width="2.5"/><polygon points="25,21 32,32 39,21" fill="currentColor"/></svg><span><b>La flèche</b>&nbsp;: le sens de lecture. Une flèche qui remonte fait recommencer&nbsp;: c'est une <b>boucle</b>.</span></li>
   </ul>
   <p class="rappel-algo-mots">L'<b>algorithme</b> est la suite des étapes&nbsp;; l'<b>algorigramme</b>, son dessin&nbsp;; le <b>programme</b>, sa traduction dans un langage que la machine comprend, comme Python.</p>
 </aside>
 </details>
-<div class="exo">
-<h4 aria-level="3">3a — Remets l'algorigramme en ordre (représentation schématique)</h4>
-<p>Ce que le simulateur FAIT se dessine. <br>Les blocs sont mélangés. <br>Numérote-les de 1 à 5, dans l'ordre où l'indicateur les exécute&nbsp;:</p>
+<div class="exo rgt-hall" id="algorigramme-hall">
+<h4 aria-level="3">3a — Complète et lis l’algorigramme</h4>
+<div id="rgt-trajet" aria-labelledby="rgt-titre">
+<h5 id="rgt-titre">Algorigramme à compléter : le voyant du hall</h5>
+<svg id="rgt-diagram" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="group" aria-labelledby="rgt-svg-titre rgt-svg-desc">
+<title id="rgt-svg-titre">Algorigramme de la case de rangement</title>
+<desc id="rgt-svg-desc">Après Début, le capteur est relu. Si la place est occupée, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
+<defs><marker id="rgt-fl" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Place</text><text x="200" y="207">occupée ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g tabindex="0" role="button" aria-label="Case 4, commande Oui à choisir" data-rgt-slot="oui" data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g tabindex="0" role="button" aria-label="Case 5, commande Non à choisir" data-rgt-slot="non" data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
+</svg>
+<p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans sac.</p>
+<div class="rgt-ui">
+<p>① Complète les cases 4 et 5 en touchant le dessin ou avec les deux menus.</p>
+<div class="rgt-menus">
+ <label for="rgtCommandeOui"><strong>4 · Branche Oui</strong><select id="rgtCommandeOui" data-rgt-select="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label>
+ <label for="rgtCommandeNon"><strong>5 · Branche Non</strong><select id="rgtCommandeNon" data-rgt-select="non"><option value="">Choisir…</option><option value="rouge">LED rouge</option><option value="vert">LED verte</option></select></label>
+</div>
+<p hidden data-rgt-menu-label>Choisis une commande</p>
+<div class="rgt-boutons" hidden data-rgt-menu role="group" aria-label="Choisir la commande du voyant">
+<button type="button" class="btn" data-rgt-choice="rouge">LED rouge</button><button type="button" class="btn" data-rgt-choice="vert">LED verte</button>
+</div>
+<p>② Prévois la couleur du voyant. Teste les deux états et suis les flèches.</p>
+<p class="rgt-lecture"><strong data-rgt-result>Voyant : pas encore testé</strong></p>
+<div class="rgt-boutons" role="group" aria-label="État simulé du capteur">
+<button type="button" class="btn" aria-pressed="false" data-rgt-case="occupee">Poser le sac</button>
+<button type="button" class="btn" aria-pressed="true" data-rgt-case="libre">Enlever le sac</button>
+</div>
+<div class="rgt-boutons"><button type="button" class="btn" data-rgt-next disabled>Pas suivant</button><button type="button" class="btn" data-rgt-run disabled>Jouer un tour</button></div>
+<div role="status" aria-atomic="true"><p data-rgt-trace>Case libre. Complète les deux commandes avant l’essai.</p><p data-rgt-feedback></p></div>
+</div>
+<noscript><p>Sur papier, écris les commandes dans les cases 4 et 5, puis indique la couleur avec et sans sac.</p></noscript>
+</div>
+<p>Associe chaque bloc à son <b>repère numéroté</b> sur le dessin. Les cases 4 et 5 sont deux sorties du même losange : le programme emprunte <b>une seule</b> branche par tour.</p>
 <div class="algostep"><span class="algoshape">◇ décision</span><span class="algotexte">Place occupée&nbsp;?</span><fieldset class="qcm-groupe algorang" id="a3o3">
-  <legend class="visually-hidden">Rang du bloc « Place occupée&nbsp;? »</legend>
+  <legend class="visually-hidden">Numéro de repère du bloc « Place occupée&nbsp;? »</legend>
   <div class="qcm-option"><input type="radio" name="a3o3" id="a3o3__1" value="1" data-pourquoi="Le premier bloc est le terminal DÉBUT."><label for="a3o3__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o3" id="a3o3__2" value="2" data-pourquoi="Pour répondre « occupée ? », il faut d'abord lire le capteur."><label for="a3o3__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="a3o3" id="a3o3__3" value="3"><label for="a3o3__3">3</label></div>
@@ -2429,42 +2568,68 @@ print("2 + 3 =", 2 + 3)
   <div class="qcm-option"><input type="radio" name="a3o3" id="a3o3__5" value="5" data-pourquoi="Les sorties OUI et NON suivent la question, pas l'inverse."><label for="a3o3__5">5</label></div>
 </fieldset></div>
 <div class="algostep"><span class="algoshape">⬭ début</span><span class="algotexte">DÉBUT (au démarrage de l'indicateur)</span><fieldset class="qcm-groupe algorang" id="a3o1">
-  <legend class="visually-hidden">Quel rang donnes-tu au bloc « DÉBUT (au démarrage de l'indicateur) » ?</legend>
+  <legend class="visually-hidden">Quel numéro de repère donnes-tu au bloc « DÉBUT (au démarrage de l'indicateur) » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__1" value="1"><label for="a3o1__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__2" value="2" data-pourquoi="Un algorigramme s'ouvre toujours sur son terminal DÉBUT."><label for="a3o1__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__3" value="3" data-pourquoi="Un algorigramme s'ouvre toujours sur son terminal DÉBUT."><label for="a3o1__3">3</label></div>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__4" value="4" data-pourquoi="Un algorigramme s'ouvre toujours sur son terminal DÉBUT."><label for="a3o1__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o1" id="a3o1__5" value="5" data-pourquoi="Un algorigramme s'ouvre toujours sur son terminal DÉBUT."><label for="a3o1__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ action NON</span><span class="algotexte">NON → LED verte, puis revenir à la lecture</span><fieldset class="qcm-groupe algorang" id="a3o5">
-  <legend class="visually-hidden">Quel rang donnes-tu au bloc « NON → LED verte, puis revenir à la lecture » ?</legend>
+<div class="algostep"><span class="algoshape">▱ commande NON</span><span class="algotexte">NON → LED verte</span><fieldset class="qcm-groupe algorang" id="a3o5">
+  <legend class="visually-hidden">Quel numéro de repère donnes-tu au bloc « NON → LED verte » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__1" value="1" data-pourquoi="Le premier bloc est le terminal DÉBUT."><label for="a3o5__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__2" value="2" data-pourquoi="Lire le capteur vient avant toute action."><label for="a3o5__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__3" value="3" data-pourquoi="La question vient avant ses sorties."><label for="a3o5__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__4" value="4" data-pourquoi="Le bloc NON ferme l'algorigramme : sa flèche remonte à la lecture."><label for="a3o5__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__4" value="4" data-pourquoi="Le repère 4 se trouve sur la branche Oui. Cherche le repère sur la branche Non."><label for="a3o5__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o5" id="a3o5__5" value="5"><label for="a3o5__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ traitement</span><span class="algotexte">Lire le capteur (sac posé ou non)</span><fieldset class="qcm-groupe algorang" id="a3o2">
-  <legend class="visually-hidden">Quel rang donnes-tu au bloc « Lire le capteur (sac posé ou non) » ?</legend>
+<div class="algostep"><span class="algoshape">▱ entrée</span><span class="algotexte">Lire le capteur (sac posé ou non)</span><fieldset class="qcm-groupe algorang" id="a3o2">
+  <legend class="visually-hidden">Quel numéro de repère donnes-tu au bloc « Lire le capteur (sac posé ou non) » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__1" value="1" data-pourquoi="Le premier bloc est le terminal DÉBUT."><label for="a3o2__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__2" value="2"><label for="a3o2__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__3" value="3" data-pourquoi="Pour décider, il faut d'abord savoir si un sac est posé."><label for="a3o2__3">3</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__4" value="4" data-pourquoi="La LED s'allume après la lecture et la décision."><label for="a3o2__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a3o2" id="a3o2__5" value="5" data-pourquoi="Sans lecture, aucune LED ne peut s'allumer : la lecture vient tôt."><label for="a3o2__5">5</label></div>
 </fieldset></div>
-<div class="algostep"><span class="algoshape">▭ action OUI</span><span class="algotexte">OUI → LED rouge</span><fieldset class="qcm-groupe algorang" id="a3o4">
-  <legend class="visually-hidden">Quel rang donnes-tu au bloc « OUI → LED rouge » ?</legend>
+<div class="algostep"><span class="algoshape">▱ commande OUI</span><span class="algotexte">OUI → LED rouge</span><fieldset class="qcm-groupe algorang" id="a3o4">
+  <legend class="visually-hidden">Quel numéro de repère donnes-tu au bloc « OUI → LED rouge » ?</legend>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__1" value="1" data-pourquoi="Le premier bloc est le terminal DÉBUT."><label for="a3o4__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__2" value="2" data-pourquoi="Avant d'allumer, il faut lire le capteur."><label for="a3o4__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__3" value="3" data-pourquoi="L'action OUI répond à la question : elle vient après elle."><label for="a3o4__3">3</label></div>
   <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__4" value="4"><label for="a3o4__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__5" value="5" data-pourquoi="Dans cet algorigramme, la sortie OUI se range avant la sortie NON."><label for="a3o4__5">5</label></div>
+  <div class="qcm-option"><input type="radio" name="a3o4" id="a3o4__5" value="5" data-pourquoi="Le repère 5 se trouve sur la branche Non. Cherche le repère sur la branche Oui."><label for="a3o4__5">5</label></div>
 </fieldset></div>
-<button class="btn check" data-check="3" type="button">✅ Vérifier l'algorigramme</button>
+<button class="btn check" data-check="3" type="button">✅ Vérifier mes 5 repères</button>
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
-<p><b>1 — DÉBUT</b> (un algorigramme commence par un terminal). <br><b>2 — Lire le capteur</b> (rectangle&nbsp;: l'ENTRÉE de l'information). <br><b>3 — Place occupée&nbsp;?</b> (losange&nbsp;: la DÉCISION, toujours deux sorties). <br><b>4 — OUI → rouge</b> et <b>5 — NON → verte, puis retour</b>&nbsp;: la flèche qui remonte fait la BOUCLE — l'indicateur surveille en continu, comme le simulateur que tu as manipulé.</p></div></details>
-<h4 aria-level="3" style="margin-top:14px">3b — Écris la règle, puis fais-la vivre en Python</h4>
+<p><b>1 — DÉBUT</b> (un algorigramme commence par un terminal). <br><b>2 — Lire le capteur</b> (parallélogramme&nbsp;: l'ENTRÉE de l'information). <br><b>3 — Place occupée&nbsp;?</b> (losange&nbsp;: la DÉCISION, toujours deux sorties). <br><b>4 — OUI → LED rouge</b> et <b>5 — NON → LED verte</b> sont deux commandes de sortie, en parallélogrammes. Une seule s’exécute par tour. Les deux chemins se rejoignent et la flèche revient juste avant la lecture du capteur : l’indicateur surveille en continu.</p></div></details>
+<h4 aria-level="3" id="programme-hall" style="margin-top:14px;scroll-margin-top:9rem">3b — Écris la règle, puis fais-la vivre en Python</h4>
+<figure class="rgt-local" id="rgt-python-schema">
+ <figcaption>Ton algorigramme du hall</figcaption>
+ <svg id="rgt-python-dessin" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="rgt-python-svg-titre rgt-python-svg-desc">
+<title id="rgt-python-svg-titre">Algorigramme de la case de rangement</title>
+<desc id="rgt-python-svg-desc">Après Début, le capteur est relu. Si la place est occupée, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
+<style>#rgt-python-dessin .rgt-edge:not(.rgt-plain){marker-end:url(#rgt-python-fleche)}</style><defs><marker id="rgt-python-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Place</text><text x="200" y="207">occupée ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
+</svg>
+ <p class="rgt-fiche-papier">Complète les deux commandes avant d’écrire ta règle.</p>
+ <div class="rgt-ui"><p>Les choix de 3a sont repris ici. Complète ou ajuste les deux commandes si besoin.</p>
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-miroir="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-miroir="non"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div></div>
+</figure>
 <textarea rows="5" id="prog" placeholder="SI place occupée ALORS&#10;  LED rouge&#10;SINON&#10;  LED verte&#10;FIN SI" aria-label="Mon programme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="5e-HALL-TON NOM">
   <label for="py_regle">🐍 L'éditeur Python de la page — traduis ta règle, puis exécute-la</label>
@@ -2483,7 +2648,7 @@ if occupee:
     print("ROUGE")
 else:
     print("VERT")</pre>
-<p>La règle SI a exactement la forme du losange de l'algorigramme&nbsp;: une question, deux chemins. Schéma et code disent LA MÊME CHOSE en deux langages.</p></div></details>
+<p>Le losange devient <code>if</code> ; la branche Oui correspond au bloc indenté sous <code>if</code>, la branche Non au bloc sous <code>else</code>. La console affiche un texte : elle simule la commande du voyant sans piloter une vraie LED. Un lancement représente une seule lecture ; l’indicateur réel répète ce cycle.</p></div></details>
 <p class="py-legende">🎨 Lis le code en couleurs&nbsp;: <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> SI + action&nbsp;; tester avec des cas concrets. L'algorigramme et le programme sont deux habits du même raisonnement.</div>
 </div>
@@ -2528,7 +2693,38 @@ else:
 <section class="card" id="reinvestissement">
 <h2>🔄 REFAIRE — Réinvestissement <span class="chrono">⏱ ~15 min</span></h2>
 <div class="exo">
-<p>Même logique pour un <b>casier de bibliothèque</b> (livre présent / absent). Écris la règle SI (4 lignes)&nbsp;:</p>
+<p>À la bibliothèque, <b>vert signifie « livre dans la case »</b>. Complète le schéma. Prévois le résultat avec et sans livre, puis teste les deux cas. Écris ensuite ta règle en quatre lignes.</p>
+<figure class="rgt-local" id="rgt-livre-schema">
+ <figcaption>Algorigramme à compléter : le casier de la bibliothèque</figcaption>
+ <svg id="rgt-livre-dessin" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="rgt-livre-svg-titre rgt-livre-svg-desc">
+<title id="rgt-livre-svg-titre">Algorigramme à compléter du casier de bibliothèque</title>
+<desc id="rgt-livre-svg-desc">Après Début, le capteur est relu. Si le livre est présent, la branche Oui mène à la commande 4 à gauche ; sinon, la branche Non mène à la commande 5 à droite. Les deux branches se rejoignent et reviennent avant la lecture.</desc>
+<style>#rgt-livre-dessin .rgt-edge:not(.rgt-plain){marker-end:url(#rgt-livre-fleche)}</style><defs><marker id="rgt-livre-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Livre</text><text x="200" y="207">présent ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" data-rgt-label="oui">À compléter</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" data-rgt-label="non">À compléter</text></g>
+</svg>
+ <p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans livre.</p>
+ <div class="rgt-ui">
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-livre-select="oui" id="rgtLivreOui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-livre-select="non" id="rgtLivreNon"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div>
+ <p>Prévois le résultat, puis teste le trajet choisi.</p>
+ <div class="rang-boutons"><button class="btn" type="button" data-rgt-livre-essai="oui">Tester avec le livre</button>
+ <button class="btn" type="button" data-rgt-livre-essai="non">Tester sans le livre</button></div>
+ <p id="rgtLivreRetour" role="status">Aucun essai lancé.</p>
+ </div>
+</figure>
 <label for="reinv">✍ La même règle SI, sur un autre objet — en quatre lignes :</label>
 <textarea rows="4" id="reinv" placeholder="SI livre présent ALORS&#10;  …&#10;SINON&#10;  …" aria-label="Mon réinvestissement"></textarea>
 <details class="etayage">
@@ -2543,21 +2739,48 @@ else:
   </ul>
 </details>
 <button class="btn check" data-check="5" type="button">✅ Vérifier le réinvestissement</button>
+<details class="rang-transfert">
+ <summary>Comparer mes deux prédictions au modèle de la bibliothèque</summary>
+ <p>Ce modèle montre la règle demandée ; il ne lit pas ton texte. Explique à voix haute pourquoi le voyant change.</p>
+ <div class="rang-boutons"><button class="btn" type="button" data-rang-livre="oui">Tester avec le livre</button>
+ <button class="btn" type="button" data-rang-livre="non">Tester sans le livre</button></div>
+ <p id="rangLivreRetour" role="status">Aucun essai lancé.</p>
+</details>
 <p class="feedback" id="fb5" role="status"></p>
 <details class="correction"><summary>📖 Correction complète</summary><div>
 <pre class="codebox">SI livre présent ALORS
-    LED verte (disponible)
+    LED verte (livre dans la case)
 SINON
-    LED rouge (emprunté)
+    LED rouge (livre absent de la case)
 FIN SI</pre>
-<p>Ce que tu viens de refaire avec le <b>casier</b>, tu l'avais déjà fait avec la <b>place de rangement</b> — le concept commun s'appelle la <b>règle SI (condition à deux chemins)</b>. Change le capteur, garde la règle.</p></div></details>
+<svg id="rang-livre-diagramme" viewBox="0 0 400 355" width="400" height="355" data-loupe="non" role="img" aria-labelledby="livre-svg-titre livre-svg-desc">
+<title id="livre-svg-titre">Algorigramme du casier de bibliothèque</title>
+<desc id="livre-svg-desc">Début, lire le capteur, livre présent ? Si Oui, allumer la LED verte ; si Non, allumer la LED rouge. Revenir avant la lecture.</desc>
+<style>#rang-livre-diagramme .rgt-edge{fill:none;stroke:currentColor;stroke-width:2.4} #rang-livre-diagramme :not(.rgt-plain).rgt-edge{marker-end:url(#livre-fleche)} #rang-livre-diagramme .rgt-dot{fill:currentColor}</style><defs><marker id="livre-fleche" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="8" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker></defs>
+<path class="rgt-edge rgt-plain" d="M200 45V62"/><path class="rgt-edge" data-rgt-part="e-lecture" d="M200 62V79"/>
+<path class="rgt-edge" data-rgt-part="e-test" d="M200 125V149"/>
+<path class="rgt-edge" data-rgt-part="e-oui" d="M104 193H101V249"/>
+<path class="rgt-edge" data-rgt-part="e-non" d="M296 193H299V249"/>
+<path class="rgt-edge" data-rgt-part="ret-oui" d="M101 299V319H151"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-oui" d="M151 319H200"/>
+<path class="rgt-edge" data-rgt-part="ret-non" d="M299 299V319H248"/><path class="rgt-edge rgt-plain" data-rgt-part="ret-non" d="M248 319H200"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M200 319V339H10V182"/>
+<path class="rgt-edge" data-rgt-part="e-retour" d="M10 182V62H200"/>
+<circle class="rgt-dot" cx="200" cy="62" r="4"/><circle class="rgt-dot" cx="200" cy="319" r="4"/>
+<g><rect x="134" y="12" width="132" height="33" rx="16"/><text x="200" y="34">1 · DÉBUT</text></g>
+<g data-rgt-part="lecture"><path class="rgt-forme" d="M108 79H307L292 125H93Z"/><text x="200" y="108">2 · Lire le capteur</text></g>
+<g data-rgt-part="test"><path class="rgt-forme" d="M200 149L296 193L200 237L104 193Z"/><text x="200" y="189">3 · Livre</text><text x="200" y="207">présent ?</text></g>
+<text x="79" y="226">Oui</text><text x="324" y="226">Non</text>
+<g data-rgt-part="oui"><path class="rgt-forme" d="M52 249H188L169 299H33Z"/><text x="110" y="268">4</text><text x="110" y="289" >LED verte</text></g>
+<g data-rgt-part="non"><path class="rgt-forme" d="M235 249H385L363 299H213Z"/><text x="299" y="268">5</text><text x="299" y="289" >LED rouge</text></g>
+</svg>
+<p>Compare les cas : sac présent → rouge au hall ; livre présent → vert à la bibliothèque. Le raisonnement a la même forme, mais la commande change avec le besoin. Un livre absent a pu être déplacé : le capteur ne sait pas s’il est emprunté.</p></div></details>
 <div class="retenir"><strong>À retenir (REFAIRE)&nbsp;:</strong> réinvestir la règle sur un autre objet, c'est la preuve qu'on l'a comprise.</div>
 </div>
 </section>
 
 <section class="card">
 <h2>📝 Synthèse</h2>
-<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d'un vrai besoin de l'école à New York. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Puis tu as <b>REFAIT</b> (le casier de bibliothèque). <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b>règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
+<p>Améliorer un objet = <b>imaginer (C7)</b> → <b>tester (C8)</b> → <b>règle SI (C9)</b>, à partir d’un besoin concret, dans la situation de Brooklyn. <br>Tu as d'abord <b>FAIT</b> (le simulateur de place). <br>Puis tu as <b>COMPRIS</b> (le capteur, la décision, l'actionneur, et leur dessin en algorigramme). <br>Enfin, tu as <b>TRANSFÉRÉ</b> la règle vers un casier de bibliothèque : le test est comparable, mais la couleur qui répond au besoin change. <br>Ce qui ne change pas d'un objet à l'autre s'appelle la <b>règle SI</b>&nbsp;: tu la retrouveras toute l'année sous d'autres habits (blocs, Python, algorigrammes).</p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -2740,6 +2963,7 @@ let occupee = false, bascules = 0;
 $("simBtn").addEventListener("click", () => {
   occupee = !occupee; bascules++;
   $("simPlace").textContent = occupee ? "OCCUPÉE" : "libre";
+  $("simCouleur").textContent = occupee ? "rouge" : "verte";
   const led = $("simLed");
   led.classList.toggle("rouge", occupee);
   led.classList.toggle("verte", !occupee);
@@ -2877,15 +3101,56 @@ window.addEventListener("load", () => Object.keys(BANC_ELEVE).forEach(beAfficher
 function qmark(e, state){ let m = e.previousElementSibling; if(!(m && m.classList && m.classList.contains("qmark"))){ m = document.createElement("span"); m.className = "qmark"; e.insertAdjacentElement("beforebegin", m); } if(state === null){ m.textContent = ""; m.className = "qmark"; } else { m.textContent = state ? "✔" : "✘"; m.className = "qmark " + (state ? "ok" : "ko"); } }
 function sv(id, ok){ const e = $(id); if(!e) return 0; const good = Array.isArray(ok) ? ok.includes(e.value) : e.value === ok; e.classList.toggle("ok", good && !!e.value); e.classList.toggle("ko", !good && !!e.value); qmark(e, e.value ? good : null); return good ? 1 : 0; }
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15); e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim()); qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
+/* Preuve de C8.3 : chaque valeur est observée après la prédiction de la ligne. */
+const RANG_ESSAIS = {pose:{id:"a2a1",trace:"rangTracePose",occupee:true},retrait:{id:"a2a2",trace:"rangTraceRetrait",occupee:false}};
+function rangTrace(key){ return (window.__exp.rangEssais || {})[key]; }
+function rangPreuves(){
+  return Object.entries(RANG_ESSAIS).every(([key,e]) => {
+    const t = rangTrace(key);
+    return !!t && !!t.attendu && t.attendu === $(e.id).value && t.vu === (e.occupee ? "LED rouge" : "LED verte");
+  });
+}
+function rangRendreTraces(){
+  Object.entries(RANG_ESSAIS).forEach(([key,e]) => {
+    const t = rangTrace(key);
+    $(e.trace).textContent = t ? "Observé : " + t.vu + "." : "Observé : pas encore testé.";
+  });
+}
+function rangInvalider(){ const i = par.s.indexOf("2"); if(i !== -1){par.s.splice(i,1);updateProg();} }
+document.querySelectorAll("[data-rang-essai]").forEach(b => b.addEventListener("click", () => {
+  const key = b.dataset.rangEssai, e = RANG_ESSAIS[key], attendu = $(e.id).value;
+  if(!attendu){$("rangEssaiEtat").textContent = "Prédis d’abord la couleur dans la ligne correspondante."; $(e.id).querySelector("input").focus(); return;}
+  const vu = e.occupee ? "LED rouge" : "LED verte";
+  (window.__exp.rangEssais ||= {})[key] = {attendu,vu};
+  $("rangEssaiSac").style.visibility = e.occupee ? "visible" : "hidden";
+  $("rangEssaiLed").setAttribute("fill", e.occupee ? "#ff7070" : "#7bfd9a");
+  $("rangEssaiLegende").textContent = vu;
+  $("rangEssaiEtat").textContent = "Case " + (e.occupee ? "occupée" : "libre") + " : " + vu + ".";
+  rangRendreTraces();save();
+}));
+Object.entries(RANG_ESSAIS).forEach(([key,e]) => $(e.id).addEventListener("change", () => {
+  const essai = rangTrace(key);
+  if(essai && essai.attendu !== $(e.id).value){
+    delete window.__exp.rangEssais[key];rangInvalider();rangRendreTraces();
+    $("rangEssaiEtat").textContent = "Prédiction modifiée : refais cet essai pour obtenir une nouvelle trace.";
+    save();
+  }
+}));
+document.querySelectorAll("[data-rang-livre]").forEach(b => b.addEventListener("click", () => {
+  $("rangLivreRetour").textContent = b.dataset.rangLivre === "oui"
+    ? "Livre détecté dans la case : voyant vert."
+    : "Aucun livre détecté dans la case : voyant rouge. Le modèle ne sait pas si le livre est emprunté.";
+}));
 /* la grille de validation (règle d'or n°317) : un retour par option fausse, écrit sous sa case après « Vérifier » */
 const RETOURS_GRILLE = {
   a2a1: {"LED verte": "Un sac posé occupe la place. Le vert dit « libre, tu peux poser ton sac » : c'est l'inverse. Relis la règle du simulateur."},
   a2a2: {"LED rouge": "Une fois le sac enlevé, plus rien n'appuie sur le capteur : la place redevient libre. Quelle couleur dit « libre » ?"},
   a2c1: {Non: "Pose le sac au simulateur : la LED devient bien rouge, comme attendu. Ce que tu observes est ce que tu attendais : c'est conforme."},
   a2c2: {Non: "Enlève le sac au simulateur : la LED redevient bien verte, comme attendu. L'observé égale l'attendu : c'est conforme."},
-  a2c3: {Non: "L'attendu le dit : la LED est assez brillante pour se voir depuis le hall, à 3 mètres. Rien ne la contredit : c'est conforme."},
-  a2dec: {"À améliorer": "Aucun test n'a échoué : il n'y a rien à corriger pour l'instant. On améliore quand un test important rate.",
-          "Rejetée": "On rejette un objet qui échoue à un test important. Ici, les trois tests sont conformes."}
+  a2c3: {Oui: "L’écran ne reproduit ni la distance ni l’éclairage du hall. Il faut observer le vrai voyant à trois mètres.", Non: "Non vérifié ne veut pas dire non conforme. Le banc n’a pas mesuré la visibilité réelle."},
+  a2dec: {"Validée": "La logique est vérifiée, mais la visibilité à trois mètres reste à tester sur le prototype réel.",
+          "À améliorer": "Aucun échec n’est établi. Il manque un essai, ce qui ne veut pas encore dire que l’objet doit être modifié.",
+          "Rejetée": "On ne rejette pas le prototype sans preuve d’un échec. Il reste à faire l’essai de visibilité."}
 };
 function retoursGrille(){
   Object.keys(RETOURS_GRILLE).forEach(id => {
@@ -2902,10 +3167,10 @@ const CHECKS = {
   0(){ let s = 0; s += sv("a0q1","rouge"); s += sv("a0q2","Le bouton qu'on presse");
     return {score: s, total: 2, exp: !!window.__exp.sim, expMsg: "Pose et enlève d'abord le sac (deux allers-retours complets) — c'est l'expérience qui fait foi."}; },
   1(){ let s = 0; s += pres("a1t1", 5); s += pres("a1t2", 5); s += pres("a1t3", 5); s += pres("a1t4", 5); s += pres("a1sol", 30);
-    return {score: s, total: 5, exp: true}; },
-  2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Oui"); s += sv("a2dec","Validée");
+    return {score: s, total: 5, exp: true, trace: true}; },
+  2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Non vérifiable ici"); s += sv("a2dec","Validation incomplète");
     retoursGrille();
-    return {score: s, total: 6, exp: true}; },
+    return {score: s, total: 6, exp: rangPreuves(), expMsg: "Enregistre un essai avec sac et un essai sans sac, après avoir choisi l’attendu de chaque ligne."}; },
   3(){ let s = 0; s += sv("a3o1","1"); s += sv("a3o2","2"); s += sv("a3o3","3"); s += sv("a3o4","4"); s += sv("a3o5","5");
     return {score: s, total: 5, exp: true}; },
   4(){ return {score: pres("prog", 25), total: 1, exp: beOk("vs1"), expMsg: beMsg("vs1")}; },
@@ -2915,7 +3180,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
-  if(ratio === 1){ fb.textContent = "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok"; 
+  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Trace déposée : 5 éléments renseignés. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
     if(!par.s.includes(n)){ par.s.push(n); } updateProg(); }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : complète ta réponse (la correction reste à portée), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
@@ -2941,7 +3206,8 @@ function restore(){
   Object.entries(o.inputs || {}).forEach(([id, v]) => { const e = $(id); if(e) e.value = v; });
   Object.entries(o.radios || {}).forEach(([name, v]) => { const r = document.querySelector('.positionnement input[name="' + name + '"][value="' + v + '"]'); if(r) r.checked = true; });
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
-  (o.par && o.par.s || []).forEach(x => { if(!par.s.includes(x)) par.s.push(x); });
+  (o.par && o.par.s || []).forEach(x => { if(!par.s.includes(x) && (String(x) !== "2" || rangPreuves())) par.s.push(x); });
+  rangRendreTraces();
   updateProg(); majHyp();
   // l'onglet en cours : un lien direct vers une ancre l'emporte sur lui
   if(!location.hash && ongletActif && $(ongletActif)) montrerSeance(ongletActif, false);
@@ -3900,5 +4166,167 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script>
+(() => {
+  const box = document.getElementById('rgt-trajet');
+  if (!box) return;
+  const get = key => box.querySelector('[data-rgt-' + key + ']');
+  const all = key => Array.from(box.querySelectorAll('[data-rgt-' + key + ']'));
+  const commands = { oui: '', non: '' };
+  let editing = null, occupied = false, reading = false, branch = null, step = 0;
+  const slots = all('slot');
+  const menus = all('select');
+  const python = document.getElementById('rgt-python-schema');
+  const miroirs = Array.from(python.querySelectorAll('[data-rgt-miroir]'));
+  const choices = all('choice');
+  const occupancy = all('case');
+  const parts = all('part');
+  const trace = get('trace'), result = get('result'), feedback = get('feedback');
+  const name = key => key === 'oui' ? 'Oui' : 'Non';
+  const colorLabel = key => key === 'vert' ? 'verte' : 'rouge';
+  const stateLabel = () => occupied ? 'Case occupée' : 'Case libre';
+  const ready = () => Boolean(commands.oui && commands.non);
+  const mark = (...active) => parts.forEach(item => item.classList.toggle('rgt-active', active.includes(item.dataset.rgtPart)));
+  function reset() {
+    step = 0;
+    branch = null;
+    mark();
+    result.textContent = 'Voyant : pas encore testé';
+    delete result.parentElement.dataset.couleur;
+    feedback.textContent = '';
+    get('next').disabled = get('run').disabled = !ready();
+    trace.textContent = stateLabel() + (ready() ? '. Prévois la couleur, puis lance l’essai.' : '. Complète les deux commandes avant l’essai.');
+  }
+  slots.forEach(slot => {
+    function choose() {
+      editing = slot.dataset.rgtSlot;
+      get('menu-label').textContent = 'Branche ' + name(editing) + ' : quelle commande ?';
+      get('menu-label').hidden = get('menu').hidden = false;
+      choices[0].focus();
+    }
+    slot.addEventListener('click', choose);
+    slot.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
+    });
+  });
+  function mettreCommande(branch, value) {
+    commands[branch] = value;
+    const slot = slots.find(item => item.dataset.rgtSlot === branch);
+    const menu = menus.find(item => item.dataset.rgtSelect === branch);
+    const label = value ? 'LED ' + colorLabel(value) : 'À compléter';
+    menu.value = value;
+    miroirs.find(item => item.dataset.rgtMiroir === branch).value = value;
+    python.querySelector('[data-rgt-label="' + branch + '"]').textContent = label;
+    slot.querySelector('[data-rgt-label]').textContent = label;
+    slot.setAttribute('aria-label', 'Branche ' + name(branch) + ' : ' + label + '. Modifier la commande');
+    reset();
+    return slot;
+  }
+  menus.forEach(menu => {
+    mettreCommande(menu.dataset.rgtSelect, menu.value);
+    menu.addEventListener('change', () => {
+      mettreCommande(menu.dataset.rgtSelect, menu.value);
+      get('menu-label').hidden = get('menu').hidden = true;
+      editing = null;
+    });
+  });
+  miroirs.forEach(miroir => miroir.addEventListener('change', () => {
+    const menu = menus.find(item => item.dataset.rgtSelect === miroir.dataset.rgtMiroir);
+    menu.value = miroir.value;
+    menu.dispatchEvent(new Event('change', {bubbles:true}));
+  }));
+  choices.forEach(button => button.addEventListener('click', () => {
+    if (!editing) return;
+    const slot = mettreCommande(editing, button.dataset.rgtChoice);
+    get('menu-label').hidden = get('menu').hidden = true;
+    const selected = menus.find(item => item.dataset.rgtSelect === editing);
+    editing = null;
+    selected.dispatchEvent(new Event('change', {bubbles:true}));
+    slot.focus();
+  }));
+  occupancy.forEach(button => button.addEventListener('click', () => {
+    occupied = button.dataset.rgtCase === 'occupee';
+    occupancy.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    reset();
+  }));
+  function advance() {
+    if (!ready()) return;
+    if (step === 0 || step === 4) {
+      reset();
+      reading = occupied;
+      mark('lecture', 'e-lecture');
+      trace.textContent = 'Le capteur indique : ' + (reading ? 'sac posé.' : 'aucun sac.');
+      step = 1;
+    } else if (step === 1) {
+      branch = reading ? 'oui' : 'non';
+      mark('test', 'e-test');
+      trace.textContent = 'La place est-elle occupée ? ' + name(branch) + '.';
+      step = 2;
+    } else if (step === 2) {
+      const color = commands[branch];
+      mark(branch, 'e-' + branch);
+      result.textContent = 'Voyant : LED ' + colorLabel(color);
+      result.parentElement.dataset.couleur = color;
+      trace.textContent = 'Branche ' + name(branch) + ' : la commande choisie allume la LED ' + colorLabel(color) + '.';
+      feedback.textContent = color === (reading ? 'rouge' : 'vert')
+        ? 'Pour cet essai, la commande respecte le besoin.'
+        : 'Pour cet essai, la commande ne respecte pas le besoin. Relis la branche suivie.';
+      step = 3;
+    } else {
+      mark(branch, 'e-' + branch, 'ret-' + branch, 'e-retour');
+      trace.textContent = 'Retour avant la lecture. Au prochain tour, le capteur sera relu.';
+      step = 4;
+    }
+  }
+  const livre = document.getElementById('rgt-livre-schema');
+  const menusLivre = Array.from(livre.querySelectorAll('[data-rgt-livre-select]'));
+  const morceauxLivre = Array.from(livre.querySelectorAll('[data-rgt-part]'));
+  const retourLivre = document.getElementById('rgtLivreRetour');
+  function afficherLivre() {
+    menusLivre.forEach(menu => {
+      livre.querySelector('[data-rgt-label="' + menu.dataset.rgtLivreSelect + '"]').textContent =
+        menu.value ? 'LED ' + colorLabel(menu.value) : 'À compléter';
+    });
+    morceauxLivre.forEach(x => x.classList.remove('rgt-active'));
+    retourLivre.textContent = 'Aucun essai lancé.';
+  }
+  afficherLivre();
+  menusLivre.forEach(menu => menu.addEventListener('change', afficherLivre));
+  livre.querySelectorAll('[data-rgt-livre-essai]').forEach(button => button.addEventListener('click', () => {
+    const incomplet = menusLivre.find(menu => !menu.value);
+    if (incomplet) { retourLivre.textContent = 'Complète les deux commandes avant de tester.'; incomplet.focus(); return; }
+    const route = button.dataset.rgtLivreEssai;
+    const couleur = menusLivre.find(menu => menu.dataset.rgtLivreSelect === route).value;
+    const conforme = couleur === (route === 'oui' ? 'vert' : 'rouge');
+    morceauxLivre.forEach(x => x.classList.toggle('rgt-active',
+      ['e-lecture','lecture','e-test','test','e-' + route,route,'ret-' + route,'e-retour'].includes(x.dataset.rgtPart)));
+    retourLivre.textContent = (route === 'oui' ? 'Livre présent' : 'Livre absent') + ' → branche ' + name(route) +
+      ' → LED ' + colorLabel(couleur) + '. Ta commande ' + (conforme ? 'respecte le besoin.' : 'ne respecte pas le besoin. Relis le rôle du voyant.');
+  }));
+  get('next').addEventListener('click', advance);
+  get('run').addEventListener('click', () => { reset(); for (let i = 0; i < 4; i++) advance(); });
+})();
+</script>
+<!-- Les liens directs vers les schémas sont relus une fois l’onglet restauré par la page. -->
+<script>
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  if (!document.body.classList.contains("ms")) return;
+  const dessins = new Map(Object.entries({"algorigramme-hall":"#rgt-diagram","programme-hall":"#rgt-python-dessin","rgt-livre-schema":"#rgt-livre-dessin","reinvestissement":"#rgt-livre-dessin"}));
+  let ancre; try { ancre = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const dessin = dessins.get(ancre);
+  if (!dessin) return;
+  const figure = document.querySelector(dessin);
+  if (!figure || figure.getClientRects().length) return;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    if (figure.getClientRects().length) {
+      const repere = document.getElementById(ancre);
+      const prochain = repere && repere.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (prochain ? repere : figure).scrollIntoView({block:"start"});
+      window.scrollBy(0, -((document.querySelector(".ms-tete")?.getBoundingClientRect().height || 0) + 52));
+    }
+  });
+}));
+</script>
 </body>
 </html>

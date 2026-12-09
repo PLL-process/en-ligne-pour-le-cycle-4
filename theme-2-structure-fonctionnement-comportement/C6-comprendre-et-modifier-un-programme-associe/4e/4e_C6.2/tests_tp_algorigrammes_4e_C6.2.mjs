@@ -26,7 +26,7 @@ const URL = pathToFileURL(TP).href;
 
 const T = []; const ok = (n, c, d = '') => T.push({ n, ok: !!c, d: c ? '' : d });
 let b;
-try { b = await chromium.launch(); }
+try { b = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {}); }
 catch (e) { console.error('⛔ Chromium ne démarre pas : banc non exécuté (sortie 2). ' + e.message); process.exit(2); }
 
 const essais = (p, item) => p.evaluate(i => state.tries[i] || 0, item);
@@ -68,51 +68,28 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   await p.check('input[name=mEllipse][value=debut]'); await p.click('button[onclick="checkPhase0()"]');
   ok('phase 0 : réussie après lecture de la correction = statut 1, aucun point', await statut(p, 'p0') === 1 && await p.evaluate(() => state.score === 0));
 
-  // Phase 1
-  await p.click('#btnP1');
-  await p.click('button[onclick="checkBuild(1)"]');
-  ok('phase 1 : construction vide refusée sans compter d\'essai', await essais(p, 'p1') === 0 && /Ajoute des blocs/.test(await p.innerText('#f1')));
-  await p.evaluate(() => { addBlock(1, 'debut'); addBlock(1, 'debut'); });
-  const doublon = await p.evaluate(() => ({ n: document.querySelectorAll('#zone1 [data-id=debut]').length, gris: document.querySelector('#bank1 button[data-bloc=debut]').disabled }));
-  await p.click('#zone1 [data-id=debut] button[aria-label^="Retirer"]');
-  const degrise = await p.evaluate(() => !document.querySelector('#bank1 button[data-bloc=debut]').disabled);
-  ok('phase 1 : un bloc posé ne s\'ajoute pas deux fois (bouton grisé), et redevient disponible une fois retiré', doublon.n === 1 && doublon.gris && degrise, JSON.stringify(doublon));
-  for (const id of ['debut', 'allumer', 'attendre10', 'eteindre', 'fin']) await p.click(`#bank1 button[data-bloc=${id}]`);
-  await p.click('button[onclick="checkBuild(1)"]');
-  ok('phase 1 : bon ordre réussi avant la correction = 2,5 points', await statut(p, 'p1') === 2 && await p.evaluate(() => state.score === 2.5));
-
-  // Phase 2 + simulation
-  await p.click('#btnP2');
-  await p.click('button[onclick="simulatePhase2()"]');
-  const simSans = await p.innerText('#sim2');
-  for (const id of ['debut', 'lireLux', 'testNuit', 'attendre1', 'boucle']) await p.click(`#bank2 button[data-bloc=${id}]`);
-  await p.check('input[name=b2oui][value=eteindre]'); await p.check('input[name=b2non][value=allumer]');
-  await p.evaluate(() => { const r = document.getElementById('lux'); r.value = 20; r.dispatchEvent(new Event('input')); });
-  await p.click('button[onclick="simulatePhase2()"]');
-  const simFaux = await p.evaluate(() => ({ t: document.getElementById('sim2').innerText, err: !!document.querySelector('#sim2 .error') }));
-  ok('simulation : elle demande d\'abord les sorties, puis joue celles de l\'élève (sorties inversées à 20 lux : « s\'éteint », en erreur)',
-     /Choisis d'abord les sorties/.test(simSans) && simFaux.err && /s'éteint/.test(simFaux.t), simSans + ' | ' + simFaux.t);
-  await p.click('button[onclick="checkBuild(2)"]');
-  ok('phase 2 : tronc juste, sorties fausses → le retour parle des sorties et compte un essai',
-     /Relis les sorties/.test(await p.innerText('#f2')) && await essais(p, 'p2') === 1);
-  await p.check('input[name=b2oui][value=allumer]'); await p.check('input[name=b2non][value=eteindre]');
-  await p.click('button[onclick="simulatePhase2()"]');
-  const simNuit = await p.evaluate(() => !!document.querySelector('#sim2 .success') && /allume la lampe/.test(document.getElementById('sim2').innerText));
-  await p.evaluate(() => { const r = document.getElementById('lux'); r.value = 120; r.dispatchEvent(new Event('input')); });
-  await p.click('button[onclick="simulatePhase2()"]');
-  const simJour = await p.evaluate(() => !!document.querySelector('#sim2 .success') && /répond Non/.test(document.getElementById('sim2').innerText));
-  ok('simulation : sorties justes → réussite la nuit (20 lux) comme le jour (120 lux) ; curseur de 0 à 200 lux',
-     simNuit && simJour && await p.evaluate(() => document.getElementById('lux').max === '200'));
-  await p.click('button[onclick="checkBuild(2)"]');
-  ok('phase 2 : réussie au 2e essai, avant la correction = points', await statut(p, 'p2') === 2);
-
-  // Phase 3 : les deux ordres de lecture
-  await p.click('#btnP3');
-  for (const id of ['debut', 'lirePres', 'lireLux', 'testNuit', 'testPres', 'attendre1', 'boucle']) await p.click(`#bank3 button[data-bloc=${id}]`);
-  for (const [n, v] of [['b3lumOui', 'test2'], ['b3lumNon', 'eteindre'], ['b3presOui', 'allumer'], ['b3presNon', 'eteindre']]) await p.check(`input[name=${n}][value=${v}]`);
-  await p.click('button[onclick="checkBuild(3)"]');
-  ok('phase 3 : les deux capteurs peuvent être lus dans l\'ordre inverse', await statut(p, 'p3') === 2);
-
+  // Construire au clavier et lire exactement le chemin de chaque montage.
+  async function choisir(code, id, label){ // Sélectionner une étiquette dans la forme.
+    const a=p.locator('[data-ag="'+code+'"]'); // Limiter la manipulation à la phase courante.
+    await a.locator('[data-place="'+id+'"]').focus();await p.keyboard.press('Enter'); // Ouvrir la palette au clavier.
+    await a.locator('dialog').getByRole('button',{name:label,exact:true}).click(); // Poser l'étiquette.
+  } // Fin du choix.
+  async function jouer(code){ // Parcourir les vraies flèches jusqu'au bilan du cas.
+    const a=p.locator('[data-ag="'+code+'"]');await a.locator('.ag-prevision').fill('Prévision pour cet essai'); // Écrire avant de tester.
+    for(let i=0;i<30 && !await a.locator('.ag-bilan').textContent();i++)await a.locator('.ag-pas').click(); // Respecter la lecture par étapes.
+    await a.locator('.ag-verifier').click(); // Déclencher le barème historique.
+  } // Fin de l'essai.
+  await p.click('#btnP1');await p.locator('[data-ag=couloir] .ag-verifier').click(); // Une page vide ne vaut aucun point.
+  ok('phase 1 : vide refusé sans essai',await essais(p,'p1')===0);
+  for(const [id,v] of [['a','Allumer la lampe'],['b','Attendre 10 s'],['c','Éteindre la lampe']])await choisir('couloir',id,v); // Construire la minuterie.
+  await jouer('couloir');ok('phase 1 : séquence validée à 2,5 points',await statut(p,'p1')===2 && await p.evaluate(()=>state.score===2.5));
+  await p.click('#btnP2');for(const [id,v] of [['t0','Au plus 50 lux ?'],['oui','Allumer la lampe'],['non','Éteindre la lampe']])await choisir('lumiere',id,v); // Faire une erreur de seuil.
+  await p.locator('[data-ag=lumiere] .ag-cas input').nth(1).check();await jouer('lumiere'); // Exécuter le cas à la borne.
+  ok('phase 2 : à 50 lux, le mauvais montage allume réellement et compte un essai',await essais(p,'p2')===1 && await p.locator('[data-ag=lumiere] .ag-lampe').innerText()==='Lampe allumée');
+  await choisir('lumiere','t0','Moins de 50 lux ?');await jouer('lumiere'); // Réparer uniquement le test fautif.
+  ok('phase 2 : réparation à 50 lux, lampe éteinte et points obtenus',await statut(p,'p2')===2 && await p.locator('[data-ag=lumiere] .ag-lampe').innerText()==='Lampe éteinte');
+  await p.click('#btnP3');for(const [id,v] of [['t0','Moins de 50 lux ?'],['t1','Présence détectée ?'],['oui','Allumer la lampe'],['non','Éteindre la lampe']])await choisir('presence',id,v); // Construire la double décision.
+  await jouer('presence');ok('phase 3 : six cas de nuit et présence validés',await statut(p,'p3')===2);
   // Débogage : listing en couleurs
   ok('débogage : l\'algorithme est en couleurs façon IDE (n°13)', await p.evaluate(() => !!document.querySelector('#phase3 pre.programme .py-kw')));
   await p.check('.bug[value=ou]'); await p.check('.bug[value=sinon]');
@@ -155,7 +132,7 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   await p.click('button[onclick="finalReport()"]');
   const bil = await p.evaluate(() => ({ t: document.getElementById('report').innerText, code: document.getElementById('validationCode').textContent.replace('Code de validation : ', '') }));
   ok('bilan : date au format français et trace des constructions (ordre de la phase 1, sorties, mini-projet, essais ratés)',
-     /Date : 21\/11\/2026/.test(bil.t) && /Mes constructions et mes réponses/.test(bil.t) && /Début → Allumer lampe → Attendre 10 s → Éteindre lampe → Fin/.test(bil.t)
+     /Date : 21\/11\/2026/.test(bil.t) && /Mes constructions et mes réponses/.test(bil.t) && /A · Allumer la lampe \/ B · Attendre 10 s \/ C · Éteindre la lampe/.test(bil.t)
        && /ouvrir l'électrovanne/.test(bil.t) && /essais ratés/.test(bil.t), bil.t.slice(0, 300));
   await p.click('.verif-code summary');
   await p.fill('#vNom', 'Sarah Pierre'); await p.fill('#vClasse', '4e A'); await p.fill('#vDate', '2026-11-21'); await p.fill('#vCode', bil.code);
@@ -170,10 +147,10 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   const garde = await p.evaluate(() => ({ nom: document.getElementById('studentName').value, classe: document.getElementById('studentClass').value,
     p0: (document.querySelector('input[name=mEllipse]:checked') || {}).value, bug: [...document.querySelectorAll('.bug:checked')].map(c => c.value).sort().join(','),
     q0: (document.querySelector('input[name=q0]:checked') || {}).value, type: document.getElementById('projectType').value, c: document.getElementById('projectCondition').value,
-    z1: document.querySelectorAll('#zone1 .algo-block').length, gris: document.querySelector('#bank1 button[data-bloc=fin]').disabled }));
+    z1: document.querySelectorAll('[data-ag=couloir] .ag-rempli').length, gris: document.querySelector('[data-ag=couloir]').agTrace().includes('Attendre 10 s') }));
   ok('rechargement : nom, classe, phase 0, débogage, question 1, mini-projet et constructions sont gardés (n°15)',
      garde.nom === 'Sarah Pierre' && garde.classe === '4e A' && garde.p0 === 'debut' && garde.bug === 'ou,sinon' && garde.q0 === '0'
-       && garde.type === 'arrosage' && /pluie/.test(garde.c) && garde.z1 === 5 && garde.gris, JSON.stringify(garde));
+       && garde.type === 'arrosage' && /pluie/.test(garde.c) && garde.z1 === 3 && garde.gris, JSON.stringify(garde));
 
   // Effacement complet (n°322)
   await p.click('#btnP5'); await p.click('#btnReset'); await p.click('#btnReset'); await p.waitForTimeout(300);
@@ -195,9 +172,10 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   const deb = [];
   for (let i = 0; i <= 5; i++) { await p.click(`#btnP${i}`); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) deb.push(i); }
   ok('390 px : aucune des six phases ne déborde en largeur', deb.length === 0, 'phases ' + deb.join(', '));
-  await p.click('#btnP1'); await p.click('#bank1 button[data-bloc=debut]');
-  const cib = await p.evaluate(() => [...document.querySelectorAll('#zone1 .block-actions button')].map(x => { const r = x.getBoundingClientRect(); return Math.min(r.width, r.height); }));
-  ok('écran tactile : boutons ↑ ↓ ✕ d\'au moins 44 px', cib.length === 3 && cib.every(v => v >= 44), cib.join(' / '));
+  await p.click('#btnP1');await p.locator('[data-ag=couloir] [data-place=a]').tap(); // Choisir une forme au doigt.
+  const cib=await p.locator('[data-ag=couloir] dialog .ag-options button').evaluateAll(bs=>bs.map(x=>Math.min(x.offsetWidth,x.offsetHeight))); // Mesurer la palette réellement ouverte.
+  ok('écran tactile : trois étiquettes actives de 44 px au moins',cib.length===3 && cib.every(v=>v>=44),JSON.stringify(cib));
+  await p.locator('[data-ag=couloir] .ag-fermer').click(); // Retrouver la forme.
   ok('téléphone : zéro erreur JavaScript', err.length === 0, err.join(' | '));
   await ctx.close();
 }
@@ -240,6 +218,38 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
 {
   const s = fs.readFileSync(SEQ, 'utf8');
   ok('la séquence 4e_C6.2 renvoie au TP, à côté de sa définition de l\'algorigramme', /un algorigramme est un dessin[^]*?href="tp_algorigrammes_domotique\.html"/.test(s) && fs.existsSync(TP));
+}
+
+// Chronométrer la lampe avec une horloge réelle dans la page que les élèves ouvrent.
+{
+  const page = await b.newPage(); // Isoler la copie de cette mesure.
+  await page.goto(URL); // Charger le TP hors connexion.
+  await page.click('#btnP1'); // Entrer dans la minuterie.
+  const atelier = page.locator('[data-ag="couloir"]'); // Utiliser les commandes de l’atelier.
+  for (const [id, label] of [['a','Allumer la lampe'],['b','Attendre 10 s'],['c','Éteindre la lampe']]) { // Construire le programme attendu.
+    await atelier.locator('[data-place="'+id+'"]').click(); // Ouvrir la forme.
+    await atelier.getByRole('button',{name:label,exact:true}).click(); // Placer l’étiquette.
+  } // La minuterie est prête à être essayée.
+  await atelier.locator('.ag-prevision').fill('La lampe reste allumée dix secondes.'); // Formuler la prévision.
+  const duree = await atelier.evaluate(a => new Promise(resolve => { // Mesurer le changement de classe réellement affiché.
+    const lampe = a.querySelector('.ag-lampe'); // Observer le voyant.
+    let debut; // Retenir l’instant de l’allumage.
+    const garde = setTimeout(()=>{observateur.disconnect();resolve(-1)},18000); // Détecter un trajet bloqué.
+    const observateur = new MutationObserver(()=>{ // Lire les changements d’état du voyant.
+      if(lampe.classList.contains('ag-allumee')) debut ??= performance.now(); // Démarrer à la première lumière.
+      else if(debut !== undefined){clearTimeout(garde);observateur.disconnect();resolve(performance.now()-debut)} // Arrêter à l’extinction.
+    }); // Fin de l’observation des transitions.
+    observateur.observe(lampe,{attributes:true,attributeFilter:['class']}); // Mesurer la simulation à vitesse normale.
+    a.querySelector('.ag-lire').click(); // Lancer la lecture continue.
+  })); // Durée mesurée en millisecondes.
+  ok('minuterie réelle entre allumage et extinction',duree >= 9990 && duree < 11000,Math.round(duree)+' ms'); // Tolérer la précision de l’horloge du navigateur.
+  console.log('Lampe allumée pendant '+Math.round(duree)+' ms'); // Donner la mesure observée.
+  const orthogonal = await page.locator('[data-ag="lumiere"],[data-ag="presence"]').evaluateAll(ateliers=>ateliers.every(a=>Array.from(a.querySelectorAll('.ag-edge path')).every(p=>{ // Vérifier chaque segment des deux schémas.
+    const pts=p.getAttribute('d').match(/-?\d+(?:\.\d+)?/g).map(Number); // Relire les coordonnées du SVG livré.
+    return !/[CQASTHV]/i.test(p.getAttribute('d')) && pts.every((v,i)=>i<2 || i%2===1 || v===pts[i-2] || pts[i+1]===pts[i-1]); // Exiger une ligne horizontale ou verticale.
+  }))); // Fin du contrôle géométrique.
+  ok('les liaisons des phases 2 et 3 sont orthogonales',orthogonal); // Détecter la réintroduction d’une courbe ou d’une diagonale.
+  await page.close(); // Libérer la copie de vérification.
 }
 
 const n = T.filter(t => t.ok).length;

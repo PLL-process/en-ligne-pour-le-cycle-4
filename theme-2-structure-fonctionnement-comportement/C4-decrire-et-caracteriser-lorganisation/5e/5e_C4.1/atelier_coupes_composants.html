@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quatre composants en coupe • Technologie 5e</title>
+<link rel="stylesheet" href="../../../../_ressources-communes/objet3d/objet3d.css">
+<script src="../../../../_ressources-communes/objet3d/objet3d-amorce.js" defer></script>
+<style>
+:root{color-scheme:light;--text:#142747;--panel:#edf3fb;--border:#879db7;--accent:#165da4;--sub:#435775}
+*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:var(--text);font:1rem/1.53 system-ui,sans-serif}
+main{width:min(100% - 2rem,52rem);margin:2rem auto}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.13}
+h2{font-size:1.25rem}a{color:#154e8c}a:focus-visible,summary:focus-visible{outline:3px solid #185ca8;outline-offset:4px}
+.cartouche{background:white;border:1px solid #aebdd0;border-radius:1rem;padding:clamp(.8rem,3vw,1.5rem);margin:1rem 0}
+summary{cursor:pointer;min-height:44px;font-weight:650}li+li{margin-top:.55rem} .o3d-btn{background:#e8f3ff}
+@media print{body{background:#fff}main{width:auto;margin:0}.cartouche{border:0;padding:0}}
+</style></head>
+<body><main id="contenu">
+<p>Technologie · 5e · Compétence C4 · Document d’observation</p>
+<h1>Quatre composants, de l’extérieur à la coupe</h1>
+<p>Que peut-on reconnaître sans ouvrir un objet ? Que seule la coupe permet-elle de voir ?</p>
+<section class="cartouche" id="vue-composants-3d-volet" aria-labelledby="titre-planche">
+  <h2 id="titre-planche">Planche à manipuler</h2>
+  <p>Repère d’abord le composant n°1, puis ouvre la coupe. Déplace le plan lentement jusqu’à voir ses connexions internes. Compare avec le n°2 : ses anneaux donnent un code, mais ne sont pas la partie qui s’oppose au passage du courant.</p>
+  <figure class="o3d" id="vue-composants-3d" data-o3d-moteur="../../../../_ressources-communes/objet3d/objet3d.js"
+    data-o3d-modele="Images/composants_3d_modele.js" data-o3d-global="MODELE_COMPOSANTS" data-o3d-aide="aide-3d"
+    data-o3d-options='{"direction":[0.12,0.42,1.8],"etiquettes":[{"piece":"del","numero":1},{"piece":"resistance","numero":2},{"piece":"ldr","numero":3},{"piece":"carte","numero":4}],"coupe":{"normale":[0,0,1],"aide":"La coupe retire l’avant. Avance par petites étapes : certaines couches sont minces."}}'>
+    <picture>
+      <source media="(max-width: 600px)" srcset="Images/composants_3d_affiche_etroite.png">
+      <img src="Images/composants_3d_affiche.png" width="800" height="600" alt="De gauche à droite : DEL, résistance, capteur de luminosité à photorésistance, carte électronique.">
+    </picture>
+  </figure>
+  <button type="button" class="o3d-btn" aria-controls="vue-composants-3d" hidden>🔄 Tourner la planche en 3D</button>
+  <p id="aide-3d" class="o3d-aide">Fais glisser pour tourner ; deux doigts ou la molette pour zoomer. Au clavier : flèches, +, − et 0 pour revenir au départ.</p>
+  <ol>
+    <li><strong>DEL (diode électroluminescente).</strong> Le petit élément actif est la puce, reliée aux deux pattes. L’enveloppe protège la puce et laisse passer sa lumière ; elle est rendue opaque ici pour mieux lire la coupe.</li>
+    <li><strong>Résistance à couche.</strong> Le courant passe par une fine couche résistive portée par un support isolant. La spirale dans le modèle représente la couche ajustée, pas un fil bobiné. Les anneaux visibles à l’extérieur indiquent la valeur.</li>
+    <li><strong>Photorésistance.</strong> C’est un exemple de capteur de luminosité. Sur la face exposée à la lumière, la piste sensible change de résistance selon l’éclairement. Ce modèle ne représente pas tous les capteurs de luminosité.</li>
+    <li><strong>Carte électronique.</strong> Les pistes conductrices relient les composants. Le support isolant les maintient sans les relier électriquement ; ce n’est pas une plaque entièrement métallique.</li>
+  </ol>
+  <p>Maquettes de principe, agrandies et sans échelle commune. Les couleurs distinguent les matériaux ; elles ne reproduisent pas une référence commerciale.</p>
+</section>
+<section class="cartouche" aria-labelledby="preuve">
+  <h2 id="preuve">Vérifie ce que tu as compris</h2>
+  <p>Sur ton cahier, dessine une DEL de côté. Indique les deux pattes, la puce et l’enveloppe. Entoure ce que tu pourrais identifier sur le composant fermé.</p>
+  <details><summary>Comparer avec les critères de réussite</summary><p>Les deux pattes et l’enveloppe se voient sur le composant fermé. La puce est à l’intérieur, reliée aux deux pattes. Sur le croquis, elle ne doit pas être dessinée dans une patte ni confondue avec toute l’enveloppe.</p></details>
+</section>
+<p>Pour aller plus loin : <a data-hors-ligne="source" href="https://www.vishay.com/docs/20144/ffconst.pdf">fabrication d’une résistance à couche (Vishay)</a> et <a data-hors-ligne="source" href="https://learn.sparkfun.com/tutorials/photocell-hookup-guide/photocell-overview">comportement d’une photorésistance (SparkFun)</a>. Ces références ne sont pas nécessaires pour manipuler la planche.</p>
+<p><a href="sequence_5e_C4.1-C4.8_lampadaire_intelligent.html#vue-lampadaire-3d-volet">Retour au lampadaire solaire</a></p>
+</main></body></html>

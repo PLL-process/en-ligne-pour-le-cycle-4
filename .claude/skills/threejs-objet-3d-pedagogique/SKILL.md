@@ -101,6 +101,14 @@ Blender tourne aussi **dans une session cloud** : `pip install bpy` (module Pyth
 travaille dans la scène du module. Piège mesuré : la matrice d'un objet vide placé par `location` n'est calculée qu'après
 `bpy.context.view_layer.update()` — sans elle, les trois repères tombaient au même point.
 
+## Les outils communs (05/12/2026)
+
+Depuis la vague des objets 3D de l'audit (jardin, lampadaire, mBot2, station, bornes, composants), un objet n'écrit
+plus que ses pièces : `_outils/objet3d/` (LISEZMOI) donne l'**établi Blender** (`atelier_blender.py` : matières non
+métalliques, boîte, cylindre, sphère, tube, repères, export), l'**assembleur** (`assembler.py --page --figure --glb` :
+tout est lu dans la figure de la page) et le **banc commun** (`banc_vue.py` : modèle, copies, vue en `file://`, coupe,
+sans WebGL). Le banc du lot n'ajoute que ce qui est propre à l'objet (mots du schéma, place du volet).
+
 ## Avant de livrer
 
 Banc du lot : la page s'ouvre en `file://` réseau coupé sans requête ; rien de chargé avant le clic ; le clic ouvre

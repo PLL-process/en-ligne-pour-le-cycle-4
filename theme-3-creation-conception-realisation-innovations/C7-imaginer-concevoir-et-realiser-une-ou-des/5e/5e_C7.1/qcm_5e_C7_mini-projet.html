@@ -65,6 +65,7 @@
   .q-texte{font-size:1.05em;font-weight:600;margin:8px 0 14px}
   .q-figure{margin:0 0 14px}
   .q-figure img{width:100%;max-width:760px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  .q-figure img[src$="/algorigramme_indicateur.svg"]{max-width:400px}
   .q-figure figcaption{text-align:center;font-size:.78em;color:var(--sub);margin-top:4px}
   .options{display:grid;gap:9px}
   .option{background:var(--panel2);border:2px solid var(--input-bd);border-radius:11px;padding:11px 14px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:.95em;display:flex;gap:10px;align-items:flex-start}
@@ -471,12 +472,12 @@ const QUESTIONS = [
  d:["Afficher est une ACTION possible dans un des deux chemins, pas la condition elle-même.","Un calcul produit un nombre ; une condition produit un choix.","Aucun composant ne porte ce nom : SI est une instruction, pas une pièce.",""],
  ret:"Une condition : une question, deux chemins."},
 {c:"PRG",n:"Le losange",q:"Sur cet algorigramme, le LOSANGE « Place occupée ? » représente…",
- img:{src:"Images/algorigramme_indicateur.svg",alt:"L'algorigramme de l'indicateur : terminal DÉBUT, rectangle « lire le capteur », losange « place occupée ? » avec deux sorties OUI et NON vers LED rouge et LED verte, puis une flèche qui remonte. À droite, la légende des symboles et la même règle en Python."},
+ img:{src:"Images/algorigramme_indicateur.svg",alt:"Du haut vers le bas : bloc arrondi Début, bloc à côtés obliques Lire le capteur, losange Place occupée ? La branche Oui, à gauche, va à LED rouge ; la branche Non, à droite, va à LED verte. Puis les deux branches se rejoignent et une flèche revient avant Lire le capteur."},
  o:["le point de départ du programme","une décision, à deux sorties","une action à exécuter, puis on continue","la fin du programme, une fois la LED allumée"],r:1,
  expl:"La forme dit la fonction : le losange est le seul symbole d'où partent deux flèches, une pour OUI et une pour NON.",
  ex:"« Place occupée ? » → OUI vers la LED rouge, NON vers la LED verte.",
  err:"Dessiner un losange avec une seule sortie : c'est alors un rectangle déguisé.",
- d:["Le début se dessine par un terminal, une forme arrondie.","","Une action se dessine par un rectangle ; elle n'a qu'une sortie.","La fin se dessine elle aussi par un terminal arrondi."],
+ d:["Le début se dessine par un terminal, une forme arrondie.","","Ici, le losange contient une question, pas une commande du voyant.","La fin se dessine elle aussi par un terminal arrondi."],
  ret:"Losange = décision = deux sorties."},
 {c:"PRG",n:"Par quoi ça commence",q:"Un algorigramme commence toujours par…",
  o:["un rectangle d'action","un losange de décision","un terminal arrondi","une simple flèche"],r:2,
@@ -484,16 +485,16 @@ const QUESTIONS = [
  ex:"« DÉBUT (au démarrage de l'indicateur) », puis la lecture du capteur.",
  
  d:["Un rectangle est une action ; il faut d'abord être entré dans le programme.","Une décision suppose une information déjà lue : elle ne peut pas être la première.","","Une flèche relie deux symboles, elle n'en remplace aucun."],
- ret:"Terminal au départ, terminal à l'arrivée."},
+ ret:"Le terminal DÉBUT marque l’entrée. Ici, pas de FIN : le voyant surveille en continu."},
 {c:"PRG",n:"Lire le capteur",q:"Sur cet algorigramme, « Lire le capteur (sac posé ou non) » se dessine par…",
- img:{src:"Images/algorigramme_indicateur.svg",alt:"L'algorigramme de l'indicateur : terminal DÉBUT, rectangle « lire le capteur », losange « place occupée ? » avec deux sorties OUI et NON vers LED rouge et LED verte, puis une flèche qui remonte. À droite, la légende des symboles et la même règle en Python."},
- o:["un triangle","un losange","un terminal","un rectangle"],r:3,
- expl:"Lire le capteur, c'est FAIRE quelque chose : on va chercher l'information. Ce n'est pas trancher. Cette étape n'a qu'une suite possible, donc une seule flèche en sortie — et dans notre vocabulaire à trois symboles, une action à une seule sortie se dessine par un rectangle.",
- ex:"Après la lecture, on ne sait toujours pas quoi afficher : c'est le losange suivant qui décidera.",
- d:["Le triangle n'appartient pas au vocabulaire que nous utilisons dans cette séquence.","Le losange pose une question et ouvre deux chemins. Ici on ne pose encore aucune question : on récupère seulement l'information.","Le terminal marque le début et la fin de l'algorigramme, rien d'autre.",""],
- ret:"Dans notre vocabulaire à trois symboles : rectangle = une action, une seule sortie.",
- nuance:"« Dans un livre, j'ai vu que LIRE un capteur se dessinait par un parallélogramme penché. » C'est exact, et ce n'est pas une erreur de ta part. Le vocabulaire complet des algorigrammes possède un symbole spécial pour les entrées et les sorties : le parallélogramme. Nous ne l'utilisons pas ici, volontairement. Nous travaillons avec trois symboles seulement — terminal, rectangle, losange — parce que trois symboles suffisent à écrire tous les algorigrammes de cette séquence, et parce qu'un vocabulaire réduit s'apprend et se relit sans hésiter. Si tu croises un parallélogramme ailleurs, tu sauras le lire : c'est une lecture ou un affichage. Dans nos algorigrammes, il est rangé dans le rectangle."},
-{c:"PRG",n:"La flèche qui remonte",q:"À la fin de l'algorigramme, une flèche remonte vers la lecture du capteur. Que signifie-t-elle ?",
+ img:{src:"Images/algorigramme_indicateur.svg",alt:"Du haut vers le bas : bloc arrondi Début, bloc à côtés obliques Lire le capteur, losange Place occupée ? La branche Oui, à gauche, va à LED rouge ; la branche Non, à droite, va à LED verte. Puis les deux branches se rejoignent et une flèche revient avant Lire le capteur."},
+ o:["un rectangle","un losange","un terminal","un parallélogramme"],r:3,
+ expl:"Le capteur fournit une information au programme : sac posé ou non. Lire cette information est une entrée, représentée par un parallélogramme.",
+ ex:"Après la lecture, le losange décide quelle commande envoyer au voyant.",
+ d:["Le rectangle sert à un traitement interne, par exemple ajouter 1 à un compteur. Ici, le programme reçoit une information.","Le losange pose une question et ouvre deux chemins. Ici, la lecture récupère une information.","Le terminal marque le début ou la fin, pas une lecture de capteur.",""],
+ ret:"Entrée ou sortie d’information : parallélogramme."},
+{c:"PRG",n:"La flèche qui remonte",q:"Sous les deux commandes du voyant, la flèche remonte juste avant le bloc « Lire le capteur ». Que signifie-t-elle ?",
+ img:{src:"Images/algorigramme_indicateur.svg",alt:"Du haut vers le bas : bloc arrondi Début, bloc à côtés obliques Lire le capteur, losange Place occupée ? La branche Oui, à gauche, va à LED rouge ; la branche Non, à droite, va à LED verte. Puis les deux branches se rejoignent et une flèche revient avant Lire le capteur."},
  o:["il y a une erreur dans le schéma","le programme est terminé là","l'indicateur surveille en continu","on revient en arrière corriger une faute"],r:2,
  expl:"Cette boucle est ce qui distingue un objet vivant d'un objet qui n'agit qu'une fois. Le voyant doit changer dès qu'on retire le sac.",
  ex:"C'est exactement ce que tu as fait à la main dans le simulateur : poser, enlever, poser, enlever.",
@@ -652,6 +653,7 @@ function notePremierEssai(){ return Math.round(premiersEssais().filter((p,i)=>p=
 
 /* ───── sauvegarde ───── */
 function save(){
+  etat.schemaHallRev=1;
   etat.identite={nom:$("id_nom").value,prenom:$("id_prenom").value,classe:$("id_classe").value,date:$("id_date").value};
   try{ localStorage.setItem(KEY, JSON.stringify(etat)); }catch(e){}
 }
@@ -662,6 +664,15 @@ function restore(){
   const idt=etat.identite||{};
   $("id_nom").value=idt.nom||""; $("id_prenom").value=idt.prenom||""; $("id_classe").value=idt.classe||""; $("id_date").value=idt.date||"";
   $("tSans").checked=!!etat.sansMinuteur;
+  if(o.schemaHallRev !== 1){
+    const i=QUESTIONS.findIndex(q=>q.n==="Lire le capteur");
+    if(i>=0 && (etat.validees[i] || etat.reponses[i]!=null || premiersEssais()[i]!=null)){
+      premiersEssais()[i]=null; etat.reponses[i]=null; etat.validees[i]=false;
+      save();
+      $("savedNote").textContent="Le dessin a été corrigé : seule la question « Lire le capteur » est à refaire.";
+      return;
+    }
+  }
   if(etat.tempsMs>0){ $("savedNote").textContent="✔ Progression restaurée : tu peux reprendre où tu t'étais arrêté·e."; }
 }
 
