@@ -3,28 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synthèse élève — Le compte du club (5e_C1.5 · C1.6)</title>
+<title>Synthèse élève — Le compte du club, ce qu'une publication révèle (5e_C1.5 et C1.6)</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:740px;margin:24px auto;padding:0 16px;line-height:1.55;color:#1a1a1a}
-h1{color:#1d4e89}h2{color:#2966b1;border-bottom:2px solid #e0e8f5;padding-bottom:4px}
-.box{background:#f0f6ff;border-left:4px solid #1d4e89;padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
-.limite{background:#fdeff1;border-left:4px solid #b0344b}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93em}
-th,td{border:1px solid #b9cbe4;padding:7px 9px;text-align:left}th{background:#e8f0fb;color:#1d4e89}
-code{background:#eef3fa;padding:1px 5px;border-radius:4px;font-size:.92em}
-ul{padding-left:1.2em}footer{margin-top:32px;font-size:.85em;color:#666}
-#navharm{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0}#navharm a{padding:5px 11px;border:1.5px solid #b9cbe4;border-radius:999px;background:#f0f7ff;color:#1d4e89;font-size:.88em;text-decoration:none;line-height:1.2}#navharm a:hover{border-color:#1d4e89}@media print{#navharm{display:none}}
+  :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;
+        --text:#e4eaf5;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b;--err:#ff7b88}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);margin:0;padding:14px 18px 40px;line-height:1.5;font-size:.95em;
+       font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+  .page{max-width:860px;margin:0 auto}
+  h1{font-size:1.35em;color:var(--title);text-align:center;margin:8px 0 2px}
+  .pb{text-align:center;color:var(--warn);font-weight:600;font-size:.95em;margin:4px 0 14px}
+  h2{font-size:1.05em;color:var(--head);margin:14px 0 8px;border-bottom:1px solid var(--border);padding-bottom:4px}
+  h3{font-size:.95em;color:var(--sub);margin:12px 0 4px}
+  .bloc{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+  .schema{width:100%;border:1px solid var(--border);border-radius:10px;background:#050f24;margin:6px 0}
+  ul,ol{margin:4px 0;padding-left:22px}li{margin:4px 0}
+  code{font-family:ui-monospace,Consolas,monospace;background:#08132c;padding:1px 6px;border-radius:5px;font-size:.9em}
+  table{width:100%;border-collapse:collapse;margin:6px 0}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--sub);font-size:.9em}
+  .toolbar{text-align:center;margin:10px 0}
+  .btn{background:#1d4e89;color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:600}
+  a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+  #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;padding:7px 12px;background:rgba(5,15,36,.93);border-bottom:1px solid #274a8a;margin:-14px -18px 12px}
+  /* règle n°304 : un lien de rattrapage arrive sur ce titre ; la barre collante (47 px) ne doit pas le recouvrir */
+  h2[id]{scroll-margin-top:60px}
+  #navharm a{padding:5px 14px;border:1.5px solid #274a8a;border-radius:999px;background:#0d2347;color:#9bbefc;font-size:.92em;text-decoration:none}
+
+  /* ══ Règle d'or n°316 — la synthèse se lit seule, par un élève de 6e ══ */
+  /* Une couleur par notion, la même partout : la donnée en jaune, l'information en vert. */
+  .d{color:var(--warn);font-weight:600}.i{color:var(--ok);font-weight:600}
+  /* La carte « Ce que je dois retenir » */
+  .carte{border:2px solid var(--warn);border-radius:14px;padding:14px 16px;margin:0 0 18px;background:var(--panel2)}
+  .carte h2{border:none;color:var(--warn);text-align:center;margin:0 0 4px;font-size:1.15em}
+  .question{text-align:center;font-size:1.05em;font-weight:600;margin:0 0 10px}
+  .programme{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);
+             padding:6px 0;margin:0 0 12px}
+  .programme b{color:var(--text)}
+  .programme ul{margin:2px 0;padding-left:18px}.programme li{margin:1px 0}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .cartes a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1.5px solid var(--border);
+            border-radius:10px;padding:9px 12px}
+  .cartes a:hover{border-color:var(--hl)}
+  .cartes .q{display:block;color:var(--hl);font-weight:600;margin-bottom:3px}
+  .cartes .r{display:block;font-size:.92em}
+  /* L'objet en image (Pascal, 29/10/2026 : « une illustration permet d'avoir une vision plus synthétique de l'objet ») :
+     à droite du programme, dans la carte ; dessous sur un téléphone. */
+  .tete{display:flex;gap:14px;align-items:stretch;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin:0 0 12px}
+  .tete .programme{flex:1;border:none;margin:0}
+  .objet{flex:0 0 26%;margin:6px 0;display:flex;flex-direction:column}
+  .objet img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+  .objet figcaption{font-size:.78em;color:var(--sub);margin-top:2px;line-height:1.25}
+  @media (max-width:600px){.tete{flex-direction:column}.objet{flex-basis:auto}.objet img{aspect-ratio:3/2;flex:none}}
+  /* Une partie (format 2 pages A4, décision de Pascal du 29/10/2026) : la question, l'exemple de la séquence en
+     deux lignes, l'encadré « À retenir », le piège en une ligne ; tous les mots dans un seul lexique, à la fin. */
+  .retenir{border:2px solid var(--ok);border-radius:10px;padding:8px 12px;margin:10px 0;background:#0d3320}
+  .piege{border-left:4px solid var(--err);padding:4px 12px;margin:10px 0;background:#2a1220;border-radius:0 8px 8px 0}
+  .chaine{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0;break-inside:avoid}
+  .chaine div{flex:1 1 170px;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--panel2)}
+  .chaine b{display:block}
+  .chaine code{white-space:nowrap} /* un nom de fichier ne se coupe pas : la case passe à la ligne entière */
+  /* Les petits schémas en cases : une case par principe, par valeur, par règle ou par étape ; le bord dit le verdict. */
+  .chaine div.ok{border-color:var(--ok)}.chaine div.ko{border-color:var(--err)}
+  .chaine.etapes div{position:relative}
+  /* Une rangée de cinq cases tient sur une ligne. */
+  .chaine.cinq div{flex-basis:110px}
+  @media print{.chaine.cinq div{padding:3px 6px}}
+  .chaine.etapes div+div::before{content:"➜";position:absolute;left:-10px;top:38%;font-size:10px;color:var(--sub)}
+  @media (max-width:600px){.chaine.etapes div+div::before{display:none}}
+  ul.serre li{margin:1px 0}
+  .vert{color:var(--ok)}.rouge{color:var(--err)}
+  .en{color:var(--sub);font-style:italic;font-weight:400}
+  /* Le lexique en colonnes (et non en grille) : une définition longue ne laisse pas de trou à côté d'elle. */
+  dl.lexique{columns:2 300px;column-gap:18px;margin:6px 0}
+  dl.lexique div{break-inside:avoid;margin-bottom:5px}
+  dl.lexique dt{color:var(--hl);font-weight:600;display:inline}
+  dl.lexique dd{display:inline;margin:0}
+  dl.lexique dd::before{content:" : "}
+
+  @media print{body{background:#fff;color:#111;font-size:8.6pt;line-height:1.32;padding:0}.bloc,.carte{background:#fff;border-color:#999}
+    h1,h2,h3,.pb,.cartes .q{color:#111}.toolbar,#navharm{display:none}.page{max-width:none}code{background:#eee}a{color:#111}
+    /* Impression sans blanc (29/10/2026, demande de Pascal) : pas de saut de page forcé ; un titre reste collé à ce qui
+       le suit ; un schéma ne laisse pas son titre en bas de page. */
+    h1,h2,h3,.pb,.question{break-after:avoid;page-break-after:avoid}
+    .schema,table,.chaine{break-before:avoid;page-break-before:avoid}
+    p,li,dd{orphans:3;widows:3}
+    .cartes a,.retenir,.piege,.chaine div{background:#fff;color:#111}
+    .chaine div.ok{border-color:#2d7a4a}.chaine div.ko{border-color:#b3261e}
+    .retenir{border-color:#2d7a4a}.piege{border-left-color:#b3261e}
+    .d{color:#8a5a00}.i{color:#1d6b38}.vert{color:#1d6b38}.rouge{color:#b3261e}
+    .carte h2{color:#8a5a00}.programme,.programme b,.en,th,dl.lexique dt{color:#222}
+    .bloc{break-inside:auto;padding:5px 10px;margin-bottom:6px}
+    .schema{width:60%;display:block;margin:4px auto}
+    h2{margin:6px 0 4px}h3{margin:6px 0 2px}p{margin:4px 0}
+    .retenir,.piege{padding:3px 8px;margin:4px 0}
+    table{margin:3px 0}th,td{padding:2px 6px}.chaine{gap:6px;margin:4px 0}.chaine div{padding:3px 8px}
+    .carte{padding:8px 12px;margin-bottom:8px}.programme{margin-bottom:6px;padding:3px 0}.cartes{gap:6px}.cartes a{padding:4px 9px}
+    .cartes .q{margin-bottom:1px}
+    .pb{display:none}h1{margin:0 0 4px}
+    .tete{margin-bottom:6px}.tete .programme{padding:3px 0}.objet{margin:3px 0}.objet figcaption{color:#222}
+    dl.lexique{columns:2;column-gap:14px;font-size:.95em}dl.lexique div{margin-bottom:1px}}
+
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
-  .box,.box code{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
-/* — impression sur deux pages A4 (n°316, 05/12/2026) : moins de vide autour des titres et des encadrés, le texte garde sa taille — */
-  body{margin:0 auto;line-height:1.45}
-  h1{margin:.1em 0 .3em}
-  h2{margin:.7em 0 .3em;break-after:avoid}
-  .box{padding:7px 12px;margin:6px 0}
-  .box p{margin:.3em 0}
-  footer{margin-top:12px}
+  .bloc code,.schema{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
 }
+
+  /* ── Règle d'or n°303 — un lien se lit ───────────────────────────
+     À l'écran ET sur le papier, cliqué ou non. La couleur d'écran est vérifiée
+     contre le fond réel de CETTE page, celle du papier contre le blanc.
+     `a:visited` est écrit parce qu'il ne se MESURE pas : les navigateurs
+     refusent de révéler l'état visité. Sans cette ligne, le lien redevient
+     violet après le premier clic — illisible sur fond sombre. */
+  a,a:where(:visited){color:var(--hl)}
+  @media print{
+    a,a:visited{color:#00309e!important}
+    a.btn,a.button,a.bouton{color:#00309e!important;background:#fff!important;border:1px solid #00309e!important}
+  }
+
+/* ══ Filet mobile (règle d'or n°135, volet débordement) ══ */
+@media(max-width:680px){table{display:block;overflow-x:auto}}
+
+  /* Revenir à la carte (Pascal, 29/10/2026 : « je ne peux pas revenir à la synthèse ») : chaque partie porte, en
+     haut à droite, un lien vers la carte « Ce que je dois retenir » ; la barre de navigation collée en haut ne
+     recouvre plus le titre visé par un lien. Rien de tout cela ne s'imprime. */
+  .retour-carte{float:right;font-size:.82em;margin:1px 0 0 10px;padding:1px 10px;border:1.5px solid var(--border);
+                border-radius:999px;text-decoration:none;white-space:nowrap}
+  .retour-carte:hover,.retour-carte:focus-visible{border-color:var(--hl)}
+  #carte-titre,[id^="partie-"]{scroll-margin-top:64px}
+  @media print{.retour-carte{display:none}}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
@@ -1313,58 +1420,463 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}</style>
 <!-- lisibilite-ecran : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_5e_C1.5-C1.6_le-compte-du-club.html">← Séquence</a><a href="qcm_5e_C1.5-C1.6_le-compte-du-club.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C1.5.html">📖 Lexique</a></nav>
-<main>
-<h1>📣 Le compte du club — ce qu'il faut retenir</h1>
-<p style="color:#555">Thème 1 · 5<sup>e</sup> — 5e_C1.5 et 5e_C1.6. Imprimable en noir et blanc, lisible hors ligne.</p>
-<h2>Une publication révèle plus qu'elle ne dit</h2>
-<div class="box"><p>La date, l'heure, le modèle de l'appareil et
-  souvent la <b>position au mètre près</b> sont écrits dans le fichier de la photo par l'appareil
-  lui-même. Personne ne les tape, personne ne les voit — et elles voyagent avec l'image. On
-  appelle ça des <b>métadonnées</b>.</p></div>
-<h2 id="combinaison">Ce n'est pas un élément qui identifie, c'est leur combinaison</h2>
-<div class="box"><p>Retirer le visage de la
-  publication fait passer de <b>sept indices à six</b>. Le nom, la classe, le collège, la rue et
-  l'heure sont toujours là — et dans un collège, « Maël Céleste, 5eB » désigne une personne et
-  une seule.</p></div>
-<h2>Avoir le droit et être discret sont deux questions</h2>
-<div class="box"><p>L'accord écrit des responsables légaux
-  rend la publication <b>licite</b> ; il ne rend Maël <b>ni moins visible ni moins
-  reconnaissable</b>. On se pose les deux questions, dans cet ordre : <em>ai-je le droit ?</em>
-  puis <em>est-ce nécessaire ?</em></p></div>
-<h2>Gratuit ne veut pas dire libre</h2>
-<div class="box"><p>Une image en ligne est <b>protégée par défaut</b> :
-  l'absence de licence ne signifie pas « libre », elle signifie « il faut demander ». Les
-  licences Creative Commons servent à dire d'avance ce qui est permis — <code>BY</code> citer
-  l'auteur, <code>NC</code> pas d'usage commercial, <code>CC0</code> aucune condition. Et le
-  droit d'auteur protège aussi <b>tes</b> photos.</p></div>
-<h2 id="mot-de-passe-dit">Un mot de passe qui a été dit n'est plus un mot de passe</h2>
-<div class="box"><p>Le nombre de personnes qui le
-  connaissent est le nombre de personnes qui peuvent agir en ton nom. Sa complexité ne sert à
-  rien s'il est écrit au tableau, et il ne se retire pas à celui qui quitte le club.</p></div>
-<h2>La responsabilité suppose qu'on puisse dire qui a agi</h2>
-<div class="box"><p>C'est la charnière de la séquence.
-  Un compte partagé ne rend pas seulement le compte moins sûr : il rend la responsabilité
-  <b>indécidable</b>. Et ce qui empêche d'attribuer une faute empêche aussi de <b>s'en
-  défendre</b>.</p></div>
-<h2>Chacun engage quelque chose</h2>
-<div class="box"><p>Celui qui écrit est l'auteur. Celui qui met un « j'aime »
-  <b>rend visible</b> et soutient. Celui qui voit et se tait n'est pas coupable, et son silence
-  laisse durer. Celui qui fait une capture et la renvoie ailleurs <b>élargit l'audience</b>.
-  Celui qui tient le compte répond de ce qui y reste.</p></div>
-<h2>Devant un contenu qui blesse</h2>
-<div class="box"><p>Ne pas répondre. <b>Garder une capture</b> avant toute
-  suppression — c'est ce qui permet d'établir les faits. En parler à un adulte de
-  l'établissement. Le <b>3018</b> est le numéro national gratuit pour les violences numériques.</p></div>
-<h2>Publier n'est pas réversible</h2>
-<div class="box"><p>Supprimer agit sur son propre espace, jamais sur les copies
-  déjà faites par d'autres. C'est pourquoi la question se pose <b>avant</b>.</p></div>
+<main class="page">
+<h1>📣 Synthèse élève — Le compte du club&nbsp;: ce qu'une publication révèle</h1>
+<p class="pb">Regarder ce qu'elle révèle, retirer, demander, et savoir qui en répond.</p>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+
+<!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
+<section class="carte" aria-labelledby="carte-titre">
+  <h2 id="carte-titre">🧠 Ce que je dois retenir</h2>
+  <p class="question">Que révèle une publication, en plus de ce qu'on a voulu dire, et qui en devient responsable&nbsp;?</p>
+  <div class="tete">
+  <div class="programme"><b>Ce que dit le programme</b> (5e, compétence C1)&nbsp;:
+    <ul>
+      <li>identifier des règles permettant de sécuriser un environnement numérique (bases de la cybersécurité) et des règles de respect de la propriété intellectuelle&nbsp;;</li>
+      <li>appréhender la responsabilité de chacun dans les dérives (cyberviolence, atteinte à la vie privée, aux données personnelles, usurpation d'identité).</li>
+    </ul>
+  </div>
+    <figure class="objet">
+      <img src="Images/situation_compte_club.png" alt="Une tablette posée sur une table de classe, ouverte sur une publication prête : la photo d'un tournesol dans un jardin, un bouton bleu en bas.">
+      <figcaption>📍 La publication est prête&nbsp;: faut-il la publier&nbsp;? <br><i>Image générée par IA (Canva).</i></figcaption>
+    </figure>
+  </div>
+  <div class="cartes">
+    <a href="#partie-1"><span class="q">🔎 1. Que révèle une photo, en plus de ce qu'on voit&nbsp;?</span>
+      <span class="r">Ses métadonnées&nbsp;: la date, l'appareil, la position.</span></a>
+    <a href="#partie-2"><span class="q">🧩 2. Retirer le visage suffit-il&nbsp;?</span>
+      <span class="r">Non. C'est la combinaison des indices qui désigne quelqu'un.</span></a>
+    <a href="#partie-3"><span class="q">⚖️ 3. Avoir le droit, est-ce que ça suffit&nbsp;?</span>
+      <span class="r">Non. Ai-je le droit&nbsp;? Puis&nbsp;: est-ce nécessaire&nbsp;?</span></a>
+    <a href="#partie-4"><span class="q">🖼️ 4. Une image trouvée en ligne est-elle libre&nbsp;?</span>
+      <span class="r">Non. Sans licence, elle est protégée&nbsp;: il faut demander.</span></a>
+    <a href="#partie-5"><span class="q">🔑 5. Un mot de passe partagé protège-t-il encore&nbsp;?</span>
+      <span class="r">Non. Un mot de passe dit n'est plus un mot de passe.</span></a>
+    <a href="#partie-6"><span class="q">👥 6. Qui est responsable de ce qui est publié&nbsp;?</span>
+      <span class="r">Chacun engage quelque chose&nbsp;; encore faut-il savoir qui a agi.</span></a>
+    <a href="#partie-7"><span class="q">🛟 7. Que faire devant un contenu qui blesse&nbsp;?</span>
+      <span class="r">Ne pas répondre, garder une capture, en parler à un adulte.</span></a>
+  </div>
+</section>
+
+<!-- ══ 1 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-1" style="margin-top:0">1. Que révèle une photo, en plus de ce qu'on voit&nbsp;?</h2>
+  <p>Le club a préparé la photo du jardin connecté, avec Maël devant. Elle porte trois sortes de choses&nbsp;:</p>
+  <div class="chaine">
+    <div><b>Ce qu'on voit</b>Le visage de Maël, une plaque de rue, la date et l'heure de la photo.</div>
+    <div><b>Ce qu'on a écrit</b>Son nom, «&nbsp;la classe de 5eB&nbsp;», le nom du collège.</div>
+    <div class="ko"><b>Ce que le fichier cache</b>La position au mètre près, la date, le modèle de l'appareil.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une publication <b>révèle plus qu'elle ne dit</b>. L'appareil écrit
+  dans le fichier la date, son modèle et souvent la <b>position</b>&nbsp;: ce sont des <b>métadonnées</b>. Personne ne
+  les tape, et elles voyagent avec l'image.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que ce qu'on ne voit pas à l'écran n'est pas publié.</p>
+</div>
+
+<!-- ══ 2 ══ (ancre « combinaison » : visée par la séquence 4e_C1.4) -->
+<div class="bloc savoir" id="combinaison">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-2" style="margin-top:0">2. Retirer le visage suffit-il à protéger Maël&nbsp;?</h2>
+  <p>Le banc de publication compte les <b>indices</b>&nbsp;: ce qui rapproche d'une personne réelle, ou de l'endroit où elle est.</p>
+  <div class="chaine etapes">
+    <div class="ko"><b>7 indices</b>Visage, nom, classe, collège, plaque de rue, heure, position.</div>
+    <div class="ko"><b>Sans le visage&nbsp;: 6</b>«&nbsp;Maël Céleste, 5eB&nbsp;» désigne toujours une seule personne.</div>
+    <div class="ko"><b>La rue et l'heure</b>Ensemble, elles disent où il sera&nbsp;: un rendez-vous.</div>
+    <div><b>0 indice</b>La photo du jardin seule. Un vrai choix, à décider.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: ce n'est presque jamais <b>un</b> élément qui identifie quelqu'un,
+  c'est <b>leur combinaison</b>. Un nom, une classe et un collège suffisent à désigner une personne.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'on protège quelqu'un en cachant son visage. Ses autres indices
+  le désignent toujours.</p>
+</div>
+
+<!-- ══ 3 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-3" style="margin-top:0">3. Avoir le droit de publier, est-ce que ça suffit&nbsp;?</h2>
+  <p>Pour publier Maël, il faut l'accord écrit de Maël et de ses responsables légaux. Puis vient une autre question&nbsp;:</p>
+  <div class="chaine etapes">
+    <div><b>1. Ai-je le droit&nbsp;?</b>L'accord écrit rend la publication licite. Un «&nbsp;oui&nbsp;» à l'oral ne suffit pas.</div>
+    <div><b>2. Est-ce nécessaire&nbsp;?</b>Pour remercier la classe, la photo du jardin suffit peut-être.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: avoir le droit et être discret sont <b>deux questions</b>. L'accord écrit
+  rend la publication <b>licite</b>&nbsp;; il ne rend Maël <b>ni moins visible, ni moins reconnaissable</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire que l'accord efface les indices. Il change ce qui est permis, pas ce
+  qu'on voit.</p>
+</div>
+
+<!-- ══ 4 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-4" style="margin-top:0">4. Une image trouvée en ligne est-elle libre&nbsp;?</h2>
+  <p>Pour illustrer, le club a pris une belle image de tournesol trouvée en ligne. Tout dépend de sa licence&nbsp;:</p>
+  <div class="chaine">
+    <div class="ko"><b>Sans licence ✘</b>Protégée par défaut&nbsp;: on ne la reprend pas sans demander.</div>
+    <div class="ok"><b>CC BY</b>Réutilisable, à condition de citer l'auteur.</div>
+    <div class="ok"><b>CC BY-NC</b>Citer l'auteur, et pas d'usage commercial.</div>
+    <div class="ok"><b>CC0, domaine public</b>Réutilisable sans aucune condition.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>gratuit ne veut pas dire libre</b>. Une image en ligne est
+  <b>protégée par défaut</b>&nbsp;: sans licence, il faut demander. Les licences <b>Creative Commons</b> disent d'avance
+  ce que l'auteur permet. Le <b>droit d'auteur</b> protège aussi <b>tes</b> photos.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un moteur de recherche donne les images. Il les affiche&nbsp;;
+  chacune garde les règles de son site.</p>
+</div>
+
+<!-- ══ 5 ══ (ancre « mot-de-passe-dit » : visée par la séquence 4e_C1.4) -->
+<div class="bloc savoir" id="mot-de-passe-dit">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-5" style="margin-top:0">5. Un mot de passe partagé protège-t-il encore le compte&nbsp;?</h2>
+  <p>Six élèves, un seul compte, un seul mot de passe, écrit au feutre sur le tableau de la salle&nbsp;:</p>
+  <div class="chaine">
+    <div class="ko"><b>Six le connaissent</b>Ce n'est plus un secret&nbsp;: il ne protège plus rien.</div>
+    <div class="ko"><b>Écrit au tableau</b>Toute personne qui entre dans la salle peut publier.</div>
+    <div class="ko"><b>Un membre s'en va</b>Il garde l'accès tant que personne ne change le mot de passe.</div>
+    <div class="ok"><b>La réparation</b>Un compte par personne, des rôles donnés par un adulte.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un mot de passe qui a été <b>dit</b> n'est plus un mot de passe.
+  Chaque personne qui le connaît peut <b>agir en ton nom</b>. Un compte <b>par personne</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un mot de passe compliqué suffit. Écrit au tableau, il ne protège
+  plus rien.</p>
+</div>
+
+<!-- ══ 6 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-6" style="margin-top:0">6. Qui est responsable de ce qui est publié&nbsp;?</h2>
+  <p>Un commentaire moqueur apparaît sous une publication du club. Chacun y engage quelque chose&nbsp;:</p>
+  <div class="chaine cinq">
+    <div class="ko"><b>Celui qui écrit</b>Il est l'auteur&nbsp;: il répond en premier.</div>
+    <div class="ko"><b>Le «&nbsp;j'aime&nbsp;»</b>Il rend le commentaire plus visible, et le soutient.</div>
+    <div class="ko"><b>La capture renvoyée</b>Elle l'apporte à des gens qui ne l'auraient pas vu.</div>
+    <div><b>Celui qui se tait</b>Il n'a rien écrit&nbsp;; son silence laisse durer.</div>
+    <div><b>Celui qui tient le compte</b>Il répond de ce qui reste publié.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la <b>responsabilité</b> suppose qu'on puisse dire <b>qui a agi</b>. Un
+  <b>compte partagé</b> la rend <b>indécidable</b>&nbsp;: on ne peut ni attribuer une faute, ni s'en défendre.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un «&nbsp;j'aime&nbsp;» ne compte pas. Il fait voir le
+  commentaire à plus de monde.</p>
+</div>
+
+<!-- ══ 7 ══ -->
+<div class="bloc faire">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-7" style="margin-top:0">7. Que faire devant un contenu qui blesse&nbsp;?</h2>
+  <p>Devant le commentaire moqueur, quatre gestes, dans cet ordre&nbsp;:</p>
+  <div class="chaine etapes">
+    <div><b>1. Ne pas répondre</b>Répondre nourrit, et engage à son tour.</div>
+    <div><b>2. Garder une capture</b>Avant toute suppression&nbsp;: elle établit les faits.</div>
+    <div><b>3. En parler</b>À un adulte du collège&nbsp;: un professeur, l'infirmière.</div>
+    <div><b>4. Le 3018</b>Le numéro national gratuit pour les violences numériques.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>publier n'est pas réversible</b>. Supprimer agit sur son propre
+  espace, jamais sur les <b>copies</b> déjà faites par d'autres. C'est pourquoi la question se pose <b>avant</b> de
+  publier.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: supprimer tout de suite. La preuve disparaît avec le commentaire.</p>
+</div>
+
+<!-- ══ Les mots ══ -->
+<div class="bloc mots">
+  <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
+  <dl class="lexique">
+    <div><dt>publication <span class="en">— post</span></dt><dd>ce qu'on met en ligne pour d'autres.</dd></div>
+    <div><dt>métadonnée <span class="en">— metadata</span></dt><dd>une donnée cachée dans le fichier.</dd></div>
+    <div><dt>géolocalisation <span class="en">— geolocation</span></dt><dd>la position de l'appareil.</dd></div>
+    <div><dt>indice <span class="en">— clue</span></dt><dd>ce qui rapproche d'une personne réelle.</dd></div>
+    <div><dt>donnée personnelle <span class="en">— personal data</span></dt><dd>ce qui désigne quelqu'un.</dd></div>
+    <div><dt>vie privée <span class="en">— privacy</span></dt><dd>ce qui ne regarde que la personne.</dd></div>
+    <div><dt>licite <span class="en">— lawful</span></dt><dd>permis par la loi.</dd></div>
+    <div><dt>responsables légaux <span class="en">— legal guardians</span></dt><dd>parents ou tuteurs.</dd></div>
+    <div><dt>droit d'auteur <span class="en">— copyright</span></dt><dd>protège une œuvre, même en ligne.</dd></div>
+    <div><dt>licence <span class="en">— licence</span></dt><dd>ce que l'auteur permet de faire de son œuvre.</dd></div>
+    <div><dt>Creative Commons <span class="en">— Creative Commons</span></dt><dd>des licences qui disent l'usage permis.</dd></div>
+    <div><dt>domaine public <span class="en">— public domain</span></dt><dd>une œuvre sans condition.</dd></div>
+    <div><dt>compte <span class="en">— account</span></dt><dd>l'accès d'une personne à un service.</dd></div>
+    <div><dt>mot de passe <span class="en">— password</span></dt><dd>le secret qui ouvre un compte.</dd></div>
+    <div><dt>cybersécurité <span class="en">— cybersecurity</span></dt><dd>protéger comptes et données.</dd></div>
+    <div><dt>usurpation d'identité <span class="en">— identity theft</span></dt><dd>agir au nom d'un autre.</dd></div>
+    <div><dt>responsabilité <span class="en">— responsibility</span></dt><dd>répondre de ce qu'on a fait.</dd></div>
+    <div><dt>cyberviolence <span class="en">— cyberbullying</span></dt><dd>blesser quelqu'un en ligne.</dd></div>
+    <div><dt>capture d'écran <span class="en">— screenshot</span></dt><dd>une image de l'écran.</dd></div>
+  </dl>
+</div>
+
+<!-- loupe-images-v2 — agrandisseur d'images, règle d'or n°92. Aucune bibliothèque, aucun
+     réseau. Clic ou Entrée pour agrandir, Échap ou clic dans le fond pour
+     refermer. Le focus revient sur l'image quittée. -->
+<style>
+  /* L'agrandisseur est une COLONNE — bouton, image, légende — : la légende suit l'image dans le
+     flux, l'image reçoit une hauteur maximale calculée (ajuster()), et le fond défile si besoin. */
+  .loupe-fond{position:fixed;inset:0;background:rgba(12,14,18,.92);display:none;
+    z-index:9999;padding:1rem;box-sizing:border-box;overflow:auto;
+    flex-direction:column;align-items:center;gap:.75rem}
+  .loupe-fond[data-ouvert="oui"]{display:flex}
+  /* centré quand tout tient, sans rien couper quand ça déborde : des marges automatiques,
+     pas justify-content:center (qui rendrait le haut inaccessible au défilement) */
+  .loupe-fond > .loupe-fermer{margin-top:auto}
+  .loupe-fond > .loupe-legende{margin-bottom:auto}
+  .loupe-fond img{display:block;flex:none;max-width:100%;max-height:80vh;width:auto;height:auto;
+    box-shadow:0 0 0 1px rgba(255,255,255,.15),0 24px 60px rgba(0,0,0,.6);
+    background:#fff;border-radius:4px}
+  .loupe-legende{position:static;flex:none;margin:0;max-width:min(70ch,100%);text-align:center;
+    color:#e7e9ee;font:400 .95rem/1.4 system-ui,sans-serif}
+  .loupe-legende .loupe-aide{display:block;margin-top:.25rem;font-size:.85em;color:#b8bfcc}
+  .loupe-fermer{position:sticky;top:0;align-self:flex-end;flex:none;z-index:1;background:#1b1f27;
+    color:#e7e9ee;border:1px solid #3a4150;border-radius:6px;
+    font:600 1rem/1 system-ui,sans-serif;padding:.6rem .9rem;cursor:pointer}
+  .loupe-fermer:focus-visible,.loupe-cliquable:focus-visible{outline:3px solid #ffb300;
+    outline-offset:3px}
+  .loupe-cliquable{cursor:zoom-in}
+  @media print{.loupe-fond{display:none !important}}
+  @media (prefers-reduced-motion:no-preference){
+    .loupe-fond[data-ouvert="oui"] img{animation:loupe-ouvre .16s ease-out}
+    @keyframes loupe-ouvre{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  var fond, grande, legende, dernier = null;
+
+  function construire(){
+    fond = document.createElement("div");
+    fond.className = "loupe-fond";
+    fond.setAttribute("role", "dialog");
+    fond.setAttribute("aria-modal", "true");
+    fond.setAttribute("aria-label", "Image agrandie");
+    var bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "loupe-fermer";
+    bouton.textContent = "Fermer ✕";
+    grande = document.createElement("img");
+    grande.alt = "";
+    legende = document.createElement("p");
+    legende.className = "loupe-legende";
+    fond.appendChild(bouton); fond.appendChild(grande); fond.appendChild(legende);
+    document.body.appendChild(fond);
+    bouton.addEventListener("click", fermer);
+    fond.addEventListener("click", function(e){ if (e.target === fond) fermer(); });
+    grande.addEventListener("load", ajuster);
+    window.addEventListener("resize", ajuster);
+  }
+
+  // La légende affichée : la figcaption VISIBLE de la figure si elle existe ; sinon le
+  // texte alternatif, réduit à sa première phrase s'il dépasse deux lignes. L'alt complet
+  // reste sur l'image agrandie, pour les lecteurs d'écran.
+  function poserLegende(el, texteAlt){
+    var fig = el.closest("figure");
+    var cap = fig ? fig.querySelector("figcaption") : null;
+    var visible = cap && cap.getClientRects().length && cap.textContent.trim();
+    legende.textContent = "";
+    var texte = visible ? cap.textContent.replace(/\s+/g, " ").trim() : (texteAlt || "");
+    texte = texte.replace(/\s*\(clique[^()]*agrandir\)/gi, "").trim();   // l'image est déjà agrandie
+    var corps = document.createElement("span");
+    corps.textContent = texte;
+    var aide = document.createElement("span");
+    aide.className = "loupe-aide";
+    aide.textContent = "Échap pour refermer";
+    if (texte) legende.appendChild(corps);
+    legende.appendChild(aide);
+    if (!visible && texte) {
+      var ligne = parseFloat(getComputedStyle(legende).lineHeight) || 20;
+      if (corps.getBoundingClientRect().height > 2 * ligne + 1) {
+        var m = texte.match(/^[\s\S]*?[.!?…](?=\s|$)/);
+        if (m && m[0].length < texte.length) corps.textContent = m[0];
+      }
+    }
+  }
+
+  // L'image reçoit la place qui reste : hauteur du fond, moins le bouton, la légende,
+  // les marges et les espacements — jamais moins de 40 % de l'écran ; au-delà, le fond défile.
+  function ajuster(){
+    if (!fond || !fond.getAttribute("data-ouvert")) return;
+    var st = getComputedStyle(fond);
+    var ecart = parseFloat(st.rowGap) || 0;
+    var reste = fond.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom)
+              - fond.querySelector(".loupe-fermer").offsetHeight - legende.offsetHeight - 2 * ecart;
+    grande.style.maxHeight = Math.max(reste, 0.4 * window.innerHeight) + "px";
+  }
+
+  function montrer(el, texteAlt){
+    fond.setAttribute("data-ouvert", "oui");
+    fond.scrollTop = 0;
+    poserLegende(el, texteAlt);
+    ajuster();
+    fond.querySelector(".loupe-fermer").focus();
+  }
+
+  function ouvrir(img){
+    if (!fond) construire();
+    dernier = img;
+    grande.style.background = "";
+    grande.src = img.currentSrc || img.src;
+    grande.alt = img.alt || "";
+    montrer(img, img.alt);
+  }
+
+  function fermer(){
+    if (!fond) return;
+    fond.removeAttribute("data-ouvert");
+    grande.removeAttribute("src");
+    grande.style.maxHeight = "";
+    if (dernier) { dernier.focus(); dernier = null; }
+  }
+
+  document.addEventListener("keydown", function(e){
+    if (!fond || !fond.getAttribute("data-ouvert")) return;
+    if (e.key === "Escape") fermer();
+    // la fenêtre garde le focus : Tab ne repart pas derrière elle (audit du 17/11/2026)
+    else if (e.key === "Tab") { e.preventDefault(); fond.querySelector(".loupe-fermer").focus(); }
+  });
+
+  // Les schémas du dépôt sont souvent des SVG écrits directement dans la page, et leurs
+  // couleurs et leur police viennent de la feuille de style de la PAGE. Sérialisé seul, le
+  // dessin les perdrait (formes noires, police par défaut, texte qui déborde) : on recopie
+  // donc sur la copie les propriétés CALCULÉES de chaque élément, on y ajoute les dégradés
+  // et marqueurs définis ailleurs dans la page, et l'image reçoit le fond du schéma.
+  var PROPRIETES = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity",
+    "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
+    "opacity", "visibility", "display", "color", "font-family", "font-size", "font-weight", "font-style",
+    "font-variant-numeric", "letter-spacing", "word-spacing", "text-anchor", "dominant-baseline",
+    "baseline-shift", "text-decoration", "white-space", "paint-order", "stop-color", "stop-opacity",
+    "marker-start", "marker-mid", "marker-end", "clip-path", "mask", "filter"];
+  // Une transformation posée par la feuille de style (pas par l'attribut transform, que la
+  // copie garde déjà) : on la recopie avec son origine.
+  var TRANSFORMATION = ["transform", "transform-origin", "transform-box"];
+
+  function figer(source, copie){
+    var a = [source].concat([].slice.call(source.querySelectorAll("*")));
+    var b = [copie].concat([].slice.call(copie.querySelectorAll("*")));
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      var cs = getComputedStyle(a[i]), decl = [], k, v;
+      for (k = 0; k < PROPRIETES.length; k++) {
+        v = cs.getPropertyValue(PROPRIETES[k]);
+        if (v) decl.push(PROPRIETES[k] + ":" + v);
+      }
+      if (i > 0 && !a[i].hasAttribute("transform") && cs.getPropertyValue("transform") &&
+          cs.getPropertyValue("transform") !== "none") {
+        for (k = 0; k < TRANSFORMATION.length; k++) decl.push(TRANSFORMATION[k] + ":" + cs.getPropertyValue(TRANSFORMATION[k]));
+      }
+      var deja = b[i].getAttribute("style");
+      b[i].setAttribute("style", decl.join(";") + (deja ? ";" + deja : ""));
+    }
+  }
+
+  // Un dégradé ou un marqueur appelé par url(#…) mais défini hors du dessin : on le recopie dedans.
+  function rapatrier(copie){
+    var defs = null, faits = {}, tour = 0, trouve = true;
+    while (trouve && tour++ < 4) {
+      trouve = false;
+      var refs = (new XMLSerializer().serializeToString(copie).match(/url\((?:&quot;|["'])?#([^"')&]+)/g) || [])
+        .concat(new XMLSerializer().serializeToString(copie).match(/href="#[^"]+"/g) || []);
+      refs.forEach(function(r){
+        var id = r.replace(/^url\((?:&quot;|["'])?#/, "").replace(/^href="#/, "").replace(/"$/, "");
+        if (faits[id] || copie.querySelector("[id='" + id.replace(/'/g, "") + "']")) return;
+        faits[id] = true;
+        var el = document.getElementById(id);
+        if (!el || !el.closest("svg")) return;
+        if (!defs) { defs = document.createElementNS("http://www.w3.org/2000/svg", "defs"); copie.insertBefore(defs, copie.firstChild); }
+        var c = el.cloneNode(true); figer(el, c); defs.appendChild(c); trouve = true;
+      });
+    }
+  }
+
+  // Le fond sur lequel le schéma est dessiné : le sien, sinon celui du premier parent opaque.
+  function fondDe(el){
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var c = getComputedStyle(e).backgroundColor, m = c.match(/rgba?\(([^)]+)\)/);
+      if (m) { var p = m[1].split(","); if (p.length < 4 || parseFloat(p[3]) > 0) return c; }
+      else if (c && c !== "transparent") return c;
+    }
+    return "#fff";
+  }
+
+  function ouvrirSvg(svg){
+    if (!fond) construire();
+    dernier = svg;
+    var copie = svg.cloneNode(true);
+    copie.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    figer(svg, copie);
+    rapatrier(copie);
+    copie.style.background = "transparent";
+    // Une taille propre au dessin (sans elle, une image SVG n'a que 300 × 150 px à offrir) :
+    // celle de la viewBox, agrandie ; le CSS de la loupe la ramène à l'écran.
+    var vb = svg.viewBox && svg.viewBox.baseVal, boite = svg.getBoundingClientRect();
+    var w = vb && vb.width ? vb.width : boite.width, h = vb && vb.height ? vb.height : boite.height;
+    if (!(vb && vb.width) && w && h) copie.setAttribute("viewBox", "0 0 " + w + " " + h);
+    var k = w ? Math.max(1, 1600 / w) : 1;
+    if (w && h) { copie.setAttribute("width", Math.round(w * k)); copie.setAttribute("height", Math.round(h * k)); }
+    var texte = new XMLSerializer().serializeToString(copie);
+    grande.style.background = fondDe(svg);
+    grande.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(texte);
+    var titre = svg.querySelector("title");
+    var mot = titre ? titre.textContent : (svg.getAttribute("aria-label") || "");
+    grande.alt = mot;
+    montrer(svg, mot);
+  }
+
+  function armerSvg(){
+    var dessins = document.querySelectorAll("svg");
+    for (var i = 0; i < dessins.length; i++) {
+      var svg = dessins[i];
+      if (svg.closest(".loupe-fond")) continue;
+      if (svg.dataset.loupe === "non") continue;
+      // Une icône de 20 px n'a pas besoin d'être agrandie : seuls les
+      // schémas, ceux qu'on doit LIRE, sont concernés.
+      var boite = svg.getBoundingClientRect();
+      if (boite.width < 120 || boite.height < 90) continue;
+      svg.classList.add("loupe-cliquable");
+      svg.setAttribute("tabindex", "0");
+      // une commande s'annonce comme une commande (audit du 17/11/2026) : « Agrandir », puis ce que montre le schéma
+      var nomSvg = svg.getAttribute("aria-label") || (svg.querySelector("title") ? svg.querySelector("title").textContent : "");
+      // un schéma qui porte du texte visible reste une image : un bouton doit contenir dans son nom le texte qu'il
+      // montre (WCAG 2.5.3, axe « label-content-name-mismatch ») ; « Agrandir le schéma : … » dit déjà la commande
+      svg.setAttribute("role", svg.querySelector("text") ? "img" : "button");
+      svg.setAttribute("aria-label", nomSvg ? "Agrandir le schéma : " + nomSvg.trim() : "Agrandir le schéma");
+      svg.addEventListener("click", function(){ ouvrirSvg(this); });
+      svg.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirSvg(this); }
+      });
+    }
+  }
+
+  function armer(){
+    armerSvg();
+    var images = document.querySelectorAll("img");
+    for (var i = 0; i < images.length; i++) {
+      var img = images[i];
+      if (img.closest(".loupe-fond")) continue;
+      if (img.dataset.loupe === "non") continue;      // opt-out explicite
+      img.classList.add("loupe-cliquable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (!img.getAttribute("title")) {
+        img.setAttribute("title", "Cliquer pour agrandir");
+      }
+      img.addEventListener("click", function(){ ouvrir(this); });
+      img.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(this); }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", armer);
+  } else {
+    armer();
+  }
+})();
+</script>
 </main>
-<footer>Synthèse élève — 5e_C1.5 + 5e_C1.6. Programme 2024, Thème 1.<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
+<footer><style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
 <!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
