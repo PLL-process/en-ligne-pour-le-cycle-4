@@ -43067,3 +43067,42 @@ modèle octet pour octet (la copie de travail rendue ensuite) ; l'établi a fabr
 - **Contrôle dans le parcours réel.** À 390 px, en mode essentiel ou mission s’il existe, hors ligne et sur papier lorsque ce parcours est prévu : vérifier que consigne et schéma sont dans le même exercice et lisibles sans défilement horizontal. L’ordre visuel suit le geste demandé ; les flèches indiquent le sens, Oui/Non sont lisibles et les retours ne traversent pas les blocs. Ne pas compter les rappels, les corrigés seuls ni un lien sortant comme support de l’exercice.
 
 La n°385 ne remplace ni la clé 4 (une question donne son contexte) ni la clé 8 (on montre au lieu d’ajouter du texte) : elle fixe où l’élève travaille une représentation et ce qui doit rester à compléter. Le [registre d’audit](docs/chantiers/AUDIT_ALGORIGRAMMES_AU_PIED_DE_LA_CONSIGNE.md) distingue les exercices conformes, les écarts corrigés et les cas encore à vérifier.
+
+## 09/12/2026 — Synthèses de 5e_C1.3 et 5e_C1.5 réécrites au modèle du skill, sur deux pages (n°316, thème 1)
+
+**Pourquoi.** Fin du chantier « Synthèses sur deux pages » (#1127, #1137, #1145) : ces deux synthèses tenaient en deux
+pages grâce à un bloc d'impression posé le 05/12/2026, mais gardaient un gabarit plus ancien (des cartes, des encadrés),
+sans carte « Ce que je dois retenir », sans exemple de la séquence ni piège par partie. Pascal, le 05/12/2026 à 19 h 43,
+sur la question posée en fin de #1145 : « Tu as carte blanche », puis « Fais les changements nécessaires ».
+
+**Le geste.** Les deux pages prennent la forme du pilote `5e_C1.1` (skill `synthese-vulgarisee`) et sa feuille de style
+(palette commune, impression en 8,6 points, interligne 1,32) : les blocs d'impression du 05/12/2026 disparaissent avec
+l'ancien gabarit. En tête, la carte : la question, « Ce que dit le programme » mot pour mot, l'image de la situation,
+une carte par partie. Puis, par partie : le titre-question, l'exemple de la séquence en cases, « À retenir », le piège ;
+un seul lexique français-anglais à la fin. Les blocs communs (mode mission, sigles, réseau n°384, licence) sont gardés
+tels quels ; la loupe (n°92) est celle des autres synthèses.
+- `5e_C1.3` (Hangzhou, les vélos partagés) : six parties, dans l'ordre de l'ancienne page. La partie 1 reste « Donnée
+  et information » : la séquence `5e_C1.5` y renvoie (`#partie-1`). Puis le système d'information (une location, en
+  quatre étapes), l'extension d'un fichier, le rangement (les quatre dossiers et la règle
+  `AAAA-MM-JJ_type_contenu_version.ext`), trier et filtrer (les deux cas limites, « ≥ 3 » et « < 35 % »), sauvegarder.
+  Le tableau « Mes preuves CRCN » devient une ligne de « Ce que dit le programme » (1.2 et 1.3, niveau 2 : la preuve,
+  c'est la trace) ; les six « erreurs fréquentes » sont devenues des pièges ou des cases. Vingt-deux mots au lexique.
+- `5e_C1.5` (le compte du club) : sept parties : les métadonnées, la combinaison des indices, le droit et la
+  discrétion, les licences, le mot de passe partagé, la responsabilité, le contenu qui blesse (et « publier n'est pas
+  réversible »). Les ancres `#combinaison` et `#mot-de-passe-dit`, visées par la séquence `4e_C1.4`, restent sur leur
+  partie. Les cinq rôles de la partie 6 tiennent sur une rangée (`.chaine.cinq`, comme dans `5e_C7.3`). Dix-neuf mots.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait sans toucher au reste) : réécrire plutôt que
+garder les blocs d'impression, puisque le skill fait de cette forme la règle ; reprendre dans la carte l'image Canva de
+la situation déclenchante, déjà documentée (la colonne « Où » de chaque `SOURCES_MEDIAS.md` le dit) ; résumer le
+tableau CRCN en une ligne, parce que la synthèse est une fiche de révision et que la séquence garde le tableau entier.
+
+**Mesuré.** Deux pages dans les deux polices, sans titre seul en bas de page : `5e_C1.3` 93 % et 90 % (Inter), 96 % et
+84 % (Liberation Sans) ; `5e_C1.5` 94 % et 96 % (Inter), 94 % et 94 % (Liberation Sans). Les PDF regardés page à page ;
+à 390 px, rien ne défile de côté. Sur les deux pages : `controle_sigles_expliques`, `controle_unites`,
+`controle_hierarchie`, `controle_sigles`, `controle_regles_visibles`, `audit_aeration.py --strict`,
+`controle_impression.mjs` verts ; `controle_liens`, `controle_loupe`, `controle_medias` verts sur le site ; le bloc
+réseau et le bloc de lisibilité à jour ; `controle_jetons_couleurs` : les deux pages passent à la palette commune.
+
+**Touché (n°302).** Thème 1 : ces deux synthèses et la colonne « Où » de leurs deux `SOURCES_MEDIAS.md` ; ce journal,
+l'index et l'audit régénérés.
