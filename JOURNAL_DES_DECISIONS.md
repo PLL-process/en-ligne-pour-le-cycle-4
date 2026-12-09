@@ -43068,12 +43068,112 @@ modèle octet pour octet (la copie de travail rendue ensuite) ; l'établi a fabr
 
 La n°385 ne remplace ni la clé 4 (une question donne son contexte) ni la clé 8 (on montre au lieu d’ajouter du texte) : elle fixe où l’élève travaille une représentation et ce qui doit rester à compléter. Le [registre d’audit](docs/chantiers/AUDIT_ALGORIGRAMMES_AU_PIED_DE_LA_CONSIGNE.md) distingue les exercices conformes, les écarts corrigés et les cas encore à vérifier.
 
+## 09/12/2026 — Synthèses de 5e_C1.3 et 5e_C1.5 réécrites au modèle du skill, sur deux pages (n°316, thème 1)
+
+**Pourquoi.** Fin du chantier « Synthèses sur deux pages » (#1127, #1137, #1145) : ces deux synthèses tenaient en deux
+pages grâce à un bloc d'impression posé le 05/12/2026, mais gardaient un gabarit plus ancien (des cartes, des encadrés),
+sans carte « Ce que je dois retenir », sans exemple de la séquence ni piège par partie. Pascal, le 05/12/2026 à 19 h 43,
+sur la question posée en fin de #1145 : « Tu as carte blanche », puis « Fais les changements nécessaires ».
+
+**Le geste.** Les deux pages prennent la forme du pilote `5e_C1.1` (skill `synthese-vulgarisee`) et sa feuille de style
+(palette commune, impression en 8,6 points, interligne 1,32) : les blocs d'impression du 05/12/2026 disparaissent avec
+l'ancien gabarit. En tête, la carte : la question, « Ce que dit le programme » mot pour mot, l'image de la situation,
+une carte par partie. Puis, par partie : le titre-question, l'exemple de la séquence en cases, « À retenir », le piège ;
+un seul lexique français-anglais à la fin. Les blocs communs (mode mission, sigles, réseau n°384, licence) sont gardés
+tels quels ; la loupe (n°92) est celle des autres synthèses.
+- `5e_C1.3` (Hangzhou, les vélos partagés) : six parties, dans l'ordre de l'ancienne page. La partie 1 reste « Donnée
+  et information » : la séquence `5e_C1.5` y renvoie (`#partie-1`). Puis le système d'information (une location, en
+  quatre étapes), l'extension d'un fichier, le rangement (les quatre dossiers et la règle
+  `AAAA-MM-JJ_type_contenu_version.ext`), trier et filtrer (les deux cas limites, « ≥ 3 » et « < 35 % »), sauvegarder.
+  Le tableau « Mes preuves CRCN » devient une ligne de « Ce que dit le programme » (1.2 et 1.3, niveau 2 : la preuve,
+  c'est la trace) ; les six « erreurs fréquentes » sont devenues des pièges ou des cases. Vingt-deux mots au lexique.
+- `5e_C1.5` (le compte du club) : sept parties : les métadonnées, la combinaison des indices, le droit et la
+  discrétion, les licences, le mot de passe partagé, la responsabilité, le contenu qui blesse (et « publier n'est pas
+  réversible »). Les ancres `#combinaison` et `#mot-de-passe-dit`, visées par la séquence `4e_C1.4`, restent sur leur
+  partie. Les cinq rôles de la partie 6 tiennent sur une rangée (`.chaine.cinq`, comme dans `5e_C7.3`). Dix-neuf mots.
+
+**Décisions prises sur la carte blanche du 05/12/2026** (chacune se défait sans toucher au reste) : réécrire plutôt que
+garder les blocs d'impression, puisque le skill fait de cette forme la règle ; reprendre dans la carte l'image Canva de
+la situation déclenchante, déjà documentée (la colonne « Où » de chaque `SOURCES_MEDIAS.md` le dit) ; résumer le
+tableau CRCN en une ligne, parce que la synthèse est une fiche de révision et que la séquence garde le tableau entier.
+
+**Mesuré.** Deux pages dans les deux polices, sans titre seul en bas de page : `5e_C1.3` 93 % et 90 % (Inter), 96 % et
+84 % (Liberation Sans) ; `5e_C1.5` 94 % et 96 % (Inter), 94 % et 94 % (Liberation Sans). Les PDF regardés page à page ;
+à 390 px, rien ne défile de côté. Sur les deux pages : `controle_sigles_expliques`, `controle_unites`,
+`controle_hierarchie`, `controle_sigles`, `controle_regles_visibles`, `audit_aeration.py --strict`,
+`controle_impression.mjs` verts ; `controle_liens`, `controle_loupe`, `controle_medias` verts sur le site ; le bloc
+réseau et le bloc de lisibilité à jour ; `controle_jetons_couleurs` : les deux pages passent à la palette commune.
+
+**Touché (n°302).** Thème 1 : ces deux synthèses et la colonne « Où » de leurs deux `SOURCES_MEDIAS.md` ; ce journal,
+l'index et l'audit régénérés.
+
+## 09/12/2026 — Le relais 3D du 08/12 inscrit au journal, et la n°384 rattrapée sur deux pages (transversal : `_ressources-communes/hors-ligne/` ; deux pages du thème 2, en 5e_C4.1 et 3e_C6.2)
+
+**Pourquoi.** Pascal, 09/12 à 14 h 06 : « Vérifie les livraisons, les tests et la passation pour Claude avant de
+commencer. […] Vérifie si la tâche a déjà été faite par ChatGPT. » Le 08/12, à la demande de Pascal, la session
+« Sentinelle du Continuum » (branches `dot/…`) a repris les vues 3D n°2 à 7 du suivi de l'audit « Ultra-premium total »
+que la session Claude du 05/12 avait réservées : jardin (#1176), lampadaire (#1177), mBot2 (#1175), station (#1174),
+Hangzhou (#1173), Pékin (#1172), planche de coupes des composants (#1178) ; liens #1179 à #1181 ; coupes refaites
+#1183 et #1185 ; suivi #1182 et #1184. Le relais était consigné dans `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`,
+pas dans ce journal, qui fait foi (n°10) : cette entrée le consigne.
+
+**Vérifié le 09/12 (bancs relancés sur `main`).** Les sept bancs 3D : 45/45 Pékin, 45/45 Hangzhou, 35/35 station, 47/47
+composants, 45/45 lampadaire, 35/35 mBot2, 35/35 jardin — 287 sur 287, le compte annoncé ; TP mBot2 104/104 ; éditeur
+Python 76/76 ; presse-papier CAO 52/52 ; garde `perimetre` verte sur les quatorze PR ; site déployé. Les brouillons
+Claude du 05/12 (le jardin, jamais poussé) sont abandonnés : la vue publiée est celle de #1176. L'éditeur Python pas à pas
+(n°8 du suivi) n'a été fait par personne : l'éditeur n'a pas changé depuis le 04/12.
+
+**Écart trouvé et corrigé : la n°384.** `controle_site_garde.py` comptait trois refus : deux pages arrivées après le
+05/12 sans le bloc « réseau » — `5e_C4.1/atelier_coupes_composants.html` (#1178) et
+`3e_C6.2/atelier_toulouse_algorigrammes.html` (#1160) — et la liste des fichiers à garder
+(`_ressources-communes/hors-ligne/fichiers.json`) sans les 21 fichiers des nouvelles vues 3D : « 📥 Garder cette
+séquence » n'aurait pas gardé les modèles. `poser.py --tout` les pose ; 419 pages sur 419 à jour, zéro refus ; le banc
+des composants redonne 47/47 avec le bloc.
+
+**Touché (n°302).** Les deux pages (le bloc n°384 seulement), `fichiers.json`, ce journal.
+
+## 09/12/2026 — Skill `bible-cinema` : les 424 techniques de la bible Melies, réécrites pour nos films ; veille @0xCarrera remise en paquets (transversal : `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+**D'où ça vient.** Pascal, le 05/12/2026, donne la bible de cinéma de Melies (`melies.co/cinematic-techniques` : caméra,
+lumière, temps, montage, looks ; 424 fiches) : « Il faudrait que tu aies toutes ces techniques et tout ce que ce site
+t'offre comme skill. Crée-les tous. » Puis un compte X : « Analyse ce compte et installe automatiquement les meilleurs
+dépôts, crée aussi des skills. Si tu vois autre chose de profitable pour les séquences […] fais-le automatiquement. »
+Et : « Tu peux chercher ce que tu ne trouves pas ailleurs. »
+
+**Ce qui est fait.**
+- **`bible-cinema`**, skill du dépôt : un `SKILL.md` d'entrée et treize fichiers de référence, un par famille Melies
+  (86 mouvements de caméra, 25 valeurs de plan, 19 angles, 41 lumières, 32 compositions, 17 optiques, 19 couleurs,
+  21 jeux sur le temps, 57 effets, 23 montages, 13 atmosphères, 27 genres, 44 looks viraux). Chaque fiche : nom français,
+  nom anglais, identifiant Melies, définition, effet, prompt en anglais, 🎓 usage en technologie, ⚠ à éviter devant des
+  élèves. L'entrée donne la grammaire d'un film d'explication en cinq temps (situer, approcher, nommer, expliquer,
+  conclure), une palette « ce qu'on veut montrer → la technique », la formule d'un prompt vidéo, et la traduction des
+  techniques en SVG/GSAP, Remotion, Blender et three.js. Les trois skills de film (`remotion-…`, `motion-canvas-…`,
+  `blender-visualisation-…`) y renvoient d'une ligne.
+- **Aucun texte de Melies n'est recopié** : l'inventaire (noms, familles) est le leur, les définitions sont écrites ici
+  (n°321). Les fiches Melies restent citées par leur lien pour leurs extraits vidéo et leurs exemples de films.
+- **Veille @0xCarrera** (le lien donné, @0xCarrer, mène à un compte qui n'existe pas ; le bon est @0xCarrera) : 64 dépôts
+  vérifiés, 35 clonés en lecture seule, aucun code exécuté. Neuf skills tiers remis en paquets `.skill` pour le compte de
+  Pascal, hors du dépôt comme le 26/11 : `cinematic-film`, `hyperframes`, `hyperframes-cli` (télémétrie et rapports coupés
+  par l'adaptation), six skills Blender d'EL4CTEO. Le détail des choix et des refus est au registre (`SKILLS_AUDIT.md`).
+
+**Vérifications.** Couverture contrôlée par script contre l'inventaire Melies relevé le 05/12/2026 : **424 / 424**,
+13 familles conformes (aucun manque, aucun doublon, compte du titre = compte des fiches). Paquets : un seul `SKILL.md` à
+la racine de chacun ; `PROVENANCE.md` avec commit et empreinte SHA-256 de chaque fichier d'origine.
+
+**Limites.** Deux fiches Melies n'ont pas pu être lues le 09/12 (erreur du serveur) : *Lost in a Book* et *Magazine*,
+décrites d'après leur nom et marquées « à vérifier ». Le skill n'a encore dirigé aucun film : « À EXERCER » au registre.
+Les installations sur le PC de Pascal (rembg, earshot, désactivation de la télémétrie HyperFrames, copie des skills dans
+Claude Code) n'ont pas été faites : la session a perdu le lien avec le PC le 05/12 au soir. Les paquets s'ajoutent au
+compte par Pascal ; cette entrée ne dit pas qu'il l'a fait.
+
+**Thème par thème** (n°302) : aucun thème touché — skills, registre et journal seulement.
+
 ## 09/12/2026 — Veille : ce que la voix lirait mal, la clé des réponses sans motif, la question au positif (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
 
 Veille de l'audit hebdomadaire (celui du dimanche 06/12, rejoué ce mercredi — voir l'entrée « Audit hebdomadaire »),
 sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce qui sera nécessaire à
-l'avenir ». Six requêtes, neuf dépôts clonés en lecture seule, aucun code tiers exécuté ; les verdicts sont dans le
-rapport d'audit du jour (`docs/audits/RAPPORT_AUDIT_2026-12-09.md`, section « Veille »), à reporter dans `SKILLS_AUDIT.md`. **Trois idées installées, réécrites de zéro, chacune en mesure (en essai), aucune
+l'avenir ». Six requêtes, neuf dépôts clonés en lecture seule, aucun code tiers exécuté ; le registre
+`SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Trois idées installées, réécrites de zéro, chacune en mesure (en essai), aucune
 page élève touchée** :
 
 1. **Ce que la voix lirait mal** (`_outils/voix_consignes/relire_dit.py`, banc `tests_relire_dit.py` : 14 cas verts).
@@ -43118,6 +43218,5 @@ aucune page élève n'est modifiée, aucune régénération.
 `_outils/controle_cle_reponses.py` et `_outils/tests_controle_cle_reponses.py` (créés), `_outils/rapport_audit.py` (la
 mesure dans sa liste), `_outils/controle_question_seule.py`
 et `_outils/tests_controle_question_seule.py`, les skills `voix-consignes`, `question-qui-se-lit-seule`,
-`eleve-qui-ne-lit-pas`, `controle-qualite-lot`, ce journal. **En attente** : la ligne « Veille du 09/12/2026 » de
-`SKILLS_AUDIT.md` — le registre est réservé par la session « Bible cinéma » (PR #1188, ouverte) ; elle se pose après sa
-fusion (n°383 : on ne touche pas un fichier qu'une autre session tient). Les verdicts sont dans le rapport d'audit du jour.
+`eleve-qui-ne-lit-pas`, `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 09/12/2026 », posée après la
+fusion de #1188 qui tenait le registre — n°383), ce journal.
