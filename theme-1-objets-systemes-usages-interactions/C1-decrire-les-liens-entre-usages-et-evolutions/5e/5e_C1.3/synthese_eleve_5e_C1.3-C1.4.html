@@ -3,20 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Synthèse élève — 5e_C1.3-C1.4</title>
+<title>Synthèse élève — Hangzhou, les données d'un service de vélos partagés (5e_C1.3 et C1.4)</title>
 <style>
-:root{--bg:#f4f7fb;--ink:#17243b;--card:#fff;--line:#9fb3cb;--accent:#155e75;--ok:#176b45}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.55}.page{max-width:950px;margin:auto;padding:22px}h1,h2{color:var(--accent)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.retenir{border-left:7px solid var(--ok)}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}code{background:#e8eef5;padding:.1rem .3rem;border-radius:.25rem;overflow-wrap:anywhere}a{color:var(--accent)}@media(max-width:700px){.grid{grid-template-columns:1fr}.page{padding:12px}}@media print{body{background:#fff}.card{break-inside:avoid}.page{padding:0}}
-#navharm{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0}#navharm a{padding:5px 11px;border:1.5px solid #b9cbe4;border-radius:999px;background:#f0f7ff;color:#1d4e89;font-size:.88em;text-decoration:none;line-height:1.2}#navharm a:hover{border-color:#1d4e89}@media print{#navharm{display:none}}
+  :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;
+        --text:#e4eaf5;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b;--err:#ff7b88}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);margin:0;padding:14px 18px 40px;line-height:1.5;font-size:.95em;
+       font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif}
+  .page{max-width:860px;margin:0 auto}
+  h1{font-size:1.35em;color:var(--title);text-align:center;margin:8px 0 2px}
+  .pb{text-align:center;color:var(--warn);font-weight:600;font-size:.95em;margin:4px 0 14px}
+  h2{font-size:1.05em;color:var(--head);margin:14px 0 8px;border-bottom:1px solid var(--border);padding-bottom:4px}
+  h3{font-size:.95em;color:var(--sub);margin:12px 0 4px}
+  .bloc{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+  .schema{width:100%;border:1px solid var(--border);border-radius:10px;background:#050f24;margin:6px 0}
+  ul,ol{margin:4px 0;padding-left:22px}li{margin:4px 0}
+  code{font-family:ui-monospace,Consolas,monospace;background:#08132c;padding:1px 6px;border-radius:5px;font-size:.9em}
+  table{width:100%;border-collapse:collapse;margin:6px 0}
+  th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--sub);font-size:.9em}
+  .toolbar{text-align:center;margin:10px 0}
+  .btn{background:#1d4e89;color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:600}
+  a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+  #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;padding:7px 12px;background:rgba(5,15,36,.93);border-bottom:1px solid #274a8a;margin:-14px -18px 12px}
+  /* règle n°304 : un lien de rattrapage arrive sur ce titre ; la barre collante (47 px) ne doit pas le recouvrir */
+  h2[id]{scroll-margin-top:60px}
+  #navharm a{padding:5px 14px;border:1.5px solid #274a8a;border-radius:999px;background:#0d2347;color:#9bbefc;font-size:.92em;text-decoration:none}
+
+  /* ══ Règle d'or n°316 — la synthèse se lit seule, par un élève de 6e ══ */
+  /* Une couleur par notion, la même partout : la donnée en jaune, l'information en vert. */
+  .d{color:var(--warn);font-weight:600}.i{color:var(--ok);font-weight:600}
+  /* La carte « Ce que je dois retenir » */
+  .carte{border:2px solid var(--warn);border-radius:14px;padding:14px 16px;margin:0 0 18px;background:var(--panel2)}
+  .carte h2{border:none;color:var(--warn);text-align:center;margin:0 0 4px;font-size:1.15em}
+  .question{text-align:center;font-size:1.05em;font-weight:600;margin:0 0 10px}
+  .programme{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);
+             padding:6px 0;margin:0 0 12px}
+  .programme b{color:var(--text)}
+  .programme ul{margin:2px 0;padding-left:18px}.programme li{margin:1px 0}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .cartes a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1.5px solid var(--border);
+            border-radius:10px;padding:9px 12px}
+  .cartes a:hover{border-color:var(--hl)}
+  .cartes .q{display:block;color:var(--hl);font-weight:600;margin-bottom:3px}
+  .cartes .r{display:block;font-size:.92em}
+  /* L'objet en image (Pascal, 29/10/2026 : « une illustration permet d'avoir une vision plus synthétique de l'objet ») :
+     à droite du programme, dans la carte ; dessous sur un téléphone. */
+  .tete{display:flex;gap:14px;align-items:stretch;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin:0 0 12px}
+  .tete .programme{flex:1;border:none;margin:0}
+  .objet{flex:0 0 26%;margin:6px 0;display:flex;flex-direction:column}
+  .objet img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+  .objet figcaption{font-size:.78em;color:var(--sub);margin-top:2px;line-height:1.25}
+  @media (max-width:600px){.tete{flex-direction:column}.objet{flex-basis:auto}.objet img{aspect-ratio:3/2;flex:none}}
+  /* Une partie (format 2 pages A4, décision de Pascal du 29/10/2026) : la question, l'exemple de la séquence en
+     deux lignes, l'encadré « À retenir », le piège en une ligne ; tous les mots dans un seul lexique, à la fin. */
+  .retenir{border:2px solid var(--ok);border-radius:10px;padding:8px 12px;margin:10px 0;background:#0d3320}
+  .piege{border-left:4px solid var(--err);padding:4px 12px;margin:10px 0;background:#2a1220;border-radius:0 8px 8px 0}
+  .chaine{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0;break-inside:avoid}
+  .chaine div{flex:1 1 170px;border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--panel2)}
+  .chaine b{display:block}
+  .chaine code{white-space:nowrap} /* un nom de fichier ne se coupe pas : la case passe à la ligne entière */
+  /* Les petits schémas en cases : une case par principe, par valeur, par règle ou par étape ; le bord dit le verdict. */
+  .chaine div.ok{border-color:var(--ok)}.chaine div.ko{border-color:var(--err)}
+  .chaine.etapes div{position:relative}
+  .chaine.etapes div+div::before{content:"➜";position:absolute;left:-10px;top:38%;font-size:10px;color:var(--sub)}
+  @media (max-width:600px){.chaine.etapes div+div::before{display:none}}
+  ul.serre li{margin:1px 0}
+  .vert{color:var(--ok)}.rouge{color:var(--err)}
+  .en{color:var(--sub);font-style:italic;font-weight:400}
+  /* Le lexique en colonnes (et non en grille) : une définition longue ne laisse pas de trou à côté d'elle. */
+  dl.lexique{columns:2 300px;column-gap:18px;margin:6px 0}
+  dl.lexique div{break-inside:avoid;margin-bottom:5px}
+  dl.lexique dt{color:var(--hl);font-weight:600;display:inline}
+  dl.lexique dd{display:inline;margin:0}
+  dl.lexique dd::before{content:" : "}
+
+  @media print{body{background:#fff;color:#111;font-size:8.6pt;line-height:1.32;padding:0}.bloc,.carte{background:#fff;border-color:#999}
+    h1,h2,h3,.pb,.cartes .q{color:#111}.toolbar,#navharm{display:none}.page{max-width:none}code{background:#eee}a{color:#111}
+    /* Impression sans blanc (29/10/2026, demande de Pascal) : pas de saut de page forcé ; un titre reste collé à ce qui
+       le suit ; un schéma ne laisse pas son titre en bas de page. */
+    h1,h2,h3,.pb,.question{break-after:avoid;page-break-after:avoid}
+    .schema,table,.chaine{break-before:avoid;page-break-before:avoid}
+    p,li,dd{orphans:3;widows:3}
+    .cartes a,.retenir,.piege,.chaine div{background:#fff;color:#111}
+    .chaine div.ok{border-color:#2d7a4a}.chaine div.ko{border-color:#b3261e}
+    .retenir{border-color:#2d7a4a}.piege{border-left-color:#b3261e}
+    .d{color:#8a5a00}.i{color:#1d6b38}.vert{color:#1d6b38}.rouge{color:#b3261e}
+    .carte h2{color:#8a5a00}.programme,.programme b,.en,th,dl.lexique dt{color:#222}
+    .bloc{break-inside:auto;padding:5px 10px;margin-bottom:6px}
+    .schema{width:60%;display:block;margin:4px auto}
+    h2{margin:6px 0 4px}h3{margin:6px 0 2px}p{margin:4px 0}
+    .retenir,.piege{padding:3px 8px;margin:4px 0}
+    table{margin:3px 0}th,td{padding:2px 6px}.chaine{gap:6px;margin:4px 0}.chaine div{padding:3px 8px}
+    .carte{padding:8px 12px;margin-bottom:8px}.programme{margin-bottom:6px;padding:3px 0}.cartes{gap:6px}.cartes a{padding:4px 9px}
+    .cartes .q{margin-bottom:1px}
+    .pb{display:none}h1{margin:0 0 4px}
+    .tete{margin-bottom:6px}.tete .programme{padding:3px 0}.objet{margin:3px 0}.objet figcaption{color:#222}
+    dl.lexique{columns:2;column-gap:14px;font-size:.95em}dl.lexique div{margin-bottom:1px}}
+
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
-  .card code{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
-/* — impression sur deux pages A4 (n°316, 05/12/2026) : moins de vide autour des cartes, le texte garde sa taille — */
-  body{line-height:1.4}
-  h1{margin:.2em 0 .3em}
-  h2{margin:.1em 0 .35em}
-  .card{padding:9px 13px;margin:8px 0}
-  .grid{gap:8px}
-  .card p{margin:.35em 0}
+  .bloc code,.schema{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
 }
 
   /* ── Règle d'or n°303 — un lien se lit ───────────────────────────
@@ -25,7 +112,7 @@
      `a:visited` est écrit parce qu'il ne se MESURE pas : les navigateurs
      refusent de révéler l'état visité. Sans cette ligne, le lien redevient
      violet après le premier clic — illisible sur fond sombre. */
-  a,a:where(:visited){color:var(--accent)}
+  a,a:where(:visited){color:var(--hl)}
   @media print{
     a,a:visited{color:#00309e!important}
     a.btn,a.button,a.bouton{color:#00309e!important;background:#fff!important;border:1px solid #00309e!important}
@@ -33,6 +120,15 @@
 
 /* ══ Filet mobile (règle d'or n°135, volet débordement) ══ */
 @media(max-width:680px){table{display:block;overflow-x:auto}}
+
+  /* Revenir à la carte (Pascal, 29/10/2026 : « je ne peux pas revenir à la synthèse ») : chaque partie porte, en
+     haut à droite, un lien vers la carte « Ce que je dois retenir » ; la barre de navigation collée en haut ne
+     recouvre plus le titre visé par un lien. Rien de tout cela ne s'imprime. */
+  .retour-carte{float:right;font-size:.82em;margin:1px 0 0 10px;padding:1px 10px;border:1.5px solid var(--border);
+                border-radius:999px;text-decoration:none;white-space:nowrap}
+  .retour-carte:hover,.retour-carte:focus-visible{border-color:var(--hl)}
+  #carte-titre,[id^="partie-"]{scroll-margin-top:64px}
+  @media print{.retour-carte{display:none}}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
@@ -1321,24 +1417,457 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}</style>
 <!-- lisibilite-ecran : fin -->
 </head>
 <body>
-<nav id="navharm" aria-label="Navigation du site">
-  <a href="../../../../index.html">&#8962; Accueil</a>
-  <a href="sequence_C1.3-C1.4_SI_gestion_donnees.html">&#8592; La séquence</a>
-  <a href="qcm_systemes_information_donnees.html">&#129504; Le QCM</a>
-</nav>
+<nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_C1.3-C1.4_SI_gestion_donnees.html">← Séquence</a><a href="qcm_systemes_information_donnees.html">🧠 Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr></a></nav>
 <main class="page">
-<h1>🗂️ Synthèse élève — Système d’information et gestion des données</h1>
-<p><strong>Niveau :</strong> 5e · <strong>Compétences :</strong> 5e_C1.3 et 5e_C1.4</p>
-<section class="card retenir"><h2>À retenir</h2><p>Un <strong>système d’information</strong> associe des personnes, des règles, des données, des matériels, des logiciels et des réseaux. Il sert à <strong>collecter, traiter, stocker, transmettre et restituer</strong> des informations utiles.</p></section>
-<section class="grid"><article class="card"><h2 id="partie-1">1. Donnée et information</h2><p>Une <strong>donnée</strong> est une valeur enregistrée : identifiant, date, nombre ou pourcentage. Elle devient une <strong>information</strong> lorsqu’elle est interprétée pour répondre à une question.</p><p><strong>Exemple :</strong> « 4 incidents » est une donnée ; « le vélo V-104 doit être contrôlé en priorité » est une information.</p></article><article class="card"><h2>2. Acteurs et traitements</h2><p>Les acteurs produisent ou utilisent l’information. Les traitements vérifient, calculent, classent ou signalent.</p><p><strong>Exemple :</strong> l’application transmet une demande, le serveur vérifie la disponibilité, la base enregistre la location et le technicien consulte les alertes.</p></article><article class="card"><h2>3. Fichiers et extensions</h2><p>Un fichier possède un nom et une extension. L’extension indique son format : <code>.csv</code>, <code>.ods</code>, <code>.xlsx</code>, <code>.pdf</code>.</p><p>Renommer une extension ne convertit pas réellement le fichier.</p></article><article class="card"><h2>4. Arborescence et versions</h2><p>Une arborescence organise les dossiers et sous-dossiers. Un nom stable peut contenir la date, le contenu et la version.</p><p><strong>Exemple :</strong> <code>2026-07-25_analyse_velos_v03.ods</code>.</p></article><article class="card"><h2>5. Trier et filtrer</h2><p><strong>Trier</strong> change l’ordre des lignes. <strong>Filtrer</strong> masque temporairement les lignes qui ne respectent pas un critère. Le filtre ne supprime pas les données.</p></article><article class="card"><h2>6. Sauvegarder</h2><p>Une sauvegarde permet de réutiliser ou restaurer un fichier. Une copie locale et une copie dans un espace partagé sécurisé limitent le risque de perte sans rendre les données publiques.</p></article></section>
-<section class="card"><h2>📌 Mes preuves <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr></h2><table tabindex="0" aria-label="Mes preuves de compétences numériques (le tableau défile de côté)"><thead><tr><th>Compétence</th><th>Action observable</th><th>Trace à remettre</th></tr></thead><tbody><tr><td>CRCN 1.2 — Gérer des données, niveau 2</td><td>Créer l’arborescence, renommer et déplacer les fichiers, sauvegarder dans deux espaces.</td><td>Capture de l’arborescence et archive ZIP.</td></tr><tr><td>CRCN 1.3 — Traiter des données, niveau 2</td><td>Ajouter une colonne, saisir un statut, trier et filtrer le tableau.</td><td>Fichier ODS/XLSX transformé et PDF du résultat filtré.</td></tr></tbody></table><p><strong>Important :</strong> utiliser un ordinateur ne suffit pas. La compétence est prouvée par l’action réalisée et la trace produite.</p></section>
-<section class="card"><h2>Méthode en six étapes</h2><ol><li>Conserver les données originales.</li><li>Créer une arborescence claire.</li><li>Nommer les fichiers de manière stable.</li><li>Travailler sur une copie.</li><li>Trier et filtrer sans supprimer les données.</li><li>Exporter puis sauvegarder les résultats.</li></ol></section>
-<section class="card"><h2>Erreurs fréquentes</h2><ul><li>réduire le système d’information à un ordinateur ;</li><li>confondre donnée brute et information interprétée ;</li><li>utiliser des dossiers « divers », « nouveau » ou « final » ;</li><li>modifier l’unique fichier original ;</li><li>supprimer les lignes au lieu de les filtrer ;</li><li>publier des données qui n’étaient pas nécessaires.</li></ul></section>
-<p><a href="sequence_C1.3-C1.4_SI_gestion_donnees.html">← Revenir à la séquence</a> · <a href="qcm_systemes_information_donnees.html">Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> →</a></p>
+<h1>🗂️ Synthèse élève — Hangzhou&nbsp;: les données d'un service de vélos partagés</h1>
+<p class="pb">Comprendre le système, ranger les fichiers, trier et filtrer pour décider.</p>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>
+
+<!-- ══ La carte « Ce que je dois retenir » (règle d'or n°316) ══ -->
+<section class="carte" aria-labelledby="carte-titre">
+  <h2 id="carte-titre">🧠 Ce que je dois retenir</h2>
+  <p class="question">Comment un système d'information permet-il de collecter, ranger, retrouver et exploiter des données pour rendre un service fiable&nbsp;?</p>
+  <div class="tete">
+  <div class="programme"><b>Ce que dit le programme</b> (5e, compétence C1)&nbsp;:
+    <ul>
+      <li>décrire le rôle des systèmes d'information dans le partage d'information&nbsp;;</li>
+      <li>recenser des données, les identifier, les classer, les représenter, les stocker et les retrouver dans une arborescence.</li>
+    </ul>
+    <b>Et le numérique</b> (<abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr>, niveau 2)&nbsp;: 1.2 gérer des données, 1.3 traiter des données. Ce qui le prouve, c'est la trace remise&nbsp;: la capture et l'archive du dossier, le tableur et le PDF.
+  </div>
+    <figure class="objet">
+      <img src="Images/situation_fichiers_melanges.png" alt="Un bureau en désordre : un ordinateur portable dont l'écran est couvert de fichiers, des feuilles de tableaux éparpillées, des notes adhésives.">
+      <figcaption>📍 La situation&nbsp;: des fichiers en désordre. <br><i>Image générée par IA (Canva).</i></figcaption>
+    </figure>
+  </div>
+  <div class="cartes">
+    <a href="#partie-1"><span class="q">🔢 1. Une donnée, est-ce déjà une information&nbsp;?</span>
+      <span class="r">Non. Une <span class="d">donnée</span> devient une <span class="i">information</span> quand on l'interprète.</span></a>
+    <a href="#partie-2"><span class="q">🧩 2. Qu'est-ce qu'un système d'information&nbsp;?</span>
+      <span class="r">Des personnes, des règles et des machines qui font circuler l'information.</span></a>
+    <a href="#partie-3"><span class="q">📄 3. Que dit l'extension d'un fichier&nbsp;?</span>
+      <span class="r">Son format. La renommer ne convertit pas le fichier.</span></a>
+    <a href="#partie-4"><span class="q">🗂️ 4. Comment ranger et nommer les fichiers&nbsp;?</span>
+      <span class="r">Un dossier par rôle&nbsp;; un nom qui commence par la date.</span></a>
+    <a href="#partie-5"><span class="q">📊 5. Comment trier et filtrer pour décider&nbsp;?</span>
+      <span class="r">Trier change l'ordre&nbsp;; filtrer masque, sans effacer.</span></a>
+    <a href="#partie-6"><span class="q">💾 6. Comment ne pas perdre ses données&nbsp;?</span>
+      <span class="r">L'original intact, une copie pour travailler, une sauvegarde à deux endroits.</span></a>
+  </div>
+</section>
+
+<!-- ══ 1 ══ (ancre « partie-1 » : visée par la séquence 5e_C1.5) -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-1" style="margin-top:0">1. Une donnée, est-ce déjà une information&nbsp;?</h2>
+  <p>Dans le fichier des vélos de Hangzhou, chaque ligne porte des données&nbsp;:</p>
+  <div class="chaine">
+    <div><b class="d">Donnée</b>«&nbsp;V-104&nbsp;», «&nbsp;4&nbsp;incidents&nbsp;»&nbsp;: des valeurs enregistrées, sans explication.</div>
+    <div><b class="i">Information</b>«&nbsp;Le vélo V-104 doit être contrôlé en priorité.&nbsp;» La donnée répond à une question.</div>
+    <div class="ko"><b>Pas une donnée ✘</b>Le vélo lui-même&nbsp;: on enregistre son identifiant ou sa photo, pas l'objet.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une <span class="d">donnée</span> est une <b>valeur enregistrée</b>&nbsp;: un
+  identifiant, une date, un nombre. Elle devient une <span class="i">information</span> quand on l'<b>interprète</b> pour
+  répondre à une question.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: écrire 0 dans une case vide. À la station ST-05, le capteur n'a rien
+  envoyé&nbsp;: la mesure manque, ce n'est pas un zéro.</p>
+</div>
+
+<!-- ══ 2 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-2" style="margin-top:0">2. Qu'est-ce qu'un système d'information, et qui y fait quoi&nbsp;?</h2>
+  <p>À Hangzhou, une location fait circuler l'information du cycliste jusqu'au technicien&nbsp;:</p>
+  <div class="chaine etapes">
+    <div><b>1. Produire</b>Le cycliste scanne le QR code du vélo&nbsp;: il demande une location.</div>
+    <div><b>2. Transporter</b>L'application transmet la demande&nbsp;; le réseau la transporte.</div>
+    <div><b>3. Traiter, stocker</b>Le serveur vérifie les droits&nbsp;; la base de données enregistre.</div>
+    <div><b>4. Utiliser</b>Le tableau de bord montre les vélos à réparer&nbsp;; le technicien décide.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un <b>système d'information</b> associe des <b>personnes</b>, des
+  <b>règles</b>, des <b>données</b>, des matériels, des logiciels et des réseaux. Il sert à <b>collecter, traiter,
+  stocker, transmettre et restituer</b> l'information.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: le réduire à l'ordinateur. Sans le cycliste, le technicien et les règles,
+  rien ne circule&nbsp;; et le réseau transporte, il ne décide rien.</p>
+  <p>🌴 <b>En Martinique</b>, à Fort-de-France ou à Sainte-Luce, la même organisation s'adapte&nbsp;: la qualité du
+  réseau, l'humidité qui ronge les pièces, le relief, la distance entre les sites.</p>
+</div>
+
+<!-- ══ 3 ══ -->
+<div class="bloc savoir">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-3" style="margin-top:0">3. Que dit l'extension d'un fichier&nbsp;?</h2>
+  <p>Le nom d'un fichier finit par un point et quelques lettres&nbsp;: l'<b>extension</b>. Dans le dossier des vélos&nbsp;:</p>
+  <div class="chaine">
+    <div><b><code>.csv</code></b>Le tableau de valeurs brut, reçu du serveur.</div>
+    <div><b><code>.ods</code> ou <code>.xlsx</code></b>Le tableur où tu ajoutes, tries et filtres.</div>
+    <div><b><code>.pdf</code></b>Le document fini, fait pour être diffusé.</div>
+    <div><b><code>.svg</code></b>Un dessin, comme le plan de la station 12.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: un fichier a un <b>nom</b> et une <b>extension</b>, après le dernier
+  point. L'extension dit son <b>format</b>. Pour changer de format, on <b>enregistre sous</b> un autre format, ou on
+  <b>exporte</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: renommer <code>.csv</code> en <code>.pdf</code>. Le fichier n'est pas
+  converti&nbsp;: son contenu reste un tableau de valeurs.</p>
+</div>
+
+<!-- ══ 4 ══ -->
+<div class="bloc faire">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-4" style="margin-top:0">4. Comment ranger et nommer les fichiers du groupe&nbsp;?</h2>
+  <p>Le dossier <code>Hangzhou_velos_groupeXX</code> reçoit quatre sous-dossiers, un par rôle&nbsp;:</p>
+  <div class="chaine">
+    <div><b><code>01_donnees_brutes</code></b>Ce qu'on reçoit, sans y toucher&nbsp;: l'extraction du 2&nbsp;mars.</div>
+    <div><b><code>02_analyses</code></b>Ce qu'on calcule ou modifie&nbsp;: le tableur transformé.</div>
+    <div><b><code>03_exports</code></b>Ce qu'on diffuse&nbsp;: le rapport, le plan, le PDF.</div>
+    <div><b><code>99_archive</code></b>L'ancienne version, gardée pour comparer&nbsp;: l'extraction du 24&nbsp;février.</div>
+  </div>
+  <p>Le nom suit la règle <code>AAAA-MM-JJ_type_contenu_version.ext</code>&nbsp;:
+  <code>2026-03-02_<wbr>donnees_<wbr>stations-hangzhou_<wbr>v2.csv</code>.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>un dossier par rôle</b>&nbsp;: brut, analyses, exports, archive. Le
+  <b>nom</b> commence par la <b>date</b> (année-mois-jour), sans espace, accent ni majuscule, et finit par sa
+  <b>version</b>&nbsp;: les fichiers se rangent seuls dans l'ordre.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: un dossier «&nbsp;divers&nbsp;» ou un fichier «&nbsp;final&nbsp;».
+  Personne ne sait plus lequel est le bon.</p>
+</div>
+
+<!-- ══ 5 ══ -->
+<div class="bloc faire">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-5" style="margin-top:0">5. Comment trier et filtrer pour décider&nbsp;?</h2>
+  <p>La règle&nbsp;: un vélo est prioritaire s'il a <b>3 incidents ou plus</b>, OU si son autonomie est <b>sous
+  35&nbsp;% (pour cent)</b>.</p>
+  <div class="chaine">
+    <div class="ok"><b>V-104 ✔</b>4 incidents. Le tri décroissant le met en tête.</div>
+    <div class="ok"><b>V-108 ✔</b>3 incidents&nbsp;: «&nbsp;≥&nbsp;3&nbsp;» compte le 3.</div>
+    <div class="ok"><b>V-105 ✔</b>0 incident, mais 31&nbsp;%&nbsp;: avec «&nbsp;OU&nbsp;», une condition suffit.</div>
+    <div class="ko"><b>1 incident, 35&nbsp;% ✘</b>«&nbsp;&lt;&nbsp;35&nbsp;» ne compte pas le 35.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>trier</b> change l'<b>ordre</b> des lignes. <b>Filtrer</b>
+  <b>masque</b> celles qui ne répondent pas au critère, <b>sans les effacer</b>. Avec «&nbsp;OU&nbsp;», une seule
+  condition suffit.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: supprimer les lignes au lieu de les filtrer. Les données sont perdues, et
+  plus personne ne peut vérifier.</p>
+</div>
+
+<!-- ══ 6 ══ -->
+<div class="bloc faire">
+  <a class="retour-carte" href="#carte-titre">↑ La carte</a>
+  <h2 id="partie-6" style="margin-top:0">6. Comment ne pas perdre ses données&nbsp;?</h2>
+  <p>À la fin de la séance 3, le groupe range et protège son travail&nbsp;:</p>
+  <div class="chaine etapes">
+    <div><b>1. Garder l'original</b>Le CSV reste intact dans <code>01_donnees_brutes</code>.</div>
+    <div><b>2. Travailler sur une copie</b>Le tableur transformé va dans <code>02_analyses</code>.</div>
+    <div><b>3. Exporter</b>Le PDF du tableau filtré va dans <code>03_exports</code>.</div>
+    <div><b>4. Sauvegarder deux fois</b>Sur l'ordinateur et dans l'espace partagé du collège.</div>
+  </div>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: on travaille toujours sur une <b>copie</b>. Une <b>sauvegarde</b> à
+  <b>deux endroits</b>, l'ordinateur et un espace partagé sécurisé, permet de réutiliser ou de restaurer un fichier,
+  <b>sans rendre les données publiques</b>.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: modifier l'unique fichier original. Une erreur, et les données d'origine
+  sont perdues.</p>
+</div>
+
+<!-- ══ Les mots ══ -->
+<div class="bloc mots">
+  <h2 id="les-mots" style="margin-top:0">📖 Les mots de la séquence</h2>
+  <dl class="lexique">
+    <div><dt>donnée <span class="en">— data</span></dt><dd>une valeur enregistrée, sans explication.</dd></div>
+    <div><dt>information <span class="en">— information</span></dt><dd>une donnée interprétée, qui répond à une question.</dd></div>
+    <div><dt>système d'information <span class="en">— information system</span></dt><dd>des personnes, des règles et des machines qui font circuler l'information.</dd></div>
+    <div><dt>acteur <span class="en">— actor</span></dt><dd>une personne qui produit ou utilise l'information.</dd></div>
+    <div><dt>traitement <span class="en">— processing</span></dt><dd>vérifier, calculer, classer ou signaler.</dd></div>
+    <div><dt>serveur <span class="en">— server</span></dt><dd>l'ordinateur qui traite les demandes.</dd></div>
+    <div><dt>base de données <span class="en">— database</span></dt><dd>là où les données sont enregistrées et retrouvées.</dd></div>
+    <div><dt>réseau <span class="en">— network</span></dt><dd>ce qui transporte les données.</dd></div>
+    <div><dt>fichier <span class="en">— file</span></dt><dd>des données enregistrées sous un nom.</dd></div>
+    <div><dt>extension <span class="en">— file extension</span></dt><dd>les lettres après le dernier point du nom.</dd></div>
+    <div><dt>format <span class="en">— file format</span></dt><dd>la façon dont le fichier est écrit.</dd></div>
+    <div><dt>arborescence <span class="en">— folder tree</span></dt><dd>des dossiers rangés dans des dossiers.</dd></div>
+    <div><dt>chemin <span class="en">— file path</span></dt><dd>la suite des dossiers qui mène au fichier.</dd></div>
+    <div><dt>version <span class="en">— version</span></dt><dd>le numéro d'un état du fichier.</dd></div>
+    <div><dt>archive <span class="en">— archive</span></dt><dd>les anciennes versions, gardées à part.</dd></div>
+    <div><dt>tableur <span class="en">— spreadsheet</span></dt><dd>le logiciel des tableaux qui calculent.</dd></div>
+    <div><dt>trier <span class="en">— to sort</span></dt><dd>ranger les lignes dans un ordre.</dd></div>
+    <div><dt>filtrer <span class="en">— to filter</span></dt><dd>masquer des lignes, sans les effacer.</dd></div>
+    <div><dt>critère <span class="en">— criterion</span></dt><dd>la règle qui décide.</dd></div>
+    <div><dt>décroissant <span class="en">— descending</span></dt><dd>du plus grand au plus petit.</dd></div>
+    <div><dt>exporter <span class="en">— to export</span></dt><dd>enregistrer dans un autre format, pour diffuser.</dd></div>
+    <div><dt>sauvegarde <span class="en">— backup</span></dt><dd>une copie, ailleurs, pour restaurer.</dd></div>
+  </dl>
+</div>
+
+<!-- loupe-images-v2 — agrandisseur d'images, règle d'or n°92. Aucune bibliothèque, aucun
+     réseau. Clic ou Entrée pour agrandir, Échap ou clic dans le fond pour
+     refermer. Le focus revient sur l'image quittée. -->
+<style>
+  /* L'agrandisseur est une COLONNE — bouton, image, légende — : la légende suit l'image dans le
+     flux, l'image reçoit une hauteur maximale calculée (ajuster()), et le fond défile si besoin. */
+  .loupe-fond{position:fixed;inset:0;background:rgba(12,14,18,.92);display:none;
+    z-index:9999;padding:1rem;box-sizing:border-box;overflow:auto;
+    flex-direction:column;align-items:center;gap:.75rem}
+  .loupe-fond[data-ouvert="oui"]{display:flex}
+  /* centré quand tout tient, sans rien couper quand ça déborde : des marges automatiques,
+     pas justify-content:center (qui rendrait le haut inaccessible au défilement) */
+  .loupe-fond > .loupe-fermer{margin-top:auto}
+  .loupe-fond > .loupe-legende{margin-bottom:auto}
+  .loupe-fond img{display:block;flex:none;max-width:100%;max-height:80vh;width:auto;height:auto;
+    box-shadow:0 0 0 1px rgba(255,255,255,.15),0 24px 60px rgba(0,0,0,.6);
+    background:#fff;border-radius:4px}
+  .loupe-legende{position:static;flex:none;margin:0;max-width:min(70ch,100%);text-align:center;
+    color:#e7e9ee;font:400 .95rem/1.4 system-ui,sans-serif}
+  .loupe-legende .loupe-aide{display:block;margin-top:.25rem;font-size:.85em;color:#b8bfcc}
+  .loupe-fermer{position:sticky;top:0;align-self:flex-end;flex:none;z-index:1;background:#1b1f27;
+    color:#e7e9ee;border:1px solid #3a4150;border-radius:6px;
+    font:600 1rem/1 system-ui,sans-serif;padding:.6rem .9rem;cursor:pointer}
+  .loupe-fermer:focus-visible,.loupe-cliquable:focus-visible{outline:3px solid #ffb300;
+    outline-offset:3px}
+  .loupe-cliquable{cursor:zoom-in}
+  @media print{.loupe-fond{display:none !important}}
+  @media (prefers-reduced-motion:no-preference){
+    .loupe-fond[data-ouvert="oui"] img{animation:loupe-ouvre .16s ease-out}
+    @keyframes loupe-ouvre{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+  }
+</style>
+<script>
+(function(){
+  "use strict";
+  var fond, grande, legende, dernier = null;
+
+  function construire(){
+    fond = document.createElement("div");
+    fond.className = "loupe-fond";
+    fond.setAttribute("role", "dialog");
+    fond.setAttribute("aria-modal", "true");
+    fond.setAttribute("aria-label", "Image agrandie");
+    var bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "loupe-fermer";
+    bouton.textContent = "Fermer ✕";
+    grande = document.createElement("img");
+    grande.alt = "";
+    legende = document.createElement("p");
+    legende.className = "loupe-legende";
+    fond.appendChild(bouton); fond.appendChild(grande); fond.appendChild(legende);
+    document.body.appendChild(fond);
+    bouton.addEventListener("click", fermer);
+    fond.addEventListener("click", function(e){ if (e.target === fond) fermer(); });
+    grande.addEventListener("load", ajuster);
+    window.addEventListener("resize", ajuster);
+  }
+
+  // La légende affichée : la figcaption VISIBLE de la figure si elle existe ; sinon le
+  // texte alternatif, réduit à sa première phrase s'il dépasse deux lignes. L'alt complet
+  // reste sur l'image agrandie, pour les lecteurs d'écran.
+  function poserLegende(el, texteAlt){
+    var fig = el.closest("figure");
+    var cap = fig ? fig.querySelector("figcaption") : null;
+    var visible = cap && cap.getClientRects().length && cap.textContent.trim();
+    legende.textContent = "";
+    var texte = visible ? cap.textContent.replace(/\s+/g, " ").trim() : (texteAlt || "");
+    texte = texte.replace(/\s*\(clique[^()]*agrandir\)/gi, "").trim();   // l'image est déjà agrandie
+    var corps = document.createElement("span");
+    corps.textContent = texte;
+    var aide = document.createElement("span");
+    aide.className = "loupe-aide";
+    aide.textContent = "Échap pour refermer";
+    if (texte) legende.appendChild(corps);
+    legende.appendChild(aide);
+    if (!visible && texte) {
+      var ligne = parseFloat(getComputedStyle(legende).lineHeight) || 20;
+      if (corps.getBoundingClientRect().height > 2 * ligne + 1) {
+        var m = texte.match(/^[\s\S]*?[.!?…](?=\s|$)/);
+        if (m && m[0].length < texte.length) corps.textContent = m[0];
+      }
+    }
+  }
+
+  // L'image reçoit la place qui reste : hauteur du fond, moins le bouton, la légende,
+  // les marges et les espacements — jamais moins de 40 % de l'écran ; au-delà, le fond défile.
+  function ajuster(){
+    if (!fond || !fond.getAttribute("data-ouvert")) return;
+    var st = getComputedStyle(fond);
+    var ecart = parseFloat(st.rowGap) || 0;
+    var reste = fond.clientHeight - parseFloat(st.paddingTop) - parseFloat(st.paddingBottom)
+              - fond.querySelector(".loupe-fermer").offsetHeight - legende.offsetHeight - 2 * ecart;
+    grande.style.maxHeight = Math.max(reste, 0.4 * window.innerHeight) + "px";
+  }
+
+  function montrer(el, texteAlt){
+    fond.setAttribute("data-ouvert", "oui");
+    fond.scrollTop = 0;
+    poserLegende(el, texteAlt);
+    ajuster();
+    fond.querySelector(".loupe-fermer").focus();
+  }
+
+  function ouvrir(img){
+    if (!fond) construire();
+    dernier = img;
+    grande.style.background = "";
+    grande.src = img.currentSrc || img.src;
+    grande.alt = img.alt || "";
+    montrer(img, img.alt);
+  }
+
+  function fermer(){
+    if (!fond) return;
+    fond.removeAttribute("data-ouvert");
+    grande.removeAttribute("src");
+    grande.style.maxHeight = "";
+    if (dernier) { dernier.focus(); dernier = null; }
+  }
+
+  document.addEventListener("keydown", function(e){
+    if (!fond || !fond.getAttribute("data-ouvert")) return;
+    if (e.key === "Escape") fermer();
+    // la fenêtre garde le focus : Tab ne repart pas derrière elle (audit du 17/11/2026)
+    else if (e.key === "Tab") { e.preventDefault(); fond.querySelector(".loupe-fermer").focus(); }
+  });
+
+  // Les schémas du dépôt sont souvent des SVG écrits directement dans la page, et leurs
+  // couleurs et leur police viennent de la feuille de style de la PAGE. Sérialisé seul, le
+  // dessin les perdrait (formes noires, police par défaut, texte qui déborde) : on recopie
+  // donc sur la copie les propriétés CALCULÉES de chaque élément, on y ajoute les dégradés
+  // et marqueurs définis ailleurs dans la page, et l'image reçoit le fond du schéma.
+  var PROPRIETES = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity",
+    "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit",
+    "opacity", "visibility", "display", "color", "font-family", "font-size", "font-weight", "font-style",
+    "font-variant-numeric", "letter-spacing", "word-spacing", "text-anchor", "dominant-baseline",
+    "baseline-shift", "text-decoration", "white-space", "paint-order", "stop-color", "stop-opacity",
+    "marker-start", "marker-mid", "marker-end", "clip-path", "mask", "filter"];
+  // Une transformation posée par la feuille de style (pas par l'attribut transform, que la
+  // copie garde déjà) : on la recopie avec son origine.
+  var TRANSFORMATION = ["transform", "transform-origin", "transform-box"];
+
+  function figer(source, copie){
+    var a = [source].concat([].slice.call(source.querySelectorAll("*")));
+    var b = [copie].concat([].slice.call(copie.querySelectorAll("*")));
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      var cs = getComputedStyle(a[i]), decl = [], k, v;
+      for (k = 0; k < PROPRIETES.length; k++) {
+        v = cs.getPropertyValue(PROPRIETES[k]);
+        if (v) decl.push(PROPRIETES[k] + ":" + v);
+      }
+      if (i > 0 && !a[i].hasAttribute("transform") && cs.getPropertyValue("transform") &&
+          cs.getPropertyValue("transform") !== "none") {
+        for (k = 0; k < TRANSFORMATION.length; k++) decl.push(TRANSFORMATION[k] + ":" + cs.getPropertyValue(TRANSFORMATION[k]));
+      }
+      var deja = b[i].getAttribute("style");
+      b[i].setAttribute("style", decl.join(";") + (deja ? ";" + deja : ""));
+    }
+  }
+
+  // Un dégradé ou un marqueur appelé par url(#…) mais défini hors du dessin : on le recopie dedans.
+  function rapatrier(copie){
+    var defs = null, faits = {}, tour = 0, trouve = true;
+    while (trouve && tour++ < 4) {
+      trouve = false;
+      var refs = (new XMLSerializer().serializeToString(copie).match(/url\((?:&quot;|["'])?#([^"')&]+)/g) || [])
+        .concat(new XMLSerializer().serializeToString(copie).match(/href="#[^"]+"/g) || []);
+      refs.forEach(function(r){
+        var id = r.replace(/^url\((?:&quot;|["'])?#/, "").replace(/^href="#/, "").replace(/"$/, "");
+        if (faits[id] || copie.querySelector("[id='" + id.replace(/'/g, "") + "']")) return;
+        faits[id] = true;
+        var el = document.getElementById(id);
+        if (!el || !el.closest("svg")) return;
+        if (!defs) { defs = document.createElementNS("http://www.w3.org/2000/svg", "defs"); copie.insertBefore(defs, copie.firstChild); }
+        var c = el.cloneNode(true); figer(el, c); defs.appendChild(c); trouve = true;
+      });
+    }
+  }
+
+  // Le fond sur lequel le schéma est dessiné : le sien, sinon celui du premier parent opaque.
+  function fondDe(el){
+    for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
+      var c = getComputedStyle(e).backgroundColor, m = c.match(/rgba?\(([^)]+)\)/);
+      if (m) { var p = m[1].split(","); if (p.length < 4 || parseFloat(p[3]) > 0) return c; }
+      else if (c && c !== "transparent") return c;
+    }
+    return "#fff";
+  }
+
+  function ouvrirSvg(svg){
+    if (!fond) construire();
+    dernier = svg;
+    var copie = svg.cloneNode(true);
+    copie.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    figer(svg, copie);
+    rapatrier(copie);
+    copie.style.background = "transparent";
+    // Une taille propre au dessin (sans elle, une image SVG n'a que 300 × 150 px à offrir) :
+    // celle de la viewBox, agrandie ; le CSS de la loupe la ramène à l'écran.
+    var vb = svg.viewBox && svg.viewBox.baseVal, boite = svg.getBoundingClientRect();
+    var w = vb && vb.width ? vb.width : boite.width, h = vb && vb.height ? vb.height : boite.height;
+    if (!(vb && vb.width) && w && h) copie.setAttribute("viewBox", "0 0 " + w + " " + h);
+    var k = w ? Math.max(1, 1600 / w) : 1;
+    if (w && h) { copie.setAttribute("width", Math.round(w * k)); copie.setAttribute("height", Math.round(h * k)); }
+    var texte = new XMLSerializer().serializeToString(copie);
+    grande.style.background = fondDe(svg);
+    grande.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(texte);
+    var titre = svg.querySelector("title");
+    var mot = titre ? titre.textContent : (svg.getAttribute("aria-label") || "");
+    grande.alt = mot;
+    montrer(svg, mot);
+  }
+
+  function armerSvg(){
+    var dessins = document.querySelectorAll("svg");
+    for (var i = 0; i < dessins.length; i++) {
+      var svg = dessins[i];
+      if (svg.closest(".loupe-fond")) continue;
+      if (svg.dataset.loupe === "non") continue;
+      // Une icône de 20 px n'a pas besoin d'être agrandie : seuls les
+      // schémas, ceux qu'on doit LIRE, sont concernés.
+      var boite = svg.getBoundingClientRect();
+      if (boite.width < 120 || boite.height < 90) continue;
+      svg.classList.add("loupe-cliquable");
+      svg.setAttribute("tabindex", "0");
+      // une commande s'annonce comme une commande (audit du 17/11/2026) : « Agrandir », puis ce que montre le schéma
+      var nomSvg = svg.getAttribute("aria-label") || (svg.querySelector("title") ? svg.querySelector("title").textContent : "");
+      // un schéma qui porte du texte visible reste une image : un bouton doit contenir dans son nom le texte qu'il
+      // montre (WCAG 2.5.3, axe « label-content-name-mismatch ») ; « Agrandir le schéma : … » dit déjà la commande
+      svg.setAttribute("role", svg.querySelector("text") ? "img" : "button");
+      svg.setAttribute("aria-label", nomSvg ? "Agrandir le schéma : " + nomSvg.trim() : "Agrandir le schéma");
+      svg.addEventListener("click", function(){ ouvrirSvg(this); });
+      svg.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrirSvg(this); }
+      });
+    }
+  }
+
+  function armer(){
+    armerSvg();
+    var images = document.querySelectorAll("img");
+    for (var i = 0; i < images.length; i++) {
+      var img = images[i];
+      if (img.closest(".loupe-fond")) continue;
+      if (img.dataset.loupe === "non") continue;      // opt-out explicite
+      img.classList.add("loupe-cliquable");
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", img.alt ? "Agrandir l'image : " + img.alt : "Agrandir l'image");
+      if (!img.getAttribute("title")) {
+        img.setAttribute("title", "Cliquer pour agrandir");
+      }
+      img.addEventListener("click", function(){ ouvrir(this); });
+      img.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ouvrir(this); }
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", armer);
+  } else {
+    armer();
+  }
+})();
+</script>
 </main><footer><style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p></footer>
 <!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
