@@ -7,7 +7,7 @@ détecteur de mouvement, son bras, sa tête à LED et son capteur de luminosité
 fichier .blend, aucun modèle, aucune texture venus d'ailleurs (règle d'or n°1) : tout est écrit ici, avec l'outillage
 commun `_ressources-communes/blender-atelier/`.
 
-Le film (8 s), comme le raconte la situation de la séquence : le jour, le soleil éclaire le panneau ; il se couche ;
+Le film (8 s), comme le raconte la situation de la séquence, filmé en cinq temps (`cinq_temps`, 09/12/2026) : le jour, le soleil éclaire le panneau ; il se couche ;
 la nuit tombe, la LED s'allume en veille (faiblement) ; quelqu'un passe dans l'allée, la LED passe à pleine
 puissance ; le coffret s'ouvre. Deux vues, par deux caméras :
   · `large` : le lampadaire entier, au bord du parking ;
@@ -406,6 +406,41 @@ def passant(at, m):
     return corps
 
 
+# ───────────────────────────── la caméra en cinq temps (skill bible-cinema, 09/12/2026)
+def cinq_temps(cam, cible_fin, part_fin=0.04):
+    """La caméra de la vue large suit la grammaire d'un film d'explication (skill `bible-cinema`) :
+      1. situer — plan d'ensemble du parking, un peu plus large qu'à la fin (images 1 à 24) ;
+      2. approcher — travelling avant qui monte vers le panneau et la tête pendant que le soleil se couche (24 à 84) ;
+      3. tenir — sur la tête, quand la nuit tombe et que la LED s'allume (84 à 112) ;
+      4. revenir — travelling arrière jusqu'à l'image complète (112 à 134), avant la loupe (5,6 s) ;
+      5. conclure — l'image complète tenue jusqu'au bout (134 à 192), la même que le film d'avant : les pastilles,
+         calculées à la dernière image (`reperes`), restent à leur place (n°176).
+    Mouvements en douce-douce (skill motion-design : une caméra démarre et s'arrête doucement) ; aucune rotation
+    autour de l'axe de l'objectif ; un seul mouvement à la fois."""
+    fin = cam.location.copy().lerp(Vector(cible_fin), part_fin)       # l'image finale du film d'avant
+    vise_fin = Vector(cible_fin)
+    tete = Vector((MAT_X - 0.45, MAT_Y, HAUT_MAT - 0.05))           # entre la tête à LED et le panneau
+    loin = fin + (fin - vise_fin) * 0.12                              # 1. un peu plus large
+    pres = fin.lerp(tete, 0.42)                                       # 2. plus près : tête, bras et panneau entiers
+    pres.z = tete.z - 0.3
+    decal = cam.data.shift_x
+    poses = [(1, loin, vise_fin, decal), (24, loin, vise_fin, decal), (84, pres, tete, 0.0),
+             (112, pres, tete, 0.0), (134, fin, vise_fin, decal), (FIN, fin, vise_fin, decal)]
+    for image, lieu, vise, d in poses:
+        cam.location = lieu
+        A.viser(cam, vise)
+        cam.keyframe_insert("location", frame=image)
+        cam.keyframe_insert("rotation_euler", frame=image)
+        cam.data.shift_x = d
+        cam.data.keyframe_insert("shift_x", frame=image)
+    for bloc in (cam, cam.data):
+        for fc in A.courbes(bloc):
+            for k in fc.keyframe_points:
+                k.interpolation = 'SINE'
+                k.easing = 'EASE_IN_OUT'
+    return cam
+
+
 # ───────────────────────────── construire, changer de vue, rendre
 def construire(fond="sombre", echantillons=ECHANTILLONS):
     at = A.Atelier("lampadaire", fond)
@@ -431,7 +466,7 @@ def construire(fond="sombre", echantillons=ECHANTILLONS):
         crepuscule(at)
     at.sc.render.use_motion_blur = True
     at.sc.render.motion_blur_shutter = 0.35
-    A.travelling(large, (-0.45, 0.2, 1.62), 0.04, fin=FIN)
+    cinq_temps(large, (-0.45, 0.2, 1.62))
     passe(at, "large")
     return at
 
