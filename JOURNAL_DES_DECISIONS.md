@@ -43167,3 +43167,56 @@ Claude Code) n'ont pas été faites : la session a perdu le lien avec le PC le 0
 compte par Pascal ; cette entrée ne dit pas qu'il l'a fait.
 
 **Thème par thème** (n°302) : aucun thème touché — skills, registre et journal seulement.
+
+## 09/12/2026 — Veille : ce que la voix lirait mal, la clé des réponses sans motif, la question au positif (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire (celui du dimanche 06/12, rejoué ce mercredi — voir l'entrée « Audit hebdomadaire »),
+sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce qui sera nécessaire à
+l'avenir ». Six requêtes, neuf dépôts clonés en lecture seule, aucun code tiers exécuté ; le registre
+`SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Trois idées installées, réécrites de zéro, chacune en mesure (en essai), aucune
+page élève touchée** :
+
+1. **Ce que la voix lirait mal** (`_outils/voix_consignes/relire_dit.py`, banc `tests_relire_dit.py` : 14 cas verts).
+   Idée du skill `accessibilite-dys` de `brissonjo-sudo/Skills-accessibilite` (MIT, en français) : un texte lu par une
+   synthèse vocale ne doit pas perdre son sens à l'oreille. Sur le « dit » de chaque consigne (n°379) : P1 pictogramme
+   (« coche ✔ » devient « coche »), P2 unité ou symbole (« 20 °C », « 60 % »), P3 sigle (« LED » lu « lède »), P4
+   abréviation, P5 parenthèse à juger ; `--proposer` écrit un « dit » en toutes lettres pour les consignes encore à
+   produire, jamais pour une prise faite ni un « dit » corrigé à la main. **Mesuré sur le site** : 207 pages, 564
+   consignes — 190 pictogrammes, 23 unités, 101 sigles, 0 abréviation, 143 parenthèses ; 278 consignes à relire avant
+   leur prise. Le skill `voix-consignes` dit de le lancer avant `generer.py`.
+2. **La clé des réponses ne dessine pas de motif** (`_outils/controle_cle_reponses.py`, banc
+   `tests_controle_cle_reponses.py` : 16 cas verts). Idée du skill `no-answer-patterns` de `kal-eficia/ai-teaching-skills`
+   (MIT, un enseignant) : l'élève qui a vu « B, C, D » coche A. La n°137 mesurait la répartition des positions, la
+   n°144 la longueur, `controle_ordre_propositions.py` la position majoritaire ; personne ne lisait la SUITE. L'outil
+   écrit la clé d'un QCM (`r`) ou d'une séquence (`const att`) comme un mot et compte les motifs forts (M1 série de 4,
+   M2 escalier de 4, M3 alternance de 5, M4 bloc de 3 répété, M5 lettre majoritaire) contre le repère du hasard qu'il
+   recalcule. **Décision prise sur la carte blanche du 05/12/2026** : les seuils du skill d'origine (refus dès deux
+   lettres de suite) sont écartés — sur trente questions, le hasard en donne sept ; seule une clé qui dépasse 95 % des
+   clés tirées au sort est signalée. **Mesuré** : 100 clés (76 QCM, 24 séquences), 0,97 motif fort par clé contre 1,29
+   au hasard — les clés du dépôt ne se devinent pas ; 3 séquences ⚠ : 5e_C1.1 (« DDDDDD » puis « BBBB » : à relire),
+   4e_C6.1 (trois blocs répétés), 4e_C5.1 (un escalier « ABCDEF » légitime : six étapes à remettre dans l'ordre).
+3. **La question au positif** (`controle_question_seule.py`, compteurs N1 et N2 ; banc étendu : 52 cas verts). Idée du
+   skill `plain-language-design` d'`owl-listener/inclusive-design-skills` (MIT, vu le 03/12) : pas de double négation.
+   N1 question négative (« lequel ne … pas ? », « sauf ») — à garder rare, négation en gras ; N2 double négation (deux
+   dans la question, ou question négative à bonne réponse négative) — à réécrire au positif. La mesure porte sur la
+   question elle-même (dernière phrase de l'énoncé), pas sur la situation décrite avant. **Mesuré** : 69 N1 et 14 N2
+   sur 2 301 questions. Huitième lecture du skill `question-qui-se-lit-seule`.
+
+**Refusés** (code tiers, réseau, binaire, hors sujet) : `ghulqdev/packet-tracer-skill` (sans licence, déchiffre le
+`.pkt` de Cisco), `captjt/skill-tts` (binaire téléchargé, fournisseurs payants), `omkamal/animated-diagrams-skill`,
+`5Donghwan/learn-it-skill`, `glotoff/freecad-skills`, `yujxzjcn/teaching-skills`, `inbharatai/claude-skills`. Restent
+pour une prochaine semaine (trois au plus par semaine) : `orphans`/`widows` dans `papier.css` (touche les pages),
+la définition non circulaire mesurée dans `generer_lexique.py`, les messages d'erreur de l'IDE Arduino.
+
+**Vérifié** : les trois bancs (14, 16, 52 cas verts) ; `tests_voix_consignes.py` toujours vert ; les trois outils joués
+sur tout le site (chiffres ci-dessus), sortie 0 ; `python3 -m py_compile` sur les cinq fichiers Python.
+
+**Non exécuté** : aucun script des neuf dépôts ; Piper (la proposition de « dit » se relit à l'oreille sur le PC) ;
+aucune page élève n'est modifiée, aucune régénération.
+
+**Touché (n°302)** : `_outils/voix_consignes/relire_dit.py` et `tests_relire_dit.py` (créés),
+`_outils/controle_cle_reponses.py` et `_outils/tests_controle_cle_reponses.py` (créés), `_outils/rapport_audit.py` (la
+mesure dans sa liste), `_outils/controle_question_seule.py`
+et `_outils/tests_controle_question_seule.py`, les skills `voix-consignes`, `question-qui-se-lit-seule`,
+`eleve-qui-ne-lit-pas`, `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 09/12/2026 », posée après la
+fusion de #1188 qui tenait le registre — n°383), ce journal.
