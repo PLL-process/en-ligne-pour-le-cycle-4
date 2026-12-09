@@ -20,6 +20,8 @@ Avantages de Motion Canvas : licence MIT, aucune condition d'usage ; une scène 
 | un objet en volume, en film | `blender-visualisation-pedagogique` |
 | un objet en volume que l'élève fait tourner | `threejs-objet-3d-pedagogique` |
 
+Pour **diriger** le film (valeur de plan, mouvement de caméra, angle, lumière, transition) ou écrire le prompt d'une vidéo générée : `bible-cinema` (424 techniques en 13 familles, la grammaire d'un film d'explication en cinq temps).
+
 ## Ce que le film doit tenir
 
 Les mêmes règles que pour Remotion et Blender : pas de boucle ni de départ seul (n°175) ; dernière image complète,

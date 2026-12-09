@@ -43131,3 +43131,39 @@ séquence » n'aurait pas gardé les modèles. `poser.py --tout` les pose ; 419 
 des composants redonne 47/47 avec le bloc.
 
 **Touché (n°302).** Les deux pages (le bloc n°384 seulement), `fichiers.json`, ce journal.
+
+## 09/12/2026 — Skill `bible-cinema` : les 424 techniques de la bible Melies, réécrites pour nos films ; veille @0xCarrera remise en paquets (transversal : `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+**D'où ça vient.** Pascal, le 05/12/2026, donne la bible de cinéma de Melies (`melies.co/cinematic-techniques` : caméra,
+lumière, temps, montage, looks ; 424 fiches) : « Il faudrait que tu aies toutes ces techniques et tout ce que ce site
+t'offre comme skill. Crée-les tous. » Puis un compte X : « Analyse ce compte et installe automatiquement les meilleurs
+dépôts, crée aussi des skills. Si tu vois autre chose de profitable pour les séquences […] fais-le automatiquement. »
+Et : « Tu peux chercher ce que tu ne trouves pas ailleurs. »
+
+**Ce qui est fait.**
+- **`bible-cinema`**, skill du dépôt : un `SKILL.md` d'entrée et treize fichiers de référence, un par famille Melies
+  (86 mouvements de caméra, 25 valeurs de plan, 19 angles, 41 lumières, 32 compositions, 17 optiques, 19 couleurs,
+  21 jeux sur le temps, 57 effets, 23 montages, 13 atmosphères, 27 genres, 44 looks viraux). Chaque fiche : nom français,
+  nom anglais, identifiant Melies, définition, effet, prompt en anglais, 🎓 usage en technologie, ⚠ à éviter devant des
+  élèves. L'entrée donne la grammaire d'un film d'explication en cinq temps (situer, approcher, nommer, expliquer,
+  conclure), une palette « ce qu'on veut montrer → la technique », la formule d'un prompt vidéo, et la traduction des
+  techniques en SVG/GSAP, Remotion, Blender et three.js. Les trois skills de film (`remotion-…`, `motion-canvas-…`,
+  `blender-visualisation-…`) y renvoient d'une ligne.
+- **Aucun texte de Melies n'est recopié** : l'inventaire (noms, familles) est le leur, les définitions sont écrites ici
+  (n°321). Les fiches Melies restent citées par leur lien pour leurs extraits vidéo et leurs exemples de films.
+- **Veille @0xCarrera** (le lien donné, @0xCarrer, mène à un compte qui n'existe pas ; le bon est @0xCarrera) : 64 dépôts
+  vérifiés, 35 clonés en lecture seule, aucun code exécuté. Neuf skills tiers remis en paquets `.skill` pour le compte de
+  Pascal, hors du dépôt comme le 26/11 : `cinematic-film`, `hyperframes`, `hyperframes-cli` (télémétrie et rapports coupés
+  par l'adaptation), six skills Blender d'EL4CTEO. Le détail des choix et des refus est au registre (`SKILLS_AUDIT.md`).
+
+**Vérifications.** Couverture contrôlée par script contre l'inventaire Melies relevé le 05/12/2026 : **424 / 424**,
+13 familles conformes (aucun manque, aucun doublon, compte du titre = compte des fiches). Paquets : un seul `SKILL.md` à
+la racine de chacun ; `PROVENANCE.md` avec commit et empreinte SHA-256 de chaque fichier d'origine.
+
+**Limites.** Deux fiches Melies n'ont pas pu être lues le 09/12 (erreur du serveur) : *Lost in a Book* et *Magazine*,
+décrites d'après leur nom et marquées « à vérifier ». Le skill n'a encore dirigé aucun film : « À EXERCER » au registre.
+Les installations sur le PC de Pascal (rembg, earshot, désactivation de la télémétrie HyperFrames, copie des skills dans
+Claude Code) n'ont pas été faites : la session a perdu le lien avec le PC le 05/12 au soir. Les paquets s'ajoutent au
+compte par Pascal ; cette entrée ne dit pas qu'il l'a fait.
+
+**Thème par thème** (n°302) : aucun thème touché — skills, registre et journal seulement.
