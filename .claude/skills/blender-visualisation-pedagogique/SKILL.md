@@ -41,6 +41,8 @@ Pascal (28/11/2026) : « il faudrait un skill pour chaque application ». Un ess
 | un film **2D** (schéma qui se construit) à projeter ou à déposer sur l'ENT | Remotion (par défaut), Motion Canvas (second choix) | `remotion-film-pedagogique`, `motion-canvas-film-pedagogique` |
 | une chaîne, un algorigramme **lus dans une page** | le lecteur pas à pas du site (`chaine_pas_a_pas`, `lecteur_pas_a_pas`) | — pas de film |
 
+Pour **diriger** le film (valeur de plan, mouvement de caméra, angle, lumière, transition) ou écrire le prompt d'une vidéo générée : `bible-cinema` (424 techniques en 13 familles, la grammaire d'un film d'explication en cinq temps).
+
 Un même objet peut servir au film Blender et à la vue three.js : le script `generer.py` écrit aussi le `.glb`
 (export glTF binaire, une pièce = un objet nommé, matières non métalliques).
 

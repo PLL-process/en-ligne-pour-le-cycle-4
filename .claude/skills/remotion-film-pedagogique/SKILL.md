@@ -20,6 +20,8 @@ Le skill frère `motion-canvas-film-pedagogique` reste pour qui préfère sa lic
 | un objet **en volume**, en film | `blender-visualisation-pedagogique` |
 | un objet en volume que l'élève **fait tourner** | `threejs-objet-3d-pedagogique` |
 
+Pour **diriger** le film (valeur de plan, mouvement de caméra, angle, lumière, transition) ou écrire le prompt d'une vidéo générée : `bible-cinema` (424 techniques en 13 familles, la grammaire d'un film d'explication en cinq temps).
+
 ## Ce que le film doit tenir (règles d'or)
 
 - **n°175** : il ne boucle pas, il ne part pas seul : `<video controls preload="none">`, jamais `loop` ni `autoplay`.
