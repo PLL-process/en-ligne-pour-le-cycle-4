@@ -43106,3 +43106,28 @@ réseau et le bloc de lisibilité à jour ; `controle_jetons_couleurs` : les deu
 
 **Touché (n°302).** Thème 1 : ces deux synthèses et la colonne « Où » de leurs deux `SOURCES_MEDIAS.md` ; ce journal,
 l'index et l'audit régénérés.
+
+## 09/12/2026 — Le relais 3D du 08/12 inscrit au journal, et la n°384 rattrapée sur deux pages (transversal : `_ressources-communes/hors-ligne/` ; deux pages du thème 2, en 5e_C4.1 et 3e_C6.2)
+
+**Pourquoi.** Pascal, 09/12 à 14 h 06 : « Vérifie les livraisons, les tests et la passation pour Claude avant de
+commencer. […] Vérifie si la tâche a déjà été faite par ChatGPT. » Le 08/12, à la demande de Pascal, la session
+« Sentinelle du Continuum » (branches `dot/…`) a repris les vues 3D n°2 à 7 du suivi de l'audit « Ultra-premium total »
+que la session Claude du 05/12 avait réservées : jardin (#1176), lampadaire (#1177), mBot2 (#1175), station (#1174),
+Hangzhou (#1173), Pékin (#1172), planche de coupes des composants (#1178) ; liens #1179 à #1181 ; coupes refaites
+#1183 et #1185 ; suivi #1182 et #1184. Le relais était consigné dans `docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`,
+pas dans ce journal, qui fait foi (n°10) : cette entrée le consigne.
+
+**Vérifié le 09/12 (bancs relancés sur `main`).** Les sept bancs 3D : 45/45 Pékin, 45/45 Hangzhou, 35/35 station, 47/47
+composants, 45/45 lampadaire, 35/35 mBot2, 35/35 jardin — 287 sur 287, le compte annoncé ; TP mBot2 104/104 ; éditeur
+Python 76/76 ; presse-papier CAO 52/52 ; garde `perimetre` verte sur les quatorze PR ; site déployé. Les brouillons
+Claude du 05/12 (le jardin, jamais poussé) sont abandonnés : la vue publiée est celle de #1176. L'éditeur Python pas à pas
+(n°8 du suivi) n'a été fait par personne : l'éditeur n'a pas changé depuis le 04/12.
+
+**Écart trouvé et corrigé : la n°384.** `controle_site_garde.py` comptait trois refus : deux pages arrivées après le
+05/12 sans le bloc « réseau » — `5e_C4.1/atelier_coupes_composants.html` (#1178) et
+`3e_C6.2/atelier_toulouse_algorigrammes.html` (#1160) — et la liste des fichiers à garder
+(`_ressources-communes/hors-ligne/fichiers.json`) sans les 21 fichiers des nouvelles vues 3D : « 📥 Garder cette
+séquence » n'aurait pas gardé les modèles. `poser.py --tout` les pose ; 419 pages sur 419 à jour, zéro refus ; le banc
+des composants redonne 47/47 avec le bloc.
+
+**Touché (n°302).** Les deux pages (le bloc n°384 seulement), `fichiers.json`, ce journal.
