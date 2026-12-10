@@ -43902,6 +43902,29 @@ animations de réseau publiées en artifacts le même jour n'ont pas encore de v
 **Reste, et ne dépend pas d'un contrôle** : fabriquer les voix des pages muettes et le film narré pilote — Piper et
 Blender sont sur le PC de Pascal, et chaque prise attend son écoute avant « validée à l'oreille ».
 
+## 10/12/2026 — Les deux « oui » de Pascal : le skill Onshape remis en paquet, la tâche du dimanche fusionne son audit (transversal : `SKILLS_AUDIT.md` ; le prompt de la tâche, hors dépôt)
+
+Pascal, le 10/12/2026 vers 15 h, aux deux points que les suites de l'audit lui laissaient : « Oui ».
+
+1. **`Sergej-Popov/claude-onshape-skill`** (MIT, `13dd1e3`) — remis en paquet `.skill` pour son compte, hors du dépôt,
+   sous le nom `onshape-dans-chrome` (un nom de skill ne peut pas contenir « claude »), avec le bloc « Adaptation » en
+   tête (lecture seule : jamais d'écriture dans ses documents Onshape ; le script de focus à la demande ; rien d'imprimé
+   qui ressemble à un identifiant ; captures par `licences-medias-education`), `LICENSE` et `PROVENANCE.md` (commit,
+   SHA-256 des trois fichiers). Verdict au registre `SKILLS_AUDIT.md`. Aucun code tiers n'entre dans le dépôt.
+2. **La tâche du dimanche** (« Audit hebdomadaire du dépôt cycle 4 (+ veille qui installe) », 17 h 35, Martinique) :
+   son prompt dit désormais que la PR d'audit **se fusionne elle-même quand la garde `perimetre` est verte** et qu'il n'y
+   a pas de conflit (décision du 10/12 : « toute PR prête se fusionne »), et reste ouverte sinon, en le disant ; le reste
+   du prompt est inchangé. **Constat au passage** : sa dernière exécution du dimanche 06/12 (21 h 35 UTC) a échoué en
+   24 secondes pour **« limite d'usage atteinte »** — c'est pourquoi elle a été rejouée les 09 et 10/12 ; les dimanches
+   29/11 et 06/12 ont échoué de la même façon. Le prochain départ est le 13/12 à 17 h 35 : si la limite tombe encore un
+   dimanche soir, l'heure est à déplacer (une autre heure ou un autre jour), ce qui reste à Pascal.
+
+**Vérifié** : le paquet ouvert (`unzip -l` : SKILL.md, LICENSE, PROVENANCE.md, un seul SKILL.md à la racine), le nom
+accepté par claude.ai (le premier envoi, `onshape-claude-chrome`, a été refusé pour son nom) ; le prompt relu après la
+mise à jour. **Non exécuté** : le skill sur un poste (c'est à Pascal de l'ajouter à son compte) ; la tâche du 13/12.
+
+**Touché (n°302)** : `SKILLS_AUDIT.md`, ce journal. Aucune page élève, aucun numéro de règle.
+
 ## 10/12/2026 (suite 3) — La voix des consignes du lampadaire (5e_C4.1, 5e_C5.1), produite en session cloud ; n°386, point 4 : la mesure et son pilote (transversal)
 
 **La voix (n°379).** Pascal, le 10/12 : « termine en autonomie la voix des consignes de ces trois pages ». Les 28
