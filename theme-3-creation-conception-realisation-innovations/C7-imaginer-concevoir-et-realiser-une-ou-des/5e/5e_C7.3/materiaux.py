@@ -116,7 +116,7 @@ OBJETS = {
             sel="900 m de la mer : le vent du large porte le sel",
             eau="la terre reste humide en permanence, c'est le principe d'un jardin arrosé",
             recyc="le collège s'est engagé à ne pas installer ce qu'il ne saura pas jeter",
-            masse_max="il doit pouvoir être déplacé plein par quatre élèves et un adulte")),
+            masse_max="il doit pouvoir être déplacé à vide par quatre élèves et un adulte")),
     "boitier": dict(
         nom="Le boîtier de la station d'alerte",
         # boîte 200 × 150 × 90 mm, six faces. L'ÉPAISSEUR N'EST PAS DONNÉE :

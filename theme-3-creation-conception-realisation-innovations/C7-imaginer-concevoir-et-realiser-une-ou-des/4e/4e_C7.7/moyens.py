@@ -61,7 +61,7 @@ MOYENS = {
                   "que dessinée, et le chant est légèrement conique",
         note="Très rapide, très précis, et il ne travaille qu'à plat. Angles internes "
              "parfaitement vifs : un faisceau n'a pas de rayon.",
-        ne_sait_pas="un trou borgne, un relief, ni une épaisseur variable — et le PVC lui "
+        ne_sait_pas="un trou borgne à la cote, ni une forme en volume (il grave en surface seulement) — et le PVC lui "
                     "est INTERDIT : chauffé, il dégage du chlorure d'hydrogène"),
     "fraiseuse": dict(
         nom="Fraiseuse numérique 3 axes (fraise Ø 3 mm)",

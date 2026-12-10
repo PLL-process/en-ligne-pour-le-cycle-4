@@ -3494,13 +3494,16 @@ si humidite &lt; 35 alors        <span class="cm">// le sol est trop sec</span>
       décide (la pompe démarre <em>au bon moment</em>), le relais reçoit son ordre, et
       l'alimentation suit puisque rien ne redémarre. <br>Les quatre fonctions sont tenues. Le manque
       n'est donc pas dans les constituants.</p>
-      <p><b>Une hypothèse raisonnable :</b> l'ordre d'arrêt n'est jamais donné, ou il est donné
-      et le relais ne s'ouvre pas. Deux causes possibles pour un même symptôme, l'une dans le
-      programme, l'autre dans le matériel.</p>
-      <p><b>Un essai qui tranche :</b> débrancher le capteur d'humidité pendant que la pompe
-      tourne. <br>Si la pompe s'arrête, c'est que la carte continue de décider et que le relais
-      obéit — le défaut est dans la mesure. <br>Si elle continue, c'est que le relais reste collé
-      quoi qu'on fasse : le défaut est là.</p>
+      <p><b>Trois hypothèses raisonnables :</b> <br>① le programme relance aussitôt l'arrosage. Il tourne en boucle,
+      sans pause&nbsp;: si la terre est encore sèche <em>à la sonde</em> au bout de 6 s, il rallume la pompe tout de suite.
+      Vue de l'extérieur, elle ne s'arrête jamais. <br>② L'ordre d'arrêt n'est jamais donné (le programme). <br>③ Le relais
+      reste collé (le matériel).</p>
+      <p><b>Un essai qui tranche :</b> plonger la sonde dans un verre d'eau pendant que la pompe tourne. <br>Si la pompe
+      s'arrête, la carte décide et le relais obéit&nbsp;: c'est l'eau qui n'avait pas encore atteint la sonde (①). Il faut
+      une pause après chaque arrosage, le temps que l'eau descende. <br>Si elle continue, regarde le voyant du module
+      relais&nbsp;: éteint, l'ordre d'arrêt est parti et le relais est collé (③)&nbsp;; allumé, l'ordre ne part pas (②).</p>
+      <p class="note">Débrancher le capteur ne tranche pas&nbsp;: une entrée débranchée donne une valeur au hasard,
+      souvent basse, donc «&nbsp;sec&nbsp;».</p>
       <p style="color:var(--sub)">Et ce quatrième cas n'est plus un manque : c'est une panne, ou
       un défaut de programme. Savoir dire « ce n'est pas un constituant qui manque » est déjà
       un résultat — c'est ce qui décide de la suite du travail.</p></div></details>
