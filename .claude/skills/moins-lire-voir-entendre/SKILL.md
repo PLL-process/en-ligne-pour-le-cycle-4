@@ -73,3 +73,5 @@ Les valeurs de `_outils/jetons/palette.json` ; une page engendrée se corrige da
 2. Puis les séquences restantes, thème par thème, une séquence par PR.
 3. La voix suit l'allègement dans la même PR quand Piper est disponible dans la session ; sinon la séquence reste
    « voix à faire » dans le suivi, et la voix se fait par lot sur le PC de Pascal.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).

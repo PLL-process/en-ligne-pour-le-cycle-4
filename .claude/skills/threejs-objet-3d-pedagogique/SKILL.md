@@ -120,3 +120,5 @@ mouvement. **Non vérifié par un banc** : la fluidité sur les vieux postes du 
 
 `cloudai-x/threejs-skills` (MIT, treize skills de référence sur three.js) et `emalorenzo/three-agent-skills`
 (`three-best-practices`, MIT) : références générales de l'API, à lire au besoin ; rien n'en est recopié ici.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).
