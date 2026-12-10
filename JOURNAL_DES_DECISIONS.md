@@ -43407,3 +43407,21 @@ déplacée entre la tête et le panneau, recul de 55 % à 42 %). Rendu Cycles su
 **Limites.** Pas de voix off : le film reste muet, comme avant.
 
 **Thème par thème** (n°302) : thème 2, 5e_C4.1 seulement (générateur, films, affiche).
+
+## 10/12/2026 — Deux bancs qui disaient faux : 4e_C6.2 sortait à 1 même quand tout passait, 4e_C9.1 exigeait « exactement 6 » questions illustrées (n°345)
+
+**D'où ça vient.** Les suites relancées pour le pas à pas (#1193) ont montré deux rouges qui ne touchent pas l'éditeur ;
+Pascal, le 10/12 à 8 h 20 : « Oui corrige-les ».
+
+1. **4e_C6.2** (`tests_4e_C6.2.mjs`, cette PR, branche de thème 2). Le bloc « les QCM : au moins six questions sur
+   document » (n°345) avait été posé **après** l'affichage du total : ses cinq contrôles s'ajoutaient au tableau sans
+   entrer dans le compte, et `n === T.length` était toujours faux. Le banc affichait 70 / 70 et sortait à 1.
+   Corrigé : le bilan vient après tous les contrôles. Aucun contrôle retiré ni assoupli.
+2. **4e_C9.1** (`tests_4e_C9.mjs`, PR suivante, branche de thème 3). Le contrôle disait « au moins six sur document »
+   mais codait `=== 6`. Le 08/12, la clé n°9 a ajouté l'algorigramme à trois questions (94ddfd37) : le QCM est passé à
+   **neuf** questions illustrées, toutes présentes et décrites — il respecte mieux la n°345, et le banc est passé au
+   rouge. **Ma première lecture, le 10/12 à 2 h 20, était fausse** (« moins de six questions sur document ») : c'était le
+   banc, pas le QCM. Corrigé : au moins six, et chaque image présente et décrite (alt de plus de 60 signes). Le QCM
+   n'est pas touché.
+
+**Touché.** Les deux fichiers de banc ; ce journal.
