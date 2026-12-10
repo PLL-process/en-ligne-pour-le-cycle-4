@@ -18,7 +18,9 @@ consigne qui fixe 60). Rien de tout cela n'était nouveau dans les règles : la 
 - **L'éditeur Python commun** (`_ressources-communes/editeur-python/`, Skulpt 1.2.0, depuis le 04/11/2026) exécute un
   vrai Python, hors ligne : `EditeurPython.executer(code, {simulation, entrees})` → `Promise<{sortie, erreur, arret}>`,
   et l'événement `editeur-py:fin` après chaque ▶. C'est l'outil par défaut pour juger un programme (modèles : 5e_C9.1,
-  `jugerBarr` ; 3e_C9.1, la preuve rangée dans `window.__exp`).
+  `jugerBarr` ; 3e_C9.1, la preuve rangée dans `window.__exp`). Depuis le 09/12/2026, il a aussi **👣 Pas à pas** pour
+  l'élève : arrêt avant chaque ligne, les boîtes (variables) avec leur type et leur valeur d'avant — la table de suivi
+  tenue par la page (`LISEZMOI.md` de l'éditeur) ; un pas à pas mené au bout envoie `editeur-py:fin` avec `pas: true`.
 - **Le banc-python** (`_outils/banc_python/`, posé par `poser.py`) : un sous-ensemble du Python du collège, synchrone,
   qui rend la trace des tests évalués (« 118 > 118 → faux ») pour un chemin suivi pas à pas. Il a été écrit pour
   `3e_C6.1` sans avoir consulté l'éditeur commun d'abord — erreur de méthode, dite au journal. **Décision du

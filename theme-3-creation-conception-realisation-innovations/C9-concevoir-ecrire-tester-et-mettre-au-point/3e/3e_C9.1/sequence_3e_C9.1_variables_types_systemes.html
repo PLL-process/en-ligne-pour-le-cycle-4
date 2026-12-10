@@ -3381,7 +3381,7 @@ print(message, minutes, "min |", temperature_c, "C")
   <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme dans la zone ci-dessus ou sur une feuille de brouillon, puis exécute-le dans Vittascience, par le lien.</p>
 </div>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><p>Bug 1 : séance 2, expérience B. Bug 2 : document 2, carte <b>float</b> — Python ne t'avertira pas, cherche un nombre décimal mal écrit. <br>Bug 3 : quel est le TYPE de <code>minutes</code> après la ligne 3 d'origine ?</p></details>
-    <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><p>Chasse aux bugs méthodique :<br>① je tiens la table de suivi avec les TYPES (<code>minutes : str "21"</code> ← alerte !) ;<br>② je repère les opérations impossibles (str − int) ;<br>③ je corrige UNE chose à la fois et je réexécute à chaque fois. Un bug corrigé peut en révéler un autre — c'est normal, c'est la mise au point.</p></details>
+    <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><p>Chasse aux bugs méthodique :<br>① je tiens la table de suivi avec les TYPES (<code>minutes : str "21"</code> ← alerte !) — <b>👣&nbsp;Pas à pas</b>, sous l'éditeur, la tient avec moi&nbsp;: chaque boîte, sa valeur et son type, ligne par ligne ;<br>② je repère les opérations impossibles (str − int) ;<br>③ je corrige UNE chose à la fois et je réexécute à chaque fois. Un bug corrigé peut en révéler un autre — c'est normal, c'est la mise au point.</p></details>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
@@ -3392,7 +3392,9 @@ print(message, minutes, "min |", temperature_c, "C")
       <p class="correction-fichier">📥 <a href="corriges_py/3e-VARIABLES-act4-correction.py" download>3e-VARIABLES-act4-correction.py</a> — le programme corrigé : ouvre-le avec 📂 Ouvrir mon .py, dans l'éditeur, pour le comparer au tien.</p>
       <p>Bug 1 : <b>ligne 3</b>, <code>"2" + "1"</code> colle les textes → <code>"21"</code> ; <br>correction :
       <code>minutes = 2 + 1</code>. <br>Bug 2 : <b>ligne 5</b>, <code>1,8</code> — en Python la virgule sépare des
-      éléments, elle ne fait pas les décimales ; <br>correction : <code>1.8</code>. <br>Bug 3 : avec la ligne 3
+      éléments, elle ne fait pas les décimales ; <br>correction : <code>1.8</code>. <br>👣&nbsp;Pas à pas le montre&nbsp;:
+      après la ligne 5, la boîte <code>temperature_c</code> contient <code>(45.0, 8)</code>, deux valeurs (un <i>tuple</i>),
+      au lieu de <code>25.0</code>. <br>Bug 3 : avec la ligne 3
       d'origine, <code>minutes</code> est un TEXTE, et <code>"21" - 1</code> déclenche une erreur de type
       (TypeError) — on ne soustrait pas un nombre d'un texte. <br>Programme corrigé : minutes = 3 puis 3 − 1 = 2,
       (77 − 32)/1.8 = 25.0 → la console affiche <b>Q - 96 St 2 min | 25.0 C</b>.</p>
