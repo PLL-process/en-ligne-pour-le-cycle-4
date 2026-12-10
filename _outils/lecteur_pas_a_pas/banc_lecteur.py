@@ -88,7 +88,8 @@ with sync_playwright() as pw:
             ids = pg.evaluate("[...document.querySelectorAll('[data-lpp-racine]')].map(b => b.id)")
             for bid in ids:
                 pg.evaluate("id => { const b = document.getElementById(id); const p = b.closest('[role=tabpanel]') || b.closest('.seance,.panel'); "
-                            "if (p && getComputedStyle(p).display === 'none') { const t = document.querySelector('[aria-controls=\"' + p.id + '\"]'); if (t) t.click(); } }", bid)
+                            "if (p && getComputedStyle(p).display === 'none') { const t = (document.querySelector('[aria-controls=\"' + p.id + '\"]') || document.querySelector('[data-panel=\"' + p.id + '\"]')); if (t) t.click(); } "
+                            "let d = b.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); } }", bid)
                 pg.wait_for_timeout(150)
                 n = parcourir(pg, page, bid, largeur)
                 if largeur == 1280 and not calme:

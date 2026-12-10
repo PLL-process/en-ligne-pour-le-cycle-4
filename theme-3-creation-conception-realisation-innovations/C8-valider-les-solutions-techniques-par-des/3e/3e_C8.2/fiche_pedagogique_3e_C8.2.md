@@ -110,8 +110,8 @@ Formules employées : `F = σ·I/(v·L)` (rupture en flexion), `f = F·L³/(3·E
 `profils.py`, dont la sortie a produit le tableau ci-dessus — aucune valeur n'a été saisie
 à la main dans la page.
 
-**Cahier des charges :** poussée équivalente **100 N** pour 180 km/h (ordre de grandeur
-vérifiable : ½ρv² ≈ 1 530 Pa à 50 m/s, C<sub>x</sub> 1,2, ≈ 0,054 m² au vent) · coefficient
+**Cahier des charges :** poussée équivalente **100 N** pour 150 km/h, le vent de référence de 3e_C8.1 (ordre de grandeur
+vérifiable : ½ρv² ≈ 1 060 Pa à 42 m/s, C<sub>x</sub> 1,2, boîtier 0,03 m² + mât Ø50 0,10 m² ramené en tête) · coefficient
 de sécurité **3** → rupture exigée **300 N** · flèche admise **40 mm**, soit 2 % de la hauteur,
 au-delà desquels l'inclinaison de la station fausse la mesure de direction du vent.
 

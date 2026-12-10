@@ -2393,9 +2393,9 @@ couloir affiche 32&nbsp;°C. Dans la salle, la moitié de la classe a la tête s
 professeur a ouvert les fenêtres, mais elles donnent sur l'avenue&nbsp;: on entend les klaxons, plus
 le cours. <br>Il les referme. On étouffe à nouveau.</p>
 
-<p>Ce n'est pas une impression&nbsp;: trois salles de cet étage passent au-dessus de 30&nbsp;°C
-presque tous les après-midi de juin, et deux autres restent à 24. <br>L'administration le sait
-vaguement — personne n'a jamais rien mesuré. M<sup>me</sup> Reyes, l'infirmière, résume&nbsp;:</p>
+<p>Ce n'est sans doute pas une impression&nbsp;: on dit que trois salles de cet étage étouffent
+presque tous les après-midi de juin, et que deux autres restent fraîches. <br>L'administration le sait
+vaguement — personne n'a jamais rien mesuré, salle par salle. M<sup>me</sup> Reyes, l'infirmière, résume&nbsp;:</p>
 
 <blockquote style="border-left:4px solid #61dafb;padding-left:14px;margin:14px 0;font-style:italic">
 «&nbsp;On me les envoie avec mal à la tête et je ne peux rien dire d'utile, parce que je n'ai aucun
@@ -2787,7 +2787,8 @@ print("2 + 3 =", 2 + 3)
   <p>Un <b>algorigramme</b> est un <b>dessin qui montre l'ordre des étapes d'un algorithme</b>, avec des formes et des flèches. <br>On le lit de haut en bas, en suivant les flèches. Chaque forme a un sens&nbsp;:</p>
   <ul class="rappel-algo-formes">
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="3" y="5" width="58" height="24" rx="12" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>L'ovale, ou terminal</b>&nbsp;: il commence (ou finit). <i>DÉBUT</i>.</span></li>
-    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il fait une action, puis on passe à la suite. <i>Mesurer, allumer une lampe.</i></span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><rect x="5" y="5" width="54" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><b>Le rectangle</b>&nbsp;: il fait un traitement, puis on passe à la suite. <i>Calculer, attendre.</i></span></li>
+    <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><polygon points="13,5 61,5 51,29 3,29" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le parallélogramme</b>&nbsp;: une entrée ou une sortie. <i>Mesurer, allumer une lampe.</i></span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><polygon points="32,2 61,17 32,32 3,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Le losange</b>&nbsp;: il pose une question, et il a toujours <b>deux sorties</b>, OUI et NON. <i>Fait-il nuit&nbsp;?</i></span></li>
     <li><svg viewBox="0 0 64 34" width="64" height="34" aria-hidden="true" focusable="false"><path d="M32 3 V24" stroke="currentColor" stroke-width="2.5"/><polygon points="25,21 32,32 39,21" fill="currentColor"/></svg><span><b>La flèche</b>&nbsp;: le sens de lecture. Une flèche qui remonte fait recommencer&nbsp;: c'est une <b>boucle</b>.</span></li>
   </ul>
@@ -2914,10 +2915,12 @@ T = 32   # sans capteur réel, on fixe la température à la main
   <p class="editeur-py-vitta">Avec Vittascience (facultatif, Internet nécessaire)&nbsp;: <a class="btn vs-lien" href="https://fr.vittascience.com/python/?mode=mixed&amp;console=bottom" target="_blank" rel="noopener">Vittascience, si tu préfères</a> — il s'ouvre dans un autre onglet&nbsp;; ses gestes sont écrits à la fin de l'échauffement.</p>
   <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme dans la zone ci-dessus ou sur une feuille de brouillon, puis exécute-le dans Vittascience, par le lien.</p>
 </div>
-<p><strong>Bug possible&nbsp;:</strong> près de 28&nbsp;°C, la LED clignote. Propose une correction (hystérésis ou seuil OFF différent)&nbsp;:</p>
+<p><strong>Bug possible&nbsp;:</strong> près de 28&nbsp;°C, la LED clignote&nbsp;: la mesure tremble de quelques dixièmes autour du seuil.
+<br>Une <b>hystérésis</b>, c'est donner deux seuils&nbsp;: un pour allumer, un plus bas pour éteindre. Entre les deux, on ne change rien.
+<br>Propose une correction avec deux seuils&nbsp;:</p>
 <textarea rows="3" id="a3hys" placeholder="Correction…" aria-label="Ma correction du clignotement"></textarea>
 <p><strong>Diagnostic (CRCN 5.1 Résoudre des problèmes techniques)&nbsp;:</strong> LED éteinte alors que T = 33&nbsp;°C. Cause probable + test discriminant&nbsp;:</p>
-<label for="a3diag">✍ Cause probable du clignotement, et le test qui la départage d'une autre cause :</label>
+<label for="a3diag">✍ Cause probable de la LED éteinte à 33&nbsp;°C, et le test qui la départage d'une autre cause :</label>
 <textarea rows="2" id="a3diag" placeholder="Cause… Test…" aria-label="Mon diagnostic"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -2938,7 +2941,7 @@ if T &gt; seuil:
     print("ALERTE")
 else:
     print("ok")</pre>
-<p><b>Hystérésis&nbsp;:</b> allumer si T &gt; <br>29, éteindre si T &lt; <br>27 — entre les deux on ne change rien, fini le clignotement (écart &gt; <br>bruit de mesure). <br><b>Diagnostic&nbsp;:</b> cause probable = capteur débranché ou seuil mal saisi&nbsp;; <br>test discriminant = afficher la valeur mesurée&nbsp;: si elle est absurde, c'est le capteur&nbsp;; <br>si elle est bonne, c'est la condition.</p></div></details>
+<p><b>Hystérésis&nbsp;:</b> allumer si <span style="white-space:nowrap">T &gt; 28</span> (le seuil du besoin ne bouge pas), éteindre seulement si <span style="white-space:nowrap">T &lt; 26</span>. <br>Entre les deux, on ne change rien&nbsp;: fini le clignotement, car l'écart (2&nbsp;°C) dépasse le bruit de la mesure. <br>Allumer à 29 supprimerait aussi le clignotement, mais l'alerte partirait trop tard&nbsp;: le besoin dit «&nbsp;au-dessus de 28&nbsp;». <br><b>Diagnostic&nbsp;:</b> cause probable = capteur débranché ou seuil mal saisi&nbsp;; <br>test discriminant = afficher la valeur mesurée&nbsp;: si elle est absurde, c'est le capteur&nbsp;; <br>si elle est bonne, c'est la condition.</p></div></details>
 <p class="py-legende">🎨 Lis le code en couleurs&nbsp;: <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> mettre au point = écart observé → hypothèse → test → correction → retest. L'algorigramme et le code disent LA MÊME CHOSE en deux langages.</div>
 </div>
