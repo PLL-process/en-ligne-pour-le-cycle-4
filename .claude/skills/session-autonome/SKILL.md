@@ -60,6 +60,24 @@ en 3D) attendait ainsi, garde rouge, sans conflit ; une autre session l'a fusion
 Toute session qui ouvre le dépôt et trouve une PR dans cet état la fusionne de la même façon, même si elle n'est pas
 la sienne : bancs de la PR rejoués, `main` déjà dans la branche, aucune poussée sur la branche de l'autre session.
 
+**Tout se fusionne, sans attendre la relecture de Pascal.** Pascal, le 09/12/2026 à 14 h 30 : « Fusionne tout
+automatiquement. » Puis, le 10/12/2026 à 2 h 23, à la question « veux-tu que les sessions fusionnent aussi les PR des
+autres sessions, sans ta relecture ? », il a choisi de l'écrire ici. Aucune PR ne reste donc ouverte en attendant sa
+lecture. À l'ouverture, avec la lecture du tableau (§ 1), la session liste les PR ouvertes :
+
+```bash
+gh api "repos/PLL-process/en-ligne-pour-le-cycle-4/pulls?state=open" --jq '.[] | "#\(.number) \(.head.ref) \(.title)"'
+```
+
+Elle fusionne chaque PR prête, de thème ou transversale, la sienne ou celle d'une autre session. Prête veut dire :
+garde `perimetre` verte (ou rouge seulement pour des fichiers hors thème) ; bancs de la PR rejoués et verts ; `main`
+dans la branche, sans conflit ; pas en brouillon ; rien sous `.github/`. Une PR qui n'est pas prête ne se force pas :
+la session la signale à Pascal (ce qui manque, et qui doit le faire), sans pousser sur la branche d'une autre session.
+
+Ne se fusionnent pas : une branche poussée sans PR (une session y travaille encore et ouvrira sa PR) ; une branche
+ancienne dont la PR a été fermée sans fusion, ou dont le travail est déjà dans `main`. Le 09/12/2026, plus de trente
+branches de ce genre restaient en ligne, de juillet à décembre : les fusionner aurait défait du travail plus récent.
+
 `gh auth status` peut se dire « invalide » en session cloud alors que `gh api` passe (le proxy porte l'accès) :
 essayer l'appel avant de conclure.
 
