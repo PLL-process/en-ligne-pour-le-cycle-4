@@ -43425,3 +43425,62 @@ Pascal, le 10/12 à 8 h 20 : « Oui corrige-les ».
    n'est pas touché.
 
 **Touché.** Les deux fichiers de banc ; ce journal.
+
+## 10/12/2026 — Audit hebdomadaire (celui du dimanche 06/12, rejoué le jeudi) : 7 ✘ (+2), 49 séquences propres sur 56 (−2), 119 « dérives » dont 116 sont un contrôle en retard sur la n°384 ; un rouge bloquant (une page neuve) ; la reprise espacée posée sur 136 séances sur 136 (transversal : `docs/audits`)
+
+La tâche du dimanche 06/12 (17 h 35) a été rejouée le mercredi 09/12 à 14 h 05 : cette session a livré et fusionné sa veille
+(#1189) mais s'est close avant de pousser son rapport (jamais commité). Reprise le **jeudi 10/12 à 2 h 20** (Martinique)
+sur `main` après #1190 (`4fb07a41`) ; **pendant la mesure**, #1193 (le pas à pas de l'éditeur Python) et #1194 (la veille de
+ce rapport) ont été fusionnées — toutes les lignes valent pour #1190. `rapport_audit.py --complet --generateurs` (20 min,
+Chromium 158, `axe-core` 4.10.2 dans le bac à sable) : `docs/audits/RAPPORT_AUDIT_2026-12-10.md`, avec « Depuis la semaine
+dernière », le crible, les règles en essai mesurées, la veille. Rien n'est corrigé par ce rapport.
+
+**Ce qui a bougé depuis le 03/12** (111 PR, #1039 → #1190 ; règles n°376 → n°385, deux clés de voûte : n°378 « Moins à lire,
+plus à voir et à entendre » en essai, n°385 « L'algorigramme se travaille là où la consigne se lit »). **Réglé** : la n°23 de
+4e_C9.1 (#1122) ; **la reprise espacée (n°369) est posée sur les 136 séances** (0 manque, 0 bilan sans « flou » — 81 et 41 au
+03/12). **Ce qui remonte** : 1 rouge bloquant (`controle_tactile.py` : `3e_C6.2/atelier_toulouse_algorigrammes.html`, page
+neuve du 08/12, #1160, aussi sans mode mission ni note « poste partagé ») ; 7 ✘ (n°54 : les quatre du 03/12 **toujours là**
++ 3e_C2.1 ; n°300 : deux pages où la vague n°385 a posé des `<select>` dans les cases d'un algorigramme à compléter — **la
+n°300 et la n°385 se contredisent, décision à prendre**) ; 9 rouges non bloquants (3 → 9), dont **deux contrôles en retard
+sur la n°384** : `derive_generateurs()` compte 116 pages (lexiques, ateliers de représentation, planifications) que les
+générateurs réécrivent sans le bloc « réseau » — `poser.py` le repose et le fichier redevient identique octet pour octet —,
+et `controle_verrous.mjs` lit `window.__horsLigne384 = true` comme 121 verrous ouverts ; les 3 vraies dérives sont les
+pages 2 à 4 de la station de 3e_C9.2, en retard sur leur source (script n°385 posé à la main le 08/12). Le reste : trois
+« 12 V » sans « volts » (volets 3D), trois blocs « fiche papier » à reposer (pages tenues par une autre session le 05/12),
+trois SVG serrés, cinq hiérarchies, trois liens pâles (deux du 03/12 + 5e_C7.1), un listing gris (le même), deux TP dont le
+réglage « moins de mouvement » (`anim-figee`) est compté comme une réponse non effaçable. Règles en essai : n°370 **17 textes
+coupés** (4 au 03/12 : deux composants communs neufs, `div.cel` des synthèses « deux pages » et `div.cac-defile` de la
+n°376) ; n°377 médiane 914 mots par séance (904 au départ), 58 séances sur 198 > 1 200 ; n°380 81 % de blocs muets
+(82 %) ; n°379 **17 consignes sur 564** avec leur voix (une séquence, 4e_C9.1) ; séance pilote 4e_C9.1 s2 : 2 696 → **1 774
+mots** (−34 %). Dette d'`axe` : 0 (417 pages).
+
+**Chantiers proposés, dans l'ordre.** 1) La liste des contrôles rejoués par toute vague et toute page neuve (reporté du 03/12,
+cause de 9 rouges sur 11) — y ajouter `controle_mode_mission.py` et `hors_ligne/poser.py --verifier`. 2) Trois lignes d'outil
+pour deux règles neuves : `derive_generateurs()` repose le bloc n°384 ; `__horsLigne384` dans `PAS_DES_OBSERVATIONS` ;
+`anim-figee` connue de `controle_sauvegarde_locale.py`. 3) n°300 contre n°385 : boutons radio sous le schéma, ou exemption
+du `<select>` d'une figure à compléter — **décision de Pascal**. 4) Les deux pages neuves du 08/12 livrées hors des gabarits
+(Toulouse, coupes de composants). 5) Ce que le 03/12 listait déjà (n°54, les rouges d'une ligne et la règle `a{color}` sur
+fond sombre dans les gabarits, n°370, deux matrices). 6) Les petits neufs (station à régénérer, « 12 volts », fiches papier,
+trois SVG, cinq hiérarchies). Et une ligne manquante : **la n°384 n'est pas au tableau du registre** en tête du journal.
+
+**Veille** (seize dépôts clonés en lecture seule, aucun code tiers exécuté) : **trois idées installées, réécrites de zéro, PR
+#1194 fusionnée** — `controle_definition_circulaire.py` (15 D1 sur 415 définitions), `controle_focus_visible.py` (420 pages, 0),
+la fiche des messages d'erreur de l'IDE dans `arduino-grove-college` ; **un « oui » attendu** pour
+`Sergej-Popov/claude-onshape-skill` (MIT, script dans le navigateur, pour les captures Onshape) ; treize refusés, détail au
+registre et dans le rapport.
+
+**La fusion de cette PR est laissée à Pascal.** La décision du 10/12 (« Fusionne tout automatiquement », skill
+`session-autonome`) dit que toute PR prête se fusionne ; le prompt de la tâche du dimanche (07/11, revu le 05/12) dit
+l'inverse pour la PR d'audit (« tu ne la fusionnes pas »), et la session n'a pas le droit de trancher ce conflit-là
+elle-même : garde verte, `main` fusionné, aucun conflit — elle ne contient que le rapport et cette entrée. À Pascal de
+dire si la tâche du dimanche doit aussi fusionner son audit (une ligne dans le prompt de la tâche).
+
+**Vérifié.** Le rapport a tourné une fois, complet avec générateurs ; chaque contrôle rouge relancé à part ; la dérive
+rejouée dans une copie puis `poser.py` dessus ; `verif_regles_audit`, `bilan_revision`, les mesures des règles en essai,
+`git log -S` sur chaque ✘ ; les deux bancs de la veille (15 et 18 cas verts). **Non exécuté** : les bancs des lots, un
+navigateur réel, `--strict` des mesures, aucun script des dépôts de la veille, aucune régénération dans le dépôt.
+
+**Reste à Pascal.** Fusionner cette PR (#1195) ; cocher les décisions de la section 6 — le chantier 1 d'abord, le chantier 3 (n°300 / n°385) est le seul
+qui lui revient en propre ; dire quand la reprise espacée se mesure en classe ; produire les prises Piper des quatre séquences
+« faites » de la n°378 ; le « oui » ou « non » pour `claude-onshape-skill` ; vérifier que la tâche du dimanche 13/12 part bien
+(trois dimanches de suite, elle n'a pas abouti le dimanche).
