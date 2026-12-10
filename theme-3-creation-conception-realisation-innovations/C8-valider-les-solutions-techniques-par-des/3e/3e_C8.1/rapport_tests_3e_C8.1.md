@@ -169,3 +169,21 @@ Exécuté :
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Audit du thème 3 (10/12/2026) — « mettre en œuvre », pas seulement « paramétrer » (choix 4a de Pascal)
+
+Constat de l'audit : l'élève réglait trois menus d'un simulateur fourni (le niveau de 4e). Ajout de l'**activité 5,
+« Le mât du quai, c'est toi qui le construis »** (séance 3, 20 min, vérificateur n°6) : le même calcul, ouvert. L'élève
+saisit la matière, le diamètre, l'épaisseur, la hauteur et la vitesse du vent, pour le quai du port (180 km/h, 2000 mm,
+coefficient 3, flèche 40 mm, 3,5 kg au plus). La page calcule le cas saisi et ne valide que ce qui tient le cahier des
+charges du quai ; chaque essai s'inscrit dans un journal ; une valeur changée après la validation la retire (n°340).
+Le modèle est dans `mat_station.py` (`MATIERES`, `cas_libre`, `tient_au_quai`, `solutions_du_quai`) : onze tubes du
+fournisseur conviennent, tous en aluminium ; épaissir seulement (Ø50 × 6, 4,48 kg) ou passer à l'acier (Ø60 × 3,
+8,43 kg) échoue sur la masse. Les nombres de la correction sont lus dans le modèle, pas tapés.
+
+Exécuté :
+- `node tests_3e_C8.1_sequence.mjs sequence_3e_C8.1_mat-de-la-station.html attendus_3e.json 3e` : **72 / 72** (8 contrôles
+  neufs : sans calcul, rien ne se vérifie ; 7 cas calculés comme le modèle Python — k, flèche, masse, verdict ; tube trop
+  lourd refusé ; bon tube au vent du toit refusé ; valeurs changées ; validation ; journal ; retrait n°340) ;
+- `node tests_3e_C8.1_qcm.mjs …` : 34 / 34 ; `node tests_regle_311_3e_C8.1.mjs .` : 34 / 34 ;
+- `python3 mat_station.py` : le tableau du quai ; captures à 390 et 1 280 px regardées (aucun débordement).

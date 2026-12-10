@@ -9,6 +9,8 @@ Pour chaque activité d'une page (`.activite`, `.act`, `section.exercice`) qui p
   · la correction cite chacun de ces numéros.
 Sans numéros, l'élève qui ouvre la correction cherche quelle ligne répond à quelle question : c'est ce que Pascal a vu
 sur le lampadaire (« des questions qui ne trouvent pas immédiatement leur correction »).
+Les cases d'un schéma à compléter (`.cac` des chaînes, `.sac` des FAST et algorigrammes) ne comptent pas : la case se
+désigne par sa place dans le dessin, et sa correction est le même dessin complété.
 
 Sortie 0 : rien à signaler (ou mesure seule, sans --strict). Sortie 1 (--strict) : une activité à reprendre.
 Sortie 2 : aucune activité lue (n°299).
@@ -60,8 +62,14 @@ def main(argv):
                 continue
             qs = [f for f in a.select("fieldset.qcm-groupe")
                   if not set(f.get("class") or []) & {"qcm-grille", "positionnement", "qcm-rangee"}
-                  and f.find_parent(["section"], class_="exercice") in (None, a if a.name == "section" else None)]
-            cor = a.select_one("details.correction, details.corrige")
+                  and f.find_parent(["section"], class_="exercice") in (None, a if a.name == "section" else None)
+                  and not f.find_parent(class_=["cac", "sac"])]          # une case d'un schéma : sa place la désigne, et sa
+                                                                          # correction est le même schéma complété (n°336, n°386)
+            cors = [c for c in a.select("details.correction, details.corrige")
+                    if c.find_parent("section", class_="exercice") in (None, a if a.name == "section" else None)
+                    and not ((c.find_parent(class_="atelier-incruste") is not None)
+                             and a.find_parent(class_="atelier-incruste") is None)]
+            cor = cors[-1] if cors else None             # la correction de l'activité, pas celle d'un exercice incrusté
             if len(qs) < 2 or not cor:
                 continue
             lues += 1

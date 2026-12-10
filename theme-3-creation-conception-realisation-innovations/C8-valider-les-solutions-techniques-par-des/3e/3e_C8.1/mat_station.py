@@ -145,6 +145,66 @@ PROFILES = [Profile(*b) for b in BRUT]
 PAR_NOM = {p.nom: p for p in PROFILES}
 
 
+# ── Le cas construit par l'élève (activité 5, audit du 10/12/2026) ──────────────────
+# Le repère de 3e dit « METTRE EN ŒUVRE une simulation » : les trois menus du simulateur ne
+# faisaient que la paramétrer. Ici l'élève saisit le cas lui-même — la matière, le tube
+# (diamètre, épaisseur), la hauteur et la vitesse du vent — pour le mât du quai du port.
+# Mêmes formules, mêmes matières que les profilés du catalogue.
+
+#: matière → (σ_e MPa, σ_r MPa, E MPa, masse volumique kg/m³)
+MATIERES = {
+    "aluminium": (140, 190, 70000, 2700),
+    "acier galvanisé": (235, 400, 210000, 7850),
+    "PVC": (45, 52, 3000, 1400),
+}
+#: le cahier des charges du quai du port
+VENT_QUAI = 180          #: km/h
+MASSE_MAX_QUAI = 3.5     #: kg — le mât se monte à l'échelle, par une seule personne
+#: ce que le fournisseur livre : les bornes des champs de saisie
+DIAMETRES = (20, 80)     #: mm
+EPAISSEURS = (2.0, 6.0)  #: mm, par pas de 0,5 — pas de tube plus fin : sa paroi se froisserait (voilement)
+
+
+def masse_tube(de, ep, matiere, hauteur):
+    """Masse du tube, en kg."""
+    di = de - 2 * ep
+    return math.pi * (de ** 2 - di ** 2) / 4 * hauteur * MATIERES[matiere][3] / 1e9
+
+
+def cas_libre(de, ep, matiere, hauteur=HAUTEUR_MESURE, v_kmh=VENT_QUAI):
+    """Le cas saisi par l'élève : (k sur la limite élastique, flèche mm, masse kg, moment N·m, σ MPa)."""
+    se, sr, E, _ = MATIERES[matiere]
+    p = Profile("tube %s Ø%g × %g" % (matiere, de, ep), _tube(de, ep), se, sr, E, "")
+    return (p.coefficient(hauteur, "vent", "elastique", v_kmh), p.fleche(hauteur, "vent", v_kmh),
+            masse_tube(de, ep, matiere, hauteur), p.moment(hauteur, "vent", v_kmh) / 1000,
+            p.contrainte(hauteur, "vent", v_kmh))
+
+
+def tient_au_quai(de, ep, matiere, hauteur=HAUTEUR_MESURE, v_kmh=VENT_QUAI):
+    k, f, m, _, _ = cas_libre(de, ep, matiere, hauteur, v_kmh)
+    return (hauteur == HAUTEUR_MESURE and v_kmh == VENT_QUAI and k >= COEF_EXIGE
+            and f <= FLECHE_MAX and m <= MASSE_MAX_QUAI)
+
+
+#: les cas cités par la page et joués par le banc : (diamètre, épaisseur, matière)
+CAS_CITES = [(50, 3.0, "aluminium"), (33.7, 2.6, "acier galvanisé"), (50, 6.0, "aluminium"),
+             (60, 3.0, "aluminium"), (70, 2.5, "aluminium"), (80, 2.0, "aluminium"),
+             (60, 3.0, "acier galvanisé"), (80, 6.0, "PVC")]
+
+
+def solutions_du_quai():
+    """Tous les tubes du fournisseur qui tiennent au quai, du plus léger au plus lourd."""
+    out = []
+    for mat in MATIERES:
+        for de in range(DIAMETRES[0], DIAMETRES[1] + 1, 5):
+            ep = EPAISSEURS[0]
+            while ep <= EPAISSEURS[1] + 1e-9:
+                if 2 * ep < de and tient_au_quai(de, ep, mat):
+                    out.append((masse_tube(de, ep, mat, HAUTEUR_MESURE), mat, de, ep))
+                ep += 0.5
+    return sorted(out)
+
+
 def retenus(hauteur, cas, critere="elastique", v_kmh=VENT_REFERENCE):
     return [p for p in PROFILES if p.tient(hauteur, cas, critere, v_kmh)]
 
@@ -166,6 +226,17 @@ if __name__ == "__main__":
                          p.fleche(HAUTEUR_MESURE, cas),
                          "RETENU" if p.tient(HAUTEUR_MESURE, cas, critere)
                          else p.pourquoi(HAUTEUR_MESURE, cas, critere)))
+
+    print("=" * 84)
+    print("Le cas construit par l'élève — le quai du port : %d km/h, %d mm, %.1f kg au plus"
+          % (VENT_QUAI, HAUTEUR_MESURE, MASSE_MAX_QUAI))
+    for de, ep, mat in CAS_CITES:
+        k, f, m, mo, sg = cas_libre(de, ep, mat)
+        print("  %-16s Ø%-5g × %-3g  M %4.0f N·m  σ %4.0f MPa  k %4.1f  f %5.0f mm  %5.2f kg  %s"
+              % (mat, de, ep, mo, sg, k, f, m, "TIENT" if tient_au_quai(de, ep, mat) else "ne tient pas"))
+    sol = solutions_du_quai()
+    print("  %d tube(s) du fournisseur tiennent au quai ; matières : %s ; le plus léger : %s Ø%d × %g (%.2f kg)"
+          % (len(sol), ", ".join(sorted({x[1] for x in sol})), sol[0][1], sol[0][2], sol[0][3], sol[0][0]))
 
     print("=" * 84)
     print("Nombre de profilés retenus selon le réglage (hauteur × cas × critère) :")
