@@ -2771,6 +2771,8 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
+<script src="../../../../_ressources-communes/code-colore/code-colore.js"></script>
 </head>
 <body>
 
@@ -3291,6 +3293,7 @@ impératif.</span></td></tr></tbody></table></div></div><p><button type="button"
       <div class="fct" id="f_convertir"><b>Convertir</b><span>changer l'énergie en effet</span></div>
     </div>
 
+    <p style="font-size:.92em;color:var(--sub)">🔁 <b>Le même jardin, un montage plus fort.</b> <br>Dans le bilan d'énergie (4e_C7.4), le jardin avait une petite pompe de 300 mA (milliampères). <br>Pour arroser tout le bac, l'équipe a monté une pompe de 700 mA, avec un autre relais et un autre écran&nbsp;: les courants de ce tableau sont ceux du nouveau montage.</p>
     <table class="cat">
       <tr><th>Constituant</th><th>Ce qu'il fait</th><th>mA</th><th>Port</th></tr>
       <tr id="tr_carte"><td><b>Carte Arduino UNO</b></td><td>elle exécute le programme</td><td class="ma" id="ma_carte">—</td><td class="pt"><select id="pt_carte" data-interface="port" aria-label="Port de Carte Arduino UNO"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
@@ -3305,12 +3308,17 @@ impératif.</span></td></tr></tbody></table></div></div><p><button type="button"
     </table>
     <p class="budget" id="budget">—</p>
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte (on ne le modifie pas) :</p>
-    <div class="prog">humidite = analogRead(A0)      <span class="cm">// capteur d'humidité du sol, sur A0</span>
-afficher(humidite, "%")        <span class="cm">// sur l'écran LCD</span>
-si humidite &lt; 35 alors        <span class="cm">// le sol est trop sec</span>
-    digitalWrite(4, HAUT)      <span class="cm">// on ferme le relais : la pompe tourne</span>
-    attendre(6 secondes)
-    digitalWrite(4, BAS)       <span class="cm">// on rouvre : la pompe s'arrête</span></div>
+    <div class="prog" data-code-colore="algo">// A0 : le capteur d'humidité
+// valeur convertie en %
+humidite ← Lire le port A0
+Afficher humidite sur l'écran
+// sous 35 %, le sol est sec
+SI humidite &lt; 35 ALORS
+    // la pompe tourne
+    Fermer le relais sur D4
+    Attendre 6 secondes
+    // la pompe s'arrête
+    Ouvrir le relais sur D4</div>
 
     <div class="etabli-cmd">
       <button class="btn" id="tester" type="button">⚡ Tester le prototype</button>
@@ -3364,7 +3372,7 @@ si humidite &lt; 35 alors        <span class="cm">// le sol est trop sec</span>
       « distribuer » n'est tenue par personne. <br>L'écran, lui, communique très bien — mais
       afficher n'est pas arroser.</p>
       <p><b>3.</b> Le relais va sur <b>D4</b>, parce que le programme écrit
-      <code>digitalWrite(4, …)</code>. Sur D3 il serait branché, alimenté, fonctionnel — et
+      «&nbsp;Fermer le relais sur <b>D4</b>&nbsp;». Sur D3 il serait branché, alimenté, fonctionnel — et
       il ne recevrait jamais l'ordre.</p>
     </div></details>
   </div>
@@ -3476,8 +3484,9 @@ si humidite &lt; 35 alors        <span class="cm">// le sol est trop sec</span>
 
       <p><b>1.</b> C'est le <b>capteur de température</b> qui occupe A0. Il fonctionne
       parfaitement : il rend une valeur, elle est stable, elle s'affiche.</p>
-      <p><b>2.</b> Le programme lit A0 et compare la valeur à <b>35 %</b> d'humidité. <br>Il y
-      trouve une température — disons 27. <br>27 est inférieur à 35, donc le programme conclut
+      <p><b>2.</b> Le programme lit A0 et compare la valeur à <b>35 %</b> d'humidité. <br>Mais la carte n'y
+      trouve qu'une tension&nbsp;: elle ne sait pas qu'elle vient d'un capteur de température. <br>Convertie
+      comme une humidité, cette tension donne par exemple 27. <br>27 est inférieur à 35, donc le programme conclut
       « sol trop sec » et arrose. <br>Toujours. Le sol peut être détrempé, la valeur ne changera
       pas assez pour repasser au-dessus du seuil.</p>
       <p><b>La fonction « acquérir » est tenue et le cahier des charges ne l'est pas.</b>
