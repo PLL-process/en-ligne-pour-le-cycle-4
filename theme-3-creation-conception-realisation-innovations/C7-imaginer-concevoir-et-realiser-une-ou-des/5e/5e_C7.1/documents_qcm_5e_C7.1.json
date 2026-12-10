@@ -41,53 +41,71 @@
     },
     "doc_planning_equipe": {
       "titre": "Le planning de l'équipe",
-      "sous_titre": "Les quatre tâches du mini-projet, dans l'ordre, avec leur durée prévue.",
-      "desc": "Le planning de l'équipe, quatre tâches dans l'ordre, chacune avec sa durée prévue et ses minutes de début et de fin, comptées depuis le début du projet. Tâche 1, le besoin : 20 minutes, de la minute 0 à la minute 20. Tâche 2, deux solutions : 25 minutes, de la minute 20 à la minute 45. Tâche 3, le matériau : 20 minutes, de la minute 45 à la minute 65. Tâche 4, le prototype : 40 minutes, de la minute 65 à la minute 105.",
+      "sous_titre": "L'indicateur du hall : les tâches, leur durée, ce qu'elles attendent.",
+      "desc": "Le planning de l'équipe pour l'indicateur du hall, une ligne par tâche, avec sa durée en séances, la tâche qu'elle attend et la séance où elle est prévue. A, observer le hall : 1 séance, n'attend rien, prévue en séance 1. B, choisir le signal : 1 séance, attend A, prévue en séance 2. C, dessiner le support : 2 séances, attend B, prévue en séances 3 à 4. D, choisir le matériau : 1 séance, attend B, prévue en séance 3. E, fabriquer le support : 2 séances, attend C et D, prévue en séances 5 à 6. F, installer dans le hall : 1 séance, attend E, prévue en séance 7. G, en service : un jalon, sans durée, qui attend F, à la fin de la séance 7.",
       "blocs": [
         {
           "tableau": {
             "colonnes": [
-              "N°",
               "Tâche",
               "Durée",
-              "Minutes"
+              "Attend",
+              "Prévue"
             ],
             "largeurs": [
-              36,
-              128,
-              70,
-              88
+              140,
+              46,
+              50,
+              86
             ],
             "lignes": [
               [
+                "A · Observer le hall",
                 "1",
-                "Le besoin",
-                "20 min",
-                "0 → 20"
+                "—",
+                "séance 1"
               ],
               [
+                "B · Choisir le signal",
+                "1",
+                "A",
+                "séance 2"
+              ],
+              [
+                "C · Dessiner le support",
                 "2",
-                "Deux solutions",
-                "25 min",
-                "20 → 45"
+                "B",
+                "séances 3 à 4"
               ],
               [
-                "3",
-                "Le matériau",
-                "20 min",
-                "45 → 65"
+                "D · Choisir le matériau",
+                "1",
+                "B",
+                "séance 3"
               ],
               [
-                "4",
-                "Le prototype",
-                "40 min",
-                "65 → 105"
+                "E · Fabriquer le support",
+                "2",
+                "C, D",
+                "séances 5 à 6"
+              ],
+              [
+                "F · Installer dans le hall",
+                "1",
+                "E",
+                "séance 7"
+              ],
+              [
+                "G · En service ◆ jalon",
+                "0",
+                "F",
+                "fin de la séance 7"
               ]
             ]
           }
         }
       ],
-      "note": "min : minute · « 20 → 45 » : la tâche commence à la minute 20 et finit à la minute 45, comptées depuis le début du projet."
+      "note": "Durée en séances · « Attend » : la tâche qui doit être finie avant de commencer · ◆ jalon : un point de contrôle, sans durée."
     }
   }
 }

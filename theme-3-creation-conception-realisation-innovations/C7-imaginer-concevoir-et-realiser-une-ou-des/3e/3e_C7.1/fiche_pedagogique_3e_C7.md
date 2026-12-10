@@ -2,7 +2,7 @@
 
 **Codes** : 3e_C7.1 (COMPLET) · 3e_C8.1 (COUVERT) · 3e_C7.2 (ENSEIGNÉ en séances 3 et 4 ; évalué par le QCM de 3e_C7.6)  
 **Ancrage** : New York — îlot de chaleur / salle scolaire  
-**Durée** : 4 × 55 min sur la page de la séquence (145 min d'activités annoncées) ; le projet se prolonge par le TP « Le boîtier étanche » et l'atelier de planification (une séance)  
+**Durée** : 4 × 55 min sur la page de la séquence (170 min d'activités annoncées depuis le 10/12/2026 : l'activité 6b, « Élaborer le planning du capteur », 25 min en séance 3) ; le projet se prolonge par le TP « Le boîtier étanche » et l'atelier de planification (une séance)  
 **Socle** : D2 · D4 · D5
 
 ## Déroulé en quatre séances (trois du 24/10 au 14/11/2026, quatre depuis le 15/11/2026)

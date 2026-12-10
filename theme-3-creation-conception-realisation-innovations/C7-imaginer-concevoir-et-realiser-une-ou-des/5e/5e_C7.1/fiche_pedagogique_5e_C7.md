@@ -36,7 +36,7 @@ La page était d'un seul tenant. Elle a maintenant trois séances à onglets ; l
 
 | Séance | Question directrice | Contenu | Temps |
 |---|---|---|---|
-| 1 — Faire, puis imaginer | Comment un voyant peut-il savoir qu'une case est occupée, et quelles solutions imaginer pour le construire ? | Ouverture (situation, problématique, idée de départ, billet, contrat, deux façons), activité 0 (simulateur de place), activité 1 (planning, deux solutions, choix) | ouverture + 10 + 30 min |
+| 1 — Faire, puis imaginer | Comment un voyant peut-il savoir qu'une case est occupée, et quelles solutions imaginer pour le construire ? | Ouverture (situation, problématique, idée de départ, billet, contrat, deux façons), activité 0 (simulateur de place), activité 1 (suivre le planning fourni A–G : tâche du jour, retard qui décale, marge ; deux solutions, choix) | ouverture + 10 + 30 min |
 | 2 — Valider, puis programmer | Le voyant fait-il ce qu'on attend, et comment écrire la règle qui le commande ? | Activité 2 (grille de validation), les quatre gestes de Vittascience, activité 3 (algorigramme, puis programme) | 25 + 30 min |
 | 3 — Refaire, conclure | La même règle SI marche-t-elle sur un autre objet ? | Réinvestissement (casier de bibliothèque), synthèse, Bonus (un corrigé replié par défi), bilan (retour à l'idée de départ, « Comment j'ai travaillé », « Je me positionne » sur 5e_C7.1, C8.3 et C9.3 aux quatre niveaux du livret), TP « Le dé », atelier de planification, renvoi au QCM | 15 min + clôture |
 
@@ -57,7 +57,9 @@ réponses écrites, chacune avec sa version étayée ; aucun bouton. Ce qu'on y 
 
 **Le QCM se lit sur des documents** : sept questions sur trente s'appuient sur une image. Deux documents neufs, dessinés
 pour le téléphone et LUS dans la séquence par `documents_qcm.py` — le relevé de M. Alvarez (q2) et le planning de
-l'équipe (q7, qui fait maintenant calculer le décalage) ; la chaîne et l'algorigramme servent aussi aux q18 et q24.
+l'équipe (q7, qui fait lire ce qu'un retard décale). Ce planning est celui de l'activité 1a et de l'atelier de
+planification, lu dans `atelier-planification/_corrige_calcule.json` (audit du 10/12/2026 : la séquence en avait un
+autre, de quatre tâches en minutes) ; la chaîne et l'algorigramme servent aussi aux q18 et q24.
 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
