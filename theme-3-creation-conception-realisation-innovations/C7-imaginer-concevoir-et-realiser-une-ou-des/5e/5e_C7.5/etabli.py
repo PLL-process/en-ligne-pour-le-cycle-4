@@ -2,8 +2,12 @@
 """L'établi Grove — on monte des constituants, et le prototype dit ce qui ne va pas.
 
 Un prototype n'est pas une liste de composants : c'est un assemblage qui doit
-tenir quatre fonctions à la fois — **acquérir, traiter, agir, alimenter** — et
-qui tombe dès qu'il en manque une. L'établi rend ça manipulable :
+tenir ses fonctions à la fois, et qui tombe dès qu'il en manque une. Depuis le
+10/12/2026 (audit du thème 3, choix 3a de Pascal), plus de « agir » : la chaîne
+d'information dit **acquérir, traiter, communiquer** ; la chaîne d'énergie
+**alimenter, distribuer, convertir** (le relais distribue, l'actionneur convertit).
+Chaque lot n'affiche que les fonctions de son prototype : 5e acquérir / traiter /
+convertir / alimenter ; 4e les six ; 3e acquérir / traiter / communiquer / alimenter. L'établi rend ça manipulable :
 
   · on choisit un port pour chaque constituant ;
   · on teste, et l'établi ne dit pas « ça ne marche pas », il dit POURQUOI :
@@ -54,8 +58,10 @@ table.releve td input{padding:4px 8px}
 
 FONCTIONS = [("acquerir", "Acquérir", "prendre la mesure"),
              ("traiter", "Traiter", "décider quoi faire"),
-             ("agir", "Agir", "produire l'effet"),
-             ("alimenter", "Alimenter", "fournir l'énergie")]
+             ("communiquer", "Communiquer", "montrer, envoyer l'ordre"),
+             ("alimenter", "Alimenter", "fournir l'énergie"),
+             ("distribuer", "Distribuer", "laisser passer sur ordre"),
+             ("convertir", "Convertir", "changer l'énergie en effet")]
 
 
 def html(titre, constituants, ports, programme="", symptome="", extra=""):
@@ -223,8 +229,8 @@ __JS_EN_PLUS__
 """
 
 PRELUDE = """
-const FONCTIONS_ID = ["acquerir","traiter","agir","alimenter"];
-const LIB = {acquerir:"Acquérir", traiter:"Traiter", agir:"Agir", alimenter:"Alimenter"};
+const FONCTIONS_ID = ["acquerir","traiter","communiquer","alimenter","distribuer","convertir"];  /* chaque page garde les siennes */
+const LIB = {acquerir:"Acquérir", traiter:"Traiter", communiquer:"Communiquer", alimenter:"Alimenter", distribuer:"Distribuer", convertir:"Convertir"};
 const LIBPORT = {
   A:"une entrée analogique (A0 à A3)", D:"un port numérique (D2 à D8)",
   I2C:"un port I2C", UART:"le port UART", SOCLE:"une place sur le socle",
@@ -233,7 +239,9 @@ const LIBPORT = {
 const MANQUE = {
   acquerir:"Sans capteur, le prototype n'a aucune information sur le monde : il ne peut que répéter la même chose.",
   traiter:"Sans carte programmable, personne ne décide : une mesure sans décision ne déclenche rien.",
-  agir:"Sans actionneur, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
+  communiquer:"Sans écran ni voyant, personne ne voit ce que le prototype mesure ou décide.",
+  distribuer:"Sans préactionneur, l'ordre de la carte ne peut pas mettre en marche un actionneur qui demande plus de courant qu'une broche n'en fournit.",
+  convertir:"Sans actionneur pour convertir l'énergie, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
   alimenter:"Sans source d'énergie, aucun des trois autres ne fonctionne — c'est la fonction qu'on oublie en dernier et qui arrête tout en premier."
 };
 """

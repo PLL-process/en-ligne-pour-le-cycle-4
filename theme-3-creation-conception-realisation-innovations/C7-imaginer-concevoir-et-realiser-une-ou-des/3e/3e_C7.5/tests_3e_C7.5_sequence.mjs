@@ -80,8 +80,9 @@ ok('aucune fonction tenue au départ',
 
 // ── le montage juste est accepté, et le verdict est celui attendu ─────────
 await pose(E.montageJuste);
-ok('les quatre fonctions sont tenues', (await p.$$eval('.fct.tenue', n => n.length)) === 4,
-   String(await p.$$eval('.fct.tenue', n => n.length)));
+// toutes les fonctions de l'établi sont tenues : 4 en 5e et en 3e, 6 en 4e (deux chaînes, audit du 10/12/2026)
+ok('toutes les fonctions de l\'établi sont tenues', (await p.$$eval('.fct.tenue', n => n.length)) === (await p.$$eval('.fct', n => n.length)),
+   String(await p.$$eval('.fct.tenue', n => n.length)) + ' / ' + String(await p.$$eval('.fct', n => n.length)));
 if (E.budget)
   ok('le courant demandé est celui attendu', (await p.textContent('#budget')).includes(E.budget),
      (await p.textContent('#budget')).trim().slice(0, 70));

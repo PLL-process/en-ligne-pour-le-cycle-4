@@ -2277,7 +2277,7 @@ body.ms details.epingle{display:none!important}
   <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
-      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais associer chaque constituant d'un montage à sa fonction : acquérir, traiter, agir, alimenter. <span class="code-verif">4e_C4.4</span></label></div>
+      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais associer chaque constituant d'un montage à sa fonction : acquérir, traiter, communiquer, alimenter. <span class="code-verif">4e_C4.4</span></label></div>
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../../../theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/Synthèses/synthese_eleve_4e_C4.1-C4.9.html#chaines">relis « D'où vient l'énergie qui arrose les bacs ? » dans la synthèse 4e_C4.1 à C4.9</a></p>
     </li>
     <li>
@@ -2591,7 +2591,7 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
 </fieldset>
     <fieldset class="qcm-groupe" id="a0q1" data-melange="1">
   <legend><b>Et une question de fond :</b> le module carte SD ne mesure
-    rien, ne décide rien, n'agit pas et ne fournit pas d'énergie. Que faut-il en conclure ?</legend>
+    rien, ne décide rien, ne communique rien et ne fournit pas d'énergie. Que faut-il en conclure ?</legend>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__3" value="les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »" data-pourquoi="Les quatre fonctions décrivent ce qui fait fonctionner l'objet ; garder l'historique est une exigence de la commission."><label for="a0q1__3">les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__4" value="il s&#x27;agit d&#x27;une erreur du fournisseur : ce module n&#x27;a rien à faire dans le carton" data-pourquoi="Relis l'exigence 4 : un historique consultable après l'événement. Quelqu'un l'a demandé."><label for="a0q1__4">il s'agit d'une erreur du fournisseur : ce module n'a rien à faire dans le carton</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__2" value="la carte SD est un constituant facultatif, qu&#x27;on peut retirer sans conséquence" data-pourquoi="Retirée, la station alerte encore, mais l'exigence 4 n'est plus tenue."><label for="a0q1__2">la carte SD est un constituant facultatif, qu'on peut retirer sans conséquence</label></div>
@@ -2782,7 +2782,7 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
     <div class="chaine">
       <div class="fct" id="f_acquerir"><b>Acquérir</b><span>prendre la mesure</span></div>
       <div class="fct" id="f_traiter"><b>Traiter</b><span>décider quoi faire</span></div>
-      <div class="fct" id="f_agir"><b>Agir</b><span>produire l'effet</span></div>
+      <div class="fct" id="f_communiquer"><b>Communiquer</b><span>rendre l'alerte perceptible</span></div>
       <div class="fct" id="f_alimenter"><b>Alimenter</b><span>fournir l'énergie</span></div>
     </div>
 
@@ -3015,7 +3015,7 @@ sinon
   <div class="feedback" id="fb5"></div>
   <details class="correction"><summary>📖 Correction</summary><div>
       <p><b>Le buzzer</b>, sur un <b>port numérique libre</b> (D2, D3, D5…), 30 mA (milliampères). <br>Il tient la
-      fonction « agir », comme le bandeau : deux constituants pour une même fonction, deux
+      fonction « communiquer », comme le bandeau : deux constituants pour une même fonction, deux
       canaux de perception différents. <br>C'est la définition même d'une alerte accessible — on ne
       remplace pas le visuel, on l'ajoute.</p>
       <p><b>Courant total :</b> 45 + 15 + 480 + 40 + 30 = <b>610 mA</b>. Toujours sous les
@@ -3036,7 +3036,7 @@ sinon
       répond à un autre besoin.</li>
     <li><b>Deux constituants qui tiennent la même fonction ne sont pas interchangeables.</b><br>L'écran LCD et le bandeau « affichent » tous les deux ; un seul se voit depuis la cour. <br>Une fonction se lit dans la chaîne, un usage se juge depuis l'endroit où l'on est.</li>
     <li><b>Un cahier des charges peut exiger un constituant hors des quatre fonctions</b> :
-      la carte SD ne mesure, ne décide, n'agit ni n'alimente — et sans elle la station ne
+      la carte SD ne mesure, ne décide, ne communique ni n'alimente — et sans elle la station ne
       prouve rien.</li>
     <li><b>Les exigences se propagent.</b><br>Une exigence d'usage a imposé le bandeau, le bandeau
       a imposé la batterie, et la batterie remet en cause l'autonomie. <br>Concevoir, c'est suivre
@@ -3190,8 +3190,8 @@ function lignes(id, n, mini){ const e = $(id);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 
-const FONCTIONS_ID = ["acquerir","traiter","agir","alimenter"];
-const LIB = {acquerir:"Acquérir", traiter:"Traiter", agir:"Agir", alimenter:"Alimenter"};
+const FONCTIONS_ID = ["acquerir","traiter","communiquer","alimenter"];
+const LIB = {acquerir:"Acquérir", traiter:"Traiter", communiquer:"Communiquer", alimenter:"Alimenter"};
 const LIBPORT = {
   A:"une entrée analogique (A0 à A3)", D:"un port numérique (D2 à D8)",
   I2C:"un port I2C", UART:"le port UART", SOCLE:"une place sur le socle",
@@ -3200,16 +3200,16 @@ const LIBPORT = {
 const MANQUE = {
   acquerir:"Sans capteur, le prototype n'a aucune information sur le monde : il ne peut que répéter la même chose.",
   traiter:"Sans carte programmable, personne ne décide : une mesure sans décision ne déclenche rien.",
-  agir:"Sans actionneur, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
+  communiquer:"Sans écran, bandeau ni buzzer, la décision reste à l'intérieur : personne n'est alerté.",
   alimenter:"Sans source d'énergie, aucun des trois autres ne fonctionne — c'est la fonction qu'on oublie en dernier et qui arrête tout en premier."
 };
 
 /* ── établi Grove ───────────────────────────────────────────────────────── */
 /* CONSTITUANTS : {id, nom, fonction, ports:[types admis], mA, attendu?, cle?} */
-const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "anemo", "nom": "Anémomètre Grove", "role": "il mesure la vitesse du vent", "fonction": "acquerir", "ports": ["A"], "mA": 15, "pourquoi": "Il rend une tension proportionnelle à la vitesse : il faut une entrée analogique, capable de rendre un nombre et pas seulement un oui/non."}, {"id": "pluie", "nom": "Capteur de pluie Grove", "role": "il détecte la présence de pluie", "fonction": "acquerir", "ports": ["D"], "mA": 8, "pourquoi": "Il ne rend qu'un état, mouillé ou sec : une entrée numérique suffit."}, {"id": "lcd", "nom": "Écran LCD I2C Grove (16 × 2)", "role": "il affiche la mesure, lisible à 30 cm", "fonction": "agir", "ports": ["I2C"], "mA": 20, "pourquoi": "Il dialogue par deux fils de données partagés et se reconnaît à son adresse ; un port numérique ne porte qu'un seul fil de signal."}, {"id": "bandeau", "nom": "Bandeau de 8 DEL de puissance", "role": "il signale l'alerte, visible de la cour", "fonction": "agir", "ports": ["D"], "mA": 480, "sens": "écrit sur", "pourquoi": "Il se pilote par un seul fil de données : une sortie numérique."}, {"id": "buzzer", "nom": "Buzzer Grove", "role": "il émet un son d'alerte", "fonction": "agir", "ports": ["D"], "mA": 30, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, silencieux ou sonore : sortie numérique."}, {"id": "sd", "nom": "Module carte SD Grove", "role": "il enregistre les mesures et leur heure", "fonction": "liaison", "ports": ["UART"], "mA": 40, "pourquoi": "Il échange des blocs de données en série : c'est le port UART du shield."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il alimente depuis un ordinateur", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même."}, {"id": "alim", "nom": "Batterie 5 V / 2 A + panneau solaire (TBT)", "role": "elle alimente la station sur site", "fonction": "alimenter", "ports": ["ALIM"], "mA": 0, "externe": true, "pourquoi": "Elle se raccorde au bornier d'alimentation, pas à un port Grove."}];
+const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "anemo", "nom": "Anémomètre Grove", "role": "il mesure la vitesse du vent", "fonction": "acquerir", "ports": ["A"], "mA": 15, "pourquoi": "Il rend une tension proportionnelle à la vitesse : il faut une entrée analogique, capable de rendre un nombre et pas seulement un oui/non."}, {"id": "pluie", "nom": "Capteur de pluie Grove", "role": "il détecte la présence de pluie", "fonction": "acquerir", "ports": ["D"], "mA": 8, "pourquoi": "Il ne rend qu'un état, mouillé ou sec : une entrée numérique suffit."}, {"id": "lcd", "nom": "Écran LCD I2C Grove (16 × 2)", "role": "il affiche la mesure, lisible à 30 cm", "fonction": "communiquer", "ports": ["I2C"], "mA": 20, "pourquoi": "Il dialogue par deux fils de données partagés et se reconnaît à son adresse ; un port numérique ne porte qu'un seul fil de signal."}, {"id": "bandeau", "nom": "Bandeau de 8 DEL de puissance", "role": "il signale l'alerte, visible de la cour", "fonction": "communiquer", "ports": ["D"], "mA": 480, "sens": "écrit sur", "pourquoi": "Il se pilote par un seul fil de données : une sortie numérique."}, {"id": "buzzer", "nom": "Buzzer Grove", "role": "il émet un son d'alerte", "fonction": "communiquer", "ports": ["D"], "mA": 30, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, silencieux ou sonore : sortie numérique."}, {"id": "sd", "nom": "Module carte SD Grove", "role": "il enregistre les mesures et leur heure", "fonction": "liaison", "ports": ["UART"], "mA": 40, "pourquoi": "Il échange des blocs de données en série : c'est le port UART du shield."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il alimente depuis un ordinateur", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même."}, {"id": "alim", "nom": "Batterie 5 V / 2 A + panneau solaire (TBT)", "role": "elle alimente la station sur site", "fonction": "alimenter", "ports": ["ALIM"], "mA": 0, "externe": true, "pourquoi": "Elle se raccorde au bornier d'alimentation, pas à un port Grove."}];
 const BUDGET = 500;          /* mA disponibles sans alimentation externe */
 const ATTENDU = {"anemo": "A0", "bandeau": "D6"};        /* {id: "A0"} — ce que le programme lit/écrit */
-const OBLIGE = ["acquerir", "traiter", "agir", "alimenter"];          /* fonctions que ce prototype doit tenir */
+const OBLIGE = ["acquerir", "traiter", "communiquer", "alimenter"];          /* fonctions que ce prototype doit tenir */
 const REQUIS = {"anemo": "Rien ne mesure le vent. Le cahier des charges déclenche l'alerte « au-delà de 90 km/h de vent moyen » : sans anémomètre, aucun autre capteur ne peut fournir cette grandeur-là. La pluie, la température, l'humidité disent autre chose — vrai, mais hors sujet.", "bandeau": "L'alerte n'est pas visible depuis la cour. Un écran LCD se lit à trente centimètres ; le cahier des charges demande qu'on la voie « de la cour, en plein jour ». Une exigence d'usage ne se satisfait pas d'un afficheur qui affiche : elle demande celui qu'on voit d'où on est.", "sd": "Rien ne garde les mesures. La commission de sécurité demande l'historique : une station qui alerte sans conserver ne peut rien prouver après coup. Ce constituant ne tient aucune des quatre fonctions — et il est exigé quand même."};          /* {id: raison} — constituants sans lesquels le cahier
                                        des charges n'est pas tenu, même si la fonction l'est */
 const MARCHE = "Vent moyen à 104 km/h, au-delà des 90 km/h du cahier des charges : le bandeau passe au rouge et se voit depuis toute la cour en plein jour ; la mesure part sur la carte SD avec son heure. Redescendu à 62 km/h, le bandeau repasse au vert et la mesure est quand même enregistrée.";          /* phrase décrivant le comportement obtenu */
