@@ -43523,3 +43523,33 @@ par animation n'est pas rangée dans le dossier ; le contrôle tactile global si
 
 **Touché (n°302, n°283)** : `sequence_5e_C2_shenzhen_station_velos.html` (blocs posés par `poser.py`, jamais à la main),
 `_generation/anim_interacteurs/`, `anim_frontiere/`, `anim_liaisons/` (créés), `banc_lecteur.py`, ce journal.
+
+## 2026-12-10 (suite 2) — Thème 1 · Shenzhen (5e_C2.1) : vague 2 du plan d'animations, la séance 3 (Claude, branche `fable/theme-1/shenzhen-animations-s3`)
+
+**Décidé (carte blanche de Pascal, 10/12/2026)** : vague 2 = séance 3, animations 3, 8, 9 et 10 du plan. Les quatre sont
+rangées dans un seul volet « 🎬 Revoir les choix en animation (après ta réponse) », sous la correction complète de
+l'activité 3, pour ne pas souffler les réponses de a), b) et c) et sans ajouter de texte visible.
+
+**Fait** :
+1. **Ergonomie, hauteur de l'écran** (n°3) : un curseur (50 à 180 cm, pas de 5) règle un écran ; un adulte, un enfant et
+   une personne en fauteuil disent s'il est « bien », « trop haut » ou « trop bas ». Trois boutons vont droit à la hauteur
+   d'une personne (alternative au glisser, 44 px). Le bilan est dans un `role="status"`. **Valeurs inventées, annoncées
+   à l'écran, aucune norme** ; aucune hauteur ne convient aux trois (le compromis se découvre en essayant). Engendré par
+   `_generation/anim_ergonomie/construire.py` entre `widget-ergonomie:debut/fin` (n°283) ; `--verifier` le contrôle.
+2. `angle-arrondi-pas-a-pas` (n°8, 6 étapes, prédiction à l'étape 3) : le coin d'une borne vu de dessus, vif puis
+   arrondi, face au bras d'un enfant ; un point de contact, puis un arc. Aucun nombre.
+3. `pluie-borne-inclinee-pas-a-pas` (n°9, 6 étapes, prédiction à l'étape 3) : tête plate contre tête inclinée, une goutte
+   tombe sur chaque lecteur, la flaque d'un côté, l'écoulement de l'autre. Dessin en SVG avec trajets du moteur ;
+   sous « moins de mouvement », image fixe (moteur commun).
+4. `reparer-remplacer-pas-a-pas` (n°10, 6 étapes, prédiction à l'étape 3) : monobloc contre modulaire ; 2 pannes par an
+   pendant 5 ans = 10 pannes ; 80 kg contre 8 kg, 72 kg évités. **Modèle fictif dit comme tel** à l'écran et à la source,
+   « pas une analyse de cycle de vie ».
+
+**Pas de curseur pour la pluie ni pour réparer/remplacer** : le plan prévoyait des manipulations ; un pas à pas avec
+prédiction dit la même chose en moins de texte et se parcourt au clavier. À reprendre si l'usage en classe le demande.
+
+**Vérifié** : `poser.py --verifier` ; `construire.py` ; banc du lecteur sur le lot (6 animations, 1 280 et 390 px,
+mouvement réduit, impression, lien direct) ; chaque étape regardée à 390 px ; widget regardé à 390 px dans trois états ;
+`controle_axe`, `controle_contraste_liens`, `controle_squelette`, `controle_page_ouverte`, `eleve_qui_ne_lit_pas`,
+`controle_licence` verts. **Non fait** : voix (Piper absent de cette session), nouvelle mesure axe avec le volet ouvert
+(le contrôle ne lit pas ce qui s'ouvre au clic).

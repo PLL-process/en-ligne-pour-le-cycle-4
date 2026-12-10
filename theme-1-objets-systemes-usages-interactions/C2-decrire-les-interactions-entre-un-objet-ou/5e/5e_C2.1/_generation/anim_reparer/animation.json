@@ -1,0 +1,101 @@
+{
+ "id": "reparer-remplacer-pas-a-pas",
+ "page": "../../sequence_5e_C2_shenzhen_station_velos.html",
+ "note": "une borne monobloc et une borne modulaire face à dix pannes : ce qu'on jette (modèle fictif, 10/12/2026, plan d'animations Shenzhen, n°10).",
+ "onglet": "tab-s3",
+ "vue": [
+  0,
+  0,
+  400,
+  360
+ ],
+ "intro": "🎬 <b>Réparer ou tout remplacer&nbsp;?</b> <br>Des valeurs <b>inventées</b> pour comprendre. À l'étape 3, une question t'attend.",
+ "scenes": [
+  {
+   "t": "Deux bornes, deux façons de les faire",
+   "p": "À gauche, une borne <b>monobloc</b>&nbsp;: un seul bloc, 8&nbsp;kg. <br>À droite, une borne <b>modulaire</b>&nbsp;: des modules qu'on change un par un. Le module lecteur pèse 0,8&nbsp;kg.",
+   "d": "Deux bornes. À gauche, un seul grand bloc de 8 kilos. À droite, quatre modules : lecteur, écran, boîtier et câble."
+  },
+  {
+   "t": "Une panne du lecteur",
+   "p": "Le lecteur tombe en panne sur les deux bornes. <br>Monobloc&nbsp;: on <b>remplace tout</b>, 8&nbsp;kg jetés. <br>Modulaire&nbsp;: on change <b>un module</b>, 0,8&nbsp;kg jeté.",
+   "d": "Un contour rouge entoure toute la borne de gauche, et seulement le module lecteur de la borne de droite."
+  },
+  {
+   "t": "À ton avis ?",
+   "p": "On suppose <b>2 pannes par an pendant 5 ans</b>, soit 10 pannes. <br><b>Combien de kilos la borne modulaire évite-t-elle de jeter&nbsp;?</b>",
+   "d": "Les deux bornes et la panne du lecteur. Les totaux ne sont pas encore affichés."
+  },
+  {
+   "t": "Dix pannes en cinq ans",
+   "p": "Dix pannes. <br>Monobloc&nbsp;: 10 bornes jetées, <b>80&nbsp;kg</b>. <br>Modulaire&nbsp;: 10 lecteurs jetés, <b>8&nbsp;kg</b>.",
+   "d": "Un compteur de pannes monte jusqu'à 10. En dessous, 80 kilos jetés pour la borne monobloc, 8 kilos pour la borne modulaire."
+  },
+  {
+   "t": "72 kg évités",
+   "p": "Même nombre de pannes, mais <b>72&nbsp;kg</b> de moins à jeter et à fabriquer de nouveau. <br>80 − 8 = 72.",
+   "d": "Deux barres : 80 kilos pour la monobloc, 8 pour la modulaire. Une accolade marque l'écart : 72 kilos évités."
+  },
+  {
+   "t": "À retenir",
+   "p": "Une borne qu'on <b>répare</b> dure plus longtemps&nbsp;: c'est un choix de <b>développement durable</b>. <br>Attention&nbsp;: ces valeurs sont <b>inventées</b>, un vrai calcul compterait aussi le transport et la fabrication.",
+   "d": "Les deux barres et l'écart de 72 kilos, avec la mention valeurs fictives."
+  }
+ ],
+ "textes": [
+  {
+   "etape": 4,
+   "el": "#rkN",
+   "depart": 0.4,
+   "duree": 3.0,
+   "compte": {
+    "de": 0,
+    "a": 10
+   }
+  },
+  {
+   "etape": 4,
+   "el": "#rkMono",
+   "depart": 0.4,
+   "duree": 3.0,
+   "compte": {
+    "de": 0,
+    "a": 80,
+    "suffixe": " kg"
+   }
+  },
+  {
+   "etape": 4,
+   "el": "#rkModu",
+   "depart": 0.4,
+   "duree": 3.0,
+   "compte": {
+    "de": 0,
+    "a": 8,
+    "suffixe": " kg"
+   }
+  }
+ ],
+ "prediction": {
+  "etape": 3,
+  "titre": "Ma prédiction&nbsp;: la borne modulaire évite de jeter…",
+  "choix": {
+   "zero": {
+    "texte": "aucun kilo&nbsp;: c'est pareil.",
+    "juste": false,
+    "retour": "Tu avais prédit « aucun ». <br>Pas du tout pareil : à chaque panne, on jette 8&nbsp;kg d'un côté et 0,8&nbsp;kg de l'autre."
+   },
+   "huit": {
+    "texte": "environ 8&nbsp;kg.",
+    "juste": false,
+    "retour": "Tu avais prédit « 8&nbsp;kg ». <br>8&nbsp;kg, c'est ce que la borne modulaire jette en tout. Ce qu'elle <b>évite</b>, c'est la différence."
+   },
+   "soixante": {
+    "texte": "environ 72&nbsp;kg.",
+    "juste": true,
+    "retour": "Tu avais prédit juste. <br>80&nbsp;kg jetés d'un côté, 8&nbsp;kg de l'autre&nbsp;: 72&nbsp;kg d'écart."
+   }
+  }
+ },
+ "source": "Modèle <b>fictif</b>, inventé pour cette séquence&nbsp;: 2 pannes par an pendant 5 ans, borne monobloc de 8&nbsp;kg, module lecteur de 0,8&nbsp;kg. Ce n'est pas une analyse de cycle de vie&nbsp;: il ne compte ni le transport, ni l'énergie de fabrication."
+}

@@ -4316,6 +4316,305 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     l'agent de maintenance <i>et</i> le développement durable, puisqu'elle rend la réparation
     possible. Dans ce cas, on dit lequel domine, et pourquoi.</p>
   </details>
+  <details class="correction" id="anim_s3_ouvrir"><summary>🎬 Revoir les choix en animation (après ta réponse)</summary>
+    <h4 aria-level="3">📏 Ergonomie : à quelle hauteur placer l'écran&nbsp;?</h4>
+<!-- widget-ergonomie:debut -->
+<div class="erg" id="ergonomie-ecran">
+  <style>
+    .erg{background:#071633;border-radius:10px;padding:10px 8px 12px;max-width:540px;margin:6px auto;color:#e4eaf5}
+    .erg p{margin:4px 6px;line-height:1.5}
+    .erg .erg-consigne{font-weight:700;color:#ffd66b}
+    .erg svg{width:100%;height:auto;display:block}
+    .erg text{fill:#e4eaf5;font-size:16px}
+    .erg .erg-sm{fill:#9bbefc;font-size:13.5px}
+    .erg .erg-gras{font-weight:700} .erg .erg-c{text-anchor:middle} .erg .erg-f{text-anchor:end}
+    .erg .erg-trait{stroke:#7d9bd6;stroke-width:2;fill:none;stroke-linecap:round}
+    .erg .erg-fig{stroke:#e4eaf5;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .erg .erg-zone{fill:rgba(129,251,161,.22);stroke:#81fba1;stroke-width:2;stroke-dasharray:5 3}
+    .erg .erg-ecran{fill:#0d2347;stroke:#ffd66b;stroke-width:3}
+    .erg .erg-niveau{stroke:#ffd66b;stroke-width:2;stroke-dasharray:3 6}
+    .erg .erg-reglage{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:8px 6px 2px}
+    .erg .erg-reglage label{flex:1 0 100%}
+    .erg input[type=range]{flex:1;min-height:44px;accent-color:#ffd66b}
+    .erg output{min-width:4.2em;text-align:right;font-weight:700;color:#ffd66b}
+    .erg .erg-boutons{display:flex;flex-wrap:wrap;gap:8px;margin:6px 6px 0}
+    .erg .erg-bt{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #3f6bb5;background:#0d2347;color:#e4eaf5;font:inherit;cursor:pointer}
+    .erg .erg-bt:hover,.erg .erg-bt:focus-visible{border-color:#61dafb;outline:none}
+    .erg .erg-bt:focus-visible,.erg input[type=range]:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+    .erg .erg-bilan{font-weight:700}
+    .erg .erg-note{font-size:.9em;color:#9bbefc}
+  </style>
+  <p class="erg-consigne">Déplace l'écran. Trouve une hauteur où les trois personnes lisent bien.</p>
+  <svg viewBox="0 0 400 330" role="img" aria-label="Une règle graduée de 0 à 1,8 mètre, un écran réglable à gauche et trois personnes : un adulte, un enfant et une personne en fauteuil. À côté de chaque personne, une zone verte pointillée montre sa hauteur de lecture confortable. Une ligne jaune pointillée part de l'écran vers les personnes.">
+      <line class="erg-trait" x1="20" y1="290" x2="385" y2="290"/>
+      <line class="erg-trait" x1="44" y1="56.0" x2="44" y2="290"/>
+      <line class="erg-trait" x1="38" y1="225.0" x2="50" y2="225.0"/>
+      <text class="erg-sm erg-f" x="34" y="229.0">0,5 m</text>
+      <line class="erg-trait" x1="38" y1="160.0" x2="50" y2="160.0"/>
+      <text class="erg-sm erg-f" x="34" y="164.0">1,0 m</text>
+      <line class="erg-trait" x1="38" y1="95.0" x2="50" y2="95.0"/>
+      <text class="erg-sm erg-f" x="34" y="99.0">1,5 m</text>
+      <rect id="erg-zone-adulte" class="erg-zone" x="196" y="95.0" width="12" height="39.0" rx="3"/>
+      <circle class="erg-fig" cx="170" cy="82.0" r="11"/>
+      <path class="erg-fig" d="M170 93.0 L170 180 M170 180 L161 290 M170 180 L179 290"/>
+      <text class="erg-c erg-gras" x="182" y="310">adulte</text>
+      <text class="erg-sm erg-c" id="erg-v-adulte" x="182" y="328">…</text>
+      <rect id="erg-zone-enfant" class="erg-zone" x="276" y="147.0" width="12" height="39.0" rx="3"/>
+      <circle class="erg-fig" cx="250" cy="140.5" r="11"/>
+      <path class="erg-fig" d="M250 151.5 L250 212 M250 212 L241 290 M250 212 L259 290"/>
+      <text class="erg-c erg-gras" x="262" y="310">enfant</text>
+      <text class="erg-sm erg-c" id="erg-v-enfant" x="262" y="328">…</text>
+      <rect id="erg-zone-fauteuil" class="erg-zone" x="356" y="134.0" width="12" height="39.0" rx="3"/>
+      <circle class="erg-fig" cx="330" cy="134.0" r="11"/>
+      <path class="erg-fig" d="M330 145.0 L330 232.8 L352 232.8 L352 284"/>
+      <circle class="erg-fig" cx="334" cy="260" r="30"/>
+      <text class="erg-c erg-gras" x="342" y="310">fauteuil</text>
+      <text class="erg-sm erg-c" id="erg-v-fauteuil" x="342" y="328">…</text>
+      <line id="erg-niveau" class="erg-niveau" x1="86" y1="0" x2="385" y2="0"/>
+      <rect id="erg-ecran" class="erg-ecran" x="58" y="0" width="28" height="36" rx="4"/>
+      <text class="erg-sm erg-c" x="72" y="310">écran</text>
+  </svg>
+  <div class="erg-reglage">
+    <label for="erg-curseur">Hauteur de l'écran</label>
+    <input type="range" id="erg-curseur" min="50" max="180" step="5" value="150" aria-describedby="erg-bilan">
+    <output id="erg-sortie" for="erg-curseur">1,50 m</output>
+  </div>
+  <div class="erg-boutons" role="group" aria-label="Aller directement à la hauteur d'une personne"><button type="button" class="erg-bt" data-pour="adulte">Pour l'adulte</button><button type="button" class="erg-bt" data-pour="enfant">Pour l'enfant</button><button type="button" class="erg-bt" data-pour="fauteuil">Pour le fauteuil</button></div>
+  <p class="erg-bilan" id="erg-bilan" role="status"></p>
+  <p class="erg-note">Valeurs <b>inventées</b> pour cet essai&nbsp;: ce ne sont pas des normes.</p>
+  <script>
+  (function(){
+    var P=[{c:"adulte",n:"adulte",b:1.2,h:1.5},{c:"enfant",n:"enfant",b:0.8,h:1.1},{c:"fauteuil",n:"fauteuil",b:0.9,h:1.2}], cur=document.getElementById("erg-curseur"), sor=document.getElementById("erg-sortie"),
+        ec=document.getElementById("erg-ecran"), ni=document.getElementById("erg-niveau"), bil=document.getElementById("erg-bilan"),
+        SOL=290, ECH=130;
+    function m(h){return h.toFixed(2).replace(".",",")+" m";}
+    function maj(){
+      var h=cur.value/100, y=SOL-h*ECH, bien=0, mots=[];
+      sor.textContent=m(h); ec.setAttribute("y",(y-18).toFixed(1)); ni.setAttribute("y1",y.toFixed(1)); ni.setAttribute("y2",y.toFixed(1));
+      P.forEach(function(p){
+        var v=h<p.b-0.001?"✘ trop bas":(h>p.h+0.001?"✘ trop haut":"✔ bien");
+        if(v.charAt(0)==="✔") bien++;
+        document.getElementById("erg-v-"+p.c).textContent=v;
+        document.getElementById("erg-zone-"+p.c).style.strokeDasharray=v.charAt(0)==="✔"?"none":"5 3";
+        mots.push(p.n+" "+(v.charAt(0)==="✔"?"lit bien":v.slice(2)));
+      });
+      bil.textContent="À "+m(h)+" : "+bien+" personne"+(bien>1?"s":"")+" sur 3 lisent bien"+(bien===3?" — les trois !":"")+" — "+mots.join(", ")+".";
+    }
+    cur.addEventListener("input",maj);
+    Array.prototype.forEach.call(document.querySelectorAll("#ergonomie-ecran .erg-bt"),function(b){
+      b.addEventListener("click",function(){
+        var p=P.filter(function(q){return q.c===b.getAttribute("data-pour");})[0];
+        cur.value=Math.round((p.b+p.h)/2*100/5)*5; maj();
+      });
+    });
+    maj();
+  })();
+  </script>
+</div>
+<!-- widget-ergonomie:fin -->
+    <h4 aria-level="3">🔪 Sécurité : angle vif ou angle arrondi&nbsp;?</h4>
+<!-- animation-scenes « angle-arrondi-pas-a-pas » : début — un angle vif et un angle arrondi, en coupe, face au même choc : la force se concentre ou s'étale (10/12/2026, plan d'animations Shenzhen, n°8). Fiche et dessin : theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/5e/5e_C2.1/_generation/anim_angle/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
+<div class="asc" id="angle-arrondi-pas-a-pas" data-lpp-racine>
+  <p class="asc-intro">🎬 <b>Angle vif ou angle arrondi&nbsp;?</b> <br>À regarder <b>après</b> ta réponse&nbsp;; à l'étape 3, une question t'attend.</p>
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 300" role="img" aria-label="Deux rectangles vus de dessus. Celui de gauche a quatre coins pointus, celui de droite quatre coins arrondis." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<text class="asc-sm asc-c" x="200" y="34">la borne, coupée et vue de dessus</text>
+<g data-de="1" data-a="6">
+  <rect class="asc-boite cyan" x="60" y="110" width="120" height="110"/>
+  <text class="asc-sm asc-c" x="120" y="170">borne</text>
+  <text class="asc-c asc-gras" x="120" y="252">angle vif</text>
+  <rect class="asc-boite cyan" x="250" y="110" width="120" height="110" rx="28"/>
+  <text class="asc-sm asc-c" x="310" y="170">borne</text>
+  <text class="asc-c asc-gras" x="310" y="252">angle arrondi</text>
+</g>
+<g data-de="2" data-a="6">
+  <circle class="asc-boite orange" cx="44.5" cy="94.5" r="22"/>
+  <text class="asc-sm asc-c" x="44.5" y="99">bras</text>
+  <circle class="asc-boite orange" cx="242.6" cy="102.6" r="22"/>
+  <text class="asc-sm asc-c" x="242.6" y="107">bras</text>
+</g>
+<g data-de="4" data-a="6">
+  <circle class="asc-barre ici" cx="60" cy="110" r="6"/>
+  <text class="asc-sm asc-c asc-jaune" x="120" y="280">tout le choc sur un point</text>
+</g>
+<g data-de="5" data-a="6">
+  <path class="asc-trait jaune" style="stroke-width:7" d="M250 138 A28 28 0 0 1 278 110"/>
+  <text class="asc-sm asc-c asc-jaune" x="310" y="280">le choc s'étale</text>
+</g>
+  </svg>
+  <p class="asc-titre" data-lpp="titre"></p>
+  <div class="asc-texte" data-lpp="texte" aria-live="polite"></div>
+  <div class="asc-prediction" data-asc="prediction" hidden>
+    <p>Ma prédiction&nbsp;: le choc fait le plus mal sur…</p>
+    <div class="asc-choix">
+      <button type="button" class="asc-b sec" data-choix="vif">l'angle vif&nbsp;: la force se concentre.</button>
+      <button type="button" class="asc-b sec" data-choix="arrondi">l'angle arrondi&nbsp;: il est plus gros.</button>
+      <button type="button" class="asc-b sec" data-choix="pareil">les deux pareil&nbsp;: c'est le même choc.</button>
+    </div>
+  </div>
+  <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
+  <div class="asc-nav pas" data-lpp="controles">
+    <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
+    <span class="asc-compte" data-lpp="compte">Étape 1 / 6</span>
+    <button type="button" class="asc-b" data-lpp="suiv">Suivant ▶</button>
+  </div>
+  <div class="asc-nav" data-lpp="controles">
+    <button type="button" class="asc-b" data-lpp="regarder">▶ Regarder</button>
+    <button type="button" class="asc-b sec" data-lpp="ecouter" hidden>🔊 Écouter</button>
+    <button type="button" class="asc-b sec" data-lpp="zero">↺ Recommencer</button>
+  </div>
+  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
+  <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Modèle simplifié et dessiné pour comprendre&nbsp;: aucune mesure, aucune valeur. Le principe (une force répartie sur une plus grande surface blesse moins) est celui du programme de technologie, sécurité de l'usager.</p></details>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"Le coin d'une borne, vu de dessus","p":"Voici la borne, <b>coupée et vue de dessus<\/b>. À gauche, un coin <b>vif<\/b>&nbsp;; à droite, un coin <b>arrondi<\/b>. Même taille, même matière.","d":"Deux rectangles vus de dessus. Celui de gauche a quatre coins pointus, celui de droite quatre coins arrondis."},{"t":"Un enfant passe trop près","p":"Un enfant passe en courant et touche le coin de chaque borne avec le bras.","d":"Un cercle, le bras de l'enfant, touche le coin en haut à gauche de chaque rectangle."},{"t":"À ton avis ?","p":"Le bras heurte le coin. <b>Sur quel coin le choc fait-il le plus mal&nbsp;?<\/b>","d":"Le bras touche les deux coins. Aucune marque n'est encore posée."},{"t":"Angle vif : tout sur un point","p":"Sur l'angle vif, toute la force du choc s'applique sur <b>un point minuscule<\/b>. C'est là que la peau se coupe ou se marque.","d":"Un petit point jaune marque l'endroit du contact sur le coin pointu."},{"t":"Angle arrondi : la force s'étale","p":"Sur l'angle arrondi, la même force s'<b>étale sur une longueur<\/b> bien plus grande. Chaque endroit de la peau en reçoit moins.","d":"Un long arc jaune marque l'endroit du contact sur le coin arrondi."},{"t":"À retenir","p":"Arrondir un angle coûte presque rien et <b>protège<\/b>&nbsp;: c'est un choix de <b>sécurité<\/b>. <br>Plus la zone de contact est grande, moins le choc blesse.","d":"Les deux marques côte à côte : un point minuscule à gauche, un long arc à droite."}],"onglet":"tab-s3","prediction":{"etape":3,"choix":{"vif":{"juste":true,"retour":"Tu avais prédit juste. <br>Sur un angle vif, toute la force tombe sur un point minuscule."},"arrondi":{"juste":false,"retour":"Tu avais prédit « l'angle arrondi ». <br>Regarde la zone de contact : sur l'arrondi, elle est plus longue, donc la force s'y répartit."},"pareil":{"juste":false,"retour":"Tu avais prédit « pareil ». <br>Le choc est le même, mais pas l'endroit où il s'applique : un point d'un côté, une longueur de l'autre."}}}}</script>
+</div>
+<script>AnimationScenes(document.getElementById("angle-arrondi-pas-a-pas"));</script>
+<!-- animation-scenes « angle-arrondi-pas-a-pas » : fin -->
+    <h4 aria-level="3">🌧 La pluie sur la borne inclinée</h4>
+<!-- animation-scenes « pluie-borne-inclinee-pas-a-pas » : début — une tête de borne plate et une tête inclinée sous la pluie : l'eau stagne ou s'écoule (10/12/2026, plan d'animations Shenzhen, n°9). Fiche et dessin : theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/5e/5e_C2.1/_generation/anim_pluie/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
+<div class="asc" id="pluie-borne-inclinee-pas-a-pas" data-lpp-racine>
+  <p class="asc-intro">🎬 <b>La pluie sur deux têtes de borne.</b> <br>À regarder <b>après</b> ta réponse&nbsp;; à l'étape 3, une question t'attend.</p>
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 340" role="img" aria-label="Deux bornes vues de côté. La tête de gauche est plate, celle de droite penche vers la droite. Un petit lecteur est posé sur chacune." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<g data-de="1" data-a="6">
+  <line class="asc-trait" x1="20" y1="300" x2="380" y2="300"/>
+  <rect class="asc-boite cyan" x="50" y="170" width="110" height="130"/>
+  <rect class="asc-boite jaune" x="70" y="158" width="70" height="12" rx="3"/>
+  <polygon class="asc-boite cyan" points="240,160 350,190 350,300 240,300"/>
+  <g transform="rotate(15.26 240 160)"><rect class="asc-boite jaune" x="255" y="148" width="60" height="12" rx="3"/></g>
+  <text class="asc-c asc-gras" x="105" y="326">tête plate</text>
+  <text class="asc-c asc-gras" x="295" y="326">tête inclinée</text>
+  <text class="asc-sm asc-c" x="105" y="240">borne</text>
+  <text class="asc-sm asc-c" x="295" y="250">borne</text>
+</g>
+<g data-de="1" data-a="1">
+  <text class="asc-sm asc-c asc-jaune" x="105" y="140">lecteur</text>
+  <text class="asc-sm asc-c asc-jaune" x="270" y="130">lecteur</text>
+</g>
+<g id="plG" data-de="2" data-a="2" transform="translate(105 60)"><path fill="#61dafb" d="M0 -9 Q7 2 0 7 Q-7 2 0 -9Z"/></g>
+<g id="plD" data-de="2" data-a="2" transform="translate(295 60)"><path fill="#61dafb" d="M0 -9 Q7 2 0 7 Q-7 2 0 -9Z"/></g>
+<g data-de="3" data-a="3">
+  <path fill="#61dafb" d="M105 134 Q112 145 105 150 Q98 145 105 134Z"/>
+  <path fill="#61dafb" d="M293 150 Q300 161 293 166 Q286 161 293 150Z"/>
+</g>
+<g data-de="4" data-a="6">
+  <rect fill="#61dafb" fill-opacity=".85" x="72" y="150" width="66" height="8" rx="4"/>
+  <text class="asc-sm asc-c asc-jaune" x="105" y="26">l'eau reste sur</text>
+  <text class="asc-sm asc-c asc-jaune" x="105" y="45">le lecteur : panne</text>
+</g>
+<g data-de="5" data-a="6">
+  <line class="asc-trait cyan" x1="262" y1="138" x2="338" y2="160"/>
+  <polygon fill="#61dafb" points="344,162 332,153 330,166"/>
+  <text class="asc-sm asc-c asc-jaune" x="295" y="26">l'eau s'écoule,</text>
+  <text class="asc-sm asc-c asc-jaune" x="295" y="45">le lecteur reste sec</text>
+</g>
+<g id="plS" data-de="5" data-a="5" transform="translate(360 196)"><path fill="#61dafb" d="M0 -9 Q7 2 0 7 Q-7 2 0 -9Z"/></g>
+  </svg>
+  <p class="asc-titre" data-lpp="titre"></p>
+  <div class="asc-texte" data-lpp="texte" aria-live="polite"></div>
+  <div class="asc-prediction" data-asc="prediction" hidden>
+    <p>Ma prédiction&nbsp;: l'eau…</p>
+    <div class="asc-choix">
+      <button type="button" class="asc-b sec" data-choix="pente">reste sur la tête plate, s'écoule sur la tête inclinée.</button>
+      <button type="button" class="asc-b sec" data-choix="partout">s'écoule partout&nbsp;: c'est de l'eau.</button>
+      <button type="button" class="asc-b sec" data-choix="reste">reste partout&nbsp;: elle colle au métal.</button>
+    </div>
+  </div>
+  <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
+  <div class="asc-nav pas" data-lpp="controles">
+    <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
+    <span class="asc-compte" data-lpp="compte">Étape 1 / 6</span>
+    <button type="button" class="asc-b" data-lpp="suiv">Suivant ▶</button>
+  </div>
+  <div class="asc-nav" data-lpp="controles">
+    <button type="button" class="asc-b" data-lpp="regarder">▶ Regarder</button>
+    <button type="button" class="asc-b sec" data-lpp="ecouter" hidden>🔊 Écouter</button>
+    <button type="button" class="asc-b sec" data-lpp="zero">↺ Recommencer</button>
+  </div>
+  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
+  <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Dessin simplifié, sans échelle ni valeur&nbsp;: il montre le principe, pas une mesure. C'est le choix 1 des cinq détails de la station simulée.</p></details>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"Deux têtes de borne, vues de côté","p":"À gauche, une tête de borne <b>plate<\/b>&nbsp;; à droite, une tête <b>inclinée<\/b>. Chacune porte son <b>lecteur<\/b> de carte.","d":"Deux bornes vues de côté. La tête de gauche est plate, celle de droite penche vers la droite. Un petit lecteur est posé sur chacune."},{"t":"La pluie tombe","p":"Une averse arrive. Une goutte tombe sur chaque lecteur.","d":"Une goutte tombe du haut sur chaque tête de borne."},{"t":"À ton avis ?","p":"Les gouttes se posent sur les lecteurs. <b>Que devient l'eau sur chaque tête&nbsp;?<\/b>","d":"Une goutte est arrivée sur chaque lecteur. L'eau n'a pas encore bougé."},{"t":"Tête plate : l'eau stagne","p":"Sur la tête plate, l'eau <b>ne sait pas où aller<\/b>. Elle reste sur le lecteur, et le lecteur tombe en panne.","d":"Une flaque se forme sur le lecteur de la tête plate."},{"t":"Tête inclinée : l'eau s'écoule","p":"Sur la tête inclinée, l'eau <b>glisse le long de la pente<\/b> et tombe au sol. Le lecteur reste au sec.","d":"Une flèche suit la pente vers la droite, et une goutte tombe au sol à côté de la borne."},{"t":"À retenir","p":"La pente est une <b>réponse<\/b> à un interacteur&nbsp;: <b>la pluie<\/b>. <br>Une forme cache une décision&nbsp;: «&nbsp;pourquoi pas autrement&nbsp;?&nbsp;»","d":"Les deux bornes côte à côte : une flaque sur la tête plate, un lecteur au sec sur la tête inclinée."}],"trajets":[{"etape":2,"el":"#plG","points":[[105,60],[105,142]],"depart":0.4,"duree":2.4,"fixe":0.6},{"etape":2,"el":"#plD","points":[[295,60],[295,158]],"depart":0.4,"duree":2.4,"fixe":0.6},{"etape":5,"el":"#plS","points":[[360,196],[360,296]],"depart":0.6,"duree":1.8,"fixe":0.6}],"onglet":"tab-s3","prediction":{"etape":3,"choix":{"pente":{"juste":true,"retour":"Tu avais prédit juste. <br>Sans pente, l'eau n'a aucune raison de partir&nbsp;; avec une pente, elle suit la pente."},"partout":{"juste":false,"retour":"Tu avais prédit « partout ». <br>Sur une surface plate, l'eau n'a pas de côté vers lequel couler : elle s'étale et reste."},"reste":{"juste":false,"retour":"Tu avais prédit « partout ». <br>Sur la pente, la pesanteur tire l'eau vers le bas : elle glisse et quitte le lecteur."}}}}</script>
+</div>
+<script>AnimationScenes(document.getElementById("pluie-borne-inclinee-pas-a-pas"));</script>
+<!-- animation-scenes « pluie-borne-inclinee-pas-a-pas » : fin -->
+    <h4 aria-level="3">♻️ Développement durable : réparer ou tout remplacer&nbsp;?</h4>
+<!-- animation-scenes « reparer-remplacer-pas-a-pas » : début — une borne monobloc et une borne modulaire face à dix pannes : ce qu'on jette (modèle fictif, 10/12/2026, plan d'animations Shenzhen, n°10). Fiche et dessin : theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/5e/5e_C2.1/_generation/anim_reparer/ ; moteur : _outils/animation_scenes/ ; lecteur : _outils/lecteur_pas_a_pas/. Ne pas modifier dans la page : modifier la fiche, puis relancer poser.py. -->
+<div class="asc" id="reparer-remplacer-pas-a-pas" data-lpp-racine>
+  <p class="asc-intro">🎬 <b>Réparer ou tout remplacer&nbsp;?</b> <br>Des valeurs <b>inventées</b> pour comprendre. À l'étape 3, une question t'attend.</p>
+  <svg class="asc-dessin" data-lpp="dessin" viewBox="0 0 400 360" role="img" aria-label="Deux bornes. À gauche, un seul grand bloc de 8 kilos. À droite, quatre modules : lecteur, écran, boîtier et câble." data-loupe="non" font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
+<g data-de="1" data-a="4">
+  <text class="asc-c asc-gras" x="100" y="58">monobloc</text>
+  <text class="asc-c asc-gras" x="295" y="58">modulaire</text>
+  <rect class="asc-boite cyan" x="30" y="70" width="140" height="110" rx="10"/>
+  <text class="asc-sm asc-c" x="100" y="130">un seul bloc</text>
+  <rect class="asc-boite vert" x="220" y="70" width="70" height="50" rx="6"/>
+  <text class="asc-sm asc-c" x="255" y="100">lecteur</text>
+  <rect class="asc-boite vert" x="300" y="70" width="70" height="50" rx="6"/>
+  <text class="asc-sm asc-c" x="335" y="100">écran</text>
+  <rect class="asc-boite vert" x="220" y="130" width="70" height="50" rx="6"/>
+  <text class="asc-sm asc-c" x="255" y="160">boîtier</text>
+  <rect class="asc-boite vert" x="300" y="130" width="70" height="50" rx="6"/>
+  <text class="asc-sm asc-c" x="335" y="160">câble</text>
+</g>
+<g data-de="1" data-a="1">
+  <text class="asc-sm asc-c" x="100" y="206">la borne : 8 kg</text>
+  <text class="asc-sm asc-c" x="295" y="206">module lecteur : 0,8 kg</text>
+</g>
+<g data-de="2" data-a="4">
+  <rect fill="none" stroke="#ff7b88" stroke-width="4" x="26" y="66" width="148" height="118" rx="12"/>
+  <rect fill="none" stroke="#ff7b88" stroke-width="4" x="216" y="66" width="78" height="58" rx="8"/>
+</g>
+<g data-de="2" data-a="3">
+  <text class="asc-sm asc-c asc-jaune" x="100" y="210">panne : on jette 8 kg</text>
+  <text class="asc-sm asc-c asc-jaune" x="295" y="210">panne : on jette 0,8 kg</text>
+</g>
+<g data-de="4" data-a="4">
+  <text class="asc-sm asc-f" x="196" y="28">pannes en 5 ans :</text>
+  <text class="asc-gras" x="204" y="28" id="rkN">0</text>
+  <text class="asc-sm asc-c" x="100" y="226">jetés en 5 ans</text>
+  <text class="asc-gd asc-jaune asc-c" x="100" y="262" id="rkMono">0 kg</text>
+  <text class="asc-sm asc-c" x="295" y="226">jetés en 5 ans</text>
+  <text class="asc-gd asc-jaune asc-c" x="295" y="262" id="rkModu">0 kg</text>
+</g>
+<g data-de="5" data-a="6">
+  <text class="asc-sm asc-c asc-orange" x="200" y="26">valeurs fictives</text>
+  <line class="asc-trait" x1="20" y1="330" x2="380" y2="330"/>
+  <rect class="asc-barre" x="60" y="170" width="80" height="160" rx="4"/>
+  <text class="asc-c asc-gras" x="100" y="160">80 kg</text>
+  <rect class="asc-barre vert" x="260" y="314" width="80" height="16" rx="3"/>
+  <text class="asc-c asc-gras" x="300" y="304">8 kg</text>
+  <text class="asc-c asc-gras" x="100" y="352">monobloc</text>
+  <text class="asc-c asc-gras" x="300" y="352">modulaire</text>
+  <line class="asc-trait pt" x1="146" y1="170" x2="372" y2="170"/>
+  <line class="asc-trait jaune" x1="372" y1="172" x2="372" y2="312"/>
+  <text class="asc-gd asc-jaune asc-c" x="300" y="236">72 kg évités</text>
+</g>
+  </svg>
+  <p class="asc-titre" data-lpp="titre"></p>
+  <div class="asc-texte" data-lpp="texte" aria-live="polite"></div>
+  <div class="asc-prediction" data-asc="prediction" hidden>
+    <p>Ma prédiction&nbsp;: la borne modulaire évite de jeter…</p>
+    <div class="asc-choix">
+      <button type="button" class="asc-b sec" data-choix="zero">aucun kilo&nbsp;: c'est pareil.</button>
+      <button type="button" class="asc-b sec" data-choix="huit">environ 8&nbsp;kg.</button>
+      <button type="button" class="asc-b sec" data-choix="soixante">environ 72&nbsp;kg.</button>
+    </div>
+  </div>
+  <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
+  <div class="asc-nav pas" data-lpp="controles">
+    <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
+    <span class="asc-compte" data-lpp="compte">Étape 1 / 6</span>
+    <button type="button" class="asc-b" data-lpp="suiv">Suivant ▶</button>
+  </div>
+  <div class="asc-nav" data-lpp="controles">
+    <button type="button" class="asc-b" data-lpp="regarder">▶ Regarder</button>
+    <button type="button" class="asc-b sec" data-lpp="ecouter" hidden>🔊 Écouter</button>
+    <button type="button" class="asc-b sec" data-lpp="zero">↺ Recommencer</button>
+  </div>
+  <p class="asc-sansvoix" data-lpp="sansvoix" hidden>Pas de voix française installée sur cet appareil&nbsp;: lis les phrases. «&nbsp;▶&nbsp;Regarder&nbsp;» les enchaîne au rythme de la lecture.</p>
+  <details class="asc-source"><summary>ℹ D'où viennent les nombres&nbsp;?</summary><p>Modèle <b>fictif</b>, inventé pour cette séquence&nbsp;: 2 pannes par an pendant 5 ans, borne monobloc de 8&nbsp;kg, module lecteur de 0,8&nbsp;kg. Ce n'est pas une analyse de cycle de vie&nbsp;: il ne compte ni le transport, ni l'énergie de fabrication.</p></details>
+  <script type="application/json" data-asc="fiche">{"scenes":[{"t":"Deux bornes, deux façons de les faire","p":"À gauche, une borne <b>monobloc<\/b>&nbsp;: un seul bloc, 8&nbsp;kg. <br>À droite, une borne <b>modulaire<\/b>&nbsp;: des modules qu'on change un par un. Le module lecteur pèse 0,8&nbsp;kg.","d":"Deux bornes. À gauche, un seul grand bloc de 8 kilos. À droite, quatre modules : lecteur, écran, boîtier et câble."},{"t":"Une panne du lecteur","p":"Le lecteur tombe en panne sur les deux bornes. <br>Monobloc&nbsp;: on <b>remplace tout<\/b>, 8&nbsp;kg jetés. <br>Modulaire&nbsp;: on change <b>un module<\/b>, 0,8&nbsp;kg jeté.","d":"Un contour rouge entoure toute la borne de gauche, et seulement le module lecteur de la borne de droite."},{"t":"À ton avis ?","p":"On suppose <b>2 pannes par an pendant 5 ans<\/b>, soit 10 pannes. <br><b>Combien de kilos la borne modulaire évite-t-elle de jeter&nbsp;?<\/b>","d":"Les deux bornes et la panne du lecteur. Les totaux ne sont pas encore affichés."},{"t":"Dix pannes en cinq ans","p":"Dix pannes. <br>Monobloc&nbsp;: 10 bornes jetées, <b>80&nbsp;kg<\/b>. <br>Modulaire&nbsp;: 10 lecteurs jetés, <b>8&nbsp;kg<\/b>.","d":"Un compteur de pannes monte jusqu'à 10. En dessous, 80 kilos jetés pour la borne monobloc, 8 kilos pour la borne modulaire."},{"t":"72 kg évités","p":"Même nombre de pannes, mais <b>72&nbsp;kg<\/b> de moins à jeter et à fabriquer de nouveau. <br>80 − 8 = 72.","d":"Deux barres : 80 kilos pour la monobloc, 8 pour la modulaire. Une accolade marque l'écart : 72 kilos évités."},{"t":"À retenir","p":"Une borne qu'on <b>répare<\/b> dure plus longtemps&nbsp;: c'est un choix de <b>développement durable<\/b>. <br>Attention&nbsp;: ces valeurs sont <b>inventées<\/b>, un vrai calcul compterait aussi le transport et la fabrication.","d":"Les deux barres et l'écart de 72 kilos, avec la mention valeurs fictives."}],"textes":[{"etape":4,"el":"#rkN","depart":0.4,"duree":3.0,"compte":{"de":0,"a":10}},{"etape":4,"el":"#rkMono","depart":0.4,"duree":3.0,"compte":{"de":0,"a":80,"suffixe":" kg"}},{"etape":4,"el":"#rkModu","depart":0.4,"duree":3.0,"compte":{"de":0,"a":8,"suffixe":" kg"}}],"onglet":"tab-s3","prediction":{"etape":3,"choix":{"zero":{"juste":false,"retour":"Tu avais prédit « aucun ». <br>Pas du tout pareil : à chaque panne, on jette 8&nbsp;kg d'un côté et 0,8&nbsp;kg de l'autre."},"huit":{"juste":false,"retour":"Tu avais prédit « 8&nbsp;kg ». <br>8&nbsp;kg, c'est ce que la borne modulaire jette en tout. Ce qu'elle <b>évite<\/b>, c'est la différence."},"soixante":{"juste":true,"retour":"Tu avais prédit juste. <br>80&nbsp;kg jetés d'un côté, 8&nbsp;kg de l'autre&nbsp;: 72&nbsp;kg d'écart."}}}}</script>
+</div>
+<script>AnimationScenes(document.getElementById("reparer-remplacer-pas-a-pas"));</script>
+<!-- animation-scenes « reparer-remplacer-pas-a-pas » : fin -->
+  </details>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: chaque forme est une décision. La question qui
   ouvre la lecture d'un objet, c'est «&nbsp;<b>pourquoi pas autrement&nbsp;?</b>&nbsp;»</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: dire «&nbsp;c'est pour faire joli&nbsp;» devant
