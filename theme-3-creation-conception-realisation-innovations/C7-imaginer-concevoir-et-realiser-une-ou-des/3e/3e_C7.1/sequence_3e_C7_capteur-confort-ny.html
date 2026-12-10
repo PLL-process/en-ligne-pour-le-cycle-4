@@ -2915,10 +2915,12 @@ T = 32   # sans capteur réel, on fixe la température à la main
   <p class="editeur-py-vitta">Avec Vittascience (facultatif, Internet nécessaire)&nbsp;: <a class="btn vs-lien" href="https://fr.vittascience.com/python/?mode=mixed&amp;console=bottom" target="_blank" rel="noopener">Vittascience, si tu préfères</a> — il s'ouvre dans un autre onglet&nbsp;; ses gestes sont écrits à la fin de l'échauffement.</p>
   <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme dans la zone ci-dessus ou sur une feuille de brouillon, puis exécute-le dans Vittascience, par le lien.</p>
 </div>
-<p><strong>Bug possible&nbsp;:</strong> près de 28&nbsp;°C, la LED clignote. Propose une correction (hystérésis ou seuil OFF différent)&nbsp;:</p>
+<p><strong>Bug possible&nbsp;:</strong> près de 28&nbsp;°C, la LED clignote&nbsp;: la mesure tremble de quelques dixièmes autour du seuil.
+<br>Une <b>hystérésis</b>, c'est donner deux seuils&nbsp;: un pour allumer, un plus bas pour éteindre. Entre les deux, on ne change rien.
+<br>Propose une correction avec deux seuils&nbsp;:</p>
 <textarea rows="3" id="a3hys" placeholder="Correction…" aria-label="Ma correction du clignotement"></textarea>
 <p><strong>Diagnostic (CRCN 5.1 Résoudre des problèmes techniques)&nbsp;:</strong> LED éteinte alors que T = 33&nbsp;°C. Cause probable + test discriminant&nbsp;:</p>
-<label for="a3diag">✍ Cause probable du clignotement, et le test qui la départage d'une autre cause :</label>
+<label for="a3diag">✍ Cause probable de la LED éteinte à 33&nbsp;°C, et le test qui la départage d'une autre cause :</label>
 <textarea rows="2" id="a3diag" placeholder="Cause… Test…" aria-label="Mon diagnostic"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -2939,7 +2941,7 @@ if T &gt; seuil:
     print("ALERTE")
 else:
     print("ok")</pre>
-<p><b>Hystérésis&nbsp;:</b> allumer si T &gt; <br>29, éteindre si T &lt; <br>27 — entre les deux on ne change rien, fini le clignotement (écart &gt; <br>bruit de mesure). <br><b>Diagnostic&nbsp;:</b> cause probable = capteur débranché ou seuil mal saisi&nbsp;; <br>test discriminant = afficher la valeur mesurée&nbsp;: si elle est absurde, c'est le capteur&nbsp;; <br>si elle est bonne, c'est la condition.</p></div></details>
+<p><b>Hystérésis&nbsp;:</b> allumer si <span style="white-space:nowrap">T &gt; 28</span> (le seuil du besoin ne bouge pas), éteindre seulement si <span style="white-space:nowrap">T &lt; 26</span>. <br>Entre les deux, on ne change rien&nbsp;: fini le clignotement, car l'écart (2&nbsp;°C) dépasse le bruit de la mesure. <br>Allumer à 29 supprimerait aussi le clignotement, mais l'alerte partirait trop tard&nbsp;: le besoin dit «&nbsp;au-dessus de 28&nbsp;». <br><b>Diagnostic&nbsp;:</b> cause probable = capteur débranché ou seuil mal saisi&nbsp;; <br>test discriminant = afficher la valeur mesurée&nbsp;: si elle est absurde, c'est le capteur&nbsp;; <br>si elle est bonne, c'est la condition.</p></div></details>
 <p class="py-legende">🎨 Lis le code en couleurs&nbsp;: <span class="py-var">variables</span> · <span class="py-str">"textes"</span> · <span class="py-num">nombres</span> · <span class="py-kw">mots-clés</span> · <span class="py-op">=</span> et opérateurs</p>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> mettre au point = écart observé → hypothèse → test → correction → retest. L'algorigramme et le code disent LA MÊME CHOSE en deux langages.</div>
 </div>
