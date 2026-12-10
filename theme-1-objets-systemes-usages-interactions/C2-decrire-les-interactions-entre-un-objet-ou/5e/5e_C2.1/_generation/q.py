@@ -490,16 +490,16 @@ q("C2.2", "Un choix pour la maintenance", "Le boîtier qui s'ouvre avec une vis 
   "Celui qui répare est un utilisateur, lui aussi.")
 
 q("C2.2", "Deux domaines à la fois", "Un même choix peut-il servir deux domaines à la fois ?",
-  ["oui : un angle arrondi est plus sûr et plus beau",
+  ["oui : une poignée large se saisit bien et blesse moins",
    "non : chaque choix ne répond qu'à un domaine",
-   "oui, mais seulement l'ergonomie et la sécurité",
+   "oui : un angle arrondi est plus sûr, et plus joli",
    "non, sauf en cas d'erreur de conception"],
   "Les domaines se recoupent souvent. L'exercice consiste alors à dire lequel DOMINE, et pourquoi.",
-  "Une poignée large : plus facile à saisir (ergonomie) et moins blessante (sécurité).",
+  "Une vis unique : l'agent répare plus vite (ergonomie) et l'objet dure plus longtemps (développement durable).",
   "Chercher à tout prix une seule étiquette par choix.",
   ["",
-   "Rien n'oblige une forme à ne produire qu'un effet : une même courbe peut simultanément protéger la main, faciliter la prise et plaire à l'œil.",
-   "Le recoupement peut concerner n'importe quelle paire : la vis unique sert à la fois l'ergonomie de l'agent de maintenance et le développement durable, puisqu'elle rend la réparation possible.",
+   "Rien n'oblige une forme à ne produire qu'un effet : une même poignée peut simultanément faciliter la prise et protéger la main.",
+   "Plus joli, c'est l'esthétique : une vraie question de conception, mais pas l'un des trois domaines de ce code.",
    "Servir deux domaines est un signe de bonne conception, pas d'erreur : c'est un choix qui rend deux services pour le prix d'un."],
   "Quand deux domaines se recoupent, dis lequel domine.")
 

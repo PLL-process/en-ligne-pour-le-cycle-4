@@ -43242,3 +43242,30 @@ dont le travail est déjà dans `main` : plus de trente le 09/12/2026, de juille
 du travail plus récent.
 
 **Touché (n°302).** `.claude/skills/session-autonome/SKILL.md` ; ce journal. Aucune page élève, aucun numéro de règle.
+
+## 2026-12-10 — Thème 1 · Shenzhen (5e_C2.1) : une question qui se contredisait corrigée (Claude, branche `fable/theme-1/shenzhen-angle-arrondi`)
+
+**Décidé (Pascal, 10/12/2026, réponse « 1 »)** : réserver `5e_C2.1` et corriger d'abord la question de la séance 3
+« Un même choix peut-il servir deux domaines à la fois ? » (vague 0 du plan d'animations de la séquence).
+
+**Le défaut (relevé par l'audit externe du 26/11, vérifié sur la page)** : la bonne réponse était « un angle arrondi est
+plus sûr, et plus joli ». Or la page dit que l'esthétique n'est pas l'un des trois domaines du programme pour ce code.
+La mauvaise réponse « oui, mais seulement ergonomie et sécurité » était expliquée par « aucune règle ne limite les
+domaines », ce qui était faux dans le sens inverse. La question punissait l'élève qui avait bien lu.
+
+**Corrigé** : bonne réponse « une poignée large se saisit bien et blesse moins » (ergonomie + sécurité) ;
+« un angle arrondi est plus sûr, et plus joli » devient une mauvaise réponse, expliquée (« plus joli, c'est l'esthétique :
+pas l'un des trois domaines ») ; la proposition « seulement ergonomie et sécurité » est retirée. La bonne réponse reste
+plus courte que la plus longue des mauvaises. L'exemple du QCM ne répète plus la bonne réponse (vis unique : agent +
+développement durable).
+
+**Touché (n°302, n°283)** : `sequence_5e_C2_shenzhen_station_velos.html` (la page est sa propre source, sans
+générateur), `mission_5e_C2.1.json`, `_generation/q.py` (source du QCM), `qcm_5e_C2_shenzhen_station_velos.html`
+(réécrit à la main sur cette seule question : `build_qcm.py` repart d'un gabarit et mélange les réponses), ce journal.
+
+**Vérifié** : `eleve_qui_ne_lit_pas.py` (44 groupes, 8 stratégies, aucune activité validée), `controle_propositions_indices.py`
+(rien à signaler), `controle_boutons_vivants.py`, `controle_licence.py` (423/423), JSON valide, page et QCM ouverts dans
+Chromium sans erreur JS, `chantiers_en_cours.py --verifier` et `qui_touche_quoi.py` sans conflit.
+
+**Non exécuté** : `controle_axe`, contraste, tactile et revue d'écran (aucune mise en forme changée) ; le reste de
+l'audit (statut du vélo-cargo, durées S2 à S4) n'est pas relu ; les animations (vagues 1 à 4) ne sont pas commencées.
