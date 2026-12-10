@@ -433,7 +433,7 @@ const QUESTIONS = [
 {c:"C9.2",n:"L'indentation",q:"En Python, à quoi sert le décalage (l'indentation) des lignes sous un <code>if</code> ?",
  o:["à laisser de la place pour écrire des commentaires","à rien du tout : Python ignore complètement l'espace","à rendre le code plus joli et plus agréable à lire","à dire quelles instructions appartiennent au if"],r:3,
  expl:"Dans beaucoup de langages, des accolades délimitent les blocs. En Python, c'est l'indentation qui joue ce rôle : elle n'est pas un choix de présentation, c'est de la grammaire.",
- ex:"Une ligne <code>print</code> non indentée sous un if s'exécute TOUJOURS, quelle que soit la condition — et le programme n'affiche aucune erreur.",
+ ex:"Seule sous le if, une ligne <code>print</code> non décalée fait refuser le programme : erreur d'indentation. Placée après des lignes décalées, elle s'exécute TOUJOURS, quelle que soit la condition, sans aucune erreur.",
  err:"Mélanger espaces et tabulations, ou décaler « à peu près ». Python compte les caractères, pas l'intention.",
  d:["Les commentaires n'ont pas besoin d'être décalés.","C'est exactement l'inverse : Python ne lit que cela pour délimiter les blocs.","La lisibilité est un bénéfice, pas la fonction.",""],
  ret:"En Python, l'indentation n'est pas de la mise en page : c'est la structure du programme."},
