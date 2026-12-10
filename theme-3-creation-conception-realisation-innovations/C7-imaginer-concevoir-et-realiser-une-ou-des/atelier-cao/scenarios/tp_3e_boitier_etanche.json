@@ -1,7 +1,7 @@
 {
  "titre_page": "Thème 3 · 3e — TP : le boîtier étanche du capteur, dans Onshape (C7.2, C7.6)",
  "titre": "🌧️ TP n°4 — Le boîtier étanche",
- "sous_titre": "Ton capteur va rester dehors. Tu vas dessiner la boîte qui le protège — creuse, refermable, et qui ne laisse pas entrer l'eau là où elle entre toujours : par les trous qu'on a faits exprès.",
+ "sous_titre": "Le capteur de la station météo du collège va rester dehors. Tu vas dessiner la boîte qui le protège — creuse, refermable, et qui ne laisse pas entrer l'eau là où elle entre toujours : par les trous qu'on a faits exprès.",
  "description": "TP de prise en main d'Onshape pour la 3e : la coque, la rainure de joint, le passage de câble et l'assemblage d'un boîtier étanche. Prolonge les TP « Le dé » de 5e et « Le socle » de 4e.",
  "niveau": "3e",
  "logiciel": "Onshape",
@@ -227,6 +227,57 @@
   },
   {
    "type": "geste",
+   "titre": "À toi — la casquette anti-pluie",
+   "niveau_aide": "resultat",
+   "intro": [
+    "Jusqu'ici, chaque geste t'était donné. En 3e, le programme demande davantage&nbsp;: <b>modéliser une forme voulue</b>. On te donne le besoin&nbsp;; les opérations, c'est toi qui les choisis.",
+    "<b>Le besoin.</b> Sous une averse, l'eau ruisselle sur le couvercle, glisse le long de la paroi et arrive droit sur le joint. Le boîtier de la station porte pour cela une <b>casquette</b>&nbsp;: un couvercle qui déborde, et qui rejette l'eau loin du joint."
+   ],
+   "cahier_des_charges": [
+    "Le couvercle déborde de la boîte d'<b>au moins 5 mm</b>, sur les quatre côtés.",
+    "Au bout du débord, un <b>retour vers le bas</b> d'au moins 2 mm fait tomber la goutte, au lieu de la laisser revenir vers la paroi.",
+    "La nervure entre toujours dans la gorge&nbsp;: le boîtier se ferme comme avant."
+   ],
+   "etapes": [
+    {
+     "action": "Sur ta feuille de brouillon, écris les opérations que tu prévois, dans l'ordre&nbsp;: quelle esquisse, sur quelle face, quelle fonction.",
+     "voir": "Trois à cinq lignes. Aucune n'est « la bonne » d'avance&nbsp;: plusieurs chemins mènent à la casquette."
+    },
+    {
+     "action": "Réalise ta casquette dans l'onglet <b>Couvercle</b>, avec les opérations que tu as choisies.",
+     "voir": "Le couvercle dépasse maintenant de la boîte, et l'arbre de construction s'est allongé de <b>tes</b> opérations.",
+     "avertissement": "Si une fonction échoue, ne l'efface pas tout de suite&nbsp;: lis ce qu'elle a sélectionné. Une esquisse posée sur la mauvaise face est l'erreur la plus fréquente."
+    },
+    {
+     "action": "Contrôle le critère 1. Dans l'<b>Assemblage</b>, mesure la distance entre le bord du couvercle et la paroi de la boîte, sur un grand côté puis sur un petit.",
+     "voir": "Les deux mesures valent 5 mm ou plus."
+    },
+    {
+     "action": "Contrôle le critère 2. Fais une <b>coupe</b> de l'assemblage et regarde le bord du couvercle.",
+     "voir": "En section, le débord se termine par un retour qui descend d'au moins 2 mm, sans toucher la paroi."
+    },
+    {
+     "action": "Contrôle le critère 3. Dans la même coupe, regarde la nervure.",
+     "voir": "Elle est toujours descendue dans la gorge, avec l'espace du joint au fond."
+    }
+   ],
+   "critere": "Les trois critères sont tenus, et tu peux dire quelles opérations tu as choisies, et pourquoi dans cet ordre.",
+   "correction": [
+    "<b>Il n'y a pas une bonne suite d'opérations</b>&nbsp;: il y a celles qui tiennent les trois critères. Voici deux chemins, et ce qui ne marche pas.",
+    "<b>Un chemin sûr, sans toucher à la plaque.</b> <br>1. Sur le dessus du couvercle, esquisse un rectangle centré de 90 sur 70&nbsp;: 5 mm de plus de chaque côté. <br>2. Extrude, en <b>Ajouter</b>, la bande comprise entre ce rectangle et le bord de la plaque, sur 3 mm vers le bas&nbsp;: l'épaisseur de la plaque. <br>3. Sur le dessous de cette bande, esquisse un anneau de 2 mm de large, le long du bord extérieur. <br>4. Extrude-le de 2 mm vers le bas&nbsp;: c'est le retour. Les couvreurs l'appellent un <b>larmier</b>.",
+    "<b>Un chemin plus court, avec un piège.</b> Rouvrir l'esquisse de la plaque et passer le rectangle de 80 × 60 à 90 × 70. <br>Le piège&nbsp;: ta nervure a été décalée à partir du bord de la plaque. Si ce bord recule, elle recule avec lui, et ne tombe plus dans la gorge. La coupe du critère 3 le montre tout de suite&nbsp;; il faut alors recoter la nervure.",
+    "<b>Ce qui ne marche pas.</b> <br>· Un débord sans retour&nbsp;: la goutte suit le dessous du couvercle et revient vers le joint. <br>· Un retour qui touche la paroi&nbsp;: l'eau reste coincée entre les deux. <br>· Un débord sur deux côtés seulement&nbsp;: la pluie ne choisit pas son côté.",
+    "<b>Ce que tu viens de faire</b>, c'est le travail d'un bureau d'études&nbsp;: partir d'un besoin écrit en critères, choisir ses opérations, puis <b>prouver</b> par une mesure et une coupe que la forme tient le besoin."
+   ],
+   "figure_correction": {
+    "src": "Images/tp3e_casquette_coupe.svg",
+    "alt": "Coupe du bord du boîtier : le couvercle déborde de la paroi de 5 mm au moins ; au bout du débord, un retour descend de 2 mm au moins et fait tomber la goutte loin du joint ; la nervure reste dans la gorge.",
+    "legende": "Schéma en coupe. <br>Le débord écarte l'eau de la paroi&nbsp;; le retour la fait tomber."
+   },
+   "enregistrer": true
+  },
+  {
+   "type": "geste",
    "titre": "Emporter son travail : nommer, exporter, retrouver",
    "niveau_aide": "detaille",
    "intro": "Un travail qu'on ne retrouve pas n'a pas eu lieu. Ce dernier palier ne fabrique rien&nbsp;: il met ta pièce à l'abri et te donne le fichier que la machine attend.",
@@ -270,7 +321,7 @@
     },
     {
      "action": "Pour une simple <b>image</b> — un compte rendu, le cahier de texte — n'exporte rien.",
-     "voir": "Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit un PNG propre du modèle.",
+     "voir": "Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit une image propre du modèle, au format PNG.",
      "avertissement": "Un export n'est pas un enregistrement&nbsp;: c'est une <b>traduction</b> de la pièce vers ce qu'une machine ou un autre logiciel sait lire — et chaque traduction perd quelque chose. L'original, celui qui garde l'histoire complète et les cotes modifiables, reste dans Onshape."
     },
     {
@@ -318,15 +369,15 @@
   "<b>Ce TP ne te note pas</b>&nbsp;: on y apprend l'outil. Ce qui s'évalue vient après — et tout cela fonctionne <b>hors ligne</b>, s'imprime, et ne demande aucun compte&nbsp;: <a href=\"#pret-a-s-entrainer\">le QCM «&nbsp;Le boîtier&nbsp;» (30&nbsp;questions, en bas de cette page)</a>, <a href=\"../3e/3e_C7.6/Synthèses/synthese_eleve_3e_C7.6.html\">la synthèse</a> et <a href=\"../3e/3e_C7.6/lexique_3e_C7.6.html\">le lexique</a>."
  ],
  "et_ensuite": {
-  "acquis": "Tu sais <b>évider</b> une pièce, loger un joint dans une rainure, faire passer un câble sans ouvrir une fuite, et dessiner un couvercle à partir de la pièce qu'il ferme. Surtout&nbsp;: tu es parti d'un <b>besoin</b>, pas d'une marche à suivre.",
+  "acquis": "Tu sais <b>évider</b> une pièce, loger un joint dans une rainure, faire passer un câble sans ouvrir une fuite, et dessiner un couvercle à partir de la pièce qu'il ferme. Et pour la casquette, tu es parti d'un <b>besoin</b>, pas d'une marche à suivre&nbsp;: c'est cela, modéliser une forme voulue.",
   "bouton": "&#8592; Revenir à ta séquence de 3e",
-  "note": "Ce boîtier n'est pas un exercice&nbsp;: c'est lui qui protège le capteur de la station. Il s'imprime — et l'étanchéité se <b>constate</b> en l'arrosant, jamais en le regardant à l'écran."
+  "note": "Ce boîtier n'est pas un exercice&nbsp;: c'est la <b>version d'étude</b> du boîtier de la station météo. Mêmes solutions — coque, gorge, couvercle, casquette — en 80 × 60 × 35 mm, pour s'imprimer vite. Le boîtier définitif, lui, mesure 200 × 150 × 90 mm. Il s'imprime — et l'étanchéité se <b>constate</b> en l'arrosant, jamais en le regardant à l'écran."
  },
  "apres": [
   "<section class=\"card syntheses\">",
   "  <h2>&#128220; Les traces &agrave; garder</h2>",
-  "  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation",
-  "  et &agrave; garder dans ton classeur&nbsp;:</p>",
+  "  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation.",
+  "  Imprime la synth&egrave;se en PDF et d&eacute;pose-la sur l'ENT&nbsp;:</p>",
   "  <p><a class=\"btn\" href=\"Synthèses/synthese_eleve_CAO.html\">&#128204; Synth&egrave;se &eacute;l&egrave;ve &mdash; l'atelier CAO</a>",
   "  &nbsp; <a class=\"btn\" href=\"Synthèses/synthese_professeur_CAO.html\">&#127891; Synth&egrave;se professeur</a></p>",
   "</section>",
@@ -334,7 +385,7 @@
   "  <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>",
   "  <p>Le QCM (questionnaire à choix multiples) qui accompagne ce travail comporte <strong>30 questions</strong> sur les codes <strong>3e_C7.2</strong> et <strong>3e_C7.6</strong>. Aucune n'est illustrée&nbsp;: tout se lit dans l'énoncé.</p>",
   "  <p><a class=\"btn\" href=\"../3e/3e_C7.6/qcm_3e_C7.6_le-boitier.html\">🚀 Ouvrir le QCM d'entraînement</a></p>",
-  "  <p style=\"font-size:.88em;opacity:.85\">Il porte sur l'étanchéité et sur la reprise d'un modèle existant.</p>",
+  "  <p style=\"font-size:.88em;opacity:.85\">Il porte sur l'étanchéité et sur la modélisation à partir d'un besoin.</p>",
   "</section>",
   "<section class=\"card\" id=\"bonus\">",
   "  <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>",

@@ -122,6 +122,9 @@ PROSE = ("*.md", "*.html", "Synthèses/*.html")
 #: de `5e_C7.6` — un dossier voisin, hors de tout périmètre de dossier (n°263).
 PARLE_DE_LATELIER = re.compile(r"onshape|atelier[ -]cao", re.I)
 
+#: ce qui n'est pas dit à l'élève : scripts, styles et commentaires
+HORS_TEXTE = re.compile(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", re.S | re.I)
+
 
 def effectifs(manifeste):
     """Les effectifs réels, lus dans le manifeste et non écrits ici."""
@@ -262,7 +265,12 @@ def main(racine=None):
         if racine in chemin.parents or chemin.parent == racine:
             continue                       # déjà lu au titre de l'atelier
         brut = chemin.read_text(encoding="utf-8", errors="replace")
-        if not PARLE_DE_LATELIER.search(brut):
+        # Une page « parle de l'atelier » par ce qu'elle DIT, pas par les scripts qu'on y pose.
+        # Les blocs communs (hors ligne n°384, onglets des séances) citent « tp_5e_de_onshape.html »
+        # dans un commentaire : sans ce retrait, toutes les pages du thème étaient tenues par les
+        # comptes de l'atelier, et les « cinq relevés » de mesures de 5e_C7.4 passaient pour des
+        # relevés de captures (constaté le 10/12/2026 : 20 / 21 sur main).
+        if not PARLE_DE_LATELIER.search(HORS_TEXTE.sub(" ", brut)):
             continue
         releve["voisins"] += 1
         lire(chemin, str(chemin.relative_to(voisinage)))
