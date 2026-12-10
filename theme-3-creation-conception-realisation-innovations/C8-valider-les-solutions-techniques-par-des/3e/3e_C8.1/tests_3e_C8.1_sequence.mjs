@@ -227,6 +227,46 @@ for (const [n, champs] of Object.entries(REP.activites)) {
     fb.includes('✅ ' + total + '/' + total), fb.slice(0, 70));
 }
 
+/* ── activité 5 : le cas construit par l'élève (audit du 10/12/2026, « mettre en œuvre ») ─────── */
+if (REP.casLibre) {
+  await ouvrirSeanceDe('#casLibre');
+  const fb6 = async () => (await $('#fb6')) || '';
+  await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+  ok('activité 5 : sans calcul lancé, rien ne se vérifie', (await fb6()).startsWith('🔒'), (await fb6()).slice(0, 60));
+  const saisir = async c => { await p.selectOption('#clMat', c.mat); await p.fill('#clD', String(c.d)); await p.fill('#clE', String(c.e));
+    await p.fill('#clH', String(c.h)); await p.fill('#clV', String(c.v)); await p.click('#clCalculer'); await p.waitForTimeout(60); };
+  let ecarts = [];
+  for (const c of REP.casLibre.cas) {
+    await saisir(c);
+    const t = (await $('#clResultat')) || '';
+    const dit = t.includes('coefficient ' + c.k) && t.includes('flèche ' + c.f + ' mm') && t.includes('masse ' + c.masse + ' kg')
+      && t.includes(c.tient ? '✔ Ce cas tient' : '✘ Ce cas ne tient pas');
+    if (!dit) ecarts.push(c.mat + ' Ø' + c.d + '×' + c.e + ' → ' + t.replace(/\s+/g, ' ').slice(60, 170));
+  }
+  ok('activité 5 : la page calcule chaque cas comme le modèle Python (' + REP.casLibre.cas.length + ' cas : k, flèche, masse, verdict)',
+    ecarts.length === 0, ecarts.slice(0, 2).join(' | '));
+  const tient = REP.casLibre.cas.filter(c => c.tient)[0], lourd = REP.casLibre.cas.filter(c => !c.tient)[0];
+  await saisir(lourd); await p.selectOption('#b6q1', REP.casLibre.bon);
+  await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+  ok('activité 5 : un tube qui ne tient pas le cahier des charges du quai est refusé', !(await fb6()).startsWith('✅'), (await fb6()).slice(0, 80));
+  await saisir(Object.assign({}, tient, { v: 150 }));
+  await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+  ok('activité 5 : le bon tube, mais au vent du toit (150 km/h), est refusé — le cas du quai n’est pas posé',
+    !(await fb6()).startsWith('✅') && /180 km\/h/.test(await fb6()), (await fb6()).slice(0, 90));
+  await saisir(tient);
+  await p.fill('#clD', String(tient.d + 5));
+  await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+  ok('activité 5 : des valeurs changées après le calcul demandent de le relancer', (await fb6()).startsWith('↻'), (await fb6()).slice(0, 60));
+  await saisir(tient);
+  await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+  ok('activité 5 validée (5/5) : cas du quai posé, tube qui tient, question juste', (await fb6()).startsWith('✅ 5/5'), (await fb6()).slice(0, 60));
+  ok('activité 5 : chaque essai est inscrit au journal', (await p.$$eval('#clJournal tbody tr', n => n.length)) >= 4);
+  await p.fill('#clE', '2.5'); await p.waitForTimeout(40);
+  ok('activité 5 : une valeur changée après la validation la retire (n°340)',
+    !(await p.evaluate(() => ((window.__exp || {}).valides || {})['6'])));
+  await saisir(tient); await p.click('[data-check="6"]'); await p.waitForTimeout(60);
+}
+
 /* ── une réponse fausse est refusée ──────────────────────────────────────── */
 const [premierId, bonne] = Object.entries(REP.activites['1'])[0];
 const options = await p.$$eval('#' + premierId + ' option, #' + premierId + ' input[type=radio]', n => n.map(e => e.value)); // liste déroulante ou groupe (n°300)
