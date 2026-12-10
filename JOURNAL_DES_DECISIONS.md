@@ -43379,3 +43379,31 @@ affiche, de mémoire : à relire à la première pose).
 `_outils/controle_focus_visible.py`, `_outils/tests_controle_focus_visible.py` (créés), `_outils/rapport_audit.py`
 (les deux mesures dans sa liste), les skills `arduino-grove-college` (section « Dépannage »), `lexique-sequence`,
 `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 10/12/2026 »), ce journal.
+
+## 10/12/2026 — 5e_C4.1 : le film du lampadaire filmé en cinq temps, premier film dirigé avec `bible-cinema` (thème 2)
+
+**D'où ça vient.** Le 09/12/2026, après la fusion de `bible-cinema` (#1188), Claude propose « le premier film avec la
+bible : le lampadaire en cinq temps » ; Pascal : « Oui. Tu as carte blanche pour continuer. »
+
+**Ce qui est fait.** Le récit du film Blender du lampadaire ne change pas (le jour, le coucher du soleil, la nuit, la
+LED, le passant, le coffret qui s'ouvre, la loupe, les pastilles). Seule la caméra de la vue large change : le léger
+travelling d'avant devient le découpage en cinq temps du skill `bible-cinema` (`cinq_temps` dans
+`_generation/film_lampadaire/generer.py`) :
+1. **situer** — plan d'ensemble du parking, un peu plus large (0 à 1 s) ;
+2. **approcher** — travelling avant qui monte vers la tête à LED et le panneau pendant que le soleil se couche (1 à 3,5 s) ;
+3. **tenir** — tête, bras et panneau entiers dans le cadre quand la nuit tombe (3,5 à 4,7 s) ;
+4. **revenir** — travelling arrière jusqu'à l'image complète (4,7 à 5,6 s), avant la loupe ;
+5. **conclure** — l'image complète tenue jusqu'au bout (5,6 à 8 s) : c'est la même dernière image qu'avant, donc les
+   pastilles (calculées à la dernière image) et l'affiche ne bougent pas (n°176).
+Mouvements en douce-douce, sans rotation autour de l'axe de l'objectif, un seul mouvement à la fois. Films refaits avec
+et sans numéros (5e_C5.1 et 5e_C6.1 montrent la version sans numéros) ; la page n'est pas touchée : sa légende et
+l'étiquette du film racontent le récit, pas la caméra.
+
+**Vérifications.** Images d'essai regardées avant le rendu (la première approche coupait la tête à LED : visée
+déplacée entre la tête et le panneau, recul de 55 % à 42 %). Rendu Cycles sur processeur, 48 échantillons débruités
+(la session n'a pas de carte graphique ; le film d'avant était à 160 sur la carte graphique du PC). Films contrôlés :
+192 images, 960 × 676. `tests_lampadaire_3d.py` : 29 / 29. Une image par temps regardée sur le film assemblé (0,5 · 2,5 · 4,2 · 5,2 · 6,0 · 7,9 s) : les treize pastilles retombent sur leurs pièces.
+
+**Limites.** Pas de voix off : le film reste muet, comme avant.
+
+**Thème par thème** (n°302) : thème 2, 5e_C4.1 seulement (générateur, films, affiche).
