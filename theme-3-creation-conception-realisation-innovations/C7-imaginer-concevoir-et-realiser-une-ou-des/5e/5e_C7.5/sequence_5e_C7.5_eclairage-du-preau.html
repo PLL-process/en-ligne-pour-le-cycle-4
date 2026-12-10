@@ -2531,6 +2531,8 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
+<script src="../../../../_ressources-communes/code-colore/code-colore.js"></script>
 </head>
 <body>
 
@@ -2805,11 +2807,14 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
     </table>
     <p class="budget" id="budget">—</p>
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte (on ne le modifie pas) :</p>
-    <div class="prog">lumiere = analogRead(A0)      <span class="cm">// on lit le capteur sur A0</span>
-si lumiere &lt; 300 alors      <span class="cm">// en dessous de 300, il fait sombre</span>
-    digitalWrite(5, HAUT)     <span class="cm">// on allume la DEL branchée sur D5</span>
-sinon
-    digitalWrite(5, BAS)      <span class="cm">// sinon on l'éteint</span></div>
+    <div class="prog" data-code-colore="algo">// A0 : le capteur de lumière
+// de 0 (noir) à 1023 (jour)
+lumiere ← Lire le port A0
+// sous 300, il fait sombre
+SI lumiere &lt; 300 ALORS
+    Allumer la DEL sur D5
+SINON
+    Éteindre la DEL sur D5</div>
 
     <div class="etabli-cmd">
       <button class="btn" id="tester" type="button">⚡ Tester le prototype</button>
@@ -2923,7 +2928,7 @@ sinon
       <p>La carte et le Base Shield se posent sur l'établi (<b>SOCLE</b>) : ils ne prennent pas
       de port, ils en fournissent. Le câble USB aussi se relie à la carte, pas à un port Grove.</p>
       <p>Le capteur va sur <b>A0</b> et la DEL sur <b>D5</b>, parce que c'est ce que dit le
-      programme : <code>analogRead(A0)</code> et <code>digitalWrite(5, …)</code>. <br>Un montage
+      programme : «&nbsp;Lire le port <b>A0</b>&nbsp;» et «&nbsp;Allumer la DEL sur <b>D5</b>&nbsp;». <br>Un montage
       juste avec un programme qui regarde ailleurs ne fait rien du tout — le branchement et le
       programme doivent dire la même chose.</p>
       <p><b>1.</b> Sa sortie varie continûment entre 0 et 5 V (volts). <br>Une entrée numérique ne sait

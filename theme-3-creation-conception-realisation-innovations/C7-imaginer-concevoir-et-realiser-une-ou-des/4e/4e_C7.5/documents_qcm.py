@@ -25,9 +25,13 @@ EXTERNE = int(re.search(r"l'alimentation externe \((\d+) mA\)", SEQ).group(1))
 CAS = {k: (txt, dict(re.findall(r'(\w+):"([^"]+)"', ports))) for k, txt, ports in re.findall(
     r'"(\d)": \{txt:"([^"]+)",\s*ports:\{(.*?)\}\}', SEQ, re.S)}
 assert sorted(CAS) == ["1", "2", "3"], CAS
-PROG = re.search(r'<div class="prog">(humidite = .*?)</div>', SEQ, re.S).group(1)
-PROG = [html.unescape(re.sub(r'<span class="cm">.*?</span>', "", l)).rstrip() for l in PROG.split("\n")]
-assert PROG[0].startswith("humidite = analogRead(A0)") and len(PROG) == 6, PROG
+# Le programme est écrit en pseudo-code français, coloré par code-colore.js (audit du 10/12/2026 : il mêlait des
+# fonctions Arduino et des mots français, et comparait une valeur brute à une grandeur). Les commentaires « // … »
+# ne vont pas dans le document du QCM.
+PROG = re.search(r'<div class="prog"[^>]*>(.*?)</div>', SEQ, re.S).group(1)
+PROG = [re.sub(r"\s*//.*$", "", html.unescape(l)).rstrip() for l in PROG.split("\n")]
+PROG = [l for l in PROG if l.strip()]        # une ligne qui n'était qu'un commentaire ne compte pas
+assert PROG[0].startswith('humidite ← Lire le port A0') and len(PROG) == 6, PROG
 
 COURT = {"carte": "Carte UNO", "shield": "Base Shield", "hum": "Capteur d'humidité", "temp": "Capteur de température",
          "relais": "Module relais", "pompe": "Pompe", "lcd": "Écran LCD", "alim": "Alimentation externe",
@@ -90,9 +94,7 @@ def donnees():
                 "sous_titre": "Celui qui est téléversé dans la carte du jardin.",
                 "desc": "Le programme téléversé dans la carte du jardin, ligne par ligne : " + " ; ".join(code) + ".",
                 "blocs": [{"fiches": [{"titre": "Programme", "lignes": prog}]}],
-                "note": "→ : ligne qui dépend du « si » au-dessus · analogRead(A0) : lire le port analogique A0 · "
-                        "digitalWrite(4, HAUT) : mettre la sortie D4 à l'état haut, le relais se ferme · BAS : il "
-                        "s'ouvre.",
+                "note": "→ : ligne qui dépend du « SI » au-dessus · ← : la variable reçoit la valeur lue · A0 : le port du capteur · D4 : le port du relais ; fermé, il laisse passer le courant de la pompe.",
             },
         },
     }
