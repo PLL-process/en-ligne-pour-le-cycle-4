@@ -3295,12 +3295,12 @@ print(type(3 + 4.5), 3 + 4.5 > 7)
     <header><span class="num">Activité 4</span><h3>La chasse aux bugs — analyse le programme du stagiaire</h3><span class="duree">⏱ ~45 min</span></header>
 <p class="activite-en-ligne">🌐 <b>Sans connexion, tout se fait dans la page</b>&nbsp;: l'éditeur Python est intégré à l'activité. Seul le lien «&nbsp;Vittascience, si tu préfères&nbsp;» demande Internet.</p>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
-      <div><b>Objectif :</b> analyser un programme réel, localiser 3 bugs de natures différentes, les corriger, PROUVER la correction dans l'éditeur.</div>
+      <div><b>Objectif :</b> analyser un programme réel, repérer 3 bugs de natures différentes, remonter à leurs 2 causes, les corriger, PROUVER la correction dans l'éditeur.</div>
       <div><b>Compétence :</b> 3e_C9.1 (tester, mettre au point).</div>
-      <div><b>Production attendue :</b> 3 bugs identifiés et corrigés + test réel.</div>
+      <div><b>Production attendue :</b> 3 bugs identifiés, 2 corrections + test réel.</div>
       <div><b>Ressources :</b> le programme du panneau + l'éditeur Python de la page.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION. <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
+    <div class="consigne"><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎 : ils n'ont que 2 causes, car l'un en cache un autre.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION (ou sa cause). <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
     <pre class="code">1  train = "Q"
 2  quai = "96 St"
 3  minutes = "2" + "1"
@@ -3731,7 +3731,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
         <figcaption>Une correction possible des deux défis de programmation, exécutée dans l'éditeur du Bonus.</figcaption>
       </figure>
       <p class="correction-fichier">📥 <a href="corriges_py/3e-VARIABLES-bonus-correction.py" download>3e-VARIABLES-bonus-correction.py</a> — les deux défis corrigés : ouvre-le avec 📂 Ouvrir mon .py, dans l'éditeur, pour le comparer au tien.</p>
-      <p><b>🗽 Convertisseur.</b> <br>Le marathon fait 42,16 km (26,2 × 1,609). <br>La canicule de 98 °F fait 36,7 °C : la formule du panneau de l'activité 4. <br><code>round(…, 2)</code> arrondit à deux chiffres après la virgule : sans lui, l'ordinateur affiche 42.155800000000006, parce qu'il calcule en binaire.</p>
+      <p><b>🗽 Convertisseur.</b> <br>Le marathon fait 42,16 km (26,2 × 1,609). <br>La canicule de 98 °F fait 36,7 °C : la formule du panneau de l'activité 4. <br><code>round(…, 2)</code> arrondit à deux chiffres après la virgule : sans lui, l'ordinateur affiche 42.1558. <br>Et comme il calcule en binaire, il fait parfois pire&nbsp;: essaie <code>print(0.1 + 0.2)</code>.</p>
       <p><b>🎫 MetroCard.</b> <br>Au-delà de 12 trajets, les suivants sont gratuits : on compte au plus 12 trajets payants, <code>min(nb_trajets, 12)</code>. <br>Le banc teste 0 trajet (la carte seule, 1 $), 1 trajet, <b>la frontière 12</b>, <b>juste après, 13</b>, et loin après, 20 : à 12, 13 et 20, le prix ne bouge plus (35,80 $). <br>Le cas limite, c'est 12 et 13 : c'est là qu'un <code>&gt;</code> mis pour un <code>&gt;=</code> se trahirait.</p>
       <p><b>👨‍👩‍👧 Famille.</b> <br>Le défi est réussi si ta famille dit, sans aide, pourquoi l'ancien papier va à la poubelle à la ligne 3 : une boîte ne garde qu'une valeur.</p>
   </div></details>
