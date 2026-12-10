@@ -2,7 +2,7 @@
 """Les documents du QCM de 5e_C7.1, lus dans la séquence elle-même (règles d'or n°233 et n°345, 27/11/2026).
 
 Ce lot n'a pas de fichier de modèle : ses nombres sont ceux de la page. Ce script les y LIT (la situation de M. Alvarez,
-le planning de l'activité 1a), si bien qu'un nombre changé dans la séquence change le document du QCM — et que
+le planning de l'activité 1a, celui de l'atelier de planification), si bien qu'un nombre changé dans la séquence change le document du QCM — et que
 `--verifier` le dit.
 
     python3 documents_qcm.py             écrit documents_qcm_5e_C7.1.json
@@ -21,20 +21,57 @@ SEQ = open(os.path.join(ICI, "sequence_5e_C7_mini-projet-objet.html"), encoding=
 # la situation : les nombres que M. Alvarez a relevés
 assert "Deux cents élèves entrent en\nhuit minutes" in SEQ and "vingt casiers ouverts" in SEQ
 assert "<b>trois chutes en un mois</b>" in SEQ
-# le planning de l'activité 1a : numéro, nom de la tâche (placeholder), durée en minutes
-PLANNING = [(int(n), nom, int(m)) for n, nom, m in re.findall(
-    r'<tr><td>(\d)</td><td><input id="a1t\d" placeholder="([^"]+)"[^>]*></td><td>(\d+)</td></tr>', SEQ)]
-assert [p[0] for p in PLANNING] == [1, 2, 3, 4], PLANNING
-NOMS = {"Besoin": "Le besoin", "2 solutions": "Deux solutions", "Matériau": "Le matériau", "Prototype": "Le prototype"}
+# le planning de l'activité 1a : celui de l'atelier de planification (projet de 5e), LU dans son corrigé calculé —
+# un seul planning pour la séquence, l'atelier, la synthèse et le QCM (audit du 10/12/2026 : la séquence en avait un
+# autre, de quatre tâches en minutes). La séquence doit porter exactement ces lignes : `--verifier` le dit.
+CORRIGE = json.load(open(os.path.join(ICI, "..", "..", "atelier-planification", "_corrige_calcule.json"),
+                         encoding="utf-8"))["indicateur-rangement-hall"]
+
+
+def prevue(i):
+    t0, d = CORRIGE["debut_au_plus_tot"][i], CORRIGE["duree_tache"][i]
+    if d == 0:
+        return "fin de la séance %d" % t0
+    return "séance %d" % (t0 + 1) if d == 1 else "séances %d à %d" % (t0 + 1, t0 + d)
+
+
+def lignes_1a():
+    """Les lignes du tableau de l'activité 1a, telles que la séquence doit les porter."""
+    out = []
+    for i in sorted(CORRIGE["libelle"]):
+        jal = " ◆&nbsp;jalon" if CORRIGE["nature"][i] == "jalon" else ""
+        d = CORRIGE["duree_tache"][i]
+        duree = "" if CORRIGE["nature"][i] == "jalon" else " <i>(%d&nbsp;séance%s)</i>" % (d, "" if d == 1 else "s")
+        # trois colonnes, la durée dans la première : à 390 px, une quatrième sortait de l'écran
+        out.append('<tr data-tache="%s"><td><b>%s</b>&nbsp;· %s%s%s</td><td>%s</td><td>%s</td></tr>'
+                   % (i, i, CORRIGE["libelle"][i], duree, jal,
+                      ", ".join(CORRIGE["anteriorite"][i]) or "—", prevue(i)))
+    return out
+
+
+_dans_seq = re.findall(r'<tr data-tache="[A-Z]">.*?</tr>', SEQ)
+if _dans_seq and _dans_seq != lignes_1a():
+    sys.exit("✘ le tableau de l'activité 1a n'est plus celui du corrigé calculé de l'atelier : le recopier depuis "
+             "documents_qcm.py (lignes_1a)")
+# les noms courts du document du QCM (un téléphone n'a pas la place des libellés complets)
+COURT = {"A": "Observer le hall", "B": "Choisir le signal", "C": "Dessiner le support",
+         "D": "Choisir le matériau", "E": "Fabriquer le support", "F": "Installer dans le hall",
+         "G": "En service ◆ jalon"}
+assert sorted(COURT) == sorted(CORRIGE["libelle"])
 
 
 def donnees():
-    debut, lignes = 0, []
-    for n, nom, m in PLANNING:
-        lignes.append([str(n), NOMS[nom], "%d min" % m, "%d → %d" % (debut, debut + m)])
-        debut += m
-    dire = " ".join("Tâche %s, %s : %s, de la minute %s." % (l[0], l[1].lower(), l[2].replace("min", "minutes"),
-                                                             l[3].replace(" → ", " à la minute ")) for l in lignes)
+    lignes = [["%s · %s" % (i, COURT[i]), str(CORRIGE["duree_tache"][i]),
+               ", ".join(CORRIGE["anteriorite"][i]) or "—", prevue(i)] for i in sorted(CORRIGE["libelle"])]
+    def phrase(i):
+        d, att, p = CORRIGE["duree_tache"][i], CORRIGE["anteriorite"][i], prevue(i)
+        nom = COURT[i].replace(" ◆ jalon", "").lower()
+        if CORRIGE["nature"][i] == "jalon":
+            return "%s, %s : un jalon, sans durée, qui attend %s, à la %s." % (i, nom, " et ".join(att), p)
+        return "%s, %s : %d séance%s, %s, prévue en %s." % (
+            i, nom, d, "" if d == 1 else "s",
+            ("attend " + " et ".join(att)) if att else "n'attend rien", p)
+    dire = " ".join(phrase(i) for i in sorted(CORRIGE["libelle"]))
     return {
         "qcm": ["qcm_5e_C7_mini-projet.html"],
         "documents": {
@@ -54,13 +91,13 @@ def donnees():
             },
             "doc_planning_equipe": {
                 "titre": "Le planning de l'équipe",
-                "sous_titre": "Les quatre tâches du mini-projet, dans l'ordre, avec leur durée prévue.",
-                "desc": "Le planning de l'équipe, quatre tâches dans l'ordre, chacune avec sa durée prévue et ses minutes "
-                        "de début et de fin, comptées depuis le début du projet. " + dire,
-                "blocs": [{"tableau": {"colonnes": ["N°", "Tâche", "Durée", "Minutes"],
-                                       "largeurs": [36, 128, 70, 88], "lignes": lignes}}],
-                "note": "min : minute · « 20 → 45 » : la tâche commence à la minute 20 et finit à la minute 45, "
-                        "comptées depuis le début du projet.",
+                "sous_titre": "L'indicateur du hall : les tâches, leur durée, ce qu'elles attendent.",
+                "desc": "Le planning de l'équipe pour l'indicateur du hall, une ligne par tâche, avec sa durée en "
+                        "séances, la tâche qu'elle attend et la séance où elle est prévue. " + dire,
+                "blocs": [{"tableau": {"colonnes": ["Tâche", "Durée", "Attend", "Prévue"],
+                                       "largeurs": [140, 46, 50, 86], "lignes": lignes}}],
+                "note": "Durée en séances · « Attend » : la tâche qui doit être finie avant de commencer · "
+                        "◆ jalon : un point de contrôle, sans durée.",
             },
         },
     }

@@ -76,6 +76,7 @@
 | 384 | Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau | Fable (05/12/2026, soir), sur l'audit « Ultra-premium total » relu remarque par remarque, carte blanche de Pascal | ✅ En vigueur — `sw.js` à la racine, `hors-ligne.html` (page de secours), le bloc « réseau » posé dans chaque page par `_outils/hors_ligne/poser.py` (`--verifier --tout` avant une PR, `--tout` après une régénération), bouton « garder la séquence » ; `_outils/controle_site_garde.py`, `controle_hors_ligne.mjs`, banc `hors_ligne/banc_hors_ligne.py` (32 cas) ; skill `site-hors-ligne`. Ligne ajoutée au tableau le 10/12/2026 (l'audit hebdomadaire l'y a trouvée manquante : la règle était définie dans son entrée, pas ici). |
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
+| 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -43840,6 +43841,66 @@ classe `sac-groupe`) ; `tests_4e_C6.1-C6.3.mjs` 32/32, `tests_regle_311_4e_C6.1.
 **Touché (n°302)** : thème 2 — `4e_C6.1` (le bloc de l'activité 2a, le moteur posé) ; `_outils/schema_a_completer/`
 (`schema.js`, `banc_schema.mjs`, `exemple.html`), `_outils/controle_schema_a_completer.py` ; les pages à schéma du thème 1
 et `5e_C4.1` reçoivent le bloc à jour (`poser.py`) ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 2026-12-10 (suite 5) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 est coupée en deux, la séquence passe à cinq séances (Claude, branche `fable/theme-1/shenzhen-seance2-allegee`)
+
+**Décidé (Pascal, 10/12/2026 : « 1 : 5 séances »)** : la séance 2 (2 093 mots visibles, repère de 1 200) devient deux séances.
+Coupe : **séance 2 « Recenser »** = entourer la limite, trier, le téléphone verrouillé, les quatre familles (activité 2, ~40 min,
+1 126 mots) ; **séance 3 « Le diagramme pieuvre »** = le vélo-cargo, ses exercices incrustés (activité 3, ~40 min, 1 190 mots).
+Les anciennes séances 3 et 4 deviennent **4 « Lire les formes »** et **5 « Comparer et transférer »**.
+
+**Fait** :
+1. Page : onglets `s1`…`s5`, panneaux, boutons « séance suivante », lexique (`#seance-s2`…`#seance-s5`, `vocabulaire_5e_C2.1.json`
+   régénéré par `generer_lexique.py`), titres « Activité 1 … 5 », progression « / 5 activités », tableau des tâches par séance.
+2. **Clés de validation** : les clés 3 et 4 gardent leur sens (séances 4 et 5) ; la **clé 5 est la séance 3**. Raison : une
+   validation déjà enregistrée dans un navigateur d'élève reste juste. Sauvegarde passée en **version 3** : une sauvegarde plus
+   ancienne dont l'activité 2 était validée a déjà réussi les exercices du vélo-cargo, la clé 5 est donc acquise.
+3. **Seuils** : activité 2 = au moins 6 réponses justes sur 7 (inchangé) ; activité 3 = les deux exercices du vélo-cargo
+   réussis (avant, ils étaient exigés dans l'activité 2).
+4. **Reprises espacées** des séances 3, 4 et 5 réécrites (deux questions chacune, sur des séances plus anciennes que la veille ;
+   `reprisesDonnees` et ancres mis à jour).
+5. Animations : `onglet` de chaque fiche mis à jour (frontière et interacteurs : séance 2 ; liaisons : séance 3 ; angle, pluie,
+   réparer, ergonomie : séance 4 ; Sainte-Luce, comparer : séance 5) ; blocs reposés par `poser.py`.
+6. Tests du lot adaptés, README, fiche pédagogique, manifeste, synthèse professeur, rapport de tests.
+
+**Reste (écart connu)** : « séance 2 » → « séance 3 » dans l'introduction de l'exercice b) de la séance 1, texte engendré par
+`ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), **fichier réservé** par la
+session « FAST et algorigrammes » ; à faire à la fin de cette session, puis régénérer l'incrustation. Même remarque pour
+`_outils/build_audit.py` (texte de la fiche 5e_C2.2, « séances 2 et 3 ») : fichier partagé, PR transversale.
+
+## 10/12/2026 — Onzième clé de voûte : une animation parle, et la voix suit chaque geste (n°387, transversal, en essai)
+
+> **Règle d'or n°387 — Une animation parle, et la voix suit chaque geste.** Demande de Pascal du 10/12/2026, après
+> quatre animations de réseau (trajet d'une page web, DNS, ping, DHCP) : « Ces animations devraient avoir toutes une
+> bande sonore explicative qui se déclenche immédiatement. Mais au final mieux vaut insérer une vidéo ultra premium
+> réaliste avec bande sonore explicative qui se déclenche automatiquement. On doit en faire une clef de voûte et un
+> audit. Puis un remplacement où il le faut. » Carte blanche du 05/12/2026 : décision écrite ici, en essai (n°147).
+
+1. **Une animation pas à pas parle** : chaque étape a sa voix (Piper `fr_FR-siwis-medium`, fichiers `.ogg` ET `.mp3`
+   numérotés 1…N sans trou, n°379), le texte reste à l'écran.
+2. **La voix suit le geste.** Suivant, Précédent, un chapitre, « Revenir au début » : la voix de l'étape montrée se joue
+   aussitôt, sans second clic (`VOIX-AU-GESTE` dans `_outils/lecteur_pas_a_pas/lecteur.js`, posé dans les 12 pages
+   qui portent le lecteur). Elle s'arrête d'un bouton « ⏹ Arrêter la voix » ou d'Échap (WCAG 1.4.2). Sans fichier audio,
+   rien ne se joue : jamais la synthèse du navigateur.
+3. **« Immédiatement » veut dire « dès le premier geste ».** Aucun navigateur ne joue un son avant un geste de
+   l'élève ; la lecture automatique au chargement reste interdite (skill `voix-consignes`, et c'est une gêne pour qui
+   ouvre la page en classe). Le premier clic sur « Regarder » ou « Suivant » déclenche la voix, et toutes les suivantes.
+4. **Un film qui explique porte sa voix.** Un film de `Films/` sans piste son est une boucle muette ; la vidéo
+   premium (rendu Blender + voix Piper + sous-titres WebVTT, `<video controls>` avec « ▶ Lancer avec le son ») le
+   remplace là où le mouvement doit être expliqué, pas ailleurs. Jamais d'autolecture, jamais la voix de Pascal.
+5. **Un audit mesure, un contrôle garde.** `audit_animations_son.py` classe chaque animation (muette, partielle,
+   parle) et chaque film (piste son ou non) ; `controle_animations_son.py` sort en 1 sur une voix incomplète, une page
+   qui parle sans le lecteur à jour ou un lecteur sans `VOIX-AU-GESTE`, en 2 si rien n'est lu (n°299). Les muettes
+   ne bloquent pas pendant l'essai ; `--strict` les compte comme fautes.
+
+**Mesure de départ (10/12/2026, 424 pages)** : 20 animations pas à pas sur 12 pages ; **10 parlent** (voix complète) ;
+**10 sont muettes**, sur 2 pages : `3e_C1.1` Tsinghua-feux (1) et `5e_C2.1` Shenzhen (9, où une autre session travaille
+la séance 2) ; 0 voix partielle ; 19 fichiers de `Films/` (mp4 + webm), **aucun** avec piste son ; les quatre
+animations de réseau publiées en artifacts le même jour n'ont pas encore de voix.
+
+**Fait** : le lecteur (voix au geste, bouton d'arrêt, Échap), les 12 pages reposées, l'audit, le contrôle et son banc.
+**Reste, et ne dépend pas d'un contrôle** : fabriquer les voix des pages muettes et le film narré pilote — Piper et
+Blender sont sur le PC de Pascal, et chaque prise attend son écoute avant « validée à l'oreille ».
 
 ## 10/12/2026 (suite 3) — La voix des consignes du lampadaire (5e_C4.1, 5e_C5.1), produite en session cloud ; n°386, point 4 : la mesure et son pilote (transversal)
 
