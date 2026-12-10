@@ -46,6 +46,8 @@ async function jouerFigure(p, id, refus) {
   const r = await p.evaluate(async id => {
     const f = document.getElementById(id), out = { essais: 0, erreurs: [] };
     const q = s => f.querySelector(s), attendre = ms => new Promise(r => setTimeout(r, ms));
+    // fermé = disabled, ou aria-disabled (un bouton fermé reste touchable et dit pourquoi, 10/12/2026)
+    const ferme = b => b.disabled || b.getAttribute('aria-disabled') === 'true';
     if (!q('.ep-panneau .ep-pas')) { out.erreurs.push('panneau non construit'); return out; }
     const sj = q('.ep-sansjs'); if (sj && !sj.hidden) out.erreurs.push('le repli sans script reste visible');
     const zero = q('.ep-zero'); zero.click(); zero.click(); await attendre(30);
@@ -53,17 +55,21 @@ async function jouerFigure(p, id, refus) {
       out.essais++;
       const choix = [...f.querySelectorAll('.ep-c')], aQuestion = !q('.ep-prevision').hidden;
       if (aQuestion) {
-        if (!q('.ep-tout').disabled) out.erreurs.push(`essai ${n + 1} : « Jouer » ouvert sans prévision`);
+        if (!ferme(q('.ep-tout'))) out.erreurs.push(`essai ${n + 1} : « Jouer » ouvert sans prévision`);
         if (!choix.length) { out.erreurs.push(`essai ${n + 1} : question sans choix`); break; }
+        // toucher « Jouer » sans prévision : le panneau le dit, et montre la prévision
+        q('.ep-tout').click(); await attendre(20);
+        if (!/prévision/.test(q('.ep-dit').textContent)) out.erreurs.push(`essai ${n + 1} : « Jouer » fermé ne dit pas qu'il attend la prévision`);
+        if (!q('.ep-choix').classList.contains('ep-attire')) out.erreurs.push(`essai ${n + 1} : « Jouer » fermé ne montre pas la prévision`);
         choix[choix.length - 1].click(); await attendre(20);
-        if (q('.ep-tout').disabled) out.erreurs.push(`essai ${n + 1} : « Jouer » reste fermé après la prévision`);
+        if (ferme(q('.ep-tout'))) out.erreurs.push(`essai ${n + 1} : « Jouer » reste fermé après la prévision`);
       }
       if (!q('.ep-pas').hidden) {
         let garde = 0;
         while (q('.ep-constat').hidden && garde++ < 30) {
           q('.ep-pas').click(); await attendre(20);
           if (!q('.ep-dit').textContent.trim()) out.erreurs.push(`essai ${n + 1} : un pas sans phrase`);
-          if (garde === 1 && aQuestion && [...f.querySelectorAll('.ep-c')].some(c => !c.disabled)) out.erreurs.push(`essai ${n + 1} : la prévision reste modifiable après le premier pas`);
+          if (garde === 1 && aQuestion && [...f.querySelectorAll('.ep-c')].some(c => !ferme(c))) out.erreurs.push(`essai ${n + 1} : la prévision reste modifiable après le premier pas`);
         }
       } else {
         // un essai en temps réel : l'élève agit dans le dessin (boutons [data-ep-action]) ; le banc y appuie, trop tôt d'abord
@@ -72,6 +78,13 @@ async function jouerFigure(p, id, refus) {
       }
       if (q('.ep-constat').hidden) { out.erreurs.push(`essai ${n + 1} : ne se termine pas`); break; }
       if (aQuestion && !/Ta prévision/.test(q('.ep-constat').textContent)) out.erreurs.push(`essai ${n + 1} : le constat ne rappelle pas la prévision`);
+      // toucher une prévision figée, l'essai fait : le panneau dit où aller, et ne change pas la prévision
+      if (aQuestion) {
+        const avant = [...f.querySelectorAll('.ep-c')].map(c => c.getAttribute('aria-pressed')).join();
+        f.querySelector('.ep-c').click(); await attendre(20);
+        if ([...f.querySelectorAll('.ep-c')].map(c => c.getAttribute('aria-pressed')).join() !== avant) out.erreurs.push(`essai ${n + 1} : la prévision change après l'essai`);
+        if (!/Essai suivant|Tout recommencer/.test(q('.ep-dit').textContent)) out.erreurs.push(`essai ${n + 1} : une prévision figée qu'on touche ne dit pas quoi faire`);
+      }
       const s = q('.ep-suivant'); if (s.hidden) break; s.click(); await attendre(30);
     }
     const lignes = f.querySelectorAll('.ep-journal tbody tr').length;
@@ -141,8 +154,10 @@ for (const PAGE of pages) {
       await p.waitForTimeout(900);
       await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
       for (const id of ids) {
-        const t = await p.evaluate(id => document.querySelector('#' + id + ' .ep-compte').textContent, id);
+        const [t, d] = await p.evaluate(id => [document.querySelector('#' + id + ' .ep-compte').textContent, document.querySelector('#' + id + ' .ep-dit').textContent], id);
         if (!/Essais faits : (\d+) sur \1/.test(t)) notes.push(`#${id} : la trace n'est pas rendue au rechargement (la page ne sauvegarde pas ce champ ?) — ${t}`);
+        // repris d'une visite d'avant : le panneau le dit, et dit comment rejouer (Pascal, 10/12/2026)
+        else if (!/Tu reprends/.test(d) || !/Tout recommencer/.test(d)) refus.push(`#${id} : au rechargement, les essais faits ne sont pas annoncés — « ${d.slice(0, 80)} »`);
       }
       await p.emulateMedia({ media: 'print' });
       for (const id of ids) {

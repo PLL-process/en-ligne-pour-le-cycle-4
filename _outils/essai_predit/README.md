@@ -24,6 +24,13 @@ n°358 (on imprime ce qu'on vient de faire), n°376 (une chaîne reste en ligne,
 Sur le papier : le panneau disparaît, la liste des essais (avec ce que l'élève a prévu et vu) s'imprime sous le dessin,
 dans l'état `imprimer`. Sans script : le dessin dans son image complète et un paragraphe `.ep-sansjs`.
 
+**Un bouton fermé répond** (10/12/2026). Pascal, sur le TP du socle rouvert dans Edge : « les boutons ne fonctionnent
+pas ». La page avait repris ses essais d'une visite d'avant, tous faits : prévisions figées, « Un pas » fermé, et rien
+ne le disait. Depuis, un bouton fermé l'est par `aria-disabled` (il reste touchable, le lecteur d'écran le dit
+indisponible) et le toucher dit pourquoi, en montrant où aller : la prévision (« Choisis d'abord ta prévision »),
+« Essai suivant › », ou « ↺ Tout recommencer ». Une page reprise d'une visite d'avant l'annonce : « Tu reprends où tu
+t'étais arrêté·e : 3 essais faits sur 3. Pour tout rejouer… ». Le banc le vérifie (il échoue sur l'ancien moteur).
+
 ## Les fichiers
 
 | Fichier | Rôle |

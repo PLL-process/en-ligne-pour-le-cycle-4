@@ -43866,3 +43866,32 @@ Les anciennes séances 3 et 4 deviennent **4 « Lire les formes »** et **5 « C
 `ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), **fichier réservé** par la
 session « FAST et algorigrammes » ; à faire à la fin de cette session, puis régénérer l'incrustation. Même remarque pour
 `_outils/build_audit.py` (texte de la fiche 5e_C2.2, « séances 2 et 3 ») : fichier partagé, PR transversale.
+
+## 10/12/2026 — Essais prédits : un bouton fermé dit pourquoi (Pascal : « les boutons ne fonctionnent pas ») (transversal : `_outils/essai_predit/`, le bloc du moteur dans 7 pages)
+
+**Le constat.** Pascal ouvre le TP du socle (atelier CAO, palier 9) dans Edge sur son téléphone : « Les boutons ne
+fonctionnent pas », la prévision ne se coche pas. Le même lien dans Chrome marche, l'essai de la station dans Edge
+aussi. Reproduit : la page reprend les essais d'une visite d'avant (sa trace est gardée) ; quand ils sont tous faits,
+les prévisions sont figées et « Un pas » fermé, par `disabled` — un bouton désactivé ne reçoit aucun toucher, et
+rien ne disait pourquoi. Aucune panne du moteur : un état juste, muet.
+
+**La décision.** Un bouton fermé ne l'est jamais en silence :
+- il est fermé par `aria-disabled="true"` (il reste touchable ; un lecteur d'écran le dit indisponible) ;
+- le toucher écrit pourquoi dans la phrase du panneau, et fait clignoter ce qu'il faut toucher : la prévision
+  (« Choisis d'abord ta prévision »), « Essai suivant › », ou « ↺ Tout recommencer » ;
+- une page qui reprend des essais d'une visite d'avant l'annonce : « Tu reprends où tu t'étais arrêté·e : N essais
+  faits sur M », et, s'ils sont tous faits, comment tout rejouer ;
+- « ↺ Sûr ? Touche encore » remplace « Clique encore ».
+
+Le banc des essais prédits le vérifie (« Jouer » touché sans prévision, prévision figée touchée après l'essai, annonce
+au rechargement) ; il refuse l'ancien moteur, passe le nouveau.
+
+**Où.** Le moteur est reposé dans les 7 pages libres (`5e_C1.1`, `4e_C2.1`, `3e_C4.1`, `3e_C4.8`, `5e_C5.1`, `3e_C6.2`,
+`4e_C6.2`). Les 6 autres sont réservées par des sessions en cours (`5e_C2.1` ; au thème 3, `3e_C7.7`, les deux TP de
+l'atelier CAO, le TP mBot2, le jardin `4e_C9.1`) : `controle_essai_predit.py` les nomme, et `poser.py` les met à jour
+dès que ces sessions ont fini (réservation tenue dans `CHANTIERS_EN_COURS.md`). En attendant, sur le socle, « ↺ Tout
+recommencer » touché deux fois remet les essais à zéro.
+
+**Vérifié** : banc des essais sur les 7 pages (8 figures) ; bancs des pages `3e_C4.1` (30/30, 34/34) et `4e_C6.2` (75/75,
+34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
+`5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
