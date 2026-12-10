@@ -43607,3 +43607,29 @@ celui, antérieur, de `3e_C6.2/atelier_toulouse_algorigrammes.html` (champ sans 
 pages disent qu'il n'y a pas de voix) ; la **séance 2 reste à 2 093 mots visibles** pour un repère de 1 200 (à découper, hors
 de ce plan) ; le banc partagé corrigé attend la fusion de la PR transversale #1201 ; la mesure axe ne lit pas ce qui s'ouvre
 au clic.
+
+## 2026-12-10 (suite 5) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 est coupée en deux, la séquence passe à cinq séances (Claude, branche `fable/theme-1/shenzhen-seance2-allegee`)
+
+**Décidé (Pascal, 10/12/2026 : « 1 : 5 séances »)** : la séance 2 (2 093 mots visibles, repère de 1 200) devient deux séances.
+Coupe : **séance 2 « Recenser »** = entourer la limite, trier, le téléphone verrouillé, les quatre familles (activité 2, ~40 min,
+1 126 mots) ; **séance 3 « Le diagramme pieuvre »** = le vélo-cargo, ses exercices incrustés (activité 3, ~40 min, 1 190 mots).
+Les anciennes séances 3 et 4 deviennent **4 « Lire les formes »** et **5 « Comparer et transférer »**.
+
+**Fait** :
+1. Page : onglets `s1`…`s5`, panneaux, boutons « séance suivante », lexique (`#seance-s2`…`#seance-s5`, `vocabulaire_5e_C2.1.json`
+   régénéré par `generer_lexique.py`), titres « Activité 1 … 5 », progression « / 5 activités », tableau des tâches par séance.
+2. **Clés de validation** : les clés 3 et 4 gardent leur sens (séances 4 et 5) ; la **clé 5 est la séance 3**. Raison : une
+   validation déjà enregistrée dans un navigateur d'élève reste juste. Sauvegarde passée en **version 3** : une sauvegarde plus
+   ancienne dont l'activité 2 était validée a déjà réussi les exercices du vélo-cargo, la clé 5 est donc acquise.
+3. **Seuils** : activité 2 = au moins 6 réponses justes sur 7 (inchangé) ; activité 3 = les deux exercices du vélo-cargo
+   réussis (avant, ils étaient exigés dans l'activité 2).
+4. **Reprises espacées** des séances 3, 4 et 5 réécrites (deux questions chacune, sur des séances plus anciennes que la veille ;
+   `reprisesDonnees` et ancres mis à jour).
+5. Animations : `onglet` de chaque fiche mis à jour (frontière et interacteurs : séance 2 ; liaisons : séance 3 ; angle, pluie,
+   réparer, ergonomie : séance 4 ; Sainte-Luce, comparer : séance 5) ; blocs reposés par `poser.py`.
+6. Tests du lot adaptés, README, fiche pédagogique, manifeste, synthèse professeur, rapport de tests.
+
+**Reste (écart connu)** : « séance 2 » → « séance 3 » dans l'introduction de l'exercice b) de la séance 1, texte engendré par
+`ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), **fichier réservé** par la
+session « FAST et algorigrammes » ; à faire à la fin de cette session, puis régénérer l'incrustation. Même remarque pour
+`_outils/build_audit.py` (texte de la fiche 5e_C2.2, « séances 2 et 3 ») : fichier partagé, PR transversale.
