@@ -18,7 +18,7 @@ sortie de la dernière exécution, recopiée telle quelle.
 > restées identiques) et toutes les pages du lot sont alignés : **2,78 Wh par jour** au lieu de
 > 2,85 — le total exact, 2,775, arrondi au centième « demi vers le haut » comme au collège :
 > `energie.py` et le banc appliquent désormais cette règle, là où un arrondi machine écrivait
-> 2,77. La pile 9 V tient toujours 24 h, les quatre piles AA 108 h, l'accu 81 h ; le panneau
+> 2,77. La pile 9 V tient une journée de classe (10 h de fonctionnement ; « 24 h » jusqu'au 10/12/2026, corrigé), les quatre piles AA 45 h, l'accu 34 h ; le panneau
 > suffit toujours (3,7 Wh pour 2,78). Les deux suites ci-dessous ont été rejouées ce jour-là.
 ```bash
 node tests_5e_C7.4_sequence.mjs "$PWD/sequence_5e_C7.4_indicateur-du-hall.html" 5e "$PWD/reponses_5e_C7.4.json"
@@ -39,7 +39,7 @@ python3 energie.py          # recalcule toutes les valeurs du banc
 ✅ pile 9 V : énergie stockée 4,95 Wh — 4,95 Wh
 ✅ pile 9 V : rendement 56 % (5 V ÷ 9 V) — 56 %
 ✅ pile 9 V : énergie utile 2,8 Wh — 2,8 Wh
-✅ pile 9 V : autonomie annoncée — 🔋 Autonomie : 24 heures  (2,8 Wh utiles ÷ 2,78 Wh par jour)
+✅ pile 9 V : autonomie annoncée — 🔋 Autonomie : 10 heures de fonctionnement  (2,8 Wh utiles ÷ 2,78 Wh par jour)
 ✅ 4 AA : rendement 83 % (5 V ÷ 6 V) — 83 %
 ✅ accu : énergie utile 9,4 Wh — 9,4 Wh
 ✅ secteur : autonomie illimitée — ⚡ Autonomie illimitée — tant qu'il y a du réseau.
@@ -114,9 +114,9 @@ Consommation du montage : **2,78 Wh par jour**.
    DEL indicatrice                  10 mA ×     10 h =  0.500 Wh  (18.0 %)
    Capteur de présence du sac      0.5 mA ×     10 h =  0.025 Wh  ( 0.9 %)
    autonomies :
-      Pile 9 V alcaline                  1.01 jour(s) = 24 h
-      4 piles AA alcalines               4.50 jour(s) = 108 h
-      Accu Li-ion 18650 rechargeable     3.39 jour(s) = 81 h
+      Pile 9 V alcaline                  1.01 jour(s) = 10 h de fonctionnement
+      4 piles AA alcalines               4.50 jour(s) = 45 h de fonctionnement
+      Accu Li-ion 18650 rechargeable     3.39 jour(s) = 34 h de fonctionnement
       Secteur — adaptateur USB scellé    illimitée tant qu'il y a du réseau
       Panneau solaire 1 W crête + accu   suffit chaque jour (3.7 Wh récoltés pour 2.78 consommés)
 ```

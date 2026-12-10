@@ -50,7 +50,7 @@ du choix ne se trompe pas. Le REFAIRE ferme la démonstration : le même objet, 
 
 | Source | Énergie disponible | Face à 2,78 Wh/jour |
 |---|---|---|
-| Pile 9 V alcaline | 2,8 Wh | 24 heures |
+| Pile 9 V alcaline | 2,8 Wh | ≈ 10 h, une journée de classe |
 | 4 piles AA alcalines | 12,5 Wh | 4,5 jours |
 | Accu Li-ion 18650 rechargeable | 9,4 Wh | 3,4 jours |
 | Secteur — adaptateur USB scellé | illimitée | tant qu'il y a du réseau |
@@ -85,7 +85,7 @@ en fin de vie.
 ## 8. Prolongements
 
 
-  **🔋 Défi pile :** une pile 9 V coûte 3,50 € et tient 24 h. Combien coûterait une année
+  **🔋 Défi pile :** une pile 9 V coûte 3,50 € et tient une journée de classe (une dizaine d'heures). Combien coûterait une année
   scolaire d'indicateur alimenté ainsi ? Compare au prix de l'adaptateur, une fois pour toutes.
   **☀ Défi Martinique :** le banc compte 5,3 heures d'équivalent plein soleil par jour, en
   moyenne annuelle. Cherche ce que devient ce chiffre en saison des pluies, et dis ce que ça

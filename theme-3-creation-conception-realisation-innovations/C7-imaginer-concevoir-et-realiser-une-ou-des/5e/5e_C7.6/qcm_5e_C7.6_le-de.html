@@ -364,10 +364,10 @@ const QUESTIONS = [
  ret:"Coter, c'est interdire au trait de bouger. Une cote est une contrainte."},
 {c:"5e_C7.6",n:"L'extrusion",q:"L'extrusion, dans ce TP, consiste à…",
  o:["déplacer l'esquisse d'un plan à un autre sans changer sa forme","faire tourner l'esquisse autour d'un axe pour obtenir un volume","creuser la matière en suivant le contour de l'esquisse dessinée","pousser l'esquisse en ligne droite pour lui donner une épaisseur"],r:3,
- expl:"C'est le geste fondateur : un contour fermé, une distance, et la matière apparaît. En 4e, le même contour tournera au lieu d'avancer.",
+ expl:"C'est le geste fondateur : un contour fermé, une distance, et la matière apparaît. Dans le TP « Le dé, en mieux », un contour tournera au lieu d'avancer.",
  ex:"Le carré de 50 mm poussé de 50 mm donne le cube du dé.",
  err:"Confondre extrusion et révolution : ce sont deux mouvements différents.",
- d:["déplacer une esquisse ne crée aucun volume","faire tourner l'esquisse, c'est la révolution — le geste de la 4e","creuser existe aussi, c'est l'enlèvement de matière, pas l'extrusion",""],
+ d:["déplacer une esquisse ne crée aucun volume","faire tourner l'esquisse, c'est la révolution — le geste du TP « Le dé, en mieux »","creuser, c'est l'extrusion réglée sur Retirer : un réglage, pas la définition",""],
  ret:"Extruder : pousser un contour fermé en ligne droite pour créer du volume."},
 {c:"5e_C7.6",n:"Le contour doit être fermé",q:"L'extrusion refuse de s'appliquer et le contour reste en surbrillance. La cause la plus probable est que…",
  o:["le document n'a pas été enregistré depuis le début de la séance","la distance d'extrusion saisie dépasse la taille maximale autorisée","le plan choisi ne permet pas d'extruder dans cette direction précise","le contour n'est pas fermé : il reste un écart entre deux traits"],r:3,
@@ -516,9 +516,9 @@ const QUESTIONS = [
  err:"Rester bloqué sur un mot au lieu de survoler le bouton.",
  d:["travailler à deux ne résout pas le problème du vocabulaire","changer la langue du compte est possible, mais ce n'est pas la solution proposée","le logiciel fonctionne parfaitement dans les deux langues",""],
  ret:"Devant un mot qui ne correspond pas : survoler le bouton, son infobulle le nomme."},
-{c:"5e_C7.6",n:"Ce que la 4e ajoutera",q:"En 4e, le geste nouveau sera la révolution. Qu'est-ce qui change par rapport à l'extrusion ?",
+{c:"5e_C7.6",n:"Le geste suivant : la révolution",q:"Dans le TP « Le dé, en mieux », le geste nouveau sera la révolution. Qu'est-ce qui change par rapport à l'extrusion ?",
  o:["le contour tourne autour d'un axe au lieu d'avancer en ligne droite","le contour peut rester ouvert, ce que l'extrusion n'accepte pas","le volume obtenu n'a plus besoin d'être coté avant d'être créé","l'opération s'applique à une pièce entière et non à une esquisse"],r:0,
- expl:"Même logique — un contour, un mouvement, un volume — et un autre mouvement. Le socle du presse-papier naîtra d'un profil qui tourne.",
+ expl:"Même logique — un contour, un mouvement, un volume — et un autre mouvement. Les calottes du dé naîtront d'un profil qui tourne ; en 4e, le socle du presse-papier aussi.",
  ex:"Un demi-profil qui tourne d'un tour complet donne une pièce ronde.",
  err:"Croire qu'un geste nouveau annule le précédent : ils cohabitent.",
  d:["","la révolution exige elle aussi un contour fermé","la cotation reste indispensable dans les deux cas","la révolution part d'une esquisse, comme l'extrusion"],
@@ -615,7 +615,7 @@ const PIEGE_DE_NOTION={
   "Ce qu'une procédure ne dit pas":"procedure",
   "L'aide qui diminue":"procedure",
   "Le voisin n'a pas les mêmes mots":"procedure",
-  "Ce que la 4e ajoutera":"procedure"
+  "Le geste suivant : la révolution":"procedure"
 };
 function piege(i){ return PIEGE_DE_NOTION[QUESTIONS[i].n]||null; }
 function questionsDuPiege(f){ return [...Array(N).keys()].filter(i=>piege(i)===f); }
