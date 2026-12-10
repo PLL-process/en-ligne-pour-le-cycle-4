@@ -43607,3 +43607,19 @@ celui, antérieur, de `3e_C6.2/atelier_toulouse_algorigrammes.html` (champ sans 
 pages disent qu'il n'y a pas de voix) ; la **séance 2 reste à 2 093 mots visibles** pour un repère de 1 200 (à découper, hors
 de ce plan) ; le banc partagé corrigé attend la fusion de la PR transversale #1201 ; la mesure axe ne lit pas ce qui s'ouvre
 au clic.
+
+## 10/12/2026 — Veille @0xCarrera : installations faites sur le PC de Pascal (transversal : `SKILLS_AUDIT.md`)
+
+**D'où ça vient.** Pascal, le 10/12/2026 : « passer aux installations sur mon PC », puis « carte blanche » pour mettre
+le registre à jour. Ce que l'entrée du 09/12/2026 (bible-cinema) laissait « à reprendre au PC » est fait.
+
+**Ce qui est fait.** Par le lien avec le PC : les dix skills tiers de la veille dans Claude Code (`~/.claude/skills`),
+épinglés sur les commits audités le 05/12, avec leur bloc « Adaptation » et leur `PROVENANCE.md` ; `rembg` et
+`earshot` chacun dans son environnement Python 3.12 (`outils-ia\cinema\`), sans toucher au Python principal ;
+télémétrie d'HyperFrames coupée ; brouillon `~/wt-bible-cinema` et sa branche locale supprimés (contenu déjà dans main
+par la #1188). Le registre `SKILLS_AUDIT.md` dit maintenant où est chaque chose.
+
+**Vérifications.** Chaque outil essayé une fois : `rembg` rend le fond d'une image d'essai transparent ; `earshot`
+fabrique un clic de 0,32 s ; `hyperframes telemetry status` répond « désactivée ».
+
+**Thème par thème** (n°302) : aucun thème touché — registre et journal seulement.
