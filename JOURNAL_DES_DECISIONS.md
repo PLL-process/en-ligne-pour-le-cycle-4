@@ -43748,3 +43748,26 @@ rejouée deux fois (10 fichiers, lus un par un) ; `registre_regles.py` ✅ ; `py
 
 **Touché (n°302)** : `_outils/rapport_audit.py`, `_outils/controle_verrous.mjs`, sept skills, le tableau du registre et
 `docs/REGISTRE_DES_REGLES_OR.md`, ce journal. Aucune page élève.
+
+## 10/12/2026 — Thème 2, suites de l'audit du 10/12 : la planche des coupes de composants en mode mission et en variante claire, « 12 volts » dans deux volets 3D, la sonnette sans trait sur « Wi-Fi » (thème 2)
+
+Sur la carte blanche de Pascal (10/12), les petits défauts du thème 2 que l'audit du 10/12 (#1195) listait — **hors les
+pages que la session « FAST et algorigrammes dans le schéma » tient** (4e_C6.1 activité 2a, 4e_C6.2, 3e_C6.2, 3e_C6.1,
+3e_C5.1, Book Train) : le « 12 volts » de 3e_C5.1, le listing gris du billet de 4e_C6.1, la carte « Prêt·e » de Book
+Train (4 → 7 illustrées) et les liens nus de 4e_C6.2 restent **à poser après leur fin** (n°383 ; inscrit dans la ligne
+de cette session sur le relais). Fait :
+- **5e_C4.1 `atelier_coupes_composants.html`** (page neuve du 08/12, #1178) : le **mode mission** posé
+  (`mode_mission/poser.py`) ; la page est une planche d'observation claire, pensée pour le papier — elle déclare
+  `--bg:#f6f9fc` et devient la **variante claire** de la palette commune, comme les synthèses (n°381 : J1 4 → 0 ; le
+  contrôle la lit ainsi depuis le 05/12). Banc du lot `tests_objet3d_composants.py` : 47/47.
+- **3e_C4.3 et 4e_C4.1** : « le convertisseur 12 V → 5 V (volts) », « la batterie 12 V (volts) » dans les légendes des
+  volets 3D (n°312, `controle_unites.py` ✅ sur le thème).
+- **5e_C4.1 `Images/sonnette_du_portail.svg`** : l'étiquette « Wi-Fi » déplacée à droite des ondes, hors du trait
+  pointillé qui la traversait (`controle_schemas.mjs` : 0 ✘).
+
+**Vérifié** : `controle_mode_mission.py` (reste Toulouse, tenue), `controle_jetons_couleurs.py` (J1 0),
+`controle_unites.py` (thème 2 ✅), `controle_schemas.mjs` sur le SVG, `controle_hors_ligne.mjs` et `poser.py --verifier`
+sur la planche, page ouverte dans Chromium à 390 px sans erreur JS, banc du lot 47/47, `chantiers_en_cours.py
+--verifier` à 0. **Non exécuté** : la planche à l'œil (revue d'écran) ; l'impression réelle.
+
+**Touché (n°302)** : trois pages et un SVG du thème 2, ce journal.
