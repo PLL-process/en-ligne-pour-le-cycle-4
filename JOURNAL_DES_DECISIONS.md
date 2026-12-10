@@ -43221,6 +43221,55 @@ et `_outils/tests_controle_question_seule.py`, les skills `voix-consignes`, `que
 `eleve-qui-ne-lit-pas`, `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 09/12/2026 », posée après la
 fusion de #1188 qui tenait le registre — n°383), ce journal.
 
+## 10/12/2026 — Toute PR prête se fusionne, sans attendre la relecture de Pascal (skill `session-autonome`)
+
+**Pourquoi.** Pascal, le 09/12/2026 à 14 h 30 : « Fusionne tout automatiquement. » Ce jour-là, aucune PR n'était
+ouverte : #1186 à #1189 venaient d'être fusionnées. La session a voulu inscrire la consigne au skill ; l'outil de
+contrôle de la session l'a refusé, parce que la règle étend aux PR des autres sessions une fusion sans relecture. La
+question a été posée à Pascal, qui a choisi de l'écrire (« 2 », le 10/12/2026 à 2 h 23).
+
+**Ce qui change.** Le skill `session-autonome` (§ 2, « Les fusions ») dit désormais qu'aucune PR ne reste ouverte en
+attendant la lecture de Pascal. À l'ouverture, la session liste les PR ouvertes et fusionne chacune de celles qui sont
+prêtes, de thème ou transversales, les siennes comme celles des autres sessions : garde `perimetre` verte (ou rouge
+seulement pour des fichiers hors thème), bancs rejoués et verts, `main` dans la branche, sans conflit, pas en
+brouillon, rien sous `.github/`. Une PR qui n'est pas prête se signale à Pascal, sans pousser sur la branche d'une autre
+session.
+
+**Ce qui ne change pas.** Les gestes que la carte blanche ne couvre pas restent à Pascal (historique de `main`,
+`.github/`, paramètres du dépôt, publication hors du dépôt, dépenses, sa voix). Ne se fusionnent pas non plus une
+branche poussée sans PR (une session y travaille) et les branches anciennes dont la PR a été fermée sans fusion, ou
+dont le travail est déjà dans `main` : plus de trente le 09/12/2026, de juillet à décembre. Les fusionner aurait défait
+du travail plus récent.
+
+**Touché (n°302).** `.claude/skills/session-autonome/SKILL.md` ; ce journal. Aucune page élève, aucun numéro de règle.
+
+## 2026-12-10 — Thème 1 · Shenzhen (5e_C2.1) : une question qui se contredisait corrigée (Claude, branche `fable/theme-1/shenzhen-angle-arrondi`)
+
+**Décidé (Pascal, 10/12/2026, réponse « 1 »)** : réserver `5e_C2.1` et corriger d'abord la question de la séance 3
+« Un même choix peut-il servir deux domaines à la fois ? » (vague 0 du plan d'animations de la séquence).
+
+**Le défaut (relevé par l'audit externe du 26/11, vérifié sur la page)** : la bonne réponse était « un angle arrondi est
+plus sûr, et plus joli ». Or la page dit que l'esthétique n'est pas l'un des trois domaines du programme pour ce code.
+La mauvaise réponse « oui, mais seulement ergonomie et sécurité » était expliquée par « aucune règle ne limite les
+domaines », ce qui était faux dans le sens inverse. La question punissait l'élève qui avait bien lu.
+
+**Corrigé** : bonne réponse « une poignée large se saisit bien et blesse moins » (ergonomie + sécurité) ;
+« un angle arrondi est plus sûr, et plus joli » devient une mauvaise réponse, expliquée (« plus joli, c'est l'esthétique :
+pas l'un des trois domaines ») ; la proposition « seulement ergonomie et sécurité » est retirée. La bonne réponse reste
+plus courte que la plus longue des mauvaises. L'exemple du QCM ne répète plus la bonne réponse (vis unique : agent +
+développement durable).
+
+**Touché (n°302, n°283)** : `sequence_5e_C2_shenzhen_station_velos.html` (la page est sa propre source, sans
+générateur), `mission_5e_C2.1.json`, `_generation/q.py` (source du QCM), `qcm_5e_C2_shenzhen_station_velos.html`
+(réécrit à la main sur cette seule question : `build_qcm.py` repart d'un gabarit et mélange les réponses), ce journal.
+
+**Vérifié** : `eleve_qui_ne_lit_pas.py` (44 groupes, 8 stratégies, aucune activité validée), `controle_propositions_indices.py`
+(rien à signaler), `controle_boutons_vivants.py`, `controle_licence.py` (423/423), JSON valide, page et QCM ouverts dans
+Chromium sans erreur JS, `chantiers_en_cours.py --verifier` et `qui_touche_quoi.py` sans conflit.
+
+**Non exécuté** : `controle_axe`, contraste, tactile et revue d'écran (aucune mise en forme changée) ; le reste de
+l'audit (statut du vélo-cargo, durées S2 à S4) n'est pas relu ; les animations (vagues 1 à 4) ne sont pas commencées.
+
 ## 10/12/2026 — 👣 Pas à pas dans l'éditeur Python commun : la ligne qui vient, les boîtes et leur valeur d'avant (transversal : `_ressources-communes/editeur-python/` ; deux appels, en 3e_C9.1 et 4e_C9.1)
 
 **D'où ça vient.** Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`) :
