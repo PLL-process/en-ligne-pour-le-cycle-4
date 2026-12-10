@@ -43484,3 +43484,42 @@ navigateur réel, `--strict` des mesures, aucun script des dépôts de la veille
 qui lui revient en propre ; dire quand la reprise espacée se mesure en classe ; produire les prises Piper des quatre séquences
 « faites » de la n°378 ; le « oui » ou « non » pour `claude-onshape-skill` ; vérifier que la tâche du dimanche 13/12 part bien
 (trois dimanches de suite, elle n'a pas abouti le dimanche).
+
+## 2026-12-10 (suite) — Thème 1 · Shenzhen (5e_C2.1) : vague 1 du plan d'animations, la séance 2 (Claude, branche `fable/theme-1/shenzhen-animations-s2`)
+
+**Décidé (Pascal, 10/12/2026, « Termine toutes les tâches en autonomie, tu as carte blanche »)** : fabriquer les treize
+animations du plan (Doc « Plan d'animations — Shenzhen »), vague après vague, une PR de thème par séance. Les cinq
+priorités très hautes d'abord dans chaque vague. Vague 1 = séance 2 : animations 1, 2 et 7.
+
+**Fait (moteur « par scènes » du dépôt, `_outils/animation_scenes/`, fiche + dessin dans `_generation/anim_*`)** :
+1. `interacteurs-station-pas-a-pas` (7 étapes, prédiction à l'étape 3 : l'identifiant de l'abonné se range dans les
+   données) : la station au centre, puis les quatre familles qui entrent une à une. Posée à l'exercice b), avant le
+   tableau des familles, que la page range désormais dans un volet « à garder » (le texte visible ne grossit pas).
+2. `frontiere-systeme-pas-a-pas` (5 étapes, prédiction à l'étape 3 : où est le vélo quand on étudie le service
+   complet ?) : la limite de la station se déplace ; le vélo et le serveur passent de dehors à dedans. Le mot
+   « frontière » est donné pour la première fois, comme synonyme de « limite » (audit externe, remarque partielle).
+3. `fonctions-fp-fc-pas-a-pas` (8 étapes, prédiction à l'étape 4 : le trait vers la pluie est une FC) : le diagramme
+   pieuvre corrigé du vélo-cargo, lu trait par trait, FP à gauche et à droite en traits épais, FC en pointillés. Rangée
+   dans un volet « après ta réponse » sous l'exercice, pour ne pas souffler FC3 et FC5. Le vélo-cargo est l'objet
+   de l'exercice, pas un interacteur de la station : le doute de l'audit sur son statut est levé.
+
+**Pas de manipulation libre dans cette vague** : les trois animations se parcourent au clavier (Précédent / Suivant /
+Regarder), sans glisser. Les curseurs et bascules (hauteur d'écran, pluie, réparer ou remplacer) viennent en vague 2.
+
+**Outil touché** : `_outils/lecteur_pas_a_pas/banc_lecteur.py` (deux lignes) — le banc ouvre un `<details>` qui porte
+l'animation et sait ouvrir un onglet de séance fait de `data-panel` (sans `aria-controls`). Sans cela, l'animation
+rangée dans un volet ne pouvait pas se parcourir au banc.
+
+**Vérifié** : `poser.py --verifier` ; `banc_lecteur.py` sur le lot (3 animations, 1 280 et 390 px, mouvement réduit,
+impression, lien direct) ; chaque étape regardée à 390 px (deux dessins refaits : traits qui coupaient des étiquettes ;
+FP/FC redessinées de gauche à droite) ; `controle_axe`, `controle_contraste_liens`, `controle_squelette`,
+`controle_page_ouverte`, `eleve_qui_ne_lit_pas` verts ; `audit_densite_lecture` : séance 2 de 2 086 à 2 093 mots
+visibles (la séance reste très au-dessus du repère de 1 200 : elle est à découper, non traité ici).
+
+**Non fait** : la voix (Piper n'est pas installé dans cet environnement : le bouton 🔊 n'apparaît pas et la page le
+dit) ; l'axe n'ouvre pas la séance 2 (onglet masqué) : les trois blocs n'ont pas été jugés par axe ; la planche fixe
+par animation n'est pas rangée dans le dossier ; le contrôle tactile global signale un champ de 16 px sur
+`3e_C6.2/atelier_toulouse_algorigrammes.html`, antérieur à ce lot.
+
+**Touché (n°302, n°283)** : `sequence_5e_C2_shenzhen_station_velos.html` (blocs posés par `poser.py`, jamais à la main),
+`_generation/anim_interacteurs/`, `anim_frontiere/`, `anim_liaisons/` (créés), `banc_lecteur.py`, ce journal.
