@@ -10,5 +10,5 @@ await lancerBanc311({
   texte: 'Mon hypothèse : essai du banc 311.',
   ancreS1: 'be_1__1',
   ancreSN: 'a3_1__1',
-  panneauSN: 's5',   // cinq séances depuis le 10/12/2026 : l'activité 5 (a3_*, ex-4) est dans le panneau s5
+  panneauSN: 's6',   // six séances depuis le 10/12/2026 : l'activité 5 (a3_*, ex-4) est dans le panneau s6
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pose dans la page de Shenzhen (5e_C2.1, séance 5) le comparateur « un choix n'est jamais gratuit ».
+"""Pose dans la page de Shenzhen (5e_C2.1, séance 6) le comparateur « un choix n'est jamais gratuit ».
 
 Deux listes de choix : l'élève prend deux solutions parmi les quatre de `solutions_station_shenzhen_simulees.csv`
 (valeurs SIMULÉES, lues dans le fichier) ; les barres montrent les six critères et le bilan dit ce que la
