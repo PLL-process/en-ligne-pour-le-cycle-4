@@ -24,9 +24,13 @@ _l = re.search(r"^const CONST = (.*)$", SEQ, re.M).group(1)
 CONST, _ = json.JSONDecoder().raw_decode(_l[_l.index("["):])
 BUDGET = int(re.search(r"^const BUDGET = (\d+);", SEQ, re.M).group(1))
 EXTERNE = int(re.search(r"l'alimentation externe \((\d+) mA\)", SEQ).group(1))
-PROG = re.search(r'<div class="prog">(vent = .*?)</div>', SEQ, re.S).group(1)
-PROG = [html.unescape(re.sub(r'<span class="cm">.*?</span>', "", l)).rstrip() for l in PROG.split("\n")]
-assert PROG[0].startswith("vent = analogRead(A0)") and len(PROG) == 6, PROG
+# Le programme est écrit en pseudo-code français, coloré par code-colore.js (audit du 10/12/2026 : il mêlait des
+# fonctions Arduino et des mots français, et comparait une valeur brute à une grandeur). Les commentaires « // … »
+# ne vont pas dans le document du QCM.
+PROG = re.search(r'<div class="prog"[^>]*>(.*?)</div>', SEQ, re.S).group(1)
+PROG = [re.sub(r"\s*//.*$", "", html.unescape(l)).rstrip() for l in PROG.split("\n")]
+PROG = [l for l in PROG if l.strip()]        # une ligne qui n'était qu'un commentaire ne compte pas
+assert PROG[0].startswith('vent ← Lire le port A0') and len(PROG) == 6, PROG
 
 COURT = {"carte": "Carte UNO", "shield": "Base Shield", "anemo": "Anémomètre", "pluie": "Capteur de pluie",
          "lcd": "Écran LCD", "bandeau": "Bandeau de 8 DEL", "buzzer": "Buzzer", "sd": "Module carte SD",
@@ -66,9 +70,7 @@ def donnees():
                 "sous_titre": "Celui qui est téléversé dans la carte.",
                 "desc": "Le programme téléversé dans la carte de la station, ligne par ligne : " + " ; ".join(code) + ".",
                 "blocs": [{"fiches": [{"titre": "Programme", "lignes": prog}]}],
-                "note": "→ : ligne qui dépend du « si » ou du « sinon » au-dessus · analogRead(A0) : lire le port "
-                        "analogique A0 · enregistrer : écrire sur la carte SD · digitalWrite(6, HAUT) : mettre la "
-                        "sortie D6 à l'état haut, le bandeau passe au rouge.",
+                "note": "→ : ligne qui dépend du « SI » ou du « SINON » au-dessus · ← : la variable reçoit la valeur lue · A0 : le port de l'anémomètre · D6 : le port du bandeau · Enregistrer : écrire sur la carte SD.",
             },
         },
     }

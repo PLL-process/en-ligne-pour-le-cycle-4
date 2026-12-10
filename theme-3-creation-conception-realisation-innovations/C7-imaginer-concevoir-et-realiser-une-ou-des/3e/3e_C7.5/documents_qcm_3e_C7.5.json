@@ -78,25 +78,25 @@
     "doc_programme_station": {
       "titre": "Le programme de la station",
       "sous_titre": "Celui qui est téléversé dans la carte.",
-      "desc": "Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS).",
+      "desc": "Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6.",
       "blocs": [
         {
           "fiches": [
             {
               "titre": "Programme",
               "lignes": [
-                "vent = analogRead(A0)",
-                "enregistrer(vent, heure)",
-                "si vent > 90 alors",
-                "→ digitalWrite(6, HAUT)",
-                "sinon",
-                "→ digitalWrite(6, BAS)"
+                "vent ← Lire le port A0",
+                "Enregistrer vent et l'heure",
+                "SI vent > 90 ALORS",
+                "→ Allumer le bandeau sur D6",
+                "SINON",
+                "→ Éteindre le bandeau sur D6"
               ]
             }
           ]
         }
       ],
-      "note": "→ : ligne qui dépend du « si » ou du « sinon » au-dessus · analogRead(A0) : lire le port analogique A0 · enregistrer : écrire sur la carte SD · digitalWrite(6, HAUT) : mettre la sortie D6 à l'état haut, le bandeau passe au rouge."
+      "note": "→ : ligne qui dépend du « SI » ou du « SINON » au-dessus · ← : la variable reçoit la valeur lue · A0 : le port de l'anémomètre · D6 : le port du bandeau · Enregistrer : écrire sur la carte SD."
     }
   }
 }

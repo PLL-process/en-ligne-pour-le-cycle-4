@@ -2511,6 +2511,13 @@ body.ms details.epingle{display:none!important}
       <tr id="tr6"><td class="ck"><input type="checkbox" id="ch6" aria-label="hist"></td><td><code>hist</code></td><td>les 2 000 mesures des dernières 24 heures</td></tr>
       <tr id="tr7"><td class="ck"><input type="checkbox" id="ch7" aria-label="cle"></td><td><code>cle</code></td><td>la clé du réseau, « pour que l'autre se connecte »</td></tr>
     </table>
+    <p style="margin-top:.6em"><b>Le niveau d'alerte</b>, de 0 à 3, suit la vitesse du vent. <br>Ce sont les seuils du programme de la station (3e_C9.2)&nbsp;:</p>
+<table class="refs" style="margin:.4em 0 .6em"><tr><th>Niveau d'alerte</th><th>Ce qu'il veut dire</th><th>Vitesse du vent</th></tr>
+<tr><td><b>0</b></td><td>veille</td><td>moins de 63 km/h</td></tr>
+<tr><td><b>1</b></td><td>tempête tropicale</td><td>de 63 à 117 km/h</td></tr>
+<tr><td><b>2</b></td><td>ouragan</td><td>de 118 à 177 km/h</td></tr>
+<tr><td><b>3</b></td><td>ouragan majeur</td><td>178 km/h et plus</td></tr></table>
+
 
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 4px">Le message que l'objet envoie :</p>
     <div class="trame" id="trame">{}</div>
@@ -2704,6 +2711,12 @@ body.ms details.epingle{display:none!important}
   <p>« Les deux stations sont d'accord » n'est pas une règle : c'est une intention. <br>Une machine
   a besoin de savoir <em>d'accord sur quoi</em>, <em>à quelle tolérance</em> et
   <em>dans quel délai</em>.</p>
+  <p><b>Rappel&nbsp;:</b> chaque station envoie son niveau d'alerte, <code>niv</code>, de 0 à 3.</p>
+<table class="refs" style="margin:.4em 0 .6em"><tr><th>Niveau d'alerte</th><th>Ce qu'il veut dire</th><th>Vitesse du vent</th></tr>
+<tr><td><b>0</b></td><td>veille</td><td>moins de 63 km/h</td></tr>
+<tr><td><b>1</b></td><td>tempête tropicale</td><td>de 63 à 117 km/h</td></tr>
+<tr><td><b>2</b></td><td>ouragan</td><td>de 118 à 177 km/h</td></tr>
+<tr><td><b>3</b></td><td>ouragan majeur</td><td>178 km/h et plus</td></tr></table>
   <div class="exo">
 
     <fieldset class="qcm-groupe" id="a2q1" data-melange="1">

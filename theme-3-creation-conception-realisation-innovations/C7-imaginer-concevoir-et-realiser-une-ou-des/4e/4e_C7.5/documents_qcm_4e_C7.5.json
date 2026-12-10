@@ -103,25 +103,25 @@
     "doc_programme_jardin": {
       "titre": "Le programme de la carte",
       "sous_titre": "Celui qui est téléversé dans la carte du jardin.",
-      "desc": "Le programme téléversé dans la carte du jardin, ligne par ligne : humidite = analogRead(A0) ; afficher(humidite, \"%\") ; si humidite < 35 alors ; digitalWrite(4, HAUT) ; attendre(6 secondes) ; digitalWrite(4, BAS).",
+      "desc": "Le programme téléversé dans la carte du jardin, ligne par ligne : humidite ← Lire le port A0 ; Afficher humidite sur l'écran ; SI humidite < 35 ALORS ; Fermer le relais sur D4 ; Attendre 6 secondes ; Ouvrir le relais sur D4.",
       "blocs": [
         {
           "fiches": [
             {
               "titre": "Programme",
               "lignes": [
-                "humidite = analogRead(A0)",
-                "afficher(humidite, \"%\")",
-                "si humidite < 35 alors",
-                "→ digitalWrite(4, HAUT)",
-                "→ attendre(6 secondes)",
-                "→ digitalWrite(4, BAS)"
+                "humidite ← Lire le port A0",
+                "Afficher humidite sur l'écran",
+                "SI humidite < 35 ALORS",
+                "→ Fermer le relais sur D4",
+                "→ Attendre 6 secondes",
+                "→ Ouvrir le relais sur D4"
               ]
             }
           ]
         }
       ],
-      "note": "→ : ligne qui dépend du « si » au-dessus · analogRead(A0) : lire le port analogique A0 · digitalWrite(4, HAUT) : mettre la sortie D4 à l'état haut, le relais se ferme · BAS : il s'ouvre."
+      "note": "→ : ligne qui dépend du « SI » au-dessus · ← : la variable reçoit la valeur lue · A0 : le port du capteur · D4 : le port du relais ; fermé, il laisse passer le courant de la pompe."
     }
   }
 }
