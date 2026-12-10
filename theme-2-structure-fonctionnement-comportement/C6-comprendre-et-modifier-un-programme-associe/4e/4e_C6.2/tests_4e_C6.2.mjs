@@ -618,9 +618,6 @@ ok('éditeur Python · réseau coupé : aucune requête tentée, zéro erreur Ja
 await ctx.close();
 }
 
-const n = T.filter(t => t.ok).length;
-console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''}`).join('\n'));
-console.log(`\n${n} / ${T.length}`);
 /* ── les QCM : au moins six questions sur document (n°345, 28/11/2026) ── */
 {
   const _fs = await import('node:fs'), _cp = await import('node:child_process');
@@ -636,6 +633,12 @@ console.log(`\n${n} / ${T.length}`);
   try { _cp.execSync('python3 documents_qcm.py --verifier', { cwd: ICI, stdio: 'pipe' }); } catch { aJour = false; }
   ok('QCM · documents_qcm_4e_C6.2.json est à jour du lot', aJour);
 }
+
+/* Le bilan vient après TOUS les contrôles (10/12/2026) : avant, les cinq contrôles des QCM s'ajoutaient après le total
+   affiché, et le banc sortait à 1 même quand tout passait. */
+const n = T.filter(t => t.ok).length;
+console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''}`).join('\n'));
+console.log(`\n${n} / ${T.length}`);
 
 await b.close();
 process.exit(n === T.length ? 0 : 1);
