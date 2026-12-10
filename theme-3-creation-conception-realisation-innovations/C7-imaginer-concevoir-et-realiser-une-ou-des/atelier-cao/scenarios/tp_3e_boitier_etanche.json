@@ -138,7 +138,7 @@
     {
      "action": "Valide l'esquisse, puis lance <b>Extrudeur</b> en choisissant <b>Retraite</b>, profondeur <code>1,5</code>.",
      "voir": "Une gorge apparaît tout autour du bord supérieur. C'est le lit du joint.",
-     "exemple": "1 mm de large sur 1,5 mm de profond sont des valeurs simplifiées pour l'exercice, pas les cotes d'un vrai catalogue de joints : une gorge réelle serait nettement plus large pour ce diamètre."
+     "exemple": "1 mm de large sur 1,5 mm de profond sont des valeurs simplifiées pour l'exercice, pas les cotes d'un vrai catalogue de joints : une gorge réelle serait nettement plus large pour ce diamètre. Autre simplification : creusée dans une paroi de 2 mm, la gorge ne laisse que 0,5 mm de chaque côté. Sur un vrai boîtier, on épaissit le bord sous la gorge (3 mm au moins)."
     }
    ],
    "image_resultat": "Images/tp3e_R3_rainure.png",
@@ -159,7 +159,7 @@
     {
      "action": "Extrude en <b>Retraite</b>, en traversant la paroi de part en part.",
      "voir": "Le trou traverse. Regarde à l'intérieur du boîtier : on voit le jour au travers.",
-     "avertissement": "Ne place pas ce trou dans le <b>fond</b> du boîtier. L'eau qui coule le long du boîtier s'accumule au point le plus bas — un passage de câble se met toujours en <b>partie basse d'une face verticale</b>, jamais sous la boîte, et si possible orienté vers le bas."
+     "avertissement": "Ne place pas ce trou en <b>haut</b> du boîtier : toute l'eau qui ruisselle passerait devant. Un passage de câble se met en <b>partie basse</b>, l'entrée tournée vers le bas : en bas d'une face verticale, comme ici, ou sous la boîte. Le câble pend en boucle, plus bas que l'entrée : l'eau s'égoutte avant d'arriver au trou."
     },
     {
      "action": "Ajoute un <b>chanfrein</b> ou un petit congé sur le bord extérieur du trou.",
@@ -188,13 +188,13 @@
      "exemple": "3 mm est un exemple : assez pour ne pas fléchir sur 80 mm, assez peu pour ne pas alourdir."
     },
     {
-     "action": "Sur sa face intérieure, esquisse une <b>lèvre</b> qui vient se loger dans la rainure : un anneau de 1 mm de large, décalé comme tu l'as fait pour la gorge, et extrude-le de <code>1</code>.",
+     "action": "Sur sa face intérieure, esquisse une <b>lèvre</b> qui vient se loger dans la rainure : un anneau de <b>0,6 mm</b> de large, décalé comme tu l'as fait pour la gorge, mais de <code>0,7</code> de chaque côté au lieu de <code>0,5</code>. Extrude-le de <code>1</code>.",
      "voir": "Une nervure court sous le couvercle, dessinant le même parcours que la gorge du boîtier.",
-     "avertissement": "1 mm de nervure pour 1,5 mm de gorge : il reste 0,5 mm d'espace, et c'est <b>exprès</b>. C'est là que le joint s'écrase. Une nervure qui touche le fond de la gorge empêcherait le joint de travailler."
+     "avertissement": "Deux jeux, et c'est <b>exprès</b>. En hauteur, 1 mm de nervure pour 1,5 mm de gorge : il reste 0,5 mm, là où le joint s'écrase ; une nervure qui toucherait le fond empêcherait le joint de travailler. En largeur, 0,6 mm de nervure pour 1 mm de gorge : 0,2 mm de chaque côté, sinon la nervure n'entre pas. Une pièce imprimée sort souvent un peu plus large que dessinée."
     }
    ],
    "image_resultat": "Images/tp3e_R5_couvercle.png",
-   "image_resultat_alt": "Le couvercle vu de dessous : une plaque de 80 sur 60 avec une nervure continue de 1 millimètre qui en fait le tour.",
+   "image_resultat_alt": "Le couvercle vu de dessous : une plaque de 80 sur 60 avec une nervure continue, plus étroite que la gorge, qui en fait le tour.",
    "critere": "Ton couvercle a une nervure continue, plus courte que la gorge du boîtier.",
    "enregistrer": "Rien à faire. Deux onglets, deux pièces — et l'une n'a de sens que par rapport à l'autre."
   },
@@ -295,9 +295,9 @@
      "voir": "L'objet cesse d'être un dessin gris et ressemble à ce qu'on achète en magasin d'électricité."
     },
     {
-     "action": "Dans les <b>Propriétés</b>, compare trois matériaux pour le boîtier : <b>ABS</b>, <b>PLA</b>, <b>Aluminium</b>. Relève les trois masses.",
+     "action": "Dans les <b>Propriétés</b>, compare trois matériaux pour le boîtier : <b>PLA</b>, <b>PETG</b> (ou <b>PET</b>, si ton menu ne propose pas le PETG), <b>Aluminium</b>. Relève les trois masses.",
      "voir": "Les couleurs ne changent pas, les masses si. L'aluminium pèse plusieurs fois le plastique.",
-     "avertissement": "Pour un objet qui reste dehors, la masse n'est pas le seul critère : le PLA se déforme au soleil, l'ABS tient mieux mais s'imprime moins facilement, l'aluminium ne craint rien mais ne se fabrique pas au collège. Le meilleur matériau est celui qui convient <b>à cet usage-là</b>, avec les moyens qu'on a."
+     "avertissement": "Pour un objet qui reste dehors, la masse n'est pas le seul critère. Le PLA se déforme dès 55 °C : il n'a rien à faire au soleil. Le PETG tient l'eau, le sel et la chaleur bien mieux, pour le même prix au kilo : c'est lui que retient 3e_C7.3. L'aluminium se scie, se perce et se plie à l'atelier, mais il pèse deux fois plus, et le sel finit par user sa couche anodisée. Le meilleur matériau est celui qui convient <b>à cet usage-là</b>, avec les moyens qu'on a."
     },
     {
      "action": "Oriente la vue et fais une capture de ton boîtier fermé, puis une du couvercle soulevé.",
