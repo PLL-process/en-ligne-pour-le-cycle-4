@@ -1539,12 +1539,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <div class="chaine">
     <div class="ok"><b>Poser le sac</b>Attendu&nbsp;: LED rouge. Observé&nbsp;: rouge ✔</div>
     <div class="ok"><b>Enlever le sac</b>Attendu&nbsp;: LED verte. Observé&nbsp;: verte ✔</div>
-    <div class="ok"><b>Visible à 3 mètres (m)</b>Attendu&nbsp;: oui, la LED est assez brillante ✔</div>
+    <div><b>Visible à 3 mètres (m)</b>Attendu&nbsp;: oui. Observé&nbsp;: non vérifiable à l'écran ?</div>
   </div>
   <p>Les deux premiers tests vérifient un <b>comportement</b>&nbsp;: ce que fait l'objet. Le troisième vérifie une
-  <b>performance</b>&nbsp;: jusqu'où il le fait bien. Tout est conforme&nbsp;: la décision est «&nbsp;validée&nbsp;».</p>
+  <b>performance</b>&nbsp;: jusqu'où il le fait bien. Le troisième ne se vérifie pas au simulateur&nbsp;: l'écran n'est pas le prototype. La décision est donc
+  «&nbsp;validation incomplète&nbsp;»&nbsp;: la logique est validée, la visibilité reste à essayer dans le hall.</p>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: tu écris le <b>résultat attendu avant</b> d'essayer, puis tu le compares à
-  l'<b>observé</b>. Tu valides si les tests importants réussissent.</p>
+  l'<b>observé</b>. Un critère non testé reste non validé.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: écrire l'attendu après coup. Il tombe alors toujours juste, et le test ne prouve
   plus rien.</p>
 </div>
@@ -1556,7 +1557,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <p>L'algorigramme de l'indicateur, en cinq blocs. La flèche du bout remonte à la lecture du capteur&nbsp;:</p>
   <div class="chaine etapes cinq">
     <div><b>1. DÉBUT</b>Un terminal arrondi.</div>
-    <div><b>2. Lire le capteur</b>Un rectangle.</div>
+    <div><b>2. Lire le capteur</b>Un parallélogramme&nbsp;: une entrée.</div>
     <div><b>3. Place occupée&nbsp;?</b>Un losange, deux sorties.</div>
     <div><b>4. OUI</b>LED rouge.</div>
     <div><b>5. NON</b>LED verte, puis relire.</div>

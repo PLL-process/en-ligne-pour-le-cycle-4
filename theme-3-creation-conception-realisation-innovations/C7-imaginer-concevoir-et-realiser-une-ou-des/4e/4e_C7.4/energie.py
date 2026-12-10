@@ -218,6 +218,10 @@ if __name__ == "__main__":
                 txt = "NE SUFFIT PAS (%.1f Wh récoltés pour %s consommés)" % (solaire(1, lieu), wh_txt(tot))
             else:
                 # les heures se calculent sur le rapport exact, pas sur les jours arrondis :
-                # 2,8 ÷ 5,87 × 24 = 11,4 h (0,48 × 24 donnerait 12)
-                txt = "%.2f jour(s) = %.0f h" % (a, s.utile / tot * 24)
+                # 2,8 ÷ 5,87 × 24 = 11,4 h (0,48 × 24 donnerait 12).
+                # Une « journée » dure ce que dure le montage : 10 h en 5e (le hall ouvert),
+                # 24 h en 4e et en 3e. Multiplier par 24 un montage de 10 h donnait « 24 h »
+                # à la pile 9 V de 5e, qui tient en réalité une dizaine d'heures.
+                h_jour = max(h for _, h in m)
+                txt = "%.2f jour(s) = %.0f h de fonctionnement" % (a, s.utile / tot * h_jour)
             print("      %-34s %s" % (s.nom, txt))

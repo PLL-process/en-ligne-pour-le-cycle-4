@@ -454,7 +454,7 @@ const QUESTIONS = [
  err:"Lire une jauge pleine comme une rupture. C'est la déformation permanente qui commence.",
  d:["la rupture arrive plus tard : la jauge mesure la marge élastique, pas la rupture","","le champ de charge accepte jusqu'à 250 kg, indépendamment de la jauge","le report au tableau se fait par un bouton, quel que soit l'état de la jauge"],
  ret:"Jauge pleine : marge élastique épuisée. Ce n'est pas encore la rupture, et c'est déjà trop."},
-{c:"5e_C8.1",n:"Le crochet posé à plat",q:"On pose le même bras à plat : 12 mm de large et 25 mm d'épaisseur au lieu de l'inverse. La contrainte…",
+{c:"5e_C8.1",n:"Le crochet posé sur la tranche",q:"On pose le même bras sur la tranche, debout : 12 mm de large et 25 mm d'épaisseur au lieu de l'inverse. La contrainte…",
  o:["augmente fortement, parce que la pièce devient beaucoup plus étroite","ne change pas, parce que la quantité de matière est exactement la même","baisse fortement, parce que le module dépend du carré de l'épaisseur","devient impossible à calculer sans connaître d'abord le matériau"],r:2,
  expl:"Module = largeur × épaisseur² ÷ 6. L'épaisseur compte au carré : passer de 12 à 25 mm d'épaisseur multiplie le module par plus de deux, malgré la largeur réduite.",
  ex:"Une règle plate se plie facilement à plat, et presque pas sur la tranche.",
@@ -593,7 +593,7 @@ const PIEGES={
   contrainte:"La contrainte et la limite élastique : se tordre avant de casser",
   coefficient:"Le coefficient de sécurité : la limite qu'il vise, la charge de service, pourquoi 3",
   classement:"Deux instruments, deux classements : qui change de camp, PLA contre PVC",
-  forme:"La forme compte : le bras posé à plat, la jauge du simulateur",
+  forme:"La forme compte : le bras posé sur la tranche, la jauge du simulateur",
   materiaux:"Choisir un matériau : l'humidité, l'oxyde, la chaleur, le coût, une propriété par usage",
   decider:"Le tableau de décision, et ce qu'on accepte de perdre"
 };
@@ -617,7 +617,7 @@ const PIEGE_DE_NOTION={
   "Ce que la simulation ne voit pas":"classement",
   "Le rôle de la forme":"forme",
   "Lire la jauge du simulateur":"forme",
-  "Le crochet posé à plat":"forme",
+  "Le crochet posé sur la tranche":"forme",
   "Repérer les matériaux d'un objet":"materiaux",
   "Le hall est humide":"materiaux",
   "L'aluminium et l'oxyde":"materiaux",
