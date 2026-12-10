@@ -43813,3 +43813,30 @@ cahiers régénérées, `fast/Images/fast_lampadaire_a_completer.svg`, `5e_C1.2`
 `5e_C4.1` (séance 6 et séance 1, régénérées) ; `_outils/schema_a_completer/` (`schema.js`, `schema.css` : largeur au
 téléphone, nom court d'une case, focus gardé ; `exemple.html` : règle des 16 px ; `banc_schema.mjs` : onglets ouverts) ;
 `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 10/12/2026 (suite 2) — n°386, vague 2 : l'algorigramme du jardin (4e_C6.1) sans fenêtre modale, avec son jumeau 3D ; le moteur apprend les conditions composées (transversal)
+
+**Ce qui change pour l'élève** (`4e_C6.1`, activité 2a, « Mettre l'algorigramme à l'essai »). L'atelier du 08/12
+faisait choisir A, B et C dans une **fenêtre modale** (`<dialog>` ouvert par `showModal`, contraire à la n°188). Les
+cases se complètent maintenant dans le dessin (moteur commun, `propres` : une case ouverte n'offre que ses trois
+étiquettes) ; le banc fait tourner l'algorigramme **de l'élève** sur huit cas du cahier des charges (34, 35, 45 et 46 %,
+le matin, à midi, le soir, pompe en marche ou à l'arrêt avant l'essai) et dit ce que fait la pompe, cas par cas ; le
+jumeau est le jardin en 3D de `4e_C4.1` (l'eau tombe sur les bacs quand la pompe tourne, la terre fonce avec
+l'humidité). Dessin et banc côte à côte sur grand écran. Comme l'essai d'avant, il ne compte pas dans le score : ses
+trois groupes portent la classe `sac-groupe`, pas `qcm-groupe` (le mode mission ne les prend pas pour des questions).
+
+**Le moteur** : une condition se compose (`{"et": […]}`, `{"ou": […]}` : « H < 35 % ET (heure < 8 h OU heure > 17 h) ») ;
+une étiquette qui n'appartient pas au groupe d'une case n'y entre pas (« ne se pose pas dans cette case ») ; le contrôle
+et le banc essaient chaque case avec ses propres étiquettes. Le banc mesure le plus petit texte du dessin à 10 px
+(la règle de la chaîne, n°376), comme le moteur.
+
+**Vérifié** : `controle_schema_a_completer.py` (8 schémas, 0 refus ; le banc du jardin discrimine) ; `banc_schema.mjs`
+(8 schémas dans 7 pages, 0 défaut) ; huit cas joués à la main dans la page (avec B = « H ≥ 45 % », le cas 45 % est
+marqué ✗, les autres ✓) ; captures à 1 280 et 390 px regardées ; plus aucune `<dialog>` dans la page ;
+`banc_generique.mjs` du mode mission (aucun refus — avec des groupes `qcm-groupe`, il en voyait un : corrigé par la
+classe `sac-groupe`) ; `tests_4e_C6.1-C6.3.mjs` 32/32, `tests_regle_311_4e_C6.1.mjs` 34/34 ; `controle_squelette`,
+`controle_page_ouverte`, `eleve_qui_ne_lit_pas`, `audit_aeration --strict`.
+
+**Touché (n°302)** : thème 2 — `4e_C6.1` (le bloc de l'activité 2a, le moteur posé) ; `_outils/schema_a_completer/`
+(`schema.js`, `banc_schema.mjs`, `exemple.html`), `_outils/controle_schema_a_completer.py` ; les pages à schéma du thème 1
+et `5e_C4.1` reçoivent le bloc à jour (`poser.py`) ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
