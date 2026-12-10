@@ -16,7 +16,7 @@ PAGES = [D / ("atelier_%s_C7.1_planification_taches.html" % n) for n in ("5e","4
 # Onglets attendus, page par page : un onglet disparu (ou en trop) doit faire échouer le banc.
 ONGLETS = {"5e": ["p5", "gp", "pm"], "4e": ["p4", "gp", "pm"], "3e": ["p3", "gp", "pm"]}
 COR = json.loads((D / "_corrige_calcule.json").read_text(encoding="utf-8"))
-P4, P3 = COR["jardin-connecte-brooklyn"], COR["capteur-confort-ny"]
+P5, P4, P3 = COR["indicateur-rangement-hall"], COR["jardin-connecte-brooklyn"], COR["capteur-confort-ny"]
 JALON4 = sorted(P4["libelle"])[-1]
 faits = []
 
@@ -95,13 +95,24 @@ def verifier(niveau, PAGE):
             assert pg.eval_on_selector("#" + p, "e=>e.classList.contains('active')"), "panneau %s fermé" % p
         ok("%s : les onglets %s sont les seuls présents et s'ouvrent" % (niveau, ", ".join(ONGLETS[niveau])))
 
-        # verrou expérientiel : la bonne réponse écrite ne suffit pas sans les bandes
+        # verrou expérientiel : la bonne réponse ne suffit pas sans les bandes
         pg.click("#tab-pm")
-        pg.fill("#a1_taches",
-                "Câbler le capteur — 2 séances — après : choisir les grandeurs\n"
-                "Fabriquer le support — 3 séances — après : choisir les grandeurs\n"
-                "Écrire le programme — 2 séances — après : relever les besoins\n"
-                "Le jardin s'arrose seul — jalon, aucune durée")
+        if niveau == "5e":
+            # 5e — SUIVRE : l'activité 1 met à plat le planning FOURNI et y fait lire trois dates
+            # (audit du 10/12/2026 : elle faisait inventer un planning, geste de 3e)
+            assert pg.locator("#a1_taches").count() == 0, "la 5e écrit encore son propre planning"
+            justes = {"a1_5_1": str(P5["debut_au_plus_tot"]["D"] + 1),
+                      "a1_5_2": str(P5["debut_au_plus_tot"]["E"] + P5["duree_tache"]["E"]),
+                      "a1_5_3": str(P5["duree_totale"])}
+            for k, v in justes.items():
+                pg.select_option("#" + k, label=v)
+        else:
+            assert "Prends <b>ton</b> projet" not in src
+            pg.fill("#a1_taches",
+                    "Câbler le capteur — 2 séances — après : choisir les grandeurs\n"
+                    "Fabriquer le support — 3 séances — après : choisir les grandeurs\n"
+                    "Écrire le programme — 2 séances — après : relever les besoins\n"
+                    "Le jardin s'arrose seul — jalon, aucune durée")
         pg.click('[data-check="1"]')
         assert "class" in pg.eval_on_selector("#fb1", "e=>e.outerHTML")
         assert not pg.evaluate("window.__valid['1']"), "validé sans avoir découpé les bandes"
@@ -112,9 +123,26 @@ def verifier(niveau, PAGE):
         assert pg.evaluate("window.__valid['1']"), "toujours pas validé alors que tout est fait"
         ok("une fois les bandes déclarées faites, l'activité 1 se valide")
 
+        if niveau == "5e":
+            pg.select_option("#a1_5_2", label=str(P5["debut_au_plus_tot"]["E"] + 1))   # le début, pas la fin
+            pg.click('[data-check="1"]')
+            assert not pg.evaluate("window.__valid['1']"), "une date fausse lue sur la frise passe"
+            ok("5e : une date mal lue sur la frise est refusée (aucune tolérance)")
+            pg.select_option("#a1_5_2", label=justes["a1_5_2"])
+            pg.click('[data-check="1"]')
+            assert pg.evaluate("window.__valid['1']")
+
         if niveau == "4e":
             # les dates au plus tôt : les réponses justes viennent du corrigé calculé
             pg.click("#tab-p4")
+            # 4e — ORGANISER : la colonne des antériorités est à remplir (audit du 10/12/2026)
+            def ant(i):
+                a = sorted(P4["anteriorite"][i])
+                return a[0] if len(a) == 1 else ", ".join(a[:-1]) + " et " + a[-1]
+            menus = [i for i in sorted(P4["libelle"]) if P4["anteriorite"][i]]
+            assert pg.locator("[id^='p4a_']").count() == len(menus), "une ligne de contrainte n'a pas son menu"
+            for i in menus:
+                pg.select_option("#p4a_" + i, label=ant(i))
             pg.select_option("#p4_1", label="une seule : A")
             pg.select_option("#p4_2", label="C et E")
             pg.select_option("#p4_3", label="qu'elle peut être écrite très tôt, pendant que d'autres câblent ou fabriquent")
@@ -138,6 +166,11 @@ def verifier(niveau, PAGE):
             pg.click('[data-check="3"]')
             assert not pg.evaluate("window.__valid['3']"), "une date fausse passe quand même"
             ok("une date fausse est refusée — le vérificateur vérifie vraiment")
+            pg.select_option("#p4d_E", label=str(P4["debut_au_plus_tot"]["E"] + 1))
+            pg.select_option("#p4a_D", label="C")      # l'ordre de la liste pris pour une contrainte
+            pg.click('[data-check="3"]')
+            assert not pg.evaluate("window.__valid['3']"), "une contrainte fausse passe quand même"
+            ok("une contrainte fausse (« D attend C », la tâche du dessus) est refusée")
 
         if niveau == "3e":
             # 3e : le chemin le plus long proposé est celui que calcule le script
@@ -145,12 +178,17 @@ def verifier(niveau, PAGE):
             pg.select_option("#p3_3", label=" → ".join(P3["chemin"]))
             assert pg.input_value("#p3_3") == " → ".join(P3["chemin"])
             ok("le chemin le plus long offert en réponse est exactement celui du calcul")
+            opts1 = pg.eval_on_selector_all("#p3_1 option", "l=>l.map(o=>o.textContent).filter(t=>!t.startsWith('—'))")
+            assert len(opts1) == len(set(opts1)) == 4, "menu de la durée : %s" % opts1
+            assert "ne dure-t-il pas" not in src, "la question de la somme souffle encore la réponse"
+            ok("3e : le menu de la durée propose quatre nombres différents, la somme ne souffle plus rien")
 
         # sauvegarde / restauration
-        avant = pg.input_value("#a1_taches")
+        champ = "#a1_5_1" if niveau == "5e" else "#a1_taches"
+        avant = pg.input_value(champ)
         pg.reload()
         pg.wait_for_timeout(300)
-        assert pg.input_value("#a1_taches") == avant, "la sauvegarde locale ne revient pas"
+        assert pg.input_value(champ) == avant, "la sauvegarde locale ne revient pas"
         assert pg.evaluate("window.__valid['1']") is True
         ok("les réponses et les validations reviennent après rechargement")
 

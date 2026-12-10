@@ -157,3 +157,33 @@ pages publiées portent des blocs posés depuis par les outils communs (les ongl
 `build_atelier.py` ne reproduit pas. Ce contrôle réécrit les trois pages quand on le lance : elles ont été remises
 telles quelles. Hors du périmètre de ce correctif.
 
+
+## Audit du thème 3 (10/12/2026) — le verbe de chaque niveau tenu dans la page
+
+Ce qui a changé (dans `_generation/build_atelier.py`, pages régénérées puis bloc hors ligne reposé) :
+- **Activité 1 au verbe du niveau.** 5e (suivre) : mettre à plat le planning fourni A–G et y lire trois dates
+  (menus, sans tolérance) ; 4e (organiser) : tâches et durées données, l'élève cherche ce que chacune attend ;
+  3e (élaborer) : seul le besoin est donné, l'élève écrit sa liste avant de voir celle de l'équipe (repliée).
+  L'exemple de forme est pris hors des trois projets.
+- **4e : la colonne « Ne peut commencer qu'après » est vide**, à remplir par menus dans le tableau ; la bonne
+  réponse est relue dans `_corrige_calcule.json`, les intrus (tâche du dessus, contrainte oubliée, en trop) sont
+  écrits dans `PROPOSITIONS4` ; aucune tolérance au vérificateur. Tableaux à trois colonnes (lettre et libellé
+  ensemble) pour tenir à 390 px.
+- **3e** : le menu de la durée ne propose plus deux fois « 15 » ; la question de la somme ne souffle plus la réponse.
+- Défi 1 : l'autorisation conditionne la tâche faite sur place (F, H ou J), pas le jalon ; « séance(s) » remplacé.
+- Libellé officiel de C7.1 (« … de conception et de réalisation dans une durée, avec des tâches identifiées »)
+  dans la synthèse professeur (donc le dépliant des trois pages), le badge, le « Où en es-tu ? », le QCM et la fiche.
+- Auto-positionnement sur les quatre niveaux du livret scolaire ; « classeur » remplacé par le PDF déposé sur l'ENT.
+
+Exécuté :
+- `python3 tests_atelier_C7.1.py` : 51 contrôles, 51 réussis (nouveaux : date mal lue refusée en 5e, contrainte
+  « D attend C » refusée en 4e, menu de durée sans doublon en 3e) ;
+- `python3 _generation/build_atelier.py` puis `python3 _outils/hors_ligne/poser.py` sur les trois pages, deux fois :
+  pages identiques à l'octet ;
+- `python3 _verifier_planning.py` : chemin le plus long = tâches de marge nulle ;
+- `python3 _outils/controle_propositions_indices.py` sur le dossier : rien à signaler ;
+- captures à 390 px regardées : activité 1 de 5e, tableau à menus de 4e, partie de 3e.
+
+Non fait, à dire : le QCM n'a pas été régénéré (`verif_chaine_qcm.py` sort déjà en écart sur `main`) ; le libellé
+officiel y a été posé à la main, à l'identique de `build_qcm.py`. Le tableau de 5e (cinq colonnes) défile encore
+horizontalement à 390 px.
