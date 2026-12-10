@@ -43316,3 +43316,66 @@ relais le disait « en cours », sans branche visible. Poussé le 10/12 avant to
 **Touché (n°302).** `_ressources-communes/editeur-python/` (`editeur-python.js`, `.css`, `LISEZMOI.md`,
 `banc_editeur_python.mjs`) ; les deux séquences (une aide et une correction en 3e_C9.1, un repli en 4e_C9.1) ;
 le skill `banc-essai-programme` ; `nouveautes.json` (index régénéré) ; le suivi (ligne n°8) ; ce journal.
+
+## 10/12/2026 — Veille : la définition qui tourne en rond, le focus qui disparaît, les messages d'erreur de l'IDE (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire (celui du dimanche 06/12, rejoué ce jeudi à 2 h 20 — voir l'entrée « Audit
+hebdomadaire » du même jour ; la session du 09/12 avait livré sa veille, #1189, mais jamais poussé son rapport),
+sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce qui sera nécessaire à
+l'avenir ». Sept requêtes, seize dépôts clonés en lecture seule, aucun code tiers exécuté ; le registre
+`SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Trois idées installées,
+réécrites de zéro, aucune page élève touchée** — deux restes de la veille du 03/12 et une de celle d'aujourd'hui :
+
+1. **La définition qui tourne en rond** (`_outils/controle_definition_circulaire.py`, banc
+   `tests_controle_definition_circulaire.py` : 15 cas verts). Le skill `lexique-sequence` disait « jamais de définition
+   circulaire » depuis le 23/09 ; rien ne le mesurait (idée notée le 03/12 : ISO/IEC 11179-4, vue chez
+   `dmccreary/claude-skills`, CC BY-NC-SA, idée seulement). Le contrôle lit les `vocabulaire_<lot>.json` et le
+   vocabulaire commun — **la première phrase** de chaque définition, avant le deux-points ou le point qui ouvre
+   l'exemple, le sujet « Une innovation est… » retiré. D1 le mot (ou une forme) dans sa définition ; D2 ⚠ un mot de
+   même racine (« capteur » / « capte ») ; D3 ⚠ deux définitions qui s'appuient l'une sur l'autre ; D4 ⚠ une définition
+   qui ne dit que ce que ce n'est pas. **Décision prise sur la carte blanche du 05/12/2026** : l'exemple qui suit la
+   définition a le droit de nommer le mot (c'est la forme des 415 définitions du dépôt : « Qui ne vaut plus : un
+   savoir-faire caduc ne sert plus ») — compter la définition entière donnait 83 D1, presque tous faux. **Mesuré** :
+   16 vocabulaires, 415 définitions, **15 D1** (3e_C1.1, 4e_C1.1 : « Une évolution technologique améliore… »,
+   « JRC/EFFIS » définie par « EFFIS » ; 3e_C9.1 et 5e_C9.1 : « attendu », « obtenu », « express »), 46 D2, 4 D3,
+   0 D4. Mesure, sortie 0 ; `--strict` refuse dès un D1.
+2. **Le focus qui disparaît** (`_outils/controle_focus_visible.py`, banc `tests_controle_focus_visible.py` : 18 cas
+   verts). Idée de `MotassemJa/accessible-semantic-html` (sans licence : idée seulement) — WCAG 2.4.7, « le focus est
+   visible, jamais supprimé sans remplaçant » ; `axe-core` ne lit pas les styles `:focus`. Le contrôle lit les
+   `<style>`, les feuilles locales et les `style=""` de chaque page : F1 une règle `outline:none` / `0` que rien ne
+   remplace (ni `box-shadow`, `border`, `background`, `text-decoration`, `filter`, `stroke` dans le bloc, ni une règle
+   `:focus-visible` / `:focus` visible du même sélecteur — le motif « `:focus{outline:none}` puis
+   `:focus-visible{outline:…}` » est juste) ; F2 `style="outline:none"` en ligne ; F3 `onfocus="…blur()"`.
+   **Mesuré** : 420 pages, **0** — les sept `outline:none` du site (objet 3D commun, freins ISO de 5e_C1.2, CodeLab,
+   DNB de 3e_C6.2, algorigramme de 3e_C7.1) ont tous leur `:focus-visible`. Une mesure à zéro qui garde la porte.
+3. **Les messages d'erreur que l'élève voit** (skill `arduino-grove-college`, section « Dépannage »). Reste de la
+   veille du 03/12 (`wedsamuel1230/arduino-skills`, MIT, écrit pour l'ingénieur). Dix lignes « texte exact à l'écran
+   → ce que ça veut dire → le geste » : `was not declared in this scope`, `expected ';'`, `expected '}'`, `stray
+   '\302'`, `No such file or directory`, `invalid conversion`, `can't open device`, `programmer is not responding`,
+   le port occupé de Vittascience, et « aucun message mais n'importe quoi » (`=` pour `==`, bloc gris hors de la
+   boucle). À poser dans les aides repliées (n°339) de l'activité qui téléverse, seulement les lignes que l'activité
+   peut déclencher ; les textes se relisent sur le poste à la première pose.
+
+Les deux mesures entrent dans la liste de `rapport_audit.py` (sortie 0, dernière ligne = bilan) et dans la table de
+`controle-qualite-lot`. **À proposer à Pascal** (code tiers dans son navigateur) : `Sergej-Popov/claude-onshape-skill`
+(MIT), des notes pour piloter Onshape avec Claude in Chrome, utiles aux captures de l'atelier CAO — mais son script
+force `document.hidden = false` dans la session Onshape. **Refusés** (crochets, réseau, sans licence, hors sujet) :
+`auxesis/plain-language-skill` (sept crochets), `kallitaxi/simplify-skill`, `zaki2993/claude-learn-skill`,
+`rt3norio/onshape-skill`, `Aryanutkarsh/SeeCode`, `Anish-Reddy-K/diagrammer`, `iart-ai/web-animation-skills`,
+`Gabriel-Dalton/digital-accessibility-skill`, `nembal/dyslexia-skill`, `HeiGeAi/easy-read`, `baphomet480`,
+`Walid5w`, `alexknowshtml` ; `luuspoo-create/claude-bildungs-skills` est un port allemand de GarethManning (déjà
+jugé). Reste pour une autre semaine : `orphans`/`widows` à 3 dans `papier.css` (60 pages l'impriment : une vague à
+part).
+
+**Vérifié** : les deux bancs (15 et 18 cas verts) ; les deux outils joués sur tout le dépôt (chiffres ci-dessus),
+sortie 0, et sortie 1 avec `--strict` sur un cas écrit, 2 sur un dossier vide ; `python3 -m py_compile` sur les
+cinq fichiers Python ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : aucun script des seize dépôts ; aucune page élève n'est modifiée, aucune régénération ; les
+messages d'erreur de l'IDE ne sont pas relus sur un poste (textes de GCC et d'`avrdude` tels que l'IDE 2 les
+affiche, de mémoire : à relire à la première pose).
+
+**Touché (n°302)** : `_outils/controle_definition_circulaire.py`, `_outils/tests_controle_definition_circulaire.py`,
+`_outils/controle_focus_visible.py`, `_outils/tests_controle_focus_visible.py` (créés), `_outils/rapport_audit.py`
+(les deux mesures dans sa liste), les skills `arduino-grove-college` (section « Dépannage »), `lexique-sequence`,
+`controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 10/12/2026 »), ce journal.

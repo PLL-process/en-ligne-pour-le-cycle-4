@@ -82,7 +82,10 @@ CONTROLES_PY = ["controle_liens.py", "controle_regles_visibles.py", "controle_ta
                 # 05/12/2026 (soir) — règle d'or n°384 : le site se garde hors ligne (bloc « réseau », page de secours)
                 "controle_site_garde.py",
                 # 09/12/2026 — veille : la clé des réponses ne dessine pas de motif (mesure en essai, sortie 0)
-                "controle_cle_reponses.py"]
+                "controle_cle_reponses.py",
+                # 10/12/2026 — veille : une définition n'emploie pas le mot qu'elle définit ; un focus effacé a un
+                # remplaçant visible (mesures en essai, sortie 0)
+                "controle_definition_circulaire.py", "controle_focus_visible.py"]
 #: `controle_indices_qcm.mjs` et `controle_axe.mjs` inscrits le 15/11/2026 (audit #721). Le second dit « en panne »
 #: (sortie 2) tant qu'`axe-core` manque à la session : c'est la vérité (règle n°299), pas un rouge à cribler.
 CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_impression.mjs",
