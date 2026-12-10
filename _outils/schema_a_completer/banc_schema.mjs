@@ -10,7 +10,8 @@
 //   · un banc d'algorigramme : dans la page, une façon de remplir les cases satisfait le cahier des charges et une
 //     autre non (le banc discrimine) ; avec la bonne, le jumeau prend l'état attendu sur un cas limite, et le tour
 //     s'achève tout de suite quand le système demande moins de mouvement ;
-//   · à 390 px, rien ne déborde de côté et le plus petit texte du dessin garde 11 px ;
+//   · à 390 px, rien ne déborde de côté et le plus petit texte du dessin garde 10 px (la règle de la chaîne, n°376 :
+//     plus étroit, le dessin défile de côté avec un texte de 12 px) ;
 //   · à l'impression, la réserve se cache et la liste des étiquettes s'écrit.
 // Sortie 0 : tout est vrai. 1 : un défaut, nommé. 2 : aucun schéma joué (n°299).
 import { createRequire } from "module";
@@ -48,13 +49,14 @@ for (const page of pages) {
     joues++;
     const sel = `.sac[data-sac] >> nth=${i}`;
     const racine = p.locator(".sac[data-sac]").nth(i);
-    await racine.scrollIntoViewIfNeeded();
-    // l'exercice peut être dans un onglet ou un volet fermé : on l'ouvre comme un élève
-    await p.evaluate(k => { const r = document.querySelectorAll(".sac[data-sac]")[k]; let e = r; while (e) { if (e.tagName === "DETAILS") e.open = true; if (e.hidden) e.hidden = false; e = e.parentElement; } r._sac && r._sac.rendre(); }, i);
+    // l'exercice peut être dans un onglet ou un volet fermé : le banc le montre (il éprouve le moteur, pas les onglets)
+    await p.evaluate(k => { const r = document.querySelectorAll(".sac[data-sac]")[k]; let e = r; while (e && e !== document.body) { if (e.tagName === "DETAILS") e.open = true; if (e.hidden) e.hidden = false; if (getComputedStyle(e).display === "none") e.style.setProperty("display", "block", "important"); e = e.parentElement; } r._sac && r._sac.rendre(); }, i);
+    await racine.scrollIntoViewIfNeeded().catch(() => {});
     const info = await p.evaluate(k => {
       const r = document.querySelectorAll(".sac[data-sac]")[k], a = r._sac;
       if (!a) return null;
       return {cases: a.cases.map(c => c.id), boutons: r.querySelectorAll(".sac-case").length, etiquettes: a.etiquettes, banc: !!a.banc,
+              siennes: [...a.cases[0].f.querySelectorAll("input[type=radio]")].map(x => x.value),
               reserve: [...r.querySelectorAll(".sac-lab")].map(b => b.getAttribute("data-v"))};
     }, i);
     if (!info) { faute(page, `schéma ${i + 1} : le moteur ne l'a pas pris`); continue; }
@@ -66,7 +68,7 @@ for (const page of pages) {
     const vider = () => p.evaluate(k => { const a = document.querySelectorAll(".sac[data-sac]")[k]._sac; a.cases.forEach(c => a.poser(c, null)); a.rendre(); }, i);
     const coche = (c) => p.evaluate(([k, c]) => { const a = document.querySelectorAll(".sac[data-sac]")[k]._sac, x = a.parId(c), r = x.f.querySelector("input:checked"); return r ? r.value : ""; }, [i, c]);
     await vider();
-    const c0 = info.cases[0], v0 = info.etiquettes[0], v1 = info.etiquettes[1] || v0;
+    const c0 = info.cases[0], v0 = info.siennes[0], v1 = info.siennes[1] || v0;
     const lab = v => racine.locator(`.sac-lab[data-v="${v.replace(/"/g, '\\"')}"]`);
     const kase = c => racine.locator(`.sac-case[data-case="${c}"]`);
     // geste 1 : l'étiquette, puis la case
@@ -90,11 +92,12 @@ for (const page of pages) {
     if (info.banc) {
       const r = await p.evaluate(k => {
         const a = document.querySelectorAll(".sac[data-sac]")[k]._sac, conf = JSON.parse(a.racine.getAttribute("data-sac")).banc;
-        const lues = [...new Set(Object.values(conf.noeuds).filter(x => x.case).map(x => x.case))], E = a.etiquettes;
-        let bon = null, mauvais = null, total = Math.pow(E.length, lues.length);
+        const lues = [...new Set(Object.values(conf.noeuds).filter(x => x.case).map(x => x.case))];
+        const P = lues.map(c => [...a.parId(c).f.querySelectorAll("input[type=radio]")].map(x => x.value));
+        let bon = null, mauvais = null, total = P.reduce((t, x) => t * x.length, 1);
         for (let m = 0; m < total && !(bon && mauvais); m++) {
           let x = m; const choix = {};
-          lues.forEach(c => { choix[c] = E[x % E.length]; x = Math.floor(x / E.length); });
+          lues.forEach((c, k) => { choix[c] = P[k][x % P[k].length]; x = Math.floor(x / P[k].length); });
           lues.forEach(c => a.poser(a.parId(c), choix[c])); a.rendre(); a.banc.tous();
           const ok = !!a.racine.querySelector(".sac-verdict .sac-res .sac-ok");
           if (ok && !bon) bon = choix; if (!ok && !mauvais) mauvais = choix;
@@ -122,7 +125,7 @@ for (const page of pages) {
     const larg = await p.evaluate(() => document.documentElement.scrollWidth);
     if (larg > 392) faute(page, `à 390 px, la page déborde de côté (${larg} px)`);
     const mini = await p.evaluate(() => { let m = 99; document.querySelectorAll(".sac[data-sac] svg text").forEach(t => { const s = t.ownerSVGElement, R = s.getBoundingClientRect(); if (!R.width || !t.textContent.trim() || t.closest(".sac-jumeau")) return; const vb = s.viewBox.baseVal; const k = vb && vb.width ? R.width / vb.width : 1; m = Math.min(m, parseFloat(getComputedStyle(t).fontSize) * k); }); return Math.round(m * 10) / 10; });
-    if (mini < 11) faute(page, `à 390 px, un texte du dessin descend à ${mini} px (11 au moins)`);
+    if (mini < 10) faute(page, `à 390 px, un texte du dessin descend à ${mini} px (10 au moins, n°376)`);
     await p.emulateMedia({media: "print"});
     const imp = await p.evaluate(() => [...document.querySelectorAll(".sac.sac-pret")].map(r => ({res: getComputedStyle(r.querySelector(".sac-reserve")).display, pap: getComputedStyle(r.querySelector(".sac-papier")).display})));
     if (imp.some(x => x.res !== "none" || x.pap === "none")) faute(page, "à l'impression, la réserve reste ou la liste des étiquettes manque");

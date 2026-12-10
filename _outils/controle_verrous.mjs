@@ -75,6 +75,10 @@ const PAS_DES_OBSERVATIONS = {
      `const CHECKS` : aucun geste d'élève n'y est noté. Le contrôle sortait à 1 sur `main` depuis trois jours. */
   __bonnesSimu: 'les réponses attendues des questions sur la simulation — une clé de correction, pas une trace',
   __bonnesProtocole: 'les réponses attendues des questions sur le protocole — une clé de correction, pas une trace',
+  /* 10/12/2026 — le bloc « réseau » de la règle d'or n°384 (`_outils/hors_ligne/poser.py`, 05/12) se déclare dans chaque
+     page par `window.__horsLigne384 = true` : le témoin d'un bloc commun, pas un geste d'élève. Sans cette ligne, les
+     121 pages à verrous sortaient à 1 depuis le 05/12 (vu par l'audit hebdomadaire du 10/12). */
+  __horsLigne384: 'le témoin du bloc « réseau » (n°384), posé au chargement par le bloc commun — pas une trace',
 };
 
 /** Toutes les pages susceptibles de porter un verrou expérientiel. */

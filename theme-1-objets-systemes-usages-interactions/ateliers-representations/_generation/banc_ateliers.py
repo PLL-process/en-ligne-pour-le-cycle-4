@@ -83,7 +83,18 @@ def remplir(pg, uid, d, exs):
                 deja = pris.setdefault(g, set()) if g else set()
                 rep = next((x for x in s["bonnes"] if x not in deja), s["bonnes"][0])
                 deja.add(rep)
-                pg.check(sel + 'input[name="%s"][value="%s"]' % (s["name"], rep))
+                r = sel + 'input[name="%s"][value="%s"]' % (s["name"], rep)
+                if pg.locator(r).is_visible():
+                    pg.check(r)
+                else:   # n°386 : la case est dans le schéma — l'élève touche l'étiquette, puis la case
+                    cible = pg.get_attribute(r, "data-miroir")
+                    lab = pg.locator(sel + ".sac-lab").filter(has_text=rep)
+                    if cible and lab.count():
+                        lab.first.click()
+                        pg.click(sel + '.sac-case[data-case="%s"]' % cible)
+                    else:
+                        pg.evaluate("([s, c, v]) => { const r = document.querySelector(s).closest('.sac')._sac; r.poser(r.parId(c), v); r.rendre(); }",
+                                    [r, cible, rep])
         elif ty == "liste":
             texte = exs.get(w["name"]) or "\n".join(a["nom"] for a in w["attendus"])
             pg.fill("#" + w["name"], texte)

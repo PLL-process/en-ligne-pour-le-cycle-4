@@ -6,6 +6,7 @@
 <title>Schéma à compléter — exemple et banc</title>
 <style>
 :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--text:#e4eaf5;--title:#81aaff;--sub:#9bbefc;--border:#274a8a;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b}
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;margin:0;padding:12px 16px 80px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:0 auto 16px;max-width:1100px}
 .algo .forme{fill:#0a1b3d;stroke:#9bbefc;stroke-width:2.2}
@@ -40,6 +41,9 @@ body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;m
   --sac-doux:var(--sub,#9bbefc);--sac-hl:var(--hl,#61dafb);--sac-ok:var(--ok,#81fba1);--sac-ko:var(--warn,#ffd66b);
   margin:10px 0 14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .sac.sac-pret>.sac-questions{display:none}
+/* au téléphone, le schéma prend toute la largeur de l'écran : les marges des cartes emboîtées ne le rétrécissent plus
+   (comme la chaîne à compléter) */
+@media (max-width:700px){.sac.sac-pret{width:calc(100vw - 16px);margin-inline:calc(50% - 50vw + 8px);box-sizing:border-box}}
 /* le gain de place (clé de voûte n°386, point 3) : sur un grand écran, le schéma et son banc côte à côte */
 .sac-cote{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.sac-avec-banc .sac-cote{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
@@ -165,6 +169,7 @@ body.ms .sac-reserve{--sac-bas:84px}
              la forme est `#<id>-cadre` si elle existe, sinon le texte. Le kit écrit déjà le choix dans le texte.
      ecrire  {"<id de case>": "<id d'un <text> du SVG>"} — où écrire l'étiquette (sinon : dans la forme, centrée).
      reutilisables  une étiquette peut servir dans plusieurs cases.
+     propres  chaque case a ses propres étiquettes (son groupe) : une case ouverte n'offre que les siennes.
      lecture (FAST) {"fu": "…", "branches": [{"ft": "…" | {"case": id}, "sols": ["…" | {"case": id}]}]} — le bouton
              « Lire mon FAST » dit le diagramme de l'élève dans les deux sens (comment ? → ; ← pourquoi ?).
      banc (algorigramme) — le jumeau numérique exécute l'algorigramme DE L'ÉLÈVE :
@@ -222,6 +227,8 @@ body.ms .sac-reserve{--sac-bas:84px}
     var e = f.querySelector(".encoche.juste, .encoche.faux");
     return e ? (e.classList.contains("juste") ? "juste" : "faux") : "";
   }
+  /* le nom court d'une case : sa légende sans la question qui la suit (« La case de la ligne X : quelle étiquette … ? ») */
+  function court(f){ var l = legende(f), i = l.lastIndexOf(" : "); return (i > 0 && /\?$/.test(l)) ? l.slice(0, i) : l; }
   function retour(f){ var r = f.querySelector(".retour-option"); return r ? net(r.textContent) : ""; }
 
   /* écrire un texte dans le SVG, en lignes (même coupe que le kit des ateliers : data-car, data-lignes) */
@@ -317,9 +324,12 @@ body.ms .sac-reserve{--sac-bas:84px}
       var vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return;
       if (!plusPetit) $$("text", svg).forEach(function(t){ if (!net(t.textContent)) return; var f = parseFloat(getComputedStyle(t).fontSize); if (f && (!plusPetit || f < plusPetit)) plusPetit = f; });
       if (!plusPetit) return;
-      var voulu = Math.ceil(vb.width * 12 / plusPetit), place = cadre.clientWidth;
-      svg.style.minWidth = Math.min(voulu, vb.width * 1.6) + "px";
-      cadre.classList.toggle("sac-defile", place > 0 && voulu > place + 1);
+      /* comme la chaîne (n°376) : pas de défilement tant que le plus petit texte garde 10 px, ni sur un écran d'ordinateur ;
+         plus étroit, le dessin prend la largeur où ce texte fait 12 px, et son cadre défile de côté */
+      var plancher = Math.ceil(vb.width * 10 / plusPetit), voulu = Math.ceil(vb.width * 12 / plusPetit), place = cadre.clientWidth;
+      var deborde = place > 0 && place < plancher - 1 && window.innerWidth <= 760;
+      svg.style.minWidth = deborde ? Math.min(voulu, vb.width * 1.6) + "px" : (place ? "0px" : "");
+      cadre.classList.toggle("sac-defile", deborde);
     }
     function placer(){
       lisible();
@@ -343,7 +353,8 @@ body.ms .sac-reserve{--sac-bas:84px}
     function peindreReserve(){
       var pris = cases.map(function(c){ return lireV(c.f); }), finies = cases.every(function(c){ return etat(c.f) === "juste"; });
       reserve.hidden = finies; if (finies) return;
-      var ordreL = visee ? etiquettes.filter(function(v){ return reutil || pris.indexOf(v) < 0; }).concat(etiquettes.filter(function(v){ return !reutil && pris.indexOf(v) >= 0; })) : etiquettes;
+      var offertes = visee && conf.propres ? valeurs(visee.f) : etiquettes;      // `propres` : une case ouverte n'offre que ses étiquettes
+      var ordreL = visee ? offertes.filter(function(v){ return reutil || pris.indexOf(v) < 0; }).concat(offertes.filter(function(v){ return !reutil && pris.indexOf(v) >= 0; })) : etiquettes;
       var labs = ordreL.map(function(v){
         /* une étiquette posée quitte la réserve ; quand une case est ouverte, toutes s'offrent (une étiquette déjà posée
            ailleurs y est déplacée) */
@@ -354,7 +365,7 @@ body.ms .sac-reserve{--sac-bas:84px}
           + (posee ? ' title="déjà posée dans une autre case : elle y sera retirée"' : "") + ">" + esc(tx(v)) + "</button>";
       }).join("");
       var trop = reutil ? 0 : etiquettes.length - cases.length, plein = pris.every(Boolean);
-      var tete = visee ? "Pour la case « " + esc(legende(visee.f)) + " »&nbsp;: choisis son étiquette"
+      var tete = visee ? "Pour la case « " + esc(court(visee.f)) + " »&nbsp;: choisis son étiquette"
         : plein ? "Toutes les cases sont remplies&nbsp;: vérifie, ou mets ton schéma à l'essai."
         : "Étiquettes" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
       reserve.innerHTML = '<p class="sac-reserve-t">' + tete + "</p>" + '<div class="sac-reserve-l">' + (labs || '<span class="sac-geste">Toutes les étiquettes sont posées.</span>')
@@ -362,7 +373,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     }
     function peindreRetours(){
       var l = cases.filter(function(c){ return etat(c.f) === "faux"; }).map(function(c){
-        var r = retour(c.f); return "<li><b>✗ " + esc(legende(c.f)) + "</b>" + (r ? "&nbsp;: " + esc(r) : "&nbsp;: à revoir.") + "</li>"; });
+        var r = retour(c.f); return "<li><b>✗ " + esc(court(c.f)) + "</b>" + (r ? "&nbsp;: " + esc(r) : "&nbsp;: à revoir.") + "</li>"; });
       retours.innerHTML = l.join(""); retours.hidden = !l.length;
     }
     function signature(){ return cases.map(function(c){ return lireV(c.f); }).join("\u0001"); }
@@ -387,6 +398,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     }
     function poser(c, v){
       if (!c || etat(c.f) === "juste") return;
+      if (v && valeurs(c.f).indexOf(v) < 0) { dire("« " + tx(v) + " » ne se pose pas dans cette case."); return false; }
       if (!reutil && v) cases.forEach(function(o){ if (o !== c && lireV(o.f) === v && etat(o.f) !== "juste") { ecrireRadio(o.f, null); o.f.classList.remove("ms-faux"); } });
       c.f.classList.remove("ms-faux"); ecrireRadio(c.f, v); dire("");
     }
@@ -430,7 +442,15 @@ body.ms .sac-reserve{--sac-bas:84px}
       var boite = el("div", "sac-lecture"), bt = el("button", "sac-bouton", "📖 Lire mon FAST dans les deux sens"), sortie = el("ol", "sac-lignes");
       bt.type = "button"; bt.setAttribute("aria-expanded", "false"); sortie.hidden = true;
       boite.appendChild(bt); boite.appendChild(sortie); racine.insertBefore(boite, q);
-      function mot(x){ if (x && typeof x === "object") { var c = parId(x.case), v = c ? lireV(c.f) : ""; return v ? "« " + esc(tx(v)) + " »" : '<span class="sac-trou">(case vide)</span>'; } return "« " + esc(x) + " »"; }
+      /* une case du schéma : l'étiquette posée ; un autre texte vivant du dessin (une fonction écrite au clavier) : ce qu'il porte */
+      function mot(x){
+        if (x && typeof x === "object") {
+          var c = parId(x.case), v = c ? lireV(c.f) : "", t = !c && svg.querySelector("#" + CSS.escape(x.case));
+          if (t && t.classList.contains("rempli")) v = net([].map.call(t.querySelectorAll("tspan"), function(s){ return s.textContent; }).join(" ") || t.textContent);
+          return v ? "« " + esc(c ? tx(v) : v) + " »" : '<span class="sac-trou">(case vide)</span>';
+        }
+        return "« " + esc(x) + " »";
+      }
       function maj(){
         if (sortie.hidden) return;
         sortie.innerHTML = '<li class="sac-sens">→ vers la droite, on répond à <b>Comment&nbsp;?</b> ; ← vers la gauche, à <b>Pourquoi&nbsp;?</b></li>' + L.branches.map(function(b){
@@ -496,8 +516,10 @@ body.ms .sac-reserve{--sac-bas:84px}
         switch (c[1]) { case "<": return a < n; case "<=": case "≤": return a <= n; case ">": return a > n; case ">=": case "≥": return a >= n; case "=": case "==": return a == n; case "!=": case "≠": return a != n; }
         return false;
       }
+      /* une condition : [v, op, n], ou {et: [conditions]}, ou {ou: [conditions]} — « H < 35 ET (heure < 8 OU heure > 17) » */
+      function evalue(c, v){ if (Array.isArray(c)) return vrai(c, v); if (c && c.et) return c.et.every(function(x){ return evalue(x, v); }); if (c && c.ou) return c.ou.some(function(x){ return evalue(x, v); }); return false; }
       function condition(s, v){
-        var r = vrai(s.si, v);
+        var r = evalue(s.si, v);
         if (s.et) r = r && [].concat(Array.isArray(s.et[0]) ? s.et : [s.et]).every(function(c){ return vrai(c, v); });
         if (s.ou) r = r || s.ou.some(function(c){ return vrai(c, v); });
         return r;
@@ -542,7 +564,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       function decrire(r, en){
         var l = [];
         r.pas.forEach(function(p){ if (p.noeud) l.push("<li>" + esc(nomNoeud(p.noeud)) + (p.branche ? ' → <b class="sac-' + p.branche + '">' + (p.branche === "oui" ? "Oui" : "Non") + "</b>" : "") + "</li>"); });
-        if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(legende(r.c.f)) + " » est vide.</li>");
+        if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(court(r.c.f)) + " » est vide.</li>");
         if (r.arret === "forme") l.push('<li class="sac-stop">⛔ ' + (r.quoi === "test" ? "Un losange pose une question à laquelle on répond oui ou non&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » n'en est pas une."
                                                                      : "Un rectangle fait une action&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
         return l.join("");

@@ -3,14 +3,14 @@
 Premier lot du **C2**. Il achève une séquence qui n'existait qu'à l'état de plan rédigé en HTML, et
 répare au passage un lien cassé du Thème 1 : la page pointait depuis des mois vers un QCM absent.
 
-➡ **[Séquence complète](sequence_5e_C2_shenzhen_station_velos.html)** — 4 séances de 55 min. Une
+➡ **[Séquence complète](sequence_5e_C2_shenzhen_station_velos.html)** — 5 séances de 55 min (la séance 2 a été coupée en deux le 10/12/2026). Une
 station de vélos fonctionne mal alors que **rien n'est cassé** : les bornes s'allument, les vélos
 roulent, le réseau répond. Le problème n'est pas dans l'objet, il est dans ce qui l'entoure.
 
-Les quatre séances : **1. Le besoin : la bête à cornes** (à qui, sur quoi, dans quel but — la fonction
+Les cinq séances : **1. Le besoin : la bête à cornes** (à qui, sur quoi, dans quel but — la fonction
 d'usage ; ajoutée le 04/11/2026, à la demande de Pascal, pour exercer la bête à cornes avant les
-interacteurs) · **2. Recenser** les interacteurs, jusqu'au diagramme pieuvre du vélo-cargo · **3. Lire les
-formes** · **4. Comparer et transférer**, avec le bilan.
+interacteurs) · **2. Recenser** les interacteurs, des quatre familles · **3. Le diagramme pieuvre** du vélo-cargo · **4. Lire les
+formes** · **5. Comparer et transférer**, avec le bilan.
 
 ➡ **[QCM d'entraînement](qcm_5e_C2_shenzhen_station_velos.html)** — 34 questions, dont 8 illustrées,
 chaque distracteur réfuté par une explication (les trois premières : la bête à cornes et la fonction d'usage).

@@ -666,14 +666,15 @@ def fast(ident, fonction_usage, branches, titre, desc, largeur=820, vivants=None
     for i, (ft, sols) in enumerate(branches):
         cyb = centres[i]
         corps.append('<line x1="240" y1="%.1f" x2="270" y2="%.1f" stroke="%s" stroke-width="2.2"/>' % (cyb, cyb, ENCRE))
-        tir = ' stroke-dasharray="7 5"' if (i, "ft") in v else ""
+        # n°386 (10/12/2026) : la forme d'une case vivante porte l'id « <case>-cadre » — c'est elle que l'élève touche
+        tir = (' stroke-dasharray="7 5" id="%s-cadre"' % v[(i, "ft")]) if (i, "ft") in v else ""
         corps.append('<rect x="270" y="%.1f" width="260" height="54" rx="6" fill="#eef4ff" stroke="#1f5fbf" stroke-width="2.4"%s/>' % (cyb - 27, tir))
         corps.append(texte(400, cyb, ft, car=30, taille=14, gras=True, ident=v.get((i, "ft")), lignes_max=2))
         n = max(1, len(sols))
         for j, s in enumerate(sols or [""]):
             sy = y + ligne * j + ligne / 2
             corps.append('<path d="M530,%.1f H555 V%.1f H585" fill="none" stroke="%s" stroke-width="2.2"/>' % (cyb, sy, ENCRE))
-            tir = ' stroke-dasharray="7 5"' if (i, j) in v else ""
+            tir = (' stroke-dasharray="7 5" id="%s-cadre"' % v[(i, j)]) if (i, j) in v else ""
             corps.append('<rect x="585" y="%.1f" width="220" height="54" rx="6" fill="#e3f6e9" stroke="#16753a" stroke-width="2.4"%s/>' % (sy - 27, tir))
             corps.append(texte(695, sy, s, car=25, taille=14, gras=True, ident=v.get((i, j)), lignes_max=2))
             if n > 1 and j < n - 1:

@@ -249,8 +249,19 @@ class Rendu:
     def slots(self, w):
         defs = []
         h = []
+        # n°386 (10/12/2026, clé de voûte « Le schéma est la question ») : quand les cases sont dans le dessin (`cible`),
+        # l'élève y pose ses étiquettes lui-même (_outils/schema_a_completer/) ; les boutons restent dessous, comme données
+        # (le widget l'annonce par `sac=True` : le FAST d'abord, décision de Pascal ; les autres dessins pourront suivre)
+        sac = bool(w.get("sac")) and any(s.get("cible") for s in w["slots"]) and "schema-vivant" in (w.get("intro") or "")
+        if sac:
+            conf = {"auto": "miroir", "nom": "Les cases en pointillés du schéma, à compléter avec les étiquettes"}
+            if w.get("lecture"):
+                conf["lecture"] = w["lecture"]
+            h.append("<div class=\"sac\" data-sac='%s'>" % json.dumps(conf, ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;"))
         if w.get("intro"):
             h.append("<div>%s</div>" % w["intro"])
+        if sac:
+            h.append('<div class="sac-questions">')
         for s in w["slots"]:
             name = self.nom(s["name"])
             defs.append({"name": name, "bonnes": s["bonnes"], "groupe": s.get("groupe"), "indice": s.get("indice")})
@@ -258,6 +269,8 @@ class Rendu:
             leg = s["legende"] if "?" in s["legende"] else (s.get("question") or w.get("question") or "%s&nbsp;: quelle étiquette y poses-tu&nbsp;?") % s["legende"]
             h.append('<fieldset class="qcm-groupe"><legend>%s <span class="encoche" data-pour="%s"></span></legend>%s</fieldset>'
                      % (leg, name, self.options(name, [(o, o) for o in s["options"]], miroir=s.get("cible"))))
+        if sac:
+            h.append("</div></div>")
         self.defs.append({"type": "slots", "slots": defs})
         return "".join(h)
 

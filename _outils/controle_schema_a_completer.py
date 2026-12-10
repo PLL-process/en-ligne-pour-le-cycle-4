@@ -44,8 +44,18 @@ def vrai(c, v):
             "=": a == n, "==": a == n, "!=": a != n, "≠": a != n}.get(op, False)
 
 
+def evalue(c, v):
+    if isinstance(c, list):
+        return vrai(c, v)
+    if isinstance(c, dict) and c.get("et"):
+        return all(evalue(x, v) for x in c["et"])
+    if isinstance(c, dict) and c.get("ou"):
+        return any(evalue(x, v) for x in c["ou"])
+    return False
+
+
 def condition(s, v):
-    r = vrai(s["si"], v)
+    r = evalue(s["si"], v)
     if s.get("et"):
         et = s["et"] if isinstance(s["et"][0], list) else [s["et"]]
         r = r and all(vrai(c, v) for c in et)
@@ -95,7 +105,7 @@ def juge(B, choix):
     return True
 
 
-def controler_banc(B, cases_ids, labels):
+def controler_banc(B, cases_ids, labels, par_case=None):
     """Les fautes d'un banc ; [] s'il est cohérent et qu'il discrimine."""
     f = []
     noeuds = B.get("noeuds") or {}
@@ -117,10 +127,14 @@ def controler_banc(B, cases_ids, labels):
     if f:
         return f
     lues = sorted({N["case"] for N in noeuds.values() if N.get("case")})
-    if len(labels) ** len(lues) > 400000:
+    choixs = [(par_case or {}).get(c) or labels for c in lues]
+    total = 1
+    for x in choixs:
+        total *= len(x)
+    if total > 400000:
         return ["banc : trop de combinaisons pour le vérifier (%d cases, %d étiquettes)" % (len(lues), len(labels))]
     bons = mauvais = 0
-    for combi in itertools.product(labels, repeat=len(lues)):
+    for combi in itertools.product(*choixs):
         if juge(B, dict(zip(lues, combi))):
             bons += 1
         else:
@@ -174,7 +188,7 @@ def main(args):
             ids = {x.get("id") for x in svg.find_all(id=True)}
             radios = q.select("input[type=radio]")
             noms = {r.get("name") for r in radios}
-            cases_ids, labels = [], []
+            cases_ids, labels, par_case = [], [], {}
             if conf.get("auto") == "miroir":
                 cibles = {r.get("data-miroir") for r in radios if r.get("data-miroir")}
                 cases_ids = [c for c in cibles if c in ids]
@@ -182,6 +196,9 @@ def main(args):
                     f.append("schéma %d : aucune case « miroir » ne désigne un texte du dessin" % i)
             else:
                 for forme, ref in (conf.get("cases") or {}).items():
+                    fs = q.find("fieldset", id=ref)
+                    rs = fs.select("input[type=radio]") if fs else [r for r in radios if r.get("name") == ref]
+                    par_case[forme] = [r.get("value") for r in rs]
                     if forme not in ids:
                         f.append("schéma %d : la case %r n'est pas une forme du dessin" % (i, forme))
                     if not q.find("fieldset", id=ref) and ref not in noms:
@@ -193,7 +210,7 @@ def main(args):
                 if r.get("value") not in labels:
                     labels.append(r.get("value"))
             if conf.get("banc"):
-                f += ["schéma %d : %s" % (i, x) for x in controler_banc(conf["banc"], set(cases_ids), labels)]
+                f += ["schéma %d : %s" % (i, x) for x in controler_banc(conf["banc"], set(cases_ids), labels, par_case if conf.get("propres") else None)]
                 j = conf["banc"].get("jumeau")
                 if j and not s.find(id=j):
                     f.append("schéma %d : le jumeau %r n'est pas dans le schéma" % (i, j))

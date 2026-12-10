@@ -37,6 +37,18 @@ _spec_lis = _iu_lis.spec_from_file_location("poser_lisibilite", next(d / "_outil
 LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(LISIBILITE)  # une régénération ne l'efface pas (n°283)
 _spec_ep = _iu_lis.spec_from_file_location("poser_epingle", next(d / "_outils" / "epingle_contexte" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "epingle_contexte" / "poser.py").is_file()))
 EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)  # l'épinglé du contexte des panneaux (n°375)
+_spec_sac = _iu_lis.spec_from_file_location("poser_schema", next(d / "_outils" / "schema_a_completer" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "schema_a_completer" / "poser.py").is_file()))
+SCHEMA = _iu_lis.module_from_spec(_spec_sac); _spec_sac.loader.exec_module(SCHEMA)  # le schéma à compléter (n°386, 10/12/2026)
+
+
+def avec_schema(contenu):
+    """Le moteur du schéma à compléter (n°386), une fois, dans une page qui en porte un ; retiré d'une page qui n'en
+    porte plus."""
+    if 'class="sac"' in contenu:
+        return SCHEMA.poser(contenu)
+    for b in SCHEMA.blocs_de(contenu):
+        contenu = contenu.replace(b + "\n", "").replace(b, "")
+    return contenu
 # la synthèse élève de chaque atelier le porte aussi, une partie par écran (26/11/2026, Pascal : « tout doit être en
 # mode mission » ; du 25 au 26/11, c'était le « mode lecture »)
 
@@ -138,6 +150,7 @@ def ecrire(chemin, contenu, mission=False, epingler=False):
         # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, décision de Pascal du 22/11/2026) ;
         # posé ici, une régénération ne l'efface pas (n°283)
         contenu = infobuller(contenu)
+        contenu = avec_schema(contenu)
         if mission:          # les pages d'atelier, les cahiers (25/11/2026), les synthèses élève (26/11/2026)
             contenu = MODE_MISSION.poser(contenu)
         contenu = LISIBILITE.poser_page(contenu, chemin)   # la lisibilité à l'écran, en dernier (n°283)
