@@ -44009,3 +44009,35 @@ Pascal a répondu **non** à l'édition des deux mots « séance 2 » du génér
 **Reste (écart connu)** : l'introduction de l'exercice b) dit encore « séance 2 » pour le diagramme pieuvre ; il est en **séance 4**. Texte engendré par
 `ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), fichier réservé par la session « FAST et algorigrammes » ;
 à corriger à sa fin, puis régénérer l'incrustation. `_outils/build_audit.py` (texte 5e_C2.2) : PR transversale. `mesurer_temps_seances` compte encore 4 séances.
+
+## 10/12/2026 (suite 4) — n°386, fin de la vague 2 : plus aucune fenêtre modale dans les ateliers d'algorigrammes (4e_C6.2 TP domotique, 3e_C6.2 atelier de Toulouse) (transversal)
+
+**Ce qui change pour l'élève.** Toucher une case en pointillés ouvrait une **fenêtre modale** (`<dialog>` et
+`showModal`, contraire à la n°188) : la page derrière s'assombrissait et le dessin disparaissait sous la palette. La
+palette s'ouvre maintenant **sous le dessin** (sous le tableau, dans le mode « Schéma → Tableau » de Toulouse), collée
+en bas de l'écran ; la case ouverte se marque en bleu et reste visible au-dessus ; Échap ou « Fermer » rend le focus à
+la case ; toucher de nouveau la case referme. Les trois algorigrammes du TP (minuterie, condition, deux tests) et les
+neuf situations de Toulouse.
+
+**Décision prise sur la carte blanche du 05/12/2026** : ces deux pages **gardent leur propre banc** au lieu de passer au
+moteur commun, contrairement à ce que prévoyait le registre. Leur banc fait déjà ce que demande la n°386 (il exécute
+l'algorigramme de l'élève et compare ses effets au besoin, sans lire les mots posés), et il fait plus : une prévision
+écrite exigée avant l'essai, l'attente de dix secondes jouée en temps réel, le score du TP et la reprise des anciennes
+sauvegardes. Le passer au moteur commun aurait retiré ces gestes. Seul le geste de la palette change.
+
+**En passant.** `3e_C6.2/atelier_toulouse_algorigrammes.html` était la seule page élève sans mode mission (refus M1 de
+`controle_mode_mission.py`) : posé (`poser.py`, un écran, aucun refus du banc générique). Le banc de `3e_C6.2` codait
+« exactement 7 » questions illustrées au QCM ; le 08/12 (e63f3627), Pascal a retiré la planche des symboles, qui
+soufflait la réponse : le QCM en a 6, ce que demande la n°345 (« au moins six »). Le banc dit maintenant « au moins 6 »,
+comme celui de `4e_C9.1` corrigé ce matin. Le QCM n'est pas touché.
+
+**Vérifié** : `tests_tp_algorigrammes_4e_C6.2.mjs` 35/35 (dont un contrôle neuf : aucune `<dialog>`, rien de modal,
+la case ouverte marquée, Échap referme et rend le focus) ; `tests_4e_C6.2.mjs` 75/75 ; `tests_3e_C6.2.py` 27/27,
+`tests_entrainement_dnb.py` 54/54 ; un essai au navigateur sur l'atelier de Toulouse à 1 280 et 390 px (aucune
+`<dialog>`, rien de modal, palette sous le dessin, focus dans la palette, Échap referme, l'étiquette se pose, rien ne
+déborde, 0 erreur) et sa capture regardée ; `banc_generique.mjs` sur les deux pages (aucun refus) ;
+`controle_page_ouverte`, `sans_modale`, `controle_jetons_couleurs`, `mode_mission/poser.py --verifier`.
+
+**Touché (n°302)** : thème 2 — `4e_C6.2/tp_algorigrammes_domotique.html` (palette, styles, focus) et son banc
+`tests_tp_algorigrammes_4e_C6.2.mjs` ; `3e_C6.2/atelier_toulouse_algorigrammes.html` (palette, mode mission posé) et
+`tests_3e_C6.2.py` ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
