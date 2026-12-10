@@ -44073,3 +44073,27 @@ qu'il donnerait l'ordre que l'élève doit trouver (n°346). Le détail est au r
 
 **Touché (n°302)** : thème 2 — `5e_C4.1` et `5e_C5.1` (légendes et corrections numérotées) ;
 `_outils/controle_correction_numerotee.py` ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 10/12/2026 (suite 6) — Les petits défauts de l'audit du 10/12 laissés à la session « FAST et algorigrammes » (thème 2)
+
+La session « Suites de l'audit du 10/12 » avait laissé ces défauts sur le relais, parce que leurs pages étaient tenues
+par la session « FAST et algorigrammes dans le schéma » (n°383). Ils sont posés :
+- **`3e_C5.1`** : « le convertisseur 12 V → 5 V (volts) » dans la légende du volet 3D (n°312 ; `controle_unites.py` ✅ sur
+  le thème 2) ;
+- **`4e_C6.1`**, billet de sortie : le programme du brasseur d'air passe en couleurs, comme dans un IDE (n°13 : mots-clés,
+  variables, nombre, états ; `controle_code_colore.mjs` ✅ sur le site, 194 listings) ;
+- **Book Train** : la carte « Prêt·e à t'entraîner » annonçait 4 questions illustrées ; le QCM en a 7 (n°54) ;
+- **`4e_C6.2`** : le lien vers le QCM de l'éclairage automatique gardait le bleu du navigateur sur fond sombre (1,66 : 1) ;
+  il prend la couleur des liens du site (n°303 ; `controle_contraste_liens.mjs` : 0 lien sous le seuil dans le dossier) ;
+- **`_outils/schema_a_completer/exemple.html`** porte la mention de licence (`controle_licence.py` : 424 pages) ;
+  l'atelier de Toulouse (`3e_C6.2`) reçoit la règle des 16 px au toucher (`controle_tactile.py` ✅).
+
+**En attente, après la fin du « Correcteur du thème 3 »** : `4e_C8.1` (lien sous le seuil), `3e_C7.1` et `5e_C7.1`
+(menus déroulants → boutons radio, n°300).
+
+**Vérifié** : les contrôles cités ; `tests_4e_C6.1-C6.3.mjs` 32/32, `tests_4e_C4.1-C4.2-C4.4_book-train.mjs` 49/49,
+`tests_3e_C5.1-C5.4.mjs` 37/37, `tests_station_3d_sos.py` 18/18 ; `banc_schema.mjs` sur l'exemple (2 schémas, 0 défaut) ;
+`controle_schema_a_completer.py` (8 schémas, 0 refus).
+
+**Touché (n°302)** : thème 2 — `3e_C5.1`, `4e_C6.1`, Book Train, `4e_C6.2` (séquence), `3e_C6.2` (atelier de Toulouse) ;
+`_outils/schema_a_completer/exemple.html` ; ce journal.

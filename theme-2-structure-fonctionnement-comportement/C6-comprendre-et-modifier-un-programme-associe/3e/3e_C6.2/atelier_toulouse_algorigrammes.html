@@ -22,6 +22,9 @@ button[aria-pressed=true],button.primary{color:white;background:var(--sea);borde
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{body{background:white;color:black}.hero{background:white;color:black;border-bottom:1px solid #111;padding:0}.hero a,.eyebrow{color:black}.frame{padding:0}.controls,.twin,.checks,.hints,.picker,.mininav{display:none!important}.grid{display:block}.card{border:0}.graph-scroll{max-height:none;overflow:visible}.graph-scroll svg{min-width:0;width:115mm;margin:auto}.edge{stroke:#333!important}.node-group text{fill:#111}.caseintro{display:block}.sheet{font-size:11pt}.print-only{display:block!important}}
 .print-only{display:none}
+
+/* iPhone, iPad : un champ de moins de 16 px fait zoomer la page au toucher (controle_tactile.py, 06/11/2026) */
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 </style><!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
