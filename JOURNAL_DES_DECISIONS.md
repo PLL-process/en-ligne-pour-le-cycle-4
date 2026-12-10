@@ -43815,6 +43815,59 @@ cahiers régénérées, `fast/Images/fast_lampadaire_a_completer.svg`, `5e_C1.2`
 téléphone, nom court d'une case, focus gardé ; `exemple.html` : règle des 16 px ; `banc_schema.mjs` : onglets ouverts) ;
 `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
 
+## 10/12/2026 (suite 2) — n°386, vague 2 : l'algorigramme du jardin (4e_C6.1) sans fenêtre modale, avec son jumeau 3D ; le moteur apprend les conditions composées (transversal)
+
+**Ce qui change pour l'élève** (`4e_C6.1`, activité 2a, « Mettre l'algorigramme à l'essai »). L'atelier du 08/12
+faisait choisir A, B et C dans une **fenêtre modale** (`<dialog>` ouvert par `showModal`, contraire à la n°188). Les
+cases se complètent maintenant dans le dessin (moteur commun, `propres` : une case ouverte n'offre que ses trois
+étiquettes) ; le banc fait tourner l'algorigramme **de l'élève** sur huit cas du cahier des charges (34, 35, 45 et 46 %,
+le matin, à midi, le soir, pompe en marche ou à l'arrêt avant l'essai) et dit ce que fait la pompe, cas par cas ; le
+jumeau est le jardin en 3D de `4e_C4.1` (l'eau tombe sur les bacs quand la pompe tourne, la terre fonce avec
+l'humidité). Dessin et banc côte à côte sur grand écran. Comme l'essai d'avant, il ne compte pas dans le score : ses
+trois groupes portent la classe `sac-groupe`, pas `qcm-groupe` (le mode mission ne les prend pas pour des questions).
+
+**Le moteur** : une condition se compose (`{"et": […]}`, `{"ou": […]}` : « H < 35 % ET (heure < 8 h OU heure > 17 h) ») ;
+une étiquette qui n'appartient pas au groupe d'une case n'y entre pas (« ne se pose pas dans cette case ») ; le contrôle
+et le banc essaient chaque case avec ses propres étiquettes. Le banc mesure le plus petit texte du dessin à 10 px
+(la règle de la chaîne, n°376), comme le moteur.
+
+**Vérifié** : `controle_schema_a_completer.py` (8 schémas, 0 refus ; le banc du jardin discrimine) ; `banc_schema.mjs`
+(8 schémas dans 7 pages, 0 défaut) ; huit cas joués à la main dans la page (avec B = « H ≥ 45 % », le cas 45 % est
+marqué ✗, les autres ✓) ; captures à 1 280 et 390 px regardées ; plus aucune `<dialog>` dans la page ;
+`banc_generique.mjs` du mode mission (aucun refus — avec des groupes `qcm-groupe`, il en voyait un : corrigé par la
+classe `sac-groupe`) ; `tests_4e_C6.1-C6.3.mjs` 32/32, `tests_regle_311_4e_C6.1.mjs` 34/34 ; `controle_squelette`,
+`controle_page_ouverte`, `eleve_qui_ne_lit_pas`, `audit_aeration --strict`.
+
+**Touché (n°302)** : thème 2 — `4e_C6.1` (le bloc de l'activité 2a, le moteur posé) ; `_outils/schema_a_completer/`
+(`schema.js`, `banc_schema.mjs`, `exemple.html`), `_outils/controle_schema_a_completer.py` ; les pages à schéma du thème 1
+et `5e_C4.1` reçoivent le bloc à jour (`poser.py`) ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 2026-12-10 (suite 5) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 est coupée en deux, la séquence passe à cinq séances (Claude, branche `fable/theme-1/shenzhen-seance2-allegee`)
+
+**Décidé (Pascal, 10/12/2026 : « 1 : 5 séances »)** : la séance 2 (2 093 mots visibles, repère de 1 200) devient deux séances.
+Coupe : **séance 2 « Recenser »** = entourer la limite, trier, le téléphone verrouillé, les quatre familles (activité 2, ~40 min,
+1 126 mots) ; **séance 3 « Le diagramme pieuvre »** = le vélo-cargo, ses exercices incrustés (activité 3, ~40 min, 1 190 mots).
+Les anciennes séances 3 et 4 deviennent **4 « Lire les formes »** et **5 « Comparer et transférer »**.
+
+**Fait** :
+1. Page : onglets `s1`…`s5`, panneaux, boutons « séance suivante », lexique (`#seance-s2`…`#seance-s5`, `vocabulaire_5e_C2.1.json`
+   régénéré par `generer_lexique.py`), titres « Activité 1 … 5 », progression « / 5 activités », tableau des tâches par séance.
+2. **Clés de validation** : les clés 3 et 4 gardent leur sens (séances 4 et 5) ; la **clé 5 est la séance 3**. Raison : une
+   validation déjà enregistrée dans un navigateur d'élève reste juste. Sauvegarde passée en **version 3** : une sauvegarde plus
+   ancienne dont l'activité 2 était validée a déjà réussi les exercices du vélo-cargo, la clé 5 est donc acquise.
+3. **Seuils** : activité 2 = au moins 6 réponses justes sur 7 (inchangé) ; activité 3 = les deux exercices du vélo-cargo
+   réussis (avant, ils étaient exigés dans l'activité 2).
+4. **Reprises espacées** des séances 3, 4 et 5 réécrites (deux questions chacune, sur des séances plus anciennes que la veille ;
+   `reprisesDonnees` et ancres mis à jour).
+5. Animations : `onglet` de chaque fiche mis à jour (frontière et interacteurs : séance 2 ; liaisons : séance 3 ; angle, pluie,
+   réparer, ergonomie : séance 4 ; Sainte-Luce, comparer : séance 5) ; blocs reposés par `poser.py`.
+6. Tests du lot adaptés, README, fiche pédagogique, manifeste, synthèse professeur, rapport de tests.
+
+**Reste (écart connu)** : « séance 2 » → « séance 3 » dans l'introduction de l'exercice b) de la séance 1, texte engendré par
+`ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), **fichier réservé** par la
+session « FAST et algorigrammes » ; à faire à la fin de cette session, puis régénérer l'incrustation. Même remarque pour
+`_outils/build_audit.py` (texte de la fiche 5e_C2.2, « séances 2 et 3 ») : fichier partagé, PR transversale.
+
 ## 10/12/2026 — Onzième clé de voûte : une animation parle, et la voix suit chaque geste (n°387, transversal, en essai)
 
 > **Règle d'or n°387 — Une animation parle, et la voix suit chaque geste.** Demande de Pascal du 10/12/2026, après

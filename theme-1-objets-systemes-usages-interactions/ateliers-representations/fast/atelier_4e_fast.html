@@ -461,6 +461,7 @@ body.ms .sac-reserve{--sac-bas:84px}
              la forme est `#<id>-cadre` si elle existe, sinon le texte. Le kit écrit déjà le choix dans le texte.
      ecrire  {"<id de case>": "<id d'un <text> du SVG>"} — où écrire l'étiquette (sinon : dans la forme, centrée).
      reutilisables  une étiquette peut servir dans plusieurs cases.
+     propres  chaque case a ses propres étiquettes (son groupe) : une case ouverte n'offre que les siennes.
      lecture (FAST) {"fu": "…", "branches": [{"ft": "…" | {"case": id}, "sols": ["…" | {"case": id}]}]} — le bouton
              « Lire mon FAST » dit le diagramme de l'élève dans les deux sens (comment ? → ; ← pourquoi ?).
      banc (algorigramme) — le jumeau numérique exécute l'algorigramme DE L'ÉLÈVE :
@@ -644,7 +645,8 @@ body.ms .sac-reserve{--sac-bas:84px}
     function peindreReserve(){
       var pris = cases.map(function(c){ return lireV(c.f); }), finies = cases.every(function(c){ return etat(c.f) === "juste"; });
       reserve.hidden = finies; if (finies) return;
-      var ordreL = visee ? etiquettes.filter(function(v){ return reutil || pris.indexOf(v) < 0; }).concat(etiquettes.filter(function(v){ return !reutil && pris.indexOf(v) >= 0; })) : etiquettes;
+      var offertes = visee && conf.propres ? valeurs(visee.f) : etiquettes;      // `propres` : une case ouverte n'offre que ses étiquettes
+      var ordreL = visee ? offertes.filter(function(v){ return reutil || pris.indexOf(v) < 0; }).concat(offertes.filter(function(v){ return !reutil && pris.indexOf(v) >= 0; })) : etiquettes;
       var labs = ordreL.map(function(v){
         /* une étiquette posée quitte la réserve ; quand une case est ouverte, toutes s'offrent (une étiquette déjà posée
            ailleurs y est déplacée) */
@@ -688,6 +690,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     }
     function poser(c, v){
       if (!c || etat(c.f) === "juste") return;
+      if (v && valeurs(c.f).indexOf(v) < 0) { dire("« " + tx(v) + " » ne se pose pas dans cette case."); return false; }
       if (!reutil && v) cases.forEach(function(o){ if (o !== c && lireV(o.f) === v && etat(o.f) !== "juste") { ecrireRadio(o.f, null); o.f.classList.remove("ms-faux"); } });
       c.f.classList.remove("ms-faux"); ecrireRadio(c.f, v); dire("");
     }
@@ -805,8 +808,10 @@ body.ms .sac-reserve{--sac-bas:84px}
         switch (c[1]) { case "<": return a < n; case "<=": case "≤": return a <= n; case ">": return a > n; case ">=": case "≥": return a >= n; case "=": case "==": return a == n; case "!=": case "≠": return a != n; }
         return false;
       }
+      /* une condition : [v, op, n], ou {et: [conditions]}, ou {ou: [conditions]} — « H < 35 ET (heure < 8 OU heure > 17) » */
+      function evalue(c, v){ if (Array.isArray(c)) return vrai(c, v); if (c && c.et) return c.et.every(function(x){ return evalue(x, v); }); if (c && c.ou) return c.ou.some(function(x){ return evalue(x, v); }); return false; }
       function condition(s, v){
-        var r = vrai(s.si, v);
+        var r = evalue(s.si, v);
         if (s.et) r = r && [].concat(Array.isArray(s.et[0]) ? s.et : [s.et]).every(function(c){ return vrai(c, v); });
         if (s.ou) r = r || s.ou.some(function(c){ return vrai(c, v); });
         return r;

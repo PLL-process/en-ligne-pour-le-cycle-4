@@ -1,7 +1,7 @@
 # Fiche pédagogique — 5e_C2.1 · C2.2 « Shenzhen : la station de vélos et tout ce qui l'entoure »
 
-**Niveau** 5e · **Thème 1** · **Durée** 4 séances de 55 min (depuis le 04/11/2026 ; 197 min annoncées pour 220 :
-séance 1 ≈ 50 min, ouverture et billet compris ; séance 2 ≈ 47 min ; séance 3 ≈ 50 min ; séance 4 ≈ 50 min, bilan compris)
+**Niveau** 5e · **Thème 1** · **Durée** 5 séances de 55 min (depuis le 10/12/2026 ; la séance 2 d'origine, trop chargée, est coupée en deux) :
+séance 1 ≈ 50 min, ouverture et billet compris ; séance 2 ≈ 38 min ; séance 3 ≈ 40 min ; séance 4 ≈ 50 min ; séance 5 ≈ 50 min, bilan compris
 **Préalable travaillé en séance 1** exprimer le besoin avec la bête à cornes (`5e_C3.3`, atelier « Le besoin ») : il prépare
 la fonction principale du diagramme pieuvre ; il n'est ni dans les étiquettes, ni dans « Je me positionne », ni dans la matrice
 **Matériel** aucun — page autonome, hors ligne, aucune donnée envoyée
@@ -13,8 +13,9 @@ Un seul geste, pris dans les deux sens : **regarder à l'extérieur de l'objet**
 | | Ce que l'élève fait | Compétence |
 |---|---|---|
 | Séance 1 | il **exprime le besoin** de la station (bête à cornes) : à qui, sur quoi, dans quel but — la fonction d'usage | préalable (5e_C3.3) |
-| Séance 2 | il **recense** ce qui entoure la station | 5e_C2.1 |
-| Séances 3 et 4 | il **remonte** des formes aux décisions prises pour ces interacteurs | 5e_C2.2 |
+| Séance 2 | il **recense** ce qui entoure la station, dans les quatre familles | 5e_C2.1 |
+| Séance 3 | il **relie** le vélo-cargo à ses interacteurs : le diagramme pieuvre | 5e_C2.1 |
+| Séances 4 et 5 | il **remonte** des formes aux décisions prises pour ces interacteurs | 5e_C2.2 |
 
 ## La situation déclenchante
 
@@ -39,7 +40,7 @@ l'objet, il est dans ce qui l'entoure.**
      les leurres « Comment fonctionne-t-il ? », « Qui l'a fabriqué ? », « De quoi est-il fait ? »,
      « Combien coûte-t-il ? » ont chacun leur retour ;
    - b) **lire la bête à cornes du vélo-cargo** (~6 min) : l'exercice 1 de l'atelier « Le besoin », incrusté
-     (le même vélo-cargo que le diagramme pieuvre de la séance 2) ;
+     (le même vélo-cargo que le diagramme pieuvre de la séance 3) ;
    - c) **remplir la bête à cornes de la station** (~12 min) : à qui ? l'usager (pièges : la ville qui paie,
      le fabricant, le vélo) ; sur quoi ? le vélo (pièges : l'usager, le trottoir, la pluie) ; le but
      (pièges : « verrouiller le vélo », fonction technique — le piège central ; la solution ; une phrase
@@ -48,22 +49,26 @@ l'objet, il est dans ce qui l'entoure.**
      vérifié sur trois critères (cases du haut remplies, verbe à l'infinitif, aucune solution), puis
      l'élève la dessine à main levée sur une feuille de brouillon et le déclare. La fiche imprimée donne un cadre vide.
 
-**Séance 2 — Recenser** (≈ 47 min)
+**Séance 2 — Recenser** (≈ 38 min)
 
 2. **Recenser les interacteurs** (5e_C2.1) — « Entoure ce qui appartient à la station » se fait à l'écran
    (huit boutons posés sur le dessin, une puce par nom sur un téléphone, un retour par élément), tri de
-   propositions, les quatre familles, puis le diagramme pieuvre du vélo-cargo (atelier incrusté).
+   propositions, les quatre familles.
 
-**Séance 3 — Lire les formes** (≈ 50 min)
+**Séance 3 — Le diagramme pieuvre** (≈ 40 min)
 
-3. **Lire une décision dans une forme** (5e_C2.2) — quatre choix de la station rattachés
+3. **Le diagramme pieuvre du vélo-cargo** (5e_C2.1) — l'atelier incrusté : classer ses interacteurs, relier ses fonctions, puis expliquer le diagramme.
+
+**Séance 4 — Lire les formes** (≈ 50 min)
+
+4. **Lire une décision dans une forme** (5e_C2.2) — quatre choix de la station rattachés
    chacun à un interacteur et à un domaine, puis le relevé écrit de l'élève.
 
-**Séance 4 — Comparer et transférer** (≈ 50 min)
+**Séance 5 — Comparer et transférer** (≈ 50 min)
 
-4. **Comparer et transférer** (5e_C2.2, ~35 min) — une seconde station qui a fait d'autres choix,
+5. **Comparer et transférer** (5e_C2.2, ~35 min) — une seconde station qui a fait d'autres choix,
    puis la transposition à Sainte-Luce.
-5. **Bilan** (~15 min) — retour sur l'hypothèse, auto-positionnement par code (5e_C2.1 et 5e_C2.2).
+6. **Bilan** (~15 min) — retour sur l'hypothèse, auto-positionnement par code (5e_C2.1 et 5e_C2.2).
 
 ## La frontière à tenir avec la 4e
 
@@ -143,8 +148,8 @@ l'exercice. Ils ne décrivent aucune station réellement installée.
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 
-- En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
+- En tête des séances 2, 3, 4 et 5 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 4 : l'activité 4 passe de 35 à 32 minutes ; les séances 2 et 3 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
+- Séance 5 : l'activité 5 passe de 35 à 32 minutes ; les séances 2 à 4 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
