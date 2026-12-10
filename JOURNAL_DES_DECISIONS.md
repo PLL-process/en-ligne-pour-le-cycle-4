@@ -43840,3 +43840,38 @@ classe `sac-groupe`) ; `tests_4e_C6.1-C6.3.mjs` 32/32, `tests_regle_311_4e_C6.1.
 **Touché (n°302)** : thème 2 — `4e_C6.1` (le bloc de l'activité 2a, le moteur posé) ; `_outils/schema_a_completer/`
 (`schema.js`, `banc_schema.mjs`, `exemple.html`), `_outils/controle_schema_a_completer.py` ; les pages à schéma du thème 1
 et `5e_C4.1` reçoivent le bloc à jour (`poser.py`) ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 10/12/2026 (suite 3) — La voix des consignes du lampadaire (5e_C4.1, 5e_C5.1), produite en session cloud ; n°386, point 4 : la mesure et son pilote (transversal)
+
+**La voix (n°379).** Pascal, le 10/12 : « termine en autonomie la voix des consignes de ces trois pages ». Les 28
+consignes de `5e_C4.1` (16) et `5e_C5.1` (12) ont leur bouton 🔊 et leurs fichiers `voix/<id>.ogg` et `.mp3`, dits par
+Piper avec le modèle SIWIS medium. Le modèle ne se prenait que sur le PC de Pascal (huggingface.co fermé aux sessions
+cloud) : sa redistribution par k2-fsa/sherpa-onnx est publiée sur GitHub, et son empreinte (b015076c…) est déjà dans la
+liste des modèles acceptés de `voix.py` (05/12) — même voix, mêmes réglages, même chaîne audio. Les prises sont
+marquées « à écouter » dans `voix/consignes.json`, jusqu'à l'écoute de Pascal. **`5e_C6.1` attend** : sa séance 2 est
+tenue par « Lampadaire Pascal (08/12) », et la voix pose un bouton dans chaque consigne de la page ; elle se fera après
+la fin de cette session.
+
+**Point 4 de la clé n°386 — une question retrouve sa correction par son numéro.** Mesure :
+`_outils/controle_correction_numerotee.py` (une activité qui pose au moins deux questions à choix et porte une
+correction repliée : chaque légende commence par un numéro, la correction cite chacun). Départ : 160 activités sur 163
+du site sans ces numéros ; 18 sur 18 dans la famille du lampadaire. Pilote : `5e_C4.1`, activité 7 (la sonnette du
+portail) — questions numérotées de 1 à 6, la correction de 1 à 6, dans le même ordre.
+
+**Décision prise sur la carte blanche du 05/12/2026** : la mesure reste un relevé (sortie 0 sans `--strict`) tant que
+les vagues ne sont pas passées ; numéroter une légende est mécanique, mais renuméroter une correction demande de la
+relire (ses lignes ne suivent pas toujours l'ordre des questions), donc séquence par séquence.
+
+**Vérifié** : `controle_voix_consignes.py` (28/28 consignes, 0 bouton sans fichier, 0 lecture automatique) ;
+`controle_correction_numerotee.py` (l'activité 7 sort de la liste ; 13 activités restent dans les deux pages) ;
+`tests_5e_C4.1-C4.8_sequence.mjs` 71/71, `tests_regle_311_5e_C4.1.mjs` 34/34, `tests_cle378_5e_C4.1.py` 9/9,
+`tests_5e_C5.1-C5.3.mjs` 36/36, `tests_regle_311_5e_C5.1.mjs` 34/34, `tests_cle378_5e_C5.1.py` 11/11 ;
+`controle_squelette`, `controle_page_ouverte`, `eleve_qui_ne_lit_pas`, `controle_schema_a_completer`,
+`audit_aeration --strict`, `controle_jetons_couleurs` sur les deux pages ; `controle_mode_mission.py` sur le site (263
+pages sur 264 ; le seul refus, `3e_C6.2/atelier_toulouse_algorigrammes.html` sans mode mission, est antérieur et entre
+dans la vague 2 de la n°386). **Non exécuté** : l'écoute des prises (à Pascal).
+
+**Touché (n°302)** : thème 2 — `5e_C4.1` et `5e_C5.1` (bloc du lecteur de voix, boutons 🔊, dossiers `voix/` ; activité 7
+de `5e_C4.1` numérotée) ; `_outils/controle_correction_numerotee.py` (créé), `_outils/voix_consignes/generer.py` (son
+en-tête : la production en session cloud), le skill `voix-consignes` ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md`,
+`docs/chantiers/SUIVI_CLE_378.md` ; ce journal.
