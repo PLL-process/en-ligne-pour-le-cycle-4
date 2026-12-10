@@ -134,7 +134,7 @@ with sync_playwright() as p:
       "0 / 5" in pg.inner_text("#progTxt"))
 
     # activité 2 (l'ancienne activité 1, en séance 2 depuis le 04/11/2026) : le verrou de production
-    pg.click("#tab-s2")
+    pg.click("#tab-s3")
     pg.wait_for_timeout(120)
     pg.evaluate("['a1_1','a1_2','a1_3','a1_4','a1_5','a1_6','a1_7']"
                 ".forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
@@ -143,7 +143,7 @@ with sync_playwright() as p:
     t("activité 2 : sept réponses justes valident le recensement", "7 / 7" in pg.inner_text("#fb2"), pg.inner_text("#fb2")[:40])
     t("progression : 1 / 5 après l'activité 2", "1 / 5" in pg.inner_text("#progTxt"))
     # activité 3 (séance 3, 10/12/2026) : le diagramme pieuvre du vélo-cargo — clé de validation 5
-    pg.click("#tab-s3")
+    pg.click("#tab-s4")
     pg.wait_for_timeout(120)
     pg.click('[data-check="5"]')
     pg.wait_for_timeout(120)
@@ -183,7 +183,7 @@ with sync_playwright() as p:
     t("progression mise à jour", "2 / 5" in pg.inner_text("#progTxt"))
 
     # activité 4 (séance 4, ex-3) — clé de validation 3
-    pg.click("#tab-s4")
+    pg.click("#tab-s5")
     pg.wait_for_timeout(120)
     pg.evaluate("['a2_1','a2_2','a2_3','a2_4','a2_5','a2_6','a2_7','a2_8']"
                 ".forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
@@ -203,7 +203,7 @@ with sync_playwright() as p:
       "8 / 8" in pg.inner_text("#fb3"))
 
     # activité 5 (séance 5, ex-4) + transfert — clé de validation 4
-    pg.click("#tab-s5")
+    pg.click("#tab-s6")
     pg.wait_for_timeout(120)
     pg.evaluate("['a3_1','a3_2','a3_3','a3_4']"
                 ".forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
@@ -229,7 +229,7 @@ with sync_playwright() as p:
     pg.click("#tab-s1")
     pg.fill("#hyp1", "l'usager, le vélo et la pluie")
     pg.wait_for_timeout(150)
-    pg.click("#tab-s5")
+    pg.click("#tab-s6")
     pg.wait_for_timeout(120)
     t("l'hypothèse de départ est rappelée au bilan",
       "l'usager, le vélo et la pluie" in pg.inner_text("#rappelHyp"))
@@ -258,24 +258,24 @@ with sync_playwright() as p:
 
     # — les quatre séances —
     onglets = pg.eval_on_selector_all(".seance-tab", "l=>l.map(e=>e.dataset.panel+'|'+e.textContent)")
-    t("cinq séances : cinq onglets, la séance 1 est « Le besoin : la bête à cornes »",
-      [o.split("|")[0] for o in onglets] == ["s1", "s2", "s3", "s4", "s5"] and "bête à cornes" in onglets[0], str(onglets))
-    t("cinq séances : chaque panneau a sa question de la séance et son lien vers les mots de la séance",
-      pg.evaluate("['s1','s2','s3','s4','s5'].every(s=>{const p=document.getElementById(s);"
+    t("six séances : six onglets, la séance 1 est « Le besoin : les trois questions », la séance 2 « Remplir la bête à cornes »",
+      [o.split("|")[0] for o in onglets] == ["s1", "s2", "s3", "s4", "s5", "s6"] and "trois questions" in onglets[0] and "bête à cornes" in onglets[1], str(onglets))
+    t("six séances : chaque panneau a sa question de la séance et son lien vers les mots de la séance",
+      pg.evaluate("['s2','s3','s4','s5','s6'].every(s=>{const p=document.getElementById(s);"
                   "return p.querySelector('.question-seance') && p.querySelector('.mots-seance a[href=\"lexique_5e_C2.1.html#seance-'+s+'\"]');})"))
-    t("cinq séances : chaque séance mène à la suivante, la dernière porte la clôture",
-      pg.evaluate("['s1','s2','s3','s4'].every((s,i)=>document.querySelector('#'+s+' .vers-seance[data-vers=\"s'+(i+2)+'\"]'))"
-                  "&& !document.querySelector('#s5 .vers-seance') && !!document.querySelector('#s5 #pos1')"))
-    t("cinq séances : les titres des activités sont numérotés de 1 à 5, dans l'ordre des séances",
-      pg.evaluate("['s1','s2','s3','s4','s5'].every((s,i)=>[...document.querySelectorAll('#'+s+' h2')].some(h=>h.textContent.includes('Activité '+(i+1)+' —')))"))
+    t("six séances : chaque séance mène à la suivante, la dernière porte la clôture",
+      pg.evaluate("['s1','s2','s3','s4','s5'].every((s,i)=>document.querySelector('#'+s+' .vers-seance[data-vers=\"s'+(i+2)+'\"]'))"
+                  "&& !document.querySelector('#s6 .vers-seance') && !!document.querySelector('#s6 #pos1')"))
+    t("six séances : les titres des activités sont numérotés de 1 à 5 ; l'activité 1 court sur les séances 1 et 2",
+      pg.evaluate("[['s1',1],['s2',1],['s3',2],['s4',3],['s5',4],['s6',5]].every(([s,n])=>[...document.querySelectorAll('#'+s+' h2')].some(h=>h.textContent.includes('Activité '+n+' ')))"))
     t("aucun identifiant de champ ancien n'a changé (a1_*, a2_*, a3_*, be_*, hyp1, bilan, positionnement)",
       pg.evaluate("['be_1','be_2','be_3','hyp1','a1_1','a1_7','a2_1','a2_8','a2_choix','a3_1','a3_4','a3_transf','hyp_retour','bilan1','bilan2','pos1','pos2','bonusRep']"
                   ".every(i=>document.getElementById(i))"))
     t("séance 1 : le billet d'entrée reste en tête, avant l'activité 1",
       pg.evaluate("(()=>{const s=document.getElementById('s1'), b=s.querySelector('#be_1'), a=s.querySelector('#activite-bac');"
                   "return b && a && (b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);})()"))
-    t("le bandeau des tâches de la séance 1 annonce la bête à cornes",
-      "bête à cornes" in pg.inner_text("#tachesBandeau").lower())
+    t("le bandeau des tâches de la séance 1 annonce les trois questions",
+      "trois questions" in pg.inner_text("#tachesBandeau").lower())
 
     # — point 1 : la fonction d'usage est nommée —
     # (14/11/2026) la note se replie après le billet : elle donnait la réponse avant que l'élève réponde
@@ -385,10 +385,12 @@ with sync_playwright() as p:
       and "La bête à cornes (méthode APTE" in ref["titre"] and "APplication aux Techniques d'Entreprise" in ref["titre"]
       and ref["apres"] and ref["avant"], str(ref)[:200])
 
+    # — séance 2 (10/12/2026) : b), c), d) et la validation de l'activité 1 —
+    pg.click("#tab-s2"); pg.wait_for_timeout(150)
     # — b) l'exercice du vélo-cargo, incrusté depuis l'atelier « Le besoin » —
     t("b) l'exercice « Lire la bête à cornes du vélo-cargo » est incrusté entre a) et c)",
       pg.evaluate("(()=>{const e=document.getElementById('bc_5e_e1'), a=document.getElementById('bac_a'), c=document.getElementById('bac_c');"
-                  "return !!e && e.closest('#s1') && (a.compareDocumentPosition(e) & 4) && (e.compareDocumentPosition(c) & 4);})()"))
+                  "return !!e && e.closest('#s2') && (a.compareDocumentPosition(e) & 4) && (e.compareDocumentPosition(c) & 4);})()"))
     # « séance 2 » → « séance 3 » dans le générateur de l'incrustation : à faire à la fin de la session « schéma à compléter »,
     # qui tient ce fichier (relais, 10/12/2026). En attendant, le test ne vérifie que la continuité.
     t("b) l'introduction dit la continuité : le même vélo-cargo, son diagramme pieuvre en séance suivante",
@@ -420,7 +422,7 @@ with sync_playwright() as p:
       "fonction technique" in pg.inner_text("#bac_c_but_verdict") and "fonction d'usage" in pg.inner_text("#bac_c_but_verdict"))
     t("c) l'encadré À retenir dit la fonction d'usage, mot pour mot",
       "écrite avec un verbe à l'infinitif et sans solution, est la fonction d'usage de l'objet : le service qu'il rend à l'usager"
-      in pg.inner_text("#activite-bac").replace(" ", " "))
+      in pg.inner_text("#activite-bac-suite").replace(" ", " "))
     pg.select_option("#bac_c_qui", "usager"); pg.select_option("#bac_c_quoi", "velo"); pg.select_option("#bac_c_but", "service")
     pg.click('[data-bac="c"]')
     t("c) la bête à cornes de la station juste : 3 / 3", pg.inner_text("#bac_c_retour").startswith("✔ 3 / 3"))
@@ -457,7 +459,7 @@ with sync_playwright() as p:
       and [tuple(x) for x in pg.evaluate(JS_GABARIT, "bac_d")["e"]] == GABARIT["ellipse"])
     pg.fill("#bac_d_quoi", "ses livres et ses cahiers")
     t("d) la consigne dit où dessiner : « Dessine-la à main levée sur une feuille de brouillon » (l'élève n'a pas de cahier, 17/11/2026)",
-      "Dessine-la à main levée sur une feuille de brouillon" in pg.inner_text("#activite-bac"))
+      "Dessine-la à main levée sur une feuille de brouillon" in pg.inner_text("#activite-bac-suite"))
     pg.click('[data-check="1"]')
     pg.wait_for_timeout(100)
     t("activité 1 : non validée tant que le vélo-cargo (b) n'est pas réussi et le dessin pas déclaré",
@@ -472,10 +474,10 @@ with sync_playwright() as p:
     pg.wait_for_timeout(100)
     t("activité 1 : validée (15 / 15) quand a) (questions et mots), b), c), d) sont justes et le dessin déclaré",
       pg.inner_text("#fb1").startswith("15 / 15") and pg.evaluate("!!window.__valid[1]"), pg.inner_text("#fb1")[:40])
-    t("progression : 1 / 5, et la coche de la séance 1", "1 / 5" in pg.inner_text("#progTxt") and "✔" in pg.inner_text("#done-s1"))
+    t("progression : 1 / 5, et la coche de la séance 2 (activité 1 validée à la fin de la séance 2)", "1 / 5" in pg.inner_text("#progTxt") and "✔" in pg.inner_text("#done-s2"))
 
     # — « Entoure » à l'écran —
-    pg.click("#tab-s2")
+    pg.click("#tab-s3")
     pg.wait_for_timeout(150)
     btns = pg.eval_on_selector_all(".ent-btn", "l=>l.map(b=>[b.dataset.el,b.getAttribute('aria-pressed'),b.getBoundingClientRect().height,b.getBoundingClientRect().width])")
     t("entourer : huit boutons, un par nom de la figure, tous « non entourés » au départ",
@@ -516,7 +518,7 @@ with sync_playwright() as p:
       pg.eval_on_selector_all(".ent-btn .ent-marque", "l=>l.length") == 8)
     pg.reload()
     pg.wait_for_timeout(400)
-    pg.click("#tab-s2")
+    pg.click("#tab-s3")
     t("entourer : ce qui est entouré et le retour reviennent après un rechargement",
       pg.get_attribute('.ent-btn[data-el="velo"]', "aria-pressed") == "true" and pg.inner_text("#ent_retour").startswith("4 / 8"))
     t("après rechargement : les menus, le miroir et la case du cahier de la séance 1 sont restaurés",
@@ -540,17 +542,26 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     t("sauvegarde d'avant le 04/11/2026 : ses trois validations passent aux activités 2, 4 et 5, et le pieuvre (activité 3) est acquis avec l'activité 2 (4 / 5)",
       "4 / 5" in pg.inner_text("#progTxt") and pg.evaluate("!window.__valid[1] && window.__valid[2] && window.__valid[4] && window.__valid[5]")
-      and pg.inner_text("#done-s1") == "" and "✔" in pg.inner_text("#done-s5") and "✔" in pg.inner_text("#done-s3"))
+      and pg.inner_text("#done-s2") == "" and "✔" in pg.inner_text("#done-s6") and "✔" in pg.inner_text("#done-s4") and "✔" in pg.inner_text("#done-s3"))
 
     # — 390 px : rien ne déborde, les noms restent atteignables —
     ptl = b.new_page(viewport={"width": 390, "height": 844})
     ptl.goto(SEQ); ptl.evaluate("localStorage.clear()"); ptl.reload(); ptl.wait_for_timeout(300)
     t("390 px, séance 1 : aucun défilement de côté", ptl.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
-    t("390 px : la bête à cornes reste le gabarit, entier, dans l'écran (a, c, d)",
-      ptl.evaluate("['bac_a','bac_c','bac_d'].every(id=>{const r=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
+    t("390 px : la bête à cornes reste le gabarit, entier, dans l'écran (a)",
+      ptl.evaluate("['bac_a'].every(id=>{const r=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
                    "return r.left>=0 && r.right<=innerWidth && Math.abs(r.width/r.height-960/570)<0.02;})"))
     t("390 px : les menus et les champs passent sous le dessin, chacun avec sa question visible, en cibles de 44 px",
-      ptl.evaluate("['bac_a','bac_c','bac_d'].every(id=>{const s=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
+      ptl.evaluate("['bac_a'].every(id=>{const s=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
+                   "return [...document.querySelectorAll('#'+id+' .bac-ctrl')].every(c=>{const r=c.getBoundingClientRect(), e=c.querySelector('.bac-etiquette'),"
+                   "m=c.querySelector('.menu-case,input,textarea').getBoundingClientRect();"
+                   "return r.top>=s.bottom-1 && e.getBoundingClientRect().width>40 && m.height>=44 && m.right<=innerWidth;});})"))
+    ptl.click("#tab-s2"); ptl.wait_for_timeout(150)
+    t("390 px : la bête à cornes reste le gabarit, entier, dans l'écran (c, d), séance 2",
+      ptl.evaluate("['bac_c','bac_d'].every(id=>{const r=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
+                   "return r.left>=0 && r.right<=innerWidth && Math.abs(r.width/r.height-960/570)<0.02;})"))
+    t("390 px : les menus et les champs passent sous le dessin, chacun avec sa question visible, en cibles de 44 px",
+      ptl.evaluate("['bac_c','bac_d'].every(id=>{const s=document.querySelector('#'+id+' .bac-svg').getBoundingClientRect();"
                    "return [...document.querySelectorAll('#'+id+' .bac-ctrl')].every(c=>{const r=c.getBoundingClientRect(), e=c.querySelector('.bac-etiquette'),"
                    "m=c.querySelector('.menu-case,input,textarea').getBoundingClientRect();"
                    "return r.top>=s.bottom-1 && e.getBoundingClientRect().width>40 && m.height>=44 && m.right<=innerWidth;});})"))
@@ -559,7 +570,7 @@ with sync_playwright() as p:
       ptl.evaluate(JS_MIROIR, "bac_c_qui") == "l'usager, cycliste abonné ou touriste"
       and ptl.evaluate("getComputedStyle(document.querySelector('.bac-miroir[data-pour=\"bac_c_qui\"]')).display") != "none")
     ptl.select_option("#bac_c_qui", "")
-    ptl.click("#tab-s2"); ptl.wait_for_timeout(150)
+    ptl.click("#tab-s3"); ptl.wait_for_timeout(150)
     t("390 px, séance 2 : aucun défilement de côté", ptl.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0)
     rang = ptl.evaluate("(()=>{const r=document.querySelector('#entourer img').getBoundingClientRect();"
                         "return [...document.querySelectorAll('.ent-btn')].every(b=>{const q=b.getBoundingClientRect();"
@@ -575,32 +586,39 @@ with sync_playwright() as p:
       ptl.is_visible("#entourer figcaption .pp-papier") and not ptl.is_visible("#entourer figcaption .pp-ecran")
       and not ptl.is_visible(".ent-boutons") and not ptl.is_visible(".ent-traits") and ptl.is_visible("#entourer img"))
     ptl.emulate_media(media="screen")
-    ptl.click("#tab-s1"); ptl.wait_for_timeout(100)
+    ptl.click("#tab-s2"); ptl.wait_for_timeout(100)
     ptl.evaluate("window.dispatchEvent(new Event('beforeprint'))")
     ptl.emulate_media(media="print")
-    t("impression de la séance 1 : un cadre vide pour dessiner sa bête à cornes, sans les champs de l'écran",
+    t("impression de la séance 2 : un cadre vide pour dessiner sa bête à cornes, sans les champs de l'écran",
       ptl.is_visible(".bac-cadre") and not ptl.is_visible("#bac_d_objet") and not ptl.is_visible("#bac_d"))
-    t("impression de la séance 1 : a) donne la liste des sept questions, et une ligne pointillée à la place de chaque question",
-      ptl.is_visible(".bac-liste") and not ptl.is_visible("#bac_a .bac-ctrl")
-      and ptl.evaluate("[...document.querySelectorAll('#bac_a .bac-pointilles')].filter(l=>getComputedStyle(l).display!=='none').length") == 6)
-    t("impression de la séance 1 : c) imprime ses propositions en cases à cocher, à côté du dessin, sous leur question",
+    t("impression de la séance 2 : c) imprime ses propositions en cases à cocher, à côté du dessin, sous leur question",
       ptl.eval_on_selector_all("#bac_c .pp-choix .pp-case", "l=>l.filter(e=>e.offsetParent).length") == 13
       and ptl.evaluate("document.querySelector('#bac_c .bac-ctrl').getBoundingClientRect().left >= document.querySelector('#bac_c .bac-svg').getBoundingClientRect().right"))
-    t("impression de la séance 1 : le gabarit en noir sur blanc (contours noirs, corne et flèche gris foncé), jamais coupé",
+    t("impression de la séance 2 : le gabarit en noir sur blanc (contours noirs, corne et flèche gris foncé), jamais coupé",
       ptl.evaluate("getComputedStyle(document.querySelector('#bac_c .bac-contour')).stroke") == "rgb(0, 0, 0)"
       and ptl.evaluate("getComputedStyle(document.querySelector('#bac_c .bac-trait')).stroke") == "rgb(64, 64, 64)"
       and ptl.evaluate("[...document.querySelectorAll('.bac')].every(b=>getComputedStyle(b).breakInside==='avoid')"))
+    ptl.emulate_media(media="screen")
+    ptl.click("#tab-s1"); ptl.wait_for_timeout(100)
+    ptl.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+    ptl.emulate_media(media="print")
+    t("impression de la séance 1 : a) donne la liste des sept questions, et une ligne pointillée à la place de chaque question",
+      ptl.is_visible(".bac-liste") and not ptl.is_visible("#bac_a .bac-ctrl")
+      and ptl.evaluate("[...document.querySelectorAll('#bac_a .bac-pointilles')].filter(l=>getComputedStyle(l).display!=='none').length") == 6)
     ptl.close()
 
     # — le lexique : une section par séance ; la bête à cornes, le besoin, la fonction d'usage en séance 1 —
     pg.goto(pathlib.Path("lexique_5e_C2.1.html").resolve().as_uri())
     s1 = pg.inner_text("#seance-s1")
-    t("lexique : une section par séance, jusqu'à #seance-s4",
-      all(pg.query_selector("#seance-s%d" % i) for i in (1, 2, 3, 4)))
-    t("lexique, séance 1 : besoin, bête à cornes, fonction d'usage, en français et en anglais",
-      all(m in s1 for m in ("besoin", "bête à cornes", "fonction d'usage", "need", "use function")))
-    t("lexique, séance 1 : la fonction d'usage avec la définition des ateliers",
-      "Ce à quoi sert l'objet, pour la personne qui l'utilise. Elle s'écrit avec un verbe à l'infinitif" in s1)
+    s2 = pg.inner_text("#seance-s2")
+    t("lexique : une section par séance, jusqu'à #seance-s6",
+      all(pg.query_selector("#seance-s%d" % i) for i in (1, 2, 3, 4, 5, 6)))
+    t("lexique, séance 1 : besoin, bête à cornes, matière d'œuvre, en français et en anglais",
+      all(m in s1 for m in ("besoin", "bête à cornes", "matière d'œuvre", "need")))
+    t("lexique, séance 2 : la fonction d'usage, en français et en anglais",
+      all(m in s2 for m in ("fonction d'usage", "use function")))
+    t("lexique, séance 2 : la fonction d'usage avec la définition des ateliers",
+      "Ce à quoi sert l'objet, pour la personne qui l'utilise. Elle s'écrit avec un verbe à l'infinitif" in s2)
 
     # — le QCM : les trois questions de la bête à cornes —
     pg.goto(QCM)
