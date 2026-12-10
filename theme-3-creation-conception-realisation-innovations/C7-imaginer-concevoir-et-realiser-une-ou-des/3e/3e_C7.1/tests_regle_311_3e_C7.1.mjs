@@ -5,7 +5,7 @@
    la progression et « 🗺 Où j'en suis » servent à chaque séance ; ils restent hors du volet. Le simulateur thermique ne sert qu'à
    la séance 1 (activités 0 et 2) : il reste dans son activité.
    « 🗺 Où j'en suis » (consigne de la vague) : ouvert à la séance 1, replié dès la séance 2 derrière une ligne qui garde
-   l'information (« 2 / 8 activités validées »), rouvert d'un clic ou au clavier ; sans JavaScript, ouvert. Le banc mesure aussi
+   l'information (« 2 / 9 activités validées »), rouvert d'un clic ou au clavier ; sans JavaScript, ouvert. Le banc mesure aussi
    le premier écran de la séance 2 : à 1280 px, les onglets et l'en-tête de la séance ; à 390 px, la position des onglets.
    Le lien direct #activite-7 (séance 4 depuis le 15/11/2026) ouvre la séance 4, ouverture repliée.
    Usage : node tests_regle_311_3e_C7.1.mjs [--captures <dossier>] */
@@ -59,7 +59,7 @@ const URL0 = pathToFileURL(path.join(import.meta.dirname, PAGE)).href;
     p.on('pageerror', (e) => err.push(String(e).slice(0, 80)));
     await p.goto(URL0); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(150);
     let e = await lire(p);
-    t(e.open && e.liste && /0 \/ 8 activités validées/.test(e.resume), `${w} px : séance 1, « Où j'en suis » ouvert, la liste à l'écran (« ${e.resume} »)`);
+    t(e.open && e.liste && /0 \/ 9 activités validées/.test(e.resume), `${w} px : séance 1, « Où j'en suis » ouvert, la liste à l'écran (« ${e.resume} »)`);
     // une activité validée : la ligne de résumé suit la liste
     await p.selectOption('#a0q1', '28 °C'); await p.selectOption('#a0q2', "s'éteint aussitôt");
     await p.evaluate(() => { window.__exp.simMontee = true; window.__exp.simDescente = true; });
@@ -67,7 +67,7 @@ const URL0 = pathToFileURL(path.join(import.meta.dirname, PAGE)).href;
     await p.click('.seance-tab[data-panel="s2"]'); await p.waitForTimeout(150);
     await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(80);
     e = await lire(p);
-    t(!e.open && !e.liste && /1 \/ 8 activités validées/.test(e.resume) && e.ligneUnique && e.haut >= 44,
+    t(!e.open && !e.liste && /1 \/ 9 activités validées/.test(e.resume) && e.ligneUnique && e.haut >= 44,
       `${w} px : séance 2, « Où j'en suis » replié sur une ligne de ${e.haut} px qui garde l'information (« ${e.resume} »)`);
     if (w === 1280) t(e.tabsBas < e.ecran && e.teteHaut < e.ecran, `1280 px : séance 2, les onglets (bas à ${e.tabsBas} px) et l'en-tête de la séance (haut à ${e.teteHaut} px) dans le premier écran (${e.ecran} px)`);
     else console.log(`ℹ️ 390 px : séance 2, le bas des onglets est à ${e.tabsBas} px, l'en-tête de la séance à ${e.teteHaut} px, pour un écran de ${e.ecran} px — ${e.tabsBas <= e.ecran ? 'les onglets sont dans le premier écran' : 'les onglets passent sous le premier écran'}`);
@@ -81,7 +81,7 @@ const URL0 = pathToFileURL(path.join(import.meta.dirname, PAGE)).href;
     t((await lire(p)).open, `${w} px : retour à la séance 1 : « Où j'en suis » de nouveau ouvert`);
     await p.click('.seance-tab[data-panel="s3"]'); await p.reload(); await p.waitForTimeout(250);
     e = await lire(p);
-    t(!e.open && /1 \/ 8/.test(e.resume), `${w} px : après rechargement (séance 3 mémorisée), replié, et il garde son compte`);
+    t(!e.open && /1 \/ 9/.test(e.resume), `${w} px : après rechargement (séance 3 mémorisée), replié, et il garde son compte`);
     t(err.length === 0, `${w} px : aucune erreur JS ${err.join(' | ')}`);
     await p.close();
   }

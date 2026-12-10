@@ -2816,7 +2816,10 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 /* Lecteur pas à pas commun (règles d'or n°119 et n°305). Source unique : _outils/lecteur_pas_a_pas/lecteur.js,
    posé dans chaque page par _outils/lecteur_pas_a_pas/poser.py — ne pas le modifier dans une page.
    La page garde son dessin et ses scènes ; le lecteur fait le reste : étapes, chapitres, voix, déroulé,
-   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève. */
+   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève (le navigateur
+   l'interdit d'ailleurs) ; dès ce premier geste, la voix de l'étape montrée se joue sans second clic, et elle suit
+   chaque geste suivant (Suivant, Précédent, chapitre, début) : règle d'or n°387, VOIX-AU-GESTE.
+   Un second geste l'arrête : « Écouter » devient « Arrêter la voix », et Échap coupe aussi (WCAG 1.4.2). */
 (function(){
   "use strict";
   if (window.LecteurPasAPas) return;
@@ -2904,6 +2907,11 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     // ── La voix : les fichiers de la séance (synthèse neuronale hors ligne, jamais le réseau) ; en secours, ──
     // ── une voix française LOCALE du système (jamais une voix en ligne). ──
     var regarde = false, minuterie = null, jeton = 0, lecteur = null, ext = "";
+    var parle = false, libEcouter = bEcouter ? bEcouter.textContent : "";
+    function etatVoix(p){
+      parle = p;
+      if (bEcouter && !regarde) bEcouter.textContent = p ? "⏹ Arrêter la voix" : libEcouter;
+    }
     if (o.voix) {
       lecteur = new Audio();
       try { ext = lecteur.canPlayType('audio/ogg; codecs="opus"') ? "ogg" : (lecteur.canPlayType("audio/mpeg") ? "mp3" : ""); }
@@ -2925,17 +2933,18 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
       synth.cancel();
       var u = new SpeechSynthesisUtterance(brut(i)), fait = false, secours;
       u.voice = voix; u.lang = voix.lang; u.rate = .95;
-      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); etatVoix(false); if (finir) finir(); }
       u.onend = f; u.onerror = f;
       secours = setTimeout(f, duree(i) * 2 + 2000);
       synth.speak(u);
     }
     function parler(i, finir){
       lecteurs.forEach(function(l){ if (l !== moi) l.arreter(); });
+      etatVoix(true);
       if (!son) { parlerSynth(i, finir); return; }
       var j = ++jeton, fait = false, secours;
       if (synth) synth.cancel();
-      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); etatVoix(false); if (finir) finir(); }
       function bascule(){
         if (fait || j !== jeton) return;
         fait = true; clearTimeout(secours); lecteur.pause();
@@ -2953,7 +2962,11 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
       if (lecteur) lecteur.pause();
       if (synth) synth.cancel();
       if (bRegarder) bRegarder.textContent = "▶ Regarder";
+      etatVoix(false);
     }
+    // VOIX-AU-GESTE (règle n°387) : l'élève change d'étape, la voix de cette étape se joue tout de suite.
+    // Seulement avec les fichiers de la séance : jamais la voix du navigateur sans que l'élève l'ait demandée.
+    function auGeste(){ if (son && o.voixAuGeste !== false) parler(scene); }
     function derouler(){
       if (!regarde) return;
       parler(scene, function(){
@@ -2967,12 +2980,14 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
       if (scene === N) montrer(1);
       regarde = true; if (bRegarder) bRegarder.textContent = "⏸ Pause"; derouler();
     }
-    if (prec) prec.addEventListener("click", function(){ arreter(); montrer(scene - 1); });
-    if (suiv) suiv.addEventListener("click", function(){ arreter(); montrer(scene + 1); });
-    if (zero) zero.addEventListener("click", function(){ arreter(); montrer(1); if (suiv) suiv.focus(); });
+    if (prec) prec.addEventListener("click", function(){ arreter(); if (montrer(scene - 1)) auGeste(); });
+    if (suiv) suiv.addEventListener("click", function(){ arreter(); if (montrer(scene + 1)) auGeste(); });
+    if (zero) zero.addEventListener("click", function(){ arreter(); if (montrer(1)) auGeste(); if (suiv) suiv.focus(); });
     if (bRegarder) bRegarder.addEventListener("click", function(){ if (regarde) arreter(); else demarrer(); });
-    if (bEcouter) bEcouter.addEventListener("click", function(){ arreter(); parler(scene); });
-    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); montrer(+b.getAttribute("data-aller")); }); });
+    if (bEcouter) bEcouter.addEventListener("click", function(){ if (parle && !regarde) { arreter(); return; } arreter(); parler(scene); });
+    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); if (montrer(+b.getAttribute("data-aller"))) auGeste(); }); });
+    bloc.addEventListener("keydown", function(e){ if (e.key === "Escape" && (parle || regarde)) arreter(); });
+    if (son && o.voixAuGeste !== false) bloc.setAttribute("data-lpp-voix-geste", "oui");
     if (bOuvrir && panneau) bOuvrir.addEventListener("click", function(){
       var ouvrir = panneau.hidden;
       panneau.hidden = !ouvrir;
