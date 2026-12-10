@@ -674,3 +674,9 @@ d'or »), mis en œuvre sur la carte blanche de Pascal du 05/12/2026.
 
 Aucun modèle tiers, aucune capture d'Onshape (la page le dit : « ce n'est pas une capture d'Onshape »). Le moteur 3D
 (three.js 0.187.0, licence MIT) est commun au site : `_ressources-communes/objet3d/`.
+
+## Ajout du 10/12/2026 — schéma de la casquette (TP de 3e, palier 8)
+
+| Fichier | Nature | Auteur | Licence | Où |
+|---|---|---|---|---|
+| `Images/tp3e_casquette_coupe.svg` | Schéma en coupe, dessiné à la main en SVG pour la correction du palier « À toi — la casquette anti-pluie » : débord de 5 mm, retour de 2 mm, nervure dans la gorge. Ce n'est pas une capture d'Onshape. | Pascal Gouacide (dessin produit avec Claude) | CC BY-NC-SA 4.0, comme le site | `tp_3e_boitier_etanche.html`, correction du palier 8 |

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+  <title id="t">La casquette du couvercle, vue en coupe</title>
+  <desc id="d">Coupe du bord du boîtier. Le couvercle déborde de la paroi de 5 millimètres au moins. Au bout du débord, un retour descend de 2 millimètres au moins : la goutte de pluie y tombe, loin de la paroi et du joint. La nervure du couvercle reste dans la gorge de la paroi.</desc>
+  <defs>
+    <marker id="fl" viewBox="0 0 9 7" markerWidth="11.7" markerHeight="9.1" markerUnits="userSpaceOnUse" refX="8" refY="3.5" orient="auto"><path d="M0 0 9 3.5 0 7z" fill="#1565c0"/></marker>
+    <marker id="ct" viewBox="0 0 9 7" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" refX="8" refY="3.5" orient="auto-start-reverse"><path d="M0 0 9 3.5 0 7z" fill="#0b2545"/></marker>
+  </defs>
+  <rect x="1" y="1" width="558" height="358" rx="14" fill="#f6f8fc" stroke="#c5d0e3" stroke-width="2"/>
+
+  <!-- la paroi de la boîte, avec sa gorge (2 mm d'épaisseur, gorge de 1 mm sur 1,5 mm) -->
+  <path d="M170 200 180 200 180 230 200 230 200 200 210 200 210 330 170 330z" fill="#b9cbe6" stroke="#1b3a6b" stroke-width="2" stroke-linejoin="round"/>
+  <text x="120" y="290" font-size="15" fill="#0b2545" text-anchor="middle">paroi de</text>
+  <text x="120" y="309" font-size="15" fill="#0b2545" text-anchor="middle">la boîte</text>
+  <line x1="150" y1="294" x2="168" y2="294" stroke="#0b2545" stroke-width="1.3"/>
+
+  <!-- le couvercle : plaque de 3 mm, nervure de 0,6 mm sur 1 mm, débord de 5 mm, retour de 2 mm -->
+  <path d="M30 134 310 134 310 234 270 234 270 194 196 194 196 214 184 214 184 194 30 194z" fill="#f4c95d" stroke="#7a5200" stroke-width="2" stroke-linejoin="round"/>
+  <text x="96" y="170" font-size="15" fill="#3d2a00" text-anchor="middle" font-weight="600">couvercle</text>
+
+  <!-- la nervure dans la gorge -->
+  <line x1="190" y1="222" x2="118" y2="238" stroke="#0b2545" stroke-width="1.3"/>
+  <text x="112" y="236" font-size="15" fill="#0b2545" text-anchor="end">nervure dans</text>
+  <text x="112" y="254" font-size="15" fill="#0b2545" text-anchor="end">la gorge</text>
+
+  <!-- cote du débord -->
+  <line x1="210" y1="126" x2="210" y2="104" stroke="#0b2545" stroke-width="1"/>
+  <line x1="310" y1="126" x2="310" y2="104" stroke="#0b2545" stroke-width="1"/>
+  <line x1="214" y1="110" x2="306" y2="110" stroke="#0b2545" stroke-width="1.3" marker-start="url(#ct)" marker-end="url(#ct)"/>
+  <text x="260" y="96" font-size="15" fill="#0b2545" text-anchor="middle" font-weight="600">débord : 5 mm au moins</text>
+
+  <!-- cote du retour -->
+  <line x1="318" y1="194" x2="344" y2="194" stroke="#0b2545" stroke-width="1"/>
+  <line x1="318" y1="234" x2="344" y2="234" stroke="#0b2545" stroke-width="1"/>
+  <line x1="336" y1="198" x2="336" y2="230" stroke="#0b2545" stroke-width="1.3" marker-start="url(#ct)" marker-end="url(#ct)"/>
+  <text x="352" y="212" font-size="15" fill="#0b2545" font-weight="600">retour : 2 mm</text>
+  <text x="352" y="230" font-size="15" fill="#0b2545" font-weight="600">au moins</text>
+
+  <!-- la pluie : elle ruisselle sur le dessus, puis tombe au bout du retour -->
+  <path d="M40 122 C90 116 140 117 192 122" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#fl)"/>
+  <path d="M300 246 L300 322" fill="none" stroke="#1565c0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#fl)"/>
+  <path d="M300 262c-5 8-7 11-7 15a7 7 0 0 0 14 0c0-4-2-7-7-15z" fill="#4da3ff" stroke="#1565c0" stroke-width="1.5" transform="translate(0 34)"/>
+  <text x="60" y="64" font-size="15" fill="#1565c0" font-weight="600">la pluie ruisselle sur le dessus…</text>
+  <text x="322" y="296" font-size="15" fill="#1565c0" font-weight="600">…et tombe ici,</text>
+  <text x="322" y="315" font-size="15" fill="#1565c0" font-weight="600">loin du joint</text>
+
+  <!-- l'espace laissé entre le retour et la paroi -->
+  <line x1="214" y1="252" x2="266" y2="252" stroke="#0b2545" stroke-width="1.3" marker-start="url(#ct)" marker-end="url(#ct)"/>
+  <text x="240" y="272" font-size="14" fill="#0b2545" text-anchor="middle">vide</text>
+</svg>
