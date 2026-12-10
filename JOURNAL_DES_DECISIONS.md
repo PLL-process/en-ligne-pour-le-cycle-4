@@ -43553,3 +43553,25 @@ mouvement réduit, impression, lien direct) ; chaque étape regardée à 390 px 
 `controle_axe`, `controle_contraste_liens`, `controle_squelette`, `controle_page_ouverte`, `eleve_qui_ne_lit_pas`,
 `controle_licence` verts. **Non fait** : voix (Piper absent de cette session), nouvelle mesure axe avec le volet ouvert
 (le contrôle ne lit pas ce qui s'ouvre au clic).
+
+## 2026-12-10 (suite 3) — Thème 1 · Shenzhen (5e_C2.1) : vague 3 du plan d'animations, la séance 4 (Claude, branche `fable/theme-1/shenzhen-animations-s4`)
+
+**Décidé (carte blanche de Pascal, 10/12/2026)** : vague 3 = séance 4, animations 4 et 5 du plan, rangées dans un volet
+« 🎬 Revoir en animation (après ta réponse) » sous la correction de l'activité 4, pour ne pas souffler le transfert.
+
+**Fait** :
+1. **Comparer deux solutions** (n°4) : deux listes (solution 1 en bleu, solution 2 en cyan), six barres (accessibilité,
+   sécurité, lisibilité, durabilité, réparabilité, coût), un bilan en `role="status"` qui dit ce que la seconde gagne et
+   perd. Valeurs lues dans `solutions_station_shenzhen_simulees.csv` au moment de l'engendrement (jamais recopiées à la
+   main), annoncées « simulées ». Le coût se lit à l'envers. **Le bilan reste honnête** : si une solution l'emporte sur
+   tout (D contre C), il le dit, au lieu de répéter « aucune ne gagne partout ». Engendré par
+   `_generation/anim_comparer/construire.py` entre `widget-comparer:debut/fin` ; chaque barre porte sa lettre et sa valeur
+   (jamais la couleur seule).
+2. `sainte-luce-interacteurs-pas-a-pas` (n°5, 6 étapes, prédiction à l'étape 3 : le cyclone est un interacteur à part) :
+   les interacteurs à gauche, la station à droite ; l'air devient salin, la pluie intense, le cyclone apparaît, puis chaque
+   choix à revoir (matériaux et traitements, un abri, démonter ou arrimer), ceux de la correction de l'activité 4.
+
+**Vérifié** : `poser.py --verifier` ; `construire.py` ; banc du lecteur sur le lot (7 animations, 1 280 et 390 px, mouvement
+réduit, impression, lien direct) ; chaque étape regardée à 390 px ; comparateur regardé à 390 px, trois paires essayées (A/C,
+C/D, A/B) ; `controle_axe`, `controle_contraste_liens`, `controle_squelette`, `controle_page_ouverte`,
+`eleve_qui_ne_lit_pas` verts. **Non fait** : voix (Piper absent).
