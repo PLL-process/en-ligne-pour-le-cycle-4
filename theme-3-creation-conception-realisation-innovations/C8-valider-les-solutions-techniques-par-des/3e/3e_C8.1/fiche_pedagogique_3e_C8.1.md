@@ -28,7 +28,7 @@ réglages possibles, quatre verdicts différents.
 | Tube aluminium Ø50 × 3 | ronde | 200 N·m | 204 N·m | +2 % |
 | Barre pleine acier Ø20 | ronde | 200 N·m | 128 N·m | -36 % |
 | Tube PVC Ø50 × 3 | ronde | 200 N·m | 204 N·m | +2 % |
-| Poutre bois 40 × 40 | carrée | 200 N·m | 298 N·m | +49 % |
+| Poutre bois 40 × 40 | carrée | 200 N·m | 247 N·m | +23 % |
 | Tube acier galvanisé Ø33,7 × 2,6 | ronde | 200 N·m | 163 N·m | -19 % |
 
 Le banc appliquait 200 N·m **à tout le monde**. Le vent, non :

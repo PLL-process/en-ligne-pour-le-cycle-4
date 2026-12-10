@@ -2314,7 +2314,7 @@ body.ms details.epingle{display:none!important}
     ses trois seuils sont vérifiés jusqu'aux frontières. <br>La mairie l'accepte — et pose
     aussitôt la question suivante :</p>
     <p>« Elle va vivre dehors, en tête d'un mât de 2 m, sur le toit de l'annexe. <br>Le jour
-    où elle doit servir, il y a 180 km/h de vent. <br>De quoi fait-on ce mât&nbsp;?
+    où elle doit servir, le vent souffle à 150 km/h, et parfois plus. <br>De quoi fait-on ce mât&nbsp;?
     Et surtout : <b>comment le prouvez-vous&nbsp;?</b> »</p>
     <p>Cette fois, personne ne vous donne de protocole (la liste des étapes de l'essai).</p>
   </div>
@@ -2341,7 +2341,7 @@ body.ms details.epingle{display:none!important}
   <h2>📐 Le cahier des charges de la mairie</h2>
   <ul>
     <li>Mât <b>encastré au pied</b>, hauteur <b>2 m</b>, station en tête.</li>
-    <li>Le bureau d'études a converti le vent de <b>180 km/h</b> en une poussée
+    <li>Le bureau d'études a converti le vent de référence, <b>150 km/h</b> (un cyclone de catégorie 1), en une poussée
       équivalente de <b>100 N (newtons) appliquée en tête</b> de mât.</li>
     <li>Coefficient de sécurité <b>3</b> : le vent peut dépasser la valeur de calcul,
       et un mât qui tombe emporte justement la station qui devait donner l'alerte.</li>
@@ -2349,8 +2349,9 @@ body.ms details.epingle{display:none!important}
       de déplacement en tête (2 % de la hauteur), la mesure de direction devient fausse.</li>
   </ul>
   <p style="font-size:.85em;color:var(--sub)">La conversion « vent → poussée » utilise
-  ½ ρ v² × C<sub>x</sub> × S — 180 km/h = 50 m/s (mètres par seconde) donne environ 1 530 Pa (pascals), soit à peu près
-  100 N sur les 0,05 m² que la station et le mât offrent au vent. <br>Ce calcul n'est pas
+  ½ ρ v² × C<sub>x</sub> × S — 150 km/h ≈ 42 m/s (mètres par seconde) donne environ 1 060 Pa (pascals). <br>Sur le
+  boîtier (0,03 m²), puis sur le mât (0,10 m² pour un tube de 50 mm sur 2 m) ramené en tête, cela fait à peu près
+  100 N. <br>Ce calcul n'est pas
   l'objet de la séquence : il t'est donné, comme un vrai bureau d'études le donnerait.</p>
 </section>
 
@@ -2857,7 +2858,7 @@ impératif :
 1. <br>Fixer le candidat par encastrement au pied, hauteur libre 2 000 mm,
    la meme fixation pour tous les candidats. <br>2. Appliquer une poussee HORIZONTALE en tete, par paliers, sans a-coup. <br>3. A 100 N exactement, mesurer la FLECHE en tete, en mm. <br>4. Poursuivre la montee en charge et noter la charge a la RUPTURE, en N.
 5. <br>Recommencer avec un profile NEUF pour chaque candidat. <br>6. DECISION : un candidat est retenu s'il verifie les DEUX criteres -
-   rupture >= 300 N ET fleche = 40 mm sous 100 N.</div>
+   rupture >= 300 N ET fleche <= 40 mm sous 100 N.</div>
       <p style="margin-top:10px"><b>Décision 4 — 300 N.</b> 100 N de poussée
       × coefficient 3. Le coefficient n'est pas une frayeur : il dit qu'on ne connaît
       exactement ni le vent réel, ni le mât réel, ni le vieillissement.</p>
@@ -3140,7 +3141,7 @@ impératif :
     ce cas : « si le candidat rompt avant la charge d'essai, il est éliminé et sa flèche n'est
     pas mesurée ».</p>
     <p>Les pistes réelles pour s'en sortir : un profilé plus gros (le Ø50 devient un Ø60),
-    un mât plus court, ou des haubans qui suppriment le bras de levier. <br>Toutes se
+    des haubans qui raccourcissent le bras de levier (un mât plus court est exclu : la hauteur de 2 m est imposée). <br>Les deux se
     re-vérifient au même banc, avec le même protocole — c'est là qu'on voit qu'il était bon.</p>
   </div></details>
 </section>

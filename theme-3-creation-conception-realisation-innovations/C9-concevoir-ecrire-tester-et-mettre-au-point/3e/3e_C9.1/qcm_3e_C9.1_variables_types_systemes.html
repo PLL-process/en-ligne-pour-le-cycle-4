@@ -439,7 +439,7 @@ const QUESTIONS = [
  
  d:["","La mémoire n'est pas le sujet, et écrire ne suffit pas : ce qui apprend, c'est de voir son idée démentie. Une prédiction juste n'enseigne presque rien ; une prédiction fausse enseigne beaucoup.","L'éditeur exécute en une seconde : le temps n'entre pas en compte.","On utilise l'ordinateur — mais APRÈS avoir réfléchi. Prédire ne remplace pas l'exécution, cela lui donne un sens."],
  ret:"Prédire → tester → reporter : l'écart prédiction/réalité est le meilleur professeur."},
-{c:"PRG",n:"Une chose à la fois",q:"Tu as trouvé 3 bugs. Comment appliquer les corrections ?",
+{c:"PRG",n:"Une chose à la fois",q:"Tu as trouvé 3 bugs, venus de 2 erreurs. Comment appliquer les corrections ?",
  o:["UNE correction à la fois, en réexécutant après","les trois d'un coup, pour gagner du temps","seulement la plus facile des trois à corriger","dans l'ordre alphabétique des variables touchées"],r:0,
  expl:"Corriger une chose à la fois permet de savoir QUELLE correction a quel effet — et de repérer une correction qui casse autre chose. Trois corrections d'un coup = trois suspects si ça échoue encore.",
  ex:"Le panneau : guillemets d'abord (réexécuter), virgule ensuite (réexécuter), et la ligne 7 se met à marcher.",
@@ -526,7 +526,7 @@ const QUESTIONS = [
  ret:"Au point = tous les tests verts. Le banc reste, prêt pour la prochaine modification."},
 {c:"MAP",n:"Du programme au système",q:"La fonction validée pilote maintenant le VRAI ventilateur (au collège, carte + moteur en très basse tension). Que devient <code>return 3</code> ?",
  o:["un affichage à l'écran de la station, et rien de plus","rien : un programme ne peut pas agir sur le monde réel","une COMMANDE envoyée à l'actionneur : un ordre physique","un signal sonore émis par la carte de commande"],r:2,
- expl:"C'est tout le sens de C9.1 « commander un système réel » : la valeur renvoyée règle la puissance du moteur (PWM). La chaîne : capteur → variable air → fonction → variable vitesse → actionneur.",
+ expl:"C'est le pont vers C9.2, « commander un système réel » : la valeur renvoyée règle la puissance du moteur (par modulation de largeur d'impulsion, ou PWM en anglais : le courant est coupé et rétabli très vite). La chaîne : capteur → variable air → fonction → variable vitesse → actionneur.",
  ex:"Sur mBot2 comme sur un jardin connecté : la variable est le maillon entre l'information et l'énergie — l'ordre qui descend.",
  
  d:["L'écran est UNE sortie possible ; le moteur en est une autre.","Les objets programmables autour de toi prouvent le contraire chaque jour.","","Un son exigerait… une autre instruction vers un autre actionneur."],

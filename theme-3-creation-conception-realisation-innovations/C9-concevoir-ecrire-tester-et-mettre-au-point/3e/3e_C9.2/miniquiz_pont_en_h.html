@@ -60,6 +60,32 @@
   <a class="retour" href="sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html#pont-en-h">← Retour au pont en H de la séquence</a>
   <form id="quiz" aria-describedby="consigne">
     <p id="consigne">Réponds aux trois questions, puis vérifie. Chaque correction explique aussi pourquoi les autres réponses ne vont pas. Rien n'est noté ni enregistré.</p>
+    <figure class="schema-ph" style="margin:12px 0">
+      <svg viewBox="0 0 600 360" role="img" aria-labelledby="mq_t mq_d" focusable="false" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto;color:inherit">
+        <title id="mq_t">Le pont en H, tous les interrupteurs ouverts</title>
+        <desc id="mq_d">Un moteur M au centre, quatre interrupteurs autour de lui en forme de H : A en haut à gauche, B en haut à droite, C en bas à gauche, D en bas à droite. Le pôle plus est en haut, le pôle moins en bas. A et C sont du côté gauche du moteur, B et D du côté droit.</desc>
+        <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path d="M150 40 H400 M150 320 H400"/>
+          <path d="M200 40 V110 M200 150 V210 M200 250 V320"/>
+          <path d="M400 40 V110 M400 150 V210 M400 250 V320"/>
+          <path d="M200 180 H252 M348 180 H400"/>
+          <path d="M200 150 L222 118 M400 150 L422 118 M200 250 L222 218 M400 250 L422 218"/>
+          <circle cx="300" cy="180" r="48"/>
+        </g>
+        <g fill="currentColor" font-family="inherit" font-weight="700">
+          <circle cx="200" cy="110" r="5"/><circle cx="200" cy="150" r="5"/><circle cx="400" cy="110" r="5"/><circle cx="400" cy="150" r="5"/>
+          <circle cx="200" cy="210" r="5"/><circle cx="200" cy="250" r="5"/><circle cx="400" cy="210" r="5"/><circle cx="400" cy="250" r="5"/>
+          <text x="120" y="52" font-size="34" text-anchor="middle">+</text>
+          <text x="120" y="332" font-size="34" text-anchor="middle">−</text>
+          <text x="166" y="140" font-size="30" text-anchor="middle">A</text>
+          <text x="452" y="140" font-size="30" text-anchor="middle">B</text>
+          <text x="166" y="240" font-size="30" text-anchor="middle">C</text>
+          <text x="452" y="240" font-size="30" text-anchor="middle">D</text>
+          <text x="300" y="191" font-size="30" text-anchor="middle">M</text>
+        </g>
+      </svg>
+      <figcaption style="text-align:center;font-size:.95em">A et C sont à gauche du moteur, B et D à droite. <br>A et B touchent le +, C et D touchent le −.</figcaption>
+    </figure>
     <div id="questions"></div>
     <p><button type="submit" class="btn" id="verifier">Vérifier mes réponses</button> <button type="button" class="btn ghost" id="recommencer" hidden>Recommencer</button></p>
     <p id="bilan" role="status" aria-live="polite"></p>
