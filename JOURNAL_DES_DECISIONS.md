@@ -73,6 +73,7 @@
 | 381 | Une couleur dit la même chose sur toutes les pages | idem | 🧪 En essai (n°147) — `_outils/jetons/palette.json`, `_outils/controle_jetons_couleurs.py` (mesure ; `--strict`), skill `identite-visuelle-commune` ; départ : 107 écarts dans 48 pages, 76 pages sans palette |
 | 382 | Un outil du dépôt tourne aussi sur le poste de Pascal : un chemin se tire d'une URL par `fileURLToPath`, jamais par `.pathname` | Fable, sur la carte blanche de Pascal (05/12/2026, « issus de nos expériences, et par un audit ») : SimuLab a planté sous Windows le jour même | ✅ En vigueur — `_outils/controle_chemins_windows.py` (W1, W2 ; refus) ; départ : 13 chemins faux dans 13 scripts, tous corrigés dans le lot qui l'introduit |
 | 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
+| 384 | Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau | Fable (05/12/2026, soir), sur l'audit « Ultra-premium total » relu remarque par remarque, carte blanche de Pascal | ✅ En vigueur — `sw.js` à la racine, `hors-ligne.html` (page de secours), le bloc « réseau » posé dans chaque page par `_outils/hors_ligne/poser.py` (`--verifier --tout` avant une PR, `--tout` après une régénération), bouton « garder la séquence » ; `_outils/controle_site_garde.py`, `controle_hors_ligne.mjs`, banc `hors_ligne/banc_hors_ligne.py` (32 cas) ; skill `site-hors-ligne`. Ligne ajoutée au tableau le 10/12/2026 (l'audit hebdomadaire l'y a trouvée manquante : la règle était définie dans son entrée, pas ici). |
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 
@@ -43683,6 +43684,70 @@ allumée à 49 lux). **Non exécuté** : le moteur dans une page élève (vagues
 `.claude/skills/schema-a-completer/` (créé), `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` (créé), `_outils/METHODE.md`
 et le skill `cadrage-cles-de-voute` (la dixième clé dans la grille), ce journal (registre et entrée). Aucune page
 d'élève.
+
+## 10/12/2026 — Thème 1, suites de l'audit du 10/12 : la légende 3D de Chengdu une pièce par ligne, trois fiches papier reposées, la carte de Pékin recomptée (thème 1)
+
+Sur la carte blanche de Pascal (10/12, « tu as carte blanche »), les petits défauts du thème 1 que l'audit du 10/12
+(#1195) listait — hors 5e_C2.1, tenue par une autre session :
+- **5e_C1.1** : les trois légendes de la bande « Les trois appareils, en 3D » (P1, P2, P3) passent à **une pièce par
+  ligne** (`controle_hierarchie.py` H1, le même ✘ depuis le 03/12 ; le skill `blender-visualisation-pedagogique` le
+  disait déjà).
+- **3e_C1.5, 4e_C1.4, 5e_C1.3** : le bloc « fiche papier » reposé par `impression_papier/poser.py` — les trois pages
+  étaient tenues par une autre session le 05/12 quand la source a pris la palette claire du papier (`--bg:#fff`, texte
+  sombre) ; elles imprimaient encore les couleurs de l'écran.
+- **3e_C2.1** (Pékin) : la carte « Prêt·e à t'entraîner » dit **8 illustrées**, comme le QCM (n°54 ; la huitième image
+  est venue sans recompter la carte).
+
+**Vérifié** : `verif_regles_audit.py` sur le thème 1 (il reste un ✘ qui n'est pas de ce lot : 5e_C2.1, deux menus
+`cmp-s1`/`cmp-s2` posés aujourd'hui par la session qui la tient — n°300, à elle) ; `controle_hierarchie.py` (72 pages,
+0) ; `controle_impression_papier.py` ✅ ; `controle_hors_ligne.mjs` sur 5e_C1.1. **Non exécuté** : l'impression réelle
+des trois fiches ; les bancs des quatre lots.
+
+**Touché (n°302)** : quatre pages de séquence du thème 1, ce journal.
+
+## 10/12/2026 — Suites de l'audit du 10/12, sur la carte blanche de Pascal : deux contrôles rattrapent la n°384, la n°300 tient, la n°384 entre au registre, la liste des contrôles rejoués par toute vague (transversal : `_outils/`, `.claude/skills/`, registre)
+
+Pascal, le 10/12/2026 vers 12 h 30, sur les décisions que l'audit lui laissait : « J'aimerais prendre la meilleure décision
+mais je doute. Tu as carte blanche. » Décisions prises sur la carte blanche du 05/12/2026, chacune défaisable d'une PR :
+
+1. **Chantier 2 — les deux contrôles en retard sur la n°384.** `rapport_audit.py` : `derive_generateurs()` relance
+   `hors_ligne/poser.py --tout` dans la copie après les générateurs (le skill `site-hors-ligne` le prescrit après toute
+   régénération ; `make_index.py` et `build_tp.py` le faisaient déjà d'eux-mêmes) — **119 « dérives » → 10 vraies**.
+   `controle_verrous.mjs` : `__horsLigne384` entre dans `PAS_DES_OBSERVATIONS` (le témoin du bloc commun, pas une trace
+   d'élève) — **121 pages → 0**, banc 12/12. **Correction du crible du 10/12** : les deux TP de CAO (`tp_4e_socle`,
+   `tp_5e_de_calottes`) ne stockent pas une préférence `anim-figee` mais **la prévision et la réponse écrite de leur essai
+   prédit** (`o.cle`, moteur commun du 05/12) : `controle_sauvegarde_locale.py` a raison, les deux TP ont besoin d'un
+   « Effacer » et de la note « poste partagé » (`build_tp.py`) — chantier au thème 3, tenu par le « Correcteur ».
+2. **Chantier 3 — la n°300 tient, pas d'exemption.** Lu sur les deux pages : les `<select>` de 3e_C7.1 et de 5e_C7.1 ne
+   sont **pas dans les cases** du schéma — ils sont posés **sous** le dessin (« Complète les cases 4 et 5 en touchant le
+   dessin ou avec les deux menus ») : la n°385 est tenue par le geste sur le dessin, les menus sont une seconde entrée.
+   Donc la n°300 s'applique telle quelle : les menus deviennent des groupes de boutons radio dans le flux (gabarit du
+   pilote 3e_C1.1), deux ou trois choix chacun, le geste sur le dessin inchangé. Les deux pages sont au thème 3 et
+   portent un algorigramme (sessions « Correcteur du thème 3 » et « FAST et algorigrammes dans le schéma ») : **à
+   faire par elles**, inscrit dans la réserve. `verif_regles_audit.py` n'est pas touché.
+3. **La n°384 entre au tableau du registre** en tête du journal (« ✅ En vigueur », ses outils et son skill) ;
+   `docs/REGISTRE_DES_REGLES_OR.md` régénéré (373 numéros, prochain n°386).
+4. **Chantier 1 — la liste des contrôles rejoués par toute vague et toute page neuve**, reportée depuis le 03/12 :
+   un tableau en tête de `controle-qualite-lot` (onze contrôles, ce que chacun attrape sur un ajout) et un renvoi en fin
+   des six skills qui posent une vague (`question-qui-se-lit-seule`, `moins-lire-voir-entendre`, `cadrage-cles-de-voute`,
+   `un-visuel-par-ecran`, `voix-consignes`, `threejs-objet-3d-pedagogique`) : « règles d'or : vertes » ne s'écrit qu'après
+   `verif_regles_audit.py`.
+5. **Les dix vraies dérives**, aux sessions qui tiennent ces lots : trois synthèses des ateliers de représentation
+   (bête à cornes, exigences, interacteurs) retouchées à la main le 05/12 (« deux pages A4 ») sans report dans
+   `ateliers-representations/_generation` — **la source d'abord** (session « FAST et algorigrammes », qui tient ce
+   générateur) ; trois lexiques du thème 3 (5e_C7.1, 5e_C7.4, 4e_C8.1) et les quatre pages de la station de 3e_C9.2 en
+   retard sur leurs sources après les corrections du jour — **régénérer** (`generer_lexique.py`,
+   `generer_les_quatre_pages.py`, puis `poser.py`), session « Correcteur du thème 3 ».
+6. **Ce qui n'est pas décidé ici** : la fusion automatique de la PR d'audit par la tâche du dimanche (son prompt est hors
+   du dépôt : à Pascal) ; `claude-onshape-skill` (code tiers dans son navigateur : à Pascal, règle de la veille).
+
+**Vérifié** : `controle_verrous.mjs` sur le site (0 verrou, 121 pages) et son banc (12/12) ; `derive_generateurs()`
+rejouée deux fois (10 fichiers, lus un par un) ; `registre_regles.py` ✅ ; `py_compile` ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier` à 0. **Non exécuté** : `rapport_audit.py` en entier ; les pages des chantiers 2
+(TP) et 3 (menus) ne sont pas modifiées.
+
+**Touché (n°302)** : `_outils/rapport_audit.py`, `_outils/controle_verrous.mjs`, sept skills, le tableau du registre et
+`docs/REGISTRE_DES_REGLES_OR.md`, ce journal. Aucune page élève.
 
 ## 10/12/2026 — Thème 2, suites de l'audit du 10/12 : la planche des coupes de composants en mode mission et en variante claire, « 12 volts » dans deux volets 3D, la sonnette sans trait sur « Wi-Fi » (thème 2)
 
