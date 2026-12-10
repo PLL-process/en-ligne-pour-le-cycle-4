@@ -43575,3 +43575,35 @@ mouvement réduit, impression, lien direct) ; chaque étape regardée à 390 px 
 réduit, impression, lien direct) ; chaque étape regardée à 390 px ; comparateur regardé à 390 px, trois paires essayées (A/C,
 C/D, A/B) ; `controle_axe`, `controle_contraste_liens`, `controle_squelette`, `controle_page_ouverte`,
 `eleve_qui_ne_lit_pas` verts. **Non fait** : voix (Piper absent).
+
+## 2026-12-10 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : vague 4 du plan d'animations, la séance 1, et fin du plan (Claude, branche `fable/theme-1/shenzhen-animations-s1`)
+
+**Décidé (carte blanche de Pascal, 10/12/2026)** : vague 4 = séance 1, animations 6, 11, 12 et 13 du plan. Chacune est rangée
+**après** l'exercice qu'elle illustre (volet fermé ou « Après avoir écrit »), pour ne rien souffler.
+
+**Fait** :
+1. `bete-a-cornes-pas-a-pas` (n°6, 7 étapes, prédiction à l'étape 5 : le contenu de « Dans quel but ? ») : **le modèle exact de
+   Pascal** (deux ellipses en haut, avec les questions « À qui le produit rend-il service ? » et « Sur quoi agit-il ? » ; le
+   produit au centre ; la corne, grande courbe sous les deux ellipses ; la flèche vers le rectangle « Dans quel but ? »), avec les
+   quatre mots APTE (utilisateur, matière d'œuvre, produit, fonction). Sur le vélo-cargo, après l'exercice b), avec ses mots.
+2. `besoin-fonction-solution-pas-a-pas` (n°13, 6 étapes, prédiction à l'étape 3 : le vélo-cargo est une solution) : de gauche
+   à droite, besoin → fonction → solution ; le bus et un taxi montrent plusieurs solutions pour une fonction.
+3. **Hypothèse de départ** (n°11) : sous le champ de l'hypothèse, un volet « Après avoir écrit : touche ce que tu avais cité ».
+   Huit éléments à toucher (boutons à bascule) ; le bilan compte les personnes et les autres, pour montrer le réflexe « que des
+   personnes ». Rien n'est enregistré ni noté. Le texte de l'élève n'est jamais analysé.
+4. **Billet d'entrée** (n°12) : « Objet technique ou pas ? », six objets, deux boutons chacun (aucun glisser, donc rien à
+   doubler), un retour qui dit pourquoi. Sans note, comme le billet.
+   Les deux petits essais sont engendrés par `_generation/anim_seance1/construire.py` (n°283, `--verifier`).
+
+**Plan d'animations : les treize sont faites** (séance 1 : 6, 11, 12, 13 ; séance 2 : 1, 2, 7 ; séance 3 : 3, 8, 9, 10 ;
+séance 4 : 4, 5). Écarts au plan : pluie et réparer/remplacer en pas à pas avec prédiction, sans curseur (voir la suite 2).
+
+**Vérifié** : `poser.py --verifier` ; deux `construire.py --verifier` ; banc du lecteur sur le lot (9 animations) ; chaque étape
+regardée à 390 px ; les deux essais regardés à 390 px ; `controle_axe`, `controle_contraste_liens`, `controle_squelette`,
+`controle_page_ouverte`, `eleve_qui_ne_lit_pas`, `controle_boutons_vivants` verts ; `controle_tactile` : le seul écart est
+celui, antérieur, de `3e_C6.2/atelier_toulouse_algorigrammes.html` (champ sans la règle des 16 px), non touché.
+
+**Reste (non fait, dit pour que personne ne le croie fait)** : la **voix** des animations (Piper absent de ces sessions : les
+pages disent qu'il n'y a pas de voix) ; la **séance 2 reste à 2 093 mots visibles** pour un repère de 1 200 (à découper, hors
+de ce plan) ; le banc partagé corrigé attend la fusion de la PR transversale #1201 ; la mesure axe ne lit pas ce qui s'ouvre
+au clic.
