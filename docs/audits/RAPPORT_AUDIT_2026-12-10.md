@@ -526,7 +526,7 @@ Fichiers qu'une régénération changerait (119) — une retouche faite à la ma
 
 ## 6. Décisions pour Pascal
 
-*Les chantiers, dans l'ordre proposé ; chacun est une PR courte. Rien n'a été corrigé par ce rapport ; la PR de veille (#1194) est fusionnée selon la règle du 10/12 (« toute PR prête se fusionne »), et cette PR d'audit le sera de même une fois la garde verte.*
+*Les chantiers, dans l'ordre proposé ; chacun est une PR courte. Rien n'a été corrigé par ce rapport ; la PR de veille (#1194) est fusionnée selon la règle du 10/12 (« toute PR prête se fusionne ») ; cette PR d'audit (#1195) est laissée à Pascal, comme le prompt de la tâche le demande.*
 
 - [ ] **Chantier 1 — la liste des contrôles rejoués par toute vague et toute page neuve** (reporté du 03/12, et la cause de 9 rouges sur 11) : dans `controle-qualite-lot` et dans les skills qui posent une vague (`question-qui-se-lit-seule`, `moins-lire-voir-entendre`, `cadrage-cles-de-voute`), nommer `verif_regles_audit.py`, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier`, `controle_tactile.py`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`, `controle_unites.py` — une PR transversale ?
 - [ ] **Chantier 2 — trois lignes d'outil pour deux règles neuves** : `derive_generateurs()` repose le bloc n°384 après les générateurs (116 « dérives » tombent) ; `__horsLigne384` dans `PAS_DES_OBSERVATIONS` de `controle_verrous.mjs` (121 « verrous » tombent) ; `anim-figee` connue de `controle_sauvegarde_locale.py` (2 TP) — une PR d'outils ?

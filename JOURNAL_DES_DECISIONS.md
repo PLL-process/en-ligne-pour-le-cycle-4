@@ -43423,16 +43423,18 @@ la fiche des messages d'erreur de l'IDE dans `arduino-grove-college` ; **un « o
 `Sergej-Popov/claude-onshape-skill` (MIT, script dans le navigateur, pour les captures Onshape) ; treize refusés, détail au
 registre et dans le rapport.
 
-**Décision prise sur la carte blanche du 05/12/2026** : cette PR d'audit se fusionne elle-même une fois la garde verte, selon
-la décision de Pascal du 10/12 (« Fusionne tout automatiquement », skill `session-autonome`) — le prompt de la tâche (du 07/11)
-disait de la laisser à Pascal ; le journal plus récent l'emporte (n°10). Elle ne contient que le rapport et cette entrée.
+**La fusion de cette PR est laissée à Pascal.** La décision du 10/12 (« Fusionne tout automatiquement », skill
+`session-autonome`) dit que toute PR prête se fusionne ; le prompt de la tâche du dimanche (07/11, revu le 05/12) dit
+l'inverse pour la PR d'audit (« tu ne la fusionnes pas »), et la session n'a pas le droit de trancher ce conflit-là
+elle-même : garde verte, `main` fusionné, aucun conflit — elle ne contient que le rapport et cette entrée. À Pascal de
+dire si la tâche du dimanche doit aussi fusionner son audit (une ligne dans le prompt de la tâche).
 
 **Vérifié.** Le rapport a tourné une fois, complet avec générateurs ; chaque contrôle rouge relancé à part ; la dérive
 rejouée dans une copie puis `poser.py` dessus ; `verif_regles_audit`, `bilan_revision`, les mesures des règles en essai,
 `git log -S` sur chaque ✘ ; les deux bancs de la veille (15 et 18 cas verts). **Non exécuté** : les bancs des lots, un
 navigateur réel, `--strict` des mesures, aucun script des dépôts de la veille, aucune régénération dans le dépôt.
 
-**Reste à Pascal.** Cocher les décisions de la section 6 — le chantier 1 d'abord, le chantier 3 (n°300 / n°385) est le seul
+**Reste à Pascal.** Fusionner cette PR (#1195) ; cocher les décisions de la section 6 — le chantier 1 d'abord, le chantier 3 (n°300 / n°385) est le seul
 qui lui revient en propre ; dire quand la reprise espacée se mesure en classe ; produire les prises Piper des quatre séquences
 « faites » de la n°378 ; le « oui » ou « non » pour `claude-onshape-skill` ; vérifier que la tâche du dimanche 13/12 part bien
 (trois dimanches de suite, elle n'a pas abouti le dimanche).
