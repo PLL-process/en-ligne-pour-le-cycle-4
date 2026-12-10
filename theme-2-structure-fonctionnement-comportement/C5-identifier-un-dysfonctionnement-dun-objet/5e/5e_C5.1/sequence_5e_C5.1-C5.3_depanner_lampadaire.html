@@ -2516,7 +2516,75 @@ details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:
 details.erreurs-repliees .erreurs{margin:4px 0 8px}
 @media print{details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{display:none}}
 </style>
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2715,7 +2783,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <object data="Images/lampadaire_six_zones.svg" type="image/svg+xml" aria-label="Le lampadaire en panne avec six zones numérotées à inspecter" style="width:100%"></object>
       <figcaption>Le lampadaire n°3 lundi matin, en dessin. <br>Examine chaque zone numérotée AVANT de répondre.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne&nbsp;:</b><br>① Clique sur les 6 zones de l'inspecteur et lis ce que tu VOIS : le compteur doit atteindre 6&nbsp;/&nbsp;6.<br>② Classe chaque observation.<br>③ Désigne la pièce défectueuse, puis réponds à la question de sécurité.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf39ea3bbec" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Voix plus lente">🐢 <span>Plus lent</span></button><b>Consigne&nbsp;:</b><br>① Clique sur les 6 zones de l'inspecteur et lis ce que tu VOIS : le compteur doit atteindre 6&nbsp;/&nbsp;6.<br>② Classe chaque observation.<br>③ Désigne la pièce défectueuse, puis réponds à la question de sécurité.</div>
     <div class="exo">
       <h4>a) J'examine zone par zone</h4>
       <div class="simu" style="margin:10px 0">
@@ -2734,7 +2802,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
         </div>
       </div>
       <h4>b) Je classe mes observations</h4>
-      <p class="qcm-consigne">Pour chaque zone, choisis une lettre&nbsp;:</p>
+      <p class="qcm-consigne"><button type="button" class="voix-consigne" data-voix="voix/cc416da3e9b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque zone, choisis une lettre&nbsp;:</p>
       <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles&nbsp;:</p><ol><li><b>A</b>état normal : rien à signaler</li><li><b>B</b>anomalie à noter : elle gêne, mais n&#x27;explique pas la panne</li><li><b>C</b>anomalie grave : elle peut expliquer la panne</li></ol></div>
       <fieldset class="qcm-groupe qcm-grille qcm-rangee" id="z1" data-indice="Compare avec les lampes n°1 et n°2, juste à côté.">
         <legend>Zone 1 — poussière et feuilles sur le panneau&nbsp;:</legend>
@@ -2815,7 +2883,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
   <h2>🔧 Séance 2 — Réparer en suivant le protocole fourni (5e_C5.2)</h2>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le lampadaire du collège ne s'allume plus. Tu fais l'inspection visuelle.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -2847,10 +2915,10 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <div><b>Production attendue :</b> protocole ordonné (6 étapes) + réparation simulée réussie + 2 questions de compréhension.</div>
       <div><b>Ressources :</b> le protocole du technicien ci-dessous.</div>
     </div></details>
-    <div class="consigne"><b>Consigne&nbsp;:</b><br>① Sans regarder le protocole, remets les étapes dans l'ordre.<br>② Ouvre le protocole du technicien et vérifie ton ordre.<br>③ Fais la réparation au simulateur, une étape après l'autre. Une erreur remet tout à zéro : comme en vrai, on s'arrête et on relit.<br>④ Réponds aux questions du dépanneur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c7aaabe0348" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b><br>① Sans regarder le protocole, remets les étapes dans l'ordre.<br>② Ouvre le protocole du technicien et vérifie ton ordre.<br>③ Fais la réparation au simulateur, une étape après l'autre. Une erreur remet tout à zéro : comme en vrai, on s'arrête et on relit.<br>④ Réponds aux questions du dépanneur.</div>
     <div class="exo">
       <h4>a) Je remets le protocole en ordre</h4>
-      <p class="qcm-consigne">Pour chaque étape, choisis son numéro (1 = la première, 6 = la dernière)&nbsp;:</p>
+      <p class="qcm-consigne"><button type="button" class="voix-consigne" data-voix="voix/c6f9777cd6b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque étape, choisis son numéro (1 = la première, 6 = la dernière)&nbsp;:</p>
       <fieldset class="qcm-groupe qcm-grille qcm-nombres qcm-rangee" id="o2_a" data-indice="Que faut-il avoir fait avant de rebrancher un connecteur mouillé ?">
         <legend>« Rebrancher le câble du capteur (jusqu&#x27;au clic) » — étape n°</legend>
         <div class="qcm-option"><input type="radio" name="o2_a" id="o2_a__1" value="1"><label for="o2_a__1">1</label></div>
@@ -2972,7 +3040,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
   <h2>🏭 Séance 3 — L'atelier qui refabrique les pièces (5e_C5.3)</h2>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu répares en suivant le protocole fourni.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -2999,7 +3067,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
 <!-- ep:ep-lampadaire-trou : début -->
 <div class="activite" id="act3-trou">
   <header><span class="num">Essai</span><h3>D'où vient le trou&nbsp;?</h3><span class="duree">⏱ 6 min</span></header>
-  <p class="consigne"><b>Consigne :</b><br>Deux machines de l'atelier ont fabriqué la même petite pièce percée : le support qui fixe le capteur sur le lampadaire.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c762cc4def8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>Deux machines de l'atelier ont fabriqué la même petite pièce percée : le support qui fixe le capteur sur le lampadaire.
   <br>Les deux pièces finies se ressemblent.
   <br>Avant chaque essai, prévois. Puis rejoue la fabrication, pas à pas.</p>
   <figure class="ep" id="ep-lampadaire-trou">
@@ -3048,7 +3116,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-lampadaire-trou">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : la pièce 1 vient de la perceuse à colonne, la pièce 2 de l'imprimante 3D. Les deux pièces finies ont un trou.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cab843730da" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : la pièce 1 vient de la perceuse à colonne, la pièce 2 de l'imprimante 3D. Les deux pièces finies ont un trou.
     <br>Un camarade affirme : « Les deux pièces ont été percées, puisqu'elles ont toutes les deux un trou. »
     <br><b>Quelle image de la fabrication lui montrerais-tu pour lui prouver le contraire&nbsp;? Explique.</b></p>
     <label for="ep-lampadaire-trou-rep">Ta réponse, en deux ou trois phrases :</label>
@@ -3132,10 +3200,10 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <object data="Images/atelier_procedes.svg" type="image/svg+xml" aria-label="Les quatre postes de l'atelier de fabrication et leurs procédés" style="width:100%"></object>
       <figcaption>L'atelier partenaire de la commune. Deux grandes familles : AJOUTER de la matière, ou EN ENLEVER.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne&nbsp;:</b><br>① Associe chaque besoin au bon poste de l'atelier.<br>② Réponds aux questions du fabricant.<br>③ Sur une feuille de brouillon, note les deux familles de procédés, avec un exemple chacune.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb59224dd09" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b><br>① Associe chaque besoin au bon poste de l'atelier.<br>② Réponds aux questions du fabricant.<br>③ Sur une feuille de brouillon, note les deux familles de procédés, avec un exemple chacune.</div>
     <div class="exo">
       <h4>a) Le bon poste pour chaque besoin</h4>
-      <p class="qcm-consigne">Pour chaque besoin, choisis le poste de l'atelier&nbsp;:</p>
+      <p class="qcm-consigne"><button type="button" class="voix-consigne" data-voix="voix/c4745c9c0fb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque besoin, choisis le poste de l'atelier&nbsp;:</p>
       <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles&nbsp;:</p><ol><li><b>A</b>découpeuse laser</li><li><b>B</b>établi de façonnage</li><li><b>C</b>imprimante 3D</li><li><b>D</b>perceuse à colonne</li></ol></div>
       <fieldset class="qcm-groupe qcm-grille qcm-rangee" id="a3_1" data-indice="La pièce est-elle plate, ou en volume ?">
         <legend>Refaire le capot du capteur (pièce en volume, introuvable en magasin)&nbsp;:</legend>
@@ -3217,7 +3285,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
   <h2>🚲 Séance 4 — Réinvestir la démarche, puis faire le point (5e_C5.1 → C5.3)</h2>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans l'atelier, tu vas utiliser une machine.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -3249,7 +3317,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <div><b>Production attendue :</b> 4 réponses.</div>
       <div><b>Ressources :</b> aucune — la démarche est dans ta tête maintenant.</div>
     </div></details>
-    <div class="consigne"><b>Consigne&nbsp;:</b><br>Le feu arrière du vélo du collège ne s'allume plus.<br>Son support en plastique est cassé, et la pile est peut-être usée.<br>Applique la démarche du dépanneur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9a19412ebf" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b><br>Le feu arrière du vélo du collège ne s'allume plus.<br>Son support en plastique est cassé, et la pile est peut-être usée.<br>Applique la démarche du dépanneur.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="r4_1" data-melange="1">
         <legend>Quelle est la PREMIÈRE chose à faire ?</legend>

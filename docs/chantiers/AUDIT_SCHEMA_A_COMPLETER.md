@@ -34,11 +34,18 @@ autonome (`4e_C2.1` Hangzhou, défi du DNB) : l'élève part de rien, aucun sque
 
 ## Les deux autres points de la clé
 
-- **Point 4 — une question retrouve sa correction par son numéro.** Mesure à écrire et à passer d'abord sur la famille
-  du lampadaire (`5e_C4.1`, `5e_C5.1`, `5e_C6.1`), où Pascal l'a vu. État : à faire.
-- **Point 5 — un réseau se montre comme Packet Tracer le dessine.** `5e_C4.1` séance 5 (le réseau local du collège)
-  d'abord. Packet Tracer ne tourne pas dans une session cloud : la session prépare la topologie, la place et la
-  légende ; la capture se fait sur le PC de Pascal. État : à préparer.
+- **Point 4 — une question retrouve sa correction par son numéro.** Mesure : `_outils/controle_correction_numerotee.py`
+  (10/12/2026). Départ : **160 activités sur 163** du site posent plusieurs questions à choix et une correction sans
+  numéros qui les relient ; 18 sur 18 dans la famille du lampadaire. Pilote fait : `5e_C4.1`, activité 7 (la sonnette :
+  questions 1 à 6, correction 1 à 6). Le reste se fait par vagues, séquence par séquence : la légende se numérote
+  mécaniquement, mais la correction demande une relecture (ses lignes ne suivent pas toujours l'ordre des questions).
+- **Point 5 — un réseau se montre comme Packet Tracer le dessine.** `5e_C4.1` séance 5 d'abord (activités 5 et 6 :
+  les habitants du réseau local, le jeu du courrier). Topologie à capturer : deux ordinateurs de la vie scolaire et le
+  serveur reliés par câble à un commutateur (Switch 2960), une borne Wi-Fi (AccessPoint-PT) reliée au commutateur, le
+  lampadaire et la sonnette en sans-fil ; noms uniques (PC-VS-1, PC-VS-2, SERVEUR, LAMPADAIRE-3, SONNETTE-PORTAIL) et
+  adresses 192.168.1.x affichées. Packet Tracer ne tourne pas dans une session cloud : la capture (vue logique, 1 280
+  px) et le fichier `.pkt` se font sur le PC de Pascal, puis entrent dans `Images/` avec leur légende. État : préparé,
+  capture à faire sur le PC.
 
 ## À vérifier sur chaque exercice passé au moteur
 

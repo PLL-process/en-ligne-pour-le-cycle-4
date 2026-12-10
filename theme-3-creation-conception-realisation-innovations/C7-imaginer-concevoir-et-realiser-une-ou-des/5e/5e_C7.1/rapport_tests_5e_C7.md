@@ -185,3 +185,17 @@ décrites ; `documents_qcm.py --verifier` ; la forme et la place du billet ; sa 
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Audit du thème 3 (10/12/2026) — l'activité 1a fait suivre un planning (choix 4a de Pascal)
+
+Constat de l'audit : l'activité 1a faisait remplir quatre cases dont le texte grisé donnait la réponse, sans correction,
+sur un planning de quatre tâches en minutes qui n'était pas celui de l'atelier.
+Désormais **1a — Suivre le planning du projet** : le planning A–G de l'indicateur (celui de l'atelier, lu dans
+`atelier-planification/_corrige_calcule.json` par `documents_qcm.py`, qui refuse une séquence dont le tableau a divergé),
+trois questions à boutons radio (tâches du jour, retard qui décale, tâche qui a de la marge), correction complète.
+Le même planning est dans la synthèse (partie 2) et dans la question 7 du QCM (document redessiné). La carte de l'atelier
+et le panneau disent le même moment : après la séance 1.
+
+Exécuté : `node tests_5e_C7.mjs .` 92 / 92 ; `node tests_regle_311_5e_C7.1.mjs` 34 / 34 ; `python3 documents_qcm.py
+--verifier` ; `_outils/qcm_aides/poser.py --verifier` ; `controle_propositions_indices.py` et `controle_longueurs.py` sur
+le dossier (rien à signaler) ; l'activité jouée dans le navigateur à 390 px (une réponse fausse : 3/4 ; juste : validée).

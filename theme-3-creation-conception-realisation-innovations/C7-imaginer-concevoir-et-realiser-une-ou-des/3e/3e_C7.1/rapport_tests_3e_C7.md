@@ -186,3 +186,21 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Audit du thème 3 (10/12/2026) — le repère 3e_C7.1 travaillé dans la séquence (choix 4a de Pascal)
+
+Constat de l'audit : aucune des quatre séances ne faisait élaborer un planning ; le billet de sortie l'évaluait pourtant.
+Ajout : **activité 6b, « Élaborer le planning du capteur »** (séance 3, 25 min, vérificateur n°8). L'élève écrit ses
+tâches, estime les durées, pose les contraintes ; la page **calcule** son planning (dates au plus tôt, au plus tard,
+marges, chemin le plus long — le calcul de l'atelier de planification) et ne valide que ce qui tient debout : six tâches
+complètes, des contraintes, un jalon à la fin, au moins une tâche qui avance en même temps qu'une autre. Aucun mot-clé
+n'est cherché (n°347). Un planning changé après le calcul n'est plus validé (n°340). La correction montre le planning
+d'une équipe, lu dans `atelier-planification/_corrige_calcule.json`. Le tableau « Où, dans cette séquence », le bilan, la
+carte de l'atelier et le panneau `atelier_C7.1_planification_taches.html` disent le même moment : après la séance 3.
+
+Exécuté :
+- `node tests_3e_C7.mjs .` : 106 / 106 (4 contrôles neufs : planning à la file refusé, planning en parallèle validé avec
+  durée et chemin calculés, changement après calcul, contrainte vers une tâche absente) ;
+- `node tests_regle_311_3e_C7.1.mjs` : 34 / 34 (compte des activités passé de 8 à 9) ;
+- captures à 390 et 1 280 px regardées ; l'épinglé du contexte (n°375) ne se glisse plus dans les lignes du planning
+  (le bloc porte la classe `constructeur-planning`).
