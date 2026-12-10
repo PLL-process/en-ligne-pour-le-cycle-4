@@ -43988,3 +43988,24 @@ recommencer » touché deux fois remet les essais à zéro.
 **Vérifié** : banc des essais sur les 7 pages (8 figures) ; bancs des pages `3e_C4.1` (30/30, 34/34) et `4e_C6.2` (75/75,
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
+
+## 2026-12-10 (suite 6) — Thème 1 · Shenzhen (5e_C2.1) : la séance 1 est coupée en deux, la séquence passe à six séances (Claude, branche `fable/theme-1/shenzhen-seance1-coupee`)
+
+**Décidé (Pascal, 10/12/2026 : « 2 : Oui » ; « 1 : non »)** : la séance 1 (2 038 mots visibles, repère de 1 200) devient deux séances.
+Coupe juste avant b) : **séance 1 « Le besoin : les trois questions »** = billet d'entrée + activité 1 a) (846 mots) ;
+**séance 2 « Remplir la bête à cornes »** = activité 1 (suite) b) lire celle du vélo-cargo, c) remplir celle de la station, d) dessiner la sienne,
+validation de l'activité 1 (1 357 mots avec la reprise : encore au-dessus du repère, à alléger si Pascal le veut). Les séances 2 à 5 deviennent 3 à 6.
+Pascal a répondu **non** à l'édition des deux mots « séance 2 » du générateur d'incrustation réservé : rien n'y est touché.
+
+**Fait** :
+1. Page : six onglets `s1`…`s6`, `reprise` de la séance 2 (matière d'œuvre ; la question qui n'est pas dans la bête à cornes), reprises 2 à 5 décalées en 3 à 6
+   (`reprisesDonnees`, ancres), bandeau de tâches (6 séances), tableau « Où » des objectifs (séances 3 et 4 ; 5 et 6), textes qui renvoient aux séances.
+2. **Clés de validation inchangées** (0 billet, 1 activité 1, 2, 5, 3, 4) : aucune sauvegarde d'élève n'est perdue. La coche de la séance 1 est celle du billet,
+   celle de la séance 2 est celle de l'activité 1. Compteur toujours « / 5 activités ».
+3. Animations : `onglet` décalé (bête à cornes et besoin : séance 2 ; frontière et interacteurs : 3 ; liaisons : 4 ; angle, pluie, réparer : 5 ; Sainte-Luce : 6) ; reposées par `poser.py`.
+4. Lexique : séances décalées ; « fonction d'usage », « fonction technique », « solution » passent en séance 2 (vues avec b)). Tests du lot (157/157), banc n°311, README, fiche, manifeste,
+   synthèse professeur (tableau des séances qui était resté sur l'ancienne numérotation), rapport, nouveautés.
+
+**Reste (écart connu)** : l'introduction de l'exercice b) dit encore « séance 2 » pour le diagramme pieuvre ; il est en **séance 4**. Texte engendré par
+`ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py` (lignes 7 et 24), fichier réservé par la session « FAST et algorigrammes » ;
+à corriger à sa fin, puis régénérer l'incrustation. `_outils/build_audit.py` (texte 5e_C2.2) : PR transversale. `mesurer_temps_seances` compte encore 4 séances.
