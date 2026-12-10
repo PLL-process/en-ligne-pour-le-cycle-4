@@ -4,6 +4,9 @@
   --sac-doux:var(--sub,#9bbefc);--sac-hl:var(--hl,#61dafb);--sac-ok:var(--ok,#81fba1);--sac-ko:var(--warn,#ffd66b);
   margin:10px 0 14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .sac.sac-pret>.sac-questions{display:none}
+/* au téléphone, le schéma prend toute la largeur de l'écran : les marges des cartes emboîtées ne le rétrécissent plus
+   (comme la chaîne à compléter) */
+@media (max-width:700px){.sac.sac-pret{width:calc(100vw - 16px);margin-inline:calc(50% - 50vw + 8px);box-sizing:border-box}}
 /* le gain de place (clé de voûte n°386, point 3) : sur un grand écran, le schéma et son banc côte à côte */
 .sac-cote{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:900px){.sac-avec-banc .sac-cote{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}

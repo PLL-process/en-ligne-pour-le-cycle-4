@@ -78,6 +78,8 @@
     var e = f.querySelector(".encoche.juste, .encoche.faux");
     return e ? (e.classList.contains("juste") ? "juste" : "faux") : "";
   }
+  /* le nom court d'une case : sa légende sans la question qui la suit (« La case de la ligne X : quelle étiquette … ? ») */
+  function court(f){ var l = legende(f), i = l.lastIndexOf(" : "); return (i > 0 && /\?$/.test(l)) ? l.slice(0, i) : l; }
   function retour(f){ var r = f.querySelector(".retour-option"); return r ? net(r.textContent) : ""; }
 
   /* écrire un texte dans le SVG, en lignes (même coupe que le kit des ateliers : data-car, data-lignes) */
@@ -173,9 +175,12 @@
       var vb = svg.viewBox && svg.viewBox.baseVal; if (!vb || !vb.width) return;
       if (!plusPetit) $$("text", svg).forEach(function(t){ if (!net(t.textContent)) return; var f = parseFloat(getComputedStyle(t).fontSize); if (f && (!plusPetit || f < plusPetit)) plusPetit = f; });
       if (!plusPetit) return;
-      var voulu = Math.ceil(vb.width * 12 / plusPetit), place = cadre.clientWidth;
-      svg.style.minWidth = Math.min(voulu, vb.width * 1.6) + "px";
-      cadre.classList.toggle("sac-defile", place > 0 && voulu > place + 1);
+      /* comme la chaîne (n°376) : pas de défilement tant que le plus petit texte garde 10 px, ni sur un écran d'ordinateur ;
+         plus étroit, le dessin prend la largeur où ce texte fait 12 px, et son cadre défile de côté */
+      var plancher = Math.ceil(vb.width * 10 / plusPetit), voulu = Math.ceil(vb.width * 12 / plusPetit), place = cadre.clientWidth;
+      var deborde = place > 0 && place < plancher - 1 && window.innerWidth <= 760;
+      svg.style.minWidth = deborde ? Math.min(voulu, vb.width * 1.6) + "px" : (place ? "0px" : "");
+      cadre.classList.toggle("sac-defile", deborde);
     }
     function placer(){
       lisible();
@@ -210,7 +215,7 @@
           + (posee ? ' title="déjà posée dans une autre case : elle y sera retirée"' : "") + ">" + esc(tx(v)) + "</button>";
       }).join("");
       var trop = reutil ? 0 : etiquettes.length - cases.length, plein = pris.every(Boolean);
-      var tete = visee ? "Pour la case « " + esc(legende(visee.f)) + " »&nbsp;: choisis son étiquette"
+      var tete = visee ? "Pour la case « " + esc(court(visee.f)) + " »&nbsp;: choisis son étiquette"
         : plein ? "Toutes les cases sont remplies&nbsp;: vérifie, ou mets ton schéma à l'essai."
         : "Étiquettes" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
       reserve.innerHTML = '<p class="sac-reserve-t">' + tete + "</p>" + '<div class="sac-reserve-l">' + (labs || '<span class="sac-geste">Toutes les étiquettes sont posées.</span>')
@@ -218,7 +223,7 @@
     }
     function peindreRetours(){
       var l = cases.filter(function(c){ return etat(c.f) === "faux"; }).map(function(c){
-        var r = retour(c.f); return "<li><b>✗ " + esc(legende(c.f)) + "</b>" + (r ? "&nbsp;: " + esc(r) : "&nbsp;: à revoir.") + "</li>"; });
+        var r = retour(c.f); return "<li><b>✗ " + esc(court(c.f)) + "</b>" + (r ? "&nbsp;: " + esc(r) : "&nbsp;: à revoir.") + "</li>"; });
       retours.innerHTML = l.join(""); retours.hidden = !l.length;
     }
     function signature(){ return cases.map(function(c){ return lireV(c.f); }).join("\u0001"); }
@@ -286,7 +291,15 @@
       var boite = el("div", "sac-lecture"), bt = el("button", "sac-bouton", "📖 Lire mon FAST dans les deux sens"), sortie = el("ol", "sac-lignes");
       bt.type = "button"; bt.setAttribute("aria-expanded", "false"); sortie.hidden = true;
       boite.appendChild(bt); boite.appendChild(sortie); racine.insertBefore(boite, q);
-      function mot(x){ if (x && typeof x === "object") { var c = parId(x.case), v = c ? lireV(c.f) : ""; return v ? "« " + esc(tx(v)) + " »" : '<span class="sac-trou">(case vide)</span>'; } return "« " + esc(x) + " »"; }
+      /* une case du schéma : l'étiquette posée ; un autre texte vivant du dessin (une fonction écrite au clavier) : ce qu'il porte */
+      function mot(x){
+        if (x && typeof x === "object") {
+          var c = parId(x.case), v = c ? lireV(c.f) : "", t = !c && svg.querySelector("#" + CSS.escape(x.case));
+          if (t && t.classList.contains("rempli")) v = net([].map.call(t.querySelectorAll("tspan"), function(s){ return s.textContent; }).join(" ") || t.textContent);
+          return v ? "« " + esc(c ? tx(v) : v) + " »" : '<span class="sac-trou">(case vide)</span>';
+        }
+        return "« " + esc(x) + " »";
+      }
       function maj(){
         if (sortie.hidden) return;
         sortie.innerHTML = '<li class="sac-sens">→ vers la droite, on répond à <b>Comment&nbsp;?</b> ; ← vers la gauche, à <b>Pourquoi&nbsp;?</b></li>' + L.branches.map(function(b){
@@ -398,7 +411,7 @@
       function decrire(r, en){
         var l = [];
         r.pas.forEach(function(p){ if (p.noeud) l.push("<li>" + esc(nomNoeud(p.noeud)) + (p.branche ? ' → <b class="sac-' + p.branche + '">' + (p.branche === "oui" ? "Oui" : "Non") + "</b>" : "") + "</li>"); });
-        if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(legende(r.c.f)) + " » est vide.</li>");
+        if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(court(r.c.f)) + " » est vide.</li>");
         if (r.arret === "forme") l.push('<li class="sac-stop">⛔ ' + (r.quoi === "test" ? "Un losange pose une question à laquelle on répond oui ou non&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » n'en est pas une."
                                                                      : "Un rectangle fait une action&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
         return l.join("");
