@@ -31,7 +31,17 @@
  *     exécute sans rien afficher (une vérification qui juge en exécutant ; 3 s de calcul, 10 s en tout, par défaut) ;
  *   window.EditeurPython.instance(idDuChamp) → {executer(), arreter(), code, sortie()} ;
  *   l'événement « editeur-py:fin » (bulle depuis le bloc) après chaque exécution :
- *     detail = {bloc, champ, code, sortie, erreur, arret}.
+ *     detail = {bloc, champ, code, sortie, erreur, arret, pas} (pas = true après un 👣 Pas à pas).
+ *
+ * LE PAS À PAS (audit « Ultra-premium total », suivi n°8, 09/12/2026) — « voir la variable changer à chaque ligne »
+ *   👣 Pas à pas exécute le programme avec Skulpt en mode « debugging » : Python s'arrête AVANT chaque ligne de
+ *   l'élève (jamais dans les fonctions simulées de la page), la ligne qui vient est surlignée (➜ dans la marge), la
+ *   ligne qui vient de s'exécuter garde un ✔, et les « boîtes » (les variables) s'affichent sous la barre, avec
+ *   leur valeur, leur type et, pour celle qui vient de changer, sa valeur d'avant. Une boucle s'arrête aussi sur sa
+ *   ligne à chaque nouveau tour. ⏭ Ligne suivante avance d'une ligne ; ⏩ Jusqu'au bout finit sans s'arrêter ;
+ *   ⏹ Arrêter arrête. Le temps passé à regarder ne compte pas dans les limites. Rien ne bouge seul (n°175).
+ *   `data-pas-a-pas="non"` sur le bloc retire le bouton ; l'éditeur d'essai de l'échauffement ne l'a pas,
+ *   sauf `data-pas-a-pas="oui"`.
  */
 (function () {
   "use strict";
@@ -73,7 +83,8 @@
 
   var ARRET = { arret: "bouton" }, TROP_LONG = { arret: "total" }, DEBORDE = { arret: "lignes" };
 
-  /* Exécute `code` (après `prelude`). o.ecrire(texte), o.lire(invite) → Promise<texte>, o.signal.arret. */
+  /* Exécute `code` (après `prelude`). o.ecrire(texte), o.lire(invite) → Promise<texte>, o.signal.arret.
+   * o.pas(info) → Promise<"suivant"|"continuer"> : le pas à pas (Python s'arrête avant chaque ligne de l'élève). */
   function moteur(code, prelude, o) {
     return enFile(function () {
       return chargerSkulpt().then(function () {
@@ -84,6 +95,45 @@
         var debut = Date.now(), attenteEntree = 0;
         var signal = o.signal || {};
         var limiteTotale = o.limiteTotale || LIMITE_TOTALE;
+        var pas = typeof o.pas === "function" ? o.pas : null, pasLibre = false, exclus = null, dernier = null, nPas = 0;
+        /* Une suspension de Skulpt porte la pile des cadres (module, puis fonctions appelées) : le dernier est la ligne
+           qui vient. Le pas à pas ne s'arrête que sur les lignes de l'élève (après la simulation), et une fois par ligne
+           quand une boucle repart (la même ligne, au même niveau, juste après : c'est le même arrêt). */
+        function arretPas(r, boucle) {
+          verifier();
+          if (!pas || pasLibre) return null;
+          var cadres = [], s;
+          for (s = r; s; s = s.child) if (s.$lineno !== undefined) cadres.push(s);
+          if (!cadres.length) return null;
+          var ici = cadres[cadres.length - 1];
+          if (String(ici.$filename).indexOf("<stdin>") !== 0 || ici.$lineno <= decalage) return null;
+          var ligne = ici.$lineno - decalage, prof = cadres.length;
+          if (boucle && dernier && dernier.ligne === ligne && dernier.prof === prof) return null;
+          var mod = null;
+          cadres.forEach(function (c) { if (!mod && c.$gbl) mod = c; });
+          if (!exclus) { exclus = {}; if (mod) for (var k in mod.$gbl) exclus[k] = 1; }
+          var fonctions = [];
+          cadres.forEach(function (c) {
+            if (c === mod || String(c.$filename).indexOf("<stdin>") !== 0 || c.$lineno <= decalage) return;
+            fonctions.push({ ligne: c.$lineno - decalage, boites: boitesDe(c.$tmps, null) });
+          });
+          var info = { ligne: ligne, boucle: !!boucle, profondeur: fonctions.length, globales: mod ? boitesDe(mod.$gbl, exclus) : [],
+            fonctions: fonctions, appel: fonctions.length && mod ? mod.$lineno - decalage : null, sortie: sortie, n: ++nPas };
+          dernier = { ligne: ligne, prof: prof };
+          var t0 = Date.now();
+          return new Promise(function (ok, ko) {
+            var annule = false;
+            signal.interrompre = function () { annule = true; ko(ARRET); };
+            Promise.resolve(pas(info)).then(function (choix) {
+              if (annule) return;
+              signal.interrompre = null;
+              var attendu = Date.now() - t0;
+              Sk.execStart += attendu; attenteEntree += attendu;
+              if (choix === "continuer") pasLibre = true;
+              try { verifier(); ok(r.resume()); } catch (e) { ko(e); }
+            }, function () { if (annule) return; signal.interrompre = null; ko(ARRET); });
+          });
+        }
         Sk.configure({
           output: function (t) {
             if (deborde) return;
@@ -103,7 +153,8 @@
               attenteEntree += Date.now() - t0; return v;
             }, function (e) { attenteEntree += Date.now() - t0; throw e; });
           },
-          execLimit: o.limiteActive || LIMITE_ACTIVE, yieldLimit: 100, killableWhile: true, killableFor: true
+          execLimit: o.limiteActive || LIMITE_ACTIVE, yieldLimit: 100, killableWhile: true, killableFor: true,
+          debugging: !!pas, breakpoints: function () { return true; }
         });
         function verifier() {
           if (signal.arret) throw ARRET;
@@ -134,9 +185,14 @@
               });
             });
           },
+          // le pas à pas : avant chaque ligne (Sk.debug), et sur la ligne d'une boucle qui repart (Sk.delay)
+          "Sk.debug": function (r) { return arretPas(r, false); },
+          "Sk.delay": function (r) { return arretPas(r, true); },
           "*": function () { verifier(); }
-        }).then(function () {
-          return { sortie: sortie, erreur: null, arret: deborde ? "lignes" : null };
+        }).then(function (m) {
+          var fin = { sortie: sortie, erreur: null, arret: deborde ? "lignes" : null };
+          if (pas) fin.boites = boitesDe(m && m.$d, exclus);
+          return fin;
         }, function (e) {
           if (e && e.arret) return { sortie: sortie, erreur: null, arret: e.arret };
           // « raise SystemExit » termine le programme sans erreur, comme Python 3 : une simulation s'en sert pour finir
@@ -299,6 +355,40 @@
     return { type: type, ligne: ligne, message: type + ": " + m, titre: titre, explication: texte };
   }
 
+  /* ───────────────────────── les boîtes du pas à pas ─────────────────────────
+   * Une boîte = une variable : son nom (l'étiquette), sa valeur écrite comme Python l'écrit (un texte entre
+   * guillemets doubles, comme dans les pages), son type. Les fonctions, modules et classes ne sont pas des boîtes ;
+   * les noms de la simulation de la page (présents avant la ligne 1 de l'élève) non plus. Skulpt renomme les noms
+   * réservés de JavaScript (« double » → « double_$rw$ ») : on leur rend leur nom. Une variable locale pas encore
+   * remplie vaut `undefined` : la boîte existe, vide. */
+  var PAS_BOITE = /^(function|module|type|builtin_function_or_method|method|staticmethod|classmethod|property|generator)$/;
+  function texteBoite(v, t) {
+    if (t === "str") { var s = String(v.v); return s.indexOf('"') < 0 ? '"' + s + '"' : String(window.Sk.misceval.objectRepr(v)); }
+    return String(window.Sk.misceval.objectRepr(v));
+  }
+  function boitesDe(dict, exclus) {
+    var l = [];
+    if (!dict) return l;
+    Object.keys(dict).forEach(function (k) {
+      if (exclus && exclus[k]) return;
+      var nom = k.replace(/_\$rw\$$/, "");
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(nom) || /^__/.test(nom)) return;
+      var v = dict[k];
+      if (v === undefined || v === null) { l.push({ nom: nom, valeur: null, type: null }); return; }
+      if (typeof v === "function") return;
+      var t = v.tp$name || (v.ob$type && v.ob$type.tp$name) || "";
+      if (!t || PAS_BOITE.test(t)) return;
+      var txt;
+      try { txt = texteBoite(v, t); } catch (x) { txt = "?"; }
+      if (txt.length > 60) txt = txt.slice(0, 57) + "…";
+      l.push({ nom: nom, valeur: txt, type: t });
+    });
+    return l;
+  }
+  // le type, dit en mots (ceux du lexique de 3e_C9.1 : int, float, str, bool)
+  var MOTS_TYPE = { "int": "nombre entier", "float": "nombre à virgule", "str": "texte", "bool": "vrai ou faux",
+    "list": "liste", "tuple": "plusieurs valeurs", "dict": "dictionnaire", "NoneType": "rien (None)", "set": "ensemble", "range": "suite de nombres" };
+
   /* ───────────────────────── l'API sans écran ───────────────────────── */
   function prelude(simulation) {
     if (!simulation) return "";
@@ -358,6 +448,9 @@
     ta.parentNode.insertBefore(barreF, ta);
     ta.parentNode.insertBefore(zone, ta);
     zone.appendChild(marge); zone.appendChild(saisie); saisie.appendChild(couleurs); saisie.appendChild(ta);
+    // la bande de la ligne qui vient (pas à pas), sous le texte de la zone
+    var bande = el("div", "editeur-py-ici"); bande.setAttribute("aria-hidden", "true"); bande.hidden = true;
+    saisie.insertBefore(bande, couleurs);
     if (colore) {
       zone.classList.add("editeur-py-zone--couleurs");
       if (!document.querySelector(".py-legende")) window.CodeColore.legende(zone, "python");
@@ -370,8 +463,21 @@
     var bExe = bouton("editeur-py-executer", "▶ Exécuter");
     var bStop = bouton("editeur-py-arreter", "⏹ Arrêter"); bStop.disabled = true;
     var bDep = bouton("editeur-py-depart", "↺ Remettre le code de départ");
-    barreX.appendChild(bExe); barreX.appendChild(bStop); barreX.appendChild(bDep);
+    // 👣 le pas à pas : le même bouton devient ⏭ Ligne suivante (le clavier reste dessus) ; ⏩ n'existe que pendant
+    var avecPas = bloc.getAttribute("data-pas-a-pas") === "oui" ||
+      (bloc.getAttribute("data-pas-a-pas") !== "non" && !bloc.classList.contains("editeur-py-essai"));
+    var bPas = bouton("editeur-py-pas", "👣 Pas à pas", "Python s'arrête avant chaque ligne : tu regardes les boîtes (les variables) changer");
+    var bFin = bouton("editeur-py-jusquau-bout", "⏩ Jusqu'au bout", "Finir le programme sans s'arrêter"); bFin.hidden = true;
+    barreX.appendChild(bExe);
+    if (avecPas) { barreX.appendChild(bPas); barreX.appendChild(bFin); }
+    barreX.appendChild(bStop); barreX.appendChild(bDep);
     var etat = el("p", "editeur-py-etat"); etat.setAttribute("role", "status");
+    // les boîtes du pas à pas (la mémoire), entre la barre et la console ; cachées hors du pas à pas
+    var boites = el("div", "editeur-py-boites"); boites.hidden = true;
+    boites.setAttribute("role", "group"); boites.setAttribute("aria-labelledby", id + "_boites_titre");
+    var titreB = el("p", "editeur-py-boites-titre", "📦 Les boîtes de ton programme (les variables)"); titreB.id = id + "_boites_titre";
+    var listeB = el("div", "editeur-py-boites-zones");
+    boites.appendChild(titreB); boites.appendChild(listeB);
 
     // ── la console
     var titreC = el("p", "editeur-py-console-titre", "🖥 Console — ce que ton programme affiche");
@@ -389,7 +495,7 @@
     imp.appendChild(impSortie);
 
     var apres = zone.nextSibling;
-    [aide, barreX, etat, titreC, cons, imp].forEach(function (n) { bloc.insertBefore(n, apres); });
+    [aide, barreX, etat, boites, titreC, cons, imp].forEach(function (n) { bloc.insertBefore(n, apres); });
 
     // ── la valeur du champ : suivre la restauration de la page (qui écrit .value)
     var proto = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
@@ -402,14 +508,17 @@
     } catch (x) {}
 
     var derniereSortie = "", enCours = null, ligneErreur = null, minuterie = null;
+    var ligneIci = null, ligneFaite = null;   // le pas à pas : la ligne qui vient (➜) et celle qui vient de s'exécuter (✔)
 
     function majVue() {
       var n = Math.max(1, ta.value.split("\n").length), t = "", i;
       for (i = 1; i <= n; i++) t += (i > 1 ? "\n" : "") + i;
       interieur.textContent = t;
-      if (ligneErreur) marquer(ligneErreur);
+      bloc.classList.toggle("editeur-py--marques", !!(ligneIci || ligneFaite));
+      if (ligneErreur || ligneIci || ligneFaite) peindreMarge();
       ta.rows = Math.min(18, Math.max(5, n + 1));
       interieur.style.transform = "translateY(" + (-ta.scrollTop) + "px)";
+      placerBande();
       if (colore) {
         couleurs.innerHTML = window.CodeColore.html(ta.value, "python") + "\n";
         couleurs.scrollTop = ta.scrollTop; couleurs.scrollLeft = ta.scrollLeft;
@@ -418,23 +527,48 @@
       else impCode.textContent = ta.value.trim() ? ta.value : "\n\n\n\n\n";
       impCode.classList.toggle("editeur-py-imp-vide", !ta.value.trim());
     }
-    function marquer(n) {
-      ligneErreur = n;
+    function marquer(n) { ligneErreur = n; peindreMarge(); }
+    // la marge : la ligne de l'erreur (rouge), la ligne qui vient (➜, jaune), celle qui vient de s'exécuter (✔, vert)
+    function peindreMarge() {
+      bloc.classList.toggle("editeur-py--marques", !!(ligneIci || ligneFaite));
       var lignes = interieur.textContent.split("\n");
       interieur.innerHTML = "";
       lignes.forEach(function (l, k) {
-        var s = el("span", (k + 1) === n ? "editeur-py-ko" : "", l);
+        var n = k + 1;
+        var cls = n === ligneErreur ? "editeur-py-ko" : n === ligneIci ? "editeur-py-marque-ici" : n === ligneFaite ? "editeur-py-marque-fait" : "";
+        var s = el("span", cls, l);
         interieur.appendChild(s); if (k < lignes.length - 1) interieur.appendChild(document.createTextNode("\n"));
       });
     }
     function demarquer() { if (ligneErreur) { ligneErreur = null; majVue(); } }
+    // la bande de la ligne qui vient : au pixel de la ligne, qui suit le défilement de la zone
+    function mesureLigne() {
+      var cs = getComputedStyle(ta), lh = parseFloat(cs.lineHeight);
+      if (!lh) lh = (parseFloat(cs.fontSize) || 15) * 1.5;
+      return { lh: lh, haut: parseFloat(cs.paddingTop) || 0 };
+    }
+    function placerBande() {
+      if (!ligneIci) { bande.hidden = true; return; }
+      var m = mesureLigne();
+      bande.hidden = false;
+      bande.style.top = (m.haut + (ligneIci - 1) * m.lh - ta.scrollTop) + "px";
+      bande.style.height = m.lh + "px";
+    }
+    function montrerLigne(n) {
+      var m = mesureLigne(), haut = m.haut + (n - 1) * m.lh;
+      if (haut < ta.scrollTop || haut + m.lh > ta.scrollTop + ta.clientHeight) {
+        ta.scrollTop = Math.max(0, haut - ta.clientHeight / 2);
+        ta.dispatchEvent(new Event("scroll"));
+      }
+    }
     function sauver() { ta.dispatchEvent(new Event("change", { bubbles: true })); }
     function bientotSauver() { clearTimeout(minuterie); minuterie = setTimeout(sauver, 500); }
 
-    ta.addEventListener("input", function () { demarquer(); majVue(); bientotSauver(); });
+    ta.addEventListener("input", function () { demarquer(); if (!enCours) oublierPas(); majVue(); bientotSauver(); });
     ta.addEventListener("scroll", function () {
       interieur.style.transform = "translateY(" + (-ta.scrollTop) + "px)";
       if (colore) { couleurs.scrollTop = ta.scrollTop; couleurs.scrollLeft = ta.scrollLeft; }
+      placerBande();
     });
     ta.addEventListener("blur", function () { clearTimeout(minuterie); });
 
@@ -511,21 +645,147 @@
       });
     }
 
-    function lancer() {
+    /* ── le pas à pas : l'affichage d'un arrêt ── */
+    var suite = null, avantPas = {}, profAvant = 0, sortieAvant = "", appelAvant = null;
+    function nomFonction(n) {
+      var lignes = ta.value.split("\n"), r0 = retrait(lignes[n - 1] || ""), k, m;
+      for (k = n - 2; k >= 0; k--) {
+        m = /^([ \t]*)def\s+([A-Za-z_]\w*)/.exec(lignes[k]);
+        if (m && retrait(m[1]) < r0) return m[2];
+      }
+      return "?";
+    }
+    function valeurColoree(span, b) {
+      if (b.valeur === null) { span.textContent = "vide"; return; }
+      if (colore) span.innerHTML = window.CodeColore.html(b.valeur, "python");
+      else span.textContent = b.valeur;
+    }
+    function listeBoites(bs, portee, chg) {
+      var ul = el("ul", "editeur-py-boites-liste");
+      bs.forEach(function (b) {
+        var k = portee + "|" + b.nom, ch = chg[k];
+        var li = el("li", "editeur-py-boite" + (ch ? " editeur-py-boite--change" : "") + (b.valeur === null ? " editeur-py-boite--vide" : ""));
+        li.appendChild(el("span", "editeur-py-boite-nom", b.nom));
+        var v = el("span", "editeur-py-boite-val"); valeurColoree(v, b); li.appendChild(v);
+        if (b.type) li.appendChild(el("span", "editeur-py-boite-type", b.type + " · " + (MOTS_TYPE[b.type] || "objet")));
+        if (ch) {
+          var a = el("span", "editeur-py-boite-avant");
+          if (ch.avant === undefined || ch.avant === null) a.textContent = "nouvelle boîte";
+          else { a.appendChild(document.createTextNode("avant : ")); a.appendChild(el("s", "", ch.avant)); }
+          li.appendChild(a);
+        }
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    // les boîtes de l'arrêt, comparées à celles de l'arrêt d'avant : ce qui vient de changer
+    function dessinerBoites(globales, fonctions, comparer) {
+      var maintenant = {}, chg = {}, liste = [];
+      function suivre(portee, bs) {
+        bs.forEach(function (b) {
+          var k = portee + "|" + b.nom; maintenant[k] = b.valeur;
+          if (comparer && b.valeur !== null && avantPas[k] !== b.valeur) { chg[k] = { avant: avantPas[k] }; liste.push({ nom: b.nom, avant: avantPas[k], apres: b.valeur }); }
+        });
+      }
+      suivre("g", globales);
+      fonctions.forEach(function (f, i) { suivre("f" + i + "@" + nomFonction(f.ligne), f.boites); });
+      listeB.innerHTML = "";
+      var g = el("div", "editeur-py-boites-groupe");
+      if (globales.length) g.appendChild(listeBoites(globales, "g", chg));
+      else g.appendChild(el("p", "editeur-py-boites-vide", "(aucune boîte pour l'instant : une ligne comme « x = 3 » en créera une)"));
+      listeB.appendChild(g);
+      fonctions.forEach(function (f, i) {
+        var nomF = nomFonction(f.ligne), grp = el("div", "editeur-py-boites-groupe editeur-py-boites-fonction");
+        grp.appendChild(el("p", "editeur-py-boites-sous", "Dans la fonction " + nomF + "(…) : ses boîtes à elle, effacées quand elle a fini"));
+        grp.appendChild(listeBoites(f.boites, "f" + i + "@" + nomF, chg));
+        listeB.appendChild(grp);
+      });
+      avantPas = maintenant;
+      return liste.map(function (c) {
+        return c.avant === undefined || c.avant === null ? "nouvelle boîte " + c.nom + " = " + c.apres : c.nom + " : " + c.avant + " → " + c.apres;
+      });
+    }
+    function montrerPas(info) {
+      var premier = info.n === 1, dits = [];
+      var changes = dessinerBoites(info.globales, info.fonctions, !premier);
+      var entre = info.profondeur > profAvant, sort = info.profondeur < profAvant;
+      if (premier) dits.push("👣 Python s'arrête avant chaque ligne.");
+      else {
+        if (entre) dits.push("↘ Python entre dans la fonction " + nomFonction(info.ligne) + "(…).");
+        if (sort) dits.push("↗ La fonction a fini : Python revient à la ligne " + (appelAvant || ligneIci) + ", qui l'appelait.");
+        var faite = (ta.value.split("\n")[(ligneIci || 1) - 1] || "").trim(), m = /^def\s+([A-Za-z_]\w*)/.exec(faite);
+        if (m && !entre && !sort) dits.push("✔ La fonction " + m[1] + "(…) est prête : elle ne s'exécutera que quand une ligne l'appellera.");
+        else if (/^(import|from)\s/.test(faite) && !changes.length) dits.push("✔ Le module est chargé : ses fonctions sont prêtes.");
+        if (changes.length) dits.push("✔ " + changes.join(" ; ") + ".");
+        else if (info.sortie !== sortieAvant) dits.push("✔ Aucune boîte ne change : la ligne a affiché dans la console.");
+        else if (!entre && !sort && !m && !/^(import|from)\s/.test(faite)) dits.push("✔ Aucune boîte ne change.");
+      }
+      dits.push(info.boucle ? "🔁 Ligne " + info.ligne + " : la boucle fait un tour de plus." : "➜ Prochaine ligne : " + info.ligne + ".");
+      if (premier) dits.push("Clique ⏭ Ligne suivante.");
+      etat.textContent = dits.join(" ");
+      titreB.textContent = "📦 Les boîtes de ton programme (les variables)";
+      ligneFaite = premier || entre ? null : ligneIci;
+      ligneIci = info.ligne; profAvant = info.profondeur; sortieAvant = info.sortie; appelAvant = info.appel;
+      peindreMarge(); montrerLigne(info.ligne); placerBande();
+      bPas.disabled = false;
+      return new Promise(function (ok) { suite = ok; });
+    }
+    function avancer(choix) {
+      if (!suite) return;
+      var s = suite; suite = null;
+      if (choix === "continuer") { bFin.disabled = true; bPas.disabled = true; etat.textContent = "⏩ Ton programme va jusqu'au bout, sans s'arrêter…"; }
+      s(choix);
+    }
+    function entrerPas() {
+      ta.readOnly = true; bloc.classList.add("editeur-py--pas");
+      bPas.textContent = "⏭ Ligne suivante"; bPas.title = "Exécuter la ligne surlignée, puis s'arrêter avant la suivante";
+      bPas.disabled = true; bFin.hidden = false; bFin.disabled = false; bDep.disabled = true; bOuv.disabled = true;
+      boites.hidden = false; listeB.innerHTML = "";
+      titreB.textContent = "📦 Les boîtes de ton programme (les variables)";
+      avantPas = {}; profAvant = 0; sortieAvant = ""; appelAvant = null;
+    }
+    function sortirPas() {
+      suite = null; ta.readOnly = false; bloc.classList.remove("editeur-py--pas");
+      bPas.textContent = "👣 Pas à pas"; bPas.title = "Python s'arrête avant chaque ligne : tu regardes les boîtes (les variables) changer";
+      bPas.disabled = false; bFin.hidden = true; bDep.disabled = false; bOuv.disabled = false;
+    }
+    function finirPas(r) {
+      var fin = !r.erreur && !r.arret;
+      ligneFaite = fin ? ligneIci : null; ligneIci = null;
+      peindreMarge(); placerBande();
+      if (fin && r.boites) {
+        var changes = dessinerBoites(r.boites, [], true);
+        titreB.textContent = "📦 Les boîtes à la fin du programme";
+        etat.textContent = "✔ Fin du programme" + (changes.length ? " — dernière ligne : " + changes.join(" ; ") : "") +
+          (r.sortie !== sortieAvant ? " ; la dernière ligne a affiché dans la console" : "") + ". Les boîtes gardent leurs dernières valeurs.";
+      } else if (r.erreur) {
+        titreB.textContent = "📦 Les boîtes juste avant l'erreur" + (r.erreur.ligne ? " de la ligne " + r.erreur.ligne : "") + " : regarde leur valeur et leur type";
+      } else if (r.arret) titreB.textContent = "📦 Les boîtes au moment de l'arrêt";
+    }
+    function oublierPas() {
+      if (boites.hidden && !ligneIci && !ligneFaite) return;
+      boites.hidden = true; listeB.innerHTML = ""; ligneIci = null; ligneFaite = null; placerBande();
+    }
+
+    function lancer(pasAPas) {
       if (enCours) return Promise.resolve(null);
-      demarquer(); viderConsole();
+      pasAPas = pasAPas === true && avecPas;
+      demarquer(); viderConsole(); oublierPas(); majVue();
       bExe.disabled = true; bStop.disabled = false; bloc.classList.add("editeur-py--tourne");
+      if (pasAPas) entrerPas();
       var premier = !(window.Sk && window.Sk.builtinFiles);
       var attente = premier ? info("⏳ Python se prépare (la première fois seulement)…", "editeur-py-attente") : null;
-      etat.textContent = "▶ Ton programme tourne…";
+      etat.textContent = pasAPas ? "👣 Python se met au pas…" : "▶ Ton programme tourne…";
       var signal = {}, t0 = Date.now();
-      enCours = signal;
+      enCours = signal; signal.pas = pasAPas;
       var code = ta.value;
-      return moteur(code, prelude(bloc.getAttribute("data-simulation")), {
+      var opts = {
         ecrire: function (t) { if (attente) { attente.remove(); attente = null; } ecrire(t); },
         lire: function (inv) { if (attente) { attente.remove(); attente = null; } return lire(inv); },
         signal: signal
-      }).then(function (r) {
+      };
+      if (pasAPas) opts.pas = function (inf) { if (attente) { attente.remove(); attente = null; } return montrerPas(inf); };
+      return moteur(code, prelude(bloc.getAttribute("data-simulation")), opts).then(function (r) {
         if (attente) { attente.remove(); attente = null; }
         var s = ((Date.now() - t0) / 1000).toFixed(1).replace(".", ",");
         if (r.erreur) {
@@ -550,18 +810,21 @@
           etat.textContent = "✔ Ton programme s'est exécuté jusqu'au bout (" + s + " s).";
         }
         impSortie.textContent = derniereSortie.trim() ? derniereSortie : "\n\n\n";
+        if (pasAPas) finirPas(r);
         r.code = code;
         return r;
       }, function (err) {
         if (attente) { attente.remove(); attente = null; }
-        info("⚠ L'éditeur n'a pas pu démarrer Python (" + (err && err.message || err) + "). Utilise le lien Vittascience, ou recopie ton programme sur ton cahier.", "editeur-py-panne");
+        info("⚠ L'éditeur n'a pas pu démarrer Python (" + (err && err.message || err) + "). Utilise le lien Vittascience, ou recopie ton programme sur une feuille de brouillon.", "editeur-py-panne");
         etat.textContent = "⚠ Python n'a pas pu démarrer.";
+        if (pasAPas) { ligneIci = null; ligneFaite = null; placerBande(); }
         return { sortie: "", erreur: { type: "Panne", message: String(err), titre: "Panne", explication: String(err), ligne: null }, arret: null, code: code };
       }).then(function (r) {
         enCours = null;
+        if (pasAPas) sortirPas();
         bExe.disabled = false; bStop.disabled = true; bloc.classList.remove("editeur-py--tourne");
         bloc.dispatchEvent(new CustomEvent("editeur-py:fin", { bubbles: true, detail: {
-          bloc: bloc.id || null, champ: id, code: r.code, sortie: r.sortie, erreur: r.erreur, arret: r.arret } }));
+          bloc: bloc.id || null, champ: id, code: r.code, sortie: r.sortie, erreur: r.erreur, arret: r.arret, pas: pasAPas } }));
         return r;
       });
     }
@@ -572,8 +835,13 @@
       if (enCours.interrompre) enCours.interrompre();
     }
 
-    bExe.addEventListener("click", lancer);
+    bExe.addEventListener("click", function () { lancer(false); });
     bStop.addEventListener("click", arreter);
+    bPas.addEventListener("click", function () {
+      if (enCours) { if (enCours.pas) avancer("suivant"); return; }
+      lancer(true);
+    });
+    bFin.addEventListener("click", function () { avancer("continuer"); });
 
     // ↺ en deux clics : on ne perd pas un programme par mégarde
     var armer = null, sauvegardeAvant = null;
@@ -640,7 +908,9 @@
 
     instances[id] = {
       bloc: bloc, champ: ta,
-      executer: lancer, arreter: arreter,
+      executer: function () { return lancer(false); }, arreter: arreter,
+      pasAPas: function () { return lancer(true); }, ligneSuivante: function () { avancer("suivant"); },
+      jusquauBout: function () { avancer("continuer"); },
       get code() { return ta.value; }, set code(v) { ta.value = v; majVue(); sauver(); },
       sortie: function () { return derniereSortie; },
       depart: depart

@@ -43167,3 +43167,215 @@ Claude Code) n'ont pas été faites : la session a perdu le lien avec le PC le 0
 compte par Pascal ; cette entrée ne dit pas qu'il l'a fait.
 
 **Thème par thème** (n°302) : aucun thème touché — skills, registre et journal seulement.
+
+## 09/12/2026 — Veille : ce que la voix lirait mal, la clé des réponses sans motif, la question au positif (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire (celui du dimanche 06/12, rejoué ce mercredi — voir l'entrée « Audit hebdomadaire »),
+sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce qui sera nécessaire à
+l'avenir ». Six requêtes, neuf dépôts clonés en lecture seule, aucun code tiers exécuté ; le registre
+`SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Trois idées installées, réécrites de zéro, chacune en mesure (en essai), aucune
+page élève touchée** :
+
+1. **Ce que la voix lirait mal** (`_outils/voix_consignes/relire_dit.py`, banc `tests_relire_dit.py` : 14 cas verts).
+   Idée du skill `accessibilite-dys` de `brissonjo-sudo/Skills-accessibilite` (MIT, en français) : un texte lu par une
+   synthèse vocale ne doit pas perdre son sens à l'oreille. Sur le « dit » de chaque consigne (n°379) : P1 pictogramme
+   (« coche ✔ » devient « coche »), P2 unité ou symbole (« 20 °C », « 60 % »), P3 sigle (« LED » lu « lède »), P4
+   abréviation, P5 parenthèse à juger ; `--proposer` écrit un « dit » en toutes lettres pour les consignes encore à
+   produire, jamais pour une prise faite ni un « dit » corrigé à la main. **Mesuré sur le site** : 207 pages, 564
+   consignes — 190 pictogrammes, 23 unités, 101 sigles, 0 abréviation, 143 parenthèses ; 278 consignes à relire avant
+   leur prise. Le skill `voix-consignes` dit de le lancer avant `generer.py`.
+2. **La clé des réponses ne dessine pas de motif** (`_outils/controle_cle_reponses.py`, banc
+   `tests_controle_cle_reponses.py` : 16 cas verts). Idée du skill `no-answer-patterns` de `kal-eficia/ai-teaching-skills`
+   (MIT, un enseignant) : l'élève qui a vu « B, C, D » coche A. La n°137 mesurait la répartition des positions, la
+   n°144 la longueur, `controle_ordre_propositions.py` la position majoritaire ; personne ne lisait la SUITE. L'outil
+   écrit la clé d'un QCM (`r`) ou d'une séquence (`const att`) comme un mot et compte les motifs forts (M1 série de 4,
+   M2 escalier de 4, M3 alternance de 5, M4 bloc de 3 répété, M5 lettre majoritaire) contre le repère du hasard qu'il
+   recalcule. **Décision prise sur la carte blanche du 05/12/2026** : les seuils du skill d'origine (refus dès deux
+   lettres de suite) sont écartés — sur trente questions, le hasard en donne sept ; seule une clé qui dépasse 95 % des
+   clés tirées au sort est signalée. **Mesuré** : 100 clés (76 QCM, 24 séquences), 0,97 motif fort par clé contre 1,29
+   au hasard — les clés du dépôt ne se devinent pas ; 3 séquences ⚠ : 5e_C1.1 (« DDDDDD » puis « BBBB » : à relire),
+   4e_C6.1 (trois blocs répétés), 4e_C5.1 (un escalier « ABCDEF » légitime : six étapes à remettre dans l'ordre).
+3. **La question au positif** (`controle_question_seule.py`, compteurs N1 et N2 ; banc étendu : 52 cas verts). Idée du
+   skill `plain-language-design` d'`owl-listener/inclusive-design-skills` (MIT, vu le 03/12) : pas de double négation.
+   N1 question négative (« lequel ne … pas ? », « sauf ») — à garder rare, négation en gras ; N2 double négation (deux
+   dans la question, ou question négative à bonne réponse négative) — à réécrire au positif. La mesure porte sur la
+   question elle-même (dernière phrase de l'énoncé), pas sur la situation décrite avant. **Mesuré** : 69 N1 et 14 N2
+   sur 2 301 questions. Huitième lecture du skill `question-qui-se-lit-seule`.
+
+**Refusés** (code tiers, réseau, binaire, hors sujet) : `ghulqdev/packet-tracer-skill` (sans licence, déchiffre le
+`.pkt` de Cisco), `captjt/skill-tts` (binaire téléchargé, fournisseurs payants), `omkamal/animated-diagrams-skill`,
+`5Donghwan/learn-it-skill`, `glotoff/freecad-skills`, `yujxzjcn/teaching-skills`, `inbharatai/claude-skills`. Restent
+pour une prochaine semaine (trois au plus par semaine) : `orphans`/`widows` dans `papier.css` (touche les pages),
+la définition non circulaire mesurée dans `generer_lexique.py`, les messages d'erreur de l'IDE Arduino.
+
+**Vérifié** : les trois bancs (14, 16, 52 cas verts) ; `tests_voix_consignes.py` toujours vert ; les trois outils joués
+sur tout le site (chiffres ci-dessus), sortie 0 ; `python3 -m py_compile` sur les cinq fichiers Python.
+
+**Non exécuté** : aucun script des neuf dépôts ; Piper (la proposition de « dit » se relit à l'oreille sur le PC) ;
+aucune page élève n'est modifiée, aucune régénération.
+
+**Touché (n°302)** : `_outils/voix_consignes/relire_dit.py` et `tests_relire_dit.py` (créés),
+`_outils/controle_cle_reponses.py` et `_outils/tests_controle_cle_reponses.py` (créés), `_outils/rapport_audit.py` (la
+mesure dans sa liste), `_outils/controle_question_seule.py`
+et `_outils/tests_controle_question_seule.py`, les skills `voix-consignes`, `question-qui-se-lit-seule`,
+`eleve-qui-ne-lit-pas`, `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 09/12/2026 », posée après la
+fusion de #1188 qui tenait le registre — n°383), ce journal.
+
+## 10/12/2026 — Toute PR prête se fusionne, sans attendre la relecture de Pascal (skill `session-autonome`)
+
+**Pourquoi.** Pascal, le 09/12/2026 à 14 h 30 : « Fusionne tout automatiquement. » Ce jour-là, aucune PR n'était
+ouverte : #1186 à #1189 venaient d'être fusionnées. La session a voulu inscrire la consigne au skill ; l'outil de
+contrôle de la session l'a refusé, parce que la règle étend aux PR des autres sessions une fusion sans relecture. La
+question a été posée à Pascal, qui a choisi de l'écrire (« 2 », le 10/12/2026 à 2 h 23).
+
+**Ce qui change.** Le skill `session-autonome` (§ 2, « Les fusions ») dit désormais qu'aucune PR ne reste ouverte en
+attendant la lecture de Pascal. À l'ouverture, la session liste les PR ouvertes et fusionne chacune de celles qui sont
+prêtes, de thème ou transversales, les siennes comme celles des autres sessions : garde `perimetre` verte (ou rouge
+seulement pour des fichiers hors thème), bancs rejoués et verts, `main` dans la branche, sans conflit, pas en
+brouillon, rien sous `.github/`. Une PR qui n'est pas prête se signale à Pascal, sans pousser sur la branche d'une autre
+session.
+
+**Ce qui ne change pas.** Les gestes que la carte blanche ne couvre pas restent à Pascal (historique de `main`,
+`.github/`, paramètres du dépôt, publication hors du dépôt, dépenses, sa voix). Ne se fusionnent pas non plus une
+branche poussée sans PR (une session y travaille) et les branches anciennes dont la PR a été fermée sans fusion, ou
+dont le travail est déjà dans `main` : plus de trente le 09/12/2026, de juillet à décembre. Les fusionner aurait défait
+du travail plus récent.
+
+**Touché (n°302).** `.claude/skills/session-autonome/SKILL.md` ; ce journal. Aucune page élève, aucun numéro de règle.
+
+## 2026-12-10 — Thème 1 · Shenzhen (5e_C2.1) : une question qui se contredisait corrigée (Claude, branche `fable/theme-1/shenzhen-angle-arrondi`)
+
+**Décidé (Pascal, 10/12/2026, réponse « 1 »)** : réserver `5e_C2.1` et corriger d'abord la question de la séance 3
+« Un même choix peut-il servir deux domaines à la fois ? » (vague 0 du plan d'animations de la séquence).
+
+**Le défaut (relevé par l'audit externe du 26/11, vérifié sur la page)** : la bonne réponse était « un angle arrondi est
+plus sûr, et plus joli ». Or la page dit que l'esthétique n'est pas l'un des trois domaines du programme pour ce code.
+La mauvaise réponse « oui, mais seulement ergonomie et sécurité » était expliquée par « aucune règle ne limite les
+domaines », ce qui était faux dans le sens inverse. La question punissait l'élève qui avait bien lu.
+
+**Corrigé** : bonne réponse « une poignée large se saisit bien et blesse moins » (ergonomie + sécurité) ;
+« un angle arrondi est plus sûr, et plus joli » devient une mauvaise réponse, expliquée (« plus joli, c'est l'esthétique :
+pas l'un des trois domaines ») ; la proposition « seulement ergonomie et sécurité » est retirée. La bonne réponse reste
+plus courte que la plus longue des mauvaises. L'exemple du QCM ne répète plus la bonne réponse (vis unique : agent +
+développement durable).
+
+**Touché (n°302, n°283)** : `sequence_5e_C2_shenzhen_station_velos.html` (la page est sa propre source, sans
+générateur), `mission_5e_C2.1.json`, `_generation/q.py` (source du QCM), `qcm_5e_C2_shenzhen_station_velos.html`
+(réécrit à la main sur cette seule question : `build_qcm.py` repart d'un gabarit et mélange les réponses), ce journal.
+
+**Vérifié** : `eleve_qui_ne_lit_pas.py` (44 groupes, 8 stratégies, aucune activité validée), `controle_propositions_indices.py`
+(rien à signaler), `controle_boutons_vivants.py`, `controle_licence.py` (423/423), JSON valide, page et QCM ouverts dans
+Chromium sans erreur JS, `chantiers_en_cours.py --verifier` et `qui_touche_quoi.py` sans conflit.
+
+**Non exécuté** : `controle_axe`, contraste, tactile et revue d'écran (aucune mise en forme changée) ; le reste de
+l'audit (statut du vélo-cargo, durées S2 à S4) n'est pas relu ; les animations (vagues 1 à 4) ne sont pas commencées.
+
+## 10/12/2026 — 👣 Pas à pas dans l'éditeur Python commun : la ligne qui vient, les boîtes et leur valeur d'avant (transversal : `_ressources-communes/editeur-python/` ; deux appels, en 3e_C9.1 et 4e_C9.1)
+
+**D'où ça vient.** Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`) :
+« exécution pas à pas du code, la variable montrée à chaque ligne ». Pascal, le 09/12 : « lance automatiquement la
+vague suivante et les autres […] et fusionne-les. Tu as carte blanche. » Le 10/12 à 2 h 20 : « Vérifie les livraisons,
+les tests et la passation pour Claude avant de commencer. […] Vérifie si la tâche a déjà été faite par ChatGPT. »
+**Vérifié** : la passation de Sentinelle du Continuum (section « Relais du 8 décembre » du suivi) dit « L'éditeur
+Python pas à pas (n°8) est un chantier distinct ; il n'a pas été modifié » ; l'éditeur était inchangé sur `main` depuis
+le 04/12 ; aucune PR ni branche ne portait sur le pas à pas. Personne d'autre ne l'avait fait.
+
+**Ce que voit l'élève.** Un bouton **👣 Pas à pas** à côté de ▶ : Python s'arrête **avant** chaque ligne du
+programme de l'élève ; la ligne qui vient est surlignée (➜ dans la marge), celle qui vient de s'exécuter garde un ✔.
+Sous la barre, **les boîtes** (les variables, la boîte étiquetée de 5e_C9.1) : l'étiquette, la valeur en couleurs,
+le type en mots (`str · texte`, `tuple · plusieurs valeurs`…), la valeur d'avant barrée ; une phrase d'état le dit
+(« ✔ minutes : 4 → 3. ➜ Prochaine ligne : 5. »), ainsi que l'entrée dans une fonction, son retour et chaque nouveau
+tour de boucle. ⏭ Ligne suivante, ⏩ Jusqu'au bout, ⏹ Arrêter. Détail et moteur (Skulpt en mode `debugging`,
+seulement pendant 👣) : `LISEZMOI.md` de l'éditeur.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Le bouton est dans **tous** les éditeurs de la page (huit pages), sauf l'éditeur d'essai de l'échauffement, qui
+   apprend les quatre gestes : un outil commun garde les mêmes boutons partout. `data-pas-a-pas="non"` le retire,
+   `"oui"` le met dans un éditeur d'essai.
+2. **Chaque pas est un clic** (n°175) : pas de lecture automatique. Le temps passé à regarder ne compte pas dans les
+   limites de 5 s et 60 s.
+3. Les boîtes ne montrent que les données de l'élève : ni fonctions, ni modules, ni ce que la simulation de la page
+   pose avant la ligne 1 ; le pas à pas ne s'arrête jamais dans la simulation.
+4. Pendant le pas à pas, ▶ et ↺ quittent la barre : au téléphone (390 px), les boîtes restent près du code.
+5. Deux appels seulement dans les séquences, là où ils servent : **3e_C9.1, activité 4** (aide 2 : « 👣 la tient avec
+   moi », la table de suivi avec les types ; correction : la boîte `temperature_c` contient `(45.0, 8)`, le bug
+   silencieux de `1,8`) ; **4e_C9.1, activité 3** (le repli « Ce que fait la page » : la ligne surlignée saute dans
+   le `if` ou dans le `else`, le losange en Python). Ni question, ni barème, ni algorigramme, ni volet 3D touchés.
+
+**Vérifié.** Banc de l'éditeur 98/98 (76 avant ; 22 contrôles neufs : arrêt avant chaque ligne, boîtes et types,
+valeur d'avant, fonction et retour, boucles, `input()`, erreur, arrêt, ⏩, ▶ ensuite sans le mode `debugging`,
+impression, 390 px tactile, hors ligne, zéro erreur JavaScript), captures à 390 et 1 280 px regardées ;
+3e_C9.1 96/96 ; 4e_C9.1 169/170 — l'échec (« au moins six questions du QCM sur document », n°345) est déjà sur
+`main` depuis le 08/12 (commit 94ddfd37, clé n°9 du thème 3) et ne touche pas l'éditeur : signalé, pas corrigé ici
+(QCM hors de la réserve) ; suites des six autres pages de l'éditeur relancées (voir la PR).
+
+**Écart de méthode.** Le premier commit (09/12) est resté local jusqu'au 10/12 : contraire au point 2 de la n°383
+(« dès le premier commit, pousser sa branche »). Une autre session ne pouvait pas voir ce travail ; la ligne du
+relais le disait « en cours », sans branche visible. Poussé le 10/12 avant toute autre chose.
+
+**Touché (n°302).** `_ressources-communes/editeur-python/` (`editeur-python.js`, `.css`, `LISEZMOI.md`,
+`banc_editeur_python.mjs`) ; les deux séquences (une aide et une correction en 3e_C9.1, un repli en 4e_C9.1) ;
+le skill `banc-essai-programme` ; `nouveautes.json` (index régénéré) ; le suivi (ligne n°8) ; ce journal.
+
+## 10/12/2026 — Veille : la définition qui tourne en rond, le focus qui disparaît, les messages d'erreur de l'IDE (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire (celui du dimanche 06/12, rejoué ce jeudi à 2 h 20 — voir l'entrée « Audit
+hebdomadaire » du même jour ; la session du 09/12 avait livré sa veille, #1189, mais jamais poussé son rapport),
+sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce qui sera nécessaire à
+l'avenir ». Sept requêtes, seize dépôts clonés en lecture seule, aucun code tiers exécuté ; le registre
+`SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Trois idées installées,
+réécrites de zéro, aucune page élève touchée** — deux restes de la veille du 03/12 et une de celle d'aujourd'hui :
+
+1. **La définition qui tourne en rond** (`_outils/controle_definition_circulaire.py`, banc
+   `tests_controle_definition_circulaire.py` : 15 cas verts). Le skill `lexique-sequence` disait « jamais de définition
+   circulaire » depuis le 23/09 ; rien ne le mesurait (idée notée le 03/12 : ISO/IEC 11179-4, vue chez
+   `dmccreary/claude-skills`, CC BY-NC-SA, idée seulement). Le contrôle lit les `vocabulaire_<lot>.json` et le
+   vocabulaire commun — **la première phrase** de chaque définition, avant le deux-points ou le point qui ouvre
+   l'exemple, le sujet « Une innovation est… » retiré. D1 le mot (ou une forme) dans sa définition ; D2 ⚠ un mot de
+   même racine (« capteur » / « capte ») ; D3 ⚠ deux définitions qui s'appuient l'une sur l'autre ; D4 ⚠ une définition
+   qui ne dit que ce que ce n'est pas. **Décision prise sur la carte blanche du 05/12/2026** : l'exemple qui suit la
+   définition a le droit de nommer le mot (c'est la forme des 415 définitions du dépôt : « Qui ne vaut plus : un
+   savoir-faire caduc ne sert plus ») — compter la définition entière donnait 83 D1, presque tous faux. **Mesuré** :
+   16 vocabulaires, 415 définitions, **15 D1** (3e_C1.1, 4e_C1.1 : « Une évolution technologique améliore… »,
+   « JRC/EFFIS » définie par « EFFIS » ; 3e_C9.1 et 5e_C9.1 : « attendu », « obtenu », « express »), 46 D2, 4 D3,
+   0 D4. Mesure, sortie 0 ; `--strict` refuse dès un D1.
+2. **Le focus qui disparaît** (`_outils/controle_focus_visible.py`, banc `tests_controle_focus_visible.py` : 18 cas
+   verts). Idée de `MotassemJa/accessible-semantic-html` (sans licence : idée seulement) — WCAG 2.4.7, « le focus est
+   visible, jamais supprimé sans remplaçant » ; `axe-core` ne lit pas les styles `:focus`. Le contrôle lit les
+   `<style>`, les feuilles locales et les `style=""` de chaque page : F1 une règle `outline:none` / `0` que rien ne
+   remplace (ni `box-shadow`, `border`, `background`, `text-decoration`, `filter`, `stroke` dans le bloc, ni une règle
+   `:focus-visible` / `:focus` visible du même sélecteur — le motif « `:focus{outline:none}` puis
+   `:focus-visible{outline:…}` » est juste) ; F2 `style="outline:none"` en ligne ; F3 `onfocus="…blur()"`.
+   **Mesuré** : 420 pages, **0** — les sept `outline:none` du site (objet 3D commun, freins ISO de 5e_C1.2, CodeLab,
+   DNB de 3e_C6.2, algorigramme de 3e_C7.1) ont tous leur `:focus-visible`. Une mesure à zéro qui garde la porte.
+3. **Les messages d'erreur que l'élève voit** (skill `arduino-grove-college`, section « Dépannage »). Reste de la
+   veille du 03/12 (`wedsamuel1230/arduino-skills`, MIT, écrit pour l'ingénieur). Dix lignes « texte exact à l'écran
+   → ce que ça veut dire → le geste » : `was not declared in this scope`, `expected ';'`, `expected '}'`, `stray
+   '\302'`, `No such file or directory`, `invalid conversion`, `can't open device`, `programmer is not responding`,
+   le port occupé de Vittascience, et « aucun message mais n'importe quoi » (`=` pour `==`, bloc gris hors de la
+   boucle). À poser dans les aides repliées (n°339) de l'activité qui téléverse, seulement les lignes que l'activité
+   peut déclencher ; les textes se relisent sur le poste à la première pose.
+
+Les deux mesures entrent dans la liste de `rapport_audit.py` (sortie 0, dernière ligne = bilan) et dans la table de
+`controle-qualite-lot`. **À proposer à Pascal** (code tiers dans son navigateur) : `Sergej-Popov/claude-onshape-skill`
+(MIT), des notes pour piloter Onshape avec Claude in Chrome, utiles aux captures de l'atelier CAO — mais son script
+force `document.hidden = false` dans la session Onshape. **Refusés** (crochets, réseau, sans licence, hors sujet) :
+`auxesis/plain-language-skill` (sept crochets), `kallitaxi/simplify-skill`, `zaki2993/claude-learn-skill`,
+`rt3norio/onshape-skill`, `Aryanutkarsh/SeeCode`, `Anish-Reddy-K/diagrammer`, `iart-ai/web-animation-skills`,
+`Gabriel-Dalton/digital-accessibility-skill`, `nembal/dyslexia-skill`, `HeiGeAi/easy-read`, `baphomet480`,
+`Walid5w`, `alexknowshtml` ; `luuspoo-create/claude-bildungs-skills` est un port allemand de GarethManning (déjà
+jugé). Reste pour une autre semaine : `orphans`/`widows` à 3 dans `papier.css` (60 pages l'impriment : une vague à
+part).
+
+**Vérifié** : les deux bancs (15 et 18 cas verts) ; les deux outils joués sur tout le dépôt (chiffres ci-dessus),
+sortie 0, et sortie 1 avec `--strict` sur un cas écrit, 2 sur un dossier vide ; `python3 -m py_compile` sur les
+cinq fichiers Python ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : aucun script des seize dépôts ; aucune page élève n'est modifiée, aucune régénération ; les
+messages d'erreur de l'IDE ne sont pas relus sur un poste (textes de GCC et d'`avrdude` tels que l'IDE 2 les
+affiche, de mémoire : à relire à la première pose).
+
+**Touché (n°302)** : `_outils/controle_definition_circulaire.py`, `_outils/tests_controle_definition_circulaire.py`,
+`_outils/controle_focus_visible.py`, `_outils/tests_controle_focus_visible.py` (créés), `_outils/rapport_audit.py`
+(les deux mesures dans sa liste), les skills `arduino-grove-college` (section « Dépannage »), `lexique-sequence`,
+`controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 10/12/2026 »), ce journal.
