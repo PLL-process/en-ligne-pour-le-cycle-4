@@ -13,7 +13,7 @@ Vittascience reste un lien facultatif, écrit dans chaque bloc.
 | `editeur-python.css` | son habit (couleurs de la page, 390 px, cibles de 44 px, impression) |
 | `skulpt/skulpt.min.js`, `skulpt/skulpt-stdlib.js` | le moteur Python 3 (Skulpt 1.2.0), déposé tel quel |
 | `skulpt/LICENSE.txt` | la licence de Skulpt, copiée du paquet |
-| `banc_editeur_python.mjs` | le banc du composant (page d'essai fabriquée hors du dépôt) |
+| `banc_editeur_python.mjs` | le banc du composant (page d'essai fabriquée hors du dépôt), pas à pas compris |
 | `eprouver_exercices.mjs` | un test par exercice outillé, pour les bancs des séquences |
 | `captures_gestes.mjs` | les captures de l'encart des gestes, page par page |
 
@@ -103,6 +103,39 @@ après **5 s** (« Boucle sans fin ? »), un programme qui attend (`time.sleep`,
 une console arrêtée après **1 000 lignes** ; ⬇ Télécharger mon .py (rappelle d'abord de remplacer « TON NOM ») ;
 📂 Ouvrir mon .py (sélecteur de fichier ; l'en-tête d'un fichier de Vittascience est retiré) ; à l'impression, le
 programme écrit et la dernière sortie, ou des lignes vides.
+
+## 👣 Le pas à pas : voir les boîtes changer, ligne par ligne
+
+Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`), fait les
+09 et 10/12/2026 : « exécution pas à pas du code […] la variable montrée à chaque ligne » — la boîte étiquetée de `5e_C9.1`
+et le simulateur de mémoire de `3e_C9.1`, mais sur **le programme de l'élève**.
+
+- **👣 Pas à pas**, à côté de ▶ : Python s'arrête **avant** chaque ligne de l'élève. La ligne qui vient est surlignée
+  (bande jaune, **➜** dans la marge) ; celle qui vient de s'exécuter garde un **✔** vert.
+- **Les boîtes** (les variables) apparaissent sous la barre : l'étiquette, la valeur en couleurs (comme dans la
+  zone), le type en mots (`int · nombre entier`, `str · texte`, `tuple · plusieurs valeurs`…). La boîte qui vient de
+  changer a un bord vert et sa valeur d'avant barrée (« avant : 4 ») ; une boîte neuve dit « nouvelle boîte ».
+- **L'état** (`role="status"`) le dit en une phrase : « ✔ minutes : 4 → 3. ➜ Prochaine ligne : 5. » ; il annonce
+  aussi la fonction qui commence (« ↘ Python entre dans la fonction double(…) », ses boîtes à elle à part), le retour
+  (« ↗ … revient à la ligne 5, qui l'appelait »), un `def` (« la fonction est prête »), une ligne qui affiche, et
+  une boucle qui repart (« 🔁 Ligne 2 : la boucle fait un tour de plus » : `while` et `for` s'arrêtent sur leur ligne
+  à chaque nouveau tour).
+- **⏭ Ligne suivante** (le même bouton que 👣 : au clavier, Entrée avance, le focus ne bouge pas) ; **⏩ Jusqu'au
+  bout** finit sans s'arrêter ; **⏹ Arrêter** arrête. Pendant le pas à pas, la zone est en lecture seule ; ▶ et ↺
+  quittent la barre (au téléphone, les boîtes remontent ainsi près du code) et 📂 attend.
+  `input()` répond dans la console, comme d'habitude.
+- **À la fin**, les boîtes gardent leurs dernières valeurs ; **sur une erreur**, elles montrent l'état juste avant la
+  ligne fautive (le `"21"` texte avant `minutes - 1`). Changer le programme les efface : elles ne diraient plus vrai.
+- **Ce qui n'est pas une boîte** : une fonction, un module, une classe ; et tout ce que la simulation de la page
+  (`data-simulation`) a posé avant la ligne 1 de l'élève — le pas à pas ne s'arrête jamais dans la simulation.
+- **Les limites** (5 s de calcul, 60 s en tout) ne comptent pas le temps passé à regarder. Rien ne bouge seul (n°175) :
+  chaque pas est un clic.
+- **Le moteur** : Skulpt en mode `debugging` (une suspension `Sk.debug` avant chaque instruction, `Sk.delay` au début
+  de chaque tour de boucle), seulement pendant 👣 ; ▶ reste sans ce mode. Les valeurs sont lues dans les cadres de la
+  suspension (`$gbl` du module, `$tmps` d'une fonction).
+- **Où il n'est pas** : l'éditeur d'essai de l'échauffement (`.editeur-py-essai`), qui apprend les quatre gestes, ne
+  l'a pas, sauf `data-pas-a-pas="oui"` ; `data-pas-a-pas="non"` le retire d'un autre éditeur.
+- L'événement `editeur-py:fin` porte `pas: true` après un pas à pas mené au bout (il compte comme une exécution).
 
 Pour une page qui **juge en exécutant** :
 

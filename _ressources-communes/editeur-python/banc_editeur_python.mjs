@@ -10,6 +10,9 @@
  *   390 px sans défilement de côté ; cibles de 44 px ; clavier ; l'impression ; sans JavaScript.
  * Aucune page n'est écrite dans le dépôt.
  *
+ *   Le pas à pas (n°8 du suivi de l'audit « Ultra-premium total », 09/12/2026) : l'arrêt avant chaque ligne, les
+ *   boîtes et leur type, la valeur d'avant, la boucle, la fonction, l'erreur, la simulation, ⏩, ⏹, input(), 390 px.
+ *
  * Usage : node _ressources-communes/editeur-python/banc_editeur_python.mjs [--captures <dossier>]
  * Sortie : 0 si tout passe, 1 sinon.
  */
@@ -454,6 +457,205 @@ await ctxs.close();
     encre: getComputedStyle(document.querySelector("#py_essai")).color, pre: getComputedStyle(document.querySelector("#vs1 .editeur-py-couleurs")).display }));
   ok("sans code-colore.js : l'éditeur reste en une couleur, lisible (rien de transparent)", !m.actif && m.encre !== "rgba(0, 0, 0, 0)" && m.pre === "none", JSON.stringify(m));
   await c2.close();
+}
+
+/* 19. le pas à pas (audit « Ultra-premium total », suivi n°8, 09/12/2026) : la ligne qui vient, les boîtes qui changent */
+{
+  const c = await contexte();
+  const p = await c.newPage(); p.erreurs = []; p.on("pageerror", (e) => p.erreurs.push(e.message));
+  p.on("dialog", (d) => { dialogues.push(d.type() + " : " + d.message()); d.dismiss().catch(() => {}); });
+  await p.goto(URL_PAGE); await p.waitForSelector("#vs1.editeur-py--actif");
+  const fins = () => p.evaluate(() => window.__fins.length);
+  const ici = (id) => p.locator(`#${id} .editeur-py-marge .editeur-py-marque-ici`).innerText().catch(() => "");
+  const fait = (id) => p.locator(`#${id} .editeur-py-marge .editeur-py-marque-fait`).innerText().catch(() => "");
+  const etatDe = (id) => p.locator(`#${id} .editeur-py-etat`).innerText();
+  const boitesDe = (id) => p.evaluate((id) => [...document.querySelectorAll(`#${id} .editeur-py-boite`)].map((b) => ({
+    nom: b.querySelector(".editeur-py-boite-nom").textContent, val: b.querySelector(".editeur-py-boite-val").textContent,
+    type: (b.querySelector(".editeur-py-boite-type") || {}).textContent || "", avant: (b.querySelector(".editeur-py-boite-avant") || {}).textContent || "",
+    change: b.classList.contains("editeur-py-boite--change") })), id);
+  // la bande est-elle sur la ligne qu'elle annonce ? (le haut du texte de cette ligne, mesuré dans la couche colorée)
+  const bandeSurLigne = (pg, id) => pg.evaluate((id) => {
+    const b = document.querySelector(`#${id} .editeur-py-ici`), m = document.querySelector(`#${id} .editeur-py-marque-ici`);
+    if (!b || b.hidden || !m) return { ok: false, pourquoi: "pas de bande" };
+    const n = +m.textContent.trim(), pre = document.querySelector(`#${id} .editeur-py-couleurs`), ta = document.querySelector(`#${id} textarea`);
+    const w = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT); let x, l = 1, haut = null;
+    while ((x = w.nextNode())) {
+      const t = x.textContent;
+      for (let i = 0; i < t.length; i++) {
+        if (t[i] === "\n") { l++; continue; }
+        if (l === n && haut === null) { const r = document.createRange(); r.setStart(x, i); r.setEnd(x, i + 1); haut = r.getBoundingClientRect(); }
+      }
+    }
+    const bb = b.getBoundingClientRect();
+    return { ok: haut !== null && haut.top >= bb.top - 1 && haut.bottom <= bb.bottom + 1, bande: [Math.round(bb.top), Math.round(bb.bottom)], texte: haut && [Math.round(haut.top), Math.round(haut.bottom)], n, police: getComputedStyle(ta).fontSize };
+  }, id);
+  async function pas(id) {   // un clic sur ⏭, puis on attend l'arrêt suivant (ou la fin)
+    const avant = await etatDe(id), n = await fins();
+    await p.click(`#${id} .editeur-py-pas`);
+    await p.waitForFunction(([id, a, n]) => window.__fins.length > n || (document.querySelector(`#${id} .editeur-py-etat`).textContent !== a &&
+      !document.querySelector(`#${id} .editeur-py-pas`).disabled), [id, avant, n], { timeout: 10000 });
+  }
+  async function demarrer(id, code) {
+    await ecrireCode(p, id, code);
+    await p.click(`#${id} .editeur-py-pas`);
+    await p.waitForSelector(`#${id} .editeur-py-marge .editeur-py-marque-ici`, { timeout: 15000 });
+  }
+
+  ok("pas à pas : 👣 est dans la barre des éditeurs d'activité, pas dans l'éditeur d'essai de l'échauffement",
+     await p.locator("#vs1 .editeur-py-pas").isVisible() && await p.locator("#vs2 .editeur-py-pas").isVisible() &&
+     (await p.locator("#vsE .editeur-py-pas").count()) === 0 && !(await p.locator("#vs1 .editeur-py-jusquau-bout").isVisible()));
+
+  await demarrer("vs1", "minutes = 4\nminutes = minutes - 1\nprint(minutes)");
+  const d0 = await p.evaluate(() => ({ ro: document.querySelector("#py_essai").readOnly, exe: document.querySelector("#vs1 .editeur-py-executer").disabled,
+    bouton: document.querySelector("#vs1 .editeur-py-pas").textContent, fin: !document.querySelector("#vs1 .editeur-py-jusquau-bout").hidden,
+    boites: !document.querySelector("#vs1 .editeur-py-boites").hidden, bande: !document.querySelector("#vs1 .editeur-py-ici").hidden, debug: window.Sk.debugging }));
+  ok("pas à pas : Python s'arrête AVANT la ligne 1 (➜ 1), la zone est en lecture seule, ▶ attend, ⏭ et ⏩ sont là",
+     (await ici("vs1")).trim() === "1" && /Prochaine ligne : 1/.test(await etatDe("vs1")) && d0.ro && d0.exe && d0.bouton === "⏭ Ligne suivante" && d0.fin && d0.boites && d0.bande && d0.debug === true,
+     JSON.stringify(d0));
+  ok("pas à pas : avant la ligne 1, aucune boîte", (await boitesDe("vs1")).length === 0 && /aucune boîte/.test(await p.locator("#vs1 .editeur-py-boites").innerText()));
+  const fx = await p.evaluate(() => { const b = document.querySelector("#vs1 .editeur-py-pas"); b.focus(); return document.activeElement === b; });
+  await p.keyboard.press("Enter");   // au clavier : Entrée sur ⏭ avance
+  await p.waitForFunction(() => document.querySelector("#vs1 .editeur-py-marge .editeur-py-marque-ici") && document.querySelector("#vs1 .editeur-py-marge .editeur-py-marque-ici").textContent.trim() === "2");
+  let b = await boitesDe("vs1");
+  ok("pas à pas : après la ligne 1 (✔ 1, ➜ 2), la boîte minutes contient 4, de type int, « nouvelle boîte »",
+     fx && (await fait("vs1")).trim() === "1" && b.length === 1 && b[0].nom === "minutes" && b[0].val === "4" && b[0].type === "int · nombre entier" &&
+     b[0].change && /nouvelle boîte/.test(b[0].avant) && /nouvelle boîte minutes = 4/.test(await etatDe("vs1")), JSON.stringify(b));
+  const bl = await bandeSurLigne(p, "vs1");
+  ok("pas à pas : la bande jaune couvre exactement la ligne annoncée (➜ 2), mesurée sur le texte en couleurs", bl.ok, JSON.stringify(bl));
+  ok("pas à pas : au clavier, le focus reste sur ⏭ d'une ligne à l'autre",
+     await p.evaluate(() => document.activeElement === document.querySelector("#vs1 .editeur-py-pas")));
+  await p.waitForTimeout(5600);   // regarder plus longtemps que la limite de calcul (5 s) : ce temps ne compte pas
+  await pas("vs1");
+  b = await boitesDe("vs1");
+  ok("pas à pas : après la ligne 2, minutes passe de 4 à 3 — la boîte le montre (avant : 4) et l'état le dit",
+     b.length === 1 && b[0].val === "3" && b[0].change && b[0].avant === "avant : 4" && /minutes : 4 → 3/.test(await etatDe("vs1")) && (await ici("vs1")).trim() === "3",
+     JSON.stringify(b) + " · " + await etatDe("vs1"));
+  await pas("vs1");
+  let r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  const d1 = await p.evaluate(() => ({ ro: document.querySelector("#py_essai").readOnly, bouton: document.querySelector("#vs1 .editeur-py-pas").textContent,
+    fin: document.querySelector("#vs1 .editeur-py-jusquau-bout").hidden, titre: document.querySelector("#vs1 .editeur-py-boites-titre").textContent,
+    bande: document.querySelector("#vs1 .editeur-py-ici").hidden }));
+  ok("pas à pas : 5,6 s passées à regarder n'ont pas arrêté le programme ; la fin est annoncée (editeur-py:fin, pas = true), sortie « 3 »",
+     r && r.pas === true && !r.erreur && !r.arret && r.sortie === "3\n" && /Fin du programme/.test(await etatDe("vs1")) && /affiché dans la console/.test(await etatDe("vs1")),
+     JSON.stringify(r).slice(0, 160));
+  ok("pas à pas : après la fin, la zone se réécrit, 👣 revient, les boîtes gardent leurs dernières valeurs",
+     !d1.ro && d1.bouton === "👣 Pas à pas" && d1.fin && /à la fin du programme/.test(d1.titre) && d1.bande && (await boitesDe("vs1"))[0].val === "3", JSON.stringify(d1));
+  await ecrireCode(p, "vs1", "x = 1");
+  ok("pas à pas : changer le programme efface les boîtes et les marques de la marge (elles ne disent plus vrai)",
+     await p.locator("#vs1 .editeur-py-boites").isHidden() && (await p.locator("#vs1 .editeur-py-marge .editeur-py-marque-fait").count()) === 0);
+
+  // une boucle : Python revient sur la ligne du while à chaque nouveau tour
+  await demarrer("vs1", "n = 0\nwhile n < 2:\n    n = n + 1\nprint(n)");
+  const lignes = [(await ici("vs1")).trim()];
+  let tours = 0;
+  for (let k = 0; k < 12 && await p.locator("#vs1 .editeur-py-pas").innerText() === "⏭ Ligne suivante"; k++) {
+    await pas("vs1"); const l = (await ici("vs1")).trim(); if (l) lignes.push(l);
+    if (/la boucle fait un tour de plus/.test(await etatDe("vs1"))) tours++;
+  }
+  r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  ok("pas à pas : une boucle while revient sur sa ligne à chaque tour (1, 2, 3, 2 🔁, 3, 4) et finit en affichant 2",
+     lignes.join(",") === "1,2,3,2,3,4" && tours === 1 && r.sortie === "2\n" && r.pas, lignes.join(",") + " · tours " + tours);
+
+  // une fonction : ses boîtes à elle, puis le retour à la ligne qui l'appelait
+  await demarrer("vs1", "def double(n):\n    r = n * 2\n    return r\na = 3\nb = double(a)\nprint(b)");
+  const dits = [await etatDe("vs1")]; let groupe = "";
+  for (let k = 0; k < 10 && await p.locator("#vs1 .editeur-py-pas").innerText() === "⏭ Ligne suivante"; k++) {
+    await pas("vs1"); dits.push(await etatDe("vs1"));
+    if (!groupe && await p.locator("#vs1 .editeur-py-boites-fonction").count()) groupe = await p.locator("#vs1 .editeur-py-boites-fonction").innerText();
+  }
+  const tout = dits.join("\n");
+  ok("pas à pas : def annonce une fonction prête, l'appel entre dans double(…) avec n = 3, le retour revient à la ligne 5 et range b = 6",
+     /La fonction double\(…\) est prête/.test(tout) && /entre dans la fonction double\(…\)\. ✔ nouvelle boîte n = 3/.test(tout) &&
+     /revient à la ligne 5, qui l'appelait\. ✔ nouvelle boîte b = 6/.test(tout) && /Dans la fonction double/.test(groupe) && /\bn\b/.test(groupe), tout.replace(/\n/g, " ⏐ ").slice(0, 400));
+
+  // l'erreur : les boîtes juste avant, avec leur type — le texte "21" se voit
+  await demarrer("vs1", 'minutes = "2" + "1"\nminutes = minutes - 1');
+  await pas("vs1"); await pas("vs1");
+  r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  b = await boitesDe("vs1");
+  ok("pas à pas : sur une erreur, la console l'explique (ligne 2) et les boîtes restent, juste avant : minutes = \"21\", un str",
+     r.erreur && r.erreur.ligne === 2 && /juste avant l'erreur de la ligne 2/.test(await p.locator("#vs1 .editeur-py-boites-titre").innerText()) &&
+     b.length === 1 && b[0].val === '"21"' && b[0].type === "str · texte" && (await p.locator("#vs1 .editeur-py-marge .editeur-py-ko").innerText()).trim() === "2",
+     JSON.stringify(b));
+
+  // les fonctions simulées de la page : on ne s'y arrête pas, leurs noms ne sont pas des boîtes
+  await p.click("#vs2 .editeur-py-pas");
+  await p.waitForSelector("#vs2 .editeur-py-marge .editeur-py-marque-ici", { timeout: 15000 });
+  const l2 = (await ici("vs2")).trim();
+  await pas("vs2");
+  b = await boitesDe("vs2");
+  ok("pas à pas : avec une simulation, le premier arrêt est la ligne 1 de l'élève ; seules ses boîtes apparaissent (h = 55), pas mesures ni rang",
+     l2 === "1" && b.map((x) => x.nom).join() === "h" && b[0].val === "55" && (await ici("vs2")).trim() === "2", l2 + " · " + JSON.stringify(b));
+  // ⏩ Jusqu'au bout : la suite sans s'arrêter (ici jusqu'à l'erreur de la ligne 3, h + "%")
+  const n2 = await fins();
+  await p.click("#vs2 .editeur-py-jusquau-bout");
+  await p.waitForFunction((n) => window.__fins.length > n, n2, { timeout: 10000 });
+  r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  ok("pas à pas : ⏩ Jusqu'au bout finit le programme sans s'arrêter (ici, l'erreur de la ligne 3)",
+     r.pas && r.erreur && r.erreur.ligne === 3 && r.sortie === "mesure 55\n" && (await p.locator("#vs2 .editeur-py-pas").innerText()) === "👣 Pas à pas", JSON.stringify(r).slice(0, 160));
+
+  // ⏹ pendant un arrêt
+  await demarrer("vs1", "a = 1\nb = 2\nc = 3");
+  await pas("vs1");
+  const n3 = await fins();
+  await p.click("#vs1 .editeur-py-arreter");
+  await p.waitForFunction((n) => window.__fins.length > n, n3, { timeout: 10000 });
+  r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  ok("pas à pas : ⏹ Arrêter, pendant un arrêt, arrête le programme ; la zone se réécrit, les boîtes restent (au moment de l'arrêt)",
+     r.arret === "bouton" && r.pas && !(await p.locator("#py_essai").evaluate((t) => t.readOnly)) &&
+     /au moment de l'arrêt/.test(await p.locator("#vs1 .editeur-py-boites-titre").innerText()) && (await boitesDe("vs1")).length === 1);
+
+  // input() pendant le pas à pas
+  await demarrer("vs1", 'n = int(input("Nombre ? "))\nprint(n * 2)');
+  await p.click("#vs1 .editeur-py-pas");
+  await p.waitForSelector("#vs1 .editeur-py-entree-champ", { timeout: 10000 });
+  await p.fill("#vs1 .editeur-py-entree-champ", "21"); await p.keyboard.press("Enter");
+  await p.waitForFunction(() => /\bn = 21\b/.test(document.querySelector("#vs1 .editeur-py-etat").textContent), null, { timeout: 10000 });
+  await pas("vs1");
+  r = await p.evaluate(() => window.__fins[window.__fins.length - 1]);
+  ok("pas à pas : input() répond dans la console (l'invite et la réponse y restent), la boîte n reçoit 21, puis 42 s'affiche",
+     r.pas && r.sortie === "42\n" && /Nombre \? 21\n42/.test(await consoleDe(p, "vs1")), JSON.stringify(r.sortie));
+
+  // ▶ Exécuter n'est pas ralenti : Skulpt repasse hors du mode pas à pas
+  await ecrireCode(p, "vs1", "print(1)");
+  r = await executer(p, "vs1");
+  ok("pas à pas : ▶ Exécuter, ensuite, s'exécute sans s'arrêter (Skulpt hors du mode pas à pas), sans boîtes",
+     r.sortie === "1\n" && !r.pas && await p.evaluate(() => window.Sk.debugging === false) && await p.locator("#vs1 .editeur-py-boites").isHidden());
+  await demarrer("vs1", "x = 1\ny = 2");
+  await pas("vs1");
+  await p.emulateMedia({ media: "print" });
+  ok("pas à pas : à l'impression, les boîtes et la bande ne s'impriment pas",
+     await p.evaluate(() => getComputedStyle(document.querySelector("#vs1 .editeur-py-boites")).display === "none"));
+  await p.emulateMedia({ media: "screen" });
+  await p.click("#vs1 .editeur-py-jusquau-bout");
+  await p.waitForFunction(() => document.querySelector("#vs1 .editeur-py-pas").textContent === "👣 Pas à pas");
+  ok("pas à pas : zéro erreur JavaScript, aucune fenêtre", p.erreurs.length === 0 && dialogues.length === 0, p.erreurs.join(" | "));
+  await capture(p, "19_pas_a_pas_1280", "#vs1");
+  await c.close();
+
+  // 390 px : la barre et les boîtes tiennent, sans défilement de côté ; cibles de 44 px
+  const cm = await contexte({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const pm = await cm.newPage(); await pm.goto(URL_PAGE); await pm.waitForSelector("#vs1.editeur-py--actif");
+  await pm.evaluate(() => { const t = document.querySelector("#py_essai"); t.value = 'train = "Q"\nquai = "96 St"\nminutes = "2" + "1"\ntemperature_c = (77 - 32) / 1,8\nmessage = train + " - " + quai'; t.dispatchEvent(new Event("input", { bubbles: true })); });
+  await pm.tap("#vs1 .editeur-py-pas");
+  await pm.waitForSelector("#vs1 .editeur-py-marge .editeur-py-marque-ici", { timeout: 15000 });
+  for (let k = 0; k < 4; k++) { const a = await pm.locator("#vs1 .editeur-py-etat").innerText(); await pm.tap("#vs1 .editeur-py-pas");
+    await pm.waitForFunction((a) => document.querySelector("#vs1 .editeur-py-etat").textContent !== a, a); }
+  const m = await pm.evaluate(() => {
+    const vu = (x) => !x.hidden && x.getClientRects().length > 0;      // un bouton retiré par le CSS n'a pas de boîte
+    const barre = [...document.querySelectorAll("#vs1 .editeur-py-barre .editeur-py-btn")];
+    return { large: document.documentElement.scrollWidth,
+      boutons: barre.filter(vu).map((x) => Math.round(x.getBoundingClientRect().height)),
+      retires: barre.filter((x) => (x.matches(".editeur-py-executer") || x.matches(".editeur-py-depart")) && !vu(x)).length,
+      boites: document.querySelectorAll("#vs1 .editeur-py-boite").length,
+      deborde: [...document.querySelectorAll("#vs1 .editeur-py-boite")].some((x) => x.getBoundingClientRect().right > 390) };
+  });
+  ok("pas à pas à 390 px : pas de défilement de côté, quatre boîtes dans la page, boutons visibles de 44 px au moins, ▶ et ↺ retirés de la barre pendant le pas à pas",
+     m.large <= 390 && m.boites === 4 && !m.deborde && m.boutons.length >= 3 && m.boutons.every((h) => h >= 44) && m.retires === 2, JSON.stringify(m));
+  const bm = await bandeSurLigne(pm, "vs1");
+  ok("pas à pas à 390 px (écran tactile, police de 16 px) : la bande couvre la ligne 5, même avec une ligne qui déborde de côté", bm.ok && bm.n === 5, JSON.stringify(bm));
+  if (CAP) { await pm.locator("#vs1").scrollIntoViewIfNeeded(); await pm.screenshot({ path: path.join(CAP, "19_pas_a_pas_390.png"), fullPage: true }); }
+  await cm.close();
 }
 
 /* 17. hors ligne : aucune requête distante pendant tout le banc */

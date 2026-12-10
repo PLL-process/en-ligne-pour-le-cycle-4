@@ -18,7 +18,7 @@ Modèle à suivre : le presse-papier de l'atelier CAO (`atelier-cao/_generation/
 | 5 | Station d'alerte cyclonique | 3e_C4.3 (avec `station_en_pieces`) | le mât, l'anémomètre, la girouette, le boîtier | fait 08/12 (#1174) |
 | 6 | Bornes de Hangzhou et de Pékin | 4e et 3e, thème 1 | ce que l'usager voit et ce que la borne cache | fait 08/12 (#1172 Pékin, #1173 Hangzhou) |
 | 7 | Coupes de composants : DEL, résistance, capteur, carte | thème 2, C4 | l'intérieur d'un composant ne se voit qu'en coupe | fait 08/12 (#1178 ; accès #1181) |
-| 8 | Exécution pas à pas dans l'éditeur Python commun : la ligne en cours, la valeur des variables | `_ressources-communes/editeur-python/` (transversal), puis 3e_C9.1 et 4e_C9.1 | voir la variable changer à chaque ligne (la « boîte » de 5e_C9.1) | hors du relais 3D du 08/12 ; non repris |
+| 8 | Exécution pas à pas dans l'éditeur Python commun : la ligne en cours, la valeur des variables | `_ressources-communes/editeur-python/` (transversal), puis 3e_C9.1 et 4e_C9.1 | voir la variable changer à chaque ligne (la « boîte » de 5e_C9.1) | fait 10/12 (`fable/editeur-python-pas-a-pas`) — 👣 dans tous les éditeurs ; appels en 3e_C9.1 (activité 4) et 4e_C9.1 (activité 3) |
 | 9 | Règle n°384 : poser le bloc dans les pages tenues par d'autres sessions le 05/12/2026 | `_outils/hors_ligne/en_attente.txt` (48 pages) | — | fait 05/12/2026 (25 avec #1142, 23 avec la PR `fable/hors-ligne-complement`) |
 
 ## Relais du 8 décembre — modélisations 3D

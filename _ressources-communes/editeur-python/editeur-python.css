@@ -86,6 +86,37 @@
 .editeur-py details.vs-vitta>summary{cursor:pointer;padding:12px 0;font-weight:600}
 .editeur-py details.vs-vitta pre{overflow:auto;max-width:100%}
 .editeur-py-imp{display:none}
+/* ── le pas à pas (09/12/2026) : la ligne qui vient (bande jaune, ➜ dans la marge), celle qui vient de s'exécuter
+   (✔ vert dans la marge), les boîtes (les variables) avec leur valeur en couleurs, leur type, et leur valeur d'avant.
+   👣, ⏭ et ⏩ gardent la couleur des boutons de la page : aucune couleur nouvelle (n°381) ── */
+.editeur-py .editeur-py-btn[hidden]{display:none}
+.editeur-py-ici{position:absolute;left:0;right:0;z-index:0;pointer-events:none;background:rgba(255,214,107,.22);
+  border-left:4px solid var(--ep-alerte);box-sizing:border-box}
+.editeur-py-ici[hidden]{display:none}
+.editeur-py-marge .editeur-py-marque-ici{color:#1a1300;background:var(--ep-alerte);border-radius:3px;padding:0 3px;font-weight:700}
+.editeur-py-marge .editeur-py-marque-ici::before{content:"➜ "}
+.editeur-py-marge .editeur-py-marque-fait{color:var(--ep-ok);font-weight:700}
+.editeur-py-marge .editeur-py-marque-fait::before{content:"✔ "}
+.editeur-py--pas textarea.editeur-py-code{cursor:default}
+/* pendant le pas à pas, ▶ et ↺ attendent : on les retire de la barre, les boîtes remontent près du code (390 px) */
+.editeur-py--pas .editeur-py-barre .editeur-py-executer,.editeur-py--pas .editeur-py-barre .editeur-py-depart{display:none}
+.editeur-py--marques .editeur-py-marge{min-width:4.4em}   /* « ➜ 12 » tient sans que la zone ne bouge d'une ligne à l'autre */
+.editeur-py-boites{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--ep-bord);border-radius:10px;background:rgba(97,218,251,.05)}
+.editeur-py-boites[hidden]{display:none}
+.editeur-py-boites-titre{margin:0 0 8px;font-weight:700;font-size:.92em}
+.editeur-py-boites-sous{margin:0 0 6px;font-size:.86em;font-weight:600}
+.editeur-py-boites-vide{margin:0;font-size:.88em;font-style:italic;opacity:.85}
+.editeur-py-boites-fonction{margin-top:10px;padding-top:8px;border-top:1px dashed var(--ep-bord)}
+ul.editeur-py-boites-liste{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.editeur-py-boite{min-width:96px;max-width:100%;margin:0;border:2px solid var(--ep-vif);border-radius:8px;background:var(--ep-code);
+  text-align:center;overflow:hidden;line-height:1.35}
+.editeur-py-boite-nom{display:block;background:rgba(97,218,251,.16);color:var(--ep-vif);font-family:var(--ep-mono);font-weight:700;font-size:.86em;padding:3px 8px}
+.editeur-py-boite-val{display:block;font-family:var(--ep-mono);font-size:1.08em;padding:6px 8px 2px;overflow-wrap:anywhere}
+.editeur-py-boite-type{display:block;font-size:.76em;opacity:.88;padding:0 8px 6px}
+.editeur-py-boite-avant{display:block;font-size:.76em;padding:0 8px 6px;color:var(--ep-ok);font-weight:600}
+.editeur-py-boite-avant s{font-family:var(--ep-mono);font-weight:400;opacity:.9}
+.editeur-py-boite--change{border-color:var(--ep-ok);border-width:3px}
+.editeur-py-boite--vide .editeur-py-boite-val{font-style:italic;opacity:.7}
 /* ── l'échauffement (05/11/2026) : l'éditeur d'essai et les quatre gestes, qui se cochent ── */
 .editeur-py.editeur-py-essai{border-style:dashed;border-left-style:solid}
 .gestes-pratique-atelier{display:block}
@@ -116,7 +147,7 @@ details.gestes-fenetres>summary{cursor:pointer;min-height:44px;display:flex;alig
   .editeur-py{background:#fff !important;color:#111 !important;border:1px solid #555 !important;border-left:3px solid #111 !important;break-inside:auto}
   .editeur-py--actif .editeur-py-fichier,.editeur-py--actif .editeur-py-zone,.editeur-py--actif .editeur-py-aide,
   .editeur-py--actif .editeur-py-barre,.editeur-py--actif .editeur-py-etat,.editeur-py--actif .editeur-py-console-titre,
-  .editeur-py--actif .editeur-py-console,.editeur-py--actif .editeur-py-vitta,.editeur-py-sansjs{display:none !important}
+  .editeur-py--actif .editeur-py-console,.editeur-py--actif .editeur-py-vitta,.editeur-py-sansjs,.editeur-py--actif .editeur-py-boites{display:none !important}
   .editeur-py--actif .editeur-py-imp{display:block !important}
   .editeur-py > label{color:#111 !important}
   .editeur-py-imp-titre{margin:6px 0 2px;font-weight:700;color:#111 !important;break-after:avoid}
