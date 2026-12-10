@@ -122,3 +122,5 @@ pour le tout · le score global flatteur · le bandeau tout coché · ajouter de
 contrôles verts sans regarder · mélanger les réponses au hasard · la durée écrite au jugé · le mode allégé qui retire
 les corrections · imprimer toute la page · « le brevet se joue dans les distracteurs » · la règle d'or du soir sans
 contrôle · le « premium » sans critère.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).

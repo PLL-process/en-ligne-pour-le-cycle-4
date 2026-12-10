@@ -311,6 +311,14 @@ def derive_generateurs():
         parties = cmd.split()
         code, out = lancer([sys.executable] + parties, cwd=os.path.join(copie, dossier), timeout=900)
         rapports.append((dossier, cmd, code, out.strip().split("\n")[-1][:160] if out.strip() else ""))
+    # 10/12/2026 (audit du jour, carte blanche) : un générateur réécrit la page SANS le bloc « réseau » de la n°384 ;
+    # le skill `site-hors-ligne` dit de le reposer après toute régénération (`poser.py --tout`), et `make_index.py` et
+    # `build_tp.py` le font d'eux-mêmes. Sans cette ligne, 116 pages (lexiques, ateliers, cahiers, planifications)
+    # passaient pour une dérive qu'elles n'avaient pas. Le bloc est reposé dans la copie, jamais dans le dépôt.
+    code, out = lancer([sys.executable, os.path.join(copie, "_outils", "hors_ligne", "poser.py"), "--tout"],
+                       cwd=copie, timeout=900)
+    rapports.append(("_outils/hors_ligne", "poser.py --tout (le bloc n°384 reposé après les générateurs)", code,
+                     out.strip().split("\n")[-1][:160] if out.strip() else ""))
     apres = empreintes(copie)
     changes = sorted(p for p in apres if avant.get(p) != apres[p])
     shutil.rmtree(tmp, ignore_errors=True)
