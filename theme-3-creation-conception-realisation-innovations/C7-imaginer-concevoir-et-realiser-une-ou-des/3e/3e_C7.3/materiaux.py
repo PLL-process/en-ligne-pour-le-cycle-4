@@ -120,7 +120,7 @@ OBJETS = {
     "boitier": dict(
         nom="Le boîtier de la station d'alerte",
         # boîte 200 × 150 × 90 mm, six faces. L'ÉPAISSEUR N'EST PAS DONNÉE :
-        # elle se déduit du matériau, car la rigidité d'une paroi varie comme
+        # elle se déduit du matériau, car la résistance d'une paroi varie comme
         # le carré de son épaisseur. e = e_ref × racine(sigma_ref / sigma).
         surface=2 * (0.200 * 0.090) + 2 * (0.150 * 0.090) + 2 * (0.200 * 0.150),
         e_ref=0.003, sigma_ref=50,
@@ -146,7 +146,7 @@ CRITERES = [
 
 def epaisseur(cle_mat, cle_obj):
     """Épaisseur de paroi nécessaire, en m — pour les objets dont la géométrie
-    s'adapte au matériau. La rigidité d'une paroi en flexion varie comme le carré
+    s'adapte au matériau. La résistance d'une paroi en flexion varie comme le carré
     de son épaisseur : un matériau deux fois plus résistant se contente d'une
     paroi 1,41 fois plus fine."""
     o = OBJETS[cle_obj]
