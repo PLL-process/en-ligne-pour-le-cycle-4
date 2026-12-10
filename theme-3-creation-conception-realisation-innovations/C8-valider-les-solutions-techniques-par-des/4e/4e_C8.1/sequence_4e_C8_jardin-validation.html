@@ -50,6 +50,7 @@ details.correction>div{padding:0 14px 12px}
 .algostep{display:flex;align-items:center;gap:10px;margin:6px 0;background:#102a55;border:1px solid var(--border);border-radius:8px;padding:7px 10px}
 .algostep select{width:78px}
 .algoshape{font-size:.78em;color:var(--sub);min-width:88px;text-align:right}
+@media (max-width:640px){.algostep{flex-direction:column;align-items:stretch}.algoshape{text-align:left;min-width:0}.algostep .qcm-groupe{display:flex;flex-wrap:wrap;gap:6px}.algostep .qcm-groupe legend{flex-basis:100%}}
 .rappel-spiralaire{border-left:5px solid #61dafb;background:rgba(97,218,251,.06);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}.rappel-spiralaire h2{margin:.1em 0 .5em}.rappel-spiralaire .change{margin:.6em 0;padding:.6em .8em;border-radius:8px;background:rgba(127,127,127,.10);border:1px dashed rgba(127,127,127,.45)}.rappel-spiralaire .filet{font-size:.93em;opacity:.85;margin:.5em 0 0}.rappel-spiralaire .verif{list-style:none;margin:.4em 0 .6em;padding:0}.rappel-spiralaire .verif li{margin:.55em 0}.rappel-spiralaire .verif .ligne{display:flex;align-items:flex-start;gap:.6em}.rappel-spiralaire .verif input[type=checkbox]{flex:none;width:18px;height:18px;margin:.2em 0 0;accent-color:#61dafb;cursor:pointer}.rappel-spiralaire .verif label{cursor:pointer}.rappel-spiralaire .verif .code-verif{display:inline-block;font-size:.82em;opacity:.85;white-space:nowrap;margin-left:.3em}.rappel-spiralaire .verif .rattrapage{margin:.2em 0 0 calc(18px + .6em);font-size:.93em}.rappel-spiralaire .verif-consigne{margin:.2em 0 .3em;font-size:.95em}.rappel-spiralaire .rattrapage a,.rappel-spiralaire .rattrapage a:visited{color:var(--hl)}@media print{.rappel-spiralaire .verif-consigne,.rappel-spiralaire .verif label,.rappel-spiralaire .verif .code-verif,.rappel-spiralaire .verif .rattrapage,.rappel-spiralaire .verif .rattrapage a{color:#041a40!important;opacity:1!important}}  /* ══ Filet mobile (règle d'or n°135, volet débordement) ══
      Deux causes de défilement horizontal sur téléphone, toutes deux invisibles
      au bureau : un tableau plus large que l'écran, et une URL longue qui n'offre
@@ -2875,23 +2876,8 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <h2>📐 Activité 1 — Le protocole en diagramme de flux, puis en tableau (C8.1) · trace <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~20 min</span></h2>
 <div class="exo">
 <h4 aria-level="3">1a — Remets le raisonnement de validation en ordre (représentation schématique)</h4>
-<div class="algostep"><span class="algoshape">⬭ début</span><fieldset class="qcm-groupe" id="a1o1">
-  <legend>Quel rang donnes-tu à l'étape « DÉBUT (prototype prêt) » ?</legend>
-  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__1" value="1"><label for="a1o1__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__2" value="2" data-pourquoi="Avant d'écrire l'attendu, il faut un prototype prêt à tester."><label for="a1o1__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__3" value="3" data-pourquoi="On n'exécute rien tant que le prototype n'est pas prêt."><label for="a1o1__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__4" value="4" data-pourquoi="On ne compare qu'après avoir testé."><label for="a1o1__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__5" value="5" data-pourquoi="La décision vient à la fin, pas au début."><label for="a1o1__5">5</label></div>
-</fieldset><span>DÉBUT (prototype prêt)</span></div>
-<div class="algostep"><span class="algoshape">▭ traitement</span><fieldset class="qcm-groupe" id="a1o2">
-  <legend>Quel rang donnes-tu à l'étape « Écrire le résultat attendu » ?</legend>
-  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__1" value="1" data-pourquoi="L'attendu s'écrit une fois le prototype prêt, juste avant le test."><label for="a1o2__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__2" value="2"><label for="a1o2__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__3" value="3" data-pourquoi="Écrit après le test, l'attendu épouserait le résultat."><label for="a1o2__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__4" value="4" data-pourquoi="On ne compare rien sans attendu écrit."><label for="a1o2__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__5" value="5" data-pourquoi="Sans attendu, on ne peut rien décider."><label for="a1o2__5">5</label></div>
-</fieldset><span>Écrire le résultat ATTENDU du test</span></div>
-<div class="algostep"><span class="algoshape">▭ traitement</span><fieldset class="qcm-groupe" id="a1o3">
+<p>Les cinq étapes sont mélangées. Donne à chacune son rang, de 1 à 5&nbsp;:</p>
+<div class="algostep"><span class="algoshape">étape A</span><fieldset class="qcm-groupe" id="a1o3">
   <legend>Quel rang donnes-tu à l'étape « Exécuter le test et noter l'observé » ?</legend>
   <div class="qcm-option"><input type="radio" name="a1o3" id="a1o3__1" value="1" data-pourquoi="On teste un prototype prêt, avec un attendu déjà écrit."><label for="a1o3__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a1o3" id="a1o3__2" value="2" data-pourquoi="Avant d'exécuter, il faut savoir ce qu'on attend."><label for="a1o3__2">2</label></div>
@@ -2899,15 +2885,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <div class="qcm-option"><input type="radio" name="a1o3" id="a1o3__4" value="4" data-pourquoi="La comparaison suit le test : il faut d'abord un observé."><label for="a1o3__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a1o3" id="a1o3__5" value="5" data-pourquoi="On décide après avoir comparé."><label for="a1o3__5">5</label></div>
 </fieldset><span>Exécuter le test et NOTER l'observé</span></div>
-<div class="algostep"><span class="algoshape">◇ décision</span><fieldset class="qcm-groupe" id="a1o4">
-  <legend>Rang de l'étape « Observé = attendu ? »</legend>
-  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__1" value="1" data-pourquoi="On ne compare pas avant d'avoir testé."><label for="a1o4__1">1</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__2" value="2" data-pourquoi="Il faut d'abord un observé à comparer."><label for="a1o4__2">2</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__3" value="3" data-pourquoi="Le test donne l'observé ; la comparaison vient ensuite."><label for="a1o4__3">3</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__4" value="4"><label for="a1o4__4">4</label></div>
-  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__5" value="5" data-pourquoi="La décision dépend de cette comparaison : elle vient après."><label for="a1o4__5">5</label></div>
-</fieldset><span>Observé = attendu&nbsp;?</span></div>
-<div class="algostep"><span class="algoshape">▭ sorties</span><fieldset class="qcm-groupe" id="a1o5">
+<div class="algostep"><span class="algoshape">étape B</span><fieldset class="qcm-groupe" id="a1o5">
   <legend>Quel rang donnes-tu à l'étape « Valider ou améliorer puis retester » ?</legend>
   <div class="qcm-option"><input type="radio" name="a1o5" id="a1o5__1" value="1" data-pourquoi="On ne valide pas un prototype qu'on n'a pas testé."><label for="a1o5__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="a1o5" id="a1o5__2" value="2" data-pourquoi="Rien n'est observé : il n'y a rien à valider."><label for="a1o5__2">2</label></div>
@@ -2915,10 +2893,34 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
   <div class="qcm-option"><input type="radio" name="a1o5" id="a1o5__4" value="4" data-pourquoi="La décision suit la comparaison."><label for="a1o5__4">4</label></div>
   <div class="qcm-option"><input type="radio" name="a1o5" id="a1o5__5" value="5"><label for="a1o5__5">5</label></div>
 </fieldset><span>OUI → valider ce critère&nbsp;; NON → améliorer, puis la flèche REMONTE (retester)</span></div>
+<div class="algostep"><span class="algoshape">étape C</span><fieldset class="qcm-groupe" id="a1o1">
+  <legend>Quel rang donnes-tu à l'étape « Le prototype est prêt » ?</legend>
+  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__1" value="1"><label for="a1o1__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__2" value="2" data-pourquoi="Avant d'écrire l'attendu, il faut un prototype prêt à tester."><label for="a1o1__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__3" value="3" data-pourquoi="On n'exécute rien tant que le prototype n'est pas prêt."><label for="a1o1__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__4" value="4" data-pourquoi="On ne compare qu'après avoir testé."><label for="a1o1__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o1" id="a1o1__5" value="5" data-pourquoi="La décision vient à la fin, pas au début."><label for="a1o1__5">5</label></div>
+</fieldset><span>Le prototype est prêt</span></div>
+<div class="algostep"><span class="algoshape">étape D</span><fieldset class="qcm-groupe" id="a1o4">
+  <legend>Rang de l'étape « Observé = attendu ? »</legend>
+  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__1" value="1" data-pourquoi="On ne compare pas avant d'avoir testé."><label for="a1o4__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__2" value="2" data-pourquoi="Il faut d'abord un observé à comparer."><label for="a1o4__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__3" value="3" data-pourquoi="Le test donne l'observé ; la comparaison vient ensuite."><label for="a1o4__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__4" value="4"><label for="a1o4__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o4" id="a1o4__5" value="5" data-pourquoi="La décision dépend de cette comparaison : elle vient après."><label for="a1o4__5">5</label></div>
+</fieldset><span>Observé = attendu&nbsp;?</span></div>
+<div class="algostep"><span class="algoshape">étape E</span><fieldset class="qcm-groupe" id="a1o2">
+  <legend>Quel rang donnes-tu à l'étape « Écrire le résultat attendu » ?</legend>
+  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__1" value="1" data-pourquoi="L'attendu s'écrit une fois le prototype prêt, juste avant le test."><label for="a1o2__1">1</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__2" value="2"><label for="a1o2__2">2</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__3" value="3" data-pourquoi="Écrit après le test, l'attendu épouserait le résultat."><label for="a1o2__3">3</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__4" value="4" data-pourquoi="On ne compare rien sans attendu écrit."><label for="a1o2__4">4</label></div>
+  <div class="qcm-option"><input type="radio" name="a1o2" id="a1o2__5" value="5" data-pourquoi="Sans attendu, on ne peut rien décider."><label for="a1o2__5">5</label></div>
+</fieldset><span>Écrire le résultat ATTENDU du test</span></div>
 <button class="btn check" data-check="1" type="button">✅ Vérifier le diagramme</button>
 <p class="feedback" id="fb1" role="status"></p>
 <details class="correction"><summary>📖 Correction bloc par bloc</summary><div>
-<p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Écrire l'attendu</b> AVANT d'essayer (le cœur du protocole — c'est ce que le banc t'a montré). <br><b>3 — Exécuter et noter</b> (l'observé est un FAIT, pas une impression). <br><b>4 — Observé = attendu&nbsp;?</b> (le losange&nbsp;: la conformité est une comparaison, pas un avis). <br><b>5 — Les deux sorties</b>&nbsp;: valider, ou améliorer PUIS retester — la flèche qui remonte est la boucle d'amélioration. <br>Ce diagramme est le même squelette que l'algorigramme d'un programme&nbsp;: étapes, décision, boucle.</p></div></details>
+<p><b>1 — Le prototype est prêt</b> (le début&nbsp;: un ovale, le terminal). <br><b>2 — Écrire l'attendu</b> AVANT d'essayer (le cœur du protocole — c'est ce que le banc t'a montré). <br><b>3 — Exécuter et noter</b> (l'observé est un FAIT, pas une impression). <br><b>4 — Observé = attendu&nbsp;?</b> (le losange&nbsp;: la conformité est une comparaison, pas un avis). <br><b>5 — Les deux sorties</b>&nbsp;: valider, ou améliorer PUIS retester — la flèche qui remonte est la boucle d'amélioration. <br>Ce diagramme est le même squelette que l'algorigramme d'un programme&nbsp;: étapes, décision, boucle.</p></div></details>
 <h4 aria-level="3" style="margin-top:14px">1b — Ton protocole (CRCN 1.3 Traiter des données)</h4>
 <p><b>Consigne&nbsp;:</b> complète le protocole (étapes + résultat attendu). Cette table <b>est</b> la représentation du raisonnement de validation.</p>
 <table class="refs"><tr><th>#</th><th>Action</th><th>Résultat attendu</th></tr>
