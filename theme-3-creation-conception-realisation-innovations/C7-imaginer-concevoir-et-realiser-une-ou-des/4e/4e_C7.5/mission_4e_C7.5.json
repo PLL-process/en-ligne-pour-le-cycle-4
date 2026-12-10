@@ -4,7 +4,7 @@
   "a0q1": {
    "le relais sert de rechange": "Le relais ne pousse pas d'eau : il ne peut pas remplacer la pompe.",
    "la pompe est trop lente": "Le relais ne change pas la vitesse de la pompe : il laisse passer le courant, ou non.",
-   "c'est une redondance": "Les deux ne font pas la même chose : l'un commande, l'autre agit sur l'eau."
+   "c'est une redondance": "Les deux ne font pas la même chose : l'un distribue l'énergie, l'autre la convertit en mouvement de l'eau."
   },
   "a1q1": {
    "seulement alimenter": "Si la mesure s'affiche, elle a été prise, puis traitée.",
@@ -32,46 +32,52 @@
    "deux capteurs analogiques": "Une carte a plusieurs entrées analogiques : ce n'est pas la question."
   },
   "a0r0": {
-   "AGIR": "Le capteur ne produit aucun effet : il n'arrose pas.",
    "STOCKER": "Le capteur ne garde aucune énergie.",
    "RELIER": "Le capteur ne branche rien : il prend une mesure.",
    "ALIMENTER": "Le capteur consomme de l'énergie, il n'en fournit pas.",
-   "TRAITER": "Le capteur ne décide rien : il donne une mesure à la carte."
+   "TRAITER": "Le capteur ne décide rien : il donne une mesure à la carte.",
+   "DISTRIBUER": "Le capteur ne laisse passer aucune énergie vers la pompe : il prend une mesure.",
+   "CONVERTIR": "Le capteur ne produit aucun effet : il n'arrose pas."
   },
   "a0r1": {
-   "AGIR": "La carte n'arrose pas elle-même : elle envoie un ordre.",
    "STOCKER": "La carte ne garde pas d'énergie en réserve.",
    "ACQUÉRIR": "La carte ne mesure rien : elle reçoit la mesure du capteur.",
    "RELIER": "Ce n'est pas la carte qui branche les modules : un autre constituant s'en charge.",
-   "ALIMENTER": "La carte ne fournit pas l'énergie de la pompe."
+   "ALIMENTER": "La carte ne fournit pas l'énergie de la pompe.",
+   "DISTRIBUER": "La carte ne laisse pas passer l'énergie de la pompe : elle envoie seulement un ordre.",
+   "CONVERTIR": "La carte n'arrose pas elle-même : elle envoie un ordre."
   },
   "a0r2": {
    "STOCKER": "Le relais ne garde aucune énergie.",
    "ACQUÉRIR": "Le relais ne mesure rien.",
    "RELIER": "Le relais ne branche pas les modules sur la carte : il fait quelque chose quand la carte le lui dit.",
    "ALIMENTER": "Le relais ne fournit pas l'énergie : il la laisse passer, ou non.",
-   "TRAITER": "Le relais ne décide rien : il obéit à l'ordre de la carte."
+   "TRAITER": "Le relais ne décide rien : il obéit à l'ordre de la carte.",
+   "CONVERTIR": "Le relais ne change pas l'énergie de forme : il la laisse passer, ou non."
   },
   "a0r3": {
    "STOCKER": "La pompe ne garde pas l'énergie : elle s'en sert.",
    "ACQUÉRIR": "La pompe ne mesure rien.",
    "RELIER": "La pompe ne branche rien.",
    "ALIMENTER": "La pompe consomme de l'énergie, elle n'en fournit pas.",
-   "TRAITER": "La pompe ne décide rien : elle tourne quand on l'alimente."
+   "TRAITER": "La pompe ne décide rien : elle tourne quand on l'alimente.",
+   "DISTRIBUER": "La pompe ne laisse pas passer l'énergie vers un autre constituant : elle la change en mouvement de l'eau."
   },
   "a0r4": {
-   "AGIR": "L'alimentation ne produit aucun effet dans le jardin.",
    "STOCKER": "Branchée au secteur, l'alimentation ne garde pas d'énergie en réserve.",
    "ACQUÉRIR": "L'alimentation ne mesure rien.",
    "RELIER": "L'alimentation ne branche pas les modules sur la carte.",
-   "TRAITER": "L'alimentation ne décide rien."
+   "TRAITER": "L'alimentation ne décide rien.",
+   "DISTRIBUER": "L'alimentation fournit l'énergie ; ce n'est pas elle qui la laisse passer ou la coupe sur ordre.",
+   "CONVERTIR": "L'alimentation ne produit aucun effet dans le jardin."
   },
   "a0r5": {
-   "AGIR": "Le Base Shield ne produit aucun effet dans le jardin.",
    "STOCKER": "Le Base Shield ne garde aucune énergie.",
    "ACQUÉRIR": "Le Base Shield ne mesure rien.",
    "ALIMENTER": "Le Base Shield ne fournit pas l'énergie : il la fait seulement passer.",
-   "TRAITER": "Le Base Shield ne décide rien : il n'a pas de programme."
+   "TRAITER": "Le Base Shield ne décide rien : il n'a pas de programme.",
+   "DISTRIBUER": "Le Base Shield fait passer les connexions, mais il ne coupe ni ne laisse passer l'énergie sur ordre.",
+   "CONVERTIR": "Le Base Shield ne produit aucun effet dans le jardin."
   }
  },
  "indices": {
@@ -80,7 +86,7 @@
   "a0r2": "Le relais ne pousse pas l'eau lui-même : il obéit à la carte.",
   "a0r3": "C'est elle qui produit ce qu'on attend du jardin.",
   "a0r4": "L'USB ne suffit pas pour la pompe : qui apporte le courant qui manque ?",
-  "a0r5": "Il ne mesure, ne décide, n'agit ni n'alimente : il branche."
+  "a0r5": "Il ne mesure, ne décide, ne distribue, ne convertit ni n'alimente : il branche."
  },
  "leurres": {}
 }
