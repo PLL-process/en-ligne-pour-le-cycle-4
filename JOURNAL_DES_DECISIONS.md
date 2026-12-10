@@ -43220,3 +43220,50 @@ mesure dans sa liste), `_outils/controle_question_seule.py`
 et `_outils/tests_controle_question_seule.py`, les skills `voix-consignes`, `question-qui-se-lit-seule`,
 `eleve-qui-ne-lit-pas`, `controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 09/12/2026 », posée après la
 fusion de #1188 qui tenait le registre — n°383), ce journal.
+
+## 10/12/2026 — 👣 Pas à pas dans l'éditeur Python commun : la ligne qui vient, les boîtes et leur valeur d'avant (transversal : `_ressources-communes/editeur-python/` ; deux appels, en 3e_C9.1 et 4e_C9.1)
+
+**D'où ça vient.** Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`) :
+« exécution pas à pas du code, la variable montrée à chaque ligne ». Pascal, le 09/12 : « lance automatiquement la
+vague suivante et les autres […] et fusionne-les. Tu as carte blanche. » Le 10/12 à 2 h 20 : « Vérifie les livraisons,
+les tests et la passation pour Claude avant de commencer. […] Vérifie si la tâche a déjà été faite par ChatGPT. »
+**Vérifié** : la passation de Sentinelle du Continuum (section « Relais du 8 décembre » du suivi) dit « L'éditeur
+Python pas à pas (n°8) est un chantier distinct ; il n'a pas été modifié » ; l'éditeur était inchangé sur `main` depuis
+le 04/12 ; aucune PR ni branche ne portait sur le pas à pas. Personne d'autre ne l'avait fait.
+
+**Ce que voit l'élève.** Un bouton **👣 Pas à pas** à côté de ▶ : Python s'arrête **avant** chaque ligne du
+programme de l'élève ; la ligne qui vient est surlignée (➜ dans la marge), celle qui vient de s'exécuter garde un ✔.
+Sous la barre, **les boîtes** (les variables, la boîte étiquetée de 5e_C9.1) : l'étiquette, la valeur en couleurs,
+le type en mots (`str · texte`, `tuple · plusieurs valeurs`…), la valeur d'avant barrée ; une phrase d'état le dit
+(« ✔ minutes : 4 → 3. ➜ Prochaine ligne : 5. »), ainsi que l'entrée dans une fonction, son retour et chaque nouveau
+tour de boucle. ⏭ Ligne suivante, ⏩ Jusqu'au bout, ⏹ Arrêter. Détail et moteur (Skulpt en mode `debugging`,
+seulement pendant 👣) : `LISEZMOI.md` de l'éditeur.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Le bouton est dans **tous** les éditeurs de la page (huit pages), sauf l'éditeur d'essai de l'échauffement, qui
+   apprend les quatre gestes : un outil commun garde les mêmes boutons partout. `data-pas-a-pas="non"` le retire,
+   `"oui"` le met dans un éditeur d'essai.
+2. **Chaque pas est un clic** (n°175) : pas de lecture automatique. Le temps passé à regarder ne compte pas dans les
+   limites de 5 s et 60 s.
+3. Les boîtes ne montrent que les données de l'élève : ni fonctions, ni modules, ni ce que la simulation de la page
+   pose avant la ligne 1 ; le pas à pas ne s'arrête jamais dans la simulation.
+4. Pendant le pas à pas, ▶ et ↺ quittent la barre : au téléphone (390 px), les boîtes restent près du code.
+5. Deux appels seulement dans les séquences, là où ils servent : **3e_C9.1, activité 4** (aide 2 : « 👣 la tient avec
+   moi », la table de suivi avec les types ; correction : la boîte `temperature_c` contient `(45.0, 8)`, le bug
+   silencieux de `1,8`) ; **4e_C9.1, activité 3** (le repli « Ce que fait la page » : la ligne surlignée saute dans
+   le `if` ou dans le `else`, le losange en Python). Ni question, ni barème, ni algorigramme, ni volet 3D touchés.
+
+**Vérifié.** Banc de l'éditeur 98/98 (76 avant ; 22 contrôles neufs : arrêt avant chaque ligne, boîtes et types,
+valeur d'avant, fonction et retour, boucles, `input()`, erreur, arrêt, ⏩, ▶ ensuite sans le mode `debugging`,
+impression, 390 px tactile, hors ligne, zéro erreur JavaScript), captures à 390 et 1 280 px regardées ;
+3e_C9.1 96/96 ; 4e_C9.1 169/170 — l'échec (« au moins six questions du QCM sur document », n°345) est déjà sur
+`main` depuis le 08/12 (commit 94ddfd37, clé n°9 du thème 3) et ne touche pas l'éditeur : signalé, pas corrigé ici
+(QCM hors de la réserve) ; suites des six autres pages de l'éditeur relancées (voir la PR).
+
+**Écart de méthode.** Le premier commit (09/12) est resté local jusqu'au 10/12 : contraire au point 2 de la n°383
+(« dès le premier commit, pousser sa branche »). Une autre session ne pouvait pas voir ce travail ; la ligne du
+relais le disait « en cours », sans branche visible. Poussé le 10/12 avant toute autre chose.
+
+**Touché (n°302).** `_ressources-communes/editeur-python/` (`editeur-python.js`, `.css`, `LISEZMOI.md`,
+`banc_editeur_python.mjs`) ; les deux séquences (une aide et une correction en 3e_C9.1, un repli en 4e_C9.1) ;
+le skill `banc-essai-programme` ; `nouveautes.json` (index régénéré) ; le suivi (ligne n°8) ; ce journal.

@@ -106,8 +106,8 @@ programme écrit et la dernière sortie, ou des lignes vides.
 
 ## 👣 Le pas à pas : voir les boîtes changer, ligne par ligne
 
-Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`), fait le
-09/12/2026 : « exécution pas à pas du code […] la variable montrée à chaque ligne » — la boîte étiquetée de `5e_C9.1`
+Audit « Ultra-premium total » du 05/12/2026, suivi n°8 (`docs/chantiers/SUIVI_AUDIT_ULTRA_PREMIUM.md`), fait les
+09 et 10/12/2026 : « exécution pas à pas du code […] la variable montrée à chaque ligne » — la boîte étiquetée de `5e_C9.1`
 et le simulateur de mémoire de `3e_C9.1`, mais sur **le programme de l'élève**.
 
 - **👣 Pas à pas**, à côté de ▶ : Python s'arrête **avant** chaque ligne de l'élève. La ligne qui vient est surlignée
@@ -121,8 +121,9 @@ et le simulateur de mémoire de `3e_C9.1`, mais sur **le programme de l'élève*
   une boucle qui repart (« 🔁 Ligne 2 : la boucle fait un tour de plus » : `while` et `for` s'arrêtent sur leur ligne
   à chaque nouveau tour).
 - **⏭ Ligne suivante** (le même bouton que 👣 : au clavier, Entrée avance, le focus ne bouge pas) ; **⏩ Jusqu'au
-  bout** finit sans s'arrêter ; **⏹ Arrêter** arrête. Pendant le pas à pas, la zone est en lecture seule, ▶, ↺ et 📂
-  attendent. `input()` répond dans la console, comme d'habitude.
+  bout** finit sans s'arrêter ; **⏹ Arrêter** arrête. Pendant le pas à pas, la zone est en lecture seule ; ▶ et ↺
+  quittent la barre (au téléphone, les boîtes remontent ainsi près du code) et 📂 attend.
+  `input()` répond dans la console, comme d'habitude.
 - **À la fin**, les boîtes gardent leurs dernières valeurs ; **sur une erreur**, elles montrent l'état juste avant la
   ligne fautive (le `"21"` texte avant `minutes - 1`). Changer le programme les efface : elles ne diraient plus vrai.
 - **Ce qui n'est pas une boîte** : une fonction, un module, une classe ; et tout ce que la simulation de la page
