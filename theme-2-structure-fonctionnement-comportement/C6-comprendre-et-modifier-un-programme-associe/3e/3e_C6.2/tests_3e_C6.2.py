@@ -100,8 +100,10 @@ with sync_playwright() as p:
     errs.clear(); pg.goto(QCM); pg.wait_for_timeout(600)
     t("QCM : aucune erreur JS au chargement", not errs, str(errs))
     t("QCM : 30 questions", pg.evaluate("QUESTIONS.length")==30, "")
-    t("QCM : 7 questions illustrées, alt renseigné",
-      pg.evaluate("QUESTIONS.filter(q=>q.img).length")==7 and
+    # n°345 : au moins six questions sur document (le 08/12, e63f3627 a retiré la planche des symboles, qui soufflait la
+    # réponse : le QCM est passé de 7 à 6 questions illustrées, et le banc codait « exactement 7 »)
+    t("QCM : au moins 6 questions illustrées, alt renseigné",
+      pg.evaluate("QUESTIONS.filter(q=>q.img).length")>=6 and
       pg.evaluate("QUESTIONS.filter(q=>q.img).every(q=>q.img.alt.length>40)"), "")
     rep = pg.evaluate("QUESTIONS.reduce((a,q)=>(a[q.r]=(a[q.r]||0)+1,a),{})")
     t("QCM : bonnes réponses réparties sur A/B/C/D", min(rep.values())>=7, json.dumps(rep))

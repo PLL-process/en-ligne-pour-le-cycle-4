@@ -72,7 +72,7 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   async function choisir(code, id, label){ // Sélectionner une étiquette dans la forme.
     const a=p.locator('[data-ag="'+code+'"]'); // Limiter la manipulation à la phase courante.
     await a.locator('[data-place="'+id+'"]').focus();await p.keyboard.press('Enter'); // Ouvrir la palette au clavier.
-    await a.locator('dialog').getByRole('button',{name:label,exact:true}).click(); // Poser l'étiquette.
+    await a.locator('.ag-palette').getByRole('button',{name:label,exact:true}).click(); // Poser l'étiquette.
   } // Fin du choix.
   async function jouer(code){ // Parcourir les vraies flèches jusqu'au bilan du cas.
     const a=p.locator('[data-ag="'+code+'"]');await a.locator('.ag-prevision').fill('Prévision pour cet essai'); // Écrire avant de tester.
@@ -173,9 +173,18 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   for (let i = 0; i <= 5; i++) { await p.click(`#btnP${i}`); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) deb.push(i); }
   ok('390 px : aucune des six phases ne déborde en largeur', deb.length === 0, 'phases ' + deb.join(', '));
   await p.click('#btnP1');await p.locator('[data-ag=couloir] [data-place=a]').tap(); // Choisir une forme au doigt.
-  const cib=await p.locator('[data-ag=couloir] dialog .ag-options button').evaluateAll(bs=>bs.map(x=>Math.min(x.offsetWidth,x.offsetHeight))); // Mesurer la palette réellement ouverte.
+  const cib=await p.locator('[data-ag=couloir] .ag-palette .ag-options button').evaluateAll(bs=>bs.map(x=>Math.min(x.offsetWidth,x.offsetHeight))); // Mesurer la palette réellement ouverte.
   ok('écran tactile : trois étiquettes actives de 44 px au moins',cib.length===3 && cib.every(v=>v>=44),JSON.stringify(cib));
   await p.locator('[data-ag=couloir] .ag-fermer').click(); // Retrouver la forme.
+  /* n°188 et n°386 : la palette s'ouvre SOUS le dessin, sans fenêtre modale ; la case ouverte reste visible au-dessus d'elle */
+  await p.locator('[data-ag=couloir] [data-place=b]').tap();
+  const nonModal = await p.evaluate(() => { const pal = document.querySelector('[data-ag=couloir] .ag-palette'), g = document.querySelector('[data-ag=couloir] [data-place=b]');
+    return { dialogs: document.querySelectorAll('dialog').length, modal: !!document.querySelector(':modal'), visible: !pal.hidden && pal.getBoundingClientRect().height > 0,
+             ouverte: g.classList.contains('ag-ouverte') && g.getAttribute('aria-expanded') === 'true' }; });
+  await p.keyboard.press('Escape');
+  const fermee = await p.evaluate(() => document.querySelector('[data-ag=couloir] .ag-palette').hidden && document.activeElement === document.querySelector('[data-ag=couloir] [data-place=b]'));
+  ok('palette non modale : aucune <dialog>, rien de modal, la case ouverte marquée ; Échap referme et rend le focus à la case',
+     nonModal.dialogs === 0 && !nonModal.modal && nonModal.visible && nonModal.ouverte && fermee, JSON.stringify(nonModal) + ' fermée=' + fermee);
   ok('téléphone : zéro erreur JavaScript', err.length === 0, err.join(' | '));
   await ctx.close();
 }
