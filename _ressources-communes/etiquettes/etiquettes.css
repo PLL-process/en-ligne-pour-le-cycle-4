@@ -1,0 +1,320 @@
+/* ==========================================================================
+   etiquettes.css — composant « étiquettes à glisser dans des creux »
+   Cycle 4 — technologie. Aucune dépendance, aucun CDN, aucune police externe.
+   Licence : CC BY-NC-SA 4.0
+   --------------------------------------------------------------------------
+   Toutes les classes sont préfixées « etq- » pour ne jamais entrer en
+   collision avec la feuille de style d'une séquence.
+   Les couleurs passent par des variables : une séquence peut les redéfinir
+   sur :root sans toucher à ce fichier.
+   ========================================================================== */
+
+:root{
+  --etq-encre:#1b2330;
+  --etq-encre-doux:#5a6577;
+  --etq-trait:#dde2ea;
+  --etq-fond-doux:#fbfcfe;
+  --etq-accent:#1d5fbf;
+  --etq-accent-doux:#e8f0fc;
+  --etq-juste:#17804a;
+  --etq-juste-doux:#e4f5ec;
+  --etq-faux:#b4232a;
+  --etq-faux-doux:#fdeaea;
+  --etq-rayon:10px;
+  --etq-cible:44px;          /* cible tactile minimale (WCAG 2.5.8 / 2.5.5) */
+}
+
+/* ---------- 1. Conteneur d'exercice ------------------------------------- */
+.etq-exercice{
+  margin:0 0 22px;
+}
+.etq-exercice *{box-sizing:border-box}
+
+/* ---------- 2. Réserve d'étiquettes ------------------------------------- */
+.etq-reserve{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  min-height:calc(var(--etq-cible) + 16px);
+  background:var(--etq-fond-doux);
+  border:1.5px dashed var(--etq-trait);
+  border-radius:var(--etq-rayon);
+  margin:0 0 14px;
+}
+.etq-reserve[data-etq-vide="true"]::after{
+  content:"Toutes les étiquettes sont placées.";
+  color:var(--etq-encre-doux);
+  font-size:.85rem;
+  align-self:center;
+}
+
+/* ---------- 3. Étiquettes ---------------------------------------------- */
+.etq-etiquette{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:var(--etq-cible);
+  padding:9px 14px;
+  border:1.5px solid var(--etq-accent);
+  border-radius:99px;
+  background:var(--etq-accent-doux);
+  color:var(--etq-accent);
+  font:inherit;
+  font-size:.92rem;
+  font-weight:600;
+  line-height:1.25;
+  text-align:center;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;              /* indispensable au glisser au doigt */
+  overflow-wrap:anywhere;         /* pas de débordement à 390 px */
+  max-width:100%;
+  transition:box-shadow .12s ease, transform .12s ease;
+}
+.etq-etiquette:focus-visible{
+  outline:3px solid var(--etq-encre);
+  outline-offset:2px;
+}
+/* étiquette « en main » (clavier ou toucher-puis-toucher) */
+.etq-etiquette[data-etq-main="true"]{
+  box-shadow:0 0 0 3px var(--etq-encre);
+  cursor:grabbing;
+  transform:translateY(-1px);
+}
+/* étiquette en cours de glissement : suit le pointeur */
+.etq-etiquette.etq-vole{
+  position:fixed;
+  z-index:9999;
+  margin:0;
+  opacity:.96;
+  pointer-events:none;           /* pour que elementFromPoint voie le creux */
+  box-shadow:0 6px 18px rgba(16,24,40,.25);
+}
+
+/* ---------- 4. Creux (zones de dépôt) ---------------------------------- */
+.etq-lignes{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.etq-ligne{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  padding:10px 12px;
+  border:1.5px solid var(--etq-trait);
+  border-radius:var(--etq-rayon);
+  background:#fff;
+}
+.etq-ligne-nom{
+  flex:0 1 auto;
+  font-size:.9rem;
+  color:var(--etq-encre-doux);
+}
+.etq-creux{
+  flex:1 1 150px;
+  min-width:0;
+  min-height:var(--etq-cible);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:3px;
+  border:1.5px dashed var(--etq-trait);
+  border-radius:8px;
+  background:var(--etq-fond-doux);
+  cursor:pointer;
+  transition:background .12s ease, border-color .12s ease;
+}
+.etq-creux:focus-visible{
+  outline:3px solid var(--etq-accent);
+  outline-offset:2px;
+}
+.etq-creux[data-etq-cible="true"]{          /* une étiquette est en main */
+  border-color:var(--etq-accent);
+  border-style:solid;
+}
+.etq-creux[data-etq-survol="true"]{         /* le pointeur passe dessus */
+  border-color:var(--etq-accent);
+  background:var(--etq-accent-doux);
+}
+.etq-creux-vide{
+  font-size:.82rem;
+  color:var(--etq-encre-doux);
+  pointer-events:none;
+}
+.etq-creux .etq-etiquette{pointer-events:auto}
+
+/* après correction */
+.etq-ligne[data-etq-etat="ok"] .etq-creux{
+  border-color:var(--etq-juste);border-style:solid;background:var(--etq-juste-doux);
+}
+.etq-ligne[data-etq-etat="ko"] .etq-creux{
+  border-color:var(--etq-faux);border-style:solid;background:var(--etq-faux-doux);
+}
+.etq-verdict{flex:0 0 auto;font-size:1.1rem;font-weight:700}
+.etq-ligne[data-etq-etat="ok"] .etq-verdict{color:var(--etq-juste)}
+.etq-ligne[data-etq-etat="ko"] .etq-verdict{color:var(--etq-faux)}
+
+/* ---------- 5. Boutons -------------------------------------------------- */
+.etq-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0 0;
+}
+.etq-btn{
+  font:inherit;
+  font-weight:600;
+  min-height:var(--etq-cible);
+  padding:11px 16px;
+  border-radius:9px;
+  border:1.5px solid var(--etq-accent);
+  background:#fff;
+  color:var(--etq-accent);
+  cursor:pointer;
+}
+.etq-btn--plein{background:var(--etq-accent);color:#fff}
+.etq-btn:focus-visible{outline:3px solid var(--etq-encre);outline-offset:2px}
+
+/* ---------- 6. Correction ---------------------------------------------- */
+.etq-correction{
+  margin:14px 0 0;
+  border:1.5px solid var(--etq-juste);
+  border-radius:var(--etq-rayon);
+  background:var(--etq-juste-doux);
+}
+.etq-correction>summary{
+  min-height:var(--etq-cible);
+  display:flex;
+  align-items:center;
+  padding:11px 14px;
+  font-weight:700;
+  color:var(--etq-juste);
+  cursor:pointer;
+  list-style:none;
+}
+.etq-correction>summary::-webkit-details-marker{display:none}
+.etq-correction>summary::before{content:"\2714\00a0";}
+.etq-corps{padding:0 14px 14px}
+.etq-corps>p{margin:0 0 10px}
+.etq-corps dl{margin:0}
+.etq-corps dt{
+  font-weight:700;
+  margin:14px 0 0;
+  color:var(--etq-encre);
+}
+.etq-corps dd{margin:4px 0 0;color:#14532d}
+.etq-corps dd+dd{margin-top:6px}
+.etq-exclus{color:var(--etq-encre-doux)}
+.etq-exclus ul{margin:4px 0 0;padding-left:1.1em}
+.etq-exclus li{margin:0 0 3px}
+.etq-piege{
+  margin:14px 0 0;
+  padding:10px 12px;
+  border-left:4px solid var(--etq-faux);
+  background:#fff;
+}
+
+/* ---------- 7. Annonces lecteur d'écran -------------------------------- */
+.etq-sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* ---------- 8. Aide (mode d'emploi des 3 gestes) ----------------------- */
+.etq-aide{
+  margin:0 0 12px;
+  font-size:.85rem;
+  color:var(--etq-encre-doux);
+  line-height:1.5;
+}
+
+/* liste d'étiquettes réservée à l'impression */
+.etq-liste-impression{display:none}
+
+/* ---------- 9. Mouvement réduit ---------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  .etq-etiquette,.etq-creux{transition:none}
+  .etq-etiquette[data-etq-main="true"]{transform:none}
+  .etq-etiquette.etq-vole{box-shadow:0 0 0 2px var(--etq-encre)}
+}
+
+/* ==========================================================================
+   10. IMPRESSION — l'exercice redevient un exercice papier
+   Ce bloc ne concerne QUE ce composant (cf. etiquettes-TESTS.md pour ce qui
+   est attendu de la feuille d'impression globale du site).
+   ========================================================================== */
+@media print{
+  /* (a) ce qui ne sert qu'à l'écran disparaît */
+  .etq-actions,
+  .etq-aide,
+  .etq-sr,
+  .etq-reserve{display:none !important}
+
+  /* (b) les étiquettes s'impriment en liste à recopier */
+  .etq-liste-impression{
+    display:block;
+    margin:0 0 4mm;
+    padding:2mm 3mm;
+    border:1px solid #333;
+    border-radius:0;
+    background:#fff;
+  }
+  .etq-liste-impression p{margin:0 0 1mm;font-weight:700;font-size:9.5pt}
+  .etq-liste-impression ul{
+    margin:0;padding:0;list-style:none;
+    display:flex;flex-wrap:wrap;gap:1mm 4mm;
+  }
+  .etq-liste-impression li{font-weight:600;font-size:9.5pt}
+  .etq-liste-impression li::before{content:"\25A1\00a0"}   /* petite case */
+
+  /* (c) les creux redeviennent des lignes à remplir */
+  .etq-ligne{
+    border:0;border-radius:0;padding:0;
+    gap:0 3mm;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .etq-lignes{gap:3mm}
+  .etq-creux{
+    border:0;border-bottom:1px solid #333;border-radius:0;
+    background:#fff;min-height:0;height:7mm;padding:0;
+    justify-content:flex-start;
+  }
+  .etq-creux-vide{display:none}
+  /* une réponse déjà posée par l'élève reste lisible sur la feuille */
+  .etq-creux .etq-etiquette{
+    border:0;background:#fff;color:#000;
+    min-height:0;padding:0 1mm;font-weight:700;box-shadow:none;
+  }
+  .etq-verdict{display:none}
+  .etq-ligne[data-etq-etat] .etq-creux{background:#fff;border-color:#333}
+
+  /* (d) la correction est dépliée et sobre */
+  .etq-correction{
+    background:#fff;border:1px solid #888;border-radius:0;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .etq-correction>summary{
+    cursor:auto;color:#000;padding:2mm 3mm;min-height:0;
+    break-after:avoid;page-break-after:avoid;
+  }
+  .etq-correction>.etq-corps,
+  .etq-correction[open]>.etq-corps{display:block !important;padding:0 3mm 2mm}
+  .etq-corps dd{color:#000}
+  .etq-corps dt{break-after:avoid;page-break-after:avoid}
+  .etq-piege{background:#fff;border-left:3px solid #333}
+
+  /* (e) maîtrise des coupures et pas de blanc inutile */
+  .etq-exercice{
+    margin:0 0 5mm;
+    break-inside:auto;page-break-inside:auto;
+  }
+  .etq-corps p,.etq-corps dd,.etq-corps li{orphans:3;widows:3}
+}
