@@ -1,0 +1,106 @@
+/* Schéma à compléter — source unique : _outils/schema_a_completer/schema.css (poser.py). Ne pas la modifier dans une page.
+   Couleurs : celles de la palette commune (_outils/jetons/palette.json, n°381), avec leurs valeurs en secours. */
+.sac{--sac-fond:var(--panel,#0d2347);--sac-fond2:var(--panel2,#0a1b3d);--sac-bord:var(--border,#274a8a);--sac-texte:var(--text,#e4eaf5);
+  --sac-doux:var(--sub,#9bbefc);--sac-hl:var(--hl,#61dafb);--sac-ok:var(--ok,#81fba1);--sac-ko:var(--warn,#ffd66b);
+  margin:10px 0 14px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.sac.sac-pret>.sac-questions{display:none}
+/* le gain de place (clé de voûte n°386, point 3) : sur un grand écran, le schéma et son banc côte à côte */
+.sac-cote{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.sac-avec-banc .sac-cote{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.sac-cadre{min-width:0}
+.sac-cadre>figure{margin:0}
+.sac-zone{position:relative;min-width:min-content}
+.sac-cadre.sac-defile{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:10px}
+.sac-cadre.sac-defile>figure{overflow:visible}
+.sac-indice{display:none;margin:0;font-size:.85em;color:var(--sac-doux);text-align:center}
+.sac-cadre.sac-defile+.sac-indice{display:block}
+.sac-zone>svg{display:block;width:100%;height:auto}
+.sac-calque{position:absolute;inset:0;pointer-events:none}
+.sac-case{position:absolute;box-sizing:border-box;margin:0;padding:0;pointer-events:auto;cursor:pointer;background:transparent;
+  border:2px solid transparent;border-radius:10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:24px;min-height:24px}
+.sac-case:hover,.sac-case.vise,.sac-case.vise-glisse{border-color:var(--sac-hl);background:rgba(97,218,251,.10)}
+.sac-case.vise{box-shadow:0 0 0 3px rgba(97,218,251,.35)}
+.sac-case:focus-visible{outline:3px solid var(--sac-hl);outline-offset:2px}
+.sac-case.faux{border-color:var(--sac-ko)}
+.sac-case.juste{cursor:default}
+.sac-case.part{opacity:.4}
+.sac-marque{position:absolute;right:-8px;top:-10px;min-width:20px;height:20px;border-radius:10px;font:800 13px/20px system-ui,sans-serif;text-align:center;
+  background:var(--sac-fond2);border:1.5px solid currentColor}
+.sac-case.juste .sac-marque{color:var(--sac-ok)} .sac-case.faux .sac-marque{color:var(--sac-ko)}
+/* les formes du dessin : en pointillés tant qu'elles attendent, pleines quand l'élève a posé */
+.sac svg .sac-forme.sac-pleine:not(text){stroke-dasharray:none}
+.sac svg .sac-forme.sac-faux:not(text){stroke:var(--sac-ko)}
+.sac svg .sac-forme.sac-juste:not(text){stroke:var(--sac-ok)}
+.sac svg text.sac-ecrit{font-weight:700;fill:currentColor;pointer-events:none}
+/* le banc : le chemin suivi s'allume */
+.sac svg .sac-passe:not(g):not(text),.sac svg g.sac-passe>:not(text){stroke:var(--sac-ko)!important;stroke-width:4px}
+.sac svg .sac-actif:not(g):not(text),.sac svg g.sac-actif>:not(text){stroke:var(--sac-ko)!important;stroke-width:6px;stroke-dasharray:none;filter:drop-shadow(0 0 5px var(--sac-ko))}
+.sac-msg{margin:0;min-height:1.3em;font-size:.95em;color:var(--sac-doux);text-align:center}
+.sac-msg:empty{display:none}
+.sac-retours{margin:0;padding:6px 10px 6px 26px;border-left:4px solid var(--sac-ko);background:var(--sac-fond2);border-radius:8px}
+.sac-retours li{margin:2px 0}
+/* la réserve : collée en bas de l'écran tant qu'il reste des cases */
+.sac-reserve{position:sticky;bottom:calc(var(--sac-bas,10px) + env(safe-area-inset-bottom,0px));z-index:5;box-sizing:border-box;
+  background:var(--sac-fond);border:1px solid var(--sac-bord);border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35);padding:8px 10px;display:grid;gap:6px}
+body.ms .sac-reserve{--sac-bas:84px}
+.sac-reserve-t{margin:0;font-size:.85em;font-weight:700;color:var(--sac-doux)}
+.sac-reserve-l{display:flex;flex-wrap:wrap;gap:7px}
+.sac-lab,.sac-vider{font:inherit;font-weight:700;color:var(--sac-texte);background:var(--sac-fond2);border:2px solid #3d64a8;border-radius:11px;
+  padding:8px 12px;min-height:44px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left}
+.sac-vider{cursor:pointer;border-style:dashed;font-weight:600}
+.sac-lab:hover{border-color:var(--sac-hl)}
+.sac-lab:focus-visible,.sac-vider:focus-visible,.sac-bouton:focus-visible{outline:3px solid var(--sac-hl);outline-offset:2px}
+.sac-lab.choisie{border-color:var(--sac-hl);background:#1d4e89;transform:translateY(-2px);box-shadow:0 4px 0 #0a1b3d}
+.sac-lab.part{opacity:.35}
+.sac-lab.posee{border-style:dashed;opacity:.75}
+.sac-geste{color:var(--sac-doux)}
+.sac-fantome{position:fixed;left:0;top:0;z-index:80;pointer-events:none;border:2px solid var(--hl,#61dafb);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);
+  border-radius:11px;padding:8px 12px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.sac-papier{display:none}
+@media (max-width:640px){
+  .sac-reserve{padding:7px 0 8px;gap:5px}
+  .sac-reserve-t{padding-inline:10px;font-size:.8em}
+  .sac-reserve-l{flex-wrap:nowrap;overflow-x:auto;padding:2px 10px 4px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  .sac-reserve .sac-lab,.sac-reserve .sac-vider{flex:none;white-space:nowrap;touch-action:pan-x}
+}
+/* lire son FAST, et le banc d'essai */
+.sac-bouton{font:inherit;font-weight:700;color:var(--sac-texte);background:var(--sac-fond2);border:2px solid var(--sac-bord);border-radius:10px;padding:7px 12px;min-height:44px;cursor:pointer}
+.sac-bouton:hover{border-color:var(--sac-hl)}
+.sac-lignes{margin:6px 0 0;padding-left:1.3em}
+.sac-lignes li{margin:3px 0}
+.sac-lignes .sac-sens{list-style:none;margin-left:-1.3em;color:var(--sac-doux);font-size:.92em}
+.sac-fl{color:var(--sac-doux);white-space:nowrap}
+.sac-trou{color:var(--sac-ko);font-style:italic}
+.sac-banc{min-width:0;display:grid;gap:8px;padding:10px;background:var(--sac-fond2);border:1px solid var(--sac-bord);border-radius:14px}
+.sac-banc-t{margin:0;font-weight:800;color:var(--title,#81aaff)}
+.sac-jumeau{position:relative;margin:0;border-radius:10px;overflow:hidden}
+.sac-entrees{display:grid;gap:6px}
+.sac-entree{display:grid;grid-template-columns:auto minmax(80px,1fr) 3.2em;gap:4px 8px;align-items:center}
+.sac-entree label{font-weight:700}
+.sac-entree input[type=range]{width:100%;min-height:32px;accent-color:var(--sac-hl)}
+.sac-entree output{font-weight:800;text-align:right}
+.sac-cas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sac-cas::before{content:"Cas limites :";color:var(--sac-doux);font-size:.9em}
+.sac-cas-b,.sac-mem{font:inherit;font-weight:700;color:var(--sac-texte);background:var(--sac-fond);border:2px solid var(--sac-bord);border-radius:9px;padding:6px 10px;min-height:40px;min-width:44px;cursor:pointer}
+.sac-mem[aria-pressed=true]{border-color:var(--sac-hl);background:#1d4e89}
+.sac-memoire{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sac-boutons{display:flex;flex-wrap:wrap;gap:7px}
+.sac-trace{margin:0;padding-left:1.4em;min-height:1em}
+.sac-trace:empty{display:none}
+.sac-trace li{margin:2px 0}
+.sac-oui{color:var(--sac-ok)} .sac-non{color:var(--sac-ko)}
+.sac-stop{list-style:none;margin-left:-1.4em;color:var(--sac-ko);font-weight:700}
+.sac-verdict:empty{display:none}
+.sac-res{margin:4px 0 0}
+.sac-ok{color:var(--sac-ok);font-weight:700} .sac-ko{color:var(--sac-ko);font-weight:700}
+.sac-cas-l{margin:0;padding-left:1.3em}
+.sac-note{margin:0;font-size:.85em;color:var(--sac-doux)}
+@media (prefers-reduced-motion: reduce){.sac-lab,.sac-case{transition:none}}
+/* à l'impression : le dessin, avec ce que l'élève a posé ; les cases vides restent des formes en pointillés à remplir au stylo */
+@media print{
+  .sac .sac-indice,.sac .sac-calque,.sac .sac-reserve,.sac .sac-msg,.sac .sac-banc .sac-boutons,.sac .sac-banc .sac-entrees,.sac .sac-memoire,.sac .sac-note,.sac .sac-lecture{display:none!important}
+  .sac .sac-papier{display:block!important;margin:1mm 0 0;font-size:10pt;color:#111}
+  .sac.sac-pret>.sac-questions{display:none!important}
+  .sac .sac-cote{display:block}
+  .sac svg .sac-actif,.sac svg .sac-passe{stroke-width:inherit}
+}
