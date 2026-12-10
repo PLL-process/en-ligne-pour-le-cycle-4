@@ -641,10 +641,17 @@ await ctxs.close();
   await pm.waitForSelector("#vs1 .editeur-py-marge .editeur-py-marque-ici", { timeout: 15000 });
   for (let k = 0; k < 4; k++) { const a = await pm.locator("#vs1 .editeur-py-etat").innerText(); await pm.tap("#vs1 .editeur-py-pas");
     await pm.waitForFunction((a) => document.querySelector("#vs1 .editeur-py-etat").textContent !== a, a); }
-  const m = await pm.evaluate(() => ({ large: document.documentElement.scrollWidth, boutons: [...document.querySelectorAll("#vs1 .editeur-py-barre .editeur-py-btn")].filter((x) => !x.hidden).map((x) => Math.round(x.getBoundingClientRect().height)),
-    boites: document.querySelectorAll("#vs1 .editeur-py-boite").length, deborde: [...document.querySelectorAll("#vs1 .editeur-py-boite")].some((x) => x.getBoundingClientRect().right > 390) }));
-  ok("pas à pas à 390 px : pas de défilement de côté, quatre boîtes dans la page, boutons de 44 px au moins",
-     m.large <= 390 && m.boites === 4 && !m.deborde && m.boutons.every((h) => h >= 44), JSON.stringify(m));
+  const m = await pm.evaluate(() => {
+    const vu = (x) => !x.hidden && x.getClientRects().length > 0;      // un bouton retiré par le CSS n'a pas de boîte
+    const barre = [...document.querySelectorAll("#vs1 .editeur-py-barre .editeur-py-btn")];
+    return { large: document.documentElement.scrollWidth,
+      boutons: barre.filter(vu).map((x) => Math.round(x.getBoundingClientRect().height)),
+      retires: barre.filter((x) => (x.matches(".editeur-py-executer") || x.matches(".editeur-py-depart")) && !vu(x)).length,
+      boites: document.querySelectorAll("#vs1 .editeur-py-boite").length,
+      deborde: [...document.querySelectorAll("#vs1 .editeur-py-boite")].some((x) => x.getBoundingClientRect().right > 390) };
+  });
+  ok("pas à pas à 390 px : pas de défilement de côté, quatre boîtes dans la page, boutons visibles de 44 px au moins, ▶ et ↺ retirés de la barre pendant le pas à pas",
+     m.large <= 390 && m.boites === 4 && !m.deborde && m.boutons.length >= 3 && m.boutons.every((h) => h >= 44) && m.retires === 2, JSON.stringify(m));
   const bm = await bandeSurLigne(pm, "vs1");
   ok("pas à pas à 390 px (écran tactile, police de 16 px) : la bande couvre la ligne 5, même avec une ligne qui déborde de côté", bm.ok && bm.n === 5, JSON.stringify(bm));
   if (CAP) { await pm.locator("#vs1").scrollIntoViewIfNeeded(); await pm.screenshot({ path: path.join(CAP, "19_pas_a_pas_390.png"), fullPage: true }); }

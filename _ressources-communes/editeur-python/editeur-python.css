@@ -87,9 +87,8 @@
 .editeur-py details.vs-vitta pre{overflow:auto;max-width:100%}
 .editeur-py-imp{display:none}
 /* ── le pas à pas (09/12/2026) : la ligne qui vient (bande jaune, ➜ dans la marge), celle qui vient de s'exécuter
-   (✔ vert dans la marge), les boîtes (les variables) avec leur valeur en couleurs, leur type, et leur valeur d'avant ── */
-.editeur-py .editeur-py-pas{background:#5b3a8c;color:#fff}
-.editeur-py .editeur-py-pas:hover:not(:disabled),.editeur-py .editeur-py-pas:focus-visible{background:#6f48a8}
+   (✔ vert dans la marge), les boîtes (les variables) avec leur valeur en couleurs, leur type, et leur valeur d'avant.
+   👣, ⏭ et ⏩ gardent la couleur des boutons de la page : aucune couleur nouvelle (n°381) ── */
 .editeur-py .editeur-py-btn[hidden]{display:none}
 .editeur-py-ici{position:absolute;left:0;right:0;z-index:0;pointer-events:none;background:rgba(255,214,107,.22);
   border-left:4px solid var(--ep-alerte);box-sizing:border-box}
@@ -99,6 +98,8 @@
 .editeur-py-marge .editeur-py-marque-fait{color:var(--ep-ok);font-weight:700}
 .editeur-py-marge .editeur-py-marque-fait::before{content:"✔ "}
 .editeur-py--pas textarea.editeur-py-code{cursor:default}
+/* pendant le pas à pas, ▶ et ↺ attendent : on les retire de la barre, les boîtes remontent près du code (390 px) */
+.editeur-py--pas .editeur-py-barre .editeur-py-executer,.editeur-py--pas .editeur-py-barre .editeur-py-depart{display:none}
 .editeur-py--marques .editeur-py-marge{min-width:4.4em}   /* « ➜ 12 » tient sans que la zone ne bouge d'une ligne à l'autre */
 .editeur-py-boites{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--ep-bord);border-radius:10px;background:rgba(97,218,251,.05)}
 .editeur-py-boites[hidden]{display:none}
