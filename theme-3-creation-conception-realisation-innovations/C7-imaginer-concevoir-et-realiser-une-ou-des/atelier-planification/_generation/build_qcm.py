@@ -100,9 +100,9 @@ def construire(gabarit: str, sortie: str) -> None:
   "C3.2":"3e_C3.2 — Choisir et argumenter en tenant compte du cycle de vie et des trois piliers" };""",
          # Règle d'or n°42 : formulations recopiées du référentiel, pas résumées.
          """const COMP_LABELS={
-  "5e":"5e_C7.1 — Suivre un processus de réalisation d\\u2019un objet avec des tâches identifiées.",
-  "4e":"4e_C7.1 — Organiser un processus de réalisation d\\u2019un objet avec des tâches identifiées.",
-  "3e":"3e_C7.1 — Élaborer un processus de réalisation d\\u2019un objet avec des tâches identifiées." };"""),
+  "5e":"5e_C7.1 — Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+  "4e":"4e_C7.1 — Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+  "3e":"3e_C7.1 — Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées." };"""),
 
         ("<title>Thème 1 · 3e — QCM : Shenzhen, comment refroidir un local qui surchauffe ? "
          "(3e_C3.1 à C3.4)</title>",
