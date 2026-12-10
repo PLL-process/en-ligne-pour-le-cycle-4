@@ -191,7 +191,7 @@
     <br>Assembler le prototype de l'éclairage du préau avec les constituants fournis.
     <br>Pourquoi un prototype complet peut encore ne pas fonctionner.</li>
     <li><b>🛠 Ce que tu dois savoir faire</b>
-    <br>Dire quelle fonction tient chaque constituant&nbsp;: acquérir, traiter, agir, alimenter.
+    <br>Dire quelle fonction tient chaque constituant&nbsp;: acquérir, traiter, convertir, alimenter.
     <br>Choisir le bon port, analogique ou numérique.</li>
     <li><b>✅ Comment réussir</b>
     <br>Un mauvais port ne donne aucun message d'erreur&nbsp;: vérifie chaque branchement.
@@ -319,12 +319,12 @@
 const QUESTIONS = [
 /* ═══ 5e_C7.5 ═══ */
 {c:"5e_C7.5",n:"Les quatre fonctions d'un prototype",q:"Quelles fonctions un prototype qui fonctionne tient-il en même temps ?",
- o:["capter, transmettre, stocker et effacer","mesurer, calculer, afficher et imprimer","brancher, programmer, tester et livrer","acquérir, traiter, agir et alimenter"],r:3,
- expl:"Un objet technique qui réagit à son environnement prend une mesure (acquérir), en tire une décision (traiter), produit un effet (agir), et tout cela demande de l'énergie (alimenter).",
+ o:["capter, transmettre, stocker et effacer","mesurer, calculer, afficher et imprimer","brancher, programmer, tester et livrer","acquérir, traiter, convertir et alimenter"],r:3,
+ expl:"Un objet technique qui réagit à son environnement prend une mesure (acquérir), en tire une décision (traiter), produit un effet en convertissant l'énergie électrique (convertir), et tout cela demande de l'énergie (alimenter).",
  ex:"L'éclairage du préau : le capteur de luminosité acquiert, la carte traite, la DEL agit, le câble USB alimente.",
  err:"Confondre les quatre fonctions avec les étapes du travail de l'élève (brancher, tester…) : ce sont les fonctions de l'objet, pas celles de son constructeur.",
- d:["« stocker » et « effacer » concernent la mémoire, qui n'est pas une des quatre fonctions de la chaîne.","« imprimer » n'est le rôle d'aucun constituant du prototype, et « afficher » n'est qu'une façon d'agir parmi d'autres.","ce sont les étapes de ton travail à toi, pas les fonctions que l'objet tient une fois posé sur le mur.",""],
- ret:"Un prototype tient quatre fonctions à la fois : acquérir, traiter, agir, alimenter."},
+ d:["« stocker » et « effacer » concernent la mémoire, qui n'est pas une des quatre fonctions de la chaîne.","« imprimer » n'est le rôle d'aucun constituant du prototype, et « afficher », c'est communiquer : une fonction de la chaîne d'information.","ce sont les étapes de ton travail à toi, pas les fonctions que l'objet tient une fois posé sur le mur.",""],
+ ret:"Un prototype tient quatre fonctions à la fois : acquérir, traiter, convertir, alimenter."},
 {c:"5e_C7.5",n:"La fonction acquérir",q:"Quel constituant tient la fonction « acquérir » dans l'éclairage du préau ?",
  o:["la carte Arduino UNO","le capteur de luminosité","le module DEL, qui éclaire","le câble USB, qui alimente tout"],r:1,
  expl:"Acquérir, c'est prendre une information sur le monde et la rendre utilisable par la carte. C'est le rôle du capteur.",
@@ -340,13 +340,13 @@ const QUESTIONS = [
  err:"Penser que la carte « fabrique » la lumière ou l'énergie : elle ne fait que décider, elle ne produit rien.",
  d:["la carte envoie un ordre tout ou rien ; elle ne dose pas la puissance dans ce programme.","aucun constituant ne transforme la lumière en électricité ici — ce serait un panneau solaire.","","rien n'est enregistré dans ce prototype : aucun module de mémoire n'y figure."],
  ret:"Traiter, c'est comparer et décider — pas produire, pas mesurer, pas mémoriser."},
-{c:"5e_C7.5",n:"La fonction agir",q:"À quoi reconnaît-on le constituant qui tient la fonction « agir » ?",
+{c:"5e_C7.5",n:"La fonction convertir",q:"À quoi reconnaît-on le constituant qui tient la fonction « convertir » ?",
  o:["il produit un effet perceptible dans le monde réel","il est toujours branché sur un port numérique","il consomme moins de courant que les autres","il est toujours le dernier de la liste du catalogue"],r:0,
  expl:"Un actionneur transforme un ordre électrique en un effet : de la lumière, du mouvement, du son, de la chaleur.",
  ex:"Le module DEL éclaire le préau. Une pompe, un moteur, un buzzer sont aussi des actionneurs.",
  err:"Reconnaître un actionneur à son port ou à sa consommation : ce sont des indices, pas la définition.",
- d:["","un écran I2C agit aussi, et il n'est pas sur un port numérique : le port n'est pas le critère.","une pompe agit et consomme énormément : la consommation ne dit rien sur la fonction.","l'ordre du catalogue est arbitraire et ne renseigne sur aucune fonction."],
- ret:"Agir, c'est produire un effet dans le monde réel à partir d'un ordre électrique."},
+ d:["","un moteur peut être commandé autrement que par un port numérique : le port n'est pas le critère.","une pompe convertit, et consomme énormément : la consommation ne dit rien sur la fonction.","l'ordre du catalogue est arbitraire et ne renseigne sur aucune fonction."],
+ ret:"Convertir, c'est changer l'énergie électrique en un effet dans le monde réel : lumière, mouvement, son."},
 {c:"5e_C7.5",n:"La fonction alimenter",q:"Pourquoi dit-on que la fonction « alimenter » s'oublie en dernier et arrête tout en premier ?",
  o:["on n'y pense qu'à la fin, et sans elle aucune autre ne marche","c'est la seule fonction qui ne figure pas dans le programme","elle est la moins importante des quatre fonctions","elle ne sert qu'aux constituants qui consomment beaucoup"],r:0,
  expl:"L'alimentation est invisible tant qu'elle est là. On la branche en dernier, on l'oublie dans les listes — et si elle manque, capteur, carte et actionneur sont muets.",
@@ -406,7 +406,7 @@ const QUESTIONS = [
  ex:"Un multimètre posé sur D5 verrait la tension changer : la décision est bien là, invisible.",
  err:"Penser que le programme « sait » qu'un module manque : il n'a aucun moyen de le savoir.",
  d:["","le programme ne s'interrompt pas : il n'a aucun moyen de savoir si un module est branché.","un capteur ne reçoit pas d'ordre : il n'a pas d'entrée de commande.","rien n'est mémorisé : la carte réécrit son ordre à chaque tour de programme."],
- ret:"Sans agir, la décision reste à l'intérieur : elle est juste, et invisible."},
+ ret:"Sans actionneur pour convertir, la décision reste à l'intérieur : elle est juste, et invisible."},
 {c:"5e_C7.5",n:"Retirer la carte",q:"On retire la carte du montage. Quel est le symptôme ?",
  o:["le Base Shield prend le relais et exécute le programme","le capteur continue d'envoyer ses mesures directement à la DEL","la DEL reste allumée en permanence par sécurité","plus rien ne s'exécute : le programme n'a plus de support"],r:3,
  expl:"La carte est le seul constituant capable d'exécuter un programme. Sans elle, il ne reste que des composants alimentés et sans lien.",
@@ -474,12 +474,12 @@ const QUESTIONS = [
  d:["les fils portent aussi bien de l'énergie que de l'information : ce n'est pas le critère.","","les programmes s'exécutent dans la chaîne, ils ne la constituent pas à eux seuls.","c'est la définition de la chaîne d'énergie, qui est une autre chose."],
  ret:"La chaîne d'information suit l'information ; la chaîne d'énergie suit la puissance."},
 {c:"5e_C4.5",n:"L'ordre des maillons",q:"Dans quel ordre l'information traverse-t-elle la chaîne ?",
- o:["traiter, puis acquérir, puis agir","acquérir, puis traiter, puis agir","agir, puis acquérir, puis traiter","acquérir, puis agir, puis traiter"],r:1,
- expl:"On mesure d'abord, on décide ensuite, on agit enfin. Cet ordre est celui de l'information, pas celui du montage.",
+ o:["traiter, puis acquérir, puis communiquer","acquérir, puis traiter, puis communiquer","communiquer, puis acquérir, puis traiter","acquérir, puis communiquer, puis traiter"],r:1,
+ expl:"On mesure d'abord, on décide ensuite, on envoie l'ordre enfin. Cet ordre est celui de l'information, pas celui du montage.",
  ex:"Le capteur lit 180, la carte compare à 300, la DEL s'allume : dans cet ordre et pas un autre.",
  err:"Confondre l'ordre du trajet de l'information avec l'ordre dans lequel on branche les modules.",
- d:["on ne peut pas décider avant d'avoir mesuré : la décision porte sur la mesure.","","l'action est la conséquence, jamais le point de départ de la chaîne.","agir avant de traiter reviendrait à produire un effet que personne n'a décidé."],
- ret:"Acquérir, traiter, agir : c'est le sens de circulation de l'information."},
+ d:["on ne peut pas décider avant d'avoir mesuré : la décision porte sur la mesure.","","l'ordre est la conséquence, jamais le point de départ de la chaîne.","communiquer avant de traiter reviendrait à envoyer un ordre que personne n'a décidé."],
+ ret:"Acquérir, traiter, communiquer : c'est le sens de circulation de l'information. L'ordre part ensuite vers la chaîne d'énergie, qui convertit."},
 {c:"5e_C4.5",n:"Ce qu'un capteur fournit",q:"Que fournit exactement un capteur à la carte ?",
  o:["l'énergie électrique nécessaire pour allumer l'actionneur","directement le nombre affiché sur l'écran","un signal électrique image de la grandeur mesurée","un ordre que la carte se contente d'exécuter"],r:2,
  expl:"Un capteur traduit une grandeur physique en signal électrique. C'est la carte qui convertit ce signal en un nombre utilisable.",
@@ -495,7 +495,7 @@ const QUESTIONS = [
  d:["","il mesure la lumière et renseigne la carte : c'est bien un capteur.","il mesure l'humidité du sol et renseigne la carte : c'est un capteur.","il détecte un passage et renseigne la carte : c'est un capteur."],
  ret:"Le capteur est au début de la chaîne, l'actionneur à la fin."},
 {c:"5e_C4.5",n:"Le rôle du programme dans la chaîne",q:"Où se situe le programme dans la chaîne d'information ?",
- o:["dans le maillon « agir », dont il fait le travail","dans le maillon « acquérir », dont il prend la place","en dehors de la chaîne : c'est un simple document","dans le maillon « traiter », dont il fixe le contenu"],r:3,
+ o:["dans le maillon « communiquer », dont il fait le travail","dans le maillon « acquérir », dont il prend la place","en dehors de la chaîne : c'est un simple document","dans le maillon « traiter », dont il fixe le contenu"],r:3,
  expl:"Le programme est ce qui donne son contenu au traitement : c'est lui qui dit à quel seuil comparer et quel ordre envoyer.",
  ex:"Changer 300 en 500 dans le programme change le comportement sans toucher un seul fil.",
  err:"Considérer le programme comme extérieur à l'objet, alors qu'il en détermine le comportement.",
@@ -591,7 +591,7 @@ const N=QUESTIONS.length;
 /* Les pièges : les confusions fréquentes de la séquence, et les questions qui les travaillent (règle d'or n°339).
    Une question appartient à un piège par sa notion. Données : qcm_aides_<lot>.json — on modifie le JSON, pas ce bloc. */
 const PIEGES={
-  fonctions:"Les quatre fonctions d'un prototype : acquérir, traiter, agir, alimenter",
+  fonctions:"Les quatre fonctions d'un prototype : acquérir, traiter, convertir, alimenter",
   ports:"Analogique ou numérique : choisir le port, et l'accord avec le programme",
   retirer:"Retirer un constituant : quel symptôme, quelle fonction perdue ?",
   montage:"Monter dans l'ordre, en très basse tension, l'alimentation en dernier",
@@ -603,7 +603,7 @@ const PIEGE_DE_NOTION={
   "Les quatre fonctions d'un prototype":"fonctions",
   "La fonction acquérir":"fonctions",
   "La fonction traiter":"fonctions",
-  "La fonction agir":"fonctions",
+  "La fonction convertir":"fonctions",
   "La fonction alimenter":"fonctions",
   "Un constituant hors des quatre fonctions":"fonctions",
   "Entrée analogique et entrée numérique":"ports",

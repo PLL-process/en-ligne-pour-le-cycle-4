@@ -191,3 +191,5 @@ la n°375 porte d'abord sur la page complète.
 Il ne juge ni la longueur ni la place des propositions (`propositions-sans-indice`, n°341), ni les aides et les
 pièges (`qcm-aides-et-pieges`, n°339), ni le niveau de lecture (`texte-clair-et-aere`). Il ne remplace pas la lecture
 par l'outil : S1 à S4 et E1 à zéro, c'est le début de la lecture, pas sa fin.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).

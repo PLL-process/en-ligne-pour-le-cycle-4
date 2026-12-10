@@ -33,6 +33,8 @@ import math
 RHO_AIR = 1.225          #: masse volumique de l'air, kg/m³
 G = 9.81
 AIRE_BOITIER = 0.030     #: surface au vent du boîtier de la station, m² (200 × 150 mm)
+CD_BOITIER = 1.2         #: coefficient de forme du BOÎTIER : le même quel que soit le mât qui le porte
+                         #  (avant le 10/12/2026, le boîtier prenait celui du mât : 2,0 sous la poutre carrée)
 
 #: hauteurs proposées par la simulation, en mm
 HAUTEURS = (1200, 1500, 2000)
@@ -101,7 +103,7 @@ class Profile:
         q = pression(v_kmh)
         L = hauteur / 1000.0
         w = q * self.cd * (self.largeur / 1000.0)      # N/m
-        return (w * L * L / 2 + q * self.cd * AIRE_BOITIER * L) * 1000
+        return (w * L * L / 2 + q * CD_BOITIER * AIRE_BOITIER * L) * 1000
 
     def fleche(self, hauteur, cas, v_kmh=VENT_REFERENCE):
         """Flèche en tête, en mm."""
@@ -110,7 +112,7 @@ class Profile:
             return POUSSEE_BANC * hauteur ** 3 / (3 * EI)
         q = pression(v_kmh)
         w = q * self.cd * (self.largeur / 1000.0) / 1000.0   # N/mm
-        f_b = q * self.cd * AIRE_BOITIER
+        f_b = q * CD_BOITIER * AIRE_BOITIER
         return w * hauteur ** 4 / (8 * EI) + f_b * hauteur ** 3 / (3 * EI)
 
     def contrainte(self, hauteur, cas, v_kmh=VENT_REFERENCE):

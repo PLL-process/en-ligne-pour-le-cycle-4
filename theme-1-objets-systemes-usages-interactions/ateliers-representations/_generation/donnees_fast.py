@@ -289,19 +289,20 @@ E2 = dict(
           ("panneau solaire", "un panneau qui capte la lumière du soleil et la transforme en énergie électrique. Il ne garde rien&nbsp;: "
            "la nuit, il ne donne plus rien."),
           ("intrus", "un mot de la banque qui n'a sa place dans aucune case.")],
-    intro="<p>Voici le même diagramme FAST du lampadaire. Les trois solutions cachées sont maintenant des cases en pointillés, "
-          "sur les lignes «&nbsp;détecter un passant&nbsp;», «&nbsp;stocker l'énergie pour la nuit&nbsp;» et «&nbsp;capter l'énergie du "
-          "soleil&nbsp;». Ce que tu choisis s'écrit dans le schéma.</p>",
-    consigne=("<p>① <b>Complète les trois cases</b> avec la banque&nbsp;: <i>le détecteur de mouvement · la "
-              "batterie · le panneau solaire · un interrupteur à bouton</i>. La solution d'une case est l'élément "
+    intro="<p>Voici le même diagramme FAST du lampadaire. Les trois solutions cachées sont maintenant des cases en pointillés.</p>",
+    consigne=("<p>① <b>Pose une étiquette dans chaque case en pointillés</b> du schéma. La solution d'une case est l'élément "
               "qui réalise la fonction technique écrite sur sa ligne, à gauche. Un mot de la banque est un "
               "<b>intrus</b>&nbsp;:<br>"
               "② <b>Dis pourquoi</b> il n'a pas de case.<br>"
               "③ <b>Lis vers la gauche</b> pour la batterie.</p>"),
     critere="les trois cases sont justes, tu donnes la bonne raison pour l'intrus, et tu remontes de la batterie jusqu'à la fonction "
             "d'usage.",
-    widgets=[dict(type="slots", intro=figure_vivante(LAMPADAIRE_COMPLETER, "Le FAST du lampadaire, à compléter. Tes choix s'écrivent "
-                                                                           "dans les cases en pointillés."),
+    widgets=[dict(type="slots", intro=figure_vivante(LAMPADAIRE_COMPLETER, "Le FAST du lampadaire, à compléter. Touche une étiquette, "
+                                                                           "puis sa case en pointillés&nbsp;; ou la case, puis l'étiquette."),
+                  # n°386 : « Lire mon FAST » dit le diagramme de l'élève dans les deux sens
+                  sac=True,
+                  lecture=dict(fu=FU_LAMPADAIRE, branches=[dict(ft=ft, sols=[{"case": "fa-l%d" % (CACHEES.index(i) + 1)} if i in CACHEES
+                                                                             else ST_LAMPADAIRE[i]]) for i, ft in enumerate(FT_LAMPADAIRE)]),
                   slots=[dict(name="s1", cible="fa-l1", legende="La case de la ligne <b>détecter un passant</b>",
                               options=BANQUE_E2, bonnes=["le détecteur de mouvement"],
                               indice="Détecter un passant : quel élément sait qu'une personne bouge devant le lampadaire ?"),
@@ -599,6 +600,9 @@ E5 = dict(
                            "mesurer … / surveiller … / détecter …"]),
              dict(type="slots", intro=figure_vivante(JARDIN_AJOUT, "Le FAST du système d'arrosage, avec la nouvelle branche en bas. "
                                                                    "Ta fonction et ta solution s'y écrivent."),
+                  sac=True,
+                  lecture=dict(fu=FU_JARDIN, branches=[dict(ft=ft, sols=[ST_JARDIN[i]]) for i, ft in enumerate(FT_JARDIN)]
+                               + [dict(ft={"case": "fa-e5-ft"}, sols=[{"case": "fa-e5-st"}])]),
                   slots=[dict(name="st", cible="fa-e5-st", legende="La solution de la nouvelle branche",
                               options=OPTIONS_E5, bonnes=[NOUVELLE_ST],
                               indice="La solution : quel capteur mesure l'eau DANS la cuve, et non dans la terre ?")]),

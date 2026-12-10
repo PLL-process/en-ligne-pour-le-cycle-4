@@ -8,9 +8,9 @@
 
 | Niveau | Compétence du référentiel |
 |---|---|
-| 5e | **Suivre** un processus de réalisation d'un objet avec des tâches identifiées. |
-| 4e | **Organiser** un processus de réalisation d'un objet avec des tâches identifiées. |
-| 3e | **Élaborer** un processus de réalisation d'un objet avec des tâches identifiées. |
+| 5e | **Suivre** un processus de conception et de réalisation dans une durée, avec des tâches identifiées. |
+| 4e | **Organiser** un processus de conception et de réalisation dans une durée, avec des tâches identifiées. |
+| 3e | **Élaborer** un processus de conception et de réalisation dans une durée, avec des tâches identifiées. |
 
 Connaissance associée, citée mot pour mot : « **Le diagramme de planification des tâches : notion
 de tâches, durée et contraintes entre tâches.** »
@@ -70,7 +70,9 @@ Domaines du socle cochés **devant une production observable seulement** (règle
 si la décision d'équipe a été écrite et discutée.
 
 Critères de réussite affichés à l'élève :
-- ses bandes sont collées, et ses tâches pourraient être déclarées terminées par un observateur ;
+- ses bandes sont collées ; en 5e, les trois dates lues sur sa frise sont celles du planning fourni ;
+  en 4e et en 3e, ses tâches pourraient être déclarées terminées par un observateur ;
+- ses contraintes d'antériorité, choisies dans la colonne vide du tableau, sont justes (4e) ;
 - son point d'avancement dit le retard **et** ce que ce retard décale (5e) ;
 - ses dates au plus tôt sont justes et il sait dire qui travaille en même temps sur quoi (4e) ;
 - il montre, sur son propre projet, une tâche où se précipiter ne sert à rien (3e).

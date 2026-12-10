@@ -1,6 +1,6 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les neuf clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), et la n°385 « L’algorigramme se travaille là où la consigne se lit »), une checklist de vingt-deux questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les dix clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit » et la n°386 « Le schéma est la question, le jumeau la met à l'essai »), une checklist de vingt-deux questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
 # Cadrer, puis auditer, avec neuf clés de voûte
@@ -29,6 +29,9 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
    `moins-lire-voir-entendre`.
 9. **Algorigramme dans l’exercice (n°385)** : quel schéma est visible dès la consigne, quelles cases restent vierges,
    quels champs leur correspondent, et quelle production déjà saisie se retrouve sans refaire la saisie.
+10. **Le schéma est la question (n°386)** : quelles cases l'élève remplit DANS le dessin (sans fenêtre modale), quel
+    jumeau exécute sa production et sur quels cas limites, ce qui se met côte à côte, quel numéro relie chaque question
+    à sa correction, quelle capture Packet Tracer montre un réseau. Skill `schema-a-completer`.
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une
@@ -122,3 +125,5 @@ pour le tout · le score global flatteur · le bandeau tout coché · ajouter de
 contrôles verts sans regarder · mélanger les réponses au hasard · la durée écrite au jugé · le mode allégé qui retire
 les corrections · imprimer toute la page · « le brevet se joue dans les distracteurs » · la règle d'or du soir sans
 contrôle · le « premium » sans critère.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).
