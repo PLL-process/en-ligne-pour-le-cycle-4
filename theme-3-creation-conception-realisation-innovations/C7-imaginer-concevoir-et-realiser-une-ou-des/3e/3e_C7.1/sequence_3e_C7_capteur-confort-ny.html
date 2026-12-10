@@ -109,7 +109,7 @@ details.vs .vs-note{padding:0 16px 10px;color:var(--sub);font-size:.85em}
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .filet,.note{opacity:1!important}
-  #a0q1,#a0q2,#a1sol,#a2dec,#a2o1,#a2o2,#a2o3,#a2o4,#a2p1,#a2p2,#a2p3,#a2p4,#a3diag,#a3hys,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#algo,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#hyp,#navharm,#progFill,#reinv,#simT,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.roles th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+  #a0q1,#a0q2,#a1sol,#plTable input,#plTable select,#a2dec,#a2o1,#a2o2,#a2o3,#a2o4,#a2p1,#a2p2,#a2p3,#a2p4,#a3diag,#a3hys,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#algo,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#hyp,#navharm,#progFill,#reinv,#simT,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.roles th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
   .contrat18 b,.py-var,.tval,.vs summary{color:#047fa0!important}
   .correction summary,.py-str{color:#048827!important}
   .subtitle{color:#050f24!important}
@@ -2332,7 +2332,7 @@ body.ms details.epingle{display:none!important}
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
 
-<div class="badges"><span class="badge">3e</span><span class="badge">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span><span class="badge" title="Programme 2024 — 3e_C7.1 : Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.&#10;3e_C7.2 : Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation).&#10;3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d'un matériau.">3e_C7.1 · 3e_C7.2 · 3e_C8.1</span><span class="badge" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D2 · D4 · D5</span><span class="badge" title="Ancrage : New York — collège en zone d'îlot de chaleur (rooftop / cour asphaltée).">New York</span><span class="badge" title="CRCN 3.4 Programmer — niveau 2.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu remets l’algorigramme de l’alerte en ordre, écris SI température &gt; seuil ALORS alerte, puis le programmes dans l'éditeur Python de la page et le confrontes à quatre scénarios.&#10;&#10;CRCN 1.3 Traiter des données — niveau 2.&#10;Le cadre : « Appliquer des traitements à des données pour les analyser et les interpréter. »&#10;Ici : pour chaque scénario de température, tu prédis le comportement, le vérifies au simulateur, et notes l’attendu, l’observé et la décision dans le tableau de tests.&#10;&#10;CRCN 5.1 Résoudre des problèmes techniques — niveau 2.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : LED éteinte alors que T = 33 °C : tu proposes une cause probable et le test qui la départage d’une autre.">🎯 <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 2) · 1.3 Traiter des données (Niv. 2) · 5.1 Résoudre des problèmes techniques (Niv. 2)</span><span class="badge" title="Durée : 4 séances de 55 min sur cette page — 145 min d'activités annoncées (la fabrication du boîtier se poursuit au TP « Le boîtier étanche », et l'atelier de planification prend une séance de plus). Séance 1 : activités 0, 1 et 2, soit 55 min · Séance 2 : activité 3 et REFAIRE, soit 45 min · Séance 3 : activité 6, soit 13 min (de la marge pour finir la séance 2) · Séance 4 : activité 7, puis le bilan, soit 32 min.">⏱ 4 séances de 55 min</span></div>
+<div class="badges"><span class="badge">3e</span><span class="badge">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span><span class="badge" title="Programme 2024 — 3e_C7.1 : Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.&#10;3e_C7.2 : Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation).&#10;3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d'un matériau.">3e_C7.1 · 3e_C7.2 · 3e_C8.1</span><span class="badge" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D2 · D4 · D5</span><span class="badge" title="Ancrage : New York — collège en zone d'îlot de chaleur (rooftop / cour asphaltée).">New York</span><span class="badge" title="CRCN 3.4 Programmer — niveau 2.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu remets l’algorigramme de l’alerte en ordre, écris SI température &gt; seuil ALORS alerte, puis le programmes dans l'éditeur Python de la page et le confrontes à quatre scénarios.&#10;&#10;CRCN 1.3 Traiter des données — niveau 2.&#10;Le cadre : « Appliquer des traitements à des données pour les analyser et les interpréter. »&#10;Ici : pour chaque scénario de température, tu prédis le comportement, le vérifies au simulateur, et notes l’attendu, l’observé et la décision dans le tableau de tests.&#10;&#10;CRCN 5.1 Résoudre des problèmes techniques — niveau 2.&#10;Le cadre : « Résoudre des problèmes techniques pour garantir et rétablir le bon fonctionnement d’un environnement informatique. »&#10;Ici : LED éteinte alors que T = 33 °C : tu proposes une cause probable et le test qui la départage d’une autre.">🎯 <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 2) · 1.3 Traiter des données (Niv. 2) · 5.1 Résoudre des problèmes techniques (Niv. 2)</span><span class="badge" title="Durée : 4 séances de 55 min sur cette page — 170 min d'activités annoncées (la fabrication du boîtier se poursuit au TP « Le boîtier étanche », et l'atelier de planification prend une séance de plus). Séance 1 : activités 0, 1 et 2, soit 55 min · Séance 2 : activité 3 et REFAIRE, soit 45 min · Séance 3 : activités 6 et 6b, soit 38 min (de la marge pour finir la séance 2) · Séance 4 : activité 7, puis le bilan, soit 32 min.">⏱ 4 séances de 55 min</span></div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2355,7 +2355,7 @@ body.ms details.epingle{display:none!important}
 <div class="bloc referentiel-eleve">
 <table class="refs">
 <tr><th>Code</th><th>Je serai capable de…</th><th>Où, dans cette séquence</th></tr>
-<tr><td><b>3e_C7.1</b></td><td>Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.</td><td>Séance 1, activité 1 (concevoir, sans planning fourni)</td></tr>
+<tr><td><b>3e_C7.1</b></td><td>Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.</td><td>Séance 3, activité 6b (élaborer le planning du capteur) ; l'atelier de planification va plus loin</td></tr>
 <tr><td><b>3e_C7.2</b></td><td>Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation).</td><td>Séances 3 et 4&nbsp;: activité 6 (contrôler un <abbr class="sigle" title="Function Analysis System Technique, le diagramme des fonctions techniques" tabindex="0">FAST</abbr>), puis activité 7 (proposer par des croquis, choisir la représentation)</td></tr>
 <tr><td><b>3e_C8.1</b></td><td>Mettre en œuvre une simulation pour valider la tenue mécanique d'un matériau.</td><td>Séance 1, activité 0 (simulateur thermique) et activité 2</td></tr>
 </table>
@@ -2518,7 +2518,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <details id="tachesVolet" open>
 <summary><span>🗺 Où j'en suis — <span id="tachesResume">0 / 8 activités validées</span></span><span class="taches-replier" aria-hidden="true">▴<span class="taches-mot"> replier</span></span><span class="taches-ouvrir" aria-hidden="true">▾<span class="taches-mot"> la liste</span></span></summary>
 <div>
-<h2>🗺 Où j'en suis — les 8 activités de cette séquence, en quatre séances</h2>
+<h2>🗺 Où j'en suis — les 9 activités de cette séquence, en quatre séances</h2>
 <p>Chaque activité validée se colore ici. Rien ne se perd si tu t'arrêtes en route.</p>
 <p class="seances-liens">Aller à&nbsp;: <a href="#seance-1">Séance 1 — Faire, concevoir, valider</a> · <a href="#seance-2">Séance 2 — L'algorigramme, puis le code</a> · <a href="#seance-3">Séance 3 — Contrôler le FAST</a> · <a href="#seance-4">Séance 4 — Proposer, puis représenter</a></p>
 <div class="taches-bandeau" id="tachesBandeau"></div>
@@ -2989,8 +2989,8 @@ FIN SI</pre>
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card seance-entete" id="seance-3" aria-labelledby="seance-3-titre">
 <h2 id="seance-3-titre">🗓 Séance 3 — Contrôler le <abbr class="sigle" title="Function Analysis System Technique, le diagramme des fonctions techniques" tabindex="0">FAST</abbr></h2>
-<p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 6, environ 13 minutes.<br>Le reste du temps&nbsp;: finir la séance 2, si elle n'est pas finie.</p>
-<p><b>La question de la séance&nbsp;:</b> avant de fabriquer le boîtier, comment vérifier que le FAST qui le décrit tient debout&nbsp;?</p>
+<p class="seance-duree">Durée&nbsp;: 55 minutes · l'activité 6, environ 13 minutes, puis l'activité 6b, environ 25 minutes.<br>Le reste du temps&nbsp;: finir la séance 2, si elle n'est pas finie.</p>
+<p><b>La question de la séance&nbsp;:</b> avant de fabriquer le boîtier, comment vérifier que le FAST qui le décrit tient debout — et dans quel ordre mener le projet&nbsp;?</p>
 <p>L'activité s'entraîne sur un autre objet, une <b>station d'alerte cyclonique</b>.<br>Son «&nbsp;À retenir&nbsp;» ramène à ton capteur ce qu'elle t'apprend.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
@@ -3028,6 +3028,41 @@ FIN SI</pre>
 <button class="btn check" data-check="6" type="button">✅ Vérifier l'activité 6</button>
 <p class="feedback" id="fb6" role="status"></p>
 <div class="retenir"><strong>À retenir — et pour ton capteur&nbsp;:</strong> son FAST se contrôle avec les mêmes trois questions. «&nbsp;<b>Mesurer</b> la température de la salle&nbsp;» → le capteur de température&nbsp;; «&nbsp;<b>comparer</b> la mesure au seuil&nbsp;» → la carte programmable et son programme&nbsp;; «&nbsp;<b>signaler</b> la surchauffe&nbsp;» → le voyant rouge. Une case de fonction sans verbe, une solution qui ne répond pas au «&nbsp;comment&nbsp;?&nbsp;», ou une branche qui ne ramène pas à «&nbsp;signaler la surchauffe d'une salle&nbsp;» sont des erreurs.</div>
+</div>
+</section>
+
+<section class="card" id="activite-6b">
+<h2>📅 Activité 6b — Élaborer le planning du capteur (3e_C7.1) <span class="chrono">⏱ ~25 min</span></h2>
+<details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif&nbsp;:</b> élaborer le planning de ton projet, de la salle qui étouffe au capteur qui fonctionne. <b>Compétence&nbsp;:</b> 3e_C7.1 — élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées. <b>Production&nbsp;:</b> ton planning (tâches, durées estimées, contraintes), et ce qu'il dit de la date de fin.</p></details>
+<div class="exo">
+<p>Le FAST dit ce que le capteur doit faire. Reste à dire <b>comment le projet va se dérouler</b>. <br>En 3e, personne ne te donne le planning&nbsp;: <b>tu l'élabores</b>.</p>
+<ol>
+<li>Écris <b>au moins six tâches</b>, du besoin jusqu'au capteur qui fonctionne dans la salle 214. Une tâche&nbsp;: on peut dire si elle est finie.</li>
+<li>Estime la <b>durée</b> de chacune, en séances. Tu ne la connais pas&nbsp;: tu l'estimes.</li>
+<li>Pour chacune, écris les <b>lettres des tâches qu'elle attend</b>&nbsp;: «&nbsp;A&nbsp;», ou «&nbsp;B, C&nbsp;». Rien si elle peut commencer tout de suite.</li>
+<li>Termine par un <b>jalon</b>&nbsp;: durée 0, un état atteint («&nbsp;le capteur fonctionne&nbsp;»).</li>
+</ol>
+<style>#plTable .pl-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0;border-bottom:1px solid var(--border)}#plTable .pl-ligne>b{flex:0 0 1.2em}#plTable .pl-lib{flex:1 1 15em;min-width:10em;width:auto}#plTable label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}#plTable select{width:4.4em;flex:0 0 auto}#plTable .pl-att{width:5.5em;flex:0 0 auto}</style>
+<div id="plTable" class="constructeur-planning" role="group" aria-label="Ton planning : une ligne par tâche">
+<div class="pl-ligne"><b>A</b><input class="pl-lib" id="pl_lib_A" aria-label="Tâche A : ce qu'il y a à faire"><label>séances <select id="pl_dur_A" aria-label="Tâche A : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_A" aria-label="Tâche A : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>B</b><input class="pl-lib" id="pl_lib_B" aria-label="Tâche B : ce qu'il y a à faire"><label>séances <select id="pl_dur_B" aria-label="Tâche B : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_B" aria-label="Tâche B : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>C</b><input class="pl-lib" id="pl_lib_C" aria-label="Tâche C : ce qu'il y a à faire"><label>séances <select id="pl_dur_C" aria-label="Tâche C : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_C" aria-label="Tâche C : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>D</b><input class="pl-lib" id="pl_lib_D" aria-label="Tâche D : ce qu'il y a à faire"><label>séances <select id="pl_dur_D" aria-label="Tâche D : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_D" aria-label="Tâche D : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>E</b><input class="pl-lib" id="pl_lib_E" aria-label="Tâche E : ce qu'il y a à faire"><label>séances <select id="pl_dur_E" aria-label="Tâche E : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_E" aria-label="Tâche E : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>F</b><input class="pl-lib" id="pl_lib_F" aria-label="Tâche F : ce qu'il y a à faire"><label>séances <select id="pl_dur_F" aria-label="Tâche F : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_F" aria-label="Tâche F : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>G</b><input class="pl-lib" id="pl_lib_G" aria-label="Tâche G : ce qu'il y a à faire"><label>séances <select id="pl_dur_G" aria-label="Tâche G : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_G" aria-label="Tâche G : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>H</b><input class="pl-lib" id="pl_lib_H" aria-label="Tâche H : ce qu'il y a à faire"><label>séances <select id="pl_dur_H" aria-label="Tâche H : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_H" aria-label="Tâche H : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>I</b><input class="pl-lib" id="pl_lib_I" aria-label="Tâche I : ce qu'il y a à faire"><label>séances <select id="pl_dur_I" aria-label="Tâche I : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_I" aria-label="Tâche I : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+</div>
+<button class="btn check" data-check="8" type="button">🧮 Calculer et vérifier mon planning</button>
+<p class="feedback" id="fb8" role="status"></p>
+<div class="note" id="pl_resultat" aria-live="polite"></div>
+<details class="correction"><summary>📖 Correction complète</summary><div>
+<p>Il n'y a pas <b>un</b> bon planning&nbsp;: il y a des plannings qui tiennent debout. Le tien tient debout si ses tâches peuvent être déclarées finies, si chacune a une durée, si ses contraintes disent ce qui doit <b>exister</b> avant, et s'il finit par un jalon.</p>
+<p>Une équipe a fait le même travail. Son planning dure <b>12 séances</b>, alors que la somme de ses durées vaut 15&nbsp;: des tâches avancent en même temps. <br>Le chemin le plus long, celui qui décide de la date de fin&nbsp;: <b>A → B → C → D → E → H → I → J → K</b>. <br>Les tâches qui ont de la marge&nbsp;: <b>F (+4), G (+5)</b> — le programme et le câblage peuvent avancer pendant qu'on imprime le boîtier.</p>
+<div class="tablewrap"><table class="refs"><tr><th>Tâche</th><th>Séances</th><th>Attend</th><th>Prévue</th></tr><tr><td><b>A</b>&nbsp;· Définir ce qu'on appelle une salle inconfortable</td><td>1</td><td>—</td><td>séance 1</td></tr><tr><td><b>B</b>&nbsp;· Choisir les grandeurs à mesurer</td><td>1</td><td>A</td><td>séance 2</td></tr><tr><td><b>C</b>&nbsp;· Rédiger le cahier des charges</td><td>1</td><td>B</td><td>séance 3</td></tr><tr><td><b>D</b>&nbsp;· Modéliser le boîtier</td><td>2</td><td>C</td><td>séances 4 à 5</td></tr><tr><td><b>E</b>&nbsp;· Imprimer le boîtier</td><td>3</td><td>D</td><td>séances 6 à 8</td></tr><tr><td><b>F</b>&nbsp;· Écrire le programme de mesure et d'alerte</td><td>2</td><td>C</td><td>séances 4 à 5</td></tr><tr><td><b>G</b>&nbsp;· Câbler les capteurs sur la carte</td><td>1</td><td>B</td><td>séance 3</td></tr><tr><td><b>H</b>&nbsp;· Assembler la carte dans le boîtier</td><td>1</td><td>E, G</td><td>séance 9</td></tr><tr><td><b>I</b>&nbsp;· Téléverser et étalonner</td><td>1</td><td>F, H</td><td>séance 10</td></tr><tr><td><b>J</b>&nbsp;· Mesurer trois jours et comparer au cahier des charges</td><td>2</td><td>I</td><td>séances 11 à 12</td></tr><tr><td><b>K</b>&nbsp;· Le capteur signale la surchauffe ◆&nbsp;jalon</td><td>0</td><td>J</td><td>fin de la séance 12</td></tr></table></div>
+<p class="piege">⚠️ <b>Le piège</b>&nbsp;: mettre toutes les tâches à la file, chacune après celle du dessus. Le planning dure alors la somme des durées, et on perd ce qu'il apprend&nbsp;: <b>ce qui peut avancer en même temps</b>.</p></div></details>
+<div class="retenir"><strong>À retenir&nbsp;:</strong> élaborer un planning, c'est découper en tâches, estimer les durées, poser les contraintes. La date de fin ne vient pas de la somme des durées&nbsp;: elle vient du <b>chemin le plus long</b>.</div>
 </div>
 </section>
 
@@ -3100,8 +3135,8 @@ FIN SI</pre>
 
 <section class="card">
 <h2>📅 Le diagramme de planification des tâches — atelier commun</h2>
-<p>Le programme demande, en 3e, de <b>ÉLABORER</b> un processus de réalisation d'un objet avec des tâches identifiées. <br>Rien ne t'est donné que le projet. <br>Ton travail : l'<b>élaborer</b> — identifier les tâches, estimer les durées, poser les contraintes, et trouver le <b>chemin le plus long</b>, celui qui décide de la date de fin.</p>
-<p>Cet atelier est <b>partagé par les trois niveaux</b> : il se place au lancement du projet, dure une séance, et se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
+<p>Le programme demande, en 3e, d'<b>élaborer</b> un processus de conception et de réalisation dans une durée, avec des tâches identifiées. <br>Tu as commencé à l'activité 6b&nbsp;: ton planning du capteur, calculé par la page. <br>L'atelier va plus loin&nbsp;: les bandes de papier, le <b>chemin critique</b>, et le logiciel qu'utilisent les entreprises.</p>
+<p>Il dure <b>une séance</b>, à placer <b>après la séance 3</b>, avant de fabriquer le boîtier. Il se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
 <p><a class="btn" href="../../atelier-planification/atelier_3e_C7.1_planification_taches.html">📅 Ouvrir l'atelier de planification (parcours 3e)</a></p>
 </section>
 
@@ -3222,7 +3257,7 @@ else:
 <h3>Je me positionne</h3>
 <p>Pour chaque compétence travaillée, coche la phrase qui te ressemble aujourd'hui. Ce n'est pas une note&nbsp;: c'est ce que tu diras au professeur.</p>
 <fieldset class="qcm-groupe">
-  <legend>3e_C7.1 — J'élabore un processus de conception, sans planning fourni (séance 1) : où en suis-je ?</legend>
+  <legend>3e_C7.1 — J'élabore le planning du projet, sans planning fourni (séance 3, activité 6b) : où en suis-je ?</legend>
   <label for="pos_c71_1"><input type="radio" id="pos_c71_1" name="pos_c71" value="Je ne sais pas encore le faire"> Je ne sais pas encore le faire</label>
   <label for="pos_c71_2"><input type="radio" id="pos_c71_2" name="pos_c71" value="Je sais le faire avec une aide"> Je sais le faire avec une aide</label>
   <label for="pos_c71_3"><input type="radio" id="pos_c71_3" name="pos_c71" value="Je sais le faire seul·e"> Je sais le faire seul·e</label>
@@ -3462,6 +3497,70 @@ function qmark(e, state){ let m = e.previousElementSibling; if(!(m && m.classLis
 function sv(id, ok){ const e = $(id); if(!e) return false; const good = Array.isArray(ok) ? ok.includes(e.value) : e.value === ok; e.classList.toggle("ok", good && !!e.value); e.classList.toggle("ko", !good && !!e.value); qmark(e, e.value ? good : null); return good ? 1 : 0; }
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15); e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim()); qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 const par = {s: []};
+/* ══ Activité 6b — le planning de l'élève, CALCULÉ (n°347 : on ne valide pas des mots, on calcule ce qu'il a écrit) ══
+   Dates au plus tôt, au plus tard, marges et chemin le plus long : le même calcul que l'atelier de planification. */
+const PL_LETTRES = "ABCDEFGHI".split("");
+function planningEleve(){
+  const T = {};
+  PL_LETTRES.forEach(l => {
+    const lib = ($("pl_lib_" + l).value || "").trim(), d = $("pl_dur_" + l).value, att = ($("pl_att_" + l).value || "").toUpperCase();
+    if(!lib && d === "" && !att.trim()) return;
+    T[l] = {lib: lib, d: d === "" ? null : +d, att: Array.from(new Set(att.match(/[A-Z]/g) || []))};
+  });
+  return T;
+}
+function calculerPlanning(T){
+  const ids = Object.keys(T), err = [];
+  ids.forEach(i => T[i].att.forEach(a => {
+    if(a === i) err.push(i + " ne peut pas s'attendre elle-même.");
+    else if(!T[a]) err.push(i + " attend " + a + ", qui n'est pas dans ta liste.");
+  }));
+  if(err.length) return {err: err};
+  const deb = {}, fin = {}, etat = {}; let boucle = false;
+  function tot(i){
+    if(etat[i] === 2) return fin[i];
+    if(etat[i] === 1){ boucle = true; return 0; }
+    etat[i] = 1; deb[i] = Math.max(0, ...T[i].att.map(tot)); fin[i] = deb[i] + (T[i].d || 0); etat[i] = 2; return fin[i];
+  }
+  ids.forEach(tot);
+  if(boucle) return {err: ["Des tâches s'attendent en boucle : aucune ne pourrait commencer."]};
+  const total = Math.max(0, ...ids.map(i => fin[i])), succ = {}, tard = {}, marge = {};
+  ids.forEach(i => { succ[i] = []; }); ids.forEach(i => T[i].att.forEach(a => succ[a].push(i)));
+  function auPlusTard(i){
+    if(tard[i] === undefined) tard[i] = (succ[i].length ? Math.min(...succ[i].map(auPlusTard)) : total) - (T[i].d || 0);
+    return tard[i];
+  }
+  ids.forEach(i => { marge[i] = auPlusTard(i) - deb[i]; });
+  const chemin = []; let c = ids.filter(i => marge[i] === 0 && fin[i] === total).sort((a, b) => (T[a].d || 0) - (T[b].d || 0))[0];
+  while(c){ chemin.unshift(c); c = T[c].att.filter(a => marge[a] === 0 && fin[a] === deb[c])[0]; }
+  return {total: total, somme: ids.reduce((x, i) => x + (T[i].d || 0), 0), deb: deb, fin: fin, marge: marge, chemin: chemin};
+}
+function verifierPlanning(){
+  const T = planningEleve(), ids = Object.keys(T), out = $("pl_resultat"), manque = [];
+  const completes = ids.filter(i => T[i].lib.length >= 8 && T[i].d !== null);
+  const c1 = completes.length >= 6 && completes.length === ids.length;
+  if(!c1) manque.push("au moins six tâches, chacune avec ce qu'il y a à faire ET une durée (" + completes.length + " ligne" + (completes.length > 1 ? "s complètes" : " complète") + " sur " + ids.length + ")");
+  const R = ids.length ? calculerPlanning(T) : {err: ["Ton planning est vide."]};
+  if(R.err){ out.textContent = "⚠️ " + R.err[0] + " Corrige la colonne « Attend », puis recalcule."; return {score: c1 ? 1 : 0, total: 4}; }
+  const departs = ids.filter(i => !T[i].att.length);
+  const c2 = departs.length <= 2;
+  if(!c2) manque.push("des contraintes : " + departs.length + " tâches n'attendent rien. Qu'est-ce qui doit exister avant chacune ?");
+  const attendues = new Set(); ids.forEach(i => T[i].att.forEach(a => attendues.add(a)));
+  const c3 = ids.some(j => T[j].d === 0 && T[j].att.length > 0 && !attendues.has(j) && R.fin[j] === R.total);
+  if(!c3) manque.push("un jalon à la fin : une ligne de durée 0, qui attend la dernière tâche, et que rien n'attend");
+  const libres = ids.filter(i => R.marge[i] > 0);
+  const c4 = libres.length > 0;
+  if(!c4) manque.push("des tâches qui avancent en même temps : toutes les tiennes sont à la file. Le programme doit-il vraiment attendre le boîtier ?");
+  out.innerHTML = "📅 Ton projet dure <b>" + R.total + " séance" + (R.total > 1 ? "s" : "") + "</b> ; la somme de tes durées vaut " + R.somme + ". <br>Le chemin le plus long : <b>" + R.chemin.join(" → ") + "</b>." +
+    (libres.length ? " <br>Ont de la marge : " + libres.map(i => i + " (+" + R.marge[i] + ")").join(", ") + "." : "") +
+    (manque.length ? "<br>Il manque : " + manque.join(" ; ") + "." : "<br>✔ Ton planning tient debout. Compare-le maintenant avec celui de l'équipe, dans la correction.");
+  return {score: [c1, c2, c3, c4].filter(Boolean).length, total: 4};
+}
+/* n°340 : un planning changé après le calcul n'est plus validé */
+document.querySelectorAll("#plTable input, #plTable select").forEach(e => e.addEventListener("input", () => {
+  const i = par.s.indexOf("8"); if(i >= 0){ par.s.splice(i, 1); updateProg(); }
+  const fb = $("fb8"); if(fb && fb.textContent){ fb.textContent = "↻ Ton planning a changé : recalcule-le."; fb.className = "feedback show warn"; }
+}));
 const CHECKS = {
   0(){ let s = 0; s += sv("a0q1","28 °C"); s += sv("a0q2","s'éteint aussitôt");
     return {score: s, total: 2, exp: !!(window.__exp.simMontee && window.__exp.simDescente), expMsg: "Manipule d'abord le curseur : franchis le seuil en MONTANT puis en DESCENDANT — c'est l'expérience qui fait foi."}; },
@@ -3484,7 +3583,8 @@ const CHECKS = {
     return {score: (a ? 1 : 0) + (b ? 1 : 0), total: 2, exp: a && b,
       expMsg: (!a && !b) ? "Vérifie d'abord les deux exercices, juste au-dessus (les trois croquis, puis les représentations) : chacun doit être réussi pour valider l'activité 7."
             : (!a ? "Il reste l'exercice 1, les trois croquis de la sirène : vérifie-le jusqu'à « Tout est juste »."
-                  : "Il reste l'exercice 2, les représentations de la station : vérifie-le jusqu'à « Tout est juste ».")}; }
+                  : "Il reste l'exercice 2, les représentations de la station : vérifie-le jusqu'à « Tout est juste ».")}; },
+  8(){ const r = verifierPlanning(); return {score: r.score, total: r.total, exp: true}; }
 };
 function reussi(cle){ try { return !!(JSON.parse(localStorage.getItem(cle) || "null") || {}).reussi; } catch(e){ return false; } }
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
@@ -3534,15 +3634,16 @@ const TACHES = [
   {n:"4", seance:2, libelle:"Mettre au point : le seuil qui fait clignoter"},
   {n:"5", seance:2, libelle:"REFAIRE — le même raisonnement sur l'humidité"},
   {n:"6", seance:3, libelle:"Contrôler un FAST avant de fabriquer"},
+  {n:"8", nom:"6b", seance:3, libelle:"Élaborer le planning du capteur"},
   {n:"7", seance:4, libelle:"Proposer par des croquis, puis choisir la représentation"}
 ];
-const SEANCES = {s1:["0","1","2"], s2:["3","4","5"], s3:["6"], s4:["7"]};   // les activités (data-check) de chaque séance
+const SEANCES = {s1:["0","1","2"], s2:["3","4","5"], s3:["6","8"], s4:["7"]};   // les activités (data-check) de chaque séance
 function majTaches(){
   const c = $("tachesBandeau"); if(!c) return;
   c.innerHTML = TACHES.map(t => {
     const fait = par.s.includes(t.n);
     return '<div class="tache' + (fait ? " fait" : "") + '"><span class="coche">' +
-           (fait ? "✔" : "☐") + "</span> Séance " + t.seance + " · <b>Activité " + t.n + "</b> — " + t.libelle + "</div>";
+           (fait ? "✔" : "☐") + "</span> Séance " + t.seance + " · <b>Activité " + (t.nom || t.n) + "</b> — " + t.libelle + "</div>";
   }).join("");
 }
 function updateProg(){

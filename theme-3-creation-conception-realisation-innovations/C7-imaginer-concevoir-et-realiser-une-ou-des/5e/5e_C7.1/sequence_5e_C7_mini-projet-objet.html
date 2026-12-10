@@ -97,7 +97,7 @@ details.vs .vs-note{padding:0 16px 10px;color:var(--sub);font-size:.85em}
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .card p,.card span,.note{opacity:1!important}
-  #a0q1,#a0q2,#a1sol,#a1t1,#a1t2,#a1t3,#a1t4,#a2a1,#a2a2,#a2c1,#a2c2,#a2c3,#a2dec,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi2,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#idee0,#navharm,#prog,#progFill,#reinv,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+  #a0q1,#a0q2,#a1p1,#a1p2,#a1p3,#a1sol,#a2a1,#a2a2,#a2c1,#a2c2,#a2c3,#a2dec,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi2,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#idee0,#navharm,#prog,#progFill,#reinv,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
   .contrat18 b,.py-var,.vs summary{color:#047fa0!important}
   .correction summary,.py-str{color:#048827!important}
   #progTxt,.progress-label,.subtitle{color:#050f24!important}
@@ -2303,14 +2303,39 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </section>
 
 <section class="card" id="act1">
-<h2>🔧 Activité 1 — Imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
+<h2>🔧 Activité 1 — Suivre le planning, puis imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Ton planning de projet</h4><p>Le planning couvre plusieurs séances, pas seulement l’heure d’aujourd’hui. Indique les tâches dans l’ordre où elles rendent le prototype possible.</p>
-<table class="refs"><tr><th>#</th><th>Tâche</th><th>min</th></tr>
-<tr><td>1</td><td><input id="a1t1" placeholder="Besoin" aria-label="Tâche 1 du planning"></td><td>20</td></tr>
-<tr><td>2</td><td><input id="a1t2" placeholder="2 solutions" aria-label="Tâche 2 du planning"></td><td>25</td></tr>
-<tr><td>3</td><td><input id="a1t3" placeholder="Matériau" aria-label="Tâche 3 du planning"></td><td>20</td></tr>
-<tr><td>4</td><td><input id="a1t4" placeholder="Prototype" aria-label="Tâche 4 du planning"></td><td>40</td></tr></table>
+<h4 aria-level="3">1a — Suivre le planning du projet</h4><p>Le planning de l'indicateur est <b>déjà fait</b>&nbsp;: en 5e, tu ne le construis pas, tu le <b>suis</b>. <br>Une ligne par tâche&nbsp;: sa durée en séances, la tâche qu'elle attend, et la séance où elle est prévue.</p>
+<div class="tablewrap"><table class="refs" id="a1planning"><tr><th>Tâche</th><th>Attend</th><th>Prévue</th></tr>
+<tr data-tache="A"><td><b>A</b>&nbsp;· Observer le hall aux heures de pointe et noter ce qui traîne <i>(1&nbsp;séance)</i></td><td>—</td><td>séance 1</td></tr>
+<tr data-tache="B"><td><b>B</b>&nbsp;· Choisir ce que l'indicateur doit signaler <i>(1&nbsp;séance)</i></td><td>A</td><td>séance 2</td></tr>
+<tr data-tache="C"><td><b>C</b>&nbsp;· Dessiner le support à fabriquer <i>(2&nbsp;séances)</i></td><td>B</td><td>séances 3 à 4</td></tr>
+<tr data-tache="D"><td><b>D</b>&nbsp;· Choisir le matériau du support <i>(1&nbsp;séance)</i></td><td>B</td><td>séance 3</td></tr>
+<tr data-tache="E"><td><b>E</b>&nbsp;· Fabriquer le support <i>(2&nbsp;séances)</i></td><td>C, D</td><td>séances 5 à 6</td></tr>
+<tr data-tache="F"><td><b>F</b>&nbsp;· Installer l'indicateur dans le hall <i>(1&nbsp;séance)</i></td><td>E</td><td>séance 7</td></tr>
+<tr data-tache="G"><td><b>G</b>&nbsp;· L'indicateur est en service ◆&nbsp;jalon</td><td>F</td><td>fin de la séance 7</td></tr>
+</table></div>
+<p style="font-size:.88em">◆ jalon&nbsp;: un point de contrôle, il ne dure pas. Ce planning est aussi celui de l'atelier de planification.</p>
+<fieldset class="qcm-groupe" id="a1p1" data-melange="1">
+  <legend>Q1 — Nous sommes à la séance 3. Sur quelles tâches l'équipe travaille-t-elle aujourd'hui&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__1" value="C et D"><label for="a1p1__1">C et D</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__2" value="C seulement" data-pourquoi="D attend B, comme C : elle peut commencer en même temps. Relis la colonne « Prévue »."><label for="a1p1__2">C seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__3" value="D seulement" data-pourquoi="C est prévue aux séances 3 à 4 : elle commence aujourd'hui, elle aussi."><label for="a1p1__3">D seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__4" value="E" data-pourquoi="E attend C et D : elle ne peut pas commencer avant qu'elles soient finies."><label for="a1p1__4">E</label></div>
+</fieldset>
+<fieldset class="qcm-groupe" id="a1p2" data-melange="1">
+  <legend>Q2 — À la fin de la séance 6, la tâche E (fabriquer le support) n'est pas finie&nbsp;: il faut une séance de plus. Que devient la mise en service G&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__1" value="elle recule d&#x27;une séance"><label for="a1p2__1">elle recule d'une séance</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__2" value="elle ne bouge pas" data-pourquoi="F attend E, et G attend F : rien ne peut avancer à la place de E. Suis la colonne « Attend »."><label for="a1p2__2">elle ne bouge pas</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__3" value="elle recule de deux séances" data-pourquoi="Une séance de retard sur E décale F d'une séance, puis G d'une séance : pas plus."><label for="a1p2__3">elle recule de deux séances</label></div>
+</fieldset>
+<fieldset class="qcm-groupe" id="a1p3" data-melange="1">
+  <legend>Q3 — Quelle tâche peut prendre une séance de retard <b>sans</b> décaler la mise en service&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__1" value="D"><label for="a1p3__1">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__2" value="C" data-pourquoi="E attend C : un retard sur C décale E, puis F et G."><label for="a1p3__2">C</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__3" value="E" data-pourquoi="F attend E : un retard sur E décale F, puis G."><label for="a1p3__3">E</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__4" value="F" data-pourquoi="G attend F : un retard sur F décale G tout de suite."><label for="a1p3__4">F</label></div>
+</fieldset>
 <h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
 <label for="a1sol">✍ Deux solutions vraiment différentes, puis ton choix justifié :</label>
 <textarea rows="3" id="a1sol" placeholder="Solution A… / Solution B… / Je choisis… parce que…" aria-label="Mes deux solutions et mon choix"></textarea>
@@ -2327,7 +2352,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </details>
 <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
 <p class="feedback" id="fb1" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
+<details class="correction"><summary>📖 Correction complète</summary><div><p><b>1a.</b> <b>Q1 — C et D.</b> Toutes deux n'attendent que B, finie à la séance 2&nbsp;: elles commencent ensemble, à la séance 3. <br><b>Q2 — La mise en service recule d'une séance.</b> F attend E, et G attend F&nbsp;: le retard de E passe à F, puis à G. <br><b>Q3 — D.</b> E attend C <b>et</b> D. C finit à la séance 4, D à la séance 3&nbsp;: D peut finir une séance plus tard sans que E commence plus tard. C'est sa <b>marge</b>. <br>Suivre un planning, c'est savoir à chaque séance ce qui est fini, ce qui est en retard, et <b>ce que ce retard décale</b>.</p><p><b>1b.</b> Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
 </div>
 </section>
@@ -2912,8 +2937,8 @@ ailleurs.</p>
 
 <section class="card">
 <h2>📅 Le diagramme de planification des tâches — atelier commun</h2>
-<p>Le programme demande, en 5e, de <b>SUIVRE</b> un processus de réalisation d'un objet avec des tâches identifiées. <br>Avant de lancer la fabrication, tu reçois le planning du projet déjà fait. <br>Ton travail : le <b>suivre</b> — savoir à chaque séance ce qui est fini, ce qui est en retard, et ce que ce retard décale.</p>
-<p>Cet atelier est <b>partagé par les trois niveaux</b> : il se place au lancement du projet, dure une séance, et se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
+<p>Le programme demande, en 5e, de <b>suivre</b> un processus de conception et de réalisation dans une durée, avec des tâches identifiées. <br>Tu as commencé à l'activité 1a&nbsp;: le planning de l'indicateur, déjà fait, que tu as suivi. <br>L'atelier le prolonge&nbsp;: tu mets ce planning à plat en bandes de papier, puis tu le suis séance après séance — ce qui est fini, ce qui est en retard, et ce que ce retard décale.</p>
+<p>Il dure <b>une séance</b>, à placer <b>après la séance 1</b>, avant de fabriquer le support. Il se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
 <p><a class="btn" href="../../atelier-planification/atelier_5e_C7.1_planification_taches.html">📅 Ouvrir l'atelier de planification (parcours 5e)</a></p>
 </section>
 
@@ -3166,8 +3191,8 @@ const par = {s: []};
 const CHECKS = {
   0(){ let s = 0; s += sv("a0q1","rouge"); s += sv("a0q2","Le bouton qu'on presse");
     return {score: s, total: 2, exp: !!window.__exp.sim, expMsg: "Pose et enlève d'abord le sac (deux allers-retours complets) — c'est l'expérience qui fait foi."}; },
-  1(){ let s = 0; s += pres("a1t1", 5); s += pres("a1t2", 5); s += pres("a1t3", 5); s += pres("a1t4", 5); s += pres("a1sol", 30);
-    return {score: s, total: 5, exp: true, trace: true}; },
+  1(){ let s = 0; s += sv("a1p1","C et D"); s += sv("a1p2","elle recule d'une séance"); s += sv("a1p3","D"); s += pres("a1sol", 30);
+    return {score: s, total: 4, exp: true, trace: true}; },
   2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Non vérifiable ici"); s += sv("a2dec","Validation incomplète");
     retoursGrille();
     return {score: s, total: 6, exp: rangPreuves(), expMsg: "Enregistre un essai avec sac et un essai sans sac, après avoir choisi l’attendu de chaque ligne."}; },
@@ -3180,7 +3205,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
-  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Trace déposée : 5 éléments renseignés. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
+  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Planning bien suivi, et tes solutions sont déposées. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
     if(!par.s.includes(n)){ par.s.push(n); } updateProg(); }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : complète ta réponse (la correction reste à portée), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
