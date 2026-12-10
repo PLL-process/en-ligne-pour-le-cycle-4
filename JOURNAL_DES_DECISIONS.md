@@ -43771,3 +43771,45 @@ sur la planche, page ouverte dans Chromium à 390 px sans erreur JS, banc du lot
 --verifier` à 0. **Non exécuté** : la planche à l'œil (revue d'écran) ; l'impression réelle.
 
 **Touché (n°302)** : trois pages et un SVG du thème 2, ce journal.
+
+## 10/12/2026 (suite) — n°386, vague 1 : le FAST se complète dans le schéma (générateur du thème 1, ateliers FAST, cahiers, 5e_C4.1) ; l'incrustation FAST s'allège
+
+**Ce qui change pour l'élève.** Dans les deux exercices FAST « à cases » des ateliers de représentation (5e ex. 2 « Compléter
+les solutions techniques », 4e ex. 5 « Ajouter une fonction au jardin »), l'élève pose ses étiquettes **dans les cases en
+pointillés du diagramme** (moteur `_outils/schema_a_completer/`, cases « miroir » du kit) ; les boutons radio restent
+dessous, cachés, comme données. Après « Vérifier », chaque case marque ✓ ou ✗ et ce qui est à revoir s'écrit sous le
+dessin. « 📖 Lire mon FAST dans les deux sens » écrit, branche par branche, ce que dit son diagramme. Au téléphone, le
+schéma prend la largeur de l'écran (il ne rétrécit plus dans les cartes emboîtées) et garde 12 px de texte, dans un
+cadre qui défile de côté (même règle que la chaîne, n°376). Pages : `atelier_5e_fast.html`, `atelier_4e_fast.html`,
+`cahier_5e_representations.html`, `cahier_4e_representations.html`, et la séance 6 de `5e_C4.1`.
+
+**L'allègement des ateliers FAST incrustés** (demande de Pascal du 10/12) : la phrase « Ces exercices viennent de
+l'atelier… » se range dans le cours replié (FAST seulement) ; l'introduction de la séance 6 de `5e_C4.1` ne redit plus
+les étapes ①②③ que la consigne de l'exercice donne ; la consigne de l'exercice ne recopie plus la banque d'étiquettes
+(la réserve la montre, le papier l'écrit). Séance 6 de `5e_C4.1` : **2 263 → 2 099 mots visibles** ; séance 1 : 1 329 →
+1 282 (`mesurer_charge.mjs`).
+
+**Décisions prises sur la carte blanche du 05/12/2026** : le moteur s'active sur un widget qui le demande (`sac=True`),
+le FAST d'abord, comme Pascal l'a demandé — les autres dessins à cases du kit (bête à cornes, pieuvre, exigences)
+pourront suivre sur la même ligne ; la phrase de renvoi à l'atelier ne se range dans le cours que pour le FAST (les
+treize autres incrustations ne bougent pas dans ce lot).
+
+**Vérifié** : `controle_schema_a_completer.py` (7 schémas, 0 refus) ; `banc_schema.mjs` (7 schémas dans 6 pages : gestes,
+390 px, papier, 0 défaut) ; vérification du kit après pose (deux ✓, un ✗ marqués dans le dessin, son retour sous le
+dessin), captures à 1 280 et 390 px regardées ; `banc_generique.mjs` du mode mission sur les deux ateliers et
+`5e_C4.1` (aucun refus) ; `banc_ateliers.py fast` 69/70 — l'échec (« fast QCM : la régénération le reproduit à
+l'octet ») est le même sur `main`, sans lien avec ce lot ; `tests_5e_C4.1-C4.8_sequence.mjs` 71/71,
+`tests_cle378_5e_C4.1.py` 9/9, `tests_regle_311_5e_C4.1.mjs` 34/34 ; `controle_squelette`, `controle_page_ouverte`,
+`eleve_qui_ne_lit_pas` (0 page validée), `audit_aeration --strict`, `controle_jetons_couleurs` sur `5e_C4.1` ;
+`controle_tactile` (l'exemple du moteur avait oublié la règle des 16 px : corrigé ; reste l'atelier de Toulouse, vague 2).
+
+**Non exécuté / en attente** : les FAST incrustés du thème 3 (`3e_C7.1`, `4e_C7.1`) sont en retard sur le générateur
+(`incrustations.py --verifier` les nomme) — pages tenues par « Correcteur du thème 3 (10/12) », régénérées après sa
+fin. Le banc d'ateliers a appris le geste dans le schéma (étiquette puis case) pour les cases cachées.
+
+**Touché (n°302)** : thème 1 — `ateliers-representations/_generation/` (`moteur.py`, `figures.py`, `build.py`,
+`incrustations.py`, `incrustations_lots/lampadaire_s6.py`, `donnees_fast.py`, `banc_ateliers.py`), les pages FAST et
+cahiers régénérées, `fast/Images/fast_lampadaire_a_completer.svg`, `5e_C1.2` (la phrase de renvoi rangée) ; thème 2 —
+`5e_C4.1` (séance 6 et séance 1, régénérées) ; `_outils/schema_a_completer/` (`schema.js`, `schema.css` : largeur au
+téléphone, nom court d'une case, focus gardé ; `exemple.html` : règle des 16 px ; `banc_schema.mjs` : onglets ouverts) ;
+`docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.

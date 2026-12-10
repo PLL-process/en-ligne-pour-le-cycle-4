@@ -141,7 +141,9 @@ def section(inc, niveau=None):
          '<%s id="incruste-%s-titre"%s>%s</%s>' % (inc["balise"], inc["id"], moteur.niveau_aria(inc["balise"], niveau),
                                                  inc["titre"], inc["balise"]),
          '<p>%s</p>' % inc["intro"]]
+    i_cours = None
     if inc.get("cours", True):
+        i_cours = len(h)
         h.append(moteur.bloc_cours(at, niv, moteur.rel(d, build.synthese_eleve(at)), niveau=sous))
     # numérotés dans l'ordre du bloc inséré (1, 2…), pas dans celui de l'atelier : la séquence lit « Exercice 1 », « Exercice 2 »
     # `premier_numero` (facultatif, 1 par défaut) : quand deux blocs se suivent dans la même activité, le second
@@ -163,10 +165,17 @@ def section(inc, niveau=None):
         defs[uid] = df
     page = build.page_niveau(at, niv)
     # `note` (facultatif) : la phrase de fin, quand l'exercice n'est pas un onglet de l'atelier (un rappel propre à la séquence)
-    h.append('<p class="note">%s %s</p>' % (at.EMOJI, inc["note"] % moteur.rel(d, page)) if inc.get("note") else
-             '<p class="note">%s Ces exercices viennent de <a href="%s">l\'atelier de %s « %s »</a>&nbsp;: '
-             'ce que tu fais ici s\'y retrouve, avec %s.</p>'
-             % (at.EMOJI, moteur.rel(d, page), niv, at.TITRE, inc.get("suite", "les autres exercices et le QCM")))
+    note = ('<p class="note">%s %s</p>' % (at.EMOJI, inc["note"] % moteur.rel(d, page)) if inc.get("note") else
+            '<p class="note">%s Ces exercices viennent de <a href="%s">l\'atelier de %s « %s »</a>&nbsp;: '
+            'ce que tu fais ici s\'y retrouve, avec %s.</p>'
+            % (at.EMOJI, moteur.rel(d, page), niv, at.TITRE, inc.get("suite", "les autres exercices et le QCM")))
+    # 10/12/2026 (Pascal : « l'allègement des ateliers FAST incrustés ») : pour un FAST, la phrase qui renvoie à
+    # l'atelier se range dans le cours replié — elle sert à qui veut aller plus loin, pas à faire l'exercice
+    if at.SLUG == "fast" and i_cours is not None and h[i_cours].rstrip().endswith("</details>"):
+        c = h[i_cours].rstrip()
+        h[i_cours] = c[:-len("</details>")] + note + "</details>"
+    else:
+        h.append(note)
     h.append('<script type="application/json">%s</script>' % json.dumps({"exercices": defs}, ensure_ascii=False).replace("</", "<\\/"))
     h.append("</section>")
     return "".join(h)
@@ -275,6 +284,7 @@ def main(argv):
             texte = poser(inc, texte)
         # un bloc réécrit perd les infobulles que la page y avait (n°44) : la page entière les retrouve, aux mêmes places
         texte = build.infobuller(texte)
+        texte = build.avec_schema(texte)          # le schéma à compléter (n°386)
         if texte != avant:
             ecarts += 1
             print(("À METTRE À JOUR : " if verifier else "écrit : ") + seq)

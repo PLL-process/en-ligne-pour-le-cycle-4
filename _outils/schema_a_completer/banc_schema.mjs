@@ -48,9 +48,9 @@ for (const page of pages) {
     joues++;
     const sel = `.sac[data-sac] >> nth=${i}`;
     const racine = p.locator(".sac[data-sac]").nth(i);
-    await racine.scrollIntoViewIfNeeded();
-    // l'exercice peut être dans un onglet ou un volet fermé : on l'ouvre comme un élève
-    await p.evaluate(k => { const r = document.querySelectorAll(".sac[data-sac]")[k]; let e = r; while (e) { if (e.tagName === "DETAILS") e.open = true; if (e.hidden) e.hidden = false; e = e.parentElement; } r._sac && r._sac.rendre(); }, i);
+    // l'exercice peut être dans un onglet ou un volet fermé : le banc le montre (il éprouve le moteur, pas les onglets)
+    await p.evaluate(k => { const r = document.querySelectorAll(".sac[data-sac]")[k]; let e = r; while (e && e !== document.body) { if (e.tagName === "DETAILS") e.open = true; if (e.hidden) e.hidden = false; if (getComputedStyle(e).display === "none") e.style.setProperty("display", "block", "important"); e = e.parentElement; } r._sac && r._sac.rendre(); }, i);
+    await racine.scrollIntoViewIfNeeded().catch(() => {});
     const info = await p.evaluate(k => {
       const r = document.querySelectorAll(".sac[data-sac]")[k], a = r._sac;
       if (!a) return null;
