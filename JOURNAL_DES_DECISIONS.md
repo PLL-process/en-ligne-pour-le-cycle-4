@@ -43683,3 +43683,23 @@ allumée à 49 lux). **Non exécuté** : le moteur dans une page élève (vagues
 `.claude/skills/schema-a-completer/` (créé), `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` (créé), `_outils/METHODE.md`
 et le skill `cadrage-cles-de-voute` (la dixième clé dans la grille), ce journal (registre et entrée). Aucune page
 d'élève.
+
+## 10/12/2026 — Thème 1, suites de l'audit du 10/12 : la légende 3D de Chengdu une pièce par ligne, trois fiches papier reposées, la carte de Pékin recomptée (thème 1)
+
+Sur la carte blanche de Pascal (10/12, « tu as carte blanche »), les petits défauts du thème 1 que l'audit du 10/12
+(#1195) listait — hors 5e_C2.1, tenue par une autre session :
+- **5e_C1.1** : les trois légendes de la bande « Les trois appareils, en 3D » (P1, P2, P3) passent à **une pièce par
+  ligne** (`controle_hierarchie.py` H1, le même ✘ depuis le 03/12 ; le skill `blender-visualisation-pedagogique` le
+  disait déjà).
+- **3e_C1.5, 4e_C1.4, 5e_C1.3** : le bloc « fiche papier » reposé par `impression_papier/poser.py` — les trois pages
+  étaient tenues par une autre session le 05/12 quand la source a pris la palette claire du papier (`--bg:#fff`, texte
+  sombre) ; elles imprimaient encore les couleurs de l'écran.
+- **3e_C2.1** (Pékin) : la carte « Prêt·e à t'entraîner » dit **8 illustrées**, comme le QCM (n°54 ; la huitième image
+  est venue sans recompter la carte).
+
+**Vérifié** : `verif_regles_audit.py` sur le thème 1 (il reste un ✘ qui n'est pas de ce lot : 5e_C2.1, deux menus
+`cmp-s1`/`cmp-s2` posés aujourd'hui par la session qui la tient — n°300, à elle) ; `controle_hierarchie.py` (72 pages,
+0) ; `controle_impression_papier.py` ✅ ; `controle_hors_ligne.mjs` sur 5e_C1.1. **Non exécuté** : l'impression réelle
+des trois fiches ; les bancs des quatre lots.
+
+**Touché (n°302)** : quatre pages de séquence du thème 1, ce journal.
