@@ -950,7 +950,15 @@ const run = async () => {
      await page.evaluate("QUESTIONS.length") === 30 && await page.locator("#grille button").count() === 30);
   const parts = await page.evaluate("['C9.1','C9.2','C9.3'].map(c=>QUESTIONS.filter(q=>q.c===c).length)");
   ok("QCM : 10 questions par code (C9.1 / C9.2 / C9.3)", parts.join("/") === "10/10/10", parts.join("/"));
-  ok("QCM : 6 questions illustrées, au moins six sur document (n°345)", await page.evaluate("QUESTIONS.filter(q=>q.img).length") === 6);
+  {
+    /* n°345 demande AU MOINS six questions sur document. Le banc exigeait « exactement 6 » : il est passé au rouge le
+       08/12 quand la clé n°9 a ajouté l'algorigramme à trois questions (94ddfd37), alors que le QCM respectait mieux la
+       règle. Corrigé le 10/12/2026 : au moins six, et chaque image présente et décrite. */
+    const ill = await page.evaluate("QUESTIONS.filter(q=>q.img).map(q=>({src:q.img.src, alt:q.img.alt||''}))");
+    ok("QCM : au moins six questions illustrées, sur document (n°345), chaque image présente et décrite",
+       ill.length >= 6 && ill.every(d => fs.existsSync(path.join(LOT, d.src)) && d.alt.length > 60),
+       ill.length + " questions illustrées");
+  }
   {
     const docs = await page.evaluate("QUESTIONS.filter(q=>q.img && /\\/doc_/.test(q.img.src)).map(q=>({src:q.img.src, alt:q.img.alt}))");
     ok("QCM · chaque document « doc_ » est un fichier du lot", docs.length >= 2 && docs.every(d => fs.existsSync(path.join(LOT, d.src))),
