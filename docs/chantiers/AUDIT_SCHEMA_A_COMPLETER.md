@@ -23,9 +23,22 @@ fixait **où** est le schéma ; celui-ci suit **comment** l'élève y travaille.
 | 0 | `_outils/schema_a_completer/` | le moteur, son exemple (le lampadaire et son jumeau 3D), son banc, son contrôle ; la règle n°386 ; le skill | fait (#1210) |
 | 1 — FAST | thème 1 : `ateliers-representations/fast/atelier_5e_fast.html` (ex. 2), `atelier_4e_fast.html` (ex. 5), `cahiers/cahier_5e_representations.html`, `cahier_4e_representations.html` ; thème 2 : `5e_C4.1` (séance 6, l'exercice incrusté) | le générateur du thème 1 (`moteur.py`, `figures.py`) pose `data-sac` « miroir » autour de tout exercice FAST à cases, avec « Lire mon FAST » ; l'incrustation s'allège (introduction qui redisait la consigne, note de l'atelier rangée dans le cours) | fait (vague 1) ; thème 3 après sa fin |
 | 2 — modales | thème 2 : `4e_C6.1` (jardin, activité 2a), `4e_C6.2/tp_algorigrammes_domotique.html`, `3e_C6.2/atelier_toulouse_algorigrammes.html` | la palette modale devient la réserve du moteur ; l'essai devient le banc commun, à côté d'un jumeau | fait : `4e_C6.1` passé au moteur commun ; `4e_C6.2` TP domotique et `3e_C6.2` atelier de Toulouse gardent leur banc (plus riche : prévision exigée, temporisation réelle, score du TP), leur palette devient non modale, sous le dessin (décision du 10/12, journal) |
-| 3 — algorigrammes à cases | thème 2 : `4e_C4.1` Book Train (3.2), `3e_C6.2` entraînement DNB et auto-test (3), `3e_C6.1` alerte, `3e_C5.1` SOS station ; thème 1 : `3e_C2.1` Pékin (3) | les cases du dessin deviennent les cases du moteur ; banc et jumeau quand l'activité a un cahier des charges chiffré | à examiner exercice par exercice |
+| 3 — algorigrammes à cases | thème 2 : `4e_C4.1` Book Train (3.2), `3e_C6.2` entraînement DNB et auto-test (3), `3e_C6.1` alerte, `3e_C5.1` SOS station ; thème 1 : `3e_C2.1` Pékin (3) | les cases du dessin deviennent les cases du moteur ; banc et jumeau quand l'activité a un cahier des charges chiffré | examiné le 10/12 : **aucun exercice à cases** — voir « Vague 3, exercice par exercice » ci-dessous |
 | tenu | `5e_C6.1` activité 2 (algorigramme du lampadaire) | — | **tenu par « Lampadaire Pascal (08/12) »** : posé après sa fin |
 | tenu | thème 3 : `5e_C7.1`, `3e_C7.1` (FAST incrusté), `4e_C7.1` (FAST incrusté, ex. 5), `4e_C9.1`, `3e_C9.2` (stations 1, 2, 4 et intégrale), `4e_C8.1`, `3e_C9.1` | — | **tenu par « Correcteur du thème 3 (10/12) »** : posé après sa fin (le générateur du thème 1 les rattrapera en les régénérant) |
+
+**Vague 3, exercice par exercice (10/12/2026).** Aucun des six ne fait compléter les cases d'un algorigramme dessiné :
+- `4e_C4.1` Book Train, activité 3.2 : l'élève **construit** l'algorigramme dans draw.io (n°332) et remet des blocs en
+  ordre ; les trois dessins de la page sont la correction et ses variantes. Hors champ : un squelette donnerait l'ordre.
+- `3e_C6.2` entraînement DNB : chaque exercice fait **lire** un algorigramme et répondre par une lettre, au format de
+  l'épreuve écrite (exercices 17 et 26 compris : « où placer le compteur », « la branche oubliée »). Hors champ : le
+  format du brevet est le but de la page.
+- `3e_C6.2` auto-test, activité 3 : « tu conçois d'abord, la référence vient après » — conception libre sur une
+  feuille, questions de choix de conception (n°346). Hors champ.
+- `3e_C6.1` alerte (activités 4 et 6) et `3e_C5.1` SOS station (activité 2, un arbre de diagnostic) : le mot
+  « algorigramme » y est cité, aucun dessin n'est à compléter. Hors champ.
+- `3e_C2.1` Pékin, « Ton algorigramme » : l'élève **écrit** l'algorigramme corrigé ; tout l'exercice est de trouver
+  que le test du papier passe **avant** l'encaissement. Un squelette dans le dessin donnerait cet ordre : hors champ.
 
 **Hors champ, avec leur raison.** Les exercices qui font **lire** un FAST (atelier 5e ex. 1 et 3, 4e ex. 4, 3e ex. 6
 et 7 ; `5e_C1.2` séance 4 ; `5e_C4.1` séance 1) : le schéma y est un document, déjà au pied de la question (n°385) ;
@@ -36,8 +49,10 @@ autonome (`4e_C2.1` Hangzhou, défi du DNB) : l'élève part de rien, aucun sque
 
 - **Point 4 — une question retrouve sa correction par son numéro.** Mesure : `_outils/controle_correction_numerotee.py`
   (10/12/2026). Départ : **160 activités sur 163** du site posent plusieurs questions à choix et une correction sans
-  numéros qui les relient ; 18 sur 18 dans la famille du lampadaire. Pilote fait : `5e_C4.1`, activité 7 (la sonnette :
-  questions 1 à 6, correction 1 à 6). Le reste se fait par vagues, séquence par séquence : la légende se numérote
+  numéros qui les relient ; 18 sur 18 dans la famille du lampadaire. Fait le 10/12 : toute la famille du lampadaire écrite à la main — `5e_C4.1`
+  activités 1, 2, 4, 5, 6 et 7, `5e_C5.1` activités 1 à 4 (la correction redit la question, son numéro en tête). Restent :
+  les deux exercices incrustés de `5e_C4.1` (le kit des ateliers, à numéroter dans son générateur), `5e_C6.1` après la fin
+  de « Lampadaire Pascal (08/12) ». Les cases d'un schéma (`.cac`, `.sac`) ne comptent pas : leur place les désigne. Le reste se fait par vagues, séquence par séquence : la légende se numérote
   mécaniquement, mais la correction demande une relecture (ses lignes ne suivent pas toujours l'ordre des questions).
 - **Point 5 — un réseau se montre comme Packet Tracer le dessine.** `5e_C4.1` séance 5 d'abord (activités 5 et 6 :
   les habitants du réseau local, le jeu du courrier). Topologie à capturer : deux ordinateurs de la vie scolaire et le

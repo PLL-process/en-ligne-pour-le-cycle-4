@@ -44041,3 +44041,35 @@ déborde, 0 erreur) et sa capture regardée ; `banc_generique.mjs` sur les deux 
 **Touché (n°302)** : thème 2 — `4e_C6.2/tp_algorigrammes_domotique.html` (palette, styles, focus) et son banc
 `tests_tp_algorigrammes_4e_C6.2.mjs` ; `3e_C6.2/atelier_toulouse_algorigrammes.html` (palette, mode mission posé) et
 `tests_3e_C6.2.py` ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
+
+## 10/12/2026 (suite 5) — n°386 : la correction se retrouve par son numéro dans la famille du lampadaire (5e_C4.1, 5e_C5.1) ; la vague 3 examinée exercice par exercice (transversal)
+
+**Ce qui change pour l'élève.** Pascal l'avait vu sur le lampadaire : « des questions qui ne trouvent pas
+immédiatement leur correction ». Dans `5e_C4.1` (activités 1, 2, 4, 5 et 6, après la 7 ce matin) et `5e_C5.1`
+(activités 1 à 4), chaque question porte un numéro, et la ligne de la correction qui lui répond porte le même. La
+correction de la table des lampadaires (`5e_C4.1`, activité 4) disait tout sur deux lignes, séparé par des points
+(« batterie_pct · des nombres · … ») : elle passe à une réponse par ligne, numérotée de 1 à 7, sous les parties a) et
+b) de la consigne.
+
+**La mesure s'affine** (`controle_correction_numerotee.py`). Elle ne compte plus les cases d'un schéma à compléter
+(`.cac` des chaînes, `.sac` des FAST et algorigrammes) : la case se désigne par sa place dans le dessin, et sa
+correction est le même dessin complété. Elle lit la correction de l'activité, et non celle d'un exercice incrusté
+qu'elle contient. Site : 154 activités sur 158 restent à numéroter, par vagues ; dans la famille du lampadaire, il reste
+les deux exercices incrustés de `5e_C4.1` (le kit des ateliers : à numéroter dans son générateur, pour tous les
+ateliers à la fois) et `5e_C6.1`, après la fin de « Lampadaire Pascal (08/12) ».
+
+**La vague 3 de la n°386, examinée exercice par exercice.** Aucun des six exercices inscrits ne fait compléter les
+cases d'un algorigramme dessiné : Book Train 3.2 (construction dans draw.io, n°332), l'entraînement au DNB (lecture et
+réponse par une lettre, au format de l'épreuve), l'auto-test de `3e_C6.2` (conception libre), `3e_C6.1` et `3e_C5.1`
+(le mot cité, aucun dessin à compléter), Pékin (« Ton algorigramme » : tout l'exercice est de placer le test du papier
+avant l'encaissement). **Décision prise sur la carte blanche du 05/12/2026** : aucun squelette n'y est ajouté, parce
+qu'il donnerait l'ordre que l'élève doit trouver (n°346). Le détail est au registre.
+
+**Vérifié** : `controle_correction_numerotee.py` (famille du lampadaire : 0 écart hors les deux exercices du kit) ;
+`tests_5e_C4.1-C4.8_sequence.mjs` 71/71, `tests_regle_311` 34/34 sur chaque page, `tests_5e_C5.1-C5.3.mjs` 36/36,
+`tests_cle378` 9/9 et 11/11 ; `controle_squelette`, `controle_page_ouverte`, `eleve_qui_ne_lit_pas`,
+`audit_aeration --strict` (une ligne cousue de « · » réécrite), `controle_voix_consignes` (28/28) ;
+`banc_generique.mjs` du mode mission sur les deux pages (aucun refus) ; la correction de l'activité 4 regardée à 390 px.
+
+**Touché (n°302)** : thème 2 — `5e_C4.1` et `5e_C5.1` (légendes et corrections numérotées) ;
+`_outils/controle_correction_numerotee.py` ; `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` ; ce journal.
