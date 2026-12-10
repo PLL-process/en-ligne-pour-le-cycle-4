@@ -2,9 +2,9 @@
 
 > Fichier **engendré** par `python3 _outils/registre_regles.py` à partir de `JOURNAL_DES_DECISIONS.md` — ne pas l'éditer à la main : le journal fait foi (règle n°10). Le titre est la première définition trouvée dans le journal, coupée à 140 caractères ; le texte complet est à la ligne indiquée.
 
-**Prochain numéro libre : n°386.** Le réserver en tête du lot qui l'introduit (tableau du journal), puis relancer ce script.
+**Prochain numéro libre : n°387.** Le réserver en tête du lot qui l'introduit (tableau du journal), puis relancer ce script.
 
-373 numéros définis, du n°1 au n°385.
+374 numéros définis, du n°1 au n°386.
 
 ## Sans définition trouvée
 
@@ -37,309 +37,309 @@ n°156, n°157, n°158, n°159, n°160, n°161, n°162, n°163, n°164, n°165, 
 | 19 | Consignes a l infinitif (verbe d action en tete de chaque consigne) | registre de tête | 24 |
 | 20 | Guides logiciels inclusifs pas-a-pas (A->H, captures, aucune etape implicite) | registre de tête | 25 |
 | 21 | Convocation systematique des skills - avant toute creation d exercice et toute redaction relevant des trois themes, convoquer les skills per… | registre de tête | 26 |
-| 22 | dans toute séquence outillée, l'élève ne se contente ni de lire un | 2026-08-05 | 1282 |
-| 23 | La durée annoncée est un engagement, pas une décoration | 2026-08-08 | 1511 |
-| 24 | La preuve porte sur l'objet de la mission | 2026-08-08 | 1518 |
-| 25 | On ne certifie pas un dépannage sans panne inconnue | 2026-08-08 | 1523 |
-| 26 | Un diagnostic d'entrée avant toute séquence qui s'appuie sur l'année précédente | 2026-08-08 | 1529 |
-| 27 | Ce qui n'est vrai que chez nous se dit comme tel | 2026-08-08 | 1535 |
-| 28 | La compétence se prouve en situation ; le QCM, lui, entraîne | 2026-08-08 | 1543 |
-| 29 | La charge de lecture est un obstacle qu'on doit pouvoir retirer | 2026-08-08 | 1553 |
-| 30 | Le tableau de bord des tâches | 2026-08-08 | 1559 |
-| 31 | Toute production écrite exigée propose sa version étayée | 2026-08-08 | 1565 |
-| 32 | Le triptyque de capture : où cliquer → quoi faire → ce que j'observe | 2026-08-08 | 1571 |
-| 33 | Aérer : une idée, un bloc ; une liste, des lignes *(règle proposée par Pascal)* | 2026-08-08 | 1578 |
-| 34 | L'audit d'accessibilité passe avant la livraison | 2026-08-08 | 1586 |
-| 35 | Un code n'apparaît jamais seul | 08/08/2026 | 2246 |
-| 36 | On ne fait jamais passer une codification interne pour une nomenclature officielle | 08/08/2026 | 2252 |
-| 37 | L'interface montre des ressources pédagogiques, pas des fichiers | 08/08/2026 | 2263 |
-| 38 | Une seule source de vérité, un seul générateur | 08/08/2026 | 2272 |
-| 39 | Un compteur compte ce que son étiquette annonce | 08/08/2026 | 2278 |
-| 40 | Hors ligne d'abord | 08/08/2026 | 2289 |
-| 41 | L'index est tenu au même niveau que ce qu'il indexe | 08/08/2026 | 2296 |
-| 42 | la formulation d'une compétence se recopie, elle ne se reformule pas | 8 août 2026 | 2739 |
-| 43 | toute production demandée à l'élève a son corrigé, et ce corrigé arrive après | 8 août 2026 | 2783 |
-| 44 | aucun sigle, aucun bouton ne reste nu | 8 août 2026 | 2853 |
-| 45 | un entraînement s'ouvre sur ce qui a été fait | 8 août 2026 | 2868 |
-| 46 | Une estimation qui n'a pas ouvert le fichier n'est pas une estimation | 8 août 2026 | 3229 |
-| 47 | Le silence d'un outil n'est pas une preuve : tout contrôle déclare son périmètre | 8 août 2026 | 3243 |
-| 48 | Une donnée simulée est déterministe là où un corrigé s'appuie sur elle | 8 août 2026 | 3260 |
-| 49 | On teste ce qui est rendu, pas ce qui est écrit | 8 août 2026 | 3276 |
-| 50 | Devant un contrôle rouge, chercher lequel des deux a tort avant de corriger | 8 août 2026 | 3295 |
-| 51 | Le premier texte que l'élève lit n'est jamais vérifié par personne | 8 août 2026 | 3321 |
-| 52 | Une notion du programme se range dans les catégories du programme | 8 août 2026 | 3363 |
-| 53 | Une notion qui a une voisine se définit contre elle | 8 août 2026 | 3382 |
-| 54 | Un nombre établi ailleurs se calcule, il ne se recopie pas | 8 août 2026 | 3398 |
-| 55 | Un profil d'usager nomme une situation, pas une catégorie de personnes | 8 août 2026 | 3410 |
-| 56 | Un outil professionnel s'enseigne rattaché au mot du programme | 8 août 2026 | 3426 |
-| 57 | Une formule frappante doit rester vraie quand on la prend au mot | 8 août 2026 | 3442 |
-| 58 | Le réel n'est pas un bonus | 8 août 2026 | 3459 |
-| 59 | L'outil ne doit jamais devenir la compétence évaluée | 8 août 2026 | 3477 |
-| 60 | On ne coche un domaine que devant une production observable | 8 août 2026 | 3494 |
-| 61 | Une évaluation ne mesure qu'un construit à la fois | 8 août 2026 | 3505 |
-| 62 | Le concept prend le mot du programme, l'outil garde le nom du métier | 8 août 2026 | 3568 |
-| 63 | Ce que le programme impose nommément se produit, pas se mentionne | 8 août 2026 | 3587 |
-| 64 | Tout lot se situe sur la chaîne d'analyse | 8 août 2026 | 3603 |
-| 65 | Une notion traverse les niveaux en changeant de verbe, pas de sujet | 8 août 2026 | 3627 |
-| 66 | On n'écrit pas dans le dossier d'un autre, même pour l'améliorer | 8 août 2026 | 3660 |
-| 67 | Une consigne qui annonce une production sans offrir de champ n'est pas une consigne | 8 août 2026 | 3711 |
-| 68 | Quand un lot s'appuie sur une catastrophe humaine, il dit ce qu'il compare et ce qu'il ne compare pas | Audit global des trois thèmes — 8 août 2026 | 3943 |
-| 69 | On ne remet pas un colis sans avoir lu son étiquette | Lot 3e_C1.1 à C1.4 — refonte du 9 août 2026 | 4066 |
-| 70 | Une capture d'écran doit parler la langue du poste | 9 août 2026 | 4111 |
-| 71 | Un corrigé qui n'est pas écrit par le calcul qui le vérifie n'est pas un corrigé | 9 août 2026 | 4141 |
-| 72 | Un guidage sépare typographiquement ce qu'on FAIT de ce qu'on doit VOIR | 9 août 2026 | 4189 |
-| 73 | Le nom d'un bouton se cite tel qu'il est écrit, avec son icône à côté | 9 août 2026 | 4202 |
-| 74 | Avant de guider un geste imprécis, on autorise l'imprécision | 9 août 2026 | 4211 |
-| 75 | Toute valeur visible dans une capture est déclarée comme exemple | 9 août 2026 | 4222 |
-| 76 | L'aide décroît à mesure que le geste se répète | 9 août 2026 | 4230 |
-| 77 | À chaque palier, l'image du résultat attendu | 9 août 2026 | 4243 |
-| 78 | On enseigne à lire l'état du logiciel, pas seulement à cliquer | 9 août 2026 | 4253 |
-| 79 | Le premier geste d'un TP est un geste de rangement | 9 août 2026 | 4263 |
-| 80 | Le rituel d'enregistrement se répète à chaque palier, avec son icône | 9 août 2026 | 4271 |
-| 81 | Un TP de prise en main ne pose aucune question de cours | 9 août 2026 | 4276 |
-| 82 | Un TP long se termine par une récompense visuelle gratuite | 9 août 2026 | 4286 |
-| 83 | Une ressource partagée doit être atteignable depuis chaque code qu'elle sert | 9 août 2026 | 4306 |
-| 84 | On vérifie avant de demander | 9 août 2026 | 4333 |
-| 85 | Un élève doit pouvoir dessiner l'objet avant qu'on lui en donne le nom | 9 août 2026 | 4354 |
-| 86 | Un bonus sans corrigé n'est pas un bonus, c'est un devoir non rendu | 9 août 2026 | 4394 |
-| 87 | LA CLÉ DE VOÛTE : toute séance qui s'appuie sur un prérequis s'ouvre par un rappel de ce que l'élève a déjà fait | 9 août 2026 | 4415 |
-| 88 | une page se juge aussi sur ce qu'on peut en faire quand on y est arrivé | 10 août 2026 | 4520 |
-| 89 | un nombre sans son unité n'est pas une mesure | 11 août 2026 | 4776 |
-| 90 | un rituel qui demande un geste impossible fabrique du doute | 11 août 2026 | 4817 |
-| 91 | quand une affirmation surprend, donner le moyen de la vérifier | 11 août 2026 | 4858 |
-| 92 | une image qu'on ne peut pas agrandir est une image qu'on ne peut pas lire | 11 août 2026 | 4897 |
-| 93 | un TP ne suppose acquis aucun GESTE d'outil | 11 août 2026 | 4939 |
-| 94 | une capture d'écran vient du vrai logiciel, exécuté sur le poste | 19 août 2026 | 5044 |
-| 95 | une règle d'or non harmonisée n'est pas une règle, c'est un vœu | 21 août 2026 | 5310 |
-| 96 | une correction est exhaustive, même quand l'élève a tout juste | 21 août 2026 | 5345 |
-| 97 | une correction se met en page comme une démonstration de mathématiques | 21 août 2026 | 5361 |
-| 98 | les options d'un choix se lisent en colonne, jamais en ligne | 21 août 2026 | 5375 |
-| 99 | une aide qui donne le raisonnement ouvre sur un exercice jumeau | 21 août 2026 | 5386 |
-| 100 | un dispositif intégré s'annonce par un titre qui le nomme | 21 août 2026 | 5402 |
-| 101 | chaque séance se termine par un bouton qui mène à la suivante | 21 août 2026 | 5415 |
-| 102 | toute page élève s'imprime en document propre, sans fond sombre | 21 août 2026 | 5423 |
-| 103 | les blocs de fin ferment la page, et rien ne les suit | 21 août 2026 | 5437 |
-| 104 | un code de compétence s'écrit toujours avec son niveau | 21 août 2026 | 5448 |
-| 105 | la formulation d'une compétence est celle du BO, au mot près, partout | 21 août 2026 | 5463 |
-| 106 | le code annoncé doit correspondre au VERBE réellement travaillé | 21 août 2026 | 5475 |
-| 107 | un nom propre du récit s'explique une fois, puis ne change plus | 21 août 2026 | 5490 |
-| 108 | l'outil est nommé avec sa modalité exacte, et ce qui s'ouvre est ce qui est annoncé | 21 août 2026 | 5502 |
-| 109 | tout nombre calculable est recalculé, et le calcul est testé | 21 août 2026 | 5518 |
-| 110 | un exemple filé raconte une seule histoire, du début à la fin | 21 août 2026 | 5536 |
-| 111 | fiction déclarée, chiffre sourcé | 21 août 2026 | 5549 |
-| 112 | le statut de chaque ressource est écrit | 21 août 2026 | 5563 |
-| 113 | réaliser un programme exige une trace du programme réalisé | 21 août 2026 | 5576 |
-| 114 | en 3e, l'élève conçoit au moins une fois sans squelette | 21 août 2026 | 5589 |
-| 115 | on fait observer le problème avant d'en expliquer la solution | 21 août 2026 | 5602 |
-| 116 | une séquence trop dense se découpe en pages reliées, sans rien perdre | 21 août 2026 | 5614 |
-| 117 | un alt court, une description longue à côté | 21 août 2026 | 5641 |
-| 118 | socle accessible minimal, sur toute page élève | 21 août 2026 | 5659 |
-| 119 | jamais la couleur seule, jamais l'animation seule | 21 août 2026 | 5671 |
-| 120 | la couleur d'une notion est constante dans toute la séquence | 21 août 2026 | 5684 |
-| 121 | une capture montre un geste nécessaire | 21 août 2026 | 5697 |
-| 122 | les trois façons de vivre la séquence sont trois parcours, pas trois paragraphes | 21 août 2026 | 5709 |
-| 123 | les fonctions techniques des deux chaînes sont nommées, complètes, en majuscules | 21 août 2026 | 5727 |
-| 124 | la matrice de couverture a des colonnes normalisées | 21 août 2026 | 5742 |
-| 125 | un distracteur est plausible, et il est réfuté | 21 août 2026 | 5753 |
-| 126 | distinguer le domaine contextualisé du domaine évalué | 21 août 2026 | 5767 |
-| 127 | une capture ne se retouche pas ; l'écart s'explique | 21 août 2026 | 5935 |
-| 128 | entre un texte et une capture, c'est le texte qui plie | 21 août 2026 | 5952 |
-| 129 | changer un seuil, c'est casser tout ce qui le franchissait | 21 août 2026 | 5969 |
-| 130 | un découpage se prouve sans perte, avant d'être livré | 21 août 2026 | 5984 |
-| 131 | la flèche d'ORDRE atterrit quelque part, et on dit où | 21 août 2026 | 6004 |
-| 132 | les données d'exercice vieillissent comme le code, sans compilateur | 21 août 2026 | 6022 |
-| 133 | le contrôle qui compare mot à mot est le seul qui voie les erreurs de niveau | 21 août 2026 | 6117 |
-| 134 | un verrou expérientiel se mesure sur le geste, pas sur le compteur | 21 août 2026 | 6136 |
-| 135 | on habille l'élément, pas seulement la classe | 21 août 2026 | 6155 |
-| 136 | un dispositif est installé quand son effet est mesuré, pas quand ses commandes sont posées | 21 août 2026 | 6231 |
-| 137 | un QCM se mesure aussi par la POSITION de ses bonnes réponses | 21 août 2026 | 6417 |
-| 138 | une ressource qui se nomme elle-même l'emporte sur son nom de fichier | 21 août 2026 | 6669 |
-| 139 | une réfutation écarte une proposition DANS LE CAS ÉTUDIÉ ; elle n'énonce pas une loi | 21 août 2026 | 6767 |
-| 140 | ce qu'on refuse de changer doit être expliqué à l'élève, pas défendu au relecteur | 21 août 2026 | 6799 |
-| 141 | une validation ne vaut que pour le protocole exécuté, et le dire fait partie de la leçon | 21 août 2026 | 6831 |
-| 142 | un test discriminant ne fait varier qu'une seule chose | 21 août 2026 | 6857 |
-| 143 | un outil qui ne sait pas juger doit au moins empêcher de dériver | 21 août 2026 | 6880 |
-| 144 | la bonne réponse ne doit pas être la plus longue | 21 août 2026 | 6948 |
-| 145 | un contre-exemple doit être vrai ET rencontrable | 21 août 2026 | 7068 |
-| 146 | un outil de mesure déclare ce qu'il n'a pas su lire | 21 août 2026 | 7100 |
-| 147 | une règle d'or naît sur un lot, elle s'adopte après mesure sur l'ensemble | 21 août 2026 | 7122 |
-| 148 | le meilleur distracteur est vrai, mais hors sujet | 21 août 2026 | 7142 |
-| 149 | un outil qui réécrit prouve d'abord qu'il sait ne rien changer | 21 août 2026 | 7176 |
-| 150 | tout chiffre d'un attendu dit d'où il vient | 21 août 2026 | 7210 |
-| 151 | la correction est lue par ceux qui ont juste | 21 août 2026 | 7240 |
-| 152 | deux questions voisines qui se contredisent : défaut, ou leçon, jamais hasard | 21 août 2026 | 7265 |
-| 153 | une branche préparée hier se rebase sur le main d'aujourd'hui, ou elle efface le travail d'hier | 21 août 2026 | 7297 |
-| 154 | un indicateur qui crie pour un caractère apprend à ne plus l'écouter | 21 août 2026 | 7321 |
-| 155 | compléter une banque par une boucle, c'est mentir sur le dénominateur | 21 août 2026 | 7342 |
-| 167 | vérifier avant de corriger, y compris quand l'auditeur a raison neuf fois sur dix | 21 août 2026 | 7453 |
-| 168 | une corrélation présentée comme une explication est l'erreur la plus coûteuse qu'un cours puisse contenir | 21 août 2026 | 7465 |
-| 169 | une activité qui repose sur un fichier absent n'est pas une activité | 21 août 2026 | 7490 |
-| 170 | un dénominateur figé finit toujours par mentir | 21 août 2026 | 7511 |
-| 171 | on n'enseigne pas à un élève qu'il est le maillon faible | 21 août 2026 | 7529 |
-| 172 | deux audits qui divergent désignent la frontière entre le vérifiable et le discutable | 21 août 2026 | 7552 |
-| 173 | un défaut trouvé une fois se cherche partout, tout de suite | 21 août 2026 | 7592 |
-| 174 | une animation ne se justifie que si son sujet change dans le temps. Un schéma | 2026-08-28 | 7811 |
-| 175 | une animation qui tourne toute seule est un spectacle. Celle que l'élève déclenche | 2026-08-28 | 7813 |
-| 176 | l'état final d'une animation doit être l'image complète. Un élève qui arrive en | 2026-08-28 | 7815 |
-| 177 | une animation qui montre la réponse remplace le travail au lieu de le préparer | 2026-08-28 | 7817 |
-| 178 | rien d'essentiel ne repose sur le mouvement seul : ni la consigne, ni la donnée, ni | 2026-08-28 | 7818 |
-| 179 | une ressource qui vit hors du dépôt porte toujours son repli imprimé. Sans lui, | 2026-08-28 | 7694 |
-| 180 | un lien externe porte la date de sa dernière vérification, et cette date s'affiche | 2026-08-28 | 7696 |
-| 181 | ce que je ne peux pas vérifier moi-même, je ne le livre pas rempli : je livre | 2026-08-28 | 7698 |
-| 182 | on ne code pas ce qui se filme, et on ne filme pas ce qui se compare. La vidéo | 2026-08-28 | 7700 |
-| 183 | un aperçu ne fabrique pas de faux contrôle. Un bouton qui ne mène nulle part apprend | 2026-08-28 | 7820 |
-| 184 | un indicateur bâti sur une convention de nommage mesure la conformité à la | 2026-08-28 | 7739 |
-| 185 | chercher un mot, ce n'est pas trouver une situation. À deux dans un référentiel | 2026-08-28 | 7743 |
-| 186 | on ne pose pas un dispositif là où il ne sert pas. Dix séquences du Thème 1 se font | 2026-08-28 | 7747 |
-| 187 | une note qui compte quelque chose se calcule. Les trois zones de réponse sont | 2026-08-28 | 7750 |
-| 188 | une page d'élève ne s'arrête pas pour parler. Pas de boîte modale : un message | 2026-08-28 | 7828 |
-| 189 | une règle qui n'est pas écrite dans le dépôt n'existe pas. Le journal est la seule | 2026-08-28 | 7831 |
-| 190 | un statut qu'aucun contrôle ne peut retirer n'est pas un statut, c'est une | 2026-08-28 | 7909 |
-| 191 | un audit est une production, pas un verdict. Chaque affirmation vérifiable se | 2026-08-28 | 7912 |
-| 192 | un correctif posé contre un défaut que la page a déjà traité coûte plus cher que | 2026-08-28 | 7915 |
-| 193 | chercher un défaut empêche de voir une absence. Trois lecteurs ont calculé les | 2026-08-28 | 7918 |
-| 194 | un outil de mesure se teste d'abord sur un cas dont on connaît déjà la réponse | 2026-08-28 | 7968 |
-| 195 | quand une consigne courte peut se lire dans les deux sens et que l'action, elle, | 2026-08-28 | 8014 |
-| 196 | on ne juge pas un lot sur ce que son dossier ne contient pas : le dossier dit ce | 2026-08-28 | 8062 |
-| 197 | l'auteur d'un contrôle est le premier à devoir le respecter. Créer la pièce qui | 2026-08-28 | 8066 |
-| 198 | dans un QCM, la bonne réponse ne doit pas se reconnaître sans lire la question | 2026-08-28 | 8127 |
-| 199 | corriger un biais en l'inversant, ce n'est pas le corriger. Après la plus | 2026-08-28 | 8130 |
-| 200 | un contrôle qui n'existe pas laisse passer un défaut dans tout ce qu'on a produit | 2026-08-28 | 8133 |
-| 201 | le même défaut n'appelle pas le même geste. Étoffer un distracteur bâclé, raccourcir | 2026-08-28 | 8184 |
-| 202 | un QCM peut mobiliser une compétence sans l'évaluer. En dessous de cinq questions, | 2026-08-28 | 8186 |
-| 203 | avant d'écrire qu'un indicateur est faux, lire ce que le fichier dit de lui-même | 2026-08-29 | 8246 |
-| 204 | un outil validé sur un thème n'est pas validé. Le vocabulaire change d'un thème à | 2026-08-29 | 8315 |
-| 205 | une ressource que rien ne désigne n'existe pas pour l'élève. Produire le fichier | 2026-08-29 | 8318 |
-| 206 | un outil qui sert trois thèmes n'appartient à aucun. Il vit dans _outils/, en un | 2026-08-29 | 8370 |
-| 207 | une source sérieuse et un titre qui colle ne remplacent pas un visionnage. On peut | 2026-08-29 | 8424 |
-| 208 | avant de créer ce qu'un audit déclare manquant, chercher qui le fait déjà. Un | 2026-08-29 | 8473 |
-| 209 | quand une ressource extérieure manque, construire l'instrument plutôt que d'attendre | 2026-08-29 | 8535 |
-| 210 | pour évaluer un verbe comme proposer , il faut rendre l'erreur mesurable | 2026-08-29 | 8667 |
-| 211 | appliquer une règle d'or à une seule page, c'est l'avoir écrite, pas l'avoir | 2026-08-29 | 8670 |
-| 212 | un dépôt local qu'on ne met jamais à jour finit par ne plus pouvoir recevoir ce | 2026-08-29 | 8673 |
-| 213 | un instrument qui se contente d'afficher n'apprend rien. Ce qui fait la découverte, | 2026-08-29 | 8774 |
-| 214 | devant un manque de ressource, la première question n'est pas comment en avoir | 2026-08-29 | 8777 |
-| 215 | quand une consigne interne impose des éléments sans objet pour le travail en cours, | 2026-08-29 | 8780 |
-| 216 | un test qui affirme qu'il ne se passe rien doit passer par les chemins où quelque | 2026-08-29 | 8881 |
-| 217 | un outil qui pose une fonction dans une page doit vérifier qu'elle existe partout où | 2026-08-29 | 8883 |
-| 218 | un instrument de mesure qui se trompe en moins est plus dangereux qu'un qui se | 2026-08-30 | 8968 |
-| 219 | un contrôle doit distinguer ce qu'il a réparé de ce qu'il n'a jamais touché | 2026-08-30 | 8971 |
-| 220 | un instrument ne s'écrit qu'une fois dans une page. Le répéter à chaque | 2026-08-30 | 9069 |
-| 221 | ce qui enregistre ne tourne jamais avant ce qui restaure. Une mise à jour | 2026-08-30 | 9072 |
-| 222 | quand un même code se décline en trois intitulés ( fournis , manquants , | 2026-08-30 | 9075 |
-| 223 | une mutualisation qui renvoie un niveau vers le niveau au-dessus inverse la | 2026-08-30 | 9164 |
-| 224 | deux compteurs qui bougent séparément séparent deux questions qu'on confond | 2026-08-30 | 9167 |
-| 225 | un test qui ne vérifie que le départ et l'arrivée ne prouve rien du chemin | 2026-08-30 | 9171 |
-| 226 | un verrou qu'ouvre l'état initial n'est pas un verrou. Un drapeau expérientiel | 2026-08-31 | 9301 |
-| 227 | le nombre de décimales n'est pas une préférence d'écriture. C'est ce qui décide | 2026-08-31 | 9305 |
-| 228 | une même mesure sous deux en-têtes différents est pire qu'une mesure absente | 2026-08-31 | 9308 |
-| 229 | une matrice s'associe par nom, jamais par position. Une liste positionnelle | 2026-08-31 | 9311 |
-| 230 | le chiffre juste et la comparaison juste sont deux choses. Tous les nombres | 2026-08-31 | 9314 |
-| 231 | ne jamais lancer une commande git qui écrit à travers le pont Linux. La règle | 2026-08-31 | 9318 |
-| 232 | quand deux niveaux portent la même formulation officielle, le geste ne se lit | 2026-08-31 | 9429 |
-| 233 | un instrument doit dire ce que le texte annonce, ligne par ligne. Trois cotes | 2026-08-31 | 9433 |
-| 234 | un lot voisin est une source de vérité, pas un décor. Reprendre une pièce déjà | 2026-08-31 | 9437 |
-| 235 | une mesure fausse VERS LE HAUT est aussi une mesure fausse. Les 105 min lues | 2026-08-31 | 9441 |
-| 236 | un chemin qu'on ne peut pas cliquer n'est jamais vérifié. Écrire une référence | 2026-08-31 | 9494 |
-| 237 | compter les pièces n'est pas vérifier la couverture. Un lot peut porter ses six | 2026-08-31 | 9556 |
-| 238 | la preuve de couverture est une ligne, pas un dossier. Elle s'écrit soit dans | 2026-08-31 | 9560 |
-| 239 | un diagnostic qui compte ses propres traces ne diagnostique rien. L'outil de | 2026-08-31 | 9660 |
-| 240 | un seuil fixe d'évaluabilité punit la mutualisation. Cinq questions par code | 2026-08-31 | 9664 |
-| 241 | pas couvert et couvert sous le seuil ne sont pas la même phrase. Se | 2026-08-31 | 9669 |
-| 242 | un instrument ne prouve une absence que là où il a regardé. Avant de conclure | 2026-08-31 | 9746 |
-| 243 | une charge d'essai identique pour tous peut être injuste sans être fausse. Un | 2026-08-31 | 9861 |
-| 244 | un coefficient de sécurité sans sa limite n'est pas un nombre. Le même bois, la | 2026-08-31 | 9865 |
-| 245 | une formulation recopiée se recopie depuis le référentiel, pas de mémoire | 2026-08-31 | 9868 |
-| 246 | une phrase vérifiable dans un fichier engendré doit être vérifiée par le | 2026-08-31 | 9922 |
-| 247 | une formulation identique à tous les niveaux doit éveiller le soupçon. Le | 2026-08-31 | 9990 |
-| 248 | un contrôle neuf qui trouve beaucoup de fautes a d'abord tort. Six versions, | 2026-08-31 | 10056 |
-| 249 | un seuil de longueur doit être plus bas que le plus court des cas vrais | 2026-08-31 | 10059 |
-| 250 | la notion s'évalue ailleurs doit dire où. Sans le nom de la ressource, la | 2026-08-30 | 10192 |
-| 251 | une barre de navigation ne se recopie pas d'un dossier à l'autre. Un lien | 2026-08-30 | 10173 |
-| 252 | un dossier qui grandit met sa table en retard, pas en faute. Le jour où les | 2026-08-30 | 10195 |
-| 253 | un contrôle qui lit une page doit taire ce qu'un navigateur ne suit pas | 2026-08-30 | 10177 |
-| 254 | rattacher un code au mauvais support ne le couvre pas, cela cache un trou. Un | 2026-08-30 | 10136 |
-| 255 | un lien d'ancre morte ne mène pas ailleurs, il mène en haut de la bonne page | 2026-08-30 | 10237 |
-| 256 | ce qui est codé en dur dans un générateur devient faux dans tous les fichiers | 2026-08-30 | 10310 |
-| 257 | un fichier engendré qu'on modifie à la main cesse d'être engendré, et personne | 2026-08-30 | 10314 |
-| 258 | un trou de couverture qui résiste deux fois n'attend pas des questions, il | 2026-08-30 | 10274 |
-| 259 | un tableau de résultats qu'on ne peut pas relancer ne dit pas ça marche , il | 2026-08-30 | 10342 |
-| 261 | corriger l'occurrence qu'on a sous les yeux, c'est croire qu'il n'y en a | 2026-08-31 | 10390 |
-| 262 | une phrase ne s'arrête pas en fin de ligne, et un contrôle qui lit par lignes ne | 2026-08-31 | 10472 |
-| 263 | ce qui parle d'une ressource vit rarement dans son dossier ; un contrôle dont le | 2026-08-31 | 10480 |
-| 264 | un nombre qu'un document affirme sur lui-même est un champ, pas une phrase : il | 2026-08-31 | 10569 |
-| 265 | une fonction d'affichage appelée à l'initialisation ne doit rien enregistrer | 2026-08-31 | 10646 |
-| 266 | une dette se compte, une promesse fausse se refuse. Un contrôle qui traite les | 2026-08-31 | 10734 |
-| 267 | une file d'attente doit nommer ce qu'on peut réellement payer. Un relevé juste | 2026-08-31 | 10778 |
-| 268 | un pilote de test déclare ce qu'il ne pilote pas, et le verrouille. La | 2026-08-31 | 10833 |
-| 269 | un outil qui reconnaît les fichiers par leur extension doit connaître toutes | 2026-08-31 | 10865 |
-| 270 | Un test qui échoue accuse d'abord la page ; commence par vérifier qu'il sait la lire | 2026-08-31 | 11022 |
-| 271 | Un document qui décrit une ressource ne l'emploie pas | 2026-08-31 | 11090 |
-| 272 | Un fichier livré qu'aucun chemin n'atteint n'est pas livré | 2026-08-31 | 11201 |
-| 273 | Une liste d'exceptions doit être nommée, datée, et ne pouvoir que rétrécir | 2026-08-31 | 11258 |
-| 274 | Un pilote de test lit ce que la page publie : son source et son affichage | 2026-08-31 | 11413 |
-| 275 | Uniformiser ce qui n'a jamais été uniforme, c'est inventer une règle et la faire passer | 2026-08-31 | 11481 |
-| 276 | une suppression annoncée au passé dans un document n'est pas une | 2026-08-31 | 11558 |
-| 277 | un contrôle se trompe dans les deux sens, et le second ne fait aucun | 2026-08-31 | 11711 |
-| 278 | mesurer un texte, c'est mesurer une apparence ; il faut aussi mesurer ce | 2026-08-31 | 11716 |
-| 279 | une refonte perd ce qu'elle ne recopie pas, et le silence qui suit | 2026-09-02 | 11894 |
-| 280 | une garde qui interdit un genre entier pour empêcher un cas | 2026-09-02 | 11857 |
-| 281 | un matériel nommé n'est pas seulement un doute levé : c'est un domaine | 2026-09-02 | 12005 |
-| 282 | un élément n'est pas visible parce qu'il n'est pas caché : il l'est | 2026-09-02 | 12088 |
-| 283 | corriger un fichier engendré, c'est écrire dans le sable. La correction | 2026-09-02 | 12120 |
-| 284 | quand on explique pourquoi un chiffre restant n'est pas grave, il faut | 2026-09-02 | 12250 |
-| 285 | un correctif de couleur ne se valide pas au chiffre, il se regarde | 2026-09-02 | 12195 |
-| 286 | un correctif qui parcourt tous les descendants de X oublie X. La | 2026-09-02 | 12284 |
-| 287 | un SVG n'est pas du HTML : son <style> est du XML, ses sélecteurs | 2026-09-02 | 12353 |
-| 288 | une consigne ne réemploie pas un mot qu'elle n'a pas expliqué. Un mot | 2026-09-08 | 12424 |
-| 289 | un fichier nommé dans une page est un fichier qu'on peut prendre | 2026-09-08 | 12472 |
-| 290 | avant de corriger une page, demande-lui qui l'écrit. Un lexique, un | 2026-09-08 | 12565 |
-| 291 | un commentaire de bilan est une mesure, pas une phrase. 30 questions, | 2026-09-09 | 12653 |
-| 292 | un QCM se présente avec ses propres papiers. Titre, sous-titre, badges, | 2026-09-09 | 12782 |
-| 293 | un audit se vérifie à la ligne, puis se mesure sur tout le dépôt. Un | 2026-09-09 | 12762 |
-| 294 | une planche pour des 5e commence par ce qu'on mesure, et chaque principe | 2026-09-09 | 12834 |
-| 295 | un bouton mort ne fait pas de bruit : on l'écoute par la console. Un | 2026-09-09 | 12887 |
-| 296 | une maxime se relit là où elle atterrit. Un à retenir écrit pour | 2026-09-09 | 12943 |
-| 297 | un geste d'outil s'enseigne pour être refait seul, plus | 2026-09-10 | 13087 |
-| 298 | la page élève ne se lit pas comme un référentiel (3e, thème 2) | 15/09/2026 | 15306 |
-| 299 | un contrôle qui n'a rien vérifié est en panne, pas vert (_outils, thème 2) | 19/09/2026 | 15784 |
-| 300 | une question se lit pendant qu'on y répond (_outils, thème 2) | 20/09/2026 | 16457 |
-| 301 | le bilan clôt la séquence (_outils, thème 2) | 20/09/2026 | 16854 |
-| 302 | on parle À l'élève, jamais DE lui (thèmes 1-3, _outils) | 20/09/2026 | 17008 |
-| 303 | un lien se lit (thèmes 1-3, _outils) | 21/09/2026 | 18102 |
-| 304 | le bloc d'ouverture dit ce qui devrait être en place (thèmes 1-3, _outils) | 21/09/2026 | 18383 |
-| 305 | une page se lit sans Internet (_outils, journal, pages des trois thèmes) | 21/09/2026 | 18758 |
-| 306 | Une séquence suit un squelette unique, qui réunit les n°301, 302 et 304 | 22/09/2026 | 18947 |
-| 307 | la hiérarchie se voit avant de se lire (thèmes 1-3, _outils) | 27/09/2026 | 20559 |
-| 308 | un bloc ne se dessine pas, il se capture (thèmes 2-3, archive, _outils) | 18/10/2026 | 21980 |
-| 309 | l'élève lit le savoir, pas la fabrique (tous thèmes, index, _outils) | 21/10/2026 | 22375 |
-| 310 | les blocs disent ce qui est fait, les flèches disent ce qui circule (chaînes d'énergie) — reprise de la PR #485 | 21/10/2026 | 22593 |
-| 311 | à partir de la séance 2, l'élève voit sa séance, pas le décor (transversale, _outils) | 22/10/2026 | 22713 |
-| 312 | une unité se lit en toutes lettres (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 25/10/2026 | 24017 |
-| 313 | un sigle garde ses capitales — FAST, jamais fast (transversale : index, _outils, .claude/skills) | 25/10/2026 | 23970 |
-| 314 | une compétence numérique se lit en toutes lettres, à l'écran et au survol (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 26/10/2026 | 24457 |
-| 315 | tout schéma est premium (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 28/10/2026 | 25508 |
-| 316 | une synthèse élève se lit par un élève de 6e — le skill synthese-vulgarisee (transversale : thèmes 1, 2 et 3, .claude/skills) | 29/10/2026 | 25572 |
-| 317 | un cahier des charges à compléter se complète dans le tableau, par des menus déroulants (thème 1, ateliers) | 31/10/2026 | 27004 |
-| 318 | la bête à cornes a une seule forme, celle du modèle de Pascal (thème 1) | 04/11/2026 | 27445 |
-| 319 | une notion enseignée une année et utilisée plus tard est rappelée là où elle revient, par un exercice | 05/11/2026 | 27953 |
-| 320 | un exercice qui fait écrire et exécuter du Python le fait dans la page. L'éditeur intégré (code, | 05/11/2026 | 28003 |
-| 321 | le dépôt est sous CC BY-NC-SA 4.0 et chaque page le dit en pied (transversal : thèmes 1, 2 et 3, _outils, LICENSE.md) | 08/11/2026 | 29021 |
-| 322 | une page qui garde les réponses de l'élève dans le navigateur (1) sait les effacer | 10/11/2026 | 29627 |
-| 323 | la bonne réponse ne se devine pas à sa place ; contrôle | 10/11/2026 | 29632 |
-| 324 | Un banc de tests couvre les frontières et les conditions qui se croisent | 14/11/2026 | 30468 |
-| 325 | Une figure essentielle se lit sur un téléphone | 14/11/2026 | 30473 |
-| 326 | Une commande se comprend sans son pictogramme | 14/11/2026 | 30479 |
-| 327 | Le contraste se mesure contre le fond affiché | 14/11/2026 | 30484 |
-| 328 | La page dit vrai sur elle-même | 14/11/2026 | 30488 |
-| 329 | Une zone de travail : deux surfaces au plus, une action principale | 14/11/2026 | 30494 |
-| 330 | Une compétence de conception se prouve seul | 14/11/2026 | 30498 |
-| 331 | l'élève répond le schéma sous les yeux ; pilote Book Train ; controle_schema_sous_les_yeux.py | 15/11/2026 | 31280 |
-| 332 | la correction montre la production complète, telle que l'outil la rend ; Book Train : les deux chaînes sous les yeux, l'algorigramme et le d… | 15/11/2026 | 31434 |
+| 22 | dans toute séquence outillée, l'élève ne se contente ni de lire un | 2026-08-05 | 1283 |
+| 23 | La durée annoncée est un engagement, pas une décoration | 2026-08-08 | 1512 |
+| 24 | La preuve porte sur l'objet de la mission | 2026-08-08 | 1519 |
+| 25 | On ne certifie pas un dépannage sans panne inconnue | 2026-08-08 | 1524 |
+| 26 | Un diagnostic d'entrée avant toute séquence qui s'appuie sur l'année précédente | 2026-08-08 | 1530 |
+| 27 | Ce qui n'est vrai que chez nous se dit comme tel | 2026-08-08 | 1536 |
+| 28 | La compétence se prouve en situation ; le QCM, lui, entraîne | 2026-08-08 | 1544 |
+| 29 | La charge de lecture est un obstacle qu'on doit pouvoir retirer | 2026-08-08 | 1554 |
+| 30 | Le tableau de bord des tâches | 2026-08-08 | 1560 |
+| 31 | Toute production écrite exigée propose sa version étayée | 2026-08-08 | 1566 |
+| 32 | Le triptyque de capture : où cliquer → quoi faire → ce que j'observe | 2026-08-08 | 1572 |
+| 33 | Aérer : une idée, un bloc ; une liste, des lignes *(règle proposée par Pascal)* | 2026-08-08 | 1579 |
+| 34 | L'audit d'accessibilité passe avant la livraison | 2026-08-08 | 1587 |
+| 35 | Un code n'apparaît jamais seul | 08/08/2026 | 2247 |
+| 36 | On ne fait jamais passer une codification interne pour une nomenclature officielle | 08/08/2026 | 2253 |
+| 37 | L'interface montre des ressources pédagogiques, pas des fichiers | 08/08/2026 | 2264 |
+| 38 | Une seule source de vérité, un seul générateur | 08/08/2026 | 2273 |
+| 39 | Un compteur compte ce que son étiquette annonce | 08/08/2026 | 2279 |
+| 40 | Hors ligne d'abord | 08/08/2026 | 2290 |
+| 41 | L'index est tenu au même niveau que ce qu'il indexe | 08/08/2026 | 2297 |
+| 42 | la formulation d'une compétence se recopie, elle ne se reformule pas | 8 août 2026 | 2740 |
+| 43 | toute production demandée à l'élève a son corrigé, et ce corrigé arrive après | 8 août 2026 | 2784 |
+| 44 | aucun sigle, aucun bouton ne reste nu | 8 août 2026 | 2854 |
+| 45 | un entraînement s'ouvre sur ce qui a été fait | 8 août 2026 | 2869 |
+| 46 | Une estimation qui n'a pas ouvert le fichier n'est pas une estimation | 8 août 2026 | 3230 |
+| 47 | Le silence d'un outil n'est pas une preuve : tout contrôle déclare son périmètre | 8 août 2026 | 3244 |
+| 48 | Une donnée simulée est déterministe là où un corrigé s'appuie sur elle | 8 août 2026 | 3261 |
+| 49 | On teste ce qui est rendu, pas ce qui est écrit | 8 août 2026 | 3277 |
+| 50 | Devant un contrôle rouge, chercher lequel des deux a tort avant de corriger | 8 août 2026 | 3296 |
+| 51 | Le premier texte que l'élève lit n'est jamais vérifié par personne | 8 août 2026 | 3322 |
+| 52 | Une notion du programme se range dans les catégories du programme | 8 août 2026 | 3364 |
+| 53 | Une notion qui a une voisine se définit contre elle | 8 août 2026 | 3383 |
+| 54 | Un nombre établi ailleurs se calcule, il ne se recopie pas | 8 août 2026 | 3399 |
+| 55 | Un profil d'usager nomme une situation, pas une catégorie de personnes | 8 août 2026 | 3411 |
+| 56 | Un outil professionnel s'enseigne rattaché au mot du programme | 8 août 2026 | 3427 |
+| 57 | Une formule frappante doit rester vraie quand on la prend au mot | 8 août 2026 | 3443 |
+| 58 | Le réel n'est pas un bonus | 8 août 2026 | 3460 |
+| 59 | L'outil ne doit jamais devenir la compétence évaluée | 8 août 2026 | 3478 |
+| 60 | On ne coche un domaine que devant une production observable | 8 août 2026 | 3495 |
+| 61 | Une évaluation ne mesure qu'un construit à la fois | 8 août 2026 | 3506 |
+| 62 | Le concept prend le mot du programme, l'outil garde le nom du métier | 8 août 2026 | 3569 |
+| 63 | Ce que le programme impose nommément se produit, pas se mentionne | 8 août 2026 | 3588 |
+| 64 | Tout lot se situe sur la chaîne d'analyse | 8 août 2026 | 3604 |
+| 65 | Une notion traverse les niveaux en changeant de verbe, pas de sujet | 8 août 2026 | 3628 |
+| 66 | On n'écrit pas dans le dossier d'un autre, même pour l'améliorer | 8 août 2026 | 3661 |
+| 67 | Une consigne qui annonce une production sans offrir de champ n'est pas une consigne | 8 août 2026 | 3712 |
+| 68 | Quand un lot s'appuie sur une catastrophe humaine, il dit ce qu'il compare et ce qu'il ne compare pas | Audit global des trois thèmes — 8 août 2026 | 3944 |
+| 69 | On ne remet pas un colis sans avoir lu son étiquette | Lot 3e_C1.1 à C1.4 — refonte du 9 août 2026 | 4067 |
+| 70 | Une capture d'écran doit parler la langue du poste | 9 août 2026 | 4112 |
+| 71 | Un corrigé qui n'est pas écrit par le calcul qui le vérifie n'est pas un corrigé | 9 août 2026 | 4142 |
+| 72 | Un guidage sépare typographiquement ce qu'on FAIT de ce qu'on doit VOIR | 9 août 2026 | 4190 |
+| 73 | Le nom d'un bouton se cite tel qu'il est écrit, avec son icône à côté | 9 août 2026 | 4203 |
+| 74 | Avant de guider un geste imprécis, on autorise l'imprécision | 9 août 2026 | 4212 |
+| 75 | Toute valeur visible dans une capture est déclarée comme exemple | 9 août 2026 | 4223 |
+| 76 | L'aide décroît à mesure que le geste se répète | 9 août 2026 | 4231 |
+| 77 | À chaque palier, l'image du résultat attendu | 9 août 2026 | 4244 |
+| 78 | On enseigne à lire l'état du logiciel, pas seulement à cliquer | 9 août 2026 | 4254 |
+| 79 | Le premier geste d'un TP est un geste de rangement | 9 août 2026 | 4264 |
+| 80 | Le rituel d'enregistrement se répète à chaque palier, avec son icône | 9 août 2026 | 4272 |
+| 81 | Un TP de prise en main ne pose aucune question de cours | 9 août 2026 | 4277 |
+| 82 | Un TP long se termine par une récompense visuelle gratuite | 9 août 2026 | 4287 |
+| 83 | Une ressource partagée doit être atteignable depuis chaque code qu'elle sert | 9 août 2026 | 4307 |
+| 84 | On vérifie avant de demander | 9 août 2026 | 4334 |
+| 85 | Un élève doit pouvoir dessiner l'objet avant qu'on lui en donne le nom | 9 août 2026 | 4355 |
+| 86 | Un bonus sans corrigé n'est pas un bonus, c'est un devoir non rendu | 9 août 2026 | 4395 |
+| 87 | LA CLÉ DE VOÛTE : toute séance qui s'appuie sur un prérequis s'ouvre par un rappel de ce que l'élève a déjà fait | 9 août 2026 | 4416 |
+| 88 | une page se juge aussi sur ce qu'on peut en faire quand on y est arrivé | 10 août 2026 | 4521 |
+| 89 | un nombre sans son unité n'est pas une mesure | 11 août 2026 | 4777 |
+| 90 | un rituel qui demande un geste impossible fabrique du doute | 11 août 2026 | 4818 |
+| 91 | quand une affirmation surprend, donner le moyen de la vérifier | 11 août 2026 | 4859 |
+| 92 | une image qu'on ne peut pas agrandir est une image qu'on ne peut pas lire | 11 août 2026 | 4898 |
+| 93 | un TP ne suppose acquis aucun GESTE d'outil | 11 août 2026 | 4940 |
+| 94 | une capture d'écran vient du vrai logiciel, exécuté sur le poste | 19 août 2026 | 5045 |
+| 95 | une règle d'or non harmonisée n'est pas une règle, c'est un vœu | 21 août 2026 | 5311 |
+| 96 | une correction est exhaustive, même quand l'élève a tout juste | 21 août 2026 | 5346 |
+| 97 | une correction se met en page comme une démonstration de mathématiques | 21 août 2026 | 5362 |
+| 98 | les options d'un choix se lisent en colonne, jamais en ligne | 21 août 2026 | 5376 |
+| 99 | une aide qui donne le raisonnement ouvre sur un exercice jumeau | 21 août 2026 | 5387 |
+| 100 | un dispositif intégré s'annonce par un titre qui le nomme | 21 août 2026 | 5403 |
+| 101 | chaque séance se termine par un bouton qui mène à la suivante | 21 août 2026 | 5416 |
+| 102 | toute page élève s'imprime en document propre, sans fond sombre | 21 août 2026 | 5424 |
+| 103 | les blocs de fin ferment la page, et rien ne les suit | 21 août 2026 | 5438 |
+| 104 | un code de compétence s'écrit toujours avec son niveau | 21 août 2026 | 5449 |
+| 105 | la formulation d'une compétence est celle du BO, au mot près, partout | 21 août 2026 | 5464 |
+| 106 | le code annoncé doit correspondre au VERBE réellement travaillé | 21 août 2026 | 5476 |
+| 107 | un nom propre du récit s'explique une fois, puis ne change plus | 21 août 2026 | 5491 |
+| 108 | l'outil est nommé avec sa modalité exacte, et ce qui s'ouvre est ce qui est annoncé | 21 août 2026 | 5503 |
+| 109 | tout nombre calculable est recalculé, et le calcul est testé | 21 août 2026 | 5519 |
+| 110 | un exemple filé raconte une seule histoire, du début à la fin | 21 août 2026 | 5537 |
+| 111 | fiction déclarée, chiffre sourcé | 21 août 2026 | 5550 |
+| 112 | le statut de chaque ressource est écrit | 21 août 2026 | 5564 |
+| 113 | réaliser un programme exige une trace du programme réalisé | 21 août 2026 | 5577 |
+| 114 | en 3e, l'élève conçoit au moins une fois sans squelette | 21 août 2026 | 5590 |
+| 115 | on fait observer le problème avant d'en expliquer la solution | 21 août 2026 | 5603 |
+| 116 | une séquence trop dense se découpe en pages reliées, sans rien perdre | 21 août 2026 | 5615 |
+| 117 | un alt court, une description longue à côté | 21 août 2026 | 5642 |
+| 118 | socle accessible minimal, sur toute page élève | 21 août 2026 | 5660 |
+| 119 | jamais la couleur seule, jamais l'animation seule | 21 août 2026 | 5672 |
+| 120 | la couleur d'une notion est constante dans toute la séquence | 21 août 2026 | 5685 |
+| 121 | une capture montre un geste nécessaire | 21 août 2026 | 5698 |
+| 122 | les trois façons de vivre la séquence sont trois parcours, pas trois paragraphes | 21 août 2026 | 5710 |
+| 123 | les fonctions techniques des deux chaînes sont nommées, complètes, en majuscules | 21 août 2026 | 5728 |
+| 124 | la matrice de couverture a des colonnes normalisées | 21 août 2026 | 5743 |
+| 125 | un distracteur est plausible, et il est réfuté | 21 août 2026 | 5754 |
+| 126 | distinguer le domaine contextualisé du domaine évalué | 21 août 2026 | 5768 |
+| 127 | une capture ne se retouche pas ; l'écart s'explique | 21 août 2026 | 5936 |
+| 128 | entre un texte et une capture, c'est le texte qui plie | 21 août 2026 | 5953 |
+| 129 | changer un seuil, c'est casser tout ce qui le franchissait | 21 août 2026 | 5970 |
+| 130 | un découpage se prouve sans perte, avant d'être livré | 21 août 2026 | 5985 |
+| 131 | la flèche d'ORDRE atterrit quelque part, et on dit où | 21 août 2026 | 6005 |
+| 132 | les données d'exercice vieillissent comme le code, sans compilateur | 21 août 2026 | 6023 |
+| 133 | le contrôle qui compare mot à mot est le seul qui voie les erreurs de niveau | 21 août 2026 | 6118 |
+| 134 | un verrou expérientiel se mesure sur le geste, pas sur le compteur | 21 août 2026 | 6137 |
+| 135 | on habille l'élément, pas seulement la classe | 21 août 2026 | 6156 |
+| 136 | un dispositif est installé quand son effet est mesuré, pas quand ses commandes sont posées | 21 août 2026 | 6232 |
+| 137 | un QCM se mesure aussi par la POSITION de ses bonnes réponses | 21 août 2026 | 6418 |
+| 138 | une ressource qui se nomme elle-même l'emporte sur son nom de fichier | 21 août 2026 | 6670 |
+| 139 | une réfutation écarte une proposition DANS LE CAS ÉTUDIÉ ; elle n'énonce pas une loi | 21 août 2026 | 6768 |
+| 140 | ce qu'on refuse de changer doit être expliqué à l'élève, pas défendu au relecteur | 21 août 2026 | 6800 |
+| 141 | une validation ne vaut que pour le protocole exécuté, et le dire fait partie de la leçon | 21 août 2026 | 6832 |
+| 142 | un test discriminant ne fait varier qu'une seule chose | 21 août 2026 | 6858 |
+| 143 | un outil qui ne sait pas juger doit au moins empêcher de dériver | 21 août 2026 | 6881 |
+| 144 | la bonne réponse ne doit pas être la plus longue | 21 août 2026 | 6949 |
+| 145 | un contre-exemple doit être vrai ET rencontrable | 21 août 2026 | 7069 |
+| 146 | un outil de mesure déclare ce qu'il n'a pas su lire | 21 août 2026 | 7101 |
+| 147 | une règle d'or naît sur un lot, elle s'adopte après mesure sur l'ensemble | 21 août 2026 | 7123 |
+| 148 | le meilleur distracteur est vrai, mais hors sujet | 21 août 2026 | 7143 |
+| 149 | un outil qui réécrit prouve d'abord qu'il sait ne rien changer | 21 août 2026 | 7177 |
+| 150 | tout chiffre d'un attendu dit d'où il vient | 21 août 2026 | 7211 |
+| 151 | la correction est lue par ceux qui ont juste | 21 août 2026 | 7241 |
+| 152 | deux questions voisines qui se contredisent : défaut, ou leçon, jamais hasard | 21 août 2026 | 7266 |
+| 153 | une branche préparée hier se rebase sur le main d'aujourd'hui, ou elle efface le travail d'hier | 21 août 2026 | 7298 |
+| 154 | un indicateur qui crie pour un caractère apprend à ne plus l'écouter | 21 août 2026 | 7322 |
+| 155 | compléter une banque par une boucle, c'est mentir sur le dénominateur | 21 août 2026 | 7343 |
+| 167 | vérifier avant de corriger, y compris quand l'auditeur a raison neuf fois sur dix | 21 août 2026 | 7454 |
+| 168 | une corrélation présentée comme une explication est l'erreur la plus coûteuse qu'un cours puisse contenir | 21 août 2026 | 7466 |
+| 169 | une activité qui repose sur un fichier absent n'est pas une activité | 21 août 2026 | 7491 |
+| 170 | un dénominateur figé finit toujours par mentir | 21 août 2026 | 7512 |
+| 171 | on n'enseigne pas à un élève qu'il est le maillon faible | 21 août 2026 | 7530 |
+| 172 | deux audits qui divergent désignent la frontière entre le vérifiable et le discutable | 21 août 2026 | 7553 |
+| 173 | un défaut trouvé une fois se cherche partout, tout de suite | 21 août 2026 | 7593 |
+| 174 | une animation ne se justifie que si son sujet change dans le temps. Un schéma | 2026-08-28 | 7812 |
+| 175 | une animation qui tourne toute seule est un spectacle. Celle que l'élève déclenche | 2026-08-28 | 7814 |
+| 176 | l'état final d'une animation doit être l'image complète. Un élève qui arrive en | 2026-08-28 | 7816 |
+| 177 | une animation qui montre la réponse remplace le travail au lieu de le préparer | 2026-08-28 | 7818 |
+| 178 | rien d'essentiel ne repose sur le mouvement seul : ni la consigne, ni la donnée, ni | 2026-08-28 | 7819 |
+| 179 | une ressource qui vit hors du dépôt porte toujours son repli imprimé. Sans lui, | 2026-08-28 | 7695 |
+| 180 | un lien externe porte la date de sa dernière vérification, et cette date s'affiche | 2026-08-28 | 7697 |
+| 181 | ce que je ne peux pas vérifier moi-même, je ne le livre pas rempli : je livre | 2026-08-28 | 7699 |
+| 182 | on ne code pas ce qui se filme, et on ne filme pas ce qui se compare. La vidéo | 2026-08-28 | 7701 |
+| 183 | un aperçu ne fabrique pas de faux contrôle. Un bouton qui ne mène nulle part apprend | 2026-08-28 | 7821 |
+| 184 | un indicateur bâti sur une convention de nommage mesure la conformité à la | 2026-08-28 | 7740 |
+| 185 | chercher un mot, ce n'est pas trouver une situation. À deux dans un référentiel | 2026-08-28 | 7744 |
+| 186 | on ne pose pas un dispositif là où il ne sert pas. Dix séquences du Thème 1 se font | 2026-08-28 | 7748 |
+| 187 | une note qui compte quelque chose se calcule. Les trois zones de réponse sont | 2026-08-28 | 7751 |
+| 188 | une page d'élève ne s'arrête pas pour parler. Pas de boîte modale : un message | 2026-08-28 | 7829 |
+| 189 | une règle qui n'est pas écrite dans le dépôt n'existe pas. Le journal est la seule | 2026-08-28 | 7832 |
+| 190 | un statut qu'aucun contrôle ne peut retirer n'est pas un statut, c'est une | 2026-08-28 | 7910 |
+| 191 | un audit est une production, pas un verdict. Chaque affirmation vérifiable se | 2026-08-28 | 7913 |
+| 192 | un correctif posé contre un défaut que la page a déjà traité coûte plus cher que | 2026-08-28 | 7916 |
+| 193 | chercher un défaut empêche de voir une absence. Trois lecteurs ont calculé les | 2026-08-28 | 7919 |
+| 194 | un outil de mesure se teste d'abord sur un cas dont on connaît déjà la réponse | 2026-08-28 | 7969 |
+| 195 | quand une consigne courte peut se lire dans les deux sens et que l'action, elle, | 2026-08-28 | 8015 |
+| 196 | on ne juge pas un lot sur ce que son dossier ne contient pas : le dossier dit ce | 2026-08-28 | 8063 |
+| 197 | l'auteur d'un contrôle est le premier à devoir le respecter. Créer la pièce qui | 2026-08-28 | 8067 |
+| 198 | dans un QCM, la bonne réponse ne doit pas se reconnaître sans lire la question | 2026-08-28 | 8128 |
+| 199 | corriger un biais en l'inversant, ce n'est pas le corriger. Après la plus | 2026-08-28 | 8131 |
+| 200 | un contrôle qui n'existe pas laisse passer un défaut dans tout ce qu'on a produit | 2026-08-28 | 8134 |
+| 201 | le même défaut n'appelle pas le même geste. Étoffer un distracteur bâclé, raccourcir | 2026-08-28 | 8185 |
+| 202 | un QCM peut mobiliser une compétence sans l'évaluer. En dessous de cinq questions, | 2026-08-28 | 8187 |
+| 203 | avant d'écrire qu'un indicateur est faux, lire ce que le fichier dit de lui-même | 2026-08-29 | 8247 |
+| 204 | un outil validé sur un thème n'est pas validé. Le vocabulaire change d'un thème à | 2026-08-29 | 8316 |
+| 205 | une ressource que rien ne désigne n'existe pas pour l'élève. Produire le fichier | 2026-08-29 | 8319 |
+| 206 | un outil qui sert trois thèmes n'appartient à aucun. Il vit dans _outils/, en un | 2026-08-29 | 8371 |
+| 207 | une source sérieuse et un titre qui colle ne remplacent pas un visionnage. On peut | 2026-08-29 | 8425 |
+| 208 | avant de créer ce qu'un audit déclare manquant, chercher qui le fait déjà. Un | 2026-08-29 | 8474 |
+| 209 | quand une ressource extérieure manque, construire l'instrument plutôt que d'attendre | 2026-08-29 | 8536 |
+| 210 | pour évaluer un verbe comme proposer , il faut rendre l'erreur mesurable | 2026-08-29 | 8668 |
+| 211 | appliquer une règle d'or à une seule page, c'est l'avoir écrite, pas l'avoir | 2026-08-29 | 8671 |
+| 212 | un dépôt local qu'on ne met jamais à jour finit par ne plus pouvoir recevoir ce | 2026-08-29 | 8674 |
+| 213 | un instrument qui se contente d'afficher n'apprend rien. Ce qui fait la découverte, | 2026-08-29 | 8775 |
+| 214 | devant un manque de ressource, la première question n'est pas comment en avoir | 2026-08-29 | 8778 |
+| 215 | quand une consigne interne impose des éléments sans objet pour le travail en cours, | 2026-08-29 | 8781 |
+| 216 | un test qui affirme qu'il ne se passe rien doit passer par les chemins où quelque | 2026-08-29 | 8882 |
+| 217 | un outil qui pose une fonction dans une page doit vérifier qu'elle existe partout où | 2026-08-29 | 8884 |
+| 218 | un instrument de mesure qui se trompe en moins est plus dangereux qu'un qui se | 2026-08-30 | 8969 |
+| 219 | un contrôle doit distinguer ce qu'il a réparé de ce qu'il n'a jamais touché | 2026-08-30 | 8972 |
+| 220 | un instrument ne s'écrit qu'une fois dans une page. Le répéter à chaque | 2026-08-30 | 9070 |
+| 221 | ce qui enregistre ne tourne jamais avant ce qui restaure. Une mise à jour | 2026-08-30 | 9073 |
+| 222 | quand un même code se décline en trois intitulés ( fournis , manquants , | 2026-08-30 | 9076 |
+| 223 | une mutualisation qui renvoie un niveau vers le niveau au-dessus inverse la | 2026-08-30 | 9165 |
+| 224 | deux compteurs qui bougent séparément séparent deux questions qu'on confond | 2026-08-30 | 9168 |
+| 225 | un test qui ne vérifie que le départ et l'arrivée ne prouve rien du chemin | 2026-08-30 | 9172 |
+| 226 | un verrou qu'ouvre l'état initial n'est pas un verrou. Un drapeau expérientiel | 2026-08-31 | 9302 |
+| 227 | le nombre de décimales n'est pas une préférence d'écriture. C'est ce qui décide | 2026-08-31 | 9306 |
+| 228 | une même mesure sous deux en-têtes différents est pire qu'une mesure absente | 2026-08-31 | 9309 |
+| 229 | une matrice s'associe par nom, jamais par position. Une liste positionnelle | 2026-08-31 | 9312 |
+| 230 | le chiffre juste et la comparaison juste sont deux choses. Tous les nombres | 2026-08-31 | 9315 |
+| 231 | ne jamais lancer une commande git qui écrit à travers le pont Linux. La règle | 2026-08-31 | 9319 |
+| 232 | quand deux niveaux portent la même formulation officielle, le geste ne se lit | 2026-08-31 | 9430 |
+| 233 | un instrument doit dire ce que le texte annonce, ligne par ligne. Trois cotes | 2026-08-31 | 9434 |
+| 234 | un lot voisin est une source de vérité, pas un décor. Reprendre une pièce déjà | 2026-08-31 | 9438 |
+| 235 | une mesure fausse VERS LE HAUT est aussi une mesure fausse. Les 105 min lues | 2026-08-31 | 9442 |
+| 236 | un chemin qu'on ne peut pas cliquer n'est jamais vérifié. Écrire une référence | 2026-08-31 | 9495 |
+| 237 | compter les pièces n'est pas vérifier la couverture. Un lot peut porter ses six | 2026-08-31 | 9557 |
+| 238 | la preuve de couverture est une ligne, pas un dossier. Elle s'écrit soit dans | 2026-08-31 | 9561 |
+| 239 | un diagnostic qui compte ses propres traces ne diagnostique rien. L'outil de | 2026-08-31 | 9661 |
+| 240 | un seuil fixe d'évaluabilité punit la mutualisation. Cinq questions par code | 2026-08-31 | 9665 |
+| 241 | pas couvert et couvert sous le seuil ne sont pas la même phrase. Se | 2026-08-31 | 9670 |
+| 242 | un instrument ne prouve une absence que là où il a regardé. Avant de conclure | 2026-08-31 | 9747 |
+| 243 | une charge d'essai identique pour tous peut être injuste sans être fausse. Un | 2026-08-31 | 9862 |
+| 244 | un coefficient de sécurité sans sa limite n'est pas un nombre. Le même bois, la | 2026-08-31 | 9866 |
+| 245 | une formulation recopiée se recopie depuis le référentiel, pas de mémoire | 2026-08-31 | 9869 |
+| 246 | une phrase vérifiable dans un fichier engendré doit être vérifiée par le | 2026-08-31 | 9923 |
+| 247 | une formulation identique à tous les niveaux doit éveiller le soupçon. Le | 2026-08-31 | 9991 |
+| 248 | un contrôle neuf qui trouve beaucoup de fautes a d'abord tort. Six versions, | 2026-08-31 | 10057 |
+| 249 | un seuil de longueur doit être plus bas que le plus court des cas vrais | 2026-08-31 | 10060 |
+| 250 | la notion s'évalue ailleurs doit dire où. Sans le nom de la ressource, la | 2026-08-30 | 10193 |
+| 251 | une barre de navigation ne se recopie pas d'un dossier à l'autre. Un lien | 2026-08-30 | 10174 |
+| 252 | un dossier qui grandit met sa table en retard, pas en faute. Le jour où les | 2026-08-30 | 10196 |
+| 253 | un contrôle qui lit une page doit taire ce qu'un navigateur ne suit pas | 2026-08-30 | 10178 |
+| 254 | rattacher un code au mauvais support ne le couvre pas, cela cache un trou. Un | 2026-08-30 | 10137 |
+| 255 | un lien d'ancre morte ne mène pas ailleurs, il mène en haut de la bonne page | 2026-08-30 | 10238 |
+| 256 | ce qui est codé en dur dans un générateur devient faux dans tous les fichiers | 2026-08-30 | 10311 |
+| 257 | un fichier engendré qu'on modifie à la main cesse d'être engendré, et personne | 2026-08-30 | 10315 |
+| 258 | un trou de couverture qui résiste deux fois n'attend pas des questions, il | 2026-08-30 | 10275 |
+| 259 | un tableau de résultats qu'on ne peut pas relancer ne dit pas ça marche , il | 2026-08-30 | 10343 |
+| 261 | corriger l'occurrence qu'on a sous les yeux, c'est croire qu'il n'y en a | 2026-08-31 | 10391 |
+| 262 | une phrase ne s'arrête pas en fin de ligne, et un contrôle qui lit par lignes ne | 2026-08-31 | 10473 |
+| 263 | ce qui parle d'une ressource vit rarement dans son dossier ; un contrôle dont le | 2026-08-31 | 10481 |
+| 264 | un nombre qu'un document affirme sur lui-même est un champ, pas une phrase : il | 2026-08-31 | 10570 |
+| 265 | une fonction d'affichage appelée à l'initialisation ne doit rien enregistrer | 2026-08-31 | 10647 |
+| 266 | une dette se compte, une promesse fausse se refuse. Un contrôle qui traite les | 2026-08-31 | 10735 |
+| 267 | une file d'attente doit nommer ce qu'on peut réellement payer. Un relevé juste | 2026-08-31 | 10779 |
+| 268 | un pilote de test déclare ce qu'il ne pilote pas, et le verrouille. La | 2026-08-31 | 10834 |
+| 269 | un outil qui reconnaît les fichiers par leur extension doit connaître toutes | 2026-08-31 | 10866 |
+| 270 | Un test qui échoue accuse d'abord la page ; commence par vérifier qu'il sait la lire | 2026-08-31 | 11023 |
+| 271 | Un document qui décrit une ressource ne l'emploie pas | 2026-08-31 | 11091 |
+| 272 | Un fichier livré qu'aucun chemin n'atteint n'est pas livré | 2026-08-31 | 11202 |
+| 273 | Une liste d'exceptions doit être nommée, datée, et ne pouvoir que rétrécir | 2026-08-31 | 11259 |
+| 274 | Un pilote de test lit ce que la page publie : son source et son affichage | 2026-08-31 | 11414 |
+| 275 | Uniformiser ce qui n'a jamais été uniforme, c'est inventer une règle et la faire passer | 2026-08-31 | 11482 |
+| 276 | une suppression annoncée au passé dans un document n'est pas une | 2026-08-31 | 11559 |
+| 277 | un contrôle se trompe dans les deux sens, et le second ne fait aucun | 2026-08-31 | 11712 |
+| 278 | mesurer un texte, c'est mesurer une apparence ; il faut aussi mesurer ce | 2026-08-31 | 11717 |
+| 279 | une refonte perd ce qu'elle ne recopie pas, et le silence qui suit | 2026-09-02 | 11895 |
+| 280 | une garde qui interdit un genre entier pour empêcher un cas | 2026-09-02 | 11858 |
+| 281 | un matériel nommé n'est pas seulement un doute levé : c'est un domaine | 2026-09-02 | 12006 |
+| 282 | un élément n'est pas visible parce qu'il n'est pas caché : il l'est | 2026-09-02 | 12089 |
+| 283 | corriger un fichier engendré, c'est écrire dans le sable. La correction | 2026-09-02 | 12121 |
+| 284 | quand on explique pourquoi un chiffre restant n'est pas grave, il faut | 2026-09-02 | 12251 |
+| 285 | un correctif de couleur ne se valide pas au chiffre, il se regarde | 2026-09-02 | 12196 |
+| 286 | un correctif qui parcourt tous les descendants de X oublie X. La | 2026-09-02 | 12285 |
+| 287 | un SVG n'est pas du HTML : son <style> est du XML, ses sélecteurs | 2026-09-02 | 12354 |
+| 288 | une consigne ne réemploie pas un mot qu'elle n'a pas expliqué. Un mot | 2026-09-08 | 12425 |
+| 289 | un fichier nommé dans une page est un fichier qu'on peut prendre | 2026-09-08 | 12473 |
+| 290 | avant de corriger une page, demande-lui qui l'écrit. Un lexique, un | 2026-09-08 | 12566 |
+| 291 | un commentaire de bilan est une mesure, pas une phrase. 30 questions, | 2026-09-09 | 12654 |
+| 292 | un QCM se présente avec ses propres papiers. Titre, sous-titre, badges, | 2026-09-09 | 12783 |
+| 293 | un audit se vérifie à la ligne, puis se mesure sur tout le dépôt. Un | 2026-09-09 | 12763 |
+| 294 | une planche pour des 5e commence par ce qu'on mesure, et chaque principe | 2026-09-09 | 12835 |
+| 295 | un bouton mort ne fait pas de bruit : on l'écoute par la console. Un | 2026-09-09 | 12888 |
+| 296 | une maxime se relit là où elle atterrit. Un à retenir écrit pour | 2026-09-09 | 12944 |
+| 297 | un geste d'outil s'enseigne pour être refait seul, plus | 2026-09-10 | 13088 |
+| 298 | la page élève ne se lit pas comme un référentiel (3e, thème 2) | 15/09/2026 | 15307 |
+| 299 | un contrôle qui n'a rien vérifié est en panne, pas vert (_outils, thème 2) | 19/09/2026 | 15785 |
+| 300 | une question se lit pendant qu'on y répond (_outils, thème 2) | 20/09/2026 | 16458 |
+| 301 | le bilan clôt la séquence (_outils, thème 2) | 20/09/2026 | 16855 |
+| 302 | on parle À l'élève, jamais DE lui (thèmes 1-3, _outils) | 20/09/2026 | 17009 |
+| 303 | un lien se lit (thèmes 1-3, _outils) | 21/09/2026 | 18103 |
+| 304 | le bloc d'ouverture dit ce qui devrait être en place (thèmes 1-3, _outils) | 21/09/2026 | 18384 |
+| 305 | une page se lit sans Internet (_outils, journal, pages des trois thèmes) | 21/09/2026 | 18759 |
+| 306 | Une séquence suit un squelette unique, qui réunit les n°301, 302 et 304 | 22/09/2026 | 18948 |
+| 307 | la hiérarchie se voit avant de se lire (thèmes 1-3, _outils) | 27/09/2026 | 20560 |
+| 308 | un bloc ne se dessine pas, il se capture (thèmes 2-3, archive, _outils) | 18/10/2026 | 21981 |
+| 309 | l'élève lit le savoir, pas la fabrique (tous thèmes, index, _outils) | 21/10/2026 | 22376 |
+| 310 | les blocs disent ce qui est fait, les flèches disent ce qui circule (chaînes d'énergie) — reprise de la PR #485 | 21/10/2026 | 22594 |
+| 311 | à partir de la séance 2, l'élève voit sa séance, pas le décor (transversale, _outils) | 22/10/2026 | 22714 |
+| 312 | une unité se lit en toutes lettres (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 25/10/2026 | 24018 |
+| 313 | un sigle garde ses capitales — FAST, jamais fast (transversale : index, _outils, .claude/skills) | 25/10/2026 | 23971 |
+| 314 | une compétence numérique se lit en toutes lettres, à l'écran et au survol (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 26/10/2026 | 24458 |
+| 315 | tout schéma est premium (transversale : thèmes 1, 2 et 3, _outils, .claude/skills) | 28/10/2026 | 25509 |
+| 316 | une synthèse élève se lit par un élève de 6e — le skill synthese-vulgarisee (transversale : thèmes 1, 2 et 3, .claude/skills) | 29/10/2026 | 25573 |
+| 317 | un cahier des charges à compléter se complète dans le tableau, par des menus déroulants (thème 1, ateliers) | 31/10/2026 | 27005 |
+| 318 | la bête à cornes a une seule forme, celle du modèle de Pascal (thème 1) | 04/11/2026 | 27446 |
+| 319 | une notion enseignée une année et utilisée plus tard est rappelée là où elle revient, par un exercice | 05/11/2026 | 27954 |
+| 320 | un exercice qui fait écrire et exécuter du Python le fait dans la page. L'éditeur intégré (code, | 05/11/2026 | 28004 |
+| 321 | le dépôt est sous CC BY-NC-SA 4.0 et chaque page le dit en pied (transversal : thèmes 1, 2 et 3, _outils, LICENSE.md) | 08/11/2026 | 29022 |
+| 322 | une page qui garde les réponses de l'élève dans le navigateur (1) sait les effacer | 10/11/2026 | 29628 |
+| 323 | la bonne réponse ne se devine pas à sa place ; contrôle | 10/11/2026 | 29633 |
+| 324 | Un banc de tests couvre les frontières et les conditions qui se croisent | 14/11/2026 | 30469 |
+| 325 | Une figure essentielle se lit sur un téléphone | 14/11/2026 | 30474 |
+| 326 | Une commande se comprend sans son pictogramme | 14/11/2026 | 30480 |
+| 327 | Le contraste se mesure contre le fond affiché | 14/11/2026 | 30485 |
+| 328 | La page dit vrai sur elle-même | 14/11/2026 | 30489 |
+| 329 | Une zone de travail : deux surfaces au plus, une action principale | 14/11/2026 | 30495 |
+| 330 | Une compétence de conception se prouve seul | 14/11/2026 | 30499 |
+| 331 | l'élève répond le schéma sous les yeux ; pilote Book Train ; controle_schema_sous_les_yeux.py | 15/11/2026 | 31281 |
+| 332 | la correction montre la production complète, telle que l'outil la rend ; Book Train : les deux chaînes sous les yeux, l'algorigramme et le d… | 15/11/2026 | 31435 |
 | 333 | Une réussite affichée prouve la production réelle | registre de tête | 27 |
 | 334 | Une règle enseignée est juste dans toute sa portée | registre de tête | 28 |
-| 335 | une consigne par question, une à la fois ; 3e_C9.1 et 4e_C9.1 à la hauteur du Book Train (n°331, n°332, n°335), 5e_C9.1 réécrit ; en mission… | 15/11/2026 | 31627 |
-| 336 | la correction se voit ; quand la réponse se dessine, elle montre le dessin | 16/11/2026 | 32104 |
+| 335 | une consigne par question, une à la fois ; 3e_C9.1 et 4e_C9.1 à la hauteur du Book Train (n°331, n°332, n°335), 5e_C9.1 réécrit ; en mission… | 15/11/2026 | 31628 |
+| 336 | la correction se voit ; quand la réponse se dessine, elle montre le dessin | 16/11/2026 | 32105 |
 | 337 | Avant de commencer, trois lignes : ce que tu vas apprendre, ce que tu dois savoir faire, comment réussir | registre de tête | 29 |
 | 338 | Un même attendu se dit avec les mêmes nombres et les mêmes mots partout | registre de tête | 30 |
 | 339 | Un QCM aide avant de corriger : indice, règle, correction ; et il fait réviser les pièges | registre de tête | 31 |
@@ -389,3 +389,4 @@ n°156, n°157, n°158, n°159, n°160, n°161, n°162, n°163, n°164, n°165, 
 | 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | registre de tête | 75 |
 | 384 | Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau | registre de tête | 76 |
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | registre de tête | 77 |
+| 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | registre de tête | 78 |

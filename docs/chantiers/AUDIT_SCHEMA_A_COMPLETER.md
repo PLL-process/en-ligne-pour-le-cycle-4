@@ -1,0 +1,49 @@
+# Audit d'application de la clé de voûte 10 — Le schéma est la question, le jumeau la met à l'essai
+
+**Décision de Pascal, 10 décembre 2026 · règle d'or n°386.** Outil : `_outils/schema_a_completer/` ; contrôle :
+`_outils/controle_schema_a_completer.py` ; banc : `_outils/schema_a_completer/banc_schema.mjs` ; skill
+`schema-a-completer`. Ce registre suit le précédent (`AUDIT_ALGORIGRAMMES_AU_PIED_DE_LA_CONSIGNE.md`, n°385), qui
+fixait **où** est le schéma ; celui-ci suit **comment** l'élève y travaille.
+
+## Méthode de l'inventaire (10/12/2026, `main` à `96062479`)
+
+- Toutes les pages HTML du site hors archives, outils et documents : 96 pages nomment un algorigramme ou un FAST dans
+  ce que lit l'élève (scripts et styles retirés). Les synthèses, lexiques, index et repères ne font pas travailler
+  l'élève dans un schéma : écartés. Restent **44 pages d'activités** et **8 QCM**.
+- Pour chaque page : un exercice qui fait **compléter** un FAST ou un algorigramme (cases à remplir), ou qui le fait
+  seulement **lire** (document) ; sa forme actuelle (boutons sous le dessin, cases « miroir » du kit, `<select>` dans
+  les cases, fenêtre modale) ; qui la tient sur `relais` (`CHANTIERS_EN_COURS.md`).
+- Trois pages font déjà travailler dans le dessin avec un essai, comme l'atelier montré par Pascal, mais par une
+  **fenêtre modale** (`<dialog>` ouvert par `showModal`, contraire à la n°188) : elles passent au moteur commun.
+
+## Les vagues
+
+| Vague | Pages | Ce qui change | État |
+|---|---|---|---|
+| 0 | `_outils/schema_a_completer/` | le moteur, son exemple (le lampadaire et son jumeau 3D), son banc, son contrôle ; la règle n°386 ; le skill | en cours (cette PR) |
+| 1 — FAST | thème 1 : `ateliers-representations/fast/atelier_5e_fast.html` (ex. 2), `atelier_4e_fast.html` (ex. 5), `cahiers/cahier_5e_representations.html`, `cahier_4e_representations.html` ; thème 2 : `5e_C4.1` (séance 6, l'exercice incrusté) | le générateur du thème 1 (`moteur.py`, `figures.py`) pose `data-sac` « miroir » autour de tout exercice FAST à cases, avec « Lire mon FAST » ; l'incrustation s'allège (introduction qui redisait la consigne, note de l'atelier rangée dans le cours) | à faire |
+| 2 — modales | thème 2 : `4e_C6.1` (jardin, activité 2a), `4e_C6.2/tp_algorigrammes_domotique.html`, `3e_C6.2/atelier_toulouse_algorigrammes.html` | la palette modale devient la réserve du moteur ; l'essai devient le banc commun, à côté d'un jumeau | à faire |
+| 3 — algorigrammes à cases | thème 2 : `4e_C4.1` Book Train (3.2), `3e_C6.2` entraînement DNB et auto-test (3), `3e_C6.1` alerte, `3e_C5.1` SOS station ; thème 1 : `3e_C2.1` Pékin (3) | les cases du dessin deviennent les cases du moteur ; banc et jumeau quand l'activité a un cahier des charges chiffré | à examiner exercice par exercice |
+| tenu | `5e_C6.1` activité 2 (algorigramme du lampadaire) | — | **tenu par « Lampadaire Pascal (08/12) »** : posé après sa fin |
+| tenu | thème 3 : `5e_C7.1`, `3e_C7.1` (FAST incrusté), `4e_C7.1` (FAST incrusté, ex. 5), `4e_C9.1`, `3e_C9.2` (stations 1, 2, 4 et intégrale), `4e_C8.1`, `3e_C9.1` | — | **tenu par « Correcteur du thème 3 (10/12) »** : posé après sa fin (le générateur du thème 1 les rattrapera en les régénérant) |
+
+**Hors champ, avec leur raison.** Les exercices qui font **lire** un FAST (atelier 5e ex. 1 et 3, 4e ex. 4, 3e ex. 6
+et 7 ; `5e_C1.2` séance 4 ; `5e_C4.1` séance 1) : le schéma y est un document, déjà au pied de la question (n°385) ;
+aucune case à remplir. Les huit QCM : des documents de lecture, déjà alignés par la vague n°385. La construction
+autonome (`4e_C2.1` Hangzhou, défi du DNB) : l'élève part de rien, aucun squelette ne doit lui être donné.
+
+## Les deux autres points de la clé
+
+- **Point 4 — une question retrouve sa correction par son numéro.** Mesure à écrire et à passer d'abord sur la famille
+  du lampadaire (`5e_C4.1`, `5e_C5.1`, `5e_C6.1`), où Pascal l'a vu. État : à faire.
+- **Point 5 — un réseau se montre comme Packet Tracer le dessine.** `5e_C4.1` séance 5 (le réseau local du collège)
+  d'abord. Packet Tracer ne tourne pas dans une session cloud : la session prépare la topologie, la place et la
+  légende ; la capture se fait sur le PC de Pascal. État : à préparer.
+
+## À vérifier sur chaque exercice passé au moteur
+
+1. `python3 _outils/controle_schema_a_completer.py <page>` : bloc à jour, cases et groupes trouvés, banc qui
+   discrimine, aucune fenêtre modale.
+2. `node _outils/schema_a_completer/banc_schema.mjs <page>` : les quatre gestes, le jumeau sur un cas limite, 390 px
+   (rien ne déborde, 11 px au moins), le papier.
+3. Les bancs de la séquence, le mode mission, `eleve_qui_ne_lit_pas.py`, une revue d'écran à 390 et 1 280 px.

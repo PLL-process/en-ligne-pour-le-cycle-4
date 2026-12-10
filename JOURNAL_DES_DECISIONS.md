@@ -75,6 +75,7 @@
 | 383 | 🔑 Une session dit ce qu'elle prend, et lit ce que les autres ont pris (clé de voûte de la fabrique) | Pascal (05/12/2026, « Attention aux conflits. Ce serait bien si chacune sache ce qui se passe afin d'être efficace ») ; écrite par Fable | ✅ En vigueur — `_outils/qui_touche_quoi.py` (lots en cours, chevauchements, numéros pris ; sortie 1 sur un fichier ou un numéro pris ailleurs), banc `tests_qui_touche_quoi.py` ; `CLAUDE.md` à la racine ; **clé de voûte de la fabrique** le 05/12/2026 (Pascal, 16 h 14 : « une clé de voûte qui permet de lire CHANTIERS_EN_COURS.md sur la branche relais avant de commencer […] et bien sûr d'automatiser cela ») : crochet d'ouverture `.claude/settings.json` → `_outils/chantiers_en_cours.py --ouverture` (réservations de `CHANTIERS_EN_COURS.md` + `qui_touche_quoi.py`) ; `--reserver`, `--verifier` ; banc `tests_chantiers_en_cours.py` |
 | 384 | Le site se garde : une page ouverte une fois en ligne se rouvre sans réseau | Fable (05/12/2026, soir), sur l'audit « Ultra-premium total » relu remarque par remarque, carte blanche de Pascal | ✅ En vigueur — `sw.js` à la racine, `hors-ligne.html` (page de secours), le bloc « réseau » posé dans chaque page par `_outils/hors_ligne/poser.py` (`--verifier --tout` avant une PR, `--tout` après une régénération), bouton « garder la séquence » ; `_outils/controle_site_garde.py`, `controle_hors_ligne.mjs`, banc `hors_ligne/banc_hors_ligne.py` (32 cas) ; skill `site-hors-ligne`. Ligne ajoutée au tableau le 10/12/2026 (l'audit hebdomadaire l'y a trouvée manquante : la règle était définie dans son entrée, pas ici). |
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
+| 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -43608,6 +43609,81 @@ celui, antérieur, de `3e_C6.2/atelier_toulouse_algorigrammes.html` (champ sans 
 pages disent qu'il n'y a pas de voix) ; la **séance 2 reste à 2 093 mots visibles** pour un repère de 1 200 (à découper, hors
 de ce plan) ; le banc partagé corrigé attend la fusion de la PR transversale #1201 ; la mesure axe ne lit pas ce qui s'ouvre
 au clic.
+
+## 10/12/2026 — Veille @0xCarrera : installations faites sur le PC de Pascal (transversal : `SKILLS_AUDIT.md`)
+
+**D'où ça vient.** Pascal, le 10/12/2026 : « passer aux installations sur mon PC », puis « carte blanche » pour mettre
+le registre à jour. Ce que l'entrée du 09/12/2026 (bible-cinema) laissait « à reprendre au PC » est fait.
+
+**Ce qui est fait.** Par le lien avec le PC : les dix skills tiers de la veille dans Claude Code (`~/.claude/skills`),
+épinglés sur les commits audités le 05/12, avec leur bloc « Adaptation » et leur `PROVENANCE.md` ; `rembg` et
+`earshot` chacun dans son environnement Python 3.12 (`outils-ia\cinema\`), sans toucher au Python principal ;
+télémétrie d'HyperFrames coupée ; brouillon `~/wt-bible-cinema` et sa branche locale supprimés (contenu déjà dans main
+par la #1188). Le registre `SKILLS_AUDIT.md` dit maintenant où est chaque chose.
+
+**Vérifications.** Chaque outil essayé une fois : `rembg` rend le fond d'une image d'essai transparent ; `earshot`
+fabrique un clic de 0,32 s ; `hyperframes telemetry status` répond « désactivée ».
+
+**Thème par thème** (n°302) : aucun thème touché — registre et journal seulement.
+
+## 10/12/2026 — Dixième clé de voûte : le schéma est la question, le jumeau la met à l'essai (n°386, transversal)
+
+> **Règle d'or n°386 — Le schéma est la question, le jumeau la met à l'essai.** Décision de Pascal du 10/12/2026,
+> sur un atelier d'algorigramme fait avec une autre IA (« Éclairage automatique », New York, la lampe s'allume sous
+> 50 lux) : « Pour tous les diagrammes FAST dans cette séquence ainsi que dans les autres, j'aimerais employer la
+> méthode que ChatGPT a employée pour compléter les chaînes d'énergie et d'information. Tu en feras un skill puis une
+> règle d'or ou une clef de voûte. » Puis : « Aussi un gain que je trouve est d'incruster un jumeau numérique, de
+> préférence avec une apparence réaliste, et un gain d'espace sur la page. Dans cette même séquence, il y a des
+> questions qui ne trouvent pas immédiatement leur correction, les schémas qui devraient être réalisés avec Packet
+> Tracer. » Puis, sur la proposition d'en faire une clé de voûte en cinq points : « Ok ».
+
+1. **On complète dans le schéma.** Les cases sont les formes du dessin (losange de test, rectangle d'action, case
+   d'une solution technique) ; une réserve d'étiquettes collée sous le dessin ; toucher l'étiquette puis la case, ou la
+   case puis l'étiquette, ou glisser ; au clavier, Entrée puis Entrée. Jamais de fenêtre modale (n°188) — la palette de
+   l'atelier d'origine en était une, et trois pages du thème 2 l'avaient reprise. Les boutons radio restent dessous,
+   comme données (n°300) : sauvegarde, vérification, mode mission et papier ne changent pas.
+2. **Un jumeau met la production de l'élève à l'essai.** Le banc exécute l'algorigramme **de l'élève** sur les cas
+   limites du cahier des charges, allume le chemin suivi, dit ce que fait l'objet et le compare, cas par cas, sans
+   jamais donner l'étiquette attendue ; il ne compte pas dans le score. Le jumeau a l'apparence de l'objet réel (le
+   rendu 3D du dépôt, dont la page anime l'état). Un FAST se lit dans les deux sens (« Lire mon FAST »).
+3. **On gagne de la place.** Dessin et banc côte à côte sur grand écran, l'un sous l'autre au téléphone ; le dessin
+   garde 12 px de texte et défile de côté (n°376).
+4. **Une question retrouve sa correction tout de suite**, par le même numéro, dans la même activité.
+5. **Un réseau se montre tel que l'élève le construit** : une capture de Packet Tracer (prolonge la n°308).
+
+**Pourquoi une dixième clé, et pas une précision de la neuvième** (décision prise sur la carte blanche du 05/12/2026,
+validée par Pascal le 10/12 : « Ok »). La neuvième (n°385) dit **où** est le schéma : dans l'exercice, au pied de la
+consigne. La dixième dit **ce que l'élève en fait** : il répond dedans, et il voit sa réponse fonctionner. Elle vaut
+pour toutes les représentations (FAST, algorigramme, chaîne, réseau) et rejoint la clé 6 (n°333 : on juge la production
+exécutée, pas son texte). Ses points 4 et 5 se rangent sous les clés 6 et 7 ; Pascal les a voulus dans la même règle.
+
+**Ce qui a été construit (vague 0)** : `_outils/schema_a_completer/` — `schema.js` et `schema.css` (le moteur, posé
+dans une page par `poser.py`, entre deux marqueurs), `exemple.html` (le modèle : l'algorigramme du lampadaire, son
+jumeau tiré de `5e_C4.1/Images/lampadaire_3d_sans_numeros.jpg`, dont le ciel suit la luminosité et la lampe
+l'algorigramme ; et un FAST « miroir »), `banc_schema.mjs` (le banc au navigateur), `README.md` ;
+`_outils/controle_schema_a_completer.py` (le bloc à jour ; cases et groupes trouvés ; un banc qui **discrimine** : une
+façon de remplir les cases satisfait le cahier des charges et une autre non ; aucune fenêtre modale) ; le skill
+`.claude/skills/schema-a-completer/` ; le registre `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` (44 pages d'activités
+et 8 QCM inventoriées, trois vagues ; ce que tiennent d'autres sessions posé après leur fin).
+
+**Décisions prises sur la carte blanche du 05/12/2026** :
+- Le moteur est neuf, à côté de la chaîne à compléter, au lieu de l'élargir : la chaîne sert déjà dix séquences et son
+  dessin se décrit par blocs et flèches ; un FAST ou un algorigramme se dessine en SVG, et le moteur s'y accroche.
+- Le banc ne remplace pas la vérification de la page : il dit ce que fait le dessin de l'élève, la vérification dit
+  s'il est juste (n°340, n°347).
+- Une étiquette de la mauvaise forme est nommée (« un losange pose une question… ») : c'est la confusion la plus
+  fréquente de l'atelier d'origine, et la nommer ne donne pas la réponse.
+
+**Vérifié** : `banc_schema.mjs` sur l'exemple, trois fois de suite (2 schémas : quatre gestes, banc qui discrimine,
+jumeau à 49 lux, 390 px, papier — 0 défaut) ; `controle_schema_a_completer.py` sur l'exemple (sortie 0), sur une page
+sans schéma (sortie 2) et sur un mutant au cahier des charges contradictoire (sortie 1, « aucune façon de remplir les
+cases ne satisfait le cahier des charges ») ; captures à 1 280 et 390 px regardées (le chemin suivi en jaune, la lampe
+allumée à 49 lux). **Non exécuté** : le moteur dans une page élève (vagues 1 à 3, entrées suivantes).
+
+**Touché (n°302)** : `_outils/schema_a_completer/` (créé), `_outils/controle_schema_a_completer.py` (créé),
+`.claude/skills/schema-a-completer/` (créé), `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` (créé), `_outils/METHODE.md`
+et le skill `cadrage-cles-de-voute` (la dixième clé dans la grille), ce journal (registre et entrée). Aucune page
+d'élève.
 
 ## 10/12/2026 — Suites de l'audit du 10/12, sur la carte blanche de Pascal : deux contrôles rattrapent la n°384, la n°300 tient, la n°384 entre au registre, la liste des contrôles rejoués par toute vague (transversal : `_outils/`, `.claude/skills/`, registre)
 
