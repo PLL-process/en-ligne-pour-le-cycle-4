@@ -1,0 +1,76 @@
+{
+ "id": "fonctions-fp-fc-pas-a-pas",
+ "page": "../../sequence_5e_C2_shenzhen_station_velos.html",
+ "note": "le diagramme pieuvre du vélo-cargo, corrigé, lu trait par trait : fonctions principales (FP) puis fonctions contraintes (FC) (10/12/2026, plan d'animations Shenzhen, n°7).",
+ "onglet": "tab-s2",
+ "vue": [
+  0,
+  0,
+  400,
+  420
+ ],
+ "intro": "🎬 <b>Le diagramme corrigé du vélo-cargo, trait par trait.</b> <br>À regarder <b>après</b> ta réponse ; à l'étape 4, une question t'attend.",
+ "scenes": [
+  {
+   "t": "Le vélo-cargo et ses sept interacteurs",
+   "p": "Au centre, <b>le vélo-cargo</b>. Autour, ses sept interacteurs : Léa et ses enfants (usagers), les courses et le téléphone (autres objets), la pluie et la route en pente (environnement), l'itinéraire (donnée).",
+   "d": "Une ellipse au centre : le vélo-cargo. Autour, sept bulles : Léa, les enfants, la pluie, les courses, l'itinéraire, le téléphone et la route en pente."
+  },
+  {
+   "t": "FP1 : la fonction principale",
+   "p": "<b>FP1</b> : une courbe part de Léa, <b>passe par le vélo-cargo</b> et arrive aux enfants. Elle relie <b>deux</b> éléments : c'est le service rendu. «&nbsp;Permettre à Léa de transporter ses enfants.&nbsp;»",
+   "d": "Un trait épais part de Léa, traverse l'ellipse du vélo-cargo et arrive à la bulle des enfants : FP1."
+  },
+  {
+   "t": "FP2 : une deuxième fonction principale",
+   "p": "<b>FP2</b> : le même départ, Léa, mais une autre arrivée, les courses. «&nbsp;Permettre à Léa de transporter ses courses.&nbsp;» Un objet peut rendre plusieurs services.",
+   "d": "Un second trait épais part de Léa, traverse le vélo-cargo et arrive à la bulle des courses : FP2."
+  },
+  {
+   "t": "À ton avis ?",
+   "p": "Un trait relie le vélo-cargo à <b>la pluie</b>, et à elle seule. <b>Est-ce une FP ou une FC&nbsp;?</b>",
+   "d": "Un trait fin relie le vélo-cargo à la bulle de la pluie, sans nom pour l'instant."
+  },
+  {
+   "t": "FC2 : une fonction contrainte",
+   "p": "<b>FC2</b> : le trait ne touche que <b>la pluie</b>. C'est une <b>fonction contrainte</b> : ce que le vélo-cargo doit respecter. «&nbsp;Résister à la pluie.&nbsp;»",
+   "d": "Le trait vers la pluie, fin et en pointillés, s'appelle FC2 : résister à la pluie."
+  },
+  {
+   "t": "FC1 : au bout de la FP1",
+   "p": "<b>FC1</b> : les enfants, au bout de la FP1, imposent aussi une contrainte. «&nbsp;Protéger les enfants pendant le trajet.&nbsp;» Un même interacteur peut porter une FP <b>et</b> une FC.",
+   "d": "Un trait fin en pointillés relie le vélo-cargo aux enfants : FC1, protéger les enfants pendant le trajet."
+  },
+  {
+   "t": "FC3, FC4, FC5",
+   "p": "Trois contraintes de plus, une par interacteur : <b>FC3</b> (la route) «&nbsp;monter les pentes sans trop d'effort&nbsp;» ; <b>FC4</b> (le téléphone) «&nbsp;tenir le téléphone sans qu'il tombe&nbsp;» ; <b>FC5</b> (l'itinéraire) «&nbsp;laisser lire l'itinéraire sans lâcher le guidon&nbsp;».",
+   "d": "Trois traits fins en pointillés relient le vélo-cargo à la route en pente (FC3), au téléphone (FC4) et à l'itinéraire (FC5)."
+  },
+  {
+   "t": "À retenir",
+   "p": "Une <b>FP</b> relie <b>deux</b> éléments en passant par l'objet : c'est le service rendu. Une <b>FC</b> relie l'objet à <b>un seul</b> élément : c'est ce qu'il doit respecter. Chaque fonction commence par un <b>verbe à l'infinitif</b>.",
+   "d": "Le diagramme complet : deux traits épais, FP1 et FP2, et cinq traits fins en pointillés, de FC1 à FC5."
+  }
+ ],
+ "prediction": {
+  "etape": 4,
+  "titre": "Ma prédiction&nbsp;: le trait vers la pluie est…",
+  "choix": {
+   "fp": {
+    "texte": "une FP&nbsp;: la pluie est importante.",
+    "juste": false,
+    "retour": "Tu avais prédit une FP. <br>Une FP relie <b>deux</b> éléments en passant par l'objet. Ici, le trait n'en touche <b>qu'un</b> : la pluie."
+   },
+   "fc": {
+    "texte": "une FC&nbsp;: elle ne touche qu'un élément.",
+    "juste": true,
+    "retour": "Tu avais prédit juste. <br>Le trait ne relie le vélo-cargo qu'à la pluie : c'est ce qu'il doit respecter."
+   },
+   "rien": {
+    "texte": "ni l'une ni l'autre&nbsp;: la pluie n'est pas une pièce.",
+    "juste": false,
+    "retour": "Tu avais prédit « ni l'une ni l'autre ». <br>Justement : la pluie est dehors et en relation avec le vélo-cargo, donc c'est un interacteur, et son trait est une fonction."
+   }
+  }
+ }
+}
