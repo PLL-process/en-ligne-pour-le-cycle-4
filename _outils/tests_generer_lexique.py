@@ -48,6 +48,8 @@ from generer_lexique import (page_de_retour, ecrire_lexique, RefusVocabulaire,  
 from licence_cc import MENTION as MENTION_LICENCE, retirer as retirer_licence  # noqa: E402  (n°321)
 import generer_lexique as _gl  # noqa: E402
 MODE_MISSION_RE = _gl.MODE_MISSION._BLOC_RE  # le bloc du mode mission, entre ses deux marqueurs (26/11/2026)
+# le bloc « hors-ligne » (n°384) dit lui aussi « source unique » : posé par le générateur depuis le 11/12/2026
+HORS_LIGNE_RE = _gl.HORS_LIGNE.BLOC_RE
 
 CAS = [
     (["sequence_5e_C8.1_patere.html", "qcm_5e_C8.1_patere.html"],
@@ -111,9 +113,11 @@ def cas_vocabulaire():
                 echecs.append("sans vocabulaire, la page a changé : %r manque" % attendu[:50])
         # « Ressource sous licence » contient « source », et le bloc du mode mission dit « source unique » (et cite
         # « #seance-s2 ») : ni l'un ni l'autre n'est le contenu du lexique (25/11/2026, mode mission le 26/11/2026)
-        sans_licence = MODE_MISSION_RE.sub("", retirer_licence(page))
+        sans_licence = HORS_LIGNE_RE.sub("", MODE_MISSION_RE.sub("", retirer_licence(page)))
         if "seance-s" in sans_licence or "source" in sans_licence:
             echecs.append("sans vocabulaire, la page parle de séances ou de sources")
+        if len(HORS_LIGNE_RE.findall(page)) != 1:
+            echecs.append("le lexique engendré ne porte pas le bloc hors-ligne, une fois (n°384 : une régénération l'effacerait)")
         if len(MODE_MISSION_RE.findall(page)) != 1:
             echecs.append("le lexique engendré ne porte pas le mode mission, une fois (n°283 : une régénération l'effacerait)")
     finally:

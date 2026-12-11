@@ -16,7 +16,7 @@ programme désormais — et se prouve.
   vérification) : commande de la mairie avec
   exigence de PV de recette, algorithme → algorigramme (pont DNB), programmation
   **Vittascience** (interface Arduino, mode BLOCS, simulateur intégré) **par
-  paliers** avec planche du résultat attendu à chaque palier — ArduBlock reste
+  paliers** avec la capture réelle du résultat attendu à chaque palier — ArduBlock reste
   proposé en **bonus facultatif** avec deux captures réelles du logiciel —,
   acquittement et détection d'événement (interaction humain-machine), lecture du
   C++ généré, puis rédaction ET exécution du protocole de test.

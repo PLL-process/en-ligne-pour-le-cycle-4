@@ -53,10 +53,7 @@ ARCH = "_archive-anciennes-versions/C7_C9_Creation-conception-realisation-innova
 # Page → nombre de dessins qu'elle porte encore. Relevé du 16/10/2026 (56 dans 8 pages) ; le lot 1
 # (archive 3e_C9.1, 45 dessins dans 2 pages) est terminé le 18/10/2026 : ses deux lignes sont retirées.
 EN_ATTENTE = {
-    # Lot 2 — thème 3 · 3e_C9.2 (Vittascience Arduino, blocs)
-    T3 + "sequence_3e_C9.2-C8.3_station_2_programmer.html": 3,
-    T3 + "sequence_3e_C9.2-C8.3_station_3_interaction.html": 1,
-    T3 + "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html": 4,
+    # Lot 2 — thème 3 · 3e_C9.2 : fait le 11/12/2026 (six captures réelles de Vittascience, planches retirées)
     # Lot 3 — thème 2 · 5e_C6.1 (le lampadaire)
     T2 + "sequence_5e_C6.1-C6.3_programmer_lampadaire.html": 1,
     T2 + "qcm_5e_C6.1-C6.3_programmer_lampadaire.html": 1,

@@ -145,6 +145,14 @@
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .feedback.mixte{background:rgba(255,214,102,.13);color:var(--warn)}
   img.figure{width:100%;max-width:860px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  /* Règle d'or n°308 (11/12/2026) : un bloc ne se dessine pas, il se capture. Les captures des paliers gardent,
+     sur un écran étroit, la taille de l'écran de Vittascience (le texte des blocs y fait environ 14 px) :
+     l'image défile dans son cadre, jamais la page. Sur un écran large, elle tient dans la colonne. */
+  .bloc-cadre{display:block;margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:#1e1e1e}
+  .bloc-cadre:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+  img.figure.bloc-capture{width:100%;max-width:var(--l,990px);height:auto;margin:0;border:0;border-radius:0;background:#1e1e1e}
+  @media(max-width:760px){img.figure.bloc-capture{width:var(--l,990px);max-width:none}}
+  @media print{.bloc-cadre{overflow:visible;border:0}img.figure.bloc-capture{max-width:100%}}
   /* Règle d'or n°117 — alt court, description détaillée dépliable à côté */
   .description-image{max-width:860px;margin:-4px auto 14px;font-size:.94em}
   /* Les trois niveaux mesure / vigilance / alerte — trois cartes, pas un tableau :
@@ -2438,10 +2446,15 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Objectif :</b> programmer l'acquittement (palier 4) et comprendre la notion d'événement « le niveau vient de changer ».</div>
       <div><b>Compétence :</b> 3e_C9.2 — l'interaction entre un humain et une machine, au cœur du programme.</div>
       <div><b>Production attendue :</b> palier 4 ajouté au programme + les 2 expériences d'acquittement tracées au banc.</div>
-      <div><b>Ressources :</b> la planche du palier 4 + le chronogramme + le banc d'essai.</div>
+      <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
     <div class="consigne"><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
-    <img class="figure" src="Images/blocs_palier4_acquitter.svg" alt="Reconstitution schématique du palier 4 : un bloc si le bouton D2 est appuyé range vrai dans alarmeAcquittee ; un bloc si niveauAlerte est différent de niveauPrecedent range faux dans alarmeAcquittee ; le buzzer D5 sonne si le niveau vaut 3 (ouragan majeur) et que l'alarme n'est pas acquittée ; enfin niveauPrecedent mémorise niveauAlerte ; à droite les trois constats attendus : le buzzer sonne, l'appui le coupe, une nouvelle alerte le fait repartir">
+    <figure style="margin:1rem 0">
+      <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
+        <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">
+      </div>
+      <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 4, tel que Vittascience l'affiche.</b> Quatre gestes, dans cet ordre : <br>① <b>écouter l'humain</b> — le bouton D2 range <code>vrai</code> dans <code>alarmeAcquittee</code> ; <br>② <b>détecter l'événement</b> « le niveau vient de changer » — il y range <code>faux</code> : l'alarme repart ; <br>③ <b>commander le buzzer</b> — il sonne au niveau 3, tant que personne n'a acquitté ; <br>④ <b>mémoriser</b> le niveau pour le tour suivant. <br>Deux retouches au palier 3 : chaque branche range son numéro dans <code>niveauAlerte</code>, et le bloc du buzzer <b>sort des quatre modes</b> — c'est la boucle qui le commande maintenant, à un seul endroit.</figcaption>
+    </figure>
     <div class="exo">
       <p><b>🧪 Les deux expériences au banc d'essai</b> (elles sont tracées ✔) : ① monte le vent au-dessus de 178, laisse sonner, puis <b>ACQUITTE</b> — le son se tait, l'écran reste rouge ; ② redescends sous 178 (à 177 km/h par exemple : la station repasse en ouragan), puis remonte à 178 ou plus — le buzzer <b>repart tout seul</b>.</p>
       <h4>Lire le chronogramme</h4>

@@ -2,10 +2,9 @@
 
 Tous les médias de ce lot sont des **créations originales** réalisées pour le projet
 (SVG écrits à la main). Aucune image extraite d'un manuel, de Google Images ou d'un
-site tiers. Aucun hotlinking. Les planches des séances 3 à 5 (paliers 1 et 2, palier 3, palier 4)
-sont des **reconstitutions schématiques** du programme en blocs Vittascience, étiquetées comme telles dans
-l'image ET dans son texte alternatif (règles n°70/73/75 : pas de faux noms de
-boutons, valeurs déclarées comme exemples).
+site tiers. Aucun hotlinking. Les images des paliers 1 à 4 (séances 3 à 5) ont été des
+**reconstitutions schématiques** jusqu'au 11/12/2026 ; ce sont depuis des **captures d'écran réelles**
+de Vittascience (règle d'or n°308 : un bloc ne se dessine pas, il se capture) — voir la dernière section.
 
 **Les exceptions assumées** sont **quinze captures d'écran réelles** (puis, le 03/10/2026, dix-neuf de plus : voir la dernière section), toutes produites
 conformément à la **règle d'or n°94** — une capture d'écran vient du vrai logiciel
@@ -38,10 +37,6 @@ en toutes lettres** sur l'écran (règle d'or n°119).
 | `Images/algorigramme_alerte.svg` | SVG original | Création Fable pour ce projet | CC0 | Image-objet : algorigramme normalisé (pont DNB) à lire en act. 2 et au QCM (q. illustrée) | ~7 Ko |
 | `Images/ihm_acquittement_chronogramme.svg` | SVG original | Création Fable pour ce projet | CC0 | Image-objet : chronogramme de l'acquittement à lire en act. 4 et au QCM (q. illustrée) ; retiré de la synthèse élève le 29/10/2026 (deux pages A4, n°316 : l'acquittement y est en cases) ; le 30/10/2026, la ligne « affichage » est haute dès le début — « VEILLE » et voyant vert fixe, puis le niveau —, comme dans le programme | ~7 Ko |
 | `Images/protocole_recette_anatomie.svg` | SVG original | Création Fable pour ce projet | CC0 | Image-objet : anatomie du protocole (frontières, tableau, performance) en act. 6 et au QCM (q. illustrée) ; retiré de la synthèse élève le 29/10/2026 (deux pages A4, n°316 : le protocole y est en cases) | ~7 Ko |
-| `Images/blocs_palier1_lire_vent.svg` | SVG original (reconstitution schématique, PAS une capture) | Création Fable pour ce projet | CC0 | Image-explication : résultat attendu du palier 1 (règle n°77) | ~4 Ko |
-| `Images/blocs_palier2_decider.svg` | SVG original (reconstitution schématique) | Création Fable pour ce projet | CC0 | Image-explication : résultat attendu du palier 2 | ~5 Ko |
-| `Images/blocs_palier3_afficher.svg` | SVG original (reconstitution schématique) | Création Fable pour ce projet | CC0 | Image-explication : résultat attendu du palier 3 | ~5 Ko |
-| `Images/blocs_palier4_acquitter.svg` | SVG original (reconstitution schématique ; corrigé le 25/10/2026 : buzzer au niveau 3) | Création Fable pour ce projet | CC0 | Image-explication : résultat attendu du palier 4 (act. 4) | ~5 Ko |
 | `Images/ordre_preactionneur_trois_cas.svg` | SVG original | Création Fable pour ce projet | CC0 | Image-objet : où arrive la flèche d'ORDRE — toujours sur DISTRIBUER — en trois cas comparés (voyant 5 V et buzzer Grove : sortie de la carte et transistor intégré · gyrophare 12 V : carte relais séparée · portail : pont en H séparé, moteur ET transmission) ; engendrée par `_outils/regenerer_chaines_energie.py`, avec sa source draw.io — act. 1 | ~25 Ko |
 | `Images/vittascience/C_1_demarrage.png` | **Capture d'écran réelle** (règle n°94) | Écran de Vittascience (interface Arduino, mode BLOCS), 25/08/2026 — programme de référence construit pour ce lot | Capture d'interface à usage pédagogique ; le programme photographié est une création originale du lot (CC0) | Image à LIRE : les neuf affectations du bloc « au démarrage », dont l'initialisation de `niveauPrecedent` | ~61 Ko |
 | `Images/vittascience/C_2_boucle_haut.png` | **Capture d'écran réelle** | idem | idem | Image à LIRE : lecture + conversion + compteur de pulsation + cascade de décision (seuil le plus haut d'abord) | ~129 Ko |
@@ -90,9 +85,8 @@ Notes de conformité :
   **vigilance** (Météo-France) et l'**alerte** (le préfet) ;
 - **la distinction capture / reconstitution est visible par l'élève** : les quinze
   captures réelles (ArduBlock et Vittascience) sont déclarées comme telles dans la
-  page, dans leur légende et dans leur texte alternatif ; les planches `blocs_palier*`
-  portent au contraire, dans l'image elle-même, la mention « reconstitution
-  schématique ». Un élève ne peut pas confondre les deux ;
+  page, dans leur légende et dans leur texte alternatif ; depuis le 11/12/2026 les paliers
+  sont eux aussi montrés par des captures réelles (les planches `blocs_palier*` sont retirées) ;
 - **valeur des broches de l'Arduino UNO** citée dans l'encadré « où atterrit la flèche
   d'ORDRE » (20 mA nominaux par broche, 40 mA à ne jamais dépasser) : reprise de la
   fiche technique officielle de la carte, <https://store.arduino.cc/products/arduino-uno-rev3>,
@@ -204,3 +198,32 @@ lui-même écrit par `documents_qcm.py` depuis le programme `station_alerte_cycl
 | `Images/doc_trace_moniteur.svg` | Trois lignes du moniteur série d'un programme où le test « ≥ 63 » manque, à côté des quatre niveaux du cahier des charges. | SVG original, engendré par script | CC0 | QCM, question 15 |
 | `Images/doc_courrier_exigences.svg` | Les exigences du courrier de la mairie, en trois fiches : afficher le niveau, alerter, réagir. | SVG original, engendré par script | CC0 | QCM, questions 19 et 20 |
 | `Images/doc_recette_groupe.svg` | La recette d'un groupe : treize essais, l'attendu écrit avant et l'observé pendant ; le programme essayé écrit « > 118 ». | SVG original, engendré par script | CC0 | QCM, question 26 |
+
+## Les captures réelles des paliers 1 à 4 (11/12/2026) — règle d'or n°308
+
+Les quatre planches dessinées `Images/blocs_palier1…4_*.svg` (reconstitutions schématiques) sont **retirées** et
+remplacées par six captures, à la demande de Pascal (audit du thème 3, choix 5a).
+
+**Comment elles ont été faites.** Sur le poste de Pascal (Windows, navigateur Chrome), page
+`https://fr.vittascience.com/arduino/` — interface Arduino, carte **Arduino UNO**, **Mode shield Grove** allumé,
+**mode blocs**, sans compte. Chaque programme de palier a été chargé dans l'espace de travail par la page elle-même
+(fonctions Blockly de Vittascience) : les blocs sont ceux de sa boîte à outils, avec leurs libellés du jour.
+La fenêtre a été capturée, puis **recadrée** sur les blocs, **réduite** à 1,5 pixel par pixel d'écran et enregistrée
+en PNG 256 couleurs. Aucun pixel n'est redessiné ; aucun nom de compte, aucune donnée personnelle n'y figure.
+
+**Ce qui a été vérifié, et ce qui ne l'a pas été.** Le code Arduino que Vittascience engendre pour chaque palier a été
+lu (lecture de A1, cascade du seuil le plus haut au plus bas, sous-programmes de mode, acquittement). Les quatre
+programmes n'ont **pas** été joués au simulateur de Vittascience ni téléversés sur une carte.
+
+| Fichier | Type | Ce qu'il montre | Licence |
+|---|---|---|---|
+| `Images/vittascience/bloc_vitta_palier1_lire_le_vent.png` | **Capture d'écran réelle** (Vittascience, 11/12/2026) | Palier 1 : « Au démarrage » (quatre affectations) et « Répéter indéfiniment » (lire A1, convertir, écrire dans la console, attendre 200 ms) | Capture d'interface à usage pédagogique |
+| `Images/vittascience/bloc_vitta_palier2_decider.png` | **Capture d'écran réelle** (idem) | Palier 2 : la cascade si / sinon si / sinon, seuil le plus haut d'abord, un message par branche | idem |
+| `Images/vittascience/bloc_vitta_palier3_cascade_et_appels.png` | **Capture d'écran réelle** (idem) | Palier 3 : la même cascade, dont chaque branche appelle un sous-programme de mode | idem |
+| `Images/vittascience/bloc_vitta_palier3_mode_vert.png` | **Capture d'écran réelle** (idem) | Palier 3 : `mode_vert`, qui impose les sept sorties et la couleur de l'écran | idem |
+| `Images/vittascience/bloc_vitta_palier3_mode_rouge.png` | **Capture d'écran réelle** (idem) | Palier 3 : `mode_rouge`, le seul mode qui met le buzzer à l'état HAUT | idem |
+| `Images/vittascience/bloc_vitta_palier4_acquitter.png` | **Capture d'écran réelle** (idem) | Palier 4 : le bouton D2, l'événement « le niveau vient de changer », la commande du buzzer, la mémoire du tour d'avant | idem |
+
+**Écarts dits à l'élève dans la page, pas corrigés dans l'image.** Le palier 3 montre des voyants **fixes** : la
+pulsation est celle du programme de référence (captures `C_5` à `C_7`). Au palier 4, le bloc du buzzer **sort des
+quatre modes** : la légende le dit, les captures de `mode_vert` et `mode_rouge` sont celles du palier 3.
