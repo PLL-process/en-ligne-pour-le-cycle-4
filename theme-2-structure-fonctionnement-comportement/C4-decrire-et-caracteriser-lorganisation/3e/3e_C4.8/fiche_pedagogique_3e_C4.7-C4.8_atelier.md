@@ -109,14 +109,15 @@ collège à celui de la mairie de Sainte-Luce) — **aucun corrigé sommatif dan
 
 ## Traces et preuves (honnêteté du lot)
 
-Les figures sont des reconstitutions SVG originales CC0 dessinées d'après notre session réelle Packet
-Tracer 8.2 (07/08/2026, poste enseignant) : montage complet à deux routeurs 1941 construit à distance,
-fenêtres Config (G0/0 `192.168.10.1`, Port Status On, journal `no shutdown` → `changed state to up`),
-fenêtre Static Routes (`192.168.30.0/24 via 10.0.0.2` et sa route miroir), transcriptions exactes
-(ping : 2 `Request timed out` puis `Reply… TTL=126` ; second ping 4/4, 0% loss, 0-4 ms ; tracert :
-3 sauts `192.168.10.1 → 10.0.0.2 → 192.168.30.10`, `Trace complete`), Event List horodatée
-(0.000 → 0.010 s, verdict Successful). Le fichier maître `3e_routage_MQ_NY_TECHNO-C4.pkt`
-(montage validé en conditions réelles) accompagne le lot.
+Depuis le 11/12/2026 (clé de voûte n°389), les figures sont de **vraies captures** de Packet Tracer 8.2, faites sur
+le poste de Pascal : le montage posé sur le plan des lieux (salle de techno en Martinique, océan et câble sous-marin,
+salle serveur à New York ; arrière-plan généré avec Canva, embarqué dans le `.pkt`), la fenêtre Config G0/0 de R-MQ
+et son journal (`ip address 192.168.10.1 255.255.255.0`, puis `no shutdown` → `changed state to up`), la fenêtre
+Static Routes et sa commande `ip route 192.168.30.0 255.255.255.0 10.0.0.2`, le terminal de PC-MQ (ping : 2
+`Request timed out` puis `Reply… TTL=126` ; second ping 4/4, 0 % de perte, 0-6 ms ; tracert : 3 sauts
+`192.168.10.1 → 10.0.0.2 → 192.168.30.10`, `Trace complete`), l'enveloppe sur R-MQ et l'Event List du retour
+(0.005 → 0.010 s). Les cinq reconstitutions SVG du 07/08/2026 sont archivées. Le fichier maître
+`3e_routage_MQ_NY_TECHNO-C4.pkt` (montage validé, plan des lieux en fond) est proposé dans la page.
 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)

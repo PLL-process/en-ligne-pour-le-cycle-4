@@ -59,10 +59,8 @@ EN_ATTENTE = {
     C4 + "4e/4e_C4.7/qcm_4e_C4.7-C4.9_sos_serre.html": 4,
     C4 + "4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html": 1,
     C4 + "4e/4e_C4.7/qcm_xxl_40_reseaux_ip_nfc_rfid_zigbee.html": 2,
-    # 3e_C4.8 — le pont numérique (fichier 3e_routage_MQ_NY_TECHNO-C4.pkt)
-    C4 + "3e/3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html": 5,
-    C4 + "3e/3e_C4.8/qcm_3e_C4.7-C4.8_pont_numerique.html": 5,
-    C4 + "3e/3e_C4.8/Synthèses/synthese_eleve_3e_C4.7-C4.8_atelier.html": 1,
+    # 3e_C4.8 — le pont numérique : fait le 11/12/2026 (captures de 3e_routage_MQ_NY_TECHNO-C4.pkt, plan des lieux
+    # Martinique · océan · New York en arrière-plan)
     # 3e_C4.7 — Internet jusqu'à Sainte-Luce (l'outil de la séquence est Filius)
     C4 + "3e/3e_C4.7/sequence_3e_C4.7-C4.8_internet_sainte_luce.html": 1,
 }

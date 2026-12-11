@@ -222,6 +222,21 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.capture-pt-figure{margin:.6rem 0}
+.capture-pt-figure img.capture-pt{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.capture-pt-figure img.capture-pt.ligne{border-radius:6px}
+.capture-pt-figure figcaption,.captures-pt-duo figcaption{font-size:.9rem;color:var(--sub);text-align:center;margin-top:.3rem}
+.capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.captures-pt-duo{display:grid;grid-template-columns:1fr;gap:.8rem;margin:.6rem 0}
+@media(min-width:700px){.captures-pt-duo{grid-template-columns:1fr 1fr;align-items:start}}
+.captures-pt-duo figure{margin:0}
+.captures-pt-duo img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.pt-reperes{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .8rem;font-size:.95rem}
+@media(min-width:800px){.pt-reperes{grid-template-columns:repeat(2,1fr)}}
+.pt-reperes p{margin:0;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px}
+.pt-reperes code{font-size:.92em}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3063,10 +3078,16 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 
   <h3>② COMPARER — le schéma de référence</h3>
   <p>Voici l'architecture que nous avons RÉELLEMENT construite dans Packet Tracer — c'est elle que tu monteras en séance 2.</p>
-  <figure>
-    <img src="Images/schema_deux_reseaux_mq_ny.svg" alt="Le schéma de référence : à gauche le réseau Martinique avec PC-MQ en 192.168.10.10 relié à Switch-MQ puis au routeur R-MQ ; à droite le réseau New York avec le serveur en 192.168.30.10 relié à Switch-NY puis au routeur R-NY ; au centre la rue-pont 10.0.0.0 relie R-MQ en 10.0.0.1 à R-NY en 10.0.0.2 par un câble croisé." style="max-width:100%">
-    <figcaption>Le schéma de référence — reconstitué d'après notre montage réel (liaisons toutes vertes).</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pont_numerique_mq_ny_packet_tracer.png" width="1440" height="812" alt="Le pont numérique dans Packet Tracer, posé sur le plan des lieux. À gauche, MARTINIQUE · SALLE DE TECHNO : PC-MQ (192.168.10.10) sur l'établi, relié par câble à Switch-MQ, lui-même relié au routeur R-MQ (192.168.10.1 côté Martinique, 10.0.0.1 côté pont), au bord de l'océan. Au centre, OCÉAN · LE CÂBLE SOUS-MARIN : la liaison en tirets de la rue-pont 10.0.0.0 relie R-MQ à R-NY. À droite, NEW YORK · SALLE SERVEUR : le routeur R-NY (10.0.0.2 côté pont, 192.168.30.1 côté New York), relié à Switch-NY, lui-même relié à Serveur-NY (192.168.30.10). Toutes les liaisons sont vertes.">
+    <figcaption>Le schéma de référence&nbsp;: notre montage réel dans Packet Tracer 8.2, posé sur le plan des lieux (liaisons toutes vertes).</figcaption>
+    <p class="agrandir"><a href="Images/pont_numerique_mq_ny_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a></p>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
   </figure>
+  <div class="pt-reperes">
+    <p><b>Trois rues, trois réseaux</b><br>Martinique&nbsp;: 192.168.10.… · le pont&nbsp;: 10.0.0.… · New York&nbsp;: 192.168.30.…</p>
+    <p><b>Deux postes-frontières</b><br>R-MQ&nbsp;: 192.168.10.1 et 10.0.0.1<br>R-NY&nbsp;: 10.0.0.2 et 192.168.30.1</p>
+  </div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1_1" data-melange="1">
   <legend>Quelle est l'adresse du serveur de New York, et sa passerelle&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__3" value="10.0.0.2, passerelle 10.0.0.1"><label for="e1_1__3">10.0.0.2, passerelle 10.0.0.1</label></div>
@@ -3262,7 +3283,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <div><b>Objectif&nbsp;:</b> monter les DEUX réseaux et leur pont, puis configurer les routeurs — interfaces ET routes statiques — par la fenêtre graphique.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C4.8 — Justifier la nécessité d'un protocole de routage… <em>(ici&nbsp;: donner corps aux tables du jeu — nos routes statiques sont les lignes que tu as manipulées en act. 2)</em>.</div>
     <div><b>Production&nbsp;:</b> le fichier <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">pont_3X_NOM_Prenom.pkt</span>&nbsp;: 6 équipements, 5 liaisons vertes, 2 routeurs configurés.</div>
-    <div><b>Ressources&nbsp;:</b> la recette A→H, les fenêtres reconstituées de nos configurations réelles.</div>
+    <div><b>Ressources&nbsp;:</b> la recette A→H, les captures de nos configurations réelles.</div>
     <div style="grid-column:1/-1"><b>Socle&nbsp;:</b> D4 «&nbsp;conception, création, réalisation&nbsp;» — du schéma conçu au montage qui route · D2 «&nbsp;outils numériques&nbsp;» — fichier nommé, configurations relues à deux.</div>
   </div></details>
 
@@ -3294,14 +3315,21 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     passerelle <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.30.1</span>. <b>File → Save As</b>&nbsp;:
     <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">pont_3X_NOM_Prenom.pkt</span>.</p></details>
 
-  <figure>
-    <img src="Images/pt_config_interface_routeur.svg" alt="La fenêtre Config GigabitEthernet0/0 du routeur R-MQ reconstituée : Port Status coché On, IPv4 Address 192.168.10.1, Subnet Mask 255.255.255.0, et le journal des commandes équivalentes montrant hostname R-MQ, ip address, no shutdown et le message changed state to up." style="max-width:100%">
-    <figcaption>Notre configuration réelle de R-MQ — la fenêtre graphique écrit pour toi les commandes des professionnels (visibles en bas).</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, interface GigabitEthernet0/0 sélectionnée dans la liste de gauche : IPv4 Address 192.168.10.1, Subnet Mask 255.255.255.0.">
+    <figcaption>① Notre configuration réelle de R-MQ&nbsp;: <b>Config</b> → <b>GigabitEthernet0/0</b> → l'adresse 192.168.10.1. La case <b>On</b> de Port Status est tout à droite de la fenêtre.</figcaption>
   </figure>
-  <figure>
-    <img src="Images/pt_route_statique.svg" alt="La fenêtre Static Routes de R-MQ reconstituée : champs Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2, bouton Add, et la ligne ajoutée 192.168.30.0/24 via 10.0.0.2 dans la liste Network Address, avec la commande équivalente ip route en bas." style="max-width:100%">
-    <figcaption>Notre route statique réelle — la ligne de table que tu as jouée à la main en activité 2.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt ligne" src="Images/pt_config_gig00_commandes_packet_tracer.png" width="820" height="76" loading="lazy" alt="Le journal Equivalent IOS Commands, sous la fenêtre : R-MQ(config)#interface GigabitEthernet0/0, puis R-MQ(config-if)#ip address 192.168.10.1 255.255.255.0.">
+    <img class="capture-pt ligne" src="Images/pt_no_shutdown_rmq_packet_tracer.png" width="1190" height="133" loading="lazy" alt="Le même journal après le clic sur On : no shutdown, puis Interface GigabitEthernet0/0, changed state to up, et Line protocol on Interface GigabitEthernet0/0, changed state to up." style="margin-top:.4rem">
+    <figcaption>② Le journal, sous la fenêtre&nbsp;: chaque clic devient une commande de professionnel — <code>ip address …</code>, puis, au clic sur <b>On</b>, <code>no shutdown</code> et «&nbsp;changed state to up&nbsp;».</figcaption>
   </figure>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, page Static (Routing) : Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2 ; dans la liste Network Address, la ligne 192.168.30.0/24 via 10.0.0.2.">
+    <img class="capture-pt ligne" src="Images/pt_route_statique_commande_packet_tracer.png" width="820" height="59" loading="lazy" alt="Le journal après le bouton Add : R-MQ(config)#ip route 192.168.30.0 255.255.255.0 10.0.0.2." style="margin-top:.4rem">
+    <figcaption>③ Notre route statique réelle — la ligne de table que tu as jouée à la main en activité 2 — et la commande que la fenêtre a écrite&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</figcaption>
+  </figure>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
   <h3>🔎 Tes relevés de chantier (à lire sur TON écran)</h3>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e3_1" data-melange="1">
@@ -3406,9 +3434,10 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </div>
 
   <p>Voici la transcription <b>intégrale et réelle</b> de notre session — trois commandes tapées à la suite sur PC-MQ&nbsp;:</p>
-  <figure>
-    <img src="Images/pt_ping_tracert_mq_ny.svg" alt="Transcription réelle en trois temps : premier ping vers 192.168.30.10 avec deux Request timed out puis deux Reply avec TTL égal à 126 ; tracert vers la même adresse listant trois sauts, 192.168.10.1 puis 10.0.0.2 puis 192.168.30.10, trace complete ; second ping avec quatre Reply, zéro pour cent de perte, temps de zéro à quatre millisecondes." style="max-width:100%">
-    <figcaption>Nos mesures réelles — les échecs du début font partie de la leçon.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" alt="Le terminal de PC-MQ dans Packet Tracer. Premier ping 192.168.30.10 : deux Request timed out, puis deux Reply from 192.168.30.10 avec TTL=126 ; 4 envoyés, 2 reçus, 50 % de perte. Second ping : quatre Reply, TTL=126, 0 % de perte, de 0 à 6 ms. Puis tracert 192.168.30.10 : trois sauts, 192.168.10.1, 10.0.0.2, 192.168.30.10, Trace complete.">
+    <figcaption>Nos mesures réelles, dans l'ordre où nous les avons tapées&nbsp;: ping, ping, tracert — les échecs du début font partie de la leçon.</figcaption>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   </figure>
 
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_1" data-melange="1">
@@ -3456,7 +3485,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
     <p><b>Les deux échecs initiaux&nbsp;:</b> au premier voyage, chaque maillon (PC, routeurs) doit d'abord découvrir
     l'adresse « physique » de son prochain saut — pendant ces résolutions, les premiers pings expirent. <br>Le second
-    essai, chemin connu&nbsp;: 4/4, 0% de perte, 0-4 ms. Un expert relance donc TOUJOURS avant de conclure à la panne.</p>
+    essai, chemin connu&nbsp;: 4/4, 0% de perte, 0-6 ms. Un expert relance donc TOUJOURS avant de conclure à la panne.</p>
     <p><b>TTL=126&nbsp;:</b> parti de 128, moins 1 par routeur traversé (R-NY puis R-MQ au retour)&nbsp;: la preuve
     ARITHMÉTIQUE des deux frontières. <br><b>Tracert&nbsp;:</b> 192.168.10.1 (ma porte) → 10.0.0.2 (l'autre bout du pont)
     → 192.168.30.10 (destination)&nbsp;: trois sauts, et les commutateurs n'y figurent pas car ils ne franchissent
@@ -3488,10 +3517,11 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <a href="3e_routage_MQ_NY_TECHNO-C4.pkt" download>📦 3e_routage_MQ_NY_TECHNO-C4.pkt</a> (notre montage réel,
   scénario de test inclus), passe en mode <b>Simulation</b> et lance <b>Play</b>&nbsp;: l'enveloppe s'anime de saut en
   saut. <br>Voici ce que notre session a réellement enregistré&nbsp;:</p>
-  <figure>
-    <img src="Images/pt_simulation_2routeurs.svg" alt="Le mode Simulation reconstitué : l'enveloppe ICMP violette posée sur le routeur R-MQ, et le panneau Event List listant le voyage complet horodaté : 0.000 PC-MQ, 0.001 Switch-MQ, 0.002 R-MQ, 0.003 R-NY, 0.004 Switch-NY, 0.005 Serveur-NY puis le retour jusqu'à 0.010 PC-MQ, avec le verdict Successful." style="max-width:100%">
-    <figcaption>Notre Event List réelle — le passeport tamponné du message, aller ET retour (verdict Successful).</figcaption>
-  </figure>
+  <div class="captures-pt-duo">
+    <figure><img class="capture-pt" src="Images/pt_simulation_rmq_packet_tracer.png" width="1440" height="812" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan des lieux : PC-MQ envoie un message à Serveur-NY. Au deuxième pas, l'enveloppe est posée sur le routeur R-MQ, au bord de l'océan, juste avant la rue-pont 10.0.0.0 ; aucun appareil de New York n'a encore d'enveloppe."><figcaption>① L'enveloppe sur <b>R-MQ</b>, au bord de l'océan&nbsp;: le poste-frontière lit sa table.</figcaption></figure>
+    <figure><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="La liste d'événements (Event List) à la fin du voyage, filtre ICMP : 0.005 de Switch-NY à Serveur-NY ; 0.006 de Serveur-NY à Switch-NY ; 0.007 de Switch-NY à R-NY ; 0.008 de R-NY à R-MQ ; 0.009 de R-MQ à Switch-MQ ; 0.010 de Switch-MQ à PC-MQ."><figcaption>② L'Event List à la fin&nbsp;: le <b>RETOUR</b>, de 0.005 à 0.010. L'aller, c'est à toi de le remettre dans l'ordre (question 1).</figcaption></figure>
+  </div>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
 
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_1" data-melange="1">
   <legend>Dans l'Event List réelle, remets le voyage ALLER dans l'ordre&nbsp;:</legend>
@@ -3990,7 +4020,7 @@ Trace complete.</pre>
 </main>
 <footer>
   <p>Séquence 3e_C4.7 · 3e_C4.8 — Thème 2 · Structure, fonctionnement, comportement · Technologie cycle 4 (programme 2024)</p>
-  <p>Captures reconstituées d'après Cisco Packet Tracer 8.2 (schémas originaux CC0 — aucune capture propriétaire, valeurs réellement mesurées). Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
+  <p>Captures d'écran réelles de Cisco Packet Tracer 8.2 (© Cisco Systems, Inc., clé de voûte n°389) · plan des lieux : illustration générée avec Canva. Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
   <p>Fonctionne hors connexion après chargement · aucune donnée envoyée sur un serveur · sauvegarde locale sur cet appareil uniquement</p>
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

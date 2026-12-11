@@ -437,7 +437,7 @@ const QUESTIONS = [
  d:["","Le nombre de prises ne fait pas la fonction : un 2960 a 24 prises et reste un commutateur.","Les deux existent en filaire comme en sans fil.","Leurs rôles sont si différents que les confondre mène droit à la panne."],
  ret:"Commutateur = distribuer DANS le réseau. Routeur = franchir la frontière ENTRE réseaux."},
 {c:"C4.7",n:"Le schéma à deux réseaux",q:"Sur le schéma du pont Martinique → New York, combien de RÉSEAUX différents comptes-tu ?",
- img:{src:"Images/schema_deux_reseaux_mq_ny.svg",alt:"Le schéma de référence : réseau Martinique 192.168.10, réseau New York 192.168.30, et la rue-pont 10.0.0.x entre R-MQ et R-NY"},
+ img:{src:"Images/pont_numerique_mq_ny_packet_tracer.png",alt:"Le pont numérique dans Packet Tracer, sur le plan des lieux : en Martinique, PC-MQ 192.168.10.10, Switch-MQ et R-MQ (192.168.10.1 / 10.0.0.1) ; au-dessus de l'océan, la rue-pont 10.0.0.0 entre R-MQ et R-NY ; à New York, R-NY (10.0.0.2 / 192.168.30.1), Switch-NY et Serveur-NY 192.168.30.10",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc. ; plan des lieux : illustration générée avec Canva"},
  o:["un seul, puisque tout est câblé ensemble","deux : la Martinique et New York","trois : les deux quartiers et la rue-pont","six : un réseau par appareil branché"],r:2,
  expl:"La rue-pont est un réseau à part entière — minuscule (deux habitants : 10.0.0.1 et 10.0.0.2) mais avec sa propre rue. Trois rues = trois réseaux.",
  ex:"C'est pour cela que chaque routeur a DEUX adresses : un pied dans son quartier, un pied sur le pont.",
@@ -459,7 +459,7 @@ const QUESTIONS = [
  d:["Le commutateur n'a pas de rôle de porte.","Au contraire : elle s'est incarnée dans le routeur.","","Le masque découpe l'adresse, il ne garde aucune frontière."],
  ret:"Passerelle = l'adresse du routeur côté quartier (le fameux .1)."},
 {c:"C4.7",n:"Lire un tracert",q:"Notre tracert réel affiche : 1) 192.168.10.1 · 2) 10.0.0.2 · 3) 192.168.30.10. Que représente la ligne 2 ?",
- img:{src:"Images/pt_ping_tracert_mq_ny.svg",alt:"Transcription réelle : ping avec 2 timeout puis Reply TTL=126, tracert 3 sauts (192.168.10.1, 10.0.0.2, 192.168.30.10), second ping 4/4"},
+ img:{src:"Images/pt_ping_tracert_mq_ny_packet_tracer.png",alt:"Le terminal de PC-MQ : premier ping avec 2 Request timed out puis 2 Reply TTL=126 ; second ping 4/4 ; tracert en 3 sauts (192.168.10.1, 10.0.0.2, 192.168.30.10), Trace complete",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["une simple erreur de mesure du logiciel","le commutateur installé à New York","le pied de pont de R-NY, après la traversée","l'adresse du serveur qu'on interroge"],r:2,
  expl:"Chaque ligne de tracert est un poste-frontière franchi : ① ma porte (R-MQ), ② l'entrée du quartier NY par le pont (10.0.0.2 = R-NY), ③ la destination.",
  ex:"Trois lignes = trois étapes de frontière — les commutateurs, eux, n'y figurent pas.",
@@ -481,7 +481,7 @@ const QUESTIONS = [
  d:["Son utilité est très concrète : sans lui, les boucles seraient fatales.","Aucun péage dans le protocole : le compteur protège, il ne facture pas.","Le TTL ne ralentit rien : il limite le NOMBRE de sauts, pas la vitesse.",""],
  ret:"TTL = garde-fou anti-boucle : à zéro, le paquet est détruit."},
 {c:"C4.7",n:"Le voyage dans l'Event List",q:"Dans notre Event List réelle, le message visite : PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY. Pourquoi Switch-MQ apparaît-il ICI alors qu'il est absent du tracert ?",
- img:{src:"Images/pt_simulation_2routeurs.svg",alt:"Le mode Simulation : enveloppe sur R-MQ et Event List complète de 0.000 à 0.010 seconde avec le verdict Successful"},
+ img:{src:"Images/pt_simulation_rmq_packet_tracer.png",alt:"Packet Tracer en mode Simulation, sur le plan des lieux : l'enveloppe du message de PC-MQ vers Serveur-NY est posée sur le routeur R-MQ, au bord de l'océan",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc. ; plan des lieux : illustration générée avec Canva"},
  o:["c'est une erreur de la simulation utilisée","le tracert ne compte que les frontières","Switch-MQ est en réalité devenu un routeur","le tracert était en panne au moment de l'essai"],r:1,
  expl:"Deux outils, deux loupes : l'Event List filme CHAQUE appareil touché (même les commutateurs) ; le tracert n'interroge que les postes-frontières.",
  ex:"Aller réel : 6 étapes dans l'Event List, mais seulement 3 lignes au tracert.",
@@ -547,7 +547,7 @@ const QUESTIONS = [
  d:["","« Statique » parle de la table, pas du mouvement des données.","Le support (câble/ondes) n'a rien à voir avec le type de route.","Justement non : rien d'automatique dans une route statique."],
  ret:"Route statique = ligne écrite à la main. Simple à 2 réseaux, impossible à l'échelle d'Internet."},
 {c:"C4.8",n:"La commande derrière le clic",q:"Dans notre fenêtre Static Routes, ajouter la route a écrit une commande dans le journal. Laquelle ?",
- img:{src:"Images/pt_route_statique.svg",alt:"La fenêtre Static Routes de R-MQ avec Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2 et la commande équivalente ip route dans le journal"},
+ img:{src:"Images/pt_route_statique_rmq_packet_tracer.png",alt:"La fenêtre Static Routes de R-MQ : Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2, et la ligne 192.168.30.0/24 via 10.0.0.2 dans la liste",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["ping 192.168.30.10 — teste la liaison","ip route 192.168.30.0 … 10.0.0.2","hostname R-MQ — nomme l'appareil","no shutdown — allume la prise"],r:1,
  expl:"La fenêtre graphique traduit chaque clic en commande de professionnel : « ip route <réseau> <masque> <prochain saut> » est la ligne de table officielle.",
  ex:"Notre journal réel l'affiche mot pour mot — tu peux le montrer à un technicien, c'est SA langue.",
@@ -611,7 +611,7 @@ const QUESTIONS = [
  d:["","La longueur est identique dans le simulateur.","Les pointillés sont la CONSÉQUENCE visuelle du type de câble, pas la raison.","Les serveurs se branchent au droit comme les PC."],
  ret:"Même famille d'appareils = câble croisé. Le pont routeur-routeur en est LE cas d'école."},
 {c:"C4.8",n:"Port Status On",q:"Sur un routeur neuf, tu saisis l'adresse de G0/0… et le triangle reste rouge. Qu'as-tu oublié ?",
- img:{src:"Images/pt_config_interface_routeur.svg",alt:"La fenêtre de configuration de l'interface G0/0 de R-MQ avec Port Status On coché, l'adresse 192.168.10.1 et le journal montrant no shutdown puis changed state to up"},
+ img:{src:"Images/pt_config_gig00_rmq_packet_tracer.png",alt:"La fenêtre Config de R-MQ, interface GigabitEthernet0/0 : IPv4 Address 192.168.10.1, Subnet Mask 255.255.255.0",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["brancher l'alimentation électrique du logiciel","cocher « On » : les prises naissent éteintes","redémarrer entièrement l'ordinateur","acheter la licence d'utilisation du routeur"],r:1,
  expl:"Sécurité des routeurs : toute prise naît éteinte. « On » exécute le célèbre « no shutdown » des professionnels — le journal l'affiche, puis « changed state to up ».",
  ex:"Notre journal réel : ip address 192.168.10.1… → no shutdown → %LINK-5-CHANGED: changed state to up.",
@@ -917,7 +917,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

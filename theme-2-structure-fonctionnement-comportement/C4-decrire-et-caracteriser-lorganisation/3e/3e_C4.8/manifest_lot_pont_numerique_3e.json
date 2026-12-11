@@ -12,7 +12,7 @@
   "duree": "3 séances de 55 min",
   "branche": "fable/theme-2/atelier-pont-3e",
   "date_production": "2026-08-07",
-  "particularite": "fusion-refonte du volet 3e de l'esquisse ChatGPT, méthode Fable + règle n°22 native (l'élève CONÇOIT son schéma à deux réseaux avant la référence, recette illustrée à chaque étape) ; montage RÉEL à deux routeurs 1941 construit par Fable dans Cisco Packet Tracer 8.2 sur le poste de Pascal (pilotage à distance) : interfaces configurées (Port Status On, no shutdown), routes statiques miroir écrites (192.168.30.0/24 via 10.0.0.2 et retour), preuves mesurées (ping 2 timeouts puis Reply TTL=126, second ping 4/4 0% loss 0-4 ms, tracert 3 sauts, Event List 0.000→0.010 s Successful) ; conformité au libellé C4.8 : activité DÉBRANCHÉE avec table de routage DONNÉE (act. 2) ; 7 SVG CC0 reconstitués (règles n°1 et n°20) ; complément dédié de la séquence-îlot « Internet jusqu'à Sainte-Luce » (3e_C4.7) sans la modifier",
+  "particularite": "fusion-refonte du volet 3e de l'esquisse ChatGPT, méthode Fable + règle n°22 native (l'élève CONÇOIT son schéma à deux réseaux avant la référence, recette illustrée à chaque étape) ; montage RÉEL à deux routeurs 1941 construit par Fable dans Cisco Packet Tracer 8.2 sur le poste de Pascal (pilotage à distance) : interfaces configurées (Port Status On, no shutdown), routes statiques miroir écrites (192.168.30.0/24 via 10.0.0.2 et retour), preuves mesurées (ping 2 timeouts puis Reply TTL=126, second ping 4/4 0% loss 0-4 ms, tracert 3 sauts, Event List 0.000→0.010 s Successful) ; conformité au libellé C4.8 : activité DÉBRANCHÉE avec table de routage DONNÉE (act. 2) ; 7 SVG CC0 reconstitués (règles n°1 et n°20), dont cinq remplacés le 11/12/2026 par de vraies captures posées sur le plan des lieux (clé de voûte n°389) ; complément dédié de la séquence-îlot « Internet jusqu'à Sainte-Luce » (3e_C4.7) sans la modifier",
   "fichiers": {
     "sequence": "sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html",
     "qcm": "qcm_3e_C4.7-C4.8_pont_numerique.html",
@@ -25,12 +25,16 @@
     "fichier_packet_tracer": "3e_routage_MQ_NY_TECHNO-C4.pkt",
     "images": [
       "Images/conception_deux_reseaux_recette.svg",
-      "Images/schema_deux_reseaux_mq_ny.svg",
+      "Images/pont_numerique_mq_ny_packet_tracer.png",
       "Images/table_routage_donnee.svg",
-      "Images/pt_config_interface_routeur.svg",
-      "Images/pt_route_statique.svg",
-      "Images/pt_ping_tracert_mq_ny.svg",
-      "Images/pt_simulation_2routeurs.svg"
+      "Images/pt_config_gig00_rmq_packet_tracer.png",
+      "Images/pt_config_gig00_commandes_packet_tracer.png",
+      "Images/pt_no_shutdown_rmq_packet_tracer.png",
+      "Images/pt_route_statique_rmq_packet_tracer.png",
+      "Images/pt_route_statique_commande_packet_tracer.png",
+      "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "Images/pt_simulation_rmq_packet_tracer.png",
+      "Images/pt_event_list_retour_packet_tracer.png"
     ],
     "readme_pointeurs": [
       "README.md",
@@ -57,7 +61,7 @@
       "C_sans_materiel": "schémas de la page + jeu débranché de l'act. 2 + mini-simulateur intégré (le .pkt sert de corrigé à lire)"
     }
   },
-  "medias_licences": "7 SVG originaux CC0 reconstitués d'après notre session réelle Packet Tracer 8.2 + fichier .pkt (voir SOURCES_MEDIAS.md)",
+  "medias_licences": "9 captures d'écran réelles de Cisco Packet Tracer 8.2 (© Cisco Systems, Inc.) + 1 arrière-plan généré avec Canva + 2 SVG originaux CC0 (recette, tables données) + fichier .pkt (voir SOURCES_MEDIAS.md)",
   "hors_perimetre_modifie": [
     "nouveautes.json (+1)",
     "index.html + README.md régénérés",
