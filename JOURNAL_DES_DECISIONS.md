@@ -43989,6 +43989,10 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite) — Thème 1 · Shenzhen (5e_C2.1) : la voix des 18 consignes de la page, prises à écouter (Claude, branche `fable/theme-1/shenzhen-voix-consignes`)
+
+Pascal, 11/12/2026 09 h 34 : « Tu as carte blanche tout de suite ». Décision : les trois essais restants (comparer, ergonomie, séance 1) ne sont pas des animations par scènes ; leur voix passe par les consignes (règle n°379). `generer.py` (même route GitHub pour le modèle) a produit 18 consignes distinctes, 22 boutons 🔊, `voix/` (2,2 Mo). Prises « à écouter », non validées. Tests du lot 157/157 et 34/34, contrôle n°379 : 67/571 consignes voixées, 0 bouton sans fichier.
+
 ## 2026-12-11 — Thème 1 · Shenzhen (5e_C2.1) : la voix des 9 animations par scènes, prises produites, à écouter (Claude, branche `fable/theme-1/shenzhen-voix-animations`)
 
 Pascal, 11/12/2026 : « Pour les voix, tu les génères sur mon PC. Fabrique le ou opte pour une autre méthode ». Autre méthode retenue : le modèle SIWIS medium vient de la version « tts-models » de k2-fsa/sherpa-onnx sur GitHub (joignable depuis l'espace de travail, contrairement à Hugging Face) ; le PC de Pascal n'est pas touché. Rien de Piper, d'espeak ni du modèle n'entre dans le dépôt.
