@@ -26,7 +26,7 @@ def clair(t):
 
 
 _i = SEQ.index("Pseudo-code attendu")
-REGLE = [l.strip() for l in clair(re.search(r'<div class="py">(.*?)</div>', SEQ[_i:], re.S).group(1)).split("\n")]
+REGLE = [l.strip() for l in clair(re.search(r'<div class="py"[^>]*>(.*?)</div>', SEQ[_i:], re.S).group(1)).split("\n")]
 assert REGLE[0] == "SEUIL = 40" and REGLE[-1] == "FIN SI" and any(" ET heure" in l for l in REGLE), REGLE
 _t = SEQ[SEQ.index('aria-label="Tableau d\'essais à remplir"'):]
 _t = _t[:_t.index("</table>")]
