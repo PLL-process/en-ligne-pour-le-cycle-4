@@ -211,3 +211,13 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Vague 3 de l'audit du 10/12/2026 (11/12/2026)
+
+- « Je me positionne » reprend les quatre niveaux du livret scolaire, comme les autres lots de 5e : chaque pastille porte son
+  mot (🔴 insuffisante · 🟡 fragile · 🟢 satisfaisante · ⭐ très bonne), le groupe est nommé, le choix est annoncé
+  (`aria-pressed`) ; la valeur gardée reste la pastille (`data-v`), ce qui rend aussi leur case cochée aux lignes imprimées.
+- Le sous-titre dit « presque centenaire » (1927) ; le QCM est annoncé avec ses 8 questions illustrées ; le tableau du
+  programme rattache 5e_C9.3 à l'activité 5 ② et ③.
+- `node tests_5e_C9.1-C9.3.mjs .` : **77 / 77** (deux tests neufs : les quatre niveaux à 390 px, et le niveau choisi qui
+  survit au rechargement) ; `tests_regle_311_5e_C9.1.mjs` : 34 / 34.

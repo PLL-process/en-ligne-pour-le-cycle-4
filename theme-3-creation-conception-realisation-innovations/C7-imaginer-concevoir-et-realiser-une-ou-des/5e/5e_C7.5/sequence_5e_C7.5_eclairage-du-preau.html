@@ -2673,9 +2673,9 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1">
       <legend>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</legend>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="laisse tout branché pour voir l&#x27;effet" data-pourquoi="Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord."><label for="be_1__1">laisse tout branché pour voir l'effet</label></div>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="coupe l&#x27;alimentation de la carte"><label for="be_1__2">coupe l'alimentation de la carte</label></div>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="secoue le câble pour vérifier le contact" data-pourquoi="Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation."><label for="be_1__3">secoue le câble pour vérifier le contact</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="on laisse tout branché pour voir l&#x27;effet" data-pourquoi="Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord."><label for="be_1__1">on laisse tout branché pour voir l'effet</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="on coupe l&#x27;alimentation de la carte"><label for="be_1__2">on coupe l'alimentation de la carte</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="on secoue le câble pour vérifier le contact" data-pourquoi="Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation."><label for="be_1__3">on secoue le câble pour vérifier le contact</label></div>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__4" value="je ne sais pas encore"><label for="be_1__4">je ne sais pas encore</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="be_2">
@@ -2699,9 +2699,9 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <summary>✅ Correction complète du billet — ouvre-la après avoir vérifié</summary>
   <ol class="corr-billet">
     <li><b>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</b>
-    <br>✅ <b>coupe l'alimentation de la carte</b>
-    <br>✘ «&nbsp;laisse tout branché pour voir l'effet&nbsp;»&nbsp;: Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord.
-    <br>✘ «&nbsp;secoue le câble pour vérifier le contact&nbsp;»&nbsp;: Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation.</li>
+    <br>✅ <b>on coupe l'alimentation de la carte</b>
+    <br>✘ «&nbsp;on laisse tout branché pour voir l'effet&nbsp;»&nbsp;: Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord.
+    <br>✘ «&nbsp;on secoue le câble pour vérifier le contact&nbsp;»&nbsp;: Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation.</li>
     <li><b>Dans le lampadaire, qui <b>mesure</b> la lumière ?</b>
     <br>✅ <b>le capteur</b>
     <br>✘ «&nbsp;la carte électronique&nbsp;»&nbsp;: La carte reçoit la mesure et décide. Ce n'est pas elle qui mesure la lumière.
@@ -2717,7 +2717,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
 /* Billet d'entrée — sans note, hors progression (règle d'or n°26). Chaque question vérifie une ligne du bloc
    « Avant de commencer » ; une réponse manquée renvoie au rattrapage que cette ligne porte déjà. */
 (function(){
-  var BONNES = ["coupe l'alimentation de la carte", "le capteur", "rien, et aucun message ne le signale"];
+  var BONNES = ["on coupe l'alimentation de la carte", "le capteur", "rien, et aucun message ne le signale"];
   function rattrapage(n){
     var c = document.getElementById("ouv_" + n), li = c && c.closest("li");
     return li ? li.querySelector(".rattrapage a") : null;
@@ -2948,7 +2948,7 @@ SINON
 <section class="card seance-tete">
 <h2>🧭 Séance 2 — Retirer, ordonner, refaire</h2>
 <p class="question-directrice">Question directrice : que casse chaque constituant quand on le retire, et dans quel ordre monter le prototype réel ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① retirer, pour voir (activité 2, environ 20 min)&nbsp;; <br>② l'ordre du montage (activité 3, environ 20 min)&nbsp;; <br>③ le réinvestissement (environ 10 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse, le Bonus, le bilan et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on retire et on rebranche un module hors tension, le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> débranché : l'encadré Sécurité est dans le rappel, en haut de page.</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① retirer, pour voir (activité 2, environ 20 min)&nbsp;; <br>② l'ordre du montage (activité 3, environ 20 min)&nbsp;; <br>③ le réinvestissement (environ 7 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse et le bilan. <br>🏠 À la maison&nbsp;: le Bonus et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on retire et on rebranche un module hors tension, le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> débranché : l'encadré Sécurité est dans le rappel, en haut de page.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
