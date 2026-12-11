@@ -78,7 +78,7 @@
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
 | 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
-| 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
+| 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; point 7 du 11/12, 10 h 15 (Pascal : « un arrière-plan ultra premium avec Canva ou mieux afin de matérialiser, représenter la situation ») : les lieux de la séance posés derrière le réseau, dans Packet Tracer (`fond.py`, contrôle R4) ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -44363,3 +44363,46 @@ skills `reseau-packet-tracer` (nouveau), `cadrage-cles-de-voute`, `schema-a-comp
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, `_ressources-communes/hors-ligne/fichiers.json` (régénéré),
 `_archive-anciennes-versions/…/5e_C4.1/` ; `_ressources-communes/etiquettes/demo-etiquettes.html` (le bloc hors ligne n°384 que
 `poser.py --tout` lui a posé, page arrivée sans lui) ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).
+
+## 2026-12-11 (suite) — n°389, point 7 : le réseau posé sur le plan des lieux ; vague 1 (`4e_C4.1`) (Claude, branche `fable/packet-tracer-4e-c41`)
+
+**La demande.** Pascal, 10 h 15, pendant la vague du jardin : « Il est impératif pour des raisons cognitives et
+pédagogiques que dans ces captures d'écran avec Packet Tracer qu'il y ait un arrière-plan ultra premium avec Canva ou
+mieux afin de matérialiser, représenter la situation » ; 10 h 17 : « À ajouter aux skills et clefs de voûte ou autres ».
+
+**Le point 7 de la clé de voûte n°389.** Derrière le réseau, une illustration premium des lieux de la séance, générée avec
+Canva (isométrique en coupe, pastel, sans texte, sans personne, sans appareil), voilée de blanc et nommée lieu par lieu
+(`_outils/reseau_packet_tracer/fond.py`), **posée dans Packet Tracer** (*Set Background Image › Use Original Image*) :
+chaque appareil est glissé dans son lieu, la capture reste une capture du logiciel, et le `.pkt` embarque l'image —
+l'élève qui l'ouvre retrouve le plan. Décision prise sur la carte blanche du 05/12/2026 : le fond se pose dans le
+logiciel plutôt que d'être collé sous la capture après coup, pour que l'image de la page et le fichier ouvert disent la
+même chose, et que la capture reste « telle quelle » (point 6). Le contrôle gagne une règle **R4** : la ligne
+« Capture d'écran réelle » d'une capture dit son « arrière-plan ». Le skill dit les gestes : génération, export en 2 048 px
+(une page Canva carrée, `export-design`), voile, noms des lieux, pose, **un cran de zoom arrière** (un fond de 720 px tient
+alors dans l'espace visible et garde le rapport avec des étiquettes en 17-18 pt), recadrage sur le fond.
+
+**`5e_C4.1` refait sur ce modèle** : le plan du collège (SALLE DE TECHNO : les deux PC ; CDI : l'imprimante ; couloir : le
+commutateur ; LOCAL SERVEUR : le serveur ; COUR : la borne et les deux tablettes) ; la vue logique et les deux pas de la
+Simulation recapturés ; textes alternatifs, légende et crédit (« plan du collège : illustration générée avec Canva »)
+mis à jour ; au téléphone, la capture épinglée monte de 26 à 32 % de la hauteur, l'image étant désormais carrée.
+
+**Vague 1, `4e_C4.1` (le jardin connecté).** Le fichier du dépôt `4e_jardin_TECHNO-C4.pkt` ouvert sur le poste de Pascal :
+une note d'adresse par appareil (la box au-dessus de son icône, pour que son câble vers la borne ne la barre pas), le plan
+du collège en arrière-plan (ADMINISTRATION : la box ; LOCAL SERVEUR : le serveur ; COUR : la borne ; JARDIN : la carte,
+sur un bac ; SALLE DE CLASSE : la tablette), capture. Elle remplace `reseau_jardin_ip.svg` (archivé avec son README) dans
+l'activité 4 et dans la question « Adresse IP » du QCM. Ce que le SVG écrivait en encadrés se lit à côté de l'image, en
+HTML (`.plan-reperes` : la passerelle et internet, la plage DHCP .20 à .49, « Pour communiquer… », « Les 3 pannes
+classiques »), et le test 13 d du banc du lot le lit là. Reste vrai et signalé : le `.pkt` distribue en DHCP de .23 à .72
+(sa ligne de `SOURCES_MEDIAS.md`), la page dit .20 à .49 ; l'écart date du 20/11 et n'est pas touché ici (la tablette
+garde .23 dans les deux).
+
+**Préférences de Packet Tracer** : étiquettes des noms cochées et police à 18 pt pendant la vague ; à remettre en fin de
+chantier (étiquettes décochées, 8 pt), comme le 11/12 au matin. Un clic de trop sur *Use Metric System* (décoché) a été vu
+et défait aussitôt.
+
+**Touché (n°302)** : thème 2 — `5e_C4.1` (trois captures, `.pkt`, alt, légende, crédit, style, `SOURCES_MEDIAS.md`,
+`_generation/reseau_packet_tracer/`) ; `4e_C4.1` (séquence, QCM, banc, `Images/`, `.pkt`, `SOURCES_MEDIAS.md`, fiche,
+manifeste, `_generation/reseau_packet_tracer/`) ; transversal — `_outils/reseau_packet_tracer/fond.py`,
+`_outils/controle_reseau_packet_tracer.py` (R4, registre : 4e_C4.1 retiré) et son banc, skills `reseau-packet-tracer` et
+`cadrage-cles-de-voute`, `_outils/METHODE.md`, `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `4e_C4.1` ;
+ce journal (ligne n°389 du registre complétée).
