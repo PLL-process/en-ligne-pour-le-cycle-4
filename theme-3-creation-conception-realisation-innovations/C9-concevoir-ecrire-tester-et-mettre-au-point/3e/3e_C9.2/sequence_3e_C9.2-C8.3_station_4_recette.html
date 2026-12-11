@@ -2435,7 +2435,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Ressources :</b> l'anatomie d'un protocole ci-dessous + le courrier de la mairie.</div>
     </div></details>
     <img class="figure" src="Images/protocole_recette_anatomie.svg" alt="Anatomie d'un protocole de test : une droite graduée du vent en kilomètres par heure porte les trois seuils 63, 118 et 178, avec six valeurs de test groupées par paires, 62 et 63, 117 et 118, 177 et 178 ; un tableau de recette à cinq colonnes numéro, condition d'entrée, résultat attendu, résultat observé, verdict avec trois lignes d'exemple ; un chronomètre illustre la mesure du temps de réponse, exigence moins d'une seconde ; une phrase conclut qu'un test non écrit à l'avance n'est pas un test">
-    <div class="consigne"><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du PV. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
+    <div class="consigne"><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
     <div class="exo">
       <h4>a) Les valeurs d'essai</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a6_v1" data-melange="1">
@@ -2540,7 +2540,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> exécuter le protocole au banc d'essai, consigner les observations, prononcer la recette.</div>
       <div><b>Compétence :</b> 3e_C8.3 — valider comportement ET performances par les essais.</div>
-      <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + PV signé.</div>
+      <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + <abbr class="sigle" title="procès-verbal : le compte rendu écrit et signé des essais" tabindex="0">PV</abbr> signé.</div>
       <div><b>Ressources :</b> le banc d'essai de la station (en haut de page) — ou la carte réelle (version 🅰).</div>
     </div></details>
     <div class="consigne"><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
@@ -2827,6 +2827,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_alerte.svg" target="_blank" rel="noopener">🔍 Ouvrir l'algorigramme en grand</a></p>
   </figure>
   <details class="correction"><summary>✅ Corrigé du défi violet</summary><p>Le test « ≥ 209 » s'insère EN PREMIER, avant « ≥ 178 » : dans une cascade de SI/SINON, le seuil le plus haut se teste toujours d'abord — sinon 220 km/h s'arrêterait à « ouragan majeur » sans jamais atteindre « violet ». <br>Il faut aussi ajouter le comportement (couleur violette, intermittence du buzzer : sonner/attendre dans la boucle).<br>Et il faut mettre à jour le protocole de recette : deux nouvelles frontières à tester, <b>208 et 209</b> — le protocole passerait ainsi de 13 à 16 essais (un nominal de plus, deux frontières de plus). <br>Erreur classique : ajouter le test en dernier — il devient inatteignable.</p>
+  <p><b>Un mot honnête sur le «&nbsp;violet&nbsp;».</b><br>Le vrai violet est une vigilance, décidée par le préfet&nbsp;: comme le gris, il ne se déduit pas du vent seul. <br>Le niveau du prototype est donc un état du vent, «&nbsp;ouragan de catégorie 4&nbsp;», qui emprunte sa couleur au violet pour se faire comprendre.</p>
   <p><b>Le cas du gris.</b><br>Le gris n'est pas « moins de vent » : c'est <b>l'après</b>, décidé par le préfet quand le
   phénomène est passé. <br>Un vent retombé à 30 km/h peut correspondre au gris… comme au jaune de la veille, ou à un
   jour ordinaire. <br>Une même entrée, plusieurs sorties possibles : la vitesse du vent <b>ne suffit pas</b>. <br>Il faudrait

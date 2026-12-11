@@ -240,8 +240,12 @@
 .ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
 .ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
 .ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
-.ep button:disabled{opacity:.55;cursor:not-allowed}
-.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:disabled,.ep button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"],.ep .ep-c[aria-disabled="true"][aria-pressed="true"]{opacity:1}
+/* un bouton fermé qu'on touche montre où aller : la prévision, « Essai suivant » ou « Tout recommencer » (10/12/2026) */
+.ep .ep-attire{outline:3px solid var(--hl,#61dafb);outline-offset:3px;border-radius:12px;animation:ep-attire .45s ease-in-out 3}
+@keyframes ep-attire{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.ep .ep-attire{animation:none}}
 .ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
 .ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
@@ -286,7 +290,11 @@
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
      juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
      fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
-     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché ;
+                                                             · un bouton fermé répond quand on le touche : il dit
+                                                               pourquoi, et montre quoi faire (Pascal, 10/12/2026 :
+                                                               « les boutons ne fonctionnent pas », sur un essai
+                                                               terminé et repris d'une visite d'avant). */
 (function () {
   "use strict";
   if (window.EssaiPredit) return;
@@ -307,7 +315,7 @@
     racine.classList.add("ep-actif");
     var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
-    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false, repris = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
 
     // ── le panneau ──
@@ -327,6 +335,27 @@
     var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
     var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
     var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    // un bouton fermé ne l'est jamais en silence : aria-disabled le garde touchable, et le toucher dit pourquoi
+    function fermer(b, oui) { if (oui) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); }
+    function ferme(b) { return b.disabled || b.getAttribute("aria-disabled") === "true"; }
+    var attireur = null;
+    function attirer(cible) {
+      [choixBox, bZero, bSuiv].forEach(function (c) { c.classList.remove("ep-attire"); });
+      if (!cible || cible.hidden) return;
+      void cible.offsetWidth; cible.classList.add("ep-attire");
+      try { cible.scrollIntoView({block: "nearest"}); } catch (e) {}
+      clearTimeout(attireur); attireur = setTimeout(function () { cible.classList.remove("ep-attire"); }, 1600);
+    }
+    function pourquoiFerme() {
+      var e = essais[i], x = etat[i];
+      if (enCours) return ["L'essai se joue : attends sa fin.", null];
+      if (x.f && i < N - 1) return ["Cet essai est fait : ta prévision y reste, à côté de ce qui s'est passé. Continue avec « Essai suivant › ».", bSuiv];
+      if (x.f) return ["Les essais sont faits : tes prévisions restent dans le journal. Pour tout rejouer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      if (e.question && x.p === null) return ["Choisis d'abord ta prévision, juste au-dessus : l'essai s'ouvre ensuite.", choixBox];
+      if (k >= 0) return ["Ta prévision est figée depuis le premier pas : on la compare à ce qui se passe. Pour en changer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      return ["", null];
+    }
+    function expliquer() { var r = pourquoiFerme(); if (r[0]) dit.textContent = r[0]; attirer(r[1]); }
     var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
     var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
     journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
@@ -397,6 +426,7 @@
       for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
       i = 0; while (i < N - 1 && etat[i].f) i++;
       k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      repris = etat.some(function (x) { return x.f || x.p !== null; });
       return true;
     }
 
@@ -431,14 +461,14 @@
       choixBox.innerHTML = "";
       (e.choix || []).forEach(function (c, j) {
         var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
-        if (demarre) b.disabled = true;
-        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+        fermer(b, demarre || enCours);
+        b.addEventListener("click", function () { if (ferme(b) || k >= 0 || etat[i].f || enCours) { expliquer(); return; } touche = true; repris = false; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
       });
       var bloque = !!e.question && x.p === null;
       var fini = x.f;
-      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      fermer(bPas, bloque || fini || enCours || !!e.jouer);
       bPas.hidden = !!e.jouer;
-      bTout.disabled = bloque || fini;
+      fermer(bTout, bloque || fini || (enCours && !!e.jouer));
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
@@ -464,7 +494,14 @@
         if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
       }
     }
-    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); annoncerReprise(); }
+    // repris d'une visite d'avant : le dire, sinon un essai terminé ressemble à des boutons en panne
+    function annoncerReprise() {
+      if (!repris || touche || enCours) return;
+      var faits = etat.filter(function (x) { return x.f; }).length;
+      dit.textContent = "Tu reprends où tu t'étais arrêté·e : " + faits + " essai" + (faits > 1 ? "s" : "") + " fait" + (faits > 1 ? "s" : "") + " sur " + N + "."
+        + (faits === N ? " Pour tout rejouer, touche deux fois « ↺ Tout recommencer »." : "");
+    }
 
     // ── les gestes ──
     function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
@@ -484,13 +521,13 @@
       if (etat[i].f) return;
       if (e.jouer) {
         if (enCours) return;
-        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
-        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        enCours = true; touche = true; fermer(bTout, true); bTout.textContent = "… essai en cours";
+        fermer(bZero, true); choixBox.querySelectorAll("button").forEach(function (b) { fermer(b, true); });
+        e.jouer(ctx, function () { fermer(bZero, false); k = etapesDe(i).length - 1; finir(); });
         return;
       }
       if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
-      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      enCours = true; bTout.textContent = "⏸ Pause"; fermer(bPas, true);
       (function boucle() {
         unPas();
         if (etat[i].f) { enCours = false; tout(); return; }
@@ -503,16 +540,16 @@
     }
     var arme = null;
     function zero() {
-      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      if (!arme) { bZero.textContent = "↺ Sûr ? Touche encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
       clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
       arreter(); enCours = false;
       etat.forEach(function (x) { x.p = null; x.f = false; });
-      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+      i = 0; k = -1; repris = false; ecrire(); if (o.zero) o.zero(ctx); tout();
     }
-    bPas.addEventListener("click", function () { arreter(); unPas(); });
-    bTout.addEventListener("click", jouer);
+    bPas.addEventListener("click", function () { if (ferme(bPas)) { expliquer(); return; } arreter(); unPas(); });
+    bTout.addEventListener("click", function () { if (ferme(bTout) && !(enCours && !essais[i].jouer)) { expliquer(); return; } jouer(); });
     bSuiv.addEventListener("click", suivant);
-    bZero.addEventListener("click", zero);
+    bZero.addEventListener("click", function () { if (ferme(bZero)) { expliquer(); return; } zero(); });
 
     var ctx = {
       racine: racine, scene: racine.querySelector(".ep-scene"),
@@ -1938,7 +1975,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if (arme && t - arme < 6000){ try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("atelier-cao:") === 0) localStorage.removeItem(k); }); } catch (e) {} location.reload(); return; }
     arme = t; b.textContent = "🗑 Clique encore pour confirmer l'effacement";
     setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });
-})();</script></div><ol class="etapes"><li>Clique le <b>bord</b> du nouveau creux.<span class="voir">En bas à droite, Onshape affiche en clair&nbsp;: <b>Diamètre&nbsp;: 10.536&nbsp;mm</b>, soit <b>10,54</b> en arrondissant au centième.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> L'ancien creux faisait Ø10. La calotte est donc plus large de <b>0,54 mm</b> seulement, et sa profondeur n'a pas changé : le dé garde exactement son allure. Il ne gagne qu'une chose — la douceur du fond.</div></li><li>Tourne le dé pour voir en même temps la face du 1 et une face voisine.<span class="voir">La différence saute aux yeux de profil, et presque pas de face.</span></li><li>Compte ce que coûterait la même chose partout&nbsp;: pour chacun des <b>21</b> points, un point posé, un demi-disque dessiné et une révolution — et <b>6</b> plans décalés, un par face.<span class="voir">Le chiffre est là, écrit : c'est le prix de la généralisation.</span></li><li>Note sur une feuille de brouillon ce que tu décides — généraliser aux 21 points, ou garder cette v2 comme essai — et la raison en une ligne.<span class="voir">Ta décision est écrite quelque part. Les deux réponses se défendent ; ce qui ne se défend pas, c'est de ne pas trancher.</span></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp5eb_R4_mesure_1054.png" alt="Le coin bas-droit d&#x27;Onshape. En haut à gauche, le bord du nouveau creux est surligné en orange ; en bas à droite, la barre de mesure affiche « Diamètre : 10.536 mm »."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> tu connais le diamètre du nouveau creux, et tu as tranché sur la suite</p><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section><section class="palier" id="palier-7"><span class="niveau detaille">Aide détaillée</span><h2>7 &middot; Emporter les DEUX versions</h2><p>Une amélioration se garde à côté de ce qu'elle améliore. Deux fichiers, deux versions : c'est ce qui permettra de les imprimer et de les comparer en main.</p><ol class="etapes"><li>Dans l'onglet <b>Dé v2</b>, <b>clic droit</b> sur la pièce, puis <b>Exporter</b> (<i>Export</i>).<span class="voir">Un panneau demande un format et une unité.</span></li><li>Format <b>STL</b>, unité <b>Millimètre</b>, nom <b>de_v2_TES_INITIALES</b>. Options : « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> ».<span class="voir">Le fichier descend, et un onglet de plus apparaît en bas de ton document.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> En pouces, ton dé sortirait 25 fois trop <b>petit</b>.</div></li><li>Vérifie que tu as bien <b>les deux</b> fichiers, v1 et v2.<span class="voir">Deux onglets de fichiers STL en bas de ton document. La v1 manque ? Exporte-la de la même façon, depuis l'onglet d'origine.</span></li></ol><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> ton document garde deux fichiers STL (le format que lit l'imprimante 3D), la v1 et la v2, aux noms bien distincts</p></section><section class="palier recompense" id="palier-8"><span class="niveau resultat">À toi de jouer</span><h2>8 &middot; 🎁 Deux dés, une seule différence</h2><p>Le plaisir de la fin : rendre la comparaison visible d'un coup d'œil.</p><ol class="etapes"><li>Dans <b>Dé v2</b>, clic droit sur la pièce → <b>Modifier l'apparence</b> (<i>Edit appearance</i>). Choisis une couleur — par exemple un bleu franc.<span class="voir">Le dé change de couleur. Sa forme, elle, n'a pas bougé d'un millimètre.</span><p class="exemple-note">⚠️ Cette valeur est <b>un exemple</b>&nbsp;: ne la recopie pas sans réfléchir, choisis la tienne.</p></li><li>Fais de même dans l'onglet d'origine, avec une autre couleur.<span class="voir">Les deux onglets se distinguent maintenant à la vignette.</span></li><li>Passe d'un onglet à l'autre, plusieurs fois de suite, en regardant la face du 1.<span class="voir">Un seul creux change. Tout le reste est identique — et c'est exactement ce qu'on voulait : améliorer sans abîmer.</span></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp5eb_R5_v1_v2.png" alt="Deux captures du même dé, prises sous le même angle et posées côte à côte. À gauche, la v1, l&#x27;onglet d&#x27;origine, gris-vert : son 1 est un creux à fond plat, doré. À droite, la v2, l&#x27;onglet « Dé v2 », passée en bleu : son 1 est une calotte ronde. Les vingt autres points sont les mêmes."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> on voit d'un regard laquelle est la v1 et laquelle est la v2</p><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section>
+})();</script></div><ol class="etapes"><li>Clique le <b>bord</b> du nouveau creux.<span class="voir">En bas à droite, Onshape affiche en clair&nbsp;: <b>Diamètre&nbsp;: 10.536&nbsp;mm</b>, soit <b>10,54</b> en arrondissant au centième.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> L'ancien creux faisait Ø10. La calotte est donc plus large de <b>0,54 mm</b> seulement, et sa profondeur n'a pas changé : le dé garde exactement son allure. Il ne gagne qu'une chose — la douceur du fond.</div></li><li>Tourne le dé pour voir en même temps la face du 1 et une face voisine.<span class="voir">La différence saute aux yeux de profil, et presque pas de face.</span></li><li>Compte ce que coûterait la même chose partout&nbsp;: pour chacun des <b>21</b> points, un point posé, un demi-disque dessiné et une révolution — et <b>6</b> plans décalés, un par face.<span class="voir">Le chiffre est là, écrit : c'est le prix de la généralisation.</span></li><li>Note sur une feuille de brouillon ce que tu décides — généraliser aux 21 points, ou garder cette v2 comme essai — et la raison en une ligne.<span class="voir">Ta décision est écrite quelque part. Les deux réponses se défendent ; ce qui ne se défend pas, c'est de ne pas trancher.</span></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp5eb_R4_mesure_1054.png" alt="Le coin bas-droit d&#x27;Onshape. En haut à gauche, le bord du nouveau creux est surligné en orange ; en bas à droite, la barre de mesure affiche « Diamètre : 10.536 mm »."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> tu connais le diamètre du nouveau creux, et tu as tranché sur la suite</p><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section><section class="palier" id="palier-7"><span class="niveau detaille">Aide détaillée</span><h2>7 &middot; Emporter les DEUX versions</h2><p>Une amélioration se garde à côté de ce qu'elle améliore. Deux fichiers, deux versions : c'est ce qui permettra de les imprimer et de les comparer en main.</p><ol class="etapes"><li>Dans l'onglet <b>Dé v2</b>, <b>clic droit</b> sur la pièce, puis <b>Exporter</b> (<i>Export</i>).<span class="voir">Un panneau demande un format et une unité.</span></li><li>Format <b>STL</b> (celui que lit l'imprimante 3D), unité <b>Millimètre</b>, nom <b>de_v2_TES_INITIALES</b>. Options : « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> ».<span class="voir">Le fichier descend, et un onglet de plus apparaît en bas de ton document.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> En pouces, ton dé sortirait 25 fois trop <b>petit</b>.</div></li><li>Vérifie que tu as bien <b>les deux</b> fichiers, v1 et v2.<span class="voir">Deux onglets de fichiers STL en bas de ton document. La v1 manque ? Exporte-la de la même façon, depuis l'onglet d'origine.</span></li></ol><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> ton document garde deux fichiers STL (le format que lit l'imprimante 3D), la v1 et la v2, aux noms bien distincts</p></section><section class="palier recompense" id="palier-8"><span class="niveau resultat">À toi de jouer</span><h2>8 &middot; 🎁 Deux dés, une seule différence</h2><p>Le plaisir de la fin : rendre la comparaison visible d'un coup d'œil.</p><ol class="etapes"><li>Dans <b>Dé v2</b>, clic droit sur la pièce → <b>Modifier l'apparence</b> (<i>Edit appearance</i>). Choisis une couleur — par exemple un bleu franc.<span class="voir">Le dé change de couleur. Sa forme, elle, n'a pas bougé d'un millimètre.</span><p class="exemple-note">⚠️ Cette valeur est <b>un exemple</b>&nbsp;: ne la recopie pas sans réfléchir, choisis la tienne.</p></li><li>Fais de même dans l'onglet d'origine, avec une autre couleur.<span class="voir">Les deux onglets se distinguent maintenant à la vignette.</span></li><li>Passe d'un onglet à l'autre, plusieurs fois de suite, en regardant la face du 1.<span class="voir">Un seul creux change. Tout le reste est identique — et c'est exactement ce qu'on voulait : améliorer sans abîmer.</span></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp5eb_R5_v1_v2.png" alt="Deux captures du même dé, prises sous le même angle et posées côte à côte. À gauche, la v1, l&#x27;onglet d&#x27;origine, gris-vert : son 1 est un creux à fond plat, doré. À droite, la v2, l&#x27;onglet « Dé v2 », passée en bleu : son 1 est une calotte ronde. Les vingt autres points sont les mêmes."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> on voit d'un regard laquelle est la v1 et laquelle est la v2</p><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section>
 
 <section class="card et-ensuite">
   <h2>&#10145; Et maintenant&nbsp;?</h2>

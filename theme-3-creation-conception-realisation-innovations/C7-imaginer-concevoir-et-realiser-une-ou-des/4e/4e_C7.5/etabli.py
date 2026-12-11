@@ -78,8 +78,8 @@ def html(titre, constituants, ports, programme="", symptome="", extra=""):
         % (i, nom, role, i, i, nom, opts)
         for i, nom, role in constituants)
     bloc_prog = ('    <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">'
-                 "Le programme téléversé dans la carte (on ne le modifie pas) :</p>\n"
-                 '    <div class="prog">%s</div>\n' % programme) if programme else ""
+                 "Le programme téléversé dans la carte, dit en français (on ne le modifie pas) :</p>\n"
+                 '    <div class="prog" data-code-colore="algo">%s</div>\n' % programme) if programme else ""
     bloc_symp = ('    <div class="symp">%s</div>\n' % symptome) if symptome else ""
     return """
   <div class="etabli">
@@ -233,7 +233,7 @@ const FONCTIONS_ID = ["acquerir","traiter","communiquer","alimenter","distribuer
 const LIB = {acquerir:"Acquérir", traiter:"Traiter", communiquer:"Communiquer", alimenter:"Alimenter", distribuer:"Distribuer", convertir:"Convertir"};
 const LIBPORT = {
   A:"une entrée analogique (A0 à A3)", D:"un port numérique (D2 à D8)",
-  I2C:"un port I2C", UART:"le port UART", SOCLE:"une place sur le socle",
+  I2C:"un port I2C (liaison à deux fils)", UART:"le port UART (liaison série)", SOCLE:"une place sur le socle",
   ALIM:"l'alimentation externe"
 };
 const MANQUE = {
