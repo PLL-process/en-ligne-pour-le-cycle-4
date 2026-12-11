@@ -1,0 +1,61 @@
+/* parcours.css — le parcours de révision (parcours-revision.html ; moteur : parcours.js). Couleurs : celles du site
+   (variables de la page), le vert = juste, le rouge = faux, partout pareil (règle n°381). */
+.pr-niveaux{display:flex;flex-wrap:wrap;gap:10px}
+.pr-niveaux button,.pr-btn{min-height:48px;min-width:72px;padding:6px 18px;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);color:var(--text,#e4eaf5);font:inherit;font-weight:600;cursor:pointer}
+.pr-niveaux button{font-size:1.15em}
+.pr-niveaux button[aria-pressed=true]{background:var(--hl,#61dafb);color:#06203a;border-color:var(--hl,#61dafb)}
+.pr-btn:hover,.pr-niveaux button:hover{border-color:var(--hl,#61dafb)}
+.pr-btn:disabled{opacity:.55;cursor:not-allowed}
+.pr-btn2{background:var(--panel2,#0a1b3d)}
+.pr-statut:empty{display:none}
+.pr-echelle-aide{margin:0 0 12px}
+.pr-comp{border:1px solid var(--border,#274a8a);border-radius:12px;padding:10px 14px 12px;margin:0 0 12px;background:var(--panel2,#0a1b3d)}
+.pr-comp legend{padding:0 6px;font-size:.95em;line-height:1.35}
+.pr-comp legend b{color:var(--head,#c68ef2);margin-right:4px}
+.pr-echelle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.pr-echelle label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 8px;border:1px solid var(--border,#274a8a);border-radius:10px;cursor:pointer;text-align:center;font-size:.9em}
+.pr-echelle input{accent-color:var(--hl,#61dafb);width:18px;height:18px;margin:0;flex:none}
+.pr-echelle label:has(input:checked){border-color:var(--hl,#61dafb);background:rgba(97,218,251,.12);font-weight:700}
+.pr-preuve{margin:6px 0 0;font-size:.85em;color:var(--sub,#9bbefc);line-height:1.45}
+.pr-vide{color:var(--sub,#9bbefc)}
+.pr-carte{border:1px solid var(--warn,#ffd66b);border-radius:12px;padding:10px 16px;margin:0 0 12px;background:var(--panel2,#0a1b3d)}
+.pr-carte h3{margin:0 0 6px;font-size:1em;line-height:1.35}
+.pr-cc{display:inline-block;padding:0 9px;border-radius:999px;background:rgba(255,214,107,.18);color:var(--warn,#ffd66b);margin-right:4px}
+.pr-pourquoi,.pr-pire{margin:4px 0;font-size:.9em}
+.pr-liens{margin:8px 0 2px;padding:0;list-style:none}
+.pr-liens li{margin:6px 0;overflow-wrap:anywhere}
+.pr-liens a{font-weight:600}
+.pr-discret{display:block;color:var(--sub,#9bbefc);font-size:.85em}
+.pr-bien{color:var(--ok,#81fba1)}
+.pr-question,.pr-bilan{border:1px solid var(--border,#274a8a);border-radius:14px;padding:12px 16px;background:var(--panel2,#0a1b3d)}
+.pr-q-meta{margin:0 0 6px;font-size:.85em;color:var(--sub,#9bbefc)}
+.pr-q-texte{margin:0 0 10px;font-size:1.08em;line-height:1.45}
+.pr-q-texte:focus,#pr-bilan-titre:focus,#pr-point h2:focus{outline:none}
+.pr-q-img{margin:0 0 12px;text-align:center}
+.pr-q-img img{max-width:100%;height:auto;max-height:420px;border-radius:10px;background:#fff}
+.pr-options{border:none;margin:0;padding:0;display:grid;gap:8px}
+.pr-option{display:flex;align-items:flex-start;gap:10px;min-height:48px;padding:8px 12px;border:1px solid var(--border,#274a8a);border-radius:12px;cursor:pointer;line-height:1.4}
+.pr-option input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--hl,#61dafb)}
+.pr-option:has(input:checked){border-color:var(--hl,#61dafb);background:rgba(97,218,251,.1)}
+.pr-lettre{font-weight:700;color:var(--hl,#61dafb);min-width:1.2em}
+.pr-option.pr-juste{border-color:var(--ok,#81fba1);background:rgba(129,251,161,.12)}
+.pr-option.pr-faux{border-color:var(--err,#ff7b88);background:rgba(255,123,136,.12)}
+.pr-actions{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.pr-verdict{font-weight:700;font-size:1.05em;margin:12px 0 6px}
+.pr-verdict.ok{color:var(--ok,#81fba1)}
+.pr-verdict.ko{color:var(--err,#ff7b88)}
+.pr-correction p{margin:0 0 10px;line-height:1.55}
+.pr-autres{margin:0 0 10px}
+.pr-autres summary{cursor:pointer;color:var(--sub,#9bbefc);min-height:36px}
+.pr-autres li{margin:6px 0;line-height:1.5}
+.pr-retenir{border-left:4px solid var(--ok,#81fba1);padding:6px 12px;background:rgba(129,251,161,.08);border-radius:0 8px 8px 0}
+.pr-source{margin:12px 0 0;font-size:.82em;color:var(--sub,#9bbefc)}
+.pr-bilan ul{margin:6px 0 10px;padding-left:20px}
+.pr-efface{color:var(--ok,#81fba1)}
+.pr-efface:empty{display:none}
+.js .pr-sans-js{display:none}
+@media(max-width:680px){
+  .pr-echelle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-question,.pr-bilan{padding:10px 12px}
+}
+@media print{.pr-niveaux,.pr-actions,#pr-vie-privee{display:none}.pr-comp,.pr-carte,.pr-question{background:#fff}}
