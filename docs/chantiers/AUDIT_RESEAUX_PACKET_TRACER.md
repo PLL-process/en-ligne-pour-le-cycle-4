@@ -13,10 +13,10 @@ donne le détail et la décision par dessin).
 | 1 | `4e_C4.1` jardin connecté | `4e_jardin_TECHNO-C4.pkt` | séquence, QCM | 2 (`reseau_jardin_ip.svg`) | ✅ fait le 11/12 |
 | 2 | `5e_C4.7` réseau de la salle techno | `5e_reseau_local_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 12 | ✅ fait le 11/12 (9 captures, plan de la salle en fond) |
 | 3 | `3e_C4.8` pont numérique | `3e_routage_MQ_NY_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 11 | ✅ fait le 11/12 (9 captures, plan Martinique · océan · New York en fond) |
-| 4 | `4e_C4.7` SOS serre | `4e_serre_TECHNO-C4.pkt`, `_DEPART`, `_PANNE_A/B/C` | séquence, QCM SOS serre, QCM XXL, synthèse élève | 18 | à faire |
+| 4 | `4e_C4.7` SOS serre | `4e_serre_TECHNO-C4.pkt`, `_DEPART`, `_PANNE_A/B/C` | séquence, QCM SOS serre, QCM XXL, synthèse élève | 18 | ✅ fait le 11/12 (14 captures, plan salle · local technique · serre en fond ; 2 dessins du QCM XXL gardés comme concepts) |
 | 5 | `3e_C4.7` Internet jusqu'à Sainte-Luce (Filius) | aucun | séquence | 1 (`reseau_college_vers_internet.svg`) | à faire : capture Filius si Filius est sur le poste, sinon Packet Tracer |
 
-Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4) ; après la vague 2 : 30 dans 8 ; après la vague 3 : 19 dans 5.
+Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4) ; après la vague 2 : 30 dans 8 ; après la vague 3 : 19 dans 5 ; après la vague 4 : 1 dans 1.
 
 ## Le détail, dessin par dessin
 
@@ -39,15 +39,15 @@ le logiciel ; **D** = reste un dessin (écrit dans `GARDES` du contrôle, avec s
 | `3e_C4.8` | `pt_ping_tracert_mq_ny.svg` | ping et tracert | G — fait, archivé |
 | `3e_C4.8` | `pt_simulation_2routeurs.svg` | l'enveloppe qui passe les deux routeurs | G — fait, archivé |
 | `3e_C4.8` | `conception_deux_reseaux_recette.svg` | la conception de l'élève au cahier | D (n°22) |
-| `4e_C4.7` | `serre_topologie_etoile.svg` | la topologie en étoile de la serre | C |
-| `4e_C4.7` | `pt_palette_choisir_materiel.svg` | la palette des appareils | G |
-| `4e_C4.7` | `pt_choisir_cable_fa0.svg` | le choix du câble et de la prise | G |
-| `4e_C4.7` | `pt_renommer_enregistrer.svg` | renommer, enregistrer | G |
-| `4e_C4.7` | `pt_ip_configuration_passerelle.svg` | l'IP et la passerelle | G |
-| `4e_C4.7` | `pt_ping_capteur_50.svg`, `pt_ping_reussi_serre.svg` | deux pings | G |
-| `4e_C4.7` | `pt_panne_mauvaise_rue.svg`, `pt_panne_liaison_coupee.svg` | deux pannes (fichiers `_PANNE_*`) | G |
-| `4e_C4.7` | `pt_realtime_simulation_pdu.svg`, `pt_simulation_enveloppe.svg` | Realtime / Simulation, l'enveloppe | G |
-| `4e_C4.7` | `reseau_local_schema.svg`, `reseau_routeur_lan_internet.svg` (QCM XXL) | un réseau local, un routeur vers Internet | C (le réseau de la serre, ou un réseau construit pour la question) |
+| `4e_C4.7` | `serre_topologie_etoile.svg` | la topologie en étoile de la serre | C — fait, archivé |
+| `4e_C4.7` | `pt_palette_choisir_materiel.svg` | la palette des appareils | G — fait, archivé |
+| `4e_C4.7` | `pt_choisir_cable_fa0.svg` | le choix du câble et de la prise | G — fait, archivé |
+| `4e_C4.7` | `pt_renommer_enregistrer.svg` | renommer, enregistrer | G — fait, archivé |
+| `4e_C4.7` | `pt_ip_configuration_passerelle.svg` | l'IP et la passerelle | G — fait, archivé |
+| `4e_C4.7` | `pt_ping_capteur_50.svg`, `pt_ping_reussi_serre.svg` | deux pings | G — fait, archivé |
+| `4e_C4.7` | `pt_panne_mauvaise_rue.svg`, `pt_panne_liaison_coupee.svg` | deux pannes (fichiers `_PANNE_*`) | G — fait, archivé |
+| `4e_C4.7` | `pt_realtime_simulation_pdu.svg`, `pt_simulation_enveloppe.svg` | Realtime / Simulation, l'enveloppe | G — fait, archivé |
+| `4e_C4.7` | `reseau_local_schema.svg`, `reseau_routeur_lan_internet.svg` (QCM XXL) | un réseau local, un routeur vers Internet | C (le réseau de la serre, ou un réseau construit pour la question) → gardé (GARDES, 11/12 : concepts génériques, pas le réseau de la classe) |
 | `4e_C4.7` | `reseau_zigbee_maillage.svg`, `reseau_nfc_paiement.svg`, `reseau_rfid_portique.svg`, `reseau_bluetooth_paire.svg`, `reseau_filaire_vs_sansfil.svg` | des technologies sans fil | D (concepts, pas un réseau de la classe) |
 | `4e_C4.7` | `reseau_rj45_cable.svg`, `reseau_switch_ports.svg` | une prise, une face avant | D (objets vus de près) |
 | `3e_C4.7` | `reseau_college_vers_internet.svg` | le réseau du collège jusqu'à Internet | C (Filius ou Packet Tracer) |

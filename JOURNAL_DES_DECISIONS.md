@@ -44563,3 +44563,43 @@ poste que celui de Pascal.
 `_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, manifeste) ; transversal —
 `_outils/controle_reseau_packet_tracer.py` (registre), `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de
 `3e_C4.8`.
+
+## 2026-12-11 (suite 8) — n°389, vague 4 (`4e_C4.7`, SOS serre) : quatorze vraies captures, le montage posé sur la salle, le local technique et la serre (Claude, branche `fable/packet-tracer-4e-c47`)
+
+**Sur le poste de Pascal.** Arrière-plan Canva (média MAHdbyrLv6U) : la salle de techno (table, petite table), le local
+technique (baie murale), la serre (bacs de semis) ; voilé et nommé. `4e_serre_TECHNO-C4.pkt` ouvert : PC-Prof sur la
+table, l'imprimante sur la petite table, Switch0 dans la baie, le serveur dans le local technique, le capteur dans la
+serre, une note par adresse, enregistré. Puis les gestes : la palette (Switches, 2960), le câble droit, le Display Name,
+IP Configuration du capteur avec sa passerelle, les pings (.50, puis .100 et .30 : 0 à 17 ms, moyenne 4 ms), la panne
+« mauvaise rue » (capteur passé en 192.168.21.50 le temps du ping, puis remis), la panne « liaison » (Port Status de
+l'imprimante sur Off le temps de la capture, puis On), les boutons Simulation et l'enveloppe Add Simple PDU, l'enveloppe
+sur Switch0, la liste d'événements et le verdict Successful. Le fichier n'a pas été réenregistré après les pannes.
+
+**Dans les pages.** Séquence : onze figures reconstituées remplacées (crédit sous chacune, fichier du montage proposé
+sous le plan) ; QCM SOS serre : quatre images et le crédit dans la légende ; synthèse élève : l'objet ; fiche,
+synthèse professeur, manifeste, `SOURCES_MEDIAS.md` ; « 0 à 12 ms / moyenne 5 » devient « 0 à 17 ms / moyenne 4 »
+dans la page. Les onze SVG sont archivés avec leur README.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Les deux dessins du **QCM XXL** (`reseau_routeur_lan_internet.svg`, `reseau_local_schema.svg`) sont rangés dans
+   **GARDES** : ce sont des concepts génériques (une maison et Internet), pas le réseau de la classe ; l'audit avait
+   prévu de les capturer, la lecture des deux questions a montré qu'une capture de la serre n'y répondrait pas.
+2. La légende de la panne « liaison » ne dit plus « triangles ROUGES » : la question « SYMPTÔME » de l'activité 5 le
+   demande (n°348) ; elle dit « Regarde bien les triangles de chaque liaison ».
+3. Les pannes sont **reproduites dans le fichier maître** le temps de la capture, puis défaites, plutôt que capturées
+   dans `4e_serre_PANNE_A/B.pkt` : ainsi le plan des lieux est le même sur toutes les images. Les fichiers `_DEPART` et
+   `_PANNE_*` gardent leur ancienne disposition, sans plan : **en attente**, à refaire sur le poste de Pascal (même
+   arrière-plan, mêmes places) pour que l'élève qui les ouvre retrouve le plan.
+4. L'animation « trois adresses » (voix validée) dit encore « de 0 à 12 millisecondes », la mesure du 06/08 : **en
+   attente**, car changer le nombre demande une nouvelle prise de voix et l'écoute de Pascal.
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (sortie 0 ; 1 dessin en attente, 3e_C4.7), son banc 25/25,
+`tests_4e_C4.7_questions.mjs` 28/28, `tests_regle_311_4e_C4.7.mjs` 34/34, `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `controle_medias.py`, `controle_liens.py`, `audit_aeration.py --strict` (une légende aérée) :
+verts ; rendu Chromium à 390 et 1 280 px (aucune image cassée, aucune erreur JS). **Non exécuté** : l'ouverture du
+`.pkt` modifié sur un autre poste que celui de Pascal.
+
+**Touché (n°302)** : thème 2 — `4e_C4.7` (séquence, QCM SOS serre, synthèses élève et professeur, `Images/`,
+`4e_serre_TECHNO-C4.pkt`, `_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, manifeste) ; transversal —
+`_outils/controle_reseau_packet_tracer.py` (registre, GARDES), `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`,
+l'archive de `4e_C4.7`.
