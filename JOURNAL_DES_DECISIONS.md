@@ -78,6 +78,7 @@
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
 | 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
+| 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -44282,3 +44283,83 @@ dépôt) ; la bulle ne montre pas les connaissances associées du programme, que
 sur une carte ; les étapes Onshape des TP CAO n'ont pas été rejouées ; `tests_objet3d_presse_papier.py` n'a pas tourné
 (`trimesh` absent) ; la vingtaine d'heures d'impression est un calcul (volume ÷ débit), pas une durée lue dans un
 logiciel de découpe ; rien n'a été essayé en classe.
+
+## 2026-12-11 — 🔑 Clé de voûte n°389 : un réseau se montre tel que Packet Tracer le dessine ; pilote `5e_C4.1` (Claude, branche `fable/n388-reseau-packet-tracer`)
+
+**La demande.** Pascal, le 10/12, sur la séquence du lampadaire : des schémas « qui devraient être réalisés avec Packet
+Tracer ». Le 11/12, 9 h 24 : « fais la capture Packet Tracer ou autres toi-même sur mon PC. tu peux prendre la main sur
+l'écran. Tu as mon feu vert et carte blanche » ; 9 h 28 : « pour cette séquence aussi il faudrait des captures d'écrans
+avec Packet Tracer » ; 9 h 32 : « Et. Partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour
+imposer ce choix pour les séances ».
+
+**La règle n°389 — clé de voûte pédagogique 12** (le n°388 annoncé d'abord a été pris le même matin par la bulle des compétences, #1246 : renuméroté avant fusion) (texte du skill `reseau-packet-tracer`) :
+1. un réseau montré à l'élève est une **capture réelle** du logiciel de la classe — Packet Tracer par défaut, Filius
+   quand l'activité se fait dans Filius — construit avec les noms, les appareils et les adresses de la séance ; jamais un
+   dessin qui l'imite ;
+2. un **geste** du logiciel (palette, câble, configuration IP, ping, mode Simulation) se montre par sa capture ; la n°32
+   (où cliquer, quoi faire, ce que j'observe) se dit dans la page, à côté de l'image ;
+3. **lisible au téléphone** : étiquettes agrandies (17 pt), réseau ramassé, adresse sous chaque appareil, recadrage serré,
+   « Ouvrir le schéma en grand » ;
+4. **le fichier suit l'image** : le `.pkt` est dans le dossier de la séquence et la page de séquence le propose ;
+5. **ce qui reste un dessin** : la conception de l'élève au cahier (n°22), un concept qui n'est pas un réseau à
+   construire, une table, un objet vu de près — écrit avec sa raison dans `GARDES` du contrôle ;
+6. **droit et crédit** : capture reproduite telle quelle (recadrage et réduction seulement ; aucune annotation posée
+   dessus, les légendes vont à côté), crédit « Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. » visible sur
+   la page, ligne « Capture d'écran réelle » dans `SOURCES_MEDIAS.md`.
+
+**Ce qu'elle change dans le registre.** La n°1 (« SVG originaux CC0 ») avait été lue, le 05/08/2026 (lot réseau 5e), comme
+« jamais de capture propriétaire » : les écrans de Packet Tracer pris ce jour-là sur le poste de Pascal avaient été
+redessinés en SVG ; la décision du Bonus (« pour les trois séquences Packet Tracer, l'image du corrigé sera un SVG
+reconstruit ») et la n°32 le répétaient. La demande du 11/12 les amende pour les réseaux. Le dépôt avait déjà franchi le
+pas pour une autre interface : la capture de Sécurité Windows du 21/11/2026 (« interface © Microsoft, reproduite telle
+quelle à des fins d'illustration pédagogique »). La n°389 en reprend la forme.
+
+**Ce que dit Cisco** (lu le 11/12/2026, <https://www.cisco.com/c/en/us/about/brand-center/copyright-use.html>) : les
+captures des **pages de cisco.com** s'emploient sans licence écrite si elles sont inchangées (recadrage et réduction
+permis), créditées, au plus cinq par document, sans laisser croire à un soutien de Cisco ; pour le **logiciel**, la page
+ne dit rien. Décision prise sur la carte blanche du 05/12/2026 : on applique au logiciel ces conditions, sauf le plafond
+de cinq (pensé pour des pages web ; `4e_C4.7` montrera onze gestes) — il est soumis à Pascal.
+
+**Le pilote, `5e_C4.1` (séance 5).** Sur le poste de Pascal, Cisco Packet Tracer 8.2 piloté par la session : un 2960
+renommé COMMUTATEUR, PC-TECHNO-01 (192.168.1.11) et PC-TECHNO-02 (.12), IMPRIMANTE-CDI (.20), SERVEUR-COLLEGE (.2),
+BORNE-WIFI (AP-PT), TABLETTE-07 (.107) et TABLETTE-12 (.112) en Wi-Fi, câbles automatiques, toutes les liaisons au vert ;
+une note sous chaque nom pour l'adresse. Réseau ramassé en quatre rangées, deux étiquettes au plus par rangée, pour le
+téléphone. Préférences changées puis **remises** (étiquettes des noms décochées, police 8 pt). Capture par la fenêtre
+elle-même (PrintWindow, `_outils/reseau_packet_tracer/capture_fenetre.ps1`) : les fenêtres masquées par le pilotage n'y
+sont pas. Mode Simulation, filtre ICMP, un message de PC-TECHNO-01 à IMPRIMANTE-CDI : deux pas capturés (l'enveloppe sur
+le commutateur, puis sur l'imprimante seule). Dans la page :
+- activité 5 : la capture remplace le SVG dans le bloc « schéma sous les yeux » (n°331), avec « Ouvrir en grand », le
+  fichier `5e_reseau_local_college_lampadaire.pkt` et le crédit ; la version 🅰/🅱 de la correction fait ouvrir ce fichier
+  et suivre l'enveloppe en Simulation (Filius reste l'autre voie) ;
+- activité 6 : la correction montre les deux pas de la Simulation, « ① l'enveloppe arrive au COMMUTATEUR », « ② il la
+  livre à IMPRIMANTE-CDI, et à elle seule » — dans la correction, pas avant les questions : la première question demande
+  justement à qui livrer « IMPRIME ce document » (n°348) ;
+- QCM : la question « Les terminaux » montre la capture ; le gabarit accepte `img.credit`, ajouté à la légende.
+Le SVG part dans `_archive-anciennes-versions/C4-decrire-et-caracteriser-lorganisation/5e_C4.1/` avec son README.
+
+**Mesurer partout.** `_outils/controle_reseau_packet_tracer.py` : R1 un dessin de réseau (fichier `pt_*.svg`, ou nom qui
+dit `reseau`, `topologie`, `routeur`, `switch`, `wifi`) hors du registre `EN_ATTENTE` et hors `GARDES` ; R2 une capture
+mal déclarée (absente, plus de 300 Ko, alt de moins de 40 caractères, non déclarée « Capture d'écran réelle … Cisco »,
+page sans crédit © Cisco) ; R3 une page de séquence qui montre une capture sans proposer un `.pkt` présent. Départ :
+46 dessins dans 15 pages ; 44 dans 13 après le pilote, tous en C4 du thème 2. Banc `tests_controle_reseau_packet_tracer.py`
+(24 cas, dont la panne n°299). Vagues, une séquence par PR : `4e_C4.1`, `5e_C4.7`, `3e_C4.8`, `4e_C4.7`, `3e_C4.7` —
+suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`. Le skill `cadrage-cles-de-voute` et `_outils/METHODE.md` passent à
+douze clés de voûte (la ligne de la n°387, absente du tableau de `METHODE.md`, y est ajoutée) ; le point 5 du skill
+`schema-a-completer` renvoie au nouveau skill.
+
+**Vérifié** : `tests_5e_C4.1-C4.8_sequence.mjs` 71/71, `tests_5e_C4.1-C4.8_qcm.mjs` 25/25, `tests_regle_311_5e_C4.1.mjs`
+34/34, `tests_cle378_5e_C4.1.py` 9/9 ; `controle_squelette.mjs`, `controle_page_ouverte.mjs` (0 en panne, rien à
+signaler) ; `controle_medias.py` ✅, `controle_licence.py` (424 pages) ; `hors_ligne/poser.py --verifier --tout` (419 à
+jour) ; `controle_reseau_packet_tracer.py` (0 refus, 44 en attente) et son banc 24/24. Activités 5 et 6 regardées à 390
+et 1 280 px : la capture épinglée au-dessus des questions au téléphone (254 × 213 px, comme l'ancien SVG), à gauche des
+questions sur grand écran (344 × 288 px) ; les deux pas côte à côte à 1 280 px, l'un sous l'autre à 390 px.
+
+**Non exécuté** : la capture n'a pas été lue par un élève ; le téléchargement du `.pkt` n'a pas été rouvert dans Packet
+Tracer depuis le site publié.
+
+**Touché (n°302)** : thème 2 — `5e_C4.1` (séquence, QCM, `Images/`, `.pkt`, `SOURCES_MEDIAS.md`, manifeste) ;
+transversal — `_outils/controle_reseau_packet_tracer.py` et son banc, `_outils/reseau_packet_tracer/`, `_outils/METHODE.md`,
+skills `reseau-packet-tracer` (nouveau), `cadrage-cles-de-voute`, `schema-a-completer`, `SKILLS_AUDIT.md`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, `_ressources-communes/hors-ligne/fichiers.json` (régénéré),
+`_archive-anciennes-versions/…/5e_C4.1/` ; `_ressources-communes/etiquettes/demo-etiquettes.html` (le bloc hors ligne n°384 que
+`poser.py --tout` lui a posé, page arrivée sans lui) ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).

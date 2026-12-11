@@ -293,6 +293,17 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 body.ms .schema-sous-les-yeux{position:static}   /* le mode mission a sa propre tête épinglée */
 @media print{.schema-sous-les-yeux{position:static;break-inside:avoid}.schema-sous-les-yeux .agrandir{display:none}
   .activite.cote-a-cote{display:block}}
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.schema-sous-les-yeux img.figure{margin:0 auto;max-height:30vh;width:auto;height:auto;max-width:100%;background:#fff}
+@media(max-width:999px){.schema-sous-les-yeux img.figure{max-height:26vh}}
+@media(min-width:1000px){.activite.cote-a-cote>.schema-sous-les-yeux img.figure{max-height:none;width:100%;height:auto}}
+img.capture-pt{background:#fff}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.captures-pt-duo{display:grid;grid-template-columns:1fr;gap:.8rem;margin:.6rem 0}
+@media(min-width:700px){.captures-pt-duo{grid-template-columns:1fr 1fr}}
+.captures-pt-duo figure{margin:0}
+.captures-pt-duo img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--border)}
+.captures-pt-duo figcaption{font-size:.95rem;margin-top:.3rem}
 /* avant de commencer, trois lignes : apprendre, savoir faire, réussir (règle d'or n°337) */
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
@@ -5353,9 +5364,10 @@ body.ms .sac-reserve{--sac-bas:84px}
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2600e437ab" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> observe le schéma et réponds.</div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
-      <object class="figure" data="Images/reseau_local_college_5e.svg" type="image/svg+xml" aria-label="Réseau local du collège : PC et imprimante reliés par câbles au commutateur, borne Wi-Fi desservant des tablettes, serveur du collège ; chaque équipement porte un nom unique">Le réseau local du collège (SVG)</object>
-      <figcaption>Le réseau local du collège : lis-le pour répondre.</figcaption>
-      <p class="agrandir"><a href="Images/reseau_local_college_5e.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
+      <img class="figure capture-pt" src="Images/reseau_local_college_5e_packet_tracer.png" width="1100" height="922" alt="Le réseau local du collège dans Packet Tracer. PC-TECHNO-01, PC-TECHNO-02 et IMPRIMANTE-CDI sont reliés par des câbles (traits pleins) au COMMUTATEUR, au centre. Le COMMUTATEUR est aussi relié par câble au SERVEUR-COLLEGE et à la BORNE-WIFI. La BORNE-WIFI relie TABLETTE-07 et TABLETTE-12 sans fil (traits en zigzag). Sous chaque appareil : son nom et son adresse, toutes différentes (192.168.1.11, .12, .20, .2, .107, .112).">
+      <figcaption>Le réseau local du collège, construit dans Packet Tracer : lis-le pour répondre.</figcaption>
+      <p class="agrandir"><a href="Images/reseau_local_college_5e_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a> · <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 Le fichier Packet Tracer</a></p>
+      <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
     </figure>
     <div class="exo">
       <fieldset class="qcm-groupe" id="e5_1" data-melange="1">
@@ -5412,7 +5424,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <br><b>4.</b> L'équipement qui stocke les dossiers des classes&nbsp;: <b>le serveur</b>.
       <br><b>5.</b> PC-TECHNO-01 est relié par une <b>liaison filaire</b> (un câble).
       <br><b>6.</b> TABLETTE-07 est reliée par une <b>liaison sans fil</b> (le Wi-Fi).</p>
-      <p><b>Version 🅰/🅱 :</b> dans Filius, construis ce réseau (3 PC + switch + serveur) et fais s'envoyer des messages — tu VERRAS les données circuler.</p>
+      <p><b>Version 🅰/🅱 :</b> ouvre <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 le fichier de ce réseau</a> dans Packet Tracer, passe en mode <b>Simulation</b> et envoie un message d'un PC à l'imprimante — tu VERRAS l'enveloppe circuler. <br>Sans Packet Tracer&nbsp;: construis le même réseau dans Filius.</p>
       <p><b>Ouverture :</b> nos lampadaires aussi peuvent rejoindre un réseau (c'est comme ça que la mairie reçoit leur table chaque soir !) — et en 3e, tu verras comment l'information sort du réseau local vers Internet.</p>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et borne Wi-Fi ; croire que « Wi-Fi » = « Internet » (le Wi-Fi est juste l'accès sans fil AU réseau local) ; oublier que l'imprimante est aussi un terminal.</div></details>
@@ -5489,6 +5501,12 @@ body.ms .sac-reserve{--sac-bas:84px}
       <br><b>5.</b> Un message sans destinataire <b>ne peut pas être livré</b>, comme une lettre sans adresse.</p>
       <p><b>Justification attendue :</b> pour livrer un message au BON appareil, le réseau doit pouvoir le désigner sans ambiguïté — donc chaque terminal a un nom/une adresse UNIQUE. Deux identiques = le réseau ne peut plus choisir.</p>
       <p><b>En vrai :</b> cette identification unique existe : c'est l'adresse (tu la verras de près en 4e et en 3e). Ton jeu d'enveloppes reproduit exactement le travail du commutateur.</p>
+      <p><b>Le voici dans Packet Tracer</b>, en mode Simulation&nbsp;: PC-TECHNO-01 envoie un message à IMPRIMANTE-CDI.</p>
+      <div class="captures-pt-duo">
+        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_1_commutateur.png" width="1100" height="922" loading="lazy" alt="Packet Tracer, mode Simulation : l'enveloppe du message est posée sur le COMMUTATEUR, au centre du réseau ; aucun autre appareil n'a d'enveloppe."><figcaption><b>①</b> L'enveloppe arrive au <b>COMMUTATEUR</b>. Il lit l'adresse du destinataire.</figcaption></figure>
+        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_2_imprimante.png" width="1100" height="922" loading="lazy" alt="Packet Tracer, mode Simulation : l'enveloppe est maintenant sur IMPRIMANTE-CDI ; ni le serveur, ni l'autre PC, ni les tablettes n'en ont reçu."><figcaption><b>②</b> Il la livre à <b>IMPRIMANTE-CDI</b>, et à elle seule.</figcaption></figure>
+      </div>
+      <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> sur un réseau, chaque terminal a une <b>identification unique</b> (nom, adresse). Sans elle : impossible de livrer les messages — comme un courrier sans adresse. Deux identiques = <b>conflit</b>.</div>
