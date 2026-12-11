@@ -44113,3 +44113,54 @@ par la session « FAST et algorigrammes dans le schéma » (n°383). Ils sont po
 
 **Touché (n°302)** : thème 2 — `3e_C5.1`, `4e_C6.1`, Book Train, `4e_C6.2` (séquence), `3e_C6.2` (atelier de Toulouse) ;
 `_outils/schema_a_completer/exemple.html` ; ce journal.
+
+## 11/12/2026 — Revue des neuf lots « réseaux + chaînes » (thème 2, C4) : rôle de l'enseignant et trace écrite ; copie de travail de Pascal remise d'aplomb ; composant d'étiquettes retrouvé (transversal)
+
+**Demande de Pascal (10/12, session Cowork)** : revoir « avec ce nouveau recul » toutes les séances sur les réseaux
+informatiques et les chaînes d'énergie et d'information, avec la grille de la compétence `seance-techno-cycle4`
+(fiche inspection, déroulé minuté élève / enseignant, versions 🅰/🅱/🅲, différenciation dans les deux sens, trace
+écrite, évaluation à verrous). Puis, le 11/12 : « carte blanche, en résolvant tous les problèmes et décisions ».
+
+**Corpus** : 5e_C4.1 (lampadaire), 5e_C4.7 (réseau de la salle techno), 4e_C4.1 (jardin connecté), Book Train,
+4e_C4.7 (SOS serre), 3e_C4.1 (énergie de la station), 3e_C4.3 (station d'alerte), 3e_C4.7 (Internet jusqu'à
+Sainte-Luce), 3e_C4.8 (pont numérique MQ → New York).
+
+**Ce que la revue confirme** : ancrage programme (intitulés du BO, socle, CRCN, matrices), versions 🅰/🅱/🅲,
+évaluation formative à verrous et honnêteté des lots dépassent la grille — rien à y toucher.
+
+**Les cinq écarts relevés, et leur sort** :
+1. *Rôle de l'enseignant absent des déroulés* (9 lots) — **corrigé** (#1240, fusionnée le 11/12) ;
+2. *Trace écrite jamais en rubrique* (9 lots) — **corrigé** dans la même PR : chaque fiche gagne la section « Rôle de
+   l'enseignant et trace écrite, séance par séance », une ligne par séance, contenu recopié des séquences et de leurs
+   critères, rien d'inventé (116 lignes, aucune suppression) ;
+3. *Déroulés en prose non minutée* (5e_C4.1, 3e_C4.1, 3e_C4.8, Book Train) — **reste à faire** : les tabuler sur le
+   modèle de 3e_C4.3 ;
+4. *Différenciation vers le bas seulement* — **reste à faire** : un « pour aller plus loin » par activité, en commençant
+   par les trois ateliers Packet Tracer ;
+5. *Version 🅰 déclarée mais non outillée* (défaut D02 déjà avoué par le jardin) — **reste à faire** : fiche d'atelier
+   (matériel, montage, sécurité TBT) pour 4e_C4.1 et 5e_C4.1.
+
+**Décision** : les points 3 à 5 deviennent des chantiers ouverts, à réserver au relais par la session qui les prend ;
+5e_C4.1 attend la fin de la session « Captures Packet Tracer (11/12) » qui tient ses activités 5 et 6.
+
+**Copie de travail de Pascal (son PC)** : 925 fichiers suivis y étaient revenus à d'anciennes versions (922 retrouvées
+telles quelles dans l'historique ; les 3 autres sont des CSV engendrés : `audit_couverture.csv`, deux matrices/relevés),
+sur une branche locale `fable/etiquettes-accessibles`. **Décision** : rien n'est perdu ni écrasé — l'état est rangé dans
+une remise (`stash`) ET dans la branche locale `sauvegarde/copie-ancienne-2026-12-11`, puis la copie est remise sur
+`main` à jour. Les fichiers non suivis qui gênaient le passage sur `main` sont déplacés, pas effacés, dans
+`%USERPROFILE%\sauvegarde-depot-cycle4-2026-12-11`. Les bundles et PDF non suivis restent en place.
+
+**Composant d'étiquettes à glisser (WCAG 2.2 — 2.5.7)** : écrit par une session Claude le 10/12 à 06 h 32, jamais
+poussé, absent du relais (contraire à la n°383, point 2). **Décision** : repris, rebasé, poussé, PR #1242 ; correction du
+banc, qui écrivait dans le scratchpad d'une session disparue (`SORTIE_TESTS` ou dossier temporaire du système) ;
+`tests_etiquettes.js` **52 / 52**. Aucune page ne l'utilise encore.
+
+**Compétence `seance-techno-cycle4`** : enrichie des invariants de la fabrique observés pendant la revue (billet
+d'entrée sans note, garde-fou de progressivité, verrous, critères chiffrés, trace écrite, versions outillées, honnêteté
+du lot) ; proposée à Pascal pour son profil — hors dépôt.
+
+**Note de méthode** : depuis une session Cowork, la poussée vers GitHub passe par le PowerShell du PC de Pascal (le
+réseau du conteneur refuse `git push`).
+
+**Touché (n°302)** : 9 fiches pédagogiques du thème 2 C4 (#1240) ; `_ressources-communes/etiquettes/`,
+`_outils/tests_etiquettes.js` (#1242) ; ce journal.
