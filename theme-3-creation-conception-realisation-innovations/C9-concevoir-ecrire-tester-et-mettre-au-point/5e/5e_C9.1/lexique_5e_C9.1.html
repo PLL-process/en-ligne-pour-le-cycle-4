@@ -720,7 +720,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1025,6 +1029,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1379,7 +1390,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 12 mots</span></h2>
  <dl>
   <dt>attendu</dt>
-  <dd>Le résultat attendu, c&#x27;est celui que le programme devrait donner d&#x27;après le besoin : on le prévoit avant d&#x27;exécuter. Ici, pour le test T3, l&#x27;attendu est 23. <small class="source">Source : Larousse en ligne, « attendre », passif « être attendu », sens 2 : « Être prévu avec certitude » — https://www.larousse.fr/dictionnaires/francais/attendre</small></dd>
+  <dd>Le résultat que le programme devrait donner d&#x27;après le besoin : on le prévoit avant d&#x27;exécuter. Ici, pour le test T3, l&#x27;attendu est 23. <small class="source">Source : Larousse en ligne, « attendre », passif « être attendu », sens 2 : « Être prévu avec certitude » — https://www.larousse.fr/dictionnaires/francais/attendre</small></dd>
   <dt>besoin</dt>
   <dd>Ce que l&#x27;objet ou le programme doit permettre de faire : le service qu&#x27;on attend de lui. Ici, le besoin est : « après chaque embarquement, afficher le bon nombre de places libres ». <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « pour rendre un service (répondre à un ou à plusieurs besoins) » — https://technologie-sti-si.dis.ac-guyane.fr/IMG/pdf/guide_d_accompagnement_du_programme_de_technologie_c4_mai_2024.pdf (copie académique du PDF Eduscol)</small></dd>
   <dt>bug</dt>
@@ -1393,7 +1404,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>guillemets</dt>
   <dd>Les signes qui encadrent un mot ou un texte, comme « … » ou &quot;…&quot;. En Python, tout ce qui est entre guillemets est du texte, même des chiffres : &quot;20&quot; + &quot;4&quot; colle les deux textes et donne 204. <small class="source">Source : Larousse en ligne, « guillemet » : « utilisé pour isoler un mot ou un groupe de mots à l&#x27;intérieur d&#x27;un énoncé » — https://www.larousse.fr/dictionnaires/francais/guillemet ; Documentation Python, Référence du langage, § 2.5 (texte anglais sur la page) : « String literals are text enclosed in single quotes » — https://docs.python.org/fr/3/reference/lexical_analysis.html ; tutoriel, § 3.1.2 : « Les chaînes peuvent être concaténées (collées ensemble) avec l&#x27;opérateur + » — https://docs.python.org/fr/3/tutorial/introduction.html</small></dd>
   <dt>obtenu</dt>
-  <dd>Le résultat obtenu, c&#x27;est celui que le programme donne vraiment quand on l&#x27;exécute. Ici, pour le test T3, on obtient 19 au lieu de 23 : le programme a un bug. <small class="source">Source : Larousse en ligne, « obtenir », sens 3 : « Produire quelque chose comme résultat d&#x27;une action » — https://www.larousse.fr/dictionnaires/francais/obtenir</small></dd>
+  <dd>Le résultat que le programme donne vraiment quand on l&#x27;exécute. Ici, pour le test T3, on obtient 19 au lieu de 23 : le programme a un bug. <small class="source">Source : Larousse en ligne, « obtenir », sens 3 : « Produire quelque chose comme résultat d&#x27;une action » — https://www.larousse.fr/dictionnaires/francais/obtenir</small></dd>
   <dt>prédire</dt>
   <dd>Annoncer à l&#x27;avance ce qui va se passer, en réfléchissant. Ici, tu prédis ce que le programme va afficher AVANT de l&#x27;exécuter, puis tu compares. <small class="source">Source : Larousse en ligne, « prédire », sens 1 : « Annoncer d&#x27;avance ce qui doit arriver, par intuition, raisonnement ou conjecture » — https://www.larousse.fr/dictionnaires/francais/pr%C3%A9dire</small></dd>
   <dt>Python</dt>

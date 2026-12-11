@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C4.3":{"k":{"e":"Fonctions, solutions, constituants de la chaîne d’information","l":"Connaissances","c":["Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface entre l’humain et la machine (IHM) : boutons, afficheurs, etc."]},"t":"Décrire un OST en caractérisant sa chaîne d’information.","n":"3e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"3e_C7.5":{"k":{"e":"L’assemblage de constituants","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les fonctions des constituants de la chaîne d’énergie : batterie, relais/interrupteur ;","Les mécanismes de transmission de mouvements (engrenages, courroies, chaînes) ;","Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface humain-machine (boutons, afficheurs, etc.)."]},"t":"Choisir les constituants et assembler un prototype.","n":"3e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -170,7 +291,7 @@
 <p class="subtitle">Du cahier des charges au constituant, fonction et usage, exigences qui se propagent, budget de courant — 20 questions sur 3e_C7.5, 10 sur 3e_C4.3</p>
 <div class="badges">
   <span class="badge niveau">3e</span>
-  <span title="Programme 2024 —&#10;3e_C7.5 : Choisir les constituants et assembler un prototype.&#10;3e_C4.3 : Décrire un objet ou système technique en caractérisant sa chaîne d’information." class="badge code">3e_C7.5 · 3e_C4.3</span>
+  <span title="Programme 2024 — 3e_C7.5 : Choisir les constituants et assembler un prototype." class="badge code">3e_C7.5</span> <span title="Programme 2024 — 3e_C4.3 : Décrire un objet ou système technique en caractérisant sa chaîne d’information." class="badge code">3e_C4.3</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_3e_C7.5_station-a-equiper.html">⬅ Revenir à la séquence</a></p>
@@ -339,7 +460,7 @@ const QUESTIONS = [
  err:"Juger un afficheur sur sa fiche technique plutôt que depuis l'endroit où l'on doit le voir.",
  d:["il affiche n'importe quel nombre : la valeur n'est pas la difficulté.","","il consomme 20 mA (milliampères) contre 480 pour le bandeau : c'est le plus sobre des deux.","les deux afficheurs demandent une protection : ce n'est pas ce qui les départage."],
  ret:"Une exigence d'usage se juge depuis l'endroit où l'on est, pas sur la fiche technique."},
-{c:"3e_C7.5",n:"Un constituant hors des quatre fonctions",q:"Le module carte SD ne mesure rien, ne décide rien, n'agit pas et n'alimente pas. Pourquoi est-il exigé ?",
+{c:"3e_C7.5",n:"Un constituant hors des quatre fonctions",q:"Le module carte SD (une carte mémoire) ne mesure rien, ne décide rien, ne communique rien et n'alimente pas. Pourquoi est-il exigé ?",
  o:["parce qu'il augmente la mémoire disponible de la carte","parce que la commission demande un historique consultable","parce qu'il accélère le traitement des mesures reçues","parce qu'il sert de secours si la carte tombe en panne"],r:1,
  expl:"Un cahier des charges peut exiger un constituant qui ne tient aucune des quatre fonctions. La chaîne décrit le fonctionnement, pas la totalité des exigences.",
  ex:"Une station qui alerte sans conserver ne peut rien prouver après l'événement.",
@@ -351,7 +472,7 @@ const QUESTIONS = [
  expl:"Le seul afficheur visible de la cour demande 480 mA (milliampères). Le montage passe à 580 mA, l'USB n'en fournit que 500 : il faut la batterie.",
  ex:"Une exigence écrite par quelqu'un qui ne connaît rien à l'électronique décide de la source d'énergie.",
  err:"Traiter les exigences comme une liste de cases indépendantes à cocher.",
- d:["elle porte sur la sécurité des élèves : ce n'est pas une question de goût.","le bandeau se pilote par un seul fil : un port numérique suffit.","la carte SD répond à l'exigence d'historique, pas à celle de visibilité.",""],
+ d:["elle porte sur la sécurité des élèves : ce n'est pas une question de goût.","le bandeau se pilote par un seul fil : un port numérique suffit.","la carte SD répond à l'exigence d'historique, pas à celle de visibilité ; l'UART n'est que le port série où elle se branche.",""],
  ret:"Les exigences ne s'additionnent pas : elles se propagent."},
 {c:"3e_C7.5",n:"Le budget de courant de la station",q:"Sur ce carton, on monte la carte, l'anémomètre, le bandeau et la carte SD. Quel courant, en mA (milliampères), le montage demande-t-il ?",
  img:{src:"Images/doc_catalogue_station.svg",alt:"Le catalogue des constituants proposés pour la station d'alerte, avec le courant que demande chacun. Carte UNO : 45 milliampères. Base Shield : 0 milliampères. Anémomètre : 15 milliampères. Capteur de pluie : 8 milliampères. Écran LCD : 20 milliampères. Bandeau de 8 DEL : 480 milliampères. Buzzer : 30 milliampères. Module carte SD : 40 milliampères. Le câble USB fournit jusqu'à 500 milliampères ; la batterie 5 volts et son panneau solaire, jusqu'à 2 000 milliampères."},
@@ -369,7 +490,7 @@ const QUESTIONS = [
  d:["l'ordre de branchement est une consigne de sécurité, sans rapport avec le choix.","sans elle rien ne fonctionne : elle est aussi importante que les autres.","","le prix n'entre en jeu qu'à besoin égal, jamais pour décider de l'ordre du travail."],
  ret:"On dimensionne la source une fois qu'on sait ce qu'elle doit alimenter."},
 {c:"3e_C7.5",n:"Le port imposé par le programme",q:"D'après ce programme, pourquoi le bandeau de DEL doit-il être branché sur le port numérique D6 ?",
- img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS)."},
+ img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6."},
  o:["parce que le port D2 ne supporte pas les 480 milliampères du bandeau","parce que le programme écrit sur D6, et qu'on ne le modifie pas","parce que D6 est le seul port numérique encore libre du shield","parce que les ports au-delà de D5 sont ceux qui pilotent les DEL"],r:1,
  expl:"Aucun port numérique n'est meilleur qu'un autre. Le seul argument valable est que le programme, qu'on ne modifie pas dans cette séquence, écrit sur D6.",
  ex:"Sur D2, le bandeau serait branché, alimenté, fonctionnel — et n'aurait jamais d'ordre.",
@@ -377,7 +498,7 @@ const QUESTIONS = [
  d:["le courant du bandeau ne passe pas par le port de données mais par l'alimentation.","","plusieurs ports numériques sont libres dans ce montage : ce n'est pas le critère.","aucun port n'est spécialisé dans les DEL : tous les ports numériques se valent."],
  ret:"Le port se choisit d'après le programme, quand on ne modifie pas le programme."},
 {c:"3e_C7.5",n:"Retirer l'anémomètre",q:"On retire l'anémomètre d'une station qui fonctionnait. D'après ce programme, que manque-t-il ?",
- img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS)."},
+ img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6."},
  o:["que l'alerte ne soit plus visible depuis la cour","que la station consomme trop pour son alimentation","que la grandeur du seuil ne soit plus mesurée du tout","que l'historique ne soit plus enregistré sur la carte SD"],r:2,
  expl:"Le seuil du cahier des charges porte sur le vent. Sans l'instrument qui le mesure, aucune décision fondée n'est possible.",
  ex:"Les trois autres exigences restent tenues : c'est celle du seuil qui tombe.",
@@ -385,7 +506,7 @@ const QUESTIONS = [
  d:["le bandeau est toujours là : l'alerte serait visible s'il y en avait une.","retirer un module fait baisser la consommation, il ne l'augmente pas.","","la carte SD est toujours là et continue d'enregistrer ce qu'on lui donne."],
  ret:"Quatre exigences produisent quatre refus de quatre natures différentes."},
 {c:"3e_C7.5",n:"Retirer le bandeau",q:"On retire le bandeau de DEL. D'après ce programme, quelle exigence tombe ?",
- img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS)."},
+ img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6."},
  o:["l'historique des mesures cesse d'être enregistré","la station ne mesure plus la vitesse du vent","l'alerte existe dans la carte et personne ne la voit","la station ne tient plus ses 72 heures d'autonomie"],r:2,
  expl:"La décision est prise correctement. Ce qui manque, c'est le maillon qui la rend perceptible depuis la cour.",
  ex:"Un multimètre sur D6 verrait l'ordre partir : l'alerte est là, invisible.",
@@ -393,7 +514,7 @@ const QUESTIONS = [
  d:["la carte SD continue d'enregistrer : elle ne dépend pas de l'afficheur.","l'anémomètre est toujours en place et continue de mesurer.","","retirer le bandeau améliore l'autonomie au lieu de la dégrader."],
  ret:"Une alerte que personne ne perçoit ne tient pas l'exigence, même si elle est prise."},
 {c:"3e_C7.5",n:"Retirer la carte SD",q:"On retire le module carte SD. D'après ce programme, que perd la station ?",
- img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS)."},
+ img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6."},
  o:["la capacité de déclencher son alerte au bon seuil de vent","la capacité de prouver ce qui s'est passé ensuite","la capacité de rendre son alerte visible depuis la cour","la capacité de fonctionner sans aucune intervention humaine"],r:1,
  expl:"La station continue d'alerter parfaitement. Elle devient seulement incapable de rendre compte, ce que la commission exige.",
  ex:"Après un cyclone, personne ne peut dire quelles vitesses ont été relevées ni quand.",
@@ -430,7 +551,7 @@ const QUESTIONS = [
  d:["le port relève du montage, pas du choix du constituant.","le prix et la référence appartiennent au devis, pas à la justification technique.","la disponibilité explique un choix subi, elle ne le justifie pas.",""],
  ret:"Justifier, c'est relier l'exigence au constituant et écarter les autres."},
 {c:"3e_C7.5",n:"Deux constituants, une même fonction",q:"On ajoute un buzzer à la station qui possède déjà un bandeau. Que se passe-t-il ?",
- o:["la fonction « agir » est comptée deux fois, ce qui est une erreur","le buzzer remplace alors le bandeau, devenu inutile","les deux actionneurs se gênent sur le même port numérique","deux constituants tiennent « agir » sur deux canaux de perception"],r:3,
+ o:["la fonction « communiquer » est comptée deux fois, ce qui est une erreur","le buzzer remplace alors le bandeau, devenu inutile","les deux actionneurs se gênent sur le même port numérique","deux constituants tiennent « communiquer » sur deux canaux de perception"],r:3,
  expl:"Une alerte accessible ne remplace pas le visuel : elle l'ajoute. Deux constituants, une fonction, deux publics.",
  ex:"Une personne malvoyante dans la cour perçoit le son ; les autres voient le bandeau.",
  err:"Traiter l'accessibilité comme une option qu'on ajouterait après coup.",
@@ -459,10 +580,10 @@ const QUESTIONS = [
  d:["l'ordre de branchement ne change rien à l'échauffement.","le bandeau est prévu pour 5 V : l'alimenter en 12 V le détruirait.","aucun gant n'est nécessaire en très basse tension : le risque est thermique.",""],
  ret:"Très basse tension ne veut pas dire sans risque : un actionneur de puissance chauffe."},
 {c:"3e_C7.5",n:"Le prototype et l'objet réel",q:"Sur l'établi, le bandeau est allumé en permanence. D'après ce programme, qu'en est-il de la station réelle ?",
- img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent = analogRead(A0) ; enregistrer(vent, heure) ; si vent > 90 alors ; digitalWrite(6, HAUT) ; sinon ; digitalWrite(6, BAS)."},
+ img:{src:"Images/doc_programme_station.svg",alt:"Le programme téléversé dans la carte de la station, ligne par ligne : vent ← Lire le port A0 ; Enregistrer vent et l'heure ; SI vent > 90 ALORS ; Allumer le bandeau sur D6 ; SINON ; Éteindre le bandeau sur D6."},
  o:["il reste allumé en permanence pour signaler que la station veille","il ne s'allume qu'au-dessus du seuil, sur ordre du programme","il s'allume à intervalles réguliers pour économiser l'énergie","il ne s'allume jamais : le bandeau est un simple témoin d'essai"],r:1,
  expl:"L'établi montre le montage sous sa charge maximale. La station réelle n'allume le bandeau qu'au-dessus de 90 km/h, ce qui change tout pour l'autonomie.",
- ex:"Le programme écrit HAUT sur D6 seulement si la mesure dépasse le seuil.",
+ ex:"Le programme allume le bandeau sur D6 seulement si la mesure dépasse le seuil.",
  err:"Confondre le courant de pointe, qui décide de la source, et le courant moyen, qui décide de l'autonomie.",
  d:["un bandeau allumé en permanence viderait la batterie et n'alerterait plus de rien.","","aucun clignotement d'économie n'est prévu dans le programme.","il s'allume bien : c'est l'organe d'alerte de la station."],
  ret:"Le courant de pointe dimensionne la source ; le courant moyen décide de l'autonomie."},
@@ -490,17 +611,17 @@ const QUESTIONS = [
  ret:"Le seuil appartient au traitement, donc au programme."},
 {c:"3e_C4.3",n:"Un maillon qui ne transforme rien",q:"Quel rôle la carte SD joue-t-elle dans la chaîne d'information de la station ?",
  o:["elle transmet les mesures à la carte au démarrage de la station","elle transforme les mesures en fichiers exploitables","elle conserve l'information sans jamais la transformer","elle décide quelles mesures méritent d'être gardées ou non"],r:2,
- expl:"Enregistrer n'est ni acquérir, ni traiter, ni agir. La carte SD est en marge de la chaîne, et le cahier des charges l'exige quand même.",
+ expl:"Ici, la carte SD conserve sans rien décider : on la laisse en marge de la chaîne (certains manuels rangent la mémorisation dans « traiter »). Le cahier des charges l'exige quand même.",
  ex:"La station fonctionnerait exactement pareil sans elle — et ne prouverait rien.",
  err:"Faire de la mémoire un maillon de la chaîne parce qu'elle contient de l'information.",
  d:["elle ne transmet rien à la carte : l'échange va dans l'autre sens.","elle écrit ce qu'on lui donne : la mise en forme est faite par le programme.","","c'est le programme qui décide de ce qui est écrit, pas le module."],
  ret:"Conserver n'est pas transformer : la mémoire est en marge de la chaîne."},
 {c:"3e_C4.3",n:"Où l'information devient énergie",q:"Où la chaîne d'information et la chaîne d'énergie se rencontrent-elles dans la station ?",
  o:["nulle part : les deux chaînes restent toujours séparées","à l'anémomètre, qui mesure et consomme très peu","à la carte SD, qui écrit et consomme 40 mA","au bandeau, qui reçoit un ordre et consomme 480 mA"],r:3,
- expl:"Le point de rencontre est l'actionneur : un ordre de quelques milliampères y devient une consommation de puissance.",
+ expl:"L'ordre de la chaîne d'information arrive au module du bandeau, qui distribue l'énergie (le préactionneur) : quelques milliampères y commandent une consommation de puissance.",
  ex:"Le fil de données porte l'ordre ; le fil d'alimentation porte les 480 mA.",
  err:"Croire que consommer du courant suffit à appartenir à la chaîne d'énergie.",
- d:["elles se rejoignent à chaque actionneur, où l'ordre devient effet.","il consomme du courant sans transformer d'énergie utile : il renseigne.","elle consomme aussi, et ne produit aucun effet dans le monde physique.",""],
+ d:["elles se rejoignent là où un ordre commande une puissance : au préactionneur qui distribue.","il consomme du courant sans transformer d'énergie utile : il renseigne.","elle consomme aussi, et ne produit aucun effet dans le monde physique.",""],
  ret:"L'actionneur est le point de rencontre des deux chaînes."},
 {c:"3e_C4.3",n:"Décrire pour pouvoir diagnostiquer",q:"En quoi une chaîne bien caractérisée aide-t-elle quand la station ne fonctionne plus ?",
  o:["elle dit quels maillons un symptôme met déjà hors de cause","elle donne la référence des modules à commander","elle indique l'ordre dans lequel démonter les modules","elle contient le programme à recharger dans la carte"],r:0,

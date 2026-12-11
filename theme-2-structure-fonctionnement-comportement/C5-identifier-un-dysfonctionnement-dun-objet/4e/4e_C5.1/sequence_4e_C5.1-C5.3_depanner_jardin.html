@@ -1281,7 +1281,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1586,6 +1590,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2124,6 +2135,127 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C5.1":{"k":{"e":"Le dépannage et la réparation","l":"Connaissances","c":["La fiabilité, la durabilité, l’indice de réparabilité ;","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d’un atelier de fabrication collaboratif ; — les équipements de protection individuelle ; — l’outillage manuel ; — l’appareillage de prototypage, de réalisation, de fabrication.","La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs ;","Les procédés d’obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d’assemblage (fixe et démontable) ;","Les moyens de production : découpe au laser, centre d’usinage, fabrication additive (imprimante 3D) ;","Les moyens de prototypage électronique : plaque d’essai, fils, composants électroniques, générateurs ;","Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ; la disponibilité, la valorisation, le recyclage des matériaux."]},"t":"Proposer un protocole permettant de vérifier l’origine d’un dysfonctionnement.","n":"4e","p":"C5","pt":"Identifier un dysfonctionnement d’un objet technique et y remédier","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C5.2":{"k":{"e":"Le dépannage et la réparation","l":"Connaissances","c":["La fiabilité, la durabilité, l’indice de réparabilité ;","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d’un atelier de fabrication collaboratif ; — les équipements de protection individuelle ; — l’outillage manuel ; — l’appareillage de prototypage, de réalisation, de fabrication.","La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs ;","Les procédés d’obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d’assemblage (fixe et démontable) ;","Les moyens de production : découpe au laser, centre d’usinage, fabrication additive (imprimante 3D) ;","Les moyens de prototypage électronique : plaque d’essai, fils, composants électroniques, générateurs ;","Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ; la disponibilité, la valorisation, le recyclage des matériaux."]},"t":"Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie).","n":"4e","p":"C5","pt":"Identifier un dysfonctionnement d’un objet technique et y remédier","th":2,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C5.3":{"k":{"e":"Le dépannage et la réparation","l":"Connaissances","c":["La fiabilité, la durabilité, l’indice de réparabilité ;","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d’un atelier de fabrication collaboratif ; — les équipements de protection individuelle ; — l’outillage manuel ; — l’appareillage de prototypage, de réalisation, de fabrication.","La technologie et les caractéristiques des composants à remplacer : capteurs, actionneurs, composants, microcontrôleurs, générateurs ;","Les procédés d’obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d’assemblage (fixe et démontable) ;","Les moyens de production : découpe au laser, centre d’usinage, fabrication additive (imprimante 3D) ;","Les moyens de prototypage électronique : plaque d’essai, fils, composants électroniques, générateurs ;","Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ; la disponibilité, la valorisation, le recyclage des matériaux."]},"t":"Choisir les procédés de réalisation et les mettre en œuvre.","n":"4e","p":"C5","pt":"Identifier un dysfonctionnement d’un objet technique et y remédier","th":2,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2182,6 +2314,13 @@ body.ms details.epingle{display:none!important}
 <p class="saved-note" id="savedNote" role="status" aria-live="polite"></p>
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
+<div class="badges">
+  <span class="badge niveau">Niveau 4e</span>
+  <span title="Programme 2024 — 4e_C5.1 : Proposer un protocole permettant de vérifier l’origine d’un dysfonctionnement." class="badge code">4e_C5.1</span><span title="Programme 2024 — 4e_C5.2 : Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie)." class="badge code">4e_C5.2</span><span title="Programme 2024 — 4e_C5.3 : Choisir les procédés de réalisation et les mettre en œuvre." class="badge code">4e_C5.3</span>
+  <span class="badge theme">Thème 2 — Structure, fonctionnement, comportement</span>
+  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D1.3, D2, D3, D4, D5</span>
+  <span class="badge duree">⏱ 3 séances de 55 min</span>
+</div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2219,13 +2358,6 @@ body.ms details.epingle{display:none!important}
   <p class="filet">Un mot à garder en tête : on ne remplace jamais une pièce avant d'avoir prouvé que c'est elle.</p>
 </section>
 
-<div class="badges">
-  <span class="badge niveau">Niveau 4e</span>
-  <span title="Programme 2024 — 4e_C5.1 : Proposer un protocole permettant de vérifier l’origine d’un dysfonctionnement." class="badge code">4e_C5.1</span><span title="Programme 2024 — 4e_C5.2 : Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie)." class="badge code">4e_C5.2</span><span title="Programme 2024 — 4e_C5.3 : Choisir les procédés de réalisation et les mettre en œuvre." class="badge code">4e_C5.3</span>
-  <span class="badge theme">Thème 2 — Structure, fonctionnement, comportement</span>
-  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D1.3, D2, D3, D4, D5</span>
-  <span class="badge duree">⏱ 3 séances de 55 min</span>
-</div>
 <div class="identite" id="identite">
   <div><label for="id_nom">Nom</label><input type="text" id="id_nom" autocomplete="family-name"></div>
   <div><label for="id_prenom">Prénom</label><input type="text" id="id_prenom" autocomplete="given-name"></div>

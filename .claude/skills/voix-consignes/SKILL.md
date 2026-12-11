@@ -42,8 +42,10 @@ python3 _outils/voix_consignes/tests_voix_consignes.py
 `extraire.py` tient `voix/consignes.json` à côté de chaque page (texte lu, « dit » prononcé, état de la prise) ;
 `generer.py` fait dire par Piper chaque consigne sans fichier (modèle vérifié par son empreinte, réglages et chaîne
 audio des animations) ; `poser.py` pose les boutons des seules consignes qui ont leur fichier, et le lecteur
-(`lecteur.js`, `lecteur.css`) avant `</head>`. Une session cloud ne joint pas le modèle validé : la production se fait
-sur le PC. Essai du 05/12/2026 avec l'ancien modèle « fr-siwis-medium » publié sur GitHub (rhasspy/piper v0.0.2) :
+(`lecteur.js`, `lecteur.css`) avant `</head>`. Une session cloud produit aussi la voix depuis le 10/12/2026 (5e_C4.1
+et 5e_C5.1) : `pip install piper-tts`, puis le même modèle SIWIS medium redistribué par k2-fsa/sherpa-onnx sur GitHub
+(`releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2`, empreinte b015076c… acceptée par
+`voix.py`) — huggingface.co reste fermé. Essai du 05/12/2026 avec l'ancien modèle « fr-siwis-medium » publié sur GitHub (rhasspy/piper v0.0.2) :
 la chaîne tourne de bout en bout, mais ce modèle n'a pas le tilde des voyelles nasales (« Missing phoneme ̃ ») — il
 prononcerait mal « an », « on », « in » : **jamais pour une voix publiée**.
 
@@ -89,7 +91,7 @@ Jamais : un corrigé lu d'office, une lecture automatique au chargement.
 2. Relever les consignes de la page, avec un identifiant stable par consigne, dans `phrases.json`.
 3. Mutualiser : le script de génération (tiré de `generer.py`) dans `_outils/voix/`, le lecteur (JS + CSS) dans
    `_ressources-communes/voix-consignes/`, comme `code-colore`.
-4. Générer sur le PC de Pascal, où Piper est installé.
+4. Générer sur le PC de Pascal, ou en session cloud avec le modèle redistribué (voir plus haut).
 5. Banc autonome (codes 0/1/2, n°299) : chaque bouton a son fichier, chaque fichier existe, l'empreinte du texte dit
    correspond encore à la consigne affichée, budget de poids par page.
 6. Écoute par Pascal ; trace des prises validées dans `voix.json`.
@@ -101,3 +103,5 @@ Jamais : un corrigé lu d'office, une lecture automatique au chargement.
 - Wood et coll. (22 études) : la synthèse vocale aide la compréhension des élèves en difficulté de lecture,
   d = 0,35 (0,24 après correction du biais de publication).
 - DEPP, septembre 2025 : 38,9 % des élèves entrent en 6e « fragiles » ou « à besoins » en fluence.
+
+**Avant la PR** (audit du 10/12/2026) : les contrôles du site que toute vague rejoue — tableau « Les contrôles du site qu'une vague ou une page neuve rejoue » du skill `controle-qualite-lot` (`verif_regles_audit.py` pour les n°23 et n°54, `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_contraste_liens.mjs`, `controle_code_colore.mjs`, `controle_hierarchie.py`…) ; « règles d'or : vertes » ne s'écrit au journal qu'après `verif_regles_audit.py` (n°299).

@@ -1347,7 +1347,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1652,6 +1656,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2195,6 +2206,127 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C3.1":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Identifier les caractéristiques à prendre en compte dans le choix d’un OST en vue de répondre à un besoin.","n":"4e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"4e_C7.4":{"k":{"e":"Le choix d’une source d’énergie","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les différentes formes d’énergie : électrique, cinétique, thermique, lumineuse ;","Les conversions d’énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin."]},"t":"Comparer différentes sources d’énergie pour choisir la plus adaptée.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 
@@ -2537,7 +2669,7 @@ body.ms details.epingle{display:none!important}
       <tr><td></td><th>Ce qui consomme</th><th>Courant (en milliampères)</th><th>Par jour</th><th>Énergie</th></tr>
       <tr id="tr0"><td class="ck"><input type="checkbox" id="ck0" checked aria-label="Carte Arduino UNO"></td><td>Carte Arduino UNO</td><td class="n">45 mA</td><td class="n">24 h</td><td class="n" id="wh0">5,400 Wh (wattheures)</td></tr>
       <tr id="tr1"><td class="ck"><input type="checkbox" id="ck1" checked aria-label="Capteur d'humidité du sol"></td><td>Capteur d'humidité du sol</td><td class="n">2 mA</td><td class="n">24 h</td><td class="n" id="wh1">0,240 Wh</td></tr>
-      <tr id="tr2"><td class="ck"><input type="checkbox" id="ck2" checked aria-label="Écran LCD RGB"></td><td>Écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> RGB</td><td class="n">40 mA</td><td class="n">1 h</td><td class="n" id="wh2">0,200 Wh</td></tr>
+      <tr id="tr2"><td class="ck"><input type="checkbox" id="ck2" checked aria-label="Écran LCD RGB"></td><td>Écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr></td><td class="n">40 mA</td><td class="n">1 h</td><td class="n" id="wh2">0,200 Wh</td></tr>
       <tr id="tr3"><td class="ck"><input type="checkbox" id="ck3" checked aria-label="Module relais"></td><td>Module relais</td><td class="n">70 mA</td><td class="n">1 min</td><td class="n" id="wh3">0,006 Wh</td></tr>
       <tr id="tr4"><td class="ck"><input type="checkbox" id="ck4" checked aria-label="Pompe immergée 5 V (volts)"></td><td>Pompe immergée 5 V (volts)</td><td class="n">300 mA</td><td class="n">1 min</td><td class="n" id="wh4">0,025 Wh</td></tr>
       <tr class="tot"><td class="ck"></td><td colspan="3">Consommation du montage, par jour</td>
@@ -2729,7 +2861,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a2g1" id="a2g1__6" value="trois jours entiers, puis il faut la changer" aria-label="F — trois jours entiers, puis il faut la changer"><label for="a2g1__6" title="trois jours entiers, puis il faut la changer">F</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a2g2" data-indice="Un accu se recharge : relis son autonomie, en heures.">
-  <legend><b>Accu Li-ion 18650 rechargeable</b></legend>
+  <legend><b>Accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rechargeable</b></legend>
   <div class="qcm-option"><input type="radio" name="a2g2" id="a2g2__1" value="elle ne suffit pas : il manque de l'énergie chaque jour" aria-label="A — elle ne suffit pas : il manque de l'énergie chaque jour"><label for="a2g2__1" title="elle ne suffit pas : il manque de l'énergie chaque jour">A</label></div>
   <div class="qcm-option"><input type="radio" name="a2g2" id="a2g2__2" value="illimitée, tant qu'il y a du réseau" aria-label="B — illimitée, tant qu'il y a du réseau"><label for="a2g2__2" title="illimitée, tant qu'il y a du réseau">B</label></div>
   <div class="qcm-option"><input type="radio" name="a2g2" id="a2g2__3" value="moins d'un jour" aria-label="C — moins d'un jour"><label for="a2g2__3" title="moins d'un jour">C</label></div>
@@ -2822,7 +2954,7 @@ body.ms details.epingle{display:none!important}
       <li>Le carré potager est <b>au fond de la cour</b>. La prise la plus proche est dans le
         préau, à <b>25 mètres</b>. Tirer une ligne enterrée coûterait environ <b>400 €</b>.</li>
       <li>Le jardin doit tenir <b>60 jours sans personne</b>.</li>
-      <li>Le collège s'est engagé dans une démarche <b>E3D</b> : le déchet compte.</li>
+      <li>Le collège s'est engagé dans une démarche <b><abbr class="sigle" title="établissement en démarche de développement durable : un label de l&#x27;Éducation nationale" tabindex="0">E3D</abbr></b> : le déchet compte.</li>
       <li>Le fournisseur propose aussi un <b>panneau de 2 W</b> (watts) crête, avec son accu&nbsp;: il récolte
         <b>6,3 Wh</b> (wattheures) par jour en moyenne, pour <b>15 €</b>.</li>
     </ul>
@@ -2834,7 +2966,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__2" value="les quatre piles AA : 2,1 jours" data-pourquoi="2,1 jours, c'est bien, mais une autre source ne s'arrête jamais."><label for="a3q1__2">les quatre piles AA : 2,1 jours</label></div>
   <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__3" value="l&#x27;accu 18650 : 38 heures" data-pourquoi="38 heures, c'est moins que d'autres sources."><label for="a3q1__3">l'accu 18650 : 38 heures</label></div>
   <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__1" value="le secteur : illimitée"><label for="a3q1__1">le secteur : illimitée</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__4" value="le panneau solaire : il donne tous les jours" data-pourquoi="Le panneau de 1 W du banc récolte moins que ce que le jardin consomme, et celui de 2 W tient de peu : une autre source ne s&#x27;arrête jamais."><label for="a3q1__4">le panneau solaire : il donne tous les jours</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__4" value="le panneau solaire : il donne tous les jours" data-pourquoi="Le panneau de 1 W du banc récolte moins que ce que le jardin consomme, et celui de 2 W tient de peu : une autre source ne s'arrête jamais."><label for="a3q1__4">le panneau solaire : il donne tous les jours</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a3q2" data-melange="1">
   <legend><b>Question 2.</b> Et pourtant le secteur pose un problème que la grille fait apparaître.
@@ -2947,7 +3079,7 @@ body.ms details.epingle{display:none!important}
     une seule source — encore faut-il l'avoir écrit dans la grille.</p>
     <p>Un piège à ne pas manquer : sur un toit-terrasse à New York, il y a le <b>soleil</b>,
     mais aussi le <b>gel</b>, la <b>neige</b> et le <b>vent</b>. <br>Le panneau tient ; les piles
-    alcalines, elles, perdent une bonne part de leur capacité quand il gèle, et un accu Li-ion ne
+    alcalines, elles, perdent une bonne part de leur capacité quand il gèle, et un accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> ne
     doit pas être chargé sous 0 °C. Encore un critère que le banc ne compte pas.</p></div></details>
 </section>
 
@@ -3050,7 +3182,7 @@ body.ms details.epingle{display:none!important}
   <details class="correction"><summary>✅ Corrigé du défi hiver — une semaine de décembre à New York</summary><div>
     <p><b>Le chiffre de décembre.</b><br>À New York, en décembre, un panneau fixe incliné ne reçoit plus qu'environ <b>2,4 heures équivalent plein soleil</b> par jour, au lieu de 4,5 en moyenne sur l'année : presque deux fois moins. <br>C'est la valeur que donnent les données d'ensoleillement utilisées par le banc.</p>
     <p><b>Le calcul, avec le panneau 2 W (watts) de la recommandation.</b><br>Récolte : 2 × 2,4 × 70 % ≈ 3,4 Wh (wattheures) par jour. <br>Besoin : 5,87 Wh par jour. Il manque environ 2,5 Wh chaque jour, soit 7 × 2,51 ≈ <b>17,6 Wh sur une semaine</b>.</p>
-    <p><b>Grossir l'accu :</b> il doit donner, à lui seul, les 17,6 Wh qui manquent. <br>Un accu 18650 rend 9,4 Wh : il en faut deux (18,8 Wh) — l'accu double. <br>Mais il ne fait que repousser la panne : en décembre, le panneau ne le recharge jamais complètement, et la semaine suivante repart à vide.</p>
+    <p><b>Grossir l'accu :</b> il doit donner, à lui seul, les 17,6 Wh qui manquent. <br>Un accu <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rend 9,4 Wh : il en faut deux (18,8 Wh) — l'accu double. <br>Mais il ne fait que repousser la panne : en décembre, le panneau ne le recharge jamais complètement, et la semaine suivante repart à vide.</p>
     <p><b>Grossir le panneau :</b> pour récolter 5,87 Wh par jour avec 2,4 h et 70 %, il faut <br>5,87 ÷ (2,4 × 0,7) = 5,87 ÷ 1,68 ≈ <b>3,5 W crête</b>. <br>C'est un panneau environ 1,75 fois plus grand que le 2 W (et 3,5 fois le 1 W du banc). <br>C'est la solution qui tient tout l'hiver.</p>
     <p><b>Et l'activité 4 ?</b> Avec la carte à faible consommation, le jardin ne demande plus que 1,07 Wh par jour : même le panneau 1 W du banc en récolte 1 × 2,4 × 0,7 ≈ 1,7 Wh en décembre. <br>Changer la charge règle aussi l'hiver.</p>
     <p><b>Attendus :</b> le chiffre de décembre, environ 2,4 h ; <br>la récolte recalculée avec le même rendement de 70 % ; <br>le manque par jour, puis sur sept jours ; <br>une taille d'accu ou de panneau, chiffrée ; <br>la différence entre repousser la panne (l'accu) et la supprimer (le panneau, ou la charge).</p>

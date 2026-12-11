@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C3.2":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Comparer qualitativement et/ou quantitativement (incidences environnementales, bilan carbone, efficacité énergétique) plusieurs OST répondant au même besoin et arrêter un choix.","n":"4e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"4e_C7.3":{"k":{"e":"Le choix des matériaux","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ;","La disponibilité, la valorisation, le recyclage des matériaux ;","Les différentes étapes du cycle de vie d’un OST ;","L’empreinte carbone."]},"t":"Comparer différents matériaux pour choisir le plus adapté.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -168,7 +289,7 @@
 <p class="subtitle">Prix d'achat et coût global, la durée qu'on choisit, le remplacement qui retourne un classement, ce qu'un prix ne compte pas — 20 questions sur 4e_C7.3, 10 sur 4e_C3.2</p>
 <div class="badges">
   <span class="badge niveau">4e</span>
-  <span title="Programme 2024 —&#10;4e_C7.3 : Comparer différents matériaux pour choisir le plus adapté.&#10;4e_C3.2 : Comparer qualitativement et/ou quantitativement (incidences environnementales, bilan carbone, efficacité énergétique) plusieurs objets ou systèmes techniques répondant au même besoin et arrêter un choix." class="badge code">4e_C7.3 · 4e_C3.2</span>
+  <span title="Programme 2024 — 4e_C7.3 : Comparer différents matériaux pour choisir le plus adapté." class="badge code">4e_C7.3</span> <span title="Programme 2024 — 4e_C3.2 : Comparer qualitativement et/ou quantitativement (incidences environnementales, bilan carbone, efficacité énergétique) plusieurs objets ou systèmes techniques répondant au même besoin et arrêter un choix." class="badge code">4e_C3.2</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_4e_C7.3_bac-du-jardin.html">⬅ Revenir à la séquence</a></p>
@@ -356,7 +477,7 @@ const QUESTIONS = [
  img:{src:"Images/doc_cout_bac.svg",alt:"Les trois matériaux retenus pour le bac, leur durée de vie, le prix d'un bac et le coût sur 15 ans, remplacements compris. Le PVC : il dure 8 ans, un bac coûte 166,60 euros, et 333,20 euros sur 15 ans. Le polypropylène recyclé : il dure 6 ans, un bac coûte 90,44 euros, et 271,32 euros sur 15 ans. Le teck : il dure 15 ans, un bac coûte 309,40 euros, et 309,40 euros sur 15 ans."},
  o:["au-delà de quinze ans, le banc cesse de compter les remplacements du teck","le teck se dégrade brutalement à partir de sa quinzième année dehors","le PVC devient moins cher que le teck grâce à l'usure de sa concurrence","il dure 15 ans : pour couvrir 20 ans, il en faut deux, soit 619 €"],r:3,
  expl:"Le classement bouge deux fois entre quatre et vingt ans. Il n'appartient pas aux matériaux : il appartient à la durée qu'on a choisie — et qu'il faut écrire.",
- ex:"À 20 ans : PP 362 €, PVC 500 € (3×), teck 619 € (2×).",
+ ex:"À 20 ans : PP (polypropylène) 362 €, PVC 500 € (3×), teck 619 € (2×).",
  err:"Chercher « le vrai classement », comme s'il en existait un indépendant de la durée.",
  d:["le banc compte les remplacements sur toute la durée choisie, sans aucune limite","le teck ne se dégrade pas brutalement : c'est le second achat qui pèse dans le calcul","le PVC ne change pas de prix : il passe devant parce que le teck double son achat",""],
  ret:"Le classement des coûts appartient à la durée. Il n'existe pas de classement absolu."},
@@ -492,7 +613,7 @@ const QUESTIONS = [
  err:"Réduire le bilan carbone à la consommation d'énergie pendant l'utilisation.",
  d:["les kilomètres comptent, mais ils ne sont qu'un des postes du bilan complet","le carbone contenu dans la matière n'est qu'une petite part de ce qui est compté","","un bac ne consomme rien : son bilan vient entièrement des autres étapes"],
  ret:"Un bilan carbone couvre toutes les étapes, pas seulement l'usage."},
-{c:"4e_C3.2",n:"Objet réparable",q:"En quoi la réparabilité change-t-elle la comparaison de deux objets ?",
+{c:"4e_C3.2",n:"Objet réparable",q:"Un objet réparable se démonte : on en remplace une pièce au lieu de le jeter. En quoi cela change-t-il la comparaison de deux objets ?",
  o:["elle allonge la durée de service sans nouvelle fabrication complète","elle diminue le prix d'achat annoncé par le fournisseur au client","elle supprime la nécessité de comparer les durées de vie annoncées","elle rend l'objet plus lourd, donc plus coûteux à transporter"],r:0,
  expl:"Réparer remplace une pièce au lieu de l'objet. Le service continue, et la fabrication évitée est ce qui pèse le plus dans le bilan.",
  ex:"Remplacer une paroi de bac coûte bien moins qu'un bac entier, en euros et en matière.",
@@ -513,7 +634,8 @@ const QUESTIONS = [
  err:"Laisser croire qu'un chiffre couvre tout ce qui compte.",
  d:["","l'absence de mesure n'est pas une absence d'importance : l'origine du bois compte","estimer au jugé et mêler cette estimation aux mesures rend l'ensemble invérifiable","ce qui n'est pas écrit disparaît du dossier, donc de la décision"],
  ret:"Un dossier honnête écrit ce qu'il ne mesure pas."},
-{c:"4e_C3.2",n:"Trois piliers",q:"Les trois piliers du développement durable sont-ils tous représentés dans ce cahier des charges ?",
+{c:"4e_C3.2",n:"Trois piliers",q:"Le développement durable repose sur trois piliers : l'environnement, l'économie et le social. Sont-ils tous représentés dans ce cahier des charges ?",
+ img:{src:"Images/doc_criteres_bac.svg",alt:"Le cahier des charges du bac du jardin : résistance d'au moins 20 mégapascals, au moins 5 ans au soleil, au moins 3 sur 5 au sel, au moins 4 sur 5 à l'eau, au moins 40 pour cent recyclable, au plus 60 kilogrammes. Puis les six matériaux. Le pin non traité : 40 mégapascals, 2 ans au soleil, 2 sur 5 au sel, 1 sur 5 à l'eau, 90 pour cent recyclable, 17,7 kilogrammes. Le pin traité autoclave : 38 mégapascals, 8 ans au soleil, 3 sur 5 au sel, 4 sur 5 à l'eau, 20 pour cent recyclable, 18,7 kilogrammes. Le PVC : 45 mégapascals, 8 ans au soleil, 5 sur 5 au sel, 5 sur 5 à l'eau, 45 pour cent recyclable, 47,6 kilogrammes. Le polypropylène recyclé : 30 mégapascals, 6 ans au soleil, 5 sur 5 au sel, 5 sur 5 à l'eau, 95 pour cent recyclable, 32,3 kilogrammes. L'acier galvanisé : 235 mégapascals, 25 ans au soleil, 3 sur 5 au sel, 3 sur 5 à l'eau, 95 pour cent recyclable, 266,9 kilogrammes. Le teck : 75 mégapascals, 15 ans au soleil, 5 sur 5 au sel, 5 sur 5 à l'eau, 85 pour cent recyclable, 22,1 kilogrammes."},
  o:["oui : les six exigences couvrent également les trois piliers du développement","en partie : seule la recyclabilité porte un pilier, l'environnement","non : aucun des trois n'apparaît, le cahier ne parle que de technique pure","oui, mais seul le pilier environnemental est réellement chiffré et vérifiable"],r:1,
  expl:"La recyclabilité porte l'environnement. Le coût n'est pas une exigence : il départage ensuite les candidats retenus. Qui fabrique, dans quelles conditions, et qui portera l'entretien : rien de tout cela n'est écrit.",
  ex:"Personne ne demande dans quelles conditions le teck a été coupé et transporté.",

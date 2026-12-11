@@ -591,6 +591,57 @@ await ctx.close();
   await ctxq.close();
 }
 
+/* — bilan : « Je me positionne » sur les quatre niveaux du livret scolaire, comme les autres lots (audit du 10/12/2026) — */
+{
+  const ctxB = await nav.newContext({ viewport: { width: 390, height: 844 } });
+  const pB = _groupesRadio(await ctxB.newPage());
+  await pB.goto(url(SEQ), { waitUntil: "load" });
+  await pB.click("#tab-s3"); await pB.waitForTimeout(150);
+  const pastilles = await pB.evaluate(() => { const w = document.querySelector(".ae-btns"), b = [...w.querySelectorAll(".ae-b")]; b[1].click();
+    return { groupe: w.getAttribute("role") + " · " + w.getAttribute("aria-label"), mots: b.map(x => x.textContent.trim()), presse: b.map(x => x.getAttribute("aria-pressed")),
+             legende: document.querySelector(".auto-eval p").textContent, large: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+  ok("bilan · « Je me positionne » : les quatre niveaux du livret scolaire, un mot par pastille, le groupe nommé, le choix annoncé (aria-pressed)",
+     /^group · Je me positionne : /.test(pastilles.groupe) && pastilles.mots.join("|") === "🔴 insuffisante|🟡 fragile|🟢 satisfaisante|⭐ très bonne" && pastilles.presse.join() === "false,true,false,false"
+     && /maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise/.test(pastilles.legende) && pastilles.large <= 0, pastilles.mots.join(" | ") + " · débord " + pastilles.large);
+  await pB.reload({ waitUntil: "load" }); await pB.click("#tab-s3"); await pB.waitForTimeout(150);
+  const garde = await pB.evaluate(() => [...document.querySelector(".ae-btns").querySelectorAll(".ae-b")].map(x => x.classList.contains("sel") + ":" + x.getAttribute("aria-pressed")));
+  ok("bilan · le niveau choisi survit au rechargement (la pastille gardée, pas son mot)", garde.join() === "false:false,true:true,false:false,false:false", garde.join());
+  await pB.close(); await ctxB.close();
+}
+
+/* — activité 5 ③ : la barrière simulée fait ce que le programme de l'élève AFFICHE (audit du 10/12/2026, A29 : 5e_C9.3, commander un OST) — */
+{
+  const ctxS = await nav.newContext({ viewport: { width: 390, height: 844 } });
+  const pS = _groupesRadio(await ctxS.newPage());
+  const errS = []; pS.on("pageerror", e => errS.push(String(e)));
+  await pS.goto(url(SEQ), { waitUntil: "load" });
+  await pS.click("#tab-s3"); await pS.waitForTimeout(150);
+  await pS.waitForFunction(() => !!window.EditeurPython, null, { timeout: 30000 });
+  const essai = async (code, n) => {
+    await pS.fill("#progBarr", code);
+    await pS.click('#barriereSim .bs-n[data-n="' + n + '"]');
+    await pS.waitForFunction(() => document.getElementById("barriereSim").dataset.etat !== "attente", null, { timeout: 30000 });
+    return pS.evaluate(() => ({ etat: document.getElementById("barriereSim").dataset.etat, txt: document.getElementById("bsEtat").textContent }));
+  };
+  const juste = 'places = 10\nif places > 0:\n    print("OUVERTE")\nelse:\n    print("FERMÉE")';
+  const a = await essai(juste, 10), b = await essai(juste, 0);
+  ok("activité 5 · barrière simulée : le programme juste la lève à 10 places et la baisse à 0 (le programme est EXÉCUTÉ, n°333)",
+     a.etat === "ouverte" && b.etat === "fermee" && /places = 10/.test(a.txt) && /places = 0/.test(b.txt), a.etat + " / " + b.etat);
+  const faux = 'places = 10\nif places >= 0:\n    print("OUVERTE")\nelse:\n    print("FERMÉE")';
+  const c = await essai(faux, 0);
+  ok("activité 5 · barrière simulée : « places >= 0 » la laisse levée à zéro place — l'élève voit l'erreur classique",
+     c.etat === "ouverte" && /Est-ce ce que demande la règle/.test(c.txt), c.etat);
+  const d = await essai("places = 10\n# rien encore", 32);
+  ok("activité 5 · barrière simulée : sans condition, aucun ordre — et pas d'exécution prétendue", d.etat === "panne" && /pas encore de condition/.test(d.txt), d.etat);
+  await pS.fill("#progBarr", juste); await essai(juste, 32);
+  await pS.type("#progBarr", " ");
+  const e = await pS.evaluate(() => ({ etat: document.getElementById("barriereSim").dataset.etat, txt: document.getElementById("bsEtat").textContent }));
+  ok("activité 5 · barrière simulée : le code change → l'essai précédent ne vaut plus (n°373)", e.etat === "repos" && /ne vaut plus/.test(e.txt), e.etat);
+  const large = await pS.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  ok("activité 5 · barrière simulée : aucune erreur de script, rien ne déborde à 390 px", !errS.length && large <= 0, errS.join(" | ") + " · débord " + large);
+  await pS.close(); await ctxS.close();
+}
+
 verifLiens();
 await nav.close();
 

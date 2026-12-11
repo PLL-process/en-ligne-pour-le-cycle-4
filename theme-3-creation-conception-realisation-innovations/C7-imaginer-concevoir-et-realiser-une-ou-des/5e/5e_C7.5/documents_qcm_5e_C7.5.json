@@ -55,24 +55,24 @@
     "doc_programme_preau": {
       "titre": "Le programme de la carte",
       "sous_titre": "Celui qui est téléversé dans la carte du préau.",
-      "desc": "Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS).",
+      "desc": "Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5.",
       "blocs": [
         {
           "fiches": [
             {
               "titre": "Programme",
               "lignes": [
-                "lumiere = analogRead(A0)",
-                "si lumiere < 300 alors",
-                "→ digitalWrite(5, HAUT)",
-                "sinon",
-                "→ digitalWrite(5, BAS)"
+                "lumiere ← Lire le port A0",
+                "SI lumiere < 300 ALORS",
+                "→ Allumer la DEL sur D5",
+                "SINON",
+                "→ Éteindre la DEL sur D5"
               ]
             }
           ]
         }
       ],
-      "note": "→ : ligne qui dépend de la ligne « si » ou « sinon » au-dessus · analogRead(A0) : lire le port analogique A0 · digitalWrite(5, HAUT) : mettre la sortie D5 à l'état haut, la DEL s'allume · BAS : à l'état bas, elle s'éteint."
+      "note": "→ : ligne qui dépend de la ligne « SI » ou « SINON » au-dessus · ← : la variable reçoit la valeur lue · A0 : un port qui lit une mesure · D5 : un port qui allume ou éteint."
     }
   }
 }

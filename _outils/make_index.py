@@ -68,6 +68,12 @@ for _e in COMPLEMENTS.get("ranges_ailleurs", []) + COMPLEMENTS.get("acces_rapide
                 raise SystemExit("✘ index_complements.json : l'ancre #" + _e["ancre"] + " n'existe pas dans " + _e["chemin"])
 EMOJI_COMPLEMENT = {"Activité": "🔧", "Évaluation": "📝", "EPI": "🤝", "Séquence": "📘", "QCM": "🧠"}
 
+# 11/12/2026 — audit Copilot, EPIC-01 « Recherche pédagogique globale » (Pascal : « tout devra être fait »). Chaque lien
+# de ressource que l'index pose est aussi noté ici ; à la fin, `_outils/catalogue/construire.py` en fait le catalogue
+# (`catalogue_ressources.json`) et les données du champ de recherche de l'index. Le catalogue est donc l'index, ni plus
+# ni moins : une ressource ne se classe pas deux fois de deux façons.
+CATALOGUE = []
+
 
 def page_deplacee(chemin):
     """une page qui n'est plus qu'un renvoi (« Ressource déplacée ») n'est pas une ressource à proposer"""
@@ -503,6 +509,7 @@ parts.append("""<!DOCTYPE html>
 <link rel="icon" href="_ressources-communes/hors-ligne/icone-192.png">
 <meta name="description" content="Banque pédagogique de technologie pour le cycle 4 (programme 2024) : séquences, QCM, synthèses et évaluations pour la 5e, la 4e et la 3e, classées par thème, compétence de fin de cycle et repère de progressivité.">
 <meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="_ressources-communes/recherche/recherche.css">
 <style>
 :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;--text:#e4eaf5;--hl:#61dafb}
 *{box-sizing:border-box}
@@ -654,6 +661,47 @@ D5 : les représentations du monde et l'activité humaine.</div>
 <main id="contenu">
 """)
 
+# 11/12/2026 — la recherche (audit Copilot, EPIC-01) : en tête de page, avant l'accès rapide. Le formulaire est écrit
+# ici, en HTML ; le moteur (`_ressources-communes/recherche/recherche.js`) lit le catalogue engendré plus bas. Sans
+# JavaScript, la section le dit et l'index reste complet dessous.
+_opts_comp = "".join(f'<option value="{c}">{c} — {html.escape(C_PARENT[c][0])}</option>' for c in sorted(C_PARENT))
+# Les pages que `_outils/catalogue/pages.py` engendre en fin de script (même génération) : liées ici, sous la recherche,
+# pour qu'elles s'atteignent depuis l'index (n°272).
+OUTILS_SITE = [("competences.html", "🗺️ La carte des compétences"),
+               ("tableau-de-bord-qualite.html", "📊 Le tableau de bord (enseignant)")]
+parts.append(
+    '<section class="rch" id="recherche" aria-labelledby="titre-recherche" data-racine="./">'
+    '<h2 id="titre-recherche">🔎 Chercher une ressource</h2>'
+    '<form class="rch-form" role="search" action="#recherche" onsubmit="return false">'
+    '<label class="rch-label" for="rch-q">Un mot, une notion ou un code '
+    '<span class="rch-ex">(par exemple : énergie, pieuvre, Packet Tracer, 4e_C6.2)</span></label>'
+    '<div class="rch-champ"><input id="rch-q" name="q" type="search" autocomplete="off" spellcheck="false" '
+    'enterkeyhint="search" aria-describedby="rch-aide" aria-controls="rch-res">'
+    '<button type="button" class="rch-effacer" id="rch-effacer" hidden>Effacer</button></div>'
+    '<p class="rch-aide" id="rch-aide">Les accents ne comptent pas. Les résultats changent à chaque lettre.</p>'
+    '<div class="rch-filtres">'
+    '<label>Niveau <select id="rch-niveau" name="niveau"><option value="">Tous</option>'
+    '<option>5e</option><option>4e</option><option>3e</option></select></label>'
+    '<label class="rch-f-comp">Compétence <select id="rch-comp" name="comp"><option value="">Toutes</option>' + _opts_comp + '</select></label>'
+    '<label>Type <select id="rch-type" name="type"><option value="">Tous</option>'
+    '<option value="sequence">📘 Séquences</option><option value="qcm">🧠 QCM (questionnaires à choix multiples)</option>'
+    '<option value="synthese">📌 Synthèses</option><option value="activite">🔧 Activités et TP (travaux pratiques)</option>'
+    '<option value="evaluation">📝 Évaluations</option><option value="entrainement">🏋 Entraînements</option>'
+    '<option value="autre">📄 Autres</option></select></label>'
+    '</div></form>'
+    '<div class="rch-sugg" id="rch-sugg" aria-label="Mots proposés"></div>'
+    '<p class="rch-statut" id="rch-statut" role="status" aria-live="polite"></p>'
+    '<div class="rch-def" id="rch-def"></div>'
+    '<ol class="rch-res" id="rch-res"></ol>'
+    '<p class="rch-plus-zone"><button type="button" class="rch-plus" id="rch-plus" hidden>Voir plus de résultats</button></p>'
+    '<noscript><p class="rch-aide">La recherche a besoin de JavaScript. Toutes les ressources restent listées '
+    'ci-dessous, par thème et par compétence.</p></noscript>'
+    # 11/12/2026 — les autres pages tirées du catalogue (audit Copilot, EPIC-02 à 04) : `_outils/catalogue/pages.py`.
+    '<nav class="rch-outils" aria-label="Autres façons de trouver"><span>Autres façons de trouver :</span>'
+    + "".join(f'<a href="{_h}">{_l}</a>' for _h, _l in OUTILS_SITE) +
+    '</nav>'
+    '</section>')
+
 # L'accès rapide : ce que Pascal cherche le plus souvent cette année, en tête de page (08/11/2026).
 if COMPLEMENTS.get("acces_rapide"):
     groupes = {}
@@ -677,6 +725,13 @@ if COMPLEMENTS.get("acces_rapide"):
         return e["chemin"] + ("#" + e["ancre"] if e.get("ancre") else "")
 
     for g, items in groupes.items():
+        for e in items:
+            _genre = classer(e["chemin"].rsplit("/", 1)[-1]) or ("📄", "Ressource")
+            CATALOGUE.append({"chemin": e["chemin"], "ancre": e.get("ancre", ""), "titre": e["titre"],
+                              "type": _genre[1], "emoji": _genre[0],
+                              "niveau": e["niveau"] if e.get("niveau") in ("5e", "4e", "3e") else "",
+                              "code": e["repere"] if e.get("repere") in _formulations else "",
+                              "origine": "acces_rapide", "groupe": g})
         lis = "".join(f'<li><a href="{html.escape(_adresse(e))}">{html.escape(e["titre"])}</a> '
                       f'{_etiquette(e)}</li>' for e in items)
         blocs_rapides.append(f'<div class="rapide-groupe"><h3>{html.escape(g)}</h3><ul>{lis}</ul></div>')
@@ -722,6 +777,9 @@ for theme_n in [1, 2, 3]:
                         titre = (titre_depuis_h1(r, fn, DST) if libelle == "Travaux pratiques" else None) \
                                 or titre_pedagogique(nom, libelle)
                         peda.append(f'<li>{emoji} <a href="{lien}">{html.escape(titre)}</a>{herit}</li>')
+                        CATALOGUE.append({"chemin": f"{r}/{fn}", "titre": titre, "type": libelle, "emoji": emoji,
+                                          "niveau": niveau, "code": full_code, "origine": "dossier",
+                                          "heritee": bool(herit)})
                     else:
                         maint.append(f'<a href="{lien}">{html.escape(nom)}</a>')
                 for e in COMPLEMENTS.get("ranges_ailleurs", []):
@@ -732,6 +790,9 @@ for theme_n in [1, 2, 3]:
                         peda.append(f'<li>{EMOJI_COMPLEMENT.get(e["type"], "📄")} <a href="{html.escape(adresse)}">'
                                     f'{html.escape(e["titre"])}</a> <span class="ailleurs" title="Rangée ailleurs : '
                                     f'{html.escape(dossier)}">↪</span></li>')
+                        CATALOGUE.append({"chemin": e["chemin"], "ancre": e.get("ancre", ""), "titre": e["titre"],
+                                          "type": e["type"], "emoji": EMOJI_COMPLEMENT.get(e["type"], "📄"),
+                                          "niveau": niveau, "code": full_code, "origine": "ailleurs"})
                 n_peda += len(peda)
 
                 statut = STATUT_PAR_CODE.get(full_code, "")
@@ -747,6 +808,9 @@ for theme_n in [1, 2, 3]:
                     pm = pointeur_mutualise(rel, full_code, ctext)
                     if pm:
                         href_pm, titre_pm, ou_pm = pm
+                        _g = classer(href_pm.split("#")[0].rsplit("/", 1)[-1]) or ("🔗", "Ressource")
+                        CATALOGUE.append({"chemin": href_pm, "titre": titre_pm, "type": _g[1], "emoji": _g[0],
+                                          "niveau": niveau, "code": full_code, "origine": "mutualisation"})
                         corps = ('<div class="renvoi"><span class="empty">Ressource dédiée absente — '
                                  'compétence traitée dans :</span><ul><li>🔗 '
                                  f'<a href="{html.escape(href_pm)}">{html.escape(titre_pm)}</a></li></ul>'
@@ -778,6 +842,9 @@ parts.append("</main>")
 
 LIGNE_REPERES = ""
 _rep = reperes(DST)
+for _r, _ti in _rep:
+    CATALOGUE.append({"chemin": _r, "titre": _ti, "type": "Repère enseignant", "emoji": "🧭", "niveau": "",
+                      "code": "", "origine": "repere"})
 if _rep:
     LIGNE_REPERES = ("<p>🧭 Repères pour l'enseignant : "
                      + " · ".join(f'<a href="{html.escape(r)}">{html.escape(ti)}</a>'
@@ -887,6 +954,8 @@ const NV_DUREE_DEFAUT = {NV_DUREE_DEFAUT};
   if (mq.addEventListener) mq.addEventListener("change", poser); else if (mq.addListener) mq.addListener(poser);
 }})();
 </script>
+<script src="_ressources-communes/recherche/catalogue.js" defer></script>
+<script src="_ressources-communes/recherche/recherche.js" defer></script>
 </body>
 </html>
 """)
@@ -899,6 +968,21 @@ poser_hors_ligne = _hl.poser
 with open(os.path.join(DST, "index.html"), "w", encoding="utf-8") as f:
     f.write(poser_hors_ligne("".join(parts), "./"))
 print("index.html généré —", total_peda, "ressources pédagogiques référencées")
+
+# 11/12/2026 — le catalogue et les données de la recherche (audit Copilot, EPIC-01), tirés des liens posés ci-dessus.
+_spec_cat = _iu.spec_from_file_location("catalogue_construire", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue", "construire.py"))
+_cat = _iu.module_from_spec(_spec_cat); _spec_cat.loader.exec_module(_cat)
+_ressources_cat, _inverse_cat, _lexique_cat = _cat.ecrire(CATALOGUE, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST)
+print("catalogue_ressources.json engendré —", len(_ressources_cat), "ressources,", len(_inverse_cat),
+      "mots en plein texte,", len(_lexique_cat), "mots de lexique")
+
+# 11/12/2026 — la carte des compétences (EPIC-02) et le tableau de bord qualité (EPIC-03), tirés du catalogue.
+_spec_pages = _iu.spec_from_file_location("catalogue_pages", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue", "pages.py"))
+_pages = _iu.module_from_spec(_spec_pages); _spec_pages.loader.exec_module(_pages)
+_pages.ecrire_carte(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
+_m_tab = _pages.ecrire_tableau(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
+print("competences.html et tableau-de-bord-qualite.html engendrés —", len(_m_tab["orphelines"]), "page(s) orpheline(s),",
+      len(_m_tab["heritees"]), "héritée(s)")
 
 # ---------------------------------------------------------------- README.md
 readme = f"""# 🎓 En ligne pour le cycle 4 — Technologie (programme 2024)

@@ -145,6 +145,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C4.7":{"k":{"e":"La circulation de l’information dans un réseau informatique","l":"Connaissances","c":["Un réseau local, le réseau mondial (Internet) ;","Le rôle d’un terminal, d’une carte réseau, des liaisons (filaires ou non filaires), d’un commutateur, d’un routeur, d’un serveur ;","Le rôle et la structure d’une adresse IP, le rôle des tables de routage ;","Le débit et les ordres de grandeur associés."]},"t":"Paramétrer une adresse IP fixe pour ajouter un objet connecté à un réseau local.","n":"4e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C4.8":{"k":{"e":"La circulation de l’information dans un réseau informatique","l":"Connaissances","c":["Un réseau local, le réseau mondial (Internet) ;","Le rôle d’un terminal, d’une carte réseau, des liaisons (filaires ou non filaires), d’un commutateur, d’un routeur, d’un serveur ;","Le rôle et la structure d’une adresse IP, le rôle des tables de routage ;","Le débit et les ordres de grandeur associés."]},"t":"Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique).","n":"4e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C4.9":{"k":{"e":"La circulation de l’information dans un réseau informatique","l":"Connaissances","c":["Un réseau local, le réseau mondial (Internet) ;","Le rôle d’un terminal, d’une carte réseau, des liaisons (filaires ou non filaires), d’un commutateur, d’un routeur, d’un serveur ;","Le rôle et la structure d’une adresse IP, le rôle des tables de routage ;","Le débit et les ordres de grandeur associés."]},"t":"Compléter une simulation fournie pour valider le comportement d’un réseau informatique.","n":"4e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -321,10 +442,10 @@ const QUESTIONS = [
  d:["","La vitesse de livraison est la même : seule la stabilité de l'adresse diffère.","Le DHCP est très utilisé partout, y compris au collège — mais pas pour les appareils à joindre.","Packet Tracer propose les deux : la case DHCP est juste au-dessus de Static."],
  ret:"Objet connecté à joindre = adresse FIXE (Static). Appareil de passage = DHCP."},
 {c:"C4.7",n:"La fenêtre d'adressage",q:"Dans Packet Tracer, où paramètre-t-on l'adresse IP fixe d'un PC ou d'un capteur ?",
- img:{src:"Images/pt_ip_configuration_passerelle.svg",alt:"La fenêtre IP Configuration du capteur : Static coché, IPv4 Address 192.168.20.50, Subnet Mask 255.255.255.0, Default Gateway 192.168.20.1"},
+ img:{src:"Images/pt_ip_configuration_capteur_packet_tracer.png",alt:"La fenêtre IP Configuration du Capteur-Serre : Static coché, IPv4 Address 192.168.20.50, Subnet Mask 255.255.255.0, Default Gateway 192.168.20.1",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["Desktop → IP Configuration → Static","Physical → Zoom In sur l'appareil","Config → Display Name du poste","dans le menu contextuel du câble"],r:0,
  expl:"Le chemin est toujours le même : clic sur l'appareil → onglet Desktop → IP Configuration → cocher Static → remplir IPv4, masque et passerelle.",
- ex:"C'est la fenêtre reconstituée sur l'image : les quatre lignes à connaître par cœur.",
+ ex:"C'est la fenêtre capturée sur l'image : les quatre lignes à connaître par cœur.",
  err:"Chercher l'adresse dans l'onglet Config — Display Name ne règle que le NOM affiché, pas l'adresse.",
  d:["","Physical montre la photo de l'appareil : rien à voir avec l'adressage.","Display Name change l'étiquette affichée sous l'icône, pas l'identité réseau.","Le menu du câble sert à choisir la prise, pas l'adresse."],
  ret:"Adresse fixe : Desktop → IP Configuration → Static + IPv4 + masque + passerelle."},
@@ -403,7 +524,7 @@ const QUESTIONS = [
  d:["","La lenteur s'écrirait « Reply from … time=200ms » (millisecondes), pas « timed out ».","Le ping ne connaît pas l'état du papier : il teste la communication.","Une réussite partielle afficherait au moins un « Reply from »."],
  ret:"Request timed out = zéro réponse. 100% loss = communication rompue."},
 {c:"C4.8",n:"La panne mauvaise rue",q:"Le capteur a été reparamétré en 192.168.21.50 au lieu de 192.168.20.50. Pourquoi ne reçoit-il plus RIEN, câble pourtant parfait ?",
- img:{src:"Images/pt_panne_mauvaise_rue.svg",alt:"Transcription réelle : deux pings réussis vers .100 et .30, puis ping vers 192.168.21.50 : quatre Request timed out, 100% de perte"},
+ img:{src:"Images/pt_panne_mauvaise_rue_packet_tracer.png",alt:"Le terminal de PC-Prof : deux pings réussis vers 192.168.20.100 et 192.168.20.30, puis ping vers 192.168.21.50 : quatre Request timed out, 100 % de perte",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["parce que le masque a été effacé tout seul","parce que le nombre 21 est réservé aux serveurs","parce que le câble refuse la rue numéro 21","parce qu'il s'est déclaré dans un autre quartier"],r:3,
  expl:"Une adresse = rue + maison. En changeant la rue (21 au lieu de 20), le capteur a déménagé dans un quartier voisin : pour la serre, il a tout simplement disparu — même avec un câble neuf.",
  ex:"Une maison télétransportée dans la ville voisine avec son numéro 50 : le facteur de TA rue ne la trouvera plus jamais.",
@@ -425,7 +546,7 @@ const QUESTIONS = [
  d:["","Les deux pannes ont des causes ET des symptômes différents.","Ni le commutateur ni le serveur n'étaient en cause dans nos deux cas.","La différence saute aux yeux : la couleur des triangles."],
  ret:"Adressage : liens verts + timeout. Liaison : triangles rouges. Familles différentes, remèdes différents."},
 {c:"C4.8",n:"Triangles rouges",q:"Sur le montage, la liaison de l'imprimante affiche des triangles ROUGES des deux côtés. Que faut-il en conclure ?",
- img:{src:"Images/pt_panne_liaison_coupee.svg",alt:"Le montage de la serre avec la liaison de l'imprimante en triangles rouges, les trois autres liaisons vertes, et la loupe montrant Port Status Off"},
+ img:{src:"Images/pt_panne_liaison_imprimante_packet_tracer.png",alt:"Le montage de la serre dans Packet Tracer, sur le plan des lieux : la liaison de l'imprimante porte des triangles rouges des deux côtés, les trois autres liaisons sont vertes",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc. ; plan des lieux : illustration générée avec Canva"},
  o:["la liaison est tombée : c'est physique","l'imprimante a une mauvaise adresse IP","le réseau entier de la serre est en panne","c'est l'état normal d'une imprimante au repos"],r:0,
  expl:"Le rouge signale que la LIAISON ne fonctionne plus — dans notre cas réel, le Port Status de l'imprimante était décoché (Off). Les trois autres liaisons restaient vertes : panne localisée.",
  ex:"Remède prouvé : recocher On → triangles verts → re-test au ping.",
@@ -483,7 +604,7 @@ const QUESTIONS = [
  d:["","Les icônes ne réagissent pas aux secousses !","Print imprime la page, il ne teste rien.","La barre de titre affiche le nom du fichier, elle n'envoie rien."],
  ret:"Add Simple PDU : 1er clic expéditeur, 2e clic destinataire — le test entre au scénario."},
 {c:"C4.9",n:"Lire l'Event List",q:"Dans la liste d'événements de la simulation, que raconte la suite « 0.000 PC-Prof → 0.001 Switch0 → 0.002 Serveur-Serre » ?",
- img:{src:"Images/pt_simulation_enveloppe.svg",alt:"Le mode Simulation : l'enveloppe sur le commutateur et l'Event List montrant le trajet horodaté PC-Prof, Switch0, Serveur-Serre avec le verdict Successful"},
+ img:{src:"Images/pt_event_list_serre_packet_tracer.png",alt:"La liste d'événements de Packet Tracer : 0.000 chez PC-Prof, 0.001 de PC-Prof à Switch0, 0.002 de Switch0 à Serveur-Serre, puis le retour jusqu'à 0.004 chez PC-Prof",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["l'ordre d'allumage des appareils du réseau","les températures relevées dans la serre","le trajet horodaté du message envoyé","les erreurs commises par le réseau"],r:2,
  expl:"L'Event List est le journal de bord : chaque ligne dit OÙ est le message à quel instant. On y lit le trajet complet, étape par étape.",
  ex:"Notre capture réelle en 3e étape : l'enveloppe visible sur le commutateur pendant que la liste s'écrit.",
@@ -804,7 +925,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

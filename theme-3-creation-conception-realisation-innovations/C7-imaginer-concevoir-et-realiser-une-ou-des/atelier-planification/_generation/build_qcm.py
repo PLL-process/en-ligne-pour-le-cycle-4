@@ -100,9 +100,9 @@ def construire(gabarit: str, sortie: str) -> None:
   "C3.2":"3e_C3.2 — Choisir et argumenter en tenant compte du cycle de vie et des trois piliers" };""",
          # Règle d'or n°42 : formulations recopiées du référentiel, pas résumées.
          """const COMP_LABELS={
-  "5e":"5e_C7.1 — Suivre un processus de réalisation d\\u2019un objet avec des tâches identifiées.",
-  "4e":"4e_C7.1 — Organiser un processus de réalisation d\\u2019un objet avec des tâches identifiées.",
-  "3e":"3e_C7.1 — Élaborer un processus de réalisation d\\u2019un objet avec des tâches identifiées." };"""),
+  "5e":"5e_C7.1 — Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+  "4e":"4e_C7.1 — Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+  "3e":"3e_C7.1 — Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées." };"""),
 
         ("<title>Thème 1 · 3e — QCM : Shenzhen, comment refroidir un local qui surchauffe ? "
          "(3e_C3.1 à C3.4)</title>",
@@ -120,7 +120,8 @@ def construire(gabarit: str, sortie: str) -> None:
          '<span class="badge niveau">5e · 4e · 3e</span>'),
         ('<span class="badge code">3e_C3.1</span><span class="badge code">3e_C3.2</span>'
          '<span class="badge code">3e_C3.3</span><span class="badge code">3e_C3.4</span>',
-         '<span class="badge code">C7.1</span>'),
+         # un code par niveau, chacun avec sa bulle (n°388, n°390) : « C7.1 » seul ne disait pas le niveau
+         '<span class="badge code">5e_C7.1</span> <span class="badge code">4e_C7.1</span> <span class="badge code">3e_C7.1</span>'),
 
         # Le nombre de questions illustrées du gabarit change quand son lot est révisé (1, puis 6 le 21/11/2026,
         # PR #838) : le motif le lit au lieu de le citer, pour que la chaîne ne casse plus à chaque révision.

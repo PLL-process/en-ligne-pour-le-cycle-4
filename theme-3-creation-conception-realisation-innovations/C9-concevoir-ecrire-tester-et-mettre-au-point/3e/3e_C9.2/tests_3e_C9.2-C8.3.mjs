@@ -804,9 +804,15 @@ const run = async () => {
     const trouves = ANCIENS.filter(r => r.test(texte)).map(String);
     ok(`garde-fou « anciens seuils » : ${f.replace("sequence_3e_C9.2-C8.3_", "")}`, trouves.length === 0, trouves.join(" · "));
   }
-  const planche4 = fs.readFileSync(path.join(LOT, "Images/blocs_palier4_acquitter.svg"), "utf8");
-  ok("garde-fou « anciens seuils » : la planche du palier 4 fait sonner le buzzer au niveau 3",
-     planche4.includes("= 3 (ouragan majeur)") && !ANCIENS.some(r => r.test(planche4.replace(/<[^>]+>/g, ""))));
+  /* 11/12/2026 : la planche dessinée du palier 4 est remplacée par une capture réelle de Vittascience (règle n°308) ;
+     c'est son texte alternatif, dans la page, qui dit à quel niveau le buzzer sonne */
+  const capture4 = "Images/vittascience/bloc_vitta_palier4_acquitter.png";
+  const pageComplete = fs.readFileSync(path.join(LOT, "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"), "utf8");
+  ok("garde-fou « anciens seuils » : la capture du palier 4 existe, et son texte alternatif fait sonner le buzzer au niveau 3",
+     fs.existsSync(path.join(LOT, capture4)) && pageComplete.includes(capture4) &&
+     pageComplete.includes("niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee"));
+  ok("règle n°308 : plus aucune planche de blocs dessinée dans le lot (blocs_palier*.svg)",
+     !fs.readdirSync(path.join(LOT, "Images")).some(f => /^blocs_palier/.test(f)) && !/blocs_palier\d/.test(pageComplete));
   /* le schéma de câblage : l'élève câble d'après lui — les huit branchements du
      programme de référence, et plus la DEL unique « rouge » sur D3 */
   const montage = fs.readFileSync(path.join(LOT, "Images/montage_station_grove.svg"), "utf8");

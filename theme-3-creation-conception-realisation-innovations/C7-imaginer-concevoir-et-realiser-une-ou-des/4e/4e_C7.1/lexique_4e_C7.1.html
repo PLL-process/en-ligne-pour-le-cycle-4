@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,9 +32,9 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
-<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
@@ -719,7 +720,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1024,6 +1029,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1327,9 +1339,82 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C7_jardin-conception.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C7.1</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">29 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, le jardin connecté est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>boîtier d&#x27;exposition extérieure</dt>
+  <dd>La boîte qui protège l&#x27;électronique dehors. En anglais : outdoor enclosure. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 16 mots</span></h2>
+ <dl>
+  <dt>algorigramme</dt>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>besoin</dt>
+  <dd>Ce que quelqu&#x27;un attend de l&#x27;objet. En anglais : need. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>contrainte</dt>
+  <dd>Ce qui s&#x27;impose, comme le gel. En anglais : constraint. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à comparer des solutions. En anglais : criterion. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>démarche de projet</dt>
+  <dd>Le chemin d&#x27;un projet : du besoin au test, en boucle. En anglais : design process. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>diagramme de flux</dt>
+  <dd>Les étapes dessinées, avec la boucle. En anglais : flowchart. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>indice de protection (IP)</dt>
+  <dd>Deux chiffres : la poussière, puis l&#x27;eau. En anglais : ingress protection. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>matériau</dt>
+  <dd>La matière dont l&#x27;objet est fait. En anglais : material. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>norme</dt>
+  <dd>Une règle officielle qui fixe comment un objet doit être fabriqué ou utilisé. <small class="source">Source : Larousse en ligne, « norme », sens 3 (industrie) — https://www.larousse.fr/dictionnaires/francais/norme/55009</small></dd>
+  <dt>planning</dt>
+  <dd>Les tâches, leur durée et leur ordre. En anglais : schedule. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>potence</dt>
+  <dd>Un bras qui porte l&#x27;objet en hauteur. En anglais : bracket. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>prototype</dt>
+  <dd>Un premier exemplaire, fait pour être testé. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>réemploi</dt>
+  <dd>Servir encore, sans rien produire de neuf. En anglais : reuse. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>solution technique</dt>
+  <dd>Une réponse concrète au besoin. En anglais : technical solution. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tâche</dt>
+  <dd>Une action dont on peut dire si elle est finie. En anglais : task. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>variante</dt>
+  <dd>La même solution, avec un détail changé. En anglais : variant. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 11 mots</span></h2>
+ <dl>
+  <dt>algorithme</dt>
+  <dd>Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème. <small class="source">Source : Larousse en ligne, « algorithme » : « Ensemble de règles opératoires dont l&#x27;application permet de résoudre un problème » — https://www.larousse.fr/dictionnaires/francais/algorithme</small></dd>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. <small class="source">Source : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’énergie qui permet d’alimenter, de distribuer, de convertir et de transmettre. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. <small class="source">Source : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’information qui permet d’acquérir, de traiter et de communiquer. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
+  <dt>FAST</dt>
+  <dd>Le schéma des fonctions vers les solutions. En anglais : Function Analysis System Technique. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>fonction technique</dt>
+  <dd>Ce que l&#x27;objet doit faire, avec un verbe. En anglais : technical function. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>impact environnemental</dt>
+  <dd>Ce que l&#x27;objet coûte à la planète. En anglais : environmental impact. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite à partir de laquelle quelque chose change : une alerte part, une pièce est acceptée ou refusée. <small class="source">Source : Larousse en ligne, « seuil », sens 4 — https://www.larousse.fr/dictionnaires/francais/seuil/72432</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
 <section>
  <h2>MAT <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1358,22 +1443,22 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <section>
  <h2>ORG <span class="compte">· 10 notions</span></h2>
  <dl>
+  <dt>Ce qu&#x27;on évalue</dt>
+  <dd>Chaque compétence a son livrable. Ici : le planning — et la justesse de ses durées.</dd>
   <dt>Ce que Ortiz refuse</dt>
   <dd>Un besoin bien formulé énonce aussi les conditions du milieu.</dd>
   <dt>Ce qui avance en même temps</dt>
   <dd>Chercher les dépendances vraies — et seulement celles-là.</dd>
-  <dt>Une contrainte d&#x27;assemblage</dt>
-  <dd>Une contrainte supprime des degrés de liberté ; la position en découle — et elle se maintient quand les cotes changent.</dd>
   <dt>Le diagramme de la démarche</dt>
   <dd>Besoin d&#x27;abord. Toujours.</dd>
+  <dt>La durée du projet</dt>
+  <dd>Quand deux tâches avancent en même temps, c&#x27;est la plus longue des deux qui compte dans la durée.</dd>
   <dt>La flèche qui remonte</dt>
   <dd>Besoin → idées → choix → prototype → test → retour aux idées.</dd>
   <dt>L&#x27;indice de protection</dt>
-  <dd><abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> : le premier chiffre pour les solides et la poussière, le second pour l&#x27;eau. Deux chiffres, lus séparément — et l&#x27;IK, à part, pour les chocs.</dd>
+  <dd>IP : le premier chiffre pour les solides et la poussière, le second pour l&#x27;eau. Deux chiffres, lus séparément — et l&#x27;IK, à part, pour les chocs.</dd>
   <dt>Organiser des tâches données</dt>
   <dd>Organiser, c&#x27;est décider l&#x27;ordre des tâches — et ce qui peut avancer en même temps.</dd>
-  <dt>La révolution</dt>
-  <dd>Révolution : dessiner la coupe, la faire tourner autour d&#x27;un axe. Le profil peut varier tout au long — c&#x27;est ce que l&#x27;extrusion ne sait pas faire.</dd>
   <dt>Une tâche de planning</dt>
   <dd>Une tâche de planning : une action concrète, une durée, une fin repérable.</dd>
   <dt>Le vrai problème</dt>
@@ -1383,8 +1468,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <section>
  <h2>SOL <span class="compte">· 10 notions</span></h2>
  <dl>
-  <dt>Ce qu&#x27;on évalue</dt>
-  <dd>Chaque compétence a son livrable. Ici : le planning — et la justesse de ses durées.</dd>
+  <dt>Ce qui change ailleurs</dt>
+  <dd>Ajouter une fonction change souvent le programme de la carte : on dit ce qui change ailleurs.</dd>
   <dt>Contrainte ou critère</dt>
   <dd>La contrainte s&#x27;impose ; le critère se choisit pour la mesurer.</dd>
   <dt>Le coup de pied</dt>
@@ -1395,19 +1480,21 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dd>Deux solutions diffèrent par le principe. La finition se décide après, à l&#x27;intérieur de la solution retenue.</dd>
   <dt>La fonction contradictoire</dt>
   <dd>Deux exigences opposées : chercher d&#x27;abord à les SÉPARER en zones. Et traiter exprès la jonction, qui est le point faible.</dd>
+  <dt>La fonction qui manque</dt>
+  <dd>Une fonction technique s&#x27;écrit avec un verbe à l&#x27;infinitif : elle dit ce qu&#x27;il faut faire, pas l&#x27;objet qui le fait.</dd>
   <dt>La jardinière de balcon</dt>
   <dd>Change l&#x27;objet, garde la boucle — et sache dire à quoi sert chaque étape.</dd>
   <dt>L&#x27;ordre des critères</dt>
   <dd>D&#x27;abord éliminer sur les exigences obligatoires. Ensuite comparer sur les autres critères, en disant lesquels pèsent le plus.</dd>
-  <dt>Ouvrir pour la pile</dt>
-  <dd>Entretenir fait partie de la fonction : un objet qu&#x27;on ne peut pas rouvrir se jette à la première panne.</dd>
-  <dt>Une seule idée</dt>
-  <dd>Sans seconde solution, il n&#x27;y a pas de choix — juste une idée. Comparer, ce n&#x27;est pas forcément changer d&#x27;avis.</dd>
+  <dt>Réutiliser ce qui existe</dt>
+  <dd>Avant d&#x27;ajouter une pièce, on cherche la solution déjà présente qui peut réaliser la nouvelle fonction.</dd>
  </dl>
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_4e_C7_jardin-conception.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_4e_C7.1.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_4e_C7_jardin-conception.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

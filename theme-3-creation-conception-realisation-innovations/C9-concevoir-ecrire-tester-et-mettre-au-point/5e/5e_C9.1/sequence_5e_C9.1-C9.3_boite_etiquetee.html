@@ -85,6 +85,28 @@
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
   .erreurs b{color:var(--err)}
   .critere{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);padding-top:8px;margin-top:10px}
+  /* ── la barrière simulée de l'activité 5 (audit du 10/12/2026, A29) : elle fait ce que le programme de l'élève affiche ── */
+  .barriere-sim{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .barriere-sim .bs-titre{margin:0 0 8px}
+  .barriere-sim .bs-cmd{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  .barriere-sim .bs-cmd .bs-n{flex:1 1 6.5em}
+  .barriere-sim .bs-n{min-height:44px}
+  .barriere-sim .bs-n[disabled]{opacity:.55;cursor:progress}
+  .barriere-sim .bs-dessin{display:block;width:100%;max-width:420px;height:auto;margin:4px auto}
+  .barriere-sim .bs-sol{stroke:var(--sub);stroke-width:3;stroke-linecap:round}
+  .barriere-sim .bs-poteau,.barriere-sim .bs-butee{fill:var(--sub)}
+  .barriere-sim .bs-lisse{fill:var(--sub);transform-box:view-box;transform-origin:44px 110px;transition:transform .6s ease}
+  .barriere-sim .bs-aff{fill:var(--text);font-size:22px}
+  .barriere-sim .bs-mot{fill:var(--sub);font-size:26px;font-weight:700}
+  .barriere-sim .bs-etat{margin:6px 0 0;font-weight:600}
+  .barriere-sim[data-etat="ouverte"] .bs-lisse{transform:rotate(-80deg);fill:var(--ok)}
+  .barriere-sim[data-etat="ouverte"] .bs-mot{fill:var(--ok)}
+  .barriere-sim[data-etat="fermee"] .bs-lisse{fill:var(--err)}
+  .barriere-sim[data-etat="fermee"] .bs-mot{fill:var(--err)}
+  .barriere-sim[data-etat="panne"] .bs-lisse{fill:var(--warn)}
+  .barriere-sim[data-etat="panne"] .bs-mot{fill:var(--warn)}
+  @media (prefers-reduced-motion:reduce){.barriere-sim .bs-lisse{transition:none}}
+  @media print{.barriere-sim .bs-cmd{display:none}.barriere-sim{border-color:#999}}
   .critere b{color:var(--warn)}
   .feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.9em;display:none}
   .feedback.show{display:block}
@@ -164,7 +186,8 @@ details.vs .vs-note{padding:0 16px 10px;color:#9bbefc;font-size:.85em}
 @media(max-width:680px){.mem-wrap{grid-template-columns:1fr}}
 /* le positionnement du bilan : les pastilles se détachent du texte, et celle qu'on choisit se voit (12/11/2026 — elles n'avaient aucun style à l'écran) */
 .ae-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--border);padding:8px 0;flex-wrap:wrap}
-.ae-btns{display:flex;gap:6px}
+.ae-btns{display:flex;gap:6px;flex-wrap:wrap}
+.ae-mot{font-size:.85em}
 .ae-b{background:var(--input-bg);border:1px solid var(--input-bd);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--text)}
 .ae-b.sel{background:var(--btn);border-color:var(--hl);box-shadow:0 0 0 2px var(--hl)}
 .mem-code{background:#08132c;border:1px solid #274a8a;border-radius:10px;padding:10px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.95em}
@@ -478,11 +501,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      page. Mesuré le 14/11/2026 ; retirées.) */
   /* « Je me positionne » en pastilles : les pastilles sont des boutons, que la fiche retire ; sur la feuille, des cases
      (la pastille choisie à l'écran est déjà cochée) */
-  html body .ae-row::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
-  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ pas encore    ☒ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ pas encore    ☐ avec aide    ☒ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☒ je peux l\'expliquer'}
+  html body .ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
 }
 </style>
 <script>
@@ -1422,7 +1445,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1727,6 +1754,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2271,6 +2305,127 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C9.1":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Analyser un programme simple fourni et tester s’il répond au besoin ou au problème posé.","n":"5e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C9.2":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Modifier un programme fourni pour répondre au besoin ou à un problème posé.","n":"5e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C9.3":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Réaliser et mettre au point un programme simple commandant un OST.","n":"5e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2288,7 +2443,7 @@ body.ms details.epingle{display:none!important}
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C9.1.html">📖 Lexique</a></nav>
 <main id="principal">
 <h1>Thème 3 · New York — 5e · Atelier : La boîte étiquetée</h1>
-<p class="subtitle">Le compteur du Cyclone, le grand-huit centenaire de Coney Island, affiche n'importe quoi — apprends à lire un programme comme un technicien</p>
+<p class="subtitle">Le compteur du Cyclone, le grand-huit presque centenaire de Coney Island, affiche n'importe quoi — apprends à lire un programme comme un technicien</p>
 
 <style>
   .gestes-outil{border:1px solid var(--border,#2a3550);border-left:4px solid #ffb300;
@@ -2327,7 +2482,7 @@ body.ms details.epingle{display:none!important}
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
 <div class="badges">
   <span class="badge niveau">Niveau 5e</span>
-  <span class="badge code" title="Programme 2024 — 5e_C9.1 : Analyser un programme simple fourni et tester s'il répond au besoin ou au problème posé.&#10;5e_C9.2 : Modifier un programme fourni pour répondre au besoin ou à un problème posé.&#10;5e_C9.3 : Réaliser et mettre au point un programme simple commandant un OST (objet ou système technique).">5e_C9.1 → C9.3</span>
+  <span title="Programme 2024 — 5e_C9.1 : Analyser un programme simple fourni et tester s’il répond au besoin ou au problème posé." class="badge code">5e_C9.1</span> <span title="Programme 2024 — 5e_C9.2 : Modifier un programme fourni pour répondre au besoin ou à un problème posé." class="badge code">5e_C9.2</span> <span title="Programme 2024 — 5e_C9.3 : Réaliser et mettre au point un programme simple commandant un objet ou système technique." class="badge code">5e_C9.3</span>
   <span class="badge theme">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span>
   <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques.">Socle : D1.3, D2, D4</span> <span class="badge socle" title="CRCN 3.4 Programmer — niveaux 1 à 2.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu suis un programme avec une table de variables, l’exécutes et le testes dans l’éditeur Python, puis modifies le programme fourni et mets au point celui de la barrière."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 1-2)</span>
   <span class="badge duree">⏱ 3 séances de 55 min</span>
@@ -2356,7 +2511,7 @@ body.ms details.epingle{display:none!important}
     <tr><th>Code</th><th>Je serai capable de…</th><th>Où, dans cet atelier</th></tr>
     <tr><td><b>5e_C9.1</b></td><td>Analyser un programme simple fourni et tester s'il répond au besoin ou au problème posé.</td><td>Activités 1 à 4</td></tr>
     <tr><td><b>5e_C9.2</b></td><td>Modifier un programme fourni pour répondre au besoin ou à un problème posé.</td><td>Activité 5 ①</td></tr>
-    <tr><td><b>5e_C9.3</b></td><td>Réaliser et mettre au point un programme simple commandant un OST (objet ou système technique).</td><td>Activité 5 ②</td></tr>
+    <tr><td><b>5e_C9.3</b></td><td>Réaliser et mettre au point un programme simple commandant un OST (objet ou système technique).</td><td>Activité 5 ② et ③</td></tr>
   </table>
   
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>5e_C9.1</code> · <code>5e_C9.2</code> · <code>5e_C9.3</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel.</p>
@@ -2971,17 +3126,36 @@ print("Places libres :", places)</pre>
   <div class="qcm-option"><input type="radio" name="a5q5" id="a5q5__4" value="c&#x27;est le cas frontière, pile à la limite"><label for="a5q5__4">c'est le cas frontière, pile à la limite</label></div>
 </fieldset>
 </div>
-    <div class="consigne"><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. La barrière n'est pas encore branchée : <code>print("OUVERTE")</code> et <code>print("FERMÉE")</code> jouent son rôle.</div>
+    <div class="consigne"><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. <br>La barrière du Cyclone est simulée, sous l'éditeur : elle se lève quand ton programme affiche <code>OUVERTE</code>, elle se baisse quand il affiche <code>FERMÉE</code>.</div>
     <p><b>La règle :</b> SI il reste au moins une place, ALORS ouvrir la barrière, SINON la fermer.</p>
     <div class="exo">
 <div class="editeur-py" id="vs2" data-fichier="5e-BOITE-act5-TON NOM">
   <label for="progBarr">🐍 ✍ Mon programme de la barrière, dans l'éditeur Python (une ligne <code>places = …</code>, puis la condition) :</label>
-  <p class="editeur-py-note">Exécute-le avec <code>places = 10</code>, puis 32, puis 0 (change la première ligne à chaque fois) : la console doit dire OUVERTE, OUVERTE, FERMÉE. La vérification de l'activité fait la même chose : elle exécute ton programme trois fois.</p>
+  <p class="editeur-py-note">Exécute-le avec <code>places = 10</code>, puis 32, puis 0 (change la première ligne à chaque fois) : la console doit dire OUVERTE, OUVERTE, FERMÉE. <br>Ensuite, commande la barrière simulée, juste en dessous. <br>La vérification de l'activité fait la même chose : elle exécute ton programme trois fois.</p>
   <textarea id="progBarr" class="editeur-py-code" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">places = 10
 # écris ici la condition : SI il reste au moins une place, ALORS print("OUVERTE"), SINON print("FERMÉE")
 </textarea>
   <details class="editeur-py-vitta approfondissement"><summary>🌐 Avec Vittascience (facultatif, Internet nécessaire)</summary><p><a class="btn vs-lien" href="https://fr.vittascience.com/python/?mode=code&amp;console=bottom" target="_blank" rel="noopener">Vittascience, si tu préfères</a> — il s'ouvre dans un autre onglet&nbsp;; ses gestes sont écrits à la fin de l'échauffement.</p></details>
   <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme dans la zone ci-dessus ou sur une feuille de brouillon, puis exécute-le dans Vittascience, par le lien.</p>
+</div>
+<div class="barriere-sim" id="barriereSim" data-etat="repos">
+  <p class="bs-titre"><b>🚧 La barrière du Cyclone, simulée&nbsp;: c'est ton programme qui la commande.</b><br>Choisis un nombre de places. <br>La page exécute ton programme avec ce nombre, et la barrière fait ce qu'il affiche.</p>
+  <div class="bs-cmd" role="group" aria-label="Exécuter mon programme avec ce nombre de places">
+    <button type="button" class="btn bs-n" data-n="10">places = 10</button>
+    <button type="button" class="btn bs-n" data-n="32">places = 32</button>
+    <button type="button" class="btn bs-n" data-n="0">places = 0</button>
+  </div>
+  <svg class="bs-dessin" viewBox="0 0 320 160" role="img" aria-labelledby="bsTitre bsDesc">
+    <title id="bsTitre">La barrière d'entrée du Cyclone</title>
+    <desc id="bsDesc">Un poteau et une lisse. La lisse se lève quand le programme affiche OUVERTE. Elle se baisse quand il affiche FERMÉE.</desc>
+    <line class="bs-sol" x1="10" y1="140" x2="310" y2="140"/>
+    <rect class="bs-poteau" x="34" y="100" width="20" height="40" rx="4"/>
+    <rect class="bs-butee" x="146" y="116" width="10" height="24" rx="3"/>
+    <g class="bs-lisse"><rect x="40" y="104" width="110" height="12" rx="6"/><circle cx="44" cy="110" r="9"/></g>
+    <text class="bs-aff" x="310" y="40" text-anchor="end">places : —</text>
+    <text class="bs-mot" x="310" y="78" text-anchor="end">EN ATTENTE</text>
+  </svg>
+  <p class="bs-etat" id="bsEtat" role="status" aria-live="polite">La barrière attend ton programme.</p>
 </div>
       <details class="etayage">
         <summary>🪜 Version étayée — un squelette à compléter</summary>
@@ -3006,9 +3180,9 @@ if places &gt; 0:
     print("OUVERTE")
 else:
     print("FERMÉE")</pre>
-      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
+      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <br>Sur la barrière simulée : elle se lève pour 10 et pour 32 places, elle reste baissée pour 0. <br><code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
       <p><b>Erreur classique :</b> écrire <code>places &gt;= 0</code> « pour être sûr » : à zéro place, la
-      barrière resterait OUVERTE. Aux frontières, chaque signe compte.</p>
+      barrière resterait OUVERTE — essaie sur la barrière simulée : elle se lève, à zéro place. Aux frontières, chaque signe compte.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> modifier un programme = changer LA bonne ligne, puis RE-TESTER tous les cas — surtout la frontière. Et une variable peut commander un objet réel : l'information commande l'énergie.</div>
     <p class="critere"><b>🎯 Critère de réussite :</b> mes 3 tests de barrière passent, cas limite compris, mon programme de barrière (if / else) donne les mêmes résultats, et je sais expliquer pourquoi on ne change que la ligne 1 pour le nouveau train.</p>
@@ -3153,7 +3327,7 @@ annee = 2026
     </details>
   </div>
   <div class="auto-eval">
-    <p><b>🚦 Je me positionne</b> (🔴 pas encore · 🟡 avec aide · 🟢 seul·e · ⭐ je peux l'expliquer) :</p>
+    <p><b>🚦 Je me positionne.</b> <br>Les quatre niveaux sont ceux du livret scolaire : <br>🔴 maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise. <br>Aucun n'est une note.</p>
     <div class="ae-row"><span>📦 Je sais suivre les boîtes d'un programme avec la table de suivi</span><span class="ae-btns" data-k="BOI"></span></div>
     <div class="ae-row"><span>🔎 Je sais tester un programme fourni et dire s'il répond au besoin</span><span class="ae-btns" data-k="LIR"></span></div>
     <div class="ae-row"><span>🔧 Je sais modifier la bonne ligne et régler avec un banc de tests</span><span class="ae-btns" data-k="MOD"></span></div>
@@ -3171,7 +3345,7 @@ annee = 2026
 
 <section class="card" id="entrainement">
   <h2>🧠 Prêt·e à t'entraîner ?</h2>
-  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>3 illustrées</b>), en 3 familles —
+  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>8 illustrées</b>), en 3 familles —
   la boîte, lire et tester, modifier et régler. <br>Corrections détaillées qui expliquent chaque piège,
   sauvegarde automatique.</p>
   <a class="btn qcm" href="qcm_5e_C9.1-C9.3_boite_etiquetee.html">🧠 M'entraîner avec le QCM (30 questions)</a>
@@ -3234,10 +3408,14 @@ function appliqueSeance(idPanneau){
   // après le reste du script (les autres écouteurs des onglets sont alors branchés)
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ouvrirSeanceDeLAncre); else setTimeout(ouvrirSeanceDeLAncre, 0);
 }
+/* les quatre niveaux du livret scolaire, comme dans les autres lots (audit du 10/12/2026) : chaque pastille porte son mot,
+   le groupe est nommé, le choix est annoncé (aria-pressed) ; la valeur gardée reste la pastille seule (data-v). */
 document.querySelectorAll(".ae-btns").forEach(w => {
-  ["🔴","🟡","🟢","⭐"].forEach(e => {
-    const b = document.createElement("button"); b.type="button"; b.textContent=e; b.className="ae-b";
-    b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); save();});
+  w.setAttribute("role", "group"); w.setAttribute("aria-label", "Je me positionne : " + ((w.previousElementSibling || {}).textContent || "").trim());
+  [["🔴","insuffisante"],["🟡","fragile"],["🟢","satisfaisante"],["⭐","très bonne"]].forEach(([e, mot]) => {
+    const b = document.createElement("button"); b.type="button"; b.className="ae-b"; b.dataset.v = e; b.setAttribute("aria-pressed", "false");
+    b.textContent = e + " "; const m = document.createElement("span"); m.className = "ae-mot"; m.textContent = mot; b.appendChild(m);
+    b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x => { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); save();});
     w.appendChild(b);
   });
 });
@@ -3341,6 +3519,36 @@ function jugerBarr(){
   }, () => fin(progBarrMots()));
 }
 function progBarrOk(){ const code = ($("progBarr") || {}).value || ""; return jugeBarr.code === code ? jugeBarr.ok : null; }
+/* ══ La barrière simulée (audit du 10/12/2026, A29 — 5e_C9.3 « commander un OST ») ══
+   Le programme de l'élève est exécuté tel quel, avec le nombre de places choisi : la barrière fait ce qu'il AFFICHE.
+   Elle ne dit pas si c'est juste : c'est l'élève qui compare à la règle (n°333). Dès que le code change, l'essai ne vaut plus (n°373).
+   Une panne du moteur n'est jamais présentée comme une erreur de l'élève (n°374). */
+(function(){
+  const sim = $("barriereSim"), zone = $("progBarr"); if(!sim || !zone) return;
+  const etat = $("bsEtat"), aff = sim.querySelector(".bs-aff"), mot = sim.querySelector(".bs-mot"), boutons = Array.from(sim.querySelectorAll(".bs-n"));
+  function poser(cls, n, texteMot, phrase){ sim.dataset.etat = cls; aff.textContent = "places : " + (n === null ? "—" : n); mot.textContent = texteMot; etat.textContent = phrase; }
+  function sansCondition(code){ return !/\S/.test(code.replace(/^\s*places\s*=(?!=).*$/m, "").replace(/^\s*#.*$/gm, "")); }
+  boutons.forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.n, code = zone.value || "";
+    if(!window.EditeurPython){ poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'est pas chargé : la barrière ne peut pas exécuter ton programme. Ce n'est pas une erreur de ta part : recharge la page."); return; }
+    if(sansCondition(code)){ poser("panne", n, "PAS D'ORDRE", "Ton programme ne contient pas encore de condition : la barrière ne reçoit aucun ordre."); return; }
+    poser("attente", n, "…", "Ton programme s'exécute avec places = " + n + "…");
+    boutons.forEach(x => { x.disabled = true; });
+    const fin = () => boutons.forEach(x => { x.disabled = false; });
+    window.EditeurPython.executer(avecPlaces(code, n)).then(r => {
+      fin();
+      if(zone.value !== code){ poser("repos", null, "EN ATTENTE", "Ton programme a changé pendant l'essai : choisis de nouveau un nombre de places."); return; }
+      const s = r.sortie || "", o = /OUVERT/i.test(s), f = /FERM/i.test(s);
+      if(r.erreur) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme s'arrête sur une erreur : la barrière ne reçoit aucun ordre. Exécute-le dans l'éditeur pour lire le message.");
+      else if(r.arret) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme ne s'arrête pas : la barrière attend toujours son ordre.");
+      else if(o && f) poser("panne", n, "DEUX ORDRES", "Avec places = " + n + ", ton programme affiche OUVERTE et FERMÉE : la barrière reçoit deux ordres contraires et ne bouge pas.");
+      else if(o) poser("ouverte", n, "OUVERTE", "Avec places = " + n + ", ton programme affiche OUVERTE : la barrière se lève. Est-ce ce que demande la règle ?");
+      else if(f) poser("fermee", n, "FERMÉE", "Avec places = " + n + ", ton programme affiche FERMÉE : la barrière se baisse. Est-ce ce que demande la règle ?");
+      else poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme n'affiche ni OUVERTE ni FERMÉE : la barrière ne reçoit aucun ordre.");
+    }, () => { fin(); poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'a pas répondu : la barrière n'a pas pu exécuter ton programme. Ce n'est pas une erreur de ta part : réessaie."); });
+  }));
+  zone.addEventListener("input", () => { if(sim.dataset.etat !== "repos") poser("repos", null, "EN ATTENTE", "Ton programme a changé : l'essai précédent ne vaut plus. Choisis un nombre de places pour le rejouer."); });
+})();
 const CHECKS = {
   1(){ let s = 0;
     s += sv("a1q1","21"); s += sv("a1q2","il a été remplacé par 21 : il n'existe plus");
@@ -3485,7 +3693,7 @@ function save(){
   document.querySelectorAll("input, select, textarea, fieldset.qcm-groupe").forEach(e => { if(!e.id) return;
     if(e.type === "radio" && e.closest(".qcm-groupe")) return;   // n°300 : le groupe porte sa valeur, pas ses boutons
     o.inputs[e.id] = e.value; });
-  document.querySelectorAll(".ae-btns").forEach(w => { const s = w.querySelector(".sel"); if(s) o.ae[w.dataset.k] = s.textContent; });
+  document.querySelectorAll(".ae-btns").forEach(w => { const s = w.querySelector(".sel"); if(s) o.ae[w.dataset.k] = s.dataset.v; });
   try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){}
   const sn = $("savedNote"); if(sn){ sn.textContent = "💾 Travail sauvegardé sur CET ordinateur (" + new Date().toLocaleTimeString() + ")"; }
 }
@@ -3500,7 +3708,7 @@ function restore(){
   if(window.__exp.testsBarriere){ $("barrBadge").textContent = "🔓 badge de réglage obtenu — cas limite compris !"; }
   Object.entries(o.ae || {}).forEach(([k, v]) => {
     const w = document.querySelector('.ae-btns[data-k="' + k + '"]');
-    if(w) w.querySelectorAll(".ae-b").forEach(b => b.classList.toggle("sel", b.textContent === v));
+    if(w) w.querySelectorAll(".ae-b").forEach(b => { const oui = b.dataset.v === v; b.classList.toggle("sel", oui); b.setAttribute("aria-pressed", oui ? "true" : "false"); });
   });
   updateProg();
   const h = $("hyp1"), r = $("hypRecall");

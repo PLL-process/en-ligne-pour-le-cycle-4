@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,8 +32,10 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
+<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
@@ -718,7 +721,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1023,6 +1030,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1326,9 +1340,56 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_5e_C7.5_eclairage-du-preau.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 5e_C7.5</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">16 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, l&#x27;éclairage du préau est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>Le trajet de l&#x27;énergie vers l&#x27;effet. En anglais : energy chain. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>analogique</dt>
+  <dd>Qui donne un nombre, de 0 à 1023. En anglais : analog. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>Base Shield</dt>
+  <dd>La carte posée sur l&#x27;Arduino, qui porte les ports Grove. En anglais : shield. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>capteur</dt>
+  <dd>Il mesure une grandeur, comme la lumière. En anglais : sensor. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>constituant</dt>
+  <dd>Une des pièces du montage. En anglais : component. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>numérique</dt>
+  <dd>Qui n&#x27;a que deux états, 0 ou 1. En anglais : digital. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>port</dt>
+  <dd>La prise où l&#x27;on branche un module. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>prototype</dt>
+  <dd>Un premier objet monté, pour l&#x27;essayer. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 6 mots</span></h2>
+ <dl>
+  <dt>actionneur</dt>
+  <dd>Il produit l&#x27;effet : la <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> éclaire. En anglais : actuator. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>Le trajet de la mesure jusqu&#x27;à l&#x27;ordre. En anglais : information chain. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>hors tension</dt>
+  <dd>Sans alimentation branchée. En anglais : power off. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur où la décision change : 300 ici. En anglais : threshold. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
 <section>
  <h2>5e_C4.5 <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1347,7 +1408,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Le même capteur dans deux objets</dt>
   <dd>Un même capteur, deux traitements, deux objets différents.</dd>
   <dt>L&#x27;ordre des maillons</dt>
-  <dd>Acquérir, traiter, agir : c&#x27;est le sens de circulation de l&#x27;information.</dd>
+  <dd>Acquérir, traiter, communiquer : c&#x27;est le sens de circulation de l&#x27;information. L&#x27;ordre part ensuite vers la chaîne d&#x27;énergie, qui convertit.</dd>
   <dt>Repérer le maillon manquant</dt>
   <dd>Un symptôme bien lu désigne le maillon avant tout démontage.</dd>
   <dt>Le rôle du programme dans la chaîne</dt>
@@ -1377,18 +1438,18 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dd>Analogique : un nombre. Numérique : deux états. C&#x27;est la grandeur mesurée qui décide.</dd>
   <dt>La fonction acquérir</dt>
   <dd>Acquérir, c&#x27;est le rôle du capteur : il transforme une grandeur du monde en une valeur lisible.</dd>
-  <dt>La fonction agir</dt>
-  <dd>Agir, c&#x27;est produire un effet dans le monde réel à partir d&#x27;un ordre électrique.</dd>
   <dt>La fonction alimenter</dt>
   <dd>Sans alimentation, les trois autres fonctions sont présentes et silencieuses.</dd>
+  <dt>La fonction convertir</dt>
+  <dd>Convertir, c&#x27;est changer l&#x27;énergie électrique en un effet dans le monde réel : lumière, mouvement, son.</dd>
   <dt>La fonction traiter</dt>
   <dd>Traiter, c&#x27;est comparer et décider — pas produire, pas mesurer, pas mémoriser.</dd>
   <dt>Le premier geste du montage</dt>
   <dd>On câble hors tension, et le shield vient avant les modules.</dd>
   <dt>Les quatre fonctions d&#x27;un prototype</dt>
-  <dd>Un prototype tient quatre fonctions à la fois : acquérir, traiter, agir, alimenter.</dd>
+  <dd>Un prototype tient quatre fonctions à la fois : acquérir, traiter, convertir, alimenter.</dd>
   <dt>Retirer l&#x27;actionneur</dt>
-  <dd>Sans agir, la décision reste à l&#x27;intérieur : elle est juste, et invisible.</dd>
+  <dd>Sans actionneur pour convertir, la décision reste à l&#x27;intérieur : elle est juste, et invisible.</dd>
   <dt>Retirer l&#x27;alimentation</dt>
   <dd>Retirer l&#x27;alimentation ne retire pas une fonction sur quatre : il les retire toutes.</dd>
   <dt>Retirer la carte</dt>
@@ -1401,7 +1462,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_5e_C7.5_eclairage-du-preau.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_5e_C7.5.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_5e_C7.5_eclairage-du-preau.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

@@ -139,6 +139,14 @@
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .feedback.mixte{background:rgba(255,214,102,.13);color:var(--warn)}
   img.figure{width:100%;max-width:860px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  /* Règle d'or n°308 (11/12/2026) : un bloc ne se dessine pas, il se capture. Les captures des paliers gardent,
+     sur un écran étroit, la taille de l'écran de Vittascience (le texte des blocs y fait environ 14 px) :
+     l'image défile dans son cadre, jamais la page. Sur un écran large, elle tient dans la colonne. */
+  .bloc-cadre{display:block;margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:#1e1e1e}
+  .bloc-cadre:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+  img.figure.bloc-capture{width:100%;max-width:var(--l,990px);height:auto;margin:0;border:0;border-radius:0;background:#1e1e1e}
+  @media(max-width:760px){img.figure.bloc-capture{width:var(--l,990px);max-width:none}}
+  @media print{.bloc-cadre{overflow:visible;border:0}img.figure.bloc-capture{max-width:100%}}
   /* Règle d'or n°117 — alt court, description détaillée dépliable à côté */
   .description-image{max-width:860px;margin:-4px auto 14px;font-size:.94em}
   /* Les trois niveaux mesure / vigilance / alerte — trois cartes, pas un tableau :
@@ -1464,7 +1472,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1769,6 +1781,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2298,6 +2317,127 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C8.3":{"k":{"e":"La validation des performances d’un OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les paramètres et les grandeurs mesurées, associés à un protocole ;","Les exigences, les contraintes issues des normes ou d’un cahier des charges."]},"t":"Proposer un protocole de test pour valider le comportement et les performances d’un objet technique.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"3e_C9.2":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine.","n":"3e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2447,7 +2587,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     <div class="feedback" id="fbBillet" role="status"></div>
   </div>
   <details class="correction"><summary>✅ Réponses du billet (à ouvrir après avoir répondu)</summary>
-    <p>1 → <b>Acquérir</b> (c'est un capteur). 2 → <b>une boîte étiquetée qui garde une valeur</b>. 3 → <b>0 et 1023</b> (CAN 10 bits : 2¹⁰ = 1024 paliers numérotés de 0 à 1023).</p>
+    <p>1 → <b>Acquérir</b> (c'est un capteur). 2 → <b>une boîte étiquetée qui garde une valeur</b>. 3 → <b>0 et 1023</b> (le convertisseur analogique-numérique, ou CAN, change la tension en un nombre sur 10 bits : 2¹⁰ = 1024 paliers numérotés de 0 à 1023).</p>
     <p>Moins de 3 bonnes réponses ? Aucun souci pour continuer : la séquence rappelle tout au bon moment. Si tu veux réviser d'abord : la séquence <a href="../../../../theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html">Station d'alerte (Thème 2)</a> et l'atelier <a href="../3e_C9.1/sequence_3e_C9.1_variables_types_systemes.html">Variables, types et systèmes</a>.</p>
   </details>
 </section>
@@ -2594,7 +2734,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 
     <p><b>Ce que New York demande</b> n'est donc pas la station : c'est la <b>recette</b>. <br>Autrement dit, la preuve écrite que
     l'objet fait ce qu'on lui demande, et la façon de le prouver. <br>Un dossier de recette bien rédigé se lit à
-    6&nbsp;800&nbsp;km de distance, par des gens qui n'ont jamais vu le prototype : c'est même là qu'on voit s'il est
+    plus de 3&nbsp;000&nbsp;km de distance, par des gens qui n'ont jamais vu le prototype : c'est même là qu'on voit s'il est
     bien rédigé.</p>
     <p style="font-size:.9em;color:var(--sub)">Même esprit que l'atelier « Le pont numérique Martinique → New York »
     (3e_C4.8) : ici, ce n'est plus la Martinique qui apprend de New York, c'est l'inverse.
@@ -2642,7 +2782,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   <table class="refs" tabindex="0">
     <tr><th>Outil retenu</th><th>Pourquoi</th><th>Alternative</th></tr>
     <tr><td><b>Vittascience</b> — interface Arduino, mode BLOCS (fr.vittascience.com)</td><td>Programmation par blocs en français <b>avec simulateur intégré</b> : chaque palier se vérifie immédiatement, <b>sans carte, sans câble, sans attendre son tour</b> — y compris à la maison. Le téléversement vers l'UNO reste possible pour la version 🅰.<br>C'est la simulation qui a fait la différence : c'est elle qui permet de tester les <b>six frontières</b> (62/63, 117/118, 177/178), geste central de la compétence C8.3.<br><i>Écart assumé :</i> Vittascience demande une connexion Internet — un repli hors-ligne complet est prévu aux séances 3 et 4.</td><td><b>ArduBlock Éducation 1.7</b> (le logiciel du labo, sans simulateur) : conservé en <b>bonus facultatif</b> de la séance 4, avec les captures réelles des paliers 1 et 2 · Arduino <abbr class="sigle" title="environnement de développement" tabindex="0">IDE</abbr> avec le programme C++ de référence (<a href="station_alerte_cyclonique/station_alerte_cyclonique.ino" download>station_alerte_cyclonique.ino</a>)</td></tr>
-    <tr><td>Arduino UNO + shield Grove — <b>le montage de la station</b> (séances 3 à 8)</td><td>Un seul et même montage du début à la fin : potentiomètre « anémomètre simulé » (<b>A1</b>), voyants vert (<b>D6</b>), jaune (<b>D7</b>), orange (<b>D3</b>), rouge (<b>D4</b>), buzzer (<b>D5</b>), bouton d'acquittement (<b>D2</b>), écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> RGB (<b>I2C</b>).<br>Très basse tension 5 V (volts). <b>Utilisable sans aucun matériel</b> grâce au simulateur.</td><td>Le simulateur intégré de Vittascience</td></tr>
+    <tr><td>Arduino UNO + shield Grove — <b>le montage de la station</b> (séances 3 à 8)</td><td>Un seul et même montage du début à la fin : potentiomètre « anémomètre simulé » (<b>A1</b>), voyants vert (<b>D6</b>), jaune (<b>D7</b>), orange (<b>D3</b>), rouge (<b>D4</b>), buzzer (<b>D5</b>), bouton d'acquittement (<b>D2</b>), écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr> (<b><abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr></b>).<br>Très basse tension 5 V (volts). <b>Utilisable sans aucun matériel</b> grâce au simulateur.</td><td>Le simulateur intégré de Vittascience</td></tr>
     <tr><td>Le même montage, <b>au labo</b> (versions 🅰, séances 5 à 8)</td><td>Matériel confirmé du labo. C'est là que l'interface humain-machine prend tout son sens : le bouton d'acquittement se presse vraiment, et c'est cette station-là que l'on <b>recette</b>.</td><td>Banc de simulation intégré à cette page (version 🅱)</td></tr>
     <tr><td>Banc de simulation intégré (cette page)</td><td>La MÊME station, simulée : curseur de vent, LCD, DEL, buzzer, bouton d'acquittement. Fonctionne hors connexion, trace tes expériences, sert de banc d'essai pour la recette.</td><td>—</td></tr>
   </table>
@@ -2730,7 +2870,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <img class="figure" src="Images/chaine_info_energie_station.svg" alt="Chaînes de la station. En haut, la chaîne d’information : acquérir sur A1 et D2, traiter par le programme, communiquer par LCD, voyants et buzzer. En bas, la chaîne d’énergie : l’énergie électrique vient de l’USB ; les sorties de la carte et les interfaces des modules commandent sa distribution ; les voyants et le buzzer la convertissent en lumière et en son. L’ordre descend de Traiter vers Distribuer : l’information commande l’énergie." aria-describedby="desc-chaines">
     <details class="description-image" id="desc-chaines">
       <summary>📖 Description détaillée du schéma des deux chaînes</summary>
-      <p><b>En haut, la chaîne d’information.</b><br>Le signal analogique simulant le vent est acquis sur A1 et numérisé par le CAN 10 bits (0 à 1023). <br>Le bouton sur D2 est une entrée logique (0 ou 1) : il ne passe pas par ce CAN. Le programme traite les mesures et l’acquittement ; le <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr>, les voyants et le buzzer communiquent les résultats à l’agent.</p>
+      <p><b>En haut, la chaîne d’information.</b><br>Le signal analogique simulant le vent est acquis sur A1 et numérisé par le <abbr class="sigle" title="convertisseur analogique-numérique : il transforme une tension en nombre" tabindex="0">CAN</abbr> 10 bits (0 à 1023). <br>Le bouton sur D2 est une entrée logique (0 ou 1) : il ne passe pas par ce CAN. Le programme traite les mesures et l’acquittement ; le <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr>, les voyants et le buzzer communiquent les résultats à l’agent.</p>
       <p><b>Entre les deux chaînes, l’ordre descend.</b><br>L’ordre issu de TRAITER descend vers DISTRIBUER : il pilote la distribution de l’énergie par les sorties de la carte et les interfaces des modules. <br>Un transistor de commande peut être intégré au module : l’absence de carte de puissance séparée ne signifie pas l’absence d’interface. <br>Le câblage dépend du module réellement utilisé.</p>
       <p><b>En bas, la chaîne d’énergie.</b><br>ALIMENTER : <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> 5 V (volts) continu. <br>DISTRIBUER : sorties commandées et interfaces des modules ; le shield Grove assure les raccordements. <br>CONVERTIR : les voyants produisent de la lumière et le buzzer du son. <br>Les flèches portent les énergies électrique, lumineuse et sonore. Aucune transmission mécanique séparée n’est nécessaire dans cette réalisation.</p>
     </details>
@@ -2747,7 +2887,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <p><b>③ Un portail anticyclonique.</b><br>L'ORDRE arrive sur DISTRIBUER, qui est ici un <b>pont en H séparé</b> (il choisit en plus le sens de rotation). <br>Puis <b>CONVERTIR</b> — le moteur transforme l'électricité en mouvement de rotation —, puis <b>TRANSMETTRE</b> : le réducteur et la crémaillère acheminent ce mouvement jusqu'au vantail et l'adaptent (beaucoup de tours rapides et peu de force deviennent un déplacement lent et fort). <br>Le vantail se ferme.</p>
         <p><b>La règle, en une phrase :</b> la flèche d'ORDRE arrive <b>toujours sur DISTRIBUER</b> ; le préactionneur — sortie de la carte, transistor intégré au module ou carte séparée — se dit sous le bloc.</p>
       </details>
-      <p style="font-size:.9em;color:var(--sub)"><b>Source de la valeur des broches :</b> fiche technique officielle de l'Arduino UNO Rev3 — « DC Current per I/O Pin : 20 mA », avec la mention qu'un maximum de 40 mA ne doit jamais être dépassé sous peine de dommage permanent du microcontrôleur.</p>
+      <p style="font-size:.9em;color:var(--sub)"><b>Source de la valeur des broches :</b> fiche technique officielle de l'Arduino UNO Rev3 — « DC Current per I/O Pin : 20 mA » (courant continu par broche d'entrée ou de sortie), avec la mention qu'un maximum de 40 mA ne doit jamais être dépassé sous peine de dommage permanent du microcontrôleur.</p>
     </details>
 
 <!-- pont_en_h : début -->
@@ -2993,7 +3133,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <div class="qcm-option"><input type="radio" name="a1_3" id="a1_3__4" value="Alimenter" data-pourquoi="Il consomme de l'énergie, il n'en fournit pas."><label for="a1_3__4">Alimenter</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="a1_4" data-melange="1">
-  <legend>À quelle fonction appartient l'écran LCD RGB (I2C) ?</legend>
+  <legend>À quelle fonction appartient l'écran LCD <abbr class="sigle" title="Red-Green-Blue, rouge-vert-bleu : les trois couleurs que l&#x27;écran mélange" tabindex="0">RGB</abbr> (<abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr>) ?</legend>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__2" value="Traiter" data-pourquoi="L'écran affiche ce que la carte a décidé : il ne décide rien."><label for="a1_4__2">Traiter</label></div>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__3" value="Communiquer"><label for="a1_4__3">Communiquer</label></div>
   <div class="qcm-option"><input type="radio" name="a1_4" id="a1_4__1" value="Acquérir" data-pourquoi="L'écran ne mesure rien : il montre."><label for="a1_4__1">Acquérir</label></div>
@@ -3181,12 +3321,12 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <button class="btn small" data-check="2" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb2" role="status"></div>
     </div>
-    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Les deux seuils sont écrits noir sur blanc dans le courrier de la mairie. <br>Pour b) : suis le chemin avec le doigt, losange par losange, en répondant OUI ou NON à chaque question. <br>Pour c) : ne devine pas, <b>compte sur le dessin</b> — les rectangles, les chemins possibles — et relis la légende « 🎓 Les symboles » en haut à droite de l'image.</p></details>
+    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Les trois seuils sont écrits noir sur blanc dans le courrier de la mairie. <br>Pour b) : suis le chemin avec le doigt, losange par losange, en répondant OUI ou NON à chaque question. <br>Pour c) : ne devine pas, <b>compte sur le dessin</b> — les rectangles, les chemins possibles — et relis la légende « 🎓 Les symboles » en haut à droite de l'image.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>130 ≥ 178 ? NON → on descend au losange suivant. <br>130 ≥ 118 ? OUI → ouragan. <br>Maintenant imagine 200 km/h avec les losanges INVERSÉS (63 testé d'abord) : 200 ≥ 63 ? OUI → « tempête tropicale »… et les tests 118 et 178 ne sont jamais atteints. <br>Voilà pourquoi l'ordre compte.</p>
       <p><b>Pour c) :</b> le symbole « ≥ » se lit « supérieur <b>ou égal</b> » — la valeur du seuil est donc DEDANS. Les rectangles se repèrent à leur forme (angles droits) : la lecture du vent en est un, chaque niveau en est un. <br>Une forme <b>en pointillés</b> n'est jamais un symbole d'algorigramme : c'est une note posée à côté du dessin, comme une bulle dans une BD. Et pour compter les chemins : chaque OUI qui sort d'un losange ouvre un chemin, le dernier NON en ouvre un aussi.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>a)</b> SI vitesse ≥ <b>178</b> → ouragan majeur ; <br>SINON SI vitesse ≥ <b>118</b> → ouragan ; <br>SINON SI vitesse ≥ <b>63</b> → tempête tropicale ; <br>SINON → <b>veille</b>.</p>
-      <p><b>b)</b> 130 km/h → losange 178 : NON → losange 118 : OUI → <b>ouragan</b>. <br>On teste 178 d'abord car <b>un vent à 200 km/h doit finir en ouragan majeur</b>.<br>Si on testait 63 d'abord, 200 ≥ 63 serait vrai et le programme s'arrêterait à « tempête tropicale » — un bug dangereux, et d'autant plus qu'il l'est deux fois ici, avec trois seuils au lieu de deux. <br>La flèche qui remonte est <b>la boucle</b> : une station de surveillance ne s'arrête jamais. <br>Le losange est <b>une décision à deux sorties OUI/NON</b>.</p>
+      <p><b>b)</b> 130 km/h → losange 178 : NON → losange 118 : OUI → <b>ouragan</b>. <br>On teste 178 d'abord car <b>un vent à 200 km/h doit finir en ouragan majeur</b>.<br>Si on testait 63 d'abord, 200 ≥ 63 serait vrai et le programme s'arrêterait à « tempête tropicale » — un bug dangereux, et deux fois ici, puisqu'il y a trois seuils. <br>La flèche qui remonte est <b>la boucle</b> : une station de surveillance ne s'arrête jamais. <br>Le losange est <b>une décision à deux sorties OUI/NON</b>.</p>
       <p><b>c) Lecture fine — les six réponses.</b></p>
       <p><b>178 km/h pile → ouragan majeur :</b> « ≥ » se lit « supérieur OU ÉGAL », la valeur du seuil appartient au niveau du dessus. <br>Avec trois seuils, cela fait <b>six frontières</b> à tester — 62/63, 117/118, 177/178 — et tu les retrouveras toutes aux séances 7 et 8.</p>
       <p><b>5 rectangles :</b> la lecture du vent, puis OURAGAN MAJEUR, OURAGAN, TEMPÊTE TROPICALE et VEILLE ; les losanges ne sont pas des traitements, ils ne <i>font</i> rien, ils <i>demandent</i>.</p>
@@ -5041,7 +5181,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "119 et 120 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "117 et 118 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){

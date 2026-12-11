@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C7.1":{"k":{"e":"La gestion de projet technique","l":"Connaissances","c":["Le diagramme de planification des tâches : notion de tâches, durée et contraintes entre tâches ;","Les étapes d’un projet, le rôle d’une revue de projet ;","L’écoconception. Connaissances des deux autres thèmes à remobiliser","Les différentes étapes du cycle de vie d’un OST ;","Les contraintes sociétales ;","L’incidence environnementale ;","Les piliers du développement durable."]},"t":"Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"4e_C7.2":{"k":{"e":"Le prototypage de solutions","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de représentation (croquis, schéma, graphique, algorithme, modélisation) ;","Les mécanismes de transmission et de transformation de mouvements ;","Les procédés d’obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d’assemblage (fixe et démontable) ;","L’ergonomie liée à l’usage ;","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation dans un atelier de fabrication collaboratif ; les exigences, les interacteurs, les critères."]},"t":"Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un OST (croquis, schéma, graphique, algorithme, modélisation).","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C7.3":{"k":{"e":"Le choix des matériaux","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ;","La disponibilité, la valorisation, le recyclage des matériaux ;","Les différentes étapes du cycle de vie d’un OST ;","L’empreinte carbone."]},"t":"Comparer différents matériaux pour choisir le plus adapté.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -168,7 +289,7 @@
 <p class="subtitle">Organiser le processus, proposer une solution, comparer les matériaux — 10 + 10 + 10 questions</p>
 <div class="badges">
   <span class="badge niveau">4e</span>
-  <span title="Programme 2024 —&#10;4e_C7.1 : Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées.&#10;4e_C7.2 : Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un objet ou système technique (croquis, schéma, graphique, algorithme, modélisation).&#10;4e_C7.3 : Comparer différents matériaux pour choisir le plus adapté." class="badge code">4e_C7.1 · C7.2 · C7.3</span>
+  <span title="Programme 2024 — 4e_C7.1 : Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées." class="badge code">4e_C7.1</span> <span title="Programme 2024 — 4e_C7.2 : Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un objet ou système technique (croquis, schéma, graphique, algorithme, modélisation)." class="badge code">4e_C7.2</span> <span title="Programme 2024 — 4e_C7.3 : Comparer différents matériaux pour choisir le plus adapté." class="badge code">4e_C7.3</span>
   <span class="badge theme">30 questions · chaque proposition fausse est réfutée</span>
 </div>
 <p style="text-align:center"><a href="sequence_4e_C7_jardin-conception.html">⬅ Revenir à la séquence</a></p>
@@ -235,7 +356,7 @@
     <label for="selComp" style="font-size:.85em;color:var(--sub)">Compétence à réviser :</label>
     <select id="selComp" style="max-width:420px;display:inline-block">
       <option value="ORG">4e_C7.1 — 📐 Organiser le processus</option>
-      <option value="SOL">4e_C7.2 — ✏️ Proposer et choisir une solution</option>
+      <option value="SOL">4e_C7.2 — ✏️ Proposer une solution pour ajouter une fonction</option>
       <option value="MAT">4e_C7.3 — 🧱 Comparer les matériaux</option>
     </select>
   </div>
@@ -321,8 +442,8 @@ const QUESTIONS = [
  err:"Recopier les tâches dans l'ordre où on les lit, sans se demander ce que chacune attend.",
  d:["Les tâches sont données : le travail porte sur leur ordre. Relis la liste : rien ne manque pour commencer.","Elles sont dans le désordre : fabriquer le prototype ne peut pas venir avant le besoin. Relis chaque tâche et demande-toi ce qu'elle attend.","","Un planning rempli après coup est un compte rendu : il ne sert à rien pendant le projet."],
  ret:"Organiser, c'est décider l'ordre des tâches — et ce qui peut avancer en même temps."},
-{c:"ORG",n:"Ce que Ortiz refuse",q:"Mme Ortiz, qui a monté le projet du jardin avec les élèves, accepte de replanter, mais pose une condition. Laquelle ?",
- o:["que les bacs soient déplacés à l'intérieur du bâtiment","que les élèves viennent arroser pendant les vacances de juillet","que ça s'arrose tout seul, et que l'électronique tienne dehors","que le projet coûte moins cher que celui de l'an dernier"],r:2,
+{c:"ORG",n:"Ce que Ortiz refuse",q:"Mme Ortiz : « Je ne replante pas si personne ne peut arroser en juillet. Je veux que ça s'arrose tout seul. Et je veux que l'électronique tienne dehors. » Quel besoin exprime-t-elle ?",
+ o:["que les bacs soient déplacés à l'intérieur du bâtiment","que les élèves viennent arroser pendant les vacances de juillet","un arrosage automatique, avec un matériel qui résiste dehors","que le projet coûte moins cher que celui de l'an dernier"],r:2,
  expl:"« Je ne replante pas si personne ne peut arroser en juillet. » Le besoin est double : l'automatisme ET la tenue en extérieur.",
  ex:"Il pleut, il gèle, et des gamins shootent dans les bacs : trois contraintes en une phrase.",
  d:["Rien n'indique qu'on puisse rentrer six grands bacs.","C'est précisément ce qui a échoué : personne n'était là pendant les vacances.","","Le prix n'est pas la condition qu'elle pose."],
@@ -352,6 +473,7 @@ const QUESTIONS = [
  d:["Le prototype matérialise un choix ; il ne le remplace pas.","Le matériau se choisit une fois qu'on sait ce qu'on construit et dans quelles conditions.","Dessiner l'objet fini suppose qu'on a déjà choisi — donc qu'on a sauté trois étapes.",""],
  ret:"Besoin d'abord. Toujours."},
 {c:"ORG",n:"La flèche qui remonte",q:"Dans ce diagramme, une flèche remonte de « TESTER » vers « les solutions ». Que veut-elle dire ?",
+ img:{src:"Images/demarche_projet_boucle.svg",alt:"Diagramme en cinq étapes : besoin, solutions multiples, choix par critères, réalisation, test — avec une flèche qui remonte du test vers les solutions."},
  o:["que le test a probablement été mal fait","qu'il faut recommencer tout le projet depuis le début, à zéro","un test raté renvoie aux solutions : c'est la boucle","qu'on peut sauter l'étape du choix par critères"],r:2,
  expl:"La démarche de projet est une boucle, pas une ligne droite. Le test est ce qui alimente le tour suivant.",
  ex:"Le support casse au gel → retour aux solutions → attache en inox → nouveau test.",
@@ -374,23 +496,22 @@ const QUESTIONS = [
  err:"Enchaîner toutes les tâches à la suite par habitude, et allonger le projet sans raison.",
  d:["Le montage ne peut pas commencer avant que les pièces existent.","Beaucoup de tâches sont indépendantes : les mettre à la file allonge inutilement le projet.","","Une même personne peut lancer une impression et découper pendant ce temps."],
  ret:"Chercher les dépendances vraies — et seulement celles-là."},
-{c:"ORG",n:"La révolution",q:"Dans le TP « Le dé sur sa pointe », le geste nouveau est la révolution. En quoi consiste-t-il ?",
- nuance:"« L'extrusion aussi fait des cylindres, non ? » Oui, tout à fait — un cercle extrudé donne un cylindre bien rond. Ce n'est donc pas « rond ou pas rond » qui sépare les deux gestes. L'extrusion pousse une forme le long d'un chemin en gardant TOUJOURS la même section : un cylindre a le même diamètre du haut en bas. La révolution, elle, laisse la section varier tout au long de l'axe : c'est comme cela qu'on obtient un renflement, une gorge creusée, une bague. Retiens la vraie différence : extrusion = section constante, révolution = profil qui varie autour d'un axe.",
- o:["on tourne la pièce à l'écran pour la regarder sous tous les angles","on dessine la coupe, et on la fait tourner autour d'un axe","on fait tourner le plateau de la machine d'impression","on répète une même forme en cercle, plusieurs fois"],r:1,
- expl:"On dessine la moitié de la coupe de l'objet, à plat, puis on la fait tourner autour d'un axe : la matière est engendrée par ce tour complet. C'est ainsi qu'on obtient les moulures, les gorges et les bagues du socle.",
- ex:"Le profil du socle — quelques arcs et segments — engendre par rotation toutes ses bagues, d'un seul geste.",
+{c:"ORG",n:"Ce qu'on évalue",q:"Dans l'activité de planification, qu'est-ce qui est évalué ?",
+ nuance:"« Mais la compétence dit bien “dans une durée” ! » Elle le dit, et tu as raison de le relever. Il faut distinguer deux choses. La vitesse pure — finir avant les autres — n'est pas une compétence : bâcler vite n'a aucune valeur. Tenir la durée qu'on a soi-même annoncée, en revanche, c'est le cœur du métier : un planning qui prévoit 20 minutes pour une tâche qui en prend 60 est un mauvais planning, et l'écart entre le prévu et le réel est précisément ce qu'on regarde. On n'évalue donc pas ta rapidité, mais la justesse de tes prévisions.",
+ o:["le nombre d'idées différentes proposées","la vitesse d'exécution de tout le projet dans son ensemble","la beauté du support une fois qu'il est fini","le planning : des tâches, une durée, un ordre justifié"],r:3,
+ expl:"Le verbe de la compétence est « organiser », pas « réaliser ». Le livrable de cette étape est le planning.",
+ ex:"Un planning juste avec un prototype imparfait vaut mieux, à CETTE étape, que l'inverse : le prototype sera évalué à l'étape suivante.",
  
- d:["Regarder sous un autre angle ne crée aucune matière : la caméra bouge, pas la pièce.","","L'impression fabrique une forme déjà construite ; elle ne la construit pas.","Répéter une forme en cercle s'appelle une répétition circulaire : elle recopie une forme existante, elle n'en engendre pas une nouvelle."],
- ret:"Révolution : dessiner la coupe, la faire tourner autour d'un axe. Le profil peut varier tout au long — c'est ce que l'extrusion ne sait pas faire."},
-{c:"ORG",n:"Une contrainte d'assemblage",q:"D'après la comparaison ci-dessous, à quoi sert une contrainte d'assemblage ?",
- nuance:"« Mais au bout du compte, la contrainte SERT bien à placer la pièce ! » Oui, et cette question sépare deux choses qu'on confond tout le temps : ce que tu fais, et ce que tu obtiens. Ce que tu fais : retirer des degrés de liberté (« ces deux axes ne feront plus qu'un »). Ce que tu obtiens : une position. La différence se voit le jour où la boîte passe de 60 à 70 mm. Un couvercle placé à la main déborde ; un couvercle contraint suit tout seul. Petit repère utile pour la suite : une pièce entièrement contrainte n'a plus aucun degré de liberté, et le logiciel te le signale. Une pièce qui garde un degré de liberté peut encore bouger — ce qui est parfois exactement ce qu'on veut, pour une charnière ou un tiroir.",
- img:{src:"Images/contrainte_assemblage.svg",alt:"À gauche, un couvercle posé à l'œil : quand la boîte passe de 60 à 70 mm, il déborde. À droite, un couvercle contraint : il suit tout seul et reste centré."},
- o:["à supprimer des degrés de liberté","à placer la pièce à l'endroit voulu","à empêcher de modifier la pièce ensuite","à colorer les pièces différemment"],r:0,
- expl:"Une pièce libre dans l'espace peut bouger de six façons : glisser selon trois directions, tourner autour de trois axes. On appelle cela ses six DEGRÉS DE LIBERTÉ. Une contrainte en supprime un ou plusieurs. Quand il n'en reste aucun, la position est entièrement déterminée — et le logiciel la recalcule tout seul dès que les cotes changent.",
- ex:"« Coaxial » fait coïncider deux axes et supprime quatre degrés de liberté d'un coup : il ne reste que la rotation autour de l'axe et le glissement le long de l'axe.",
- err:"Placer les pièces à l'œil. C'est facile, et c'est faux : rien ne tient au premier changement de cote.",
- d:["","La pièce finit bien à l'endroit voulu, c'est vrai : mais c'est le RÉSULTAT, pas l'action. Tu supprimes des degrés de liberté ; c'est le logiciel qui en déduit la position, et qui la refera à chaque changement de cote.","Les pièces restent modifiables ; c'est même tout l'intérêt.","La couleur relève de l'apparence, pas de l'assemblage."],
- ret:"Une contrainte supprime des degrés de liberté ; la position en découle — et elle se maintient quand les cotes changent."},
+ d:["Deux idées suffisent, si elles sont vraiment différentes : on n'évalue pas la quantité.","La rapidité pour elle-même n'est pas évaluée. En revanche, tenir la durée annoncée fait bien partie de la compétence : c'est différent.","L'aspect final relève d'une autre étape, avec ses propres critères.",""],
+ ret:"Chaque compétence a son livrable. Ici : le planning — et la justesse de ses durées."},
+{c:"ORG",n:"La durée du projet",q:"D'après cette liste, on formule le besoin, puis on dessine et on compare en même temps, puis on fabrique. Combien de temps dure le projet ?",
+ img:{src:"Images/doc_taches_jardin.svg",alt:"Les quatre tâches du projet du jardin, données dans le désordre, avec leur durée. Fabriquer le prototype : 40 minutes. Formuler le besoin du jardinier : 15 minutes. Comparer les matériaux : 20 minutes. Dessiner deux supports : 25 minutes."},
+ o:["80 min : le besoin, la plus longue des deux tâches, puis le prototype","100 min : il faut additionner les durées des quatre tâches","75 min : le besoin, la plus courte des deux tâches, puis le prototype","40 min : c'est la durée de la tâche la plus longue de la liste"],r:0,
+ expl:"Deux tâches qui avancent en même temps ne s'additionnent pas : on attend la plus longue. 15 + 25 + 40 = 80 minutes, au lieu de 100 minutes si tout se suivait.",
+ ex:"Besoin : 15 min. Dessiner : 25 min, pendant que l'on compare (20 min). Prototype : 40 min.",
+ err:"Additionner toutes les durées, même celles des tâches qui avancent en même temps.",
+ d:["","additionner les quatre durées suppose qu'elles se suivent : ici, deux avancent ensemble","la plus courte finit en premier : le prototype attend encore la fin du dessin","les tâches qui se suivent s'additionnent : seules celles qui avancent ensemble se recouvrent"],
+ ret:"Quand deux tâches avancent en même temps, c'est la plus longue des deux qui compte dans la durée."},
 /* ═══ SOL ═══ */
 {c:"SOL",n:"Deux solutions, vraiment",q:"Pourquoi « un boîtier bleu » et « un boîtier vert » ne comptent-ils pas comme deux solutions ?",
  nuance:"« Et si le client demandait explicitement que ça se fonde dans le décor ? » Alors la couleur deviendrait un vrai critère de choix, écrit dans le besoin, et il faudrait la justifier comme les autres. Mais attention : même dans ce cas, bleu et vert ne feraient toujours pas DEUX SOLUTIONS. Une solution, c'est une façon de résoudre le problème : sur poteau, en potence murale, suspendu, posé au sol. La couleur est une décision qu'on prend à l'intérieur d'une solution, une fois qu'on l'a choisie. Deux solutions doivent te forcer à un vrai choix, avec des conséquences différentes sur la fabrication.",
@@ -416,14 +537,13 @@ const QUESTIONS = [
  err:"Rendre le boîtier hermétique partout — et enfermer aussi le capteur, qui ne mesure alors plus rien.",
  d:["Choisir l'un des deux ferait perdre la mesure ou l'électronique. Or rien n'oblige à choisir : les deux exigences ne portent pas sur le même endroit.","","Il n'est pas impossible : il est mal découpé tant qu'on regarde l'objet comme un bloc. Séparé en trois — sonde, traversée, compartiment — il devient réalisable.","Une sonde d'humidité de terre ne mesure rien à travers une paroi : elle a besoin du contact. C'est justement ce qui interdit le boîtier fermé de partout."],
  ret:"Deux exigences opposées : chercher d'abord à les SÉPARER en zones. Et traiter exprès la jonction, qui est le point faible."},
-{c:"SOL",n:"Ouvrir pour la pile",q:"Pourquoi le boîtier doit-il pouvoir s'ouvrir ?",
- nuance:"« Pourtant on m'a dit qu'un boîtier électronique devait respirer ! » C'est exact, et ce n'est pas contradictoire. Un boîtier parfaitement fermé pose un vrai problème : l'air enfermé contient de l'humidité, et quand la température baisse la nuit, cette humidité se dépose en gouttelettes sur la carte — c'est la buée, ou condensation. Les boîtiers professionnels règlent cela avec un petit bouchon spécial, appelé évent, qui laisse passer la vapeur d'eau mais pas les gouttes. Ce n'est simplement pas le rôle du couvercle : le couvercle sert à la main qui change la pile, l'évent sert à l'air. Deux besoins, deux dispositifs.",
- o:["pour laisser entrer l'air et éviter la buée à l'intérieur","pour pouvoir sortir la carte et la reprogrammer plus tard","pour changer la pile : un objet qu'on n'entretient pas se jette","parce qu'un boîtier en deux parties est plus facile à fabriquer"],r:2,
- expl:"La maintenance fait partie du besoin, au même titre que la fonction principale. Un boîtier qu'on ne peut pas rouvrir est jeté le jour où la pile est vide.",
- ex:"D'où le couvercle, et donc la question du joint : ouvrir, c'est créer un endroit par où l'eau pourrait entrer.",
- 
- d:["La buée est un vrai problème, et elle se traite : par un petit bouchon spécial, appelé évent, qui laisse passer la vapeur mais pas les gouttes. Un couvercle qu'on ouvre deux fois par an ne ventile rien.","C'est un vrai bénéfice, et il compte — mais la carte se reprogramme par son câble, sans ouvrir. La pile, elle, ne se change pas autrement.","","L'ouverture complique la fabrication : il faut un plan de joint, un joint, des vis. On l'accepte parce qu'elle est nécessaire, pas parce qu'elle est facile."],
- ret:"Entretenir fait partie de la fonction : un objet qu'on ne peut pas rouvrir se jette à la première panne."},
+{c:"SOL",n:"La fonction qui manque",q:"On veut ajouter au jardin la fonction « prévenir quand la cuve est presque vide ». Aucune branche du FAST (le diagramme des fonctions techniques) ne sait combien d'eau reste. Comment écrire la fonction technique qui manque ?",
+ o:["« un capteur de niveau placé dans la cuve »","« mesurer le niveau d'eau de la cuve »","« la cuve d'eau est presque vide »","« le module qui envoie les alertes »"],r:1,
+ expl:"Une fonction technique dit ce que le système doit FAIRE : elle commence par un verbe à l'infinitif et ne nomme aucun objet. L'objet qui la réalise, c'est sa solution, écrite à droite sur la même branche.",
+ ex:"Fonction : « mesurer le niveau d'eau de la cuve ». Solution : un capteur de niveau.",
+ err:"Écrire la solution à la place de la fonction.",
+ d:["c'est une solution : elle nomme l'objet, pas ce qu'il doit faire","","c'est un constat, sans verbe à l'infinitif : il ne dit pas ce que le système doit faire","c'est encore un objet, et il existe déjà : la fonction qui manque est de savoir combien d'eau reste"],
+ ret:"Une fonction technique s'écrit avec un verbe à l'infinitif : elle dit ce qu'il faut faire, pas l'objet qui le fait."},
 {c:"SOL",n:"Le coup de pied",q:"Mme Ortiz signale que « des gamins shootent dans les bacs ». Comment traduire cela en langage technique ?",
  nuance:"« D'où sortent ce “10 secondes” et ce “1 cm” ? » Bonne question, et il faut savoir y répondre, parce qu'un test dont personne ne peut justifier les nombres n'a aucune valeur. Ici, la durée imite grossièrement ce que subirait le support ; le centimètre, lui, vient de l'objet : au-delà d'un centimètre de déplacement, la sonde commence à sortir de la terre et la mesure devient fausse. C'est cela, un bon seuil : un nombre qui vient de l'objet ou de l'usage, pas un nombre choisi parce qu'il fait joli. Quand tu proposes un test, prépare-toi toujours à expliquer d'où viennent tes chiffres.",
  o:["c'est une contrainte de résistance aux chocs, à vérifier par un test","c'est une contrainte réelle, mais qu'on ne peut pas tester en classe","c'est un problème de discipline, qui ne regarde pas le projet","c'est un détail sans conséquence pour l'objet"],r:0,
@@ -455,22 +575,20 @@ const QUESTIONS = [
  
  d:["","C'est justement ce que le réinvestissement montre : la méthode ne dépend pas de l'objet.","Le matériau dépend des contraintes, et les contraintes ont changé : le vent devient le premier ennemi.","Le croquis décrit un objet précis. Les cotes ne se transportent pas — la façon de coter, si."],
  ret:"Change l'objet, garde la boucle — et sache dire à quoi sert chaque étape."},
-{c:"SOL",n:"Ce qu'on évalue",q:"Dans l'activité de planification, qu'est-ce qui est évalué ?",
- nuance:"« Mais la compétence dit bien “dans une durée” ! » Elle le dit, et tu as raison de le relever. Il faut distinguer deux choses. La vitesse pure — finir avant les autres — n'est pas une compétence : bâcler vite n'a aucune valeur. Tenir la durée qu'on a soi-même annoncée, en revanche, c'est le cœur du métier : un planning qui prévoit 20 minutes pour une tâche qui en prend 60 est un mauvais planning, et l'écart entre le prévu et le réel est précisément ce qu'on regarde. On n'évalue donc pas ta rapidité, mais la justesse de tes prévisions.",
- o:["le nombre d'idées différentes proposées","la vitesse d'exécution de tout le projet dans son ensemble","la beauté du support une fois qu'il est fini","le planning : des tâches, une durée, un ordre justifié"],r:3,
- expl:"Le verbe de la compétence est « organiser », pas « réaliser ». Le livrable de cette étape est le planning.",
- ex:"Un planning juste avec un prototype imparfait vaut mieux, à CETTE étape, que l'inverse : le prototype sera évalué à l'étape suivante.",
- 
- d:["Deux idées suffisent, si elles sont vraiment différentes : on n'évalue pas la quantité.","La rapidité pour elle-même n'est pas évaluée. En revanche, tenir la durée annoncée fait bien partie de la compétence : c'est différent.","L'aspect final relève d'une autre étape, avec ses propres critères.",""],
- ret:"Chaque compétence a son livrable. Ici : le planning — et la justesse de ses durées."},
-{c:"SOL",n:"Une seule idée",q:"Un élève propose une seule solution, très bien argumentée. Que manque-t-il ?",
- nuance:"« Et si la première idée est vraiment la bonne ? » Cela arrive souvent, et la seconde solution ne sert pas à te faire changer d'avis. Elle sert à te faire dire POURQUOI la première est meilleure — et cette raison-là est ce qu'on te demande. Une comparaison bien faite finit très bien par « je garde la solution A, et voici les trois points sur lesquels elle bat B ». Ce n'est pas un temps perdu : le jour où la solution A se révèle infaisable, tu as déjà une solution B étudiée, et tu ne repars pas de zéro.",
- o:["le point de comparaison : sans lui, il n'y a pas de choix","une estimation du prix et du temps de fabrication","rien du tout : une bonne idée bien défendue suffit largement","un croquis en trois dimensions de la solution"],r:0,
- expl:"Une idée unique n'est pas un choix, c'est une trouvaille. Le programme demande de proposer, puis de choisir.",
- ex:"« Je prends le poteau parce qu'il est solide » ne dit rien tant qu'on ignore ce qu'aurait donné la potence.",
- 
- d:["","Ce serait un plus, et parfois nécessaire — mais chiffrer une solution unique ne dit toujours pas si une autre aurait fait mieux pour moins cher.","La qualité de l'idée ne remplace pas la comparaison : bien argumenter POUR ne dit rien de ce qu'on a écarté.","La qualité du dessin ne fait pas le choix : on peut très bien dessiner une mauvaise solution."],
- ret:"Sans seconde solution, il n'y a pas de choix — juste une idée. Comparer, ce n'est pas forcément changer d'avis."},
+{c:"SOL",n:"Réutiliser ce qui existe",q:"Le jardin possède déjà un module Wi-Fi, qui envoie les mesures. Pour envoyer aussi l'alerte « cuve presque vide », que fait-on en premier ?",
+ o:["on ajoute un second module sans fil, réservé aux alertes","on remplace la carte programmable par un modèle plus récent","on cherche si le module déjà présent peut envoyer l'alerte","on renonce à l'alerte : le FAST de départ ne la prévoyait pas"],r:2,
+ expl:"Avant d'ajouter une pièce, on regarde ce que le système sait déjà faire. Le module Wi-Fi envoie des messages : il peut envoyer celui-là aussi. Une pièce en moins, c'est moins de coût, moins de câbles et moins de pannes.",
+ ex:"La branche « prévenir la gardienne » se termine sur le module Wi-Fi déjà présent.",
+ err:"Ajouter une pièce pour chaque fonction nouvelle, sans regarder ce qui existe.",
+ d:["une pièce de plus coûte, consomme et peut tomber en panne : on vérifie d'abord ce qui existe","la carte sait déjà décider : c'est son programme qui change, pas la carte","","un FAST se complète : ajouter une fonction, c'est justement lui ajouter une branche"],
+ ret:"Avant d'ajouter une pièce, on cherche la solution déjà présente qui peut réaliser la nouvelle fonction."},
+{c:"SOL",n:"Ce qui change ailleurs",q:"On vient d'ajouter un capteur de niveau d'eau dans la cuve du jardin. Qu'est-ce qui doit changer dans une branche déjà présente du FAST (le diagramme des fonctions techniques) ?",
+ o:["le programme de la carte : il doit lire ce capteur et lancer l'alerte","la pompe : il en faut une plus puissante, pour vider la cuve plus vite","le capteur d'humidité : il doit quitter la terre pour aller dans la cuve","rien du tout : une branche que l'on ajoute ne touche jamais aux autres"],r:0,
+ expl:"Un capteur ne décide rien : il mesure. C'est la carte qui compare la mesure à un seuil et qui lance l'alerte — donc son programme change. On relit la nouvelle branche par « pourquoi ? », puis on dit ce qui change ailleurs.",
+ ex:"Programme : SI le niveau est sous le seuil ALORS envoyer l'alerte.",
+ err:"Croire qu'une fonction ajoutée ne change que sa propre branche.",
+ d:["","la pompe arrose les plantes : le niveau de la cuve ne change rien à sa puissance","le capteur d'humidité garde sa fonction, mesurer la terre : la cuve a besoin d'un autre capteur","la carte doit lire le nouveau capteur : la branche « traiter » change, par son programme"],
+ ret:"Ajouter une fonction change souvent le programme de la carte : on dit ce qui change ailleurs."},
 /* ═══ MAT ═══ */
 {c:"MAT",n:"Le carton sous la pluie",q:"D'après le banc météo, quelle météo détruit le carton, même renforcé ?",
  nuance:"« Il existe des emballages en carton qui vont au congélateur, et des barquettes qui tiennent l'eau ! » C'est vrai, et c'est une vraie objection. Ces cartons-là sont enduits d'une couche de cire ou de plastique très fine, qui empêche l'eau d'atteindre les fibres. Ce n'est plus tout à fait du carton : c'est du carton plus une barrière. Deux limites, cependant : la barrière s'abîme au moindre pli ou coup de cutter — et un boîtier découpé en classe est plein de tranches nues, justement là où l'eau entre. Et le carton enduit ne se recycle plus aussi facilement. Notre conclusion tient donc pour LE carton du banc, découpé à l'atelier.",
@@ -598,18 +716,18 @@ function signale(msg){
   _signalTimer=setTimeout(()=>{ z.textContent=""; z.classList.remove("show");
     if(z.dataset.cree){ z.style.visibility="hidden"; } }, 6000);
 }
-const COMP_LABELS={ "ORG":"4e_C7.1 — 📐 Organiser le processus", "SOL":"4e_C7.2 — ✏️ Proposer et choisir une solution", "MAT":"4e_C7.3 — 🧱 Comparer les matériaux" };
+const COMP_LABELS={ "ORG":"4e_C7.1 — 📐 Organiser le processus", "SOL":"4e_C7.2 — ✏️ Proposer une solution pour ajouter une fonction", "MAT":"4e_C7.3 — 🧱 Comparer les matériaux" };
 const N=QUESTIONS.length;
 
 /* état */
 /* Les pièges : les confusions fréquentes de la séquence, et les questions qui les travaillent (règle d'or n°339).
    Une question appartient à un piège par sa notion. Données : qcm_aides_<lot>.json — on modifie le JSON, pas ce bloc. */
 const PIEGES={
-  organiser:"Organiser un projet : décider l'ordre, une vraie tâche, ce qui avance en même temps",
+  organiser:"Organiser un projet : décider l'ordre, une vraie tâche, ce qui avance en même temps, la durée",
   probleme:"Partir du problème, pas de l'objet : la condition, le vrai problème, l'indice de protection",
   demarche:"Le diagramme de la démarche : par quoi commencer, la flèche qui remonte",
-  cao:"En CAO : la révolution, la contrainte d'assemblage, le croquis coté",
-  solutions:"Deux vraies solutions, passées au filtre des critères dans l'ordre",
+  fonction:"Ajouter une fonction : la fonction qui manque, réutiliser ce qui existe, ce qui change ailleurs",
+  solutions:"Deux vraies solutions, le filtre des critères dans l'ordre, le croquis coté",
   contraintes:"Contrainte ou critère : ce qui s'impose, la fonction contradictoire, l'usage réel",
   banc:"Le banc météo : ce qu'il montre, que l'intuition ne voit pas",
   tableau:"Le tableau des matériaux : trois critères, pas de meilleur absolu, la contrainte fatale"
@@ -618,6 +736,7 @@ const PIEGE_DE_NOTION={
   "Organiser des tâches données":"organiser",
   "Une tâche de planning":"organiser",
   "Ce qui avance en même temps":"organiser",
+  "La durée du projet":"organiser",
   "Ce qu'on évalue":"organiser",
   "Ce que Ortiz refuse":"probleme",
   "Le vrai problème":"probleme",
@@ -625,14 +744,13 @@ const PIEGE_DE_NOTION={
   "Le diagramme de la démarche":"demarche",
   "La flèche qui remonte":"demarche",
   "La jardinière de balcon":"demarche",
-  "La révolution":"cao",
-  "Une contrainte d'assemblage":"cao",
-  "Le croquis":"cao",
+  "La fonction qui manque":"fonction",
+  "Réutiliser ce qui existe":"fonction",
+  "Ce qui change ailleurs":"fonction",
   "Deux solutions, vraiment":"solutions",
   "L'ordre des critères":"solutions",
-  "Une seule idée":"solutions",
+  "Le croquis":"solutions",
   "La fonction contradictoire":"contraintes",
-  "Ouvrir pour la pile":"contraintes",
   "Le coup de pied":"contraintes",
   "Contrainte ou critère":"contraintes",
   "Le carton sous la pluie":"banc",

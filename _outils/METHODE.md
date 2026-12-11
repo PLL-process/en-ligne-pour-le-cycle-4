@@ -14,9 +14,9 @@ Référence des décisions : `JOURNAL_DES_DECISIONS.md` à la racine du dépôt.
 > pratique) — pilier 3 corrigé (il disait une séance de 1 h 30), et toute séquence s'écrit
 > en séances de 55 min.
 
-## La grille de cadrage : neuf clés de voûte (21/11/2026 ; huitième en essai le 05/12, neuvième le 08/12)
+## La grille de cadrage : douze clés de voûte (21/11/2026 ; huitième en essai le 05/12, neuvième le 08/12, dixième et onzième le 10/12, douzième le 11/12)
 
-Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces neuf principes ; les autres règles du
+Avant d'écrire une séquence, et avant de valider une révision, on vérifie ces douze principes ; les autres règles du
 registre se rangent sous eux (décision de Pascal du 21/11/2026, sur l'audit de l'entraînement DNB de `3e_C6.2`).
 Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 
@@ -31,6 +31,9 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 7 | Le document parle la langue du cours | n°348 | mêmes formes, mots, nombres que le rappel ; aucun document qui porte sa réponse |
 | 8 | Moins à lire, plus à voir et à entendre (en essai) | n°378 (n°377, 379, 380, 381 ; n°331, 342, 375) | séance ≤ 1 200 mots visibles (9 min de lecture pure à 128 mots/min), écran ≤ 150 ; chaque écran qui parle d'un objet le montre, mots posés sur l'image ; chaque consigne s'écoute (Piper) ; la palette commune — skill `moins-lire-voir-entendre`, suivi `docs/chantiers/SUIVI_CLE_378.md` |
 | 9 | L’algorigramme se travaille là où la consigne se lit | n°385 | schéma exact visible dans chaque exercice concerné ; champs et repères associés ; production reprise sans seconde saisie ; pas de corrigé révélé |
+| 10 | Le schéma est la question, le jumeau la met à l'essai | n°386 (n°188, 300, 333, 376) | l'élève complète DANS le FAST ou l'algorigramme, sans fenêtre modale ; un jumeau réaliste exécute sa production sur les cas limites ; dessin et banc côte à côte ; chaque question retrouve sa correction par son numéro ; un réseau montré comme Packet Tracer le dessine — skill `schema-a-completer`, registre `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
+| 11 | Une animation parle, et la voix suit chaque geste (en essai) | n°387 | chaque animation pas à pas a sa voix ; la voix de l'étape se joue au geste, s'arrête d'un bouton ou d'Échap ; un film qui explique porte sa piste son ; jamais d'autolecture — `controle_animations_son.py` (ligne ajoutée ici le 11/12/2026) |
+| 12 | Un réseau se montre tel que Packet Tracer le dessine | n°389 (amende n°1 ; n°22, 32, 308) | un réseau montré à l'élève est une capture réelle de Packet Tracer (ou de Filius quand l'activité s'y fait), construite avec les noms et adresses de la séance, lisible au téléphone, chaque appareil posé dans son lieu sur un arrière-plan premium de la situation (Canva ou mieux, posé dans le logiciel) ; les gestes du logiciel aussi ; le `.pkt` proposé ; crédit © Cisco, capture non retouchée — skill `reseau-packet-tracer`, `controle_reseau_packet_tracer.py`, suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 
 **Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
 réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
@@ -54,6 +57,10 @@ huitième ne précise aucune des sept : elle se justifie contre elles. Les sept 
 de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 **Neuf depuis le 08/12/2026 (n°385, décision de Pascal).** La question donne le contexte (clé 4), le texte s’appuie sur le visible (clé 8), et le schéma de travail se trouve désormais dans chaque exercice où l’élève doit s’en servir : à compléter sur place, ou repris avec sa production, sans révéler la correction.
+
+**Dix depuis le 10/12/2026 (n°386, décision de Pascal).** La neuvième dit où est le schéma ; la dixième dit ce que l'élève en fait : il répond dedans, puis un jumeau numérique fait tourner sa production (skill `schema-a-completer`).
+
+**Douze depuis le 11/12/2026 (n°387 le 10/12, n°389 le 11/12, décisions de Pascal).** La dixième dit ce que l'élève fait du schéma ; la douzième dit d'où vient le schéma d'un réseau : du logiciel que l'élève ouvrira, capturé, et non d'un dessin qui l'imite.
 
 ## Pilier 1 — Produire un lot pédagogique premium
 

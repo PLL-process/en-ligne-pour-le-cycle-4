@@ -721,7 +721,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1026,6 +1030,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1329,22 +1340,114 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C9.2</h1>
-<p class="sub ms-entete">5 mots des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">31 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
-<section id="seance-s1">
- <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 5 mots</span></h2>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 1 mot</span></h2>
  <dl>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, la station d&#x27;alerte cyclonique est un objet technique. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 16 mots</span></h2>
+ <dl>
+  <dt>acquitter</dt>
+  <dd>Couper le son de l&#x27;alarme. En anglais : to acknowledge. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>algorigramme</dt>
+  <dd>L&#x27;algorithme dessiné avec des formes. En anglais : flowchart. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>algorithme</dt>
+  <dd>Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème. <small class="source">Source : Larousse en ligne, « algorithme » : « Ensemble de règles opératoires dont l&#x27;application permet de résoudre un problème » — https://www.larousse.fr/dictionnaires/francais/algorithme</small></dd>
+  <dt>cahier des charges</dt>
+  <dd>Les exigences de la mairie. En anglais : specifications. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>La partie d&#x27;un système qui fait l&#x27;action avec de l&#x27;énergie : elle alimente, distribue, convertit et transmet. <small class="source">Source : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’énergie qui permet d’alimenter, de distribuer, de convertir et de transmettre. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
+  <dt>chaîne d&#x27;information</dt>
+  <dd>La partie d&#x27;un système qui s&#x27;occupe des informations : elle les acquiert, les traite, puis les communique. <small class="source">Source : Éduscol STI, ressource pédagogique 3759, « CI 2 : Fonctions élémentaires de la logique combinatoire » (P. Gesset, 2009) : « Une chaîne d’information qui permet d’acquérir, de traiter et de communiquer. » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/3759/3759-fonctions-elementaires.pdf</small></dd>
   <dt>court-circuit</dt>
   <dd>Un chemin direct entre le + et le − qui ne passe par aucun récepteur : le courant devient énorme, les fils chauffent, la protection saute. <small class="source">Source : Larousse en ligne, « court-circuit », sens 1 : « Connexion accidentelle ou intentionnelle, par une résistance ou une impédance très faible, de deux ou plusieurs points d&#x27;un circuit électrique se trouvant normalement à des tensions différentes » — https://www.larousse.fr/dictionnaires/francais/court-circuit</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
   <dt>pont en H</dt>
   <dd>Quatre interrupteurs disposés en forme de H autour d&#x27;un moteur : selon ceux qu&#x27;on ferme, le courant traverse le moteur dans un sens ou dans l&#x27;autre, et le moteur tourne dans un sens ou dans l&#x27;autre. Hors programme de cycle 4 : pour aller plus loin. <small class="source">Source : Wikipédia, « Pont en H » : « structure électronique servant à contrôler la polarité aux bornes d&#x27;un dipôle. Il est composé de quatre éléments de commutation généralement disposés schématiquement en une forme de H d&#x27;où le nom » — https://fr.wikipedia.org/wiki/Pont_en_H</small></dd>
   <dt>préactionneur</dt>
   <dd>L&#x27;organe qui reçoit l&#x27;ordre de la carte, un petit signal, et laisse passer l&#x27;énergie vers l&#x27;actionneur : un relais, un pont en H, un transistor, ou la sortie de la carte elle-même. <small class="source">Source : Éduscol STI, « Chaîne d&#x27;énergie et chaîne d&#x27;information » (ressource 18030), qui présente la fonction DISTRIBUER de la chaîne d&#x27;énergie — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/ressources/pedagogiques/18030/18030-chaine-energie-chaine-info.pdf. Source indiquée sans citation : la définition est une reformulation de Pascal, pas une phrase de ce document.</small></dd>
+  <dt>recette</dt>
+  <dd>Les essais avant la mise en service. En anglais : acceptance test. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
   <dt>relais</dt>
   <dd>Un interrupteur commandé : un petit signal de commande laisse passer ou coupe l&#x27;énergie d&#x27;une source beaucoup plus puissante. Il le fait toujours dans le même sens : il ne sait pas l&#x27;inverser. <small class="source">Source : Larousse en ligne, « relais », sens 7 (cybernétique) : « Organe qui bloque ou libère l&#x27;énergie d&#x27;une source sous l&#x27;effet d&#x27;un signal de commande mettant en jeu une énergie beaucoup plus faible que l&#x27;énergie de la source » — https://www.larousse.fr/dictionnaires/francais/relais</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur où le niveau change. En anglais : threshold. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
   <dt>transistor</dt>
   <dd>Un petit composant électronique : avec un faible courant de commande, il permet de commander un courant plus grand. On s&#x27;en sert comme interrupteur dans les ponts en H et dans les modules de commande, comme celui du buzzer Grove. <small class="source">Source : Larousse en ligne, « transistor », sens 1 : « Dispositif à semi-conducteur, qui, comme un tube électronique, peut amplifier des courants électriques » — https://www.larousse.fr/dictionnaires/francais/transistor ; Wikipédia, « Pont en H » : « les commutateurs peuvent être des relais, des transistors »</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>boucle</dt>
+  <dd>Ce qui recommence sans fin. En anglais : loop. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>élaborer</dt>
+  <dd>Préparer quelque chose avec soin, en y réfléchissant longtemps. <small class="source">Source : Larousse en ligne, « élaborer », sens 1 : « Préparer quelque chose par un long travail intellectuel » — https://www.larousse.fr/dictionnaires/francais/%C3%A9laborer</small></dd>
+  <dt>frontière</dt>
+  <dd>La valeur pile sur le seuil. En anglais : boundary value. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 5 mots</span></h2>
+ <dl>
+  <dt>palier</dt>
+  <dd>Une étape, testée avant la suivante. En anglais : step. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>procès-verbal</dt>
+  <dd>Le document signé de la recette. En anglais : test report. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>sous-programme</dt>
+  <dd>Une tâche rangée à part. En anglais : subroutine. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>téléverser</dt>
+  <dd>Envoyer le programme dans la carte. En anglais : to upload. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>trace</dt>
+  <dd>Ce que le programme écrit au moniteur série. En anglais : log. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 2 mots</span></h2>
+ <dl>
+  <dt>événement</dt>
+  <dd>L&#x27;instant où l&#x27;état change. En anglais : event. <small class="source">Source : la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
+<section id="seance-s5">
+ <h2>📚 Séance 5 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>booléen</dt>
+  <dd>Une variable qui vaut vrai ou faux. En anglais : boolean. <small class="source">Source : la séquence, séance 5 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s6">
+ <h2>📚 Séance 6 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+ </dl>
+</section>
+<section id="seance-s7">
+ <h2>📚 Séance 7 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>non-régression</dt>
+  <dd>Tout rejouer après une correction. En anglais : regression testing. <small class="source">Source : la séquence, séance 7 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s8">
+ <h2>📚 Séance 8 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>prototype</dt>
+  <dd>Le premier exemplaire d&#x27;un appareil, construit pour l&#x27;essayer avant d&#x27;en fabriquer d&#x27;autres. <small class="source">Source : Larousse en ligne, « prototype », sens 3 — https://www.larousse.fr/dictionnaires/francais/prototype/64610</small></dd>
  </dl>
 </section>
 <section>

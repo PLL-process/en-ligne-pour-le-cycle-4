@@ -347,3 +347,20 @@ tout-en-un, à la séance 8, juste avant le Bonus — le ventilateur automatique
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ | S3:vu,lien ok,l=390,✔ | S4:vu,lien ok,l=390,✔ | S5:vu,lien ok,l=390,✔ | S6:vu,lien ok,l=390,✔ | S7:vu,lien ok,l=390,✔ | S8:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## 11/12/2026 — les planches des paliers sont des captures réelles (règle d'or n°308)
+
+Les quatre planches dessinées `Images/blocs_palier1…4_*.svg` sont retirées ; six captures réelles de Vittascience
+(`Images/vittascience/bloc_vitta_palier*.png`) les remplacent dans la page complète et, par
+`generer_les_quatre_pages.py`, dans les stations 2 et 3. Les consignes des paliers nomment les blocs par leur vrai
+libellé. Le test « la planche du palier 4 fait sonner le buzzer au niveau 3 » lit désormais le texte alternatif de la
+capture ; un test de plus refuse tout retour d'un `blocs_palier*.svg`.
+
+- `node tests_3e_C9.2-C8.3.mjs .` : **173 / 173**.
+- `node tests_regle_311_3e_C9.2.mjs` : **34 / 34**.
+- `python3 _outils/controle_blocs_dessines.py` : aucun dessin hors registre ; les trois lignes du lot sont sorties du
+  registre `EN_ATTENTE`.
+- Lu à 390 px et à 1 280 px : sur un écran étroit, chaque capture garde la taille de l'écran de Vittascience et défile
+  dans son cadre ; la page ne défile pas de côté.
+- Non exécuté : les quatre programmes de palier n'ont pas été joués au simulateur de Vittascience ni téléversés ; le code
+  Arduino que Vittascience engendre pour chacun a été lu.

@@ -28,7 +28,7 @@ réglages possibles, quatre verdicts différents.
 | Tube aluminium Ø50 × 3 | ronde | 200 N·m | 204 N·m | +2 % |
 | Barre pleine acier Ø20 | ronde | 200 N·m | 128 N·m | -36 % |
 | Tube PVC Ø50 × 3 | ronde | 200 N·m | 204 N·m | +2 % |
-| Poutre bois 40 × 40 | carrée | 200 N·m | 298 N·m | +49 % |
+| Poutre bois 40 × 40 | carrée | 200 N·m | 247 N·m | +23 % |
 | Tube acier galvanisé Ø33,7 × 2,6 | ronde | 200 N·m | 163 N·m | -19 % |
 
 Le banc appliquait 200 N·m **à tout le monde**. Le vent, non :
@@ -113,7 +113,7 @@ l'ouverture et 60 min d'activités.
 |---|---|---|---|
 | 1 — Vérifier l'instrument | Réglée comme le banc, la simulation retrouve-t-elle son verdict ? | Ouverture (situation, problématique, hypothèse, cahier des charges, billet), activité 1 | ouverture + 25 min |
 | 2 — Un réglage à la fois | Que change au verdict le cas de charge, puis la limite ? | Activités 2 et 3 | 30 + 25 = 55 min |
-| 3 — Décider, refaire, conclure | Quel réglage répond au cahier des charges, et que ne voit-il pas ? | Activité 4, synthèse, billet de sortie, Bonus (corrigé par défi), bilan ; à la maison, ou en classe s'il reste du temps : réinvestissement, écrit « comme au brevet », QCM | 30 + 5 min + clôture ; 20 + 10 min à la maison |
+| 3 — Décider, refaire, conclure | Quel réglage répond au cahier des charges, et que ne voit-il pas ? | Activité 4, activité 5 (depuis le 10/12/2026 : l'élève **pose lui-même le cas** du quai du port — matière, tube, hauteur, vent — dans le calcul ouvert), synthèse, billet de sortie, Bonus (corrigé par défi), bilan ; à la maison, ou en classe s'il reste du temps : réinvestissement, écrit « comme au brevet », QCM | 30 + 20 + 5 min + clôture ; 20 + 10 min à la maison |
 
 **Séance 2 ramenée à 55 min** (26/11/2026, carte blanche de Pascal) : elle annonçait 60 min d'activités. L'activité 2
 passe de 35 à 30 min : un seul réglage change (le cas de charge), et ses trois questions se lisent sur le tableau des

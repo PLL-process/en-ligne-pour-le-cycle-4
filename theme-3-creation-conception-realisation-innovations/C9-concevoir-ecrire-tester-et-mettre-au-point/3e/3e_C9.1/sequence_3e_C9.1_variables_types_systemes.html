@@ -528,11 +528,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      page. Mesuré le 14/11/2026 ; retirées.) */
   /* « Je me positionne » en pastilles : les pastilles sont des boutons, que la fiche retire ; sur la feuille, des cases
      (la pastille choisie à l'écran est déjà cochée) */
-  html body .ae-row::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
-  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ pas encore    ☒ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ pas encore    ☐ avec aide    ☒ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☒ je peux l\'expliquer'}
+  html body .ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
 }
 </style>
 <script>
@@ -1485,7 +1485,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1790,6 +1794,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2466,6 +2477,127 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C9.1":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré (appel de sous-programmes ou de fonctions), le tester et le mettre au point.","n":"3e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2520,6 +2652,13 @@ body.ms details.epingle{display:none!important}
 <!-- Règle d'or n°311 : l'ouverture, complète à la séance 1, se replie dans ce volet à partir de la séance 2 (jamais supprimée). -->
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
+<div class="badges">
+  <span class="badge niveau">Niveau 3e</span>
+  <span class="badge code" title="Programme 2024 — 3e_C9.1 : Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré (appel de sous-programmes ou de fonctions), le tester et le mettre au point.">3e_C9.1</span>
+  <span class="badge theme">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span>
+  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques.">Socle : D1.3, D2, D4</span> <span class="badge socle" title="CRCN 3.4 Programmer — niveau 3.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu prédis, puis testes dans l’éditeur Python ce que fait + selon le type, corriges les trois bugs du panneau du quai 96 St, puis mets au point la fonction de ventilation avec un banc de tests."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 3)</span>
+  <span class="badge duree">⏱ 4 séances de 55 min</span>
+</div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2557,13 +2696,6 @@ body.ms details.epingle{display:none!important}
   <p class="filet">Un mot à garder en tête : une variable porte un nom et contient une valeur qu'on peut changer en cours de programme.</p>
 </section>
 
-<div class="badges">
-  <span class="badge niveau">Niveau 3e</span>
-  <span class="badge code" title="Programme 2024 — 3e_C9.1 : Élaborer ou concevoir un algorithme permettant de répondre au besoin visé, puis le traduire en un programme structuré (appel de sous-programmes ou de fonctions), le tester et le mettre au point.">3e_C9.1</span>
-  <span class="badge theme">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span>
-  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D4 Les systèmes naturels et les systèmes techniques.">Socle : D1.3, D2, D4</span> <span class="badge socle" title="CRCN 3.4 Programmer — niveau 3.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu prédis, puis testes dans l’éditeur Python ce que fait + selon le type, corriges les trois bugs du panneau du quai 96 St, puis mets au point la fonction de ventilation avec un banc de tests."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 3.4 Programmer (Niv. 3)</span>
-  <span class="badge duree">⏱ 4 séances de 55 min</span>
-</div>
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
 <details class="referentiel-replie">
   <summary>📋 Ce que dit le programme officiel</summary>
@@ -3295,12 +3427,12 @@ print(type(3 + 4.5), 3 + 4.5 > 7)
     <header><span class="num">Activité 4</span><h3>La chasse aux bugs — analyse le programme du stagiaire</h3><span class="duree">⏱ ~45 min</span></header>
 <p class="activite-en-ligne">🌐 <b>Sans connexion, tout se fait dans la page</b>&nbsp;: l'éditeur Python est intégré à l'activité. Seul le lien «&nbsp;Vittascience, si tu préfères&nbsp;» demande Internet.</p>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
-      <div><b>Objectif :</b> analyser un programme réel, localiser 3 bugs de natures différentes, les corriger, PROUVER la correction dans l'éditeur.</div>
+      <div><b>Objectif :</b> analyser un programme réel, repérer 3 bugs de natures différentes, remonter à leurs 2 causes, les corriger, PROUVER la correction dans l'éditeur.</div>
       <div><b>Compétence :</b> 3e_C9.1 (tester, mettre au point).</div>
-      <div><b>Production attendue :</b> 3 bugs identifiés et corrigés + test réel.</div>
+      <div><b>Production attendue :</b> 3 bugs identifiés, 2 corrections + test réel.</div>
       <div><b>Ressources :</b> le programme du panneau + l'éditeur Python de la page.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION. <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
+    <div class="consigne"><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎 : ils n'ont que 2 causes, car l'un en cache un autre.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION (ou sa cause). <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
     <pre class="code">1  train = "Q"
 2  quai = "96 St"
 3  minutes = "2" + "1"
@@ -3731,7 +3863,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
         <figcaption>Une correction possible des deux défis de programmation, exécutée dans l'éditeur du Bonus.</figcaption>
       </figure>
       <p class="correction-fichier">📥 <a href="corriges_py/3e-VARIABLES-bonus-correction.py" download>3e-VARIABLES-bonus-correction.py</a> — les deux défis corrigés : ouvre-le avec 📂 Ouvrir mon .py, dans l'éditeur, pour le comparer au tien.</p>
-      <p><b>🗽 Convertisseur.</b> <br>Le marathon fait 42,16 km (26,2 × 1,609). <br>La canicule de 98 °F fait 36,7 °C : la formule du panneau de l'activité 4. <br><code>round(…, 2)</code> arrondit à deux chiffres après la virgule : sans lui, l'ordinateur affiche 42.155800000000006, parce qu'il calcule en binaire.</p>
+      <p><b>🗽 Convertisseur.</b> <br>Le marathon fait 42,16 km (26,2 × 1,609). <br>La canicule de 98 °F fait 36,7 °C : la formule du panneau de l'activité 4. <br><code>round(…, 2)</code> arrondit à deux chiffres après la virgule : sans lui, l'ordinateur affiche 42.1558. <br>Et comme il calcule en binaire, il fait parfois pire&nbsp;: essaie <code>print(0.1 + 0.2)</code>.</p>
       <p><b>🎫 MetroCard.</b> <br>Au-delà de 12 trajets, les suivants sont gratuits : on compte au plus 12 trajets payants, <code>min(nb_trajets, 12)</code>. <br>Le banc teste 0 trajet (la carte seule, 1 $), 1 trajet, <b>la frontière 12</b>, <b>juste après, 13</b>, et loin après, 20 : à 12, 13 et 20, le prix ne bouge plus (35,80 $). <br>Le cas limite, c'est 12 et 13 : c'est là qu'un <code>&gt;</code> mis pour un <code>&gt;=</code> se trahirait.</p>
       <p><b>👨‍👩‍👧 Famille.</b> <br>Le défi est réussi si ta famille dit, sans aide, pourquoi l'ancien papier va à la poubelle à la ligne 3 : une boîte ne garde qu'une valeur.</p>
   </div></details>
@@ -3758,7 +3890,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
     </details>
   </div>
   <div class="auto-eval">
-    <p><b>🚦 Je me positionne</b> (🔴 pas encore · 🟡 avec aide · 🟢 seul·e · ⭐ je peux l'expliquer) :</p>
+    <p><b>🚦 Je me positionne.</b> <br>Les quatre niveaux sont ceux du livret scolaire : <br>🔴 maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise. <br>Aucun n'est une note.</p>
     <div class="ae-row"><span>📦 Je sais suivre les variables d'un programme avec une table de suivi</span><span class="ae-btns" data-k="VAR"></span></div>
     <div class="ae-row"><span>🏷 Je reconnais les types et je prédis ce que fait + selon les guillemets</span><span class="ae-btns" data-k="TYP"></span></div>
     <div class="ae-row"><span>🔎 Je sais chasser un bug méthodiquement (types, virgule, opération impossible)</span><span class="ae-btns" data-k="PRG"></span></div>
@@ -3773,7 +3905,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
 
 <section class="card" id="entrainement">
   <h2>🧠 Prêt·e à t'entraîner ?</h2>
-  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>3 illustrées</b>), réparties en
+  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>6 illustrées</b>), réparties en
   4 familles — variables, types, lecture de programme, mise au point. <br>Corrections détaillées,
   réfutation de chaque piège, sauvegarde automatique : le meilleur thermomètre avant l'évaluation.</p>
   <a class="btn qcm" href="qcm_3e_C9.1_variables_types_systemes.html">🧠 M'entraîner avec le QCM (30 questions)</a>
@@ -3854,7 +3986,7 @@ function appliqueSeance(idPanneau){
 /* ── auto-éval 🔴🟡🟢⭐ ── */
 document.querySelectorAll(".ae-btns").forEach(w => {
   w.setAttribute("role", "group"); w.setAttribute("aria-label", "Je me positionne : " + ((w.previousElementSibling || {}).textContent || "").trim());
-  [["🔴","pas encore"],["🟡","avec aide"],["🟢","seul·e"],["⭐","je peux l'expliquer"]].forEach(([e, mot]) => {
+  [["🔴","insuffisante"],["🟡","fragile"],["🟢","satisfaisante"],["⭐","très bonne"]].forEach(([e, mot]) => {   // les quatre niveaux du livret scolaire (audit du 10/12/2026)
     const b = document.createElement("button"); b.type="button"; b.className="ae-b"; b.dataset.v = e; b.setAttribute("aria-pressed", "false");
     b.textContent = e + " "; const m = document.createElement("span"); m.className = "ae-mot"; m.textContent = mot; b.appendChild(m);
     b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x => { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); save();});

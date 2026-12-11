@@ -168,3 +168,20 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2:vu,lien ok,l=390,✔ console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Vague 3 de l'audit du 10/12/2026 (11/12/2026)
+
+- **QCM.** Les deux questions du TP (« La révolution », « Une contrainte d'assemblage »), comptées en `4e_C7.1`, laissent
+  la place à deux questions d'organisation : « Ce qu'on évalue » (venue du bloc `4e_C7.2`) et « La durée du projet »
+  (sur le document des quatre tâches). Trois questions `4e_C7.2` portent maintenant sur l'ajout d'une fonction au FAST,
+  le geste du REFAIRE : « La fonction qui manque », « Réutiliser ce qui existe », « Ce qui change ailleurs » (à la
+  place de « Ouvrir pour la pile », « Ce qu'on évalue » et « Une seule idée »). Les questions de CAO restent évaluées
+  dans le QCM de `4e_C7.6`.
+- **Contexte dans la fenêtre.** La question sur Mme Ortiz cite ses mots ; « La flèche qui remonte » montre le diagramme.
+- **Pièges.** Le piège « En CAO » devient « Ajouter une fonction » ; « Le croquis » rejoint « Deux vraies solutions ».
+- **Séquence.** Le tableau « Où j'en suis » porte les numéros des titres (1a, 1b, 2, 3, REFAIRE) ; l'encadré du
+  programme ne parle plus des élèves à la troisième personne ; le QCM est annoncé avec ses dix questions illustrées.
+- Banque : 30 questions, 10 par code, bonnes réponses en position 8 / 7 / 7 / 8. `tests_4e_C7.mjs` : **56 / 56** ;
+  `tests_regle_311_4e_C7.1.mjs` : 34 / 34 ; aides reposées (`qcm_aides/poser.py --verifier` : à jour) ; lexique régénéré.
+- `Images/contrainte_assemblage.svg` n'est plus appelée par aucune page (sa question a quitté la banque) : le fichier
+  reste en place, provenance inchangée dans `SOURCES_MEDIAS.md`.

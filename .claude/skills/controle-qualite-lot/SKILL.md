@@ -12,6 +12,33 @@ Mis à jour le 23/10/2026 (inventaire des skills) : aligné sur le journal jusqu
 Vérifier un lot terminé, puis écrire son rapport de tests et son manifeste. Si un contrôle bloquant échoue, le lot n'est pas livré :
 on le corrige d'abord. Une fois le lot vert, on le livre avec le skill `livraison-depot-cycle4`.
 
+## Les contrôles du site qu'une vague ou une page neuve rejoue avant sa PR (audit du 10/12/2026, chantier 1)
+
+Trois audits hebdomadaires de suite (22/11, 03/12, 10/12) ont trouvé la même chose : **les ✘ du dimanche sont les ajouts de
+la semaine**, livrés avec leurs bancs verts mais sans rejouer les contrôles **transversaux** — ceux qui lisent tout le site
+et que le banc d'un lot ne joue pas. Le 10/12, neuf rouges sur onze venaient de là (une page neuve sans mode mission,
+une carte « Prêt·e » qui annonce un nombre d'illustrées dépassé, un lien nu sur fond sombre, un listing gris, un bloc
+« réseau » absent). Donc, **avant toute PR qui ajoute une page, un document au QCM, un billet, un listing, un bloc 3D ou
+une légende**, ces contrôles tournent sur le dépôt entier (ils sont rapides, sauf les `.mjs`), et l'entrée du journal
+dit lesquels ont tourné (n°299) — « règles d'or : vertes » ne s'écrit qu'après `verif_regles_audit.py` :
+
+| Contrôle | Ce qu'il attrape sur un ajout |
+|---|---|
+| `python3 _outils/verif_regles_audit.py` | n°23 (une séance qui déborde : un billet coûte 5 min, la séance se recompte avec ses 10 min de service), n°54 (un nombre annoncé ailleurs — les illustrées de la carte « Prêt·e à t'entraîner » quand le QCM reçoit des images), n°300 (un `<select>` qui pose une question) |
+| `python3 _outils/controle_mode_mission.py` | une page élève neuve sans le mode mission (`mode_mission/poser.py`) |
+| `python3 _outils/hors_ligne/poser.py --verifier --tout` | une page sans le bloc « réseau » de la n°384, ou au bloc périmé (après une régénération : `poser.py --tout`) |
+| `python3 _outils/controle_tactile.py` | un champ neuf sans la règle des 16 px au toucher (iOS zoome) |
+| `python3 _outils/controle_sauvegarde_locale.py` | une page qui garde une réponse sans bouton d'effacement ni note « poste partagé » (un essai prédit garde la prévision : la page a besoin des deux) |
+| `python3 _outils/controle_hierarchie.py` | une légende ①②③ sur une ligne, une correction de 120 mots sans repère en tête |
+| `python3 _outils/controle_unites.py` | « 12 V » sans « volts » dans un volet neuf |
+| `python3 _outils/controle_jetons_couleurs.py` | une couleur hors de la palette commune (n°381) |
+| `node _outils/controle_contraste_liens.mjs` | un lien nu dans une carte sombre (n°303) |
+| `node _outils/controle_code_colore.mjs` | un listing posé sans ses couleurs (n°13) |
+| `node _outils/controle_schemas.mjs <dossier>` | deux cadres qui se touchent, un trait sur un texte dans un SVG neuf (n°315) |
+
+Les skills qui posent une vague (`question-qui-se-lit-seule`, `moins-lire-voir-entendre`, `cadrage-cles-de-voute`,
+`un-visuel-par-ecran`, `voix-consignes`, `threejs-objet-3d-pedagogique`) renvoient à ce tableau.
+
 ## Contrôles bloquants
 
 **Pédagogie** :

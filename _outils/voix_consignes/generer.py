@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Produit la voix des consignes (règle d'or n°379) — À LANCER SUR LE POSTE DE PASCAL, où sont Piper et le modèle SIWIS
-medium qu'il a validé à l'oreille (le modèle n'est jamais dans le dépôt, et une session cloud ne le joint pas).
+"""Produit la voix des consignes (règle d'or n°379) — sur le poste de Pascal, où sont Piper et le modèle SIWIS medium
+qu'il a validé à l'oreille, ou dans une session cloud (10/12/2026) : `pip install piper-tts`, puis la redistribution du
+même modèle par k2-fsa/sherpa-onnx, publiée sur GitHub (huggingface.co reste fermé aux sessions cloud) :
+    curl -L -o siwis.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2
+    tar xjf siwis.tar.bz2 ; PIPER_MODELE=vits-piper-fr_FR-siwis-medium/fr_FR-siwis-medium.onnx python3 …/generer.py <page>
+Son empreinte (b015076c…) est dans SHA256_ONNX_ACCEPTES (_outils/animation_scenes/voix.py) ; le modèle n'entre jamais
+dans le dépôt.
 
     python3 _outils/voix_consignes/generer.py --liste           # ce qui manque, sans rien produire (Piper non requis)
     python3 _outils/voix_consignes/generer.py                   # tout le site : relève, produit ce qui manque, pose

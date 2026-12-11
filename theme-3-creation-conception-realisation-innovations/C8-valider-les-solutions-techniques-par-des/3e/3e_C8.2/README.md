@@ -29,7 +29,7 @@ règle de durée demande alors une séance de plus.
 
 La station d'alerte cyclonique de [`3e_C9.2`](../../../C9-concevoir-ecrire-tester-et-mettre-au-point/3e/3e_C9.2/README.md)
 est programmée, sa recette est signée. La mairie pose alors la question suivante : elle va
-vivre dehors, en tête d'un mât de 2 m, avec 180 km/h de vent le jour où elle sert. **De quoi
+vivre dehors, en tête d'un mât de 2 m, avec 150 km/h de vent (et parfois plus) le jour où elle sert. **De quoi
 fait-on ce mât, et comment le prouve-t-on ?** Cette fois, personne ne fournit de protocole.
 
 Le verbe du code est **proposer**. Pour que ce verbe soit évalué et pas seulement récité, le

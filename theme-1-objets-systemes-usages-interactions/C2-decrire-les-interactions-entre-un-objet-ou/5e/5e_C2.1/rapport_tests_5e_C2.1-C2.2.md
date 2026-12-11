@@ -1,5 +1,30 @@
 # Rapport de tests — lot Shenzhen 5e_C2.1 · C2.2
 
+## 10/12/2026 (soir) — six séances : la séance 1 est coupée en deux
+
+**Suite** `python3 tests_5e_C2.1-C2.2_shenzhen.py` : **157 / 157** (adaptée : six onglets `s1` à `s6`, la validation de l'activité 1 en séance 2, la reprise
+de la séance 2, les impressions et le 390 px par séance, le lexique `#seance-s1` à `#seance-s6`). **Banc n°311** `node tests_regle_311_5e_C2.1.mjs` : **34 / 34**
+(`s6`). **Banc du lecteur pas à pas** : 9 animations, à 1280 et 390 px, mouvement réduit, impression, lien direct ✅. `poser.py --verifier`, `controle_navigation_seances`,
+`controle_reprise_espacee` (5 séances n°2 et suivantes), `controle_squelette`, `controle_page_ouverte`, `controle_contraste_liens`, `controle_axe`, `eleve_qui_ne_lit_pas`,
+`controle_boutons_vivants` ✅.
+**Charge de lecture (mots visibles)** : séance 1 de 2 038 à **846**, séance 2 **1 357** (au-dessus du repère de 1 200), séance 3 1 038, séance 4 1 294.
+**Non testé** : un vrai téléphone, une impression réelle, la classe.
+**Écart connu** : l'introduction de l'exercice b) dit « séance 2 » pour le diagramme pieuvre, qui est en séance 4 (générateur d'incrustation réservé ; Pascal a dit non, 10/12).
+
+## 10/12/2026 — cinq séances : la séance 2 est coupée en deux
+
+**Suite** `python3 tests_5e_C2.1-C2.2_shenzhen.py` : **154 / 154** (adaptée : cinq onglets `s1` à `s5`, « / 5 activités »,
+l'activité 3 « le diagramme pieuvre » validée par la clé `data-check="5"`, ses exercices du vélo-cargo exigés là et plus en séance 2 ;
+l'ancienne sauvegarde passe aux nouvelles clés). **Banc n°311** `node tests_regle_311_5e_C2.1.mjs` : **34 / 34** (le lien direct
+`#a3_1__1` ouvre `s5`). **Banc du lecteur pas à pas** : 9 animations, à 1280 et 390 px, mouvement réduit, impression, lien direct ✅.
+`poser.py --verifier`, `controle_navigation_seances`, `controle_reprise_espacee`, `controle_squelette`, `controle_page_ouverte`,
+`controle_contraste_liens`, `controle_axe`, `eleve_qui_ne_lit_pas`, `controle_boutons_vivants` ✅.
+**Charge de lecture (mots visibles)** : séance 2 passe de 2 093 à **1 126**, la nouvelle séance 3 compte **1 190** ; les deux sont sous
+le repère de 1 200 mots. **Non testé** : un vrai téléphone, une impression réelle, la classe.
+**Écart connu** : l'introduction de l'exercice b) de la séance 1 dit encore « tu retrouveras [le vélo-cargo] en séance 2 » (texte
+engendré par `ateliers-representations/_generation/incrustations_lots/shenzhen_5e_c2_bete_a_cornes.py`, réservé par une autre session) :
+« séance 3 » à y mettre à la fin de cette session, puis régénérer.
+
 ## 04/11/2026 (nuit) — les mots de référence de la bête à cornes
 
 **Suite** `python3 tests_5e_C2.1-C2.2_shenzhen.py` : **151 / 151** (141 / 141 avant ; 10 tests ajoutés, 3 adaptés).

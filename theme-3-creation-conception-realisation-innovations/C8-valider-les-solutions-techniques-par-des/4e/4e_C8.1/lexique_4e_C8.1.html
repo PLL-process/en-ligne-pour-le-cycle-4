@@ -721,7 +721,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1026,6 +1030,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1329,11 +1340,56 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_4e_C8_jardin-validation.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 4e_C8.1</h1>
-<p class="sub ms-entete">9 mots des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">27 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, la console qui porte la jardinière est un objet technique. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>algorigramme</dt>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>prototype</dt>
+  <dd>Un premier exemplaire, à tester. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 11 mots</span></h2>
+ <dl>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>conforme</dt>
+  <dd>Se dit d&#x27;un résultat observé qui respecte ce qui était attendu. En anglais : compliant. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>diagnostic</dt>
+  <dd>Une cause probable, et son test. En anglais : diagnosis. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>diagramme des exigences</dt>
+  <dd>Les exigences en blocs, reliées à leurs tests. En anglais : requirement diagram. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>exigence</dt>
+  <dd>Ce que l&#x27;objet doit respecter, avec un nombre. En anglais : requirement. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>flexibilité</dt>
+  <dd>L&#x27;écart accepté par le client, de F0 à F3. En anglais : flexibility. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>IPX4</dt>
+  <dd>L&#x27;eau projetée de tous côtés n&#x27;entre pas. En anglais : IPX4 rating. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>multimètre</dt>
+  <dd>Il mesure une tension, en volts. En anglais : multimeter. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite à partir de laquelle quelque chose change : une alerte part, une pièce est acceptée ou refusée. <small class="source">Source : Larousse en ligne, « seuil », sens 4 — https://www.larousse.fr/dictionnaires/francais/seuil/72432</small></dd>
+  <dt>SysML</dt>
+  <dd>Des schémas que tous les ingénieurs lisent pareil. En anglais : Systems Modeling Language. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
 <section id="seance-s3">
- <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 9 mots</span></h2>
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 11 mots</span></h2>
  <dl>
   <dt>coefficient de sécurité</dt>
   <dd>Combien de fois la pièce tient la charge la plus lourde qu&#x27;elle portera : la limite élastique divisée par la contrainte. Le cahier des charges du club demande 3 ou plus. En anglais : safety factor. <small class="source">Source : activité 2 bis de la séquence (le cahier des charges de la console)</small></dd>
@@ -1351,8 +1407,19 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dd>L&#x27;unité de la contrainte, notée MPa : un mégapascal, c&#x27;est un newton sur chaque millimètre carré. Le newton mesure une force ; 1 kilogramme pèse environ 10 newtons. <small class="source">Source : activité 2 bis de la séquence ; Système international d&#x27;unités</small></dd>
   <dt>palier</dt>
   <dd>Une étape d&#x27;un essai : on ajoute une charge fixée à l&#x27;avance, on attend, on mesure, puis on passe au palier suivant. En anglais : load step. <small class="source">Source : activité 2 ter de la séquence (l&#x27;essai réel de la console) ; le modèle _generation/console_jardiniere.py</small></dd>
+  <dt>paramétrer</dt>
+  <dd>Régler une simulation, puis la lancer. En anglais : to set up. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
   <dt>porte-à-faux</dt>
   <dd>La partie d&#x27;une pièce qui avance dans le vide, sans appui dessous : ici, les 150 millimètres de la console qui dépassent du montant. En anglais : overhang. <small class="source">Source : activité 2 ter de la séquence (l&#x27;essai réel de la console) ; le modèle _generation/console_jardiniere.py</small></dd>
+  <dt>simulation</dt>
+  <dd>Un essai joué par un logiciel. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <dl>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
  </dl>
 </section>
 <section>
@@ -1360,16 +1427,16 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  <dl>
   <dt>Un attendu utilisable</dt>
   <dd>Un attendu : une action, une durée, un nombre, une unité.</dd>
+  <dt>La charge d&#x27;une console</dt>
+  <dd>Charge d&#x27;une console = cas le plus lourd ÷ nombre de consoles.</dd>
   <dt>Conforme malgré un écart</dt>
   <dd>On juge sur l&#x27;attendu écrit, pas sur celui qu&#x27;on aurait voulu.</dd>
-  <dt>La conformité</dt>
-  <dd>La conformité : l&#x27;observé respecte le critère d&#x27;acceptation écrit d&#x27;avance. Égalité, borne, tolérance — trois écritures, à ne pas confondre.</dd>
-  <dt>Le diagramme de validation</dt>
-  <dd>Attendu → essai → observé → comparaison.</dd>
-  <dt>Le prototype</dt>
-  <dd>Le prototype existe pour révéler les défauts avant la fabrication. Quand il passe, regarde de combien.</dd>
-  <dt>Quatre tests, pas un</dt>
-  <dd>Autant de tests que de contraintes réelles — et un essai non conforme se refait avant d&#x27;être cru.</dd>
+  <dt>Lire le coefficient k</dt>
+  <dd>k ≥ 1 : elle tient. k ≥ 3 : elle respecte le cahier des charges.</dd>
+  <dt>La plus petite épaisseur validée</dt>
+  <dd>On retient la plus petite valeur qui respecte le cahier des charges, pas la plus grande.</dd>
+  <dt>Un seul réglage à la fois</dt>
+  <dd>Un réglage à la fois : sinon, on ne sait pas ce qui a changé le résultat.</dd>
   <dt>Le test que le prototype rate</dt>
   <dd>Un seul test raté suffit à interdire la généralisation.</dd>
   <dt>La trace de la simulation</dt>

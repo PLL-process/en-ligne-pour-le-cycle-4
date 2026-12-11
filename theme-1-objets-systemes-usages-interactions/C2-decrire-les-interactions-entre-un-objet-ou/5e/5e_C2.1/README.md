@@ -3,14 +3,15 @@
 Premier lot du **C2**. Il achève une séquence qui n'existait qu'à l'état de plan rédigé en HTML, et
 répare au passage un lien cassé du Thème 1 : la page pointait depuis des mois vers un QCM absent.
 
-➡ **[Séquence complète](sequence_5e_C2_shenzhen_station_velos.html)** — 4 séances de 55 min. Une
+➡ **[Séquence complète](sequence_5e_C2_shenzhen_station_velos.html)** — 6 séances de 55 min (la séance 2 puis la séance 1, trop chargées, ont été coupées en deux le 10/12/2026). Une
 station de vélos fonctionne mal alors que **rien n'est cassé** : les bornes s'allument, les vélos
 roulent, le réseau répond. Le problème n'est pas dans l'objet, il est dans ce qui l'entoure.
 
-Les quatre séances : **1. Le besoin : la bête à cornes** (à qui, sur quoi, dans quel but — la fonction
-d'usage ; ajoutée le 04/11/2026, à la demande de Pascal, pour exercer la bête à cornes avant les
-interacteurs) · **2. Recenser** les interacteurs, jusqu'au diagramme pieuvre du vélo-cargo · **3. Lire les
-formes** · **4. Comparer et transférer**, avec le bilan.
+Les six séances : **1. Le besoin : les trois questions** (billet d'entrée, puis à qui, sur quoi, dans quel but ;
+ajoutée le 04/11/2026, à la demande de Pascal, pour exercer la bête à cornes avant les interacteurs) ·
+**2. Remplir la bête à cornes** (lire celle du vélo-cargo, remplir celle de la station, dessiner la sienne ; la fonction d'usage) ·
+**3. Recenser** les interacteurs, des quatre familles · **4. Le diagramme pieuvre** du vélo-cargo · **5. Lire les
+formes** · **6. Comparer et transférer**, avec le bilan.
 
 ➡ **[QCM d'entraînement](qcm_5e_C2_shenzhen_station_velos.html)** — 34 questions, dont 8 illustrées,
 chaque distracteur réfuté par une explication (les trois premières : la bête à cornes et la fonction d'usage).
@@ -50,7 +51,7 @@ changer d'interacteurs — un cyclone n'est pas une pluie forte.
 
 ## Les codes voisins
 
-- **5e_C2.2** est couvert par cette même séquence (séances 3 et 4) — voir le README pointeur du
+- **5e_C2.2** est couvert par cette même séquence (séances 5 et 6) — voir le README pointeur du
   dossier `5e_C2.2`.
 - **4e_C2** (décrire l'expérience de l'utilisateur, repérer les contraintes) et **3e_C2** restent à
   créer : cette séquence en pose l'objet-fil et la frontière.

@@ -145,6 +145,14 @@
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .feedback.mixte{background:rgba(255,214,102,.13);color:var(--warn)}
   img.figure{width:100%;max-width:860px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  /* Règle d'or n°308 (11/12/2026) : un bloc ne se dessine pas, il se capture. Les captures des paliers gardent,
+     sur un écran étroit, la taille de l'écran de Vittascience (le texte des blocs y fait environ 14 px) :
+     l'image défile dans son cadre, jamais la page. Sur un écran large, elle tient dans la colonne. */
+  .bloc-cadre{display:block;margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:#1e1e1e}
+  .bloc-cadre:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+  img.figure.bloc-capture{width:100%;max-width:var(--l,990px);height:auto;margin:0;border:0;border-radius:0;background:#1e1e1e}
+  @media(max-width:760px){img.figure.bloc-capture{width:var(--l,990px);max-width:none}}
+  @media print{.bloc-cadre{overflow:visible;border:0}img.figure.bloc-capture{max-width:100%}}
   /* Règle d'or n°117 — alt court, description détaillée dépliable à côté */
   .description-image{max-width:860px;margin:-4px auto 14px;font-size:.94em}
   /* Les trois niveaux mesure / vigilance / alerte — trois cartes, pas un tableau :
@@ -1470,7 +1478,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1775,6 +1787,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2304,6 +2323,127 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- epingle-contexte : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C8.3":{"k":{"e":"La validation des performances d’un OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les paramètres et les grandeurs mesurées, associés à un protocole ;","Les exigences, les contraintes issues des normes ou d’un cahier des charges."]},"t":"Proposer un protocole de test pour valider le comportement et les performances d’un objet technique.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"3e_C9.2":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine.","n":"3e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2438,10 +2578,15 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Objectif :</b> programmer l'acquittement (palier 4) et comprendre la notion d'événement « le niveau vient de changer ».</div>
       <div><b>Compétence :</b> 3e_C9.2 — l'interaction entre un humain et une machine, au cœur du programme.</div>
       <div><b>Production attendue :</b> palier 4 ajouté au programme + les 2 expériences d'acquittement tracées au banc.</div>
-      <div><b>Ressources :</b> la planche du palier 4 + le chronogramme + le banc d'essai.</div>
+      <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
     <div class="consigne"><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
-    <img class="figure" src="Images/blocs_palier4_acquitter.svg" alt="Reconstitution schématique du palier 4 : un bloc si le bouton D2 est appuyé range vrai dans alarmeAcquittee ; un bloc si niveauAlerte est différent de niveauPrecedent range faux dans alarmeAcquittee ; le buzzer D5 sonne si le niveau vaut 3 (ouragan majeur) et que l'alarme n'est pas acquittée ; enfin niveauPrecedent mémorise niveauAlerte ; à droite les trois constats attendus : le buzzer sonne, l'appui le coupe, une nouvelle alerte le fait repartir">
+    <figure style="margin:1rem 0">
+      <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
+        <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">
+      </div>
+      <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 4, tel que Vittascience l'affiche.</b> Quatre gestes, dans cet ordre : <br>① <b>écouter l'humain</b> — le bouton D2 range <code>vrai</code> dans <code>alarmeAcquittee</code> ; <br>② <b>détecter l'événement</b> « le niveau vient de changer » — il y range <code>faux</code> : l'alarme repart ; <br>③ <b>commander le buzzer</b> — il sonne au niveau 3, tant que personne n'a acquitté ; <br>④ <b>mémoriser</b> le niveau pour le tour suivant. <br>Deux retouches au palier 3 : chaque branche range son numéro dans <code>niveauAlerte</code>, et le bloc du buzzer <b>sort des quatre modes</b> — c'est la boucle qui le commande maintenant, à un seul endroit.</figcaption>
+    </figure>
     <div class="exo">
       <p><b>🧪 Les deux expériences au banc d'essai</b> (elles sont tracées ✔) : ① monte le vent au-dessus de 178, laisse sonner, puis <b>ACQUITTE</b> — le son se tait, l'écran reste rouge ; ② redescends sous 178 (à 177 km/h par exemple : la station repasse en ouragan), puis remonte à 178 ou plus — le buzzer <b>repart tout seul</b>.</p>
       <h4>Lire le chronogramme</h4>
@@ -2634,9 +2779,9 @@ vent(km/h)=186  niveau=3</pre>
       <div class="feedback" id="fb5" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relie chaque extrait au palier qui l'a construit : extrait 2 = paliers 1 et 2. <br>Pour d) : la colonne « vent » monte normalement — quelle colonne se comporte mal, et quel morceau du programme la fabrique ?</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>La vitesse affichée (58 → 186) prouve que capteur + CAN + conversion marchent. <br>Le niveau reste à 0 sur TOUTE la plage 63-117, là où il devrait valoir 1 : c'est la DÉCISION qui rate. <br>Et comme 131 donne bien niveau 2 et 186 niveau 3, les tests « ≥ 118 » et « ≥ 178 » existent et fonctionnent : le défaut est isolé sur le test « ≥ 63 » — faux, ou absent. <br><b>Trois lignes de trace ont suffi à innocenter tout le reste de la chaîne.</b></p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>La vitesse affichée (58 → 186) prouve que capteur + <abbr class="sigle" title="convertisseur analogique-numérique : il transforme une tension en nombre" tabindex="0">CAN</abbr> + conversion marchent. <br>Le niveau reste à 0 sur TOUTE la plage 63-117, là où il devrait valoir 1 : c'est la DÉCISION qui rate. <br>Et comme 131 donne bien niveau 2 et 186 niveau 3, les tests « ≥ 118 » et « ≥ 178 » existent et fonctionnent : le défaut est isolé sur le test « ≥ 63 » — faux, ou absent. <br><b>Trois lignes de trace ont suffi à innocenter tout le reste de la chaîne.</b></p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
-      <p><b>Q1 :</b> <code>const</code> = valeur que le programme s'interdit de modifier : les seuils viennent du cahier des charges, pas de l'exécution. <br><b>Q2 :</b> le calcul de conversion du palier 1 — <code>× 250 ÷ 1023</code> dans les blocs Vittascience, <code>map()</code> côté C++, « réétalonner » dans ArduBlock : trois écritures, une seule idée, la proportionnalité. <br><b>Q3 :</b> le SINON SI — testé seulement si le premier SI a dit non. <br><b>Q4 :</b> lisibilité + un seul endroit à tester et corriger : c'est la <b>structuration en sous-programmes</b> exigée en 3e. <br><b>Q5 :</b> un seuil mal réglé (<code>seuilJaune</code>, <code>seuilOrange</code> ou <code>seuilRouge</code>) ou un SINON SI absent.</p>
+      <p><b>Q1 :</b> <code>const</code> = valeur que le programme s'interdit de modifier : les seuils viennent du cahier des charges, pas de l'exécution. <br><b>Q2 :</b> le calcul de conversion du palier 1 — <code>× 250 ÷ 1023</code> dans les blocs Vittascience, <code>map()</code> côté C++, « réétalonner » dans ArduBlock : trois écritures, une seule idée, la proportionnalité. <br><b>Q3 :</b> le SINON SI — testé seulement si le premier SI a dit non. <br><b>Q4 :</b> lisibilité + un seul endroit à tester et corriger : c'est la <b>structuration en sous-programmes</b> exigée en 3e. <br><b>Q5 :</b> <code>seuilJaune</code> mal réglé (par exemple 118 au lieu de 63) ou son SINON SI absent.</p>
       <p><b>Justification attendue :</b><br>la trace prouve que la vitesse monte correctement (58, 71, 95, 112, 131, puis 186)&nbsp;: capteur, CAN et conversion fonctionnent. <br>La panne apparaît entre la vitesse et le NIVEAU : c'est la décision. <br>Et puisque 131 déclenche le niveau 2 et 186 le niveau 3, les tests ≥ 118 et ≥ 178 marchent.<br>Le défaut est donc dans le test ≥ 63 — le plus probable étant que <code>seuilJaune</code> ait été réglé à 118 par recopie, ou que sa branche SINON SI ait été supprimée.</p>
       <p><b>La réparation, dans le code.</b> <br>Dans tes blocs, c'est la variable <code>seuilJaune</code>&nbsp;; dans le C++, la constante <code>SEUIL_JAUNE</code>. <br>Si le seuil a été recopié de travers&nbsp;:</p>
 <pre class="code" data-code-colore="arduino">// leur station : le seuil jaune recopié sur le seuil orange
@@ -4498,7 +4643,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "119 et 120 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la flexibilité : l'écart que la mairie accepte", "pourquoi": "une fonction porte une désignation (un verbe à l'infinitif), un critère, un niveau et une flexibilité : ici, la flexibilité manque.", "ancre": "rp-act1", "lien": "la séance 1, du besoin aux deux chaînes"}, {"id": "rp2_2", "bon": "la seconde, car elle est chiffrée, donc testable", "pourquoi": "une exigence de performance est chiffrée, donc testable : « moins de 2 secondes ». L'autre dit ce que fait le système : c'est une exigence de comportement.", "ancre": "rp-act1", "lien": "la séance 1"}], "S3": [{"id": "rp3_1", "bon": "178 km/h, le plus haut", "pourquoi": "on teste le seuil le plus haut d'abord : sinon un vent de 200 km/h passe le test « > 63 » et s'arrête en tempête.", "ancre": "rp-act2", "lien": "la séance 2, l'algorigramme des quatre niveaux"}, {"id": "rp3_2", "bon": "une entrée : la décision d'un humain", "pourquoi": "l'interaction humain-machine ajoute une entrée d'un type nouveau : la décision d'un humain, à côté des grandeurs mesurées par les capteurs.", "ancre": "rp-act1", "lien": "la séance 1"}], "S4": [{"id": "rp4_1", "bon": "le losange", "pourquoi": "le losange porte la question, avec ses deux sorties OUI et NON ; le rectangle est un traitement, l'ovale le début ou la fin, la flèche qui remonte une boucle.", "ancre": "rp-act2", "lien": "la séance 2 et ses symboles"}, {"id": "rp4_2", "bon": "tu convertis, pour que mesure et seuils soient dans la même unité", "pourquoi": "une seule échelle, une seule station : 40 m/s font 144 km/h. Comparé tel quel à 119, le 40 passerait sous le seuil de l'ouragan.", "ancre": "rp-act3", "lien": "la séance 3, lire le vent"}], "S5": [{"id": "rp5_1", "bon": "le rouge reste allumé : la station affiche deux niveaux à la fois", "pourquoi": "un mode doit imposer TOUTES les sorties : allumer l'orange ET éteindre les autres voyants.", "ancre": "rp-act4", "lien": "la séance 4, alerter"}, {"id": "rp5_2", "bon": "pour qu'on les retrouve et qu'on les règle à un seul endroit", "pourquoi": "un seuil dans une variable se retrouve et se règle à un seul endroit ; caché dans un test, il faut le chercher partout.", "ancre": "rp-act4", "lien": "la séance 4"}], "S6": [{"id": "rp6_1", "bon": "l'instant du passage de tempête à ouragan, à 14 h 02", "pourquoi": "l'état dure ; l'événement est l'instant du changement : on le détecte en comparant le niveau au niveau précédent.", "ancre": "rp-act5", "lien": "la séance 5, acquitter l'alarme"}, {"id": "rp6_2", "bon": "un booléen-mémoire, vrai tant que l'alarme est acquittée", "pourquoi": "un booléen-mémoire (alarmeAcquittee) retient la décision du gardien ; un changement de niveau le remet à faux.", "ancre": "rp-act5", "lien": "la séance 5"}], "S7": [{"id": "rp7_1", "bon": "l'affichage, après le niveau", "pourquoi": "la trace innocente la chaîne tronçon par tronçon : la mesure et le niveau sont bons, il reste l'affichage.", "ancre": "rp-act6", "lien": "la séance 6, diagnostiquer une panne"}, {"id": "rp7_2", "bon": "if / else if / else", "pourquoi": "« si / sinon si / sinon » se traduit if / else if / else ; map() convertit une échelle, afficherEtat() est un sous-programme.", "ancre": "rp-act6", "lien": "la séance 6, lire le C++"}], "S8": [{"id": "rp8_1", "bon": "117 et 118 km/h, avec le niveau attendu pour chacun", "pourquoi": "les cas limites se placent de part et d'autre de la frontière, chacun avec son résultat attendu écrit AVANT l'essai.", "ancre": "rp-act7", "lien": "la séance 7, rédiger le protocole"}, {"id": "rp8_2", "bon": "reprendre : le niveau a monté, c'est un nouvel événement", "pourquoi": "l'acquittement vaut pour un niveau : quand le niveau change, c'est un nouvel événement, et l'alarme revient.", "ancre": "rp-act5", "lien": "la séance 5"}], "_page": "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){
@@ -4764,5 +4909,26 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<!-- Les liens directs vers les schémas sont relus une fois l’onglet restauré par la page. -->
+<script>
+window.addEventListener("load", () => requestAnimationFrame(() => {
+  if (!document.body.classList.contains("ms")) return;
+  const dessins = new Map(Object.entries({"a2_q5":"#act2 img[data-cle=\"385\"]","lecture-algorigramme-detail":"#act2 img[data-cle=\"385\"]"}));
+  let ancre; try { ancre = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
+  const dessin = dessins.get(ancre);
+  if (!dessin) return;
+  const figure = document.querySelector(dessin);
+  if (!figure || figure.getClientRects().length) return;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  requestAnimationFrame(() => {
+    if (figure.getClientRects().length) {
+      const repere = document.getElementById(ancre);
+      const prochain = repere && repere.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING;
+      (prochain ? repere : figure).scrollIntoView({block:"start"});
+      window.scrollBy(0, -((document.querySelector(".ms-tete")?.getBoundingClientRect().height || 0) + 52));
+    }
+  });
+}));
+</script>
 </body>
 </html>

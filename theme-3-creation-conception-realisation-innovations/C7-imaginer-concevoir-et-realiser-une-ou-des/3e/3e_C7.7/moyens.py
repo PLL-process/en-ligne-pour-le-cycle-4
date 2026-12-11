@@ -35,7 +35,8 @@ Usage : python3 moyens.py    (affiche les tables des deux lots)
 # surplomb   : angle maximal d'une surface en surplomb, ° (None = sans objet)
 # res_z      : plus petit détail tenu dans l'épaisseur, mm
 # tol        : tolérance courante sur une cote, mm
-# min_piece  : temps machine par pièce, minutes
+# min_piece  : temps machine par pièce, minutes — pour une PETITE pièce (le support de 60 × 40 mm) ;
+#              une pièce bien plus grosse porte son propre temps (PIECES[...]["min_piece"])
 # prep       : temps de préparation, une fois pour tout le lot, minutes
 # empreinte  : ce que le moyen change dans le dessin, toujours, sans le dire
 MOYENS = {
@@ -141,7 +142,7 @@ PIECES = {
         traits=[
             ("epaisseur", "Paroi étanche de 2,9 mm", 2.9,
              "l'épaisseur calculée en 3e_C7.3 : e = 3,00 × racine(50 ÷ 53) pour le PETG"),
-            ("surplomb", "Casquette anti-pluie inclinée à 70°", 70.0,
+            ("surplomb", "Casquette anti-pluie inclinée à 70° de la verticale", 70.0,
              "elle écarte l'eau du joint : c'est une fonction, pas une décoration"),
             ("res_z", "Rainure de joint de 0,3 mm de profondeur", 0.3,
              "le joint torique doit se loger et rester en place"),
@@ -152,7 +153,12 @@ PIECES = {
         ],
         quantites=[(1, "le prototype de la station"),
                    (12, "une station par bâtiment, en série")],
-        temps_dispo=180),
+        # Le boîtier n'est pas le support : 0,123 m² de paroi × 2,9 mm ≈ 357 cm³ de PETG, soit ≈ 455 g (3e_C7.3).
+        # Une buse de 0,4 mm en couches de 0,2 mm dépose de l'ordre de 15 à 18 cm³ par heure : une VINGTAINE
+        # D'HEURES par boîtier, pas 40 minutes (audit du 10/12/2026, constat C13). Ordre de grandeur, pas une
+        # fiche constructeur. Le temps disponible suit : une journée et une nuit de machine par semaine.
+        min_piece={"impression": 1200},
+        temps_dispo=1440),
 }
 
 #: Les corrections possibles du DESSIN — trait → (nouvelle valeur, geste, effet).
@@ -236,10 +242,15 @@ def verdict(cle_moyen, cle_piece, traits=None):
     return (not rates), rates
 
 
-def temps(cle_moyen, n):
+def min_piece(cle_moyen, cle_piece=None):
+    """Temps machine d'UNE pièce, en minutes : celui du moyen, sauf si la pièce porte le sien."""
+    propre = PIECES[cle_piece].get("min_piece", {}) if cle_piece else {}
+    return propre.get(cle_moyen, MOYENS[cle_moyen]["min_piece"])
+
+
+def temps(cle_moyen, n, cle_piece=None):
     """Temps total pour n pièces : préparation + n × temps machine, en minutes."""
-    m = MOYENS[cle_moyen]
-    return m["prep"] + n * m["min_piece"]
+    return MOYENS[cle_moyen]["prep"] + n * min_piece(cle_moyen, cle_piece)
 
 
 def duree_txt(minutes):
@@ -259,8 +270,8 @@ def table(cle_piece, traits=None):
             cle=cle, nom=MOYENS[cle]["nom"], retenu=ok, rates=rates,
             note=MOYENS[cle]["note"], empreinte=MOYENS[cle]["empreinte"],
             ne_sait_pas=MOYENS[cle]["ne_sait_pas"],
-            temps={n: temps(cle, n) for n, _ in p["quantites"]},
-            tient_delai={n: temps(cle, n) <= p["temps_dispo"] for n, _ in p["quantites"]}))
+            temps={n: temps(cle, n, cle_piece) for n, _ in p["quantites"]},
+            tient_delai={n: temps(cle, n, cle_piece) <= p["temps_dispo"] for n, _ in p["quantites"]}))
     return lignes
 
 

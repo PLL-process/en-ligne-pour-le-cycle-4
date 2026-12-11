@@ -43,6 +43,21 @@ S1 : fonctions/solutions sur l'objet réel + matériaux et critères de choix (a
 
 > **30/10/2026 — en séance 2, les deux chaînes s'animent.** À la place du schéma fixe, une animation pas à pas (9 étapes, voix de synthèse) déroule une journée du lampadaire : le jour, le panneau convertit et la batterie stocke ; le soir, le capteur de luminosité acquiert (de 80 lux à 10 lux) ; un passant, le détecteur acquiert ; **prédiction** « Que va faire la carte ? » (veille / pleine puissance / le détecteur allume) ; la carte traite (« si nuit et passage : allumer », la nuit sous 30 lux) ; l'ordre descend ; l'interrupteur distribue ; la LED convertit — elle obéit, elle n'est pas dans la chaîne d'information ; « À toi » renvoie à l'activité 2. Sa dernière étape est le schéma complet, à la même place ; le schéma fixe reste en dessous, replié (à agrandir), et c'est lui qui s'imprime. « Regarder » s'arrête à la prédiction tant que l'élève n'a pas choisi ; « Suivant » ne bloque pas. Usage conseillé : projetée en ouverture de séance 2, l'étape 4 votée à main levée.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Mener la sortie sur le parking (ou projeter les photos) ; recueillir fonctions et solutions ; animer la correction de l'act. 1. | Le tableau fonctions ↔ solutions ↔ matériaux du lampadaire. |
+| S2 | Projeter l'animation des deux chaînes et faire voter la prédiction de l'étape 4 à main levée ; circuler sur l'act. 2. | La chaîne d'énergie complétée, avec la nature de l'énergie à chaque étape. |
+| S3 | Faire la démonstration du simulateur puis exiger les trois situations réellement observées (jour / nuit / nuit + passage — le verrou le vérifie) ; circuler sur l'act. 3. | La chaîne d'information et la règle de décision (« si nuit ET passage : pleine puissance »). |
+| S4 | Cadrer les descripteurs ; faire lire la table des 6 lampadaires POUR AGIR (lequel dépanner en premier, pourquoi). | Le tableau descripteurs / types / formats des lampadaires de la mairie. |
+| S5 | Animer le jeu du courrier débranché : distribuer les enveloppes, provoquer le doublon et l'enveloppe sans nom ; circuler sur l'act. 5. | Le schéma du réseau local en étoile et la règle d'identification des terminaux. |
+| S6 | Accompagner le FAST (act. 7) ; laisser le réinvestissement sonnette SANS modèle et observer ; animer la synthèse, le bilan, lancer le QCM. | Le FAST complété et les deux chaînes de la sonnette connectée (transfert). |
+
 ## Outils, versions, sécurité
 
 Simulateur de lampadaire intégré à la page (curseur de luminosité, bouton passage, états éteint/veille/pleine puissance) — aucune donnée envoyée, fonctionne hors ligne. Versions : 🅰 sortie sur le parking + maquette Grove (capteur lumière, PIR, LED — **très basse tension uniquement**) ; 🅱 simulateur dans la page ; 🅲 fiches papier + jeu du courrier avec enveloppes réelles.

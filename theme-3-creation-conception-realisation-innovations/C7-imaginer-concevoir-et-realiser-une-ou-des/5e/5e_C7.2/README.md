@@ -36,8 +36,9 @@ vraie calotte — puis décide si l'amélioration vaut d'être répétée vingt 
 
 Retenue : **Ø20**, soit un creux de **Ø10,54** — 0,54 mm de plus que les
 Ø10 d'aujourd'hui. Le dé garde son allure ; il ne gagne que la douceur du fond. Et la
-calotte retire **43 % de matière en moins** que le cylindre, parce qu'elle se referme
-vers le bas.
+calotte retire **environ 40 % de matière en moins** que le creux d'aujourd'hui (67,2 mm³ contre
+≈ 111 mm³, congé de 1 mm du fond compris ; 43 % de moins qu'un cylindre à fond plat de
+117,8 mm³), parce qu'elle se referme vers le bas.
 
 ## Codes travaillés
 

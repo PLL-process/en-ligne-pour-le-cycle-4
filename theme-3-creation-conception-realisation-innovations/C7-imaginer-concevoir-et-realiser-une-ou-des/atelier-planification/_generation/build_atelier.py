@@ -136,7 +136,7 @@ IMPRESSION = {
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .filet{opacity:1!important}
-  #a1_taches,#be_1,#be_2,#be_3,#exp_bandes,#exp_gp,#gp_1,#gp_2,#gp_3,#gp_4,#gp_5,#hyp1,#hyp2,#p5_1,#p5_2,#p5_3,#p5_4,#p5_bilan,#pos_1,#pos_2,#pos_3,.aide,.badge,.card,.card figure,.change,.correction,.defi,.legende-badges,.pourquoi,.tablewrap th,.voie{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+  #a1_5_1,#a1_5_2,#a1_5_3,#be_1,#be_2,#be_3,#exp_bandes,#exp_gp,#gp_1,#gp_2,#gp_3,#gp_4,#gp_5,#hyp1,#hyp2,#p5_1,#p5_2,#p5_3,#p5_4,#p5_bilan,#pos_1,#pos_2,#pos_3,.aide,.badge,.card,.card figure,.change,.correction,.defi,.legende-badges,.pourquoi,.tablewrap th,.voie{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
   .card b,.gantt b{color:#047fa0!important}
   .retenir,.retenir b{color:#048827!important}
   .card figcaption,.legende-badges,.legende-badges b,.voie h4{color:#0a1b3d!important}
@@ -153,7 +153,7 @@ IMPRESSION = {
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .filet{opacity:1!important}
-  #a1_taches,#be_1,#be_2,#be_3,#exp_bandes,#exp_gp,#gp_1,#gp_2,#gp_3,#gp_4,#gp_5,#hyp1,#hyp2,#p4_1,#p4_2,#p4_3,#p4_fin,#p4_para,#p4d_B,#p4d_C,#p4d_D,#p4d_E,#p4d_F,#p4d_G,#p4d_H,#pos_1,#pos_2,#pos_3,.aide,.badge,.card,.card figure,.change,.correction,.defi,.legende-badges,.pourquoi,.tablewrap th,.voie{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+  #a1_taches,#be_1,#be_2,#be_3,#exp_bandes,#exp_gp,#gp_1,#gp_2,#gp_3,#gp_4,#gp_5,#hyp1,#hyp2,#p4_1,#p4_2,#p4_3,#p4_fin,#p4_para,#p4a_B,#p4a_C,#p4a_D,#p4a_E,#p4a_F,#p4a_G,#p4a_H,#p4a_I,#p4d_B,#p4d_C,#p4d_D,#p4d_E,#p4d_F,#p4d_G,#p4d_H,#pos_1,#pos_2,#pos_3,.aide,.badge,.card,.card figure,.change,.correction,.defi,.legende-badges,.pourquoi,.tablewrap th,.voie{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
   .card b,.gantt b{color:#047fa0!important}
   .retenir,.retenir b{color:#048827!important}
   .card figcaption,.legende-badges,.legende-badges b,.voie h4{color:#0a1b3d!important}
@@ -191,14 +191,22 @@ def opts(values, vide="— choisir —"):
 
 def tableau_taches(p, colonnes=("id", "libelle", "duree", "ant")):
     """La table d'un projet, telle qu'elle est dans le CSV — jamais recopiée."""
-    entetes = {"id": "Tâche", "libelle": "Ce qu'il y a à faire", "duree": "Durée (séances)",
+    entetes = {"id": "Tâche", "libelle": "Ce qu'il y a à faire", "duree": "Séances",
                "ant": "Ne peut commencer qu'après", "debut": "Au plus tôt"}
+    # La lettre et le libellé partagent une cellule : à 390 px, quatre ou cinq colonnes
+    # poussaient la dernière hors de l'écran (capture du 10/12/2026).
+    fusion = "id" in colonnes and "libelle" in colonnes
+    if fusion:
+        colonnes = tuple(c for c in colonnes if c != "libelle")
     th = "".join("<th>%s</th>" % entetes[c] for c in colonnes)
     lignes = []
     for i in sorted(p["libelle"]):
         cel = []
         for c in colonnes:
-            if c == "id":
+            if c == "id" and fusion:
+                jal = " <span class=\"jalon\">◆ jalon</span>" if p["nature"][i] == "jalon" else ""
+                cel.append("<td><b>%s</b>&nbsp;· %s%s</td>" % (i, p["libelle"][i], jal))
+            elif c == "id":
                 cel.append("<td><b>%s</b></td>" % i)
             elif c == "libelle":
                 jal = " <span class=\"jalon\">◆ jalon</span>" if p["nature"][i] == "jalon" else ""
@@ -313,7 +321,7 @@ TETE = """<!DOCTYPE html>
 qui décide de la date de fin.</p>
 <div class="badges">
   <span class="badge niveau" title="Cet atelier sert aux trois niveaux du cycle 4, avec un parcours différent pour chacun.">5e &middot; 4e &middot; 3e</span>
-  <span class="badge code" title="Suivre (5e), organiser (4e) ou élaborer (3e) un processus de réalisation d'un objet avec des tâches identifiées.">C7.1</span>
+  <span class="badge code" title="Suivre (5e), organiser (4e) ou élaborer (3e) un processus de conception et de réalisation dans une durée, avec des tâches identifiées.">C7.1</span>
   <span class="badge theme" title="Thème 3 — Création, conception et réalisation d'innovations. Fil de l'année : New York.">Thème 3 &middot; New York</span>
   <span class="badge theme" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques.">D2 &middot; D3 &middot; D4</span>
   <span class="badge theme" title="Durée prévue : une séance de 55 minutes, à placer au lancement du projet.">1 séance de 55 min</span>
@@ -436,8 +444,45 @@ PM = """
   </details>
 </section>
 
+<!--ACT1-->
+</div>
+""" % {
+    "be1": opts(["c'est quelque chose d'important pour le projet",
+                 "on peut dire, à un instant donné, si elle est terminée ou non",
+                 "elle est écrite dans le cahier des charges",
+                 "elle est faite par une seule personne"]),
+    "be2": opts(["une tâche, puisque quelqu'un doit la faire",
+                 "un jalon : un point de contrôle, qui ne dure pas",
+                 "une contrainte d'antériorité",
+                 "une durée"]),
+    "be3": opts(["doivent quand même être faites l'une après l'autre",
+                 "peuvent avancer en même temps : c'est là qu'on gagne du temps",
+                 "sont forcément sur le chemin le plus long",
+                 "doivent être fusionnées en une seule tâche"]),
+}
+
+
+def seances(n):
+    """« 1 séance », « 3 séances » : jamais « séance(s) » sous les yeux de l'élève (audit du 10/12/2026)."""
+    return "%d séance%s" % (n, "" if n == 1 else "s")
+
+
+# ══════════════════════════════════════════════════════════════════════════
+# 3 bis. Activité 1 — les bandes de papier, AU VERBE DU NIVEAU (audit du 10/12/2026)
+# ══════════════════════════════════════════════════════════════════════════
+# L'activité était la même aux trois niveaux : l'élève de 5e découpait son propre
+# projet et estimait les durées, c'est-à-dire le geste de 3e. Désormais :
+#   5e SUIVRE    — met à plat le planning fourni (A–G) et y LIT trois dates ;
+#   4e ORGANISER — reçoit tâches et durées, trouve lui-même ce que chacune attend ;
+#   3e ÉLABORER  — ne reçoit que le besoin, écrit sa liste AVANT de voir celle d'une équipe.
+EXPB = opts(["— pas encore fait —",
+             "j'ai découpé mes bandes et je les ai collées sur la ligne de temps"],
+            vide="— où en es-tu ? —")
+NUM9 = [str(n) for n in range(1, 10)]
+
+A1_TETE = """
 <section class="card">
-  <h2>&#9986; Activité 1 — Le planning en bandes de papier <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
+  <h2>&#9986; Activité 1 — %(titre)s <span style="color:var(--sub);font-size:.8em">(~25 min)</span></h2>
   <p class="retenir">On ne commence pas par un logiciel. Un diagramme de planification, c'est
   d'abord <b>des longueurs qu'on peut comparer à l'œil</b>. Une bande deux fois plus longue, c'est
   une tâche deux fois plus longue&nbsp;: rien à expliquer, ça se voit.</p>
@@ -445,36 +490,178 @@ PM = """
   <p>Une feuille A4, une règle, des ciseaux, et du ruban adhésif ou de la colle. Rien d'autre.
   Aucun branchement, aucune alimentation&nbsp;: cette activité ne présente aucun risque
   électrique.</p>
+  %(projet)s
   <h3>Ce que tu fais, dans l'ordre</h3>
-  <ol>
-    <li>Prends <b>ton</b> projet de l'année — celui de ta classe, pas un exemple. Écris la liste
-    de ce qu'il y a à faire.</li>
-    <li>Garde uniquement ce dont tu peux dire <b>« c'est fini »</b>. Le reste, tu le reformules ou
-    tu le jettes.</li>
-    <li>Donne à chaque tâche une <b>durée en séances</b>. Tu ne la connais pas&nbsp;: tu
-    l'<b>estimes</b>. C'est normal, et c'est le métier.</li>
-    <li>Découpe une <b>bande de papier par tâche</b>&nbsp;: <b>2 cm par séance</b>. Une tâche de
-    3 séances fait 6 cm.</li>
-    <li>Trace sur une feuille une ligne de temps graduée en séances, une graduation tous les 2 cm.</li>
-    <li>Colle les bandes, une par ligne, <b>en commençant chacune le plus tôt possible</b>&nbsp;:
-    juste après la fin de la dernière tâche qu'elle doit attendre.</li>
-    <li>Ajoute un <b>losange</b> à la fin, sans longueur&nbsp;: c'est ton jalon.</li>
-  </ol>
+  <ol>%(etapes)s</ol>
   <div class="q"><label for="exp_bandes">Quand tes bandes sont collées, coche&nbsp;:</label>
     <select id="exp_bandes" data-exp="bandes">%(expb)s</select></div>
   <p class="saved-note">Ce choix ne se devine pas depuis la page&nbsp;: c'est toi qui sais si tu
   as découpé. Le vérificateur, lui, refusera de valider tant que ce n'est pas fait.</p>
+"""
 
+A1_PIED = """
+  <p class="retenir"><b>À retenir.</b> Une tâche&nbsp;: on peut dire si elle est finie. Une
+  durée&nbsp;: un nombre de séances. Une contrainte d'antériorité&nbsp;: B attend A.
+  Un jalon&nbsp;: un point de contrôle sans durée. Deux tâches sans lien&nbsp;: elles avancent
+  ensemble.</p>
+  <p class="saved-note"><b>Critère de réussite&nbsp;:</b> %(critere)s</p>
+</section>
+"""
+
+# Une forme d'exemple prise HORS des trois projets : un exemple tiré du jardin ou du
+# capteur donnerait une ligne de la réponse.
+A1_ECRIT = """
   <h3>Ce que tu écris ensuite</h3>
-  <p>Recopie ci-dessous <b>trois tâches</b> de ton projet, une par ligne, avec leur durée en
-  séances et ce qu'elles doivent attendre. Puis, en <b>quatrième ligne</b>, écris ton
-  <b>jalon</b>.</p>
-  <p class="saved-note">Un exemple de forme, pour que ce soit lisible&nbsp;:<br>
-  <code>Câbler le capteur — 2 séances — après : choisir les grandeurs</code></p>
-  <textarea id="a1_taches" style="min-height:130px" aria-label="Trois tâches de ton projet avec leur durée et ce qu'elles doivent attendre, puis ton jalon"></textarea>
+  <p>%(consigne)s</p>
+  <p class="saved-note">Un exemple de forme, pris hors du projet, pour que ce soit lisible&nbsp;:<br>
+  <code>Peindre le support — 1 séance — après : poncer le support</code></p>
+  <textarea id="a1_taches" style="min-height:130px" aria-label="%(aria)s"></textarea>
   <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
   <button class="btn small" data-check="1">Vérifier mes tâches</button>
   <p class="feedback" id="fb1" role="status"></p>
+"""
+
+
+def _etapes(liste):
+    return "".join("\n    <li>%s</li>" % e for e in liste) + "\n  "
+
+
+def act1(niv):
+    if niv == "5e":
+        p = P5
+        jal = sorted(p["libelle"])[-1]
+        dd = p["debut_au_plus_tot"]["D"] + 1
+        fe = p["debut_au_plus_tot"]["E"] + p["duree_tache"]["E"]
+        attend_e = p["anteriorite"]["E"]
+        tard_e = max(attend_e, key=lambda i: p["fin_au_plus_tot"][i])
+        somme = sum(p["duree_tache"].values())
+        assert p["libelle"]["D"].startswith("Choisir le matériau") and p["libelle"]["E"].startswith("Fabriquer"), \
+            "les questions de l'activité 1 (5e) nomment D et E : le CSV a changé"
+        tete = A1_TETE % {
+            "titre": "Le planning à plat, en bandes de papier",
+            "projet": ("<h3>Le planning que tu mets à plat</h3>\n  <p>C'est celui de l'indicateur de "
+                       "rangement du hall. Il est <b>déjà fait</b>&nbsp;: tu ne l'inventes pas, tu le "
+                       "<b>mets à plat</b> pour voir le projet d'un coup d'œil. C'est le premier geste "
+                       "de celui qui suit un projet.</p>\n  " + tableau_taches(p)),
+            "etapes": _etapes([
+                "Découpe <b>une bande de papier par tâche</b>&nbsp;: <b>2 cm par séance</b>. Une "
+                "tâche de 2 séances fait 4 cm. Écris sa lettre dessus.",
+                "Trace sur une feuille une ligne de temps graduée en séances, une graduation tous "
+                "les 2 cm.",
+                "Colle les bandes, une par ligne, <b>en commençant chacune le plus tôt possible</b>"
+                "&nbsp;: juste après la fin de la <b>dernière</b> tâche qu'elle doit attendre "
+                "(colonne « Ne peut commencer qu'après »).",
+                "Ajoute un <b>losange</b> à la fin, sans longueur&nbsp;: c'est le jalon <b>%s</b>." % jal]),
+            "expb": EXPB}
+        lecture = """
+  <h3>Ce que tu lis sur ta frise</h3>
+  <p>Ta frise est collée&nbsp;: elle répond seule à ces trois questions. Lis-la, ne calcule pas.</p>
+  <div class="q"><label for="a1_5_1">En quelle séance la tâche <b>D</b> (choisir le matériau)
+  commence-t-elle&nbsp;?</label><select id="a1_5_1">%(n)s</select></div>
+  <div class="q"><label for="a1_5_2">En quelle séance la tâche <b>E</b> (fabriquer le support)
+  se termine-t-elle&nbsp;?</label><select id="a1_5_2">%(n)s</select></div>
+  <div class="q"><label for="a1_5_3">À la fin de quelle séance le jalon <b>%(jal)s</b>
+  tombe-t-il&nbsp;?</label><select id="a1_5_3">%(n)s</select></div>
+  <button class="btn small" data-check="1">Vérifier ma frise</button>
+  <p class="feedback" id="fb1" role="status"></p>
+  <details class="correction"><summary>&#128269; La correction, et pourquoi elle est comme ça</summary>
+    <p><b>D commence en séance %(dd)d.</b> Elle n'attend que B, qui se termine avec la séance
+    %(fb)d. Sa bande se colle juste après.</p>
+    <p><b>E se termine en séance %(fe)d.</b> E attend <b>%(att_e)s</b>&nbsp;: sa bande commence
+    après la plus tardive des deux, <b>%(tard_e)s</b>, qui finit en séance %(f_tard)d. Elle dure
+    %(d_e)s&nbsp;: elle occupe donc les séances %(de)d et %(fe)d.</p>
+    <p><b>Le jalon %(jal)s tombe à la fin de la séance %(tot)d.</b> C'est la durée du projet.</p>
+    <p class="piege"><b>Piège classique.</b> Coller les bandes les unes au bout des autres, dans
+    l'ordre de la liste. D se retrouve alors après C, et le projet semble durer %(somme)s au lieu
+    de %(tot)d. Une bande ne suit pas celle du dessus&nbsp;: elle suit <b>ce qu'elle attend</b>.</p>
+  </details>
+""" % {"n": opts(NUM9), "jal": jal, "dd": dd, "fb": p["fin_au_plus_tot"]["B"], "fe": fe,
+       "att_e": " et ".join(attend_e), "tard_e": tard_e, "f_tard": p["fin_au_plus_tot"][tard_e],
+       "d_e": seances(p["duree_tache"]["E"]), "de": p["debut_au_plus_tot"]["E"] + 1,
+       "tot": p["duree_totale"], "somme": seances(somme)}
+        assert somme != p["duree_totale"], "le piège du 5e suppose somme ≠ durée"
+        return tete + lecture + A1_PIED % {"critere": "ta frise est collée, et les trois dates "
+                                           "que tu y lis sont celles du planning."}
+
+    if niv == "4e":
+        p = P4
+        jal = sorted(p["libelle"])[-1]
+        tete = A1_TETE % {
+            "titre": "Les tâches du jardin, en bandes de papier",
+            "projet": ("<h3>Les tâches que tu organises</h3>\n  <p>Ce sont celles du jardin connecté de "
+                       "Brooklyn. On te donne les tâches et leurs durées&nbsp;; <b>ce que chacune doit "
+                       "attendre, c'est toi qui le trouves</b>.</p>\n  "
+                       + tableau_taches(p, ("id", "libelle", "duree"))),
+            "etapes": _etapes([
+                "Découpe <b>une bande de papier par tâche</b>&nbsp;: <b>2 cm par séance</b>. Une "
+                "tâche de 3 séances fait 6 cm. Écris sa lettre dessus.",
+                "Pour chaque bande, demande-toi&nbsp;: <b>qu'est-ce qui doit être fini pour qu'on "
+                "puisse la faire&nbsp;?</b> Pas ce qui vient avant dans la liste&nbsp;: ce qui doit "
+                "exister.",
+                "Trace sur une feuille une ligne de temps graduée en séances, une graduation tous "
+                "les 2 cm.",
+                "Colle les bandes, une par ligne, <b>en commençant chacune le plus tôt possible</b>"
+                "&nbsp;: juste après la fin de la dernière tâche qu'elle doit attendre. Deux bandes "
+                "qui n'attendent pas la même chose peuvent se retrouver l'une au-dessus de l'autre.",
+                "Ajoute un <b>losange</b> à la fin, sans longueur&nbsp;: c'est le jalon <b>%s</b>." % jal]),
+            "expb": EXPB}
+        ecrit = A1_ECRIT % {
+            "consigne": "Recopie ci-dessous <b>trois tâches</b> du jardin, une par ligne, avec leur "
+                        "durée et <b>ce qu'elles doivent attendre</b>. Puis, en <b>quatrième ligne</b>, "
+                        "écris le <b>jalon</b>.",
+            "aria": "Trois tâches du jardin avec leur durée et ce qu'elles doivent attendre, puis le jalon"}
+        corr = """
+  <details class="correction"><summary>&#128269; La correction, et pourquoi elle est comme ça</summary>
+    <p><b>Ce qui était attendu.</b> Trois lignes du tableau, chacune avec sa durée et <b>ce
+    qu'elle attend</b>. Et une quatrième ligne pour le jalon <b>%(jal)s</b>&nbsp;: pas de durée,
+    un état atteint.</p>
+    <p><b>Ce qu'une tâche attend se trouve en se demandant ce qui doit exister avant.</b> On
+    n'assemble pas un support qui n'est pas fabriqué. On ne câble pas un capteur qu'on n'a pas
+    choisi. Les contraintes justes sont dans la correction de l'onglet 4e&nbsp;: tu les y
+    retrouveras, une par une.</p>
+    <p class="piege"><b>Piège classique.</b> Écrire pour chaque tâche « après&nbsp;: celle du
+    dessus ». La liste est rangée par lettres, pas par contraintes&nbsp;: deux tâches voisines
+    dans la liste peuvent très bien avancer en même temps.</p>
+    <p class="piege"><b>Deuxième piège.</b> Écrire « après&nbsp;: tout le reste » pour être
+    tranquille. Une tâche qui attend tout n'apprend rien&nbsp;: c'est en cherchant <b>ce qu'elle
+    attend vraiment</b> qu'on découvre ce qui pourrait avancer en parallèle.</p>
+  </details>
+""" % {"jal": jal}
+        return tete + ecrit + corr + A1_PIED % {"critere": "tes bandes sont collées, et chacune de "
+                                                "tes trois contraintes dit ce qui doit exister avant."}
+
+    # 3e — élaborer : seul le besoin est donné
+    tete = A1_TETE % {
+        "titre": "Ton planning, en bandes de papier",
+        "projet": ("<h3>Le besoin, et rien d'autre</h3>\n  <p class=\"retenir\">Dans la salle 214, "
+                   "à New York, on étouffe certains après-midi. Il faut <b>un capteur de confort</b>, "
+                   "dans un boîtier imprimé en 3D, qui mesure la salle et <b>signale quand elle devient "
+                   "inconfortable</b>.</p>\n  <p>Personne ne t'a écrit la liste des tâches&nbsp;: "
+                   "<b>c'est toi qui l'écris</b>. Tu as déjà élaboré ce planning à l'activité 6b de ta "
+                   "séquence&nbsp;? Reprends-le, et passe aux bandes. Une équipe a fait le même "
+                   "travail&nbsp;; tu compareras avec elle dans l'onglet 3e, <b>après</b>.</p>"),
+        "etapes": _etapes([
+            "Écris la liste de tout ce qu'il y a à faire, du besoin jusqu'au capteur qui "
+            "fonctionne dans la salle.",
+            "Garde uniquement ce dont tu peux dire <b>« c'est fini »</b>. Le reste, tu le "
+            "reformules ou tu le jettes.",
+            "Donne à chaque tâche une <b>durée en séances</b>. Tu ne la connais pas&nbsp;: tu "
+            "l'<b>estimes</b>. C'est normal, et c'est le métier.",
+            "Pour chaque tâche, écris ce qu'elle doit attendre&nbsp;: ce qui doit être fini pour "
+            "qu'on puisse la faire.",
+            "Découpe <b>une bande de papier par tâche</b>&nbsp;: <b>2 cm par séance</b>. Une tâche "
+            "de 3 séances fait 6 cm.",
+            "Trace sur une feuille une ligne de temps graduée en séances, une graduation tous les 2 cm.",
+            "Colle les bandes, une par ligne, <b>en commençant chacune le plus tôt possible</b>"
+            "&nbsp;: juste après la fin de la dernière tâche qu'elle doit attendre.",
+            "Ajoute un <b>losange</b> à la fin, sans longueur&nbsp;: c'est ton jalon."]),
+        "expb": EXPB}
+    ecrit = A1_ECRIT % {
+        "consigne": "Recopie ci-dessous <b>trois tâches</b> de ta liste, une par ligne, avec leur "
+                    "durée estimée et ce qu'elles doivent attendre. Puis, en <b>quatrième ligne</b>, "
+                    "écris ton <b>jalon</b>. Garde ta feuille&nbsp;: tu en as besoin dans l'onglet 3e.",
+        "aria": "Trois tâches de ta liste avec leur durée et ce qu'elles doivent attendre, puis ton jalon"}
+    corr = """
   <details class="correction"><summary>&#128269; La correction, et pourquoi elle est comme ça</summary>
     <p><b>Ce qui était attendu.</b> Trois lignes qui sont vraiment des tâches — un verbe d'action,
     et un état de fin qu'on pourrait constater — chacune avec un nombre de séances. Et une
@@ -491,31 +678,10 @@ PM = """
     Une tâche qui attend tout n'apprend rien&nbsp;: c'est en cherchant <b>ce qu'elle attend
     vraiment</b> qu'on découvre ce qui aurait pu avancer en parallèle.</p>
   </details>
-  <p class="retenir"><b>À retenir.</b> Une tâche&nbsp;: on peut dire si elle est finie. Une
-  durée&nbsp;: on l'estime, on ne la connaît pas. Une contrainte d'antériorité&nbsp;: B attend A.
-  Un jalon&nbsp;: un point de contrôle sans durée. Deux tâches sans lien&nbsp;: elles avancent
-  ensemble.</p>
-  <p class="saved-note"><b>Critère de réussite&nbsp;:</b> tes bandes sont collées, et tes trois
-  tâches pourraient être déclarées terminées par quelqu'un qui passerait dans la salle.</p>
-</section>
-</div>
-""" % {
-    "be1": opts(["c'est quelque chose d'important pour le projet",
-                 "on peut dire, à un instant donné, si elle est terminée ou non",
-                 "elle est écrite dans le cahier des charges",
-                 "elle est faite par une seule personne"]),
-    "be2": opts(["une tâche, puisque quelqu'un doit la faire",
-                 "un jalon : un point de contrôle, qui ne dure pas",
-                 "une contrainte d'antériorité",
-                 "une durée"]),
-    "be3": opts(["doivent quand même être faites l'une après l'autre",
-                 "peuvent avancer en même temps : c'est là qu'on gagne du temps",
-                 "sont forcément sur le chemin le plus long",
-                 "doivent être fusionnées en une seule tâche"]),
-    "expb": opts(["— pas encore fait —",
-                  "j'ai découpé mes bandes et je les ai collées sur la ligne de temps"],
-                 vide="— où en es-tu ? —"),
-}
+"""
+    return tete + ecrit + corr + A1_PIED % {"critere": "tes bandes sont collées, et tes trois "
+                                            "tâches pourraient être déclarées terminées par quelqu'un "
+                                            "qui passerait dans la salle."}
 
 # ══════════════════════════════════════════════════════════════════════════
 # 4. Parcours 5e — SUIVRE un planning déjà fait
@@ -612,6 +778,73 @@ P5_HTML = """
 # ══════════════════════════════════════════════════════════════════════════
 NUM = [str(n) for n in range(1, 13)]
 
+
+def ant_txt(liste):
+    """« A », « C et E », « C, D et E » : la forme d'une antériorité, dans le menu comme dans le corrigé."""
+    if not liste:
+        return "rien"
+    return liste[0] if len(liste) == 1 else ", ".join(liste[:-1]) + " et " + liste[-1]
+
+
+# 4e — la colonne des antériorités est À REMPLIR (audit du 10/12/2026 : elle était déjà
+# remplie, alors que la page dit qu'organiser, c'est l'établir). Les propositions de
+# chaque menu sont écrites ici, dans l'ordre d'affichage, la bonne à une place qui
+# varie ; la bonne est RELUE dans le corrigé calculé, jamais tapée (n°71). Les
+# intrus : la tâche du dessus (l'ordre de la liste pris pour un ordre), une
+# contrainte oubliée, une contrainte en trop.
+PROPOSITIONS4 = {
+    "B": ["C", "rien", "A", "D"],
+    "C": ["A", "B", "D", "E"],
+    "D": ["C", "A et B", "B", "A"],
+    "E": ["B", "D", "C et D", "C"],
+    "F": ["E", "D et E", "C et E", "C, D et E"],
+    "G": ["F", "D et F", "E et F", "C et F"],
+    "H": ["F et G", "D et G", "F", "G"],
+    "I": ["G et H", "H", "G", "F"],
+}
+# La raison physique de chaque contrainte, pour la correction. La clé « attend » est
+# comparée au corrigé calculé : si le CSV change, la génération s'arrête.
+RAISONS4 = {
+    "B": (["A"], "on choisit quoi mesurer une fois qu'on connaît les besoins en eau des plantes"),
+    "C": (["B"], "on ne câble qu'un capteur qu'on a choisi"),
+    "D": (["A"], "le programme ne demande que les besoins relevés&nbsp;: il s'écrit sans le capteur "
+                 "sous la main"),
+    "E": (["B"], "on fabrique le support du capteur choisi, pas d'un capteur quelconque"),
+    "F": (["C", "E"], "on n'assemble que ce qui existe&nbsp;: le capteur câblé <b>et</b> son support"),
+    "G": (["D", "F"], "on téléverse un programme écrit dans un montage assemblé&nbsp;: il faut les deux"),
+    "H": (["G"], "on ne teste que ce qui est téléversé et réglé"),
+    "I": (["H"], "le jardin ne s'arrose seul qu'une fois la semaine d'essai passée"),
+}
+for _i, (_att, _r) in RAISONS4.items():
+    if sorted(P4["anteriorite"][_i]) != sorted(_att):
+        raise SystemExit("RAISONS4[%s] ne dit plus ce que dit le corrigé calculé — arrêt." % _i)
+    _bonne = ant_txt(sorted(P4["anteriorite"][_i]))
+    _prop = PROPOSITIONS4[_i]
+    if _prop.count(_bonne) != 1 or len(set(_prop)) != len(_prop):
+        raise SystemExit("PROPOSITIONS4[%s] : la bonne réponse doit y être une fois, sans doublon." % _i)
+if sorted(PROPOSITIONS4) != sorted(i for i in P4["libelle"] if P4["anteriorite"][i]):
+    raise SystemExit("PROPOSITIONS4 ne couvre pas exactement les tâches qui attendent quelque chose.")
+
+
+def tableau_anteriorites(p, prefixe):
+    """La table du jardin, colonne des antériorités en menus — la ligne de départ sert d'exemple."""
+    # Trois colonnes, pas quatre : à 390 px, la colonne des menus sortait de l'écran
+    # (capture du 10/12/2026). La lettre et le libellé partagent la première cellule.
+    th = "<th>Tâche</th><th>Séances</th><th>Ne peut commencer qu'après</th>"
+    lignes = []
+    for i in sorted(p["libelle"]):
+        jal = " <span class=\"jalon\">◆ jalon</span>" if p["nature"][i] == "jalon" else ""
+        if not p["anteriorite"][i]:
+            cel = "<td>rien&nbsp;: c'est le début <i>(exemple)</i></td>"
+        else:
+            cel = ('<td><select id="%s_%s" style="width:100%%;min-width:6.5em" '
+                   'aria-label="Tâche %s : ne peut commencer qu\'après">%s</select></td>'
+                   % (prefixe, i, i, opts(PROPOSITIONS4[i], vide="— ? —")))
+        lignes.append("<tr><td><b>%s</b>&nbsp;· %s%s</td><td style=\"text-align:center\">%d</td>%s</tr>"
+                      % (i, p["libelle"][i], jal, p["duree_tache"][i], cel))
+    return ('<div class="tablewrap"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+            % (th, "".join(lignes)))
+
 P4_HTML = """
 <div class="seance-panel" id="p4" role="tabpanel" aria-labelledby="tab-p4">
 <section class="card">
@@ -619,18 +852,21 @@ P4_HTML = """
   <p>Cette fois, on te donne les tâches et leurs durées. On ne te donne <b>ni les dates, ni
   l'ordre</b>. Organiser, c'est établir ce que chaque tâche doit attendre, puis en déduire quand
   elle peut commencer.</p>
-  %(table)s
 
   <h3>a) Les contraintes d'antériorité, une par une</h3>
-  <p>La colonne « ne peut commencer qu'après » est déjà remplie&nbsp;: lis-la, elle est le cœur du
-  travail. Vérifie que tu la comprends.</p>
+  <p>La colonne « Ne peut commencer qu'après » est <b>vide</b>&nbsp;: c'est toi qui la remplis,
+  avec tes bandes de l'activité 1 sous les yeux. C'est le cœur du travail. La première ligne est
+  remplie pour l'exemple.</p>
+  <p>Pour chaque tâche, demande-toi ce qui doit être <b>fini</b> pour qu'on puisse la faire — pas
+  ce qui vient avant dans la liste.</p>
+  %(table)s
   <div class="q"><label for="p4_1">Combien de tâches ne dépendent de <b>rien</b>&nbsp;?</label>
     <select id="p4_1">%(q1)s</select></div>
   <div class="q"><label for="p4_2">Après la tâche <b>B</b>, deux tâches peuvent démarrer en même
   temps. Lesquelles&nbsp;?</label>
     <select id="p4_2">%(q2)s</select></div>
-  <div class="q"><label for="p4_3">La tâche <b>D</b> (écrire le programme) n'attend que
-  <b>A</b>. Que peut-on en conclure&nbsp;?</label>
+  <div class="q"><label for="p4_3">Regarde ce que la tâche <b>D</b> (écrire le programme)
+  attend. Que peut-on en conclure&nbsp;?</label>
     <select id="p4_3">%(q3)s</select></div>
 
   <h3>b) Les dates au plus tôt</h3>
@@ -650,6 +886,8 @@ P4_HTML = """
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>&#128269; La correction, et pourquoi elle est comme ça</summary>
+    <p><b>Les contraintes, une par une.</b></p>
+    <ul>%(corr_ant)s</ul>
     <p><b>Les dates au plus tôt.</b> %(corr_dates)s</p>
     <p><b>Comment on les trouve, sans logiciel&nbsp;:</b> on part du début, et pour chaque tâche on
     regarde <b>toutes</b> celles qu'elle attend&nbsp;; on prend celle qui finit <b>le plus tard</b>,
@@ -659,9 +897,9 @@ P4_HTML = """
     s'attendent pas&nbsp;: elles peuvent être menées ensemble. <b>D</b> (écrire le programme)
     n'attend que A&nbsp;: elle peut démarrer très tôt, pendant que les autres câblent. C'est
     exactement l'information qui manque à un groupe qui « se répartit le travail » au hasard.</p>
-    <p><b>Les marges.</b> Le calcul donne&nbsp;: %(marges)s. Une marge de +3 sur D veut dire que le
-    programme pourrait être écrit trois séances plus tard sans décaler la fin — donc que se
-    précipiter dessus ne rapporte rien.</p>
+    <p><b>Les marges.</b> Le calcul donne&nbsp;: %(marges)s. Une marge de +%(marge_d)d sur D veut dire
+    que le programme pourrait être écrit %(marge_d_txt)s plus tard sans décaler la fin — donc que
+    se précipiter dessus ne rapporte rien.</p>
     <p class="piege"><b>Piège classique.</b> Commencer une tâche « puisqu'on a le temps », sans
     regarder ce qu'elle attend. Assembler (F) avant que le support (E) soit fabriqué, ce n'est pas
     de l'avance&nbsp;: c'est du travail à refaire.</p>
@@ -700,7 +938,11 @@ _dates4 = ", ".join(("<b>%s</b> à la fin de la séance %d" % (i, P4["fin_au_plu
                      "<b>%s</b> en séance %d" % (i, P4["debut_au_plus_tot"][i] + 1))
                     for i in sorted(P4["libelle"]))
 P4_HTML = P4_HTML % {
-    "table": tableau_taches(P4),
+    "table": tableau_anteriorites(P4, "p4a"),
+    "corr_ant": "".join("<li><b>%s</b> attend <b>%s</b>&nbsp;: %s.</li>"
+                        % (i, ant_txt(RAISONS4[i][0]), RAISONS4[i][1]) for i in sorted(RAISONS4)),
+    "marge_d": P4["marges"]["D"],
+    "marge_d_txt": seances(P4["marges"]["D"]),
     "champs": champs_dates(P4, "p4d", sans=("A", sorted(P4["libelle"])[-1])),
     "jalon": sorted(P4["libelle"])[-1],
     "qfin": opts(NUM),
@@ -718,6 +960,21 @@ P4_HTML = P4_HTML % {
 # 6. Parcours 3e — ÉLABORER : rien n'est donné, et on cherche le chemin
 # ══════════════════════════════════════════════════════════════════════════
 _hors3 = sorted(i for i, m in P3["marges"].items() if m > 0)
+# Le menu de la durée : quatre nombres DIFFÉRENTS, rangés (le 15 sortait deux fois, audit
+# du 10/12/2026 : somme des durées = durée + 3 dans ce projet).
+_d3, _s3 = P3["duree_totale"], sum(P3["duree_tache"].values())
+_Q1_3E = []
+for _v in (_d3 - 2, _d3, _s3, _d3 + 1, _d3 + 3, _d3 - 1):
+    if str(_v) not in _Q1_3E and _v > 0:
+        _Q1_3E.append(str(_v))
+_Q1_3E = sorted(_Q1_3E[:4], key=int)
+assert str(_d3) in _Q1_3E and str(_s3) in _Q1_3E and len(_Q1_3E) == 4
+# La question de la somme ne dit plus que la somme est fausse (elle le disait, à côté du
+# menu de la durée) : « oui » est une proposition comme les autres.
+_Q2_3E = ["oui : la durée d'un projet est la somme des durées de toutes ses tâches",
+          "non : des tâches avancent en même temps, leurs durées ne s'additionnent pas",
+          "non : il manque des tâches dans le tableau, donc la vraie somme est plus grande",
+          "non : le jalon compte pour une séance, il faut l'ajouter à la somme"]
 
 P3_HTML = """
 <div class="seance-panel" id="p3" role="tabpanel" aria-labelledby="tab-p3">
@@ -726,15 +983,19 @@ P3_HTML = """
   <p>En 3e, on ne te donne plus le planning&nbsp;: tu l'<b>élabores</b>. Tu identifies les tâches,
   tu estimes les durées, tu poses les contraintes — et tu cherches la seule chose qui décide de la
   date de fin&nbsp;: <b>le chemin le plus long</b>.</p>
-  <p>Voici le projet tel qu'une équipe l'a écrit. C'est un vrai découpage de projet, avec ses
-  chevauchements.</p>
+  <p>Ta liste de l'activité 1 est écrite&nbsp;? Compare-la maintenant avec celle d'une équipe qui
+  a eu le même besoin. Ce n'est pas « la » bonne liste&nbsp;: c'est un vrai découpage, avec ses
+  chevauchements. Repère les tâches que tu avais oubliées, et celles que tu as découpées
+  autrement.</p>
+  <details class="aide liste-equipe"><summary>&#128203; Ma liste est écrite&nbsp;: j'ouvre celle de l'équipe</summary>
   %(table)s
+  </details>
 
   <h3>a) La durée totale, et pourquoi</h3>
   <div class="q"><label for="p3_1">Combien de séances dure ce projet&nbsp;?</label>
     <select id="p3_1">%(q1)s</select></div>
-  <div class="q"><label for="p3_2">Additionne toutes les durées du tableau. Tu trouves
-  <b>%(somme)d</b>. Pourquoi le projet ne dure-t-il pas %(somme)d séances&nbsp;?</label>
+  <div class="q"><label for="p3_2">Additionne toutes les durées du tableau&nbsp;: tu trouves
+  <b>%(somme)d</b>. Le projet dure-t-il %(somme)d séances&nbsp;?</label>
     <select id="p3_2">%(q2)s</select></div>
 
   <h3>b) Le chemin le plus long</h3>
@@ -804,12 +1065,8 @@ P3_HTML = """
     "hors": " et ".join(_hors3),
     "hors1": _hors3[0],
     "critique1": P3["chemin"][3],
-    "q1": opts([str(P3["duree_totale"] - 2), str(P3["duree_totale"]),
-                str(sum(P3["duree_tache"].values())), str(P3["duree_totale"] + 3)]),
-    "q2": opts(["parce que certaines tâches avancent en même temps",
-                "parce qu'on a oublié des tâches",
-                "parce que le jalon ne compte pas",
-                "parce qu'une séance dure moins d'une heure"]),
+    "q1": opts(_Q1_3E),
+    "q2": opts(_Q2_3E),
     "q3": opts([" → ".join(P3["chemin"]),
                 " → ".join([i for i in sorted(P3["libelle"])]),
                 " → ".join(["A", "B", "G", "H", "I", "J", "K"]),
@@ -1040,8 +1297,8 @@ BAS_T = """
   chemin parcouru.</p>
   <textarea id="hyp2" style="min-height:90px" aria-label="Ta réponse corrigée après l'atelier"></textarea>
   <h3>Où en es-tu&nbsp;?</h3>
-  <div class="q"><label for="pos_1"><b>C7.1</b> — %(verbe)s un processus de réalisation d'un objet
-  avec des tâches identifiées&nbsp;:</label><select id="pos_1">%(pos)s</select></div>
+  <div class="q"><label for="pos_1"><b>C7.1</b> — %(verbe)s un processus de conception et de
+  réalisation dans une durée, avec des tâches identifiées&nbsp;:</label><select id="pos_1">%(pos)s</select></div>
   <div class="q"><label for="pos_2">Je sais distinguer une <b>tâche</b> d'un jalon, et dire ce
   qu'est une <b>contrainte d'antériorité</b>&nbsp;:</label><select id="pos_2">%(pos)s</select></div>
   <div class="q"><label for="pos_3">Je sais expliquer pourquoi accélérer une tâche ne fait pas
@@ -1060,8 +1317,8 @@ BAS_T = """
 </div>
 <section class="card syntheses">
   <h2>&#128220; Les traces &agrave; garder</h2>
-  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation
-  et &agrave; garder dans ton classeur&nbsp;:</p>
+  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation.
+  Imprime la synth&egrave;se en PDF et d&eacute;pose-la sur l'ENT&nbsp;:</p>
   <p><a class="btn" href="Synthèses/synthese_eleve_C7.1_planification.html">&#128204; Synth&egrave;se &eacute;l&egrave;ve &mdash; planifier les t&acirc;ches</a>
   &nbsp; <a class="btn" href="Synthèses/synthese_professeur_C7.1_planification.html">&#127891; Synth&egrave;se professeur</a></p>
 </section>
@@ -1071,8 +1328,11 @@ envoyée.%(licence)s</footer>
 </main>
 """   # gabarit : formaté par page(), pas au chargement
 
-POS = opts(["je ne sais pas encore", "j'y arrive avec de l'aide",
-            "j'y arrive seul&middot;e", "je peux l'expliquer à quelqu'un"],
+# Les quatre niveaux du livret scolaire (LSU), comme dans les autres lots (audit du 10/12/2026).
+POS = opts(["maîtrise insuffisante — je ne sais pas encore le faire",
+            "maîtrise fragile — j'y arrive avec de l'aide",
+            "maîtrise satisfaisante — j'y arrive seul&middot;e",
+            "très bonne maîtrise — je peux l'expliquer à quelqu'un"],
            vide="— me positionner —")
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -1092,7 +1352,7 @@ ATTENDU = {
     "p4_3": "qu'elle peut être écrite très tôt, pendant que d'autres câblent ou fabriquent",
     "p4_fin": str(P4["duree_totale"]),
     "p3_1": str(P3["duree_totale"]),
-    "p3_2": "parce que certaines tâches avancent en même temps",
+    "p3_2": _Q2_3E[1],
     "p3_3": " → ".join(P3["chemin"]),
     "p3_4": "aucune : elle n'est pas sur le chemin le plus long",
     "p3_5": "une séance, tant qu'aucun autre chemin ne devient le plus long",
@@ -1106,11 +1366,18 @@ ATTENDU = {
 for _i in sorted(P4["libelle"]):
     if _i != "A" and _i != JALON4:
         ATTENDU["p4d_" + _i] = str(P4["debut_au_plus_tot"][_i] + 1)
+for _i in sorted(PROPOSITIONS4):
+    ATTENDU["p4a_" + _i] = ant_txt(sorted(P4["anteriorite"][_i]))
+# 5e, activité 1 : trois dates LUES sur la frise du planning fourni
+ATTENDU["a1_5_1"] = str(P5["debut_au_plus_tot"]["D"] + 1)
+ATTENDU["a1_5_2"] = str(P5["debut_au_plus_tot"]["E"] + P5["duree_tache"]["E"])
+ATTENDU["a1_5_3"] = str(P5["duree_totale"])
 
 GROUPES = {
     "0": ["be_1", "be_2", "be_3"],
     "2": ["p5_1", "p5_2", "p5_3", "p5_4"],
-    "3": ["p4_1", "p4_2", "p4_3"] + sorted(k for k in ATTENDU if k.startswith("p4d_")) + ["p4_fin"],
+    "3": (sorted(k for k in ATTENDU if k.startswith("p4a_")) + ["p4_1", "p4_2", "p4_3"]
+          + sorted(k for k in ATTENDU if k.startswith("p4d_")) + ["p4_fin"]),
     "4": ["p3_1", "p3_2", "p3_3", "p3_4", "p3_5", "p3_6"],
     "5": ["gp_1", "gp_2", "gp_3", "gp_4", "gp_5"],
 }
@@ -1185,6 +1452,8 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 /* ══════ Lecture des productions écrites (règles n°49 et n°50) ══════ */
 const bas = t => t.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[’']/g,"'");
 const lignes = t => t.split(/\\n+/).map(x=>x.trim()).filter(x=>x.length>2);
+/* « 1 date », « 2 dates » : jamais « date(s) » sous les yeux de l'élève */
+const pl = (n, un, plusieurs) => n + " " + (n>1 ? plusieurs : un);
 const compteQcm = (ids)=>{
   let ok=0, vides=0;
   ids.forEach(id=>{ const v=val(id); if(!v) vides++; else if(v===ATT[id]) ok++; });
@@ -1203,11 +1472,21 @@ const CHECKS = {
     return {score:r.ok, total:r.total, extra:extra, valide:!r.vides};
   },
 
-  /* Activité 1 — les bandes, puis trois tâches et un jalon */
+  /* Activité 1 — les bandes, puis (5e) trois dates lues sur la frise, ou (4e, 3e) trois tâches et un jalon */
   1: function(){
+    if(GRP["1"]){
+      /* 5e : le planning est fourni ; on vérifie ce que la frise fait LIRE, sans tolérance (n°71) */
+      const r=compteQcm(GRP["1"]), fait=!!window.__exp.bandes;
+      let extra;
+      if(!fait) extra=" ✂️ Les bandes d'abord : découpe-les, colle-les, puis reviens. C'est ta frise qui répond, pas la page.";
+      else if(r.vides) extra=" Il reste "+pl(r.vides,"date","dates")+" à lire sur ta frise.";
+      else if(r.ok<r.total) extra=" "+pl(r.total-r.ok,"date ne tombe","dates ne tombent")+" pas juste. Vérifie que chaque bande commence juste après la fin de la PLUS TARDIVE des tâches qu'elle attend — pas après celle du dessus.";
+      else extra=" 👏 Ta frise dit les bonnes dates : tu sais lire un planning.";
+      return {score:r.ok+(fait?1:0), total:r.total+1, extra:extra, valide: fait && r.ok===r.total};
+    }
     const t=val("a1_taches"), b=bas(t), L=lignes(t);
-    /* une durée écrite sur au moins trois lignes */
-    const avecDuree = L.filter(x=>/\\d+\\s*(seance|seances|s\\b|h\\b|heure)/.test(bas(x))).length;
+    /* une durée écrite sur au moins trois lignes (« 2 séances » ou « séance 2 ») */
+    const avecDuree = L.filter(x=>/(\\d+\\s*(seance|seances|s\\b|h\\b|heure)|seances?\\s*\\d)/.test(bas(x))).length;
     /* un verbe d'action sur au moins trois lignes */
     const VERBES=/(cabl|fabriqu|dessin|mesur|choisi|ecri|program|assembl|imprim|monte|coupe|percer|perce|souder|soude|test|releve|relev|install|regl|telecharg|televers|coll|visser|visse|decoup|model|redig|observ|calcul|verifi|peindre|peint|trac)/;
     const avecVerbe = L.filter(x=>VERBES.test(bas(x))).length;
@@ -1228,7 +1507,7 @@ const CHECKS = {
     } else if(avecDuree<3){
       extra=" Il manque des durées. Tu ne les connais pas — tu les ESTIMES, et tu écris le nombre : « 2 séances ».";
     } else if(!jalon){
-      extra=" Il manque le jalon : une quatrième ligne qui dit un état atteint (« le capteur signale la surchauffe »), sans durée.";
+      extra=" Il manque le jalon : une quatrième ligne qui dit un état atteint (« le prototype fonctionne »), sans durée.";
     } else {
       extra=" 👏 Tâches, durées et jalon : tu as tout ce que le programme nomme.";
     }
@@ -1261,19 +1540,23 @@ const CHECKS = {
     const dates = GRP["3"].filter(id=>/^p4d_|^p4_fin$/.test(id));
     const rd = compteQcm(dates);
     const datesOk = rd.ok===rd.total;
+    /* Les contraintes sont le cœur du verbe « organiser » : aucune tolérance non plus. */
+    const ra = compteQcm(GRP["3"].filter(id=>/^p4a_/.test(id)));
+    const antsOk = ra.ok===ra.total;
     const t=val("p4_para"), b=bas(t);
     const nomme = (b.match(/\\b[a-i]\\b/g)||[]).length>=2 || /(cabl|fabriqu|programm|support)/.test(b);
     const pourquoi = /(n'attend|attendent pas|aucune contrainte|pas de contrainte|independant|ne depend|rien a voir|en meme temps)/.test(b);
     const groupe = /(pendant que|qui fait|se partage|repartir|repartit|un groupe|l'autre|deux eleves|binome|equipe)/.test(b);
     const ecritOk = nomme && pourquoi && groupe && t.trim().length>=110;
     let extra="";
-    if(r.vides) extra=" Il reste "+r.vides+" réponse(s) à donner — pense aux dates au plus tôt.";
-    else if(!datesOk) extra=" "+(rd.total-rd.ok)+" date(s) ne tombent pas juste. Reprends de proche en proche : chaque tâche commence après la PLUS TARDIVE de celles qu'elle attend — pas après la première.";
+    if(r.vides) extra=" Il reste "+pl(r.vides,"réponse","réponses")+" à donner — pense aux contraintes et aux dates au plus tôt.";
+    else if(!antsOk) extra=" "+pl(ra.total-ra.ok,"contrainte n'est pas juste.","contraintes ne sont pas justes.")+" Pour chaque tâche, demande-toi ce qui doit être FINI pour qu'on puisse la faire — pas ce qui vient avant dans la liste.";
+    else if(!datesOk) extra=" "+pl(rd.total-rd.ok,"date ne tombe","dates ne tombent")+" pas juste. Reprends de proche en proche : chaque tâche commence après la PLUS TARDIVE de celles qu'elle attend — pas après la première.";
     else if(!ecritOk){
       extra=" Ton texte doit NOMMER les deux tâches, dire POURQUOI elles peuvent avancer ensemble, et dire qui ferait quoi pendant ce temps.";
       if(nomme && pourquoi && !groupe) extra=" Il manque la décision : concrètement, dans ton groupe, qui travaille sur l'une pendant que qui travaille sur l'autre ?";
     } else extra=" ✅ Tu ne lis pas seulement le planning : tu en tires une décision d'équipe.";
-    return {score:r.ok, total:r.total, extra:extra, valide: datesOk && r.ok>=r.total-1 && ecritOk};
+    return {score:r.ok, total:r.total, extra:extra, valide: antsOk && datesOk && r.ok>=r.total-1 && ecritOk};
   },
 
   /* 3e — élaborer */
@@ -1490,7 +1773,11 @@ def bonus(niv, p):
     marge_t, lib_t = p["marges"][t], p["libelle"][t]
     marge_max = max(p["marges"].values())
     lieu = {"5e": "le hall", "4e": "la cour", "3e": "la salle 214"}[niv]
-    dernier = p["chemin"][-1]
+    # La tâche qui se fait SUR PLACE est la dernière avant le jalon (installer, tester une
+    # semaine dans la cour, mesurer trois jours dans la salle) — pas le jalon lui-même.
+    sur_place = p["chemin"][-2]
+    if p["nature"][sur_place] == "jalon" or p["nature"][p["chemin"][-1]] != "jalon":
+        raise SystemExit("Défi 1 (%s) : le chemin ne finit plus par « tâche sur place → jalon »." % niv)
 
     return """
 <section class="card bonus">
@@ -1505,11 +1792,13 @@ def bonus(niv, p):
     finit-il plus tard&nbsp;?</p>
     <details class="corrige-bonus"><summary>Voir la correction</summary>
       <p>Elle <b>n'attend rien</b>&nbsp;: on peut la faire dès la première séance. En revanche
-      <b>%(dernier)s ne peut pas avoir lieu sans elle</b> — c'est une contrainte d'antériorité
-      vers la fin, pas vers le début.</p>
+      <b>%(sur_place)s (%(lib_sur_place)s) ne peut pas commencer sans elle</b>&nbsp;: c'est la
+      tâche qui se fait dans %(lieu)s. C'est une contrainte d'antériorité vers la fin, pas vers
+      le début.</p>
       <p>Le projet <b>ne finit pas plus tard</b>. Elle dure 1 séance et dispose de tout
-      l'intervalle jusqu'à la fin&nbsp;: elle a énormément de marge, donc elle n'entre pas sur
-      le chemin le plus long, qui reste <b>%(chemin)s</b> et <b>%(total)s séances</b>.</p>
+      l'intervalle jusqu'au début de %(sur_place)s&nbsp;: elle a énormément de marge, donc elle
+      n'entre pas sur le chemin le plus long, qui reste <b>%(chemin)s</b> et
+      <b>%(total)s séances</b>.</p>
       <p class="pourquoi">Ce qu'il fallait repérer&nbsp;: une tâche ajoutée n'allonge le projet
       que si elle se place <b>sur</b> le chemin le plus long. Ajouter du travail et allonger le
       projet sont deux choses différentes — c'est contre-intuitif, et c'est tout l'intérêt du
@@ -1527,10 +1816,10 @@ def bonus(niv, p):
       et le projet passe de %(total)s à %(total_plus)s séances&nbsp;: ces tâches n'ont
       <b>aucune marge</b>.</p>
       <p>Si elle ne touche qu'une tâche à marge — par exemple <b>%(t)s, %(lib_t)s</b>, qui a
-      <b>%(marge_t)s séance(s) de marge</b> — la tâche décale, mais <b>la date de fin ne
+      <b>%(marge_t)s de marge</b> — la tâche décale, mais <b>la date de fin ne
       bouge pas</b>. La marge est faite pour ça&nbsp;: c'est du jeu, et le jeu s'use.</p>
       <p class="pourquoi">Ce qu'il fallait repérer&nbsp;: la plus grande marge du projet est de
-      <b>%(marge_max)s séance(s)</b>. Un retard plus long que ça finit toujours par se voir sur
+      <b>%(marge_max)s</b>. Un retard plus long que ça finit toujours par se voir sur
       la date de fin, même hors du chemin le plus long.</p>
     </details>
   </div>
@@ -1556,8 +1845,8 @@ def bonus(niv, p):
   </div>
 </section>
 """ % {"lieu": lieu, "chemin": chemin, "total": total, "total_plus": total + 1,
-       "dernier": dernier, "t": t, "lib_t": lib_t, "marge_t": marge_t,
-       "marge_max": marge_max}
+       "sur_place": sur_place, "lib_sur_place": p["libelle"][sur_place][0].lower() + p["libelle"][sur_place][1:],
+       "t": t, "lib_t": lib_t, "marge_t": seances(marge_t), "marge_max": seances(marge_max)}
 
 
 RETOUR = {
@@ -1582,7 +1871,7 @@ TACHES_TOUTES = {
     "pm": [["0", "répondre au billet d'entrée"],
            ["1", "découper les bandes, puis écrire trois tâches et un jalon"]],
     "p5": [["2", "répondre aux quatre situations, puis écrire le point d'avancement"]],
-    "p4": [["3", "poser les dates au plus tôt, puis écrire les deux tâches parallèles"]],
+    "p4": [["3", "poser les contraintes et les dates au plus tôt, puis écrire les deux tâches parallèles"]],
     "p3": [["4", "trouver la durée, le chemin le plus long, puis l'écrire sur ton projet"]],
     "gp": [["5", "suivre les cinq écrans, manipuler, puis répondre aux cinq repères"]],
 }
@@ -1609,6 +1898,10 @@ def barre_onglets(niv):
 
 
 ETAPE_SUIVANTE = {"5e": "5e — Suivre", "4e": "4e — Organiser", "3e": "3e — Élaborer"}
+TACHE_A1 = {"5e": "coller les bandes du planning, puis y lire trois dates",
+            "4e": "découper les bandes, trouver ce que chaque tâche attend, puis écrire trois tâches et le jalon",
+            "3e": "écrire ta liste de tâches, découper les bandes, puis recopier trois tâches et ton jalon"}
+GROUPE_A1 = {"5e": ["a1_5_1", "a1_5_2", "a1_5_3"]}
 
 
 def page(niv):
@@ -1627,7 +1920,10 @@ def page(niv):
     haut = RAPPEL[niv] + haut          # le rappel ouvre la page (règle n°87)
 
     taches = {k: v for k, v in TACHES_TOUTES.items() if k in ("pm", "gp", n["panel"])}
+    taches["pm"] = [taches["pm"][0], ["1", TACHE_A1[niv]]]
     groupes = {k: GROUPES[k] for k in n["groupes"] if k in GROUPES}
+    if niv in GROUPE_A1:
+        groupes["1"] = GROUPE_A1[niv]
     panneau = {k: v for k, v in
                {"0": "pm", "1": "pm", "2": "p5", "3": "p4", "4": "p3", "5": "gp"}.items()
                if v in ("pm", "gp", n["panel"])}
@@ -1642,9 +1938,12 @@ def page(niv):
         raise SystemExit("Marqueur GANTT non remplacé dans le parcours %s." % niv)
 
     # Règle n°101 : l'étape « Les mots », commune aux trois niveaux, mène au parcours du niveau.
-    fin_pm = PM.rindex("</div>")
-    pm = (PM[:fin_pm] + '<p class="page-suivante"><button class="btn vers-seance" data-vers="%s" '
-          'type="button">%s ›</button></p>\n' % (n["panel"], ETAPE_SUIVANTE[niv]) + PM[fin_pm:])
+    pm_niv = PM.replace("<!--ACT1-->", act1(niv))
+    if "<!--ACT1-->" in pm_niv or 'id="exp_bandes"' not in pm_niv:
+        raise SystemExit("L'activité 1 du parcours %s n'a pas été posée — arrêt." % niv)
+    fin_pm = pm_niv.rindex("</div>")
+    pm = (pm_niv[:fin_pm] + '<p class="page-suivante"><button class="btn vers-seance" data-vers="%s" '
+          'type="button">%s ›</button></p>\n' % (n["panel"], ETAPE_SUIVANTE[niv]) + pm_niv[fin_pm:])
     resultat = tete + haut + pm + corps + GP_HTML + bas + script
     # La loupe est posée ICI, après toute mise en forme « % » : le bloc contient
     # des « % » (max-width:100%) que l'opérateur de formatage prendrait pour des
@@ -1673,7 +1972,14 @@ def page(niv):
     return resultat
 
 
+# règle d'or n°384 (le site se garde hors ligne) : le bloc « réseau », posé ici comme dans `atelier-cao/_generation/build_tp.py` —
+# sans lui, une régénération effaçait le bloc posé par `_outils/hors_ligne/poser.py` (constaté le 11/12/2026, verif_chaine)
+_hl = next(d / "_outils" / "hors_ligne" / "poser.py" for d in pathlib.Path(__file__).resolve().parents if (d / "_outils" / "hors_ligne" / "poser.py").is_file())
+_spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
+HORS_LIGNE = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LIGNE)
+
 for _niv in ("5e", "4e", "3e"):
     _s = D / ("atelier_%s_C7.1_planification_taches.html" % _niv)
-    _s.write_text(LISIBILITE.poser_page(MODE_MISSION.poser(infobuller(page(_niv))), _s), encoding="utf-8")   # infobulles des sigles (n°283), puis le mode mission
+    _p = LISIBILITE.poser_page(MODE_MISSION.poser(infobuller(page(_niv))), _s)   # infobulles des sigles (n°283), puis le mode mission
+    _s.write_text(HORS_LIGNE.poser(_p, HORS_LIGNE.racine_de(_s)), encoding="utf-8")
     print("écrit : %s (%d o)" % (_s.name, _s.stat().st_size))

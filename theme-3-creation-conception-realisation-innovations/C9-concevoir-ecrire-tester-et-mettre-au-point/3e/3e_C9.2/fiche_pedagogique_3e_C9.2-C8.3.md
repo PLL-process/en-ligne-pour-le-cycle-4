@@ -85,7 +85,7 @@ programme du palier 2 enregistré et rangé dans le dossier de la classe.
 
 ### S4 — Programmer la station en blocs : alerter, puis vérifier (C9.2)
 Act. 3, suite (35 min) : reprise (rouvrir le programme du palier 2, ou le
-reconstruire avec les planches), 3. alerter (sous-programmes de mode, LCD
+reconstruire avec les captures des paliers), 3. alerter (sous-programmes de mode, LCD
 couleur, DEL), palier 4 en aperçu, captures réelles du programme de référence,
 journal de paliers et vérificateur (verrous du banc). Rotation îlot 🅰 pendant
 travail 🅱/🅲 au banc intégré.
@@ -129,7 +129,7 @@ or les tests aux **six valeurs frontières** (62/63, 117/118, 177/178), cœur de
 C8.3, exigent de pouvoir rejouer une valeur exacte à volonté, sans carte et sans
 attendre son tour. Conséquence à anticiper : Vittascience demande une
 **connexion Internet** ; c'est le seul point de la séquence dans ce cas, et un
-**repli hors-ligne** complet est prévu (planches de blocs + banc d'essai intégré),
+**repli hors-ligne** complet est prévu (captures des paliers + banc d'essai intégré),
 suffisant pour répondre à toutes les questions et valider l'activité. L'éditeur
 s'ouvre par un **lien-bouton vers le programme partagé, dans un nouvel onglet** :
 le code d'intégration officiel (embed=1) répond X-Frame-Options: SAMEORIGIN
@@ -142,10 +142,10 @@ n°94). Ce bonus a une vraie valeur pédagogique : il montre le **même
 raisonnement** dans deux logiciels et à deux échelles, ce qui prépare la question
 « ce qu'un algorigramme ne dit pas » (act. 2 c).
 
-Les planches des séances 3 à 5 sont des **reconstitutions schématiques** de l'écran
-Vittascience, étiquetées comme telles (pas des captures) : à remplacer par des
-captures du poste réel dès que les programmes de la classe existent
-(règles n°70/73/94).
+Les images des paliers 1 à 4 (séances 3 à 5) sont, depuis le 11/12/2026, des **captures
+d'écran réelles** de Vittascience (règle n°308) : les quatre planches dessinées
+`blocs_palier*.svg` sont retirées. Les consignes nomment les blocs par leur vrai
+libellé (« affecter à … la valeur », « écrire dans la console »).
 
 **Banc Docker (enseignant uniquement)** : `banc-docker/` — vérifie la compilation
 `arduino:avr:uno` du programme de référence (compte Docker personnel requis).

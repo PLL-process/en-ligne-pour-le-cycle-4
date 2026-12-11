@@ -720,7 +720,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1025,6 +1029,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1351,7 +1362,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>mezzanine</dt>
   <dd>Un petit étage placé entre deux niveaux plus grands. Ici, la mezzanine de la station 96 St : c&#x27;est à son plafond qu&#x27;est suspendu le panneau. <small class="source">Source : Larousse en ligne, « mezzanine », sens 1 : « Petit étage situé entre deux grands, ou niveau intermédiaire » — https://www.larousse.fr/dictionnaires/francais/mezzanine</small></dd>
   <dt>express</dt>
-  <dd>Un train express va plus vite, parce qu&#x27;il ne s&#x27;arrête que dans les grandes gares. Ici, la ligne Q est express dans Manhattan : un train local ferait plus d&#x27;arrêts. <small class="source">Source : Larousse en ligne, « express », nom masculin : « Train de voyageurs à vitesse accélérée, ne s&#x27;arrêtant que dans les gares importantes » — https://www.larousse.fr/dictionnaires/francais/express</small></dd>
+  <dd>Un train qui va plus vite, parce qu&#x27;il ne s&#x27;arrête que dans les grandes gares. Ici, la ligne Q est express dans Manhattan : un train local ferait plus d&#x27;arrêts. <small class="source">Source : Larousse en ligne, « express », nom masculin : « Train de voyageurs à vitesse accélérée, ne s&#x27;arrêtant que dans les gares importantes » — https://www.larousse.fr/dictionnaires/francais/express</small></dd>
   <dt>stagiaire</dt>
   <dd>Une personne qui fait un stage : pendant un temps, elle travaille dans une entreprise pour se former. Ici, le stagiaire a modifié le programme du panneau, puis il est reparti en laissant des bugs. <small class="source">Source : Larousse en ligne, « stagiaire », nom : « Personne qui effectue un stage. » — https://www.larousse.fr/dictionnaires/francais/stagiaire ; « stage », sens 2 : « Période pendant laquelle une personne exerce une activité temporaire dans une entreprise » — https://www.larousse.fr/dictionnaires/francais/stage</small></dd>
   <dt>mise au point</dt>
@@ -1405,7 +1416,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>console</dt>
   <dd>La zone, en bas de l&#x27;éditeur, où le programme affiche ses résultats, par exemple ce que montre print. À l&#x27;origine, une console est un écran relié à l&#x27;ordinateur pour dialoguer avec les programmes. <small class="source">Source : Larousse en ligne, « console », sens 5 : « Périphérique ou terminal d&#x27;un ordinateur permettant l&#x27;utilisation interactive de programmes » ; expression « console de visualisation » : « permettant l&#x27;affichage de caractères » — https://www.larousse.fr/dictionnaires/francais/console</small></dd>
   <dt>éditeur</dt>
-  <dd>Un logiciel pour écrire un texte sur ordinateur. Ici, l&#x27;éditeur Python de Vittascience s&#x27;ouvre dans un nouvel onglet : tu y écris ton programme, tu l&#x27;exécutes, et le résultat s&#x27;affiche dans la console. <small class="source">Source : Larousse en ligne, « éditeur », expression « éditeur de textes » : « programme facilitant la composition de textes sur ordinateur » — https://www.larousse.fr/dictionnaires/francais/%C3%A9diteur</small></dd>
+  <dd>Un logiciel pour écrire un texte sur ordinateur. Ici, l&#x27;éditeur Python est dans la page : tu y écris ton programme, tu l&#x27;exécutes, et le résultat s&#x27;affiche dans la console. <small class="source">Source : Larousse en ligne, « éditeur », expression « éditeur de textes » : « programme facilitant la composition de textes sur ordinateur » — https://www.larousse.fr/dictionnaires/francais/%C3%A9diteur</small></dd>
   <dt>float</dt>
   <dd>En Python, le type des nombres à virgule, qu&#x27;on écrit avec un point, comme 5.0 ou 1.6. Ici, à la séance 3, 1.8 est un float. <small class="source">Source : Documentation officielle de Python, tutoriel, § 3.1.1 « Les nombres » : « les décimaux (comme 5.0, 1.6) sont de type float » — https://docs.python.org/fr/3/tutorial/introduction.html</small></dd>
   <dt>guillemets</dt>
@@ -1439,7 +1450,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 13 mots</span></h2>
  <dl>
   <dt>attendu</dt>
-  <dd>Le résultat attendu, c&#x27;est celui que le programme devrait donner d&#x27;après le besoin : on le prévoit avant d&#x27;exécuter. Ici, pour le test T1, l&#x27;attendu est 3 : ventiler à fond. <small class="source">Source : Larousse en ligne, « attendre », passif « être attendu », sens 2 : « Être prévu avec certitude » — https://www.larousse.fr/dictionnaires/francais/attendre</small></dd>
+  <dd>Le résultat que le programme devrait donner d&#x27;après le besoin : on le prévoit avant d&#x27;exécuter. Ici, pour le test T1, l&#x27;attendu est 3 : ventiler à fond. <small class="source">Source : Larousse en ligne, « attendre », passif « être attendu », sens 2 : « Être prévu avec certitude » — https://www.larousse.fr/dictionnaires/francais/attendre</small></dd>
   <dt>banc de tests</dt>
   <dd>Une série de tests préparés à l&#x27;avance pour vérifier un programme, cas par cas. On le garde, et on le rejoue après chaque modification. Ici, le banc de la séance 4 compte quatre tests, de T1 à T4. <small class="source">Source : TLFi (CNRTL), « banc », II C 3 c, « banc d&#x27;essai » (technologie générale) : « Installation servant à la détermination des caractéristiques d&#x27;une machine tournante » — https://www.cnrtl.fr/lexicographie/banc ; Grand dictionnaire terminologique (OQLF), « jeu d&#x27;essai », informatique, note : « permet de vérifier le fonctionnement complet d&#x27;un programme » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/505576/jeu-dessai</small></dd>
   <dt>cas limite</dt>
@@ -1457,7 +1468,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>non-régression</dt>
   <dd>Vérifier qu&#x27;une correction n&#x27;a rien cassé ailleurs : après chaque modification, on rejoue TOUS les tests. Ici, après avoir écrit air &gt;= 100, T1, T2 et T3 doivent toujours passer. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « test de régression » (synonyme : « test de non-régression »), informatique : « s&#x27;assurer que les modifications apportées à un logiciel n&#x27;affectent pas le fonctionnement » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8391170/test-de-regression</small></dd>
   <dt>obtenu</dt>
-  <dd>Le résultat obtenu, c&#x27;est celui que le programme donne vraiment quand on l&#x27;exécute. Ici, pour le test T4, on obtient 1 alors que le besoin demande 3 : il faut corriger la condition. <small class="source">Source : Larousse en ligne, « obtenir », sens 3 : « Produire quelque chose comme résultat d&#x27;une action » — https://www.larousse.fr/dictionnaires/francais/obtenir</small></dd>
+  <dd>Le résultat que le programme donne vraiment quand on l&#x27;exécute. Ici, pour le test T4, on obtient 1 alors que le besoin demande 3 : il faut corriger la condition. <small class="source">Source : Larousse en ligne, « obtenir », sens 3 : « Produire quelque chose comme résultat d&#x27;une action » — https://www.larousse.fr/dictionnaires/francais/obtenir</small></dd>
   <dt>processeur</dt>
   <dd>La partie de l&#x27;ordinateur qui lit les instructions d&#x27;un programme et les exécute. Ici, dans le défi famille, c&#x27;est toi qui joues le processeur : tu lis les lignes et tu ranges les papiers dans les boîtes. <small class="source">Source : Larousse en ligne, « processeur », sens 1 : « Organe destiné, dans un ordinateur, à interpréter et exécuter des instructions. » — https://www.larousse.fr/dictionnaires/francais/processeur</small></dd>
   <dt>renvoyer</dt>

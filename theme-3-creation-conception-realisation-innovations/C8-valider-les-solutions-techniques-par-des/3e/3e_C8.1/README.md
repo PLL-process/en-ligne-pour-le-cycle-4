@@ -30,7 +30,7 @@ lui fait découvrir de combien le banc s'était trompé de charge.
 | Tube aluminium Ø50 × 3 | 200 N·m | 204 N·m | +2 % |
 | Barre pleine acier Ø20 | 200 N·m | 128 N·m | -36 % |
 | Tube PVC Ø50 × 3 | 200 N·m | 204 N·m | +2 % |
-| Poutre bois 40 × 40 | 200 N·m | 298 N·m | +49 % |
+| Poutre bois 40 × 40 | 200 N·m | 247 N·m | +23 % |
 | Tube acier galvanisé Ø33,7 × 2,6 | 200 N·m | 163 N·m | -19 % |
 
 Douze réglages possibles (3 hauteurs × 2 cas de charge × 2 limites), tous vérifiés par le banc de

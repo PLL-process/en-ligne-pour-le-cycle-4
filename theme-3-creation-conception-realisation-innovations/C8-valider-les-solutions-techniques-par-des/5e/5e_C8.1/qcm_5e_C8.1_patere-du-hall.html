@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C3.1":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Repérer pour un OST les matériaux, les sources et les formes d’énergies, le traitement de l’information.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C8.1":{"k":{"e":"La validation du comportement mécanique d’un matériau","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","L’indice énergétique et l’indice de réparabilité."]},"t":"Utiliser une simulation fournie pour valider la tenue mécanique d’un matériau.","n":"5e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -168,7 +289,7 @@
 <p class="subtitle">La contrainte qui ne dépend pas du matériau, la limite élastique contre la rupture, le coefficient de sécurité et le choix qui tient dans le temps d'atelier — 20 questions sur 5e_C8.1, 10 sur 5e_C3.1</p>
 <div class="badges">
   <span class="badge niveau">5e</span>
-  <span title="Programme 2024 —&#10;5e_C8.1 : Utiliser une simulation fournie pour valider la tenue mécanique d’un matériau.&#10;5e_C3.1 : Repérer pour un objet ou système technique les matériaux, les sources et les formes d’énergies, le traitement de l’information." class="badge code">5e_C8.1 · 5e_C3.1</span>
+  <span title="Programme 2024 — 5e_C8.1 : Utiliser une simulation fournie pour valider la tenue mécanique d’un matériau." class="badge code">5e_C8.1</span> <span title="Programme 2024 — 5e_C3.1 : Repérer pour un objet ou système technique les matériaux, les sources et les formes d’énergies, le traitement de l’information." class="badge code">5e_C3.1</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_5e_C8.1_patere-du-hall.html">⬅ Revenir à la séquence</a></p>
@@ -391,8 +512,8 @@ const QUESTIONS = [
  ret:"Un écart mesuré ne prouve quelque chose que s'il porte sur le critère de décision."},
 {c:"5e_C8.1",n:"La charge qui déforme le bois",q:"D'après ce tableau, à partir de quelle charge le crochet en bois plie-t-il pour toujours ?",
  img:{src:"Images/doc_plie_casse.svg",alt:"Pour chaque matériau du crochet, la charge à partir de laquelle il plie pour toujours, calculée par la simulation, et la charge à laquelle il casse, relevée au banc d'essai. Bois (pin) : plie à 25 kilogrammes, casse à 41 kilogrammes. PLA : plie à 46 kilogrammes, casse à 51 kilogrammes. PVC : plie à 46 kilogrammes, casse à 53 kilogrammes. Aluminium : plie à 143 kilogrammes, casse à 194 kilogrammes. Acier doux : plie à 240 kilogrammes, casse à 408 kilogrammes."},
- o:["environ 41 kg, ce qui est la valeur relevée au banc lors des essais réels","environ 25 kg, soit à peine deux sacs de cours trempés accrochés ensemble","environ 12 kg, c'est-à-dire exactement la charge de service du cahier","environ 46 kg, la charge à laquelle plient le PLA et le PVC"],r:1,
- expl:"25 MPa (mégapascals) de limite élastique ÷ 0,98 MPa par kilogramme ≈ 25 kg. Deux sacs suffisent, et deux sacs sur un même crochet, cela arrive tous les jours.",
+ o:["environ 41 kg, ce qui est la valeur relevée au banc lors des essais réels","environ 25 kg, soit à peine plus que deux sacs de cours trempés ensemble","environ 12 kg, c'est-à-dire exactement la charge de service du cahier","environ 46 kg, la charge à laquelle plient le PLA et le PVC"],r:1,
+ expl:"25 MPa (mégapascals) de limite élastique ÷ 0,98 MPa par kilogramme ≈ 25 kg. Deux sacs trempés pèsent déjà 24 kg : il ne reste presque aucune marge, et deux sacs sur un même crochet, cela arrive tous les jours.",
  ex:"Deux élèves pressés, un seul crochet libre : le bois est déjà au-delà de sa limite.",
  err:"Se rassurer avec la charge de rupture alors que la déformation arrive bien avant.",
  d:["41 kg est la charge de rupture, relevée au banc. Relis la ligne du bois dans la colonne « Plie à ».","","12 kg est la charge de service : le bois la supporte sans plier. Cherche, dans la ligne du bois, la charge qui le déforme.","46 kg se lit sur les lignes du PLA et du PVC. Relis la ligne du bois."],
@@ -515,17 +636,17 @@ const QUESTIONS = [
 {c:"5e_C3.1",n:"Le tableau de décision",q:"Pourquoi le tableau de décision garde-t-il une colonne « réserve » même pour le matériau retenu ?",
  o:["parce que la réserve dit dans quelles conditions le choix cesserait d'être valable","parce qu'il faut toujours remplir toutes les colonnes d'un tableau technique","parce que le matériau retenu est celui qui a le plus de réserves possibles","parce que la réserve remplace la justification quand celle-ci fait défaut"],r:0,
  expl:"Un avis technique sans limites d'emploi est un avis qu'on ne peut pas réutiliser. La réserve dit ce qui devrait être revérifié si le contexte changeait.",
- ex:"« PVC retenu — réserve : ne convient pas en extérieur exposé aux UV. »",
+ ex:"« PVC retenu — réserve : ne convient pas en extérieur exposé aux UV (ultraviolets du soleil). »",
  err:"Effacer les réserves du matériau retenu pour rendre l'avis plus net.",
  d:["","on remplit une colonne parce qu'elle apporte une information, pas par principe","on retient celui qui satisfait les exigences, pas celui qui a le plus de réserves","la réserve complète la justification, elle ne la remplace pas"],
  ret:"Un avis technique dit ce qu'il vaut, et dans quelles conditions il cesse de valoir."},
-{c:"5e_C3.1",n:"Les formes d'énergie du hall",q:"La patère du hall ne consomme aucune énergie. Cela veut-il dire qu'aucune énergie n'intervient ?",
- o:["non : le crochet consomme de l'énergie électrique par sa fixation","si : un objet sans moteur ni pile ne met aucune énergie en jeu","non : le sac suspendu a une énergie potentielle, que le mur retient","si : seule la fabrication de la patère a demandé de l'énergie"],r:2,
- expl:"Le sac accroché a une énergie potentielle : lâché, il tomberait. Son poids exerce une force qui se transmet dans la matière jusqu'au mur. Aucun objet porteur n'est étranger à l'énergie.",
- ex:"Le sac descend de quelques millimètres quand le crochet fléchit : il y a travail.",
- err:"Croire qu'un objet sans alimentation est hors du domaine de l'énergie.",
- d:["aucune électricité n'intervient : ni très basse tension, ni secteur","une charge suspendue a une énergie potentielle, sans aucun moteur","","la fabrication en demande, et l'usage aussi : la charge travaille chaque jour"],
- ret:"Porter une charge, c'est déjà mettre en jeu de l'énergie potentielle."},
+{c:"5e_C3.1",n:"Les formes d'énergie du hall",q:"La patère du hall ne consomme aucune énergie. Le sac qui y est suspendu, immobile, en possède-t-il une ?",
+ o:["oui : une énergie électrique, que la fixation transmet jusqu'au mur","non : un sac immobile, sans moteur ni pile, ne possède aucune énergie","oui : une énergie potentielle, due à sa hauteur : lâché, il tomberait","oui : une énergie cinétique, puisque son poids tire fort sur le crochet"],r:2,
+ expl:"Le sac accroché possède une énergie potentielle : lâché, il tomberait, et elle deviendrait de l'énergie cinétique. Tant qu'il reste immobile, aucune énergie ne circule. Ce que la patère supporte, c'est une force : le poids du sac, que la matière transmet jusqu'au mur.",
+ ex:"Un sac de 12 kg accroché à 1,50 m du sol ne bouge pas, mais il peut tomber.",
+ err:"Confondre la force que la patère supporte et l'énergie que le sac possède.",
+ d:["aucune électricité n'intervient : la fixation transmet une force, pas un courant","immobile, il n'a pas d'énergie cinétique, mais sa hauteur lui donne une énergie potentielle","","l'énergie cinétique est celle du mouvement, et le sac ne bouge pas : le poids est une force"],
+ ret:"Un objet en hauteur possède une énergie potentielle. Ce que la patère supporte, c'est une force."},
 {c:"5e_C3.1",n:"Choisir, c'est renoncer",q:"D'après ce tableau, le PVC est retenu. Qu'a-t-on accepté de perdre en le choisissant ?",
  img:{src:"Images/doc_cout_delai.svg",alt:"Les quatre matériaux qui tiennent, pour 40 patères ; l'atelier dispose de 8 heures. PLA : coefficient 3,8, coût 24 euros, 30 heures d'atelier. PVC : coefficient 3,8, coût 84 euros, 6,7 heures d'atelier. Aluminium : coefficient 11,9, coût 192 euros, 10 heures d'atelier. Acier doux : coefficient 20,0, coût 220 euros, 10 heures d'atelier."},
  o:["rien du tout : le PVC est meilleur que les autres sur tous les critères","la marge énorme de l'aluminium, contre un coût et un délai qui tiennent","la tenue à l'humidité, que seul l'acier galvanisé aurait pu garantir","la possibilité de fabriquer les patères à l'atelier du collège"],r:1,

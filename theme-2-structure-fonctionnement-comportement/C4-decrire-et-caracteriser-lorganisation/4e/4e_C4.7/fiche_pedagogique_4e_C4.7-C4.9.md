@@ -68,6 +68,19 @@ procédure sous les yeux, en justifiant le test choisi ; bilan, auto-positionnem
 Un **mode essentiel** (bouton en tête de page) masque référentiel, corrections et approfondissements pour
 les élèves que la densité de la page met en difficulté.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Faire passer le passeport réseau sans note et orienter vers la capsule 5e ; faire concevoir SON plan d'adressage avant la référence ; organiser la revue croisée des plans. | Le plan d'adressage conçu, annoté en revue croisée, puis corrigé. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→G (ou le départ .pkt) ; valider l'adressage binôme par binôme sur LA preuve n°1 (ping vers le capteur). | La table d'adressage des 4 terminaux (IP, masque, passerelle) et le résultat du ping de preuve. |
+| S3 | Lancer la clinique et imposer la boucle du dépanneur (« J'observe / Je pense / Le test montre ») ; distribuer les trois fichiers PANNE ; ramasser les fiches d'intervention. | La fiche d'intervention en 6 lignes — la production maîtresse du lot. |
+| S4 | Cadrer le défi SANS tutoriel : n'aider que sur la rigueur du raisonnement, jamais sur la procédure ; traiter la panne « doublon d'adresse » à l'oral (Packet Tracer la refuse) ; animer le bilan et lancer le QCM. | La justification écrite du test choisi au défi. |
+
 ## Outils, versions, sécurité
 
 Packet Tracer 8.2 (compte Cisco de classe à préparer AVANT la séance : la fenêtre de connexion est
@@ -110,13 +123,14 @@ du CDI) — **aucun corrigé sommatif dans le dépôt public**.
 
 ## Traces et preuves (honnêteté du lot)
 
-Les 14 figures sont des reconstitutions SVG originales CC0 dessinées d'après nos sessions réelles Packet
-Tracer 8.2 (06-07/08/2026, poste enseignant) : palette et choix du matériel, choix du câble droit, renommage
-et enregistrement, fenêtre IP Configuration avec passerelle, transcriptions ping exactes (`<1ms` à `12ms`,
-moy. 5 ms, TTL=128), ping de preuve vers le capteur, panne « mauvaise rue » (`Request timed out` ×4,
-100% loss), panne « liaison coupée » (triangles rouges, Port Status Off), bascule Realtime/Simulation et
-Add Simple PDU, mode Simulation (Event List). **Aucune capture d'écran propriétaire n'est reproduite**
-(règle n°1).
+Depuis le 11/12/2026 (clé de voûte n°389), les figures du logiciel sont de **vraies captures** de Packet Tracer
+8.2, faites sur le poste de Pascal : le montage posé sur le plan des lieux (salle de techno, local technique, serre ;
+arrière-plan généré avec Canva, embarqué dans `4e_serre_TECHNO-C4.pkt`), la palette (Switches, 2960), le câble
+droit, le Display Name, la fenêtre IP Configuration avec passerelle, les pings (`<1ms` à `17ms`, moy. 4 ms,
+TTL=128), la panne « mauvaise rue » (`Request timed out` ×4, 100 % de perte), la panne « liaison coupée » (triangles
+rouges), les boutons Simulation et Add Simple PDU, l'enveloppe sur Switch0, la liste d'événements et le verdict
+Successful. Les pannes ont été reproduites dans le fichier maître le temps de la capture, puis défaites. Les onze
+reconstitutions SVG sont archivées ; les trois dessins de méthode (recette, plan d'adressage, démarche) restent.
 Cinq fichiers Packet Tracer accompagnent le lot, tous construits ET vérifiés au ping sur le poste
 enseignant : `4e_serre_DEPART.pkt` (câblé, adresses vides), `4e_serre_TECHNO-C4.pkt` (maître, 5 équipements
 adressés, pings validés), `4e_serre_PANNE_A.pkt` (mauvaise rue, 100% loss vérifié),

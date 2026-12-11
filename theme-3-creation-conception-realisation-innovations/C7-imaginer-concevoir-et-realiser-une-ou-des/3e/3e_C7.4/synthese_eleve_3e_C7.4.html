@@ -819,7 +819,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1124,6 +1128,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1484,7 +1495,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc faire">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Combien de réserve faut-il pour tenir 72&nbsp;heures&nbsp;?</h2>
-  <p>Le besoin&nbsp;: 6,04&nbsp;Wh (wattheures) par jour × 3&nbsp;jours = <b>18,12&nbsp;Wh</b>. Un accu 18650 en donne
+  <p>Le besoin&nbsp;: 6,04&nbsp;Wh (wattheures) par jour × 3&nbsp;jours = <b>18,12&nbsp;Wh</b>. Un accu <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> en donne
   9,4 sous 5&nbsp;V (volts). Ce que tient chaque source&nbsp;:</p>
   <div class="chaine six">
     <div class="ko"><b>Le secteur&nbsp;✘</b>Illimité tant qu'il y a du réseau&nbsp;: rien le jour du cyclone.</div>
@@ -1507,7 +1518,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <h2 id="partie-3" style="margin-top:0">3. Un panneau solaire rend-il la station autonome&nbsp;?</h2>
   <p>Un panneau de 1&nbsp;W (watt) crête récolte 3,7&nbsp;Wh (wattheures) un jour normal. Pendant le cyclone, tout change&nbsp;:</p>
   <div class="chaine">
-    <div class="ko"><b>☁️ Sous les nuages</b>Quelques dixièmes de Wh, pour 6,04 consommés.</div>
+    <div class="ko"><b>☁️ Sous les nuages</b>Quelques dixièmes de Wh, pour 6,04 consommés le pire jour.</div>
     <div class="ko"><b>💨 Dans le vent</b>Une plaque plate à 180&nbsp;km/h s'arrache, ou arrache son support.</div>
     <div class="ok"><b class="rc">🚰 Son vrai rôle</b>Recharger la réserve entre deux cyclones.</div>
   </div>

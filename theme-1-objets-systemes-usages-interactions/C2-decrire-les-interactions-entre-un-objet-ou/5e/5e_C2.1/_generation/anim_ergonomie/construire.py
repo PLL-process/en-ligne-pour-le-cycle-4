@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pose dans la page de Shenzhen (5e_C2.1, séance 3) l'essai « à quelle hauteur placer l'écran ? ».
+"""Pose dans la page de Shenzhen (5e_C2.1, séance 5) l'essai « à quelle hauteur placer l'écran ? ».
 
 Un curseur règle la hauteur d'un écran ; trois personnes (un adulte, un enfant, une personne en fauteuil)
 disent si l'écran est à leur hauteur. Valeurs INVENTÉES pour l'essai, aucune norme.

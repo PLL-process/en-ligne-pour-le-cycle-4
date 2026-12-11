@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,6 +32,7 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
@@ -719,7 +721,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1024,6 +1030,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1327,9 +1340,68 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_5e_C7.4_indicateur-du-hall.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 5e_C7.4</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">22 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, l&#x27;indicateur du hall est un objet technique. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, l&#x27;indicateur du hall est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 12 mots</span></h2>
+ <dl>
+  <dt>autonomie</dt>
+  <dd>Combien de temps une source fait tenir l&#x27;objet. En anglais : battery life. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>chaîne d&#x27;énergie</dt>
+  <dd>Le trajet de l&#x27;énergie, de la source à l&#x27;effet. En anglais : energy chain. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt><abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr></dt>
+  <dd>Une petite lampe qui consomme peu. En anglais : <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr>. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>forme d&#x27;énergie</dt>
+  <dd>La nature de l&#x27;énergie, comme chimique ou lumineuse. En anglais : form of energy. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>panneau solaire</dt>
+  <dd>Il convertit la lumière en électricité. En anglais : solar panel. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>pile</dt>
+  <dd>Une réserve d&#x27;énergie chimique qu&#x27;on ne recharge pas. En anglais : battery. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>régulateur</dt>
+  <dd>Il ramène la tension à 5 V (volts). En anglais : voltage regulator. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>rendement</dt>
+  <dd>La part d&#x27;énergie qui n&#x27;est pas perdue. En anglais : efficiency. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>secteur</dt>
+  <dd>L&#x27;électricité du réseau, par une prise murale. En anglais : mains. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>source d&#x27;énergie</dt>
+  <dd>Le premier maillon, ce qui va devenir de l&#x27;électricité. En anglais : energy source. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>wattheure</dt>
+  <dd>L&#x27;unité d&#x27;une quantité d&#x27;énergie (Wh). En anglais : watt-hour. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 7 mots</span></h2>
+ <dl>
+  <dt>accumulateur</dt>
+  <dd>Une pile qu&#x27;on peut recharger. En anglais : rechargeable battery. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>énergie utile</dt>
+  <dd>Ce qui arrive vraiment au bout. En anglais : useful energy. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur limite à partir de laquelle quelque chose change : une alerte part, une pièce est acceptée ou refusée. <small class="source">Source : Larousse en ligne, « seuil », sens 4 — https://www.larousse.fr/dictionnaires/francais/seuil/72432</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+  <dt>très basse tension</dt>
+  <dd>Une tension sans danger, comme 5 volts. En anglais : extra-low voltage. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
 <section>
  <h2>5e_C3.1 <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1340,11 +1412,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Écrire une chaîne d&#x27;énergie</dt>
   <dd>Une chaîne d&#x27;énergie se lit de la source vers l&#x27;effet utile.</dd>
   <dt>La forme d&#x27;énergie à l&#x27;arrivée</dt>
-  <dd>Toute conversion perd une part en chaleur : la <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> aussi.</dd>
+  <dd>Toute conversion perd une part en chaleur : la DEL aussi.</dd>
   <dt>La forme d&#x27;énergie d&#x27;une pile</dt>
   <dd>Une pile contient de l&#x27;énergie chimique, pas de l&#x27;électricité.</dd>
   <dt>La forme d&#x27;énergie du soleil</dt>
-  <dd>Le panneau convertit un rayonnement, pas de la chaleur.</dd>
+  <dd>Le panneau convertit de l&#x27;énergie lumineuse, pas de la chaleur.</dd>
   <dt>Les matériaux d&#x27;une source</dt>
   <dd>Choisir une source, c&#x27;est choisir des matériaux et une fin de vie.</dd>
   <dt>Reconnaître un convertisseur</dt>
@@ -1402,7 +1474,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_5e_C7.4_indicateur-du-hall.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_5e_C7.4.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_5e_C7.4_indicateur-du-hall.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

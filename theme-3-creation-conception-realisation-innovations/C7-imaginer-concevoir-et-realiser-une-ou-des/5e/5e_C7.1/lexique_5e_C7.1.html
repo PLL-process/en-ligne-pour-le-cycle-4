@@ -721,7 +721,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1026,6 +1030,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1329,14 +1340,71 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_5e_C7_mini-projet-objet.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 5e_C7.1</h1>
-<p class="sub ms-entete">1 mot des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">22 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>objet technique</dt>
+  <dd>Un objet fabriqué par l&#x27;être humain pour répondre à un besoin. Ici, l&#x27;indicateur de rangement du hall est un objet technique. <small class="source">Source : Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10 : « Un objet ou un système technique est un ensemble structuré d&#x27;éléments (composants ou sous-ensembles) qui interagissent entre eux et avec leur environnement pour rendre un service (répondre à un ou à plusieurs besoins) » — https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/textes/college/cycle-4/17103-guide-daccompagnement-du-programme-de-technologie-c4-mai-2024.pdf ; TLFi (CNRTL), « objet » : « Chose solide, maniable, généralement fabriquée, […] et répond à une certaine destination »</small></dd>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, l&#x27;indicateur de rangement du hall est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>indicateur d&#x27;occupation</dt>
+  <dd>Un voyant qui dit « libre » ou « occupé ». En anglais : occupancy indicator. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>performance</dt>
+  <dd>Jusqu&#x27;où l&#x27;objet fait bien ce qu&#x27;on attend de lui. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>actionneur</dt>
+  <dd>Il agit : ici, la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> s&#x27;allume. En anglais : actuator. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>capteur</dt>
+  <dd>Il détecte un état, comme « sac posé ». En anglais : sensor. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à comparer des solutions. En anglais : criterion. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>LED</dt>
+  <dd>Une petite lampe qui consomme peu. En anglais : light-emitting diode. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>planning</dt>
+  <dd>Les tâches, leur durée et leur ordre. En anglais : schedule. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>règle SI</dt>
+  <dd>Une question, et deux chemins. En anglais : if rule. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>solution</dt>
+  <dd>Une façon de répondre au besoin. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tâche</dt>
+  <dd>Une action dont on peut dire si elle est finie. En anglais : task. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
 <section id="seance-s2">
- <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 7 mots</span></h2>
  <dl>
   <dt>algorigramme</dt>
-  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. Ici : DÉBUT, lire le capteur de place, la question « place occupée ? », puis la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> rouge ou verte. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. Ici : DÉBUT, lire le capteur de place, la question « place occupée ? », puis la LED rouge ou verte. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>algorithme</dt>
+  <dd>Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème. <small class="source">Source : Larousse en ligne, « algorithme » : « Ensemble de règles opératoires dont l&#x27;application permet de résoudre un problème » — https://www.larousse.fr/dictionnaires/francais/algorithme</small></dd>
+  <dt>besoin</dt>
+  <dd>Le problème que quelqu&#x27;un veut résoudre. En anglais : need. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>boucle</dt>
+  <dd>La flèche qui fait recommencer la lecture. En anglais : loop. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>prototype</dt>
+  <dd>Le premier exemplaire d&#x27;un appareil, construit pour l&#x27;essayer avant d&#x27;en fabriquer d&#x27;autres. <small class="source">Source : Larousse en ligne, « prototype », sens 3 — https://www.larousse.fr/dictionnaires/francais/prototype/64610</small></dd>
+  <dt>résultat attendu</dt>
+  <dd>Ce qu&#x27;on doit voir, écrit avant l&#x27;essai. En anglais : expected result. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>comportement</dt>
+  <dd>Ce que fait l&#x27;objet. En anglais : behaviour. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>protocole</dt>
+  <dd>Les tests à faire, dans l&#x27;ordre. En anglais : test protocol. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
  </dl>
 </section>
 <section>
@@ -1376,13 +1444,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>La flèche qui remonte</dt>
   <dd>La boucle fait la surveillance continue.</dd>
   <dt>Lire le capteur</dt>
-  <dd>Dans notre vocabulaire à trois symboles : rectangle = une action, une seule sortie.</dd>
+  <dd>Entrée ou sortie d’information : parallélogramme.</dd>
   <dt>Le losange</dt>
   <dd>Losange = décision = deux sorties.</dd>
   <dt>Mettre au point</dt>
   <dd>Mise au point = corriger PUIS retester.</dd>
   <dt>Par quoi ça commence</dt>
-  <dd>Terminal au départ, terminal à l&#x27;arrivée.</dd>
+  <dd>Le terminal DÉBUT marque l’entrée. Ici, pas de FIN : le voyant surveille en continu.</dd>
   <dt>La règle en Python</dt>
   <dd>if … : / else … : avec les deux points et l&#x27;indentation.</dd>
   <dt>Sans LED</dt>
@@ -1397,15 +1465,15 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Comportement ou performance</dt>
   <dd>Comportement = ce qu&#x27;il fait. Performance = jusqu&#x27;où il le fait bien.</dd>
   <dt>L&#x27;ordre de la chaîne</dt>
-  <dd>L&#x27;information entre, la décision se prend, l&#x27;action sort.</dd>
+  <dd>L&#x27;information entre (acquérir), la décision se prend (traiter), le résultat sort (communiquer).</dd>
   <dt>Prédire puis vérifier</dt>
   <dd>Prédire d&#x27;abord : c&#x27;est ce qui rend visible l&#x27;endroit où l&#x27;on se trompait.</dd>
   <dt>Un protocole fourni</dt>
   <dd>Suivre un protocole fidèlement est une compétence à part entière.</dd>
-  <dt>Qui joue l&#x27;actionneur</dt>
-  <dd>La chaîne : capteur → décision → actionneur.</dd>
+  <dt>Qui communique</dt>
+  <dd>La chaîne d&#x27;information : acquérir (le capteur) → traiter (la carte) → communiquer (la LED).</dd>
   <dt>Qui joue le capteur</dt>
-  <dd>Capteur : il constate tout seul. Actionneur : il agit. Et c&#x27;est la place dans la chaîne qui décide, pas la pièce elle-même.</dd>
+  <dd>Le capteur acquiert : il constate tout seul. La LED communique : elle montre. Et c&#x27;est la place dans la chaîne qui décide, pas la pièce elle-même.</dd>
   <dt>La règle de sécurité</dt>
   <dd>Très basse tension uniquement. Le 230 V (volts) ne se manipule pas.</dd>
   <dt>Le test qui échoue</dt>

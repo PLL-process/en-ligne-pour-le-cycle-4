@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C7.1":{"k":{"e":"La gestion de projet technique","l":"Connaissances","c":["Le diagramme de planification des tâches : notion de tâches, durée et contraintes entre tâches ;","Les étapes d’un projet, le rôle d’une revue de projet ;","L’écoconception. Connaissances des deux autres thèmes à remobiliser","Les différentes étapes du cycle de vie d’un OST ;","Les contraintes sociétales ;","L’incidence environnementale ;","Les piliers du développement durable."]},"t":"Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.","n":"3e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"3e_C8.1":{"k":{"e":"La validation du comportement mécanique d’un matériau","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","L’indice énergétique et l’indice de réparabilité."]},"t":"Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -168,7 +289,7 @@
 <p class="subtitle">Élaborer le processus, valider par simulation, régler le seuil — 10 + 10 + 10 questions</p>
 <div class="badges">
   <span class="badge niveau">3e</span>
-  <span title="Programme 2024 —&#10;3e_C7.1 : Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.&#10;3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau." class="badge code">3e_C7.1 · 3e_C8.1</span>
+  <span title="Programme 2024 — 3e_C7.1 : Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées." class="badge code">3e_C7.1</span> <span title="Programme 2024 — 3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau." class="badge code">3e_C8.1</span>
   <span class="badge theme">30 questions · chaque proposition fausse est réfutée</span>
 </div>
 <p style="text-align:center"><a href="sequence_3e_C7_capteur-confort-ny.html">⬅ Revenir à la séquence</a></p>
@@ -336,7 +457,7 @@ const QUESTIONS = [
  d:["Un détecteur d'incendie réagit à la fumée ou à une montée brutale, pas à un inconfort durable.","Un climatiseur AGIT sur la température ; ton boîtier se contente de la mesurer et de l'annoncer.","Un thermostat commande un chauffage ; ici rien n'est commandé.",""],
  ret:"Signaler n'est pas corriger. Un objet qui agit devient responsable de ce qu'il déclenche."},
 {c:"ELA",n:"Deux solutions, deux critères",q:"L'activité demande deux solutions et un choix justifié par DEUX critères nommés. Pourquoi deux critères plutôt qu'un ?",
- nuance:"« Avec un seul critère aussi, je peux choisir ! » Tu as raison, et la première version de cette question le disait mal. Un critère unique départage très bien — il donne même toujours un gagnant net. Le problème n'est pas qu'il ne tranche pas : c'est qu'il tranche en cachant le prix à payer. Choisir le thermomètre à alcool parce qu'il est le moins cher est un choix parfaitement clair — jusqu'au moment où l'on s'aperçoit que personne ne le surveille, et que le besoin n'est donc pas satisfait. Le second critère ne sert pas à décider : il sert à voir ce que la décision coûte. Un choix à un critère est net ; un choix à deux critères est honnête.",
+ nuance:"« Avec un seul critère aussi, je peux choisir ! » Tu as raison. Un critère unique départage très bien — il donne même toujours un gagnant net. Le problème n'est pas qu'il ne tranche pas : c'est qu'il tranche en cachant le prix à payer. Choisir le thermomètre à alcool parce qu'il est le moins cher est un choix parfaitement clair — jusqu'au moment où l'on s'aperçoit que personne ne le surveille, et que le besoin n'est donc pas satisfait. Le second critère ne sert pas à décider : il sert à voir ce que la décision coûte. Un choix à un critère est net ; un choix à deux critères est honnête.",
  o:["parce qu'il faut toujours deux de tout dans un projet","parce que le professeur attend un texte plus long","parce qu'un seul critère cache ce que le choix coûte","parce qu'un critère unique est interdit par le programme"],r:2,
  expl:"Un seul critère tranche, mais il tranche trop vite : il donne raison à la solution qui est bonne sur ce point-là, sans jamais faire apparaître ce qu'elle coûte ailleurs. Croiser deux critères oblige à voir le compromis, et à l'assumer.",
  ex:"Le thermomètre à alcool est moins cher (critère prix) mais personne ne le surveille (critère alerte sans surveillance).",
@@ -358,37 +479,34 @@ const QUESTIONS = [
  err:"Confondre « la plus longue tâche » et « le plus long enchaînement de tâches ».",
  d:["L'envie n'entre pas dans le calcul d'un planning.","Une tâche difficile peut être courte, et sans effet sur la date de fin.","Il ne s'agit pas d'un déplacement mais d'un enchaînement dans le temps.",""],
  ret:"Le chemin le plus long commande la date de fin."},
-{c:"ELA",n:"La coque du boîtier",q:"Dans le TP du boîtier étanche, la fonction « coque » sert à…",
- o:["évider l'intérieur en gardant une épaisseur constante","couper le boîtier en deux moitiés égales","colorer la pièce pour la distinguer des autres","arrondir tous les angles vifs de la pièce"],r:0,
- expl:"On dessine un bloc plein, on désigne la face à ouvrir, on donne une épaisseur : le logiciel creuse le reste en respectant cette épaisseur partout.",
- ex:"C'est ce qui transforme un pavé plein en boîte utilisable, sans dessiner l'intérieur.",
- 
- d:["","Couper en deux se fait autrement, et ne donne pas une épaisseur régulière.","La couleur ne change aucune matière.","Arrondir les angles est le rôle du congé."],
- ret:"Coque : désigner la face ouverte, donner l'épaisseur, laisser le logiciel évider."},
-{c:"ELA",n:"Le vrai point faible",q:"Dans un boîtier destiné à l'humidité, où l'eau entre-t-elle en premier ?",
- nuance:"« Pourquoi le couvercle compte-t-il, puisqu'il est fermé ? » Parce qu'une jonction n'est pas une paroi. Deux surfaces posées l'une sur l'autre, même bien plates, laissent toujours un film d'espace : l'eau y entre par capillarité, comme elle monte dans une éponge. C'est le rôle du JOINT — un cordon souple, logé dans une rainure, qu'on écrase en vissant le couvercle. Et si l'on veut savoir jusqu'où traiter, il y a une question à se poser dans l'ordre : par où entre-t-il le plus d'eau, le plus vite ? Le passage de câble et le joint du couvercle d'abord, la perméation à travers 2 mm de plastique en dernier — celle-là prendrait des années.",
- o:["par les ouvertures et les jonctions qu'on a créées","par le passage de câble uniquement : le couvercle est plaqué","par les parois, qui laissent traverser l'humidité","par les angles arrondis, où la matière est plus mince"],r:0,
- expl:"Une paroi pleine arrête l'eau sans difficulté. Les points faibles sont ceux qu'on a créés soi-même : le trou percé pour le câble, et la ligne où le couvercle rencontre le corps. Ce sont exactement les deux endroits qu'on traite exprès — un presse-étoupe autour du câble, une rainure et un joint sur le pourtour du couvercle.",
- ex:"Le couvercle se démonte pour changer la pile : c'est donc une ouverture, même quand elle est fermée.",
- err:"Croire qu'un boîtier fermé est étanche. Il l'est partout sauf là où on a prévu d'ouvrir.",
- d:["","Le câble est bien un point faible — mais pas le seul. Un couvercle simplement posé laisse passer l'eau tout autour : plaquer deux surfaces l'une contre l'autre ne suffit pas, il faut un joint qui s'écrase entre elles.","Un peu d'humidité traverse effectivement une paroi mince, sur des années. Ce n'est pas ce qui noie une carte électronique en un orage.","Les congés adoucissent la forme et renforcent même les angles : la matière n'y est pas plus mince."],
- ret:"L'eau entre par ce qu'on a ouvert : les traversées et les jonctions. Une paroi pleine n'est presque jamais le problème."},
-{c:"ELA",n:"La vue en coupe",q:"Pourquoi passer en vue en coupe pendant la conception du boîtier ?",
- nuance:"« Il y a aussi le mode transparent, et l'éclaté : la coupe n'est donc pas le seul moyen ? » Exact, et il vaut mieux le savoir. La transparence laisse voir à travers, mais tout se superpose et on ne mesure rien. L'éclaté sépare les pièces d'un assemblage — utile pour comprendre le montage, inutile pour vérifier l'épaisseur d'une paroi. La coupe a un avantage que les autres n'ont pas : elle donne une SURFACE nette sur laquelle on peut coter et mesurer. Chaque mode d'affichage répond à une question différente ; celle-ci — « quelle épaisseur, exactement, à cet endroit ? » — appelle la coupe.",
- o:["pour réduire la taille du fichier une fois enregistré","pour rendre le dessin plus joli dans le compte rendu","parce qu'elle montre l'intérieur sans rien toucher","pour supprimer la moitié de la pièce devenue inutile"],r:2,
- expl:"Une coque, une rainure de joint, un passage de câble sont invisibles de l'extérieur. La coupe ouvre la pièce à l'écran et te laisse mesurer l'épaisseur là où elle compte, sans avoir rien à scier.",
- ex:"On vérifie ainsi que l'épaisseur est régulière et que la rainure est bien creusée.",
- 
- d:["La vue n'a aucun effet sur le fichier : c'est un affichage, pas une modification.","L'apparence n'est pas l'objet de la vérification.","","Rien n'est supprimé : la pièce reste entière, on la regarde autrement. Ferme la coupe et tout est là."],
- ret:"Ce qui est caché se vérifie en coupe : c'est le seul affichage sur lequel on peut mesurer."},
-{c:"ELA",n:"Une compétence numérique",q:"Pourquoi « savoir utiliser un ordinateur » n'est-il PAS une compétence du CRCN ?",
- nuance:"« Où est-ce écrit, ça — “action observable et trace” ? » Question juste, et voici la réponse honnête. Le CRCN est un référentiel officiel : il décrit seize compétences, réparties en cinq domaines, chacune avec des niveaux de maîtrise. Il est rédigé en verbes d'action — « produire », « collaborer », « programmer » — et c'est justement là qu'est le point. « Action observable + trace » n'est pas une phrase du texte officiel : c'est NOTRE façon de dire pourquoi ses formulations sont toutes construites ainsi, et notre règle de classe pour valider une compétence. Ce qui vient du texte, c'est le verbe d'action ; ce qui vient de nous, c'est l'exigence d'en garder une trace.",
- o:["parce qu'elle ne dit ni ce qu'on fait, ni ce qu'il en reste","parce que tous les élèves savent déjà se servir d'un écran","parce que le CRCN ne concerne que les élèves du lycée","parce que l'ordinateur n'est pas un outil numérique"],r:0,
- expl:"Une compétence se formule par ce que l'élève FAIT et par ce qu'il en RESTE. « Utiliser un ordinateur » ne dit ni l'un ni l'autre : ni quelle action, ni ce qu'on pourrait relire ensuite pour la constater.",
- ex:"CRCN 3.4 Programmer : l'élève ordonne l'algorigramme, écrit la condition, la confronte à quatre scénarios chiffrés — trace : l'algorigramme et le tableau de tests.",
- 
- d:["","Le niveau de départ des élèves ne change rien à la façon dont une compétence se formule.","Le CRCN couvre l'école, le collège et le lycée.","L'ordinateur est bien un outil numérique : ce n'est pas l'outil qui est en cause, c'est la formulation."],
- ret:"Une compétence se formule par une action. Chez nous, on y ajoute la trace qui permet de la constater."},
+{c:"ELA",n:"Une tâche ou un jalon",q:"Ton planning se termine par la ligne « Le capteur signale la surchauffe », de durée 0. Qu'est-ce que cette ligne ?",
+ o:["un jalon : un état atteint, sans travail ni durée","une tâche oubliée : il faut lui donner une durée","une contrainte : elle dit ce qui doit exister avant","une marge : du temps gardé en réserve pour la fin"],r:0,
+ expl:"Une tâche est un travail : elle a une durée, et on peut dire si elle est finie. Un jalon est un état atteint : il ne demande aucun travail, sa durée vaut 0. Il marque un moment du projet — ici, la fin.",
+ ex:"Tâche : « Imprimer le boîtier », 3 séances. Jalon : « Le capteur signale la surchauffe », durée 0.",
+ err:"Donner une durée à un état atteint, ou compter un jalon comme un travail.",
+ d:["","un jalon n'est pas un oubli : sa durée vaut 0 parce qu'il ne demande aucun travail","une contrainte relie deux tâches (« attend ») : ce n'est pas une ligne du planning","la marge se calcule pour chaque tâche : ce n'est pas une ligne que l'on écrit"],
+ ret:"Une tâche a une durée. Un jalon est un état atteint : durée 0."},
+{c:"ELA",n:"La somme et la date de fin",q:"Les durées des tâches d'un planning font 15 séances en tout. Le projet, lui, dure 12 séances. Comment est-ce possible ?",
+ o:["des tâches avancent ensemble : la fin vient du chemin le plus long","l'équipe a oublié de compter trois séances dans son calcul","les tâches les plus courtes ne comptent pas dans la durée d'un projet","un planning retire toujours trois séances pour garder de la marge"],r:0,
+ expl:"Deux tâches qui avancent en même temps ne s'additionnent pas. La date de fin ne vient pas de la somme des durées : elle vient du chemin le plus long, celui où chaque tâche attend la précédente.",
+ ex:"Pendant qu'on imprime le boîtier (3 séances), on écrit le programme (2 séances) et on câble (1 séance).",
+ err:"Additionner toutes les durées pour trouver la date de fin.",
+ d:["","il n'y a pas d'erreur de calcul : 15 est bien la somme, et 12 est bien la durée","toutes les tâches comptent : certaines se font simplement pendant une autre","la marge ne se retire pas d'office : elle apparaît quand une tâche peut attendre"],
+ ret:"La date de fin vient du chemin le plus long, pas de la somme des durées."},
+{c:"ELA",n:"La marge d'une tâche",q:"Dans un planning, la tâche « Écrire le programme » a 4 séances de marge. Qu'est-ce que cela veut dire ?",
+ o:["elle dure 4 séances de plus que ce qui était prévu","elle doit commencer 4 séances avant toutes les autres","elle peut glisser de 4 séances sans retarder la fin","elle peut être retirée du planning sans rien changer"],r:2,
+ expl:"La marge d'une tâche est le retard qu'elle peut prendre sans déplacer la date de fin. Les tâches du chemin le plus long n'en ont aucune : un retard sur l'une d'elles retarde tout le projet.",
+ ex:"Le programme peut attendre : pendant ce temps, le boîtier s'imprime, et c'est lui qui fixe la date.",
+ err:"Prendre la marge pour du temps en plus, ou pour une tâche inutile.",
+ d:["la marge n'allonge pas la tâche : sa durée reste celle que tu as estimée","la marge ne fixe pas un début : elle dit de combien la tâche peut glisser","","une tâche qui a de la marge reste nécessaire : elle peut seulement attendre"],
+ ret:"La marge : le retard qu'une tâche peut prendre sans retarder la fin. Le chemin le plus long n'en a pas."},
+{c:"ELA",n:"Ce qu'une tâche attend",q:"« Assembler la carte dans le boîtier » attend deux tâches : « Imprimer le boîtier » et « Câbler les capteurs ». Quand peut-elle commencer ?",
+ o:["quand les deux sont finies : la plus tardive décide","dès que l'une des deux est finie, peu importe laquelle","en même temps que l'impression, pour gagner du temps","quand on veut : une contrainte n'est qu'un conseil"],r:0,
+ expl:"Une tâche qui attend deux autres tâches a besoin des deux résultats : elle ne commence qu'à la fin de la plus tardive. C'est ainsi que se construit le chemin le plus long.",
+ ex:"Le câblage est fini à la séance 3, l'impression à la séance 8 : l'assemblage commence à la séance 9.",
+ err:"Faire commencer une tâche dès que l'une de ses contraintes est levée.",
+ d:["","il faut le boîtier ET la carte câblée : une seule des deux ne suffit pas","on ne peut pas assembler dans un boîtier qui n'est pas encore imprimé","une contrainte dit ce qui doit exister avant : ce n'est pas un conseil"],
+ ret:"Une tâche commence quand tout ce qu'elle attend est fini : la plus tardive décide."},
 /* ═══ SIM ═══ */
 {c:"SIM",n:"À quoi sert une simulation",q:"Mettre en œuvre une simulation pour valider, c'est d'abord…",
  nuance:"« Comment savoir si le modèle est faux ? » On ne peut jamais le prouver juste — mais on peut savoir dans quel DOMAINE il a été vérifié, et c'est ce qui compte. Un simulateur de température de salle a été construit et contrôlé pour des températures ordinaires, disons de 10 à 40 °C, portes fermées. Dans cet intervalle, on peut lui faire confiance. Si tu pousses le curseur à 80 °C, ou si tu ouvres toutes les fenêtres, il continuera d'afficher des nombres bien nets — et personne ne t'avertira qu'il est sorti de ce pour quoi il a été fait. C'est le piège des chiffres à trois décimales : ils ont l'air plus sûrs qu'une mesure faite à la main, alors qu'ils ne valent que ce que vaut le modèle.",
@@ -503,7 +621,7 @@ const QUESTIONS = [
  d:["Il manque les deux points, et le cas « en dessous » n'est pas traité.","","Un seul = range une valeur ; comparer demande >, ou == pour l'égalité.","La flèche n'existe pas en Python : c'est une notation de brouillon."],
  ret:"Un seuil se range dans une variable : on le change à un seul endroit."},
 {c:"SEU",n:"Sans capteur",q:"L'éditeur n'a ni capteur ni LED. Comment vérifier la logique quand même ?",
- o:["supposer que la condition écrite est bonne","attendre d'avoir le matériel au prochain cours","dessiner sur le cahier le résultat attendu","fixer <code>T = 32</code> à la main et lire l'affichage"],r:3,
+ o:["supposer que la condition écrite est bonne","attendre d'avoir le matériel au prochain cours","dessiner sur une feuille le résultat attendu","fixer <code>T = 32</code> à la main et lire l'affichage"],r:3,
  expl:"Remplacer l'entrée réelle par une valeur imposée est la technique de base de la mise au point : on choisit le cas à éprouver, y compris ceux qu'on ne peut pas provoquer.",
  ex:"<code>T = 28</code> permet d'essayer le cas frontière en une seconde.",
  
@@ -599,8 +717,8 @@ const N=QUESTIONS.length;
 /* Les pièges : les confusions fréquentes de la séquence, et les questions qui les travaillent (règle d'or n°339).
    Une question appartient à un piège par sa notion. Données : qcm_aides_<lot>.json — on modifie le JSON, pas ce bloc. */
 const PIEGES={
-  projet:"Mener un projet en 3e : le problème, deux solutions, des durées, le chemin le plus long",
-  boitier:"Le boîtier étanche : la coque, le vrai point faible, la vue en coupe",
+  projet:"Mener un projet en 3e : le problème, le métier, deux solutions, deux critères",
+  planning:"Élaborer un planning : estimer, tâche ou jalon, la marge, le chemin le plus long",
   simulation:"Valider par simulation : trouver le seuil, le cas frontière, prédire puis observer",
   decision:"Quatre scénarios, une décision, et la trace",
   defauts:"Quand ça clignote ou se tait : l'hystérésis, le test qui tranche",
@@ -612,13 +730,13 @@ const PIEGE_DE_NOTION={
   "Le problème de Mme Reyes":"projet",
   "Le nom du métier":"projet",
   "Deux solutions, deux critères":"projet",
-  "Estimer une durée":"projet",
-  "Le chemin le plus long":"projet",
-  "Une compétence numérique":"projet",
   "L'îlot de chaleur":"projet",
-  "La coque du boîtier":"boitier",
-  "Le vrai point faible":"boitier",
-  "La vue en coupe":"boitier",
+  "Estimer une durée":"planning",
+  "Le chemin le plus long":"planning",
+  "Une tâche ou un jalon":"planning",
+  "La somme et la date de fin":"planning",
+  "La marge d'une tâche":"planning",
+  "Ce qu'une tâche attend":"planning",
   "À quoi sert une simulation":"simulation",
   "Trouver le seuil":"simulation",
   "Le cas frontière":"simulation",

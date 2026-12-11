@@ -1345,7 +1345,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1650,6 +1654,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2210,6 +2221,129 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
+<script src="../../../../_ressources-communes/code-colore/code-colore.js"></script>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C4.3":{"k":{"e":"Fonctions, solutions, constituants de la chaîne d’information","l":"Connaissances","c":["Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface entre l’humain et la machine (IHM) : boutons, afficheurs, etc."]},"t":"Décrire un OST en caractérisant sa chaîne d’information.","n":"3e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"3e_C7.5":{"k":{"e":"L’assemblage de constituants","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les fonctions des constituants de la chaîne d’énergie : batterie, relais/interrupteur ;","Les mécanismes de transmission de mouvements (engrenages, courroies, chaînes) ;","Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface humain-machine (boutons, afficheurs, etc.)."]},"t":"Choisir les constituants et assembler un prototype.","n":"3e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 
@@ -2277,7 +2411,7 @@ body.ms details.epingle{display:none!important}
   <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
-      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais associer chaque constituant d'un montage à sa fonction : acquérir, traiter, agir, alimenter. <span class="code-verif">4e_C4.4</span></label></div>
+      <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais associer chaque constituant d'un montage à sa fonction : acquérir, traiter, communiquer, alimenter. <span class="code-verif">4e_C4.4</span></label></div>
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../../../theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/Synthèses/synthese_eleve_4e_C4.1-C4.9.html#chaines">relis « D'où vient l'énergie qui arrose les bacs ? » dans la synthèse 4e_C4.1 à C4.9</a></p>
     </li>
     <li>
@@ -2296,7 +2430,7 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur"><p>La station d'alerte cyclonique du collège existe : le mât est dimensionné,
-l'énergie est calculée, le programme est écrit et chargé. <br><b>Le carton du fournisseur contient
+l'énergie a été calculée une première fois (3e_C7.4), le programme est écrit et chargé. <br><b>Le carton du fournisseur contient
 dix constituants</b> (les pièces qui composeront la station) — plus qu'il n'en faut, parce que le fournisseur ne connaît pas le
 cahier des charges de <em>votre</em> collège.</p>
 <p>La commission de sécurité (les experts qui autorisent l'installation) passe dans quinze jours. Elle a écrit ce qu'elle attend :</p>
@@ -2556,11 +2690,11 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
   <div class="exo">
 
     <p>Associe chaque exigence de la commission au constituant qu'elle impose.</p>
-    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>une réponse ne sert à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>elle impose l'anémomètre : c'est la seule grandeur du cahier des charges</li><li><b>B</b>elle impose la batterie et le panneau : l'<abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> suppose un ordinateur allumé en permanence</li><li><b>C</b>elle impose l'écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> : il affiche la vitesse exacte du vent</li><li><b>D</b>elle impose la carte SD : sans elle, la station alerte mais ne prouve rien</li><li><b>E</b>elle impose le bandeau de <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> : un écran de 16 caractères ne se lit pas à 30 mètres</li></ol></div>
+    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>une réponse ne sert à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>elle impose l'anémomètre : c'est la seule grandeur du cahier des charges</li><li><b>B</b>elle impose la batterie et le panneau : l'<abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> suppose une prise qui reste sous tension</li><li><b>C</b>elle impose l'écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> : il affiche la vitesse exacte du vent</li><li><b>D</b>elle impose la carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr> : sans elle, la station alerte mais ne prouve rien</li><li><b>E</b>elle impose le bandeau de <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr> : un écran de 16 caractères ne se lit pas à 30 mètres</li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="a0r0" data-indice="Le seuil porte sur une grandeur : quel constituant la mesure ?">
   <legend><b>Exigence 1 — déclencher au-delà de 90 km/h de vent</b></legend>
   <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__1" value="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges" aria-label="A — elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"><label for="a0r0__1" title="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges">A</label></div>
-  <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__2" value="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence" aria-label="B — elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence"><label for="a0r0__2" title="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence">B</label></div>
+  <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__2" value="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension" aria-label="B — elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension"><label for="a0r0__2" title="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension">B</label></div>
   <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__3" value="elle impose l'écran LCD : il affiche la vitesse exacte du vent" aria-label="C — elle impose l'écran LCD : il affiche la vitesse exacte du vent"><label for="a0r0__3" title="elle impose l'écran LCD : il affiche la vitesse exacte du vent">C</label></div>
   <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__4" value="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien" aria-label="D — elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"><label for="a0r0__4" title="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien">D</label></div>
   <div class="qcm-option"><input type="radio" name="a0r0" id="a0r0__5" value="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres" aria-label="E — elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"><label for="a0r0__5" title="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres">E</label></div>
@@ -2568,15 +2702,15 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
     <fieldset class="qcm-groupe qcm-grille" id="a0r1" data-indice="Visible depuis la cour, en plein jour : à quelle distance doit-on lire ?">
   <legend><b>Exigence 2 — une alerte visible depuis la cour en plein jour</b></legend>
   <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__1" value="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges" aria-label="A — elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"><label for="a0r1__1" title="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges">A</label></div>
-  <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__2" value="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence" aria-label="B — elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence"><label for="a0r1__2" title="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence">B</label></div>
+  <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__2" value="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension" aria-label="B — elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension"><label for="a0r1__2" title="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension">B</label></div>
   <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__3" value="elle impose l'écran LCD : il affiche la vitesse exacte du vent" aria-label="C — elle impose l'écran LCD : il affiche la vitesse exacte du vent"><label for="a0r1__3" title="elle impose l'écran LCD : il affiche la vitesse exacte du vent">C</label></div>
   <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__4" value="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien" aria-label="D — elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"><label for="a0r1__4" title="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien">D</label></div>
   <div class="qcm-option"><input type="radio" name="a0r1" id="a0r1__5" value="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres" aria-label="E — elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"><label for="a0r1__5" title="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres">E</label></div>
 </fieldset>
-    <fieldset class="qcm-groupe qcm-grille" id="a0r2" data-indice="72 heures sans personne : d'où vient l'énergie si l'ordinateur est éteint ?">
+    <fieldset class="qcm-groupe qcm-grille" id="a0r2" data-indice="72 heures sans personne : d'où vient l'énergie si le courant est coupé ?">
   <legend><b>Exigence 3 — tenir 72 heures sans intervention</b></legend>
   <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__1" value="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges" aria-label="A — elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"><label for="a0r2__1" title="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges">A</label></div>
-  <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__2" value="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence" aria-label="B — elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence"><label for="a0r2__2" title="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence">B</label></div>
+  <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__2" value="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension" aria-label="B — elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension"><label for="a0r2__2" title="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension">B</label></div>
   <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__3" value="elle impose l'écran LCD : il affiche la vitesse exacte du vent" aria-label="C — elle impose l'écran LCD : il affiche la vitesse exacte du vent"><label for="a0r2__3" title="elle impose l'écran LCD : il affiche la vitesse exacte du vent">C</label></div>
   <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__4" value="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien" aria-label="D — elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"><label for="a0r2__4" title="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien">D</label></div>
   <div class="qcm-option"><input type="radio" name="a0r2" id="a0r2__5" value="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres" aria-label="E — elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"><label for="a0r2__5" title="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres">E</label></div>
@@ -2584,14 +2718,14 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
     <fieldset class="qcm-groupe qcm-grille" id="a0r3" data-indice="Après l'événement, il faut des preuves : quel constituant les garde ?">
   <legend><b>Exigence 4 — un historique consultable après l'événement</b></legend>
   <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__1" value="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges" aria-label="A — elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"><label for="a0r3__1" title="elle impose l'anémomètre : c'est la seule grandeur du cahier des charges">A</label></div>
-  <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__2" value="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence" aria-label="B — elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence"><label for="a0r3__2" title="elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence">B</label></div>
+  <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__2" value="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension" aria-label="B — elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension"><label for="a0r3__2" title="elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension">B</label></div>
   <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__3" value="elle impose l'écran LCD : il affiche la vitesse exacte du vent" aria-label="C — elle impose l'écran LCD : il affiche la vitesse exacte du vent"><label for="a0r3__3" title="elle impose l'écran LCD : il affiche la vitesse exacte du vent">C</label></div>
   <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__4" value="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien" aria-label="D — elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"><label for="a0r3__4" title="elle impose la carte SD : sans elle, la station alerte mais ne prouve rien">D</label></div>
   <div class="qcm-option"><input type="radio" name="a0r3" id="a0r3__5" value="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres" aria-label="E — elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"><label for="a0r3__5" title="elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres">E</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a0q1" data-melange="1">
   <legend><b>Et une question de fond :</b> le module carte SD ne mesure
-    rien, ne décide rien, n'agit pas et ne fournit pas d'énergie. Que faut-il en conclure ?</legend>
+    rien, ne décide rien, ne communique rien et ne fournit pas d'énergie. Que faut-il en conclure ?</legend>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__3" value="les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »" data-pourquoi="Les quatre fonctions décrivent ce qui fait fonctionner l'objet ; garder l'historique est une exigence de la commission."><label for="a0q1__3">les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__4" value="il s&#x27;agit d&#x27;une erreur du fournisseur : ce module n&#x27;a rien à faire dans le carton" data-pourquoi="Relis l'exigence 4 : un historique consultable après l'événement. Quelqu'un l'a demandé."><label for="a0q1__4">il s'agit d'une erreur du fournisseur : ce module n'a rien à faire dans le carton</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__2" value="la carte SD est un constituant facultatif, qu&#x27;on peut retirer sans conséquence" data-pourquoi="Retirée, la station alerte encore, mais l'exigence 4 n'est plus tenue."><label for="a0q1__2">la carte SD est un constituant facultatif, qu'on peut retirer sans conséquence</label></div>
@@ -2603,7 +2737,7 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
 
       <p><b>Exigence 1 — déclencher au-delà de 90 km/h de vent</b> — elle impose l'anémomètre : c'est la seule grandeur du cahier des charges</p>
       <p><b>Exigence 2 — une alerte visible depuis la cour en plein jour</b> — elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres</p>
-      <p><b>Exigence 3 — tenir 72 heures sans intervention</b> — elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence</p>
+      <p><b>Exigence 3 — tenir 72 heures sans intervention</b> — elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension</p>
       <p><b>Exigence 4 — un historique consultable après l'événement</b> — elle impose la carte SD : sans elle, la station alerte mais ne prouve rien</p>
       <p style="margin-top:10px"><b>Les quatre fonctions décrivent ce qui fait fonctionner un
       objet, pas tout ce qu'un cahier des charges peut demander.</b><br>La carte SD n'est ni un
@@ -2663,7 +2797,7 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
   <div class="exo">
 
     <p class="consigne-grille">Pour chaque ligne, choisis le constituant que tu retiens.</p>
-    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>2 réponses ne servent à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>l'anémomètre</li><li><b>B</b>la batterie et le panneau solaire</li><li><b>C</b>le bandeau de 8 <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr></li><li><b>D</b>le capteur de pluie</li><li><b>E</b>l'écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr></li><li><b>F</b>le module carte SD</li></ol></div>
+    <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;; <b>2 réponses ne servent à aucune ligne</b>&nbsp;:</p><ol><li><b>A</b>l'anémomètre</li><li><b>B</b>la batterie et le panneau solaire</li><li><b>C</b>le bandeau de 8 <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr></li><li><b>D</b>le capteur de pluie</li><li><b>E</b>l'écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr></li><li><b>F</b>le module carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr></li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="a1x0" data-indice="La grandeur du seuil, c'est la vitesse du vent.">
   <legend><b>Pour mesurer la grandeur du seuil, je retiens…</b></legend>
   <div class="qcm-option"><input type="radio" name="a1x0" id="a1x0__1" value="l'anémomètre" aria-label="A — l'anémomètre"><label for="a1x0__1" title="l'anémomètre">A</label></div>
@@ -2782,9 +2916,11 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
     <div class="chaine">
       <div class="fct" id="f_acquerir"><b>Acquérir</b><span>prendre la mesure</span></div>
       <div class="fct" id="f_traiter"><b>Traiter</b><span>décider quoi faire</span></div>
-      <div class="fct" id="f_agir"><b>Agir</b><span>produire l'effet</span></div>
+      <div class="fct" id="f_communiquer"><b>Communiquer</b><span>rendre l'alerte perceptible</span></div>
       <div class="fct" id="f_alimenter"><b>Alimenter</b><span>fournir l'énergie</span></div>
     </div>
+
+    <p class="ports-legende" style="font-size:.9em;color:var(--sub);margin:8px 0">🔌 <b>Les ports du shield, en clair.</b><br>A0 à A3 : entrées analogiques, pour une valeur qui varie.<br>D2 à D8 : ports numériques, tout ou rien.<br>I2C : liaison à deux fils, pour un module qui échange des données avec la carte.<br>UART : liaison série, un fil pour émettre, un fil pour recevoir.<br>ALIM EXT : l'alimentation externe.</p>
 
     <table class="cat">
       <tr><th>Constituant</th><th>Ce qu'il fait</th><th>mA</th><th>Port</th></tr>
@@ -2792,21 +2928,26 @@ condition</span></td></tr></tbody></table></div></div><p><button type="button" c
       <tr id="tr_shield"><td><b>Base Shield V2</b></td><td>il donne des ports Grove à la carte</td><td class="ma" id="ma_shield">—</td><td class="pt"><select id="pt_shield" data-interface="port" aria-label="Port de Base Shield V2"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
       <tr id="tr_anemo"><td><b>Anémomètre Grove</b></td><td>il mesure la vitesse du vent</td><td class="ma" id="ma_anemo">—</td><td class="pt"><select id="pt_anemo" data-interface="port" aria-label="Port de Anémomètre Grove"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
       <tr id="tr_pluie"><td><b>Capteur de pluie Grove</b></td><td>il détecte la présence de pluie</td><td class="ma" id="ma_pluie">—</td><td class="pt"><select id="pt_pluie" data-interface="port" aria-label="Port de Capteur de pluie Grove"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
-      <tr id="tr_lcd"><td><b>Écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> I2C Grove (16 × 2)</b></td><td>il affiche la mesure, lisible à 30 cm</td><td class="ma" id="ma_lcd">—</td><td class="pt"><select id="pt_lcd" data-interface="port" aria-label="Port de Écran LCD I2C Grove (16 × 2)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
+      <tr id="tr_lcd"><td><b>Écran <abbr class="sigle" title="écran à cristaux liquides" tabindex="0">LCD</abbr> <abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr> Grove (16 × 2)</b></td><td>il affiche la mesure, lisible à 30 cm</td><td class="ma" id="ma_lcd">—</td><td class="pt"><select id="pt_lcd" data-interface="port" aria-label="Port de Écran LCD I2C Grove (16 × 2)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
       <tr id="tr_bandeau"><td><b>Bandeau de 8 DEL de puissance</b></td><td>il signale l'alerte, visible de la cour</td><td class="ma" id="ma_bandeau">—</td><td class="pt"><select id="pt_bandeau" data-interface="port" aria-label="Port de Bandeau de 8 DEL de puissance"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
       <tr id="tr_buzzer"><td><b>Buzzer Grove</b></td><td>il émet un son d'alerte</td><td class="ma" id="ma_buzzer">—</td><td class="pt"><select id="pt_buzzer" data-interface="port" aria-label="Port de Buzzer Grove"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
-      <tr id="tr_sd"><td><b>Module carte SD Grove</b></td><td>il enregistre les mesures et leur heure</td><td class="ma" id="ma_sd">—</td><td class="pt"><select id="pt_sd" data-interface="port" aria-label="Port de Module carte SD Grove"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
-      <tr id="tr_usb"><td><b>Câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> 5 V (volts), 500 mA (milliampères)</b></td><td>il alimente depuis un ordinateur</td><td class="ma" id="ma_usb">—</td><td class="pt"><select id="pt_usb" data-interface="port" aria-label="Port de Câble USB 5 V (500 mA)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
+      <tr id="tr_sd"><td><b>Module carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr> Grove</b></td><td>il enregistre les mesures et leur heure</td><td class="ma" id="ma_sd">—</td><td class="pt"><select id="pt_sd" data-interface="port" aria-label="Port de Module carte SD Grove"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
+      <tr id="tr_usb"><td><b>Câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> 5 V (volts), 500 mA (milliampères)</b></td><td>il alimente depuis une prise ou un ordinateur</td><td class="ma" id="ma_usb">—</td><td class="pt"><select id="pt_usb" data-interface="port" aria-label="Port de Câble USB 5 V (500 mA)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
       <tr id="tr_alim"><td><b>Batterie 5 V / 2 A (ampères) + panneau solaire (TBT)</b></td><td>elle alimente la station sur site</td><td class="ma" id="ma_alim">—</td><td class="pt"><select id="pt_alim" data-interface="port" aria-label="Port de Batterie 5 V / 2 A + panneau solaire (TBT)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
     </table>
     <p class="budget" id="budget">—</p>
-    <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte (on ne le modifie pas) :</p>
-    <div class="prog">vent = analogRead(A0)          <span class="cm">// anémomètre sur A0, en km/h</span>
-enregistrer(vent, heure)       <span class="cm">// sur la carte SD, à chaque mesure</span>
-si vent &gt; 90 alors            <span class="cm">// seuil du cahier des charges</span>
-    digitalWrite(6, HAUT)      <span class="cm">// bandeau au rouge, sur D6</span>
-sinon
-    digitalWrite(6, BAS)       <span class="cm">// bandeau au vert</span></div>
+    <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte, dit en français (on ne le modifie pas) :</p>
+    <div class="prog" data-code-colore="algo">// A0 : l'anémomètre
+// valeur convertie en km/h
+vent ← Lire le port A0
+// sur la carte SD
+Enregistrer vent et l'heure
+// 90 km/h : seuil du cahier
+// des charges
+SI vent &gt; 90 ALORS
+    Allumer le bandeau sur D6
+SINON
+    Éteindre le bandeau sur D6</div>
 
     <div class="etabli-cmd">
       <button class="btn" id="tester" type="button">⚡ Tester le prototype</button>
@@ -2833,12 +2974,12 @@ sinon
     <div class="feedback" id="fb2"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
 
-      <p>L'anémomètre sur <b>A0</b>, le bandeau sur <b>D6</b>, la carte SD sur <b>UART</b>, la
+      <p>L'anémomètre sur <b>A0</b>, le bandeau sur <b>D6</b>, la carte SD sur <b><abbr class="sigle" title="Universal Asynchronous Receiver-Transmitter : une liaison série, un fil pour émettre, un fil pour recevoir" tabindex="0">UART</abbr></b>, la
       batterie sur <b>ALIM EXT</b>, la carte et le shield sur le <b>socle</b>.</p>
       <p><b>D6, parce que le programme l'écrit.</b><br>Aucun port numérique n'est meilleur qu'un
       autre pour piloter un bandeau, et aucun ne « supporte » 480 mA — le courant du bandeau ne
       passe pas par le port de données, il vient de l'alimentation. <br>Le seul argument valable est
-      celui-là : <code>digitalWrite(6, …)</code> est écrit dans un programme qu'on ne modifie
+      celui-là : «&nbsp;Allumer le bandeau sur <b>D6</b>&nbsp;» est écrit dans un programme qu'on ne modifie
       pas dans cette séquence.</p>
       <p style="color:var(--sub)">Modifier le programme pour qu'il écrive ailleurs serait un
       choix légitime — c'est le travail de la compétence C6.2, et il faut alors le tester.</p>
@@ -2957,7 +3098,7 @@ sinon
 
   <table class="releve">
     <tr><th>Configuration testée</th><th class="num">Courant demandé, en mA</th></tr>
-    <tr><td>Carte + anémomètre + écran LCD + carte SD</td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + écran LCD + carte SD" type="text" inputmode="decimal" id="rel0" placeholder="… mA"></td></tr>
+    <tr><td>Carte + anémomètre + écran LCD + carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + écran LCD + carte SD" type="text" inputmode="decimal" id="rel0" placeholder="… mA"></td></tr>
     <tr><td>Carte + anémomètre + bandeau de DEL + carte SD</td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + bandeau de DEL + carte SD" type="text" inputmode="decimal" id="rel1" placeholder="… mA"></td></tr>
     <tr><td>Ce que fournit le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Ce que fournit le câble USB" type="text" inputmode="decimal" id="rel2" placeholder="… mA"></td></tr>
   </table>
@@ -2980,6 +3121,7 @@ sinon
       <tr><td>Carte + anémomètre + bandeau de DEL + carte SD</td><td><b>580,0 mA</b></td></tr>
       <tr><td>Ce que fournit le câble USB</td><td><b>500,0 mA</b></td></tr>
       </table>
+      <p><b>Et le bilan d'énergie de 3e_C7.4&nbsp;?</b> Il est à refaire. <br>Cette station porte un anémomètre Grove (15 mA) et une carte SD (40 mA), que la station du bilan n'avait pas. <br>Déjà sans le bandeau, 120 mA sous 5 V pendant 24 h, c'est 14,4 Wh (wattheures) par jour&nbsp;: plus du double des 6,04 Wh calculés alors. <br>Quand on change un constituant, on refait le bilan.</p>
       <p style="margin-top:10px"><b>Suis la chaîne :</b>
       <br>① la commission veut une alerte visible depuis la cour&nbsp;;
       <br>② le seul afficheur qui tienne est le bandeau&nbsp;;
@@ -3015,7 +3157,7 @@ sinon
   <div class="feedback" id="fb5"></div>
   <details class="correction"><summary>📖 Correction</summary><div>
       <p><b>Le buzzer</b>, sur un <b>port numérique libre</b> (D2, D3, D5…), 30 mA (milliampères). <br>Il tient la
-      fonction « agir », comme le bandeau : deux constituants pour une même fonction, deux
+      fonction « communiquer », comme le bandeau : deux constituants pour une même fonction, deux
       canaux de perception différents. <br>C'est la définition même d'une alerte accessible — on ne
       remplace pas le visuel, on l'ajoute.</p>
       <p><b>Courant total :</b> 45 + 15 + 480 + 40 + 30 = <b>610 mA</b>. Toujours sous les
@@ -3036,7 +3178,7 @@ sinon
       répond à un autre besoin.</li>
     <li><b>Deux constituants qui tiennent la même fonction ne sont pas interchangeables.</b><br>L'écran LCD et le bandeau « affichent » tous les deux ; un seul se voit depuis la cour. <br>Une fonction se lit dans la chaîne, un usage se juge depuis l'endroit où l'on est.</li>
     <li><b>Un cahier des charges peut exiger un constituant hors des quatre fonctions</b> :
-      la carte SD ne mesure, ne décide, n'agit ni n'alimente — et sans elle la station ne
+      la carte SD ne mesure, ne décide, ne communique ni n'alimente — et sans elle la station ne
       prouve rien.</li>
     <li><b>Les exigences se propagent.</b><br>Une exigence d'usage a imposé le bandeau, le bandeau
       a imposé la batterie, et la batterie remet en cause l'autonomie. <br>Concevoir, c'est suivre
@@ -3106,8 +3248,8 @@ sinon
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Pour la station de ce collège-là, … constituants changent : …. »</li><li>« Le budget de courant baisse de … mA, parce que … »</li></ul></details>
   <details class="correction"><summary>✅ Corrigé du Bonus — la station du collège voisin</summary><div>
-    <p><b>Ce qui ne change pas.</b><br>Les exigences 1, 3 et 4 restent : l'anémomètre (déclencher au-delà de 90 km/h), la batterie et son panneau (72 heures sans intervention : l'USB supposerait un ordinateur allumé en permanence), la carte SD (l'historique). <br>Seule l'exigence 2 change : prévenir la vie scolaire à l'intérieur, sans rien montrer dans la cour.</p>
-    <p><b>Un seul constituant change.</b><br>Le bandeau de DEL, fait pour se voir depuis toute la cour, retourne dans le carton. <br>À sa place, l'écran LCD, posé dans le bureau de la vie scolaire : il se lit à trente centimètres, et c'est justement ce qu'on veut. <br>Il se branche sur un port I2C au lieu de D6.</p>
+    <p><b>Ce qui ne change pas.</b><br>Les exigences 1, 3 et 4 restent : l'anémomètre (déclencher au-delà de 90 km/h), la batterie et son panneau (72 heures sans intervention : l'USB supposerait une prise qui reste sous tension, et le courant est coupé pendant un cyclone), la carte SD (l'historique). <br>Seule l'exigence 2 change : prévenir la vie scolaire à l'intérieur, sans rien montrer dans la cour.</p>
+    <p><b>Un seul constituant change.</b><br>Le bandeau de DEL, fait pour se voir depuis toute la cour, retourne dans le carton. <br>À sa place, l'écran LCD, posé dans le bureau de la vie scolaire : il se lit à trente centimètres, et c'est justement ce qu'on veut. <br>Il se branche sur un port <abbr class="sigle" title="Inter-Integrated Circuit : une liaison à deux fils entre la carte et un écran ou un capteur" tabindex="0">I2C</abbr> au lieu de D6.</p>
     <p><b>Le budget de courant.</b><br>L'établi affiche 580 mA (milliampères) pour ta station et 120 mA pour celle-là : 580 − 120 = <b>460 mA de moins</b>, les 480 mA du bandeau remplacés par les 20 mA de l'écran. <br>Presque cinq fois moins de courant : sous 5 V (volts), 0,6 W (watts) au lieu de 2,9 W, et tenir 72 heures devient bien plus facile.</p>
     <p><b>Ce que dit l'établi.</b><br>Il refuse ce montage : « l'alerte n'est pas visible depuis la cour ». <br>C'est normal, il juge avec le cahier des charges de <em>ton</em> collège. <br>Le même carton, deux cahiers des charges, deux stations : c'est le cahier des charges qui choisit. <br>Et le programme devra changer : il écrit sur D6, où il n'y a plus rien.</p>
     <p><b>Variante acceptée :</b> le buzzer dans le bureau à la place de l'écran (130 mA, soit 450 mA de moins), à condition de dire qu'on ne doit pas l'entendre depuis la cour — sinon il affolerait les élèves autant qu'un bandeau.</p>
@@ -3190,26 +3332,26 @@ function lignes(id, n, mini){ const e = $(id);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 
-const FONCTIONS_ID = ["acquerir","traiter","agir","alimenter"];
-const LIB = {acquerir:"Acquérir", traiter:"Traiter", agir:"Agir", alimenter:"Alimenter"};
+const FONCTIONS_ID = ["acquerir","traiter","communiquer","alimenter"];
+const LIB = {acquerir:"Acquérir", traiter:"Traiter", communiquer:"Communiquer", alimenter:"Alimenter"};
 const LIBPORT = {
   A:"une entrée analogique (A0 à A3)", D:"un port numérique (D2 à D8)",
-  I2C:"un port I2C", UART:"le port UART", SOCLE:"une place sur le socle",
+  I2C:"un port I2C (liaison à deux fils)", UART:"le port UART (liaison série)", SOCLE:"une place sur le socle",
   ALIM:"l'alimentation externe"
 };
 const MANQUE = {
   acquerir:"Sans capteur, le prototype n'a aucune information sur le monde : il ne peut que répéter la même chose.",
   traiter:"Sans carte programmable, personne ne décide : une mesure sans décision ne déclenche rien.",
-  agir:"Sans actionneur, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
+  communiquer:"Sans écran, bandeau ni buzzer, la décision reste à l'intérieur : personne n'est alerté.",
   alimenter:"Sans source d'énergie, aucun des trois autres ne fonctionne — c'est la fonction qu'on oublie en dernier et qui arrête tout en premier."
 };
 
 /* ── établi Grove ───────────────────────────────────────────────────────── */
 /* CONSTITUANTS : {id, nom, fonction, ports:[types admis], mA, attendu?, cle?} */
-const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "anemo", "nom": "Anémomètre Grove", "role": "il mesure la vitesse du vent", "fonction": "acquerir", "ports": ["A"], "mA": 15, "pourquoi": "Il rend une tension proportionnelle à la vitesse : il faut une entrée analogique, capable de rendre un nombre et pas seulement un oui/non."}, {"id": "pluie", "nom": "Capteur de pluie Grove", "role": "il détecte la présence de pluie", "fonction": "acquerir", "ports": ["D"], "mA": 8, "pourquoi": "Il ne rend qu'un état, mouillé ou sec : une entrée numérique suffit."}, {"id": "lcd", "nom": "Écran LCD I2C Grove (16 × 2)", "role": "il affiche la mesure, lisible à 30 cm", "fonction": "agir", "ports": ["I2C"], "mA": 20, "pourquoi": "Il dialogue par deux fils de données partagés et se reconnaît à son adresse ; un port numérique ne porte qu'un seul fil de signal."}, {"id": "bandeau", "nom": "Bandeau de 8 DEL de puissance", "role": "il signale l'alerte, visible de la cour", "fonction": "agir", "ports": ["D"], "mA": 480, "sens": "écrit sur", "pourquoi": "Il se pilote par un seul fil de données : une sortie numérique."}, {"id": "buzzer", "nom": "Buzzer Grove", "role": "il émet un son d'alerte", "fonction": "agir", "ports": ["D"], "mA": 30, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, silencieux ou sonore : sortie numérique."}, {"id": "sd", "nom": "Module carte SD Grove", "role": "il enregistre les mesures et leur heure", "fonction": "liaison", "ports": ["UART"], "mA": 40, "pourquoi": "Il échange des blocs de données en série : c'est le port UART du shield."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il alimente depuis un ordinateur", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même."}, {"id": "alim", "nom": "Batterie 5 V / 2 A + panneau solaire (TBT)", "role": "elle alimente la station sur site", "fonction": "alimenter", "ports": ["ALIM"], "mA": 0, "externe": true, "pourquoi": "Elle se raccorde au bornier d'alimentation, pas à un port Grove."}];
+const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "anemo", "nom": "Anémomètre Grove", "role": "il mesure la vitesse du vent", "fonction": "acquerir", "ports": ["A"], "mA": 15, "pourquoi": "Il rend une tension proportionnelle à la vitesse : il faut une entrée analogique, capable de rendre un nombre et pas seulement un oui/non."}, {"id": "pluie", "nom": "Capteur de pluie Grove", "role": "il détecte la présence de pluie", "fonction": "acquerir", "ports": ["D"], "mA": 8, "pourquoi": "Il ne rend qu'un état, mouillé ou sec : une entrée numérique suffit."}, {"id": "lcd", "nom": "Écran LCD I2C Grove (16 × 2)", "role": "il affiche la mesure, lisible à 30 cm", "fonction": "communiquer", "ports": ["I2C"], "mA": 20, "pourquoi": "Il dialogue par deux fils de données partagés et se reconnaît à son adresse ; un port numérique ne porte qu'un seul fil de signal."}, {"id": "bandeau", "nom": "Bandeau de 8 DEL de puissance", "role": "il signale l'alerte, visible de la cour", "fonction": "communiquer", "ports": ["D"], "mA": 480, "sens": "écrit sur", "pourquoi": "Il se pilote par un seul fil de données : une sortie numérique."}, {"id": "buzzer", "nom": "Buzzer Grove", "role": "il émet un son d'alerte", "fonction": "communiquer", "ports": ["D"], "mA": 30, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, silencieux ou sonore : sortie numérique."}, {"id": "sd", "nom": "Module carte SD Grove", "role": "il enregistre les mesures et leur heure", "fonction": "liaison", "ports": ["UART"], "mA": 40, "pourquoi": "Il échange des blocs de données en série : c'est le port UART du shield."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il alimente depuis une prise ou un ordinateur", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même."}, {"id": "alim", "nom": "Batterie 5 V / 2 A + panneau solaire (TBT)", "role": "elle alimente la station sur site", "fonction": "alimenter", "ports": ["ALIM"], "mA": 0, "externe": true, "pourquoi": "Elle se raccorde au bornier d'alimentation, pas à un port Grove."}];
 const BUDGET = 500;          /* mA disponibles sans alimentation externe */
 const ATTENDU = {"anemo": "A0", "bandeau": "D6"};        /* {id: "A0"} — ce que le programme lit/écrit */
-const OBLIGE = ["acquerir", "traiter", "agir", "alimenter"];          /* fonctions que ce prototype doit tenir */
+const OBLIGE = ["acquerir", "traiter", "communiquer", "alimenter"];          /* fonctions que ce prototype doit tenir */
 const REQUIS = {"anemo": "Rien ne mesure le vent. Le cahier des charges déclenche l'alerte « au-delà de 90 km/h de vent moyen » : sans anémomètre, aucun autre capteur ne peut fournir cette grandeur-là. La pluie, la température, l'humidité disent autre chose — vrai, mais hors sujet.", "bandeau": "L'alerte n'est pas visible depuis la cour. Un écran LCD se lit à trente centimètres ; le cahier des charges demande qu'on la voie « de la cour, en plein jour ». Une exigence d'usage ne se satisfait pas d'un afficheur qui affiche : elle demande celui qu'on voit d'où on est.", "sd": "Rien ne garde les mesures. La commission de sécurité demande l'historique : une station qui alerte sans conserver ne peut rien prouver après coup. Ce constituant ne tient aucune des quatre fonctions — et il est exigé quand même."};          /* {id: raison} — constituants sans lesquels le cahier
                                        des charges n'est pas tenu, même si la fonction l'est */
 const MARCHE = "Vent moyen à 104 km/h, au-delà des 90 km/h du cahier des charges : le bandeau passe au rouge et se voit depuis toute la cour en plein jour ; la mesure part sur la carte SD avec son heure. Redescendu à 62 km/h, le bandeau repasse au vert et la mesure est quand même enregistrée.";          /* phrase décrivant le comportement obtenu */
@@ -3327,7 +3469,7 @@ CONST.forEach(c =>
 
 const CHECKS = {
   0(){ let s = 0;
-       s += sv("a0r0", "elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"); s += sv("a0r1", "elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"); s += sv("a0r2", "elle impose la batterie et le panneau : l'USB suppose un ordinateur allumé en permanence"); s += sv("a0r3", "elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"); s += sv("a0q1","un cahier des charges peut exiger un constituant hors des quatre fonctions");
+       s += sv("a0r0", "elle impose l'anémomètre : c'est la seule grandeur du cahier des charges"); s += sv("a0r1", "elle impose le bandeau de DEL : un écran de 16 caractères ne se lit pas à 30 mètres"); s += sv("a0r2", "elle impose la batterie et le panneau : l'USB suppose une prise qui reste sous tension"); s += sv("a0r3", "elle impose la carte SD : sans elle, la station alerte mais ne prouve rien"); s += sv("a0q1","un cahier des charges peut exiger un constituant hors des quatre fonctions");
        return {score: s, total: 5, exp: true}; },
   1(){ let s = 0;
        s += sv("a1x0", "l'anémomètre"); s += sv("a1x1", "le bandeau de 8 DEL"); s += sv("a1x2", "le module carte SD"); s += sv("a1x3", "la batterie et le panneau solaire"); s += pres("a1j", 130);

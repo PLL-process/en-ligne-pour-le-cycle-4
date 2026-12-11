@@ -23,6 +23,7 @@
   .compte{color:var(--sub);font-size:.85em}
   nav a{color:var(--hl)}
   footer{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}
+  small.source{display:block;color:var(--sub);font-size:.8em;margin-top:.1em;overflow-wrap:anywhere}
   @media print{
     body{background:#fff;color:#000;padding:0}
     section{background:#fff;border:1px solid #666;break-inside:avoid}
@@ -31,9 +32,9 @@
        Cette règle vit ICI, dans le générateur : la campagne du 02/09 l'avait écrite dans
        les 59 lexiques engendrés, et la première régénération l'a effacée (règle n°283). — */
     .compte,.sub{color:#1a6af8}
+    small.source{color:#444}
   }
 </style>
-<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
@@ -719,7 +720,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1024,6 +1029,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1327,9 +1339,67 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C7.4_energie-de-la-station.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C7.4</h1>
-<p class="sub ms-entete">30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">19 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, la station d&#x27;alerte du collège est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>wattheure (Wh)</dt>
+  <dd>Une quantité d&#x27;énergie : la puissance multipliée par la durée. En anglais : watt-hour. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 7 mots</span></h2>
+ <dl>
+  <dt>accu</dt>
+  <dd>Une réserve qui se recharge, environ 500 fois. Ce n&#x27;est pas une pile. En anglais : rechargeable battery. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>DEL</dt>
+  <dd>Une diode électroluminescente : un petit voyant qui consomme peu. En anglais : LED. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>dimensionner</dt>
+  <dd>Calculer la taille juste, puis ajouter une marge. En anglais : to size. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>marge</dt>
+  <dd>Ce qu&#x27;on a en plus du besoin, en pourcentage. En anglais : margin. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>pire cas</dt>
+  <dd>Le jour où l&#x27;on consomme le plus, sans secours. En anglais : worst case. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>secteur</dt>
+  <dd>Le réseau électrique du bâtiment. En anglais : mains. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>source d&#x27;énergie</dt>
+  <dd>Ce qui fournit l&#x27;énergie à l&#x27;objet. En anglais : energy source. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s2">
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>autonome</dt>
+  <dd>Qui tient seul, pendant une durée et dans des conditions dites. En anglais : self-powered. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>autonomie</dt>
+  <dd>Le temps pendant lequel un appareil fonctionne sans être rechargé. <small class="source">Source : Larousse en ligne, « autonomie », sens 5 — https://www.larousse.fr/dictionnaires/francais/autonomie/6779</small></dd>
+  <dt>cycle de vie</dt>
+  <dd>La vie d&#x27;un objet, de l&#x27;extraction de sa matière à son déchet. En anglais : life cycle. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 6 mots</span></h2>
+ <dl>
+  <dt>architecture</dt>
+  <dd>Plusieurs sources, chacune avec son rôle. En anglais : power architecture. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>bascule</dt>
+  <dd>Le passage du secteur aux accus, sans coupure. En anglais : switchover. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>charge</dt>
+  <dd>Ce que l&#x27;objet consomme. En anglais : load. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à juger : un critère de réussite dit à quoi on reconnaît un travail réussi. <small class="source">Source : Larousse en ligne, « critère », sens 1 — https://www.larousse.fr/dictionnaires/francais/crit%C3%A8re/20567</small></dd>
+  <dt>piliers du développement durable</dt>
+  <dd>Les trois points de vue qu&#x27;un choix durable pèse ensemble : l&#x27;environnement, l&#x27;économie et le social. En anglais : pillars of sustainability. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
 <section>
  <h2>3e_C3.2 <span class="compte">· 10 notions</span></h2>
  <dl>
@@ -1363,7 +1433,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Annoncer l&#x27;entretien</dt>
   <dd>Un avis complet annonce l&#x27;entretien : c&#x27;est une ligne de budget, pas un détail.</dd>
   <dt>Une architecture, pas une source</dt>
-  <dd>Choisir une source pour un <abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr>, c&#x27;est souvent répartir des rôles.</dd>
+  <dd>Choisir une source pour un OST, c&#x27;est souvent répartir des rôles.</dd>
   <dt>Le besoin sur 72 heures</dt>
   <dd>Besoin = consommation d&#x27;un jour × nombre de jours à tenir.</dd>
   <dt>La carte, encore</dt>
@@ -1402,7 +1472,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 </main>
 <footer>
-  Chaque ligne provient d'une question de qcm_3e_C7.4_energie-de-la-station.html. Rien n'a été réécrit ici :
+  Les mots des séances viennent de vocabulaire_3e_C7.4.json : chacun porte sa source, et chacun
+  figure dans le texte de sa séance (ou de l'ouverture, pour les mots de base).
+  Les notions viennent mot pour mot des QCM (qcm_3e_C7.4_energie-de-la-station.html) : rien n'a été réécrit ici,
   ce lexique rassemble ce que les corrections disaient déjà, une par une.
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

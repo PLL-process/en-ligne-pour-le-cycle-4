@@ -1358,7 +1358,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1663,6 +1667,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2223,6 +2234,127 @@ body.ms details.epingle{display:none!important}
 details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:24px}
 details.bonus-replie[open]>summary{margin-bottom:8px}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C4.2":{"k":{"e":"Matériaux et procédés","l":"Connaissances","c":["Les caractéristiques et les propriétés des principaux matériaux ;","Les caractéristiques des procédés de mise en forme disponibles dans le laboratoire ;","Les étapes du cycle de vie d’un OST : extraction, traitement, fabrication, assemblage, utilisation, fin de vie, transport ; l’incidence environnementale."]},"t":"Justifier le choix d’un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales.","n":"3e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"3e_C7.3":{"k":{"e":"Le choix des matériaux","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","Les conductibilités électrique et thermique ;","La disponibilité, la valorisation, le recyclage des matériaux ;","Les différentes étapes du cycle de vie d’un OST ;","L’empreinte carbone."]},"t":"Choisir un matériau constitutif d’un objet et/ou système technique.","n":"3e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 
@@ -2339,7 +2471,7 @@ main en haut d'une échelle.</p>
     <p><b>Le <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr> ne se découpe jamais au laser</b>, et ce n'est pas négociable : chauffé, il
     dégage du <b>chlorure d'hydrogène</b>, qui brûle les voies respiratoires et corrode la machine
     de l'intérieur. <br>Sciage et perçage seulement, sous aspiration.</p>
-    <p><b>L'impression du <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr> et du PETG se fait en local ventilé.</b> Une buse à 220 °C émet des
+    <p><b>L'impression du <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr> et du <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr> se fait en local ventilé.</b> Une buse à 220 °C émet des
     particules ultrafines : capot fermé, extraction, et on ne se penche pas au-dessus du plateau
     pour regarder.</p>
     <p><b>L'aluminium et l'inox se percent avec des lunettes</b>, pièce bridée, jamais tenue à la
@@ -2356,7 +2488,7 @@ main en haut d'une échelle.</p>
 <section class="card">
   <h2>🔀 Trois façons de vivre la séquence</h2>
   <ul>
-    <li><b>🅰 Avec les éprouvettes imprimées</b> — trois plaques 100 × 20 mm en PLA, PETG et PP,
+    <li><b>🅰 Avec les éprouvettes imprimées</b> — trois plaques 100 × 20 mm en PLA, PETG et <abbr class="sigle" title="polypropylène : un plastique léger, celui des boîtes alimentaires" tabindex="0">PP</abbr>,
       à 1, 2 et 3 mm, cassées sur le banc de flexion de <b>3e_C8.2</b>. <br>La loi en racine carrée
       cesse d'être une formule : elle devient une mesure, et l'écart avec le banc se discute.</li>
     <li><b>🅱 Avec le banc de cette page</b> — hors ligne, sans rien installer. <br>Il permet ce que
@@ -2671,7 +2803,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
   <div class="qcm-option"><input type="radio" name="a1r0" id="a1r0__4" value="il tient tout, et il pèse 1,320 kg quand on en admet 1,2" aria-label="D — il tient tout, et il pèse 1,320 kg quand on en admet 1,2"><label for="a1r0__4" title="il tient tout, et il pèse 1,320 kg quand on en admet 1,2">D</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a1r1" data-indice="Il tient le sel : regarde sa tenue au soleil, en années.">
-  <legend><b>Le PETG</b></legend>
+  <legend><b>Le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></b></legend>
   <div class="qcm-option"><input type="radio" name="a1r1" id="a1r1__1" value="deux exigences lui manquent : un an de soleil au lieu de dix, et le sel" aria-label="A — deux exigences lui manquent : un an de soleil au lieu de dix, et le sel"><label for="a1r1__1" title="deux exigences lui manquent : un an de soleil au lieu de dix, et le sel">A</label></div>
   <div class="qcm-option"><input type="radio" name="a1r1" id="a1r1__2" value="il ne lui manque que le sel : 4 sur 5 quand on en exige 5" aria-label="B — il ne lui manque que le sel : 4 sur 5 quand on en exige 5"><label for="a1r1__2" title="il ne lui manque que le sel : 4 sur 5 quand on en exige 5">B</label></div>
   <div class="qcm-option"><input type="radio" name="a1r1" id="a1r1__3" value="il tient le sel, la chaleur et l&#x27;effort — mais cinq ans de soleil, pas dix" aria-label="C — il tient le sel, la chaleur et l&#x27;effort — mais cinq ans de soleil, pas dix"><label for="a1r1__3" title="il tient le sel, la chaleur et l&#x27;effort — mais cinq ans de soleil, pas dix">C</label></div>
@@ -2764,7 +2896,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
     <details class="correction"><summary>📖 Correction</summary><div>
 
       <p><b>Le <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b> — deux exigences lui manquent : un an de soleil au lieu de dix, et le sel</p>
-      <p><b>Le PETG</b> — il tient le sel, la chaleur et l'effort — mais cinq ans de soleil, pas dix</p>
+      <p><b>Le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></b> — il tient le sel, la chaleur et l'effort — mais cinq ans de soleil, pas dix</p>
       <p><b>L'aluminium anodisé</b> — il ne lui manque que le sel : 4 sur 5 quand on en exige 5</p>
       <p><b>L'acier inoxydable 316</b> — il tient tout, et il pèse 1,320 kg quand on en admet 1,2</p>
       <p style="margin-top:10px"><b>1.</b> « Aucun candidat » est un <b>résultat</b>, pas un échec. <br>Il dit une chose précise et utile : le cahier des charges demande, ensemble, quelque chose
@@ -2834,7 +2966,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
       <tr><th>Le seuil déplacé</th><th>Retenus</th><th>Qui entre</th></tr>
       <tr><td>Tenue au sel : 5 → 4</td><td><b>1</b></td><td>Aluminium anodisé — 0,557 kg, 2,90 €</td></tr>
       <tr><td>Masse : 1,2 → 1,4 kg</td><td><b>1</b></td><td>Inox 316 — 1,320 kg, 8,58 €</td></tr>
-      <tr><td>Tenue au soleil : 10 → 5 ans</td><td><b>3</b></td><td>PETG, PVC rigide, PP recyclé</td></tr>
+      <tr><td>Tenue au soleil : 10 → 5 ans</td><td><b>3</b></td><td>PETG, PVC rigide, <abbr class="sigle" title="polypropylène : un plastique léger, celui des boîtes alimentaires" tabindex="0">PP</abbr> recyclé</td></tr>
       </table>
       <p style="margin-top:10px"><b>Trois sorties, et pas une seule gratuite.</b></p>
       <p><b>A — le sel.</b><br>On accepte 4 sur 5 : l'aluminium entre, le plus léger des métaux
@@ -2919,7 +3051,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
   <div class="qcm-option"><input type="radio" name="a3p1" id="a3p1__3" value="plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)" aria-label="C — plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)"><label for="a3p1__3" title="plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)">C</label></div>
 </fieldset>
     <fieldset class="qcm-groupe qcm-grille" id="a3p2" data-indice="Le PETG tient cinq ans de soleil : que faut-il faire au milieu des dix ans ?">
-  <legend><b>Sortie C — abaisser la tenue au soleil à 5 ans : PETG, PVC et PP entrent</b></legend>
+  <legend><b>Sortie C — abaisser la tenue au soleil à 5 ans : <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>, PVC et <abbr class="sigle" title="polypropylène : un plastique léger, celui des boîtes alimentaires" tabindex="0">PP</abbr> entrent</b></legend>
   <div class="qcm-option"><input type="radio" name="a3p2" id="a3p2__1" value="il se plie et se perce à l&#x27;atelier, mais il ne s&#x27;imprime pas, et son anodisation devra être reprise avant dix ans" aria-label="A — il se plie et se perce à l&#x27;atelier, mais il ne s&#x27;imprime pas, et son anodisation devra être reprise avant dix ans"><label for="a3p2__1" title="il se plie et se perce à l&#x27;atelier, mais il ne s&#x27;imprime pas, et son anodisation devra être reprise avant dix ans">A</label></div>
   <div class="qcm-option"><input type="radio" name="a3p2" id="a3p2__2" value="on fabrique le boîtier au collège, et on accepte de le refaire une fois au milieu des dix ans" aria-label="B — on fabrique le boîtier au collège, et on accepte de le refaire une fois au milieu des dix ans"><label for="a3p2__2" title="on fabrique le boîtier au collège, et on accepte de le refaire une fois au milieu des dix ans">B</label></div>
   <div class="qcm-option"><input type="radio" name="a3p2" id="a3p2__3" value="plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)" aria-label="C — plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)"><label for="a3p2__3" title="plus rien ne s&#x27;use, mais la pose d&#x27;une main en haut d&#x27;une échelle n&#x27;est plus possible : c&#x27;est l&#x27;argument qui écarte une barre d&#x27;acier en tête de mât (3e_C8.2)">C</label></div>
@@ -3021,7 +3153,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
       <p><b>Qui elle élimine.</b><br>Trois candidats sortent immédiatement, sans qu'aucun seuil ne
       bouge : l'<b>aluminium</b> et l'<b>inox</b>, qui se plient et se percent mais ne s'impriment
       pas, et le <b><abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr></b>, qui n'existe pas en filament courant et dont la découpe laser est
-      interdite. <br>Restent trois imprimables : <b><abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b>, <b>PETG</b>, <b>PP recyclé</b>.</p>
+      interdite. <br>Restent trois imprimables : <b><abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b>, <b><abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></b>, <b><abbr class="sigle" title="polypropylène : un plastique léger, celui des boîtes alimentaires" tabindex="0">PP</abbr> recyclé</b>.</p>
       <p><b>Ce qu'il reste.</b><br>Aucun des trois ne tient les dix ans de soleil : PLA 1 an, PP
       6 ans, PETG 5 ans. <br>Le PLA tombe en plus sur le sel. <br><b>La condition du principal ne supprime
       pas le problème : elle le déplace sur l'exigence de tenue au soleil</b>, et elle ferme du
@@ -3030,7 +3162,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
       vers la cinquième année. <br>Mais le raisonnement lui donne un argument qu'il n'avait pas —
       <b>c'est précisément parce qu'on l'imprime au collège que ce remplacement est tenable</b> :
       le fichier reste, la machine est là, et un boîtier de remplacement coûte 12,74 € de PETG et
-      une nuit d'impression. <br>La contrainte de procédé n'a pas résolu la contrainte de durée ; elle
+      une vingtaine d'heures d'impression. <br>La contrainte de procédé n'a pas résolu la contrainte de durée ; elle
       a rendu son coût acceptable.</p>
       <p style="color:var(--sub)"><b>Et voilà pourquoi le programme dit « matériau ET procédé ».</b><br>Ce ne sont pas deux choix successifs : c'est un seul choix à deux entrées. <br>Le procédé a
       éliminé trois matériaux sans qu'aucune caractéristique ne change, et il a ensuite justifié
@@ -3126,8 +3258,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Avant de relâcher quoi que ce soit, je demanderais au commanditaire : « … ? » »</li><li>« Je pose cette question parce que le chiffre « 10 ans » protège sans doute … »</li><li>« Si la réponse est …, le boîtier doit … ; si la réponse est …, il peut … »</li></ul></details>
   <details class="correction"><summary>✅ Corrigé du Bonus — d'où vient le chiffre « 10 ans » ?</summary><div>
     <p><b>Ce que le cahier des charges ne dit pas.</b><br>Il écrit « elle vit dix ans sans ombre », mais pas pourquoi. <br>Le plus probable : dix ans, c'est la durée de service prévue pour la station entière — ce que la mairie veut ne pas racheter avant longtemps —, recopiée sur le boîtier. <br>On ne le sait pas : c'est justement ce qu'il faut demander, au lieu de le deviner.</p>
-    <p><b>Deux exigences sous un seul chiffre.</b><br>« Durer dix ans » parle du coût : ne pas tout refaire trop tôt. <br>« Fonctionner le jour du cyclone » parle de la sécurité : ce jour-là, le boîtier doit être étanche et solide, quel que soit son âge. <br>La sortie C répond à la première par un entretien&nbsp;: un boîtier en PETG refait vers la cinquième année, au collège, pour 12,74 € de matière et une nuit d'impression. <br>La seconde exige alors un boîtier jamais gardé au-delà de sa tenue au soleil, et vérifié avant chaque saison des cyclones.</p>
-    <p><b>Une question au commanditaire, en trois lignes, par exemple :</b> <br>« Les dix ans sont-ils la durée de vie de la station ou celle du boîtier ? <br>Si nous remplaçons le boîtier une fois, à cinq ans, avant la saison des cyclones, pour 12,74 € et une nuit d'impression, cela vous convient-il ? <br>Qu'est-ce qui ne doit jamais manquer : la durée, ou l'étanchéité le jour où le cyclone passe ? »</p>
+    <p><b>Deux exigences sous un seul chiffre.</b><br>« Durer dix ans » parle du coût : ne pas tout refaire trop tôt. <br>« Fonctionner le jour du cyclone » parle de la sécurité : ce jour-là, le boîtier doit être étanche et solide, quel que soit son âge. <br>La sortie C répond à la première par un entretien&nbsp;: un boîtier en PETG refait vers la cinquième année, au collège, pour 12,74 € de matière et une vingtaine d'heures d'impression. <br>La seconde exige alors un boîtier jamais gardé au-delà de sa tenue au soleil, et vérifié avant chaque saison des cyclones.</p>
+    <p><b>Une question au commanditaire, en trois lignes, par exemple :</b> <br>« Les dix ans sont-ils la durée de vie de la station ou celle du boîtier ? <br>Si nous remplaçons le boîtier une fois, à cinq ans, avant la saison des cyclones, pour 12,74 € et une vingtaine d'heures d'impression, cela vous convient-il ? <br>Qu'est-ce qui ne doit jamais manquer : la durée, ou l'étanchéité le jour où le cyclone passe ? »</p>
     <p><b>Attendus :</b> la distinction entre la durée de vie et le bon fonctionnement le jour de l'événement ; <br>une question qui demande au commanditaire de choisir, en lui disant ce que chaque réponse coûte et qui le paie ; <br>la question posée <em>avant</em> de relâcher le seuil.</p>
     <p><b>Erreurs typiques :</b> inventer d'où vient le chiffre — le cahier des charges ne le dit pas, et c'est l'objet de la question ; <br>relâcher d'abord et demander ensuite ; <br>une question fermée (« on peut mettre 5 ans ? ») qui ne dit ni le coût ni qui le porte ; <br>confondre « durer dix ans » et « dix ans sans aucun entretien ».</p>
   </div></details>

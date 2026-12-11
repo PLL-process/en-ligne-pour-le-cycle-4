@@ -33,6 +33,18 @@
 
 S1 : élaboration du schéma-bloc (palette avec intrus, natures d'énergie) + dimensionnement (Wh → Ah → choix avec marge) vérifié au simulateur de coupure (verrou expérientiel : un essai insuffisant ET un suffisant). S2 : lecture des contraintes du site (vent 230 km/h, embruns, UV, chaleur, environnement) + choix justifiés matériau/procédé pour 4 pièces (abaque) + réinvestissement (borne solaire du stade, 200 exemplaires) + bilan + QCM.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Lancer la situation (le réseau EDF coupe) et recueillir les hypothèses ; circuler pendant l'élaboration du schéma-bloc, faire repérer les intrus de la palette sans les nommer ; animer la correction au tableau. | La chaîne d'énergie complète au cahier, avec la nature de l'énergie à chaque bloc. |
+| S2 | Rappeler Wh → Ah au tableau ; vérifier les calculs de marge au passage ; s'assurer que chaque binôme a fait les DEUX essais du simulateur de coupure (insuffisant ET suffisant) avant de valider ; lancer le Bonus loi d'Ohm pour les rapides. | Le calcul de dimensionnement : besoin en Wh → capacité en Ah → choix de batterie avec sa marge. |
+| S3 | Distribuer l'abaque matériaux/procédés ; accompagner la justification rédigée du mât (seule rédaction exigée) sans l'écrire ; animer le bilan et lancer le QCM. | Le tableau contrainte → matériau → procédé des 4 pièces, et la justification rédigée du mât. |
+
 ## Outils, versions, sécurité
 
 Simulateur d'autonomie intégré (aucune donnée envoyée, hors ligne). Versions : 🅰 panneau + batterie + multimètre (très basse tension uniquement) ; 🅱 simulateur ; 🅲 fiches papier et calculs au cahier.

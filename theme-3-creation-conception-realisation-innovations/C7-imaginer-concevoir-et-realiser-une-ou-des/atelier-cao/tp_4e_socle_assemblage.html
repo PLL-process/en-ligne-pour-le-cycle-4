@@ -224,6 +224,9 @@
 #navharm a:hover{border-color:#61dafb;color:#61dafb}
 @media print{#navharm{display:none}}
 
+.cdc-palier{border:1.5px solid #274a8a;border-radius:10px;padding:.55em .9em;margin:.7em 0;background:rgba(97,218,251,.06)}
+.cdc-palier ol{margin:.35em 0 .1em 1.2em;padding:0}.cdc-palier li{margin:.25em 0}
+@media print{.cdc-palier{background:#fff!important;border-color:#00309e!important}}
 /* règle d'or n°305 — une activité qui demande Internet le dit à son début */
 .activite-en-ligne{border-left:4px solid #ffd66b;background:rgba(255,214,107,.12);padding:.55em .85em;border-radius:0 8px 8px 0;margin:.6em 0 .8em;font-size:.95em;line-height:1.45}
 @media print{.activite-en-ligne,.activite-en-ligne b{color:#1a1a1a!important}.activite-en-ligne{background:#fff8e1!important;border-left-color:#8a6400!important}}
@@ -254,8 +257,12 @@
 .ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
 .ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
 .ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
-.ep button:disabled{opacity:.55;cursor:not-allowed}
-.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:disabled,.ep button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"],.ep .ep-c[aria-disabled="true"][aria-pressed="true"]{opacity:1}
+/* un bouton fermé qu'on touche montre où aller : la prévision, « Essai suivant » ou « Tout recommencer » (10/12/2026) */
+.ep .ep-attire{outline:3px solid var(--hl,#61dafb);outline-offset:3px;border-radius:12px;animation:ep-attire .45s ease-in-out 3}
+@keyframes ep-attire{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.ep .ep-attire{animation:none}}
 .ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
 .ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
@@ -300,7 +307,11 @@
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
      juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
      fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
-     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché ;
+                                                             · un bouton fermé répond quand on le touche : il dit
+                                                               pourquoi, et montre quoi faire (Pascal, 10/12/2026 :
+                                                               « les boutons ne fonctionnent pas », sur un essai
+                                                               terminé et repris d'une visite d'avant). */
 (function () {
   "use strict";
   if (window.EssaiPredit) return;
@@ -321,7 +332,7 @@
     racine.classList.add("ep-actif");
     var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
-    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false, repris = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
 
     // ── le panneau ──
@@ -341,6 +352,27 @@
     var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
     var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
     var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    // un bouton fermé ne l'est jamais en silence : aria-disabled le garde touchable, et le toucher dit pourquoi
+    function fermer(b, oui) { if (oui) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); }
+    function ferme(b) { return b.disabled || b.getAttribute("aria-disabled") === "true"; }
+    var attireur = null;
+    function attirer(cible) {
+      [choixBox, bZero, bSuiv].forEach(function (c) { c.classList.remove("ep-attire"); });
+      if (!cible || cible.hidden) return;
+      void cible.offsetWidth; cible.classList.add("ep-attire");
+      try { cible.scrollIntoView({block: "nearest"}); } catch (e) {}
+      clearTimeout(attireur); attireur = setTimeout(function () { cible.classList.remove("ep-attire"); }, 1600);
+    }
+    function pourquoiFerme() {
+      var e = essais[i], x = etat[i];
+      if (enCours) return ["L'essai se joue : attends sa fin.", null];
+      if (x.f && i < N - 1) return ["Cet essai est fait : ta prévision y reste, à côté de ce qui s'est passé. Continue avec « Essai suivant › ».", bSuiv];
+      if (x.f) return ["Les essais sont faits : tes prévisions restent dans le journal. Pour tout rejouer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      if (e.question && x.p === null) return ["Choisis d'abord ta prévision, juste au-dessus : l'essai s'ouvre ensuite.", choixBox];
+      if (k >= 0) return ["Ta prévision est figée depuis le premier pas : on la compare à ce qui se passe. Pour en changer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      return ["", null];
+    }
+    function expliquer() { var r = pourquoiFerme(); if (r[0]) dit.textContent = r[0]; attirer(r[1]); }
     var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
     var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
     journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
@@ -411,6 +443,7 @@
       for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
       i = 0; while (i < N - 1 && etat[i].f) i++;
       k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      repris = etat.some(function (x) { return x.f || x.p !== null; });
       return true;
     }
 
@@ -445,14 +478,14 @@
       choixBox.innerHTML = "";
       (e.choix || []).forEach(function (c, j) {
         var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
-        if (demarre) b.disabled = true;
-        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+        fermer(b, demarre || enCours);
+        b.addEventListener("click", function () { if (ferme(b) || k >= 0 || etat[i].f || enCours) { expliquer(); return; } touche = true; repris = false; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
       });
       var bloque = !!e.question && x.p === null;
       var fini = x.f;
-      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      fermer(bPas, bloque || fini || enCours || !!e.jouer);
       bPas.hidden = !!e.jouer;
-      bTout.disabled = bloque || fini;
+      fermer(bTout, bloque || fini || (enCours && !!e.jouer));
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
@@ -478,7 +511,14 @@
         if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
       }
     }
-    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); annoncerReprise(); }
+    // repris d'une visite d'avant : le dire, sinon un essai terminé ressemble à des boutons en panne
+    function annoncerReprise() {
+      if (!repris || touche || enCours) return;
+      var faits = etat.filter(function (x) { return x.f; }).length;
+      dit.textContent = "Tu reprends où tu t'étais arrêté·e : " + faits + " essai" + (faits > 1 ? "s" : "") + " fait" + (faits > 1 ? "s" : "") + " sur " + N + "."
+        + (faits === N ? " Pour tout rejouer, touche deux fois « ↺ Tout recommencer »." : "");
+    }
 
     // ── les gestes ──
     function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
@@ -498,13 +538,13 @@
       if (etat[i].f) return;
       if (e.jouer) {
         if (enCours) return;
-        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
-        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        enCours = true; touche = true; fermer(bTout, true); bTout.textContent = "… essai en cours";
+        fermer(bZero, true); choixBox.querySelectorAll("button").forEach(function (b) { fermer(b, true); });
+        e.jouer(ctx, function () { fermer(bZero, false); k = etapesDe(i).length - 1; finir(); });
         return;
       }
       if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
-      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      enCours = true; bTout.textContent = "⏸ Pause"; fermer(bPas, true);
       (function boucle() {
         unPas();
         if (etat[i].f) { enCours = false; tout(); return; }
@@ -517,16 +557,16 @@
     }
     var arme = null;
     function zero() {
-      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      if (!arme) { bZero.textContent = "↺ Sûr ? Touche encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
       clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
       arreter(); enCours = false;
       etat.forEach(function (x) { x.p = null; x.f = false; });
-      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+      i = 0; k = -1; repris = false; ecrire(); if (o.zero) o.zero(ctx); tout();
     }
-    bPas.addEventListener("click", function () { arreter(); unPas(); });
-    bTout.addEventListener("click", jouer);
+    bPas.addEventListener("click", function () { if (ferme(bPas)) { expliquer(); return; } arreter(); unPas(); });
+    bTout.addEventListener("click", function () { if (ferme(bTout) && !(enCours && !essais[i].jouer)) { expliquer(); return; } jouer(); });
     bSuiv.addEventListener("click", suivant);
-    bZero.addEventListener("click", zero);
+    bZero.addEventListener("click", function () { if (ferme(bZero)) { expliquer(); return; } zero(); });
 
     var ctx = {
       racine: racine, scene: racine.querySelector(".ep-scene"),
@@ -551,6 +591,127 @@
 })();
 </script>
 <!-- essai-predit v1 : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C7.2":{"k":{"e":"Le prototypage de solutions","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de représentation (croquis, schéma, graphique, algorithme, modélisation) ;","Les mécanismes de transmission et de transformation de mouvements ;","Les procédés d’obtention de pièce (ajout et enlèvement de matière), de mise en forme (pliage, thermoformage) et d’assemblage (fixe et démontable) ;","L’ergonomie liée à l’usage ;","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation dans un atelier de fabrication collaboratif ; les exigences, les interacteurs, les critères."]},"t":"Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un OST (croquis, schéma, graphique, algorithme, modélisation).","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C7.6":{"k":{"e":"La modélisation et la fabrication","l":"Connaissances","c":["Les instruments de mesure. Connaissances des deux autres thèmes à remobiliser","Les règles usuelles de sécurité et de mise en œuvre des moyens de réalisation au sein d’un atelier de fabrication collaboratif ;","Les moyens de production : découpe au laser, centre d’usinage, fabrication additive (imprimante 3D)."]},"t":"Modifier une forme à l’aide d’une modélisation.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -1237,7 +1398,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1542,6 +1707,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1838,21 +2010,20 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
 <!-- lisibilite-ecran : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
   <a href="../../../index.html">&#8962; Accueil</a>
   <a href="../4e/4e_C7.1/sequence_4e_C7_jardin-conception.html">&#8592; Revenir à la séquence de 4e</a>
-  <a href="tp_modele_demonstration.html">&#128209; Le modèle de démonstration</a>
 </nav>
 <main>
 <div class="page">
 <h1>🏛️ TP n°2 — Le dé sur sa pointe</h1>
 <p class="sous">Tu vas bâtir un socle octogonal mouluré dont toutes les cotes viennent du nombre d'or, puis y planter un dé en équilibre sur un de ses coins — et creuser sa place dans le socle.</p>
 <div class="badges"><span class="badge niveau">4e</span>
-<span class="badge code">Onshape</span><span class="badge theme">Thème 3 · C7.2 · C7.6</span><span class="badge theme">3 séances</span><span class="badge theme">Nombre d'or</span></div>
+<span class="badge code">Onshape</span><span class="badge theme">Thème 3</span><span title="Programme 2024 — 4e_C7.2 : Proposer et fabriquer une solution pour ajouter une nouvelle fonction à un objet ou système technique (croquis, schéma, graphique, algorithme, modélisation)." class="badge code">4e_C7.2</span> <span title="Programme 2024 — 4e_C7.6 : Modifier une forme à l’aide d’une modélisation." class="badge code">4e_C7.6</span><span class="badge theme">3 séances</span><span class="badge theme">Nombre d'or</span></div>
 <div class="attendu objet-fini"><b>🎯 Ce que tu vas construire&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle à huit côtés couleur pierre."><figcaption>Capture d'écran d'Onshape.<br>Ton presse-papier fini&nbsp;: le dé tient sur sa pointe, dans le creux de son socle à huit côtés.</figcaption></figure></div>
 <details class="o3d-volet" id="pp3dVolet">
 <summary>🔄 Ton presse-papier en 3D — fais-le tourner, coupe-le en deux</summary>
@@ -1934,7 +2105,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
           #epsvLoupe .c{fill:#ffd66b;font:700 16px 'Segoe UI',Arial,sans-serif;text-anchor:middle}
           @media print{#epsvLoupe .t{fill:#000}#epsvLoupe .c{fill:#7a5200}}
         </style>
-        <defs><marker id="epsvP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker></defs>
+        <defs><marker id="epsvP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd66b"/></marker></defs>
         <text class="t" x="70" y="26">dé</text><text class="t" x="254" y="26">socle</text>
         <text id="epsvJeuNom" class="c" x="158" y="26">aucun jeu</text>
         <rect class="de" x="10" y="40" width="130" height="76" fill="#8a6a1e" stroke="#ffd66b" stroke-width="2"/>
@@ -2014,18 +2185,24 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     ]
   });
 })();
-</script></div><ol class="etapes"><li>Clique sur <b>Booléen</b> et choisis l'onglet <b>Soustraire</b>. Dans <b>Outils</b>, le Dé ; dans <b>Cibles</b>, le Socle. Coche <b>Décalage</b>, puis <b>Décaler tout</b>, et tape <b>0.25</b> dans <b>Distance de décalage</b>. Coche enfin <b>Conserver les outils</b> et valide.<span class="voir">Le socle se creuse à la forme de la pointe, 0,25 mm plus large tout autour, et le dé reste en place.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Sans « Conserver les outils », le dé disparaîtrait avec la soustraction : c'est lui qui sert d'emporte-pièce. Sans « Décaler tout », Onshape attend que tu choisisses des faces une par une.</div><figure class="capture"><img src="Images/dsp_16_booleen_empreinte.png" alt="Le panneau Booléen en Soustraire : outils Dé, cibles Socle, Décalage et Décaler tout cochés, 0.25 mm, Conserver les outils."></figure></li><li>Masque le dé (clic droit, <b>Masquer</b>) pour regarder le creux, puis réaffiche-le.<span class="voir">Au sommet du socle, un creux en pointe arrondie, avec l'empreinte de trois faces du dé.</span><figure class="capture"><img src="Images/dsp_17_empreinte_vue.png" alt="Le socle seul, dé masqué : le creux laissé par la pointe du dé."></figure></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/dsp_R7_empreinte.png" alt="Le socle vu de dessus, dé masqué : l&#x27;empreinte de la pointe au centre."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> Le socle porte un creux à la forme de la pointe, et le dé est toujours là.</p><aside class="cote-maths">📐 <b>Côté maths.</b> La soustraction retire au socle le volume qu'il partage avec le dé — environ 559 mm³, et 636 mm³ avec le jeu. Le <b>décalage</b> de 0,25 mm agrandit le dé d'un quart de millimètre dans toutes les directions avant de creuser&nbsp;: c'est le <b>jeu</b> qui permettra, une fois imprimés, de poser le dé sans forcer.</aside><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section><section class="palier" id="palier-10"><span class="niveau detaille">Aide détaillée</span><h2>10 &middot; Séance 3 · Emporter son travail : exporter, retrouver</h2><p>Un travail qu'on ne retrouve pas n'a pas eu lieu. Ce dernier palier ne fabrique rien&nbsp;: il met ta pièce à l'abri et te donne le fichier que la machine attend.</p><ol class="etapes"><li>Ne cherche pas de bouton <b>Enregistrer</b>&nbsp;: il n'y en a pas.<span class="voir">Rien à l'écran ne dit « enregistré ». C'est normal : Onshape sauvegarde en continu, à chaque geste, dans ton compte.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Si tu fais <kbd>Ctrl</kbd>+<kbd>S</kbd> par réflexe, c'est le <b>navigateur</b> qui répond, pas Onshape&nbsp;: il te propose d'enregistrer la page en <i>HTML</i> ou <i>MHTML</i>. Ce fichier ne contient <b>pas</b> ta pièce — seulement l'habillage de l'écran. Annule cette fenêtre. La seule chose qu'il faut penser à faire, c'est <b>nommer le document</b>, et ça se fait une fois pour toutes.</div></li><li>Vérifie le <b>nom du document</b>, en haut à gauche. S'il s'appelle encore « Document sans titre », renomme-le maintenant, comme au palier 1&nbsp;: <code>Dé sur sa pointe - TES INITIALES</code>.<span class="voir">Le nom change dans le bandeau du haut.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Dans une classe de vingt-huit, vingt-huit fichiers « Partie Studio 1 » ne se distinguent pas. Le nom du travail <b>plus tes initiales</b>, c'est ce qui te permettra de retrouver le tien.</div></li><li>Fais un clic droit sur l'onglet <b>Presse-papier</b>, en bas, puis choisis <b>Exporter…</b><span class="voir">Une fenêtre <b>Exporter</b> s'ouvre, avec un <b>Nom du fichier</b>, un <b>Format</b> et des options.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Le format déjà choisi n'est pas toujours le même : Onshape reprend souvent celui de la dernière fois. Regarde-le à chaque export, ne le suppose jamais.</div><figure class="capture"><img src="Images/tp4e_32_menu_exporter.png" alt="Le bas du menu de l&#x27;onglet Presse-papier : Déplacer vers le document…, Exporter…, Créer une tâche…"></figure></li><li>Choisis le format <b>STL</b> : c'est celui de l'imprimante 3D.<span class="voir">La liste propose une douzaine de formats. Deux comptent pour toi : <b>STEP</b>, que tout logiciel de <abbr class="sigle" title="conception assistée par ordinateur" tabindex="0">CAO</abbr> sait relire, et <b>STL</b>, que lit l'imprimante 3D.</span><figure class="capture"><img src="Images/tp4e_34_liste_formats.png" alt="La liste Format ouverte : PARASOLID, ACIS, STEP, IGES, PVZ, JT, GLTF, GLB, OBJ, 3MF, URDF, STL."></figure></li><li>Quand tu choisis <b>STL</b>, trois réglages apparaissent. Le plus important est <b>Unités</b> : laisse ou choisis <b>Millimeter</b>.<span class="voir">Trois listes s'ajoutent : <b>Format STL</b>, <b>Unités</b>, <b>Résolution</b>. Les noms d'unités restent en anglais.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un fichier STL ne contient que des <b>nombres</b>, sans unité écrite dedans&nbsp;: le logiciel de l'imprimante suppose des millimètres. Si tu laisses <b>Mètre</b>, un objet de 50 mm sera décrit par le nombre <code>0,05</code> — et la machine fabriquera un grain de cinquante microns, invisible. La description est juste, l'unité manque, la machine se trompe d'un facteur mille. C'est très exactement la question du TP&nbsp;: décrire assez précisément pour qu'une machine fabrique sans nous.</div></li><li>Laisse <b>Format STL : Binaire</b> et choisis <b>Résolution : Fin</b>.<span class="voir">Les deux listes se ferment sur ces valeurs.</span><p class="exemple-note">⚠️ <b>Binaire ou texte</b>, c'est la même géométrie écrite de deux façons&nbsp;: le texte se lit dans un éditeur — on y voit chaque triangle avec ses trois sommets — mais pèse cinq à six fois plus lourd. Ouvrir une fois un STL texte dans le Bloc-notes est une belle façon de voir qu'un objet 3D n'est qu'une <b>liste de triangles</b>. La <b>résolution</b> est la finesse de ce maillage&nbsp;: en <i>Grossier</i>, les facettes se voient sur les congés et les creux ronds&nbsp;; en <i>Fin</i>, elles disparaissent, au prix d'un fichier plus gros.</p></li><li>Dans <b>Options</b>, choisis « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> ».<span class="voir">La liste se referme sur ce choix.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> C'est le seul des trois choix qui protège ton travail. Sur un poste de collège, le dossier Téléchargements est souvent vidé, et tu ne repasseras pas forcément sur la même machine&nbsp;: un simple « Télécharger » revient à ne rien garder. Là, le fichier reste attaché au document et te suit.</div><figure class="capture"><img src="Images/tp4e_35_options_export.png" alt="La liste Options ouverte : Télécharger, Télécharger et stocker le fichier dans un nouvel onglet, Stocker le fichier dans un nouvel onglet."></figure></li><li>Juste en dessous, coche « <b>Exporter des pièces uniques dans des fichiers individuels</b> », puis clique <b>Exporter</b>.<span class="voir">Le fichier descend dans tes téléchargements, et un onglet de plus apparaît en bas de ton document. <br>Cet onglet s'appelle <code>Presse-papier.zip</code>&nbsp;: il contient deux fichiers, <code>Presse-papier - Socle.stl</code> et <code>Presse-papier - Dé.stl</code>.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Ton Presse-papier contient <b>deux pièces</b>. <br>Sans cette case, Onshape les écrit dans un seul fichier STL, le dé planté dans le socle&nbsp;: l'imprimante ne peut rien en faire. <br>Avec elle, chaque pièce a son fichier, rangés dans un <b>.zip</b>&nbsp;: un dossier compressé, qui s'ouvre d'un double-clic. Constaté sur poste réel.</div></li><li>Pour une simple <b>image</b> — un compte rendu, le cahier de texte — n'exporte rien.<span class="voir">Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit un PNG propre du modèle.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un export n'est pas un enregistrement&nbsp;: c'est une <b>traduction</b> de la pièce vers ce qu'une machine ou un autre logiciel sait lire — et chaque traduction perd quelque chose. L'original, celui qui garde l'histoire complète et les cotes modifiables, reste dans Onshape.</div></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp4e_R8_export_stl.png" alt="La fenêtre Exporter réglée pour l&#x27;imprimante : format STL, Binaire, Millimeter, résolution Fin, option « Télécharger et stocker le fichier dans un nouvel onglet », et la case « Exporter des pièces uniques dans des fichiers individuels » cochée."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> ton document porte tes initiales, et <code>Presse-papier.zip</code> apparaît dans un onglet en bas de ton document.</p><aside class="cote-maths">📐 <b>Côté maths.</b> Un fichier STL décrit la surface avec des <b>triangles plats</b>&nbsp;: les calottes et la moulure y deviennent des polyèdres à beaucoup de faces. Plus la résolution est fine, plus il y a de triangles, et plus ils se rapprochent de la vraie courbe. Le fichier STEP, lui, garde les vraies sphères et les vrais tores.</aside></section><section class="palier recompense" id="palier-11"><span class="niveau resultat">À toi de jouer</span><h2>11 &middot; 🎁 Séance 3 · Ton presse-papier, et pas celui du voisin</h2><p>Le travail est fini. Ce qui suit ne sert à rien — c'est exactement pour ça qu'on le fait. Si tu as déjà fait le dé en 5e, tu reconnaîtras l'idée&nbsp;; sinon, la voici&nbsp;: la couleur dit ce que l'objet a l'air d'être, le matériau dit ce dont il est fait. Sur deux pièces, la différence saute aux yeux.</p><ol class="etapes"><li>Dans la liste <b>Pièces</b>, fais un clic droit sur le socle, puis <b>Modifier l'apparence…</b> Choisis dans la palette une teinte de pierre — un gris chaud, un beige.<span class="voir">Le socle change de couleur dans l'aperçu. Valide avec la coche verte.</span><figure class="capture"><img src="Images/dsp_18_apparence_socle.png" alt="Le panneau Apparence : la palette, un beige chaud choisi pour le socle."></figure></li><li>Fais de même pour le dé : une couleur franchement différente, un doré par exemple.<span class="voir">Les deux pièces se lisent d'un coup d'œil, et le dé cesse de se confondre avec son support.</span><figure class="capture"><img src="Images/tp4e_42_apparence_de.png" alt="Le panneau Apparence : la palette, une case dorée cochée, et le dé devenu doré dans l&#x27;aperçu."></figure></li><li>Mets d'abord la masse en grammes : menu <b>≡</b> en haut à gauche, <b>Unités de l'espace de travail…</b> Choisis <b>Gram</b> pour la masse et <b>Gram per cubic centimeter</b> pour la densité, puis valide.<span class="voir">Les réglages se referment. Par défaut, Onshape comptait en livres (<b>Pound</b>) : un chiffre juste, mais dans une unité que personne n'utilise en France.</span><figure class="capture"><img src="Images/tp4e_38_unites_gramme.png" alt="Le panneau Unités de l&#x27;espace de travail : longueur Millimeter, masse Gram, densité Gram per cubic centimeter."></figure></li><li>Clic droit sur le socle, <b>Assigner un matériau…</b> Choisis la bibliothèque <b>Onshape Material Library</b>, tape <b>Bronze</b> et prends <b>Bronze (8-14% Sn)</b>. Donne de même au dé le matériau <b>ABS</b>.<span class="voir">Les couleurs ne changent pas : le matériau décide de la masse, pas de l'apparence. Chaque matériau affiche sa <b>densité</b>.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> La bibliothèque proposée d'abord n'est pas celle d'Onshape : ouvre la liste du haut et choisis <b>Onshape Material Library</b>, sinon tu ne trouveras pas le bronze.</div><figure class="capture"><img src="Images/tp4e_36_materiau_bronze.png" alt="Le panneau Matériau : la recherche Bronze dans Onshape Material Library, et la liste des bronzes avec leur densité."></figure></li><li>Ouvre les <b>Propriétés de masse</b> de chaque pièce, et additionne les deux masses : c'est la masse de ton presse-papier.<span class="voir">Le socle en bronze pèse un peu plus d'un kilo (≈ 1 177 g) ; le dé en ABS, environ 165 g.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un presse-papier doit être <b>lourd</b>, sinon il ne presse rien. Regarde ta masse totale et demande-toi si l'objet ferait le travail. C'est la première fois qu'un chiffre du logiciel te dit si ton objet est réussi.</div><figure class="capture"><img src="Images/tp4e_39_masse_socle_bronze.png" alt="Les propriétés de masse du Socle en bronze : Masse 1177.003 g, Volume 144417.526 mm³."><figcaption>Tes nombres dépendent de ton propre socle et du bronze choisi : ceux-ci sont un exemple.</figcaption></figure><p class="exemple-note">⚠️ Cette valeur est <b>un exemple</b>&nbsp;: ne la recopie pas sans réfléchir, choisis la tienne.</p></li><li>Oriente la vue comme tu la trouves belle et fais une capture d'écran.<span class="voir">Ton presse-papier, en perspective, deux matières et une lumière qui glisse sur les moulures.</span><p class="exemple-note">⚠️ Garde cette image : c'est elle que tu montreras, pas le fichier.</p></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle octogonal couleur pierre."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> Tes deux pièces ont des apparences distinctes, un matériau chacune, et tu sais dire la masse de ton presse-papier.</p><aside class="cote-maths">📐 <b>Côté maths.</b> Onshape affiche une masse&nbsp;: il a multiplié le volume par la <b>masse volumique</b> du matériau (masse = masse volumique × volume). Même forme, autre matériau&nbsp;: le volume ne change pas, la masse si.</aside><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section>
+</script><p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer mes réponses&nbsp;».</p><p class="no-print"><button class="btn ghost" id="btnEffacer" type="button" data-ep-effacer>🗑 Effacer mes réponses</button></p><script>/* effacer la prévision gardée dans ce navigateur : deux clics, six secondes, pas de boîte modale */
+(function(){ var b = document.currentScript.previousElementSibling.querySelector("[data-ep-effacer]"), arme = 0, texte = b.textContent;
+  b.addEventListener("click", function(){ var t = Date.now();
+    if (arme && t - arme < 6000){ try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("atelier-cao:") === 0) localStorage.removeItem(k); }); } catch (e) {} location.reload(); return; }
+    arme = t; b.textContent = "🗑 Clique encore pour confirmer l'effacement";
+    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });
+})();</script></div><ol class="etapes"><li>Clique sur <b>Booléen</b> et choisis l'onglet <b>Soustraire</b>. Dans <b>Outils</b>, le Dé ; dans <b>Cibles</b>, le Socle. Coche <b>Décalage</b>, puis <b>Décaler tout</b>, et tape <b>0.25</b> dans <b>Distance de décalage</b>. Coche enfin <b>Conserver les outils</b> et valide.<span class="voir">Le socle se creuse à la forme de la pointe, 0,25 mm plus large tout autour, et le dé reste en place.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Sans « Conserver les outils », le dé disparaîtrait avec la soustraction : c'est lui qui sert d'emporte-pièce. Sans « Décaler tout », Onshape attend que tu choisisses des faces une par une.</div><figure class="capture"><img src="Images/dsp_16_booleen_empreinte.png" alt="Le panneau Booléen en Soustraire : outils Dé, cibles Socle, Décalage et Décaler tout cochés, 0.25 mm, Conserver les outils."></figure></li><li>Masque le dé (clic droit, <b>Masquer</b>) pour regarder le creux, puis réaffiche-le.<span class="voir">Au sommet du socle, un creux en pointe arrondie, avec l'empreinte de trois faces du dé.</span><figure class="capture"><img src="Images/dsp_17_empreinte_vue.png" alt="Le socle seul, dé masqué : le creux laissé par la pointe du dé."></figure></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/dsp_R7_empreinte.png" alt="Le socle vu de dessus, dé masqué : l&#x27;empreinte de la pointe au centre."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> Le socle porte un creux à la forme de la pointe, et le dé est toujours là.</p><aside class="cote-maths">📐 <b>Côté maths.</b> La soustraction retire au socle le volume qu'il partage avec le dé — environ 559 mm³, et 636 mm³ avec le jeu. Le <b>décalage</b> de 0,25 mm agrandit le dé d'un quart de millimètre dans toutes les directions avant de creuser&nbsp;: c'est le <b>jeu</b> qui permettra, une fois imprimés, de poser le dé sans forcer.</aside><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section><section class="palier" id="palier-10"><span class="niveau resultat">À toi de jouer</span><h2>10 &middot; Séance 2 · Modifier : un nombre change, la pièce suit</h2><p>Tout le travail des variables sert à ce moment-là. En 4e, le programme ne te demande pas seulement de construire&nbsp;: il te demande de <b>modifier une forme</b>.</p><p>Tu vas changer <b>un seul nombre</b>, regarder ce qui suit — et ce qui ne suit pas.</p><ol class="etapes"><li>Avant de toucher à quoi que ce soit, écris ta prévision sur ta feuille de brouillon&nbsp;: si le rayon des angles de la plinthe passe de 5 à 8 mm, qu'est-ce qui change dans la pièce&nbsp;? Qu'est-ce qui ne change pas&nbsp;?<span class="voir">Deux lignes sur ta feuille. Tu les compareras à l'écran dans un instant.</span></li><li>Ouvre l'onglet <b>Nombre d'or</b>. Dans la ligne <b>Rsocle</b>, remplace la formule par <code>8 mm</code> et valide avec Entrée.<span class="voir">La ligne <b>Rsocle</b> affiche 8 mm. Aucune ligne ne passe en rouge.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Note d'abord la formule sur ta feuille&nbsp;: <code>#Hsocle / #phi ^ 2</code>. Tu la remettras à la fin du palier.</div></li><li>Reviens dans l'onglet de ta pièce et zoome sur un angle de la plinthe.<span class="voir">Les huit angles sont plus ronds qu'avant. Tu n'as rouvert ni esquisse ni fonction&nbsp;: dans l'arbre, <b>Congé 1</b> est toujours là, il s'est recalculé tout seul.</span></li><li>Compare avec ta prévision. Regarde la moulure, la hauteur du socle, la place du dé et son empreinte.<span class="voir">Rien de tout cela n'a bougé&nbsp;: seule la fonction qui lit <code>#Rsocle</code> a changé. Une variable ne modifie que ce qui dépend d'elle.</span></li><li>Remets la formule&nbsp;: dans <b>Rsocle</b>, retape <code>#Hsocle / #phi ^ 2</code> et valide.<span class="voir"><b>Rsocle</b> revient à environ 5 mm, et les angles retrouvent leur arrondi d'origine.</span></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/dsp_R7_empreinte.png" alt="Le presse-papier revenu à son état d&#x27;avant l&#x27;essai : les angles de la plinthe arrondis à 5 mm environ, le dé dans son empreinte."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> Tu as changé Rsocle, constaté ce qui suit et ce qui ne suit pas, puis remis la formule&nbsp;: Rsocle vaut de nouveau environ 5 mm.</p><aside class="cote-maths">📐 <b>Côté maths.</b> Rsocle = Hsocle ÷ φ² ≈ 13 ÷ 2,618 ≈ 5 mm. En tapant 8 mm, tu sors ce rayon de la proportion dorée le temps d'un essai&nbsp;: c'est pour cela qu'on revient à la formule.</aside><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section><section class="palier" id="palier-11"><span class="niveau detaille">Aide détaillée</span><h2>11 &middot; Séance 3 · Emporter son travail : exporter, retrouver</h2><p>Un travail qu'on ne retrouve pas n'a pas eu lieu. Ce dernier palier ne fabrique rien&nbsp;: il met ta pièce à l'abri et te donne le fichier que la machine attend.</p><ol class="etapes"><li>Ne cherche pas de bouton <b>Enregistrer</b>&nbsp;: il n'y en a pas.<span class="voir">Rien à l'écran ne dit « enregistré ». C'est normal : Onshape sauvegarde en continu, à chaque geste, dans ton compte.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Si tu fais <kbd>Ctrl</kbd>+<kbd>S</kbd> par réflexe, c'est le <b>navigateur</b> qui répond, pas Onshape&nbsp;: il te propose d'enregistrer la page en <i>HTML</i> ou <i>MHTML</i>. Ce fichier ne contient <b>pas</b> ta pièce — seulement l'habillage de l'écran. Annule cette fenêtre. La seule chose qu'il faut penser à faire, c'est <b>nommer le document</b>, et ça se fait une fois pour toutes.</div></li><li>Vérifie le <b>nom du document</b>, en haut à gauche. S'il s'appelle encore « Document sans titre », renomme-le maintenant, comme au palier 1&nbsp;: <code>Dé sur sa pointe - TES INITIALES</code>.<span class="voir">Le nom change dans le bandeau du haut.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Dans une classe de vingt-huit, vingt-huit fichiers « Partie Studio 1 » ne se distinguent pas. Le nom du travail <b>plus tes initiales</b>, c'est ce qui te permettra de retrouver le tien.</div></li><li>Fais un clic droit sur l'onglet <b>Presse-papier</b>, en bas, puis choisis <b>Exporter…</b><span class="voir">Une fenêtre <b>Exporter</b> s'ouvre, avec un <b>Nom du fichier</b>, un <b>Format</b> et des options.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Le format déjà choisi n'est pas toujours le même : Onshape reprend souvent celui de la dernière fois. Regarde-le à chaque export, ne le suppose jamais.</div><figure class="capture"><img src="Images/tp4e_32_menu_exporter.png" alt="Le bas du menu de l&#x27;onglet Presse-papier : Déplacer vers le document…, Exporter…, Créer une tâche…"></figure></li><li>Choisis le format <b>STL</b> (la surface de la pièce, décrite en petits triangles) : c'est celui de l'imprimante 3D.<span class="voir">La liste propose une douzaine de formats. Deux comptent pour toi : <b>STEP</b>, que tout logiciel de <abbr class="sigle" title="conception assistée par ordinateur" tabindex="0">CAO</abbr> sait relire, et <b>STL</b>, que lit l'imprimante 3D.</span><figure class="capture"><img src="Images/tp4e_34_liste_formats.png" alt="La liste Format ouverte : PARASOLID, ACIS, STEP, IGES, PVZ, JT, GLTF, GLB, OBJ, 3MF, URDF, STL."></figure></li><li>Quand tu choisis <b>STL</b>, trois réglages apparaissent. Le plus important est <b>Unités</b> : laisse ou choisis <b>Millimeter</b>.<span class="voir">Trois listes s'ajoutent : <b>Format STL</b>, <b>Unités</b>, <b>Résolution</b>. Les noms d'unités restent en anglais.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un fichier STL ne contient que des <b>nombres</b>, sans unité écrite dedans&nbsp;: le logiciel de l'imprimante suppose des millimètres. Si tu laisses <b>Mètre</b>, un objet de 50 mm sera décrit par le nombre <code>0,05</code> — et la machine fabriquera un grain de cinquante microns, invisible. La description est juste, l'unité manque, la machine se trompe d'un facteur mille. C'est très exactement la question du TP&nbsp;: décrire assez précisément pour qu'une machine fabrique sans nous.</div></li><li>Laisse <b>Format STL : Binaire</b> et choisis <b>Résolution : Fin</b>.<span class="voir">Les deux listes se ferment sur ces valeurs.</span><p class="exemple-note">⚠️ <b>Binaire ou texte</b>, c'est la même géométrie écrite de deux façons&nbsp;: le texte se lit dans un éditeur — on y voit chaque triangle avec ses trois sommets — mais pèse cinq à six fois plus lourd. Ouvrir une fois un STL texte dans le Bloc-notes est une belle façon de voir qu'un objet 3D n'est qu'une <b>liste de triangles</b>. La <b>résolution</b> est la finesse de ce maillage&nbsp;: en <i>Grossier</i>, les facettes se voient sur les congés et les creux ronds&nbsp;; en <i>Fin</i>, elles disparaissent, au prix d'un fichier plus gros.</p></li><li>Dans <b>Options</b>, choisis « <b>Télécharger et stocker le fichier dans un nouvel onglet</b> ».<span class="voir">La liste se referme sur ce choix.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> C'est le seul des trois choix qui protège ton travail. Sur un poste de collège, le dossier Téléchargements est souvent vidé, et tu ne repasseras pas forcément sur la même machine&nbsp;: un simple « Télécharger » revient à ne rien garder. Là, le fichier reste attaché au document et te suit.</div><figure class="capture"><img src="Images/tp4e_35_options_export.png" alt="La liste Options ouverte : Télécharger, Télécharger et stocker le fichier dans un nouvel onglet, Stocker le fichier dans un nouvel onglet."></figure></li><li>Juste en dessous, coche « <b>Exporter des pièces uniques dans des fichiers individuels</b> », puis clique <b>Exporter</b>.<span class="voir">Le fichier descend dans tes téléchargements, et un onglet de plus apparaît en bas de ton document. <br>Cet onglet s'appelle <code>Presse-papier.zip</code>&nbsp;: il contient deux fichiers, <code>Presse-papier - Socle.stl</code> et <code>Presse-papier - Dé.stl</code>.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Ton Presse-papier contient <b>deux pièces</b>. <br>Sans cette case, Onshape les écrit dans un seul fichier STL, le dé planté dans le socle&nbsp;: l'imprimante ne peut rien en faire. <br>Avec elle, chaque pièce a son fichier, rangés dans un <b>.zip</b>&nbsp;: un dossier compressé, qui s'ouvre d'un double-clic. Constaté sur poste réel.</div></li><li>Pour une simple <b>image</b> — un compte rendu, le cahier de texte — n'exporte rien.<span class="voir">Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit une image propre du modèle, au format PNG.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un export n'est pas un enregistrement&nbsp;: c'est une <b>traduction</b> de la pièce vers ce qu'une machine ou un autre logiciel sait lire — et chaque traduction perd quelque chose. L'original, celui qui garde l'histoire complète et les cotes modifiables, reste dans Onshape.</div></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/tp4e_R8_export_stl.png" alt="La fenêtre Exporter réglée pour l&#x27;imprimante : format STL, Binaire, Millimeter, résolution Fin, option « Télécharger et stocker le fichier dans un nouvel onglet », et la case « Exporter des pièces uniques dans des fichiers individuels » cochée."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> ton document porte tes initiales, et <code>Presse-papier.zip</code> apparaît dans un onglet en bas de ton document.</p><aside class="cote-maths">📐 <b>Côté maths.</b> Un fichier STL décrit la surface avec des <b>triangles plats</b>&nbsp;: les calottes et la moulure y deviennent des polyèdres à beaucoup de faces. Plus la résolution est fine, plus il y a de triangles, et plus ils se rapprochent de la vraie courbe. Le fichier STEP, lui, garde les vraies sphères et les vrais tores.</aside></section><section class="palier recompense" id="palier-12"><span class="niveau resultat">À toi de jouer</span><h2>12 &middot; 🎁 Séance 3 · Ton presse-papier, et pas celui du voisin</h2><p>Le travail est fini. Ce qui suit ne sert à rien — c'est exactement pour ça qu'on le fait. Si tu as déjà fait le dé en 5e, tu reconnaîtras l'idée&nbsp;; sinon, la voici&nbsp;: la couleur dit ce que l'objet a l'air d'être, le matériau dit ce dont il est fait. Sur deux pièces, la différence saute aux yeux.</p><ol class="etapes"><li>Dans la liste <b>Pièces</b>, fais un clic droit sur le socle, puis <b>Modifier l'apparence…</b> Choisis dans la palette une teinte de pierre — un gris chaud, un beige.<span class="voir">Le socle change de couleur dans l'aperçu. Valide avec la coche verte.</span><figure class="capture"><img src="Images/dsp_18_apparence_socle.png" alt="Le panneau Apparence : la palette, un beige chaud choisi pour le socle."></figure></li><li>Fais de même pour le dé : une couleur franchement différente, un doré par exemple.<span class="voir">Les deux pièces se lisent d'un coup d'œil, et le dé cesse de se confondre avec son support.</span><figure class="capture"><img src="Images/tp4e_42_apparence_de.png" alt="Le panneau Apparence : la palette, une case dorée cochée, et le dé devenu doré dans l&#x27;aperçu."></figure></li><li>Mets d'abord la masse en grammes : menu <b>≡</b> en haut à gauche, <b>Unités de l'espace de travail…</b> Choisis <b>Gram</b> pour la masse et <b>Gram per cubic centimeter</b> pour la densité, puis valide.<span class="voir">Les réglages se referment. Par défaut, Onshape comptait en livres (<b>Pound</b>) : un chiffre juste, mais dans une unité que personne n'utilise en France.</span><figure class="capture"><img src="Images/tp4e_38_unites_gramme.png" alt="Le panneau Unités de l&#x27;espace de travail : longueur Millimeter, masse Gram, densité Gram per cubic centimeter."></figure></li><li>Clic droit sur le socle, <b>Assigner un matériau…</b> Choisis la bibliothèque <b>Onshape Material Library</b>, tape <b>Bronze</b> et prends <b>Bronze (8-14% Sn)</b>. Donne de même au dé le matériau <b>ABS</b> (un plastique d'impression 3D).<span class="voir">Les couleurs ne changent pas : le matériau décide de la masse, pas de l'apparence. Chaque matériau affiche sa <b>densité</b>.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> La bibliothèque proposée d'abord n'est pas celle d'Onshape : ouvre la liste du haut et choisis <b>Onshape Material Library</b>, sinon tu ne trouveras pas le bronze.</div><figure class="capture"><img src="Images/tp4e_36_materiau_bronze.png" alt="Le panneau Matériau : la recherche Bronze dans Onshape Material Library, et la liste des bronzes avec leur densité."></figure></li><li>Ouvre les <b>Propriétés de masse</b> de chaque pièce, et additionne les deux masses : c'est la masse de ton presse-papier.<span class="voir">Le socle en bronze pèse un peu plus d'un kilo (≈ 1 177 g) ; le dé en ABS, environ 165 g.</span><div class="avertir"><b>À savoir avant de commencer&nbsp;:</b> Un presse-papier doit être <b>lourd</b>, sinon il ne presse rien. Regarde ta masse totale et demande-toi si l'objet ferait le travail. C'est la première fois qu'un chiffre du logiciel te dit si ton objet est réussi.</div><figure class="capture"><img src="Images/tp4e_39_masse_socle_bronze.png" alt="Les propriétés de masse du Socle en bronze : Masse 1177.003 g, Volume 144417.526 mm³."><figcaption>Tes nombres dépendent de ton propre socle et du bronze choisi : ceux-ci sont un exemple.</figcaption></figure><p class="exemple-note">⚠️ Cette valeur est <b>un exemple</b>&nbsp;: ne la recopie pas sans réfléchir, choisis la tienne.</p></li><li>Oriente la vue comme tu la trouves belle et fais une capture d'écran.<span class="voir">Ton presse-papier, en perspective, deux matières et une lumière qui glisse sur les moulures.</span><p class="exemple-note">⚠️ Garde cette image : c'est elle que tu montreras, pas le fichier.</p></li></ol><div class="attendu"><b>Ce que tu dois obtenir&nbsp;:</b><figure class="capture"><img src="Images/dsp_R9_presse_papier.png" alt="Le presse-papier fini : le dé doré posé sur sa pointe, au sommet du socle octogonal couleur pierre."></figure></div><p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> Tes deux pièces ont des apparences distinctes, un matériau chacune, et tu sais dire la masse de ton presse-papier.</p><aside class="cote-maths">📐 <b>Côté maths.</b> Onshape affiche une masse&nbsp;: il a multiplié le volume par la <b>masse volumique</b> du matériau (masse = masse volumique × volume). Même forme, autre matériau&nbsp;: le volume ne change pas, la masse si.</aside><p class="rituel">💾 <b>Point de reprise.</b> Tu n'as rien à enregistrer&nbsp;: c'est déjà fait, tout seul, depuis le début. Si le poste redémarrait maintenant, tu retrouverais ton travail exactement ici.</p></section>
 
 <section class="card et-ensuite">
   <h2>&#10145; Et maintenant&nbsp;?</h2>
-  <p>Tu sais faire décider une pièce par des <b>variables</b>, dessiner un <b>polygone régulier</b>, faire tourner un profil, <b>déplacer un solide</b> par rotations et translation, et creuser une forme dans une autre par <b>soustraction</b>.</p>
+  <p>Tu sais faire décider une pièce par des <b>variables</b>, dessiner un <b>polygone régulier</b>, faire tourner un profil, <b>déplacer un solide</b> par rotations et translation, creuser une forme dans une autre par <b>soustraction</b>, et <b>modifier une forme</b> en changeant une seule variable.</p>
   <p><a class="btn" href="../4e/4e_C7.1/sequence_4e_C7_jardin-conception.html">&#8592; Revenir à ta séquence de 4e</a></p>
   <p class="note">Garde ton document. En 3e, on ne partira plus d'une procédure mais d'un <b>besoin</b>&nbsp;: un boîtier qui doit tenir dehors, sous la pluie — et personne ne te dira dans quel ordre le construire.</p>
 </section>
 <section class="card syntheses">
   <h2>&#128220; Les traces &agrave; garder</h2>
-  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation
-  et &agrave; garder dans ton classeur&nbsp;:</p>
+  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation.
+  Imprime la synth&egrave;se en PDF et d&eacute;pose-la sur l'<abbr class="sigle" title="espace numérique de travail" tabindex="0">ENT</abbr>&nbsp;:</p>
   <p><a class="btn" href="Synthèses/synthese_eleve_CAO.html">&#128204; Synth&egrave;se &eacute;l&egrave;ve &mdash; l'atelier CAO</a>
   &nbsp; <a class="btn" href="Synthèses/synthese_professeur_CAO.html">&#127891; Synth&egrave;se professeur</a></p>
 </section>

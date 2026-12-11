@@ -319,7 +319,10 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 /* Lecteur pas à pas commun (règles d'or n°119 et n°305). Source unique : _outils/lecteur_pas_a_pas/lecteur.js,
    posé dans chaque page par _outils/lecteur_pas_a_pas/poser.py — ne pas le modifier dans une page.
    La page garde son dessin et ses scènes ; le lecteur fait le reste : étapes, chapitres, voix, déroulé,
-   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève. */
+   mouvement réduit, impression, lien direct. Rien ne démarre ni ne parle sans un geste de l'élève (le navigateur
+   l'interdit d'ailleurs) ; dès ce premier geste, la voix de l'étape montrée se joue sans second clic, et elle suit
+   chaque geste suivant (Suivant, Précédent, chapitre, début) : règle d'or n°387, VOIX-AU-GESTE.
+   Un second geste l'arrête : « Écouter » devient « Arrêter la voix », et Échap coupe aussi (WCAG 1.4.2). */
 (function(){
   "use strict";
   if (window.LecteurPasAPas) return;
@@ -407,6 +410,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
     // ── La voix : les fichiers de la séance (synthèse neuronale hors ligne, jamais le réseau) ; en secours, ──
     // ── une voix française LOCALE du système (jamais une voix en ligne). ──
     var regarde = false, minuterie = null, jeton = 0, lecteur = null, ext = "";
+    var parle = false, libEcouter = bEcouter ? bEcouter.textContent : "";
+    function etatVoix(p){
+      parle = p;
+      if (bEcouter && !regarde) bEcouter.textContent = p ? "⏹ Arrêter la voix" : libEcouter;
+    }
     if (o.voix) {
       lecteur = new Audio();
       try { ext = lecteur.canPlayType('audio/ogg; codecs="opus"') ? "ogg" : (lecteur.canPlayType("audio/mpeg") ? "mp3" : ""); }
@@ -428,17 +436,18 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
       synth.cancel();
       var u = new SpeechSynthesisUtterance(brut(i)), fait = false, secours;
       u.voice = voix; u.lang = voix.lang; u.rate = .95;
-      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); etatVoix(false); if (finir) finir(); }
       u.onend = f; u.onerror = f;
       secours = setTimeout(f, duree(i) * 2 + 2000);
       synth.speak(u);
     }
     function parler(i, finir){
       lecteurs.forEach(function(l){ if (l !== moi) l.arreter(); });
+      etatVoix(true);
       if (!son) { parlerSynth(i, finir); return; }
       var j = ++jeton, fait = false, secours;
       if (synth) synth.cancel();
-      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); if (finir) finir(); }
+      function f(){ if (fait || j !== jeton) return; fait = true; clearTimeout(secours); etatVoix(false); if (finir) finir(); }
       function bascule(){
         if (fait || j !== jeton) return;
         fait = true; clearTimeout(secours); lecteur.pause();
@@ -456,7 +465,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
       if (lecteur) lecteur.pause();
       if (synth) synth.cancel();
       if (bRegarder) bRegarder.textContent = "▶ Regarder";
+      etatVoix(false);
     }
+    // VOIX-AU-GESTE (règle n°387) : l'élève change d'étape, la voix de cette étape se joue tout de suite.
+    // Seulement avec les fichiers de la séance : jamais la voix du navigateur sans que l'élève l'ait demandée.
+    function auGeste(){ if (son && o.voixAuGeste !== false) parler(scene); }
     function derouler(){
       if (!regarde) return;
       parler(scene, function(){
@@ -470,12 +483,14 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
       if (scene === N) montrer(1);
       regarde = true; if (bRegarder) bRegarder.textContent = "⏸ Pause"; derouler();
     }
-    if (prec) prec.addEventListener("click", function(){ arreter(); montrer(scene - 1); });
-    if (suiv) suiv.addEventListener("click", function(){ arreter(); montrer(scene + 1); });
-    if (zero) zero.addEventListener("click", function(){ arreter(); montrer(1); if (suiv) suiv.focus(); });
+    if (prec) prec.addEventListener("click", function(){ arreter(); if (montrer(scene - 1)) auGeste(); });
+    if (suiv) suiv.addEventListener("click", function(){ arreter(); if (montrer(scene + 1)) auGeste(); });
+    if (zero) zero.addEventListener("click", function(){ arreter(); if (montrer(1)) auGeste(); if (suiv) suiv.focus(); });
     if (bRegarder) bRegarder.addEventListener("click", function(){ if (regarde) arreter(); else demarrer(); });
-    if (bEcouter) bEcouter.addEventListener("click", function(){ arreter(); parler(scene); });
-    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); montrer(+b.getAttribute("data-aller")); }); });
+    if (bEcouter) bEcouter.addEventListener("click", function(){ if (parle && !regarde) { arreter(); return; } arreter(); parler(scene); });
+    chapitres.forEach(function(b){ b.addEventListener("click", function(){ arreter(); if (montrer(+b.getAttribute("data-aller"))) auGeste(); }); });
+    bloc.addEventListener("keydown", function(e){ if (e.key === "Escape" && (parle || regarde)) arreter(); });
+    if (son && o.voixAuGeste !== false) bloc.setAttribute("data-lpp-voix-geste", "oui");
     if (bOuvrir && panneau) bOuvrir.addEventListener("click", function(){
       var ouvrir = panneau.hidden;
       panneau.hidden = !ouvrir;
@@ -1603,7 +1618,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1908,6 +1927,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2451,6 +2477,127 @@ body.ms details.epingle{display:none!important}
 .reprise .feedback a{color:inherit;text-decoration:underline}
 .reprise .feedback.show{display:block}
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C3.1":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Repérer pour un OST les matériaux, les sources et les formes d’énergies, le traitement de l’information.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C3.2":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Identifier les étapes du cycle de vie d’un OST influencées par les choix de matériaux et d’énergie.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"5e_C3.3":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Choisir un OST parmi plusieurs propositions en vue de répondre à un besoin.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"5e_C3.4":{"k":{"e":"La performance des OST","l":"Connaissances","c":["Les critères de performance d’un OST (grandeurs mesurables : vitesse, autonomie énergétique, etc.)."]},"t":"Mesurer et comparer une performance d’un OST à partir d’un protocole fourni.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">

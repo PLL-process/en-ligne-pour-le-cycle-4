@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C4.5":{"k":{"e":"Fonctions, solutions, constituants de la chaîne d’information","l":"Connaissances","c":["Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface entre l’humain et la machine (IHM) : boutons, afficheurs, etc."]},"t":"Identifier des constituants de la chaîne d’information d’un OST (l’organisation de la chaîne d’information étant fournie).","n":"5e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C7.5":{"k":{"e":"L’assemblage de constituants","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les fonctions des constituants de la chaîne d’énergie : batterie, relais/interrupteur ;","Les mécanismes de transmission de mouvements (engrenages, courroies, chaînes) ;","Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface humain-machine (boutons, afficheurs, etc.)."]},"t":"Assembler les constituants fournis pour réaliser un prototype.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -170,7 +291,7 @@
 <p class="subtitle">Quatre fonctions, type de port, ordre du montage, accord entre branchement et programme — 20 questions sur 5e_C7.5, 10 sur 5e_C4.5</p>
 <div class="badges">
   <span class="badge niveau">5e</span>
-  <span title="Programme 2024 —&#10;5e_C7.5 : Assembler les constituants fournis pour réaliser un prototype.&#10;5e_C4.5 : Identifier des constituants de la chaîne d’information d’un objet ou système technique (l’organisation de la chaîne d’information étant fournie)." class="badge code">5e_C7.5 · 5e_C4.5</span>
+  <span title="Programme 2024 — 5e_C7.5 : Assembler les constituants fournis pour réaliser un prototype." class="badge code">5e_C7.5</span> <span title="Programme 2024 — 5e_C4.5 : Identifier des constituants de la chaîne d’information d’un objet ou système technique (l’organisation de la chaîne d’information étant fournie)." class="badge code">5e_C4.5</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_5e_C7.5_eclairage-du-preau.html">⬅ Revenir à la séquence</a></p>
@@ -191,7 +312,7 @@
     <br>Assembler le prototype de l'éclairage du préau avec les constituants fournis.
     <br>Pourquoi un prototype complet peut encore ne pas fonctionner.</li>
     <li><b>🛠 Ce que tu dois savoir faire</b>
-    <br>Dire quelle fonction tient chaque constituant&nbsp;: acquérir, traiter, agir, alimenter.
+    <br>Dire quelle fonction tient chaque constituant&nbsp;: acquérir, traiter, convertir, alimenter.
     <br>Choisir le bon port, analogique ou numérique.</li>
     <li><b>✅ Comment réussir</b>
     <br>Un mauvais port ne donne aucun message d'erreur&nbsp;: vérifie chaque branchement.
@@ -319,12 +440,12 @@
 const QUESTIONS = [
 /* ═══ 5e_C7.5 ═══ */
 {c:"5e_C7.5",n:"Les quatre fonctions d'un prototype",q:"Quelles fonctions un prototype qui fonctionne tient-il en même temps ?",
- o:["capter, transmettre, stocker et effacer","mesurer, calculer, afficher et imprimer","brancher, programmer, tester et livrer","acquérir, traiter, agir et alimenter"],r:3,
- expl:"Un objet technique qui réagit à son environnement prend une mesure (acquérir), en tire une décision (traiter), produit un effet (agir), et tout cela demande de l'énergie (alimenter).",
+ o:["capter, transmettre, stocker et effacer","mesurer, calculer, afficher et imprimer","brancher, programmer, tester et livrer","acquérir, traiter, convertir et alimenter"],r:3,
+ expl:"Un objet technique qui réagit à son environnement prend une mesure (acquérir), en tire une décision (traiter), produit un effet en convertissant l'énergie électrique (convertir), et tout cela demande de l'énergie (alimenter).",
  ex:"L'éclairage du préau : le capteur de luminosité acquiert, la carte traite, la DEL agit, le câble USB alimente.",
  err:"Confondre les quatre fonctions avec les étapes du travail de l'élève (brancher, tester…) : ce sont les fonctions de l'objet, pas celles de son constructeur.",
- d:["« stocker » et « effacer » concernent la mémoire, qui n'est pas une des quatre fonctions de la chaîne.","« imprimer » n'est le rôle d'aucun constituant du prototype, et « afficher » n'est qu'une façon d'agir parmi d'autres.","ce sont les étapes de ton travail à toi, pas les fonctions que l'objet tient une fois posé sur le mur.",""],
- ret:"Un prototype tient quatre fonctions à la fois : acquérir, traiter, agir, alimenter."},
+ d:["« stocker » et « effacer » concernent la mémoire, qui n'est pas une des quatre fonctions de la chaîne.","« imprimer » n'est le rôle d'aucun constituant du prototype, et « afficher », c'est communiquer : une fonction de la chaîne d'information.","ce sont les étapes de ton travail à toi, pas les fonctions que l'objet tient une fois posé sur le mur.",""],
+ ret:"Un prototype tient quatre fonctions à la fois : acquérir, traiter, convertir, alimenter."},
 {c:"5e_C7.5",n:"La fonction acquérir",q:"Quel constituant tient la fonction « acquérir » dans l'éclairage du préau ?",
  o:["la carte Arduino UNO","le capteur de luminosité","le module DEL, qui éclaire","le câble USB, qui alimente tout"],r:1,
  expl:"Acquérir, c'est prendre une information sur le monde et la rendre utilisable par la carte. C'est le rôle du capteur.",
@@ -333,20 +454,20 @@ const QUESTIONS = [
  d:["elle reçoit la mesure et la compare au seuil : c'est traiter, pas acquérir.","","il produit de la lumière au lieu d'en mesurer : c'est un actionneur, pas un capteur.","il apporte l'énergie et ne mesure rien du tout."],
  ret:"Acquérir, c'est le rôle du capteur : il transforme une grandeur du monde en une valeur lisible."},
 {c:"5e_C7.5",n:"La fonction traiter",q:"Sur ce programme, que fait exactement la carte Arduino du prototype ?",
- img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS)."},
+ img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["elle augmente la puissance de la DEL quand il fait sombre","elle transforme la lumière du préau en électricité","elle compare la mesure à un seuil et décide de la suite","elle enregistre toutes les mesures pour les relire plus tard"],r:2,
  expl:"Traiter, c'est décider. La carte exécute un programme qui compare la valeur reçue à un seuil et en déduit l'ordre à envoyer.",
- ex:"Si la valeur lue est inférieure à 300, la carte écrit HAUT sur D5 ; sinon elle écrit BAS.",
+ ex:"Si la valeur lue est inférieure à 300, la carte allume la DEL sur D5 ; sinon elle l'éteint.",
  err:"Penser que la carte « fabrique » la lumière ou l'énergie : elle ne fait que décider, elle ne produit rien.",
  d:["la carte envoie un ordre tout ou rien ; elle ne dose pas la puissance dans ce programme.","aucun constituant ne transforme la lumière en électricité ici — ce serait un panneau solaire.","","rien n'est enregistré dans ce prototype : aucun module de mémoire n'y figure."],
  ret:"Traiter, c'est comparer et décider — pas produire, pas mesurer, pas mémoriser."},
-{c:"5e_C7.5",n:"La fonction agir",q:"À quoi reconnaît-on le constituant qui tient la fonction « agir » ?",
+{c:"5e_C7.5",n:"La fonction convertir",q:"À quoi reconnaît-on le constituant qui tient la fonction « convertir » ?",
  o:["il produit un effet perceptible dans le monde réel","il est toujours branché sur un port numérique","il consomme moins de courant que les autres","il est toujours le dernier de la liste du catalogue"],r:0,
  expl:"Un actionneur transforme un ordre électrique en un effet : de la lumière, du mouvement, du son, de la chaleur.",
  ex:"Le module DEL éclaire le préau. Une pompe, un moteur, un buzzer sont aussi des actionneurs.",
  err:"Reconnaître un actionneur à son port ou à sa consommation : ce sont des indices, pas la définition.",
- d:["","un écran I2C agit aussi, et il n'est pas sur un port numérique : le port n'est pas le critère.","une pompe agit et consomme énormément : la consommation ne dit rien sur la fonction.","l'ordre du catalogue est arbitraire et ne renseigne sur aucune fonction."],
- ret:"Agir, c'est produire un effet dans le monde réel à partir d'un ordre électrique."},
+ d:["","un moteur peut être commandé autrement que par un port numérique : le port n'est pas le critère.","une pompe convertit, et consomme énormément : la consommation ne dit rien sur la fonction.","l'ordre du catalogue est arbitraire et ne renseigne sur aucune fonction."],
+ ret:"Convertir, c'est changer l'énergie électrique en un effet dans le monde réel : lumière, mouvement, son."},
 {c:"5e_C7.5",n:"La fonction alimenter",q:"Pourquoi dit-on que la fonction « alimenter » s'oublie en dernier et arrête tout en premier ?",
  o:["on n'y pense qu'à la fin, et sans elle aucune autre ne marche","c'est la seule fonction qui ne figure pas dans le programme","elle est la moins importante des quatre fonctions","elle ne sert qu'aux constituants qui consomment beaucoup"],r:0,
  expl:"L'alimentation est invisible tant qu'elle est là. On la branche en dernier, on l'oublie dans les listes — et si elle manque, capteur, carte et actionneur sont muets.",
@@ -379,12 +500,12 @@ const QUESTIONS = [
 {c:"5e_C7.5",n:"Choisir le port d'un actionneur simple",q:"Pourquoi le module DEL peut-il se contenter d'un port numérique ?",
  o:["les ports analogiques sont réservés aux capteurs par construction","il consomme trop peu pour justifier un port analogique","on ne lui demande que deux états : allumé ou éteint","une DEL ne peut électriquement pas être reliée au port A0"],r:2,
  expl:"Le programme n'envoie qu'un ordre tout ou rien. Deux états suffisent, donc une sortie numérique suffit.",
- ex:"digitalWrite(5, HAUT) allume, digitalWrite(5, BAS) éteint. Il n'y a pas d'intensité intermédiaire.",
+ ex:"« Allumer la DEL sur D5 », « Éteindre la DEL sur D5 » : il n'y a pas d'intensité intermédiaire.",
  err:"Croire qu'un port analogique serait « meilleur » : il serait simplement inutile ici.",
  d:["les ports A0 à A3 peuvent aussi servir en numérique : rien n'est réservé par construction.","la consommation ne détermine pas le type de port, mais le budget de l'alimentation.","","elle pourrait l'être électriquement ; c'est le programme qui écrit sur D5."],
  ret:"Deux états demandés, une sortie numérique suffit."},
 {c:"5e_C7.5",n:"L'accord entre le branchement et le programme",q:"Le capteur de lumière est branché sur le port analogique A1. D'après ce programme, que se passe-t-il ?",
- img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS)."},
+ img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["la DEL clignote vite pour signaler le mauvais branchement","la carte affiche un message d'erreur au démarrage","le programme cherche automatiquement le bon port","rien ne se produit, et aucun message d'erreur n'apparaît"],r:3,
  expl:"La carte lit consciencieusement A0, où il n'y a rien. Elle obtient une valeur qui ne veut rien dire et décide en conséquence. Tout fonctionne, et rien ne marche.",
  ex:"C'est la panne la plus traître : rien ne chauffe, rien ne fume, le montage a l'air parfait.",
@@ -392,7 +513,7 @@ const QUESTIONS = [
  d:["aucun clignotement n'est prévu : ce comportement devrait être programmé pour exister.","une carte Arduino n'affiche aucun message : elle n'a ni écran ni système de diagnostic.","aucun programme ne cherche un capteur ailleurs : il lit l'adresse qu'on lui a écrite.",""],
  ret:"Le branchement et le programme doivent dire la même chose : personne ne le vérifie à ta place."},
 {c:"5e_C7.5",n:"Retirer le capteur",q:"On retire le capteur de lumière d'un montage qui fonctionnait. D'après ce programme, que se passe-t-il ?",
- img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS)."},
+ img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["la carte décide toujours la même chose, quoi qu'il arrive dehors","la carte s'arrête net et la DEL s'éteint définitivement","la DEL se met à clignoter pour signaler l'absence de mesure","le montage continue de fonctionner exactement comme avant, sans capteur"],r:0,
  expl:"Sans mesure, l'entrée A0 rend une valeur qui ne dépend plus du monde. Le programme continue de tourner et prend toujours la même décision.",
  ex:"La DEL peut rester allumée en plein jour, ou éteinte en pleine nuit : elle n'a plus de raison de changer.",
@@ -400,13 +521,13 @@ const QUESTIONS = [
  d:["","la carte continue de tourner : rien dans le programme ne l'arrête si une valeur manque.","aucun clignotement n'est prévu : il faudrait l'avoir programmé.","il ne réagit plus à la lumière : c'est justement ce que le capteur apportait."],
  ret:"Sans acquérir, la décision existe encore — elle est simplement toujours la même."},
 {c:"5e_C7.5",n:"Retirer l'actionneur",q:"On retire le module DEL. D'après ce programme, que devient la décision prise par la carte ?",
- img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS)."},
+ img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["elle est prise correctement et ne produit plus aucun effet","elle n'est plus prise du tout, car le programme s'arrête net","elle est envoyée au capteur, qui l'exécute à la place","elle est mise en mémoire jusqu'au remontage de la DEL"],r:0,
- expl:"La carte continue d'écrire HAUT ou BAS sur D5. Simplement, plus rien n'est branché là pour transformer cet ordre en lumière.",
+ expl:"La carte continue d'envoyer l'ordre d'allumer ou d'éteindre sur D5. Simplement, plus rien n'est branché là pour transformer cet ordre en lumière.",
  ex:"Un multimètre posé sur D5 verrait la tension changer : la décision est bien là, invisible.",
  err:"Penser que le programme « sait » qu'un module manque : il n'a aucun moyen de le savoir.",
  d:["","le programme ne s'interrompt pas : il n'a aucun moyen de savoir si un module est branché.","un capteur ne reçoit pas d'ordre : il n'a pas d'entrée de commande.","rien n'est mémorisé : la carte réécrit son ordre à chaque tour de programme."],
- ret:"Sans agir, la décision reste à l'intérieur : elle est juste, et invisible."},
+ ret:"Sans actionneur pour convertir, la décision reste à l'intérieur : elle est juste, et invisible."},
 {c:"5e_C7.5",n:"Retirer la carte",q:"On retire la carte du montage. Quel est le symptôme ?",
  o:["le Base Shield prend le relais et exécute le programme","le capteur continue d'envoyer ses mesures directement à la DEL","la DEL reste allumée en permanence par sécurité","plus rien ne s'exécute : le programme n'a plus de support"],r:3,
  expl:"La carte est le seul constituant capable d'exécuter un programme. Sans elle, il ne reste que des composants alimentés et sans lien.",
@@ -458,7 +579,7 @@ const QUESTIONS = [
  d:["ce n'est pas une erreur : la plupart des objets réels portent plusieurs capteurs.","","l'ancienneté d'un module ne joue aucun rôle dans la fonction qu'il tient.","deux capteurs sur deux ports différents ne se gênent en aucune façon."],
  ret:"Une même fonction peut être tenue par plusieurs constituants qui mesurent des choses différentes."},
 {c:"5e_C7.5",n:"Un constituant qu'aucun programme ne lit",q:"On ajoute un capteur de mouvement, sans changer ce programme. Que fait ce capteur ?",
- img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere = analogRead(A0) ; si lumiere < 300 alors ; digitalWrite(5, HAUT) ; sinon ; digitalWrite(5, BAS)."},
+ img:{src:"Images/doc_programme_preau.svg",alt:"Le programme téléversé dans la carte, ligne par ligne : lumiere ← Lire le port A0 ; SI lumiere < 300 ALORS ; Allumer la DEL sur D5 ; SINON ; Éteindre la DEL sur D5."},
  o:["il remplace automatiquement le capteur de luminosité","il fonctionne, consomme du courant, et ne sert à rien","il empêche le programme de démarrer correctement","il déclenche l'éclairage dès qu'un mouvement est détecté"],r:1,
  expl:"Un module branché et alimenté fait son travail. Mais si aucune ligne du programme ne lit son port, sa mesure n'atteint jamais la décision.",
  ex:"Le capteur rend bien 0 ou 1 sur son port ; personne ne vient le lire.",
@@ -474,12 +595,12 @@ const QUESTIONS = [
  d:["les fils portent aussi bien de l'énergie que de l'information : ce n'est pas le critère.","","les programmes s'exécutent dans la chaîne, ils ne la constituent pas à eux seuls.","c'est la définition de la chaîne d'énergie, qui est une autre chose."],
  ret:"La chaîne d'information suit l'information ; la chaîne d'énergie suit la puissance."},
 {c:"5e_C4.5",n:"L'ordre des maillons",q:"Dans quel ordre l'information traverse-t-elle la chaîne ?",
- o:["traiter, puis acquérir, puis agir","acquérir, puis traiter, puis agir","agir, puis acquérir, puis traiter","acquérir, puis agir, puis traiter"],r:1,
- expl:"On mesure d'abord, on décide ensuite, on agit enfin. Cet ordre est celui de l'information, pas celui du montage.",
+ o:["traiter, puis acquérir, puis communiquer","acquérir, puis traiter, puis communiquer","communiquer, puis acquérir, puis traiter","acquérir, puis communiquer, puis traiter"],r:1,
+ expl:"On mesure d'abord, on décide ensuite, on envoie l'ordre enfin. Cet ordre est celui de l'information, pas celui du montage.",
  ex:"Le capteur lit 180, la carte compare à 300, la DEL s'allume : dans cet ordre et pas un autre.",
  err:"Confondre l'ordre du trajet de l'information avec l'ordre dans lequel on branche les modules.",
- d:["on ne peut pas décider avant d'avoir mesuré : la décision porte sur la mesure.","","l'action est la conséquence, jamais le point de départ de la chaîne.","agir avant de traiter reviendrait à produire un effet que personne n'a décidé."],
- ret:"Acquérir, traiter, agir : c'est le sens de circulation de l'information."},
+ d:["on ne peut pas décider avant d'avoir mesuré : la décision porte sur la mesure.","","l'ordre est la conséquence, jamais le point de départ de la chaîne.","communiquer avant de traiter reviendrait à envoyer un ordre que personne n'a décidé."],
+ ret:"Acquérir, traiter, communiquer : c'est le sens de circulation de l'information. L'ordre part ensuite vers la chaîne d'énergie, qui convertit."},
 {c:"5e_C4.5",n:"Ce qu'un capteur fournit",q:"Que fournit exactement un capteur à la carte ?",
  o:["l'énergie électrique nécessaire pour allumer l'actionneur","directement le nombre affiché sur l'écran","un signal électrique image de la grandeur mesurée","un ordre que la carte se contente d'exécuter"],r:2,
  expl:"Un capteur traduit une grandeur physique en signal électrique. C'est la carte qui convertit ce signal en un nombre utilisable.",
@@ -495,7 +616,7 @@ const QUESTIONS = [
  d:["","il mesure la lumière et renseigne la carte : c'est bien un capteur.","il mesure l'humidité du sol et renseigne la carte : c'est un capteur.","il détecte un passage et renseigne la carte : c'est un capteur."],
  ret:"Le capteur est au début de la chaîne, l'actionneur à la fin."},
 {c:"5e_C4.5",n:"Le rôle du programme dans la chaîne",q:"Où se situe le programme dans la chaîne d'information ?",
- o:["dans le maillon « agir », dont il fait le travail","dans le maillon « acquérir », dont il prend la place","en dehors de la chaîne : c'est un simple document","dans le maillon « traiter », dont il fixe le contenu"],r:3,
+ o:["dans le maillon « communiquer », dont il fait le travail","dans le maillon « acquérir », dont il prend la place","en dehors de la chaîne : c'est un simple document","dans le maillon « traiter », dont il fixe le contenu"],r:3,
  expl:"Le programme est ce qui donne son contenu au traitement : c'est lui qui dit à quel seuil comparer et quel ordre envoyer.",
  ex:"Changer 300 en 500 dans le programme change le comportement sans toucher un seul fil.",
  err:"Considérer le programme comme extérieur à l'objet, alors qu'il en détermine le comportement.",
@@ -591,7 +712,7 @@ const N=QUESTIONS.length;
 /* Les pièges : les confusions fréquentes de la séquence, et les questions qui les travaillent (règle d'or n°339).
    Une question appartient à un piège par sa notion. Données : qcm_aides_<lot>.json — on modifie le JSON, pas ce bloc. */
 const PIEGES={
-  fonctions:"Les quatre fonctions d'un prototype : acquérir, traiter, agir, alimenter",
+  fonctions:"Les quatre fonctions d'un prototype : acquérir, traiter, convertir, alimenter",
   ports:"Analogique ou numérique : choisir le port, et l'accord avec le programme",
   retirer:"Retirer un constituant : quel symptôme, quelle fonction perdue ?",
   montage:"Monter dans l'ordre, en très basse tension, l'alimentation en dernier",
@@ -603,7 +724,7 @@ const PIEGE_DE_NOTION={
   "Les quatre fonctions d'un prototype":"fonctions",
   "La fonction acquérir":"fonctions",
   "La fonction traiter":"fonctions",
-  "La fonction agir":"fonctions",
+  "La fonction convertir":"fonctions",
   "La fonction alimenter":"fonctions",
   "Un constituant hors des quatre fonctions":"fonctions",
   "Entrée analogique et entrée numérique":"ports",

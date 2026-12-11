@@ -179,3 +179,12 @@ Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 - navigateur 390 px : S2, S3, S4 visibles, lien vers l'activité à relire valide, 390 px de large, bonne réponse « ✔ Retrouvé », console vide
 
 Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Vague 3 de l'audit du 10/12/2026 (11/12/2026)
+
+- « Je me positionne » : les quatre niveaux du livret scolaire (insuffisante, fragile, satisfaisante, très bonne),
+  comme en 5e et en 4e ; lignes imprimées accordées. Le QCM est annoncé avec ses 6 questions illustrées.
+- Restes de l'ancienne version : le lexique dit l'éditeur Python de la page ; la synthèse dit que la capture vient de
+  Vittascience et que la séquence fait quatre essais ; la page de redirection dit « immédiate ».
+- Les pointes de flèche de l'essai prédit du TP mBot2 sont en unités du dessin (`markerUnits="userSpaceOnUse"`).
+- Bancs : `tests_3e_C9.1.mjs` **96 / 96**, `tests_regle_311_3e_C9.1.mjs` 34 / 34, TP mBot2 104 / 104.

@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"3e_C3.4":{"k":{"e":"La performance des OST","l":"Connaissances","c":["Les critères de performance d’un OST (grandeurs mesurables : vitesse, autonomie énergétique, etc.)."]},"t":"Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d’un OST.","n":"3e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"3e_C8.1":{"k":{"e":"La validation du comportement mécanique d’un matériau","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les modes de sollicitation des matériaux (flexion, torsion) ;","L’indice énergétique et l’indice de réparabilité."]},"t":"Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau.","n":"3e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -168,7 +289,7 @@
 <p class="subtitle">Régler un instrument sur une réponse connue, la charge du vent qui dépend de la forme, la limite qu'on choisit, et l'angle mort que deux instruments partagent — 20 questions sur 3e_C8.1, 10 sur 3e_C3.4</p>
 <div class="badges">
   <span class="badge niveau">3e</span>
-  <span title="Programme 2024 —&#10;3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau.&#10;3e_C3.4 : Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d’un objet ou système technique." class="badge code">3e_C8.1 · 3e_C3.4</span>
+  <span title="Programme 2024 — 3e_C8.1 : Mettre en œuvre une simulation pour valider la tenue mécanique d’un matériau." class="badge code">3e_C8.1</span> <span title="Programme 2024 — 3e_C3.4 : Définir et mettre en œuvre un protocole pour mesurer une caractéristique, une performance d’un objet ou système technique." class="badge code">3e_C3.4</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_3e_C8.1_mat-de-la-station.html">⬅ Revenir à la séquence</a></p>
@@ -345,15 +466,15 @@ const QUESTIONS = [
  d:["","la résistance décide si le mât tient, pas de la charge qu'il reçoit","la largeur intervient directement : c'est la surface offerte au vent","la masse ne s'oppose pas à la flexion d'un mât encastré"],
  ret:"La charge du vent dépend de la pièce elle-même. Celle du banc, non."},
 {c:"3e_C8.1",n:"La barre que le banc désavantageait",q:"D'après ce tableau, la barre acier Ø20 reçoit 200 N·m (newtons-mètres) au banc et 128 N·m sous le vent. Que faut-il en conclure ?",
- img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 298 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
+ img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 247 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
  o:["le vent est plus doux que le banc pour tous les profilés sans exception","le banc lui infligeait une charge qu'elle ne subira jamais dans la réalité","la barre est plus solide qu'on ne le croyait quand on l'a essayée","les deux chiffres se contredisent : l'un des deux calculs est faux"],r:1,
  expl:"Elle ne fait que 20 mm de large : elle offre au vent deux fois et demie moins de surface qu'un tube de 50. Le banc, lui, poussait pareil sur tout le monde.",
  ex:"Elle était éliminée au banc. Sous le vent réel, elle reçoit 36 % de charge en moins.",
  err:"Prendre le verdict d'un banc pour un verdict sur l'objet réel.",
- d:["La poutre bois reçoit 298 N·m sous le vent, contre 200 au banc : pour elle, c'est l'inverse. Relis la ligne de la barre.","","Sa résistance n'a pas changé : c'est la charge qu'on lui applique qui change. Compare ses deux colonnes.","Les deux calculs sont justes ; ils décrivent deux chargements différents. Relis le sous-titre du tableau."],
+ d:["La poutre bois reçoit 247 N·m sous le vent, contre 200 au banc : pour elle, c'est l'inverse. Relis la ligne de la barre.","","Sa résistance n'a pas changé : c'est la charge qu'on lui applique qui change. Compare ses deux colonnes.","Les deux calculs sont justes ; ils décrivent deux chargements différents. Relis le sous-titre du tableau."],
  ret:"Un banc peut être injuste sans être faux : il applique une charge qui n'est pas la vraie."},
-{c:"3e_C8.1",n:"La poutre que le banc avantageait",q:"D'après ce tableau, la poutre bois 40×40 reçoit 298 N·m (newtons-mètres) sous le vent, contre 200 N·m au banc. Pourquoi autant ?",
- img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 298 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
+{c:"3e_C8.1",n:"La poutre que le banc avantageait",q:"D'après ce tableau, la poutre bois 40×40 reçoit 247 N·m (newtons-mètres) sous le vent, contre 200 N·m au banc. Pourquoi autant ?",
+ img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 247 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
  o:["le bois est rugueux, et la rugosité accroche fortement le vent","sa section carrée freine le vent presque deux fois plus qu'un tube rond","le bois est léger, donc il se déplace bien davantage sous la même charge","elle est plus large que tous les autres profilés de la comparaison"],r:1,
  expl:"Un profil carré a un coefficient de forme de 2,0 contre 1,2 pour un tube rond. À largeur égale, il reçoit près du double — et le banc ne le voyait pas.",
  ex:"40 mm de large seulement, et pourtant la charge la plus élevée des cinq.",
@@ -361,7 +482,7 @@ const QUESTIONS = [
  d:["La rugosité joue à la marge ; c'est la forme de la section qui décide. Compare-la aux tubes ronds du tableau.","","La légèreté ne change pas la force que le vent exerce sur la surface. Regarde la forme de sa section.","Elle ne fait que 40 mm de large, moins que les tubes de 50 mm. Compare sa ligne à celle des tubes Ø50."],
  ret:"À largeur égale, un carré prend presque deux fois plus de vent qu'un tube rond."},
 {c:"3e_C8.1",n:"Le tube Ø50 et le banc",q:"D'après ce tableau, les tubes Ø50 reçoivent 204 N·m (newtons-mètres) sous le vent, contre 200 N·m au banc. Que dire du choix de 100 N (newtons) ?",
- img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 298 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
+ img:{src:"Images/doc_moment_banc_vent.svg",alt:"Le moment au pied d'un mât de 2 000 millimètres, pour chaque profilé : sous la poussée du banc, 100 newtons en tête, puis sous le vent de 150 kilomètres par heure. Tube alu diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Barre acier diamètre 20 : banc 200 newtons-mètres, vent 128 newtons-mètres. Tube PVC diamètre 50 : banc 200 newtons-mètres, vent 204 newtons-mètres. Poutre bois 40sur40 : banc 200 newtons-mètres, vent 247 newtons-mètres. Tube acier diamètre 33,7 : banc 200 newtons-mètres, vent 163 newtons-mètres."},
  o:["cela prouve que le banc était réglé sur le vent depuis le début","c'était un mauvais choix, puisque les deux valeurs ne sont pas égales","c'était un hasard heureux, sans aucun rapport avec le vent réel","pour ces tubes-là, c'était un très bon substitut du vent de référence"],r:3,
  expl:"Quatre newtons-mètres d'écart sur deux cents, c'est deux pour cent. Pour un tube de cinquante millimètres, la poussée de 100 N représentait bien le cyclone.",
  ex:"204 contre 200 : la charge du banc tombait juste, pour cette largeur-là.",
@@ -420,7 +541,7 @@ const QUESTIONS = [
  d:["le banc mesurait aussi la charge de rupture, en plus de la flèche","une flèche de 40 mm reste élastique : elle n'annonce aucune rupture","les tolérances de fabrication sont de l'ordre du dixième de millimètre",""],
  ret:"Un cahier des charges peut poser deux critères. Il faut les tenir tous les deux."},
 {c:"3e_C8.1",n:"Le profilé retenu",q:"D'après ce tableau, avec le réglage du cahier des charges (2 000 mm, vent, limite élastique), que retient la simulation ?",
- img:{src:"Images/doc_verdict_vent.svg",alt:"Le mât de 2 000 millimètres sous le vent de 150 kilomètres par heure, calculé sur la limite élastique ; il faut un coefficient de sécurité d'au moins 3 et une flèche en tête d'au plus 40 millimètres. Tube alu diamètre 50 : coefficient 3,4, flèche 27 millimètres. Barre acier diamètre 20 : coefficient 1,4, flèche 93 millimètres. Tube PVC diamètre 50 : coefficient 1,1, flèche 623 millimètres. Poutre bois 40sur40 : coefficient 0,9, flèche 145 millimètres. Tube acier diamètre 33,7 : coefficient 2,7, flèche 29 millimètres."},
+ img:{src:"Images/doc_verdict_vent.svg",alt:"Le mât de 2 000 millimètres sous le vent de 150 kilomètres par heure, calculé sur la limite élastique ; il faut un coefficient de sécurité d'au moins 3 et une flèche en tête d'au plus 40 millimètres. Tube alu diamètre 50 : coefficient 3,4, flèche 27 millimètres. Barre acier diamètre 20 : coefficient 1,4, flèche 93 millimètres. Tube PVC diamètre 50 : coefficient 1,1, flèche 623 millimètres. Poutre bois 40sur40 : coefficient 1,1, flèche 116 millimètres. Tube acier diamètre 33,7 : coefficient 2,7, flèche 29 millimètres."},
  o:["aucun profilé : le cahier des charges est impossible à tenir","le tube aluminium et le tube acier galvanisé, tous les deux","la barre pleine acier Ø20, la mieux placée sous le vent réel","le tube aluminium Ø50 × 3, seul, avec un coefficient de 3,4"],r:3,
  expl:"Coefficient 3,4 et flèche de 27 mm : les deux critères sont tenus. Le tube galvanisé tombe à 2,7 sur la limite élastique.",
  ex:"Le même verdict que le banc d'essai, obtenu pour de meilleures raisons.",
@@ -477,12 +598,12 @@ const QUESTIONS = [
  err:"Traiter la hauteur comme une commodité de montage, alors qu'elle conditionne la mesure.",
  d:["la visibilité depuis la cour n'a aucun effet sur la qualité de la mesure","","la sécurité d'accès est un autre sujet, réglé par l'accès au toit lui-même","l'ensoleillement dépend de l'orientation, pas de deux mètres de hauteur"],
  ret:"La position d'un capteur fait partie du protocole : mal placé, il mesure autre chose."},
-{c:"3e_C3.4",n:"Une mesure qui n'a pas de sens",q:"La station affiche une vitesse de vent alors que le mât est tordu de 20°. Que vaut cette mesure ?",
- o:["elle est fausse mais sans importance, car seules les rafales comptent","elle reste juste : un anémomètre mesure une vitesse, pas une direction","elle est juste à 20 % près, ce qui reste acceptable pour une alerte","rien : l'anémomètre ne vise plus la bonne direction, et l'écran ne le dit pas"],r:3,
+{c:"3e_C3.4",n:"Une mesure qui n'a pas de sens",q:"La station affiche la direction du vent alors que le mât est tordu de 20°. Que vaut cette mesure ?",
+ o:["elle est fausse mais sans importance, car seule la vitesse compte","elle reste juste : la girouette tourne librement sur son axe","elle est juste à 20 % près, ce qui reste acceptable pour une alerte","elle est faussée : la girouette penche, et l'écran ne le dit pas"],r:3,
  expl:"Le pire défaut d'un instrument n'est pas de s'arrêter : c'est de continuer à afficher un nombre plausible alors qu'il ne mesure plus ce qu'il devrait.",
  ex:"Le chiffre s'affiche, la courbe est belle, et personne ne se doute de rien.",
  err:"Faire confiance à une mesure parce qu'elle est affichée.",
- d:["les rafales sont mesurées par le même capteur, donc aussi faussées","un anémomètre à coupelles mal orienté sous-estime la vitesse horizontale","on ne peut pas quantifier l'erreur sans savoir dans quel sens il penche",""],
+ d:["la direction compte : elle dit d'où arrive le cyclone","son axe penche avec le mât : elle ne tourne plus à l'horizontale","on ne peut pas chiffrer l'erreur sans savoir dans quel sens le mât penche",""],
  ret:"Une panne silencieuse est pire qu'une panne visible : elle ne demande rien à personne."},
 {c:"3e_C3.4",n:"Mesurer et comparer",q:"Pour comparer deux profilés, il ne suffit pas de mesurer chacun. Que faut-il en plus ?",
  o:["que les deux mesures aient été prises par la même personne","que les deux profilés aient exactement la même masse au départ","que les deux mesures aient été faites dans les mêmes conditions","que les deux profilés proviennent du même fournisseur agréé"],r:2,
@@ -506,7 +627,7 @@ const QUESTIONS = [
  d:["","refuser par prudence sans l'avoir écrit, c'est changer la règle en cours de route","la mesure est juste : c'est la règle de décision qu'il fallait préciser","la flèche est un second critère, il ne modifie pas le seuil du premier"],
  ret:"Un seuil s'écrit avec son sens de comparaison. Le cas d'égalité se tranche d'avance."},
 {c:"3e_C3.4",n:"Deux critères, une décision",q:"D'après ce tableau, le tube acier Ø33,7 fléchit de 29 mm (millimètres), mais son coefficient n'est que de 2,7. Comment décide-t-on ?",
- img:{src:"Images/doc_verdict_vent.svg",alt:"Le mât de 2 000 millimètres sous le vent de 150 kilomètres par heure, calculé sur la limite élastique ; il faut un coefficient de sécurité d'au moins 3 et une flèche en tête d'au plus 40 millimètres. Tube alu diamètre 50 : coefficient 3,4, flèche 27 millimètres. Barre acier diamètre 20 : coefficient 1,4, flèche 93 millimètres. Tube PVC diamètre 50 : coefficient 1,1, flèche 623 millimètres. Poutre bois 40sur40 : coefficient 0,9, flèche 145 millimètres. Tube acier diamètre 33,7 : coefficient 2,7, flèche 29 millimètres."},
+ img:{src:"Images/doc_verdict_vent.svg",alt:"Le mât de 2 000 millimètres sous le vent de 150 kilomètres par heure, calculé sur la limite élastique ; il faut un coefficient de sécurité d'au moins 3 et une flèche en tête d'au plus 40 millimètres. Tube alu diamètre 50 : coefficient 3,4, flèche 27 millimètres. Barre acier diamètre 20 : coefficient 1,4, flèche 93 millimètres. Tube PVC diamètre 50 : coefficient 1,1, flèche 623 millimètres. Poutre bois 40sur40 : coefficient 1,1, flèche 116 millimètres. Tube acier diamètre 33,7 : coefficient 2,7, flèche 29 millimètres."},
  o:["on fait la moyenne des deux critères et on compare à un seuil unique","il suffit qu'un des deux soit tenu, l'autre pouvant être négocié après","les deux doivent être tenus : un seul échec suffit à écarter le profilé","on retient le critère le plus sévère et on oublie l'autre pour simplifier"],r:2,
  expl:"Des exigences se cumulent, elles ne se compensent pas. Une excellente marge de charge ne rachète pas une flèche excessive : ce sont deux pannes différentes.",
  ex:"Tube acier sous le vent : flèche tenue, 29 mm ; coefficient raté, 2,7. Écarté.",

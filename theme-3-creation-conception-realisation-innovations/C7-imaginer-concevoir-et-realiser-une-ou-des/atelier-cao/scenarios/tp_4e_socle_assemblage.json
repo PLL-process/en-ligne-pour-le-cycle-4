@@ -6,7 +6,8 @@
  "niveau": "4e",
  "logiciel": "Onshape",
  "badges": [
-  "Thème 3 · C7.2 · C7.6",
+  "Thème 3",
+  "4e_C7.2 · 4e_C7.6",
   "3 séances",
   "Nombre d'or"
  ],
@@ -388,6 +389,43 @@
   },
   {
    "type": "geste",
+   "titre": "Séance 2 · Modifier : un nombre change, la pièce suit",
+   "niveau_aide": "resultat",
+   "intro": [
+    "Tout le travail des variables sert à ce moment-là. En 4e, le programme ne te demande pas seulement de construire&nbsp;: il te demande de <b>modifier une forme</b>.",
+    "Tu vas changer <b>un seul nombre</b>, regarder ce qui suit — et ce qui ne suit pas."
+   ],
+   "etapes": [
+    {
+     "action": "Avant de toucher à quoi que ce soit, écris ta prévision sur ta feuille de brouillon&nbsp;: si le rayon des angles de la plinthe passe de 5 à 8 mm, qu'est-ce qui change dans la pièce&nbsp;? Qu'est-ce qui ne change pas&nbsp;?",
+     "voir": "Deux lignes sur ta feuille. Tu les compareras à l'écran dans un instant."
+    },
+    {
+     "action": "Ouvre l'onglet <b>Nombre d'or</b>. Dans la ligne <b>Rsocle</b>, remplace la formule par <code>8 mm</code> et valide avec Entrée.",
+     "voir": "La ligne <b>Rsocle</b> affiche 8 mm. Aucune ligne ne passe en rouge.",
+     "avertissement": "Note d'abord la formule sur ta feuille&nbsp;: <code>#Hsocle / #phi ^ 2</code>. Tu la remettras à la fin du palier."
+    },
+    {
+     "action": "Reviens dans l'onglet de ta pièce et zoome sur un angle de la plinthe.",
+     "voir": "Les huit angles sont plus ronds qu'avant. Tu n'as rouvert ni esquisse ni fonction&nbsp;: dans l'arbre, <b>Congé 1</b> est toujours là, il s'est recalculé tout seul."
+    },
+    {
+     "action": "Compare avec ta prévision. Regarde la moulure, la hauteur du socle, la place du dé et son empreinte.",
+     "voir": "Rien de tout cela n'a bougé&nbsp;: seule la fonction qui lit <code>#Rsocle</code> a changé. Une variable ne modifie que ce qui dépend d'elle."
+    },
+    {
+     "action": "Remets la formule&nbsp;: dans <b>Rsocle</b>, retape <code>#Hsocle / #phi ^ 2</code> et valide.",
+     "voir": "<b>Rsocle</b> revient à environ 5 mm, et les angles retrouvent leur arrondi d'origine."
+    }
+   ],
+   "critere": "Tu as changé Rsocle, constaté ce qui suit et ce qui ne suit pas, puis remis la formule&nbsp;: Rsocle vaut de nouveau environ 5 mm.",
+   "cote_maths": "Rsocle = Hsocle ÷ φ² ≈ 13 ÷ 2,618 ≈ 5 mm. En tapant 8 mm, tu sors ce rayon de la proportion dorée le temps d'un essai&nbsp;: c'est pour cela qu'on revient à la formule.",
+   "enregistrer": true,
+   "image_resultat": "Images/dsp_R7_empreinte.png",
+   "image_resultat_alt": "Le presse-papier revenu à son état d'avant l'essai : les angles de la plinthe arrondis à 5 mm environ, le dé dans son empreinte."
+  },
+  {
+   "type": "geste",
    "titre": "Séance 3 · Emporter son travail : exporter, retrouver",
    "niveau_aide": "detaille",
    "intro": "Un travail qu'on ne retrouve pas n'a pas eu lieu. Ce dernier palier ne fabrique rien&nbsp;: il met ta pièce à l'abri et te donne le fichier que la machine attend.",
@@ -410,7 +448,7 @@
      "capture_alt": "Le bas du menu de l'onglet Presse-papier : Déplacer vers le document…, Exporter…, Créer une tâche…"
     },
     {
-     "action": "Choisis le format <b>STL</b> : c'est celui de l'imprimante 3D.",
+     "action": "Choisis le format <b>STL</b> (la surface de la pièce, décrite en petits triangles) : c'est celui de l'imprimante 3D.",
      "voir": "La liste propose une douzaine de formats. Deux comptent pour toi : <b>STEP</b>, que tout logiciel de CAO sait relire, et <b>STL</b>, que lit l'imprimante 3D.",
      "capture": "Images/tp4e_34_liste_formats.png",
      "capture_alt": "La liste Format ouverte : PARASOLID, ACIS, STEP, IGES, PVZ, JT, GLTF, GLB, OBJ, 3MF, URDF, STL."
@@ -439,7 +477,7 @@
     },
     {
      "action": "Pour une simple <b>image</b> — un compte rendu, le cahier de texte — n'exporte rien.",
-     "voir": "Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit un PNG propre du modèle.",
+     "voir": "Une icône d'appareil photo, dans la barre verticale à droite de la vue 3D, produit une image propre du modèle, au format PNG.",
      "avertissement": "Un export n'est pas un enregistrement&nbsp;: c'est une <b>traduction</b> de la pièce vers ce qu'une machine ou un autre logiciel sait lire — et chaque traduction perd quelque chose. L'original, celui qui garde l'histoire complète et les cotes modifiables, reste dans Onshape."
     }
    ],
@@ -474,7 +512,7 @@
      "capture_alt": "Le panneau Unités de l'espace de travail : longueur Millimeter, masse Gram, densité Gram per cubic centimeter."
     },
     {
-     "action": "Clic droit sur le socle, <b>Assigner un matériau…</b> Choisis la bibliothèque <b>Onshape Material Library</b>, tape <b>Bronze</b> et prends <b>Bronze (8-14% Sn)</b>. Donne de même au dé le matériau <b>ABS</b>.",
+     "action": "Clic droit sur le socle, <b>Assigner un matériau…</b> Choisis la bibliothèque <b>Onshape Material Library</b>, tape <b>Bronze</b> et prends <b>Bronze (8-14% Sn)</b>. Donne de même au dé le matériau <b>ABS</b> (un plastique d'impression 3D).",
      "voir": "Les couleurs ne changent pas : le matériau décide de la masse, pas de l'apparence. Chaque matériau affiche sa <b>densité</b>.",
      "avertissement": "La bibliothèque proposée d'abord n'est pas celle d'Onshape : ouvre la liste du haut et choisis <b>Onshape Material Library</b>, sinon tu ne trouveras pas le bronze.",
      "capture": "Images/tp4e_36_materiau_bronze.png",
@@ -509,15 +547,15 @@
   "<b>Ce TP ne te note pas</b>&nbsp;: on y apprend l'outil. Ce qui s'évalue vient après — et tout cela fonctionne <b>hors ligne</b>, s'imprime, et ne demande aucun compte&nbsp;: <a href=\"#pret-a-s-entrainer\">le QCM «&nbsp;Le socle&nbsp;» (30&nbsp;questions, en bas de cette page)</a>, <a href=\"../4e/4e_C7.6/Synthèses/synthese_eleve_4e_C7.6.html\">la synthèse</a> et <a href=\"../4e/4e_C7.6/lexique_4e_C7.6.html\">le lexique</a>."
  ],
  "et_ensuite": {
-  "acquis": "Tu sais faire décider une pièce par des <b>variables</b>, dessiner un <b>polygone régulier</b>, faire tourner un profil, <b>déplacer un solide</b> par rotations et translation, et creuser une forme dans une autre par <b>soustraction</b>.",
+  "acquis": "Tu sais faire décider une pièce par des <b>variables</b>, dessiner un <b>polygone régulier</b>, faire tourner un profil, <b>déplacer un solide</b> par rotations et translation, creuser une forme dans une autre par <b>soustraction</b>, et <b>modifier une forme</b> en changeant une seule variable.",
   "bouton": "&#8592; Revenir à ta séquence de 4e",
   "note": "Garde ton document. En 3e, on ne partira plus d'une procédure mais d'un <b>besoin</b>&nbsp;: un boîtier qui doit tenir dehors, sous la pluie — et personne ne te dira dans quel ordre le construire."
  },
  "apres": [
   "<section class=\"card syntheses\">",
   "  <h2>&#128220; Les traces &agrave; garder</h2>",
-  "  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation",
-  "  et &agrave; garder dans ton classeur&nbsp;:</p>",
+  "  <p>Ce que cet atelier t'apprend tient en deux pages, &agrave; relire avant l'&eacute;valuation.",
+  "  Imprime la synth&egrave;se en PDF et d&eacute;pose-la sur l'ENT&nbsp;:</p>",
   "  <p><a class=\"btn\" href=\"Synthèses/synthese_eleve_CAO.html\">&#128204; Synth&egrave;se &eacute;l&egrave;ve &mdash; l'atelier CAO</a>",
   "  &nbsp; <a class=\"btn\" href=\"Synthèses/synthese_professeur_CAO.html\">&#127891; Synth&egrave;se professeur</a></p>",
   "</section>",

@@ -77,6 +77,9 @@ LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(L
 # Dans un TP de prise en main, la figure porte `data-ep-tp` : on prévoit ce que fera le logiciel, sans question de cours (n°81).
 _spec_ep = _iu_lis.spec_from_file_location("poser_essai_predit", next(d / "_outils" / "essai_predit" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "essai_predit" / "poser.py").is_file()))
 ESSAI_PREDIT = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(ESSAI_PREDIT)
+# La bulle des compétences (n°388) : posée ici, sinon une régénération l'efface (n°283)
+_spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", next(d / "_outils" / "infobulle_competences" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "infobulle_competences" / "poser.py").is_file()))
+INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 
 
 def essai_predit_html(ident):
@@ -88,7 +91,26 @@ def essai_predit_html(ident):
     if 'id="%s"' % ident not in bloc or not re.search(r'data-ep-tp="[^"]{20,}"', bloc):
         raise SystemExit("Essai prédit « %s » : la figure doit porter id=\"%s\" et data-ep-tp=\"<raison>\" "
                          "(un TP de prise en main ne pose pas de question de cours, n°81)." % (ident, ident))
-    return '<div class="essai-predit-tp">' + bloc + "</div>"
+    return '<div class="essai-predit-tp">' + bloc + EFFACER_PREVISION + "</div>"
+
+
+# Une page qui garde la prévision de l'élève dans le navigateur sait l'effacer et prévient du poste
+# partagé (`_outils/controle_sauvegarde_locale.py` ; deux TP étaient refusés, audit du 10/12/2026).
+# Le texte de la note est celui du contrôle (NOTE_POSTE_PARTAGE) ; l'effacement se fait en deux
+# clics, sans boîte modale, et retire toutes les clés « atelier-cao: » que le moteur a écrites.
+EFFACER_PREVISION = (
+    '<p class="saved-note" data-note="poste-partage">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre '
+    "de documentation et d'information)&nbsp;: un autre élève qui ouvre cette page sur la même session verra tes "
+    'réponses.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur '
+    '«&nbsp;🗑 Effacer mes réponses&nbsp;».</p>'
+    '<p class="no-print"><button class="btn ghost" id="btnEffacer" type="button" data-ep-effacer>🗑 Effacer mes réponses</button></p>'
+    '<script>/* effacer la prévision gardée dans ce navigateur : deux clics, six secondes, pas de boîte modale */\n'
+    '(function(){ var b = document.currentScript.previousElementSibling.querySelector("[data-ep-effacer]"), arme = 0, texte = b.textContent;\n'
+    '  b.addEventListener("click", function(){ var t = Date.now();\n'
+    '    if (arme && t - arme < 6000){ try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("atelier-cao:") === 0) localStorage.removeItem(k); }); } catch (e) {} location.reload(); return; }\n'
+    '    arme = t; b.textContent = "🗑 Clique encore pour confirmer l\'effacement";\n'
+    '    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000); });\n'
+    '})();</script>')
 
 STYLE_TP = """
   .palier{background:var(--panel);border:1px solid var(--border);border-radius:12px;
@@ -312,6 +334,11 @@ def palier_html(p, n):
         # Une liste donne un paragraphe par idée (règle n°307).
         for morceau in (p["intro"] if isinstance(p["intro"], list) else [p["intro"]]):
             out.append("<p>%s</p>" % esc(morceau))
+    if p.get("cahier_des_charges"):
+        # Un palier « à toi » : le besoin est donné en critères, pas en gestes (repère de 3e,
+        # « modéliser une forme voulue » ; audit du 10/12/2026 : tout le TP donnait la procédure).
+        out.append('<div class="cdc-palier"><b>Ce que ta forme doit tenir&nbsp;:</b><ol>%s</ol></div>'
+                   % "".join("<li>%s</li>" % esc(c) for c in p["cahier_des_charges"]))
     if p.get("essai_predit"):
         # avant les gestes : on prévoit ce que fera le logiciel, puis les étapes le font faire (n°374)
         out.append(essai_predit_html(p["essai_predit"]))
@@ -335,6 +362,18 @@ def palier_html(p, n):
     if p.get("critere"):
         out.append('<p class="critere">🎯 <b>Tu peux passer à la suite quand&nbsp;:</b> %s</p>'
                    % esc(p["critere"]))
+    if p.get("correction"):
+        # La correction d'un palier « à toi » : repliée, complète, avec son schéma quand il en faut un.
+        out.append('<details class="correction"><summary>📖 Correction (à ouvrir APRÈS ton essai)</summary>')
+        for morceau in p["correction"]:
+            out.append("<p>%s</p>" % esc(morceau))
+        fig = p.get("figure_correction")
+        if fig:
+            if not (D / fig["src"]).exists():
+                raise SystemExit("Palier « %s » : le schéma de la correction manque (%s)." % (p.get("titre"), fig["src"]))
+            out.append('<figure class="capture"><img src="%s" alt="%s"><figcaption>%s</figcaption></figure>'
+                       % (esc(fig["src"]), html.escape(fig.get("alt", "")), esc(fig.get("legende", ""))))
+        out.append("</details>")
     if p.get("cote_maths"):
         out.append('<aside class="cote-maths">📐 <b>Côté maths.</b> %s</aside>'
                    % esc(p["cote_maths"]))
@@ -518,7 +557,14 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
                "bouton": esc(o3["bouton"]), "legende": "".join("<li>%s</li>" % esc(l) for l in o3["legende"])})
 
     corps = "".join(palier_html(p, i) for i, p in enumerate(paliers, 1))
-    badges = "".join('<span class="badge theme">%s</span>' % esc(b) for b in s.get("badges", []))
+    # une étiquette = un code du programme, en `badge code` : elle reçoit la bulle de la compétence (n°388, n°390) ;
+    # « 3e_C7.2 · 3e_C7.6 » donne deux étiquettes. Le reste (durée, prolongement, sécurité) reste en `badge theme`.
+    def _badge(b):
+        codes = ["%se_C%s.%s" % c for c in intituler_codes.codes_de(b)] if re.search(r"[345]e_C\d", b) else []
+        if codes:
+            return " ".join('<span class="badge code">%s</span>' % c for c in codes)
+        return '<span class="badge theme">%s</span>' % esc(b)
+    badges = "".join(_badge(b) for b in s.get("badges", []))
 
     page = """<!DOCTYPE html>
 <html lang="fr">
@@ -549,6 +595,9 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
 #navharm a:hover{border-color:#61dafb;color:#61dafb}
 @media print{#navharm{display:none}}
 
+.cdc-palier{border:1.5px solid #274a8a;border-radius:10px;padding:.55em .9em;margin:.7em 0;background:rgba(97,218,251,.06)}
+.cdc-palier ol{margin:.35em 0 .1em 1.2em;padding:0}.cdc-palier li{margin:.25em 0}
+@media print{.cdc-palier{background:#fff!important;border-color:#00309e!important}}
 /* règle d'or n°305 — une activité qui demande Internet le dit à son début */
 .activite-en-ligne{border-left:4px solid #ffd66b;background:rgba(255,214,107,.12);padding:.55em .85em;border-radius:0 8px 8px 0;margin:.6em 0 .8em;font-size:.95em;line-height:1.45}
 @media print{.activite-en-ligne,.activite-en-ligne b{color:#1a1a1a!important}.activite-en-ligne{background:#fff8e1!important;border-left-color:#8a6400!important}}
@@ -558,7 +607,6 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
 <nav id="navharm" aria-label="Navigation du site">
   <a href="../../../index.html">&#8962; Accueil</a>
   <a href="%(retour)s">&#8592; Revenir à la séquence de %(niveau)s</a>
-  <a href="tp_modele_demonstration.html">&#128209; Le modèle de démonstration</a>
 </nav>
 <main>
 <div class="page">
@@ -606,9 +654,13 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if "@@LOUPE@@" in page or "loupe-images-v2" not in page:
         raise SystemExit("Règle n°92 : l'agrandisseur d'images n'a pas été posé "
                          "dans la page — arrêt avant écriture.")
+    if sum(1 for p in paliers if p.get("essai_predit")) > 1:
+        raise SystemExit("Deux essais prédits dans un TP : le bouton « Effacer mes réponses » (id btnEffacer) "
+                         "serait en double — n'en garder qu'un, sous le dernier essai.")
     if any(p.get("essai_predit") for p in paliers):
         page = ESSAI_PREDIT.poser(page)   # le moteur commun des essais prédits, une fois, dans <head>
     page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence au survol (17/11/2026)
+    page = INFOBULLE.poser(page)   # et l'ouvre en toutes lettres au doigt comme à la souris (n°388, source unique)
     page = infobuller(page)   # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, 22/11/2026)
     # le mode mission : un palier par écran — le modèle de démonstration aussi, depuis le 26/11/2026 (Pascal : « tout
     # doit être en mode mission ») ; la dispense `"sans_mode_mission"` du scénario est retirée

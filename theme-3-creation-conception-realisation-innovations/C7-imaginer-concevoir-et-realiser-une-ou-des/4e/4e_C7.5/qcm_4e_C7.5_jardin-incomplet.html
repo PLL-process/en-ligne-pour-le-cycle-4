@@ -149,6 +149,127 @@
 <!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
 <style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html{scroll-padding-top:64px}}</style>
 <!-- lisibilite-ecran : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"4e_C4.4":{"k":{"e":"Fonctions, solutions, constituants de la chaîne d’information","l":"Connaissances","c":["Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface entre l’humain et la machine (IHM) : boutons, afficheurs, etc."]},"t":"Identifier les constituants de la chaîne d’information d’un objet réel et les associer à leur fonction.","n":"4e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"4e_C7.5":{"k":{"e":"L’assemblage de constituants","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les fonctions des constituants de la chaîne d’énergie : batterie, relais/interrupteur ;","Les mécanismes de transmission de mouvements (engrenages, courroies, chaînes) ;","Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface humain-machine (boutons, afficheurs, etc.)."]},"t":"Identifier les constituants manquants dans un prototype et le compléter.","n":"4e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <style id="navharm-css">
@@ -170,7 +291,7 @@
 <p class="subtitle">Manque et panne, lecture du symptôme, relais et puissance, budget de courant, bonne grandeur — 20 questions sur 4e_C7.5, 10 sur 4e_C4.4</p>
 <div class="badges">
   <span class="badge niveau">4e</span>
-  <span title="Programme 2024 —&#10;4e_C7.5 : Identifier les constituants manquants dans un prototype et le compléter.&#10;4e_C4.4 : Identifier les constituants de la chaîne d’information d’un objet réel et les associer à leur fonction." class="badge code">4e_C7.5 · 4e_C4.4</span>
+  <span title="Programme 2024 — 4e_C7.5 : Identifier les constituants manquants dans un prototype et le compléter." class="badge code">4e_C7.5</span> <span title="Programme 2024 — 4e_C4.4 : Identifier les constituants de la chaîne d’information d’un objet réel et les associer à leur fonction." class="badge code">4e_C4.4</span>
   <span class="badge theme">30 questions · 90 réfutations · chaque proposition fausse est réfutée une par une</span>
 </div>
 <p style="text-align:center"><a href="sequence_4e_C7.5_jardin-incomplet.html">⬅ Revenir à la séquence</a></p>
@@ -337,7 +458,7 @@ const QUESTIONS = [
  expl:"Une valeur qui s'affiche et qui change prouve d'un coup trois choses : le capteur mesure, la carte exécute son programme, et l'ensemble est sous tension.",
  ex:"Trois fonctions sur quatre sont éliminées avant même le premier test.",
  err:"Ne rien conclure d'un symptôme et passer directement au démontage.",
- d:["un écran ne peut pas afficher une mesure qui n'a pas été prise puis transmise.","il reste au moins la fonction « agir » à vérifier : rien ne s'arrose.","","un capteur qui suit fidèlement l'assèchement du pot fonctionne parfaitement."],
+ d:["un écran ne peut pas afficher une mesure qui n'a pas été prise puis transmise.","il reste au moins la fonction « convertir » à vérifier : rien ne s'arrose.","","un capteur qui suit fidèlement l'assèchement du pot fonctionne parfaitement."],
  ret:"Un symptôme bien lu élimine des fonctions avant le premier test."},
 {c:"4e_C7.5",n:"La sortie de carte et la puissance",q:"Quel courant une sortie numérique de carte Arduino peut-elle fournir, au maximum ?",
  o:["une vingtaine de milliampères, de quoi allumer une DEL","environ un ampère, de quoi faire tourner une petite pompe","autant que l'alimentation peut en fournir au total","cela dépend uniquement du programme téléversé"],r:0,
@@ -357,8 +478,8 @@ const QUESTIONS = [
  img:{src:"Images/doc_cas_jardin.svg",alt:"Trois prototypes du jardin connecté, livrés incomplets ou mal montés. Cas 1. Symptôme : l'écran affiche 42 %, la pompe ne part jamais. Monté, en plus de la carte, du Base Shield et du câble USB : capteur d'humidité sur A0, écran LCD sur I2C, pompe, alimentation externe. Cas 2. Symptôme : dès que la pompe démarre, la carte redémarre et l'écran s'éteint. Monté, en plus de la carte, du Base Shield et du câble USB : capteur d'humidité sur A0, écran LCD sur I2C, module relais sur D4, pompe. Cas 3. Symptôme : la pompe tourne en permanence, même quand le sol est détrempé. Monté, en plus de la carte, du Base Shield et du câble USB : capteur de température sur A0, écran LCD sur I2C, module relais sur D4, pompe, alimentation externe."},
  o:["le module relais, seul organe capable de commander la pompe","le capteur d'humidité, sans lequel aucune décision n'est prise","l'alimentation externe, insuffisante pour la pompe","le Base Shield, sans lequel rien ne peut se brancher"],r:0,
  expl:"La mesure arrive, la carte décide, la pompe a son énergie — mais rien ne relie la décision au circuit de puissance.",
- ex:"La carte écrit bien HAUT sur D4 : personne n'écoute cet ordre.",
- err:"Conclure que la fonction « agir » est tenue parce que l'écran affiche : l'écran agit, la pompe non.",
+ ex:"La carte envoie bien l'ordre de fermer sur D4 : personne n'écoute cet ordre.",
+ err:"Conclure que tout va bien parce que l'écran affiche : l'écran communique, mais rien ne convertit l'énergie pour arroser.",
  d:["","l'écran affiche une valeur qui change : le capteur est bien présent et fonctionne.","l'alimentation externe est présente dans ce cas, et la pompe ne démarre pas même une seconde.","sans shield, l'écran ne pourrait pas être branché et n'afficherait rien du tout."],
  ret:"Une fonction peut sembler tenue par un constituant et ne pas l'être pour l'usage visé."},
 {c:"4e_C7.5",n:"Cas 2 — la carte redémarre",q:"Sur ce relevé, au moment où la pompe démarre, la carte redémarre et l'écran s'éteint. Pourquoi ?",
@@ -378,12 +499,12 @@ const QUESTIONS = [
  d:["le relevé des courants suffit à le montrer, sans instrument : 700 milliampères pour la pompe, 500 par le câble USB.","l'alimentation est parfaitement visible : c'est un bloc posé à côté de la carte. Relis la ligne « Monté » du cas 2.","","le symptôme est très visible : relis la fiche, la carte redémarre et l'écran s'éteint."],
  ret:"Un défaut d'énergie ne se voit que sous la charge qui le provoque."},
 {c:"4e_C7.5",n:"Cas 3 — la pompe ne s'arrête plus",q:"Un capteur de température est branché sur A0, à la place du capteur d'humidité. D'après ce programme, que se passe-t-il ?",
- img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite = analogRead(A0) ; afficher(humidite, \"%\") ; si humidite < 35 alors ; digitalWrite(4, HAUT) ; attendre(6 secondes) ; digitalWrite(4, BAS)."},
+ img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite ← Lire le port A0 ; Afficher humidite sur l'écran ; SI humidite < 35 ALORS ; Fermer le relais sur D4 ; Attendre 6 secondes ; Ouvrir le relais sur D4."},
  o:["la carte convertit automatiquement la température en humidité","le programme détecte l'erreur et refuse alors de démarrer","le capteur de température ne peut pas fonctionner sur le port A0","le programme compare une température au seuil des 35 % d'humidité"],r:3,
  expl:"Le programme lit A0 et compare ce qu'il y trouve à 35. Il y trouve 27 : c'est inférieur, donc il arrose. Toujours.",
  ex:"Le sol peut être détrempé : la valeur lue ne dépend pas de lui et ne repassera pas au-dessus du seuil.",
  err:"Croire qu'une carte « sait » quelle grandeur elle lit : elle ne lit qu'une tension.",
- d:["aucune conversion n'existe entre deux grandeurs physiques différentes.","aucun programme ne détecte cela : rien ne distingue 27 °C de 27 % à l'entrée de la carte.","il fonctionne parfaitement sur A0 : c'est un capteur analogique comme l'autre.",""],
+ d:["aucune conversion n'existe entre deux grandeurs physiques différentes.","aucun programme ne détecte cela : la carte ne reçoit qu'une tension, sans savoir ce qu'elle mesure.","il fonctionne parfaitement sur A0 : c'est un capteur analogique comme l'autre.",""],
  ret:"Une carte ne lit pas une grandeur : elle lit une tension, et le sens vient du montage."},
 {c:"4e_C7.5",n:"Fonction tenue, besoin non satisfait",q:"Sur ces fiches, le cas 3 tient bien la fonction « acquérir ». Que faut-il en conclure ?",
  img:{src:"Images/doc_cas_jardin.svg",alt:"Trois prototypes du jardin connecté, livrés incomplets ou mal montés. Cas 1. Symptôme : l'écran affiche 42 %, la pompe ne part jamais. Monté, en plus de la carte, du Base Shield et du câble USB : capteur d'humidité sur A0, écran LCD sur I2C, pompe, alimentation externe. Cas 2. Symptôme : dès que la pompe démarre, la carte redémarre et l'écran s'éteint. Monté, en plus de la carte, du Base Shield et du câble USB : capteur d'humidité sur A0, écran LCD sur I2C, module relais sur D4, pompe. Cas 3. Symptôme : la pompe tourne en permanence, même quand le sol est détrempé. Monté, en plus de la carte, du Base Shield et du câble USB : capteur de température sur A0, écran LCD sur I2C, module relais sur D4, pompe, alimentation externe."},
@@ -402,27 +523,27 @@ const QUESTIONS = [
  d:["","la durée ne change rien : c'est le courant à l'instant du démarrage qui manque.","deux câbles USB sur deux ports d'un même ordinateur ne s'additionnent pas ainsi.","des redémarrages permanents usent la carte et rendent le comportement imprévisible."],
  ret:"Le courant de pointe se compte avant de brancher, pas après."},
 {c:"4e_C7.5",n:"Le port de l'actionneur commandé",q:"Le relais est monté sur D3. D'après ce programme, que se passe-t-il ?",
- img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite = analogRead(A0) ; afficher(humidite, \"%\") ; si humidite < 35 alors ; digitalWrite(4, HAUT) ; attendre(6 secondes) ; digitalWrite(4, BAS)."},
+ img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite ← Lire le port A0 ; Afficher humidite sur l'écran ; SI humidite < 35 ALORS ; Fermer le relais sur D4 ; Attendre 6 secondes ; Ouvrir le relais sur D4."},
  o:["la carte affiche un message d'erreur au téléversement","la pompe ne démarre jamais, et rien ne signale l'erreur","le relais claque à intervalles réguliers sans logique","le programme trouve tout seul le relais sur son nouveau port"],r:1,
  expl:"Le relais est branché, alimenté, fonctionnel — et personne ne lui parle. L'ordre part sur D4, où rien n'est branché.",
  ex:"Le module est parfait, le montage a l'air complet, et la pompe reste muette.",
  err:"Vérifier que le module est « bien branché » sans vérifier qu'il est branché au bon endroit.",
  d:["aucun message n'apparaît : la carte ignore ce qui est branché sur ses ports.","","un relais ne claque que s'il reçoit un ordre, et il n'en reçoit aucun.","aucune recherche automatique n'existe : le programme écrit à l'adresse qu'on lui a donnée."],
  ret:"Le branchement et le programme doivent désigner le même port."},
-{c:"4e_C7.5",n:"L'écran est un actionneur",q:"Pourquoi l'écran LCD tient-il la fonction « agir » ?",
- o:["il affiche des mesures qui viennent d'un capteur","il consomme du courant comme tous les autres actionneurs","il est branché sur l'un des ports du Base Shield","il transforme un ordre de la carte en effet perceptible"],r:3,
- expl:"Agir, ce n'est pas seulement bouger : afficher est un effet produit dans le monde, destiné à quelqu'un.",
- ex:"L'écran informe le jardinier : c'est bien une action sur son environnement.",
- err:"Réserver la fonction « agir » aux constituants qui produisent un mouvement.",
+{c:"4e_C7.5",n:"L'écran communique",q:"Pourquoi l'écran LCD tient-il la fonction « communiquer » ?",
+ o:["il affiche des mesures qui viennent d'un capteur","il consomme du courant comme tous les autres actionneurs","il est branché sur l'un des ports du Base Shield","il rend l'information perceptible par le jardinier"],r:3,
+ expl:"Communiquer, c'est rendre l'information perceptible par quelqu'un : l'écran montre la mesure au jardinier. C'est le dernier maillon de la chaîne d'information.",
+ ex:"L'écran informe le jardinier ; la pompe, elle, convertit l'énergie pour arroser.",
+ err:"Confondre communiquer (montrer l'information) et convertir (produire l'effet attendu).",
  d:["il affiche ce que la carte lui envoie : c'est la carte qui lit le capteur.","un capteur consomme aussi du courant : ce n'est pas ce qui définit la fonction.","tous les modules sont branchés sur le shield, capteurs compris.",""],
- ret:"Afficher est une manière d'agir : produire un effet perceptible."},
+ ret:"Communiquer : rendre l'information perceptible par quelqu'un."},
 {c:"4e_C7.5",n:"Deux actionneurs, deux usages",q:"Le jardin comporte un écran et une pompe. Pourquoi ne peuvent-ils pas se remplacer ?",
  o:["la pompe ne sait pas afficher une valeur numérique à l'écran","l'écran est beaucoup trop lent pour commander un arrosage","ils produisent deux effets pour deux besoins distincts","ils sont branchés sur deux types de ports incompatibles"],r:2,
- expl:"Tenir la même fonction ne rend pas deux constituants interchangeables. L'écran informe, la pompe arrose.",
+ expl:"L'écran communique, la pompe convertit : deux fonctions, deux besoins. L'un informe, l'autre arrose.",
  ex:"Retirer l'écran laisse le jardin arrosé, mais le jardinier aveugle.",
- err:"Considérer une fonction cochée comme un besoin couvert, quel que soit le constituant qui la coche.",
+ err:"Croire qu'un constituant qui « fait quelque chose » peut en remplacer un autre.",
  d:["c'est vrai, et ce n'est pas la raison : la raison est le besoin auquel chacun répond.","la vitesse n'a rien à voir : un écran ne commande aucun circuit de puissance.","","les ports diffèrent en effet, et ce n'est pas ce qui les rend non interchangeables."],
- ret:"Deux constituants d'une même fonction répondent à deux besoins distincts."},
+ ret:"L'écran communique, la pompe convertit : deux besoins distincts."},
 {c:"4e_C7.5",n:"Vérifier qu'un manque est comblé",q:"Une fois le constituant manquant ajouté, comment sait-on que c'était le bon ?",
  o:["le symptôme initial a disparu et le besoin est tenu","le montage compte enfin le nombre de modules prévus par la notice","le courant total demandé a diminué juste après l'ajout","le fournisseur confirme que le module manquait bien au départ"],r:0,
  expl:"Ajouter un constituant ne prouve rien. La preuve est que le comportement attendu apparaît et que le symptôme s'en va.",
@@ -437,7 +558,7 @@ const QUESTIONS = [
  err:"Écrire « ça ne marche pas », qui n'apprend rien à personne.",
  d:["","s'il désignait le responsable, ce serait déjà un diagnostic, pas un symptôme.","le port relève de l'examen du montage, pas de l'observation du comportement.","la référence figure sur l'emballage et n'aide pas à comprendre le comportement."],
  ret:"Un bon symptôme décrit ce qu'on voit, et permet à un autre de chercher."},
-{c:"4e_C7.5",n:"L'ordre du diagnostic",q:"Dans quel ordre l'établi cherche-t-il la cause d'un refus ?",
+{c:"4e_C7.5",n:"L'ordre du diagnostic",q:"Le jardin ne fait pas ce qu'on attend. Dans quel ordre chercher la cause ?",
  o:["au hasard, puisque toutes les causes se valent","dans l'ordre du catalogue, module après module","en commençant par le constituant le plus coûteux","du plus grossier au plus fin, comme un dépanneur"],r:3,
  expl:"Sans carte, rien ne s'exécute : inutile de discuter du port du capteur. On élimine d'abord ce qui empêche tout.",
  ex:"Carte, puis shield, puis type de port, puis fonctions, puis énergie, puis accord avec le programme.",
@@ -445,7 +566,7 @@ const QUESTIONS = [
  d:["toutes les causes ne se valent pas : certaines rendent les autres indécidables.","l'ordre du catalogue est arbitraire et ne suit aucune logique de diagnostic.","le prix d'un module ne dit rien sur sa probabilité d'être en cause.",""],
  ret:"On élimine d'abord ce qui empêche tout, ensuite ce qui empêche quelque chose."},
 {c:"4e_C7.5",n:"Un constituant présent et inutile",q:"Le capteur de température reste branché sur A1. D'après ce programme, que fait-il ?",
- img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite = analogRead(A0) ; afficher(humidite, \"%\") ; si humidite < 35 alors ; digitalWrite(4, HAUT) ; attendre(6 secondes) ; digitalWrite(4, BAS)."},
+ img:{src:"Images/doc_programme_jardin.svg",alt:"Le programme téléversé dans la carte du jardin, ligne par ligne : humidite ← Lire le port A0 ; Afficher humidite sur l'écran ; SI humidite < 35 ALORS ; Fermer le relais sur D4 ; Attendre 6 secondes ; Ouvrir le relais sur D4."},
  o:["il empêche la carte de démarrer correctement","il perturbe la lecture du capteur d'humidité voisin","il consomme du courant sans rendre le moindre service","il sert de secours si l'autre capteur venait à lâcher"],r:2,
  expl:"Un module branché fonctionne. Mais si aucune ligne du programme ne lit son port, sa mesure n'atteint jamais la décision.",
  ex:"5 mA (milliampères) prélevés en permanence sur un budget qu'on a calculé au plus juste.",
@@ -470,7 +591,7 @@ const QUESTIONS = [
 {c:"4e_C4.4",n:"Associer un constituant à sa fonction",q:"Comment détermine-t-on la fonction d'un constituant dans la chaîne d'information ?",
  o:["en regardant ce qu'il reçoit et ce qu'il produit","en regardant sur quel port il est branché","en regardant combien de courant il consomme","en regardant sa position sur le Base Shield"],r:0,
  expl:"Un capteur reçoit une grandeur du monde et produit un signal. Une carte reçoit un signal et produit un ordre. Un actionneur reçoit un ordre et produit un effet.",
- ex:"Le relais reçoit un ordre et ferme un circuit : il agit.",
+ ex:"Le relais reçoit un ordre et ferme un circuit : il distribue l'énergie à la pompe.",
  err:"Classer les modules par leur port, alors qu'un même port accueille des fonctions différentes.",
  d:["","un port numérique accueille aussi bien un capteur de pluie qu'un relais.","un capteur peut consommer plus qu'un actionneur : la consommation ne classe rien.","la position physique sur le shield est sans rapport avec la fonction tenue."],
  ret:"La fonction se lit dans ce qu'un constituant reçoit et dans ce qu'il produit."},
@@ -491,7 +612,7 @@ const QUESTIONS = [
 {c:"4e_C4.4",n:"Une grandeur, un capteur",q:"Pourquoi un capteur de température ne peut-il pas remplacer un capteur d'humidité ?",
  o:["le capteur de température est moins précis","ils ne se branchent pas sur le même type de port","le capteur de température consomme davantage","ils ne mesurent pas la même grandeur physique"],r:3,
  expl:"Deux capteurs analogiques rendent tous deux une tension. Ce qui les distingue est la grandeur du monde à laquelle cette tension correspond.",
- ex:"27 °C et 27 % d'humidité produisent la même valeur à l'entrée de la carte, et ne veulent pas dire la même chose.",
+ ex:"Une même tension peut vouloir dire 27 °C pour un capteur et 27 % d'humidité pour un autre : la carte ne fait pas la différence.",
  err:"Considérer deux capteurs comme équivalents parce qu'ils se branchent au même endroit.",
  d:["la précision ne change rien : mesurer précisément la mauvaise grandeur ne sert à rien.","ils se branchent tous les deux sur une entrée analogique : le port est identique.","leur consommation est du même ordre, et ce n'est pas le critère.",""],
  ret:"Un capteur se choisit sur la grandeur mesurée, pas sur son branchement."},
@@ -525,7 +646,7 @@ const QUESTIONS = [
  ret:"Une chaîne décrite sert à savoir où chercher."},
 {c:"4e_C4.4",n:"Le maillon caché",q:"Le Base Shield apparaît-il dans la chaîne d'information ?",
  o:["non : il appartient uniquement à la chaîne d'énergie","oui : il fait partie du maillon « traiter » avec la carte","oui : il constitue à lui seul un maillon supplémentaire","non : il relie les modules sans traiter l'information"],r:3,
- expl:"Le shield ne mesure pas, ne décide pas, n'agit pas. Il distribue des connexions — il est indispensable et hors chaîne.",
+ expl:"Le shield ne mesure pas, ne décide pas, ne convertit rien. Il fait passer les connexions — il est indispensable et hors chaîne.",
  ex:"Comme une prise multiple : elle ne fait pas partie de ce qu'on branche dessus.",
  err:"Faire figurer tous les constituants dans la chaîne, y compris ceux qui ne font que relier.",
  d:["il distribue aussi bien l'alimentation que les signaux : il n'est pas plus l'un que l'autre.","il ne participe à aucune décision : il n'exécute aucun programme.","un maillon transforme l'information ; le shield la laisse passer sans la modifier.",""],
@@ -617,7 +738,7 @@ const PIEGE_DE_NOTION={
   "Le port de l'actionneur commandé":"port",
   "Un constituant présent et inutile":"port",
   "Ce que le programme ajoute à la chaîne":"port",
-  "L'écran est un actionneur":"actionneur",
+  "L'écran communique":"actionneur",
   "Deux actionneurs, deux usages":"actionneur",
   "Reconnaître un actionneur":"actionneur",
   "Vérifier qu'un manque est comblé":"diagnostic",

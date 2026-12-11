@@ -22,9 +22,13 @@ SEQ = open(os.path.join(ICI, "sequence_5e_C7.5_eclairage-du-preau.html"), encodi
 CONST = json.loads(re.search(r"^const CONST = (\[.*\]);$", SEQ, re.M).group(1))
 ATTENDU = json.loads(re.search(r"^const ATTENDU = (\{.*?\});", SEQ, re.M).group(1))
 BUDGET = int(re.search(r"^const BUDGET = (\d+);", SEQ, re.M).group(1))
-PROG = re.search(r'<div class="prog">(.*?)</div>', SEQ, re.S).group(1)
-PROG = [html.unescape(re.sub(r"<span class=\"cm\">.*?</span>", "", l)).rstrip() for l in PROG.split("\n")]
-assert PROG[0].startswith("lumiere = analogRead(A0)") and len(PROG) == 5, PROG
+# Le programme est écrit en pseudo-code français, coloré par code-colore.js (audit du 10/12/2026 : il mêlait des
+# fonctions Arduino et des mots français, et comparait une valeur brute à une grandeur). Les commentaires « // … »
+# ne vont pas dans le document du QCM.
+PROG = re.search(r'<div class="prog"[^>]*>(.*?)</div>', SEQ, re.S).group(1)
+PROG = [re.sub(r"\s*//.*$", "", html.unescape(l)).rstrip() for l in PROG.split("\n")]
+PROG = [l for l in PROG if l.strip()]        # une ligne qui n'était qu'un commentaire ne compte pas
+assert PROG[0].startswith('lumiere ← Lire le port A0') and len(PROG) == 5, PROG
 
 COURT = {"carte": "Carte UNO", "shield": "Base Shield", "lum": "Capteur de lumière", "del": "Module DEL",
          "usb": "Câble USB"}
@@ -58,8 +62,7 @@ def donnees():
                 "sous_titre": "Celui qui est téléversé dans la carte du préau.",
                 "desc": "Le programme téléversé dans la carte, ligne par ligne : " + " ; ".join(code) + ".",
                 "blocs": [{"fiches": [{"titre": "Programme", "lignes": prog}]}],
-                "note": "→ : ligne qui dépend de la ligne « si » ou « sinon » au-dessus · analogRead(A0) : lire le port analogique A0 · digitalWrite(5, HAUT) : mettre la sortie D5 "
-                        "à l'état haut, la DEL s'allume · BAS : à l'état bas, elle s'éteint.",
+                "note": "→ : ligne qui dépend de la ligne « SI » ou « SINON » au-dessus · ← : la variable reçoit la valeur lue · A0 : un port qui lit une mesure · D5 : un port qui allume ou éteint.",
             },
         },
     }

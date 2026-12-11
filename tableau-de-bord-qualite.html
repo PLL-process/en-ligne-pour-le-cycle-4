@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord qualité — Technologie cycle 4</title>
+<meta name="description" content="Pour l&#x27;enseignant : ressources par compétence et par niveau, repères les moins outillés, pages orphelines, ressources à mettre à jour — comptés dans le dépôt à chaque génération de l&#x27;index.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d2347">
+<link rel="manifest" href="manifeste.webmanifest">
+<link rel="icon" href="_ressources-communes/hors-ligne/icone-192.png">
+<!-- FICHIER ENGENDRÉ par _outils/make_index.py (_outils/catalogue/pages.py) — ne pas l'écrire à la main. -->
+<style>
+:root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;--text:#e4eaf5;--hl:#61dafb;--ok:#81fba1;--warn:#ffd66b;--err:#ff7b88;--btn:#1d4e89;--btn-h:#2966b1}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Poppins','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;margin:0;padding:0 18px 60px;line-height:1.5}
+a,a:where(:visited){color:#9ecbff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{position:static;display:inline-block;margin:8px;padding:8px 14px;background:var(--panel);border:1px solid var(--hl);border-radius:8px;color:var(--hl)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.entete{max-width:1080px;margin:0 auto}
+.outils-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 0;padding:0;list-style:none;font-size:.9em}
+.outils-nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel);text-decoration:none;color:var(--text)}
+.outils-nav a[aria-current=page]{border-color:var(--hl);color:var(--hl);font-weight:700}
+h1{text-align:center;color:var(--title);font-size:1.8em;margin:22px 0 4px;line-height:1.25}
+.sous{text-align:center;color:var(--sub);max-width:760px;margin:0 auto 20px}
+main{max-width:1080px;margin:0 auto}
+.bloc{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 22px;margin:0 0 24px}
+.bloc>h2{margin:0 0 10px;color:var(--title);font-size:1.15em}
+.note{color:var(--sub);font-size:.85em}
+footer{max-width:1080px;margin:34px auto 0;text-align:center;color:#7f9bd0;font-size:.8em}
+@media(max-width:680px){body{padding-left:10px;padding-right:10px}.bloc{padding:14px 12px}h1{font-size:1.45em}}
+@media print{body{background:#fff;color:#111}.bloc{background:#fff;border-color:#999}.outils-nav,.skip{display:none}h1,.bloc>h2{color:#274a8a}a{color:#00309e}}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 24px}
+.kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px 16px}
+.kpi .v{display:block;font-size:1.9em;font-weight:700;color:var(--title);line-height:1.1}
+.kpi .l{display:block;font-weight:600}
+.kpi .d{display:block;color:var(--sub);font-size:.82em;margin-top:4px}
+.kpi.alerte .v{color:var(--warn)}
+.kpi.bien .v{color:var(--ok)}
+.tab-wrap{overflow-x:auto}
+table.mesures{border-collapse:collapse;width:100%;font-size:.88em;min-width:520px}
+table.mesures th,table.mesures td{padding:7px 8px;border-bottom:1px solid rgba(39,74,138,.55);text-align:left;vertical-align:top}
+table.mesures th{color:var(--sub);font-weight:600}
+table.mesures td.n{white-space:nowrap}
+table.mesures tr.theme td{color:var(--head);font-weight:700;padding-top:12px}
+.jauge{display:block;height:6px;border-radius:999px;background:var(--hl);margin-top:3px;min-width:2px}
+.det{color:var(--sub);font-size:.85em}
+.liste{margin:6px 0 0;padding-left:20px}
+.liste li{margin:4px 0;overflow-wrap:anywhere}
+.liste code{font-size:.85em;color:var(--sub)}
+.vide{color:var(--ok)}
+details.groupe{border-top:1px solid rgba(39,74,138,.5);padding:8px 0}
+details.groupe>summary{cursor:pointer;font-weight:600;min-height:32px}
+details.groupe>summary .compte{color:var(--warn);margin-left:6px}
+.sources{font-size:.85em;color:var(--sub)}
+.sources li{margin:3px 0}
+@media print{.kpi{background:#fff;border-color:#999}.jauge{background:#274a8a}details.groupe>*{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="entete">
+<nav aria-label="Les outils du site"><ul class="outils-nav"><li><a href="index.html">🔎 Index et recherche</a></li><li><a href="competences.html">🗺️ Carte des compétences</a></li><li><a href="tableau-de-bord-qualite.html" aria-current="page">📊 Tableau de bord (enseignant)</a></li></ul></nav>
+<h1>📊 Tableau de bord qualité</h1>
+<p class="sous">Pour l'enseignant : ce que le site couvre, ce qui manque, ce qui est à reprendre. Tout est compté dans le dépôt, à chaque génération de l'index.</p>
+</header>
+<main id="contenu">
+<section class="kpis" aria-label="Les chiffres clés"><div class="kpi "><span class="v">522</span><span class="l">ressources au catalogue</span><span class="d">140 ressource · 68 QCM · 61 fiche pédagogique · 60 synthèse professeur · 60 synthèse élève</span></div><div class="kpi bien"><span class="v">114/114</span><span class="l">repères couverts</span><span class="d">✅ 55 par leur séquence · 🔗 59 par une séquence mutualisée</span></div><div class="kpi "><span class="v">423</span><span class="l">pages HTML du site</span><span class="d">359 listées par l&#x27;index ; les autres (lexiques, animations…) s&#x27;ouvrent depuis leur séquence</span></div><div class="kpi bien"><span class="v">0</span><span class="l">page(s) orpheline(s)</span><span class="d">qu&#x27;aucun lien n&#x27;atteint depuis l&#x27;index (règle d&#x27;or n°272)</span></div><div class="kpi alerte"><span class="v">33</span><span class="l">point(s) à mettre à jour</span><span class="d">détail plus bas, par raison</span></div></section><section class="bloc" aria-labelledby="t-grille"><h2 id="t-grille">📚 Ressources par compétence et par niveau</h2><p class="note">Une ressource compte dans chaque case dont elle travaille un repère (une séquence mutualisée compte donc plusieurs fois). « rep. » : le nombre de repères de la case ; « séq. » : séquences.</p><div class="tab-wrap"><table class="mesures"><thead><tr><th scope="col">Compétence</th><th scope="col" style="color:#8fd18f">5e</th><th scope="col" style="color:#7db3f0">4e</th><th scope="col" style="color:#f0a878">3e</th><th scope="col">Total</th></tr></thead><tbody><tr class="theme"><td colspan="5">Thème 1 — Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser</td></tr><tr><td><b>C1</b> <span class="det">Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques</span></td><td class="n"><b>40</b> <span class="det">(6 rep.)</span><span class="jauge" style="width:65%"></span><span class="det">4 séq. · 4 QCM</span></td><td class="n"><b>18</b> <span class="det">(4 rep.)</span><span class="jauge" style="width:29%"></span><span class="det">2 séq. · 2 QCM</span></td><td class="n"><b>15</b> <span class="det">(5 rep.)</span><span class="jauge" style="width:24%"></span><span class="det">2 séq. · 2 QCM</span></td><td class="n"><b>73</b></td></tr><tr><td><b>C2</b> <span class="det">Décrire les interactions entre un objet ou un système technique, son environnement et les utilisateurs</span></td><td class="n"><b>10</b> <span class="det">(2 rep.)</span><span class="jauge" style="width:16%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>13</b> <span class="det">(2 rep.)</span><span class="jauge" style="width:21%"></span><span class="det">1 séq. · 2 QCM</span></td><td class="n"><b>10</b> <span class="det">(1 rep.)</span><span class="jauge" style="width:16%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>33</b></td></tr><tr><td><b>C3</b> <span class="det">Caractériser et choisir un objet ou un système technique selon différents critères</span></td><td class="n"><b>8</b> <span class="det">(4 rep.)</span><span class="jauge" style="width:13%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>8</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:13%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>9</b> <span class="det">(4 rep.)</span><span class="jauge" style="width:15%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>25</b></td></tr><tr class="theme"><td colspan="5">Thème 2 — Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre</td></tr><tr><td><b>C4</b> <span class="det">Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)</span></td><td class="n"><b>19</b> <span class="det">(8 rep.)</span><span class="jauge" style="width:31%"></span><span class="det">2 séq. · 2 QCM</span></td><td class="n"><b>36</b> <span class="det">(9 rep.)</span><span class="jauge" style="width:58%"></span><span class="det">3 séq. · 8 QCM</span></td><td class="n"><b>31</b> <span class="det">(8 rep.)</span><span class="jauge" style="width:50%"></span><span class="det">4 séq. · 4 QCM</span></td><td class="n"><b>86</b></td></tr><tr><td><b>C5</b> <span class="det">Identifier un dysfonctionnement d’un objet technique et y remédier</span></td><td class="n"><b>7</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:11%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>7</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:11%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>7</b> <span class="det">(4 rep.)</span><span class="jauge" style="width:11%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>21</b></td></tr><tr><td><b>C6</b> <span class="det">Comprendre et modifier un programme associé à une fonctionnalité d’un objet ou d’un système technique</span></td><td class="n"><b>7</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:11%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>17</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:27%"></span><span class="det">2 séq. · 3 QCM</span></td><td class="n"><b>16</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:26%"></span><span class="det">2 séq. · 2 QCM</span></td><td class="n"><b>40</b></td></tr><tr class="theme"><td colspan="5">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</td></tr><tr><td><b>C7</b> <span class="det">Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité</span></td><td class="n"><b>46</b> <span class="det">(6 rep.)</span><span class="jauge" style="width:74%"></span><span class="det">4 séq. · 6 QCM</span></td><td class="n"><b>62</b> <span class="det">(8 rep.)</span><span class="jauge" style="width:100%"></span><span class="det">6 séq. · 7 QCM</span></td><td class="n"><b>58</b> <span class="det">(8 rep.)</span><span class="jauge" style="width:94%"></span><span class="det">6 séq. · 7 QCM</span></td><td class="n"><b>166</b></td></tr><tr><td><b>C8</b> <span class="det">Valider les solutions techniques par des simulations ou par des protocoles de tests</span></td><td class="n"><b>19</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:31%"></span><span class="det">3 séq. · 3 QCM</span></td><td class="n"><b>7</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:11%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>26</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:42%"></span><span class="det">8 séq. · 4 QCM</span></td><td class="n"><b>52</b></td></tr><tr><td><b>C9</b> <span class="det">Concevoir, écrire, tester et mettre au point un programme</span></td><td class="n"><b>13</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:21%"></span><span class="det">2 séq. · 2 QCM</span></td><td class="n"><b>10</b> <span class="det">(3 rep.)</span><span class="jauge" style="width:16%"></span><span class="det">1 séq. · 1 QCM</span></td><td class="n"><b>22</b> <span class="det">(2 rep.)</span><span class="jauge" style="width:35%"></span><span class="det">6 séq. · 3 QCM</span></td><td class="n"><b>45</b></td></tr></tbody></table></div></section><section class="bloc" aria-labelledby="t-peu"><h2 id="t-peu">🪫 Les repères les moins outillés</h2><p class="note">Deux ressources pour l'élève ou moins (synthèses professeur et fiches pédagogiques mises à part).</p><p class="vide">✅ Aucun.</p></section><section class="bloc" aria-labelledby="t-orph"><h2 id="t-orph">🧩 Pages orphelines</h2><p class="note">Une page qu'aucun lien n'atteint depuis l'index, de proche en proche, n'est pas livrée (règle d'or n°272, <code>controle_atteignabilite.py</code>).</p><p class="vide">✅ Aucune : toutes les pages s'atteignent depuis l'index.</p></section><section class="bloc" aria-labelledby="t-maj"><h2 id="t-maj">🛠 Ressources à mettre à jour</h2><p class="note">Chaque groupe dit la règle qui le compte ; ouvre-le pour la liste.</p><details class="groupe"><summary>🛠 Ressources héritées <span class="compte">2</span></summary><p class="note">Badge 🛠 de l'index : une version moderne est prévue (règle d'or n°12, <code>_outils/heritees.json</code>).</p><ul class="liste"><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.7/qcm_xxl_40_reseaux_ip_nfc_rfid_zigbee.html">qcm_xxl_40_reseaux_ip_nfc_rfid_zigbee.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.7</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/qcm_eclairage_automatique.html">qcm_eclairage_automatique.html</a> <code>theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2</code></li></ul></details><details class="groupe"><summary>🧾 Preuves manquantes dans la matrice <span class="compte">6</span></summary><p class="note">Colonne « preuves_manquantes » de <code>audit_couverture.csv</code> (skill audit-couverture-cycle4).</p><ul class="liste"><li><a href="index.html#5e_C7.2">5e_C7.2</a> — séquence</li><li><a href="index.html#5e_C7.6">5e_C7.6</a> — séquence</li><li><a href="index.html#4e_C4.2">4e_C4.2</a> — séquence, QCM au gabarit maison, fiche pédagogique, matrice de couverture, synthèses, rapport de tests</li><li><a href="index.html#4e_C4.4">4e_C4.4</a> — séquence, fiche pédagogique, matrice de couverture, synthèses, rapport de tests</li><li><a href="index.html#4e_C7.6">4e_C7.6</a> — séquence</li><li><a href="index.html#3e_C7.6">3e_C7.6</a> — séquence</li></ul></details><details class="groupe"><summary>📖 Séquences sans lexique <span class="compte">25</span></summary><p class="note">Aucun <code>vocabulaire_&lt;lot&gt;.json</code> dans le dossier de la séquence (skill lexique-sequence) : ses mots difficiles ne sont définis nulle part.</p><ul class="liste"><li><a href="theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.1/sequence_5e_C1.1-C1.6_chengdu_air.html">sequence_5e_C1.1-C1.6_chengdu_air.html</a> <code>theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.1</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.2/sequence_5e_C1.2_sainte_luce_freinage.html">sequence_5e_C1.2_sainte_luce_freinage.html</a> <code>theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.2</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.3/sequence_C1.3-C1.4_SI_gestion_donnees.html">sequence_C1.3-C1.4_SI_gestion_donnees.html</a> <code>theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.3</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.5/sequence_5e_C1.5-C1.6_le-compte-du-club.html">sequence_5e_C1.5-C1.6_le-compte-du-club.html</a> <code>theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.5</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1/sequence_3e_C2_pekin_borne.html">sequence_3e_C2_pekin_borne.html</a> <code>theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/4e/4e_C2.1/sequence_4e_C2_hangzhou_borne.html">sequence_4e_C2_hangzhou_borne.html</a> <code>theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/4e/4e_C2.1</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1/sequence_3e_C3.1-C3.4_shenzhen.html">sequence_3e_C3.1-C3.4_shenzhen.html</a> <code>theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/3e/3e_C3.1</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1/sequence_4e_C3.1-C3.3_hangzhou.html">sequence_4e_C3.1-C3.3_hangzhou.html</a> <code>theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/4e/4e_C3.1</code></li><li><a href="theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1/sequence_5e_C3.1-C3.4_shanghai.html">sequence_5e_C3.1-C3.4_shanghai.html</a> <code>theme-1-objets-systemes-usages-interactions/C3-caracteriser-et-choisir-un-objet-ou-un/5e/5e_C3.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1/sequence_3e_C4.1-C4.2_energie_station.html">sequence_3e_C4.1-C4.2_energie_station.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html">sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html">sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.8</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html">sequence_4e_C4.1-C4.9_jardin_connecte.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1_book-train/sequence_4e_C4.1-C4.2-C4.4_book-train.html">sequence_4e_C4.1-C4.2-C4.4_book-train.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1_book-train</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.7/sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html">sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.7</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/sequence_5e_C4.1-C4.8_lampadaire_intelligent.html">sequence_5e_C4.1-C4.8_lampadaire_intelligent.html</a> <code>theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/3e/3e_C5.1/sequence_3e_C5.1-C5.4_sos_station_reparer.html">sequence_3e_C5.1-C5.4_sos_station_reparer.html</a> <code>theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/3e/3e_C5.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/4e/4e_C5.1/sequence_4e_C5.1-C5.3_depanner_jardin.html">sequence_4e_C5.1-C5.3_depanner_jardin.html</a> <code>theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/4e/4e_C5.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/5e/5e_C5.1/sequence_5e_C5.1-C5.3_depanner_lampadaire.html">sequence_5e_C5.1-C5.3_depanner_lampadaire.html</a> <code>theme-2-structure-fonctionnement-comportement/C5-identifier-un-dysfonctionnement-dun-objet/5e/5e_C5.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/sequence_3e_C6.2_auto_test_station.html">sequence_3e_C6.2_auto_test_station.html</a> <code>theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.1/sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html">sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html</a> <code>theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.1</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/sequence-jardin-connecte-arrosage-automatique.html">sequence-jardin-connecte-arrosage-automatique.html</a> <code>theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2</code></li><li><a href="theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/5e/5e_C6.1/sequence_5e_C6.1-C6.3_programmer_lampadaire.html">sequence_5e_C6.1-C6.3_programmer_lampadaire.html</a> <code>theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/5e/5e_C6.1</code></li><li><a href="theme-3-creation-conception-realisation-innovations/C8-valider-les-solutions-techniques-par-des/3e/3e_C8.1/sequence_3e_C8.1_mat-de-la-station.html">sequence_3e_C8.1_mat-de-la-station.html</a> <code>theme-3-creation-conception-realisation-innovations/C8-valider-les-solutions-techniques-par-des/3e/3e_C8.1</code></li><li><a href="theme-3-creation-conception-realisation-innovations/C8-valider-les-solutions-techniques-par-des/5e/5e_C8.1/sequence_5e_C8.1_patere-du-hall.html">sequence_5e_C8.1_patere-du-hall.html</a> <code>theme-3-creation-conception-realisation-innovations/C8-valider-les-solutions-techniques-par-des/5e/5e_C8.1</code></li></ul></details><details class="groupe"><summary>📄 Pages sans mention de licence <span class="compte" style="color:var(--ok)">✅ 0</span></summary><p class="note">Règle d'or n°321 (<code>controle_licence.py --corriger</code>).</p></details><details class="groupe"><summary>📶 Pages sans bloc hors ligne <span class="compte" style="color:var(--ok)">✅ 0</span></summary><p class="note">Règle d'or n°384 (<code>_outils/hors_ligne/poser.py</code>).</p></details></section><section class="bloc" aria-labelledby="t-demo"><h2 id="t-demo">🧪 Les composants communs, en démonstration</h2><p class="note">Pour qui écrit une page : chaque composant de <code>_ressources-communes/</code> a sa page d'essai (son mode d'emploi est dans le <code>README.md</code> de son dossier).</p><ul class="liste"><li><a href="_ressources-communes/etiquettes/demo-etiquettes.html">demo-etiquettes.html</a> <code>_ressources-communes/etiquettes</code></li></ul></section><section class="bloc" aria-labelledby="t-src"><h2 id="t-src">🔎 D'où viennent ces chiffres</h2><ul class="sources"><li>Le <b>catalogue</b> (<code>catalogue_ressources.json</code>) : les ressources que l'index lie, avec les codes que chaque page dit travailler.</li><li>La <b>matrice de couverture</b> (<code>audit_couverture.csv</code>) : les statuts des 114 repères.</li><li>Les <b>pages du dépôt</b>, lues une à une (hors archive et <code>_outils/</code>) : liens, licence, bloc hors ligne, lexiques.</li><li>Tout est recompté à chaque <code>python3 _outils/make_index.py</code> : la page reflète le dépôt à la dernière génération de l'index. Aucun chiffre n'est saisi à la main.</li></ul></section>
+</main>
+<footer>
+<p><a href="index.html">← Retour à l'index</a></p>
+<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
+</footer>
+
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="./">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->
+</body>
+</html>

@@ -1331,7 +1331,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1636,6 +1640,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2531,6 +2542,129 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
+<script src="../../../../_ressources-communes/code-colore/code-colore.js"></script>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C4.5":{"k":{"e":"Fonctions, solutions, constituants de la chaîne d’information","l":"Connaissances","c":["Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface entre l’humain et la machine (IHM) : boutons, afficheurs, etc."]},"t":"Identifier des constituants de la chaîne d’information d’un OST (l’organisation de la chaîne d’information étant fournie).","n":"5e","p":"C4","pt":"Décrire et caractériser l’organisation interne d’un objet ou d’un système technique et ses échanges avec son environnement (énergies, données)","th":2,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C7.5":{"k":{"e":"L’assemblage de constituants","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les fonctions des constituants de la chaîne d’énergie : batterie, relais/interrupteur ;","Les mécanismes de transmission de mouvements (engrenages, courroies, chaînes) ;","Les fonctions des constituants suivants : capteurs (température, présence, distance, etc.), microcontrôleur, composants d’une interface humain-machine (boutons, afficheurs, etc.)."]},"t":"Assembler les constituants fournis pour réaliser un prototype.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 
@@ -2671,9 +2805,9 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <p class="billet-intro">Une question par ligne du bloc « Avant de commencer ». <br><b>Elles ne sont pas notées et ne comptent pas dans ta progression</b> : elles te disent quoi relire avant de te lancer. <br>« Je ne sais pas encore » est une réponse utile.</p>
   <fieldset class="qcm-groupe" id="be_1">
       <legend>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</legend>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="laisse tout branché pour voir l&#x27;effet" data-pourquoi="Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord."><label for="be_1__1">laisse tout branché pour voir l'effet</label></div>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="coupe l&#x27;alimentation de la carte"><label for="be_1__2">coupe l'alimentation de la carte</label></div>
-      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="secoue le câble pour vérifier le contact" data-pourquoi="Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation."><label for="be_1__3">secoue le câble pour vérifier le contact</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__1" value="on laisse tout branché pour voir l&#x27;effet" data-pourquoi="Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord."><label for="be_1__1">on laisse tout branché pour voir l'effet</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__2" value="on coupe l&#x27;alimentation de la carte"><label for="be_1__2">on coupe l'alimentation de la carte</label></div>
+      <div class="qcm-option"><input type="radio" name="be_1" id="be_1__3" value="on secoue le câble pour vérifier le contact" data-pourquoi="Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation."><label for="be_1__3">on secoue le câble pour vérifier le contact</label></div>
       <div class="qcm-option"><input type="radio" name="be_1" id="be_1__4" value="je ne sais pas encore"><label for="be_1__4">je ne sais pas encore</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="be_2">
@@ -2697,9 +2831,9 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <summary>✅ Correction complète du billet — ouvre-la après avoir vérifié</summary>
   <ol class="corr-billet">
     <li><b>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</b>
-    <br>✅ <b>coupe l'alimentation de la carte</b>
-    <br>✘ «&nbsp;laisse tout branché pour voir l'effet&nbsp;»&nbsp;: Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord.
-    <br>✘ «&nbsp;secoue le câble pour vérifier le contact&nbsp;»&nbsp;: Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation.</li>
+    <br>✅ <b>on coupe l'alimentation de la carte</b>
+    <br>✘ «&nbsp;on laisse tout branché pour voir l'effet&nbsp;»&nbsp;: Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord.
+    <br>✘ «&nbsp;on secoue le câble pour vérifier le contact&nbsp;»&nbsp;: Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation.</li>
     <li><b>Dans le lampadaire, qui <b>mesure</b> la lumière ?</b>
     <br>✅ <b>le capteur</b>
     <br>✘ «&nbsp;la carte électronique&nbsp;»&nbsp;: La carte reçoit la mesure et décide. Ce n'est pas elle qui mesure la lumière.
@@ -2715,7 +2849,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
 /* Billet d'entrée — sans note, hors progression (règle d'or n°26). Chaque question vérifie une ligne du bloc
    « Avant de commencer » ; une réponse manquée renvoie au rattrapage que cette ligne porte déjà. */
 (function(){
-  var BONNES = ["coupe l'alimentation de la carte", "le capteur", "rien, et aucun message ne le signale"];
+  var BONNES = ["on coupe l'alimentation de la carte", "le capteur", "rien, et aucun message ne le signale"];
   function rattrapage(n){
     var c = document.getElementById("ouv_" + n), li = c && c.closest("li");
     return li ? li.querySelector(".rattrapage a") : null;
@@ -2791,7 +2925,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
     <div class="chaine">
       <div class="fct" id="f_acquerir"><b>Acquérir</b><span>prendre la mesure</span></div>
       <div class="fct" id="f_traiter"><b>Traiter</b><span>décider quoi faire</span></div>
-      <div class="fct" id="f_agir"><b>Agir</b><span>produire l'effet</span></div>
+      <div class="fct" id="f_convertir"><b>Convertir</b><span>changer l'énergie en effet</span></div>
       <div class="fct" id="f_alimenter"><b>Alimenter</b><span>fournir l'énergie</span></div>
     </div>
 
@@ -2804,12 +2938,15 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
       <tr id="tr_usb"><td><b>Câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> 5 V (volts), 500 mA (milliampères)</b></td><td>il apporte l'énergie</td><td class="ma" id="ma_usb">—</td><td class="pt"><select id="pt_usb" data-interface="commande" aria-label="Port de Câble USB 5 V (500 mA)"><option value="">— non monté —</option><option value="SOCLE">SOCLE</option><option value="D2">D2</option><option value="D3">D3</option><option value="D4">D4</option><option value="D5">D5</option><option value="D6">D6</option><option value="D7">D7</option><option value="D8">D8</option><option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="I2C">I2C</option><option value="UART">UART</option><option value="ALIM EXT">ALIM EXT</option></select></td></tr>
     </table>
     <p class="budget" id="budget">—</p>
-    <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte (on ne le modifie pas) :</p>
-    <div class="prog">lumiere = analogRead(A0)      <span class="cm">// on lit le capteur sur A0</span>
-si lumiere &lt; 300 alors      <span class="cm">// en dessous de 300, il fait sombre</span>
-    digitalWrite(5, HAUT)     <span class="cm">// on allume la DEL branchée sur D5</span>
-sinon
-    digitalWrite(5, BAS)      <span class="cm">// sinon on l'éteint</span></div>
+    <p style="font-size:.9em;color:var(--sub);margin:10px 0 2px">Le programme téléversé dans la carte, dit en français (on ne le modifie pas) :</p>
+    <div class="prog" data-code-colore="algo">// A0 : le capteur de lumière
+// de 0 (noir) à 1023 (jour)
+lumiere ← Lire le port A0
+// sous 300, il fait sombre
+SI lumiere &lt; 300 ALORS
+    Allumer la DEL sur D5
+SINON
+    Éteindre la DEL sur D5</div>
 
     <div class="etabli-cmd">
       <button class="btn" id="tester" type="button">⚡ Tester le prototype</button>
@@ -2824,7 +2961,7 @@ sinon
 <section class="card" id="act0">
   <h2>🧩 Activité 0 — Quatre fonctions, pas cinq ⏱ ~15 min</h2>
   <p>Un prototype qui fonctionne tient <b>quatre fonctions</b> en même temps :
-  acquérir, traiter, agir, alimenter. <br>Le kit contient cinq objets. L'un d'eux ne tient
+  acquérir, traiter, convertir, alimenter. <br>Le kit contient cinq objets. L'un d'eux ne tient
   aucune de ces quatre fonctions — et il est pourtant indispensable.</p>
   <div class="exo">
 
@@ -2833,7 +2970,7 @@ sinon
 <div class="cac-questions">
 <fieldset class="qcm-groupe" id="a0f0">
   <legend>Quelle fonction remplit le capteur de luminosité ?</legend>
-  <div class="qcm-option"><input type="radio" name="a0f0" id="a0f0__1" value="AGIR" data-pourquoi="AGIR, c'est produire un effet dans le monde réel. Le capteur mesure la lumière du préau."><label for="a0f0__1">AGIR</label></div>
+  <div class="qcm-option"><input type="radio" name="a0f0" id="a0f0__1" value="CONVERTIR" data-pourquoi="CONVERTIR, c'est changer l'énergie électrique en lumière ou en mouvement : l'effet dans le monde réel. Le capteur mesure la lumière du préau."><label for="a0f0__1">CONVERTIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f0" id="a0f0__2" value="STOCKER" data-pourquoi="STOCKER, c'est garder l'énergie : le prototype n'a pas de batterie. Le capteur mesure la lumière du préau."><label for="a0f0__2">STOCKER</label></div>
   <div class="qcm-option"><input type="radio" name="a0f0" id="a0f0__3" value="ACQUÉRIR"><label for="a0f0__3">ACQUÉRIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f0" id="a0f0__4" value="RELIER" data-pourquoi="RELIER, c'est seulement brancher, sans tenir aucune fonction. Le capteur mesure la lumière du préau."><label for="a0f0__4">RELIER</label></div>
@@ -2842,7 +2979,7 @@ sinon
 </fieldset>
 <fieldset class="qcm-groupe" id="a0f1">
   <legend>Quelle fonction remplit la carte Arduino UNO ?</legend>
-  <div class="qcm-option"><input type="radio" name="a0f1" id="a0f1__1" value="AGIR" data-pourquoi="AGIR, c'est produire un effet dans le monde réel. La carte reçoit la mesure et décide d'allumer."><label for="a0f1__1">AGIR</label></div>
+  <div class="qcm-option"><input type="radio" name="a0f1" id="a0f1__1" value="CONVERTIR" data-pourquoi="CONVERTIR, c'est changer l'énergie électrique en lumière ou en mouvement : l'effet dans le monde réel. La carte reçoit la mesure et décide d'allumer."><label for="a0f1__1">CONVERTIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f1" id="a0f1__2" value="STOCKER" data-pourquoi="STOCKER, c'est garder l'énergie : le prototype n'a pas de batterie. La carte reçoit la mesure et décide d'allumer."><label for="a0f1__2">STOCKER</label></div>
   <div class="qcm-option"><input type="radio" name="a0f1" id="a0f1__3" value="ACQUÉRIR" data-pourquoi="ACQUÉRIR, c'est prendre une mesure. La carte reçoit la mesure et décide d'allumer."><label for="a0f1__3">ACQUÉRIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f1" id="a0f1__4" value="RELIER" data-pourquoi="RELIER, c'est seulement brancher, sans tenir aucune fonction. La carte reçoit la mesure et décide d'allumer."><label for="a0f1__4">RELIER</label></div>
@@ -2851,7 +2988,7 @@ sinon
 </fieldset>
 <fieldset class="qcm-groupe" id="a0f2">
   <legend>Quelle fonction remplit le module DEL ?</legend>
-  <div class="qcm-option"><input type="radio" name="a0f2" id="a0f2__1" value="AGIR"><label for="a0f2__1">AGIR</label></div>
+  <div class="qcm-option"><input type="radio" name="a0f2" id="a0f2__1" value="CONVERTIR"><label for="a0f2__1">CONVERTIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f2" id="a0f2__2" value="STOCKER" data-pourquoi="STOCKER, c'est garder l'énergie : le prototype n'a pas de batterie. Le module DEL éclaire le préau."><label for="a0f2__2">STOCKER</label></div>
   <div class="qcm-option"><input type="radio" name="a0f2" id="a0f2__3" value="ACQUÉRIR" data-pourquoi="ACQUÉRIR, c'est prendre une mesure. Le module DEL éclaire le préau."><label for="a0f2__3">ACQUÉRIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f2" id="a0f2__4" value="RELIER" data-pourquoi="RELIER, c'est seulement brancher, sans tenir aucune fonction. Le module DEL éclaire le préau."><label for="a0f2__4">RELIER</label></div>
@@ -2860,7 +2997,7 @@ sinon
 </fieldset>
 <fieldset class="qcm-groupe" id="a0f3">
   <legend>Quelle fonction remplit le câble USB ?</legend>
-  <div class="qcm-option"><input type="radio" name="a0f3" id="a0f3__1" value="AGIR" data-pourquoi="AGIR, c'est produire un effet dans le monde réel. Le câble USB apporte le courant aux autres constituants."><label for="a0f3__1">AGIR</label></div>
+  <div class="qcm-option"><input type="radio" name="a0f3" id="a0f3__1" value="CONVERTIR" data-pourquoi="CONVERTIR, c'est changer l'énergie électrique en lumière ou en mouvement : l'effet dans le monde réel. Le câble USB apporte le courant aux autres constituants."><label for="a0f3__1">CONVERTIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f3" id="a0f3__2" value="STOCKER" data-pourquoi="STOCKER, c'est garder l'énergie : le prototype n'a pas de batterie. Le câble USB apporte le courant aux autres constituants."><label for="a0f3__2">STOCKER</label></div>
   <div class="qcm-option"><input type="radio" name="a0f3" id="a0f3__3" value="ACQUÉRIR" data-pourquoi="ACQUÉRIR, c'est prendre une mesure. Le câble USB apporte le courant aux autres constituants."><label for="a0f3__3">ACQUÉRIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f3" id="a0f3__4" value="RELIER" data-pourquoi="RELIER, c'est seulement brancher, sans tenir aucune fonction. Le câble USB apporte le courant aux autres constituants."><label for="a0f3__4">RELIER</label></div>
@@ -2869,7 +3006,7 @@ sinon
 </fieldset>
 <fieldset class="qcm-groupe" id="a0f4">
   <legend>Quelle fonction remplit le Base Shield V2 ?</legend>
-  <div class="qcm-option"><input type="radio" name="a0f4" id="a0f4__1" value="AGIR" data-pourquoi="AGIR, c'est produire un effet dans le monde réel. Le Base Shield branche les modules sur la carte."><label for="a0f4__1">AGIR</label></div>
+  <div class="qcm-option"><input type="radio" name="a0f4" id="a0f4__1" value="CONVERTIR" data-pourquoi="CONVERTIR, c'est changer l'énergie électrique en lumière ou en mouvement : l'effet dans le monde réel. Le Base Shield branche les modules sur la carte."><label for="a0f4__1">CONVERTIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f4" id="a0f4__2" value="STOCKER" data-pourquoi="STOCKER, c'est garder l'énergie : le prototype n'a pas de batterie. Le Base Shield branche les modules sur la carte."><label for="a0f4__2">STOCKER</label></div>
   <div class="qcm-option"><input type="radio" name="a0f4" id="a0f4__3" value="ACQUÉRIR" data-pourquoi="ACQUÉRIR, c'est prendre une mesure. Le Base Shield branche les modules sur la carte."><label for="a0f4__3">ACQUÉRIR</label></div>
   <div class="qcm-option"><input type="radio" name="a0f4" id="a0f4__4" value="RELIER"><label for="a0f4__4">RELIER</label></div>
@@ -2884,7 +3021,7 @@ sinon
 
       <p><b>Le capteur de luminosité</b> — <b>ACQUÉRIR</b> : il prend une mesure du monde, la lumière du préau.</p>
       <p><b>La carte Arduino UNO</b> — <b>TRAITER</b> : elle décide quoi faire de la mesure.</p>
-      <p><b>Le module DEL</b> — <b>AGIR</b> : il produit un effet dans le monde réel, il éclaire.</p>
+      <p><b>Le module DEL</b> — <b>CONVERTIR</b> : il change l'énergie électrique en lumière, il éclaire.</p>
       <p><b>Le câble USB</b> — <b>ALIMENTER</b> : il fournit l'énergie aux trois autres.</p>
       <p><b>Le Base Shield V2</b> — <b>RELIER</b> : il ne tient aucune des quatre fonctions, il branche les modules sur la carte.</p>
       <p>L'étiquette en trop : <b>STOCKER</b>. Le prototype n'a pas de batterie : rien n'y garde l'énergie pour plus tard.</p>
@@ -2923,7 +3060,7 @@ sinon
       <p>La carte et le Base Shield se posent sur l'établi (<b>SOCLE</b>) : ils ne prennent pas
       de port, ils en fournissent. Le câble USB aussi se relie à la carte, pas à un port Grove.</p>
       <p>Le capteur va sur <b>A0</b> et la DEL sur <b>D5</b>, parce que c'est ce que dit le
-      programme : <code>analogRead(A0)</code> et <code>digitalWrite(5, …)</code>. <br>Un montage
+      programme : «&nbsp;Lire le port <b>A0</b>&nbsp;» et «&nbsp;Allumer la DEL sur <b>D5</b>&nbsp;». <br>Un montage
       juste avec un programme qui regarde ailleurs ne fait rien du tout — le branchement et le
       programme doivent dire la même chose.</p>
       <p><b>1.</b> Sa sortie varie continûment entre 0 et 5 V (volts). <br>Une entrée numérique ne sait
@@ -2943,7 +3080,7 @@ sinon
 <section class="card seance-tete">
 <h2>🧭 Séance 2 — Retirer, ordonner, refaire</h2>
 <p class="question-directrice">Question directrice : que casse chaque constituant quand on le retire, et dans quel ordre monter le prototype réel ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① retirer, pour voir (activité 2, environ 20 min)&nbsp;; <br>② l'ordre du montage (activité 3, environ 20 min)&nbsp;; <br>③ le réinvestissement (environ 10 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse, le Bonus, le bilan et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on retire et on rebranche un module hors tension, le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> débranché : l'encadré Sécurité est dans le rappel, en haut de page.</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① retirer, pour voir (activité 2, environ 20 min)&nbsp;; <br>② l'ordre du montage (activité 3, environ 20 min)&nbsp;; <br>③ le réinvestissement (environ 7 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse et le bilan. <br>🏠 À la maison&nbsp;: le Bonus et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on retire et on rebranche un module hors tension, le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> débranché : l'encadré Sécurité est dans le rappel, en haut de page.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -2954,7 +3091,7 @@ sinon
   <legend>Quelle fonction tient-il&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="acquérir la mesure"><label for="rp2_1__1">acquérir la mesure</label></div>
   <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="traiter la mesure"><label for="rp2_1__2">traiter la mesure</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="agir sur le préau"><label for="rp2_1__3">agir sur le préau</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="éclairer le préau"><label for="rp2_1__3">éclairer le préau</label></div>
   <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="aucune : il relie"><label for="rp2_1__4">aucune : il relie</label></div>
   </fieldset>
   <p class="reprise-num"><b>2.</b> La sortie du capteur de luminosité varie continûment.</p>
@@ -3136,7 +3273,7 @@ sinon
   <h2>📝 Synthèse — à retenir</h2>
   <ul>
     <li><b>Un prototype tient quatre fonctions à la fois</b> : acquérir (le capteur), traiter
-      (la carte), agir (l'actionneur), alimenter (la source). <br>Il n'en manque jamais « un peu » :
+      (la carte), convertir (l'actionneur), alimenter (la source). <br>Il n'en manque jamais « un peu » :
       dès qu'il en manque une, quelque chose de précis cesse de marcher.</li>
     <li><b>Le type de port n'est pas un détail.</b><br>Un capteur dont la sortie varie continûment
       va sur une entrée <b>analogique</b> (A0 à A3) ; un module qui n'a que deux états va sur
@@ -3157,11 +3294,11 @@ sinon
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p>Le ventilateur doit se mettre en marche quand la salle dépasse 28 °C (degrés Celsius), et s'arrêter en dessous.
   <br>Sur la table&nbsp;: une carte Arduino UNO avec son Base Shield, un capteur de température Grove, un petit ventilateur 5 V (volts) commandé en marche ou arrêt, et un câble USB.</p>
-  <p><label for="bs_5e_C7_5_1"><b>1.</b> Range chaque constituant dans sa fonction (acquérir, traiter, agir, alimenter). Puis dis sur quel type de port tu branches le capteur, et sur quel type le ventilateur, avec la raison.</label></p>
+  <p><label for="bs_5e_C7_5_1"><b>1.</b> Range chaque constituant dans sa fonction (acquérir, traiter, convertir, alimenter). Puis dis sur quel type de port tu branches le capteur, et sur quel type le ventilateur, avec la raison.</label></p>
   <textarea id="bs_5e_C7_5_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
     <ul>
-      <li>Acquérir&nbsp;: ____ · Traiter&nbsp;: ____ · Agir&nbsp;: ____ · Alimenter&nbsp;: ____ .</li>
+      <li>Acquérir&nbsp;: ____ · Traiter&nbsp;: ____ · Convertir&nbsp;: ____ · Alimenter&nbsp;: ____ .</li>
       <li>Le capteur va sur un port ____ , parce que la température ____ .</li>
       <li>Le ventilateur va sur un port ____ , parce qu'on ne lui demande que ____ .</li>
     </ul>
@@ -3179,7 +3316,7 @@ sinon
     <summary>📖 Correction complète — ouvre-la après avoir écrit tes deux réponses</summary>
     <div>
     <p><b>1. Une réponse possible.</b>
-    <br>«&nbsp;Acquérir&nbsp;: le capteur de température. Traiter&nbsp;: la carte UNO. Agir&nbsp;: le ventilateur. Alimenter&nbsp;: le câble USB.
+    <br>«&nbsp;Acquérir&nbsp;: le capteur de température. Traiter&nbsp;: la carte UNO. Convertir&nbsp;: le ventilateur. Alimenter&nbsp;: le câble USB.
     <br>Le capteur va sur un port analogique (A0), parce que la température varie peu à peu&nbsp;: il faut un nombre, pas un oui ou un non.
     <br>Le ventilateur va sur un port numérique (D2 à D8), parce qu'on ne lui demande que deux états&nbsp;: marche ou arrêt.&nbsp;»
     <br><b>Critère</b>&nbsp;: les quatre fonctions tenues, chacune par son constituant, et chaque type de port justifié par ce qu'on demande au module.</p>
@@ -3189,7 +3326,7 @@ sinon
     <br>«&nbsp;Le capteur mesure la température de la salle et envoie à la carte un signal électrique, image de cette température.
     <br>La carte compare la valeur lue à 28 °C, comme le dit son programme.
     <br>Elle envoie au ventilateur l'ordre marche si c'est plus, arrêt sinon.&nbsp;»
-    <br><b>Critère</b>&nbsp;: trois maillons dans l'ordre (acquérir, traiter, agir), et la décision écrite comme une comparaison à un seuil.</p>
+    <br><b>Critère</b>&nbsp;: trois maillons dans l'ordre (acquérir, traiter, convertir), et la décision écrite comme une comparaison à un seuil.</p>
     <p>✘ «&nbsp;Capteur, carte, ventilateur&nbsp;»&nbsp;: c'est une liste de composants, pas le trajet de l'information.
     <br>✘ «&nbsp;Le capteur allume le ventilateur quand il fait chaud&nbsp;»&nbsp;: le capteur ne décide rien, c'est la carte qui compare.</p>
     </div>
@@ -3298,8 +3435,8 @@ function lignes(id, n, mini){ const e = $(id);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 
-const FONCTIONS_ID = ["acquerir","traiter","agir","alimenter"];
-const LIB = {acquerir:"Acquérir", traiter:"Traiter", agir:"Agir", alimenter:"Alimenter"};
+const FONCTIONS_ID = ["acquerir","traiter","convertir","alimenter"];
+const LIB = {acquerir:"Acquérir", traiter:"Traiter", convertir:"Convertir", alimenter:"Alimenter"};
 const LIBPORT = {
   A:"une entrée analogique (A0 à A3)", D:"un port numérique (D2 à D8)",
   I2C:"un port I2C", UART:"le port UART", SOCLE:"une place sur le socle",
@@ -3308,16 +3445,16 @@ const LIBPORT = {
 const MANQUE = {
   acquerir:"Sans capteur, le prototype n'a aucune information sur le monde : il ne peut que répéter la même chose.",
   traiter:"Sans carte programmable, personne ne décide : une mesure sans décision ne déclenche rien.",
-  agir:"Sans actionneur, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
+  convertir:"Sans actionneur pour convertir l'énergie, la décision reste à l'intérieur : rien ne se passe dans le monde réel.",
   alimenter:"Sans source d'énergie, aucun des trois autres ne fonctionne — c'est la fonction qu'on oublie en dernier et qui arrête tout en premier."
 };
 
 /* ── établi Grove ───────────────────────────────────────────────────────── */
 /* CONSTITUANTS : {id, nom, fonction, ports:[types admis], mA, attendu?, cle?} */
-const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "lum", "nom": "Capteur de luminosité Grove", "role": "il mesure la lumière du préau", "fonction": "acquerir", "ports": ["A"], "mA": 3, "pourquoi": "Sa sortie varie continûment entre 0 et 5 V ; une entrée numérique ne répondrait que « il y a de la tension » ou « il n'y en a pas », et ne distinguerait pas la pénombre du plein jour."}, {"id": "del", "nom": "Module DEL Grove", "role": "il éclaire le préau", "fonction": "agir", "ports": ["D"], "mA": 20, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, allumé ou éteint : une sortie numérique suffit."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il apporte l'énergie", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même, pas sur un port Grove."}];
+const CONST = [{"id": "carte", "nom": "Carte Arduino UNO", "role": "elle exécute le programme", "fonction": "traiter", "ports": ["SOCLE"], "mA": 45, "pourquoi": "La carte se pose sur l'établi, elle ne se branche pas sur un port."}, {"id": "shield", "nom": "Base Shield V2", "role": "il donne des ports Grove à la carte", "fonction": "liaison", "ports": ["SOCLE"], "mA": 0, "pourquoi": "Le shield s'emboîte sur la carte : il n'occupe pas un port, il les crée."}, {"id": "lum", "nom": "Capteur de luminosité Grove", "role": "il mesure la lumière du préau", "fonction": "acquerir", "ports": ["A"], "mA": 3, "pourquoi": "Sa sortie varie continûment entre 0 et 5 V ; une entrée numérique ne répondrait que « il y a de la tension » ou « il n'y en a pas », et ne distinguerait pas la pénombre du plein jour."}, {"id": "del", "nom": "Module DEL Grove", "role": "il éclaire le préau", "fonction": "convertir", "ports": ["D"], "mA": 20, "sens": "écrit sur", "pourquoi": "On ne lui demande que deux états, allumé ou éteint : une sortie numérique suffit."}, {"id": "usb", "nom": "Câble USB 5 V (500 mA)", "role": "il apporte l'énergie", "fonction": "alimenter", "ports": ["SOCLE"], "mA": 0, "externe": false, "pourquoi": "Le câble se branche sur la carte elle-même, pas sur un port Grove."}];
 const BUDGET = 500;          /* mA disponibles sans alimentation externe */
 const ATTENDU = {"lum": "A0", "del": "D5"};        /* {id: "A0"} — ce que le programme lit/écrit */
-const OBLIGE = ["acquerir", "traiter", "agir", "alimenter"];          /* fonctions que ce prototype doit tenir */
+const OBLIGE = ["acquerir", "traiter", "convertir", "alimenter"];          /* fonctions que ce prototype doit tenir */
 const REQUIS = {};          /* {id: raison} — constituants sans lesquels le cahier
                                        des charges n'est pas tenu, même si la fonction l'est */
 const MARCHE = "Il fait sombre (le capteur lit 180) : la DEL s'allume. Il fait jour (820) : elle s'éteint. Le préau n'est éclairé que quand il en a besoin.";          /* phrase décrivant le comportement obtenu */
@@ -3435,7 +3572,7 @@ CONST.forEach(c =>
 
 const CHECKS = {
   0(){ let s = 0;
-       s += sv("a0f0", "ACQUÉRIR"); s += sv("a0f1", "TRAITER"); s += sv("a0f2", "AGIR"); s += sv("a0f3", "ALIMENTER"); s += sv("a0f4", "RELIER");
+       s += sv("a0f0", "ACQUÉRIR"); s += sv("a0f1", "TRAITER"); s += sv("a0f2", "CONVERTIR"); s += sv("a0f3", "ALIMENTER"); s += sv("a0f4", "RELIER");
        return {score: s, total: 5, exp: true}; },
   1(){ let s = 0;
        s += sv("pt_carte","SOCLE"); s += sv("pt_shield","SOCLE"); s += sv("pt_lum","A0"); s += sv("pt_del","D5"); s += sv("pt_usb","SOCLE"); s += sv("a1q1","sa sortie varie continûment : une entrée numérique ne lirait que 0 ou 1");
@@ -3618,7 +3755,7 @@ window.CAC_DESSINS.preau = (function(){
        large: {points: [[380, 235], [456, 235], [456, 128], [496, 128]], ex: 466, ey: 205, ancre: "droite", lt: 180}},
       {id: "ordre", type: "fleche", nature: "ordre", texte: "l’ordre\nd’allumer",
        large: {points: [[710, 105], [935, 105], [935, 326]], ex: 945, ey: 215, ancre: "droite", lt: 110}},
-      {id: "del", type: "bloc", fonction: "AGIR", composant: "Module DEL", couleur: ORANGE,
+      {id: "del", type: "bloc", fonction: "CONVERTIR", composant: "Module DEL", couleur: ORANGE,
        large: {x: 830, y: 330, l: 210}},
       {id: "eclaire", type: "fleche", nature: "energie", texte: "",
        large: {points: [[1040, 365], [1126, 365]], ex: 1083, ey: 355, ancre: "bas", lt: 10}},

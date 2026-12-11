@@ -1326,7 +1326,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1631,6 +1635,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2752,6 +2763,127 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- chaine-en-ligne : fin -->
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C3.1":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Repérer pour un OST les matériaux, les sources et les formes d’énergies, le traitement de l’information.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C7.4":{"k":{"e":"Le choix d’une source d’énergie","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les différentes formes d’énergie : électrique, cinétique, thermique, lumineuse ;","Les conversions d’énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin."]},"t":"Choisir une source d’énergie parmi plusieurs proposées et une forme d’énergie possible.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 
@@ -2834,6 +2966,7 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur">
+    <p>C'est le même indicateur de rangement que celui du collège de Brooklyn (séquence 5e_C7.1). <br>Cette fois, on l'installe pour de bon, dans le hall de <b>notre</b> collège, en Martinique. <br>Son voyant est une DEL (diode électroluminescente)&nbsp;: «&nbsp;LED&nbsp;», dans la séquence 5e_C7.1, c'est le même mot, en anglais.</p>
     <p>Ton indicateur de rangement fonctionne parfaitement — sur la table de l'atelier, relié
     à l'ordinateur par son câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>. C'est l'ordinateur qui l'alimente.</p>
     <p>Le jour de l'installation, tu montes dans le hall avec le boîtier… et il n'y a pas
@@ -2852,7 +2985,7 @@ body.ms details.epingle{display:none!important}
   <p class="problematique">Le même objet peut être alimenté de plusieurs façons. Laquelle choisir, et sur quoi s'appuyer pour le dire&nbsp;?</p>
   <div class="exo">
     <h4 aria-level="3">💡 Ton idée à toi, avant tout essai</h4>
-    <p>Cinq sources te sont proposées : une pile 9 V (volts), quatre piles AA, un accu rechargeable,
+    <p>Cinq sources te sont proposées : une pile 9 V (volts), quatre piles AA (les piles « bâton » ordinaires), un accu rechargeable,
     une prise de courant avec son adaptateur, un petit panneau solaire. <br><b>Laquelle
     choisirais-tu, là, tout de suite&nbsp;?</b> Et qu'est-ce qui te ferait changer d'avis&nbsp;?</p>
     <textarea aria-label="Je prendrais… parce que… et je changerais d&#x27;avis si…" id="hyp" rows="3" placeholder="Je prendrais… parce que… et je changerais d'avis si…"></textarea>
@@ -3117,7 +3250,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a1f1" id="a1f1__5" value="énergie thermique" data-pourquoi="L'énergie thermique, c'est de la chaleur. Les piles AA gardent leur énergie dans une réaction chimique."><label for="a1f1__5">énergie thermique</label></div>
 </fieldset>
 <fieldset class="qcm-groupe" id="a1f2">
-  <legend>Accu Li-ion 18650 rechargeable : quelle est la forme d'énergie au départ ?</legend>
+  <legend>Accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rechargeable : quelle est la forme d'énergie au départ ?</legend>
   <div class="qcm-option"><input type="radio" name="a1f2" id="a1f2__1" value="énergie chimique"><label for="a1f2__1">énergie chimique</label></div>
   <div class="qcm-option"><input type="radio" name="a1f2" id="a1f2__2" value="énergie électrique" data-pourquoi="L'énergie électrique, c'est le courant qui circule dans les fils. L'accu garde son énergie dans une réaction chimique, qu'on peut refaire en le rechargeant."><label for="a1f2__2">énergie électrique</label></div>
   <div class="qcm-option"><input type="radio" name="a1f2" id="a1f2__3" value="énergie lumineuse" data-pourquoi="L'énergie lumineuse, c'est de la lumière, comme celle du soleil. L'accu garde son énergie dans une réaction chimique, qu'on peut refaire en le rechargeant."><label for="a1f2__3">énergie lumineuse</label></div>
@@ -3189,7 +3322,7 @@ body.ms details.epingle{display:none!important}
 <section class="card seance-tete">
 <h2>🧭 Séance 2 — Relever, choisir, refaire</h2>
 <p class="question-directrice">Question directrice : quelle source choisir pour le hall, chiffre à l'appui, et qu'est-ce que le banc ne compte pas ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① relever ce que chaque source donne vraiment (activité 2, environ 20 min)&nbsp;; <br>② choisir et le dire (activité 3, environ 20 min)&nbsp;; <br>③ ce que le banc ne compte pas (activité 4, environ 10 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse, le Bonus et le bilan. <br>🏠 À la maison&nbsp;: le réinvestissement (environ 10 min) et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on ne branche que la très basse tension de l'adaptateur fermé : l'encadré Sécurité est dans le rappel, en haut de page.</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① relever ce que chaque source donne vraiment (activité 2, environ 20 min)&nbsp;; <br>② choisir et le dire (activité 3, environ 20 min)&nbsp;; <br>③ ce que le banc ne compte pas (activité 4, environ 7 min)&nbsp;; <br>④ le billet de sortie (environ 5 min, seul et sans aide). <br>Puis la synthèse, le Bonus et le bilan. <br>🏠 À la maison&nbsp;: le réinvestissement (environ 10 min) et le QCM (questionnaire à choix multiples). <br>Avec le matériel (🅰), on ne branche que la très basse tension de l'adaptateur fermé : l'encadré Sécurité est dans le rappel, en haut de page.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -3228,7 +3361,7 @@ body.ms details.epingle{display:none!important}
     <tr><th>Source</th><th class="num">Ce que le banc affiche</th></tr>
     <tr><td>Pile 9 V (volts) alcaline</td><td class="num"><input aria-label="Ce que le banc affiche — Pile 9 V (volts) alcaline" type="text" inputmode="decimal" id="rel0" placeholder="… Wh"></td></tr>
     <tr><td>4 piles AA alcalines</td><td class="num"><input aria-label="Ce que le banc affiche — 4 piles AA alcalines" type="text" inputmode="decimal" id="rel1" placeholder="… Wh"></td></tr>
-    <tr><td>Accu Li-ion 18650 rechargeable</td><td class="num"><input aria-label="Ce que le banc affiche — Accu Li-ion 18650 rechargeable" type="text" inputmode="decimal" id="rel2" placeholder="… Wh"></td></tr>
+    <tr><td>Accu <abbr class="sigle" title="lithium-ion : la famille des accumulateurs rechargeables, celle des téléphones" tabindex="0">Li-ion</abbr> <abbr class="sigle" title="la taille de cet accu : 18 mm de diamètre, 65 mm de long" tabindex="0">18650</abbr> rechargeable</td><td class="num"><input aria-label="Ce que le banc affiche — Accu Li-ion 18650 rechargeable" type="text" inputmode="decimal" id="rel2" placeholder="… Wh"></td></tr>
     <tr><td>Secteur — adaptateur <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> scellé</td><td class="num"><fieldset class="qcm-groupe" id="rel3" data-melange="1">
   <legend>Secteur — adaptateur USB scellé : ce que le banc affiche</legend>
   <div class="qcm-option"><input type="radio" name="rel3" id="rel3__3" value="0 Wh" data-pourquoi="Le secteur ne se vide pas : tant que la prise est là, l'énergie arrive."><label for="rel3__3">0 Wh (wattheures)</label></div>

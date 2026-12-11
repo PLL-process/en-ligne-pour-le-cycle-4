@@ -5,7 +5,7 @@ liaisons filaires et sans fil (WiFi)) et sa topologie.**
 
 Atelier complet 5e_C4.7 + 5e_C4.8 (3 séances de 55 min) avec **Cisco Packet Tracer 8.2
 embarqué en pratique guidée** : jeu du facteur débranché, construction du réseau de la
-salle (guide inclusif A→H, figures reconstituées d'après le vrai logiciel), adressage IP,
+salle (guide inclusif A→H, vraies captures du logiciel posées sur le plan de la salle, n°389), adressage IP,
 preuves ping et mode Simulation, panne du doublon — tablette et smartphone compris.
 
 ➡ **[Ouvrir la séquence](sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html)**

@@ -70,7 +70,7 @@ const CFG = {
   captures: "/tmp/captures_3eC7",
   etayages: 6,            // les versions étayées de la page elle-même, hors exercices d'atelier insérés
   seances: 4,             // séance 3 ajoutée le 24/10/2026 (exercices des ateliers FAST et croquis), séance 4 le 15/11/2026
-  activites: 8,           // vérificateurs 0 à 7
+  activites: 9,           // vérificateurs 0 à 8 (le 8 est l'activité 6b, le planning élaboré, audit du 10/12/2026)
   formulations: [
     "Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
     "Proposer et fabriquer un ensemble de solutions pour produire un nouvel OST (croquis, schéma, graphique, algorithme, modélisation).",
@@ -250,10 +250,16 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
        top >= 0 && top < 140, "en-tête à " + Math.round(top) + " px du haut de l'écran");
   }
   await page.evaluate(() => window.scrollTo(0, 0));
-  const blocs = await page.$$eval("section.atelier-incruste", s => s.map(x => x.id));
+  const blocs = await page.$$eval("section.atelier-incruste:not(.rappel-cdc)", s => s.map(x => x.id));
+  /* la piqûre de rappel du cahier des charges (audit du 10/12/2026, C22) : repliée, juste avant l'activité 7, qui compare les croquis au cahier des charges */
+  const rappel = await page.evaluate(() => { const r = document.getElementById("incruste-rc-capteur-confort-3e"), a7 = document.getElementById("activite-7");
+    const det = r && r.closest("details.incruste-repliee");
+    return { pose: !!r, replie: !!det && !det.open, avant: !!det && !!a7 && !!(det.compareDocumentPosition(a7) & Node.DOCUMENT_POSITION_FOLLOWING), menus: r ? r.querySelectorAll("select").length : 0 }; });
+  ok("séance 4 : la piqûre de rappel du cahier des charges est posée, repliée, juste avant l'activité 7 (une ligne, cinq menus)",
+     rappel.pose && rappel.replie && rappel.avant && rappel.menus === 5, JSON.stringify(rappel));
   ok("séances 3 et 4 : les deux blocs d'exercices d'atelier sont posés (FAST, croquis)",
      blocs.join(",") === "incruste-fa-3e-capteur-confort,incruste-cq-3e-capteur-confort", blocs.join(", "));
-  const intro = await page.$$eval("section.atelier-incruste > p:first-of-type", p => p.map(x => x.textContent));
+  const intro = await page.$$eval("section.atelier-incruste:not(.rappel-cdc) > p:first-of-type", p => p.map(x => x.textContent));
   ok("séances 3 et 4 : chaque bloc dit qu'il porte sur la station d'alerte cyclonique et le relie au capteur",
      intro.length === 2 && intro.every(t => /station d'alerte cyclonique/.test(t) && /capteur/.test(t)));
 }
@@ -303,7 +309,7 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
   ok("n°30 : le tableau de bord liste les " + CFG.activites + " activités", n === CFG.activites, n + " tâches");
   const s3 = await page.locator("#tachesBandeau .tache", { hasText: "Séance 3" }).count();
   const s4 = await page.locator("#tachesBandeau .tache", { hasText: "Séance 4" }).count();
-  ok("n°30 : chaque tâche dit sa séance — une tâche en séance 3, une en séance 4", s3 === 1 && s4 === 1, s3 + " tâche(s) « Séance 3 », " + s4 + " « Séance 4 »");
+  ok("n°30 : chaque tâche dit sa séance — deux tâches en séance 3 (6 et 6b), une en séance 4", s3 === 2 && s4 === 1, s3 + " tâche(s) « Séance 3 », " + s4 + " « Séance 4 »");
   ok("n°30 : aucune tâche cochée en début de parcours",
      (await page.locator("#tachesBandeau .tache.fait").count()) === 0);
 }
@@ -527,6 +533,39 @@ async function verifierActivite(n) {
   fb = await verifierActivite(6);
   ok("séance 3 · act. 6 : validée une fois l'exercice FAST réussi", /activité validée/.test(fb), fb.slice(0, 60));
 
+  /* activité 6b — le planning élaboré : la page CALCULE le planning écrit (audit du 10/12/2026, n°347) */
+  await ouvrirSeanceDe(page, "#activite-6b");
+  const remplir = async lignes => {
+    for (const l of "ABCDEFGHI") { await page.fill("#pl_lib_" + l, ""); await page.fill("#pl_dur_" + l, ""); await page.fill("#pl_att_" + l, ""); }
+    for (const [l, lib, d, att] of lignes) { await page.fill("#pl_lib_" + l, lib); await page.fill("#pl_dur_" + l, String(d)); await page.fill("#pl_att_" + l, att); }
+  };
+  const file = [["A","Définir le seuil d'inconfort",1,""],["B","Rédiger le cahier des charges",1,"A"],["C","Modéliser le boîtier",2,"B"],
+                ["D","Imprimer le boîtier",3,"C"],["E","Écrire le programme d'alerte",2,"D"],["F","Câbler et assembler",1,"E"],
+                ["G","Le capteur fonctionne",0,"F"]];
+  await remplir(file);
+  let fb8 = await verifierActivite(8);
+  let res = (await page.locator("#pl_resultat").textContent()) || "";
+  ok("séance 3 · act. 6b : un planning tout à la file n'est pas validé, et la page dit pourquoi",
+     !/activité validée/.test(fb8) && /10 séances/.test(res) && /à la file/.test(res), res.slice(0, 120));
+  await remplir([["A","Définir le seuil d'inconfort",1,""],["B","Rédiger le cahier des charges",1,"A"],["C","Modéliser le boîtier",2,"B"],
+                 ["D","Imprimer le boîtier",3,"C"],["E","Écrire le programme d'alerte",2,"B"],["F","Câbler et assembler",1,"D, E"],
+                 ["G","Le capteur fonctionne",0,"F"]]);
+  fb8 = await verifierActivite(8);
+  res = (await page.locator("#pl_resultat").textContent()) || "";
+  ok("séance 3 · act. 6b : un planning avec des tâches en parallèle est validé, sa durée et son chemin sont calculés",
+     /activité validée/.test(fb8) && /8 séances/.test(res) && /A → B → C → D → F → G/.test(res) && /E \(\+3\)/.test(res), res.slice(0, 160));
+  await page.fill("#pl_att_E", "D");
+  ok("séance 3 · act. 6b : un planning changé après le calcul n'est plus validé (n°340)",
+     /recalcule/.test((await page.locator("#fb8").textContent()) || ""));
+  await page.fill("#pl_att_E", "B");
+  fb8 = await verifierActivite(8);
+  await page.fill("#pl_att_C", "Z");
+  fb8 = await verifierActivite(8);
+  res = (await page.locator("#pl_resultat").textContent()) || "";
+  ok("séance 3 · act. 6b : une contrainte vers une tâche absente est signalée", /n'est pas dans ta liste/.test(res), res.slice(0, 80));
+  await page.fill("#pl_att_C", "B");
+  await verifierActivite(8);
+
   await ouvrirSeanceDe(page, "#activite-7");
   fb = await verifierActivite(7);
   ok("séance 4 · act. 7 : refusée (🔒) tant qu'aucun des deux exercices croquis n'est réussi",
@@ -544,8 +583,8 @@ async function verifierActivite(n) {
   ok("séance 4 · act. 7 : l'exercice des représentations, rempli juste, est réussi", /Tout est juste/.test(justeRep), justeRep.slice(0, 60));
   fb = await verifierActivite(7);
   ok("séance 4 · act. 7 : validée une fois les deux exercices réussis", /activité validée/.test(fb), fb.slice(0, 60));
-  ok("séances 3 et 4 : le tableau de bord coche les activités 6 et 7",
-     (await page.locator("#tachesBandeau .tache.fait", { hasText: "Séance 3" }).count()) === 1
+  ok("séances 3 et 4 : le tableau de bord coche les activités 6, 6b et 7",
+     (await page.locator("#tachesBandeau .tache.fait", { hasText: "Séance 3" }).count()) === 2
        && (await page.locator("#tachesBandeau .tache.fait", { hasText: "Séance 4" }).count()) === 1);
   /* le positionnement du bilan, en boutons radio, doit survivre au rechargement */
   await page.check("#pos_c72_3");
@@ -563,10 +602,10 @@ async function verifierActivite(n) {
      captes.length === 0, captes.slice(0, 4).join(", ") || "aucun");
   await page.reload();
   await page.waitForTimeout(500);
-  /* activités 3, 6 et 7 validées plus haut (l'activité 3 reste acquise après l'ordre faux) */
+  /* activités 3, 6, 6b et 7 validées plus haut (l'activité 3 reste acquise après l'ordre faux) */
   const prog = (await page.locator("#progTxt").textContent()).trim();
-  ok("restauration : la progression est relue sans erreur (3 / " + CFG.activites + ")",
-     prog.startsWith("3 / " + CFG.activites + " "), prog);
+  ok("restauration : la progression est relue sans erreur (4 / " + CFG.activites + ")",
+     prog.startsWith("4 / " + CFG.activites + " "), prog);
   ok("restauration : le tableau de bord est reconstruit",
      (await page.locator("#tachesBandeau .tache").count()) === CFG.activites);
   const cochesFast = await page.locator("#fa_3e_e6 input:checked").count();

@@ -35,7 +35,6 @@
     small.source{color:#444}
   }
 </style>
-<style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- mode-mission v1 : début — un exercice à la fois ; source unique : _outils/mode_mission/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Mode mission v1 — un exercice à la fois. Source unique : _outils/mode_mission/ (poser.py).
@@ -721,7 +720,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1026,6 +1029,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1329,39 +1339,111 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <nav style="padding-top:12px"><a href="sequence_3e_C7_capteur-confort-ny.html">← Revenir à la séquence</a></nav>
 <header>
 <h1>📖 Lexique — 3e_C7.1</h1>
-<p class="sub ms-entete">1 mot des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
+<p class="sub ms-entete">27 mots de l'ouverture et des séances, puis 30 notions, tirées mot pour mot des QCM (questionnaires à choix multiples) du lot · imprimable · fonctionne hors ligne</p>
 </header>
 <main>
+<section id="ouverture">
+ <h2>🔄 Avant de commencer — les mots de base <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>OST</dt>
+  <dd>Abréviation de « objet ou système technique » : le mot du programme pour parler des deux à la fois. Ici, le capteur de confort de la salle de classe est un OST. <small class="source">Source : programme de technologie du cycle 4, BO n°9 du 29/02/2024, préambule : « les objets ou systèmes techniques (OST) » ; Eduscol STI, Guide d&#x27;accompagnement du programme de technologie, cycle 4, mai 2024, §3.3, p. 10</small></dd>
+  <dt>capteur de confort thermique</dt>
+  <dd>Il signale une salle trop chaude. En anglais : thermal comfort sensor. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>îlot de chaleur urbain</dt>
+  <dd>Un quartier plus chaud que la campagne. En anglais : urban heat island. <small class="source">Source : la séquence, « Avant de commencer » et situation de départ ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s1">
+ <h2>📚 Séance 1 — les mots de la séance <span class="compte">· 8 mots</span></h2>
+ <dl>
+  <dt>capteur</dt>
+  <dd>Élément qui mesure une grandeur (chaleur, fumée, lumière) et la transforme en un signal, souvent électrique, qu&#x27;une machine peut utiliser. <small class="source">Source : Larousse en ligne, « capteur » : « Organe qui élabore, à partir d&#x27;une grandeur physique, une autre grandeur physique » — https://www.larousse.fr/dictionnaires/francais/capteur</small></dd>
+  <dt>cas frontière</dt>
+  <dd>L&#x27;essai fait à la valeur exacte du seuil. En anglais : edge case. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>critère</dt>
+  <dd>Ce qui sert à comparer des solutions. En anglais : criterion. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>LED</dt>
+  <dd>Une petite lampe qui consomme peu. En anglais : light-emitting diode. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>résultat attendu</dt>
+  <dd>Ce qu&#x27;on doit voir, écrit avant. En anglais : expected result. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>seuil</dt>
+  <dd>La valeur qui sépare deux comportements. En anglais : threshold. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>simulation</dt>
+  <dd>Faire marcher un modèle, sur écran. <small class="source">Source : la séquence, séance 1 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>tension</dt>
+  <dd>Ce qui pousse le courant électrique dans un circuit. Elle se mesure en volts (V). <small class="source">Source : Larousse en ligne, « tension », nom féminin, sens 5 (électricité), synonyme : « différence de potentiel » — https://www.larousse.fr/dictionnaires/francais/tension/77330</small></dd>
+ </dl>
+</section>
 <section id="seance-s2">
- <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 1 mot</span></h2>
+ <h2>📚 Séance 2 — les mots de la séance <span class="compte">· 9 mots</span></h2>
  <dl>
   <dt>algorigramme</dt>
-  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. Ici : DÉBUT, mesurer la température, la question « T &gt; seuil ? », allumer ou éteindre la <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> d&#x27;alerte, puis la flèche qui remonte à la mesure. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dd>Un dessin qui montre, avec des formes et des flèches, l&#x27;ordre des étapes d&#x27;un algorithme : l&#x27;ovale (terminal) commence, le rectangle fait, le losange pose une question à deux sorties, OUI et NON. Ici : DÉBUT, mesurer la température, la question « T &gt; seuil ? », allumer ou éteindre la LED d&#x27;alerte, puis la flèche qui remonte à la mesure. <small class="source">Source : Grand dictionnaire terminologique (OQLF), « algorigramme », mathématiques : « Représentation graphique de la succession des opérations d&#x27;un algorithme. » — https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462372/algorigramme</small></dd>
+  <dt>algorithme</dt>
+  <dd>Une suite de règles à suivre, dans l&#x27;ordre, pour résoudre un problème. <small class="source">Source : Larousse en ligne, « algorithme » : « Ensemble de règles opératoires dont l&#x27;application permet de résoudre un problème » — https://www.larousse.fr/dictionnaires/francais/algorithme</small></dd>
+  <dt>boucle</dt>
+  <dd>La flèche qui fait recommencer la mesure. En anglais : loop. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>FAST</dt>
+  <dd>Le schéma qui relie les fonctions à leurs solutions. En anglais : Function Analysis System Technique. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>hypothèse</dt>
+  <dd>Une explication que tu proposes avant de savoir, et qu&#x27;il faudra vérifier. <small class="source">Source : Larousse en ligne, « hypothèse », sens 1 (proposition qui explique des faits) : « qui doit être soumise au contrôle de l&#x27;expérience » — https://www.larousse.fr/dictionnaires/francais/hypoth%C3%A8se</small></dd>
+  <dt>hystérésis</dt>
+  <dd>Deux seuils au lieu d&#x27;un : la LED s&#x27;allume à l&#x27;un et s&#x27;éteint à l&#x27;autre, ce qui l&#x27;empêche de clignoter. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>justifier</dt>
+  <dd>Donner la raison, preuve à l&#x27;appui. <small class="source">Source : Atelier des représentations « Le besoin » (4e), « Les mots de l&#x27;exercice » de « Le besoin évolue : de l&#x27;arrosoir au système connecté », repris dans l&#x27;activité 5</small></dd>
+  <dt>prévision</dt>
+  <dd>Ce qu&#x27;on annonce avant que ça arrive : une prévision n&#x27;est pas une mesure. <small class="source">Source : Larousse en ligne, « prévision », sens 2 — https://www.larousse.fr/dictionnaires/francais/pr%C3%A9vision/63880</small></dd>
+  <dt>test discriminant</dt>
+  <dd>Un essai dont le résultat change selon la cause de la panne : il départage deux causes possibles. En anglais : decisive test. <small class="source">Source : la séquence, séance 2 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s3">
+ <h2>📚 Séance 3 — les mots de la séance <span class="compte">· 4 mots</span></h2>
+ <dl>
+  <dt>alternative</dt>
+  <dd>Plusieurs solutions reliées par « ou ». <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>élaborer</dt>
+  <dd>Écrire soi-même les tâches et leur durée. En anglais : to work out. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>fonction d&#x27;usage</dt>
+  <dd>Le service que rend l&#x27;objet. En anglais : main function. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>fonction technique</dt>
+  <dd>Ce que l&#x27;objet doit faire. En anglais : technical function. <small class="source">Source : la séquence, séance 3 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+ </dl>
+</section>
+<section id="seance-s4">
+ <h2>📚 Séance 4 — les mots de la séance <span class="compte">· 3 mots</span></h2>
+ <dl>
+  <dt>modélisation 3D</dt>
+  <dd>La forme exacte, en volume. En anglais : 3D modelling. <small class="source">Source : la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
+  <dt>prototype</dt>
+  <dd>Le premier exemplaire d&#x27;un appareil, construit pour l&#x27;essayer avant d&#x27;en fabriquer d&#x27;autres. <small class="source">Source : Larousse en ligne, « prototype », sens 3 — https://www.larousse.fr/dictionnaires/francais/prototype/64610</small></dd>
+  <dt>variante</dt>
+  <dd>La même solution, avec un détail changé. En anglais : variant. <small class="source">Source : la séquence, séance 4 ; la synthèse élève du lot, « Les mots de la séquence »</small></dd>
  </dl>
 </section>
 <section>
  <h2>ELA <span class="compte">· 10 notions</span></h2>
  <dl>
+  <dt>Ce qu&#x27;une tâche attend</dt>
+  <dd>Une tâche commence quand tout ce qu&#x27;elle attend est fini : la plus tardive décide.</dd>
   <dt>Le chemin le plus long</dt>
   <dd>Le chemin le plus long commande la date de fin.</dd>
-  <dt>Une compétence numérique</dt>
-  <dd>Une compétence se formule par une action. Chez nous, on y ajoute la trace qui permet de la constater.</dd>
-  <dt>La coque du boîtier</dt>
-  <dd>Coque : désigner la face ouverte, donner l&#x27;épaisseur, laisser le logiciel évider.</dd>
   <dt>Deux solutions, deux critères</dt>
   <dd>Un seul critère donne un gagnant net. Le second critère montre ce que ce gain coûte.</dd>
   <dt>Élaborer un processus</dt>
   <dd>Élaborer, c&#x27;est écrire soi-même les tâches et leur durée : la page blanche est le sujet.</dd>
   <dt>Estimer une durée</dt>
   <dd>Estimer, écrire, comparer. C&#x27;est l&#x27;écart qui revient, pas l&#x27;écart d&#x27;une fois, qui enseigne.</dd>
+  <dt>La marge d&#x27;une tâche</dt>
+  <dd>La marge : le retard qu&#x27;une tâche peut prendre sans retarder la fin. Le chemin le plus long n&#x27;en a pas.</dd>
   <dt>Le nom du métier</dt>
   <dd>Signaler n&#x27;est pas corriger. Un objet qui agit devient responsable de ce qu&#x27;il déclenche.</dd>
   <dt>Le problème de Mme Reyes</dt>
   <dd>Un projet technique commence quand une observation sérieuse ne suffit plus à décider. Les chiffres viennent après — c&#x27;est lui qui les produit.</dd>
-  <dt>Le vrai point faible</dt>
-  <dd>L&#x27;eau entre par ce qu&#x27;on a ouvert : les traversées et les jonctions. Une paroi pleine n&#x27;est presque jamais le problème.</dd>
-  <dt>La vue en coupe</dt>
-  <dd>Ce qui est caché se vérifie en coupe : c&#x27;est le seul affichage sur lequel on peut mesurer.</dd>
+  <dt>La somme et la date de fin</dt>
+  <dd>La date de fin vient du chemin le plus long, pas de la somme des durées.</dd>
+  <dt>Une tâche ou un jalon</dt>
+  <dd>Une tâche a une durée. Un jalon est un état atteint : durée 0.</dd>
  </dl>
 </section>
 <section>

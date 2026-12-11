@@ -826,7 +826,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1131,6 +1135,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -1493,7 +1504,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Dans quel ordre écarter les moyens&nbsp;?</h2>
-  <p>Le support est une plaque de PMMA de 60 × 40&nbsp;mm et 3&nbsp;mm d'épaisseur. Sa fente de 20 × 3&nbsp;mm
+  <p>Le support est une plaque de <abbr class="sigle" title="polyméthacrylate de méthyle, le « plexiglas » : un plastique transparent et rigide" tabindex="0">PMMA</abbr> de 60 × 40&nbsp;mm et 3&nbsp;mm d'épaisseur. Sa fente de 20 × 3&nbsp;mm
   est tolérée à 0,3&nbsp;mm près, et il a deux perçages de 4&nbsp;mm&nbsp;:</p>
   <div class="chaine">
     <div class="ko"><b>✘ L'impression 3D</b>La plus polyvalente, mais elle n'imprime pas le PMMA.</div>
@@ -1530,7 +1541,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   fente. La longueur droite redevient 20&nbsp;mm. Un collège sans laser a deux chemins&nbsp;:</p>
   <div class="chaine">
     <div class="ok"><b>✔ Fraiser le PMMA</b>Les dégagements suffisent. Rien d'autre ne bouge&nbsp;: la sonde tient à 12&nbsp;cm de profondeur.</div>
-    <div class="ko"><b>✘ Imprimer en PETG ou en <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b>2&nbsp;h&nbsp;55 pour quatre supports. Et le PLA se déforme dès 55&nbsp;°C, au soleil.</div>
+    <div class="ko"><b>✘ Imprimer en <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr> ou en <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b>2&nbsp;h&nbsp;55 pour quatre supports. Et le PLA se déforme dès 55&nbsp;°C, au soleil.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>dessiner pour le procédé</b>, c'est tenir compte, dès le dessin, de ce que
   la machine sait faire. Tu changes le <b>dessin</b>, pas le <b>cahier des charges</b>.</p>

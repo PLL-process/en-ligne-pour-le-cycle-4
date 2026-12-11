@@ -97,7 +97,7 @@ details.vs .vs-note{padding:0 16px 10px;color:var(--sub);font-size:.85em}
 @media print{
 /* — impression : fond blanc, couleurs conservées (décision du 02/09/2026) — */
   .card p,.card span,.note{opacity:1!important}
-  #a0q1,#a0q2,#a1sol,#a1t1,#a1t2,#a1t3,#a1t4,#a2a1,#a2a2,#a2c1,#a2c2,#a2c3,#a2dec,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi2,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#idee0,#navharm,#prog,#progFill,#reinv,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
+  #a0q1,#a0q2,#a1p1,#a1p2,#a1p3,#a1sol,#a2a1,#a2a2,#a2c1,#a2c2,#a2c3,#a2dec,#a3o1,#a3o2,#a3o3,#a3o4,#a3o5,#be_1,#be_2,#be_3,#bilan1,#bilan2,#bilan3,#bilan4,#defi1,#defi2,#defi3,#eleveClasse,#eleveNom,#elevePrenom,#idee0,#navharm,#prog,#progFill,#reinv,.algostep,.badge,.btn,.card,.codebox,.correction,.etayage,.exo,.led,.progress-bar,.refs th,.simu,.tache,a,body{background:#fff!important;background-image:none!important;border-color:#999!important;box-shadow:none!important}
   .contrat18 b,.py-var,.vs summary{color:#047fa0!important}
   .correction summary,.py-str{color:#048827!important}
   #progTxt,.progress-label,.subtitle{color:#050f24!important}
@@ -1366,7 +1366,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1671,6 +1675,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2056,6 +2067,127 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
  #rgt-trajet [role=button] .rgt-forme{stroke-dasharray:6 4}
 }
 </style>
+<!-- infobulle-competences v1 : début — infobulle des étiquettes de compétence ; source unique : _outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.css (posée par poser.py). */
+.badge.code[data-comp]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+.badge.code[data-comp]:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+#infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
+  background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
+  padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
+#infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
+#infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
+#infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
+#infobulle-comp .ib-ligne{margin:0 0 6px}
+#infobulle-comp .ib-ligne:last-child{margin-bottom:0}
+#infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
+#infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
+@media print{#infobulle-comp{display:none!important}}
+</style>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C7.1":{"k":{"e":"La gestion de projet technique","l":"Connaissances","c":["Le diagramme de planification des tâches : notion de tâches, durée et contraintes entre tâches ;","Les étapes d’un projet, le rôle d’une revue de projet ;","L’écoconception. Connaissances des deux autres thèmes à remobiliser","Les différentes étapes du cycle de vie d’un OST ;","Les contraintes sociétales ;","L’incidence environnementale ;","Les piliers du développement durable."]},"t":"Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"5e_C8.3":{"k":{"e":"La validation des performances d’un OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les paramètres et les grandeurs mesurées, associés à un protocole ;","Les exigences, les contraintes issues des normes ou d’un cahier des charges."]},"t":"Vérifier le comportement et les performances d’un objet technique en suivant un protocole fourni.","n":"5e","p":"C8","pt":"Valider les solutions techniques par des simulations ou par des protocoles de tests","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]},"5e_C9.3":{"k":{"e":"La programmation des OST","l":"Connaissances des deux autres thèmes à remobiliser","c":["La modularité : sous-programme, fonction ;","La structuration d’un programme (organisation, modularité, commentaires)."]},"t":"Réaliser et mettre au point un programme simple commandant un OST.","n":"5e","p":"C9","pt":"Concevoir, écrire, tester et mettre au point un programme","th":3,"s":[["D1.3","Comprendre, s'exprimer en utilisant les langages mathématiques, scientifiques et informatiques"],["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]}}</script>
+<script>
+/* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
+   Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
+   (clavier) et au toucher — l'attribut `title` seul ne s'affiche ni au doigt ni sur Chrome de tablette. */
+(function(){
+  "use strict";
+  if (window.__infobulleComp) return;
+  window.__infobulleComp = true;
+  var src = document.getElementById("infobulle-comp-donnees");
+  var DONNEES = {};
+  try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
+  var pop = null, ouvert = null, epingle = null, delai = null;
+
+  function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
+
+  function fabriquer(){
+    pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    document.body.appendChild(pop);
+  }
+  function remplir(code, d, texte){
+    pop.textContent = "";
+    pop.appendChild(el("p", "ib-tete", code + " · niveau " + d.n + " · thème " + d.th));
+    pop.appendChild(el("p", "ib-comp", texte));
+    pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
+    if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
+    pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
+  }
+  function placer(b){
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var x = Math.max(12, Math.min(r.left, vw - w - 12));
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
+    pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+  }
+  function montrer(b){
+    if (!pop) fabriquer();
+    var code = b.getAttribute("data-comp"), d = DONNEES[code];
+    if (!d) return;
+    remplir(code, d, b.getAttribute("data-comp-texte") || d.t);
+    pop.classList.add("ib-ouverte");
+    ouvert = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "infobulle-comp");
+    placer(b);
+  }
+  function cacher(){
+    if (!pop || !ouvert) return;
+    pop.classList.remove("ib-ouverte");
+    ouvert.setAttribute("aria-expanded", "false"); ouvert.removeAttribute("aria-describedby");
+    ouvert = null; epingle = null;
+  }
+
+  function brancher(b){
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
+    b.setAttribute("data-comp", code);
+    if (m) b.setAttribute("data-comp-texte", m[1]);
+    if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
+    b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
+    b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
+    b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
+    b.addEventListener("blur", function(){ if (!epingle) cacher(); });
+    b.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (epingle === b) { cacher(); return; }
+      cacher(); montrer(b); epingle = b;
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); }
+    });
+  }
+  function init(){
+    [].slice.call(document.querySelectorAll(".badge.code")).forEach(brancher);
+    document.addEventListener("click", function(e){ if (ouvert && !(pop && pop.contains(e.target))) cacher(); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") cacher(); });
+    window.addEventListener("scroll", function(){ if (ouvert) { if (epingle) placer(ouvert); else cacher(); } }, {passive: true});
+    window.addEventListener("resize", function(){ if (ouvert) placer(ouvert); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- infobulle-competences v1 : fin -->
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_5e_C7_mini-projet.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.1.html">📖 Lexique</a></nav>
@@ -2088,7 +2220,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
 
-<div class="badges"><span class="badge">5e</span><span class="badge">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span><span class="badge" title="Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.">5e_C7.1</span><span class="badge" title="Vérifier le comportement et les performances d'un objet technique en suivant un protocole fourni.">5e_C8.3</span><span class="badge" title="Réaliser et mettre au point un programme simple commandant un OST.">5e_C9.3</span><span class="badge" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D2 · D3 · D4 · D5</span><span class="badge" title="Ancrage : New York — hall d'une middle school.">New York</span><span class="badge" title="Durée : 3 séances de 55 min sur cette page — 110 min d'activités annoncées (le mini-projet complet se déroule sur 6 séances, atelier et réalisation compris).">⏱ 3 séances de 55 min</span></div>
+<div class="badges"><span class="badge">5e</span><span class="badge">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span><span class="badge code" title="Suivre un processus de conception et de réalisation dans une durée, avec des tâches identifiées.">5e_C7.1</span><span class="badge code" title="Vérifier le comportement et les performances d'un objet technique en suivant un protocole fourni.">5e_C8.3</span><span class="badge code" title="Réaliser et mettre au point un programme simple commandant un OST.">5e_C9.3</span><span class="badge" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D2 · D3 · D4 · D5</span><span class="badge" title="Ancrage : New York — hall d'une middle school.">New York</span><span class="badge" title="Durée : 3 séances de 55 min sur cette page — 110 min d'activités annoncées (le mini-projet complet se déroule sur 6 séances, atelier et réalisation compris).">⏱ 3 séances de 55 min</span></div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2100,7 +2232,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     <br>Écrire et tester un programme simple.</li>
     <li><b>✅ Comment réussir</b>
     <br>Écris le résultat attendu avant le test, jamais après.
-    <br>La <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> n'est pas un capteur&nbsp;: elle affiche, elle ne détecte rien.
+    <br>La <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> (en français, DEL&nbsp;: diode électroluminescente) n'est pas un capteur&nbsp;: elle affiche, elle ne détecte rien.
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
@@ -2114,10 +2246,6 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <tr><td><b>5e_C8.3</b></td><td>Vérifier le comportement et les performances d'un objet technique en suivant un protocole fourni.</td></tr>
 <tr><td><b>5e_C9.3</b></td><td>Réaliser et mettre au point un programme simple commandant un <abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr>.</td></tr>
 </table>
-<p style="opacity:.85;font-size:.93em">Cette séquence annonçait auparavant «&nbsp;C7 · C8 · C9&nbsp;»,
-c'est-à-dire <b>douze</b> compétences pour en servir trois. <br>Elle n'en revendique plus que ce qu'elle
-produit&nbsp;: le choix d'un matériau, l'assemblage d'un prototype ou la modification d'un programme
-fourni relèvent d'autres codes, qui restent à créer.</p>
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>5e_C7.1</code> · <code>5e_C8.3</code> · <code>5e_C9.3</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel.</p>
 </div>
 </details>
@@ -2183,9 +2311,9 @@ modification.</p>
 </fieldset>
   <fieldset class="qcm-groupe" id="be_2" data-melange="1">
   <legend>2. Que fait-on pour savoir si un objet fonctionne ?</legend>
-  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__2" value="le regarde et on devine" data-pourquoi="Deviner ne prouve rien : deux personnes pourraient deviner deux choses différentes. Il faut un essai qu'on peut refaire."><label for="be_2__2">le regarde et on devine</label></div>
-  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__3" value="demande au professeur" data-pourquoi="Le professeur peut t'aider, mais la preuve vient d'un essai que tout le monde peut refaire, en suivant les mêmes étapes."><label for="be_2__3">demande au professeur</label></div>
-  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__1" value="l&#x27;essaie en suivant un protocole écrit"><label for="be_2__1">l'essaie en suivant un protocole écrit</label></div>
+  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__2" value="on le regarde et on devine" data-pourquoi="Deviner ne prouve rien : deux personnes pourraient deviner deux choses différentes. Il faut un essai qu'on peut refaire."><label for="be_2__2">on le regarde et on devine</label></div>
+  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__3" value="on demande au professeur" data-pourquoi="Le professeur peut t'aider, mais la preuve vient d'un essai que tout le monde peut refaire, en suivant les mêmes étapes."><label for="be_2__3">on demande au professeur</label></div>
+  <div class="qcm-option"><input type="radio" name="be_2" id="be_2__1" value="on l&#x27;essaie en suivant un protocole écrit"><label for="be_2__1">on l'essaie en suivant un protocole écrit</label></div>
   <div class="qcm-option"><input type="radio" name="be_2" id="be_2__4" value="je ne sais pas encore"><label for="be_2__4">je ne sais pas encore</label></div>
 </fieldset>
   <fieldset class="qcm-groupe" id="be_3" data-melange="1">
@@ -2205,9 +2333,9 @@ modification.</p>
     <br>✘ «&nbsp;une mode&nbsp;»&nbsp;: Une mode passe. Un objet technique existe parce que quelqu'un a un problème à résoudre.
     <br>✘ «&nbsp;une envie de faire joli&nbsp;»&nbsp;: L'aspect compte, mais il vient après. D'abord, l'objet doit rendre un service à quelqu'un.</li>
     <li><b>2. Que fait-on pour savoir si un objet fonctionne ?</b>
-    <br>✅ <b>l'essaie en suivant un protocole écrit</b>
-    <br>✘ «&nbsp;le regarde et on devine&nbsp;»&nbsp;: Deviner ne prouve rien : deux personnes pourraient deviner deux choses différentes. Il faut un essai qu'on peut refaire.
-    <br>✘ «&nbsp;demande au professeur&nbsp;»&nbsp;: Le professeur peut t'aider, mais la preuve vient d'un essai que tout le monde peut refaire, en suivant les mêmes étapes.</li>
+    <br>✅ <b>on l'essaie en suivant un protocole écrit</b>
+    <br>✘ «&nbsp;on le regarde et on devine&nbsp;»&nbsp;: Deviner ne prouve rien : deux personnes pourraient deviner deux choses différentes. Il faut un essai qu'on peut refaire.
+    <br>✘ «&nbsp;on demande au professeur&nbsp;»&nbsp;: Le professeur peut t'aider, mais la preuve vient d'un essai que tout le monde peut refaire, en suivant les mêmes étapes.</li>
     <li><b>3. « SI la case est occupée ALORS voyant rouge » : qu'est-ce que cette phrase ?</b>
     <br>✅ <b>une condition — elle décide entre deux cas</b>
     <br>✘ «&nbsp;un calcul&nbsp;»&nbsp;: Cette phrase ne calcule rien : elle choisit quoi faire selon que la case est occupée ou non.
@@ -2303,14 +2431,39 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </section>
 
 <section class="card" id="act1">
-<h2>🔧 Activité 1 — Imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
+<h2>🔧 Activité 1 — Suivre le planning, puis imaginer <span style="font-size:.72em;opacity:.85">(5e_C7.1)</span> <span class="chrono">⏱ ~30 min</span></h2>
 <div class="exo">
-<h4 aria-level="3">1a — Ton planning de projet</h4><p>Le planning couvre plusieurs séances, pas seulement l’heure d’aujourd’hui. Indique les tâches dans l’ordre où elles rendent le prototype possible.</p>
-<table class="refs"><tr><th>#</th><th>Tâche</th><th>min</th></tr>
-<tr><td>1</td><td><input id="a1t1" placeholder="Besoin" aria-label="Tâche 1 du planning"></td><td>20</td></tr>
-<tr><td>2</td><td><input id="a1t2" placeholder="2 solutions" aria-label="Tâche 2 du planning"></td><td>25</td></tr>
-<tr><td>3</td><td><input id="a1t3" placeholder="Matériau" aria-label="Tâche 3 du planning"></td><td>20</td></tr>
-<tr><td>4</td><td><input id="a1t4" placeholder="Prototype" aria-label="Tâche 4 du planning"></td><td>40</td></tr></table>
+<h4 aria-level="3">1a — Suivre le planning du projet</h4><p>Le planning de l'indicateur est <b>déjà fait</b>&nbsp;: en 5e, tu ne le construis pas, tu le <b>suis</b>. <br>Une ligne par tâche&nbsp;: sa durée en séances, la tâche qu'elle attend, et la séance où elle est prévue.</p>
+<div class="tablewrap"><table class="refs" id="a1planning"><tr><th>Tâche</th><th>Attend</th><th>Prévue</th></tr>
+<tr data-tache="A"><td><b>A</b>&nbsp;· Observer le hall aux heures de pointe et noter ce qui traîne <i>(1&nbsp;séance)</i></td><td>—</td><td>séance 1</td></tr>
+<tr data-tache="B"><td><b>B</b>&nbsp;· Choisir ce que l'indicateur doit signaler <i>(1&nbsp;séance)</i></td><td>A</td><td>séance 2</td></tr>
+<tr data-tache="C"><td><b>C</b>&nbsp;· Dessiner le support à fabriquer <i>(2&nbsp;séances)</i></td><td>B</td><td>séances 3 à 4</td></tr>
+<tr data-tache="D"><td><b>D</b>&nbsp;· Choisir le matériau du support <i>(1&nbsp;séance)</i></td><td>B</td><td>séance 3</td></tr>
+<tr data-tache="E"><td><b>E</b>&nbsp;· Fabriquer le support <i>(2&nbsp;séances)</i></td><td>C, D</td><td>séances 5 à 6</td></tr>
+<tr data-tache="F"><td><b>F</b>&nbsp;· Installer l'indicateur dans le hall <i>(1&nbsp;séance)</i></td><td>E</td><td>séance 7</td></tr>
+<tr data-tache="G"><td><b>G</b>&nbsp;· L'indicateur est en service ◆&nbsp;jalon</td><td>F</td><td>fin de la séance 7</td></tr>
+</table></div>
+<p style="font-size:.88em">◆ jalon&nbsp;: un point de contrôle, il ne dure pas. Ce planning est aussi celui de l'atelier de planification.</p>
+<fieldset class="qcm-groupe" id="a1p1" data-melange="1">
+  <legend>Q1 — Nous sommes à la séance 3. Sur quelles tâches l'équipe travaille-t-elle aujourd'hui&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__1" value="C et D"><label for="a1p1__1">C et D</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__2" value="C seulement" data-pourquoi="D attend B, comme C : elle peut commencer en même temps. Relis la colonne « Prévue »."><label for="a1p1__2">C seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__3" value="D seulement" data-pourquoi="C est prévue aux séances 3 à 4 : elle commence aujourd'hui, elle aussi."><label for="a1p1__3">D seulement</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p1" id="a1p1__4" value="E" data-pourquoi="E attend C et D : elle ne peut pas commencer avant qu'elles soient finies."><label for="a1p1__4">E</label></div>
+</fieldset>
+<fieldset class="qcm-groupe" id="a1p2" data-melange="1">
+  <legend>Q2 — À la fin de la séance 6, la tâche E (fabriquer le support) n'est pas finie&nbsp;: il faut une séance de plus. Que devient la mise en service G&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__1" value="elle recule d&#x27;une séance"><label for="a1p2__1">elle recule d'une séance</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__2" value="elle ne bouge pas" data-pourquoi="F attend E, et G attend F : rien ne peut avancer à la place de E. Suis la colonne « Attend »."><label for="a1p2__2">elle ne bouge pas</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p2" id="a1p2__3" value="elle recule de deux séances" data-pourquoi="Une séance de retard sur E décale F d'une séance, puis G d'une séance : pas plus."><label for="a1p2__3">elle recule de deux séances</label></div>
+</fieldset>
+<fieldset class="qcm-groupe" id="a1p3" data-melange="1">
+  <legend>Q3 — Quelle tâche peut prendre une séance de retard <b>sans</b> décaler la mise en service&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__1" value="D"><label for="a1p3__1">D</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__2" value="C" data-pourquoi="E attend C : un retard sur C décale E, puis F et G."><label for="a1p3__2">C</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__3" value="E" data-pourquoi="F attend E : un retard sur E décale F, puis G."><label for="a1p3__3">E</label></div>
+  <div class="qcm-option"><input type="radio" name="a1p3" id="a1p3__4" value="F" data-pourquoi="G attend F : un retard sur F décale G tout de suite."><label for="a1p3__4">F</label></div>
+</fieldset>
 <h4 aria-level="3" style="margin-top:12px">1b — Tes deux solutions et ton choix</h4><p>Décris ce que chaque solution détecte. Compare-les avec le <strong>même critère</strong> (prix, solidité ou facilité d’installation). Indique ensuite ce qu’il resterait à vérifier sur la solution choisie.</p>
 <label for="a1sol">✍ Deux solutions vraiment différentes, puis ton choix justifié :</label>
 <textarea rows="3" id="a1sol" placeholder="Solution A… / Solution B… / Je choisis… parce que…" aria-label="Mes deux solutions et mon choix"></textarea>
@@ -2327,7 +2480,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </details>
 <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
 <p class="feedback" id="fb1" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div><p>Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
+<details class="correction"><summary>📖 Correction complète</summary><div><p><b>1a.</b> <b>Q1 — C et D.</b> Toutes deux n'attendent que B, finie à la séance 2&nbsp;: elles commencent ensemble, à la séance 3. <br><b>Q2 — La mise en service recule d'une séance.</b> F attend E, et G attend F&nbsp;: le retard de E passe à F, puis à G. <br><b>Q3 — D.</b> E attend C <b>et</b> D. C finit à la séance 4, D à la séance 3&nbsp;: D peut finir une séance plus tard sans que E commence plus tard. C'est sa <b>marge</b>. <br>Suivre un planning, c'est savoir à chaque séance ce qui est fini, ce qui est en retard, et <b>ce que ce retard décale</b>.</p><p><b>1b.</b> Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Par exemple, pour comparer la facilité d’installation, je choisis le bouton si le sac appuie bien toujours au même endroit. Je dois encore essayer avec un sac léger, puis avec un sac posé sur le côté. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
 </div>
 </section>
@@ -2420,8 +2573,8 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </fieldset><div class="rang-trace" id="rangTraceRetrait">Observé : pas encore testé.</div><span class="retour-case" id="a2c2-retour"></span></td></tr>
 <tr><td data-col="Test">Visible à 3 m</td><td data-col="Attendu">Oui (<abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> assez brillante)</td><td data-col="Le simulateur confirme-t-il ?" class="case-menu"><fieldset class="qcm-groupe" id="a2c3" aria-describedby="a2c3-retour">
   <legend class="visually-hidden">Ligne 3, visible à 3 mètres — peux-tu vérifier le critère ?</legend>
-  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__1" value="Oui"><label for="a2c3__1">Oui</label></div>
-  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non"><label for="a2c3__2">Non, le voyant a échoué</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__1" value="Oui" data-pourquoi="L’écran ne reproduit ni la distance ni l’éclairage du hall. Il faut observer le vrai voyant à trois mètres."><label for="a2c3__1">Oui</label></div>
+  <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__2" value="Non" data-pourquoi="Non vérifié ne veut pas dire non conforme. Le banc n’a pas mesuré la visibilité réelle."><label for="a2c3__2">Non, le voyant a échoué</label></div>
   <div class="qcm-option"><input type="radio" name="a2c3" id="a2c3__3" value="Non vérifiable ici"><label for="a2c3__3">Non vérifiable ici</label></div>
 </fieldset><span class="retour-case" id="a2c3-retour"></span></td></tr>
 </tbody>
@@ -2912,14 +3065,14 @@ ailleurs.</p>
 
 <section class="card">
 <h2>📅 Le diagramme de planification des tâches — atelier commun</h2>
-<p>Le programme demande, en 5e, de <b>SUIVRE</b> un processus de réalisation d'un objet avec des tâches identifiées. <br>Avant de lancer la fabrication, tu reçois le planning du projet déjà fait. <br>Ton travail : le <b>suivre</b> — savoir à chaque séance ce qui est fini, ce qui est en retard, et ce que ce retard décale.</p>
-<p>Cet atelier est <b>partagé par les trois niveaux</b> : il se place au lancement du projet, dure une séance, et se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
+<p>Le programme demande, en 5e, de <b>suivre</b> un processus de conception et de réalisation dans une durée, avec des tâches identifiées. <br>Tu as commencé à l'activité 1a&nbsp;: le planning de l'indicateur, déjà fait, que tu as suivi. <br>L'atelier le prolonge&nbsp;: tu mets ce planning à plat en bandes de papier, puis tu le suis séance après séance — ce qui est fini, ce qui est en retard, et ce que ce retard décale.</p>
+<p>Il dure <b>une séance</b>, à placer <b>après la séance 1</b>, avant de fabriquer le support. Il se fait aussi bien avec des bandes de papier qu'avec le logiciel.</p>
 <p><a class="btn" href="../../atelier-planification/atelier_5e_C7.1_planification_taches.html">📅 Ouvrir l'atelier de planification (parcours 5e)</a></p>
 </section>
 
 <section class="card" style="text-align:center">
 <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
-<p>30 questions — imaginer, valider, écrire la règle SI. <b>7 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
+<p>30 questions — imaginer, valider, écrire la règle SI. <b>8 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
 <a class="btn" href="qcm_5e_C7_mini-projet.html">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
 
@@ -3166,8 +3319,8 @@ const par = {s: []};
 const CHECKS = {
   0(){ let s = 0; s += sv("a0q1","rouge"); s += sv("a0q2","Le bouton qu'on presse");
     return {score: s, total: 2, exp: !!window.__exp.sim, expMsg: "Pose et enlève d'abord le sac (deux allers-retours complets) — c'est l'expérience qui fait foi."}; },
-  1(){ let s = 0; s += pres("a1t1", 5); s += pres("a1t2", 5); s += pres("a1t3", 5); s += pres("a1t4", 5); s += pres("a1sol", 30);
-    return {score: s, total: 5, exp: true, trace: true}; },
+  1(){ let s = 0; s += sv("a1p1","C et D"); s += sv("a1p2","elle recule d'une séance"); s += sv("a1p3","D"); s += pres("a1sol", 30);
+    return {score: s, total: 4, exp: true, trace: true}; },
   2(){ let s = 0; s += sv("a2a1","LED rouge"); s += sv("a2a2","LED verte"); s += sv("a2c1","Oui"); s += sv("a2c2","Oui"); s += sv("a2c3","Non vérifiable ici"); s += sv("a2dec","Validation incomplète");
     retoursGrille();
     return {score: s, total: 6, exp: rangPreuves(), expMsg: "Enregistre un essai avec sac et un essai sans sac, après avoir choisi l’attendu de chaque ligne."}; },
@@ -3180,7 +3333,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
   const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
-  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Trace déposée : 5 éléments renseignés. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
+  if(ratio === 1){ fb.textContent = r.trace ? "✍️ Planning bien suivi, et tes solutions sont déposées. Le site ne juge pas la qualité de tes idées. Avant de poursuivre, vérifie que tes solutions sont différentes et que tu les compares avec le même critère." : "🎉 Bravo — activité validée ✔ " + r.score + "/" + r.total + " ! Ouvre la correction pour comparer avec la version du technicien."; fb.className = "feedback show ok";
     if(!par.s.includes(n)){ par.s.push(n); } updateProg(); }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — il y a du très bon ! Les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }
   else { fb.textContent = "🔴 " + r.score + "/" + r.total + " — pas de panique : complète ta réponse (la correction reste à portée), et re-vérifie quand tu veux."; fb.className = "feedback show ko"; }
@@ -3245,7 +3398,7 @@ function updateProg(){
 if($("btnBillet")) $("btnBillet").addEventListener("click", () => {
   const bon = [
     $("be_1").value.startsWith("un besoin"),
-    $("be_2").value.startsWith("l'essaie en suivant"),
+    $("be_2").value.startsWith("on l'essaie en suivant"),
     $("be_3").value.startsWith("une condition")
   ];
   const ok = bon.filter(Boolean).length;

@@ -16,7 +16,11 @@
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
      juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
      fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
-     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché ;
+                                                             · un bouton fermé répond quand on le touche : il dit
+                                                               pourquoi, et montre quoi faire (Pascal, 10/12/2026 :
+                                                               « les boutons ne fonctionnent pas », sur un essai
+                                                               terminé et repris d'une visite d'avant). */
 (function () {
   "use strict";
   if (window.EssaiPredit) return;
@@ -37,7 +41,7 @@
     racine.classList.add("ep-actif");
     var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
-    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false, repris = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
 
     // ── le panneau ──
@@ -57,6 +61,27 @@
     var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
     var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
     var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    // un bouton fermé ne l'est jamais en silence : aria-disabled le garde touchable, et le toucher dit pourquoi
+    function fermer(b, oui) { if (oui) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); }
+    function ferme(b) { return b.disabled || b.getAttribute("aria-disabled") === "true"; }
+    var attireur = null;
+    function attirer(cible) {
+      [choixBox, bZero, bSuiv].forEach(function (c) { c.classList.remove("ep-attire"); });
+      if (!cible || cible.hidden) return;
+      void cible.offsetWidth; cible.classList.add("ep-attire");
+      try { cible.scrollIntoView({block: "nearest"}); } catch (e) {}
+      clearTimeout(attireur); attireur = setTimeout(function () { cible.classList.remove("ep-attire"); }, 1600);
+    }
+    function pourquoiFerme() {
+      var e = essais[i], x = etat[i];
+      if (enCours) return ["L'essai se joue : attends sa fin.", null];
+      if (x.f && i < N - 1) return ["Cet essai est fait : ta prévision y reste, à côté de ce qui s'est passé. Continue avec « Essai suivant › ».", bSuiv];
+      if (x.f) return ["Les essais sont faits : tes prévisions restent dans le journal. Pour tout rejouer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      if (e.question && x.p === null) return ["Choisis d'abord ta prévision, juste au-dessus : l'essai s'ouvre ensuite.", choixBox];
+      if (k >= 0) return ["Ta prévision est figée depuis le premier pas : on la compare à ce qui se passe. Pour en changer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      return ["", null];
+    }
+    function expliquer() { var r = pourquoiFerme(); if (r[0]) dit.textContent = r[0]; attirer(r[1]); }
     var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
     var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
     journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
@@ -127,6 +152,7 @@
       for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
       i = 0; while (i < N - 1 && etat[i].f) i++;
       k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      repris = etat.some(function (x) { return x.f || x.p !== null; });
       return true;
     }
 
@@ -161,14 +187,14 @@
       choixBox.innerHTML = "";
       (e.choix || []).forEach(function (c, j) {
         var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
-        if (demarre) b.disabled = true;
-        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+        fermer(b, demarre || enCours);
+        b.addEventListener("click", function () { if (ferme(b) || k >= 0 || etat[i].f || enCours) { expliquer(); return; } touche = true; repris = false; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
       });
       var bloque = !!e.question && x.p === null;
       var fini = x.f;
-      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      fermer(bPas, bloque || fini || enCours || !!e.jouer);
       bPas.hidden = !!e.jouer;
-      bTout.disabled = bloque || fini;
+      fermer(bTout, bloque || fini || (enCours && !!e.jouer));
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
@@ -194,7 +220,14 @@
         if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
       }
     }
-    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); annoncerReprise(); }
+    // repris d'une visite d'avant : le dire, sinon un essai terminé ressemble à des boutons en panne
+    function annoncerReprise() {
+      if (!repris || touche || enCours) return;
+      var faits = etat.filter(function (x) { return x.f; }).length;
+      dit.textContent = "Tu reprends où tu t'étais arrêté·e : " + faits + " essai" + (faits > 1 ? "s" : "") + " fait" + (faits > 1 ? "s" : "") + " sur " + N + "."
+        + (faits === N ? " Pour tout rejouer, touche deux fois « ↺ Tout recommencer »." : "");
+    }
 
     // ── les gestes ──
     function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
@@ -214,13 +247,13 @@
       if (etat[i].f) return;
       if (e.jouer) {
         if (enCours) return;
-        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
-        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        enCours = true; touche = true; fermer(bTout, true); bTout.textContent = "… essai en cours";
+        fermer(bZero, true); choixBox.querySelectorAll("button").forEach(function (b) { fermer(b, true); });
+        e.jouer(ctx, function () { fermer(bZero, false); k = etapesDe(i).length - 1; finir(); });
         return;
       }
       if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
-      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      enCours = true; bTout.textContent = "⏸ Pause"; fermer(bPas, true);
       (function boucle() {
         unPas();
         if (etat[i].f) { enCours = false; tout(); return; }
@@ -233,16 +266,16 @@
     }
     var arme = null;
     function zero() {
-      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      if (!arme) { bZero.textContent = "↺ Sûr ? Touche encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
       clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
       arreter(); enCours = false;
       etat.forEach(function (x) { x.p = null; x.f = false; });
-      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+      i = 0; k = -1; repris = false; ecrire(); if (o.zero) o.zero(ctx); tout();
     }
-    bPas.addEventListener("click", function () { arreter(); unPas(); });
-    bTout.addEventListener("click", jouer);
+    bPas.addEventListener("click", function () { if (ferme(bPas)) { expliquer(); return; } arreter(); unPas(); });
+    bTout.addEventListener("click", function () { if (ferme(bTout) && !(enCours && !essais[i].jouer)) { expliquer(); return; } jouer(); });
     bSuiv.addEventListener("click", suivant);
-    bZero.addEventListener("click", zero);
+    bZero.addEventListener("click", function () { if (ferme(bZero)) { expliquer(); return; } zero(); });
 
     var ctx = {
       racine: racine, scene: racine.querySelector(".ep-scene"),
