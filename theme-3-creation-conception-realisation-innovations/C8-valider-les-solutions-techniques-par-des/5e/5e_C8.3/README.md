@@ -9,10 +9,9 @@ l'applique et relève. Ce code est travaillé dans le **mini-projet d'objet de 5
 ➡ **[Ouvrir la séquence](../../../C7-imaginer-concevoir-et-realiser-une-ou-des/5e/5e_C7.1/sequence_5e_C7_mini-projet-objet.html)**
 (dossier [`5e_C7.1`](../../../C7-imaginer-concevoir-et-realiser-une-ou-des/5e/5e_C7.1/))
 
-La mutualisation est déjà documentée pour le code voisin dans
-[`5e_C8.1`](../5e_C8.1/README.md), qui pointe vers la même séquence : en 5ᵉ, valider
-n'est pas une séance à part, c'est le dernier geste du mini-projet — on a fabriqué,
-on éprouve.
+En 5ᵉ, vérifier n'est pas une séance à part : c'est le dernier geste du mini-projet — on a
+fabriqué, on éprouve. Les codes voisins ont leur propre lot : [`5e_C8.1`](../5e_C8.1/README.md)
+(la patère du hall, la simulation) et [`5e_C8.2`](../5e_C8.2/README.md) (le banc d'essai).
 
 ---
 

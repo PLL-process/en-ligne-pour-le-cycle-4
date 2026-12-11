@@ -164,7 +164,8 @@ details.vs .vs-note{padding:0 16px 10px;color:#9bbefc;font-size:.85em}
 @media(max-width:680px){.mem-wrap{grid-template-columns:1fr}}
 /* le positionnement du bilan : les pastilles se détachent du texte, et celle qu'on choisit se voit (12/11/2026 — elles n'avaient aucun style à l'écran) */
 .ae-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--border);padding:8px 0;flex-wrap:wrap}
-.ae-btns{display:flex;gap:6px}
+.ae-btns{display:flex;gap:6px;flex-wrap:wrap}
+.ae-mot{font-size:.85em}
 .ae-b{background:var(--input-bg);border:1px solid var(--input-bd);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--text)}
 .ae-b.sel{background:var(--btn);border-color:var(--hl);box-shadow:0 0 0 2px var(--hl)}
 .mem-code{background:#08132c;border:1px solid #274a8a;border-radius:10px;padding:10px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.95em}
@@ -478,11 +479,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      page. Mesuré le 14/11/2026 ; retirées.) */
   /* « Je me positionne » en pastilles : les pastilles sont des boutons, que la fiche retire ; sur la feuille, des cases
      (la pastille choisie à l'écran est déjà cochée) */
-  html body .ae-row::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
-  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ pas encore    ☒ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ pas encore    ☐ avec aide    ☒ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☒ je peux l\'expliquer'}
+  html body .ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
 }
 </style>
 <script>
@@ -2288,7 +2289,7 @@ body.ms details.epingle{display:none!important}
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C9.1.html">📖 Lexique</a></nav>
 <main id="principal">
 <h1>Thème 3 · New York — 5e · Atelier : La boîte étiquetée</h1>
-<p class="subtitle">Le compteur du Cyclone, le grand-huit centenaire de Coney Island, affiche n'importe quoi — apprends à lire un programme comme un technicien</p>
+<p class="subtitle">Le compteur du Cyclone, le grand-huit presque centenaire de Coney Island, affiche n'importe quoi — apprends à lire un programme comme un technicien</p>
 
 <style>
   .gestes-outil{border:1px solid var(--border,#2a3550);border-left:4px solid #ffb300;
@@ -2356,7 +2357,7 @@ body.ms details.epingle{display:none!important}
     <tr><th>Code</th><th>Je serai capable de…</th><th>Où, dans cet atelier</th></tr>
     <tr><td><b>5e_C9.1</b></td><td>Analyser un programme simple fourni et tester s'il répond au besoin ou au problème posé.</td><td>Activités 1 à 4</td></tr>
     <tr><td><b>5e_C9.2</b></td><td>Modifier un programme fourni pour répondre au besoin ou à un problème posé.</td><td>Activité 5 ①</td></tr>
-    <tr><td><b>5e_C9.3</b></td><td>Réaliser et mettre au point un programme simple commandant un OST (objet ou système technique).</td><td>Activité 5 ②</td></tr>
+    <tr><td><b>5e_C9.3</b></td><td>Réaliser et mettre au point un programme simple commandant un OST (objet ou système technique).</td><td>Activité 5 ② et ③</td></tr>
   </table>
   
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>5e_C9.1</code> · <code>5e_C9.2</code> · <code>5e_C9.3</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel.</p>
@@ -3153,7 +3154,7 @@ annee = 2026
     </details>
   </div>
   <div class="auto-eval">
-    <p><b>🚦 Je me positionne</b> (🔴 pas encore · 🟡 avec aide · 🟢 seul·e · ⭐ je peux l'expliquer) :</p>
+    <p><b>🚦 Je me positionne.</b> <br>Les quatre niveaux sont ceux du livret scolaire : <br>🔴 maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise. <br>Aucun n'est une note.</p>
     <div class="ae-row"><span>📦 Je sais suivre les boîtes d'un programme avec la table de suivi</span><span class="ae-btns" data-k="BOI"></span></div>
     <div class="ae-row"><span>🔎 Je sais tester un programme fourni et dire s'il répond au besoin</span><span class="ae-btns" data-k="LIR"></span></div>
     <div class="ae-row"><span>🔧 Je sais modifier la bonne ligne et régler avec un banc de tests</span><span class="ae-btns" data-k="MOD"></span></div>
@@ -3171,7 +3172,7 @@ annee = 2026
 
 <section class="card" id="entrainement">
   <h2>🧠 Prêt·e à t'entraîner ?</h2>
-  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>3 illustrées</b>), en 3 familles —
+  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>8 illustrées</b>), en 3 familles —
   la boîte, lire et tester, modifier et régler. <br>Corrections détaillées qui expliquent chaque piège,
   sauvegarde automatique.</p>
   <a class="btn qcm" href="qcm_5e_C9.1-C9.3_boite_etiquetee.html">🧠 M'entraîner avec le QCM (30 questions)</a>
@@ -3234,10 +3235,14 @@ function appliqueSeance(idPanneau){
   // après le reste du script (les autres écouteurs des onglets sont alors branchés)
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", ouvrirSeanceDeLAncre); else setTimeout(ouvrirSeanceDeLAncre, 0);
 }
+/* les quatre niveaux du livret scolaire, comme dans les autres lots (audit du 10/12/2026) : chaque pastille porte son mot,
+   le groupe est nommé, le choix est annoncé (aria-pressed) ; la valeur gardée reste la pastille seule (data-v). */
 document.querySelectorAll(".ae-btns").forEach(w => {
-  ["🔴","🟡","🟢","⭐"].forEach(e => {
-    const b = document.createElement("button"); b.type="button"; b.textContent=e; b.className="ae-b";
-    b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); save();});
+  w.setAttribute("role", "group"); w.setAttribute("aria-label", "Je me positionne : " + ((w.previousElementSibling || {}).textContent || "").trim());
+  [["🔴","insuffisante"],["🟡","fragile"],["🟢","satisfaisante"],["⭐","très bonne"]].forEach(([e, mot]) => {
+    const b = document.createElement("button"); b.type="button"; b.className="ae-b"; b.dataset.v = e; b.setAttribute("aria-pressed", "false");
+    b.textContent = e + " "; const m = document.createElement("span"); m.className = "ae-mot"; m.textContent = mot; b.appendChild(m);
+    b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x => { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); save();});
     w.appendChild(b);
   });
 });
@@ -3485,7 +3490,7 @@ function save(){
   document.querySelectorAll("input, select, textarea, fieldset.qcm-groupe").forEach(e => { if(!e.id) return;
     if(e.type === "radio" && e.closest(".qcm-groupe")) return;   // n°300 : le groupe porte sa valeur, pas ses boutons
     o.inputs[e.id] = e.value; });
-  document.querySelectorAll(".ae-btns").forEach(w => { const s = w.querySelector(".sel"); if(s) o.ae[w.dataset.k] = s.textContent; });
+  document.querySelectorAll(".ae-btns").forEach(w => { const s = w.querySelector(".sel"); if(s) o.ae[w.dataset.k] = s.dataset.v; });
   try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){}
   const sn = $("savedNote"); if(sn){ sn.textContent = "💾 Travail sauvegardé sur CET ordinateur (" + new Date().toLocaleTimeString() + ")"; }
 }
@@ -3500,7 +3505,7 @@ function restore(){
   if(window.__exp.testsBarriere){ $("barrBadge").textContent = "🔓 badge de réglage obtenu — cas limite compris !"; }
   Object.entries(o.ae || {}).forEach(([k, v]) => {
     const w = document.querySelector('.ae-btns[data-k="' + k + '"]');
-    if(w) w.querySelectorAll(".ae-b").forEach(b => b.classList.toggle("sel", b.textContent === v));
+    if(w) w.querySelectorAll(".ae-b").forEach(b => { const oui = b.dataset.v === v; b.classList.toggle("sel", oui); b.setAttribute("aria-pressed", oui ? "true" : "false"); });
   });
   updateProg();
   const h = $("hyp1"), r = $("hypRecall");
