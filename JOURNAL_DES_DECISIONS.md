@@ -44212,3 +44212,73 @@ recouvre jamais son étiquette.
 **Limites dites.** Les domaines du socle viennent des cahiers Nathan 2024 de `data_competences.py` (la table du
 dépôt) ; le rattachement code → sous-ensemble est un recoupement de mots à relire (4e_C5.3 « procédés de réalisation » est
 rangé sous « Le dépannage et la réparation », sa famille C5). Les codes du dépôt ne viennent pas du programme officiel.
+
+dépôt) ; la bulle ne montre pas les connaissances associées du programme, que la table ne porte pas.
+
+## 11/12/2026 — Thème 3 : fin des corrections de l'audit du 10/12 (Claude, « Correcteur du thème 3 », sur la carte blanche de Pascal)
+
+> Pascal, 09/12/2026 : « Je voudrais vérifier le thème numéro 3. » Puis, le rapport « Vérification du thème 3 » lu
+> (2 P0, 60 P1, 57 P2) : « Tu as carte blanche » (10/12, deux fois ; 11/12).
+
+**Les cinq choix par défaut du rapport, appliqués.**
+1. **1a — trois vagues.** Vague 1 : les deux P0 et les erreurs de fond (#1199, #1202, #1204, #1206, #1208). Vague 2 :
+   les défauts transversaux — chaîne d'information (#1212), ateliers de planification (#1216), séquences C7.1 (#1221),
+   TP CAO (#1225), 3e_C8.1 (#1227), fils rouges et programmes en pseudo-code (#1229), sigles et libellés (#1232),
+   lexiques (#1233). Vague 3 : les P2 (#1235 temps d'impression, #1236 5e, #1237 4e, #1244 3e, #1247 barrière, #1249
+   rappel du cahier des charges).
+2. **2a — lexiques.** Chaque lexique s'ouvre sur les mots de chaque séance (`vocabulaire_<lot>.json`, 16 neufs,
+   4 complétés : 23 vocabulaires, 555 mots), les notions du QCM restent en seconde partie. Les lexiques écrits à la
+   main de 3e_C8.1 et 5e_C8.1, exclus par le générateur, sont gardés tels quels.
+3. **3a — une seule convention de chaîne.** Chaîne d'information : **acquérir / traiter / communiquer** (celle de
+   3e_C4.3) ; le relais **distribue** (préactionneur), l'actionneur **convertit**. **Cette décision remplace celle du
+   15/11/2026 qui faisait du relais un bloc AGIR** (#1212).
+4. **4a — activités ajoutées** là où le verbe du repère n'était pas tenu (#1216, #1221, #1225, #1227).
+5. **5a — vraies captures.** Les planches de blocs dessinées de 3e_C9.2 sont remplacées par six captures réelles de
+   Vittascience, prises sur le PC de Pascal (#1234) ; le registre `EN_ATTENTE` de `controle_blocs_dessines.py` perd
+   ses trois lignes 3e_C9.2.
+
+**Décisions prises en cours de route (carte blanche).**
+- La pompe et certains composants changent d'un lot de 4e à l'autre : c'est dit dans les pages, pas recalculé.
+- Station de 3e : le déclenchement à 90 km/h (C7.5) et les catégories de cyclone (C9.2) restent deux réglages
+  différents, dits comme tels.
+- 5e_C7.1 garde « LED », avec une phrase-pont vers « DEL » ; 4e_C7.2 « fabriquer le boîtier » : textes corrigés, pas
+  d'activité ajoutée.
+- Cahier des charges du quai (3e_C8.1) : limite de masse de 3,5 kg ajoutée ; le REFAIRE reste à la maison.
+- Sigles : posés en infobulle dans les pages du thème 3 ; la liste `SIGLES` de `controle_sigles_expliques.py` n'est
+  pas étendue (son expression ne lit pas I2C, E3D, Li-ion : à reprendre, avec les thèmes 1 et 2). Dans un QCM, une
+  question sur un format de fichier garde le sigle nu : c'est la réponse.
+- Palier 3 de 3e_C9.2 : les captures montrent des voyants fixes (la pulsation est dans le programme de référence) ;
+  le palier 4 sort la commande du buzzer des quatre modes.
+- 3e_C7.7 (C13) : le boîtier de ≈ 455 g de PETG s'imprime en **une vingtaine d'heures**, pas en 55 min ;
+  `moyens.py` donne un temps propre à la pièce et 24 h de machine par semaine ; 3e_C7.3 dit de même.
+- **D21** : « énergie sonore » est gardée pour le buzzer de 3e_C9.2 (il convertit bien en quelque chose).
+- **C24** : la carte SD de 3e_C7.5 reste « en marge de la chaîne » : le lot le dit, et dit aussi que certains manuels
+  rangent la mémorisation dans « traiter » (QCM, « Un maillon qui ne transforme rien »). Pas de changement.
+- **n°300** : les listes déroulantes des exercices d'algorigramme de 3e_C7.1 et 5e_C7.1 restent : la session « FAST et
+  algorigrammes dans le schéma » reprend ces exercices (n°385, n°386).
+- **B29** : « ton cahier de 4e » dans les pages-pointeurs du thème 1 désigne une page du site qui s'appelle
+  « cahier » : le nom est à décider à l'échelle du site, pas ici.
+- **A29** : 5e_C9.3 « commander un OST » — la barrière du Cyclone est simulée sous l'éditeur et fait ce que le
+  programme de l'élève affiche (n°333, n°373, n°374).
+- 3e_C7.1 reçoit la piqûre de rappel du cahier des charges (activité 7), par l'outil des rappels intégrés : le lot
+  `rappel_cahier_des_charges.py` passe à 14 séquences.
+
+**Remis en ordre au passage.** Les données du mode mission de 5e_C7.1, 4e_C7.4, 4e_C7.5, 3e_C7.1, 3e_C7.5, 3e_C7.8 et
+3e_C8.1 étaient restées en arrière de leurs pages (un à trois pourquoi ou indices chacune) : remises d'accord, et
+`enrichir.py --verifier` passe partout dans le thème 3. Le générateur de lexiques pose maintenant le bloc hors ligne
+(n°384) : une régénération ne l'efface plus (#1234).
+
+**Ce qui reste, et à qui.**
+- n°388 (infobulle des compétences) : les 29 pages du thème 3 ne sont plus réservées par cette session ; la session
+  qui tient `_outils/infobulle_competences/` vide `en_attente.json` et pose (`poser.py --tout`).
+- Essais prédits : seule 5e_C2.1 (thème 1) attend encore le moteur reposé.
+- README de 4e_C7.2 (« aucune ressource propre », questions citées par numéro) : écrit par `_outils/pointeurs_codes.py`,
+  à reprendre dans l'outil.
+- Densité de lecture : 25 séances sur 77 dépassent 1 200 mots dans le thème 3 (constat de l'audit, non traité ici).
+- Archive : `evaluation_vittascience_blocs.html` (D26 : le sens de `temps`, des cadres Vittascience vides) n'est pas
+  reprise.
+
+**Non vérifié.** Les quatre programmes des paliers de 3e_C9.2 n'ont pas tourné dans le simulateur de Vittascience ni
+sur une carte ; les étapes Onshape des TP CAO n'ont pas été rejouées ; `tests_objet3d_presse_papier.py` n'a pas tourné
+(`trimesh` absent) ; la vingtaine d'heures d'impression est un calcul (volume ÷ débit), pas une durée lue dans un
+logiciel de découpe ; rien n'a été essayé en classe.
