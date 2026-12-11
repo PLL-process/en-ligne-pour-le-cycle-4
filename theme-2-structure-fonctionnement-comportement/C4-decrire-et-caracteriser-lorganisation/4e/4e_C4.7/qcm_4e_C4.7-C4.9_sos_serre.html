@@ -442,10 +442,10 @@ const QUESTIONS = [
  d:["","La vitesse de livraison est la même : seule la stabilité de l'adresse diffère.","Le DHCP est très utilisé partout, y compris au collège — mais pas pour les appareils à joindre.","Packet Tracer propose les deux : la case DHCP est juste au-dessus de Static."],
  ret:"Objet connecté à joindre = adresse FIXE (Static). Appareil de passage = DHCP."},
 {c:"C4.7",n:"La fenêtre d'adressage",q:"Dans Packet Tracer, où paramètre-t-on l'adresse IP fixe d'un PC ou d'un capteur ?",
- img:{src:"Images/pt_ip_configuration_passerelle.svg",alt:"La fenêtre IP Configuration du capteur : Static coché, IPv4 Address 192.168.20.50, Subnet Mask 255.255.255.0, Default Gateway 192.168.20.1"},
+ img:{src:"Images/pt_ip_configuration_capteur_packet_tracer.png",alt:"La fenêtre IP Configuration du Capteur-Serre : Static coché, IPv4 Address 192.168.20.50, Subnet Mask 255.255.255.0, Default Gateway 192.168.20.1",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["Desktop → IP Configuration → Static","Physical → Zoom In sur l'appareil","Config → Display Name du poste","dans le menu contextuel du câble"],r:0,
  expl:"Le chemin est toujours le même : clic sur l'appareil → onglet Desktop → IP Configuration → cocher Static → remplir IPv4, masque et passerelle.",
- ex:"C'est la fenêtre reconstituée sur l'image : les quatre lignes à connaître par cœur.",
+ ex:"C'est la fenêtre capturée sur l'image : les quatre lignes à connaître par cœur.",
  err:"Chercher l'adresse dans l'onglet Config — Display Name ne règle que le NOM affiché, pas l'adresse.",
  d:["","Physical montre la photo de l'appareil : rien à voir avec l'adressage.","Display Name change l'étiquette affichée sous l'icône, pas l'identité réseau.","Le menu du câble sert à choisir la prise, pas l'adresse."],
  ret:"Adresse fixe : Desktop → IP Configuration → Static + IPv4 + masque + passerelle."},
@@ -524,7 +524,7 @@ const QUESTIONS = [
  d:["","La lenteur s'écrirait « Reply from … time=200ms » (millisecondes), pas « timed out ».","Le ping ne connaît pas l'état du papier : il teste la communication.","Une réussite partielle afficherait au moins un « Reply from »."],
  ret:"Request timed out = zéro réponse. 100% loss = communication rompue."},
 {c:"C4.8",n:"La panne mauvaise rue",q:"Le capteur a été reparamétré en 192.168.21.50 au lieu de 192.168.20.50. Pourquoi ne reçoit-il plus RIEN, câble pourtant parfait ?",
- img:{src:"Images/pt_panne_mauvaise_rue.svg",alt:"Transcription réelle : deux pings réussis vers .100 et .30, puis ping vers 192.168.21.50 : quatre Request timed out, 100% de perte"},
+ img:{src:"Images/pt_panne_mauvaise_rue_packet_tracer.png",alt:"Le terminal de PC-Prof : deux pings réussis vers 192.168.20.100 et 192.168.20.30, puis ping vers 192.168.21.50 : quatre Request timed out, 100 % de perte",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["parce que le masque a été effacé tout seul","parce que le nombre 21 est réservé aux serveurs","parce que le câble refuse la rue numéro 21","parce qu'il s'est déclaré dans un autre quartier"],r:3,
  expl:"Une adresse = rue + maison. En changeant la rue (21 au lieu de 20), le capteur a déménagé dans un quartier voisin : pour la serre, il a tout simplement disparu — même avec un câble neuf.",
  ex:"Une maison télétransportée dans la ville voisine avec son numéro 50 : le facteur de TA rue ne la trouvera plus jamais.",
@@ -546,7 +546,7 @@ const QUESTIONS = [
  d:["","Les deux pannes ont des causes ET des symptômes différents.","Ni le commutateur ni le serveur n'étaient en cause dans nos deux cas.","La différence saute aux yeux : la couleur des triangles."],
  ret:"Adressage : liens verts + timeout. Liaison : triangles rouges. Familles différentes, remèdes différents."},
 {c:"C4.8",n:"Triangles rouges",q:"Sur le montage, la liaison de l'imprimante affiche des triangles ROUGES des deux côtés. Que faut-il en conclure ?",
- img:{src:"Images/pt_panne_liaison_coupee.svg",alt:"Le montage de la serre avec la liaison de l'imprimante en triangles rouges, les trois autres liaisons vertes, et la loupe montrant Port Status Off"},
+ img:{src:"Images/pt_panne_liaison_imprimante_packet_tracer.png",alt:"Le montage de la serre dans Packet Tracer, sur le plan des lieux : la liaison de l'imprimante porte des triangles rouges des deux côtés, les trois autres liaisons sont vertes",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc. ; plan des lieux : illustration générée avec Canva"},
  o:["la liaison est tombée : c'est physique","l'imprimante a une mauvaise adresse IP","le réseau entier de la serre est en panne","c'est l'état normal d'une imprimante au repos"],r:0,
  expl:"Le rouge signale que la LIAISON ne fonctionne plus — dans notre cas réel, le Port Status de l'imprimante était décoché (Off). Les trois autres liaisons restaient vertes : panne localisée.",
  ex:"Remède prouvé : recocher On → triangles verts → re-test au ping.",
@@ -604,7 +604,7 @@ const QUESTIONS = [
  d:["","Les icônes ne réagissent pas aux secousses !","Print imprime la page, il ne teste rien.","La barre de titre affiche le nom du fichier, elle n'envoie rien."],
  ret:"Add Simple PDU : 1er clic expéditeur, 2e clic destinataire — le test entre au scénario."},
 {c:"C4.9",n:"Lire l'Event List",q:"Dans la liste d'événements de la simulation, que raconte la suite « 0.000 PC-Prof → 0.001 Switch0 → 0.002 Serveur-Serre » ?",
- img:{src:"Images/pt_simulation_enveloppe.svg",alt:"Le mode Simulation : l'enveloppe sur le commutateur et l'Event List montrant le trajet horodaté PC-Prof, Switch0, Serveur-Serre avec le verdict Successful"},
+ img:{src:"Images/pt_event_list_serre_packet_tracer.png",alt:"La liste d'événements de Packet Tracer : 0.000 chez PC-Prof, 0.001 de PC-Prof à Switch0, 0.002 de Switch0 à Serveur-Serre, puis le retour jusqu'à 0.004 chez PC-Prof",credit:"capture de Cisco Packet Tracer 8.2, interface © Cisco Systems, Inc."},
  o:["l'ordre d'allumage des appareils du réseau","les températures relevées dans la serre","le trajet horodaté du message envoyé","les erreurs commises par le réseau"],r:2,
  expl:"L'Event List est le journal de bord : chaque ligne dit OÙ est le message à quel instant. On y lit le trajet complet, étape par étape.",
  ex:"Notre capture réelle en 3e étape : l'enveloppe visible sur le commutateur pendant que la liste s'écrit.",
@@ -925,7 +925,7 @@ function rendreQuestion(){
     let s=$("qBanque"); if(!s){ s=document.createElement("span"); s.id="qBanque"; $("qTot").after(s); }
     s.textContent=sous?" · n° "+(i+1)+" de la banque":""; }
   $("qTexte").textContent=Q.q;
-  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"; }
+  if(Q.img){ $("qFigure").hidden=false; $("qImg").src=Q.img.src; $("qImg").alt=Q.img.alt||""; $("qImgCap").textContent="📷 Document à lire pour répondre"+(Q.img.credit?" · "+Q.img.credit:""); }
   else { $("qFigure").hidden=true; $("qImg").removeAttribute("src"); }
   $("btnMarquer").textContent=etat.marquees[i]?"🔖 Marquée — retirer":"🔖 À revoir";
   const zone=$("qOptions"); zone.innerHTML="";

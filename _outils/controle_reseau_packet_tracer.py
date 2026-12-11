@@ -54,11 +54,8 @@ EN_ATTENTE = {
     # 5e_C4.7 — « Le réseau de la salle techno » : fait le 11/12/2026 (captures de 5e_reseau_local_TECHNO-C4.pkt,
     # plan de la salle en arrière-plan ; les fenêtres de réglage déclarent « sans arrière-plan » avec leur raison)
     # 4e_C4.1 — le jardin connecté : fait le 11/12/2026 (capture de 4e_jardin_TECHNO-C4.pkt)
-    # 4e_C4.7 — « SOS serre » (fichiers 4e_serre_*.pkt)
-    C4 + "4e/4e_C4.7/sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html": 11,
-    C4 + "4e/4e_C4.7/qcm_4e_C4.7-C4.9_sos_serre.html": 4,
-    C4 + "4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html": 1,
-    C4 + "4e/4e_C4.7/qcm_xxl_40_reseaux_ip_nfc_rfid_zigbee.html": 2,
+    # 4e_C4.7 — « SOS serre » : fait le 11/12/2026 (captures de 4e_serre_TECHNO-C4.pkt, plan salle · local technique ·
+    # serre en arrière-plan) ; les deux dessins du QCM XXL sont des concepts génériques, rangés dans GARDES
     # 3e_C4.8 — le pont numérique : fait le 11/12/2026 (captures de 3e_routage_MQ_NY_TECHNO-C4.pkt, plan des lieux
     # Martinique · océan · New York en arrière-plan)
     # 3e_C4.7 — Internet jusqu'à Sainte-Luce (l'outil de la séquence est Filius)
@@ -75,6 +72,8 @@ GARDES = {
     "reseau_rj45_cable.svg": "objet : la prise RJ45 et son câble, dessinés de près",
     "reseau_switch_ports.svg": "objet : la face avant d'un commutateur, dessinée de près",
     "conception_deux_reseaux_recette.svg": "conception au cahier (n°22) : le schéma que l'élève dessine lui-même",
+    "reseau_routeur_lan_internet.svg": "concept : la frontière réseau local / Internet d'une maison, pas un réseau de la classe",
+    "reseau_local_schema.svg": "concept : la convention trait plein / pointillés sur un réseau domestique générique (QCM XXL)",
 }
 
 NOM_RESEAU = re.compile(r"^(pt_[\w%-]*|[\w%-]*(reseau|topologie|routeur|switch|wifi)[\w%-]*)\.svg$", re.I)

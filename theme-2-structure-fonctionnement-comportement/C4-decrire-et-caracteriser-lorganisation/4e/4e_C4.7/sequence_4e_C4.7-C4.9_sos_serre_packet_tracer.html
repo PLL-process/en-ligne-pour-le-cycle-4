@@ -211,6 +211,18 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.capture-pt-figure{margin:.6rem 0}
+.capture-pt-figure img.capture-pt{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.capture-pt-figure img.capture-pt.plan{max-width:560px}
+.capture-pt-figure img.capture-pt.ligne{border-radius:6px}
+.capture-pt-figure figcaption,.captures-pt-duo figcaption{font-size:.9rem;color:var(--sub);text-align:center;margin-top:.3rem}
+.capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.captures-pt-duo{display:grid;grid-template-columns:1fr;gap:.8rem;margin:.6rem 0}
+@media(min-width:700px){.captures-pt-duo{grid-template-columns:1fr 1fr;align-items:start}}
+.captures-pt-duo figure{margin:0}
+.captures-pt-duo img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--border)}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3338,18 +3350,16 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   2960 dans la palette&nbsp;!</p>
   </details>
   <h3>🖱 Où cliquer ? Les 2 gestes qui bloquent tout le monde</h3>
-  <figure>
-    <img src="Images/pt_palette_choisir_materiel.svg" alt="La palette en bas de l'écran, reconstituée avec trois clics numérotés : un, la catégorie Network Devices ; deux, la sous-famille Switches ; trois, le modèle 2960 à poser sur le plan. Le même chemin par End Devices donne PC, Server et Printer." style="max-width:100%">
-    <figcaption>Choisir son matériel&nbsp;: catégorie → sous-famille → modèle → clic sur le plan (étapes B et C).</figcaption>
-  </figure>
-  <figure>
-    <img src="Images/pt_choisir_cable_fa0.svg" alt="Deux panneaux : la palette Connections avec le câble Copper Straight-Through entouré et le câble croisé barré, puis la petite fenêtre de choix des prises avec FastEthernet0 entouré, la prise réseau du terminal." style="max-width:100%">
-    <figcaption>Câbler = 2 choix&nbsp;: le bon câble (droit), puis la bonne prise (FastEthernet0) — étape D.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_palette_switches_packet_tracer.png" width="1100" height="222" loading="lazy" alt="La palette en bas de l'écran de Packet Tracer : la catégorie Network Devices est enfoncée (rangée du haut), la sous-famille Switches aussi (rangée du bas) ; à droite, les modèles de commutateurs, le 2960 en premier."><figcaption>① Choisir son matériel&nbsp;: catégorie <b>Network Devices</b> → sous-famille <b>Switches</b> → modèle <b>2960</b> → clic sur le plan (étapes B et C).</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_palette_cable_droit_packet_tracer.png" width="1100" height="247" loading="lazy" alt="La palette Connections (l'éclair) : de gauche à droite l'éclair Automatic, le câble bleu clair Console, le trait plein noir, le trait noir en tirets et le trait orange ; le nom du câble survolé s'affiche dessous : Copper Straight-Through."><figcaption>② Câbler = 2 choix&nbsp;: le bon câble, <b>Copper Straight-Through</b> (le trait plein noir, pas celui en tirets), puis la bonne prise, <b>FastEthernet0</b>, dans le menu qui s'ouvre sur le terminal (étape D).</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
-  <figure>
-    <img src="Images/serre_topologie_etoile.svg" alt="Le montage terminé dans Packet Tracer : le commutateur 2960 au centre, relié en étoile par quatre câbles droits à PC-Prof en haut à gauche, Imprimante en haut à droite, Serveur-Serre en bas à gauche et Capteur-Serre en bas à droite. Tous les triangles de liaison sont verts." style="max-width:100%">
-    <figcaption>Le montage terminé — reconstitué d'après notre session réelle dans Packet Tracer 8.2.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt plan" src="Images/serre_reseau_packet_tracer.png" width="1082" height="1077" alt="Le montage terminé dans Packet Tracer, posé sur le plan des lieux. Dans le LOCAL TECHNIQUE, le commutateur Switch0 dans sa baie, au centre de l'étoile, et le Serveur-Serre (192.168.20.100) ; dans la SALLE DE TECHNO, PC-Prof (192.168.20.10) sur la table et l'Imprimante (192.168.20.30) sur la petite table ; dans la SERRE, le Capteur-Serre (192.168.20.50) parmi les plants. Quatre câbles droits relient chaque appareil au commutateur ; tous les triangles sont verts.">
+    <figcaption>Le montage terminé, dans Packet Tracer 8.2, posé sur le plan des lieux&nbsp;: la salle, le local technique, la serre.</figcaption>
+    <p class="agrandir"><a href="Images/serre_reseau_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="4e_serre_TECHNO-C4.pkt" download>📦 Le fichier Packet Tracer du montage</a> (à ouvrir APRÈS avoir construit le tien)</p>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
   </figure>
 
   <div class="recette">
@@ -3363,10 +3373,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <b>F.</b> Observer les triangles aux extrémités des câbles&nbsp;: orange d'abord (le commutateur réfléchit ~30 secondes), puis <b>verts des deux côtés</b> = liaison prête.<br>
     <b>G.</b> <b>File → Save As</b> → <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">serre_4X_NOM_Prenom.pkt</span> dans le dossier de la classe. On sauvegarde AVANT de jouer avec les pannes&nbsp;!</p>
   </div>
-  <figure>
-    <img src="Images/pt_renommer_enregistrer.svg" alt="Deux panneaux : la fenêtre Config avec le champ Display Name contenant Capteur-Serre, puis le menu File avec Save As et la fenêtre d'enregistrement où le nom du fichier est serre_4A_NOM_Prenom.pkt." style="max-width:100%">
-    <figcaption>Renommer (étape E) et enregistrer (étape G) — les deux gestes qui rendent ton travail lisible et durable.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_config_nom_capteur_packet_tracer.png" width="1100" height="268" loading="lazy" alt="La fenêtre du capteur, onglet Config, réglages globaux : le champ Display Name contient Capteur-Serre ; dessous, Interfaces : FastEthernet0."><figcaption>Renommer (étape E)&nbsp;: onglet <b>Config</b> → <b>Display Name</b>. Pour enregistrer (étape G)&nbsp;: menu <b>File</b> → <b>Save As</b>, nom <code>serre_4A_NOM_Prenom.pkt</code>.</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
   <h3>🔎 Tes relevés de chantier (à lire sur TON écran)</h3>
   <fieldset class="qcm-groupe" id="e2_1" data-melange="1">
@@ -3446,7 +3454,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div><b>Objectif&nbsp;:</b> appliquer TON plan d'adressage dans le logiciel — et découvrir la ligne que la 5e laissait vide&nbsp;: la passerelle.</div>
     <div><b>Compétence&nbsp;:</b> 4e_C4.7 — Paramétrer une adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> fixe pour ajouter un objet connecté à un réseau local <em>(le cœur du code)</em>.</div>
     <div><b>Production&nbsp;:</b> les 4 terminaux adressés + LA preuve obligatoire (ping vers le capteur) + deux pings de validation.</div>
-    <div><b>Ressources&nbsp;:</b> la fenêtre IP Configuration reconstituée, les transcriptions de ping observées dans le simulateur.</div>
+    <div><b>Ressources&nbsp;:</b> la capture de la fenêtre IP Configuration, les transcriptions de ping observées dans le simulateur.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 «&nbsp;démarches scientifiques&nbsp;» — on paramètre, puis on PROUVE par le test · <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 5.1 Résoudre des problèmes techniques (niv. 2) — procédure de paramétrage menée seul·e.</p></details>
   </div></details>
 
@@ -3455,10 +3463,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <b>objet connecté qu'on doit pouvoir joindre à coup sûr</b>. <br>Le serveur vient chercher ses mesures à une
   adresse écrite dans le plan. <br>Si l'adresse changeait toute seule, le plan serait faux dès le lendemain. <br>Un objet connecté qu'on doit joindre = une adresse <b>fixe</b> (statique).</p>
 
-  <figure>
-    <img src="Images/pt_ip_configuration_passerelle.svg" alt="La fenêtre IP Configuration du Capteur-Serre reconstituée d'après Packet Tracer : Static coché, IPv4 Address 192.168.20.50, Subnet Mask 255.255.255.0, et le champ Default Gateway rempli avec 192.168.20.1, mis en évidence comme la nouveauté de 4e." style="max-width:100%">
-    <figcaption>La fenêtre d'adressage du capteur — la ligne Default Gateway est la nouveauté de cette année.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_ip_configuration_capteur_packet_tracer.png" width="980" height="250" alt="La fenêtre IP Configuration du Capteur-Serre dans Packet Tracer : interface FastEthernet0 ; Static coché ; IPv4 Address 192.168.20.50 ; Subnet Mask 255.255.255.0 ; Default Gateway 192.168.20.1."><figcaption>La fenêtre d'adressage du capteur — la ligne <b>Default Gateway</b> (192.168.20.1) est la nouveauté de cette année.</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
   <div class="recette">
     <h4 aria-level="3">La recette d'adressage (à répéter pour les 4 terminaux)</h4>
@@ -3476,10 +3482,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h3>🎯 LA preuve n°1 — le capteur qu'on vient d'AJOUTER répond</h3>
   <p>La mission de M. Firmin, c'est le CAPTEUR. La toute première preuve à apporter est donc celle-là&nbsp;: sur
   PC-Prof → Desktop → <b>Command Prompt</b>, taper <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.50</span>. <br>Si le capteur répond, l'objet connecté est officiellement AJOUTÉ au réseau — c'est le cœur de la compétence 4e_C4.7.</p>
-  <figure>
-    <img src="Images/pt_ping_capteur_50.svg" alt="Transcription du ping vers 192.168.20.50 : quatre réponses Reply from avec TTL 128 et zéro pour cent de perte, accompagnée de deux encadrés : pourquoi ce ping est LA preuve de la compétence, et l'avertissement que le tout premier ping peut perdre un ou deux paquets le temps que le réseau apprenne les correspondances d'adresses." style="max-width:100%">
-    <figcaption>LA preuve&nbsp;: le capteur ajouté répond — et l'avertissement du premier ping.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_ping_capteur_50_packet_tracer.png" width="900" height="383" loading="lazy" alt="Le terminal de PC-Prof : ping 192.168.20.50 ; quatre réponses Reply from 192.168.20.50 avec TTL=128 (moins d'1 ms, 17 ms, moins d'1 ms, moins d'1 ms) ; 4 envoyés, 4 reçus, 0 % de perte."><figcaption>LA preuve&nbsp;: le capteur ajouté répond — 4 envoyés, 4 reçus, 0&nbsp;% de perte.</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   <div class="retenir" style="border-left-color:var(--warn)"><b>⚠ Premier ping&nbsp;: ne panique pas.</b> Le tout premier
   essai peut perdre 1 ou 2 paquets pendant que le réseau apprend les correspondances d'adresses entre les machines.
   <b>Relance une deuxième fois le même ping avant de conclure à une panne</b> — nous l'avons vécu dans notre propre session.</div>
@@ -3489,10 +3493,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   (serveur) puis <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.20.30</span> (imprimante). <br>Voici la transcription
   exacte de notre session — des <b>valeurs réellement observées pendant notre simulation Packet Tracer</b> (le simulateur
   reproduit la logique du réseau&nbsp;; il ne mesure pas la latence physique d'un vrai câble)&nbsp;:</p>
-  <figure>
-    <img src="Images/pt_ping_reussi_serre.svg" alt="Transcription réelle des deux pings réussis : vers 192.168.20.100, quatre réponses Reply from avec des temps de 0 à 2 millisecondes et TTL 128, zéro pour cent de perte ; vers 192.168.20.30, quatre réponses avec des temps de 0 à 12 millisecondes, moyenne 5 millisecondes, zéro pour cent de perte." style="max-width:100%">
-    <figcaption>Nos deux pings réels — 4 envoyés, 4 reçus, 0&nbsp;% de perte à chaque fois.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_ping_serveur_imprimante_packet_tracer.png" width="900" height="695" loading="lazy" alt="Le terminal de PC-Prof : ping 192.168.20.100, quatre réponses en moins d'1 ms, TTL=128, 0 % de perte ; puis ping 192.168.20.30, quatre réponses (1 ms, moins d'1 ms, 17 ms, moins d'1 ms), moyenne 4 ms, 0 % de perte."><figcaption>Nos deux pings réels — 4 envoyés, 4 reçus, 0&nbsp;% de perte à chaque fois.</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
   <fieldset class="qcm-groupe" id="e3_1" data-melange="1">
     <legend>Que prouve une ligne «&nbsp;Reply from 192.168.20.100&nbsp;»&nbsp;?</legend>
@@ -3509,7 +3511,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div class="qcm-option"><input type="radio" name="e3_2" id="e3_2__4" value="0 sur 4"><label for="e3_2__4">0 sur 4</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="e3_3" data-melange="1">
-    <legend>Nos temps de réponse vont de 0 à 12 ms selon l'appareil. Que peut en conclure un technicien&nbsp;?</legend>
+    <legend>Nos temps de réponse vont de 0 à 17 ms selon l'appareil. Que peut en conclure un technicien&nbsp;?</legend>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__1" value="que le réseau est en panne : les temps devraient être égaux" data-pourquoi="Quelques millisecondes d'écart sont normales : un réseau en panne ne répondrait pas du tout."><label for="e3_3__1">que le réseau est en panne : les temps devraient être égaux</label></div>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__2" value="que ces écarts sont normaux sur un réseau local sain"><label for="e3_3__2">que ces écarts sont normaux sur un réseau local sain</label></div>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__3" value="que l&#x27;imprimante est plus proche du commutateur" data-pourquoi="Ces écarts ne mesurent pas une distance : ils varient d'un essai à l'autre."><label for="e3_3__3">que l&#x27;imprimante est plus proche du commutateur</label></div>
@@ -3538,7 +3540,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
     <p><b>Reply from</b> prouve l'aller-retour complet — c'est LA preuve du technicien. <br>Nos deux tests&nbsp;: 4/4 reçus,
-    <b>0&nbsp;% de perte</b>, temps entre &lt;1 ms et 12 ms (moyenne 5 ms vers l'imprimante) — des valeurs parfaitement
+    <b>0&nbsp;% de perte</b>, temps entre &lt;1 ms et 17 ms (moyenne 4 ms vers l'imprimante) — des valeurs parfaitement
     normales pour un réseau local&nbsp;: quelques millisecondes de variation ne sont pas une panne.</p>
     <p><b>Default Gateway = 192.168.20.1</b>&nbsp;: l'adresse de la passerelle réservée dans le plan. Elle ne sert pas
     encore à l'intérieur de la serre, mais un objet connecté bien paramétré est prêt à sortir du quartier.</p>
@@ -3553,7 +3555,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
       <ul class="refus"><li>Pas «&nbsp;que le message est parti, sans preuve d&#x27;arrivée&nbsp;» : « Reply » est une réponse : elle prouve aussi l&#x27;arrivée, et le retour.</li><li>Pas «&nbsp;que le serveur est allumé, mais injoignable&nbsp;» : s&#x27;il était injoignable, aucune réponse ne reviendrait : on lirait « Request timed out ».</li><li>Pas «&nbsp;que l&#x27;imprimante a bien imprimé la page&nbsp;» : le ping vise le serveur et n&#x27;imprime rien : il teste l&#x27;aller-retour d&#x27;un message.</li></ul>
     <p>Sur nos mesures, combien de paquets ont été perdus&nbsp;? <br>→ <b>0 sur 4</b>. <br>Pourquoi : on lit « Lost = 0 (0% loss) » sur les deux tests.</p>
       <ul class="refus"><li>Pas «&nbsp;4 sur 4&nbsp;» : tous perdus, on lirait « Request timed out » quatre fois.</li><li>Pas «&nbsp;2 sur 4&nbsp;» : relis la dernière ligne du ping : « Lost = 0 (0% loss) ».</li><li>Pas «&nbsp;1 sur 4&nbsp;» : relis la dernière ligne du ping : aucun paquet n&#x27;est perdu.</li></ul>
-    <p>Nos temps de réponse vont de 0 à 12 ms selon l'appareil. Que peut en conclure un technicien&nbsp;? <br>→ <b>que ces écarts sont normaux sur un réseau local sain</b>. <br>Pourquoi : quelques millisecondes d&#x27;écart d&#x27;un appareil à l&#x27;autre, c&#x27;est la vie normale d&#x27;un réseau local.</p>
+    <p>Nos temps de réponse vont de 0 à 17 ms selon l'appareil. Que peut en conclure un technicien&nbsp;? <br>→ <b>que ces écarts sont normaux sur un réseau local sain</b>. <br>Pourquoi : quelques millisecondes d&#x27;écart d&#x27;un appareil à l&#x27;autre, c&#x27;est la vie normale d&#x27;un réseau local.</p>
       <ul class="refus"><li>Pas «&nbsp;que le réseau est en panne : les temps devraient être égaux&nbsp;» : quelques millisecondes d&#x27;écart sont normales : un réseau en panne ne répondrait pas du tout.</li><li>Pas «&nbsp;que l&#x27;imprimante est plus proche du commutateur&nbsp;» : ces écarts ne mesurent pas une distance : ils varient d&#x27;un essai à l&#x27;autre.</li><li>Pas «&nbsp;que le ping est faux au-dessus de 10 ms&nbsp;» : 10 ms n&#x27;est pas une limite : la réponse est arrivée, le test est valable.</li></ul>
     <p>Dans la fenêtre IP Configuration du capteur, que met-on dans «&nbsp;Default Gateway&nbsp;»&nbsp;? <br>→ <b>192.168.20.1, l&#x27;adresse réservée à la passerelle</b>. <br>Pourquoi : « Default Gateway », c&#x27;est la passerelle : l&#x27;adresse réservée au plan, le .1.</p>
       <ul class="refus"><li>Pas «&nbsp;192.168.20.50, l&#x27;adresse du capteur lui-même&nbsp;» : la passerelle est la porte de sortie, pas le capteur : on y met l&#x27;adresse de la porte.</li><li>Pas «&nbsp;255.255.255.0, le masque commun à toute la rue&nbsp;» : le masque a sa propre case : « Default Gateway » attend l&#x27;adresse de la porte de sortie.</li><li>Pas «&nbsp;192.168.20.100, l&#x27;adresse du serveur de la serre&nbsp;» : le serveur est un habitant de la rue, pas la porte de sortie vers les autres réseaux.</li></ul>
@@ -3631,10 +3633,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h3>Le cas réel n°1 — le capteur reparamétré en 192.168.<b>21</b>.50</h3>
   <p>Dans notre session réelle, nous avons volontairement déplacé le capteur dans la rue 192.168.<b>21</b> —
   une seule unité d'écart. Voici la transcription complète, trois tests à la suite&nbsp;:</p>
-  <figure>
-    <img src="Images/pt_panne_mauvaise_rue.svg" alt="Transcription réelle de la panne : le ping vers 192.168.20.100 réussit, le ping vers 192.168.20.30 réussit, puis le ping vers 192.168.21.50 échoue avec quatre Request timed out et un bilan de quatre paquets envoyés, zéro reçu, cent pour cent de perte." style="max-width:100%">
-    <figcaption>Nos trois pings réels — deux réussites, puis la panne&nbsp;: 4 envoyés, 0 reçu, 100&nbsp;% de perte.</figcaption>
-  </figure>
+  <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_panne_mauvaise_rue_packet_tracer.png" width="900" height="1030" loading="lazy" alt="Le terminal de PC-Prof, la panne en place : ping 192.168.20.100 réussi, ping 192.168.20.30 réussi, puis ping 192.168.21.50 : quatre Request timed out ; 4 envoyés, 0 reçu, 100 % de perte."><figcaption>Nos trois pings réels — deux réussites, puis la panne&nbsp;: 4 envoyés, 0 reçu, 100&nbsp;% de perte.</figcaption></figure>
+  <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
   <fieldset class="qcm-groupe" id="e4_1" data-melange="1">
     <legend>📋 SYMPTÔME — que lit-on exactement à l'écran pour le capteur&nbsp;?</legend>
@@ -3961,9 +3961,10 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h3>Le cas réel n°2 — l'imprimante au lien rouge</h3>
   <p>Deuxième consultation à la clinique&nbsp;: cette fois, <b>l'adresse de l'imprimante est parfaite</b>… et pourtant
   plus rien ne passe. Regarde le montage&nbsp;:</p>
-  <figure>
-    <img src="Images/pt_panne_liaison_coupee.svg" alt="Le montage de la serre reconstitué avec la liaison de l'imprimante marquée par des triangles rouges des deux côtés, pendant que les trois autres liaisons restent vertes. Une loupe indique que le Port Status de l'imprimante est décoché, position Off." style="max-width:100%">
-    <figcaption>La liaison de l'imprimante est tombée — triangles ROUGES des deux côtés, les autres restent verts.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt plan" src="Images/pt_panne_liaison_imprimante_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le montage de la serre dans Packet Tracer, sur le plan des lieux, pendant la panne : la liaison entre l'Imprimante et Switch0 porte des triangles rouges des deux côtés ; les liaisons de PC-Prof, du Serveur-Serre et du Capteur-Serre restent vertes.">
+    <figcaption>Regarde bien les triangles de chaque liaison.</figcaption>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
   </figure>
   <fieldset class="qcm-groupe" id="e5_1" data-melange="1">
     <legend>📋 SYMPTÔME — qu'observe-t-on sur le schéma du montage&nbsp;?</legend>
@@ -3992,9 +3993,11 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <a href="4e_serre_TECHNO-C4.pkt" download>📦 télécharger 4e_serre_TECHNO-C4.pkt</a> (construit et vérifié dans notre
   session réelle). <br>Ta mission n'est PAS de le reconstruire&nbsp;: c'est d'y <b>ajouter le test qui manque</b> pour
   valider son comportement.</p>
-  <figure>
-    <img src="Images/pt_realtime_simulation_pdu.svg" alt="Les deux commandes à trouver : le bouton Simulation en bas à droite de l'écran, entouré d'un grand cercle rouge à côté du bouton Realtime, et l'icône enveloppe fermée Add Simple PDU dans la barre d'outils de droite, entourée et fléchée, avec les trois clics : enveloppe, expéditeur, destinataire." style="max-width:100%">
-    <figcaption>OÙ cliquer&nbsp;: le bouton Realtime/Simulation (bas-droite) et l'enveloppe Add Simple PDU (barre de droite).</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt ligne" src="Images/pt_boutons_realtime_simulation_packet_tracer.png" width="1064" height="100" loading="lazy" alt="En bas à droite de l'écran de Packet Tracer : les boutons Event List, Realtime et Simulation ; Simulation est enfoncé.">
+    <img class="capture-pt ligne" src="Images/pt_outils_enveloppe_packet_tracer.png" width="1300" height="108" loading="lazy" alt="La deuxième rangée d'outils, en haut de l'écran : sélection, loupe, suppression, redimensionnement, note, trait, rectangle, ellipse, forme libre, puis l'enveloppe fermée Add Simple PDU et l'enveloppe ouverte Add Complex PDU." style="margin-top:.4rem">
+    <figcaption>OÙ cliquer&nbsp;:<br>① le bouton <b>Simulation</b> (en bas à droite)&nbsp;;<br>② l'<b>enveloppe fermée</b> «&nbsp;Add Simple PDU&nbsp;» (avant-dernière icône de la 2ᵉ rangée d'outils, en haut), puis l'expéditeur, puis le destinataire.</figcaption>
+    <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   </figure>
   <div class="recette">
     <h4>La recette de validation (mode Simulation)</h4>
@@ -4005,10 +4008,11 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <b>5.</b> Bouton <b>Play</b>&nbsp;: l'enveloppe s'anime — note chaque arrêt de son trajet.<br>
     <b>6.</b> Le verdict s'écrit dans la liste des scénarios&nbsp;: <b>Successful</b> = comportement validé. Sauvegarder&nbsp;: ton test fait maintenant partie du fichier.</p>
   </div>
-  <figure>
-    <img src="Images/pt_simulation_enveloppe.svg" alt="Le mode Simulation reconstitué : l'enveloppe est arrêtée sur le commutateur entre PC-Prof et Serveur-Serre, et la liste d'événements affiche trois lignes horodatées : à 0.000 seconde l'enveloppe est chez PC-Prof, à 0.001 chez Switch0, à 0.002 chez Serveur-Serre, avec le verdict Successful." style="max-width:100%">
-    <figcaption>L'enveloppe en plein trajet et sa liste d'événements — le film du réseau, image par image.</figcaption>
-  </figure>
+  <div class="captures-pt-duo">
+    <figure><img class="capture-pt" src="Images/pt_simulation_serre_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan des lieux : PC-Prof envoie un message au Serveur-Serre ; l'enveloppe verte est posée sur le commutateur Switch0, dans la baie du local technique."><figcaption>① L'enveloppe en plein trajet, sur Switch0.</figcaption></figure>
+    <figure><img class="capture-pt" src="Images/pt_event_list_serre_packet_tracer.png" width="1122" height="458" loading="lazy" alt="La liste d'événements à la fin du trajet, filtre ICMP : 0.000 chez PC-Prof ; 0.001 de PC-Prof à Switch0 ; 0.002 de Switch0 à Serveur-Serre ; 0.003 de Serveur-Serre à Switch0 ; 0.004 de Switch0 à PC-Prof."><img class="capture-pt ligne" src="Images/pt_pdu_successful_packet_tracer.png" width="1504" height="140" loading="lazy" alt="La liste des scénarios : Last Status Successful, Source PC-Prof, Destination Serveur-Serre, type ICMP." style="margin-top:.4rem"><figcaption>② La liste d'événements, aller et retour, et le verdict du scénario.</figcaption></figure>
+  </div>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
   <fieldset class="qcm-groupe" id="e5_4" data-melange="1">
     <legend>Dans la simulation, par où l'enveloppe passe-t-elle TOUJOURS entre PC-Prof et le serveur&nbsp;?</legend>
     <div class="qcm-option"><input type="radio" name="e5_4" id="e5_4__1" value="par le commutateur, au centre de l&#x27;étoile"><label for="e5_4__1">par le commutateur, au centre de l&#x27;étoile</label></div>
@@ -4115,7 +4119,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <h4 aria-level="3">2. L'adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> fixe (activités 2-3)</h4>
   <p>Un objet connecté qu'on doit joindre reçoit une adresse <b>fixe</b> (Static)&nbsp;: IPv4 + masque +
   <b>passerelle</b>. <br>On prouve le paramétrage au <b>ping</b>&nbsp;: <br>«&nbsp;Reply from&nbsp;» = aller-retour réussi&nbsp;;
-  <br>«&nbsp;0% loss&nbsp;» = livraison parfaite (nos mesures réelles&nbsp;: 0 à 12 ms, en millisecondes).</p>
+  <br>«&nbsp;0% loss&nbsp;» = livraison parfaite (nos mesures réelles&nbsp;: 0 à 17 ms, en millisecondes).</p>
   <h4 aria-level="3">3. Le dépannage méthodique (activités 4-5)</h4>
   <p>La boucle du dépanneur&nbsp;: <b>symptôme → hypothèse → test → remède → re-test</b>. <br>Deux familles de pannes&nbsp;:
   <b>adressage</b> («&nbsp;Request timed out&nbsp;», liens verts — ex. la mauvaise rue 192.168.<b>21</b>.50) et
@@ -4253,7 +4257,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 </main>
 <footer>
   <p>Séquence 4e_C4.7 · C4.8 · C4.9 — Thème 2 · Structure, fonctionnement, comportement · Technologie cycle 4 (programme 2024)</p>
-  <p>Captures reconstituées d'après Cisco Packet Tracer 8.2 (schémas originaux CC0 — aucune capture propriétaire, valeurs réellement mesurées). Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
+  <p>Captures d'écran réelles de Cisco Packet Tracer 8.2 (© Cisco Systems, Inc., clé de voûte n°389) · plan des lieux : illustration générée avec Canva. Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
   <p>Fonctionne hors connexion après chargement · aucune donnée envoyée sur un serveur · sauvegarde locale sur cet appareil uniquement</p>
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
