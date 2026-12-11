@@ -1,14 +1,14 @@
 # Sources des médias — Lot 5e_C4.1 → C4.8 « Le lampadaire intelligent »
 
 Tous les médias sont des **créations originales** (règle images v2 : image-objet), sauf les trois captures de
-Packet Tracer (clé de voûte n°388, 11/12/2026), dont l'interface appartient à Cisco.
+Packet Tracer (clé de voûte n°389, 11/12/2026), dont l'interface appartient à Cisco.
 Aucune image de manuel, de Google Images ou de site tiers ; aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
 | `Images/lampadaire_fonctions_solutions.svg` | SVG original (Fable) | image-objet : fonctions ↔ solutions ↔ matériaux à associer (act. 1, QCM) ; repris tel quel dans la carte « Ce que je dois retenir » de la synthèse élève, comme image de l'objet (29/10/2026) | CC0 | ~5 Ko |
 | `Images/chaines_energie_information_lampadaire.svg` | SVG original (Fable) | image-objet : les deux chaînes à compléter et relier (act. 2-3, QCM) | CC0 | ~5 Ko |
-| `Images/reseau_local_college_5e_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, vue logique, poste de Pascal, 11/12/2026 ; réseau construit par Claude (2960 nommé COMMUTATEUR, AP-PT nommée BORNE-WIFI, adresses 192.168.1.x fixes), étiquettes en 17 pt pour le téléphone ; recadrée sur le réseau et réduite à 1 100 px, sans retouche | image-objet : composants du réseau à identifier (act. 5, QCM) ; remplace le SVG `reseau_local_college_5e.svg` (archivé, clé de voûte n°388) | interface et icônes © Cisco Systems, Inc., reproduites telles quelles à des fins d'illustration pédagogique ; topologie : CC0 | ~66 Ko |
+| `Images/reseau_local_college_5e_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, vue logique, poste de Pascal, 11/12/2026 ; réseau construit par Claude (2960 nommé COMMUTATEUR, AP-PT nommée BORNE-WIFI, adresses 192.168.1.x fixes), étiquettes en 17 pt pour le téléphone ; recadrée sur le réseau et réduite à 1 100 px, sans retouche | image-objet : composants du réseau à identifier (act. 5, QCM) ; remplace le SVG `reseau_local_college_5e.svg` (archivé, clé de voûte n°389) | interface et icônes © Cisco Systems, Inc., reproduites telles quelles à des fins d'illustration pédagogique ; topologie : CC0 | ~66 Ko |
 | `Images/reseau_5e_simulation_1_commutateur.png` | **Capture d'écran réelle**, Packet Tracer 8.2, mode Simulation (filtre ICMP), même réseau, 11/12/2026 ; même cadrage | le message de PC-TECHNO-01 pour IMPRIMANTE-CDI posé sur le commutateur (correction de l'act. 6) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique | ~66 Ko |
 | `Images/reseau_5e_simulation_2_imprimante.png` | **Capture d'écran réelle**, Packet Tracer 8.2, mode Simulation, pas suivant | le même message livré à IMPRIMANTE-CDI seule (correction de l'act. 6) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique | ~66 Ko |
 | `5e_reseau_local_college_lampadaire.pkt` | Fichier Packet Tracer 8.2 (Claude, poste de Pascal, 11/12/2026) | le réseau des captures, à ouvrir et faire circuler en mode Simulation (version 🅰/🅱 de l'act. 5) | CC0 (le fichier ; le logiciel reste celui de Cisco) | ~62 Ko |

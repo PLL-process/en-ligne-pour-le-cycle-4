@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""recadrer.py — d'une capture de fenêtre de Packet Tracer à l'image de la page (clé de voûte n°388).
+"""recadrer.py — d'une capture de fenêtre de Packet Tracer à l'image de la page (clé de voûte n°389).
 
 Recadre sur le réseau (la boîte des pixels non blancs de la zone de travail, plus une marge), réduit à 1 100 px de
 large au plus, puis enregistre en PNG à 128 couleurs (une capture de Packet Tracer est faite d'aplats : 60 à 70 Ko au

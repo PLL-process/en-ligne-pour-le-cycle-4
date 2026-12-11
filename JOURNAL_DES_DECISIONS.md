@@ -77,7 +77,8 @@
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
-| 388 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
+| 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
+| 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -43990,6 +43991,10 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 3) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 allégée, « séance 4 » posé dans b) (Claude, branche `fable/theme-1/shenzhen-seance2-allegee-b`)
+
+Pascal, 11/12/2026 : « 1 : oui » (attendre la fin de la session schéma, puis faire l'allègement) ; plan validé le 11/12 : séance 2 « arrêter à 1 280 ». La session « FAST et algorigrammes » est « fini » au relais : le générateur `shenzhen_5e_c2_bete_a_cornes.py` est libre. Fait : « séance 2 » → « séance 4 » (pieuvre), introduction de b) ramenée de 137 à environ 45 mots (la FP1 n'y est plus annoncée ; le cours la dit déjà). Séance 2 : 1 357 → **1 329 mots**, pas 1 280 : le reste vient du cours incrusté par l'atelier « Le besoin », commun à d'autres séquences, que je n'ai pas touché. Test : l'assertion stricte « séance 4 » est rétablie. **Attention** : `incrustations.py` complet, relancé tel quel, a supprimé le bas de la séance 3 et le début de la séance 4 de la page Shenzhen et réécrit trois pages d'autres thèmes ; tout a été annulé et l'introduction posée à la main dans le bloc. À corriger par la session qui tient `incrustations.py` (remplacement de c) « Ta liste » → pieuvre).
+
 ## 2026-12-11 (suite 2) — Thème 1 · Shenzhen (5e_C2.1) : les voix sont écoutées et validées par Pascal (Claude, branche `fable/theme-1/shenzhen-voix-validees`)
 
 Pascal, 11/12/2026 09 h 38 : « tout est bon » — après l'écoute des 9 animations (57 étapes) et des 18 consignes. `voix.json` « prises.validees » et `voix/consignes.json` (« validée à l'oreille ») l'inscrivent. Toute régénération exige une nouvelle écoute.
@@ -44115,7 +44120,101 @@ par la session « FAST et algorigrammes dans le schéma » (n°383). Ils sont po
 **Touché (n°302)** : thème 2 — `3e_C5.1`, `4e_C6.1`, Book Train, `4e_C6.2` (séquence), `3e_C6.2` (atelier de Toulouse) ;
 `_outils/schema_a_completer/exemple.html` ; ce journal.
 
-## 2026-12-11 — 🔑 Clé de voûte n°388 : un réseau se montre tel que Packet Tracer le dessine ; pilote `5e_C4.1` (Claude, branche `fable/n388-reseau-packet-tracer`)
+## 11/12/2026 — Revue des neuf lots « réseaux + chaînes » (thème 2, C4) : rôle de l'enseignant et trace écrite ; copie de travail de Pascal remise d'aplomb ; composant d'étiquettes retrouvé (transversal)
+
+**Demande de Pascal (10/12, session Cowork)** : revoir « avec ce nouveau recul » toutes les séances sur les réseaux
+informatiques et les chaînes d'énergie et d'information, avec la grille de la compétence `seance-techno-cycle4`
+(fiche inspection, déroulé minuté élève / enseignant, versions 🅰/🅱/🅲, différenciation dans les deux sens, trace
+écrite, évaluation à verrous). Puis, le 11/12 : « carte blanche, en résolvant tous les problèmes et décisions ».
+
+**Corpus** : 5e_C4.1 (lampadaire), 5e_C4.7 (réseau de la salle techno), 4e_C4.1 (jardin connecté), Book Train,
+4e_C4.7 (SOS serre), 3e_C4.1 (énergie de la station), 3e_C4.3 (station d'alerte), 3e_C4.7 (Internet jusqu'à
+Sainte-Luce), 3e_C4.8 (pont numérique MQ → New York).
+
+**Ce que la revue confirme** : ancrage programme (intitulés du BO, socle, CRCN, matrices), versions 🅰/🅱/🅲,
+évaluation formative à verrous et honnêteté des lots dépassent la grille — rien à y toucher.
+
+**Les cinq écarts relevés, et leur sort** :
+1. *Rôle de l'enseignant absent des déroulés* (9 lots) — **corrigé** (#1240, fusionnée le 11/12) ;
+2. *Trace écrite jamais en rubrique* (9 lots) — **corrigé** dans la même PR : chaque fiche gagne la section « Rôle de
+   l'enseignant et trace écrite, séance par séance », une ligne par séance, contenu recopié des séquences et de leurs
+   critères, rien d'inventé (116 lignes, aucune suppression) ;
+3. *Déroulés en prose non minutée* (5e_C4.1, 3e_C4.1, 3e_C4.8, Book Train) — **reste à faire** : les tabuler sur le
+   modèle de 3e_C4.3 ;
+4. *Différenciation vers le bas seulement* — **reste à faire** : un « pour aller plus loin » par activité, en commençant
+   par les trois ateliers Packet Tracer ;
+5. *Version 🅰 déclarée mais non outillée* (défaut D02 déjà avoué par le jardin) — **reste à faire** : fiche d'atelier
+   (matériel, montage, sécurité TBT) pour 4e_C4.1 et 5e_C4.1.
+
+**Décision** : les points 3 à 5 deviennent des chantiers ouverts, à réserver au relais par la session qui les prend ;
+5e_C4.1 attend la fin de la session « Captures Packet Tracer (11/12) » qui tient ses activités 5 et 6.
+
+**Copie de travail de Pascal (son PC)** : 925 fichiers suivis y étaient revenus à d'anciennes versions (922 retrouvées
+telles quelles dans l'historique ; les 3 autres sont des CSV engendrés : `audit_couverture.csv`, deux matrices/relevés),
+sur une branche locale `fable/etiquettes-accessibles`. **Décision** : rien n'est perdu ni écrasé — l'état est rangé dans
+une remise (`stash`) ET dans la branche locale `sauvegarde/copie-ancienne-2026-12-11`, puis la copie est remise sur
+`main` à jour. Les fichiers non suivis qui gênaient le passage sur `main` sont déplacés, pas effacés, dans
+`%USERPROFILE%\sauvegarde-depot-cycle4-2026-12-11`. Les bundles et PDF non suivis restent en place.
+
+**Composant d'étiquettes à glisser (WCAG 2.2 — 2.5.7)** : écrit par une session Claude le 10/12 à 06 h 32, jamais
+poussé, absent du relais (contraire à la n°383, point 2). **Décision** : repris, rebasé, poussé, PR #1242 ; correction du
+banc, qui écrivait dans le scratchpad d'une session disparue (`SORTIE_TESTS` ou dossier temporaire du système) ;
+`tests_etiquettes.js` **52 / 52**. Aucune page ne l'utilise encore.
+
+**Compétence `seance-techno-cycle4`** : enrichie des invariants de la fabrique observés pendant la revue (billet
+d'entrée sans note, garde-fou de progressivité, verrous, critères chiffrés, trace écrite, versions outillées, honnêteté
+du lot) ; proposée à Pascal pour son profil — hors dépôt.
+
+**Note de méthode** : depuis une session Cowork, la poussée vers GitHub passe par le PowerShell du PC de Pascal (le
+réseau du conteneur refuse `git push`).
+
+**Touché (n°302)** : 9 fiches pédagogiques du thème 2 C4 (#1240) ; `_ressources-communes/etiquettes/`,
+`_outils/tests_etiquettes.js` (#1242) ; ce journal.
+
+## 11/12/2026 — Règle d'or n°388 : une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher (transversal : thèmes 1 et 2 ; thème 3 en attente)
+
+> **Règle d'or n°388 — Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher.** Décision de Pascal du 11/12/2026, sur la ligne d'étiquettes de 5e_C4.1 (capture à l'appui) :
+> « Au début de chaque séance, il y a les compétences. Et je devrais pouvoir, avec la souris, en survolant, découvrir
+> l'intégralité en toutes lettres de la compétence. À savoir qu'est-ce qu'elle fait, à quoi elle est liée. Et ce n'est
+> pas le cas dans aucune des séquences. […] Il va falloir l'appliquer dans toutes les séquences et dans tous les
+> fichiers élèves qui sont ainsi. »
+
+**Le constat.** Les n°298 et n°314 disaient que la ligne d'étiquettes garde ses infobulles. Elles existaient, mais en
+attribut `title` : le navigateur de la tablette de Pascal (Chrome) ne l'affiche pas, ni au doigt, et il ne donnait que la
+phrase de la compétence, sans la compétence du programme dont elle dépend ni les domaines du socle.
+
+**La règle.** Toute étiquette `badge code` d'une compétence du programme (5e_C4.1, 4e_C8.2…) ouvre une bulle :
+1. au survol (souris), au focus (clavier : l'étiquette est atteignable à Tab) et au toucher (un toucher ouvre, un
+   second ou un toucher ailleurs ferme) ; Échap ferme ; la bulle reste dans la fenêtre, y compris à 390 px ;
+2. la bulle dit : le code, le niveau et le thème ; la compétence en toutes lettres ; **la compétence du programme dont
+   elle dépend** (C4 : « Décrire et caractériser l'organisation interne… ») ; **les domaines du socle** en toutes lettres ; **les connaissances associées** du programme (ajoutées le 11/12/2026 sur la réponse de Pascal « Oui toutes » : les 114 codes) ;
+3. le `title` natif est retiré (sinon deux bulles), `aria-label` porte la compétence pour les lecteurs d'écran ;
+4. les données sont engendrées depuis `_outils/data_competences.py` par `_outils/infobulle_competences/poser.py`
+   (bloc entre deux marqueurs, comme le lecteur pas à pas) ; jamais écrites à la main dans une page.
+
+**Fait.** Moteur, poseur, banc au navigateur (`banc_infobulle.py`, 24 contrôles : souris 1 280 px et toucher 390 px,
+focus, Échap, toucher ailleurs, bulle dans la fenêtre, zéro erreur JavaScript) et contrôle
+`_outils/controle_infobulle_competences.py` (0/1/2). **68 pages** des thèmes 1 et 2 posées.
+
+**En attente (29 pages du thème 3, C7 à C9).** La session « Correcteur du thème 3 » les réserve : elles ne sont pas
+touchées ici et le contrôle les compte à part (`en_attente.json`). À sa fin : vider ce fichier, puis
+`python3 _outils/infobulle_competences/poser.py --tout`. Quatre pages de `3e_C9.2` (stations 1 à 4) n'ont pas de
+`</head>` : le poseur sait les traiter par le `<body>`, mais leur générateur (`generer_les_quatre_pages.py`) doit
+appeler le poseur pour qu'une régénération ne retire pas le bloc.
+
+**Les connaissances associées (11/12/2026).** Le programme (BO n°9) range ses connaissances par sous-ensemble
+(« L'OST dans son environnement »…), communes aux trois niveaux, pas par code. `construire_connaissances.py` les lit dans
+le PDF du dépôt (`pdftotext`), rattache chacun des 114 codes au sous-ensemble de SA famille C1 à C9 dont le tableau de
+repères recoupe le mieux sa formulation (aucune égalité à moins de 10 points ; un cas ambigu échouerait et se tranche
+dans `ARBITRAGE`), et écrit `connaissances.json`. Pour C7 à C9 le programme titre le bloc « Connaissances des deux autres
+thèmes à remobiliser » : la bulle reprend ce titre tel quel. La bulle défile si elle est plus haute que la fenêtre et ne
+recouvre jamais son étiquette.
+
+**Limites dites.** Les domaines du socle viennent des cahiers Nathan 2024 de `data_competences.py` (la table du
+dépôt) ; le rattachement code → sous-ensemble est un recoupement de mots à relire (4e_C5.3 « procédés de réalisation » est
+rangé sous « Le dépannage et la réparation », sa famille C5). Les codes du dépôt ne viennent pas du programme officiel.
+
+## 2026-12-11 — 🔑 Clé de voûte n°389 : un réseau se montre tel que Packet Tracer le dessine ; pilote `5e_C4.1` (Claude, branche `fable/n388-reseau-packet-tracer`)
 
 **La demande.** Pascal, le 10/12, sur la séquence du lampadaire : des schémas « qui devraient être réalisés avec Packet
 Tracer ». Le 11/12, 9 h 24 : « fais la capture Packet Tracer ou autres toi-même sur mon PC. tu peux prendre la main sur
@@ -44123,7 +44222,7 @@ l'écran. Tu as mon feu vert et carte blanche » ; 9 h 28 : « pour cette séque
 avec Packet Tracer » ; 9 h 32 : « Et. Partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour
 imposer ce choix pour les séances ».
 
-**La règle n°388 — clé de voûte pédagogique 12** (texte du skill `reseau-packet-tracer`) :
+**La règle n°389 — clé de voûte pédagogique 12** (le n°388 annoncé d'abord a été pris le même matin par la bulle des compétences, #1246 : renuméroté avant fusion) (texte du skill `reseau-packet-tracer`) :
 1. un réseau montré à l'élève est une **capture réelle** du logiciel de la classe — Packet Tracer par défaut, Filius
    quand l'activité se fait dans Filius — construit avec les noms, les appareils et les adresses de la séance ; jamais un
    dessin qui l'imite ;
@@ -44143,7 +44242,7 @@ imposer ce choix pour les séances ».
 redessinés en SVG ; la décision du Bonus (« pour les trois séquences Packet Tracer, l'image du corrigé sera un SVG
 reconstruit ») et la n°32 le répétaient. La demande du 11/12 les amende pour les réseaux. Le dépôt avait déjà franchi le
 pas pour une autre interface : la capture de Sécurité Windows du 21/11/2026 (« interface © Microsoft, reproduite telle
-quelle à des fins d'illustration pédagogique »). La n°388 en reprend la forme.
+quelle à des fins d'illustration pédagogique »). La n°389 en reprend la forme.
 
 **Ce que dit Cisco** (lu le 11/12/2026, <https://www.cisco.com/c/en/us/about/brand-center/copyright-use.html>) : les
 captures des **pages de cisco.com** s'emploient sans licence écrite si elles sont inchangées (recadrage et réduction
@@ -44192,4 +44291,4 @@ Tracer depuis le site publié.
 transversal — `_outils/controle_reseau_packet_tracer.py` et son banc, `_outils/reseau_packet_tracer/`, `_outils/METHODE.md`,
 skills `reseau-packet-tracer` (nouveau), `cadrage-cles-de-voute`, `schema-a-completer`, `SKILLS_AUDIT.md`,
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, `_ressources-communes/hors-ligne/fichiers.json` (régénéré),
-`_archive-anciennes-versions/…/5e_C4.1/` ; ce journal (registre : n°388). Thèmes 1 et 3 : rien (aucun dessin de réseau).
+`_archive-anciennes-versions/…/5e_C4.1/` ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).

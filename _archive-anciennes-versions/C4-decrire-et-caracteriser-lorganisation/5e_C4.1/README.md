@@ -2,7 +2,7 @@
 
 `Images/reseau_local_college_5e.svg` est le schéma du réseau local du collège que montraient l'activité 5 de la séquence
 et une question du QCM jusqu'au 11/12/2026. Il est archivé à la livraison de son remplacement (règle d'or n°12) : une
-**vraie capture de Cisco Packet Tracer 8.2** du même réseau (clé de voûte n°388, demande de Pascal des 10 et 11/12/2026).
+**vraie capture de Cisco Packet Tracer 8.2** du même réseau (clé de voûte n°389, demande de Pascal des 10 et 11/12/2026).
 
 **Ce qui a été repris** : les sept équipements et leurs noms (PC-TECHNO-01 et 02, IMPRIMANTE-CDI, SERVEUR-COLLEGE,
 COMMUTATEUR, BORNE WI-FI, TABLETTE-07 et 12), le commutateur au centre, la borne qui dessert les tablettes sans fil, le

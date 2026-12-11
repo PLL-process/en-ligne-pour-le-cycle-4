@@ -33,7 +33,7 @@ Méthode et grille d'audit sur 100 points : skill `cadrage-cles-de-voute`.
 | 9 | L’algorigramme se travaille là où la consigne se lit | n°385 | schéma exact visible dans chaque exercice concerné ; champs et repères associés ; production reprise sans seconde saisie ; pas de corrigé révélé |
 | 10 | Le schéma est la question, le jumeau la met à l'essai | n°386 (n°188, 300, 333, 376) | l'élève complète DANS le FAST ou l'algorigramme, sans fenêtre modale ; un jumeau réaliste exécute sa production sur les cas limites ; dessin et banc côte à côte ; chaque question retrouve sa correction par son numéro ; un réseau montré comme Packet Tracer le dessine — skill `schema-a-completer`, registre `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 11 | Une animation parle, et la voix suit chaque geste (en essai) | n°387 | chaque animation pas à pas a sa voix ; la voix de l'étape se joue au geste, s'arrête d'un bouton ou d'Échap ; un film qui explique porte sa piste son ; jamais d'autolecture — `controle_animations_son.py` (ligne ajoutée ici le 11/12/2026) |
-| 12 | Un réseau se montre tel que Packet Tracer le dessine | n°388 (amende n°1 ; n°22, 32, 308) | un réseau montré à l'élève est une capture réelle de Packet Tracer (ou de Filius quand l'activité s'y fait), construite avec les noms et adresses de la séance, lisible au téléphone ; les gestes du logiciel aussi ; le `.pkt` proposé ; crédit © Cisco, capture non retouchée — skill `reseau-packet-tracer`, `controle_reseau_packet_tracer.py`, suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
+| 12 | Un réseau se montre tel que Packet Tracer le dessine | n°389 (amende n°1 ; n°22, 32, 308) | un réseau montré à l'élève est une capture réelle de Packet Tracer (ou de Filius quand l'activité s'y fait), construite avec les noms et adresses de la séance, lisible au téléphone ; les gestes du logiciel aussi ; le `.pkt` proposé ; crédit © Cisco, capture non retouchée — skill `reseau-packet-tracer`, `controle_reseau_packet_tracer.py`, suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 
 **Côté fabrique, une clé de voûte (n°383, 05/12/2026)** : à l'ouverture, une session lit qui touche quoi — les
 réservations de `CHANTIERS_EN_COURS.md` (branche `relais`) et les lots en cours sur GitHub, automatiquement par le
@@ -60,7 +60,7 @@ de lecture pure. Elle garde l'accès au texte que les sept exigent.
 
 **Dix depuis le 10/12/2026 (n°386, décision de Pascal).** La neuvième dit où est le schéma ; la dixième dit ce que l'élève en fait : il répond dedans, puis un jumeau numérique fait tourner sa production (skill `schema-a-completer`).
 
-**Douze depuis le 11/12/2026 (n°387 le 10/12, n°388 le 11/12, décisions de Pascal).** La dixième dit ce que l'élève fait du schéma ; la douzième dit d'où vient le schéma d'un réseau : du logiciel que l'élève ouvrira, capturé, et non d'un dessin qui l'imite.
+**Douze depuis le 11/12/2026 (n°387 le 10/12, n°389 le 11/12, décisions de Pascal).** La dixième dit ce que l'élève fait du schéma ; la douzième dit d'où vient le schéma d'un réseau : du logiciel que l'élève ouvrira, capturé, et non d'un dessin qui l'imite.
 
 ## Pilier 1 — Produire un lot pédagogique premium
 

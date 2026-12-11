@@ -204,3 +204,28 @@ Exécuté :
 - `node tests_regle_311_3e_C7.1.mjs` : 34 / 34 (compte des activités passé de 8 à 9) ;
 - captures à 390 et 1 280 px regardées ; l'épinglé du contexte (n°375) ne se glisse plus dans les lignes du planning
   (le bloc porte la classe `constructeur-planning`).
+
+## Vague 3 de l'audit du 10/12/2026 (11/12/2026)
+
+- **QCM.** Les trois questions du TP boîtier (« La coque du boîtier », « Le vrai point faible », « La vue en coupe »,
+  déjà évaluées par le QCM de `3e_C7.6`) et « Une compétence numérique » laissent la place à quatre questions
+  d'élaboration du planning : « Une tâche ou un jalon », « La somme et la date de fin », « La marge d'une tâche »,
+  « Ce qu'une tâche attend ». Banque : 30 questions, 10 par bloc, positions 8 / 7 / 7 / 8. Le piège « Le boîtier
+  étanche » devient « Élaborer un planning ». « Sur le cahier » devient « sur une feuille » ; la phrase sur
+  « la première version de cette question » est retirée.
+- **Planning (activité 6b).** La durée de chaque tâche se tape dans un champ numérique (n°300 : plus de liste
+  déroulante pour poser une question) ; la page la ramène à un entier positif.
+- **Tableau « Où j'en suis ».** Il porte les numéros des titres : 3a, 3b, REFAIRE.
+- **Séance 2.** L'en-tête dit la reprise (environ 3 min) et que le REFAIRE qui déborde se finit au début de la
+  séance 3 (dont l'en-tête le prévoyait déjà).
+- `mission_3e_C7.1.json` remis d'accord avec la page (le pourquoi du repère 5).
+- Bancs : `tests_3e_C7.mjs` **106 / 106**, `tests_regle_311_3e_C7.1.mjs` 34 / 34 ; QCM rejoué à 390 px
+  (`balayer_questions_qcm.mjs --apres`, 0 écart) ; aides reposées et à jour ; lexique régénéré.
+- Reste : les deux exercices d'algorigramme gardent leurs listes déroulantes (n°300) — la session « FAST et
+  algorigrammes dans le schéma » reprend ces exercices (n°385, n°386) ; la piqûre de rappel du cahier des charges
+  (activité 7) part dans un lot à part, par l'outil des rappels intégrés (`donnees_rappel_cdc.py`).
+- **Piqûre de rappel du cahier des charges (11/12/2026, lot transversal).** Posée repliée juste avant l'activité 7 par
+  `incrustations.py` (entrée `capteur-confort-3e` de `donnees_rappel_cdc.py`) : une ligne du cahier des charges de la
+  fixation de la sirène, cinq menus à pièges. `banc_rappels_cdc.py` : 321 / 321 ; `tests_3e_C7.mjs` : **107 / 107**
+  (un test neuf : rappel posé, replié, avant l'activité 7, cinq menus). Le même passage remet le bloc FAST incrusté au
+  dernier état du générateur (la note « Ces exercices viennent de l'atelier… » passe dans le volet replié).

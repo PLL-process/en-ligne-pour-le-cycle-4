@@ -394,7 +394,7 @@ with sync_playwright() as p:
     # « séance 2 » → « séance 3 » dans le générateur de l'incrustation : à faire à la fin de la session « schéma à compléter »,
     # qui tient ce fichier (relais, 10/12/2026). En attendant, le test ne vérifie que la continuité.
     t("b) l'introduction dit la continuité : le même vélo-cargo, son diagramme pieuvre en séance suivante",
-      "séance " in pg.inner_text("#incruste-bc-5e-shenzhen-c2") and "diagramme pieuvre" in pg.inner_text("#incruste-bc-5e-shenzhen-c2"))
+      "séance 4" in pg.inner_text("#incruste-bc-5e-shenzhen-c2") and "diagramme pieuvre" in pg.inner_text("#incruste-bc-5e-shenzhen-c2"))
 
     # — c) la bête à cornes de la station —
     ok_retours = True

@@ -1,9 +1,9 @@
 ---
 name: reseau-packet-tracer
-description: Montrer un réseau dans une séance du dépôt en-ligne-pour-le-cycle-4 par une vraie capture de Cisco Packet Tracer (clé de voûte n°388, Pascal, 11/12/2026) — construire le réseau dans le logiciel sur le poste de Pascal, le rendre lisible au téléphone, le capturer par la fenêtre, recadrer, poser l'image, le crédit et le fichier .pkt dans la page, archiver le dessin remplacé. À utiliser pour tout schéma de réseau, tout écran de Packet Tracer montré à l'élève, à chaque audit d'une page réseau, et en écrivant une séquence neuve sur les réseaux.
+description: Montrer un réseau dans une séance du dépôt en-ligne-pour-le-cycle-4 par une vraie capture de Cisco Packet Tracer (clé de voûte n°389, Pascal, 11/12/2026) — construire le réseau dans le logiciel sur le poste de Pascal, le rendre lisible au téléphone, le capturer par la fenêtre, recadrer, poser l'image, le crédit et le fichier .pkt dans la page, archiver le dessin remplacé. À utiliser pour tout schéma de réseau, tout écran de Packet Tracer montré à l'élève, à chaque audit d'une page réseau, et en écrivant une séquence neuve sur les réseaux.
 ---
 
-# Un réseau se montre tel que Packet Tracer le dessine (n°388)
+# Un réseau se montre tel que Packet Tracer le dessine (n°389)
 
 Né le 11/12/2026. Pascal, le 10/12, sur la séquence du lampadaire : les schémas de réseau « devraient être réalisés avec
 Packet Tracer » ; le 11/12 : « fais la capture Packet Tracer ou autres toi-même sur mon PC. Tu peux prendre la main sur
@@ -30,7 +30,7 @@ dit les gestes. Contrôle : `python3 _outils/controle_reseau_packet_tracer.py` ;
 6. **Le droit et le crédit** : l'interface et les icônes appartiennent à Cisco. La capture est reproduite telle quelle
    — recadrage et réduction seulement ; aucun numéro, trait ou flèche posé dessus : les légendes vont à côté, dans la
    page —, avec le crédit « Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. » visible sur la page, et une
-   ligne « **Capture d'écran réelle** … © Cisco Systems, Inc. » dans `SOURCES_MEDIAS.md`. La n°388 amende la règle n°1
+   ligne « **Capture d'écran réelle** … © Cisco Systems, Inc. » dans `SOURCES_MEDIAS.md`. La n°389 amende la règle n°1
    (« jamais de capture propriétaire ») pour les réseaux, comme la capture de Sécurité Windows l'a fait le 21/11/2026.
 
 ## Sur le poste de Pascal (Packet Tracer ne tourne pas dans la session cloud)

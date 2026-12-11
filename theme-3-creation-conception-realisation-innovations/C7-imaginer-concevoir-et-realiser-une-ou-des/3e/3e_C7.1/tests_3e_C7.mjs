@@ -250,10 +250,16 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
        top >= 0 && top < 140, "en-tête à " + Math.round(top) + " px du haut de l'écran");
   }
   await page.evaluate(() => window.scrollTo(0, 0));
-  const blocs = await page.$$eval("section.atelier-incruste", s => s.map(x => x.id));
+  const blocs = await page.$$eval("section.atelier-incruste:not(.rappel-cdc)", s => s.map(x => x.id));
+  /* la piqûre de rappel du cahier des charges (audit du 10/12/2026, C22) : repliée, juste avant l'activité 7, qui compare les croquis au cahier des charges */
+  const rappel = await page.evaluate(() => { const r = document.getElementById("incruste-rc-capteur-confort-3e"), a7 = document.getElementById("activite-7");
+    const det = r && r.closest("details.incruste-repliee");
+    return { pose: !!r, replie: !!det && !det.open, avant: !!det && !!a7 && !!(det.compareDocumentPosition(a7) & Node.DOCUMENT_POSITION_FOLLOWING), menus: r ? r.querySelectorAll("select").length : 0 }; });
+  ok("séance 4 : la piqûre de rappel du cahier des charges est posée, repliée, juste avant l'activité 7 (une ligne, cinq menus)",
+     rappel.pose && rappel.replie && rappel.avant && rappel.menus === 5, JSON.stringify(rappel));
   ok("séances 3 et 4 : les deux blocs d'exercices d'atelier sont posés (FAST, croquis)",
      blocs.join(",") === "incruste-fa-3e-capteur-confort,incruste-cq-3e-capteur-confort", blocs.join(", "));
-  const intro = await page.$$eval("section.atelier-incruste > p:first-of-type", p => p.map(x => x.textContent));
+  const intro = await page.$$eval("section.atelier-incruste:not(.rappel-cdc) > p:first-of-type", p => p.map(x => x.textContent));
   ok("séances 3 et 4 : chaque bloc dit qu'il porte sur la station d'alerte cyclonique et le relie au capteur",
      intro.length === 2 && intro.every(t => /station d'alerte cyclonique/.test(t) && /capteur/.test(t)));
 }
@@ -530,8 +536,8 @@ async function verifierActivite(n) {
   /* activité 6b — le planning élaboré : la page CALCULE le planning écrit (audit du 10/12/2026, n°347) */
   await ouvrirSeanceDe(page, "#activite-6b");
   const remplir = async lignes => {
-    for (const l of "ABCDEFGHI") { await page.fill("#pl_lib_" + l, ""); await page.selectOption("#pl_dur_" + l, ""); await page.fill("#pl_att_" + l, ""); }
-    for (const [l, lib, d, att] of lignes) { await page.fill("#pl_lib_" + l, lib); await page.selectOption("#pl_dur_" + l, String(d)); await page.fill("#pl_att_" + l, att); }
+    for (const l of "ABCDEFGHI") { await page.fill("#pl_lib_" + l, ""); await page.fill("#pl_dur_" + l, ""); await page.fill("#pl_att_" + l, ""); }
+    for (const [l, lib, d, att] of lignes) { await page.fill("#pl_lib_" + l, lib); await page.fill("#pl_dur_" + l, String(d)); await page.fill("#pl_att_" + l, att); }
   };
   const file = [["A","Définir le seuil d'inconfort",1,""],["B","Rédiger le cahier des charges",1,"A"],["C","Modéliser le boîtier",2,"B"],
                 ["D","Imprimer le boîtier",3,"C"],["E","Écrire le programme d'alerte",2,"D"],["F","Câbler et assembler",1,"E"],

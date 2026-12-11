@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""tests_controle_reseau_packet_tracer.py — le banc de la clé de voûte n°388.
+"""tests_controle_reseau_packet_tracer.py — le banc de la clé de voûte n°389.
 
 Usage : python3 _outils/tests_controle_reseau_packet_tracer.py
 Sortie : 0 tous les cas passent · 1 un cas échoue.
@@ -61,7 +61,7 @@ def main():
     cas("un écran de Packet Tracer reconstitué hors registre est refusé",
         {"s.html": page('<img src="Images/pt_ip_configuration.svg" alt="x">')}, 1, "1 dessin(s) de réseau hors registre")
     cas("une topologie dessinée hors registre est refusée",
-        {"s.html": page('<object data="Images/serre_topologie_etoile.svg"></object>')}, 1, "n°388")
+        {"s.html": page('<object data="Images/serre_topologie_etoile.svg"></object>')}, 1, "n°389")
     cas("un dessin cité par un script de QCM compte aussi",
         {"q.html": page('<script>const Q=[{img:{src:"Images/reseau_local_schema.svg"}}]</script>')}, 1, "hors registre")
     cas("un dessin en attente, au bon compte, passe",

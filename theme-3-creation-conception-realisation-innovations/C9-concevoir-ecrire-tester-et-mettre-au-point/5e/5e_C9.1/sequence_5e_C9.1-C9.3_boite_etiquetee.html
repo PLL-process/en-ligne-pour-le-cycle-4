@@ -85,6 +85,28 @@
   .erreurs{background:rgba(255,123,136,.07);border:1px solid #6b2f38;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:.92em}
   .erreurs b{color:var(--err)}
   .critere{font-size:.85em;color:var(--sub);border-top:1px dashed var(--border);padding-top:8px;margin-top:10px}
+  /* ── la barrière simulée de l'activité 5 (audit du 10/12/2026, A29) : elle fait ce que le programme de l'élève affiche ── */
+  .barriere-sim{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .barriere-sim .bs-titre{margin:0 0 8px}
+  .barriere-sim .bs-cmd{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+  .barriere-sim .bs-cmd .bs-n{flex:1 1 6.5em}
+  .barriere-sim .bs-n{min-height:44px}
+  .barriere-sim .bs-n[disabled]{opacity:.55;cursor:progress}
+  .barriere-sim .bs-dessin{display:block;width:100%;max-width:420px;height:auto;margin:4px auto}
+  .barriere-sim .bs-sol{stroke:var(--sub);stroke-width:3;stroke-linecap:round}
+  .barriere-sim .bs-poteau,.barriere-sim .bs-butee{fill:var(--sub)}
+  .barriere-sim .bs-lisse{fill:var(--sub);transform-box:view-box;transform-origin:44px 110px;transition:transform .6s ease}
+  .barriere-sim .bs-aff{fill:var(--text);font-size:22px}
+  .barriere-sim .bs-mot{fill:var(--sub);font-size:26px;font-weight:700}
+  .barriere-sim .bs-etat{margin:6px 0 0;font-weight:600}
+  .barriere-sim[data-etat="ouverte"] .bs-lisse{transform:rotate(-80deg);fill:var(--ok)}
+  .barriere-sim[data-etat="ouverte"] .bs-mot{fill:var(--ok)}
+  .barriere-sim[data-etat="fermee"] .bs-lisse{fill:var(--err)}
+  .barriere-sim[data-etat="fermee"] .bs-mot{fill:var(--err)}
+  .barriere-sim[data-etat="panne"] .bs-lisse{fill:var(--warn)}
+  .barriere-sim[data-etat="panne"] .bs-mot{fill:var(--warn)}
+  @media (prefers-reduced-motion:reduce){.barriere-sim .bs-lisse{transition:none}}
+  @media print{.barriere-sim .bs-cmd{display:none}.barriere-sim{border-color:#999}}
   .critere b{color:var(--warn)}
   .feedback{margin-top:8px;padding:9px 13px;border-radius:8px;font-size:.9em;display:none}
   .feedback.show{display:block}
@@ -2972,17 +2994,36 @@ print("Places libres :", places)</pre>
   <div class="qcm-option"><input type="radio" name="a5q5" id="a5q5__4" value="c&#x27;est le cas frontière, pile à la limite"><label for="a5q5__4">c'est le cas frontière, pile à la limite</label></div>
 </fieldset>
 </div>
-    <div class="consigne"><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. La barrière n'est pas encore branchée : <code>print("OUVERTE")</code> et <code>print("FERMÉE")</code> jouent son rôle.</div>
+    <div class="consigne"><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. <br>La barrière du Cyclone est simulée, sous l'éditeur : elle se lève quand ton programme affiche <code>OUVERTE</code>, elle se baisse quand il affiche <code>FERMÉE</code>.</div>
     <p><b>La règle :</b> SI il reste au moins une place, ALORS ouvrir la barrière, SINON la fermer.</p>
     <div class="exo">
 <div class="editeur-py" id="vs2" data-fichier="5e-BOITE-act5-TON NOM">
   <label for="progBarr">🐍 ✍ Mon programme de la barrière, dans l'éditeur Python (une ligne <code>places = …</code>, puis la condition) :</label>
-  <p class="editeur-py-note">Exécute-le avec <code>places = 10</code>, puis 32, puis 0 (change la première ligne à chaque fois) : la console doit dire OUVERTE, OUVERTE, FERMÉE. La vérification de l'activité fait la même chose : elle exécute ton programme trois fois.</p>
+  <p class="editeur-py-note">Exécute-le avec <code>places = 10</code>, puis 32, puis 0 (change la première ligne à chaque fois) : la console doit dire OUVERTE, OUVERTE, FERMÉE. <br>Ensuite, commande la barrière simulée, juste en dessous. <br>La vérification de l'activité fait la même chose : elle exécute ton programme trois fois.</p>
   <textarea id="progBarr" class="editeur-py-code" rows="4" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">places = 10
 # écris ici la condition : SI il reste au moins une place, ALORS print("OUVERTE"), SINON print("FERMÉE")
 </textarea>
   <details class="editeur-py-vitta approfondissement"><summary>🌐 Avec Vittascience (facultatif, Internet nécessaire)</summary><p><a class="btn vs-lien" href="https://fr.vittascience.com/python/?mode=code&amp;console=bottom" target="_blank" rel="noopener">Vittascience, si tu préfères</a> — il s'ouvre dans un autre onglet&nbsp;; ses gestes sont écrits à la fin de l'échauffement.</p></details>
   <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme dans la zone ci-dessus ou sur une feuille de brouillon, puis exécute-le dans Vittascience, par le lien.</p>
+</div>
+<div class="barriere-sim" id="barriereSim" data-etat="repos">
+  <p class="bs-titre"><b>🚧 La barrière du Cyclone, simulée&nbsp;: c'est ton programme qui la commande.</b><br>Choisis un nombre de places. <br>La page exécute ton programme avec ce nombre, et la barrière fait ce qu'il affiche.</p>
+  <div class="bs-cmd" role="group" aria-label="Exécuter mon programme avec ce nombre de places">
+    <button type="button" class="btn bs-n" data-n="10">places = 10</button>
+    <button type="button" class="btn bs-n" data-n="32">places = 32</button>
+    <button type="button" class="btn bs-n" data-n="0">places = 0</button>
+  </div>
+  <svg class="bs-dessin" viewBox="0 0 320 160" role="img" aria-labelledby="bsTitre bsDesc">
+    <title id="bsTitre">La barrière d'entrée du Cyclone</title>
+    <desc id="bsDesc">Un poteau et une lisse. La lisse se lève quand le programme affiche OUVERTE. Elle se baisse quand il affiche FERMÉE.</desc>
+    <line class="bs-sol" x1="10" y1="140" x2="310" y2="140"/>
+    <rect class="bs-poteau" x="34" y="100" width="20" height="40" rx="4"/>
+    <rect class="bs-butee" x="146" y="116" width="10" height="24" rx="3"/>
+    <g class="bs-lisse"><rect x="40" y="104" width="110" height="12" rx="6"/><circle cx="44" cy="110" r="9"/></g>
+    <text class="bs-aff" x="310" y="40" text-anchor="end">places : —</text>
+    <text class="bs-mot" x="310" y="78" text-anchor="end">EN ATTENTE</text>
+  </svg>
+  <p class="bs-etat" id="bsEtat" role="status" aria-live="polite">La barrière attend ton programme.</p>
 </div>
       <details class="etayage">
         <summary>🪜 Version étayée — un squelette à compléter</summary>
@@ -3007,9 +3048,9 @@ if places &gt; 0:
     print("OUVERTE")
 else:
     print("FERMÉE")</pre>
-      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
+      <p>Avec <code>places = 10</code> et <code>places = 32</code>, la console affiche OUVERTE ; avec <code>places = 0</code>, FERMÉE. <br>Sur la barrière simulée : elle se lève pour 10 et pour 32 places, elle reste baissée pour 0. <br><code>places &gt;= 1</code> marche aussi : pour un nombre entier de places, c'est la même frontière.</p>
       <p><b>Erreur classique :</b> écrire <code>places &gt;= 0</code> « pour être sûr » : à zéro place, la
-      barrière resterait OUVERTE. Aux frontières, chaque signe compte.</p>
+      barrière resterait OUVERTE — essaie sur la barrière simulée : elle se lève, à zéro place. Aux frontières, chaque signe compte.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> modifier un programme = changer LA bonne ligne, puis RE-TESTER tous les cas — surtout la frontière. Et une variable peut commander un objet réel : l'information commande l'énergie.</div>
     <p class="critere"><b>🎯 Critère de réussite :</b> mes 3 tests de barrière passent, cas limite compris, mon programme de barrière (if / else) donne les mêmes résultats, et je sais expliquer pourquoi on ne change que la ligne 1 pour le nouveau train.</p>
@@ -3346,6 +3387,36 @@ function jugerBarr(){
   }, () => fin(progBarrMots()));
 }
 function progBarrOk(){ const code = ($("progBarr") || {}).value || ""; return jugeBarr.code === code ? jugeBarr.ok : null; }
+/* ══ La barrière simulée (audit du 10/12/2026, A29 — 5e_C9.3 « commander un OST ») ══
+   Le programme de l'élève est exécuté tel quel, avec le nombre de places choisi : la barrière fait ce qu'il AFFICHE.
+   Elle ne dit pas si c'est juste : c'est l'élève qui compare à la règle (n°333). Dès que le code change, l'essai ne vaut plus (n°373).
+   Une panne du moteur n'est jamais présentée comme une erreur de l'élève (n°374). */
+(function(){
+  const sim = $("barriereSim"), zone = $("progBarr"); if(!sim || !zone) return;
+  const etat = $("bsEtat"), aff = sim.querySelector(".bs-aff"), mot = sim.querySelector(".bs-mot"), boutons = Array.from(sim.querySelectorAll(".bs-n"));
+  function poser(cls, n, texteMot, phrase){ sim.dataset.etat = cls; aff.textContent = "places : " + (n === null ? "—" : n); mot.textContent = texteMot; etat.textContent = phrase; }
+  function sansCondition(code){ return !/\S/.test(code.replace(/^\s*places\s*=(?!=).*$/m, "").replace(/^\s*#.*$/gm, "")); }
+  boutons.forEach(b => b.addEventListener("click", () => {
+    const n = +b.dataset.n, code = zone.value || "";
+    if(!window.EditeurPython){ poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'est pas chargé : la barrière ne peut pas exécuter ton programme. Ce n'est pas une erreur de ta part : recharge la page."); return; }
+    if(sansCondition(code)){ poser("panne", n, "PAS D'ORDRE", "Ton programme ne contient pas encore de condition : la barrière ne reçoit aucun ordre."); return; }
+    poser("attente", n, "…", "Ton programme s'exécute avec places = " + n + "…");
+    boutons.forEach(x => { x.disabled = true; });
+    const fin = () => boutons.forEach(x => { x.disabled = false; });
+    window.EditeurPython.executer(avecPlaces(code, n)).then(r => {
+      fin();
+      if(zone.value !== code){ poser("repos", null, "EN ATTENTE", "Ton programme a changé pendant l'essai : choisis de nouveau un nombre de places."); return; }
+      const s = r.sortie || "", o = /OUVERT/i.test(s), f = /FERM/i.test(s);
+      if(r.erreur) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme s'arrête sur une erreur : la barrière ne reçoit aucun ordre. Exécute-le dans l'éditeur pour lire le message.");
+      else if(r.arret) poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme ne s'arrête pas : la barrière attend toujours son ordre.");
+      else if(o && f) poser("panne", n, "DEUX ORDRES", "Avec places = " + n + ", ton programme affiche OUVERTE et FERMÉE : la barrière reçoit deux ordres contraires et ne bouge pas.");
+      else if(o) poser("ouverte", n, "OUVERTE", "Avec places = " + n + ", ton programme affiche OUVERTE : la barrière se lève. Est-ce ce que demande la règle ?");
+      else if(f) poser("fermee", n, "FERMÉE", "Avec places = " + n + ", ton programme affiche FERMÉE : la barrière se baisse. Est-ce ce que demande la règle ?");
+      else poser("panne", n, "PAS D'ORDRE", "Avec places = " + n + ", ton programme n'affiche ni OUVERTE ni FERMÉE : la barrière ne reçoit aucun ordre.");
+    }, () => { fin(); poser("repos", null, "EN ATTENTE", "Le moteur Python de la page n'a pas répondu : la barrière n'a pas pu exécuter ton programme. Ce n'est pas une erreur de ta part : réessaie."); });
+  }));
+  zone.addEventListener("input", () => { if(sim.dataset.etat !== "repos") poser("repos", null, "EN ATTENTE", "Ton programme a changé : l'essai précédent ne vaut plus. Choisis un nombre de places pour le rejouer."); });
+})();
 const CHECKS = {
   1(){ let s = 0;
     s += sv("a1q1","21"); s += sv("a1q2","il a été remplacé par 21 : il n'existe plus");

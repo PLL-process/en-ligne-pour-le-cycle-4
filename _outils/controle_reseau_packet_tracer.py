@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""controle_reseau_packet_tracer.py — clé de voûte n°388 : un réseau se montre tel que Packet Tracer le dessine.
+"""controle_reseau_packet_tracer.py — clé de voûte n°389 : un réseau se montre tel que Packet Tracer le dessine.
 
 LE CONSTAT
 ----------
@@ -192,7 +192,7 @@ def releve(racine, registre, gardes):
         elif d:
             refus.append({"page": r, "ligne": d[0][0], "raison":
                           "%d dessin(s) de réseau hors registre (premier : %s) — un réseau se construit dans "
-                          "Packet Tracer et se capture (clé de voûte n°388) ; un concept qui n'est pas un réseau "
+                          "Packet Tracer et se capture (clé de voûte n°389) ; un concept qui n'est pas un réseau "
                           "à construire s'écrit dans GARDES avec sa raison" % (len(d), d[0][1])})
     for r in sorted(set(registre) - vus):
         refus.append({"page": r, "ligne": 0, "raison":
@@ -217,7 +217,7 @@ def main(muet=False, en_json=False, racine=None, registre=None, gardes=None):
         }, ensure_ascii=False, indent=1))
         return 1 if refus else 0
     if refus:
-        print("⛔ %d refus (clé de voûte n°388 — un réseau se montre tel que Packet Tracer le dessine) :" % len(refus))
+        print("⛔ %d refus (clé de voûte n°389 — un réseau se montre tel que Packet Tracer le dessine) :" % len(refus))
         for x in refus:
             print("  %s%s  %s" % (x["page"], ":%d" % x["ligne"] if x["ligne"] else "", x["raison"]))
     if not muet or refus:

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étiquettes à placer — page de démonstration</title>
+<!--
+  DÉMONSTRATION du composant « etiquettes » (etiquettes.js + etiquettes.css).
+  Page autonome : aucune dépendance externe, aucun CDN. Fonctionne hors ligne
+  en ouvrant simplement ce fichier. Licence CC BY-NC-SA 4.0.
+-->
+<link rel="stylesheet" href="etiquettes.css">
+<style>
+/* Styles propres à la page de démonstration (pas au composant). */
+:root{ --fond:#f7f8fa; --carte:#fff; }
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--fond);color:var(--etq-encre);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;
+}
+.page{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:10px 0 2px}
+.sous{color:var(--etq-encre-doux);margin:0 0 20px}
+.carte{
+  background:var(--carte);border:1px solid var(--etq-trait);
+  border-radius:12px;padding:18px;margin:0 0 22px;
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.05);
+}
+.carte h2{font-size:1.1rem;margin:0 0 4px}
+.consigne{margin:0 0 14px;color:var(--etq-encre-doux)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:760px){ .duo{grid-template-columns:1fr} }
+figure.schema{
+  margin:0;background:var(--etq-fond-doux);border:1px solid var(--etq-trait);
+  border-radius:10px;padding:10px;
+}
+figure.schema svg{width:100%;height:auto;display:block}
+figcaption{
+  font-size:.82rem;color:var(--etq-encre-doux);
+  margin:8px 0 0;text-align:center;line-height:1.5;
+}
+.imprimer{margin:0 0 30px}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.45}
+  .page{max-width:none;padding:0}
+  .carte{border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 6mm}
+  .carte+.carte{border-top:1px solid #bbb;padding-top:4mm}
+  .duo{grid-template-columns:1.05fr 1fr;gap:5mm}
+  figure.schema{background:#fff;border:1px solid #666}
+  .imprimer,.sous{display:none}
+  .carte,figure{break-inside:avoid;page-break-inside:avoid}
+  h1,h2{break-after:avoid;page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Étiquettes à placer — démonstration</h1>
+  <p class="sous">Deux exercices : une chaîne d'énergie, puis une légende de schéma.</p>
+
+  <p class="imprimer">
+    <button class="etq-btn" onclick="window.print()" type="button">
+      Imprimer / PDF (exercice papier + corrections)
+    </button>
+  </p>
+
+  <!-- ====================================================================
+       EXERCICE 1 — chaîne d'énergie du vélo-cargo électrique
+       ==================================================================== -->
+  <section class="carte">
+    <h2>Activité 1 — Les quatre fonctions de la chaîne d'énergie</h2>
+    <p class="consigne">
+      Place chaque étiquette sous le bon bloc de la chaîne d'énergie du vélo-cargo.
+    </p>
+
+    <div class="etq-exercice" data-etq-exercice id="velo-cargo-chaine"
+         data-etq-regle="un bloc de la chaîne d'énergie se nomme par ce qu'il FAIT, donc par un verbe à l'infinitif, jamais par le nom de la pièce."
+         data-etq-piege="écrire « moteur » dans le bloc C. Le bloc attend la fonction (CONVERTIR) ; le composant, lui, s'écrit sous le bloc.">
+
+      <div class="duo">
+        <!-- Le schéma est DANS l'exercice : le contexte de la question
+             reste sous les yeux de l'élève (règle d'or). -->
+        <figure class="schema">
+          <svg viewBox="0 0 430 140" role="img"
+               aria-label="Chaîne d'énergie du vélo-cargo : quatre blocs séparés, reliés de gauche à droite par des flèches, repérés A batterie, B variateur, C moteur, D roue.">
+            <defs>
+              <marker id="fleche1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 Z" fill="#5a6577"/>
+              </marker>
+            </defs>
+            <g font-family="system-ui" font-size="13" text-anchor="middle">
+              <rect x="8"   y="46" width="80" height="46" rx="7" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="48"  y="74" font-weight="700" fill="#1d5fbf">A</text>
+              <text x="48"  y="110" font-size="11" fill="#5a6577">batterie</text>
+
+              <rect x="114" y="46" width="80" height="46" rx="7" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="154" y="74" font-weight="700" fill="#1d5fbf">B</text>
+              <text x="154" y="110" font-size="11" fill="#5a6577">variateur</text>
+
+              <rect x="220" y="46" width="80" height="46" rx="7" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="260" y="74" font-weight="700" fill="#1d5fbf">C</text>
+              <text x="260" y="110" font-size="11" fill="#5a6577">moteur</text>
+
+              <rect x="326" y="46" width="80" height="46" rx="7" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="366" y="74" font-weight="700" fill="#1d5fbf">D</text>
+              <text x="366" y="110" font-size="11" fill="#5a6577">roue</text>
+
+              <line x1="90"  y1="69" x2="112" y2="69" stroke="#5a6577" stroke-width="1.6" marker-end="url(#fleche1)"/>
+              <line x1="196" y1="69" x2="218" y2="69" stroke="#5a6577" stroke-width="1.6" marker-end="url(#fleche1)"/>
+              <line x1="302" y1="69" x2="324" y2="69" stroke="#5a6577" stroke-width="1.6" marker-end="url(#fleche1)"/>
+
+              <text x="101" y="38" font-size="10" fill="#5a6577">é. chimique</text>
+              <text x="207" y="38" font-size="10" fill="#5a6577">é. électrique</text>
+              <text x="313" y="38" font-size="10" fill="#5a6577">é. cinétique</text>
+              <text x="366" y="32" font-size="10" fill="#5a6577">avancer</text>
+            </g>
+          </svg>
+          <figcaption>
+            Chaîne d'énergie du vélo-cargo, de gauche à droite.<br>
+            Les formes d'énergie sont écrites au-dessus des flèches.
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="etq-reserve" data-etq-reserve>
+            <button class="etq-etiquette" data-etq-id="convertir">CONVERTIR</button>
+            <button class="etq-etiquette" data-etq-id="alimenter">ALIMENTER</button>
+            <button class="etq-etiquette" data-etq-id="transmettre">TRANSMETTRE</button>
+            <button class="etq-etiquette" data-etq-id="distribuer">DISTRIBUER</button>
+          </div>
+
+          <ul class="etq-lignes">
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Bloc A — batterie</span>
+              <div class="etq-creux"
+                   data-etq-creux="A"
+                   data-etq-reponse="alimenter"
+                   data-etq-contexte="Bloc A, batterie"
+                   data-etq-justification="la batterie fournit l'énergie de départ : elle stocke de l'énergie chimique et la met à disposition sous forme d'énergie électrique."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Bloc B — variateur</span>
+              <div class="etq-creux"
+                   data-etq-creux="B"
+                   data-etq-reponse="distribuer"
+                   data-etq-contexte="Bloc B, variateur"
+                   data-etq-justification="le variateur règle la quantité d'énergie électrique envoyée au moteur, selon l'appui du cycliste. Il ne crée pas d'énergie : il la répartit."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Bloc C — moteur</span>
+              <div class="etq-creux"
+                   data-etq-creux="C"
+                   data-etq-reponse="convertir"
+                   data-etq-contexte="Bloc C, moteur"
+                   data-etq-justification="le moteur transforme l'énergie électrique en énergie cinétique : il en sort un mouvement de rotation."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Bloc D — roue</span>
+              <div class="etq-creux"
+                   data-etq-creux="D"
+                   data-etq-reponse="transmettre"
+                   data-etq-contexte="Bloc D, roue"
+                   data-etq-justification="la roue transporte le mouvement jusqu'au sol sans changer la forme de l'énergie. L'action finale est : avancer."></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       EXERCICE 2 — légende d'un schéma, avec une étiquette intruse
+       et des justifications d'exclusion écrites à la main.
+       ==================================================================== -->
+  <section class="carte">
+    <h2>Activité 2 — Légender le vélo-cargo</h2>
+    <p class="consigne">
+      Place le nom de chaque élément repéré sur le dessin. Attention : une étiquette
+      ne sert à rien.
+    </p>
+
+    <div class="etq-exercice" data-etq-exercice id="velo-cargo-legende"
+         data-etq-regle="on légende un dessin technique avec le nom exact du composant, repère par repère.">
+
+      <div class="duo">
+        <figure class="schema">
+          <svg viewBox="0 0 430 190" role="img"
+               aria-label="Vélo-cargo vu de côté, avec quatre repères numérotés : 1 le caisson de charge à l'avant, 2 la batterie sous le cadre, 3 le moteur dans le moyeu de la roue arrière, 4 le capteur de pédalage au niveau du pédalier.">
+            <g fill="none" stroke="#5a6577" stroke-width="2">
+              <!-- roues -->
+              <circle cx="78"  cy="140" r="30"/>
+              <circle cx="340" cy="140" r="30"/>
+              <!-- cadre -->
+              <path d="M78,140 L150,140 L196,86 L276,86 L340,140"/>
+              <path d="M196,86 L230,140 L276,86"/>
+              <!-- caisson de charge -->
+              <rect x="96" y="76" width="92" height="46" rx="4" stroke="#1d5fbf"/>
+              <!-- guidon et selle -->
+              <path d="M276,86 L292,54 M280,52 L306,56"/>
+              <path d="M268,70 L290,70"/>
+            </g>
+            <!-- batterie -->
+            <rect x="238" y="96" width="34" height="16" rx="3" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+            <!-- moteur dans le moyeu -->
+            <circle cx="340" cy="140" r="11" fill="#e8f0fc" stroke="#1d5fbf" stroke-width="1.6"/>
+            <!-- pédalier + capteur -->
+            <circle cx="230" cy="140" r="9" fill="#fff" stroke="#5a6577" stroke-width="2"/>
+            <circle cx="230" cy="140" r="3.5" fill="#1d5fbf"/>
+
+            <g font-family="system-ui" font-size="13" font-weight="700" fill="#1d5fbf" text-anchor="middle">
+              <circle cx="142" cy="56" r="11" fill="#fff" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="142" y="61">1</text>
+              <circle cx="255" cy="70" r="11" fill="#fff" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="255" y="75">2</text>
+              <circle cx="392" cy="112" r="11" fill="#fff" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="392" y="117">3</text>
+              <circle cx="206" cy="172" r="11" fill="#fff" stroke="#1d5fbf" stroke-width="1.6"/>
+              <text x="206" y="177">4</text>
+            </g>
+            <g stroke="#1d5fbf" stroke-width="1.2" fill="none">
+              <line x1="142" y1="67" x2="142" y2="76"/>
+              <line x1="255" y1="81" x2="255" y2="96"/>
+              <line x1="381" y1="118" x2="350" y2="133"/>
+              <line x1="213" y1="165" x2="226" y2="148"/>
+            </g>
+          </svg>
+          <figcaption>
+            Vélo-cargo à assistance électrique, vu de côté.<br>
+            Les quatre repères à légender sont entourés.
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="etq-reserve" data-etq-reserve>
+            <button class="etq-etiquette" data-etq-id="moteur">moteur de roue</button>
+            <button class="etq-etiquette" data-etq-id="caisson">caisson de charge</button>
+            <button class="etq-etiquette" data-etq-id="capteur">capteur de pédalage</button>
+            <button class="etq-etiquette" data-etq-id="batterie">batterie</button>
+            <button class="etq-etiquette" data-etq-id="dynamo"
+                    data-etq-pourquoi-pas="il n'y a pas de dynamo sur ce vélo : l'électricité vient de la batterie, qu'on recharge sur le secteur.">dynamo</button>
+          </div>
+
+          <ul class="etq-lignes">
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Repère 1</span>
+              <div class="etq-creux"
+                   data-etq-creux="1"
+                   data-etq-reponse="caisson"
+                   data-etq-contexte="Repère 1, à l'avant du vélo, entre le guidon et la roue"
+                   data-etq-justification="c'est le grand bac à l'avant : il reçoit la charge à transporter. C'est la matière d'œuvre du vélo-cargo (méthode APTE)."
+                   data-etq-exclus="batterie: la batterie est bien plus petite et se fixe sur le cadre, pas à l'avant. | moteur: le moteur est dans une roue, pas dans un bac. | capteur: un capteur est un petit composant, invisible à cette échelle. | dynamo: il n'y a pas de dynamo sur ce vélo."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Repère 2</span>
+              <div class="etq-creux"
+                   data-etq-creux="2"
+                   data-etq-reponse="batterie"
+                   data-etq-contexte="Repère 2, le boîtier fixé sous le cadre"
+                   data-etq-justification="ce boîtier amovible stocke l'énergie chimique et alimente tout le vélo en énergie électrique."
+                   data-etq-exclus="caisson: le caisson est à l'avant et beaucoup plus grand. | moteur: le moteur est dans le moyeu de la roue arrière. | capteur: le capteur est au niveau du pédalier. | dynamo: une dynamo produirait l'électricité en roulant ; ici elle vient de la batterie."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Repère 3</span>
+              <div class="etq-creux"
+                   data-etq-creux="3"
+                   data-etq-reponse="moteur"
+                   data-etq-contexte="Repère 3, au centre de la roue arrière"
+                   data-etq-justification="il est logé dans le moyeu : il convertit l'énergie électrique en mouvement de rotation de la roue."
+                   data-etq-exclus="batterie: la batterie ne tourne pas, elle est fixée au cadre. | caisson: le caisson est à l'avant. | capteur: le capteur mesure, il ne fait pas tourner la roue. | dynamo: une dynamo ferait l'inverse, elle prendrait le mouvement pour produire du courant."></div>
+            </li>
+            <li class="etq-ligne">
+              <span class="etq-ligne-nom">Repère 4</span>
+              <div class="etq-creux"
+                   data-etq-creux="4"
+                   data-etq-reponse="capteur"
+                   data-etq-contexte="Repère 4, au niveau du pédalier"
+                   data-etq-justification="il détecte que le cycliste pédale et transmet cette information au variateur, qui décide alors d'envoyer de l'énergie au moteur."
+                   data-etq-exclus="batterie: la batterie fournit l'énergie, elle ne mesure rien. | caisson: le caisson transporte la charge. | moteur: le moteur agit, il ne mesure pas. | dynamo: il n'y a pas de dynamo sur ce vélo."></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="etiquettes.js"></script>
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="../../">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Les réseaux des séances, capturés dans Packet Tracer (clé de voûte n°388)
+# Les réseaux des séances, capturés dans Packet Tracer (clé de voûte n°389)
 
 Décision de Pascal du 11/12/2026 : « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour
 imposer ce choix pour les séances. » Règle et gestes : skill `reseau-packet-tracer`. Mesure :
@@ -9,7 +9,7 @@ donne le détail et la décision par dessin).
 
 | Vague | Séquence | Fichier `.pkt` déjà dans le dépôt | Pages | Dessins à remplacer | État |
 |---|---|---|---|---|---|
-| 0 | `5e_C4.1` lampadaire, séance 5 | construit le 11/12 : `5e_reseau_local_college_lampadaire.pkt` | séquence, QCM | 2 (`reseau_local_college_5e.svg`) | ✅ fait (pilote, PR de la n°388) |
+| 0 | `5e_C4.1` lampadaire, séance 5 | construit le 11/12 : `5e_reseau_local_college_lampadaire.pkt` | séquence, QCM | 2 (`reseau_local_college_5e.svg`) | ✅ fait (pilote, PR de la n°389) |
 | 1 | `4e_C4.1` jardin connecté | `4e_jardin_TECHNO-C4.pkt` | séquence, QCM | 2 (`reseau_jardin_ip.svg`) | à faire |
 | 2 | `5e_C4.7` réseau de la salle techno | `5e_reseau_local_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 12 | à faire |
 | 3 | `3e_C4.8` pont numérique | `3e_routage_MQ_NY_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 11 | à faire |

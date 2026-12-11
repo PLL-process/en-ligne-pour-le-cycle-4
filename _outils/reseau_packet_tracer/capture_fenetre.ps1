@@ -1,4 +1,4 @@
-# capture_fenetre.ps1 — capture la fenêtre de Cisco Packet Tracer elle-même (clé de voûte n°388).
+# capture_fenetre.ps1 — capture la fenêtre de Cisco Packet Tracer elle-même (clé de voûte n°389).
 #
 # PrintWindow demande à la fenêtre de se dessiner dans une image : les fenêtres posées devant elle (un widget
 # toujours au premier plan, une boîte masquée par la session de pilotage) n'apparaissent pas sur la capture, et
