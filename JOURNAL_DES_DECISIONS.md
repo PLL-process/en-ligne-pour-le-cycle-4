@@ -77,6 +77,7 @@
 | 385 | 🔑 L’algorigramme se travaille là où la consigne se lit (clé de voûte pédagogique 9) | Pascal (08/12/2026) ; écrite par Sentinelle du Continuum | ✅ En vigueur sur les trois thèmes — voir l’entrée du 08/12/2026 ; état d’application mesuré séparément. |
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
+| 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -44168,3 +44169,37 @@ réseau du conteneur refuse `git push`).
 
 **Touché (n°302)** : 9 fiches pédagogiques du thème 2 C4 (#1240) ; `_ressources-communes/etiquettes/`,
 `_outils/tests_etiquettes.js` (#1242) ; ce journal.
+
+## 11/12/2026 — Règle d'or n°388 : une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher (transversal : thèmes 1 et 2 ; thème 3 en attente)
+
+> **Règle d'or n°388 — Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher.** Décision de Pascal du 11/12/2026, sur la ligne d'étiquettes de 5e_C4.1 (capture à l'appui) :
+> « Au début de chaque séance, il y a les compétences. Et je devrais pouvoir, avec la souris, en survolant, découvrir
+> l'intégralité en toutes lettres de la compétence. À savoir qu'est-ce qu'elle fait, à quoi elle est liée. Et ce n'est
+> pas le cas dans aucune des séquences. […] Il va falloir l'appliquer dans toutes les séquences et dans tous les
+> fichiers élèves qui sont ainsi. »
+
+**Le constat.** Les n°298 et n°314 disaient que la ligne d'étiquettes garde ses infobulles. Elles existaient, mais en
+attribut `title` : le navigateur de la tablette de Pascal (Chrome) ne l'affiche pas, ni au doigt, et il ne donnait que la
+phrase de la compétence, sans la compétence du programme dont elle dépend ni les domaines du socle.
+
+**La règle.** Toute étiquette `badge code` d'une compétence du programme (5e_C4.1, 4e_C8.2…) ouvre une bulle :
+1. au survol (souris), au focus (clavier : l'étiquette est atteignable à Tab) et au toucher (un toucher ouvre, un
+   second ou un toucher ailleurs ferme) ; Échap ferme ; la bulle reste dans la fenêtre, y compris à 390 px ;
+2. la bulle dit : le code, le niveau et le thème ; la compétence en toutes lettres ; **la compétence du programme dont
+   elle dépend** (C4 : « Décrire et caractériser l'organisation interne… ») ; **les domaines du socle** en toutes lettres ;
+3. le `title` natif est retiré (sinon deux bulles), `aria-label` porte la compétence pour les lecteurs d'écran ;
+4. les données sont engendrées depuis `_outils/data_competences.py` par `_outils/infobulle_competences/poser.py`
+   (bloc entre deux marqueurs, comme le lecteur pas à pas) ; jamais écrites à la main dans une page.
+
+**Fait.** Moteur, poseur, banc au navigateur (`banc_infobulle.py`, 24 contrôles : souris 1 280 px et toucher 390 px,
+focus, Échap, toucher ailleurs, bulle dans la fenêtre, zéro erreur JavaScript) et contrôle
+`_outils/controle_infobulle_competences.py` (0/1/2). **68 pages** des thèmes 1 et 2 posées.
+
+**En attente (29 pages du thème 3, C7 à C9).** La session « Correcteur du thème 3 » les réserve : elles ne sont pas
+touchées ici et le contrôle les compte à part (`en_attente.json`). À sa fin : vider ce fichier, puis
+`python3 _outils/infobulle_competences/poser.py --tout`. Quatre pages de `3e_C9.2` (stations 1 à 4) n'ont pas de
+`</head>` : le poseur sait les traiter par le `<body>`, mais leur générateur (`generer_les_quatre_pages.py`) doit
+appeler le poseur pour qu'une régénération ne retire pas le bloc.
+
+**Limites dites.** Les domaines du socle viennent des cahiers Nathan 2024 de `data_competences.py` (la table du
+dépôt) ; la bulle ne montre pas les connaissances associées du programme, que la table ne porte pas.
