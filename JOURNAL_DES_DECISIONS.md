@@ -44474,3 +44474,44 @@ captures regardées). **Non exécuté** : l'ouverture du `.pkt` modifié par un 
 `_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, README, manifeste, `mission_5e_C4.7.json`) ;
 transversal — `_outils/controle_reseau_packet_tracer.py` (registre, R4 expliqué), skill `reseau-packet-tracer`,
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `5e_C4.7`.
+
+## 2026-12-11 (suite 7) — n°389, vague 3 (`3e_C4.8`, le pont numérique Martinique → New York) : neuf vraies captures sur le plan des lieux (Claude, branche `fable/packet-tracer-3e-c48`)
+
+**Sur le poste de Pascal.** Un arrière-plan Canva en trois parties sur un même sol (média MAHdb3qcd5o) : la salle de
+techno en Martinique (établi, palmiers), l'océan traversé par un câble sous-marin en pointillés, la salle serveur de
+New York (baie vide, gratte-ciel), voilé et nommé MARTINIQUE · SALLE DE TECHNO, OCÉAN · LE CÂBLE SOUS-MARIN, NEW YORK ·
+SALLE SERVEUR. `3e_routage_MQ_NY_TECHNO-C4.pkt` ouvert, chaque appareil posé dans son lieu (PC-MQ sur l'établi, R-MQ et
+R-NY sur les deux rives, la liaison croisée au-dessus de l'eau, Serveur-NY devant la baie), une note par adresse et la
+note « rue-pont 10.0.0.0 ». Puis : la fenêtre G0/0 de R-MQ et son journal, le clic Off puis On sur Port Status (le
+journal écrit `no shutdown` puis « changed state to up »), la route statique retirée puis reposée (le journal écrit
+`ip route 192.168.30.0 255.255.255.0 10.0.0.2`), l'adresse de G0/0 ressaisie à l'identique (le journal écrit
+`ip address …`), le terminal de PC-MQ (ping : 2 échecs puis 2 réponses TTL=126 ; ping : 4/4, 0 à 6 ms ; tracert :
+3 sauts), l'enveloppe sur R-MQ en Simulation et l'Event List du retour. Aucun réglage du montage n'a changé.
+
+**Dans les pages.** Séquence : les cinq figures reconstituées remplacées (crédit sous chacune ; « trois rues, deux
+postes-frontières » écrits à côté du plan) ; QCM : cinq images et le crédit dans la légende ; synthèse élève : l'objet ;
+fiche, synthèse professeur, manifeste, `SOURCES_MEDIAS.md` ; « 0-4 ms » devient « 0-6 ms » (mesure du 11/12). Les cinq
+SVG sont archivés avec leur README.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Un arrière-plan **paysage** (1 280 × 720) : le réseau est une chaîne de six appareils, de la Martinique à New York ;
+   un fond carré l'aurait tassé. Au téléphone, le plan est plus petit que celui de la 5e : la loupe de la page et
+   « Ouvrir le plan en grand » l'agrandissent, et les adresses se relisent à côté, en HTML.
+2. L'Event List de l'**aller** n'est pas montrée, seulement celle du retour : la question 1 de l'activité 5 demande de
+   remettre l'aller dans l'ordre (n°348). Le « Successful » n'est pas capturé pour la même raison ; il reste vrai
+   (la liste des PDU l'a affiché le 11/12) et reste écrit dans la correction.
+3. Le journal des commandes est montré en **bandes séparées**, recadrées sur les lignes utiles : la fenêtre entière,
+   avec son journal en bas, rendrait chaque ligne illisible.
+4. Le QCM « La commande derrière le clic » montre la fenêtre Static Routes **sans** la bande du journal (elle donnerait
+   la réponse).
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (sortie 0 ; 19 dessins en attente dans 5 pages), `tests_3e_C4.8_billet.mjs`
+5/5, `tests_regle_311_3e_C4.8.mjs` 34/34, `controle_page_ouverte.mjs` (0 en panne), `controle_squelette.mjs`,
+`controle_medias.py`, `controle_liens.py`, `audit_aeration.py --strict` : verts ; rendu Chromium à 390 et 1 280 px
+(aucune image cassée, aucune erreur JS, captures regardées). **Non exécuté** : l'ouverture du `.pkt` modifié sur un autre
+poste que celui de Pascal.
+
+**Touché (n°302)** : thème 2 — `3e_C4.8` (séquence, QCM, synthèses élève et professeur, `Images/`, `.pkt`,
+`_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, manifeste) ; transversal —
+`_outils/controle_reseau_packet_tracer.py` (registre), `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de
+`3e_C4.8`.
