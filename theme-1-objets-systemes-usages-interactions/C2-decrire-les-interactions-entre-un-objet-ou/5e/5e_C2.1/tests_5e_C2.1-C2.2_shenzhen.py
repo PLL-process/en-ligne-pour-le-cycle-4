@@ -256,7 +256,7 @@ with sync_playwright() as p:
     pg.reload()
     pg.wait_for_timeout(400)
 
-    # — les quatre séances —
+    # — les six séances —
     onglets = pg.eval_on_selector_all(".seance-tab", "l=>l.map(e=>e.dataset.panel+'|'+e.textContent)")
     t("six séances : six onglets, la séance 1 est « Le besoin : les trois questions », la séance 2 « Remplir la bête à cornes »",
       [o.split("|")[0] for o in onglets] == ["s1", "s2", "s3", "s4", "s5", "s6"] and "trois questions" in onglets[0] and "bête à cornes" in onglets[1], str(onglets))
