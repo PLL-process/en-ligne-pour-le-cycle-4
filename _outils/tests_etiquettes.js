@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const RACINE = path.join(__dirname, '..', '_ressources-communes', 'etiquettes');
-const SORTIE = '/tmp/claude-0/s/081688509697/scratchpad/tests';
+const SORTIE = process.env.SORTIE_TESTS || path.join(require('os').tmpdir(), 'tests-etiquettes');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
 
 let ok = 0, ko = 0;
