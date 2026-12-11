@@ -591,6 +591,24 @@ await ctx.close();
   await ctxq.close();
 }
 
+/* — bilan : « Je me positionne » sur les quatre niveaux du livret scolaire, comme les autres lots (audit du 10/12/2026) — */
+{
+  const ctxB = await nav.newContext({ viewport: { width: 390, height: 844 } });
+  const pB = _groupesRadio(await ctxB.newPage());
+  await pB.goto(url(SEQ), { waitUntil: "load" });
+  await pB.click("#tab-s3"); await pB.waitForTimeout(150);
+  const pastilles = await pB.evaluate(() => { const w = document.querySelector(".ae-btns"), b = [...w.querySelectorAll(".ae-b")]; b[1].click();
+    return { groupe: w.getAttribute("role") + " · " + w.getAttribute("aria-label"), mots: b.map(x => x.textContent.trim()), presse: b.map(x => x.getAttribute("aria-pressed")),
+             legende: document.querySelector(".auto-eval p").textContent, large: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+  ok("bilan · « Je me positionne » : les quatre niveaux du livret scolaire, un mot par pastille, le groupe nommé, le choix annoncé (aria-pressed)",
+     /^group · Je me positionne : /.test(pastilles.groupe) && pastilles.mots.join("|") === "🔴 insuffisante|🟡 fragile|🟢 satisfaisante|⭐ très bonne" && pastilles.presse.join() === "false,true,false,false"
+     && /maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise/.test(pastilles.legende) && pastilles.large <= 0, pastilles.mots.join(" | ") + " · débord " + pastilles.large);
+  await pB.reload({ waitUntil: "load" }); await pB.click("#tab-s3"); await pB.waitForTimeout(150);
+  const garde = await pB.evaluate(() => [...document.querySelector(".ae-btns").querySelectorAll(".ae-b")].map(x => x.classList.contains("sel") + ":" + x.getAttribute("aria-pressed")));
+  ok("bilan · le niveau choisi survit au rechargement (la pastille gardée, pas son mot)", garde.join() === "false:false,true:true,false:false,false:false", garde.join());
+  await pB.close(); await ctxB.close();
+}
+
 verifLiens();
 await nav.close();
 

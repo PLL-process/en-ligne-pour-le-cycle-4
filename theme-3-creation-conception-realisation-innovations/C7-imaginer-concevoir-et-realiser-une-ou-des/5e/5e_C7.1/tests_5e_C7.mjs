@@ -29,7 +29,7 @@ catch {
    (ORIGINE, l'option 0 étant « — choisir — ») : le mélange des propositions a changé leur place. Rien d'autre ne change. */
 const ORIGINE = {
   be_1: ["— choisir —", "un besoin : quelqu'un a un problème à résoudre", "une envie de faire joli", "une mode", "je ne sais pas encore"],
-  be_2: ["— choisir —", "l'essaie en suivant un protocole écrit", "le regarde et on devine", "demande au professeur", "je ne sais pas encore"],
+  be_2: ["— choisir —", "on l'essaie en suivant un protocole écrit", "on le regarde et on devine", "on demande au professeur", "je ne sais pas encore"],
   be_3: ["— choisir —", "une condition — elle décide entre deux cas", "un calcul", "le nom d'un composant", "je ne sais pas encore"]
 };
 function _groupesRadio(page){
