@@ -142,7 +142,7 @@ PIECES = {
         traits=[
             ("epaisseur", "Paroi étanche de 2,9 mm", 2.9,
              "l'épaisseur calculée en 3e_C7.3 : e = 3,00 × racine(50 ÷ 53) pour le PETG"),
-            ("surplomb", "Casquette anti-pluie inclinée à 70°", 70.0,
+            ("surplomb", "Casquette anti-pluie inclinée à 70° de la verticale", 70.0,
              "elle écarte l'eau du joint : c'est une fonction, pas une décoration"),
             ("res_z", "Rainure de joint de 0,3 mm de profondeur", 0.3,
              "le joint torique doit se loger et rester en place"),

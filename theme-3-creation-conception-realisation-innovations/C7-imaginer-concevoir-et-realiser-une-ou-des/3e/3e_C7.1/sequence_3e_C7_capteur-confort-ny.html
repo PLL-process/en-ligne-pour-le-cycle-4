@@ -2695,7 +2695,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card seance-entete" id="seance-2" aria-labelledby="seance-2-titre">
 <h2 id="seance-2-titre">🗓 Séance 2 — L'algorigramme, puis le code</h2>
-<p class="seance-duree">Durée&nbsp;: 55 minutes · les gestes de l'éditeur Python, l'activité 3 et le REFAIRE.</p>
+<p class="seance-duree">Durée&nbsp;: 55 minutes · la reprise (environ 3 min), les gestes de l'éditeur Python, l'activité 3, puis le REFAIRE. <br>Le REFAIRE qui n'est pas fini se termine au début de la séance 3.</p>
 <p><b>La question de la séance&nbsp;:</b> comment écrire la règle « alerter au-dessus du seuil » pour qu'une carte la suive toute seule, sans clignoter près du seuil&nbsp;?</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
@@ -3042,17 +3042,17 @@ FIN SI</pre>
 <li>Pour chacune, écris les <b>lettres des tâches qu'elle attend</b>&nbsp;: «&nbsp;A&nbsp;», ou «&nbsp;B, C&nbsp;». Rien si elle peut commencer tout de suite.</li>
 <li>Termine par un <b>jalon</b>&nbsp;: durée 0, un état atteint («&nbsp;le capteur fonctionne&nbsp;»).</li>
 </ol>
-<style>#plTable .pl-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0;border-bottom:1px solid var(--border)}#plTable .pl-ligne>b{flex:0 0 1.2em}#plTable .pl-lib{flex:1 1 15em;min-width:10em;width:auto}#plTable label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}#plTable select{width:4.4em;flex:0 0 auto}#plTable .pl-att{width:5.5em;flex:0 0 auto}</style>
+<style>#plTable .pl-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px 0;border-bottom:1px solid var(--border)}#plTable .pl-ligne>b{flex:0 0 1.2em}#plTable .pl-lib{flex:1 1 15em;min-width:10em;width:auto}#plTable label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:0 0 auto}#plTable .pl-dur{width:4.4em;flex:0 0 auto}#plTable .pl-att{width:5.5em;flex:0 0 auto}</style>
 <div id="plTable" class="constructeur-planning" role="group" aria-label="Ton planning : une ligne par tâche">
-<div class="pl-ligne"><b>A</b><input class="pl-lib" id="pl_lib_A" aria-label="Tâche A : ce qu'il y a à faire"><label>séances <select id="pl_dur_A" aria-label="Tâche A : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_A" aria-label="Tâche A : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>B</b><input class="pl-lib" id="pl_lib_B" aria-label="Tâche B : ce qu'il y a à faire"><label>séances <select id="pl_dur_B" aria-label="Tâche B : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_B" aria-label="Tâche B : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>C</b><input class="pl-lib" id="pl_lib_C" aria-label="Tâche C : ce qu'il y a à faire"><label>séances <select id="pl_dur_C" aria-label="Tâche C : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_C" aria-label="Tâche C : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>D</b><input class="pl-lib" id="pl_lib_D" aria-label="Tâche D : ce qu'il y a à faire"><label>séances <select id="pl_dur_D" aria-label="Tâche D : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_D" aria-label="Tâche D : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>E</b><input class="pl-lib" id="pl_lib_E" aria-label="Tâche E : ce qu'il y a à faire"><label>séances <select id="pl_dur_E" aria-label="Tâche E : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_E" aria-label="Tâche E : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>F</b><input class="pl-lib" id="pl_lib_F" aria-label="Tâche F : ce qu'il y a à faire"><label>séances <select id="pl_dur_F" aria-label="Tâche F : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_F" aria-label="Tâche F : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>G</b><input class="pl-lib" id="pl_lib_G" aria-label="Tâche G : ce qu'il y a à faire"><label>séances <select id="pl_dur_G" aria-label="Tâche G : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_G" aria-label="Tâche G : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>H</b><input class="pl-lib" id="pl_lib_H" aria-label="Tâche H : ce qu'il y a à faire"><label>séances <select id="pl_dur_H" aria-label="Tâche H : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_H" aria-label="Tâche H : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
-<div class="pl-ligne"><b>I</b><input class="pl-lib" id="pl_lib_I" aria-label="Tâche I : ce qu'il y a à faire"><label>séances <select id="pl_dur_I" aria-label="Tâche I : durée en séances"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>attend <input class="pl-att" id="pl_att_I" aria-label="Tâche I : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>A</b><input class="pl-lib" id="pl_lib_A" aria-label="Tâche A : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_A" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche A : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_A" aria-label="Tâche A : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>B</b><input class="pl-lib" id="pl_lib_B" aria-label="Tâche B : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_B" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche B : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_B" aria-label="Tâche B : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>C</b><input class="pl-lib" id="pl_lib_C" aria-label="Tâche C : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_C" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche C : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_C" aria-label="Tâche C : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>D</b><input class="pl-lib" id="pl_lib_D" aria-label="Tâche D : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_D" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche D : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_D" aria-label="Tâche D : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>E</b><input class="pl-lib" id="pl_lib_E" aria-label="Tâche E : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_E" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche E : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_E" aria-label="Tâche E : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>F</b><input class="pl-lib" id="pl_lib_F" aria-label="Tâche F : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_F" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche F : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_F" aria-label="Tâche F : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>G</b><input class="pl-lib" id="pl_lib_G" aria-label="Tâche G : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_G" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche G : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_G" aria-label="Tâche G : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>H</b><input class="pl-lib" id="pl_lib_H" aria-label="Tâche H : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_H" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche H : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_H" aria-label="Tâche H : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
+<div class="pl-ligne"><b>I</b><input class="pl-lib" id="pl_lib_I" aria-label="Tâche I : ce qu'il y a à faire"><label>séances <input class="pl-dur" type="number" id="pl_dur_I" min="0" max="9" step="1" inputmode="numeric" aria-label="Tâche I : durée en séances"></label><label>attend <input class="pl-att" id="pl_att_I" aria-label="Tâche I : les lettres des tâches qu'elle attend" maxlength="9"></label></div>
 </div>
 <button class="btn check" data-check="8" type="button">🧮 Calculer et vérifier mon planning</button>
 <p class="feedback" id="fb8" role="status"></p>
@@ -3505,7 +3505,7 @@ function planningEleve(){
   PL_LETTRES.forEach(l => {
     const lib = ($("pl_lib_" + l).value || "").trim(), d = $("pl_dur_" + l).value, att = ($("pl_att_" + l).value || "").toUpperCase();
     if(!lib && d === "" && !att.trim()) return;
-    T[l] = {lib: lib, d: d === "" ? null : +d, att: Array.from(new Set(att.match(/[A-Z]/g) || []))};
+    T[l] = {lib: lib, d: d === "" ? null : Math.max(0, Math.round(+d)), att: Array.from(new Set(att.match(/[A-Z]/g) || []))};
   });
   return T;
 }
@@ -3630,9 +3630,9 @@ const TACHES = [
   {n:"0", seance:1, libelle:"FAIRE d'abord — le simulateur thermique"},
   {n:"1", seance:1, libelle:"Concevoir : deux solutions, un choix argumenté"},
   {n:"2", seance:1, libelle:"Valider par des essais prédits à l'avance"},
-  {n:"3", seance:2, libelle:"L'algorigramme, puis le code"},
-  {n:"4", seance:2, libelle:"Mettre au point : le seuil qui fait clignoter"},
-  {n:"5", seance:2, libelle:"REFAIRE — le même raisonnement sur l'humidité"},
+  {n:"3", nom:"3a", seance:2, libelle:"L'algorigramme, puis le code"},
+  {n:"4", nom:"3b", seance:2, libelle:"Mettre au point : le seuil qui fait clignoter"},
+  {n:"5", titre:"REFAIRE", seance:2, libelle:"Le même raisonnement sur l'humidité"},
   {n:"6", seance:3, libelle:"Contrôler un FAST avant de fabriquer"},
   {n:"8", nom:"6b", seance:3, libelle:"Élaborer le planning du capteur"},
   {n:"7", seance:4, libelle:"Proposer par des croquis, puis choisir la représentation"}
@@ -3643,7 +3643,7 @@ function majTaches(){
   c.innerHTML = TACHES.map(t => {
     const fait = par.s.includes(t.n);
     return '<div class="tache' + (fait ? " fait" : "") + '"><span class="coche">' +
-           (fait ? "✔" : "☐") + "</span> Séance " + t.seance + " · <b>Activité " + (t.nom || t.n) + "</b> — " + t.libelle + "</div>";
+           (fait ? "✔" : "☐") + "</span> Séance " + t.seance + " · <b>" + (t.titre || "Activité " + (t.nom || t.n)) + "</b> — " + t.libelle + "</div>";   // le numéro est celui du titre de l'activité, pas celui de son bouton
   }).join("");
 }
 function updateProg(){

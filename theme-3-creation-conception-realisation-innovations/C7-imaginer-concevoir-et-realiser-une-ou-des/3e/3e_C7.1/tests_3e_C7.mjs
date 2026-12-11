@@ -530,8 +530,8 @@ async function verifierActivite(n) {
   /* activité 6b — le planning élaboré : la page CALCULE le planning écrit (audit du 10/12/2026, n°347) */
   await ouvrirSeanceDe(page, "#activite-6b");
   const remplir = async lignes => {
-    for (const l of "ABCDEFGHI") { await page.fill("#pl_lib_" + l, ""); await page.selectOption("#pl_dur_" + l, ""); await page.fill("#pl_att_" + l, ""); }
-    for (const [l, lib, d, att] of lignes) { await page.fill("#pl_lib_" + l, lib); await page.selectOption("#pl_dur_" + l, String(d)); await page.fill("#pl_att_" + l, att); }
+    for (const l of "ABCDEFGHI") { await page.fill("#pl_lib_" + l, ""); await page.fill("#pl_dur_" + l, ""); await page.fill("#pl_att_" + l, ""); }
+    for (const [l, lib, d, att] of lignes) { await page.fill("#pl_lib_" + l, lib); await page.fill("#pl_dur_" + l, String(d)); await page.fill("#pl_att_" + l, att); }
   };
   const file = [["A","Définir le seuil d'inconfort",1,""],["B","Rédiger le cahier des charges",1,"A"],["C","Modéliser le boîtier",2,"B"],
                 ["D","Imprimer le boîtier",3,"C"],["E","Écrire le programme d'alerte",2,"D"],["F","Câbler et assembler",1,"E"],

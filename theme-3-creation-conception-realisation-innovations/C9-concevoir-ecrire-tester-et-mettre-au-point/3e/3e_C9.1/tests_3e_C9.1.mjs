@@ -632,8 +632,8 @@ await ctx.close();
   await pa.click("#tab-s4"); await pa.waitForTimeout(150);
   const pastilles = await pa.evaluate(() => { const w = document.querySelector(".ae-btns"), b = [...w.querySelectorAll(".ae-b")]; b[1].click();
     return { groupe: w.getAttribute("role") + " · " + w.getAttribute("aria-label"), mots: b.map(x => x.textContent.trim()), presse: b.map(x => x.getAttribute("aria-pressed")) }; });
-  ok("audit · « Je me positionne » : chaque pastille porte son mot (« 🟡 avec aide »…), le groupe est nommé, le choix est annoncé (aria-pressed)",
-     /^group · Je me positionne : /.test(pastilles.groupe) && pastilles.mots.join("|") === "🔴 pas encore|🟡 avec aide|🟢 seul·e|⭐ je peux l'expliquer" && pastilles.presse.join() === "false,true,false,false", pastilles.mots.join(" | "));
+  ok("audit · « Je me positionne » : chaque pastille porte son mot, sur les quatre niveaux du livret scolaire (« 🟡 fragile »…), le groupe est nommé, le choix est annoncé (aria-pressed)",
+     /^group · Je me positionne : /.test(pastilles.groupe) && pastilles.mots.join("|") === "🔴 insuffisante|🟡 fragile|🟢 satisfaisante|⭐ très bonne" && pastilles.presse.join() === "false,true,false,false", pastilles.mots.join(" | "));
   const contraste = await pa.evaluate(() => {
     const lum = c => { const v = c.match(/\d+(\.\d+)?/g).slice(0, 3).map(x => +x / 255).map(x => x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
     const fond = e => { while (e) { const b = getComputedStyle(e).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; e = e.parentElement; } return "rgb(255,255,255)"; };
