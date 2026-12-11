@@ -7,7 +7,7 @@ poteau, et le boîtier étanche (carte programmable et son module Wi-Fi, relais,
 Aucun fichier .blend, aucun modèle, aucune texture venus d'ailleurs (règle d'or n°1) : tout est écrit ici, avec
 l'outillage commun `_ressources-communes/blender-atelier/`. Les mots sont ceux du schéma des deux chaînes de la séquence.
 
-Le film (8 s) : le soleil éclaire le panneau ; les capteurs mesurent, le boîtier envoie ses mesures par le Wi-Fi ; la
+Le film (8 s), filmé en cinq temps (`cinq_temps`, 10/12/2026) : le soleil éclaire le panneau ; les capteurs mesurent, le boîtier envoie ses mesures par le Wi-Fi ; la
 terre est sèche : la pompe se met en marche, l'électrovanne s'ouvre, l'eau va du réservoir aux bacs, goutte à goutte,
 et la terre fonce ; les capteurs mesurent de nouveau, la pompe s'arrête ; le boîtier s'ouvre. Deux vues :
   · `large` : le jardin entier ;
@@ -449,6 +449,42 @@ def ondes(at, source):
 
 
 # ───────────────────────────── construire, changer de vue, rendre
+
+# ───────────────────────────── la caméra en cinq temps (skill bible-cinema, 10/12/2026)
+def cinq_temps(cam, cible_fin, part_fin=0.04):
+    """La caméra de la vue large suit la grammaire d'un film d'explication (skill `bible-cinema`, comme le film du
+    lampadaire de 5e_C4.1) :
+      1. situer — le jardin entier, un peu plus large qu'à la fin (images 1 à 24) ;
+      2. approcher — travelling avant vers les bacs pendant que les capteurs mesurent et que le Wi-Fi envoie (24 à 64) ;
+      3. tenir — sur les bacs pendant l'arrosage : l'eau arrive goutte à goutte, la terre fonce (64 à 120) ;
+      4. revenir — travelling arrière jusqu'à l'image complète (120 à 139), avant que la loupe du boîtier arrive (5,8 s) ;
+      5. conclure — l'image complète tenue jusqu'au bout (139 à 192), la même que le film d'avant : les pastilles,
+         calculées à la dernière image, restent à leur place (n°176).
+    Mouvements en douce-douce, sans rotation autour de l'axe de l'objectif, un seul mouvement à la fois."""
+    fin = cam.location.copy().lerp(Vector(cible_fin), part_fin)
+    vise_fin = Vector(cible_fin)
+    bacs = Vector((-1.3, 0.1, 0.4))                                  # tout le trajet de l'eau : réservoir, pompe, vanne, bacs
+    loin = fin + (fin - vise_fin) * 0.12                              # 1. un peu plus large
+    pres = fin.lerp(bacs, 0.36)                                       # 2. plus près, toujours au-dessus
+    pres.z = max(pres.z, bacs.z + 1.5)
+    dx, dy = cam.data.shift_x, cam.data.shift_y
+    poses = [(1, loin, vise_fin, dx, dy), (24, loin, vise_fin, dx, dy), (64, pres, bacs, 0.0, 0.0),
+             (120, pres, bacs, 0.0, 0.0), (139, fin, vise_fin, dx, dy), (FIN, fin, vise_fin, dx, dy)]
+    for image, lieu, vise, sx, sy in poses:
+        cam.location = lieu
+        A.viser(cam, vise)
+        cam.keyframe_insert("location", frame=image)
+        cam.keyframe_insert("rotation_euler", frame=image)
+        cam.data.shift_x, cam.data.shift_y = sx, sy
+        cam.data.keyframe_insert("shift_x", frame=image)
+        cam.data.keyframe_insert("shift_y", frame=image)
+    for bloc in (cam, cam.data):
+        for fc in A.courbes(bloc):
+            for k in fc.keyframe_points:
+                k.interpolation = 'SINE'
+                k.easing = 'EASE_IN_OUT'
+    return cam
+
 def construire(fond="sombre", echantillons=ECHANTILLONS):
     at = A.Atelier("jardin", fond)
     at.reperes = {}
@@ -474,7 +510,7 @@ def construire(fond="sombre", echantillons=ECHANTILLONS):
     A.soigner(at, echantillons, force=1.2 if fond == "sombre" else 1.0)
     at.sc.render.use_motion_blur = True
     at.sc.render.motion_blur_shutter = 0.35
-    A.travelling(large, vise, 0.04, fin=FIN)
+    cinq_temps(large, vise)
     passe(at, "large")
     return at
 
