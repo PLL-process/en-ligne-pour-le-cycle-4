@@ -48,9 +48,13 @@
 .rch-discret{color:var(--sub,#9bbefc);font-style:italic}
 .rch mark{background:rgba(255,214,107,.28);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--warn,#ffd66b)}
 .rch-plus-zone{margin:10px 0 0;text-align:center}
+.rch-outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(39,74,138,.6);font-size:.9em;color:var(--sub,#9bbefc)}
+.rch-outils a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--border,#274a8a);border-radius:999px;background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5);text-decoration:none}
+.rch-outils a:hover{border-color:var(--hl,#61dafb)}
 @media(max-width:680px){
   .rch{padding:14px 12px}
   .rch-filtres{flex-direction:column}
   .rch-filtres label,.rch-filtres select,.rch-filtres .rch-f-comp{width:100%;max-width:100%}
+  .rch-filtres .rch-f-comp{flex:0 0 auto}  /* en colonne, la base de 300 px devenait une hauteur vide */
 }
 @media print{.rch{display:none}}

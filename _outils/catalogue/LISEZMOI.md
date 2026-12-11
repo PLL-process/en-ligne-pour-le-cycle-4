@@ -37,12 +37,29 @@ construit (skill `relire-un-audit-externe`).
   (règle n°384) ; un mot court accentué (« dé ») se cherche tel quel, sinon il deviendrait « de » ; tout est
   déterministe, pour que deux sessions ne se disputent pas les fichiers engendrés.
 
+## EPIC-02 et EPIC-03 — la carte des compétences et le tableau de bord qualité
+
+- **Module** : `pages.py`, appelé par `_outils/make_index.py` juste après le catalogue. Deux pages engendrées, à la
+  racine, liées depuis l'index sous la recherche (« Autres façons de trouver ») :
+  - `competences.html` — la couverture du programme par niveau, un filtre de niveau, puis les 114 repères en tuiles
+    (thème → compétence → niveau ; le nombre = les ressources qui travaillent le repère). Une tuile ouvre la fiche du
+    repère : formulation, compétence, socle, ressources élève, ressources enseignant repliées. Adresse d'une fiche :
+    `competences.html#fiche-4e_C4.1`.
+  - `tableau-de-bord-qualite.html` — pour l'enseignant : chiffres clés, ressources par compétence et par niveau,
+    repères les moins outillés, pages orphelines (n°272), ressources à mettre à jour (héritées, preuves manquantes,
+    séquences sans lexique, pages sans licence ou sans bloc hors ligne), pages de démonstration des composants.
+- **Règles du module** : tout est compté dans le dépôt, rien n'est saisi ; aucune date, ordre fixe ; une page
+  orpheline est nommée, jamais liée (sinon le contrôle n°272 ne la verrait plus) ; l'atteignabilité se compte sans
+  passer par l'ancien tableau.
+- **Banc** : `python3 _outils/catalogue/banc_pages.py` (`--sans-navigateur` pour sauter Chromium).
+
 ## Régénérer, vérifier
 
 ```bash
 python3 _outils/make_index.py                         # l'index ET le catalogue (et le reste, voir plus bas)
 python3 _outils/catalogue/banc_catalogue.py           # le banc : cohérence, moteur dans node, navigateur (390/1 280 px)
 python3 _outils/catalogue/banc_catalogue.py --sans-navigateur
+python3 _outils/catalogue/banc_pages.py               # la carte et le tableau de bord
 ```
 
 Après une fusion qui bute sur ces fichiers : `python3 _outils/resoudre_conflits_communs.py` (ils sont dans sa liste

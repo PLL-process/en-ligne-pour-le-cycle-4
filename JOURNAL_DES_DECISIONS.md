@@ -44667,3 +44667,57 @@ et le dessin reste compté au registre plutôt que d'être rangé dans GARDES, p
 
 **Vérifié** : `make_index.py`, `build_audit.py` ; le JSON de l'accès rapide se relit. **Touché (n°302)** : transversal —
 `_outils/index_complements.json`, index et catalogue régénérés, `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
+
+## 11/12/2026 — Audit Copilot « backlog technique », EPIC-02 et EPIC-03 : la carte des compétences et le tableau de bord qualité (Claude, branche `fable/carte-competences`)
+
+**Demande.** Suite de l'entrée précédente (EPIC-01, #1263) : Pascal, « tout devra être fait ». Deuxième lot, qui réunit
+les chantiers 2 et 3 du backlog : ils lisent les mêmes données (le catalogue de l'index et la matrice de couverture) et
+s'écrivent dans le même module.
+
+**Ce qui est livré.**
+- `_outils/catalogue/pages.py`, appelé par `make_index.py` juste après le catalogue. Deux pages **engendrées**, à la
+  racine, liées depuis l'index sous la recherche (« Autres façons de trouver ») :
+  - `competences.html`, **la carte des compétences** (EPIC-02 : visualisation, navigation directe, vue couverture) —
+    la couverture du programme par niveau en tête (barre et pastilles de `audit_couverture.csv`, nombre de ressources),
+    un filtre de niveau (retenu dans le navigateur), puis les 114 repères en tuiles, thème → compétence → niveau ; le
+    nombre d'une tuile est celui des ressources du catalogue qui travaillent ce repère. Une tuile ouvre la **fiche** du
+    repère sous sa ligne : sa formulation, sa compétence, le socle, les ressources pour l'élève (séance d'arrivée quand
+    le repère est mutualisé), celles de l'enseignant repliées, le lien vers l'index. L'adresse ouvre une fiche
+    (`competences.html#fiche-4e_C4.1`). Sans JavaScript, toutes les fiches restent affichées.
+  - `tableau-de-bord-qualite.html`, **le tableau de bord qualité**, pour l'enseignant (EPIC-03 : ressources par
+    compétence, orphelines, à mettre à jour) — cinq chiffres clés, ressources par compétence et par niveau (séquences et
+    QCM à part), repères les moins outillés (deux ressources élève ou moins), pages orphelines (n°272), ressources à
+    mettre à jour par raison (héritées n°12, preuves manquantes de la matrice, séquences sans lexique, pages sans
+    licence n°321 ou sans bloc hors ligne n°384), et les pages de démonstration des composants communs. Chaque groupe
+    dit la règle qui le compte ; la page dit d'où vient chaque chiffre.
+- `_outils/catalogue/banc_pages.py` (41 vérifications) ; les deux pages ajoutées aux fichiers engendrés de
+  `resoudre_conflits_communs.py`.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Tout est compté, rien n'est saisi** : les deux pages se régénèrent avec l'index ; aucune date dedans, ordre fixe
+   (deux sessions ne se disputent pas les fichiers).
+2. **Une page orpheline est nommée, jamais liée** par le tableau : un lien la rendrait « atteignable » et le contrôle
+   n°272 ne la verrait plus. Pour la même raison, le tableau compte l'atteignabilité **sans passer par son ancienne
+   version** sur le disque.
+3. **Les pages de démonstration des composants** (`_ressources-communes/<composant>/demo-*.html`) sont liées exprès
+   par le tableau, dans leur propre section : elles servent à qui développe, pas à l'élève. Ainsi
+   `etiquettes/demo-etiquettes.html`, orpheline depuis sa création (écart signalé par l'entrée précédente), s'atteint ;
+   sa mention de licence est posée (`controle_licence.py --corriger`). Le dépôt passe à **0 page orpheline** et
+   **427/427 pages sous licence**.
+4. Les couleurs et pastilles des statuts sont celles de l'index (n°381) ; les colonnes de niveau ont un en-tête sur
+   grand écran, chaque cellule le sien au téléphone.
+5. Au passage, le filtre « Compétence » de la recherche laissait 300 px vides au téléphone (base de flex devenue une
+   hauteur en colonne) : corrigé dans `recherche.css`.
+
+**Vérifié** : `banc_pages.py` 41/41 (pages à jour octet pour octet, liées et atteintes, licence, bloc hors ligne,
+114 tuiles et fiches, nombres = catalogue, couverture = matrice, chiffres clés = comptes du dépôt, orphelines jamais
+liées ; Chromium en `file://` à 390 et 1 280 px : rien ne déborde, tuile → fiche, « Fermer », filtre « 4e », adresse
+`#fiche-3e_C6.2`, aucune erreur, aucune requête extérieure) ; deux générations identiques en partant de zéro ;
+`banc_catalogue.py` 41/41 ; `tests_index.py` 31/31 ; `tests_resoudre_conflits_communs.py` 18/18 ;
+`controle_axe.mjs` sur les deux pages (aucun défaut) ; `controle_atteignabilite.py` (toutes atteignables) ;
+`controle_licence.py` (427/427) ; `hors_ligne/poser.py --verifier`.
+
+**Touché (n°302)** : transversal — `_outils/catalogue/pages.py` et `banc_pages.py` (nouveaux), `_outils/make_index.py`,
+`_outils/resoudre_conflits_communs.py`, `_ressources-communes/recherche/recherche.css`,
+`_ressources-communes/etiquettes/demo-etiquettes.html` (mention de licence), `competences.html` et
+`tableau-de-bord-qualite.html` (nouveaux, engendrés), `index.html`, `nouveautes.json`.

@@ -665,6 +665,10 @@ D5 : les représentations du monde et l'activité humaine.</div>
 # ici, en HTML ; le moteur (`_ressources-communes/recherche/recherche.js`) lit le catalogue engendré plus bas. Sans
 # JavaScript, la section le dit et l'index reste complet dessous.
 _opts_comp = "".join(f'<option value="{c}">{c} — {html.escape(C_PARENT[c][0])}</option>' for c in sorted(C_PARENT))
+# Les pages que `_outils/catalogue/pages.py` engendre en fin de script (même génération) : liées ici, sous la recherche,
+# pour qu'elles s'atteignent depuis l'index (n°272).
+OUTILS_SITE = [("competences.html", "🗺️ La carte des compétences"),
+               ("tableau-de-bord-qualite.html", "📊 Le tableau de bord (enseignant)")]
 parts.append(
     '<section class="rch" id="recherche" aria-labelledby="titre-recherche" data-racine="./">'
     '<h2 id="titre-recherche">🔎 Chercher une ressource</h2>'
@@ -692,6 +696,10 @@ parts.append(
     '<p class="rch-plus-zone"><button type="button" class="rch-plus" id="rch-plus" hidden>Voir plus de résultats</button></p>'
     '<noscript><p class="rch-aide">La recherche a besoin de JavaScript. Toutes les ressources restent listées '
     'ci-dessous, par thème et par compétence.</p></noscript>'
+    # 11/12/2026 — les autres pages tirées du catalogue (audit Copilot, EPIC-02 à 04) : `_outils/catalogue/pages.py`.
+    '<nav class="rch-outils" aria-label="Autres façons de trouver"><span>Autres façons de trouver :</span>'
+    + "".join(f'<a href="{_h}">{_l}</a>' for _h, _l in OUTILS_SITE) +
+    '</nav>'
     '</section>')
 
 # L'accès rapide : ce que Pascal cherche le plus souvent cette année, en tête de page (08/11/2026).
@@ -967,6 +975,14 @@ _cat = _iu.module_from_spec(_spec_cat); _spec_cat.loader.exec_module(_cat)
 _ressources_cat, _inverse_cat, _lexique_cat = _cat.ecrire(CATALOGUE, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST)
 print("catalogue_ressources.json engendré —", len(_ressources_cat), "ressources,", len(_inverse_cat),
       "mots en plein texte,", len(_lexique_cat), "mots de lexique")
+
+# 11/12/2026 — la carte des compétences (EPIC-02) et le tableau de bord qualité (EPIC-03), tirés du catalogue.
+_spec_pages = _iu.spec_from_file_location("catalogue_pages", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue", "pages.py"))
+_pages = _iu.module_from_spec(_spec_pages); _spec_pages.loader.exec_module(_pages)
+_pages.ecrire_carte(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
+_m_tab = _pages.ecrire_tableau(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
+print("competences.html et tableau-de-bord-qualite.html engendrés —", len(_m_tab["orphelines"]), "page(s) orpheline(s),",
+      len(_m_tab["heritees"]), "héritée(s)")
 
 # ---------------------------------------------------------------- README.md
 readme = f"""# 🎓 En ligne pour le cycle 4 — Technologie (programme 2024)
