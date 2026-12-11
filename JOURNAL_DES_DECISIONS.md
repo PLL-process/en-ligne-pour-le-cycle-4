@@ -43991,6 +43991,10 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
+
+Pascal, 11/12/2026 : « 1 : traite-les ». Le bandeau de la page disait encore « 4 séances de 55 min » : corrigé en « 6 séances » ; `mesurer_temps_seances.py` lit ce bandeau et donne maintenant 6 × 55 = 330 min pour 256 min d'activités (+74 min de marge, contre −36 min avant). `build_audit.py` : texte de 5e_C2.1 (6 séances, 5 activités) et de 5e_C2.2 (séances 5 et 6) ; `audit_couverture.csv/json` régénérés par l'outil. Tests du lot 157/157.
+
 ## 2026-12-11 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 à 1 282 mots (Claude, branche `fable/theme-1/shenzhen-seance2-1280`)
 
 Pascal, 11/12/2026 : « Oui », puis « Tu as carte blanche ». Constat : le cours de l'atelier « Le besoin » est replié, le compteur ne le voit pas ; l'alléger n'aurait rien gagné et aurait touché trois pages. Décision : couper dans le texte de la page seulement, sans retirer aucun exercice ni aucune correction : phrase redondante du dessin à la main, version papier de la consigne d) resserrée, critère de réussite resserré. Séance 2 : 1 329 → **1 282 mots** (cible 1 280 de Pascal). Tests du lot 157/157, règle n°311 34/34, squelette vérifié.
