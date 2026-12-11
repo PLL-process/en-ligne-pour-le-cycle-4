@@ -44721,3 +44721,12 @@ liées ; Chromium en `file://` à 390 et 1 280 px : rien ne déborde, tuile → 
 `_outils/resoudre_conflits_communs.py`, `_ressources-communes/recherche/recherche.css`,
 `_ressources-communes/etiquettes/demo-etiquettes.html` (mention de licence), `competences.html` et
 `tableau-de-bord-qualite.html` (nouveaux, engendrés), `index.html`, `nouveautes.json`.
+
+## 11/12/2026 (soir) — n°390 : le QCM du jardin connecté rangé, la liste d'attente vidée (Claude)
+
+La session « Captures Packet Tracer » a laissé la ligne d'étiquettes (`.badges`) à la n°390 et fini sa vague 4e_C4.1 :
+le QCM du jardin connecté reçoit une étiquette par code (« 4e_C4.1 → C4.9 » devient neuf étiquettes, chacune avec sa
+bulle), `en_attente.json` est vide, et les synthèses de 4e_C4.1 et du Book Train reçoivent le mode mission à jour.
+Les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, encore réservées, l'attendent : à la fin de la session,
+`python3 _outils/mode_mission/poser.py` sur ces quatre pages. Vérifié : contrôle n°388/n°390 (143 pages, 0 en attente,
+0 défaut) ; bancs de 4e_C4.1 (75/75, 34/34) et du Book Train (49/49, 38/38).
