@@ -43992,6 +43992,14 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 6) — L'expérience de Herschel (3e_C1.1) parle : la dernière animation muette a sa voix (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 11/12/2026 : « Tu as carte blanche, termine les deux » (voix des animations muettes, film narré pilote). Au relevé du jour, 19 animations sur 20 parlaient déjà (les neuf de Shenzhen ont reçu leur voix d'une autre session) : il ne restait que l'expérience de Herschel, sur la page Tsinghua.
+
+**Ce qui est fait.** Sept prises SIWIS (mêmes réglages, même chaîne audio que les autres animations), produites sur le poste de Pascal par `_outils/animation_scenes/voix.py` à partir de `3e_C1.1/_generation/voix_herschel/` ; `voix: "Audio/herschel_etape"` posé dans l'appel du lecteur ; attribution dans `SOURCES_MEDIAS.md`. `controle_animations_son.py --strict` : 20 animations sur 20 parlent, 0 page muette. **Les prises ne sont pas validées à l'oreille** : elles attendent l'écoute de Pascal.
+
+**Ce qui reste (dit franchement).** Les 19 films de `Films/` n'ont toujours pas de piste son : le film narré pilote n'est pas fait ici.
+
 ## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
 
 Pascal, 11/12/2026 : « 1 : traite-les ». Le bandeau de la page disait encore « 4 séances de 55 min » : corrigé en « 6 séances » ; `mesurer_temps_seances.py` lit ce bandeau et donne maintenant 6 × 55 = 330 min pour 256 min d'activités (+74 min de marge, contre −36 min avant). `build_audit.py` : texte de 5e_C2.1 (6 séances, 5 activités) et de 5e_C2.2 (séances 5 et 6) ; `audit_couverture.csv/json` régénérés par l'outil. Tests du lot 157/157.
