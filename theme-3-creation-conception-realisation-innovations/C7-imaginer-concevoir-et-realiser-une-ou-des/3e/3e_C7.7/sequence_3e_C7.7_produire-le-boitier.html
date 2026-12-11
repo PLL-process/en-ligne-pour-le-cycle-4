@@ -2244,8 +2244,12 @@ body.ms details.epingle{display:none!important}
 .ep .ep-c[aria-pressed="true"]{border-color:var(--hl,#61dafb);box-shadow:inset 0 0 0 1.5px var(--hl,#61dafb);font-weight:700}
 .ep .ep-c[aria-pressed="true"]::before{content:"✓ "}
 .ep .ep-btn.ep-tout,.ep .ep-btn.ep-suivant{background:var(--btn,#1d4ed8);border-color:transparent;color:#fff;font-weight:600}
-.ep button:disabled{opacity:.55;cursor:not-allowed}
-.ep .ep-c:disabled[aria-pressed="true"]{opacity:1}
+.ep button:disabled,.ep button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.ep .ep-c:disabled[aria-pressed="true"],.ep .ep-c[aria-disabled="true"][aria-pressed="true"]{opacity:1}
+/* un bouton fermé qu'on touche montre où aller : la prévision, « Essai suivant » ou « Tout recommencer » (10/12/2026) */
+.ep .ep-attire{outline:3px solid var(--hl,#61dafb);outline-offset:3px;border-radius:12px;animation:ep-attire .45s ease-in-out 3}
+@keyframes ep-attire{50%{outline-color:transparent}}
+@media (prefers-reduced-motion:reduce){.ep .ep-attire{animation:none}}
 .ep button:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 .ep .ep-dit{margin:0;min-height:1.6em;padding:8px 10px;border-left:3px solid var(--hl,#61dafb);background:rgba(97,218,251,.07);border-radius:0 8px 8px 0}
 .ep .ep-constat{padding:10px 12px;border:1px solid var(--border,#274a8a);border-radius:10px;background:rgba(255,255,255,.03)}
@@ -2290,7 +2294,11 @@ body.ms details.epingle{display:none!important}
    · chaque essai : titre, reglage, question, choix,        · écrit la phrase de chaque pas (aria-live) ;
      juste (rang, fonction ou null), etapes (liste ou        · garde la prévision visible après l'essai, à côté de
      fonction du choix), observe, constat, regarde ;          ce qui s'est passé ;
-     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché. */
+     ou jouer(ctx, fini) pour un essai en temps réel.        · mémorise les essais dans le champ caché ;
+                                                             · un bouton fermé répond quand on le touche : il dit
+                                                               pourquoi, et montre quoi faire (Pascal, 10/12/2026 :
+                                                               « les boutons ne fonctionnent pas », sur un essai
+                                                               terminé et repris d'une visite d'avant). */
 (function () {
   "use strict";
   if (window.EssaiPredit) return;
@@ -2311,7 +2319,7 @@ body.ms details.epingle{display:none!important}
     racine.classList.add("ep-actif");
     var memoire = racine.querySelector("[data-ep-memoire]");   // un champ caché : input (hidden ou texte) ou textarea, selon ce que la page sauvegarde
     var essais = o.essais, N = essais.length, PAS = o.pas || 1500;
-    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false;
+    var etat = [], i = 0, k = -1, minuterie = null, enCours = false, touche = false, repris = false;
     essais.forEach(function () { etat.push({p: null, f: false}); });
 
     // ── le panneau ──
@@ -2331,6 +2339,27 @@ body.ms details.epingle{display:none!important}
     var bSuiv = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-suivant", hidden: ""}, "Essai suivant ›"));
     var bZero = actions.appendChild(el("button", {type: "button", "class": "ep-btn ep-zero"}, "↺ Tout recommencer"));
     var dit = panneau.appendChild(el("p", {"class": "ep-dit", role: "status", "aria-live": "polite"}));
+    // un bouton fermé ne l'est jamais en silence : aria-disabled le garde touchable, et le toucher dit pourquoi
+    function fermer(b, oui) { if (oui) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); }
+    function ferme(b) { return b.disabled || b.getAttribute("aria-disabled") === "true"; }
+    var attireur = null;
+    function attirer(cible) {
+      [choixBox, bZero, bSuiv].forEach(function (c) { c.classList.remove("ep-attire"); });
+      if (!cible || cible.hidden) return;
+      void cible.offsetWidth; cible.classList.add("ep-attire");
+      try { cible.scrollIntoView({block: "nearest"}); } catch (e) {}
+      clearTimeout(attireur); attireur = setTimeout(function () { cible.classList.remove("ep-attire"); }, 1600);
+    }
+    function pourquoiFerme() {
+      var e = essais[i], x = etat[i];
+      if (enCours) return ["L'essai se joue : attends sa fin.", null];
+      if (x.f && i < N - 1) return ["Cet essai est fait : ta prévision y reste, à côté de ce qui s'est passé. Continue avec « Essai suivant › ».", bSuiv];
+      if (x.f) return ["Les essais sont faits : tes prévisions restent dans le journal. Pour tout rejouer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      if (e.question && x.p === null) return ["Choisis d'abord ta prévision, juste au-dessus : l'essai s'ouvre ensuite.", choixBox];
+      if (k >= 0) return ["Ta prévision est figée depuis le premier pas : on la compare à ce qui se passe. Pour en changer, touche deux fois « ↺ Tout recommencer ».", bZero];
+      return ["", null];
+    }
+    function expliquer() { var r = pourquoiFerme(); if (r[0]) dit.textContent = r[0]; attirer(r[1]); }
     var constat = panneau.appendChild(el("div", {"class": "ep-constat", hidden: ""}));
     var journal = panneau.appendChild(el("table", {"class": "ep-journal", hidden: ""}));
     journal.innerHTML = "<caption>Mes essais</caption><thead><tr><th scope=\"col\">Essai</th><th scope=\"col\">Ma prévision</th><th scope=\"col\">Ce qui s'est passé</th></tr></thead>";
@@ -2401,6 +2430,7 @@ body.ms details.epingle{display:none!important}
       for (var j = 1; j < N; j++) if (etat[j].f && !etat[j - 1].f) etat[j].f = false;
       i = 0; while (i < N - 1 && etat[i].f) i++;
       k = etat[i].f ? etapesDe(i).length - 1 : -1;
+      repris = etat.some(function (x) { return x.f || x.p !== null; });
       return true;
     }
 
@@ -2435,14 +2465,14 @@ body.ms details.epingle{display:none!important}
       choixBox.innerHTML = "";
       (e.choix || []).forEach(function (c, j) {
         var b = choixBox.appendChild(el("button", {type: "button", "class": "ep-c", "aria-pressed": x.p === j ? "true" : "false"}, c));
-        if (demarre) b.disabled = true;
-        b.addEventListener("click", function () { if (k >= 0 || etat[i].f) return; touche = true; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
+        fermer(b, demarre || enCours);
+        b.addEventListener("click", function () { if (ferme(b) || k >= 0 || etat[i].f || enCours) { expliquer(); return; } touche = true; repris = false; etat[i].p = j; ecrire(); majPanneau(); majJournal(); });
       });
       var bloque = !!e.question && x.p === null;
       var fini = x.f;
-      bPas.disabled = bloque || fini || enCours || !!e.jouer;
+      fermer(bPas, bloque || fini || enCours || !!e.jouer);
       bPas.hidden = !!e.jouer;
-      bTout.disabled = bloque || fini;
+      fermer(bTout, bloque || fini || (enCours && !!e.jouer));
       if (!enCours) bTout.textContent = e.jouer ? (e.bouton || "▶ Lancer l'essai") : "▶ Jouer l'essai";
       bSuiv.hidden = !(fini && i < N - 1);
       if (bloque) dit.textContent = "Choisis d'abord ta prévision : l'essai s'ouvre ensuite.";
@@ -2468,7 +2498,14 @@ body.ms details.epingle{display:none!important}
         if (!enCours) dit.textContent = (et.length && et[et.length - 1] ? "Pas " + et.length + " / " + et.length + " — " + et[et.length - 1].texte + " " : "") + "Essai " + (i + 1) + " terminé : lis le constat.";
       }
     }
-    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); }
+    function tout() { rendre(etatJusque(i, k)); majPanneau(); majJournal(); annoncerReprise(); }
+    // repris d'une visite d'avant : le dire, sinon un essai terminé ressemble à des boutons en panne
+    function annoncerReprise() {
+      if (!repris || touche || enCours) return;
+      var faits = etat.filter(function (x) { return x.f; }).length;
+      dit.textContent = "Tu reprends où tu t'étais arrêté·e : " + faits + " essai" + (faits > 1 ? "s" : "") + " fait" + (faits > 1 ? "s" : "") + " sur " + N + "."
+        + (faits === N ? " Pour tout rejouer, touche deux fois « ↺ Tout recommencer »." : "");
+    }
 
     // ── les gestes ──
     function arreter() { if (minuterie) { clearTimeout(minuterie); minuterie = null; } if (enCours && !essais[i].jouer) { enCours = false; } }
@@ -2488,13 +2525,13 @@ body.ms details.epingle{display:none!important}
       if (etat[i].f) return;
       if (e.jouer) {
         if (enCours) return;
-        enCours = true; touche = true; bTout.disabled = true; bTout.textContent = "… essai en cours";
-        bZero.disabled = true; choixBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
-        e.jouer(ctx, function () { bZero.disabled = false; k = etapesDe(i).length - 1; finir(); });
+        enCours = true; touche = true; fermer(bTout, true); bTout.textContent = "… essai en cours";
+        fermer(bZero, true); choixBox.querySelectorAll("button").forEach(function (b) { fermer(b, true); });
+        e.jouer(ctx, function () { fermer(bZero, false); k = etapesDe(i).length - 1; finir(); });
         return;
       }
       if (enCours) { arreter(); bTout.textContent = "▶ Reprendre"; majPanneau(); return; }
-      enCours = true; bTout.textContent = "⏸ Pause"; bPas.disabled = true;
+      enCours = true; bTout.textContent = "⏸ Pause"; fermer(bPas, true);
       (function boucle() {
         unPas();
         if (etat[i].f) { enCours = false; tout(); return; }
@@ -2507,16 +2544,16 @@ body.ms details.epingle{display:none!important}
     }
     var arme = null;
     function zero() {
-      if (!arme) { bZero.textContent = "↺ Sûr ? Clique encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
+      if (!arme) { bZero.textContent = "↺ Sûr ? Touche encore"; arme = setTimeout(function () { arme = null; bZero.textContent = "↺ Tout recommencer"; }, 3000); return; }
       clearTimeout(arme); arme = null; bZero.textContent = "↺ Tout recommencer";
       arreter(); enCours = false;
       etat.forEach(function (x) { x.p = null; x.f = false; });
-      i = 0; k = -1; ecrire(); if (o.zero) o.zero(ctx); tout();
+      i = 0; k = -1; repris = false; ecrire(); if (o.zero) o.zero(ctx); tout();
     }
-    bPas.addEventListener("click", function () { arreter(); unPas(); });
-    bTout.addEventListener("click", jouer);
+    bPas.addEventListener("click", function () { if (ferme(bPas)) { expliquer(); return; } arreter(); unPas(); });
+    bTout.addEventListener("click", function () { if (ferme(bTout) && !(enCours && !essais[i].jouer)) { expliquer(); return; } jouer(); });
     bSuiv.addEventListener("click", suivant);
-    bZero.addEventListener("click", zero);
+    bZero.addEventListener("click", function () { if (ferme(bZero)) { expliquer(); return; } zero(); });
 
     var ctx = {
       racine: racine, scene: racine.querySelector(".ep-scene"),
@@ -2604,7 +2641,7 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>🔄 Avant de commencer : où en est le projet — et ce qu'on ne refera pas</h2>
   <p>Tout est décidé.
-  <br><code>3e_C7.3</code> a choisi la matière <b>et</b> le procédé : PETG,
+  <br><code>3e_C7.3</code> a choisi la matière <b>et</b> le procédé : <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>,
   imprimé au collège — c'était la seule sortie qui laissait le boîtier réparable sur place.
   <br><code>3e_C7.6</code> en a modélisé la <b>version d'étude</b>, en petit (80 × 60 × 35 mm) : la coque, la rainure de
   joint, le couvercle et sa casquette anti-pluie.
@@ -2801,7 +2838,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
     <p style="font-size:.9em;color:var(--sub);margin:2px 0 6px">📐 L'angle de la casquette se mesure <b>depuis la verticale</b>, comme le surplomb d'une imprimante 3D&nbsp;: 0° = une paroi droite, 90° = un plafond à plat. Plus l'angle est grand, plus la couche dépose dans le vide.</p>
     <table class="traits">
       <tr><td></td><th>Ce que le dessin demande</th><th>Cote dessinée</th><th>Pourquoi</th></tr>
-      <tr id="li_epaisseur"><td class="etat" id="et_epaisseur">·</td><td>Paroi étanche de 2,9 mm</td><td class="val"><input type="text" inputmode="decimal" id="tr_epaisseur" value="2,9" aria-label="Cote : Paroi étanche de 2,9 mm"></td><td class="pq">l'épaisseur calculée en 3e_C7.3 : e = 3,00 × racine(50 ÷ 53) pour le PETG</td></tr>
+      <tr id="li_epaisseur"><td class="etat" id="et_epaisseur">·</td><td>Paroi étanche de 2,9 mm</td><td class="val"><input type="text" inputmode="decimal" id="tr_epaisseur" value="2,9" aria-label="Cote : Paroi étanche de 2,9 mm"></td><td class="pq">l'épaisseur calculée en 3e_C7.3 : e = 3,00 × racine(50 ÷ 53) pour le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></td></tr>
       <tr id="li_surplomb"><td class="etat" id="et_surplomb">·</td><td>Casquette anti-pluie inclinée à 70°</td><td class="val"><input type="text" inputmode="decimal" id="tr_surplomb" value="70,0" aria-label="Cote : Casquette anti-pluie inclinée à 70°"></td><td class="pq">elle écarte l'eau du joint : c'est une fonction, pas une décoration</td></tr>
       <tr id="li_res_z"><td class="etat" id="et_res_z">·</td><td>Rainure de joint de 0,3 mm de profondeur</td><td class="val"><input type="text" inputmode="decimal" id="tr_res_z" value="0,3" aria-label="Cote : Rainure de joint de 0,3 mm de profondeur"></td><td class="pq">le joint torique doit se loger et rester en place</td></tr>
       <tr id="li_tol"><td class="etat" id="et_tol">·</td><td>Jeu de 0,1 mm entre le couvercle et le fond</td><td class="val"><input type="text" inputmode="decimal" id="tr_tol" value="0,1" aria-label="Cote : Jeu de 0,1 mm entre le couvercle et le fond"></td><td class="pq">le couvercle doit fermer juste, sans forcer et sans jouer</td></tr>
@@ -2944,7 +2981,7 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
       <p><b>Le jeu de 0,1 mm entre le couvercle et le fond</b> — l'impression tient 0,3 mm : à 0,1 mm dessiné, les deux pièces se soudent</p>
       <p style="margin-top:10px"><b>1 et 2. <br>Le plus difficile de cette séance est de ne pas
       toucher à ce qui va.</b><br>La paroi de 2,9 mm vient du calcul de <code>3e_C7.3</code> :
-      <b>e = 3,00 × racine(50 ÷ 53)</b> pour le PETG, l'épaisseur qui tient le vent en tête de
+      <b>e = 3,00 × racine(50 ÷ 53)</b> pour le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>, l'épaisseur qui tient le vent en tête de
       mât. <br>L'impression demande au moins 1,6 mm pour une paroi étanche — quatre passes de buse —
       et on en a sept. <br>Elle passe, et elle passe pour une raison qui n'a rien à voir avec la
       machine.</p>
@@ -3286,7 +3323,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
     cotes qu'il ne faut surtout pas « améliorer »</b>, et <b>ce qu'on demande de vérifier sur la
     première pièce sortie</b>, avant de lancer les onze autres.</p>
     <textarea aria-label="Fichier joint : boîtier station, PETG. Cotes corrigées : … Ne pas modifier : … Sur la première pièce, vérifier : …" id="a3j" rows="5" placeholder="Fichier joint : boîtier station, PETG. Cotes corrigées : … Ne pas modifier : … Sur la première pièce, vérifier : …"></textarea>
-<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Fichier joint : boîtier station, PETG. Les trois cotes corrigées : … (de … à …, parce que …), … et …. »</li><li>« Ne pas modifier … ni … : elles passent déjà, et les « améliorer » ferait …. »</li><li>« Sur la première pièce sortie, vérifier … avant de lancer les onze autres. »</li></ul></details>
+<details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Fichier joint : boîtier station, <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>. Les trois cotes corrigées : … (de … à …, parce que …), … et …. »</li><li>« Ne pas modifier … ni … : elles passent déjà, et les « améliorer » ferait …. »</li><li>« Sur la première pièce sortie, vérifier … avant de lancer les onze autres. »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
@@ -3358,7 +3395,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <section class="card" id="activite-refaire">
   <h2>🔄 REFAIRE — Réinvestissement ⏱ ~25 min</h2>
 <p>Le lycée voisin répond : ses quatre machines sont prises pour trois semaines, mais
-  il possède une <b>fraiseuse numérique</b> libre dès lundi, et des plaques de <b>PMMA</b> de
+  il possède une <b>fraiseuse numérique</b> libre dès lundi, et des plaques de <b><abbr class="sigle" title="polyméthacrylate de méthyle, le « plexiglas » : un plastique transparent et rigide" tabindex="0">PMMA</abbr></b> de
   4 mm.</p>
   <p>Écris : <b>ce que ce moyen sait faire du boîtier</b>, <b>ce qu'il faudrait changer</b>, et
   <b>ce qui, cette fois, sortirait du cahier des charges</b>.</p>
@@ -3369,7 +3406,7 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
   <details class="correction"><summary>📖 Correction</summary><div>
       <p><b>La fraiseuse ne peut pas produire ce boîtier, et pour deux raisons de natures
       différentes.</b></p>
-      <p><b>La matière d'abord.</b><br>Le PMMA n'est pas le PETG. <code>3e_C7.3</code> avait écarté
+      <p><b>La matière d'abord.</b><br>Le PMMA n'est pas le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>. <code>3e_C7.3</code> avait écarté
       le PMMA sans même le mettre au tableau, et le PETG avait été retenu pour sa tenue au sel et
       aux ultraviolets. <br>Changer de matière, ce n'est pas corriger un dessin : c'est <b>rouvrir le
       cahier des charges</b>, et il faudrait alors dire qui paie — ce qui est le geste de C7.3,
