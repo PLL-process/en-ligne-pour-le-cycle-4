@@ -43991,6 +43991,10 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 à 1 282 mots (Claude, branche `fable/theme-1/shenzhen-seance2-1280`)
+
+Pascal, 11/12/2026 : « Oui », puis « Tu as carte blanche ». Constat : le cours de l'atelier « Le besoin » est replié, le compteur ne le voit pas ; l'alléger n'aurait rien gagné et aurait touché trois pages. Décision : couper dans le texte de la page seulement, sans retirer aucun exercice ni aucune correction : phrase redondante du dessin à la main, version papier de la consigne d) resserrée, critère de réussite resserré. Séance 2 : 1 329 → **1 282 mots** (cible 1 280 de Pascal). Tests du lot 157/157, règle n°311 34/34, squelette vérifié.
+
 ## 2026-12-11 (suite 3) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 allégée, « séance 4 » posé dans b) (Claude, branche `fable/theme-1/shenzhen-seance2-allegee-b`)
 
 Pascal, 11/12/2026 : « 1 : oui » (attendre la fin de la session schéma, puis faire l'allègement) ; plan validé le 11/12 : séance 2 « arrêter à 1 280 ». La session « FAST et algorigrammes » est « fini » au relais : le générateur `shenzhen_5e_c2_bete_a_cornes.py` est libre. Fait : « séance 2 » → « séance 4 » (pieuvre), introduction de b) ramenée de 137 à environ 45 mots (la FP1 n'y est plus annoncée ; le cours la dit déjà). Séance 2 : 1 357 → **1 329 mots**, pas 1 280 : le reste vient du cours incrusté par l'atelier « Le besoin », commun à d'autres séquences, que je n'ai pas touché. Test : l'assertion stricte « séance 4 » est rétablie. **Attention** : `incrustations.py` complet, relancé tel quel, a supprimé le bas de la séance 3 et le début de la séance 4 de la page Shenzhen et réécrit trois pages d'autres thèmes ; tout a été annulé et l'introduction posée à la main dans le bloc. À corriger par la session qui tient `incrustations.py` (remplacement de c) « Ta liste » → pieuvre).
