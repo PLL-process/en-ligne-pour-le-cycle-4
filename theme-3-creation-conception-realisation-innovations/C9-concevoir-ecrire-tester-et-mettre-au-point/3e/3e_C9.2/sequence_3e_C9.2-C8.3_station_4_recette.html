@@ -139,6 +139,14 @@
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .feedback.mixte{background:rgba(255,214,102,.13);color:var(--warn)}
   img.figure{width:100%;max-width:860px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  /* Règle d'or n°308 (11/12/2026) : un bloc ne se dessine pas, il se capture. Les captures des paliers gardent,
+     sur un écran étroit, la taille de l'écran de Vittascience (le texte des blocs y fait environ 14 px) :
+     l'image défile dans son cadre, jamais la page. Sur un écran large, elle tient dans la colonne. */
+  .bloc-cadre{display:block;margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:#1e1e1e}
+  .bloc-cadre:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+  img.figure.bloc-capture{width:100%;max-width:var(--l,990px);height:auto;margin:0;border:0;border-radius:0;background:#1e1e1e}
+  @media(max-width:760px){img.figure.bloc-capture{width:var(--l,990px);max-width:none}}
+  @media print{.bloc-cadre{overflow:visible;border:0}img.figure.bloc-capture{max-width:100%}}
   /* Règle d'or n°117 — alt court, description détaillée dépliable à côté */
   .description-image{max-width:860px;margin:-4px auto 14px;font-size:.94em}
   /* Les trois niveaux mesure / vigilance / alerte — trois cartes, pas un tableau :

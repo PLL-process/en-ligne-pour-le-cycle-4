@@ -137,6 +137,14 @@
   .feedback.err{background:rgba(255,123,136,.14);color:#ffb0b8}
   .feedback.mixte{background:rgba(255,214,102,.13);color:var(--warn)}
   img.figure{width:100%;max-width:860px;display:block;margin:10px auto;border-radius:12px;border:1px solid var(--border);background:#050f24}
+  /* Règle d'or n°308 (11/12/2026) : un bloc ne se dessine pas, il se capture. Les captures des paliers gardent,
+     sur un écran étroit, la taille de l'écran de Vittascience (le texte des blocs y fait environ 14 px) :
+     l'image défile dans son cadre, jamais la page. Sur un écran large, elle tient dans la colonne. */
+  .bloc-cadre{display:block;margin:10px 0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--border);background:#1e1e1e}
+  .bloc-cadre:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+  img.figure.bloc-capture{width:100%;max-width:var(--l,990px);height:auto;margin:0;border:0;border-radius:0;background:#1e1e1e}
+  @media(max-width:760px){img.figure.bloc-capture{width:var(--l,990px);max-width:none}}
+  @media print{.bloc-cadre{overflow:visible;border:0}img.figure.bloc-capture{max-width:100%}}
   /* Règle d'or n°117 — alt court, description détaillée dépliable à côté */
   .description-image{max-width:860px;margin:-4px auto 14px;font-size:.94em}
   /* Les trois niveaux mesure / vigilance / alerte — trois cartes, pas un tableau :
@@ -3341,7 +3349,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
 <section class="card gestes-outil" aria-labelledby="gestes-ardublock">
   <h2 id="gestes-ardublock">🧰 Avant la séance 3 (échauffement) — les cinq gestes de Vittascience</h2>
-<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B, plus bas (« Pas de connexion ? ») : les planches de paliers, les captures réelles et le banc d'essai de cette page.</p>
+<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B, plus bas (« Pas de connexion ? ») : les captures des paliers, celles du programme complet et le banc d'essai de cette page.</p>
   <p class="pourquoi">Cinq gestes à faire une fois, au début : ta séance ne se perdra pas. <br><i>(Les intitulés exacts des menus peuvent
   varier légèrement selon la version du site — au moindre doute, demande au professeur.)</i></p>
   <ol>
@@ -3482,12 +3490,12 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
   <div class="activite" id="act3">
     <header><span class="num">Activité 3 · première partie</span><h3>Le programme en blocs sur Vittascience — paliers 1 et 2 : lire le vent, décider du niveau</h3><span class="duree">⏱ ~35 min</span></header>
-<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B, plus bas (« Pas de connexion ? ») : les planches de paliers, les captures réelles et le banc d'essai de cette page.</p>
+<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B, plus bas (« Pas de connexion ? ») : les captures des paliers, celles du programme complet et le banc d'essai de cette page.</p>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> construire, dans <b>Vittascience (interface Arduino, mode BLOCS)</b>, le programme qui lit le vent, décide du niveau et déclenche l'alerte — et le vérifier dans le <b>simulateur intégré</b>.</div>
       <div><b>Compétence :</b> 3e_C9.2 — réaliser un programme commandant un système réel.</div>
       <div><b>Production attendue :</b> les 4 programmes enregistrés sur Vittascience (<code>3e-STATION-palier1</code> … <code>3e-STATION-complet</code>, suivis de TON NOM) + les <b>4 niveaux</b> et les <b>6 frontières</b> obtenus au simulateur + le <b>journal de tes paliers</b> (au bas de l'activité, à la séance 4).</div>
-      <div><b>Ressources :</b> l'interface Vittascience, par le lien ci-dessous, les 4 planches de paliers, et le banc d'essai de la station (en haut de page).</div>
+      <div><b>Ressources :</b> l'interface Vittascience, par le lien ci-dessous, les captures des 4 paliers, et le banc d'essai de la station (en haut de page).</div>
     </div></details>
 
     <div class="retenir"><b>📏 Une seule échelle, une seule station.</b> Tu programmes en <b>km/h</b>, du début à la fin — dans l'éditeur, au banc d'essai, dans le protocole de recette et dans le procès-verbal. Il n'y a pas d'échelle « d'exercice » à côté de l'échelle « réelle » : c'est la même, et chaque nombre porte son unité.
@@ -3510,7 +3518,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       </details>
     </div>
 
-    <div class="consigne"><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la planche du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
+    <div class="consigne"><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
 
     <div class="palier" id="vitta-embed">
       <h4>🖥 L'interface Vittascience — dans l'onglet Vittascience</h4>
@@ -3527,7 +3535,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <div class="repli-vitta" style="border:2px dashed var(--hl);border-radius:10px;padding:16px;background:#08132c;margin-top:8px">
           <p style="margin-top:0">Pas de connexion, réseau du collège filtré, page ouverte hors ligne : <b>tout reste faisable</b>.</p>
           <ol style="margin-bottom:8px">
-            <li><b>Plan B — sans connexion du tout :</b> les <b>planches de paliers</b> et les <b>captures réelles</b> ci-dessous montrent le programme bloc à bloc, et le <b>banc d'essai</b> en haut de cette page reproduit le comportement de la station. <br>Tu peux répondre à TOUTES les questions et valider l'activité — la construction des blocs se fera à la séance suivante ou à la maison.</li>
+            <li><b>Plan B — sans connexion du tout :</b> les <b>captures des paliers</b> et celles du <b>programme complet</b>, ci-dessous, montrent le programme bloc à bloc, et le <b>banc d'essai</b> en haut de cette page reproduit le comportement de la station. <br>Tu peux répondre à TOUTES les questions et valider l'activité — la construction des blocs se fera à la séance suivante ou à la maison.</li>
           </ol>
           <p style="margin-bottom:0;font-size:.9em;color:var(--sub)">Vittascience est le seul élément de cette séquence qui demande Internet. Tout le reste fonctionne hors connexion.</p>
         </div>
@@ -3538,12 +3546,17 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
     <div class="palier">
       <h4>Palier 1 — Lire le vent</h4>
-      <p class="faire">👉 FAIS : <b>au démarrage</b>, crée les quatre variables et donne-leur leur valeur — <code>vitesseVent</code> à 0, <code>seuilJaune</code> à <b>63</b>, <code>seuilOrange</code> à <b>118</b>, <code>seuilRouge</code> à <b>178</b> (bloc <i>mettre … à</i>, catégorie <b>Variables</b>). <br>Puis, <b>dans la boucle</b> <i>répéter indéfiniment</i> : mets dans <code>vitesseVent</code> la valeur <i>arrondie</i> de <i>lire entrée analogique <b>A1</b></i> <b>× 250 ÷ 1023</b>, et <i>affiche <code>vitesseVent</code> sur le moniteur série</i>. <br>Termine par <i>attendre 200 millisecondes</i>. <br>⚠️ <b>Sur la vraie carte</b> (parcours 🅰), utilise plutôt le bloc «&nbsp;transformer la valeur&nbsp;» ci-dessous&nbsp;: 1023 × 250 = 255 750, bien plus que le plus grand nombre entier de la carte UNO (32 767). Le calcul à la main donnerait alors des vitesses fausses.</p>
+      <p class="faire">👉 FAIS : <b>au démarrage</b>, crée les quatre variables et donne-leur leur valeur — <code>vitesseVent</code> à 0, <code>seuilJaune</code> à <b>63</b>, <code>seuilOrange</code> à <b>118</b>, <code>seuilRouge</code> à <b>178</b> (bloc <i>affecter à … la valeur</i>, catégorie <b>Variables</b>). <br>Puis, <b>dans la boucle</b> <i>Répéter indéfiniment</i> : mets dans <code>vitesseVent</code> la valeur <i>arrondie</i> de <i>lire la broche analogique <b>A1</b></i> <b>× 250 ÷ 1023</b>, puis écris <code>vitesseVent</code> avec le bloc <i>écrire dans la console</i> (catégorie <b>Communication</b>). <br>Termine par <i>attendre 200 milliseconde(s)</i>. <br>⚠️ <b>Sur la vraie carte</b> (parcours 🅰), utilise plutôt le bloc «&nbsp;transformer la valeur&nbsp;» ci-dessous&nbsp;: 1023 × 250 = 255 750, bien plus que le plus grand nombre entier de la carte UNO (32 767). Le calcul à la main donnerait alors des vitesses fausses.</p>
       <details class="approfondissement" style="margin:8px 0">
         <summary>💡 Un raccourci accepté : le bloc « transformer la valeur »</summary>
         <p style="font-size:.92em;color:var(--sub)">Vittascience propose un bloc <i>transformer la valeur … de [0 à 1023] vers [0 à 250]</i> qui fait la conversion en un seul geste. <br>Les deux écritures sont justes — mais fais d'abord le calcul à la main : c'est lui qu'on te demandera d'expliquer, pas le bloc. (En C++, ce même bloc s'appelle <code>map()</code> : tu le retrouveras en séance 6.)</p>
       </details>
-      <img class="figure" src="Images/blocs_palier1_lire_vent.svg" alt="Reconstitution schématique de l'écran Vittascience au palier 1. Un bloc « au démarrage » contient quatre blocs : mettre vitesseVent à 0, mettre seuilJaune à 63, mettre seuilOrange à 118, mettre seuilRouge à 178. En dessous, un bloc « répéter indéfiniment » contient : mettre vitesseVent à arrondir de lire entrée analogique A1 multiplié par 250 divisé par 1023 ; afficher vitesseVent sur le moniteur ; attendre 200 millisecondes. À droite, une vignette du moniteur série attendu montre des valeurs de vitesseVent qui montent : 0, 31, 95, 125, 186, 231 quand on tourne le bouton du potentiomètre, et un rappel qu'une seule échelle est utilisée du début à la fin, de 0 à 250 km/h">
+      <figure style="margin:1rem 0">
+        <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 1 : sur un petit écran, fais défiler l'image vers la droite">
+          <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier1_lire_le_vent.png" style="--l:990px" width="990" height="617" loading="lazy" alt="Capture d'écran réelle de Vittascience, en mode blocs, au palier 1. Le bloc « Au démarrage » contient quatre blocs : affecter à vitesseVent la valeur 0 ; affecter à seuilJaune la valeur 63 ; affecter à seuilOrange la valeur 118 ; affecter à seuilRouge la valeur 178. Le bloc « Répéter indéfiniment » en contient trois : affecter à vitesseVent la valeur arrondir de lire la broche analogique A1, multiplié par 250, divisé par 1023 ; écrire dans la console vitesseVent, avec 1 saut de ligne ; attendre 200 millisecondes.">
+        </div>
+        <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 1, tel que Vittascience l'affiche.</b> Ce n'est pas un dessin : c'est une capture de l'écran. <br>En haut, les quatre variables reçoivent leur valeur, une seule fois. <br>En bas, la boucle lit <b>A1</b>, convertit, écrit, attend — et recommence. <br>Dans la console, les nombres <b>montent</b> quand tu tournes le potentiomètre (par exemple 0, 31, 95, 125, 186, 231), puis redescendent quand tu reviens.</figcaption>
+      </figure>
       <details class="approfondissement" style="margin:10px 0">
         <summary>🎨 Pourquoi les seuils portent-ils un nom de couleur ?</summary>
         <div class="retenir">Parce que c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le seuil du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant ne connaît pas nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
@@ -3562,8 +3575,13 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
     <div class="palier">
       <h4>Palier 2 — Décider du niveau</h4>
-      <p class="faire">👉 FAIS : sous la lecture, pose la cascade de ton algorithme (activité 2) avec le bloc <i>si / sinon si / sinon</i> (catégorie <b>Logique</b>) : d'abord <code>vitesseVent</code> <b>≥</b> <code>seuilRouge</code>, sinon si <b>≥</b> <code>seuilOrange</code>, sinon si <b>≥</b> <code>seuilJaune</code>, sinon le dernier cas. <br>Utilise bien l'opérateur <b>« supérieur ou égal »</b> (≥), pas « supérieur » (&gt;). <br>Pour l'instant, chaque branche se contente d'afficher son nom au moniteur.</p>
-      <img class="figure" src="Images/blocs_palier2_decider.svg" alt="Reconstitution schématique de l'écran Vittascience au palier 2. Une cascade de blocs : si vitesseVent supérieur ou égal à seuilRouge alors afficher OURAGAN MAJEUR ; sinon si vitesseVent supérieur ou égal à seuilOrange alors afficher OURAGAN ; sinon si vitesseVent supérieur ou égal à seuilJaune alors afficher TEMPETE TROPICALE ; sinon afficher VEILLE. Un bandeau rappelle que la lecture de A1 du palier 1 reste au-dessus, dans répéter indéfiniment. À droite, un encart d'avertissement explique qu'on teste le seuil le plus haut d'abord, sinon 200 km/h s'arrêterait à TEMPETE TROPICALE puisque 200 est aussi supérieur à 63 et que la cascade s'arrête au premier test réussi — avec quatre niveaux, l'erreur en coûte deux. Un second encart liste les six frontières à tester, trois seuils multipliés par deux essais : 62 donne VEILLE, 63 donne TEMPETE, 117 donne TEMPETE, 118 donne OURAGAN, 177 donne OURAGAN, 178 donne OURAGAN MAJEUR">
+      <p class="faire">👉 FAIS : sous la lecture, pose la cascade de ton algorithme (activité 2) avec le bloc <i>si / sinon si / sinon</i> (catégorie <b>Logique</b>) : d'abord <code>vitesseVent</code> <b>≥</b> <code>seuilRouge</code>, sinon si <b>≥</b> <code>seuilOrange</code>, sinon si <b>≥</b> <code>seuilJaune</code>, sinon le dernier cas. <br>Utilise bien l'opérateur <b>« supérieur ou égal »</b> (≥), pas « supérieur » (&gt;). <br>Pour l'instant, chaque branche se contente d'écrire son nom dans la console.</p>
+      <figure style="margin:1rem 0">
+        <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 2 : sur un petit écran, fais défiler l'image vers la droite">
+          <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier2_decider.png" style="--l:990px" width="990" height="766" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 2 : le bloc « Répéter indéfiniment ». Sous la lecture de A1 et l'écriture de vitesseVent dans la console, un bloc si, sinon si, sinon : si vitesseVent est supérieur ou égal à seuilRouge, alors écrire dans la console OURAGAN MAJEUR ; sinon si vitesseVent est supérieur ou égal à seuilOrange, alors écrire OURAGAN ; sinon si vitesseVent est supérieur ou égal à seuilJaune, alors écrire TEMPETE TROPICALE ; sinon écrire VEILLE. La boucle se termine par attendre 200 millisecondes.">
+        </div>
+        <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 2.</b> La lecture du palier 1 reste en haut de la boucle ; la cascade vient dessous. <br>Le seuil le <b>plus haut</b> est testé en premier. <br>Les six frontières, et ce que la console doit écrire : <br>62 → VEILLE · 63 → TEMPETE TROPICALE <br>117 → TEMPETE TROPICALE · 118 → OURAGAN <br>177 → OURAGAN · 178 → OURAGAN MAJEUR.</figcaption>
+      </figure>
       <p>👀 <b>VÉRIFIE au simulateur :</b> quatre positions du potentiomètre → quatre messages. <br>Puis <b>les six frontières</b>, qui sont le vrai test : <b>62</b> puis <b>63</b>, <b>117</b> puis <b>118</b>, <b>177</b> puis <b>178</b>. <br>Au banc d'essai de cette page, fais aussi passer la station par les <b>quatre niveaux</b> (le banc le trace ✔).</p>
       <div class="assoc"><fieldset class="qcm-groupe" id="a3_p2" data-melange="1">
   <legend>Ton camarade a mis le test « ≥ <code>seuilJaune</code> » EN PREMIER. À 200 km/h, qu'annonce son programme ?</legend>
@@ -3579,7 +3597,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <div class="qcm-option"><input type="radio" name="a3_p2b" id="a3_p2b__1" value="sur 178 pile, et sur elle seule : elle affiche « ouragan » au lieu d&#x27;« ouragan majeur »"><label for="a3_p2b__1">sur 178 pile, et sur elle seule : elle affiche « ouragan » au lieu d'« ouragan majeur »</label></div>
   <div class="qcm-option"><input type="radio" name="a3_p2b" id="a3_p2b__3" value="sur toutes les valeurs en dessous de 63" data-pourquoi="Le test du seuil rouge ne change rien sous 63."><label for="a3_p2b__3">sur toutes les valeurs en dessous de 63</label></div>
 </fieldset></div>
-      <p class="rituel">💾 Rituel : enregistre sous <code>3e-STATION-palier2-TON NOM</code>. Si un doute : compare bloc à bloc avec la planche, PUIS appelle le professeur.</p>
+      <p class="rituel">💾 Rituel : enregistre sous <code>3e-STATION-palier2-TON NOM</code>. Si un doute : compare bloc à bloc avec la capture, PUIS appelle le professeur.</p>
     </div>
 
     <div class="retenir fin-partie">⏸ <b>Fin de la première partie.</b> À ce stade, le programme attendu lit le vent et décide du niveau (paliers 1 et 2). Avant de partir : enregistre-le sous <code>3e-STATION-palier2-TON NOM</code> et range son fichier <code>.ino</code> dans le dossier de ta classe (geste 5 de l'échauffement). Ton <b>journal de paliers</b> se trouve au bas de l'activité, à la séance 4 : note dès maintenant, sur ta feuille de brouillon, la valeur essayée et ce qui s'est affiché aux paliers 1 et 2.</div>
@@ -3596,25 +3614,45 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
   <div class="activite" id="act3-suite">
     <header><span class="num">Activité 3 · suite</span><h3>Le programme en blocs sur Vittascience — palier 3 : alerter, puis le journal et la vérification</h3><span class="duree">⏱ ~35 min</span></header>
-<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B de la séance 3 (« Pas de connexion ? ») : les planches de paliers, les captures réelles et le banc d'essai de cette page.</p>
+<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — l'éditeur Vittascience est en ligne. <br><b>Sans connexion&nbsp;:</b> suis le Plan B de la séance 3 (« Pas de connexion ? ») : les captures des paliers, celles du programme complet et le banc d'essai de cette page.</p>
     <p class="reprise">🔁 <b>Reprise de l'activité 3.</b><br>Ouvre Vittascience (geste 1 de l'échauffement, séance 3), puis rouvre ton programme <code>3e-STATION-palier2-TON NOM</code> là où tu l'as rangé au geste 5, <b>Documents › ta classe</b>&nbsp;:</p>
     <ol class="reprise-gestes">
       <li>clique le <b>dossier</b> (Ouvrir) de la barre d'outils, l'onglet <b>Depuis votre appareil</b>, puis le bouton <b>Ouvrir…</b>&nbsp;;</li>
       <li>dans la fenêtre «&nbsp;Ouvrir&nbsp;» de Windows, clique <b>Documents</b> dans la colonne de gauche, puis double-clique <b>le dossier de ta classe</b> — le même qu'au geste 5&nbsp;;</li>
       <li>clique ton fichier <code>.ino</code>, puis <b>Ouvrir</b>. Si Vittascience te demande de confirmer, clique <b>Oui</b>&nbsp;: ton programme revient en blocs, avec son nom.</li>
     </ol>
-    <p>Si tu ne le retrouves pas, reconstruis les paliers 1 et 2 avec leurs planches (séance 3) : c'est le programme de départ de cette suite. <br>Ici, il apprend à <b>alerter</b> (palier 3) ; ensuite, tu complètes ton journal de paliers et tu fais vérifier l'ensemble.</p>
+    <p>Si tu ne le retrouves pas, reconstruis les paliers 1 et 2 avec leurs captures (séance 3) : c'est le programme de départ de cette suite. <br>Ici, il apprend à <b>alerter</b> (palier 3) ; ensuite, tu complètes ton journal de paliers et tu fais vérifier l'ensemble.</p>
 
     <div class="palier">
       <h4>Palier 3 — Alerter : la station parle</h4>
       <p class="faire">👉 FAIS : dans la catégorie <b>Fonctions</b>, <i>définis</i> quatre sous-programmes — <code>mode_vert</code>, <code>mode_jaune</code>, <code>mode_orange</code>, <code>mode_rouge</code>. <b>Chacun impose l'état des SEPT sorties</b> : les quatre voyants (vert <b>D6</b>, jaune <b>D7</b>, orange <b>D3</b>, rouge <b>D4</b>), le buzzer <b>D5</b> et les deux lignes de l'écran. <br>Puis remplace le contenu de chaque branche de ta cascade par un simple <i>appeler <code>mode_…</code></i>.</p>
       <div class="retenir" style="margin:10px 0"><b>🔑 Pourquoi imposer TOUTES les sorties à chaque fois ?</b> Si <code>mode_orange</code> se contente d'<i>allumer</i> l'orange, le voyant rouge allumé une seconde plus tôt <b>reste allumé</b> : la station afficherait deux niveaux à la fois. Un mode ne dit pas « ce que j'allume », il dit <b>« à quoi ressemble la station entière quand je suis en ouragan »</b>. Éteindre est aussi important qu'allumer — et avec quatre voyants, l'oubli se voit tout de suite.</div>
-      <img class="figure" src="Images/blocs_palier3_afficher.svg" alt="Planche du palier 3 : quatre sous-programmes de mode, chacun imposant l'état de toutes les sorties." aria-describedby="desc-palier3">
-      <details class="description-image" id="desc-palier3">
-        <summary>📖 Description détaillée de la planche</summary>
-        <p>À gauche, quatre sous-programmes définis : <b>mode_vert</b> (vert allumé, jaune, orange et rouge éteints, buzzer arrêté, écran vert « VEILLE ») ; <br><b>mode_jaune</b> (jaune seul allumé et pulsant, écran jaune « TEMPETE TROP. ») ; <br><b>mode_orange</b> (orange seul, écran orange « OURAGAN ») ; <br><b>mode_rouge</b> (rouge seul, <b>buzzer activé</b>, écran rouge « OURAGAN MAJEUR »).</p>
-        <p>À droite, la cascade du palier 2 dont chaque branche ne contient plus qu'un appel : appeler mode_rouge, appeler mode_orange, appeler mode_jaune, appeler mode_vert. <br>La deuxième ligne de l'écran affiche toujours « Vent: NNN km/h ».</p>
-      </details>
+      <figure style="margin:1rem 0">
+        <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 3, la boucle : sur un petit écran, fais défiler l'image vers la droite">
+          <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier3_cascade_et_appels.png" style="--l:990px" width="990" height="730" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 3 : le bloc « Répéter indéfiniment ». La cascade du palier 2 est la même, mais chaque branche ne contient plus qu'un appel : mode_rouge si vitesseVent est supérieur ou égal à seuilRouge ; mode_orange sinon si vitesseVent est supérieur ou égal à seuilOrange ; mode_jaune sinon si vitesseVent est supérieur ou égal à seuilJaune ; mode_vert sinon.">
+        </div>
+        <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 3, la boucle.</b> La cascade n'a pas changé : seul le contenu des branches change. <br>Chaque branche <b>appelle</b> un sous-programme, et un seul.</figcaption>
+      </figure>
+      <figure style="margin:1rem 0">
+        <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 3, mode_vert : sur un petit écran, fais défiler l'image vers la droite">
+          <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier3_mode_vert.png" style="--l:1306px" width="1306" height="578" loading="lazy" alt="Capture d'écran réelle de Vittascience : le sous-programme « définir mode_vert ». Dans l'ordre : effacer l'écran LCD ; afficher le texte VEILLE sur la ligne 0 ; afficher sur la ligne 1 le texte créé avec « Vent: », vitesseVent et « km/h » ; écrire sur la broche numérique D6 l'état HAUT ; sur D7 l'état BAS ; sur D3 l'état BAS ; sur D4 l'état BAS ; contrôler le buzzer à l'état BAS sur la broche D5 ; éclairer l'écran LCD de couleur R 0, G 180, B 60.">
+        </div>
+        <figcaption style="font-size:.9em;color:var(--sub)"><b>mode_vert.</b> Un voyant à l'état HAUT, les trois autres à l'état BAS, le buzzer à l'état BAS, les deux lignes de l'écran et sa couleur. <br>Rien n'est laissé au hasard : c'est cela, « imposer toutes les sorties ».</figcaption>
+      </figure>
+      <figure style="margin:1rem 0">
+        <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 3, mode_rouge : sur un petit écran, fais défiler l'image vers la droite">
+          <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier3_mode_rouge.png" style="--l:1306px" width="1306" height="578" loading="lazy" alt="Capture d'écran réelle de Vittascience : le sous-programme « définir mode_rouge ». Dans l'ordre : effacer l'écran LCD ; afficher le texte OURAGAN MAJEUR sur la ligne 0 ; afficher sur la ligne 1 le texte créé avec « Vent: », vitesseVent et « km/h » ; écrire sur la broche numérique D6 l'état BAS ; sur D7 l'état BAS ; sur D3 l'état BAS ; sur D4 l'état HAUT ; contrôler le buzzer à l'état HAUT sur la broche D5 ; éclairer l'écran LCD de couleur R 255, G 0, B 0.">
+        </div>
+        <figcaption style="font-size:.9em;color:var(--sub)"><b>mode_rouge.</b> Le même squelette, quatre différences : le texte, le voyant à l'état HAUT (<b>D4</b>), la couleur de l'écran — et le buzzer, à l'état HAUT. <br>C'est le seul mode qui fait du bruit.</figcaption>
+      </figure>
+      <p><code>mode_jaune</code> et <code>mode_orange</code> se construisent sur le même modèle. <br>Ce que chaque mode impose :</p>
+      <ul class="modes-sorties">
+        <li><code>mode_vert</code> : voyant <b>D6</b> à l'état HAUT · buzzer à l'état BAS · écran « VEILLE », couleur 0, 180, 60.</li>
+        <li><code>mode_jaune</code> : voyant <b>D7</b> à l'état HAUT · buzzer à l'état BAS · écran « TEMPETE TROP. », couleur 230, 210, 60.</li>
+        <li><code>mode_orange</code> : voyant <b>D3</b> à l'état HAUT · buzzer à l'état BAS · écran « OURAGAN », couleur 255, 120, 0.</li>
+        <li><code>mode_rouge</code> : voyant <b>D4</b> à l'état HAUT · buzzer à l'état <b>HAUT</b> · écran « OURAGAN MAJEUR », couleur 255, 0, 0.</li>
+      </ul>
+      <p style="font-size:.9em;color:var(--sub)">Dans les quatre modes, les trois autres voyants sont à l'état BAS, et la ligne 1 de l'écran affiche « Vent: … km/h ». <br>Ici les voyants restent fixes : la <b>pulsation</b> se voit dans le programme de référence, plus bas.</p>
       <p>👀 <b>VÉRIFIE au simulateur :</b> vert seul en dessous de 63, jaune seul dès <b>63</b>, orange seul dès <b>118</b>, rouge <b>+ buzzer</b> dès <b>178</b> — et <b>jamais deux voyants ensemble</b>. <br>Balaye lentement toute la course du potentiomètre en surveillant ce point.</p>
       <div class="assoc"><fieldset class="qcm-groupe" id="a3_p3" data-melange="1">
   <legend>Le vent souffle à 130 km/h. Quel est l'état correct de la station ?</legend>
@@ -3635,14 +3673,14 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 
     <div class="palier">
       <h4>Palier 4 — (aperçu) L'humain entre dans la boucle</h4>
-      <p>Le bouton d'acquittement — couper le buzzer sans éteindre l'alerte — c'est la <b>séance 5</b>, le cœur de l'interaction humain-machine. <br>La planche est déjà là si tu es en avance, mais la logique de l'événement « le niveau vient de changer » mérite une séance entière.</p>
+      <p>Le bouton d'acquittement — couper le buzzer sans éteindre l'alerte — c'est la <b>séance 5</b>, le cœur de l'interaction humain-machine. <br>La capture est déjà là, à la séance 5, si tu es en avance, mais la logique de l'événement « le niveau vient de changer » mérite une séance entière.</p>
     </div>
 
     <div class="palier" id="captures-reference">
       <h4>📸 Le programme de référence, tel qu'il tourne vraiment</h4>
       <details class="geste-images">
         <summary>🖼 Le voir en images — 7 captures du programme complet : pour comparer avec le tien, ou pour travailler sans connexion</summary>
-      <p>Les images ci-dessous ne sont pas des dessins : ce sont des <b>captures d'écran du programme complet</b>,
+      <p>Comme celles des paliers, les images ci-dessous ne sont pas des dessins : ce sont des <b>captures d'écran du programme complet</b>,
       construit et exécuté sur Vittascience. <br>Elles servent de <b>preuve</b> et de <b>modèle de comparaison</b> —
       si ton programme ne fait pas la même chose, l'écart est chez toi, pas dans l'énoncé.</p>
 
@@ -3704,7 +3742,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <img class="figure" src="Images/bonus_ardublock_palier2.png" alt="Capture d'écran réelle du logiciel ArduBlock Éducation 1.7, fenêtre intitulée 3e-STATION-palier2.abp. À gauche, la palette des catégories de blocs : Structure, Sous-programmes, Broches, Tests, Opérateurs mathématiques, Variables/Constantes, Temps, Moniteur série, Sons, Capteurs, Actionneurs, Afficheurs. Au centre, un grand bloc Boucle contient : définir la variable entière mesureBrute avec la valeur de la broche Entrée Analogique A1 ; définir la variable entière vitesseVent avec un bloc Réétalonner qui transforme la fourchette 0-1023 en 0-250 ; puis un bloc Si-Sinon dont le test est vitesseVent supérieur ou égal à 150 et qui met niveauAlerte à 2, sinon un second Si-Sinon dont le test est vitesseVent supérieur ou égal à 100 et qui met niveauAlerte à 1, sinon niveauAlerte à 0 ; enfin un bloc Écrire sur le port série qui envoie vitesseVent">
         <figcaption style="font-size:.9em;color:var(--sub)">Palier 2 dans ArduBlock Éducation 1.7 — capture réelle du logiciel. <br>Le programme est enregistré sous <code>3e-STATION-palier2.abp</code>. <b>Attention aux seuils :</b> cette capture est <b>antérieure</b> au choix des seuils de Saffir-Simpson — elle montre encore <b>100 et 150</b>, et seulement <b>trois</b> niveaux. <br>L'échelle, elle, est déjà la bonne (km/h, 0-250). <br>Elle n'a pas été retouchée : une capture montre ce que le logiciel affichait ce jour-là. <br>À toi de repérer les deux écarts avec ton programme d'aujourd'hui — c'est un bon exercice de lecture.</figcaption>
       </figure>
-      <p><b>Défi (sans vérificateur) :</b> compare une capture ArduBlock et la planche Vittascience du même palier. <br>Écris trois
+      <p><b>Défi (sans vérificateur) :</b> compare une capture ArduBlock et la capture Vittascience du même palier. <br>Écris trois
       phrases : <b>ce qui a changé</b> (les mots, les couleurs, la façon d'emboîter), <b>ce qui n'a pas changé</b> (le
       raisonnement, l'ordre des tests), et <b>ce que Vittascience apporte en plus</b> (le simulateur : programmer sans carte).</p>
       <p style="font-size:.9em;color:var(--sub)">⚠️ Ce bonus est <b>hors parcours obligatoire</b> : il n'est ni évalué, ni
@@ -3790,10 +3828,15 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Objectif :</b> programmer l'acquittement (palier 4) et comprendre la notion d'événement « le niveau vient de changer ».</div>
       <div><b>Compétence :</b> 3e_C9.2 — l'interaction entre un humain et une machine, au cœur du programme.</div>
       <div><b>Production attendue :</b> palier 4 ajouté au programme + les 2 expériences d'acquittement tracées au banc.</div>
-      <div><b>Ressources :</b> la planche du palier 4 + le chronogramme + le banc d'essai.</div>
+      <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
     <div class="consigne"><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
-    <img class="figure" src="Images/blocs_palier4_acquitter.svg" alt="Reconstitution schématique du palier 4 : un bloc si le bouton D2 est appuyé range vrai dans alarmeAcquittee ; un bloc si niveauAlerte est différent de niveauPrecedent range faux dans alarmeAcquittee ; le buzzer D5 sonne si le niveau vaut 3 (ouragan majeur) et que l'alarme n'est pas acquittée ; enfin niveauPrecedent mémorise niveauAlerte ; à droite les trois constats attendus : le buzzer sonne, l'appui le coupe, une nouvelle alerte le fait repartir">
+    <figure style="margin:1rem 0">
+      <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
+        <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">
+      </div>
+      <figcaption style="font-size:.9em;color:var(--sub)"><b>Palier 4, tel que Vittascience l'affiche.</b> Quatre gestes, dans cet ordre : <br>① <b>écouter l'humain</b> — le bouton D2 range <code>vrai</code> dans <code>alarmeAcquittee</code> ; <br>② <b>détecter l'événement</b> « le niveau vient de changer » — il y range <code>faux</code> : l'alarme repart ; <br>③ <b>commander le buzzer</b> — il sonne au niveau 3, tant que personne n'a acquitté ; <br>④ <b>mémoriser</b> le niveau pour le tour suivant. <br>Deux retouches au palier 3 : chaque branche range son numéro dans <code>niveauAlerte</code>, et le bloc du buzzer <b>sort des quatre modes</b> — c'est la boucle qui le commande maintenant, à un seul endroit.</figcaption>
+    </figure>
     <div class="exo">
       <p><b>🧪 Les deux expériences au banc d'essai</b> (elles sont tracées ✔) : ① monte le vent au-dessus de 178, laisse sonner, puis <b>ACQUITTE</b> — le son se tait, l'écran reste rouge ; ② redescends sous 178 (à 177 km/h par exemple : la station repasse en ouragan), puis remonte à 178 ou plus — le buzzer <b>repart tout seul</b>.</p>
       <h4>Lire le chronogramme</h4>
