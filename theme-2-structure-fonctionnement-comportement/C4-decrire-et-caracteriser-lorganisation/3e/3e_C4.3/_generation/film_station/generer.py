@@ -6,7 +6,7 @@ Construit de zéro, dans Blender (≥ 5.0, Cycles sur la carte graphique), la st
 panneau, son gyrophare, sa sirène, son antenne, son coffret. Aucun fichier .blend, aucun modèle, aucune texture venus
 d'ailleurs (règle d'or n°1) : tout est écrit ici, avec l'outillage commun `_ressources-communes/blender-atelier/`.
 
-Le film (7 s) : le calme ; le vent se lève et la pluie tombe, l'anémomètre accélère, la girouette tourne ; l'alerte :
+Le film (7 s), filmé en cinq temps (`cinq_temps`, 11/12/2026) : le calme ; le vent se lève et la pluie tombe, l'anémomètre accélère, la girouette tourne ; l'alerte :
 le gyrophare clignote, la sirène sonne, l'antenne émet ; le coffret s'ouvre. Deux vues, par deux caméras :
   · `large` : la station entière, sur le toit ;
   · `loupe` : le coffret ouvert, de près (les pièces 12 à 18 de la figure).
@@ -403,6 +403,41 @@ def ondes(at, source, axe, haut, couleur, debut, periode, nom, rayon_max, ouvert
 
 
 # ───────────────────────────── construire, changer de vue, rendre
+def cinq_temps(cam, cible_fin, part_fin=0.04):
+    """La caméra de la vue large suit la grammaire d'un film d'explication (skill `bible-cinema`, comme les films du
+    lampadaire de 5e_C4.1 et du jardin de 4e_C4.1) :
+      1. situer — la station entière sur le toit, un peu plus large qu'à la fin (images 1 à 20) ;
+      2. approcher — travelling avant vers le haut du mât pendant que le vent se lève (20 à 50) ;
+      3. tenir — capteurs, gyrophare, antenne et sirène dans le cadre pendant le vent et l'alerte (50 à 88) ;
+      4. revenir — travelling arrière jusqu'à l'image complète (88 à 104), avant que la loupe du coffret arrive (4,4 s) ;
+      5. conclure — l'image complète tenue jusqu'au bout (104 à 168), la même que le film d'avant : les pastilles,
+         calculées à la dernière image, restent à leur place (n°176).
+    Mouvements en douce-douce, sans rotation autour de l'axe de l'objectif, un seul mouvement à la fois."""
+    fin = cam.location.copy().lerp(Vector(cible_fin), part_fin)
+    vise_fin = Vector(cible_fin)
+    haut = Vector((0.1, 0.0, 2.5))                                    # de la sirène aux capteurs, en passant par l'alerte
+    loin = fin + (fin - vise_fin) * 0.12                              # 1. un peu plus large
+    pres = fin.lerp(haut, 0.30)                                       # 2. plus près, à hauteur du haut du mât
+    pres.z = haut.z - 0.05
+    dx, dy = cam.data.shift_x, cam.data.shift_y
+    poses = [(1, loin, vise_fin, dx, dy), (20, loin, vise_fin, dx, dy), (50, pres, haut, 0.0, 0.0),
+             (88, pres, haut, 0.0, 0.0), (104, fin, vise_fin, dx, dy), (FIN, fin, vise_fin, dx, dy)]
+    for image, lieu, vise, sx, sy in poses:
+        cam.location = lieu
+        A.viser(cam, vise)
+        cam.keyframe_insert("location", frame=image)
+        cam.keyframe_insert("rotation_euler", frame=image)
+        cam.data.shift_x, cam.data.shift_y = sx, sy
+        cam.data.keyframe_insert("shift_x", frame=image)
+        cam.data.keyframe_insert("shift_y", frame=image)
+    for bloc in (cam, cam.data):
+        for fc in A.courbes(bloc):
+            for k in fc.keyframe_points:
+                k.interpolation = 'SINE'
+                k.easing = 'EASE_IN_OUT'
+    return cam
+
+
 def construire(fond="sombre", echantillons=ECHANTILLONS):
     at = A.Atelier("station", fond)
     at.reperes = {}
@@ -422,7 +457,7 @@ def construire(fond="sombre", echantillons=ECHANTILLONS):
     A.soigner(at, echantillons, force=0.8 if fond == "sombre" else 0.65)
     at.sc.render.use_motion_blur = True
     at.sc.render.motion_blur_shutter = 0.35
-    A.travelling(large, (0.0, 0.0, 1.72), 0.04, fin=FIN)
+    cinq_temps(large, (0.0, 0.0, 1.72))
     passe(at, "large")
     return at
 
