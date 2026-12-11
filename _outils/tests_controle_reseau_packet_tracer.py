@@ -12,8 +12,8 @@ PNG = (b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08
        b"\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xff\xff?\x00\x05\xfe\x02\xfe\xa7\x9a\xa0\xa0"
        b"\x00\x00\x00\x00IEND\xaeB`\x82")
 ALT = "Le réseau dans Packet Tracer : deux PC reliés par câble au commutateur, une tablette en Wi-Fi."
-DECL = ("| `Images/reseau_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, 11/12/2026 | "
-        "image-objet | interface © Cisco Systems, Inc. | 1 Ko |\n")
+DECL = ("| `Images/reseau_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, 11/12/2026, sur "
+        "l'arrière-plan du plan du collège | image-objet | interface © Cisco Systems, Inc. | 1 Ko |\n")
 CREDIT = '<p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>'
 PKT = '<a href="reseau.pkt" download>📦 Le fichier Packet Tracer</a>'
 
@@ -90,6 +90,8 @@ def main():
     cas("une déclaration sans Cisco est refusée",
         dict(bonne, **{"SOURCES_MEDIAS.md": DECL.replace("Cisco Packet Tracer", "Packet Tracer")
                                                 .replace("© Cisco Systems, Inc.", "CC0")}), 1, "SOURCES_MEDIAS")
+    cas("une capture sans arrière-plan déclaré est refusée (R4)",
+        dict(bonne, **{"SOURCES_MEDIAS.md": DECL.replace(", sur l'arrière-plan du plan du collège", "")}), 1, "R4")
     cas("une page sans crédit © Cisco est refusée", dict(bonne, **{"sequence_x.html": page(img() + PKT)}), 1,
         "© Cisco")
     cas("une capture trop lourde est refusée",

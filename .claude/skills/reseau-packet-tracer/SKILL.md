@@ -12,7 +12,7 @@ pour les séances ». Pilote : `5e_C4.1`, activités 5 et 6 (PR de la clé de vo
 dit les gestes. Contrôle : `python3 _outils/controle_reseau_packet_tracer.py` ; suivi :
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`.
 
-## La règle, en six points
+## La règle, en sept points
 
 1. **Un réseau montré à l'élève est une capture réelle** du logiciel de la classe — Packet Tracer par défaut, Filius
    quand l'activité se fait dans Filius (logiciel libre) — jamais un dessin qui l'imite. Le réseau est construit dans le
@@ -32,6 +32,35 @@ dit les gestes. Contrôle : `python3 _outils/controle_reseau_packet_tracer.py` ;
    page —, avec le crédit « Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. » visible sur la page, et une
    ligne « **Capture d'écran réelle** … © Cisco Systems, Inc. » dans `SOURCES_MEDIAS.md`. La n°389 amende la règle n°1
    (« jamais de capture propriétaire ») pour les réseaux, comme la capture de Sécurité Windows l'a fait le 21/11/2026.
+
+7. **La situation se voit** (Pascal, 11/12/2026, 10 h 15 : « Il est impératif pour des raisons cognitives et
+   pédagogiques que dans ces captures d'écran avec Packet Tracer il y ait un arrière-plan ultra premium avec Canva ou
+   mieux afin de matérialiser, représenter la situation ») : derrière le réseau, une illustration premium des lieux de la
+   séance (salle de techno, CDI, local serveur, cour, jardin…), générée par Canva (ou mieux), **éclaircie** pour que
+   noms et adresses restent lisibles, nommée zone par zone en français, et **posée dans Packet Tracer** (*Set Background
+   Image*, bouton à image de l'espace logique, *Use Original Image*) : chaque appareil est glissé dans son lieu, et la
+   capture reste une capture du logiciel. Le `.pkt` **embarque** l'image (il passe de 60 à 200-330 Ko) : l'élève qui
+   l'ouvre retrouve le plan. L'image de fond se garde dans `_generation/reseau_packet_tracer/` de la séquence, avec sa
+   ligne de `SOURCES_MEDIAS.md` (générée avec Canva, licence de contenu Canva) ; la ligne de chaque capture dit son
+   « arrière-plan » (contrôle R4) et le crédit de la page ajoute « plan du collège : illustration générée avec Canva ».
+
+## Fabriquer l'arrière-plan
+
+1. **Générer** (Canva, `generate-image`) : une illustration isométrique en coupe, lumineuse, pastel, style vectoriel
+   propre, **sans texte, sans personne, sans ordinateur ni appareil** (les icônes de Packet Tracer s'y posent), une zone
+   par lieu de la séance, du vide dans chaque zone. Carré (1:1) : le réseau ramassé l'est presque.
+2. **Récupérer en pleine définition** : l'aperçu rendu par Canva fait 200 px ; poser l'image seule dans une page carrée
+   (`create-design` avec l'image en référence), puis `export-design` en PNG 2 048 px, téléchargé sur le poste de Pascal.
+3. **Éclaircir et nommer** : `python3 _outils/reseau_packet_tracer/fond.py <image> <sortie> --largeur 720 --voile 0.4
+   --taille 18 --zone "SALLE DE TECHNO@0.33,0.06" --zone "CDI@0.13,0.45" …` (voile blanc, noms des lieux en capitales
+   sombres sur un cartouche clair, posés là où aucun appareil n'ira) — un fond qui crie fatigue la lecture.
+4. **Poser** : Packet Tracer › *Set Background Image* (bouton à l'image, à droite de la barre de l'espace logique) ›
+   *Browse* › *Use Original Image* › *Apply*. Le fond s'ancre en haut à gauche de l'espace. **Un cran de zoom arrière**
+   (loupe « − ») : le fond de 720 px tient alors dans l'espace visible (≈ 410 × 410 px d'écran) et les étiquettes en
+   17-18 pt gardent la bonne taille par rapport à lui. Glisser chaque appareil (lasso : l'icône, son nom, sa note) dans
+   son lieu ; enregistrer ; capturer à ce zoom.
+5. **Recadrer sur le fond** : `recadrer.py … --boite 8,459,1090,1536 --couleurs 256` (le fond occupe, sur une capture de
+   3 864 × 2 100, x 0-1 094 et y 455-1 549 ; on rogne les bords de la fenêtre) : 1 082 × 1 077 px, 250 à 280 Ko.
 
 ## Sur le poste de Pascal (Packet Tracer ne tourne pas dans la session cloud)
 
