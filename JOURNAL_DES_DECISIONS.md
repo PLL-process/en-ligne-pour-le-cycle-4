@@ -44377,3 +44377,50 @@ aucune erreur JavaScript ; bancs des 20 lots touchés repassés ; aides des QCM 
 
 **Laissé.** `_ressources-communes/hors-ligne/fichiers.json` est périmé sur `main` avant ce lot (fichiers audio de
 5e_C2.1 et composant d'étiquettes ajoutés ailleurs) ; il n'est pas touché ici.
+
+## 11/12/2026 — Règle d'or n°390 : la ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle (Claude, demande de Pascal)
+
+> **Règle d'or n°390 — La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa
+> bulle.** Pascal, le 11/12/2026, sur la page entière de 3e_C9.2 ouverte sur sa tablette, en mode mission : « Il n'y a
+> pas de compétences comme convenu », puis « Partout elles doivent être impérativement à la première page comme sur la
+> capture d'écran. Ici elles sont manquantes. » La capture est celle de 5e_C4.1 (n°388) : la ligne juste sous le titre
+> et la barre d'outils, avant « 🎯 Avant de commencer : trois choses à lire ».
+
+**Le constat (mesuré au navigateur, 1 000 px).** Sur 139 pages qui portent une ligne d'étiquettes de compétences :
+- **21 séquences** (3e et 4e des thèmes 1 et 2, 3e_C9.1, 3e_C9.2) la rangeaient plus bas dans l'ouverture, sous
+  « trois choses à lire » et « ce que je vérifie » (vers 1 100 px), et 3e_C9.2 sous le billet d'entrée (2 646 px) ;
+- **en mode mission** (allumé d'emblée pour l'élève), 9 de ces séquences ouvraient leur premier écran sur le billet
+  d'entrée : l'ouverture, avec « trois choses à lire », ne venait qu'au deuxième écran ; dans les pages engendrées de
+  3e_C9.2, le premier écran défilait jusqu'à la carte, au-delà de la ligne ;
+- **42 lignes** (dont celle du QCM réservé, plus bas) portaient des étiquettes que la bulle (n°388) ne reconnaît pas : « 4e_C7.1 · C7.2 · C7.3 »,
+  « 5e_C9.1 → C9.3 », « 3e_C7.3 · 3e_C4.2 », « + rappel 4e_C2.2 (séance 4) », ou un code sans la classe `code` ;
+- **4 pages d'élève** n'avaient aucune étiquette : la séquence de cybersécurité (4e_C1.4), le TP d'algorigrammes de
+  domotique (4e_C6.2), le TP du socle (4e), le QCM de planification (« C7.1 », sans niveau).
+
+**Ce qui est fait.**
+- `_outils/infobulle_competences/premier_ecran.py` (nouveau) : une étiquette `badge code` par code (les codes lus par
+  `intituler_codes.py`, plages comprises ; une précision reste entre parenthèses : « 3e_C4.2 (appui) ») ; dans une page
+  à volet d'ouverture (n°311), la ligne passe en tête du volet, juste après son bouton. Rien d'autre ne bouge.
+- La bulle reconnaît une précision après le code (`poser.py`, `infobulle.js`).
+- Mode mission (`mission.js`) : le premier écran d'une séance porte toujours l'ouverture ; au premier écran de la page,
+  l'écran part de la ligne des compétences quand elle précède la carte ou la tête de la mission. Reposé dans 258 pages.
+- Générateurs : `build_tp.py` (TP de CAO) écrit un `badge code` par code et pose la bulle ; `generer_les_quatre_pages.py`
+  (3e_C9.2) pose la bulle (la note de la n°388) ; `build_qcm.py` (planification) écrit 5e_C7.1, 4e_C7.1, 3e_C7.1 ;
+  `build_atelier.py` (planification) pose le bloc hors ligne, qu'une régénération effaçait (n°384).
+- Le TP du socle reçoit 4e_C7.2 et 4e_C7.6 (scénario et empreinte) ; la séquence de cybersécurité et le TP de domotique,
+  une ligne d'étiquettes.
+- `controle_infobulle_competences.py` vérifie aussi la n°390 (étiquettes à un code, ligne en tête du volet).
+
+**Vérifié.** Contrôle n°388/n°390 : 142 pages à jour, 1 en attente, 0 défaut ; 349 étiquettes de code, toutes avec leur
+bulle (`intituler_codes --etat`) ; balayage au navigateur de 138 pages à 390 et 1 000 px (664 étiquettes : bulle
+présente, ligne avant la première carte, bulle dans l'écran, zéro erreur JavaScript) ; en mode mission, 63 pages à 390
+et 1 000 px : une étiquette de compétence visible dans le premier écran ; couverture du référentiel identique à `main`
+(59 évalués, 1 partagé, 12 cités, 42 renvois) ; chaînes des TP de CAO et de la planification exactes ; pages de 3e_C9.2
+identiques à leur générateur ; bancs des lots touchés et du mode mission (voir la PR).
+
+**En attente.** Le QCM du jardin connecté (4e_C4.1, « 4e_C4.1 → C4.9 ») et les synthèses des dossiers 4e_C4.1, 5e_C4.7,
+3e_C4.7, 3e_C4.8, 4e_C4.7 sont réservés par la session « Captures Packet Tracer » : non touchés (`en_attente.json`). À sa
+fin : vider la liste, puis `premier_ecran.py --tout`, `poser.py --tout` et `_outils/mode_mission/poser.py` sur ces pages.
+
+**Hors de cette règle, pour l'instant.** Les ateliers de représentation, les synthèses et les lexiques n'ont pas de
+ligne d'étiquettes de compétences : la n°390 porte sur les pages qui en ont une.
