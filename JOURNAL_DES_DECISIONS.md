@@ -43991,6 +43991,10 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 à 1 282 mots (Claude, branche `fable/theme-1/shenzhen-seance2-1280`)
+
+Pascal, 11/12/2026 : « Oui », puis « Tu as carte blanche ». Constat : le cours de l'atelier « Le besoin » est replié, le compteur ne le voit pas ; l'alléger n'aurait rien gagné et aurait touché trois pages. Décision : couper dans le texte de la page seulement, sans retirer aucun exercice ni aucune correction : phrase redondante du dessin à la main, version papier de la consigne d) resserrée, critère de réussite resserré. Séance 2 : 1 329 → **1 282 mots** (cible 1 280 de Pascal). Tests du lot 157/157, règle n°311 34/34, squelette vérifié.
+
 ## 2026-12-11 (suite 3) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 allégée, « séance 4 » posé dans b) (Claude, branche `fable/theme-1/shenzhen-seance2-allegee-b`)
 
 Pascal, 11/12/2026 : « 1 : oui » (attendre la fin de la session schéma, puis faire l'allègement) ; plan validé le 11/12 : séance 2 « arrêter à 1 280 ». La session « FAST et algorigrammes » est « fini » au relais : le générateur `shenzhen_5e_c2_bete_a_cornes.py` est libre. Fait : « séance 2 » → « séance 4 » (pieuvre), introduction de b) ramenée de 137 à environ 45 mots (la FP1 n'y est plus annoncée ; le cours la dit déjà). Séance 2 : 1 357 → **1 329 mots**, pas 1 280 : le reste vient du cours incrusté par l'atelier « Le besoin », commun à d'autres séquences, que je n'ai pas touché. Test : l'assertion stricte « séance 4 » est rétablie. **Attention** : `incrustations.py` complet, relancé tel quel, a supprimé le bas de la séance 3 et le début de la séance 4 de la page Shenzhen et réécrit trois pages d'autres thèmes ; tout a été annulé et l'introduction posée à la main dans le bloc. À corriger par la session qui tient `incrustations.py` (remplacement de c) « Ta liste » → pieuvre).
@@ -44363,6 +44367,19 @@ skills `reseau-packet-tracer` (nouveau), `cadrage-cles-de-voute`, `schema-a-comp
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, `_ressources-communes/hors-ligne/fichiers.json` (régénéré),
 `_archive-anciennes-versions/…/5e_C4.1/` ; `_ressources-communes/etiquettes/demo-etiquettes.html` (le bloc hors ligne n°384 que
 `poser.py --tout` lui a posé, page arrivée sans lui) ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).
+
+## 11/12/2026 — Règle d'or n°388 : l'infobulle des compétences posée sur le thème 3 (Claude, suite du « Correcteur du thème 3 »)
+
+La pose attendait la fin de la session « Correcteur du thème 3 » (entrée n°388 ci-dessus, `en_attente.json`). Cette
+session a fini (#1253) : la liste d'attente est vidée et `poser.py --tout` a posé le bloc dans les **29 pages** du
+thème 3 qui portent une étiquette de compétence (C7, C8.2, C9 ; séquences, QCM, TP mBot2). Aucune autre page n'a changé.
+
+**Vérifié.** `controle_infobulle_competences.py` : 97 pages à jour, 0 en attente, 0 en défaut ; `banc_infobulle.py`
+vert (24 contrôles) ; les 29 pages ouvertes à 390 px, première étiquette touchée : la bulle s'ouvre, tient dans l'écran,
+aucune erreur JavaScript ; bancs des 20 lots touchés repassés ; aides des QCM à jour.
+
+**Laissé.** `_ressources-communes/hors-ligne/fichiers.json` est périmé sur `main` avant ce lot (fichiers audio de
+5e_C2.1 et composant d'étiquettes ajoutés ailleurs) ; il n'est pas touché ici.
 
 ## 2026-12-11 (suite) — n°389, point 7 : le réseau posé sur le plan des lieux ; vague 1 (`4e_C4.1`) (Claude, branche `fable/packet-tracer-4e-c41`)
 
