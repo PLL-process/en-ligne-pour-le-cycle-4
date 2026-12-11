@@ -59,3 +59,14 @@ le logiciel ; **D** = reste un dessin (écrit dans `GARDES` du contrôle, avec s
 Une séquence par PR, branche transversale `fable/packet-tracer-<code>` (la liste des fichiers hors ligne, n°384, est
 hors du périmètre d'un thème) : ouvrir le `.pkt` du dépôt sur le poste de Pascal, construire ou ranger, capturer, poser,
 archiver les SVG remplacés, baisser la ligne d'`EN_ATTENTE`, cocher la ligne ci-dessus. Skill `reseau-packet-tracer`.
+
+## Ce qui reste (11/12/2026, fin de la session des vagues 1 à 4)
+
+- **Vague 5, `3e_C4.7`** : `reseau_college_vers_internet.svg` (le réseau local du collège, puis Internet en maillage de
+  sept routeurs) reste au registre EN_ATTENTE. À construire dans Packet Tracer (ou Filius, l'outil de la séquence) :
+  deux PC, la station d'alerte, le commutateur, le routeur du collège, puis quelques routeurs vers la maison, la mairie
+  et le réseau mobile, posés sur un plan des lieux (collège de Sainte-Luce, câble sous-marin, Paris).
+- **Fichiers `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt`** : sans plan des lieux. Y poser le même arrière-plan
+  (`4e_C4.7/_generation/reseau_packet_tracer/fond_serre_4e.jpg`, en PNG 720 px) et les mêmes places que le fichier maître.
+- **Animation « trois adresses » (`4e_C4.7`)** : elle dit « de 0 à 12 millisecondes » (mesure du 06/08), la page dit
+  « 0 à 17 ms » (mesure du 11/12). Changer le nombre demande une nouvelle prise de voix (Piper) et l'écoute de Pascal.

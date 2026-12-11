@@ -44651,3 +44651,19 @@ de licence (le tableau de bord qualité, lot 3, la montrera).
 **Touché (n°302)** : transversal — `_outils/make_index.py`, `_outils/catalogue/` (nouveau),
 `_ressources-communes/recherche/` (nouveau), `catalogue_ressources.json` (nouveau, engendré), `index.html` (engendré),
 `_outils/resoudre_conflits_communs.py`, `nouveautes.json`.
+
+## 2026-12-11 (suite 9) — n°389 : accès rapide des vagues 2 à 4, ce qui reste, préférences de Packet Tracer remises (Claude, branche `fable/packet-tracer-suivi`)
+
+L'accès rapide de l'index (groupe « Réseaux dans Packet Tracer ») mène désormais aussi à 5e_C4.7, 4e_C4.7 et 3e_C4.8
+(consigne permanente du 21/11/2026). Sur le poste de Pascal, les préférences de Packet Tracer sont remises comme le
+matin (étiquettes des noms décochées, police de l'application à 8 pt) ; le panneau de simulation est resté détaché.
+
+**En attente, écrit dans `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` et dans la ligne de la session au relais** :
+la vague 5 (`3e_C4.7`, un dessin : le réseau du collège vers Internet, à construire dans Packet Tracer ou Filius) ; le
+plan des lieux dans `4e_serre_DEPART.pkt` et `4e_serre_PANNE_*.pkt` ; la voix de l'animation « trois adresses »
+(4e_C4.7) qui dit encore « 0 à 12 ms ». Décision prise sur la carte blanche du 05/12/2026 : la vague 5 n'est pas faite
+dans cette session — un réseau d'une quinzaine d'appareils à construire et renommer un par un sur le poste de Pascal —,
+et le dessin reste compté au registre plutôt que d'être rangé dans GARDES, pour qu'il ne soit pas oublié.
+
+**Vérifié** : `make_index.py`, `build_audit.py` ; le JSON de l'accès rapide se relit. **Touché (n°302)** : transversal —
+`_outils/index_complements.json`, index et catalogue régénérés, `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
