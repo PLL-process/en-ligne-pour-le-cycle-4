@@ -221,3 +221,20 @@ Non exécuté : un vrai téléphone, Firefox, Safari ; l'essai en classe.
   programme rattache 5e_C9.3 à l'activité 5 ② et ③.
 - `node tests_5e_C9.1-C9.3.mjs .` : **77 / 77** (deux tests neufs : les quatre niveaux à 390 px, et le niveau choisi qui
   survit au rechargement) ; `tests_regle_311_5e_C9.1.mjs` : 34 / 34.
+
+## La barrière simulée (11/12/2026, audit du 10/12, constat A29)
+
+5e_C9.3 demande de « modifier un programme commandant un OST » : jusqu'ici, la barrière du Cyclone n'était pas branchée,
+`print("OUVERTE")` en tenait lieu. Sous l'éditeur de l'activité 5 ③, une barrière dessinée attend trois boutons
+(`places = 10`, `32`, `0`) : la page **exécute** le programme de l'élève avec ce nombre (le même `avecPlaces` que la
+vérification) et la barrière fait ce qu'il **affiche** — levée pour OUVERTE, baissée pour FERMÉE, immobile et dite
+« pas d'ordre » sans condition, sur une erreur ou une boucle sans fin, « deux ordres » s'il affiche les deux. Elle ne
+dit pas si c'est juste : la phrase finit par « Est-ce ce que demande la règle ? » (n°333). Un code modifié remet la
+barrière au repos (n°373) ; une panne du moteur est dite comme telle, jamais comme une erreur de l'élève (n°374).
+Le corrigé renvoie à la barrière (le `>= 0` la laisse levée à zéro place).
+
+- `node tests_5e_C9.1-C9.3.mjs .` : **82 / 82** (cinq tests neufs : programme juste levé à 10 et baissé à 0 ;
+  `>= 0` levé à 0 ; sans condition, aucun ordre ; code modifié → essai qui ne vaut plus ; 390 px sans erreur ni
+  débordement) ; `tests_regle_311_5e_C9.1.mjs` : 34 / 34.
+- Captures regardées à 390 et 1 280 px, barrière levée et baissée.
+- Non vérifié : l'impression de la page avec la barrière (les trois boutons sont masqués à l'impression).
