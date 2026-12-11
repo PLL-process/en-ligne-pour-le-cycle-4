@@ -1972,7 +1972,14 @@ def page(niv):
     return resultat
 
 
+# règle d'or n°384 (le site se garde hors ligne) : le bloc « réseau », posé ici comme dans `atelier-cao/_generation/build_tp.py` —
+# sans lui, une régénération effaçait le bloc posé par `_outils/hors_ligne/poser.py` (constaté le 11/12/2026, verif_chaine)
+_hl = next(d / "_outils" / "hors_ligne" / "poser.py" for d in pathlib.Path(__file__).resolve().parents if (d / "_outils" / "hors_ligne" / "poser.py").is_file())
+_spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
+HORS_LIGNE = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LIGNE)
+
 for _niv in ("5e", "4e", "3e"):
     _s = D / ("atelier_%s_C7.1_planification_taches.html" % _niv)
-    _s.write_text(LISIBILITE.poser_page(MODE_MISSION.poser(infobuller(page(_niv))), _s), encoding="utf-8")   # infobulles des sigles (n°283), puis le mode mission
+    _p = LISIBILITE.poser_page(MODE_MISSION.poser(infobuller(page(_niv))), _s)   # infobulles des sigles (n°283), puis le mode mission
+    _s.write_text(HORS_LIGNE.poser(_p, HORS_LIGNE.racine_de(_s)), encoding="utf-8")
     print("écrit : %s (%d o)" % (_s.name, _s.stat().st_size))

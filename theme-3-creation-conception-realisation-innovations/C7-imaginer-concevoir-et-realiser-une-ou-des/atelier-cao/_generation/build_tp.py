@@ -77,6 +77,9 @@ LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(L
 # Dans un TP de prise en main, la figure porte `data-ep-tp` : on prévoit ce que fera le logiciel, sans question de cours (n°81).
 _spec_ep = _iu_lis.spec_from_file_location("poser_essai_predit", next(d / "_outils" / "essai_predit" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "essai_predit" / "poser.py").is_file()))
 ESSAI_PREDIT = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(ESSAI_PREDIT)
+# La bulle des compétences (n°388) : posée ici, sinon une régénération l'efface (n°283)
+_spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", next(d / "_outils" / "infobulle_competences" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "infobulle_competences" / "poser.py").is_file()))
+INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 
 
 def essai_predit_html(ident):
@@ -554,7 +557,14 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
                "bouton": esc(o3["bouton"]), "legende": "".join("<li>%s</li>" % esc(l) for l in o3["legende"])})
 
     corps = "".join(palier_html(p, i) for i, p in enumerate(paliers, 1))
-    badges = "".join('<span class="badge theme">%s</span>' % esc(b) for b in s.get("badges", []))
+    # une étiquette = un code du programme, en `badge code` : elle reçoit la bulle de la compétence (n°388, n°390) ;
+    # « 3e_C7.2 · 3e_C7.6 » donne deux étiquettes. Le reste (durée, prolongement, sécurité) reste en `badge theme`.
+    def _badge(b):
+        codes = ["%se_C%s.%s" % c for c in intituler_codes.codes_de(b)] if re.search(r"[345]e_C\d", b) else []
+        if codes:
+            return " ".join('<span class="badge code">%s</span>' % c for c in codes)
+        return '<span class="badge theme">%s</span>' % esc(b)
+    badges = "".join(_badge(b) for b in s.get("badges", []))
 
     page = """<!DOCTYPE html>
 <html lang="fr">
@@ -650,6 +660,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
     if any(p.get("essai_predit") for p in paliers):
         page = ESSAI_PREDIT.poser(page)   # le moteur commun des essais prédits, une fois, dans <head>
     page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence au survol (17/11/2026)
+    page = INFOBULLE.poser(page)   # et l'ouvre en toutes lettres au doigt comme à la souris (n°388, source unique)
     page = infobuller(page)   # chaque sigle s'explique : QCM en clair, les autres en infobulle (n°44, 22/11/2026)
     # le mode mission : un palier par écran — le modèle de démonstration aussi, depuis le 26/11/2026 (Pascal : « tout
     # doit être en mode mission ») ; la dispense `"sans_mode_mission"` du scénario est retirée

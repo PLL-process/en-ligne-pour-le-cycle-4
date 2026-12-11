@@ -183,7 +183,7 @@
   var src = document.getElementById("infobulle-comp-donnees");
   var DONNEES = {};
   try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
-  var CODE = /^[345]e_C\d\.\d+$/;
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
   var pop = null, ouvert = null, epingle = null, delai = null;
 
   function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
@@ -240,8 +240,8 @@
   }
 
   function brancher(b){
-    var code = (b.textContent || "").replace(/\s+/g, " ").trim();
-    if (!CODE.test(code) || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
     var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
     b.setAttribute("data-comp", code);
     if (m) b.setAttribute("data-comp-texte", m[1]);

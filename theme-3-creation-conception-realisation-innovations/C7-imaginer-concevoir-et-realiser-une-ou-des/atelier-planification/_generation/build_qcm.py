@@ -120,7 +120,8 @@ def construire(gabarit: str, sortie: str) -> None:
          '<span class="badge niveau">5e · 4e · 3e</span>'),
         ('<span class="badge code">3e_C3.1</span><span class="badge code">3e_C3.2</span>'
          '<span class="badge code">3e_C3.3</span><span class="badge code">3e_C3.4</span>',
-         '<span class="badge code">C7.1</span>'),
+         # un code par niveau, chacun avec sa bulle (n°388, n°390) : « C7.1 » seul ne disait pas le niveau
+         '<span class="badge code">5e_C7.1</span> <span class="badge code">4e_C7.1</span> <span class="badge code">3e_C7.1</span>'),
 
         # Le nombre de questions illustrées du gabarit change quand son lot est révisé (1, puis 6 le 21/11/2026,
         # PR #838) : le motif le lit au lieu de le citer, pour que la chaîne ne casse plus à chaque révision.

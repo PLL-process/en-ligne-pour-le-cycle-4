@@ -1485,7 +1485,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1790,6 +1794,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2372,7 +2383,7 @@ body.ms details.epingle{display:none!important}
   var src = document.getElementById("infobulle-comp-donnees");
   var DONNEES = {};
   try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
-  var CODE = /^[345]e_C\d\.\d+$/;
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
   var pop = null, ouvert = null, epingle = null, delai = null;
 
   function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
@@ -2429,8 +2440,8 @@ body.ms details.epingle{display:none!important}
   }
 
   function brancher(b){
-    var code = (b.textContent || "").replace(/\s+/g, " ").trim();
-    if (!CODE.test(code) || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
     var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
     b.setAttribute("data-comp", code);
     if (m) b.setAttribute("data-comp-texte", m[1]);
@@ -2509,6 +2520,15 @@ body.ms details.epingle{display:none!important}
 <!-- Règle d'or n°311 : l'ouverture, complète à la séance 1, se replie dans ce volet à partir de la séance 2 (jamais supprimée). -->
 <details class="rappel-ouverture" id="ouverture" open>
 <summary>📖 Rappel : la situation et ton hypothèse</summary>
+<div class="badges">
+  <span class="badge niveau">Niveau 3e</span>
+  <span class="badge code" title="Programme 2024 — 3e_C9.2 : Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine.">3e_C9.2</span>
+  <span class="badge code" title="Programme 2024 — 3e_C8.3 : Proposer un protocole de test pour valider le comportement et les performances d’un objet technique.">3e_C8.3</span>
+  <span class="badge theme">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span>
+  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D1.3 · D2 · D3 · D4 · D5</span>
+  <span class="badge crcn" title="CRCN 3.4 Programmer.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu élabores l’algorithme des quatre niveaux d’alerte, le programmes en blocs dans Vittascience palier par palier, ajoutes l’acquittement, puis le valides par un protocole de recette.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu ouvres l’interface Arduino de Vittascience en mode blocs, simules ou téléverses sur la carte, et suis ce qu’elle calcule au moniteur série."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 3.4 Programmer · 5.2 Évoluer dans un environnement numérique</span>
+  <span class="badge duree">⏱ 8 séances de 55 min</span>
+</div>
 <section class="card trois-lignes" id="trois-lignes">
   <h2>🎯 Avant de commencer&nbsp;: trois choses à lire</h2>
   <ul class="trois-lignes-liste">
@@ -2586,15 +2606,6 @@ body.ms details.epingle{display:none!important}
   </details>
 </section>
 
-<div class="badges">
-  <span class="badge niveau">Niveau 3e</span>
-  <span class="badge code" title="Programme 2024 — 3e_C9.2 : Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine.">3e_C9.2</span>
-  <span class="badge code" title="Programme 2024 — 3e_C8.3 : Proposer un protocole de test pour valider le comportement et les performances d’un objet technique.">3e_C8.3</span>
-  <span class="badge theme">Thème 3 — Création, conception, réalisation, innovations : des objets à concevoir et à réaliser</span>
-  <span class="badge socle" title="Domaines du socle commun travaillés : D1.3 Comprendre, s’exprimer en utilisant les langages mathématiques, scientifiques et informatiques · D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques · D5 Les représentations du monde et l’activité humaine.">Socle : D1.3 · D2 · D3 · D4 · D5</span>
-  <span class="badge crcn" title="CRCN 3.4 Programmer.&#10;Le cadre : « Écrire des programmes et des algorithmes pour répondre à un besoin. »&#10;Ici : tu élabores l’algorithme des quatre niveaux d’alerte, le programmes en blocs dans Vittascience palier par palier, ajoutes l’acquittement, puis le valides par un protocole de recette.&#10;&#10;CRCN 5.2 Évoluer dans un environnement numérique.&#10;Le cadre : « Installer, configurer et enrichir un environnement numérique (matériels, outils, services) pour disposer d’un cadre adapté aux activités menées, à leur contexte d’exercice ou à des valeurs. »&#10;Ici : tu ouvres l’interface Arduino de Vittascience en mode blocs, simules ou téléverses sur la carte, et suis ce qu’elle calcule au moniteur série."><abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> : 3.4 Programmer · 5.2 Évoluer dans un environnement numérique</span>
-  <span class="badge duree">⏱ 8 séances de 55 min</span>
-</div>
 
 <div class="identite" id="identite">
   <div><label for="id_nom">Nom</label><input type="text" id="id_nom" autocomplete="family-name"></div>
