@@ -11,12 +11,12 @@ donne le détail et la décision par dessin).
 |---|---|---|---|---|---|
 | 0 | `5e_C4.1` lampadaire, séance 5 | construit le 11/12 : `5e_reseau_local_college_lampadaire.pkt` | séquence, QCM | 2 (`reseau_local_college_5e.svg`) | ✅ fait (pilote, PR de la n°389) |
 | 1 | `4e_C4.1` jardin connecté | `4e_jardin_TECHNO-C4.pkt` | séquence, QCM | 2 (`reseau_jardin_ip.svg`) | ✅ fait le 11/12 |
-| 2 | `5e_C4.7` réseau de la salle techno | `5e_reseau_local_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 12 | à faire |
+| 2 | `5e_C4.7` réseau de la salle techno | `5e_reseau_local_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 12 | ✅ fait le 11/12 (9 captures, plan de la salle en fond) |
 | 3 | `3e_C4.8` pont numérique | `3e_routage_MQ_NY_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 11 | à faire |
 | 4 | `4e_C4.7` SOS serre | `4e_serre_TECHNO-C4.pkt`, `_DEPART`, `_PANNE_A/B/C` | séquence, QCM SOS serre, QCM XXL, synthèse élève | 18 | à faire |
 | 5 | `3e_C4.7` Internet jusqu'à Sainte-Luce (Filius) | aucun | séquence | 1 (`reseau_college_vers_internet.svg`) | à faire : capture Filius si Filius est sur le poste, sinon Packet Tracer |
 
-Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4).
+Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4) ; après la vague 2 : 30 dans 8.
 
 ## Le détail, dessin par dessin
 
@@ -27,12 +27,12 @@ le logiciel ; **D** = reste un dessin (écrit dans `GARDES` du contrôle, avec s
 |---|---|---|---|
 | `5e_C4.1` | `reseau_local_college_5e.svg` | le réseau local du collège | C — fait, archivé |
 | `4e_C4.1` | `reseau_jardin_ip.svg` | le réseau du jardin, ses adresses | C — fait, archivé |
-| `5e_C4.7` | `reseau_salle_techno_topologie.svg` | la topologie de la salle | C |
-| `5e_C4.7` | `pt_interface_annotee.svg` | l'interface de Packet Tracer, annotée | G (légendes numérotées à côté de l'image, rien dessiné dessus) |
-| `5e_C4.7` | `pt_cablage_menus.svg` | le menu des prises au câblage | G |
-| `5e_C4.7` | `pt_wifi_ssid_module.svg` | le SSID et le module Wi-Fi | G |
-| `5e_C4.7` | `pt_ip_configuration.svg` | la fenêtre IP Configuration | G |
-| `5e_C4.7` | `pt_ping_simulation.svg` | le ping et le mode Simulation | G |
+| `5e_C4.7` | `reseau_salle_techno_topologie.svg` | la topologie de la salle | C — fait, archivé |
+| `5e_C4.7` | `pt_interface_annotee.svg` | l'interface de Packet Tracer, annotée | G (légendes numérotées à côté de l'image, rien dessiné dessus) — fait, archivé |
+| `5e_C4.7` | `pt_cablage_menus.svg` | le menu des prises au câblage | G — fait, archivé |
+| `5e_C4.7` | `pt_wifi_ssid_module.svg` | le SSID et le module Wi-Fi | G — fait, archivé |
+| `5e_C4.7` | `pt_ip_configuration.svg` | la fenêtre IP Configuration | G — fait, archivé |
+| `5e_C4.7` | `pt_ping_simulation.svg` | le ping et le mode Simulation | G — fait, archivé |
 | `3e_C4.8` | `schema_deux_reseaux_mq_ny.svg` | les deux réseaux et les deux routeurs | C |
 | `3e_C4.8` | `pt_config_interface_routeur.svg` | l'interface d'un routeur | G |
 | `3e_C4.8` | `pt_route_statique.svg` | la fenêtre Static Routes | G |
