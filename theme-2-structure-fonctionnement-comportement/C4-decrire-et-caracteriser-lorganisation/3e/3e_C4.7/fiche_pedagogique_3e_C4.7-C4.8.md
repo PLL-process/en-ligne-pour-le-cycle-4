@@ -43,6 +43,18 @@ Activité 3 : simulateur de découpage/réassemblage (30 min) · Activité 4 : j
 ### Séance 3 — Résilience + réinvestissement (C4.8)
 Activité 5 : simulateur de panne, coupures successives jusqu'à l'isolement (25 min) · Réinvestissement « Un mail pour Tokyo » (20 min, achevable à la maison) · bilan personnel + annonce du QCM (5 min) · **billet de sortie** (5 min, seul et sans aide, 28/11/2026, n°330) : la photo envoyée à une école de Montréal — son voyage en paquets ; la table d'un routeur et la panne contournée. Le réinvestissement passe de 25 à 20 minutes : la séance tient en 55.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Lancer l'accroche et conserver les hypothèses ; circuler sur le réseau local du collège ; guider le schéma fléché sans le tracer. | Le schéma fléché du voyage Sainte-Luce → Paris au cahier. |
+| S2 | Faire la démonstration du simulateur de découpage ; arbitrer le jeu du routeur (distribuer tables et enveloppes, trancher les litiges) — c'est le meilleur poste d'observation de la séquence. | La définition du paquet et la règle du routeur : transmettre selon sa table, jamais au hasard. |
+| S3 | Lancer le simulateur de panne et exiger les coupures successives jusqu'à l'isolement (verrou) ; accompagner « Un mail pour Tokyo » ; faire passer le billet de sortie seul et sans aide. | La phrase de résilience (une route coupée n'isole pas tant qu'un chemin existe) et le billet de sortie. |
+
 ## Organisation, matériel, logiciels
 
 - Binômes sur postes/tablettes ; activité 4 possible **entièrement débranchée** (enveloppes, tables imprimées).
