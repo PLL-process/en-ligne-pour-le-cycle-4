@@ -44361,4 +44361,5 @@ Tracer depuis le site publié.
 transversal — `_outils/controle_reseau_packet_tracer.py` et son banc, `_outils/reseau_packet_tracer/`, `_outils/METHODE.md`,
 skills `reseau-packet-tracer` (nouveau), `cadrage-cles-de-voute`, `schema-a-completer`, `SKILLS_AUDIT.md`,
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, `_ressources-communes/hors-ligne/fichiers.json` (régénéré),
-`_archive-anciennes-versions/…/5e_C4.1/` ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).
+`_archive-anciennes-versions/…/5e_C4.1/` ; `_ressources-communes/etiquettes/demo-etiquettes.html` (le bloc hors ligne n°384 que
+`poser.py --tout` lui a posé, page arrivée sans lui) ; ce journal (registre : n°389). Thèmes 1 et 3 : rien (aucun dessin de réseau).
