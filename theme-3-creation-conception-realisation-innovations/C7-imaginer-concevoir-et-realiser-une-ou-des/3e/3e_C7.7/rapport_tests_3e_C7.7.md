@@ -1,5 +1,7 @@
 # Rapport de tests — 3e_C7.7 « Produire le boîtier »
 
+> **Correction du 11/12/2026 (audit du 10/12, constat C13).** Le boîtier (≈ 455 g de PETG) ne s'imprime pas en 55 min : `moyens.py` lui donne une vingtaine d'heures (1 p. : 20 h 15 · 12 p. : 240 h 15, pour 24 h de machine par semaine) ; la séquence, le QCM et les synthèses suivent. Bancs rejoués : séquence **82 / 82**, QCM **35 / 35**, relais n°311 **34 / 34** ; atelier rejoué dans le navigateur à 390 et 1 280 px, à 1 puis 12 pièces. Les sorties recopiées plus bas datent des exécutions précédentes.
+
 > **Révision du 15/11/2026.** Grilles avec une réponse de trop, places mélangées, deux bonnes réponses raccourcies, piqûre de rappel et Bonus repliés, aération, n°304. Bancs : séquence **77 / 77** (76 / 77 avant : la page ne dit plus « validée » pour une réponse libre, le banc la suit), QCM **32 / 32**, n°311 **34 / 34**. Mode mission (`banc_generique.mjs`) : 31 écrans, 34 / 34 pourquoi, aucun refus.
 
 Tests **réels**, joués dans un navigateur Chromium par Playwright, sur les fichiers du lot tels
