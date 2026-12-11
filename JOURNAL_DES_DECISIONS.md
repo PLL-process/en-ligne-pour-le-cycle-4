@@ -44721,3 +44721,30 @@ liées ; Chromium en `file://` à 390 et 1 280 px : rien ne déborde, tuile → 
 `_outils/resoudre_conflits_communs.py`, `_ressources-communes/recherche/recherche.css`,
 `_ressources-communes/etiquettes/demo-etiquettes.html` (mention de licence), `competences.html` et
 `tableau-de-bord-qualite.html` (nouveaux, engendrés), `index.html`, `nouveautes.json`.
+
+## 11/12/2026 — 4e_C4.1 : le film du jardin connecté filmé en cinq temps, deuxième film dirigé avec `bible-cinema` (thème 2)
+
+**D'où ça vient.** Après le lampadaire (#1196), Claude propose d'appliquer les cinq temps de la bible à un autre film
+du site ; Pascal, le 10/12 : « Oui tu as carte blanche ».
+
+**Ce qui est fait.** Le récit du film Blender du jardin ne change pas (le soleil sur le panneau, les mesures envoyées par
+le Wi-Fi, la pompe, l'électrovanne, l'eau jusqu'aux bacs, le boîtier qui s'ouvre, la loupe, les pastilles). Seule la
+caméra de la vue large change : le léger travelling d'avant devient le découpage en cinq temps (`cinq_temps` dans
+`_generation/film_jardin/generer.py`) :
+1. **situer** — plan d'ensemble du jardin, un peu plus large (0 à 1 s) ;
+2. **approcher** — travelling avant vers le trajet de l'eau (réservoir, pompe, vanne, bacs) pendant l'envoi Wi-Fi (1 à 2,7 s) ;
+3. **tenir** — le trajet de l'eau entier dans le cadre pendant tout l'arrosage (2,7 à 5 s) ;
+4. **revenir** — travelling arrière jusqu'à l'image complète (5 à 5,8 s), avant la loupe ;
+5. **conclure** — l'image complète tenue jusqu'au bout (5,8 à 8 s) : même dernière image qu'avant, donc pastilles et
+   affiche inchangées (n°176).
+Mouvements en douce-douce, un seul à la fois, sans rotation autour de l'axe de l'objectif. La page n'est pas touchée.
+
+**Vérifications.** Images d'essai regardées avant le rendu (la première approche coupait la pompe et la vanne : visée
+déplacée au milieu du trajet de l'eau, recul ramené à 36 %). Rendu Cycles sur processeur, 48 échantillons débruités,
+image par image (reprise possible après coupure). Film contrôlé : 192 images, 960 × 676, 24 images/s.
+`tests_jardin_3d.py` : 29 / 29. Une image par temps regardée sur le film assemblé (0,5 · 2,5 · 4,2 · 5,2 · 6,0 · 7,9 s) :
+les douze pastilles retombent sur leurs pièces.
+
+**Limites.** Film muet, comme avant ; pas de version sans numéros (le jardin n'en a pas).
+
+**Thème par thème** (n°302) : thème 2, 4e_C4.1 seulement (générateur, films, affiche).
