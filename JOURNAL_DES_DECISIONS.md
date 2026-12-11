@@ -44282,3 +44282,16 @@ dépôt) ; la bulle ne montre pas les connaissances associées du programme, que
 sur une carte ; les étapes Onshape des TP CAO n'ont pas été rejouées ; `tests_objet3d_presse_papier.py` n'a pas tourné
 (`trimesh` absent) ; la vingtaine d'heures d'impression est un calcul (volume ÷ débit), pas une durée lue dans un
 logiciel de découpe ; rien n'a été essayé en classe.
+
+## 11/12/2026 — Règle d'or n°388 : l'infobulle des compétences posée sur le thème 3 (Claude, suite du « Correcteur du thème 3 »)
+
+La pose attendait la fin de la session « Correcteur du thème 3 » (entrée n°388 ci-dessus, `en_attente.json`). Cette
+session a fini (#1253) : la liste d'attente est vidée et `poser.py --tout` a posé le bloc dans les **29 pages** du
+thème 3 qui portent une étiquette de compétence (C7, C8.2, C9 ; séquences, QCM, TP mBot2). Aucune autre page n'a changé.
+
+**Vérifié.** `controle_infobulle_competences.py` : 97 pages à jour, 0 en attente, 0 en défaut ; `banc_infobulle.py`
+vert (24 contrôles) ; les 29 pages ouvertes à 390 px, première étiquette touchée : la bulle s'ouvre, tient dans l'écran,
+aucune erreur JavaScript ; bancs des 20 lots touchés repassés ; aides des QCM à jour.
+
+**Laissé.** `_ressources-communes/hors-ligne/fichiers.json` est périmé sur `main` avant ce lot (fichiers audio de
+5e_C2.1 et composant d'étiquettes ajoutés ailleurs) ; il n'est pas touché ici.
