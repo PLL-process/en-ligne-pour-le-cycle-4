@@ -61,7 +61,7 @@ question 18 ci-dessous.
 Ajouter le critère de recette demandé par Pascal (« avec 6 justes et 2 blancs, la page affiche… »). Sans critère, on
 ne sait pas quand c'est fini.
 
-## 2. Avant de valider : vingt-trois questions
+## 2. Avant de valider : vingt-quatre questions
 
 Chacune se répond par un nombre ou un oui/non constaté.
 
@@ -97,6 +97,7 @@ Chacune se répond par un nombre ou un oui/non constaté.
     avant l’essai, à 390 px, en mode essentiel/mission, hors ligne et sur papier (si prévu), sans révéler les cases
     attendues ni déplacer l’élève vers un autre écran (n°385) ?
 23. Combien d'animations pas à pas restent muettes, et la voix de chaque étape se joue-t-elle au premier geste sans second clic ? (`controle_animations_son.py` ; audit `docs/chantiers/AUDIT_ANIMATIONS_SON.md`)
+24. Chaque étiquette de compétence (5e_C4.1…) s'ouvre-t-elle au survol, au clavier et au toucher, avec la compétence, celle du programme dont elle dépend et les domaines du socle ? (n°388 ; `controle_infobulle_competences.py`, banc `infobulle_competences/banc_infobulle.py`)
 
 ## 3. Noter sur 100
 
