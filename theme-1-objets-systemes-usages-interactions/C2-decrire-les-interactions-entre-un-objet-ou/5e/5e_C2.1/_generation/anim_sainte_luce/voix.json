@@ -1,0 +1,83 @@
+{
+ "commentaire": "La voix de l'animation « sainte-luce-interacteurs-pas-a-pas » (5e_C2.1, Shenzhen) : mêmes réglages et même chaîne audio que les autres animations par scènes (_outils/animation_scenes/voix.py). « dit » est la phrase affichée, balises ôtées ; « envoye », le texte donné à la voix quand il diffère.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui du vélo-cargo",
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, qui redistribue les voix de rhasspy/piper-voices (Hugging Face, injoignable depuis l'espace de travail le 25/10/2026) en ajoutant des métadonnées au fichier .onnx",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "model_card": "Dataset SIWIS, https://datashare.is.ed.ac.uk/handle/10283/2353, licence CC-BY 4.0 ; finetuned from U.S. English lessac voice (medium quality) ; 256 symboles, voyelles nasales comprises",
+  "identite_avec_le_velo_cargo": "Non prouvée à l'octet (les métadonnées ajoutées changent le fichier, et le modèle du poste de Pascal n'a pas pu être lu). Mesurée sur deux phrases du vélo-cargo validées sans correction (scènes 2 et 5) : durées 3,38 s et 6,75 s contre 3,29 s et 6,98 s, hauteurs médianes 191 et 220 Hz contre 200 et 217 Hz, distance MFCC (DTW) aux prises validées 27,1 et 26,9. L'oreille de Pascal tranche.",
+  "ecarte": "fr-siwis-medium.onnx de la version v0.0.2 de rhasspy/piper (sha256 013fdeb8…) : sa table de 130 symboles n'a pas le tilde des voyelles nasales (« Missing phoneme from id map » à chaque an, on, in, un) et il s'éloigne plus des prises validées (distance 32,7 et 33,7)."
+ },
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "prises": {
+  "commentaire": "Prises produites le 11/12/2026 (cloud), écoutées et validées par Pascal le 11/12/2026 : « tout est bon ». Toute régénération exige une nouvelle écoute.",
+  "validees": [
+   {
+    "etape": 1,
+    "fichier": "shenzhen_sainte_luce_etape1",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 2,
+    "fichier": "shenzhen_sainte_luce_etape2",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 3,
+    "fichier": "shenzhen_sainte_luce_etape3",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 4,
+    "fichier": "shenzhen_sainte_luce_etape4",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 5,
+    "fichier": "shenzhen_sainte_luce_etape5",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 6,
+    "fichier": "shenzhen_sainte_luce_etape6",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "À Shenzhen, la station vit avec son air et sa pluie. Ce sont deux de ses interacteurs."
+  },
+  {
+   "n": 2,
+   "dit": "Installe la même station à Sainte-Luce. L'air devient un air salin, qui attaque les métaux. La pluie devient une pluie intense, bien plus forte qu'une averse."
+  },
+  {
+   "n": 3,
+   "dit": "Un nouvel arrivant en Martinique : le cyclone. Est-ce une pluie plus forte, ou un interacteur à part ?"
+  },
+  {
+   "n": 4,
+   "dit": "Le cyclone n'existait pas à Shenzhen. Ce n'est pas une grosse averse : c'est un interacteur à part, qui demande ses propres choix."
+  },
+  {
+   "n": 5,
+   "dit": "Chaque interacteur appelle un choix à revoir : air salin → matériaux et traitements de surface ; pluies intenses → un abri, car l'inclinaison ne suffit plus ; cyclone → pouvoir démonter, arrimer ou protéger."
+  },
+  {
+   "n": 6,
+   "dit": "Changer de lieu, c'est changer d'interacteurs. La station de Shenzhen n'est pas fausse : elle répond à ses interacteurs, pas à ceux de la Martinique."
+  }
+ ]
+}

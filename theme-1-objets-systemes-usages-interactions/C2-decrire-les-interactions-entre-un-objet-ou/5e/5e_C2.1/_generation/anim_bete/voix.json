@@ -1,0 +1,92 @@
+{
+ "commentaire": "La voix de l'animation « bete-a-cornes-pas-a-pas » (5e_C2.1, Shenzhen) : mêmes réglages et même chaîne audio que les autres animations par scènes (_outils/animation_scenes/voix.py). « dit » est la phrase affichée, balises ôtées ; « envoye », le texte donné à la voix quand il diffère.",
+ "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+ "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui du vélo-cargo",
+ "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+ "licence_du_jeu": "CC BY 4.0",
+ "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+ "modele_utilise": {
+  "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+  "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, qui redistribue les voix de rhasspy/piper-voices (Hugging Face, injoignable depuis l'espace de travail le 25/10/2026) en ajoutant des métadonnées au fichier .onnx",
+  "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+  "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+  "model_card": "Dataset SIWIS, https://datashare.is.ed.ac.uk/handle/10283/2353, licence CC-BY 4.0 ; finetuned from U.S. English lessac voice (medium quality) ; 256 symboles, voyelles nasales comprises",
+  "identite_avec_le_velo_cargo": "Non prouvée à l'octet (les métadonnées ajoutées changent le fichier, et le modèle du poste de Pascal n'a pas pu être lu). Mesurée sur deux phrases du vélo-cargo validées sans correction (scènes 2 et 5) : durées 3,38 s et 6,75 s contre 3,29 s et 6,98 s, hauteurs médianes 191 et 220 Hz contre 200 et 217 Hz, distance MFCC (DTW) aux prises validées 27,1 et 26,9. L'oreille de Pascal tranche.",
+  "ecarte": "fr-siwis-medium.onnx de la version v0.0.2 de rhasspy/piper (sha256 013fdeb8…) : sa table de 130 symboles n'a pas le tilde des voyelles nasales (« Missing phoneme from id map » à chaque an, on, in, un) et il s'éloigne plus des prises validées (distance 32,7 et 33,7)."
+ },
+ "reglages_piper": {
+  "length_scale": 1.15,
+  "noise_scale": 0.667,
+  "noise_w_scale": 0.8
+ },
+ "prises": {
+  "commentaire": "Prises produites le 11/12/2026 (cloud), écoutées et validées par Pascal le 11/12/2026 : « tout est bon ». Toute régénération exige une nouvelle écoute.",
+  "validees": [
+   {
+    "etape": 1,
+    "fichier": "shenzhen_bete_etape1",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 2,
+    "fichier": "shenzhen_bete_etape2",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 3,
+    "fichier": "shenzhen_bete_etape3",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 4,
+    "fichier": "shenzhen_bete_etape4",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 5,
+    "fichier": "shenzhen_bete_etape5",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 6,
+    "fichier": "shenzhen_bete_etape6",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   },
+   {
+    "etape": 7,
+    "fichier": "shenzhen_bete_etape7",
+    "validation": "écoutée et validée par Pascal le 11/12/2026 (« tout est bon »)"
+   }
+  ]
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "dit": "Léa emmène ses deux enfants et ses courses en ville. Au centre du schéma, on pose le produit : le vélo-cargo."
+  },
+  {
+   "n": 2,
+   "dit": "Première question : à qui le produit rend-il service ? À Léa, qui s'en sert. C'est l'utilisateur."
+  },
+  {
+   "n": 3,
+   "dit": "Deuxième question : sur quoi agit-il ? Sur ses enfants et ses courses, qu'il déplace. C'est la matière d'œuvre."
+  },
+  {
+   "n": 4,
+   "dit": "Une grande courbe relie les deux ellipses, sous elles, juste au-dessus du produit : c'est la corne. Elle dit : le produit rend service à l'un en agissant sur l'autre."
+  },
+  {
+   "n": 5,
+   "dit": "Une flèche part de la corne vers un rectangle, en bas : « Dans quel but ? » Que faut-il y écrire ?"
+  },
+  {
+   "n": 6,
+   "dit": "Le but : déplacer ses enfants et ses courses d'un bout à l'autre de la ville. Un verbe à l'infinitif, et aucune solution. C'est la fonction."
+  },
+  {
+   "n": 7,
+   "dit": "La bête à cornes se lit comme une phrase : le produit rend service à l'utilisateur, en agissant sur la matière d'œuvre, pour la fonction."
+  }
+ ]
+}

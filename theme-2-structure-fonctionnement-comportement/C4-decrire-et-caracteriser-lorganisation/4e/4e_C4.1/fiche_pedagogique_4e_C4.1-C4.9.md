@@ -123,6 +123,19 @@ Critère : 6 / 6 et le tableau indices → procédés recopié.
 **Bilan.** L'hypothèse d'entrée est ressortie et confrontée au trajet réel (capteur → carte →
 wifi → table du serveur → application). Auto-positionnement par famille de codes.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Lancer la situation du dossier technique et l'hypothèse d'entrée (version étayée à qui en a besoin) ; circuler sur l'act. 1 en pointant les pièges nommés (la batterie ne FABRIQUE pas l'électricité) ; animer la correction. | La chaîne d'énergie recopiée au cahier avec les natures d'énergie (le critère 9/9 de la page). |
+| S2 | Rappel de la chaîne au tableau ; circuler sur les act. 2-3, débloquer l'explorateur de table sans lire à la place ; faire dire la différence mesure brute / donnée utile et le rôle de l'horodatage. | La chaîne d'information au cahier et une ligne de table lue : brute (612) → utile (60 %) → horodatée. |
+| S3 | Cadrer le simulateur de dépannage et refuser le diagnostic au hasard (le verrou le fait, le dire aussi) ; vérifier l'ajout de la carte du bac 2 (ping 4/4) ; faire passer le billet de sortie seul et sans aide, et le ramasser. | Le tableau des trois pannes (symptôme → cause → remise en service) et le billet de sortie. |
+| S4 | Faire circuler les vraies pièces (🅰) ; mener le rappel du cahier des charges ; animer le bilan : ressortir l'hypothèse d'entrée et la confronter au trajet réel. | Le tableau indices → procédés recopié (le critère 6/6 de la page). |
+
 ## Outils, versions, sécurité
 
 Aucun logiciel tiers, aucun compte : tout est intégré à la page (schémas interactifs, explorateur

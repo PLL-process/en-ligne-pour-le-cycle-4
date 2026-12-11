@@ -61,6 +61,18 @@ collège, deux réseaux, un routeur. Question 1 : pourquoi le commutateur ne suf
 2 : lire un tracert saut par saut, et situer la panne après le dernier saut qui répond. Les explications « comme au
 brevet » (~10 min) se font à la maison, comme leur pastille le dit déjà : la séance tient en 55 minutes.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Faire concevoir SON schéma à deux réseaux avant de montrer la référence (ne rien projeter trop tôt) ; animer le jeu du poste-frontière avec la table DONNÉE ; exiger la justification rédigée de la nécessité du protocole. | Le schéma à deux réseaux conçu puis corrigé, et la justification rédigée du protocole. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→H, débloquer les interfaces (no shutdown) sans faire à la place ; vérifier les routes statiques miroir binôme par binôme. | Le fichier .pkt nommé et rangé, et les deux routes statiques recopiées au cahier. |
+| S3 | Cadrer les preuves (ping, tracert) ; projeter le film du mode Simulation ; vérifier les DEUX passages du simulateur à verrou (avec et sans route) ; faire passer le billet de sortie seul et sans aide. | Les valeurs réellement mesurées (TTL=126, 3 sauts) et, pour chaque preuve, une ligne : ce qu'elle établit. |
+
 ## Outils, versions, sécurité
 
 Packet Tracer 8.2 (compte Cisco de classe à préparer AVANT la séance : la fenêtre de connexion est
