@@ -31,8 +31,9 @@ Tracer ». Les règles d'or du journal priment sur ce skill ; il précise la cl�
 4. **Une question retrouve sa correction tout de suite.** Chaque question d'une activité porte un numéro ; sa
    correction porte le même, dans la même activité, juste après la vérification.
 5. **Un réseau se montre tel que l'élève le construit** : une capture de Packet Tracer (n°308 : un bloc ne se dessine
-   pas, il se capture), avec le fichier `.pkt` quand l'activité le fait construire. La capture se fait sur le PC de
-   Pascal (Packet Tracer ne tourne pas en session cloud) : la session prépare la topologie, la place et la légende.
+   pas, il se capture), avec le fichier `.pkt` quand l'activité le fait construire. Devenu le 11/12/2026 la clé de
+   voûte n°388 : la session pilote elle-même Packet Tracer sur le PC de Pascal, construit, capture et pose — skill
+   `reseau-packet-tracer`, contrôle `controle_reseau_packet_tracer.py`.
 
 ## Écrire un schéma à compléter
 

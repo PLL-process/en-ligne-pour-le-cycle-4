@@ -1,13 +1,17 @@
 # Sources des médias — Lot 5e_C4.1 → C4.8 « Le lampadaire intelligent »
 
-Tous les médias sont des **créations originales** (règle images v2 : image-objet).
+Tous les médias sont des **créations originales** (règle images v2 : image-objet), sauf les trois captures de
+Packet Tracer (clé de voûte n°388, 11/12/2026), dont l'interface appartient à Cisco.
 Aucune image de manuel, de Google Images ou de site tiers ; aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
 | `Images/lampadaire_fonctions_solutions.svg` | SVG original (Fable) | image-objet : fonctions ↔ solutions ↔ matériaux à associer (act. 1, QCM) ; repris tel quel dans la carte « Ce que je dois retenir » de la synthèse élève, comme image de l'objet (29/10/2026) | CC0 | ~5 Ko |
 | `Images/chaines_energie_information_lampadaire.svg` | SVG original (Fable) | image-objet : les deux chaînes à compléter et relier (act. 2-3, QCM) | CC0 | ~5 Ko |
-| `Images/reseau_local_college_5e.svg` | SVG original (Fable) | image-objet : composants du réseau à identifier, support du jeu du courrier (act. 5-6, QCM) | CC0 | ~4 Ko |
+| `Images/reseau_local_college_5e_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, vue logique, poste de Pascal, 11/12/2026 ; réseau construit par Claude (2960 nommé COMMUTATEUR, AP-PT nommée BORNE-WIFI, adresses 192.168.1.x fixes), étiquettes en 17 pt pour le téléphone ; recadrée sur le réseau et réduite à 1 100 px, sans retouche | image-objet : composants du réseau à identifier (act. 5, QCM) ; remplace le SVG `reseau_local_college_5e.svg` (archivé, clé de voûte n°388) | interface et icônes © Cisco Systems, Inc., reproduites telles quelles à des fins d'illustration pédagogique ; topologie : CC0 | ~66 Ko |
+| `Images/reseau_5e_simulation_1_commutateur.png` | **Capture d'écran réelle**, Packet Tracer 8.2, mode Simulation (filtre ICMP), même réseau, 11/12/2026 ; même cadrage | le message de PC-TECHNO-01 pour IMPRIMANTE-CDI posé sur le commutateur (correction de l'act. 6) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique | ~66 Ko |
+| `Images/reseau_5e_simulation_2_imprimante.png` | **Capture d'écran réelle**, Packet Tracer 8.2, mode Simulation, pas suivant | le même message livré à IMPRIMANTE-CDI seule (correction de l'act. 6) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique | ~66 Ko |
+| `5e_reseau_local_college_lampadaire.pkt` | Fichier Packet Tracer 8.2 (Claude, poste de Pascal, 11/12/2026) | le réseau des captures, à ouvrir et faire circuler en mode Simulation (version 🅰/🅱 de l'act. 5) | CC0 (le fichier ; le logiciel reste celui de Cisco) | ~62 Ko |
 
 Depuis le 29/10/2026 (format deux pages A4), la synthèse élève n'affiche plus les deux chaînes ni le réseau en
 schémas : elle les montre en cases HTML, avec les fonctions et les formes d'énergie du schéma (l'interrupteur y garde
@@ -138,3 +142,12 @@ un objet en une phrase-liste ; ils le montrent maintenant, les mots posés sur l
 longue dans l'`alt` de la page. Les noms sont ceux de l'énoncé qu'ils remplacent, mot pour mot (n°348) ; aucun ne dit
 une fonction ni une forme d'énergie, que les questions demandent. Couleurs d'objet neutres, pas celles des fonctions
 des chaînes (n°381) : seul le voyant est vert, comme l'énoncé le dit. Texte d'au moins 13 px à 390 px.
+
+## Le réseau local devient une capture de Packet Tracer — 11/12/2026
+
+Pascal, le 10/12 : les schémas de réseau « devraient être réalisés avec Packet Tracer » ; le 11/12 : « fais la capture
+Packet Tracer toi-même sur mon PC ». Le réseau a été construit dans Cisco Packet Tracer 8.2 sur le poste de Pascal, avec
+les noms et les équipements du SVG (deux PC, l'imprimante du CDI, le serveur, la borne Wi-Fi, deux tablettes), plus une
+adresse par appareil. Les captures sont prises par la fenêtre elle-même (PrintWindow), sans les autres fenêtres de
+l'écran ; seuls le recadrage et la réduction les modifient. Chaque emploi porte le crédit « interface © Cisco Systems,
+Inc. ». Le SVG d'avant est archivé dans `_archive-anciennes-versions/C4-decrire-et-caracteriser-lorganisation/5e_C4.1/`.
