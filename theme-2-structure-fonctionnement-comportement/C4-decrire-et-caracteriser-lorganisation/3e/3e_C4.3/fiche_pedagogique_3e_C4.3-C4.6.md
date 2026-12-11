@@ -62,6 +62,20 @@
 3. Bilan personnel (10 min). Le QCM d'entraînement se fait à la maison ou en AP (accompagnement personnalisé) : ses 5 minutes de lancement laissent la place au billet de sortie, et la séance tient en 55 minutes.
 4. Billet de sortie (5 min, seul et sans aide, 28/11/2026, n°330) : le thermomètre connecté de la cantine — sa chaîne d'information et le N de son CAN 8 bits à 25 °C ; le type de ses trois données et le format du fichier de la journée.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Lancer l'accroche et conserver les hypothèses ; circuler pendant les act. 1-2 ; animer la mise en commun de la chaîne d'information. | La chaîne d'information de la station, avec la nature des signaux et le seuil d'alerte. |
+| S2 | Rappel de la chaîne au tableau ; encadrer l'îlot version 🅰 (câblage validé AVANT mise sous tension) pendant que 🅱/🅲 tournent ; faire verbaliser la formule de conversion au bilan intermédiaire. | La formule de conversion du CAN et un exemple chiffré (paliers, précision). |
+| S3 | Rappel express ; circuler sur le typage et le codage ; mener la lecture commune du SVG « types et codage ». | Le tableau des types de données et le codage binaire de la vigilance (2ⁿ ≥ V). |
+| S4 | Cadrer l'act. 5 ; accompagner l'enquête dans les 48 h de données (ouvrir les fichiers, débloquer les filtres sans donner la réponse). | Les relevés de l'enquête et la conclusion : l'alerte aurait-elle dû partir, et quand. |
+| S5 | Laisser faire le réinvestissement houlographe SANS modèle et observer (moment d'évaluation) ; animer la synthèse ; faire passer le billet de sortie seul et sans aide, puis le ramasser. | La chaîne d'information de la bouée houlographe (transfert) et le billet de sortie. |
+
 ## Organisation de la classe
 
 - Travail en binômes sur postes ou tablettes ; activités individualisables à la maison (page autonome, hors connexion après chargement).

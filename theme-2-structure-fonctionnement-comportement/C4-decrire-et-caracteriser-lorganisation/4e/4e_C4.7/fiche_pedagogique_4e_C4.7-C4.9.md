@@ -68,6 +68,19 @@ procédure sous les yeux, en justifiant le test choisi ; bilan, auto-positionnem
 Un **mode essentiel** (bouton en tête de page) masque référentiel, corrections et approfondissements pour
 les élèves que la densité de la page met en difficulté.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Faire passer le passeport réseau sans note et orienter vers la capsule 5e ; faire concevoir SON plan d'adressage avant la référence ; organiser la revue croisée des plans. | Le plan d'adressage conçu, annoté en revue croisée, puis corrigé. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant la recette A→G (ou le départ .pkt) ; valider l'adressage binôme par binôme sur LA preuve n°1 (ping vers le capteur). | La table d'adressage des 4 terminaux (IP, masque, passerelle) et le résultat du ping de preuve. |
+| S3 | Lancer la clinique et imposer la boucle du dépanneur (« J'observe / Je pense / Le test montre ») ; distribuer les trois fichiers PANNE ; ramasser les fiches d'intervention. | La fiche d'intervention en 6 lignes — la production maîtresse du lot. |
+| S4 | Cadrer le défi SANS tutoriel : n'aider que sur la rigueur du raisonnement, jamais sur la procédure ; traiter la panne « doublon d'adresse » à l'oral (Packet Tracer la refuse) ; animer le bilan et lancer le QCM. | La justification écrite du test choisi au défi. |
+
 ## Outils, versions, sécurité
 
 Packet Tracer 8.2 (compte Cisco de classe à préparer AVANT la séance : la fenêtre de connexion est

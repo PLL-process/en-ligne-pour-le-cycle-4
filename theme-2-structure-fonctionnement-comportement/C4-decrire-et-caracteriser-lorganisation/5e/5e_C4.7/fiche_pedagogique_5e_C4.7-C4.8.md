@@ -62,6 +62,18 @@ un réseau neuf. Question 1 (5e_C4.7) : terminaux et appareils qui relient, liai
 l'imprimante rangée parmi les terminaux, et le câble de la borne. Question 2 (5e_C4.8) : un doublon d'adresse — on
 regarde une adresse libre, dans la même « rue » 192.168.20. La séance 3 passe de 45 à 50 minutes d'activités.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Animer le jeu du facteur (prénoms, doublon, enveloppe sans nom) ; faire concevoir SON schéma avant de montrer la référence ; introduire les 4 mots du réseau par le jeu, jamais par une définition parachutée. | Le schéma du réseau conçu puis corrigé, et les 4 mots du réseau avec leur rôle. |
+| S2 | Avoir préparé les comptes Cisco AVANT la séance ; circuler pendant le guide A→H, binômes pilote/copilote à rôles tournants ; vérifier les 4 relevés 🔎 et la sauvegarde nommée. | Les 4 relevés faits dans le logiciel et le nom du fichier .pkt enregistré. |
+| S3 | Dérouler l'analogie de la rue ; provoquer la « panne interdite » du doublon ; vérifier le verrou du mini-simulateur ; faire passer le billet de sortie seul et sans aide. | La table d'adresses .10 → .50, une phrase « ce que le ping prouve », et le billet de sortie. |
+
 ## Outils, versions, sécurité
 
 Packet Tracer 8.2 (compte Cisco de classe à préparer AVANT la séance : la fenêtre de connexion est

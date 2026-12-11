@@ -79,6 +79,19 @@ Un **mode essentiel** (bouton en tête de page, persistant) masque corrections e
 approfondissements pour les élèves que la densité met en difficulté (règle d'or n°29). Le billet d'entrée y reste
 visible : jusqu'au 24/10/2026, il portait par erreur la classe du référentiel et disparaissait justement pour ces élèves.
 
+## Rôle de l'enseignant et trace écrite, séance par séance
+
+La revue du 10/12/2026 (grille « séance de techno cycle 4 ») a relevé le même manque sur les neuf lots
+réseaux et chaînes : le déroulé dit ce que fait l'élève, pas ce que fait l'enseignant, et la trace écrite
+n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaçant : une ligne par séance.
+
+| Séance | Rôle de l'enseignant | Trace écrite attendue |
+|---|---|---|
+| S1 | Lancer la vidéo du vrai Book Train (ou le repli hors ligne) et faire voter les deux questions d'observation ; faire passer le billet d'entrée sans note ; circuler sur les act. 1.1-1.3. | Le trajet du livre remis en ordre et le tri information / énergie. |
+| S2 | Faire la démonstration draw.io (ouvrir la bibliothèque de formes du lot) ; circuler pendant les deux chaînes ; animer la mise en commun. | Les deux chaînes complétées (exportées ou recopiées au cahier). |
+| S3 | Présenter chaque forme normalisée et son métier ; accompagner la construction de l'algorigramme (les deux tests, la boucle d'attente) sans le construire. | L'algorigramme normalisé du trajet — la production maîtresse du lot. |
+| S4 | Cadrer l'expérience du zoom ; exiger la justification écrite du format AVANT l'export ; accompagner le diaporama Impress ; animer le bilan et faire passer le billet de sortie. | Le tableau comparatif SVG / PNG et la justification écrite du choix. |
+
 ## Outils, versions, sécurité
 
 Trois façons de vivre la séquence sont proposées dans la page. Aucune manipulation électrique : tout est
