@@ -110,3 +110,16 @@ tient l'imprimante ; q3, q5, q6, q7, q8, q10, q12). Les q9 et q11 renvoyaient pa
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les séances 2 à 4 comptent 50, 35 et 30 minutes d'activité : les 3 minutes de la reprise y tiennent. L'en-tête de chaque séance annonce la reprise.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+## Le temps d'impression du boîtier (11/12/2026, audit du 10/12, constat C13)
+
+Le boîtier définitif pèse environ 455 g de PETG (0,123 m² de paroi × 2,9 mm, calcul de `3e_C7.3`). Une buse de 0,4 mm
+en couches de 0,2 mm dépose de l'ordre de 15 à 18 cm³ par heure : **une vingtaine d'heures par boîtier**, et non
+55 minutes. `moyens.py` porte désormais un temps propre à la pièce (`min_piece` du boîtier : 1 200 min à l'impression) et
+24 h de machine disponibles par semaine.
+
+- Un boîtier : 20 h 15, qui tiennent dans la semaine. Douze : 240 h 15, soit dix semaines — d'où le lot confié au lycée.
+- La situation, les corrections, la synthèse, le QCM et les deux synthèses disent « vingt heures » et « près d'un demi-kilo de filament ».
+- L'éprouvette de coin de la version 🅰 garde ses huit minutes.
+- `3e_C7.3` dit de même « une vingtaine d'heures d'impression » pour le boîtier de remplacement (il disait « une nuit »).
+- Le support de sonde de `4e_C7.7`, petit, garde ses 40 minutes par pièce : le même `moyens.py` sert aux deux lots.
