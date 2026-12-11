@@ -202,6 +202,20 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.capture-pt-figure{margin:.6rem 0}
+.capture-pt-figure img.capture-pt{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.capture-pt-figure img.capture-pt.plan{max-width:560px}
+.capture-pt-figure figcaption,.captures-pt-duo figcaption{font-size:.9rem;color:var(--sub);text-align:center;margin-top:.3rem}
+.capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.captures-pt-duo{display:grid;grid-template-columns:1fr;gap:.8rem;margin:.6rem 0}
+@media(min-width:700px){.captures-pt-duo{grid-template-columns:1fr 1fr;align-items:start}}
+.captures-pt-duo figure{margin:0}
+.captures-pt-duo img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.pt-reperes{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .8rem;font-size:.95rem}
+@media(min-width:800px){.pt-reperes{grid-template-columns:repeat(2,1fr)}}
+.pt-reperes p{margin:0;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3186,9 +3200,11 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   </ul>
 </details></div>
   </div>
-  <figure style="margin:14px 0">
-    <img src="Images/reseau_salle_techno_topologie.svg" alt="Le réseau de la salle de technologie dans l'espace logique de Packet Tracer : au centre le commutateur Switch0, relié par des traits pleins (liaisons filaires) à PC0, PC1 et au point d'accès AccessPoint0 ; le point d'accès est relié par des pointillés (liaisons sans fil) au portable Laptop0, à la tablette TabletPC0 et au smartphone Smartphone0. Chaque appareil porte son nom et son adresse. L'ensemble dessine une étoile." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">✅ La CORRECTION de ta conception&nbsp;: le schéma du technicien, reconstitué d'après l'écran réel de Packet Tracer 8.2. <br>Compare avec ton dessin&nbsp;: mêmes appareils au centre&nbsp;? mêmes traits pleins&nbsp;? mêmes pointillés&nbsp;? (Les positions exactes peuvent différer — c'est la STRUCTURE qui compte.)</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt plan" src="Images/reseau_salle_techno_packet_tracer.png" width="1082" height="1077" alt="Le réseau de la salle de technologie dans Packet Tracer, posé sur le plan de la salle. Dans la BAIE RÉSEAU, le commutateur Switch0, au centre. Il est relié par des câbles (traits pleins) aux deux ordinateurs des POSTES DE TRAVAIL, PC0 (192.168.10.10) et PC1 (192.168.10.20), et au point d'accès Access Point0. Dans le COIN SANS FIL, le point d'accès est relié sans fil (traits hachurés, en pointillés) au portable Laptop0 (192.168.10.30) sur la table ronde, à la tablette Tablet PC0 (192.168.10.40) sur le canapé et au smartphone Smartphone0 (192.168.10.50) sur les coussins. L'ensemble dessine une étoile autour du commutateur.">
+    <figcaption>✅ La CORRECTION de ta conception&nbsp;: le réseau du technicien, construit dans Packet Tracer 8.2 sur le plan de la salle.<br>Compare avec ton dessin&nbsp;: mêmes appareils au centre&nbsp;? mêmes traits pleins&nbsp;? mêmes pointillés&nbsp;? (Les positions exactes peuvent différer — c'est la STRUCTURE qui compte.)</figcaption>
+    <p class="agrandir"><a href="Images/reseau_salle_techno_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="5e_reseau_local_TECHNO-C4.pkt" download>📦 Le fichier Packet Tracer du technicien</a> (à ouvrir APRÈS avoir construit le tien)</p>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva</p>
   </figure>
   <div class="exo">
     <h4>Lire le schéma du technicien (après l'avoir conçu toi-même)</h4>
@@ -3219,7 +3235,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <div class="qcm-option"><input type="radio" name="e2_4" id="e2_4__3" value="une liaison sans fil (le WiFi)"><label for="e2_4__3">une liaison sans fil (le WiFi)</label></div>
     </fieldset>
     <fieldset class="qcm-groupe" id="e2_5" data-melange="1">
-      <legend>AccessPoint0 relie le monde du câble et le monde des ondes. Qu'est-ce que c'est ?</legend>
+      <legend>Access Point0 relie le monde du câble et le monde des ondes. Qu'est-ce que c'est ?</legend>
       <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__1" value="un deuxième commutateur" data-pourquoi="Un commutateur relie des câbles ; lui, il fait le pont avec les ondes."><label for="e2_5__1">un deuxième commutateur</label></div>
       <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__2" value="le point d&#x27;accès (la borne WiFi)"><label for="e2_5__2">le point d&#x27;accès (la borne WiFi)</label></div>
       <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__3" value="un terminal comme les autres" data-pourquoi="Il n'envoie pas de messages pour lui : il les fait passer entre WiFi et câbles."><label for="e2_5__3">un terminal comme les autres</label></div>
@@ -3244,15 +3260,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="feedback" id="fb2" role="status"></div>
   </div>
   <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Reprendre le jeu de l'activité 1&nbsp;: les destinataires = les appareils qui reçoivent (les <b>terminaux</b>)&nbsp;; <br>le facteur = le boîtier central (le <b>commutateur</b>). Trait plein = câble qu'on peut toucher&nbsp;; <br>pointillés = ondes invisibles.</p></details>
-  <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour compter les terminaux&nbsp;: PC0, PC1, Laptop0, TabletPC0, Smartphone0 — le commutateur et le point d'accès ne comptent PAS&nbsp;: ils ne sont ni expéditeurs ni destinataires des messages, ils les font passer. <br>Relie tous les appareils au centre par la pensée&nbsp;: on dirait une étoile ⭐.</p></details>
+  <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour compter les terminaux&nbsp;: PC0, PC1, Laptop0, Tablet PC0, Smartphone0 — le commutateur et le point d'accès ne comptent PAS&nbsp;: ils ne sont ni expéditeurs ni destinataires des messages, ils les font passer. <br>Relie tous les appareils au centre par la pensée&nbsp;: on dirait une étoile ⭐.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
     <p><b>Conception (la recette)&nbsp;:</b><br>① on commence par le <b>commutateur, au centre</b> — le facteur autour
     duquel tout s'organise&nbsp;;<br>② <b>3 traits pleins</b> (PC0, PC1 et la borne WiFi rejoignent chacun le
     commutateur)&nbsp;;<br>③ les trois appareils sans câble se raccordent <b>en pointillés à la borne WiFi</b>, jamais
     directement au commutateur&nbsp;;<br>④ le dessin terminé a une forme d'<b>étoile</b>. Si ton schéma respecte ces
     quatre points, il est JUSTE — même si tes positions diffèrent du schéma du technicien.</p>
-    <p><b>Lecture&nbsp;:</b> PC, portable, tablette, smartphone, imprimante = des <b>terminaux</b>. <br>Switch0 = <b>le commutateur</b>. <br>Trait plein = <b>liaison filaire</b>&nbsp;; pointillés = <b>liaison sans fil (WiFi)</b>. <br>AccessPoint0 = <b>le point
-    d'accès</b>. <br>Le schéma montre <b>5</b> terminaux (PC0, PC1, Laptop0, TabletPC0, Smartphone0). <br>La forme, où tout
+    <p><b>Lecture&nbsp;:</b> PC, portable, tablette, smartphone, imprimante = des <b>terminaux</b>. <br>Switch0 = <b>le commutateur</b>. <br>Trait plein = <b>liaison filaire</b>&nbsp;; pointillés = <b>liaison sans fil (WiFi)</b>. <br>Access Point0 = <b>le point
+    d'accès</b>. <br>Le schéma montre <b>5</b> terminaux (PC0, PC1, Laptop0, Tablet PC0, Smartphone0). <br>La forme, où tout
     passe par le centre, est la <b>topologie en étoile</b> — la plus courante dans les écoles et les entreprises,
     car si UNE branche casse, les autres continuent de fonctionner.</p>
   
@@ -3273,7 +3289,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <ul class="refus"><li>Pas «&nbsp;une liaison sans fil (le WiFi)&nbsp;» : le sans-fil se dessine en pointillés.</li><li>Pas «&nbsp;un mur de la salle&nbsp;» : le schéma montre les liaisons du réseau, pas les murs.</li></ul>
     <p>Un trait en POINTILLÉS entre le point d'accès et la tablette représente… <br>→ <b>une liaison sans fil (le WiFi)</b>. <br>Pourquoi : sur le schéma, les pointillés sont une liaison sans fil.</p>
       <ul class="refus"><li>Pas «&nbsp;une liaison filaire (un câble)&nbsp;» : un câble se dessine en trait plein.</li><li>Pas «&nbsp;un câble cassé&nbsp;» : un câble cassé ne se dessine pas en pointillés : les pointillés, c&#x27;est le sans-fil.</li></ul>
-    <p>AccessPoint0, qui relie le monde du câble et le monde des ondes, est… <br>→ <b>le point d&#x27;accès (la borne WiFi)</b>. <br>Pourquoi : il relie le monde du câble et le monde des ondes : c&#x27;est le point d&#x27;accès.</p>
+    <p>Access Point0, qui relie le monde du câble et le monde des ondes, est… <br>→ <b>le point d&#x27;accès (la borne WiFi)</b>. <br>Pourquoi : il relie le monde du câble et le monde des ondes : c&#x27;est le point d&#x27;accès.</p>
       <ul class="refus"><li>Pas «&nbsp;un deuxième commutateur&nbsp;» : un commutateur relie des câbles ; lui, il fait le pont avec les ondes.</li><li>Pas «&nbsp;un terminal comme les autres&nbsp;» : il n&#x27;envoie pas de messages pour lui : il les fait passer entre WiFi et câbles.</li></ul>
     <p>Compter sur le schéma&nbsp;: combien de TERMINAUX ce réseau compte-t-il&nbsp;? <br>→ <b>5</b>. <br>Pourquoi : PC0, PC1, le portable, la tablette et le smartphone : 5 terminaux.</p>
       <ul class="refus"><li>Pas «&nbsp;3&nbsp;» : tu as compté les seuls appareils filaires : les appareils WiFi sont aussi des terminaux.</li><li>Pas «&nbsp;4&nbsp;» : recompte : il manque un terminal (PC0, PC1, portable, tablette, smartphone).</li><li>Pas «&nbsp;6&nbsp;» : le commutateur et le point d&#x27;accès ne sont pas des terminaux : ils relient.</li><li>Pas «&nbsp;7&nbsp;» : le commutateur et le point d&#x27;accès ne sont pas des terminaux : ils relient.</li></ul>
@@ -3344,10 +3360,17 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
   <h4>🧭 Étape A — Ouvrir Packet Tracer et reconnaître l'écran</h4>
   <p>Lancer <b>Cisco Packet Tracer</b> (se connecter avec le compte de la classe si le logiciel le demande). Repérer les 4 zones&nbsp;:</p>
-  <figure style="margin:10px 0">
-    <img src="Images/pt_interface_annotee.svg" alt="La fenêtre de Packet Tracer avec quatre zones numérotées : 1 la barre de menus en haut (File, Edit, Options…), 2 le grand espace de travail logique blanc au centre, 3 la palette d'équipements en bas à gauche avec ses deux rangées d'icônes de catégories, 4 les onglets Realtime et Simulation en bas à droite." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">L'écran d'accueil, reconstitué d'après Packet Tracer 8.2 — tes 4 zones de travail.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_interface_packet_tracer.png" width="1100" height="579" alt="La fenêtre de Cisco Packet Tracer 8.2. En haut, la barre de menus (File, Edit, Options, View, Tools, Extensions, Window, Help) et deux rangées d'outils. Au centre, le grand espace de travail logique : le réseau de la salle y est posé sur le plan de la salle, en petit à gauche. En bas à gauche, la palette des équipements : les catégories, puis à droite les modèles, ici les câbles. En bas à droite, les boutons Realtime et Simulation.">
+    <figcaption>L'écran de Packet Tracer 8.2, ici avec le réseau de la salle déjà construit (le fichier du technicien)&nbsp;: le tien sera vide au départ.</figcaption>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva</p>
   </figure>
+  <div class="pt-reperes">
+    <p><b>① En haut</b>&nbsp;: la barre de menus (File, Edit, Options…) et les outils (enregistrer, zoom, sélection, note, enveloppe).</p>
+    <p><b>② Au centre</b>&nbsp;: le grand espace de travail logique, où tu poses et relies les appareils.</p>
+    <p><b>③ En bas à gauche</b>&nbsp;: la palette des équipements&nbsp;: les catégories, les sous-familles, et à droite les modèles (ici, les câbles).</p>
+    <p><b>④ En bas à droite</b>&nbsp;: les boutons <b>Realtime</b> (temps réel) et <b>Simulation</b>.</p>
+  </div>
 
   <h4>🧭 Étape B — Poser le commutateur (le facteur d'abord&nbsp;!)</h4>
   <p>Dans la palette (zone ③)&nbsp;: cliquer sur la catégorie <b>Network Devices</b> (1ʳᵉ icône de la rangée du haut), puis sur la sous-famille <b>Switches</b> (2ᵉ icône de la rangée du bas). <br>Dans la liste des modèles, attraper le <b>2960</b> et le GLISSER au centre de l'espace blanc. <br>Il s'appelle automatiquement <b>Switch0</b>.</p>
@@ -3360,10 +3383,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <p>Catégorie <b>Connections</b> (l'éclair ⚡), puis choisir le câble <b>Copper Straight-Through</b> (« câble cuivre
   droit »&nbsp;: le trait plein). <br>Ensuite&nbsp;: cliquer sur <b>PC0</b> → choisir sa prise <b>FastEthernet0</b>&nbsp;;
   cliquer sur <b>Switch0</b> → choisir la prise <b>FastEthernet0/1</b>. <br>Recommencer&nbsp;: PC1 (FastEthernet0) → Switch0 (<b>FastEthernet0/2</b>).</p>
-  <figure style="margin:10px 0">
-    <img src="Images/pt_cablage_menus.svg" alt="Les deux menus de câblage : celui du PC propose RS 232, USB0, USB1 et FastEthernet0 (la prise réseau, entourée en vert) ; celui du commutateur liste Console, FastEthernet0/1 à 0/24 puis GigabitEthernet0/1 et 0/2, avec FastEthernet0/1 entouré. À droite, la légende des triangles : orange, la prise démarre ; vert, la liaison fonctionne ; rouge, problème. En bas, le résumé du geste en quatre temps." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">Les menus exacts qui s'ouvrent en câblant — et le code couleur des triangles.</figcaption>
-  </figure>
+  <div class="captures-pt-duo">
+    <figure><img class="capture-pt" src="Images/pt_cablage_menu_pc_packet_tracer.png" width="594" height="362" loading="lazy" alt="Le menu qui s'ouvre quand on clique sur un PC avec le câble : RS 232, USB0, USB1 et FastEthernet0, la prise réseau, avec son icône jaune."><figcaption>① Le menu du PC&nbsp;: choisir <b>FastEthernet0</b>, la prise réseau.</figcaption></figure>
+    <figure><img class="capture-pt" src="Images/pt_cablage_menu_commutateur_packet_tracer.png" width="542" height="640" loading="lazy" alt="Le haut du menu qui s'ouvre quand on clique sur le commutateur Switch0 avec le câble : Console, puis FastEthernet0/4, 0/5, 0/6 et la suite ; la liste continue plus bas. Les prises 0/1 à 0/3, déjà occupées par PC0, PC1 et le point d'accès, n'y sont plus."><figcaption>② Le menu de Switch0&nbsp;: une prise <b>FastEthernet0/…</b> libre. Sur notre capture, 0/1 à 0/3 sont déjà prises&nbsp;: elles ont disparu de la liste, qui continue plus bas.</figcaption></figure>
+  </div>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
+  <div class="pt-reperes">
+    <p><b>Le geste en quatre temps</b>&nbsp;: ① le câble droit → ② clic sur PC0, prise FastEthernet0 → ③ clic sur Switch0, prise FastEthernet0/1 → ④ regarder les triangles.</p>
+    <p><b>Les triangles au bout du câble</b>&nbsp;: orange, la prise démarre&nbsp;; vert, la liaison fonctionne&nbsp;; rouge, problème.</p>
+  </div>
   <div class="exo">
     <fieldset class="qcm-groupe" id="e3_ports" data-melange="1">
       <legend>🔎 Relevé n°1 — dans le menu de Switch0, compter&nbsp;: combien de prises «&nbsp;FastEthernet&nbsp;» sont proposées&nbsp;?</legend>
@@ -3393,10 +3421,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   ① l'ÉTEINDRE (bouton rond sur le côté)&nbsp;;<br>② glisser le module filaire HORS de sa baie&nbsp;;<br>③ glisser le module
   WiFi <b>WPC300N</b> DANS la baie&nbsp;;<br>④ le RALLUMER.<br>Enfin&nbsp;: onglet <b>Desktop</b> → <b>PC Wireless</b> →
   onglet <b>Connect</b> → cliquer la ligne <b>TECHNO-C4</b> → bouton <b>Connect</b>.</p>
-  <figure style="margin:10px 0">
-    <img src="Images/pt_wifi_ssid_module.svg" alt="Trois fenêtres reconstituées : la configuration du point d'accès avec le champ SSID rempli TECHNO-C4 et Port Status sur On ; la fenêtre PC Wireless onglet Connect où la ligne TECHNO-C4 apparaît avec un signal de 47 % et le bouton Connect ; et le portable vu de côté avec les étapes numérotées — éteindre, sortir le module filaire, insérer le module WiFi WPC300N, rallumer." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">Nommer le réseau (SSID), équiper le portable, le connecter — les trois fenêtres du vrai logiciel.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_borne_ssid_packet_tracer.png" width="1100" height="212" loading="lazy" alt="La fenêtre du point d'accès Access Point0, onglet Config, réglage Port 1 : Port Status, puis le SSID rempli TECHNO-C4, le canal 2.4 GHz réglé sur 6 et la portée (Coverage Range) de 140 mètres.">
+    <figcaption>① La borne&nbsp;: onglet <b>Config</b> → <b>Port 1</b> → <b>SSID</b> = TECHNO-C4.</figcaption>
   </figure>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_portable_module_wifi_packet_tracer.png" width="1100" height="534" loading="lazy" alt="La fenêtre du portable Laptop0, onglet Physical : à gauche la liste des modules, avec WPC300N en tête ; à droite le portable vu de côté, avec la baie où le module se glisse. En bas, la description du module Linksys-WPC300N : une interface sans fil 2,4 GHz.">
+    <figcaption>② Le portable&nbsp;: onglet <b>Physical</b>&nbsp;; le module <b>WPC300N</b>, en tête de la liste, se glisse dans la baie, sur le côté.</figcaption>
+  </figure>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
+  <p class="capture-pt-credit">La fenêtre <b>PC Wireless</b> (onglet Connect), c'est sur TON écran que tu la découvres&nbsp;: relevé n°3.</p>
   <div class="exo">
     <div class="ligne-exo"><label for="e3_signal">🔎 Relevé n°3 — dans l'onglet Connect, quel pourcentage de signal ta ligne TECHNO-C4 affiche-t-elle&nbsp;? (écrire le nombre vu sur TON écran)</label>
       <input type="number" id="e3_signal" min="1" max="100" placeholder="ex. 47"></div>
@@ -3498,13 +3532,18 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> la capture «&nbsp;IP Configuration&nbsp;» et l'analogie de la rue, ci-dessous.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 — paramétrer un composant d'un système technique (adresse d'un terminal) · D2 «&nbsp;outils numériques&nbsp;» — utiliser méthodiquement une fenêtre de configuration.</p></details>
   </div></details>
-  <div class="consigne"><b>Consigne&nbsp;:</b> observer d'abord l'image de la rue (en haut à droite de la capture), puis, dans
+  <div class="consigne"><b>Consigne&nbsp;:</b> observer d'abord l'image de la rue (sous la capture), puis, dans
   Packet Tracer, ouvrir chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → cocher <b>Static</b> →
   taper l'adresse de la table. Faire les cinq, puis répondre.</div>
-  <figure style="margin:14px 0">
-    <img src="Images/pt_ip_configuration.svg" alt="À gauche, la fenêtre IP Configuration de PC0 dans Packet Tracer : interface FastEthernet0, choix Static coché, IPv4 Address 192.168.10.10, Subnet Mask 255.255.255.0 rempli automatiquement avec la note « laisse-la telle quelle, tu l'étudieras en 4e ». À droite, l'analogie : la rue 192.168.10 avec cinq maisons numérotées 10, 20, 30, 40, 50 — les trois premiers nombres sont le nom de la rue commun à tous, le dernier est le numéro de maison, unique. En bas, la table d'adressage complète de la salle." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">La fenêtre exacte du logiciel, et l'image à garder en tête&nbsp;: une rue, des numéros de maison.</figcaption>
+  <figure class="capture-pt-figure">
+    <img class="capture-pt" src="Images/pt_ip_configuration_pc0_packet_tracer.png" width="980" height="290" alt="La fenêtre IP Configuration de PC0 dans Packet Tracer : interface FastEthernet0 ; DHCP non coché, Static coché ; IPv4 Address 192.168.10.10 ; Subnet Mask 255.255.255.0 ; Default Gateway et DNS Server à 0.0.0.0.">
+    <figcaption>La fenêtre exacte du logiciel, pour PC0&nbsp;: <b>Static</b> coché, <b>IPv4 Address</b> = 192.168.10.10. Le masque 255.255.255.0 se remplit tout seul&nbsp;: laisse-le tel quel (tu l'étudieras en 4e).</figcaption>
+    <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   </figure>
+  <div class="pt-reperes">
+    <p><b>🏠 L'image à garder en tête&nbsp;: une rue.</b><br>192.168.10 = le nom de la rue, commun à toute la salle.<br>.10, .20, .30, .40, .50 = le numéro de chaque maison, unique.</p>
+    <p><b>La table d'adressage de la salle</b><br>PC0&nbsp;: 192.168.10.10 · PC1&nbsp;: .20<br>Laptop0&nbsp;: .30 · Tablet PC0&nbsp;: .40<br>Smartphone0&nbsp;: .50</p>
+  </div>
   <div class="exo">
     <fieldset class="qcm-groupe" id="e4_1" data-melange="1">
       <legend>Dans l'adresse 192.168.10.<b>40</b> de la tablette, que représentent les trois premiers nombres «&nbsp;192.168.10&nbsp;»&nbsp;?</legend>
@@ -3725,10 +3764,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   «&nbsp;Add Simple PDU&nbsp;», cliquer PC0 puis PC1, et avancer pas à pas avec ⏭ <b>Capture/Forward</b>. Observer OÙ l'enveloppe s'arrête.
   <br>③ <b>La panne interdite.</b> Donner à la tablette l'adresse de PC1 (192.168.10.20), refaire le ping vers .20… puis
   REMETTRE 192.168.10.40. Utiliser aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
-  <figure style="margin:14px 0">
-    <img src="Images/pt_ping_simulation.svg" alt="À gauche, le terminal de PC0 : la commande ping 192.168.10.20 reçoit quatre réponses Reply from en moins d'une milliseconde avec zéro pour cent de perte, puis le ping vers le smartphone 192.168.10.50 reçoit quatre réponses en 57 à 260 millisecondes — le WiFi répond plus lentement que le câble. À droite, le mode Simulation : l'enveloppe verte est posée sur Switch0 entre PC0 et PC1, et la liste d'événements affiche 0,001 PC0, 0,002 Switch0, 0,003 PC1. En bas, la conclusion : le message passe toujours par le centre de l'étoile, qui lit l'adresse et choisit la bonne branche." style="width:100%;border-radius:12px;border:1px solid var(--border)">
-    <figcaption style="font-size:.8em;color:var(--sub);text-align:center">Les deux preuves, telles qu'elles s'affichent réellement dans Packet Tracer 8.2&nbsp;— <b>valeurs réellement observées pendant notre simulation</b>, pas des chiffres inventés. Les tiennes seront proches, jamais identiques au millième près&nbsp;: c'est normal.</figcaption>
-  </figure>
+  <div class="captures-pt-duo">
+    <figure><img class="capture-pt" src="Images/pt_ping_pc0_packet_tracer.png" width="920" height="775" loading="lazy" alt="Le terminal de PC0 (Command Prompt) dans Packet Tracer. La commande ping 192.168.10.20 reçoit quatre réponses Reply from 192.168.10.20 : 96 ms, puis moins d'une milliseconde trois fois ; 4 envoyés, 4 reçus, 0 % de perte. Puis ping 192.168.10.50, le smartphone en WiFi : quatre réponses en 133, 23, 23 et 5 ms ; 0 % de perte."><figcaption>① Le ping depuis PC0&nbsp;: vers PC1 (câble), puis vers le smartphone (WiFi).</figcaption></figure>
+    <figure><img class="capture-pt" src="Images/pt_simulation_salle_techno_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan de la salle : PC0 envoie un message à PC1. L'enveloppe verte est posée sur le commutateur Switch0, dans la baie réseau ; aucun autre appareil n'a d'enveloppe."><figcaption>② Le mode Simulation&nbsp;: l'enveloppe de PC0 vers PC1, au deuxième pas.</figcaption></figure>
+  </div>
+  <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva</p>
+  <div class="pt-reperes">
+    <p><b>Les temps lus sur le terminal</b><br>Câble (PC1)&nbsp;: moins d'1&nbsp;ms (la toute première réponse&nbsp;: 96&nbsp;ms).<br>WiFi (smartphone)&nbsp;: 133, 23, 23 puis 5&nbsp;ms.</p>
+    <p><b>Valeurs réellement observées</b> dans Packet Tracer 8.2 le 11/12/2026, pas des chiffres inventés. Les tiennes seront proches, jamais identiques au millième près&nbsp;: c'est normal.</p>
+  </div>
 
   <div class="retenir warn"><b>⚠ Premier ping&nbsp;: ne panique pas.</b> Le tout premier essai peut afficher
   un ou deux «&nbsp;<span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">Request timed out</span>&nbsp;» avant que
@@ -3783,9 +3827,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <div class="qcm-option"><input type="radio" name="e5_1" id="e5_1__4" value="rien : il faut d&#x27;abord éteindre PC1" data-pourquoi="Le ping se fait appareils allumés : la réponse est déjà une preuve."><label for="e5_1__4">rien : il faut d&#x27;abord éteindre PC1</label></div>
     </fieldset>
     <fieldset class="qcm-groupe" id="e5_2" data-melange="1">
-      <legend>Comparer les temps&nbsp;: filaire «&nbsp;&lt;1ms&nbsp;» (millisecondes), WiFi «&nbsp;57 à 260&nbsp;ms&nbsp;». Conclusion&nbsp;?</legend>
+      <legend>Comparer les temps&nbsp;: filaire «&nbsp;&lt;1ms&nbsp;» (millisecondes), WiFi «&nbsp;5 à 133&nbsp;ms&nbsp;». Conclusion&nbsp;?</legend>
       <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__1" value="le WiFi est plus rapide que le câble" data-pourquoi="Les temps WiFi sont plus grands : il est plus lent, pas plus rapide."><label for="e5_2__1">le WiFi est plus rapide que le câble</label></div>
-      <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__2" value="les deux vont exactement à la même vitesse" data-pourquoi="Moins d'1 ms contre 57 à 260 ms : la différence est nette."><label for="e5_2__2">les deux vont exactement à la même vitesse</label></div>
+      <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__2" value="les deux vont exactement à la même vitesse" data-pourquoi="Moins d'1 ms contre 5 à 133 ms : la différence est nette."><label for="e5_2__2">les deux vont exactement à la même vitesse</label></div>
       <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__3" value="le câble est plus rapide et plus régulier"><label for="e5_2__3">le câble est plus rapide et plus régulier</label></div>
     </fieldset>
     <fieldset class="qcm-groupe" id="e5_3" data-melange="1">
@@ -3821,8 +3865,8 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <ul class="refus"><li>Pas «&nbsp;directement de PC0 au destinataire&nbsp;» : il n&#x27;y a pas de câble direct entre deux terminaux : tout passe par le centre.</li><li>Pas «&nbsp;par l&#x27;imprimante de la salle&nbsp;» : l&#x27;imprimante est un terminal : elle reçoit ses messages, elle n&#x27;en relaie pas.</li></ul>
     <p>Le ping vers PC1 (câble) répond «&nbsp;Reply from 192.168.10.20&nbsp;». Cela prouve que… <br>→ <b>que l&#x27;aller et le retour fonctionnent</b>. <br>Pourquoi : une réponse est revenue : le message est allé jusqu&#x27;à PC1, et il est revenu.</p>
       <ul class="refus"><li>Pas «&nbsp;que PC1 est allumé, et rien de plus&nbsp;» : « Reply » est une réponse : elle prouve l&#x27;aller ET le retour, pas seulement qu&#x27;il est allumé.</li><li>Pas «&nbsp;que le WiFi de la salle est en panne&nbsp;» : pC1 est câblé : sa réponse ne dit rien de mal sur le WiFi.</li><li>Pas «&nbsp;rien : il faut d&#x27;abord éteindre PC1&nbsp;» : le ping se fait appareils allumés : la réponse est déjà une preuve.</li></ul>
-    <p>Comparer les temps&nbsp;: filaire «&nbsp;&lt;1ms&nbsp;» (millisecondes), WiFi «&nbsp;57 à 260&nbsp;ms&nbsp;». Conclusion&nbsp;? <br>→ <b>le câble est plus rapide et plus régulier</b>. <br>Pourquoi : moins d&#x27;une milliseconde par câble, de 57 à 260 ms en WiFi : le câble est plus rapide, et plus régulier.</p>
-      <ul class="refus"><li>Pas «&nbsp;le WiFi est plus rapide que le câble&nbsp;» : les temps WiFi sont plus grands : il est plus lent, pas plus rapide.</li><li>Pas «&nbsp;les deux vont exactement à la même vitesse&nbsp;» : moins d&#x27;1 ms contre 57 à 260 ms : la différence est nette.</li></ul>
+    <p>Comparer les temps&nbsp;: filaire «&nbsp;&lt;1ms&nbsp;» (millisecondes), WiFi «&nbsp;5 à 133&nbsp;ms&nbsp;». Conclusion&nbsp;? <br>→ <b>le câble est plus rapide et plus régulier</b>. <br>Pourquoi : moins d&#x27;une milliseconde par câble, de 5 à 133 ms en WiFi : le câble est plus rapide, et plus régulier.</p>
+      <ul class="refus"><li>Pas «&nbsp;le WiFi est plus rapide que le câble&nbsp;» : les temps WiFi sont plus grands : il est plus lent, pas plus rapide.</li><li>Pas «&nbsp;les deux vont exactement à la même vitesse&nbsp;» : moins d&#x27;1 ms contre 5 à 133 ms : la différence est nette.</li></ul>
     <p>Pendant la panne interdite (tablette ET PC1 en .20), le réseau… <br>→ <b>ne sait plus qui est « .20 » : il livre mal</b>. <br>Pourquoi : deux appareils en .20 : les messages pour « .20 » se perdent, ou arrivent au mauvais appareil.</p>
       <ul class="refus"><li>Pas «&nbsp;continue de livrer sans aucun problème&nbsp;» : deux appareils avec la même adresse, c&#x27;est le pari du facteur : la livraison n&#x27;est plus sûre.</li><li>Pas «&nbsp;éteint automatiquement la tablette fautive&nbsp;» : le réseau n&#x27;éteint rien : il livre mal, c&#x27;est tout.</li></ul>
     <p>Cette expérience VÉRIFIE la règle découverte au jeu du facteur. Laquelle&nbsp;? <br>→ <b>chaque terminal a une adresse unique dans le réseau</b>. <br>Pourquoi : l&#x27;expérience le montre : deux fois la même adresse, et la livraison échoue.</p>
@@ -3995,7 +4039,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner&nbsp;?</h2>
-  <p>30 questions — dont 6 illustrées, par 5 schémas tirés du vrai logiciel — pour vérifier tout ce que tu sais sur le réseau de la salle.</p>
+  <p>30 questions — dont 6 illustrées, par des captures du vrai logiciel — pour vérifier tout ce que tu sais sur le réseau de la salle.</p>
   <a class="btn qcm" href="qcm_5e_C4.7-C4.8_reseau_local.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
 
@@ -4003,7 +4047,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 </main>
 <footer>
   <p>Séquence 5e_C4.7 · 5e_C4.8 — Thème 2 · Structure, fonctionnement, comportement · Technologie cycle 4 (programme 2024)</p>
-  <p>Captures reconstituées d'après Cisco Packet Tracer 8.2 (schémas originaux CC0 — aucune capture propriétaire). Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
+  <p>Captures d'écran réelles de Cisco Packet Tracer 8.2 (© Cisco Systems, Inc., clé de voûte n°389) · plan de la salle : illustration générée avec Canva. Cisco et Packet Tracer sont des marques de Cisco Systems, Inc.</p>
   <p>Fonctionne hors connexion après chargement · aucune donnée envoyée sur un serveur · sauvegarde locale sur cet appareil uniquement</p>
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>

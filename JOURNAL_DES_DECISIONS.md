@@ -78,6 +78,8 @@
 | 386 | 🔑 Le schéma est la question, le jumeau la met à l'essai (clé de voûte pédagogique 10) | Pascal (10/12/2026 : « j'aimerais employer cette méthode… Tu en feras un skill puis une règle d'or ou une clef de voûte », puis « Ok ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/schema_a_completer/`, `_outils/controle_schema_a_completer.py`, skill `schema-a-completer` ; application suivie dans `docs/chantiers/AUDIT_SCHEMA_A_COMPLETER.md` |
 | 387 | 🔑 Une animation parle, et la voix suit chaque geste (clé de voûte pédagogique 11) | Pascal (10/12/2026 : « Ces animations devraient avoir toutes une bande sonore explicative qui se déclenche immédiatement… mieux vaut insérer une vidéo ultra premium réaliste avec bande sonore… On doit en faire une clef de voûte et un audit. Puis un remplacement où il le faut. ») ; écrite par Claude | 🧪 En essai (n°147) — `_outils/audit_animations_son.py`, `_outils/controle_animations_son.py` (banc `_outils/tests_controle_animations_son.py`), lecteur `VOIX-AU-GESTE` ; suivi `docs/chantiers/AUDIT_ANIMATIONS_SON.md` |
 | 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
+| 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; point 7 du 11/12, 10 h 15 (Pascal : « un arrière-plan ultra premium avec Canva ou mieux afin de matérialiser, représenter la situation ») : les lieux de la séance posés derrière le réseau, dans Packet Tracer (`fond.py`, contrôle R4) ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
+
 | 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 | 390 | La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle | Pascal (11/12/2026, sur 3e_C9.2 : « Partout elles doivent être impérativement à la première page comme sur la capture d'écran. Ici elles sont manquantes ») | ✅ En vigueur |
 
@@ -43992,6 +43994,14 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
+
+Pascal, 11/12/2026 : « 1 : traite-les ». Le bandeau de la page disait encore « 4 séances de 55 min » : corrigé en « 6 séances » ; `mesurer_temps_seances.py` lit ce bandeau et donne maintenant 6 × 55 = 330 min pour 256 min d'activités (+74 min de marge, contre −36 min avant). `build_audit.py` : texte de 5e_C2.1 (6 séances, 5 activités) et de 5e_C2.2 (séances 5 et 6) ; `audit_couverture.csv/json` régénérés par l'outil. Tests du lot 157/157.
+
+## 2026-12-11 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 à 1 282 mots (Claude, branche `fable/theme-1/shenzhen-seance2-1280`)
+
+Pascal, 11/12/2026 : « Oui », puis « Tu as carte blanche ». Constat : le cours de l'atelier « Le besoin » est replié, le compteur ne le voit pas ; l'alléger n'aurait rien gagné et aurait touché trois pages. Décision : couper dans le texte de la page seulement, sans retirer aucun exercice ni aucune correction : phrase redondante du dessin à la main, version papier de la consigne d) resserrée, critère de réussite resserré. Séance 2 : 1 329 → **1 282 mots** (cible 1 280 de Pascal). Tests du lot 157/157, règle n°311 34/34, squelette vérifié.
+
 ## 2026-12-11 (suite 3) — Thème 1 · Shenzhen (5e_C2.1) : la séance 2 allégée, « séance 4 » posé dans b) (Claude, branche `fable/theme-1/shenzhen-seance2-allegee-b`)
 
 Pascal, 11/12/2026 : « 1 : oui » (attendre la fin de la session schéma, puis faire l'allègement) ; plan validé le 11/12 : séance 2 « arrêter à 1 280 ». La session « FAST et algorigrammes » est « fini » au relais : le générateur `shenzhen_5e_c2_bete_a_cornes.py` est libre. Fait : « séance 2 » → « séance 4 » (pieuvre), introduction de b) ramenée de 137 à environ 45 mots (la FP1 n'y est plus annoncée ; le cours la dit déjà). Séance 2 : 1 357 → **1 329 mots**, pas 1 280 : le reste vient du cours incrusté par l'atelier « Le besoin », commun à d'autres séquences, que je n'ai pas touché. Test : l'assertion stricte « séance 4 » est rétablie. **Attention** : `incrustations.py` complet, relancé tel quel, a supprimé le bas de la séance 3 et le début de la séance 4 de la page Shenzhen et réécrit trois pages d'autres thèmes ; tout a été annulé et l'introduction posée à la main dans le bloc. À corriger par la session qui tient `incrustations.py` (remplacement de c) « Ta liste » → pieuvre).
@@ -44377,6 +44387,96 @@ aucune erreur JavaScript ; bancs des 20 lots touchés repassés ; aides des QCM 
 
 **Laissé.** `_ressources-communes/hors-ligne/fichiers.json` est périmé sur `main` avant ce lot (fichiers audio de
 5e_C2.1 et composant d'étiquettes ajoutés ailleurs) ; il n'est pas touché ici.
+
+## 2026-12-11 (suite) — n°389, point 7 : le réseau posé sur le plan des lieux ; vague 1 (`4e_C4.1`) (Claude, branche `fable/packet-tracer-4e-c41`)
+
+**La demande.** Pascal, 10 h 15, pendant la vague du jardin : « Il est impératif pour des raisons cognitives et
+pédagogiques que dans ces captures d'écran avec Packet Tracer qu'il y ait un arrière-plan ultra premium avec Canva ou
+mieux afin de matérialiser, représenter la situation » ; 10 h 17 : « À ajouter aux skills et clefs de voûte ou autres ».
+
+**Le point 7 de la clé de voûte n°389.** Derrière le réseau, une illustration premium des lieux de la séance, générée avec
+Canva (isométrique en coupe, pastel, sans texte, sans personne, sans appareil), voilée de blanc et nommée lieu par lieu
+(`_outils/reseau_packet_tracer/fond.py`), **posée dans Packet Tracer** (*Set Background Image › Use Original Image*) :
+chaque appareil est glissé dans son lieu, la capture reste une capture du logiciel, et le `.pkt` embarque l'image —
+l'élève qui l'ouvre retrouve le plan. Décision prise sur la carte blanche du 05/12/2026 : le fond se pose dans le
+logiciel plutôt que d'être collé sous la capture après coup, pour que l'image de la page et le fichier ouvert disent la
+même chose, et que la capture reste « telle quelle » (point 6). Le contrôle gagne une règle **R4** : la ligne
+« Capture d'écran réelle » d'une capture dit son « arrière-plan ». Le skill dit les gestes : génération, export en 2 048 px
+(une page Canva carrée, `export-design`), voile, noms des lieux, pose, **un cran de zoom arrière** (un fond de 720 px tient
+alors dans l'espace visible et garde le rapport avec des étiquettes en 17-18 pt), recadrage sur le fond.
+
+**`5e_C4.1` refait sur ce modèle** : le plan du collège (SALLE DE TECHNO : les deux PC ; CDI : l'imprimante ; couloir : le
+commutateur ; LOCAL SERVEUR : le serveur ; COUR : la borne et les deux tablettes) ; la vue logique et les deux pas de la
+Simulation recapturés ; textes alternatifs, légende et crédit (« plan du collège : illustration générée avec Canva »)
+mis à jour ; au téléphone, la capture épinglée monte de 26 à 32 % de la hauteur, l'image étant désormais carrée.
+
+**Vague 1, `4e_C4.1` (le jardin connecté).** Le fichier du dépôt `4e_jardin_TECHNO-C4.pkt` ouvert sur le poste de Pascal :
+une note d'adresse par appareil (la box au-dessus de son icône, pour que son câble vers la borne ne la barre pas), le plan
+du collège en arrière-plan (ADMINISTRATION : la box ; LOCAL SERVEUR : le serveur ; COUR : la borne ; JARDIN : la carte,
+sur un bac ; SALLE DE CLASSE : la tablette), capture. Elle remplace `reseau_jardin_ip.svg` (archivé avec son README) dans
+l'activité 4 et dans la question « Adresse IP » du QCM. Ce que le SVG écrivait en encadrés se lit à côté de l'image, en
+HTML (`.plan-reperes` : la passerelle et internet, la plage DHCP .20 à .49, « Pour communiquer… », « Les 3 pannes
+classiques »), et le test 13 d du banc du lot le lit là. Reste vrai et signalé : le `.pkt` distribue en DHCP de .23 à .72
+(sa ligne de `SOURCES_MEDIAS.md`), la page dit .20 à .49 ; l'écart date du 20/11 et n'est pas touché ici (la tablette
+garde .23 dans les deux).
+
+**Préférences de Packet Tracer** : étiquettes des noms cochées et police à 18 pt pendant la vague ; à remettre en fin de
+chantier (étiquettes décochées, 8 pt), comme le 11/12 au matin. Un clic de trop sur *Use Metric System* (décoché) a été vu
+et défait aussitôt.
+
+**Touché (n°302)** : thème 2 — `5e_C4.1` (trois captures, `.pkt`, alt, légende, crédit, style, `SOURCES_MEDIAS.md`,
+`_generation/reseau_packet_tracer/`) ; `4e_C4.1` (séquence, QCM, banc, `Images/`, `.pkt`, `SOURCES_MEDIAS.md`, fiche,
+manifeste, `_generation/reseau_packet_tracer/`) ; transversal — `_outils/reseau_packet_tracer/fond.py`,
+`_outils/controle_reseau_packet_tracer.py` (R4, registre : 4e_C4.1 retiré) et son banc, skills `reseau-packet-tracer` et
+`cadrage-cles-de-voute`, `_outils/METHODE.md`, `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `4e_C4.1` ;
+ce journal (ligne n°389 du registre complétée).
+
+## 2026-12-11 (suite 6) — n°389, vague 2 (`5e_C4.7`, le réseau de la salle techno) : neuf vraies captures sur le plan de la salle (Claude, branche `fable/packet-tracer-5e-c47`)
+
+**Sur le poste de Pascal** (Pascal, 11 h : « non dsl c est toi qui place les obj ») : `5e_reseau_local_TECHNO-C4.pkt`
+ouvert, une note d'adresse par appareil, le plan de la salle de techno en arrière-plan (Canva, illustration isométrique
+de la salle : établis et tabourets, baie réseau murale, coin détente ; voilée et nommée POSTES DE TRAVAIL, BAIE RÉSEAU,
+COIN SANS FIL), PC0 et PC1 sur les établis, Switch0 dans la baie, le point d'accès dessous, le portable sur la table
+ronde, la tablette sur le canapé, le smartphone sur les coussins. Puis les gestes de la séance capturés un par un : la
+fenêtre entière, les deux menus de prises (un PC2 posé pour ouvrir le menu d'un PC libre, puis supprimé), le SSID de la
+borne, le module WPC300N du portable, IP Configuration de PC0, les deux pings, l'enveloppe du mode Simulation sur Switch0.
+
+**Un défaut trouvé et corrigé dans le `.pkt`** : le portable, la tablette et le smartphone n'avaient **aucune adresse**
+sur leur interface Wireless0 (le fichier du 05/08 ; le ping vers .50 échouait). Les adresses .30, .40, .50 sont posées ;
+les deux pings répondent (câble : 96 ms puis < 1 ms ; WiFi : 133, 23, 23, 5 ms).
+
+**Dans les pages.** Séquence : les six figures reconstituées remplacées par neuf captures (`img.capture-pt`, crédit
+« © Cisco Systems, Inc. » sous chacune) ; ce que les dessins écrivaient se lit à côté, en HTML (`.pt-reperes` : les quatre
+zones de l'écran, le geste du câble et les triangles, la rue 192.168.10 et la table d'adressage, les temps lus) ; le
+`.pkt` du technicien proposé sous la correction de la conception (« à ouvrir APRÈS avoir construit le tien »). QCM : les
+cinq images remplacées, le crédit lu par la légende (`Q.img.credit`, comme en 5e_C4.1). Synthèse élève : l'objet. Les
+temps de ping « 57 à 260 ms » (05/08) deviennent « 5 à 133 ms », ceux de la capture, dans la séquence, le QCM, la
+synthèse, la fiche et `mission_5e_C4.7.json` ; les noms suivent le logiciel (« Access Point0 », « Tablet PC0 »).
+Les six SVG sont archivés avec leur README (repris, neuf, perdu).
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Une capture de **fenêtre de réglage** (geste du logiciel, point 2) n'a pas de plan derrière elle : sa ligne de
+   `SOURCES_MEDIAS.md` dit « sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné » — R4 la lit, le
+   contrôle et le skill `reseau-packet-tracer` le disent. Raison : le point 7 parle de matérialiser la situation, que
+   seule la vue du réseau montre ; un fond derrière un menu ne dirait rien.
+2. Les fenêtres se recadrent **serré** sur ce que l'élève lit (terminal, champs remplis) et leurs valeurs se redisent en
+   HTML : au téléphone, une fenêtre de 1 100 px reste petite ; la loupe de la page l'agrandit.
+3. Le menu de Switch0 est montré **en haut seulement** : la liste complète donnerait la réponse du relevé n°1 (compter les
+   prises sur son écran), et la capture, faite câbles posés, commence à 0/4 — la légende le dit.
+4. La conclusion « le message passe toujours par le centre » n'est plus écrite sous la figure du ping : elle donnait la
+   réponse d'une question de l'activité 5 (n°348).
+5. La barre de titre de la fenêtre est rognée sur la capture de l'écran (elle portait le chemin du poste de Pascal).
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (sortie 0 ; 30 dessins en attente dans 8 pages, contre 42 dans 11),
+son banc 25/25 ; `tests_5e_C4.7_questions.mjs` 25/25 ; `tests_regle_311_5e_C4.7.mjs` 34/34 ; `controle_squelette.mjs`,
+`controle_page_ouverte.mjs` (0 en panne), `controle_medias.py`, `controle_liens.py`, `controle_mode_mission.py`,
+`audit_aeration.py --strict` : verts ; rendu Chromium à 390 et 1 280 px (aucune image cassée, aucune erreur JS,
+captures regardées). **Non exécuté** : l'ouverture du `.pkt` modifié par un autre poste que celui de Pascal.
+
+**Touché (n°302)** : thème 2 — `5e_C4.7` (séquence, QCM, synthèses élève et professeur, `Images/`, `.pkt`,
+`_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, README, manifeste, `mission_5e_C4.7.json`) ;
+transversal — `_outils/controle_reseau_packet_tracer.py` (registre, R4 expliqué), skill `reseau-packet-tracer`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `5e_C4.7`.
 
 ## 11/12/2026 — Règle d'or n°390 : la ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle (Claude, demande de Pascal)
 

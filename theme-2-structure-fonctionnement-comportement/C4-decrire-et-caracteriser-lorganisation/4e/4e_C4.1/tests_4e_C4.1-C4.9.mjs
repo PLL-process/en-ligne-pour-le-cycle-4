@@ -246,10 +246,13 @@ ok('13 b · panne 3 : le serveur du collège, sur le même réseau que la carte,
    && /n'a jamais cessé de recevoir/.test(SCEN.ok3) && !/isolée/.test(SCEN.boutons), SCEN.boutons);
 ok('13 c · la correction dit à quoi sert la passerelle : sortir du réseau, pas parler à son voisin',
    /porte de sortie/.test(SCEN.corr) && /Entre deux appareils de la même rue/.test(SCEN.corr), SCEN.corr.slice(0, 80));
-const PLAN = fs.readFileSync(path.join(ICI, 'Images', 'reseau_jardin_ip.svg'), 'utf8');
+// Depuis le 11/12/2026 (clé de voûte n°389), le plan est une capture de Packet Tracer ; ce qu'il disait en encadrés
+// se lit à côté, dans la page (.plan-reperes) : c'est là que le banc le cherche.
+const PLAN = await p.evaluate(() => [...document.querySelectorAll('#act4 .capture-pt-figure, #act4 .plan-reperes')]
+  .map(e => e.textContent).join(' '));
 ok('13 d · le plan dit la même chose : internet hors du collège, la plage DHCP de la box, « rien ne SORT du réseau »',
-   />internet</.test(PLAN) && />hors du collège</.test(PLAN) && /DHCP : elle distribue de \.20 à \.49/.test(PLAN)
-   && /mauvaise passerelle → rien ne SORT du réseau/.test(PLAN) && !/ISOLÉ/.test(PLAN));
+   /internet, hors du collège/.test(PLAN) && /\(DHCP\) de \.20 à \.49/.test(PLAN)
+   && /mauvaise passerelle → rien ne SORT du réseau/.test(PLAN) && !/ISOLÉ/.test(PLAN), PLAN.slice(0, 80));
 
 /* La remise en service (audit du 19/11/2026) : la bonne cause ne suffit plus ;
    la bonne réparation est lue dans la page (REMISE), la mauvaise prise dans les options réelles. */

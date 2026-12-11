@@ -24,6 +24,11 @@ R2  une capture mal déclarée : une image `class="capture-pt"` (ou nommée `*_p
     « © Cisco ».
 R3  le fichier suit l'image : une page de séquence (ni QCM, ni synthèse) qui montre une capture propose le fichier
     `.pkt` du réseau (lien `href="….pkt"`), et ce fichier existe.
+R4  la situation se voit (Pascal, 11/12/2026, 10 h 15 : « un arrière-plan ultra premium […] afin de matérialiser,
+    représenter la situation ») : la ligne « Capture d'écran réelle » qui déclare la capture dit son arrière-plan
+    (le mot « arrière-plan »), posé dans Packet Tracer derrière les appareils. Une capture de fenêtre de réglage (un
+    geste du logiciel, point 2 : menu de prises, IP Configuration, terminal) ne montre pas le réseau : sa ligne dit
+    « sans arrière-plan » et pourquoi (décision du 11/12/2026, vague 5e_C4.7).
 
 LE REGISTRE EN_ATTENTE
 ----------------------
@@ -46,13 +51,9 @@ C4 = "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-l
 
 # Page → nombre de dessins de réseau qu'elle porte encore. Relevé du 11/12/2026, après le pilote 5e_C4.1.
 EN_ATTENTE = {
-    # 5e_C4.7 — « Le réseau de la salle techno » (fichier 5e_reseau_local_TECHNO-C4.pkt)
-    C4 + "5e/5e_C4.7/sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html": 6,
-    C4 + "5e/5e_C4.7/qcm_5e_C4.7-C4.8_reseau_local.html": 5,
-    C4 + "5e/5e_C4.7/Synthèses/synthese_eleve_5e_C4.7-C4.8.html": 1,
-    # 4e_C4.1 — le jardin connecté (fichier 4e_jardin_TECHNO-C4.pkt)
-    C4 + "4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html": 1,
-    C4 + "4e/4e_C4.1/qcm_4e_C4.1-C4.9_jardin_connecte.html": 1,
+    # 5e_C4.7 — « Le réseau de la salle techno » : fait le 11/12/2026 (captures de 5e_reseau_local_TECHNO-C4.pkt,
+    # plan de la salle en arrière-plan ; les fenêtres de réglage déclarent « sans arrière-plan » avec leur raison)
+    # 4e_C4.1 — le jardin connecté : fait le 11/12/2026 (capture de 4e_jardin_TECHNO-C4.pkt)
     # 4e_C4.7 — « SOS serre » (fichiers 4e_serre_*.pkt)
     C4 + "4e/4e_C4.7/sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html": 11,
     C4 + "4e/4e_C4.7/qcm_4e_C4.7-C4.9_sos_serre.html": 4,
@@ -153,10 +154,14 @@ def captures(f, texte, racine):
                               "(appareils, liaisons, noms)" % nom))
         if sources is None:
             sources = declarations(os.path.dirname(f), racine)
-        if not any(nom in l and "Capture d'écran réelle" in l.replace("’", "'") and "Cisco" in l
-                   for s in sources for l in s.splitlines()):
+        lignes = [l for s in sources for l in s.splitlines()
+                  if nom in l and "Capture d'écran réelle" in l.replace("’", "'") and "Cisco" in l]
+        if not lignes:
             fautes.append((n, "R2 « %s » : aucune ligne « Capture d'écran réelle … Cisco » ne la déclare "
                               "dans un SOURCES_MEDIAS.md" % nom))
+        elif not any("arrière-plan" in l for l in lignes):
+            fautes.append((n, "R4 « %s » : sa ligne de SOURCES_MEDIAS.md ne dit pas son arrière-plan — les lieux de "
+                              "la séance, posés dans Packet Tracer derrière les appareils (n°389, point 7)" % nom))
     if n_cap and not CREDIT.search(t):
         fautes.append((0, "R2 la page montre %d capture(s) de Packet Tracer sans le crédit « © Cisco »" % n_cap))
     base = os.path.basename(f)

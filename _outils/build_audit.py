@@ -438,7 +438,7 @@ OVERLAY = {
         sequence=True, qcm=True, projet=True, synthese=True,
         evaluation=True, correction=True, situation=True, problematique=True,
         qualite="Lot « Shenzhen — la station de vélos et tout ce qui l'entoure » (08/08/2026) : "
-                "3 séances de 55 min, 3 activités + billet sans note + bilan, 2 SVG originaux "
+                "6 séances de 55 min (depuis le 10/12/2026 ; 3 à l'origine), 5 activités + billet sans note + bilan, 2 SVG originaux "
                 "lus comme des documents, QCM de 30 questions dont 4 illustrées, 2 synthèses, "
                 "fiche, matrice de 25 notions, 45 tests Playwright tous passés. PREMIER LOT DU "
                 "C2. Achève une séquence héritée qui n'était qu'un plan rédigé en HTML (7,4 ko) "
@@ -469,8 +469,8 @@ OVERLAY = {
         statut="COUVERT PAR UNE SÉQUENCE MUTUALISÉE",
         sequence=True, qcm=True, projet=False, synthese=True,
         evaluation=True, correction=True, situation=True, problematique=True,
-        qualite="Traité par la séquence Shenzhen du dossier 5e_C2.1 (séances 2 et 3 — retrouver "
-                "la décision derrière une forme, puis comparer deux stations et transposer). Les "
+        qualite="Traité par la séquence Shenzhen du dossier 5e_C2.1 (séances 5 et 6 — lire "
+                "les formes, puis comparer deux stations et transposer). Les "
                 "trois domaines travaillés sont ceux du référentiel : ergonomie, sécurité, "
                 "développement durable. "
                 "15 des 30 questions du QCM lui sont consacrées.",
