@@ -43989,6 +43989,14 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 — Thème 1 · Shenzhen (5e_C2.1) : la voix des 9 animations par scènes, prises produites, à écouter (Claude, branche `fable/theme-1/shenzhen-voix-animations`)
+
+Pascal, 11/12/2026 : « Pour les voix, tu les génères sur mon PC. Fabrique le ou opte pour une autre méthode ». Autre méthode retenue : le modèle SIWIS medium vient de la version « tts-models » de k2-fsa/sherpa-onnx sur GitHub (joignable depuis l'espace de travail, contrairement à Hugging Face) ; le PC de Pascal n'est pas touché. Rien de Piper, d'espeak ni du modèle n'entre dans le dépôt.
+- 9 animations × `voix.json` (« dit » = phrase affichée, mot pour mot ; vérifié par `voix.py --verifier`) et `animation.json` « voix » = `Audio/shenzhen_<animation>_etape` ; 57 étapes, 114 fichiers (`Audio/`, .ogg + .mp3, environ 5 Mo) ; blocs reposés par `poser.py`.
+- Mêmes réglages que les autres animations (vitesse 1,15, −16 LUFS, Opus mono 32 kb/s). Aucune prononciation corrigée à la main : à décider après l'écoute.
+- **Une prise produite n'est pas une prise validée** : `voix.json` « prises.validees » est vide ; seule l'écoute de Pascal valide.
+- Vérifié : tests du lot 157/157, `poser.py --verifier`, banc du lecteur (9 animations, 1 280 et 390 px, mouvement réduit, impression, lien direct), `controle_voix_consignes.py`. Non vu : l'écoute elle-même, le téléphone réel.
+
 ## 2026-12-10 (suite 6) — Thème 1 · Shenzhen (5e_C2.1) : la séance 1 est coupée en deux, la séquence passe à six séances (Claude, branche `fable/theme-1/shenzhen-seance1-coupee`)
 
 **Décidé (Pascal, 10/12/2026 : « 2 : Oui » ; « 1 : non »)** : la séance 1 (2 038 mots visibles, repère de 1 200) devient deux séances.
