@@ -2529,7 +2529,7 @@ body.ms details.epingle{display:none!important}
 <tr><th>Code</th><th>Je serai capable de…</th><th>Où, dans cette séquence</th></tr>
 <tr><td><b>4e_C8.1</b></td><td>Paramétrer une simulation fournie pour valider la tenue mécanique d'un matériau.</td><td>Activité 2 bis (la console de la jardinière) ; le banc de l'activité 0 y prépare</td></tr>
 <tr><td><b>4e_C8.2</b></td><td>Proposer un protocole de test pour valider la tenue mécanique d'un matériau.</td><td>Activité 2 ter (l'essai réel de la console) ; les activités 1 et 2 y préparent</td></tr>
-<tr><td><b>4e_C8.3</b></td><td>Proposer un protocole de test pour valider le comportement et les performances d'un objet technique.</td><td>Activités 2, 3 et le réinvestissement</td></tr>
+<tr><td><b>4e_C8.3</b></td><td>Proposer un protocole de test pour valider le comportement et les performances d'un objet technique.</td><td>Activités 1, 2, 3 et le réinvestissement</td></tr>
 </table>
 <div class="retenir"><b>Le verbe est « proposer un protocole »</b>, pas « tester ». Ce qu'on évalue, c'est le
 <b>résultat attendu écrit à l'avance</b> — un essai dont l'attendu est rédigé après coup ne prouve rien.
@@ -2888,7 +2888,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </section>
 
 <section class="card" id="rp-act1">
-<h2>📐 Activité 1 — Le protocole en diagramme de flux, puis en tableau (C8.1) · trace <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~20 min</span></h2>
+<h2>📐 Activité 1 — Le protocole en diagramme de flux, puis en tableau (C8.3) · trace <abbr class="sigle" title="cadre de référence des compétences numériques" tabindex="0">CRCN</abbr> 1.3 Traiter des données <span class="chrono">⏱ ~20 min</span></h2>
 <div class="exo">
 <h4 aria-level="3">1a — Remets le raisonnement de validation en ordre (représentation schématique)</h4>
 <p>Les cinq étapes sont mélangées. Donne à chacune son rang, de 1 à 5&nbsp;:</p>
@@ -2988,7 +2988,7 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 
 
 <section class="card" id="rp-act2">
-<h2>📊 Activité 2 — Analyser les résultats (C8.2) <span class="chrono">⏱ ~35 min</span></h2>
+<h2>📊 Activité 2 — Analyser les résultats (C8.3) <span class="chrono">⏱ ~35 min</span></h2>
 <div class="exo">
 <!-- ateliers-representations:debut rc-validation-4e -->
 <details class="incruste-repliee"><summary>🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu ne sais plus ce qu'est un critère, un niveau, une flexibilité</summary>
@@ -3859,7 +3859,7 @@ window.__bonnesProtocole = {"a7q1": "La simulation calcule une pièce pleine ; u
 
 <section class="card" style="text-align:center">
 <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
-<p>30 questions — paramétrer, proposer un protocole, juger comportement et performances. <b>3 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
+<p>30 questions — paramétrer, proposer un protocole, juger comportement et performances. <b>6 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
 <a class="btn" href="qcm_4e_C8_jardin-validation.html">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
 
@@ -4049,13 +4049,13 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 /* ══ Règle d'or n°30 — le tableau de bord des tâches, et la progression ══ */
 const TACHES = [
   {n:"0", libelle:"FAIRE d'abord — le banc de tests virtuel"},
-  {n:"1", libelle:"Le raisonnement de validation, en diagramme"},
-  {n:"2", libelle:"Le protocole : actions et résultats attendus"},
-  {n:"3", libelle:"Relier chaque exigence à son test (diagramme des exigences), puis juger la conformité et poser un diagnostic"},
+  {n:"1", a:"1a", libelle:"Le raisonnement de validation, en diagramme"},
+  {n:"2", a:"1b", libelle:"Le protocole : actions et résultats attendus"},
+  {n:"3", a:"2", libelle:"Relier chaque exigence à son test (diagramme des exigences), puis juger la conformité et poser un diagnostic"},
   {n:"6", a:"2 bis", libelle:"Régler la simulation : la console de la jardinière tiendra-t-elle ?"},
   {n:"7", a:"2 ter", libelle:"Proposer le protocole de l'essai réel de la console"},
-  {n:"4", libelle:"Deux améliorations, appuyées sur des essais"},
-  {n:"5", libelle:"REFAIRE — un protocole sur un nouvel objet"}
+  {n:"4", a:"3", libelle:"Deux améliorations, appuyées sur des essais"},
+  {n:"5", titre:"REFAIRE", libelle:"Un protocole sur un nouvel objet"}
 ];
 function majTaches(){
   const rs = $("tachesResume");   // la ligne du volet replié : le même compte que la liste
@@ -4064,7 +4064,7 @@ function majTaches(){
   c.innerHTML = TACHES.map(t => {
     const fait = par.s.includes(t.n);
     return '<div class="tache' + (fait ? " fait" : "") + '"><span class="coche">' +
-           (fait ? "✔" : "☐") + "</span> <b>Activité " + (t.a || t.n) + "</b> — " + t.libelle + "</div>";
+           (fait ? "✔" : "☐") + "</span> <b>" + (t.titre || "Activité " + (t.a || t.n)) + "</b> — " + t.libelle + "</div>";   // le numéro est celui du titre de l'activité, pas celui de son bouton
   }).join("");
 }
 function updateProg(){

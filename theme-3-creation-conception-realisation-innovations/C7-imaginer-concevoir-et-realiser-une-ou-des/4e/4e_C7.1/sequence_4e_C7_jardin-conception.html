@@ -2209,8 +2209,7 @@ body.ms details.epingle{display:none!important}
 <tr><td><b>4e_C7.3</b></td><td>Comparer différents matériaux pour choisir le plus adapté.</td><td>Activités 0 et 3 (banc météo puis tableau)</td></tr>
 </table>
 <div class="retenir"><b>Le verbe de C7.1 est « organiser »</b>, pas « réaliser » : ce qu'on évalue ici, c'est le
-<b>planning</b> — des tâches concrètes, une durée, un ordre. Beaucoup d'élèves sautent cette étape pour
-« passer aux choses sérieuses ». C'est l'étape sérieuse.</div>
+<b>planning</b> — des tâches concrètes, une durée, un ordre. <br>Ce n'est pas un préambule : c'est une étape du projet, et elle compte.</div>
   <p style="font-size:.9em"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>4e_C7.1</code> · <code>4e_C7.2</code> · <code>4e_C7.3</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel.</p>
 </div>
 </details>
@@ -2841,7 +2840,7 @@ impératif.</span></td></tr></tbody></table></div></div><p><button type="button"
 
 <section class="card" style="text-align:center">
 <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
-<p>30 questions — organiser, proposer une solution, comparer les matériaux. <b>3 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
+<p>30 questions — organiser, proposer une solution, comparer les matériaux. <b>10 questions illustrées</b> ; chaque proposition fausse est réfutée.</p>
 <a class="btn" href="qcm_4e_C7_jardin-conception.html">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
 
@@ -2998,18 +2997,18 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 /* ══ Règle d'or n°30 — le tableau de bord des tâches, et la progression ══ */
 const TACHES = [
   {n:"0", libelle:"FAIRE d'abord — le banc météo new-yorkais"},
-  {n:"1", libelle:"La démarche de projet en diagramme de flux"},
-  {n:"2", libelle:"Le planning : des tâches, des durées, un ordre"},
-  {n:"3", libelle:"Imaginer deux solutions, et en choisir une"},
-  {n:"4", libelle:"Comparer les matériaux — du geste au tableau"},
-  {n:"5", libelle:"REFAIRE — ajouter une fonction au FAST d'un jardin, puis la jardinière de balcon"}
+  {n:"1", a:"1a", libelle:"La démarche de projet en diagramme de flux"},
+  {n:"2", a:"1b", libelle:"Le planning : des tâches, des durées, un ordre"},
+  {n:"3", a:"2", libelle:"Imaginer deux solutions, et en choisir une"},
+  {n:"4", a:"3", libelle:"Comparer les matériaux — du geste au tableau"},
+  {n:"5", titre:"REFAIRE", libelle:"Ajouter une fonction au FAST d'un jardin, puis la jardinière de balcon"}
 ];
 function majTaches(){
   const c = $("tachesBandeau"); if(!c) return;
   c.innerHTML = TACHES.map(t => {
     const fait = par.s.includes(t.n);
     return '<div class="tache' + (fait ? " fait" : "") + '"><span class="coche">' +
-           (fait ? "✔" : "☐") + "</span> <b>Activité " + t.n + "</b> — " + t.libelle + "</div>";
+           (fait ? "✔" : "☐") + "</span> <b>" + (t.titre || "Activité " + (t.a || t.n)) + "</b> — " + t.libelle + "</div>";   // le numéro est celui du titre de l'activité, pas celui de son bouton
   }).join("");
 }
 function updateProg(){
