@@ -224,3 +224,8 @@ Exécuté :
 - Reste : les deux exercices d'algorigramme gardent leurs listes déroulantes (n°300) — la session « FAST et
   algorigrammes dans le schéma » reprend ces exercices (n°385, n°386) ; la piqûre de rappel du cahier des charges
   (activité 7) part dans un lot à part, par l'outil des rappels intégrés (`donnees_rappel_cdc.py`).
+- **Piqûre de rappel du cahier des charges (11/12/2026, lot transversal).** Posée repliée juste avant l'activité 7 par
+  `incrustations.py` (entrée `capteur-confort-3e` de `donnees_rappel_cdc.py`) : une ligne du cahier des charges de la
+  fixation de la sirène, cinq menus à pièges. `banc_rappels_cdc.py` : 321 / 321 ; `tests_3e_C7.mjs` : **107 / 107**
+  (un test neuf : rappel posé, replié, avant l'activité 7, cinq menus). Le même passage remet le bloc FAST incrusté au
+  dernier état du générateur (la note « Ces exercices viennent de l'atelier… » passe dans le volet replié).

@@ -703,6 +703,37 @@ RAPPELS = [
                         vague="Assez petit"),
                    dict(bonne="f0", cit="Le support en haut du mât est fait pour ces dimensions : pas un millimètre de plus")),
          ]),
+    dict(id="capteur-confort-3e", niveau="3e",
+         # audit du 10/12/2026 (C22) : l'activité 7 compare les croquis « avec le cahier des charges » de la sirène
+         replie="🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu "
+                "ne sais plus ce qu'est un critère, un niveau, une flexibilité",
+         sequence=C7 + "3e/3e_C7.1/sequence_3e_C7_capteur-confort-ny.html",
+         avant='<section class="card" id="activite-7">\n<h2>✏️ Activité 7', balise="h2", balise_exo="h3",
+         titre="Une ligne du cahier des charges de la sirène",
+         objet="la fixation de la sirène", client="la mairie",
+         pourquoi="Pour choisir entre tes croquis, tu les compares au <b>cahier des charges</b>, ligne par ligne. Avant, trois "
+                  "minutes pour retrouver ce que dit chaque case d'une de ses lignes.",
+         lignes=[
+             ligne("Ligne 1, le vent du cyclone", "La tenue au vent", "fc", "le vent du cyclone",
+                   dict(bon="Tenir la sirène sur le poteau par vent de cyclone",
+                        nom=("Tenue de la sirène au vent", "Tenue", "tenir"),
+                        sujet=("La sirène tient sur son poteau", "la sirène"),
+                        solution=("Un collier serré autour du poteau", "le collier est un moyen choisi pour tenir, pas ce "
+                                                                       "que la fixation doit faire")),
+                   dict(bon="Vitesse des rafales que la fixation supporte, en kilomètres par heure",
+                        pourquoi="on mesure la rafale la plus forte que la fixation encaisse sans bouger",
+                        niveau="Jusqu'à 250 km/h",
+                        solution=("Deux boulons en acier galvanisé", "ce sont des pièces choisies pour fixer : un moyen"),
+                        autre=("Masse de la sirène, en kilogrammes", "La masse est une donnée de la sirène ; elle ne dit pas "
+                                                                     "si la fixation tient au vent.")),
+                   dict(bon="Rafales de 250 km/h au moins",
+                        sans_unite=("Rafales de 250 au moins", "250 quoi ? Des kilomètres par heure, des mètres par seconde ?"),
+                        unite=("Rafales de 250 m/s au moins", "250 mètres par seconde, c'est 900 km/h : l'unité change tout le "
+                                                             "niveau. La mairie parle en kilomètres par heure."),
+                        vague="Des rafales très fortes"),
+                   dict(bonne="f0", cit="Une sirène qui tombe du poteau en plein cyclone, c'est l'alerte qui se tait",
+                        securite=True)),
+         ]),
     dict(id="mat-simulation-3e", niveau="3e",
          # révision du 15/11/2026 (la charge de lecture de la séance 3, 1 825 mots) : le rappel ne sert qu'à qui a oublié
          replie="🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu "
