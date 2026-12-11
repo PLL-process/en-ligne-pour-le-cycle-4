@@ -528,11 +528,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      page. Mesuré le 14/11/2026 ; retirées.) */
   /* « Je me positionne » en pastilles : les pastilles sont des boutons, que la fiche retire ; sur la feuille, des cases
      (la pastille choisie à l'écran est déjà cochée) */
-  html body .ae-row::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
-  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ pas encore    ☒ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ pas encore    ☐ avec aide    ☒ seul·e    ☐ je peux l\'expliquer'}
-  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☒ je peux l\'expliquer'}
+  html body .ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
+  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
 }
 </style>
 <script>
@@ -3758,7 +3758,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
     </details>
   </div>
   <div class="auto-eval">
-    <p><b>🚦 Je me positionne</b> (🔴 pas encore · 🟡 avec aide · 🟢 seul·e · ⭐ je peux l'expliquer) :</p>
+    <p><b>🚦 Je me positionne.</b> <br>Les quatre niveaux sont ceux du livret scolaire : <br>🔴 maîtrise insuffisante · 🟡 maîtrise fragile · 🟢 maîtrise satisfaisante · ⭐ très bonne maîtrise. <br>Aucun n'est une note.</p>
     <div class="ae-row"><span>📦 Je sais suivre les variables d'un programme avec une table de suivi</span><span class="ae-btns" data-k="VAR"></span></div>
     <div class="ae-row"><span>🏷 Je reconnais les types et je prédis ce que fait + selon les guillemets</span><span class="ae-btns" data-k="TYP"></span></div>
     <div class="ae-row"><span>🔎 Je sais chasser un bug méthodiquement (types, virgule, opération impossible)</span><span class="ae-btns" data-k="PRG"></span></div>
@@ -3773,7 +3773,7 @@ print("Canicule :", fahrenheit_vers_celsius(98), "°C")
 
 <section class="card" id="entrainement">
   <h2>🧠 Prêt·e à t'entraîner ?</h2>
-  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>3 illustrées</b>), réparties en
+  <p>Le <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> de l'atelier t'attend : <b>30 questions</b> (dont <b>6 illustrées</b>), réparties en
   4 familles — variables, types, lecture de programme, mise au point. <br>Corrections détaillées,
   réfutation de chaque piège, sauvegarde automatique : le meilleur thermomètre avant l'évaluation.</p>
   <a class="btn qcm" href="qcm_3e_C9.1_variables_types_systemes.html">🧠 M'entraîner avec le QCM (30 questions)</a>
@@ -3854,7 +3854,7 @@ function appliqueSeance(idPanneau){
 /* ── auto-éval 🔴🟡🟢⭐ ── */
 document.querySelectorAll(".ae-btns").forEach(w => {
   w.setAttribute("role", "group"); w.setAttribute("aria-label", "Je me positionne : " + ((w.previousElementSibling || {}).textContent || "").trim());
-  [["🔴","pas encore"],["🟡","avec aide"],["🟢","seul·e"],["⭐","je peux l'expliquer"]].forEach(([e, mot]) => {
+  [["🔴","insuffisante"],["🟡","fragile"],["🟢","satisfaisante"],["⭐","très bonne"]].forEach(([e, mot]) => {   // les quatre niveaux du livret scolaire (audit du 10/12/2026)
     const b = document.createElement("button"); b.type="button"; b.className="ae-b"; b.dataset.v = e; b.setAttribute("aria-pressed", "false");
     b.textContent = e + " "; const m = document.createElement("span"); m.className = "ae-mot"; m.textContent = mot; b.appendChild(m);
     b.addEventListener("click", () => {w.querySelectorAll(".ae-b").forEach(x => { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); }); b.classList.add("sel"); b.setAttribute("aria-pressed", "true"); save();});
