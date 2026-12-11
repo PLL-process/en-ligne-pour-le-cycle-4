@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol, au clavier, au toucher.
+"""Règles d'or n°388 et n°390 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol, au clavier,
+au toucher ; et la ligne des compétences s'affiche au premier écran de chaque page.
 
     python3 _outils/controle_infobulle_competences.py [racine]
 
 Pour chaque page qui porte une étiquette `badge code` d'un code connu :
   · elle porte le bloc de `_outils/infobulle_competences/` À JOUR (identique à ce que poser.py écrirait) ;
   · aucune étiquette ne garde un `title` seul : il ne s'affiche pas au doigt, ni sur Chrome de tablette.
+Pour chaque page qui porte une ligne `<div class="badges">` avec un code (n°390, `infobulle_competences/premier_ecran.py`) :
+  · une étiquette `badge code` par code (« 4e_C7.1 · C7.2 », « 5e_C9.1 → C9.3 » n'ont pas de bulle) ;
+  · dans une page à volet d'ouverture (#ouverture, n°311), la ligne est le premier bloc du volet.
 Sortie 1 : une page sans bloc, avec un bloc périmé, ou une étiquette dont le code n'a pas de données.
 Sortie 2 : aucune étiquette lue (règle n°299 : un contrôle qui n'a rien vérifié est en panne, pas vert).
 Les pages de `en_attente.json` (réservées par une autre session) sont comptées à part, jamais cachées.
@@ -19,6 +23,7 @@ import sys
 ICI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI / "infobulle_competences"))
 import poser as P  # noqa: E402
+import premier_ecran as PE  # noqa: E402
 
 
 def controler(racine):
@@ -32,10 +37,14 @@ def controler(racine):
         if any(x in p.parts for x in P.EXCLUS):
             continue
         t = p.read_text(encoding="utf-8", errors="replace")
+        rel = str(p.relative_to(racine))
+        n390 = PE.defauts(t)
+        if n390:
+            (attente if any(rel.startswith(x) for x in att) else err).extend(
+                "✘ %s : n°390 — %s" % (rel, d) for d in n390)
         codes = P.codes_de(re.sub(P._BLOC, "", t))
         if not codes:
             continue
-        rel = str(p.relative_to(racine))
         etiquettes += len(codes)
         inconnus = [c for c in codes if not P.donnees(c)]
         if inconnus:
@@ -66,7 +75,8 @@ def main(argv):
         print("… en attente (page réservée par une autre session) : %s" % a)
     print("%d page(s) à jour · %d en attente · %d en défaut" % (ok, len(attente), len(err)))
     if not err:
-        print("✅ n°388 : toute étiquette de compétence se lit en toutes lettres" + (" (sauf les pages en attente)" if attente else ""))
+        print("✅ n°388 et n°390 : toute étiquette de compétence se lit en toutes lettres, et la ligne est au premier écran"
+              + (" (sauf les pages en attente)" if attente else ""))
     return 1 if err else 0
 
 

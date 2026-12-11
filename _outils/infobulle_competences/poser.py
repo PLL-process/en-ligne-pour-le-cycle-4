@@ -25,7 +25,8 @@ DEBUT = ("<!-- infobulle-competences %s : début — infobulle des étiquettes d
          "_outils/infobulle_competences/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION)
 FIN = "<!-- infobulle-competences %s : fin -->" % VERSION
 _BLOC = re.compile(r"<!-- infobulle-competences [^ ]+ : début.*?<!-- infobulle-competences [^ ]+ : fin -->\n?", re.S)
-_ETQ = re.compile(r'<[a-zA-Z0-9]+[^>]*\bclass="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"[^>]*>\s*([345]e_C\d\.\d+)\s*<')
+# une précision entre parenthèses peut suivre le code : « 3e_C4.2 (appui) », « 4e_C2.2 (rappel, séance 4) » (n°390)
+_ETQ = re.compile(r'<[a-zA-Z0-9]+[^>]*\bclass="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"[^>]*>\s*([345]e_C\d\.\d+)(?: \([^()<]*\))?\s*<')
 EXCLUS = ("_archive-anciennes-versions", "node_modules", ".git", "_generation")
 
 

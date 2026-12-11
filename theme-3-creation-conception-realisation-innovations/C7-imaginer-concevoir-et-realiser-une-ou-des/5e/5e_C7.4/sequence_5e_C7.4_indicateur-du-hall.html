@@ -1326,7 +1326,11 @@ function construire(P){
     vider();
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
-  if (E.length && !E.some(function(e){ return e.ouverture; })) E[0].ouverture = true;       // la situation de départ s'ouvre au premier écran
+  /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
+     premier écran, et l'ouverture (« 🎯 Avant de commencer », la ligne des compétences) ne venait qu'au deuxième — neuf
+     séquences des 3e et 4e, mesuré le 11/12/2026 (Pascal : « Partout elles doivent être impérativement à la première page »,
+     règle d'or n°390). L'ouverture ne s'affiche qu'une fois : sur le premier écran, au-dessus de son contenu. */
+  if (E.length && !E[0].ouverture){ E.forEach(function(e){ e.ouverture = false; }); E[0].ouverture = true; }
   /* L'éditeur Python reste sous les yeux (Pascal, 17/11/2026 : « on dit que l'éditeur Python est intégré à
      l'activité, mais je ne le vois pas »). Une activité « prédire → tester → reporter » pose ses prédictions sans
      l'éditeur (on prédit avant d'essayer), puis l'éditeur arrive avec la première question qui le lit… et
@@ -1631,6 +1635,13 @@ function montrer(haut){
      TP à phases, posée sous la barre), elle passerait sous la barre collée en haut — on part de la barre (26/11/2026) */
   if (debut && tete && !(debut.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING)) debut = null;
   var cible = (s.ouverture && debut) ? debut : ancre;
+  /* la ligne des compétences (règle d'or n°390, 11/12/2026) : le premier écran de la page la montre. Dans une page à
+     volet, elle est la tête de l'ouverture ; dans une page sans volet (QCM, TP, pages engendrées de 3e_C9.2), elle est
+     au-dessus de la carte « Avant de commencer » ou de la tête de la mission, qui la faisaient défiler hors de l'écran.
+     Au premier écran de la première séance, on part d'elle quand elle précède la cible (et la barre collée en haut). */
+  var ligne = $(".badges");
+  if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2772,7 +2783,7 @@ body.ms details.epingle{display:none!important}
 #infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
 @media print{#infobulle-comp{display:none!important}}
 </style>
-<script type="application/json" id="infobulle-comp-donnees">{"5e_C7.4":{"k":{"e":"Le choix d’une source d’énergie","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les différentes formes d’énergie : électrique, cinétique, thermique, lumineuse ;","Les conversions d’énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin."]},"t":"Choisir une source d’énergie parmi plusieurs proposées et une forme d’énergie possible.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
+<script type="application/json" id="infobulle-comp-donnees">{"5e_C3.1":{"k":{"e":"Le choix d’un OST dans un contexte de développement durable","l":"Connaissances","c":["Les composantes d’une notice et d’une documentation technique et leur organisation ;","L’indice énergétique et l’indice de réparabilité ;","Les impacts environnementaux (indicateurs : air, eau, sol et santé) ;","Les piliers du développement durable et les différentes étapes du cycle de vie d’un OST ;","Les critères de choix : la qualité, l’efficacité énergétique, la durabilité, la recyclabilité."]},"t":"Repérer pour un OST les matériaux, les sources et les formes d’énergies, le traitement de l’information.","n":"5e","p":"C3","pt":"Caractériser et choisir un objet ou un système technique selon différents critères","th":1,"s":[["D2","Les méthodes et outils pour apprendre"],["D4","Les systèmes naturels et les systèmes techniques"]]},"5e_C7.4":{"k":{"e":"Le choix d’une source d’énergie","l":"Connaissances des deux autres thèmes à remobiliser","c":["Les différentes formes d’énergie : électrique, cinétique, thermique, lumineuse ;","Les conversions d’énergie des constituants suivants : moteur électrique, lampe, radiateur, génératrice, vérin."]},"t":"Choisir une source d’énergie parmi plusieurs proposées et une forme d’énergie possible.","n":"5e","p":"C7","pt":"Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin, à des exigences (de développement durable, par exemple) ou à la nécessité d’améliorations dans une démarche de créativité","th":3,"s":[["D3","La formation de la personne et du citoyen"],["D4","Les systèmes naturels et les systèmes techniques"],["D5","Les représentations du monde et l'activité humaine"]]}}</script>
 <script>
 /* Infobulle des compétences — source unique : _outils/infobulle_competences/infobulle.js (posée par poser.py).
    Règle d'or n°388 : une étiquette de compétence (5e_C4.1…) se lit en toutes lettres au survol (souris), au focus
@@ -2784,7 +2795,7 @@ body.ms details.epingle{display:none!important}
   var src = document.getElementById("infobulle-comp-donnees");
   var DONNEES = {};
   try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
-  var CODE = /^[345]e_C\d\.\d+$/;
+  var CODE = /^([345]e_C\d\.\d+)(?: \([^()]*\))?$/;   // « 3e_C4.2 (appui) » : la précision suit le code (n°390)
   var pop = null, ouvert = null, epingle = null, delai = null;
 
   function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
@@ -2841,8 +2852,8 @@ body.ms details.epingle{display:none!important}
   }
 
   function brancher(b){
-    var code = (b.textContent || "").replace(/\s+/g, " ").trim();
-    if (!CODE.test(code) || !DONNEES[code] || b.hasAttribute("data-comp")) return;
+    var mc = CODE.exec((b.textContent || "").replace(/\s+/g, " ").trim()), code = mc && mc[1];
+    if (!code || !DONNEES[code] || b.hasAttribute("data-comp")) return;
     var titre = b.getAttribute("title") || "", m = /^Programme 2024 — \S+ : (.+)$/.exec(titre);
     b.setAttribute("data-comp", code);
     if (m) b.setAttribute("data-comp-texte", m[1]);

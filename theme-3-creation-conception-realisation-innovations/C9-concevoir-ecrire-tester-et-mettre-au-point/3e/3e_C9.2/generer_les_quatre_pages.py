@@ -75,6 +75,10 @@ LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(L
 # pages écrites à la main ; une régénération ne l'efface pas (n°283)
 _spec_ep = _iu_lis.spec_from_file_location("poser_epingle", _racine / "_outils" / "epingle_contexte" / "poser.py")
 EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)
+# la bulle des compétences (n°388, 11/12/2026), source unique `_outils/infobulle_competences/` : posée ici, une
+# régénération ne l'efface pas (n°283) — les quatre pages n'ont pas de </head> : le poseur la place avant <body>
+_spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", _racine / "_outils" / "infobulle_competences" / "poser.py")
+INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 # Les sigles (n°44, décision de Pascal du 22/11/2026) : chaque page s'explique elle-même, QCM en clair, les autres en
 # infobulle ; posé ici, une régénération ne l'efface pas (n°283)
 sys.path.append(str(_racine / "_outils"))
@@ -450,5 +454,6 @@ for p in PAGES:
     page = poser_n364(page)         # n°364, ce qui défile est caché (22/11/2026)
     page = infobuller(page)         # n°44, chaque sigle s'explique (22/11/2026)
     page = EPINGLE.poser(page)      # n°375, le contexte épinglé pendant les questions (28/11/2026)
+    page = INFOBULLE.poser(page)    # n°388, chaque étiquette de compétence ouvre sa bulle (11/12/2026)
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")
