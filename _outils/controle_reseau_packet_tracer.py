@@ -50,9 +50,7 @@ EN_ATTENTE = {
     C4 + "5e/5e_C4.7/sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html": 6,
     C4 + "5e/5e_C4.7/qcm_5e_C4.7-C4.8_reseau_local.html": 5,
     C4 + "5e/5e_C4.7/Synthèses/synthese_eleve_5e_C4.7-C4.8.html": 1,
-    # 4e_C4.1 — le jardin connecté (fichier 4e_jardin_TECHNO-C4.pkt)
-    C4 + "4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html": 1,
-    C4 + "4e/4e_C4.1/qcm_4e_C4.1-C4.9_jardin_connecte.html": 1,
+    # 4e_C4.1 — le jardin connecté : fait le 11/12/2026 (capture de 4e_jardin_TECHNO-C4.pkt)
     # 4e_C4.7 — « SOS serre » (fichiers 4e_serre_*.pkt)
     C4 + "4e/4e_C4.7/sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html": 11,
     C4 + "4e/4e_C4.7/qcm_4e_C4.7-C4.9_sos_serre.html": 4,

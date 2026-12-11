@@ -234,6 +234,14 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   .s3d-note{margin:8px 0 0;font-size:.9em;color:var(--sub)}
   @media (max-width:560px){.s3d{padding:12px 10px}.s3d-liste{columns:1}}
   @media print{.s3d{display:none!important}}   /* à l'impression : le schéma des deux chaînes suffit */
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.capture-pt-figure img.capture-pt{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
+.capture-pt-figure .agrandir a{color:var(--hl,#61dafb)}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.plan-reperes{display:grid;grid-template-columns:1fr;gap:.4rem;margin:.4rem 0 .8rem;font-size:.95rem}
+@media(min-width:800px){.plan-reperes{grid-template-columns:repeat(3,1fr)}}
+.plan-reperes p{margin:0;padding:.5rem .7rem;border:1px solid var(--border);border-radius:10px}
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -3422,10 +3430,17 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 3 pannes diagnostiquées et réparées + la carte du bac 2 paramétrée, validée par un ping + 4 réponses.</div>
       <div><b>Ressources :</b> le plan du réseau ci-dessous.</div>
     </div></details>
-    <figure class="figure">
-      <object data="Images/reseau_jardin_ip.svg" type="image/svg+xml" aria-label="Le réseau local du jardin connecté avec ses adresses IP" style="width:100%"></object>
+    <figure class="figure capture-pt-figure">
+      <img class="capture-pt" src="Images/reseau_jardin_packet_tracer.png" width="1031" height="910" alt="Le réseau du jardin dans Packet Tracer. En haut, la Box-Collège (192.168.1.1, la passerelle) reliée par un câble au Serveur-Collège (192.168.1.10) et par un autre câble à la Borne-Cour, au centre. La borne relie sans fil (traits en zigzag) la Carte-Jardin (192.168.1.50, adresse fixe) et la Tablette-Classe (192.168.1.23, adresse DHCP).">
       <figcaption>Chaque appareil a son adresse. La carte du jardin est en IP FIXE : toujours joignable au même « numéro de maison ».</figcaption>
+      <p class="agrandir"><a href="Images/reseau_jardin_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a></p>
+      <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
     </figure>
+    <div class="plan-reperes">
+      <p><b>La box, 192.168.1.1, est la PASSERELLE</b> : la porte de sortie vers internet, hors du collège.<br>Elle distribue les adresses automatiques (DHCP) de .20 à .49.</p>
+      <p><b>Pour communiquer, un appareil doit :</b><br>1. être DANS LA PORTÉE du wifi (ou câblé) ;<br>2. avoir une adresse IP UNIQUE sur le réseau ;<br>3. pour SORTIR du réseau, connaître la PASSERELLE 192.168.1.1.</p>
+      <p><b>Les 3 pannes classiques :</b><br>même IP sur 2 appareils → CONFLIT d'adresses ;<br>mauvaise passerelle → rien ne SORT du réseau ;<br>hors de portée du wifi → plus AUCUN signal.</p>
+    </div>
     <div class="pt-jardin" style="margin:10px 0;padding:10px 14px;border:1px dashed var(--border);border-radius:10px">
       <p style="margin:0 0 6px"><b>🖧 Le même réseau, dans Packet Tracer</b> (si le logiciel est installé sur ton poste) : <a href="4e_jardin_TECHNO-C4.pkt" download>📥 4e_jardin_TECHNO-C4.pkt</a></p>
       <ol style="margin:0 0 4px 1.2em;font-size:.95em">
