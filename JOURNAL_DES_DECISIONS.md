@@ -44427,3 +44427,50 @@ manifeste, `_generation/reseau_packet_tracer/`) ; transversal — `_outils/resea
 `_outils/controle_reseau_packet_tracer.py` (R4, registre : 4e_C4.1 retiré) et son banc, skills `reseau-packet-tracer` et
 `cadrage-cles-de-voute`, `_outils/METHODE.md`, `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `4e_C4.1` ;
 ce journal (ligne n°389 du registre complétée).
+
+## 2026-12-11 (suite 6) — n°389, vague 2 (`5e_C4.7`, le réseau de la salle techno) : neuf vraies captures sur le plan de la salle (Claude, branche `fable/packet-tracer-5e-c47`)
+
+**Sur le poste de Pascal** (Pascal, 11 h : « non dsl c est toi qui place les obj ») : `5e_reseau_local_TECHNO-C4.pkt`
+ouvert, une note d'adresse par appareil, le plan de la salle de techno en arrière-plan (Canva, illustration isométrique
+de la salle : établis et tabourets, baie réseau murale, coin détente ; voilée et nommée POSTES DE TRAVAIL, BAIE RÉSEAU,
+COIN SANS FIL), PC0 et PC1 sur les établis, Switch0 dans la baie, le point d'accès dessous, le portable sur la table
+ronde, la tablette sur le canapé, le smartphone sur les coussins. Puis les gestes de la séance capturés un par un : la
+fenêtre entière, les deux menus de prises (un PC2 posé pour ouvrir le menu d'un PC libre, puis supprimé), le SSID de la
+borne, le module WPC300N du portable, IP Configuration de PC0, les deux pings, l'enveloppe du mode Simulation sur Switch0.
+
+**Un défaut trouvé et corrigé dans le `.pkt`** : le portable, la tablette et le smartphone n'avaient **aucune adresse**
+sur leur interface Wireless0 (le fichier du 05/08 ; le ping vers .50 échouait). Les adresses .30, .40, .50 sont posées ;
+les deux pings répondent (câble : 96 ms puis < 1 ms ; WiFi : 133, 23, 23, 5 ms).
+
+**Dans les pages.** Séquence : les six figures reconstituées remplacées par neuf captures (`img.capture-pt`, crédit
+« © Cisco Systems, Inc. » sous chacune) ; ce que les dessins écrivaient se lit à côté, en HTML (`.pt-reperes` : les quatre
+zones de l'écran, le geste du câble et les triangles, la rue 192.168.10 et la table d'adressage, les temps lus) ; le
+`.pkt` du technicien proposé sous la correction de la conception (« à ouvrir APRÈS avoir construit le tien »). QCM : les
+cinq images remplacées, le crédit lu par la légende (`Q.img.credit`, comme en 5e_C4.1). Synthèse élève : l'objet. Les
+temps de ping « 57 à 260 ms » (05/08) deviennent « 5 à 133 ms », ceux de la capture, dans la séquence, le QCM, la
+synthèse, la fiche et `mission_5e_C4.7.json` ; les noms suivent le logiciel (« Access Point0 », « Tablet PC0 »).
+Les six SVG sont archivés avec leur README (repris, neuf, perdu).
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Une capture de **fenêtre de réglage** (geste du logiciel, point 2) n'a pas de plan derrière elle : sa ligne de
+   `SOURCES_MEDIAS.md` dit « sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné » — R4 la lit, le
+   contrôle et le skill `reseau-packet-tracer` le disent. Raison : le point 7 parle de matérialiser la situation, que
+   seule la vue du réseau montre ; un fond derrière un menu ne dirait rien.
+2. Les fenêtres se recadrent **serré** sur ce que l'élève lit (terminal, champs remplis) et leurs valeurs se redisent en
+   HTML : au téléphone, une fenêtre de 1 100 px reste petite ; la loupe de la page l'agrandit.
+3. Le menu de Switch0 est montré **en haut seulement** : la liste complète donnerait la réponse du relevé n°1 (compter les
+   prises sur son écran), et la capture, faite câbles posés, commence à 0/4 — la légende le dit.
+4. La conclusion « le message passe toujours par le centre » n'est plus écrite sous la figure du ping : elle donnait la
+   réponse d'une question de l'activité 5 (n°348).
+5. La barre de titre de la fenêtre est rognée sur la capture de l'écran (elle portait le chemin du poste de Pascal).
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (sortie 0 ; 30 dessins en attente dans 8 pages, contre 42 dans 11),
+son banc 25/25 ; `tests_5e_C4.7_questions.mjs` 25/25 ; `tests_regle_311_5e_C4.7.mjs` 34/34 ; `controle_squelette.mjs`,
+`controle_page_ouverte.mjs` (0 en panne), `controle_medias.py`, `controle_liens.py`, `controle_mode_mission.py`,
+`audit_aeration.py --strict` : verts ; rendu Chromium à 390 et 1 280 px (aucune image cassée, aucune erreur JS,
+captures regardées). **Non exécuté** : l'ouverture du `.pkt` modifié par un autre poste que celui de Pascal.
+
+**Touché (n°302)** : thème 2 — `5e_C4.7` (séquence, QCM, synthèses élève et professeur, `Images/`, `.pkt`,
+`_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, README, manifeste, `mission_5e_C4.7.json`) ;
+transversal — `_outils/controle_reseau_packet_tracer.py` (registre, R4 expliqué), skill `reseau-packet-tracer`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de `5e_C4.7`.

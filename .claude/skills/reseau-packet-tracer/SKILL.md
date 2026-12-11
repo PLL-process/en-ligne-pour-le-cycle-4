@@ -43,6 +43,11 @@ dit les gestes. Contrôle : `python3 _outils/controle_reseau_packet_tracer.py` ;
    l'ouvre retrouve le plan. L'image de fond se garde dans `_generation/reseau_packet_tracer/` de la séquence, avec sa
    ligne de `SOURCES_MEDIAS.md` (générée avec Canva, licence de contenu Canva) ; la ligne de chaque capture dit son
    « arrière-plan » (contrôle R4) et le crédit de la page ajoute « plan du collège : illustration générée avec Canva ».
+   Une **fenêtre de réglage** (point 2 : menu de prises, SSID, IP Configuration, terminal du ping) ne montre pas le
+   réseau : pas de plan derrière elle ; sa ligne de `SOURCES_MEDIAS.md` dit « sans arrière-plan : fenêtre de réglage
+   du logiciel, pas le réseau dessiné » (décision du 11/12/2026, vague 5e_C4.7). Elle se recadre **serré** sur ce que
+   l'élève lit (le texte du terminal, les champs remplis), pour rester lisible au téléphone, et les valeurs qu'elle
+   porte se redisent à côté, en HTML (`.pt-reperes`).
 
 ## Fabriquer l'arrière-plan
 
