@@ -1,0 +1,56 @@
+/* recherche.css — la recherche de l'index (audit Copilot du 11/12/2026, EPIC-01). Couleurs : la palette commune
+   (règle d'or n°381, _outils/jetons/palette.json) ; niveaux : les pastilles de l'index (5e vert, 4e bleu, 3e orange). */
+.rch{max-width:1080px;margin:0 auto 30px;background:var(--panel,#0d2347);border:1px solid var(--border,#274a8a);border-radius:16px;padding:16px 22px}
+.rch h2{margin:0 0 10px;color:var(--title,#81aaff);font-size:1.15em}
+.rch-label{display:block;font-weight:600;margin:0 0 6px;color:var(--text,#e4eaf5)}
+.rch-ex{font-weight:400;color:var(--sub,#9bbefc);font-size:.9em}
+.rch-champ{display:flex;gap:8px;align-items:stretch}
+.rch-champ input{flex:1;min-width:0;min-height:46px;font:inherit;font-size:16px;padding:8px 14px;border-radius:12px;border:2px solid var(--input-bd,#2e5d9f);background:var(--input-bg,#173666);color:var(--text,#e4eaf5)}
+.rch-champ input::placeholder{color:var(--sub,#9bbefc)}
+.rch-champ input:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.rch button,.rch select{font:inherit}
+.rch-effacer,.rch-plus,.rch-sugg-mot{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);color:var(--text,#e4eaf5);cursor:pointer}
+.rch-effacer:hover,.rch-plus:hover,.rch-sugg-mot:hover{background:var(--btn-h,#2966b1)}
+.rch-effacer:focus-visible,.rch-plus:focus-visible,.rch-sugg-mot:focus-visible,.rch select:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.rch-aide{margin:6px 0 10px;color:var(--sub,#9bbefc);font-size:.85em}
+.rch-filtres{display:flex;flex-wrap:wrap;gap:10px 16px}
+.rch-filtres label{display:flex;flex-direction:column;gap:4px;font-size:.85em;color:var(--sub,#9bbefc);min-width:0}
+.rch-filtres select{min-height:44px;max-width:100%;padding:6px 10px;border-radius:10px;border:1px solid var(--border,#274a8a);background:var(--panel2,#0a1b3d);color:var(--text,#e4eaf5)}
+.rch-filtres label{flex:0 1 auto}
+.rch-filtres .rch-f-comp{flex:1 1 300px;max-width:560px}
+.rch-f-comp select{width:100%}
+.rch-champ input::-webkit-search-cancel-button{display:none}
+.rch-sugg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.rch-sugg:empty{display:none}
+.rch-sugg-titre{color:var(--sub,#9bbefc);font-size:.88em}
+.rch-sugg-mot{min-height:36px;padding:4px 12px;border-radius:999px;font-size:.9em}
+.rch-statut{margin:12px 0 6px;font-weight:600;color:var(--text,#e4eaf5)}
+.rch-statut:empty{display:none}
+.rch-def:empty{display:none}
+.rch-carte-def{background:var(--panel2,#0a1b3d);border:1px solid var(--head,#c68ef2);border-radius:12px;padding:10px 14px;margin:8px 0}
+.rch-carte-def p{margin:4px 0}
+.rch-def-mot{color:var(--head,#c68ef2)}
+.rch-def-texte{line-height:1.5}
+.rch-def-lien{font-size:.88em;color:var(--sub,#9bbefc)}
+.rch-res{list-style:none;margin:0;padding:0}
+.rch-item{padding:10px 0;border-bottom:1px dashed rgba(39,74,138,.7)}
+.rch-item:last-child{border-bottom:none}
+.rch-titre{display:inline-block;font-weight:600;color:var(--hl,#61dafb);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;padding:3px 0}
+.rch-titre:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px;border-radius:4px}
+.rch-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0;font-size:.8em}
+.rch-pill{display:inline-block;padding:1px 9px;border-radius:999px;background:rgba(39,74,138,.45);color:var(--text,#e4eaf5);white-space:nowrap}
+.rch-n5{color:#8fd18f;font-weight:700}
+.rch-n4{color:#7db3f0;font-weight:700}
+.rch-n3{color:#f0a878;font-weight:700}
+.rch-code{cursor:help}
+.rch-type{color:var(--sub,#9bbefc)}
+.rch-extrait{margin:5px 0 0;font-size:.86em;color:#c9d6ee;line-height:1.45;overflow-wrap:anywhere}
+.rch-discret{color:var(--sub,#9bbefc);font-style:italic}
+.rch mark{background:rgba(255,214,107,.28);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--warn,#ffd66b)}
+.rch-plus-zone{margin:10px 0 0;text-align:center}
+@media(max-width:680px){
+  .rch{padding:14px 12px}
+  .rch-filtres{flex-direction:column}
+  .rch-filtres label,.rch-filtres select,.rch-filtres .rch-f-comp{width:100%;max-width:100%}
+}
+@media print{.rch{display:none}}

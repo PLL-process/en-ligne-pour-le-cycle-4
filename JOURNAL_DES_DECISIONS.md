@@ -44563,3 +44563,51 @@ poste que celui de Pascal.
 `_generation/reseau_packet_tracer/`, `SOURCES_MEDIAS.md`, fiche, manifeste) ; transversal —
 `_outils/controle_reseau_packet_tracer.py` (registre), `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, l'archive de
 `3e_C4.8`.
+
+## 11/12/2026 — Audit Copilot « backlog technique », EPIC-01 : la recherche de l'index et le catalogue des ressources (Claude, branche `fable/recherche-catalogue`)
+
+**Demande.** Pascal a joint l'audit de Copilot « Audit approfondi et backlog technique — Cycle 4 » (quatre chantiers :
+recherche pédagogique globale, cartographie des compétences, tableau de bord qualité, parcours personnalisés ; un
+prototype de moteur et un `index.json`) et a tranché : « tout devra être fait ». Copilot le dit lui-même : il n'avait
+pas accès au dépôt. Chaque point a donc été vérifié dans le dépôt avant d'être construit (skill
+`relire-un-audit-externe`) : **la recherche manquait vraiment** (1 404 liens dans l'index, aucun champ ; Pascal le
+disait le 08/11 : « j'ai toujours du mal à les retrouver ») ; la navigation par compétences et la couverture existaient
+(l'index est rangé par repère, `audit_couverture.csv` couvre les 114) ; les parcours personnalisés n'existaient pas.
+Quatre lots, dans l'ordre du backlog ; celui-ci est le premier.
+
+**Ce qui est livré.**
+- `_outils/catalogue/construire.py`, appelé par `make_index.py` à la fin de sa génération avec les liens qu'il vient de
+  poser : le **catalogue est l'index** (522 ressources, les 114 repères), enrichi de ce que chaque page dit d'elle
+  (titre, description, intertitres propres, codes lus dans le nom et le titre, mots du lexique, texte visible et
+  énoncés des QCM). Fichiers engendrés : `catalogue_ressources.json` (l'« index.json » du backlog),
+  `_ressources-communes/recherche/catalogue.js`, `plein_texte.js` (12 470 mots), `lexique.js` (les définitions des
+  `vocabulaire_<lot>.json`). Ajoutés à la liste de `resoudre_conflits_communs.py`.
+- En tête de l'index, avant l'accès rapide : **🔎 Chercher une ressource** — un champ, trois filtres (niveau,
+  compétence, type), des résultats à chaque lettre, le mot surligné dans le titre ou l'intertitre trouvé, la
+  définition du lexique quand le mot en a une, des mots proposés, « Voir plus ». L'adresse garde la recherche
+  (`index.html?q=pieuvre&niveau=5e`). Moteur et interface : `_ressources-communes/recherche/recherche.js` et `.css`.
+- Critère d'acceptation du backlog (« réponse < 100 ms ») : 2,5 ms au pire sur 30 requêtes dans node, 2 ms dans
+  Chromium.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Pas de bibliothèque extérieure** (Lunr, Fuse, Pagefind) ni de `fetch` : les données sont des `<script src>`, la
+   recherche marche en `file://` et hors ligne (n°384) ; le prototype de Copilot (`fetch('index.json')`) ne l'aurait pas
+   fait.
+2. **Le plein texte** se charge à la première frappe seulement (≈ 160 Ko compressés), pas avec la page.
+3. **« dé » ne devient pas « de »** : un mot court qui porte un accent se cherche tel quel, sinon il serait partout.
+4. Un **intertitre de gabarit** (présent dans plus de 12 pages) ne compte pas ; une ressource **héritée** (🛠) passe
+   après sa remplaçante à score égal ; une ressource au titre générique (« Synthèse élève ») prend le titre de sa page
+   dans les résultats (« Synthèse élève — Chengdu, le collège qui mesure son air »), l'index ne change pas.
+5. La définition affichée est celle du niveau filtré, sinon celle du plus jeune niveau (la plus simple) ; « Packet
+   Tracer » ne donne pas la définition du verbe « tracer » (une définition répond à la phrase entière).
+
+**Vérifié** : `banc_catalogue.py` 41/41 (cohérence des quatre fichiers, catalogue = index, 114 repères, déterminisme,
+moteur dans node, Chromium en `file://` à 390 et 1 280 px : saisie, filtre, adresse, aucun débordement, aucune erreur,
+aucune requête extérieure) ; `tests_index.py` 31/31 ; `controle_axe.mjs index.html` (aucun défaut) ;
+`hors_ligne/poser.py --verifier index.html` ; `tests_resoudre_conflits_communs.py` 18/18. Écarts antérieurs, non
+touchés : `_ressources-communes/etiquettes/demo-etiquettes.html` n'est atteinte par aucun lien et n'a pas de mention
+de licence (le tableau de bord qualité, lot 3, la montrera).
+
+**Touché (n°302)** : transversal — `_outils/make_index.py`, `_outils/catalogue/` (nouveau),
+`_ressources-communes/recherche/` (nouveau), `catalogue_ressources.json` (nouveau, engendré), `index.html` (engendré),
+`_outils/resoudre_conflits_communs.py`, `nouveautes.json`.
