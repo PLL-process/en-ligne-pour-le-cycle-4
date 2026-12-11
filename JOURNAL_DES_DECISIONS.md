@@ -44186,7 +44186,7 @@ phrase de la compétence, sans la compétence du programme dont elle dépend ni 
 1. au survol (souris), au focus (clavier : l'étiquette est atteignable à Tab) et au toucher (un toucher ouvre, un
    second ou un toucher ailleurs ferme) ; Échap ferme ; la bulle reste dans la fenêtre, y compris à 390 px ;
 2. la bulle dit : le code, le niveau et le thème ; la compétence en toutes lettres ; **la compétence du programme dont
-   elle dépend** (C4 : « Décrire et caractériser l'organisation interne… ») ; **les domaines du socle** en toutes lettres ;
+   elle dépend** (C4 : « Décrire et caractériser l'organisation interne… ») ; **les domaines du socle** en toutes lettres ; **les connaissances associées** du programme (ajoutées le 11/12/2026 sur la réponse de Pascal « Oui toutes » : les 114 codes) ;
 3. le `title` natif est retiré (sinon deux bulles), `aria-label` porte la compétence pour les lecteurs d'écran ;
 4. les données sont engendrées depuis `_outils/data_competences.py` par `_outils/infobulle_competences/poser.py`
    (bloc entre deux marqueurs, comme le lecteur pas à pas) ; jamais écrites à la main dans une page.
@@ -44201,7 +44201,18 @@ touchées ici et le contrôle les compte à part (`en_attente.json`). À sa fin 
 `</head>` : le poseur sait les traiter par le `<body>`, mais leur générateur (`generer_les_quatre_pages.py`) doit
 appeler le poseur pour qu'une régénération ne retire pas le bloc.
 
+**Les connaissances associées (11/12/2026).** Le programme (BO n°9) range ses connaissances par sous-ensemble
+(« L'OST dans son environnement »…), communes aux trois niveaux, pas par code. `construire_connaissances.py` les lit dans
+le PDF du dépôt (`pdftotext`), rattache chacun des 114 codes au sous-ensemble de SA famille C1 à C9 dont le tableau de
+repères recoupe le mieux sa formulation (aucune égalité à moins de 10 points ; un cas ambigu échouerait et se tranche
+dans `ARBITRAGE`), et écrit `connaissances.json`. Pour C7 à C9 le programme titre le bloc « Connaissances des deux autres
+thèmes à remobiliser » : la bulle reprend ce titre tel quel. La bulle défile si elle est plus haute que la fenêtre et ne
+recouvre jamais son étiquette.
+
 **Limites dites.** Les domaines du socle viennent des cahiers Nathan 2024 de `data_competences.py` (la table du
+dépôt) ; le rattachement code → sous-ensemble est un recoupement de mots à relire (4e_C5.3 « procédés de réalisation » est
+rangé sous « Le dépannage et la réparation », sa famille C5). Les codes du dépôt ne viennent pas du programme officiel.
+
 dépôt) ; la bulle ne montre pas les connaissances associées du programme, que la table ne porte pas.
 
 ## 11/12/2026 — Thème 3 : fin des corrections de l'audit du 10/12 (Claude, « Correcteur du thème 3 », sur la carte blanche de Pascal)

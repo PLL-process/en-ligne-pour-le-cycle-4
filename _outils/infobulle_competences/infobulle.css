@@ -4,12 +4,14 @@
 #infobulle-comp{position:fixed;left:0;top:0;z-index:2500;box-sizing:border-box;width:min(26rem,calc(100vw - 24px));
   background:var(--panel,#0d2347);color:var(--text,#e4eaf5);border:2px solid var(--hl,#61dafb);border-radius:12px;
   padding:12px 14px;font-size:15px;line-height:1.45;text-align:left;font-weight:400;box-shadow:0 8px 24px rgba(0,0,0,.45);
-  opacity:0;visibility:hidden;pointer-events:none}
+  overflow-y:auto;opacity:0;visibility:hidden;pointer-events:none}
 #infobulle-comp.ib-ouverte{opacity:1;visibility:visible;pointer-events:auto}
 #infobulle-comp .ib-tete{font-weight:800;color:var(--hl,#61dafb);margin:0 0 6px}
 #infobulle-comp .ib-comp{font-weight:700;margin:0 0 8px}
 #infobulle-comp .ib-ligne{margin:0 0 6px}
 #infobulle-comp .ib-ligne:last-child{margin-bottom:0}
 #infobulle-comp .ib-etq{display:block;font-size:.8em;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#infobulle-comp .ib-liste{margin:4px 0 0;padding-left:1.1em;font-size:.93em}
+#infobulle-comp .ib-liste li{margin:0 0 3px}
 #infobulle-comp .ib-aide{margin:8px 0 0;font-size:.8em;opacity:.75}
 @media print{#infobulle-comp{display:none!important}}

@@ -9,13 +9,15 @@
   var DONNEES = {};
   try { DONNEES = JSON.parse(src ? src.textContent : "{}"); } catch (e) { DONNEES = {}; }
   var CODE = /^[345]e_C\d\.\d+$/;
-  var pop = null, ouvert = null, epingle = null;
+  var pop = null, ouvert = null, epingle = null, delai = null;
 
   function el(tag, cls, txt){ var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
   function ligne(etq, txt){ var p = el("p", "ib-ligne"); p.appendChild(el("span", "ib-etq", etq)); p.appendChild(document.createTextNode(txt)); return p; }
 
   function fabriquer(){
     pop = el("div"); pop.id = "infobulle-comp"; pop.setAttribute("role", "tooltip");
+    pop.addEventListener("mouseenter", function(){ clearTimeout(delai); });
+    pop.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
     document.body.appendChild(pop);
   }
   function remplir(code, d, texte){
@@ -24,13 +26,26 @@
     pop.appendChild(el("p", "ib-comp", texte));
     pop.appendChild(ligne("Elle fait partie de " + d.p, d.pt));
     if (d.s && d.s.length) pop.appendChild(ligne("Domaines du socle commun", d.s.map(function(x){ return x[0] + " " + x[1]; }).join(" · ")));
+    if (d.k && d.k.c && d.k.c.length) {
+      var q = el("div", "ib-ligne");
+      q.appendChild(el("span", "ib-etq", (d.k.l === "Connaissances" ? "Connaissances associées" : d.k.l) + " · " + d.k.e));
+      var ul = el("ul", "ib-liste");
+      d.k.c.forEach(function(x){ ul.appendChild(el("li", null, x.replace(/\s*;$/, ""))); });
+      q.appendChild(ul); pop.appendChild(q);
+    }
     pop.appendChild(el("p", "ib-aide", "Échap pour fermer."));
   }
   function placer(b){
-    var r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var r = b.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    pop.style.maxHeight = "none";
+    var w = pop.offsetWidth, h = pop.offsetHeight;
     var x = Math.max(12, Math.min(r.left, vw - w - 12));
-    var y = r.bottom + 8;
-    if (y + h > vh - 8 && r.top - h - 8 > 8) y = r.top - h - 8;
+    var dessous = vh - r.bottom - 16, dessus = r.top - 16, y;
+    // jamais par-dessus l'étiquette (le survol se perdrait) : dessous si la bulle y tient, sinon dessus, sinon le côté le plus grand, avec défilement
+    if (h <= dessous) { y = r.bottom + 8; }
+    else if (h <= dessus) { y = r.top - 8 - h; }
+    else if (dessous >= dessus) { pop.style.maxHeight = Math.max(120, dessous) + "px"; y = r.bottom + 8; }
+    else { pop.style.maxHeight = Math.max(120, dessus) + "px"; y = r.top - 8 - pop.offsetHeight; }
     pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
   }
   function montrer(b){
@@ -58,8 +73,8 @@
     if (!b.hasAttribute("aria-label")) b.setAttribute("aria-label", code + " : " + (m ? m[1] : DONNEES[code].t));
     b.removeAttribute("title");              // sinon deux bulles : la nôtre et celle du navigateur
     b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-expanded", "false");
-    b.addEventListener("mouseenter", function(){ if (!epingle) montrer(b); });
-    b.addEventListener("mouseleave", function(){ if (!epingle) cacher(); });
+    b.addEventListener("mouseenter", function(){ clearTimeout(delai); if (!epingle) montrer(b); });
+    b.addEventListener("mouseleave", function(){ if (!epingle) { clearTimeout(delai); delai = setTimeout(cacher, 250); } });
     b.addEventListener("focus", function(){ if (!epingle) montrer(b); });
     b.addEventListener("blur", function(){ if (!epingle) cacher(); });
     b.addEventListener("click", function(e){

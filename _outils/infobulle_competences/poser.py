@@ -29,13 +29,21 @@ _ETQ = re.compile(r'<[a-zA-Z0-9]+[^>]*\bclass="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"
 EXCLUS = ("_archive-anciennes-versions", "node_modules", ".git", "_generation")
 
 
+def connaissances():
+    f = ICI / "connaissances.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
 def donnees(code):
     niv, sous = code.split("_")
     famille = sous.split(".")[0]
     for c, texte, doms in D.COMP_BY_LEVEL[niv][famille]:
         if c == sous:
             pt, _d, theme = D.C_PARENT[famille]
-            return {"t": texte, "n": niv, "p": famille, "pt": pt, "th": theme,
+            k = connaissances().get(code)
+            if not k:
+                return None                      # `construire_connaissances.py --ecrire` n'a pas rattaché ce code
+            return {"k": {"e": k["ensemble"], "l": k["etiquette"], "c": k["connaissances"]}, "t": texte, "n": niv, "p": famille, "pt": pt, "th": theme,
                     "s": [[d, SOCLE[d]] for d in [x.strip() for x in doms.split(",")] if d in SOCLE]}
     return None
 

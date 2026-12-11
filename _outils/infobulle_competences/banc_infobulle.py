@@ -3,8 +3,8 @@
 
 Sur une page de chaque niveau, à 1 280 px (souris) puis à 390 px (écran tactile), il vérifie que l'étiquette
 - n'a plus de `title` (sinon deux bulles) et se laisse atteindre au clavier ;
-- ouvre une bulle au survol / au focus / au toucher, qui dit la compétence, celle du programme dont elle dépend
-  et les domaines du socle ;
+- ouvre une bulle au survol / au focus / au toucher, qui dit la compétence, celle du programme dont elle dépend,
+  les domaines du socle et les connaissances associées ;
 - reste DANS la fenêtre ; se ferme à Échap et au toucher ailleurs ; zéro erreur JavaScript.
 Sortie 0 vert, 1 défaut, 2 rien n'a été vérifié.
 """
@@ -49,7 +49,7 @@ def essai(b, page, tactile):
     pg.wait_for_timeout(150)
     ouverte = pg.locator("#infobulle-comp.ib-ouverte")
     txt = ouverte.inner_text() if ouverte.count() else ""
-    verifier("  bulle ouverte : compétence + « fait partie de » + socle", "fait partie de" in txt.lower() and "domaines du socle" in txt.lower() and len(txt) > 120)
+    verifier("  bulle ouverte : compétence + « fait partie de » + socle + connaissances", "fait partie de" in txt.lower() and "domaines du socle" in txt.lower() and "connaissances" in txt.lower() and len(txt) > 200)
     verifier("  bulle entièrement dans la fenêtre", ouverte.count() == 1 and dans_fenetre(pg, "#infobulle-comp"))
     pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
     verifier("  Échap ferme la bulle", pg.locator("#infobulle-comp.ib-ouverte").count() == 0)
