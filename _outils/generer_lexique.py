@@ -135,7 +135,7 @@ _spec_hl.loader.exec_module(HORS_LIGNE)
 _spec_ib = _iu.spec_from_file_location("poser_infobulle", os.path.join(os.path.dirname(os.path.abspath(__file__)), "infobulle_competences", "poser.py"))
 INFOBULLE = _iu.module_from_spec(_spec_ib)
 _spec_ib.loader.exec_module(INFOBULLE)
-_ETQ_CODE = re.compile(r'<span[^>]*class="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"[^>]*>\s*([345]e_C\d\.\d+)')
+_ETQ_CODE = re.compile(r'<span[^>]*class="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"[^>]*>\s*([345]e_C\d\.\d+(?: \([^()<]*\))?)\s*<')   # avec sa précision : « 4e_C2.2 (rappel, séance 4) »
 
 CHAMP = lambda bloc, nom: (
     m.group(1) if (m := re.search(r'"?\b%s"?\s*:\s*"((?:[^"\\]|\\.)*)"' % nom, bloc)) else ""
