@@ -43992,6 +43992,12 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 7) — Les quatre animations de réseau sont déposées comme maquettes, pas câblées (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 10/12/2026 : « tu as carte blanche pour tout » (ajouter au dépôt le trajet d'une page web, le DNS en détail, le ping, le DHCP) ; 11/12 : « termine les deux ».
+
+**La décision (carte blanche du 05/12/2026).** Les quatre fichiers HTML entrent dans le dépôt, dans `docs/maquettes/animations-reseau/` (avec leur `LISEZMOI.md`), **sans être câblés dans aucune séquence**. Motif : la clé de voûte n°389 (11/12/2026, le matin, après les prototypes) exige une capture réelle de Packet Tracer pour tout réseau montré à l'élève ; ces animations dessinent leurs appareils. Les câbler aurait rouvert exactement ce que la n°389 vient de fermer. Elles servent de scénarios pour des captures du mode Simulation, à prendre sur le poste de Pascal dans les vagues de la session « Captures Packet Tracer ». Retouches au dépôt : liens vers les polices en ligne retirés (n°305), bloc « réseau » posé (n°384, liste `fichiers.json` régénérée). Aucun numéro de règle pris.
+
 ## 2026-12-11 (suite 6) — L'expérience de Herschel (3e_C1.1) parle : la dernière animation muette a sa voix (Claude, branche `fable/voix-animations-muettes`)
 
 **La demande.** Pascal, 11/12/2026 : « Tu as carte blanche, termine les deux » (voix des animations muettes, film narré pilote). Au relevé du jour, 19 animations sur 20 parlaient déjà (les neuf de Shenzhen ont reçu leur voix d'une autre session) : il ne restait que l'expérience de Herschel, sur la page Tsinghua.
