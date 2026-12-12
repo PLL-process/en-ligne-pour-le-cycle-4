@@ -34,8 +34,11 @@ ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
 sys.path.insert(0, str(ICI.parent))
 import intituler_codes as I  # noqa: E402
-sys.path.insert(0, str(ICI))
-from poser import en_attente  # noqa: E402  (les pages réservées par une autre session attendent sa fin)
+import importlib.util as _iu  # noqa: E402  (chargé par son chemin : pas de module « poser » inscrit dans sys.modules)
+_spec = _iu.spec_from_file_location("infobulle_competences_poser", ICI / "poser.py")
+_P = _iu.module_from_spec(_spec)
+_spec.loader.exec_module(_P)
+en_attente = _P.en_attente  # les pages réservées par une autre session attendent sa fin
 
 EXCLUS = ("_archive-anciennes-versions", "node_modules", ".git", "_generation")
 LIGNE = re.compile(r'<div class="badges(?: [^"]*)?"[^>]*>(.*?)</div>[ \t]*\n?', re.S)   # « badges ms-entete » (lexiques) compris

@@ -44864,3 +44864,24 @@ n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs ×
   fragile, satisfaisante, très bonne », bancs 82/82, 96/96, 104/104, 34/34.
 - Vérifié aussi : contrôle n°388/n°390 261 pages, 0 défaut ; 640 étiquettes de code, toutes avec leur bulle ; au
   navigateur, 58 synthèses et 16 lexiques × 2 largeurs × (page complète, mode mission) : 0 échec.
+
+## 11/12/2026 (soir, suite) — n°390 : la ligne des compétences dans les ateliers (Claude, carte blanche)
+
+- **Ateliers de représentation** (générateur du thème 1) : la ligne d'étiquettes des 17 ateliers et des 3 cahiers monte
+  juste sous le titre et la mission (`badges etiquettes`, styles du kit inchangés), chaque code en `badge code` avec sa
+  bulle ; les 34 panneaux des dossiers de code et les 7 synthèses élève reçoivent la ligne de `ligne_page.py`. Le
+  générateur pose aussi la bulle et le bloc hors ligne (n°384), qu'une régénération effaçait jusqu'ici des 59 pages ;
+  les retouches à la main des trois synthèses raccourcies le 05/12 (commit 498d5ab, « deux pages A4 », n°316) sont reportées dans
+  leurs sources (`synthese_besoin.py`, `synthese_exigences.py`, `synthese_interacteurs.py`) : la régénération redonne
+  les pages publiées à l'octet.
+- **Atelier de planification** (`build_atelier.py`) : l'étiquette « C7.1 » porte son niveau (5e_C7.1, 4e_C7.1, 3e_C7.1)
+  et sa bulle ; `verif_chaine.py` vert, banc 51/51.
+- **Six pages à la main** : les trois panneaux C7.1 des dossiers de code, l'atelier de Toulouse (3e_C6.2), les coupes
+  des composants (5e_C4.1, codes de la séquence du lampadaire), l'atelier Pix du jardin (4e_C4.1, codes de sa séquence) :
+  `ligne_page.py --codes` ou `--depuis`.
+- `ligne_page.py` et `premier_ecran.py` chargent la bulle par son chemin : un `import poser` inscrivait « poser » dans
+  `sys.modules`, et `build_qcm.py` des ateliers ne trouvait plus le sien (constaté au banc, corrigé avant livraison).
+- Vérifié : contrôle n°388/n°390 322 pages, 0 défaut ; navigateur, 58 pages × 2 largeurs × (page, mission) : 0 échec ;
+  banc des ateliers 523/530 — les 7 échecs sont « le QCM se régénère à l'octet », déjà rouges sur `main` (le gabarit des
+  QCM d'atelier est en retard sur les pages : à reprendre à part) ; épinglé 17/17, incrustations 5/5 et 17/17, rappels
+  321/321 ; hors ligne 427/427.

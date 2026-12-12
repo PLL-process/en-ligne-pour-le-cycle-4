@@ -321,7 +321,7 @@ TETE = """<!DOCTYPE html>
 qui décide de la date de fin.</p>
 <div class="badges">
   <span class="badge niveau" title="Cet atelier sert aux trois niveaux du cycle 4, avec un parcours différent pour chacun.">5e &middot; 4e &middot; 3e</span>
-  <span class="badge code" title="Suivre (5e), organiser (4e) ou élaborer (3e) un processus de conception et de réalisation dans une durée, avec des tâches identifiées.">C7.1</span>
+  <span class="badge code" title="Suivre (5e), organiser (4e) ou élaborer (3e) un processus de conception et de réalisation dans une durée, avec des tâches identifiées.">%(niv)s_C7.1</span>
   <span class="badge theme" title="Thème 3 — Création, conception et réalisation d'innovations. Fil de l'année : New York.">Thème 3 &middot; New York</span>
   <span class="badge theme" title="Domaines du socle commun travaillés : D2 Les méthodes et outils pour apprendre · D3 La formation de la personne et du citoyen · D4 Les systèmes naturels et les systèmes techniques.">D2 &middot; D3 &middot; D4</span>
   <span class="badge theme" title="Durée prévue : une séance de 55 minutes, à placer au lancement du projet.">1 séance de 55 min</span>
@@ -1977,9 +1977,15 @@ def page(niv):
 _hl = next(d / "_outils" / "hors_ligne" / "poser.py" for d in pathlib.Path(__file__).resolve().parents if (d / "_outils" / "hors_ligne" / "poser.py").is_file())
 _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
 HORS_LIGNE = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LIGNE)
+# la bulle des compétences (n°388, n°390, 11/12/2026) : le code porte son niveau (« 3e_C7.1 », plus « C7.1 » seul) et
+# s'ouvre en toutes lettres au doigt comme à la souris ; posée ici, une régénération la garde (n°283)
+import intituler_codes
+_spec_ib = _iu.spec_from_file_location("poser_infobulle", _hl.parent.parent / "infobulle_competences" / "poser.py")
+INFOBULLE = _iu.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
 
 for _niv in ("5e", "4e", "3e"):
     _s = D / ("atelier_%s_C7.1_planification_taches.html" % _niv)
-    _p = LISIBILITE.poser_page(MODE_MISSION.poser(infobuller(page(_niv))), _s)   # infobulles des sigles (n°283), puis le mode mission
+    _p = INFOBULLE.poser(intituler_codes.poser_texte(infobuller(page(_niv))))   # infobulles des sigles (n°283), bulles des codes (n°388)
+    _p = LISIBILITE.poser_page(MODE_MISSION.poser(_p), _s)                       # puis le mode mission
     _s.write_text(HORS_LIGNE.poser(_p, HORS_LIGNE.racine_de(_s)), encoding="utf-8")
     print("écrit : %s (%d o)" % (_s.name, _s.stat().st_size))
