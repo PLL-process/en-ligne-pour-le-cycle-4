@@ -44885,3 +44885,22 @@ n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs ×
   banc des ateliers 523/530 — les 7 échecs sont « le QCM se régénère à l'octet », déjà rouges sur `main` (le gabarit des
   QCM d'atelier est en retard sur les pages : à reprendre à part) ; épinglé 17/17, incrustations 5/5 et 17/17, rappels
   321/321 ; hors ligne 427/427.
+
+## 11/12/2026 (soir, fin) — n°390 : les dernières pages d'élève, et le contrôle qui les compte (Claude, carte blanche)
+
+- Ligne posée (`ligne_page.py --codes` / `--depuis`) dans les **12 dernières pages d'élève** qui n'en avaient pas : les
+  six panneaux des TP de CAO dans les dossiers de code (3e_C7.2, 3e_C7.6, 4e_C7.2, 4e_C7.6, 5e_C7.2, 5e_C7.6), l'activité
+  « 2FA » (4e_C1.4), l'activité CRCN du freinage (5e_C1.2), les entraînements 3e_C4.5 (binaire) et 3e_C6.2 (DNB : le code
+  entre dans la ligne d'étiquettes qui existait, pas de seconde ligne), les vues « en pièces » du lampadaire (5e_C4.1) et
+  de la station (3e_C4.3), avec les codes de leur séquence ; leurs générateurs (`build.mjs`) appellent `ligne_page.py`.
+- `infobulle_competences/poser.py` : quand une chaîne de script porte un second `</head>`, la bulle se pose dans la
+  vraie tête, la première refermée avant `<body>` (les vues « en pièces »).
+- **Le contrôle compte désormais les pages sans ligne** (`controle_infobulle_competences.py`) : toute page d'élève d'un
+  thème — séquence, QCM, TP, atelier, cahier, synthèse élève, lexique, activité, entraînement, vue « en pièces » — porte
+  sa ligne. Hors champ : les renvois, les pages d'images (cadres d'une séquence), les pages de l'enseignant, le modèle de
+  TP de CAO. Résultat : 334 pages à jour, 0 en défaut, 4 en attente (les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et
+  5e_C4.7, réservées par « Captures Packet Tracer » : à sa fin, vider `en_attente.json`, puis `ligne_page.py --syntheses`
+  et `_outils/mode_mission/poser.py` sur ces quatre pages).
+- Vérifié : navigateur, 12 pages × 2 largeurs × (page, mission), 0 échec ; bancs 4e_C1.4 32/32 34/34, 5e_C1.2 34/34,
+  3e_C4.3 29/29 34/34, 3e_C6.2 34/34, QCM de CAO 31-32/31-32, 5e_C4.1 65/71 comme sur `main` (vidéos absentes en local,
+  sans rapport) ; banc de la bulle 24/24.
