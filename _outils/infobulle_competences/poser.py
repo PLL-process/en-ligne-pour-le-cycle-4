@@ -77,6 +77,9 @@ def poser(html):
         return html.replace("</head>", b + "</head>", 1)
     if "</head>" not in html and html.count("<body") == 1:      # page engendrée dont l'entête n'est pas refermée
         return html.replace("<body", b + "<body", 1)
+    i, j = html.find("</head>"), html.find("<body")
+    if 0 <= i < j:   # un second </head> dans une chaîne de script, après <body> (vues « en pièces », 11/12/2026) : la vraie
+        return html[:i] + b + html[i:]   # tête est la première, refermée avant <body>
     raise ValueError("pas de </head> unique où poser l'infobulle")
 
 

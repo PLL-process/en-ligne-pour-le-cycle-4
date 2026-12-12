@@ -80,6 +80,13 @@ def poser(html, codes):
         return html
     if not codes:
         raise Refus("aucun code à poser")
+    m = LIGNE.search(html)
+    if m:   # une ligne d'étiquettes sans code (niveau, thème…) : les codes y entrent, après le niveau — pas de seconde ligne
+        mn = re.search(r'<span[^>]*class="[^"]*\bniveau\b[^"]*"[^>]*>.*?</span>', m.group(1), re.S)
+        i = m.start(1) + (mn.end() if mn else 0)
+        etq = " ".join('<span class="badge code">%s</span>' % c for c in codes)
+        page = html[:i] + (" " if mn else "") + etq + ("" if mn else " ") + html[i:]
+        return INFOBULLE.poser(intituler_codes.poser_texte(page))
     i = html.find("</h1>")
     if i < 0:
         raise Refus("pas de titre <h1> sous lequel poser la ligne")
