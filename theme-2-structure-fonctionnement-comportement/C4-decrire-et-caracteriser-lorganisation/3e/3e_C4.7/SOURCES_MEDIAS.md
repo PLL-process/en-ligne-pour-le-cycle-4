@@ -6,7 +6,9 @@ de Google Images ou de site tiers ; aucun hotlinking ; aucune carte protégée r
 
 | Fichier | Type | Source / auteur | Licence | Alt/légende | Poids |
 |---|---|---|---|---|---|
-| `Images/reseau_college_vers_internet.svg` | SVG original | Création Fable (agent Thème 2) | CC0 | Réseau local du collège relié à Internet | ~6 Ko |
+| `Images/reseau_college_internet_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, poste de Pascal, 11/12/2026 (Claude, pilotage à distance) : le fichier `3e_internet_sainte_luce_TECHNO-C4.pkt` ouvert — PC-Techno, PC-CDI et Station-Alerte reliés à Switch-College, Switch-College à Routeur-College, Routeur-College à R1, R1-R2-R3 en triangle, R2 à la Mairie, R3 à la Maison ; interfaces des routeurs allumées (`no shutdown`), liaisons toutes vertes ; chaque appareil posé dans son lieu sur l'arrière-plan du plan des lieux (collège de Sainte-Luce ; Internet, un réseau de réseaux ; la mairie, une maison) ; capture de la fenêtre (PrintWindow), recadrée sur l'arrière-plan, réduite à 1 440 px, 192 couleurs, sans retouche | image-objet : le réseau local du collège et son chemin vers Internet (act. 1) ; remplace `reseau_college_vers_internet.svg` (archivé) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique ; arrière-plan : illustration Canva (ligne ci-dessous) ; topologie : CC0 | ~280 Ko |
+| `_generation/reseau_packet_tracer/fond_internet_sainte_luce_3e.jpg` | Illustration **générée avec Canva** (IA, 11/12/2026, Claude ; média Canva MAHdd3UZR7k ; invite en anglais, non conservée mot pour mot : une île en coupe isométrique, style vectoriel pastel premium — à gauche un collège martiniquais à toit de tuiles avec une salle de techno et un CDI ouverts, au centre des collines et des routes, à droite une mairie à colonnes et une maison créole au bord d'une plage ; sans personnage, sans texte, sans appareil), éclaircie et nommée zone par zone par `_outils/reseau_packet_tracer/fond.py`, 1 280 px | l'**arrière-plan** posé dans Packet Tracer (*Set Background Image*) : les lieux de la séance, où chaque appareil est glissé (clé de voûte n°389, point 7 — Pascal, 11/12/2026) ; embarquée dans le `.pkt`, visible sur la capture | contenu Canva (licence de contenu Canva), employé à des fins pédagogiques | ~120 Ko |
+| `3e_internet_sainte_luce_TECHNO-C4.pkt` | Fichier Packet Tracer 8.2 (Claude, sur le poste de Pascal, 11/12/2026) | montage de l'activité 1 : 3 PC, 1 commutateur 2960, 4 routeurs 2911, 1 portable ; noms d'appareils en français ; arrière-plan embarqué — proposé dans la page, facultatif (le logiciel demande un compte) | CC0 (contenu du montage) ; arrière-plan : illustration Canva | ~230 Ko |
 | `Images/trajet_message_martinique_monde.svg` | SVG original | Création Fable | CC0 | Trajet stylisé Sainte-Luce → Paris via câble sous-marin | ~6 Ko |
 | `Images/decoupage_en_paquets.svg` | SVG original | Création Fable | CC0 | Découpage en paquets numérotés et réassemblage | ~7 Ko |
 | `Images/table_routage_jeu.svg` | SVG original | Création Fable | CC0 | Table de routage de R2 et choix de la route | ~6 Ko |
@@ -21,7 +23,7 @@ en niveaux de gris (étiquettes textuelles systématiques) ; alt/desc dans chaqu
 
 Synthèse élève (29/10/2026, format deux pages A4) : `Images/trajet_message_martinique_monde.svg` est repris tel quel
 dans la carte « Ce que je dois retenir », comme image du trajet étudié ; la séquence l'a déjà montré à l'activité 2.
-`Images/reseau_college_vers_internet.svg` n'est plus affiché par la synthèse élève : le réseau du collège, les étapes
+`Images/reseau_college_vers_internet.svg` (archivé le 11/12/2026, remplacé dans la séquence par la capture Packet Tracer) n'était déjà plus affiché par la synthèse élève : le réseau du collège, les étapes
 du trajet, les paquets et la table de routage y sont montrés en cases HTML.
 
 ## Image reprise d'un lot voisin pour la situation déclenchante (05/11/2026)

@@ -44845,3 +44845,37 @@ les deux lexiques écrits à la main (3e_C8.1, 5e_C8.1) reçoivent la ligne à l
 ligne `badges ms-entete`. Vérifié : 54 lexiques engendrés à jour ; `tests_generer_lexique.py` 34/34 ; contrôle
 n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs × (page complète, mode mission) : une
 étiquette visible au premier écran, bulle dans l'écran, 0 erreur.
+
+## 2026-12-11 (suite 10) — n°389, vague 5 : le réseau du collège jusqu'à Internet (3e_C4.7) dans Packet Tracer — le registre est vide (Claude, branche `fable/packet-tracer-3e-c47`)
+
+Pascal, 19 h 51 : « Continue et termine ». La dernière figure de réseau encore dessinée, `reseau_college_vers_internet.svg`
+(activité 1 de 3e_C4.7, « Le réseau local du collège »), est remplacée par une vraie capture de Packet Tracer 8.2.
+
+**Ce qui est fait.** Sur le poste de Pascal, un montage neuf, `3e_internet_sainte_luce_TECHNO-C4.pkt` : PC-Techno,
+PC-CDI et Station-Alerte reliés à Switch-College (2960), Switch-College à Routeur-College (2911), puis Internet en
+maillage — Routeur-College relié à R1, R1, R2 et R3 en triangle, R2 vers la Mairie, R3 vers la Maison. Les interfaces
+des quatre routeurs sont allumées (`int range g0/0-2`, `no shutdown`) : toutes les liaisons sont vertes. Chaque appareil
+est posé dans son lieu sur l'arrière-plan Canva (média MAHdd3UZR7k : COLLÈGE DE SAINTE-LUCE · INTERNET, UN RÉSEAU DE
+RÉSEAUX · LA MAIRIE, UNE MAISON), embarqué dans le `.pkt`. Capture de la fenêtre, recadrée, 1 440 px. La page montre
+la capture, son crédit et le lien vers le `.pkt` (« si ta salle a le logiciel » : la page dit Packet Tracer « à
+confirmer », Filius suffit). « Sur le schéma » devient « sur la capture » ; « là où part la fibre » devient « relié à R1 »
+(séquence et `mission_3e_C4.7.json`). Le SVG est archivé avec son README (n°12). `EN_ATTENTE` est vide.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Packet Tracer et non Filius, bien que Filius soit l'outil de la séquence et soit installé sur le poste : Filius ne
+   pose pas d'arrière-plan, et l'arrière-plan des lieux est impératif (Pascal, 11/12, n°389 point 7).
+2. Deux notes posées d'abord (« Commutateur (switch) : relie les appareils d'UN réseau », « Routeur : relie les réseaux
+   ENTRE EUX ») ont été retirées avant la capture : elles donnaient la réponse des questions 2 et 3 de l'activité
+   (n°348). Le SVG portait la même légende ; elle reste dans les aides et la correction.
+3. Trois routeurs pour Internet au lieu de sept, et pas de réseau mobile : le maillage se voit, la capture reste lisible.
+4. Le banc `tests_3e_C4.7-C4.8.mjs` (test 24) compte désormais les images `.svg` et `.png` et exige la capture.
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (0 dessin en attente, sortie 0) et son banc 25/25 ;
+`tests_3e_C4.7-C4.8.mjs` 41/41 ; `tests_regle_311_3e_C4.7.mjs` 34/34 ; `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `audit_aeration.py --strict`, `controle_medias.py`, `controle_liens.py`,
+`controle_site_garde.py` verts ; rendu Chromium à 390 et 1 280 px : la capture s'affiche, 0 erreur JS.
+**Non exécuté** : écoute en classe ; le `.pkt` n'a pas été rouvert sur un autre poste.
+**Touché (n°302)** : thème 2 (3e_C4.7 : séquence, mission, banc, SOURCES, manifest, capture, `.pkt`, fond) ;
+transversal — `_outils/controle_reseau_packet_tracer.py`, `_outils/index_complements.json` (accès rapide),
+`_ressources-communes/hors-ligne/fichiers.json`, `_archive-anciennes-versions/…/3e_C4.7/`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, index et audit régénérés, ce journal.
