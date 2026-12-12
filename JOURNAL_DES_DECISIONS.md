@@ -44731,3 +44731,95 @@ liées ; Chromium en `file://` à 390 et 1 280 px : rien ne déborde, tuile → 
 `_outils/resoudre_conflits_communs.py`, `_ressources-communes/recherche/recherche.css`,
 `_ressources-communes/etiquettes/demo-etiquettes.html` (mention de licence), `competences.html` et
 `tableau-de-bord-qualite.html` (nouveaux, engendrés), `index.html`, `nouveautes.json`.
+
+## 11/12/2026 — 4e_C4.1 : le film du jardin connecté filmé en cinq temps, deuxième film dirigé avec `bible-cinema` (thème 2)
+
+**D'où ça vient.** Après le lampadaire (#1196), Claude propose d'appliquer les cinq temps de la bible à un autre film
+du site ; Pascal, le 10/12 : « Oui tu as carte blanche ».
+
+**Ce qui est fait.** Le récit du film Blender du jardin ne change pas (le soleil sur le panneau, les mesures envoyées par
+le Wi-Fi, la pompe, l'électrovanne, l'eau jusqu'aux bacs, le boîtier qui s'ouvre, la loupe, les pastilles). Seule la
+caméra de la vue large change : le léger travelling d'avant devient le découpage en cinq temps (`cinq_temps` dans
+`_generation/film_jardin/generer.py`) :
+1. **situer** — plan d'ensemble du jardin, un peu plus large (0 à 1 s) ;
+2. **approcher** — travelling avant vers le trajet de l'eau (réservoir, pompe, vanne, bacs) pendant l'envoi Wi-Fi (1 à 2,7 s) ;
+3. **tenir** — le trajet de l'eau entier dans le cadre pendant tout l'arrosage (2,7 à 5 s) ;
+4. **revenir** — travelling arrière jusqu'à l'image complète (5 à 5,8 s), avant la loupe ;
+5. **conclure** — l'image complète tenue jusqu'au bout (5,8 à 8 s) : même dernière image qu'avant, donc pastilles et
+   affiche inchangées (n°176).
+Mouvements en douce-douce, un seul à la fois, sans rotation autour de l'axe de l'objectif. La page n'est pas touchée.
+
+**Vérifications.** Images d'essai regardées avant le rendu (la première approche coupait la pompe et la vanne : visée
+déplacée au milieu du trajet de l'eau, recul ramené à 36 %). Rendu Cycles sur processeur, 48 échantillons débruités,
+image par image (reprise possible après coupure). Film contrôlé : 192 images, 960 × 676, 24 images/s.
+`tests_jardin_3d.py` : 29 / 29. Une image par temps regardée sur le film assemblé (0,5 · 2,5 · 4,2 · 5,2 · 6,0 · 7,9 s) :
+les douze pastilles retombent sur leurs pièces.
+
+**Limites.** Film muet, comme avant ; pas de version sans numéros (le jardin n'en a pas).
+
+**Thème par thème** (n°302) : thème 2, 4e_C4.1 seulement (générateur, films, affiche).
+
+## 11/12/2026 (soir) — n°390 : le QCM du jardin connecté rangé, la liste d'attente vidée (Claude)
+
+La session « Captures Packet Tracer » a laissé la ligne d'étiquettes (`.badges`) à la n°390 et fini sa vague 4e_C4.1 :
+le QCM du jardin connecté reçoit une étiquette par code (« 4e_C4.1 → C4.9 » devient neuf étiquettes, chacune avec sa
+bulle), `en_attente.json` est vide, et les synthèses de 4e_C4.1 et du Book Train reçoivent le mode mission à jour.
+Les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, encore réservées, l'attendent : à la fin de la session,
+`python3 _outils/mode_mission/poser.py` sur ces quatre pages. Vérifié : contrôle n°388/n°390 (143 pages, 0 en attente,
+0 défaut) ; bancs de 4e_C4.1 (75/75, 34/34) et du Book Train (49/49, 38/38).
+
+## 11/12/2026 — Audit Copilot « backlog technique », EPIC-04 : le parcours de révision personnalisé (Claude, branche `fable/parcours-revision`)
+
+**Demande.** Dernier lot du backlog (Pascal : « tout devra être fait ») : « parcours personnalisés — diagnostic,
+recommandations, révisions ciblées ». Contrainte du dépôt : le site est public et **sans comptes** (choix du
+08/11/2026 : pas d'Éléa pour l'instant) ; le parcours se fait donc dans le navigateur de l'élève, sans rien envoyer.
+
+**Ce qui est livré.**
+- `parcours-revision.html` (engendrée par `_outils/catalogue/pages.py`, liée depuis l'index et le menu des
+  pages-outils), moteur `_ressources-communes/parcours/parcours.js` et `.css` :
+  ① le niveau ; ② **le diagnostic** — par compétence, les réponses des QCM du site faits sur cet appareil (chaque page
+  de QCM les garde déjà sous sa `KEY`), et des révisions, au premier essai ; plus l'auto-positionnement de l'élève sur
+  l'échelle du bulletin (pas encore / un peu / bien / très bien = les quatre niveaux de maîtrise) ; ③ **les
+  recommandations** — les compétences « à reprendre » ou « fragiles » d'abord (3 au plus), avec le repère le plus
+  fragile et la synthèse, le QCM et la séquence à rouvrir ; ce qui va déjà ; ④ **la révision ciblée**, « 7 questions au
+  plus » annoncé (préférence de Pascal), avec après chaque réponse la correction complète.
+- La banque : `_outils/catalogue/banque_parcours.mjs` (node, relancé par `make_index.py`) tire des 68 QCM de niveau
+  2 061 questions avec leurs corrections, un fichier par niveau (`_ressources-communes/parcours/banque_<niveau>.js`,
+  670 à 900 Ko, chargé au choix du niveau). Aucune question écartée : toutes ont leur image et un repère.
+- `_outils/catalogue/banc_parcours.py` (52 vérifications) ; la page et les trois banques ajoutées aux fichiers engendrés
+  de `resoudre_conflits_communs.py`.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Le diagnostic lit ce qui existe déjà** : les réponses que chaque QCM garde dans le navigateur (au premier essai
+   quand la page le note), sans toucher aux QCM. Une compétence se juge sur **4 réponses au moins** (moins de 50 %
+   justes : à reprendre ; moins de 70 % : fragile ; moins de 90 % : bien ; au-delà : très bien) ; en dessous, c'est
+   l'auto-positionnement qui compte, et la page le dit.
+2. **La révision est fixe, sans hasard** (décision du 23/10/2026 sur les QCM) : les questions ratées d'abord, puis
+   celles jamais faites, **jamais une question déjà réussie** ; un tour par compétence (n°371) ; 7 au plus. Une
+   question ratée revient en tête de la révision suivante ; « Refaire mes erreurs » la reprend tout de suite.
+3. **La correction est complète** (préférence de Pascal) : bonne réponse, pourquoi la réponse choisie ne va pas (le
+   `d[i]` du QCM), explication, exemple, erreur fréquente, nuance, les autres propositions repliées, à retenir. La
+   question et son image restent à l'écran pendant la correction (n°300 ; le contexte avec la question).
+4. Une question dont le champ `c` n'est pas un repère (390 questions, étiquettes de famille propres à leur page :
+   « MOD », « LIR »…) travaille **les repères de sa page**, lus dans le catalogue de l'index.
+5. **Le texte des QCM est assaini** : les balises de mise en forme passent (b, em, code, br, sup…), toute autre
+   s'affiche telle quelle (« <masque> », « <1 ms »).
+6. **Vie privée** : tout reste dans ce navigateur (`parcours-revision:v1`) ; la page le dit et offre « Effacer mon
+   parcours ». Hors ligne (n°384) : banques en `<script src>`, annoncées par `data-banque` pour que « garder » la page
+   les garde.
+7. Sigles dits en clair (QCM = questionnaire à choix multiples) ; menu des pages-outils resserré au téléphone.
+
+**Vérifié** : `banc_parcours.py` 52/52 (banque à jour des QCM, chaque QCM de niveau sous sa clé, 2 061 questions qui
+se tiennent, page à jour, liée, atteinte, licence, hors ligne ; Chromium en `file://` à 390 et 1 280 px : niveau gardé,
+un QCM simulé compte « 5 justes sur 10 — fragile », auto-positionnement gardé, recommandations et liens existants,
+7 questions dont la ratée en tête, « Vérifier » attend un choix, correction complète, question visible, propositions
+verrouillées, bilan juste, question réussie qui ne revient pas, assainissement, rien ne déborde, « Effacer », aucune
+erreur, aucune requête extérieure) ; `banc_pages.py` 41/41 ; `banc_catalogue.py` 41/41 ; `tests_index.py` 31/31 ;
+`tests_resoudre_conflits_communs.py` 18/18 ; `controle_axe.mjs parcours-revision.html` (aucun défaut) ;
+`controle_atteignabilite.py` ; `controle_licence.py` 428/428 ; `hors_ligne/poser.py --verifier` ; deux générations
+identiques.
+
+**Touché (n°302)** : transversal — `_outils/catalogue/pages.py`, `banque_parcours.mjs` et `banc_parcours.py` (nouveaux),
+`_outils/make_index.py`, `_outils/resoudre_conflits_communs.py`, `_ressources-communes/parcours/` (nouveau),
+`parcours-revision.html` (nouveau, engendré), `index.html`, `competences.html`, `tableau-de-bord-qualite.html`,
+`nouveautes.json`, `_outils/catalogue/LISEZMOI.md`. Aucun QCM ni aucune séquence modifiés.
