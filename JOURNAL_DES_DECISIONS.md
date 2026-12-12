@@ -44938,3 +44938,23 @@ confirmer », Filius suffit). « Sur le schéma » devient « sur la capture » 
 transversal — `_outils/controle_reseau_packet_tracer.py`, `_outils/index_complements.json` (accès rapide),
 `_ressources-communes/hors-ligne/fichiers.json`, `_archive-anciennes-versions/…/3e_C4.7/`,
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, index et audit régénérés, ce journal.
+
+## 2026-12-11 (suite 11) — n°389 : les fichiers de départ et de panne de SOS serre (4e_C4.7) sur le plan des lieux (Claude, branche `fable/packet-tracer-4e-fichiers`)
+
+Reste de la vague 4, écrit au suivi : `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt` n'avaient pas le plan des
+lieux. **Décision prise sur la carte blanche du 05/12/2026** : plutôt que de poser l'arrière-plan dans chacun et d'y
+redéplacer les cinq appareils à la main, les quatre fichiers sont **refaits à partir du fichier maître**
+`4e_serre_TECHNO-C4.pkt` (arrière-plan, places et notes du plan d'adressage identiques), puis chacun reçoit sa seule
+différence, comme Fable les avait faits le 26/11 :
+- `PANNE_A` : Capteur-Serre en 192.168.21.50 ;
+- `PANNE_C` : Capteur-Serre en 255.255.255.240 ;
+- `PANNE_B` : Port Status de l'imprimante sur Off (triangles rouges) ;
+- `DEPART` : IP, masque et passerelle vidés sur les quatre terminaux (PC-Prof, Serveur-Serre, Imprimante, Capteur-Serre),
+  câblage et noms gardés. Les notes du plan d'adressage restent sur le plan : c'est le plan que l'activité donne à
+  appliquer, pas une réponse cachée.
+
+**Vérifié** : sur le poste de Pascal, ping de PC-Prof vers 192.168.20.50 dans `PANNE_A` et dans `PANNE_C` : quatre
+« Request timed out » chaque fois ; dans `PANNE_B`, les deux triangles de la liaison de l'imprimante sont rouges ; le
+fichier maître n'a pas été réenregistré. `controle_medias.py` vert. **Non exécuté** : ouverture des fichiers sur un autre
+poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MEDIAS) ; transversal —
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
