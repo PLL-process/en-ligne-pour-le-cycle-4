@@ -53,6 +53,27 @@ construit (skill `relire-un-audit-externe`).
   passer par l'ancien tableau.
 - **Banc** : `python3 _outils/catalogue/banc_pages.py` (`--sans-navigateur` pour sauter Chromium).
 
+## EPIC-04 — le parcours de révision personnalisé
+
+- **Page** : `parcours-revision.html`, engendrée par `pages.py` (sa structure : niveaux, compétences de chaque niveau,
+  échelle du bulletin), liée depuis l'index et depuis le menu des pages-outils. **Moteur** écrit à la main :
+  `_ressources-communes/parcours/parcours.js` et `.css`. **Banque** engendrée : `banque_parcours.mjs` (node, relancé par
+  `make_index.py`) tire des QCM de niveau leurs questions et leur correction complète, un fichier par niveau
+  (`_ressources-communes/parcours/banque_<niveau>.js`, chargé quand l'élève choisit son niveau). Une question dont le
+  champ `c` n'est pas un repère (« MOD », « LIR »…) travaille les repères de sa page, lus dans le catalogue.
+- **Ce que fait la page** : ① le niveau ; ② « où tu en es » — par compétence, les réponses des QCM faits sur cet
+  appareil (chaque page de QCM les garde sous sa `KEY`) et des révisions, au premier essai, et l'auto-positionnement sur
+  l'échelle du bulletin ; 4 réponses au moins pour juger (moins de 50 % justes : à reprendre ; moins de 70 % : fragile ;
+  moins de 90 % : bien ; sinon très bien) ; ③ les compétences à revoir, les plus fragiles d'abord (3 au plus), avec la
+  synthèse, le QCM et la séquence du repère le plus fragile ; ④ une révision de **7 questions au plus**, fixe et sans
+  hasard : les questions ratées d'abord, puis celles jamais faites, jamais une question réussie, un tour par compétence
+  (n°371) ; après chaque réponse, la correction complète (bonne réponse, pourquoi la réponse choisie ne va pas,
+  explication, exemple, erreur fréquente, nuance, les autres propositions repliées, à retenir).
+- **Vie privée** : tout reste dans le navigateur (`parcours-revision:v1`), rien n'est envoyé ; « Effacer mon parcours ».
+- **Hors ligne** (n°384) : les banques sont des `<script src>` (pas de `fetch`) et sont annoncées par `data-banque`
+  sur les boutons de niveau, pour que « garder » la page les garde aussi.
+- **Banc** : `python3 _outils/catalogue/banc_parcours.py` (`--sans-navigateur` pour sauter Chromium).
+
 ## Régénérer, vérifier
 
 ```bash
@@ -60,6 +81,8 @@ python3 _outils/make_index.py                         # l'index ET le catalogue 
 python3 _outils/catalogue/banc_catalogue.py           # le banc : cohérence, moteur dans node, navigateur (390/1 280 px)
 python3 _outils/catalogue/banc_catalogue.py --sans-navigateur
 python3 _outils/catalogue/banc_pages.py               # la carte et le tableau de bord
+python3 _outils/catalogue/banc_parcours.py            # le parcours de révision et sa banque
+node _outils/catalogue/banque_parcours.mjs --verifier # la banque est-elle à jour des QCM ?
 ```
 
 Après une fusion qui bute sur ces fichiers : `python3 _outils/resoudre_conflits_communs.py` (ils sont dans sa liste
