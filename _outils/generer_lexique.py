@@ -107,6 +107,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from licence_cc import MENTION as MENTION_LICENCE  # règle d'or n°321
 from expliquer_sigles import infobuller  # n°44, décision de Pascal du 22/11/2026
+import intituler_codes  # chaque étiquette de code dit sa compétence (17/11/2026)
 
 # Le titre et le sous-titre dans un <header> (26/11/2026) : posés entre la navigation et <main>, ils étaient du texte
 # hors repère (axe-core `region`, sur les 54 lexiques). Dans <main>, ils auraient pris sa largeur de 880 px et changé
@@ -128,6 +129,13 @@ LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(L
 _spec_hl = _iu.spec_from_file_location("poser_hors_ligne", os.path.join(os.path.dirname(os.path.abspath(__file__)), "hors_ligne", "poser.py"))
 HORS_LIGNE = _iu.module_from_spec(_spec_hl)
 _spec_hl.loader.exec_module(HORS_LIGNE)
+# La ligne des compétences au premier écran, chaque étiquette avec sa bulle (règles d'or n°388 et n°390, 11/12/2026 ;
+# Pascal : « Partout elles doivent être impérativement à la première page ») : les codes sont ceux que la page de retour
+# (la séquence ou le TP du lot) porte dans sa propre ligne, la bulle vient de sa source unique `infobulle_competences/`.
+_spec_ib = _iu.spec_from_file_location("poser_infobulle", os.path.join(os.path.dirname(os.path.abspath(__file__)), "infobulle_competences", "poser.py"))
+INFOBULLE = _iu.module_from_spec(_spec_ib)
+_spec_ib.loader.exec_module(INFOBULLE)
+_ETQ_CODE = re.compile(r'<span[^>]*class="[^"]*\bbadge\b[^"]*\bcode\b[^"]*"[^>]*>\s*([345]e_C\d\.\d+)')
 
 CHAMP = lambda bloc, nom: (
     m.group(1) if (m := re.search(r'"?\b%s"?\s*:\s*"((?:[^"\\]|\\.)*)"' % nom, bloc)) else ""
@@ -271,6 +279,10 @@ GABARIT = """<!DOCTYPE html>
   dd.vide{{color:var(--sub);font-style:italic}}
   .compte{{color:var(--sub);font-size:.85em}}
   nav a{{color:var(--hl)}}
+  .badges{{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto 4px;max-width:880px}}
+  .badges .badge{{display:inline-block;padding:3px 11px;border:1px solid var(--border);border-radius:999px;
+                 font-size:.82em;font-weight:600;color:var(--sub)}}
+  .badges .badge.code{{color:var(--hl)}}
   footer{{max-width:880px;margin:20px auto 0;color:var(--sub);font-size:.85em;text-align:center}}
 {style_vocab}  @media print{{
     body{{background:#fff;color:#000;padding:0}}
@@ -288,7 +300,7 @@ GABARIT = """<!DOCTYPE html>
 <header>
 <h1>📖 Lexique — {titre}</h1>
 <p class="sub ms-entete">{sous_titre} · imprimable · fonctionne hors ligne</p>
-</header>
+{badges}</header>
 <main>
 {corps}
 </main>
@@ -561,6 +573,27 @@ def garde_ecrasement(sortie, page):
                              "l'inscrire dans IDS_POSES." % (nom, ", ".join(perdus)))
 
 
+def ligne_competences(dossier, retour, titre):
+    """La ligne des compétences du lexique (n°390) : les codes que la page de retour porte dans sa ligne d'étiquettes,
+    dans son ordre ; à défaut, le code du dossier (« 3e_C7.3 »). Vide si l'on ne trouve aucun code."""
+    codes = []
+    if retour and os.path.isfile(os.path.join(dossier, retour)):
+        src = open(os.path.join(dossier, retour), encoding="utf-8", errors="ignore").read()
+        m = re.search(r'<div class="badges[^"]*"[^>]*>(.*?)</div>', src, re.S)
+        for c in _ETQ_CODE.findall(m.group(1) if m else ""):
+            if c not in codes:
+                codes.append(c)
+    if not codes:
+        m = re.match(r"[345]e_C\d\.\d+", titre)
+        codes = [m.group(0)] if m else []
+    if not codes:
+        return ""
+    niveaux = sorted({c[:2] for c in codes}, key=lambda n: -int(n[0]))
+    etq = ['<span class="badge niveau">%s</span>' % (("Niveau " + niveaux[0]) if len(niveaux) == 1 else " · ".join(niveaux))]
+    etq += ['<span class="badge code">%s</span>' % c for c in codes]
+    return '<div class="badges ms-entete">%s</div>\n' % " ".join(etq)
+
+
 def ecrire_lexique(dossier, titre, retour, commun=None, verifier=False):
     code = re.sub(r"[^A-Za-z0-9._-]", "_", titre)[:60]
     if code in EXCLUS:
@@ -593,7 +626,7 @@ def ecrire_lexique(dossier, titre, retour, commun=None, verifier=False):
     if fichier_vocab:
         nb = sum(len(v) for v in par_seance.values())
         page = GABARIT.format(
-            titre=html.escape(titre), retour=html.escape(retour),
+            titre=html.escape(titre), retour=html.escape(retour), badges=ligne_competences(dossier, retour, titre),
             style_vocab=STYLE_VOCAB, style_vocab_impr=STYLE_VOCAB_IMPR,
             sous_titre="%d mot%s %s, puis %s" % (
                 nb, "s" if nb > 1 else "",
@@ -604,6 +637,7 @@ def ecrire_lexique(dossier, titre, retour, commun=None, verifier=False):
             licence=MENTION_LICENCE)
     else:
         page = GABARIT.format(titre=html.escape(titre), retour=html.escape(retour),
+                              badges=ligne_competences(dossier, retour, titre),
                               style_vocab="", style_vocab_impr="",
                               sous_titre=SOUS_TITRE.format(compte=total),
                               corps="\n".join(corps), pied=PIED.format(sources=sources),
@@ -611,6 +645,8 @@ def ecrire_lexique(dossier, titre, retour, commun=None, verifier=False):
     # Les sigles des définitions (tirées mot pour mot des QCM) reçoivent leur infobulle, comme dans les pages : un
     # lexique régénéré garde ses explications (n°44, décision de Pascal du 22/11/2026 ; n°283).
     page = infobuller(page)
+    page = intituler_codes.poser_texte(page)   # chaque étiquette de code dit sa compétence (17/11/2026)
+    page = INFOBULLE.poser(page)               # et l'ouvre au doigt comme à la souris (n°388)
     page = MODE_MISSION.poser(page)
     sortie = os.path.join(dossier, "lexique_%s.html" % code)
     page = LISIBILITE.poser_page(page, sortie)   # la lisibilité à l'écran, en dernier (n°283)

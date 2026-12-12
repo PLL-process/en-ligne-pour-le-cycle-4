@@ -38,7 +38,7 @@ sys.path.insert(0, str(ICI))
 from poser import en_attente  # noqa: E402  (les pages réservées par une autre session attendent sa fin)
 
 EXCLUS = ("_archive-anciennes-versions", "node_modules", ".git", "_generation")
-LIGNE = re.compile(r'<div class="badges"[^>]*>(.*?)</div>[ \t]*\n?', re.S)
+LIGNE = re.compile(r'<div class="badges(?: [^"]*)?"[^>]*>(.*?)</div>[ \t]*\n?', re.S)   # « badges ms-entete » (lexiques) compris
 OUVERTURE = re.compile(r'<details class="rappel-ouverture" id="ouverture"[^>]*>\s*<summary>.*?</summary>[ \t]*\n?', re.S)
 ETQ = re.compile(r'<span(\s[^>]*)?>(.*?)</span>', re.S)
 UN_CODE = re.compile(r'^([345]e_C\d\.\d+)(?: \(([^()]*)\))?$')
