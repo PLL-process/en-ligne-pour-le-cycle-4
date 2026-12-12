@@ -44757,3 +44757,19 @@ bulle), `en_attente.json` est vide, et les synthèses de 4e_C4.1 et du Book Trai
 Les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, encore réservées, l'attendent : à la fin de la session,
 `python3 _outils/mode_mission/poser.py` sur ces quatre pages. Vérifié : contrôle n°388/n°390 (143 pages, 0 en attente,
 0 défaut) ; bancs de 4e_C4.1 (75/75, 34/34) et du Book Train (49/49, 38/38).
+
+## 11/12/2026 (soir) — n°390 étendue aux lexiques, aux synthèses élève et aux ateliers (Claude, carte blanche de Pascal)
+
+Pascal, à 19 h 52, sur la question laissée ouverte (la ligne des compétences aussi dans les ateliers, les synthèses et
+les lexiques ?) : « Tu as carte blanche ». Décision : **oui, partout** — c'est le sens de sa demande du matin
+(« Partout elles doivent être impérativement à la première page »). Chaque page d'élève porte sa ligne de compétences
+sous son titre, une étiquette par code, chacune avec sa bulle ; les codes sont ceux de la séquence (ou du TP) que la
+page accompagne, sans en inventer.
+
+**Lexiques (60).** `generer_lexique.py` écrit la ligne sous le titre (classe `ms-entete` : elle se lit au premier écran
+du mode mission, comme le sous-titre), avec les codes de la ligne de la page de retour du lot, et pose la bulle
+(`intituler_codes`, `infobulle_competences/poser.py`) : une régénération la garde (n°283). 58 lexiques régénérés ;
+les deux lexiques écrits à la main (3e_C8.1, 5e_C8.1) reçoivent la ligne à la main. `premier_ecran.py` lit aussi une
+ligne `badges ms-entete`. Vérifié : 54 lexiques engendrés à jour ; `tests_generer_lexique.py` 34/34 ; contrôle
+n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs × (page complète, mode mission) : une
+étiquette visible au premier écran, bulle dans l'écran, 0 erreur.
