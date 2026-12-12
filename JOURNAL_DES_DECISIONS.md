@@ -43992,6 +43992,22 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 7) — Les quatre animations de réseau sont déposées comme maquettes, pas câblées (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 10/12/2026 : « tu as carte blanche pour tout » (ajouter au dépôt le trajet d'une page web, le DNS en détail, le ping, le DHCP) ; 11/12 : « termine les deux ».
+
+**La décision (carte blanche du 05/12/2026).** Les quatre fichiers HTML entrent dans le dépôt, dans `docs/maquettes/animations-reseau/` (avec leur `LISEZMOI.md`), **sans être câblés dans aucune séquence**. Motif : la clé de voûte n°389 (11/12/2026, le matin, après les prototypes) exige une capture réelle de Packet Tracer pour tout réseau montré à l'élève ; ces animations dessinent leurs appareils. Les câbler aurait rouvert exactement ce que la n°389 vient de fermer. Elles servent de scénarios pour des captures du mode Simulation, à prendre sur le poste de Pascal dans les vagues de la session « Captures Packet Tracer ». Retouches au dépôt : liens vers les polices en ligne retirés (n°305), bloc « réseau » posé (n°384, liste `fichiers.json` régénérée). Aucun numéro de règle pris.
+
+## 2026-12-11 (suite 6) — L'expérience de Herschel (3e_C1.1) parle : la dernière animation muette a sa voix (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 11/12/2026 : « Tu as carte blanche, termine les deux » (voix des animations muettes, film narré pilote). Au relevé du jour, 19 animations sur 20 parlaient déjà (les neuf de Shenzhen ont reçu leur voix d'une autre session) : il ne restait que l'expérience de Herschel, sur la page Tsinghua.
+
+**Ce qui est fait.** Sept prises SIWIS (mêmes réglages, même chaîne audio que les autres animations), produites sur le poste de Pascal par `_outils/animation_scenes/voix.py` à partir de `3e_C1.1/_generation/voix_herschel/` ; `voix: "Audio/herschel_etape"` posé dans l'appel du lecteur ; attribution dans `SOURCES_MEDIAS.md`. `controle_animations_son.py --strict` : 20 animations sur 20 parlent, 0 page muette. **Les prises ne sont pas validées à l'oreille** : elles attendent l'écoute de Pascal.
+
+**Le film narré pilote : le lampadaire (5e_C4.1, `#lampadaire-3d`).** Le film muet de 8 s est ralenti ×2 (ffmpeg, interpolation de mouvement, dernière image tenue : 21,5 s), quatre phrases SIWIS posées sur ses quatre temps (le jour ; la nuit et la LED en veille ; quelqu'un passe ; le coffret s'ouvre), sous-titres WebVTT français, `Films/lampadaire_3d_narre.mp4`, `.webm`, `.fr.vtt`. Dans la page : `<video controls>`, ni `muted` ni autoplay, bouton « ▶ Lancer avec le son » (le premier geste de l'élève lève l'interdit du navigateur). Le rendu Blender muet `lampadaire_3d.*` reste le film source du générateur et de son banc ; la page ne le montre plus. `tests_lampadaire_3d.py` : 30 / 30.
+
+**Ce qui reste (dit franchement).** Les 18 autres films (`trois-freins` ×3, `station-alerte_3d`, `jardin_3d` — réservé par la session « Film du jardin en cinq temps » —, la version sans numéros du lampadaire, et les films de 5e_C5.1 et 5e_C6.1) n'ont pas encore de piste son. Le dispositif est prêt : voix + sous-titres + `<video controls>`, un film après l'autre, chacun après l'écoute de Pascal du pilote.
+
 ## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
 
 Pascal, 11/12/2026 : « 1 : traite-les ». Le bandeau de la page disait encore « 4 séances de 55 min » : corrigé en « 6 séances » ; `mesurer_temps_seances.py` lit ce bandeau et donne maintenant 6 × 55 = 330 min pour 256 min d'activités (+74 min de marge, contre −36 min avant). `build_audit.py` : texte de 5e_C2.1 (6 séances, 5 activités) et de 5e_C2.2 (séances 5 et 6) ; `audit_couverture.csv/json` régénérés par l'outil. Tests du lot 157/157.
