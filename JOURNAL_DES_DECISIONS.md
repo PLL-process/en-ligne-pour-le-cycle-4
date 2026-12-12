@@ -44871,7 +44871,7 @@ n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs ×
   juste sous le titre et la mission (`badges etiquettes`, styles du kit inchangés), chaque code en `badge code` avec sa
   bulle ; les 34 panneaux des dossiers de code et les 7 synthèses élève reçoivent la ligne de `ligne_page.py`. Le
   générateur pose aussi la bulle et le bloc hors ligne (n°384), qu'une régénération effaçait jusqu'ici des 59 pages ;
-  les retouches à la main des trois synthèses raccourcies le 05/12 (#… « deux pages A4 », n°316) sont reportées dans
+  les retouches à la main des trois synthèses raccourcies le 05/12 (commit 498d5ab, « deux pages A4 », n°316) sont reportées dans
   leurs sources (`synthese_besoin.py`, `synthese_exigences.py`, `synthese_interacteurs.py`) : la régénération redonne
   les pages publiées à l'octet.
 - **Atelier de planification** (`build_atelier.py`) : l'étiquette « C7.1 » porte son niveau (5e_C7.1, 4e_C7.1, 3e_C7.1)
