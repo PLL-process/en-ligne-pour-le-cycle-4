@@ -46,7 +46,7 @@ PARTIES = [
             '<div class="ko"><b>«&nbsp;Prévenir assez vite&nbsp;» ✘</b>Aucun nombre&nbsp;: rien à vérifier.</div>'
             '<div class="ko"><b>«&nbsp;Une carte Wi-Fi&nbsp;» ✘</b>Une pièce&nbsp;: c\'est une solution.</div></div>'),
         retenir="la <b>désignation</b> donne le <b>nom</b>&nbsp;; le <b>critère</b> et le <b>niveau</b> donnent le "
-                "<b>texte</b>. Une exigence dit <b>ce que</b> le système doit faire, jamais <b>comment</b>.",
+                "<b>texte</b>. Une exigence dit <b>quoi</b> faire, jamais <b>comment</b>.",
         piege="écrire une solution (une carte Wi-Fi, une pompe) dans un bloc «&nbsp;requirement&nbsp;».",
     ),
     dict(
@@ -138,7 +138,7 @@ PARTIES = [
 LEXIQUE = [
     ("exigence", "requirement", "ce que le système doit faire, vérifiable."),
     ("diagramme des exigences", "requirement diagram", "les exigences en blocs reliés."),
-    ("SysML", "Systems Modeling Language", "un langage de schémas d'ingénieurs."),
+    ("SysML", "Systems Modeling Language", "un langage de schémas."),
     ("identifiant (Id)", "identifier", "le numéro d'une exigence&nbsp;: 1, 1.1…"),
     ("contenance (⊕)", "containment", "la mère contient ses filles."),
     ("critère", "criterion", "ce qu'on mesure."),
@@ -148,8 +148,8 @@ LEXIQUE = [
     ("protocole de test", "test procedure", "quoi, avec quoi, comment, quel seuil."),
     ("écart", "deviation", "le résultat moins le niveau."),
     ("flexibilité", "flexibility", "l'écart accepté&nbsp;: F0 à F3, ou en chiffres."),
-    ("satisfaire («&nbsp;satisfy&nbsp;»)", "satisfy", "la flèche de la solution vers l'exigence."),
-    ("indice de protection (IP)", "ingress protection", "la poussière, puis l'eau."),
+    ("satisfaire («&nbsp;satisfy&nbsp;»)", "satisfy", "la flèche solution → exigence."),
+    ("indice de protection (IP)", "ingress protection", "poussière, puis eau."),
     ("indice de réparabilité", "repairability index", "une note sur 10."),
     ("arbitrer", "to trade off", "choisir en disant ce qu'on perd."),
     ("fiabilité", "reliability", "fonctionner longtemps sans panne."),
