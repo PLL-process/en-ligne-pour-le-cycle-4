@@ -3,6 +3,7 @@
 
     python3 _outils/infobulle_competences/ligne_page.py --syntheses [--verifier]
     python3 _outils/infobulle_competences/ligne_page.py <page.html> --depuis <page.html qui porte les codes> [--verifier]
+    python3 _outils/infobulle_competences/ligne_page.py <page.html> --codes 3e_C7.1 [4e_C7.1 …] [--verifier]
 
 Pascal, 11/12/2026 : « Partout elles doivent être impérativement à la première page », puis, sur la question des
 synthèses, des lexiques et des ateliers : « Tu as carte blanche » — oui, partout. Une synthèse élève accompagne une
@@ -26,11 +27,16 @@ import sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent.parent
-sys.path.insert(0, str(ICI.parent))
-sys.path.insert(0, str(ICI))
+if str(ICI.parent) not in sys.path:
+    sys.path.append(str(ICI.parent))   # en dernier : un générateur qui charge ce module garde ses propres modules devant
 import intituler_codes  # noqa: E402
-import poser as INFOBULLE  # noqa: E402
-from poser import en_attente  # noqa: E402  (les pages réservées par une autre session attendent sa fin)
+# Le poseur de la bulle, chargé par son chemin et sous un nom à lui : un `import poser` aurait inscrit « poser » dans
+# sys.modules, et le générateur qui charge ce module ne trouvait plus SON `poser` (`build_qcm.py` des ateliers, 11/12/2026).
+import importlib.util as _iu  # noqa: E402
+_spec = _iu.spec_from_file_location("infobulle_competences_poser", ICI / "poser.py")
+INFOBULLE = _iu.module_from_spec(_spec)
+_spec.loader.exec_module(INFOBULLE)
+en_attente = INFOBULLE.en_attente   # les pages réservées par une autre session attendent sa fin
 
 EXCLUS = ("_archive-anciennes-versions", "node_modules", ".git", "_generation")
 LIGNE = re.compile(r'<div class="badges(?: [^"]*)?"[^>]*>(.*?)</div>', re.S)
@@ -125,6 +131,8 @@ def main(args):
         taches = [(p, None) for p in syntheses()]
     elif len(args) == 3 and args[1] == "--depuis":
         taches = [(pathlib.Path(args[0]), pathlib.Path(args[2]))]
+    elif len(args) >= 3 and args[1] == "--codes" and all(re.fullmatch(r"[345]e_C\d\.\d+", c) for c in args[2:]):
+        taches = [(pathlib.Path(args[0]), list(args[2:]))]   # les codes donnés tels quels (page sans séquence lisible)
     else:
         print(__doc__)
         return 2
@@ -134,8 +142,11 @@ def main(args):
         if LIGNE.search(html) and codes_de_la_page(html):
             continue
         try:
-            s = src or source_des_codes(p, html)
-            codes = codes_de_la_page(s.read_text(encoding="utf-8"))
+            if isinstance(src, list):
+                codes, s = src, pathlib.Path("(codes donnés)")
+            else:
+                s = src or source_des_codes(p, html)
+                codes = codes_de_la_page(s.read_text(encoding="utf-8"))
             if not codes:
                 raise Refus("la page source %s n'a pas de ligne d'étiquettes de codes" % s.name)
             if verifier:
