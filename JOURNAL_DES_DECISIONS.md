@@ -43998,7 +43998,9 @@ recommencer » touché deux fois remet les essais à zéro.
 
 **Ce qui est fait.** Sept prises SIWIS (mêmes réglages, même chaîne audio que les autres animations), produites sur le poste de Pascal par `_outils/animation_scenes/voix.py` à partir de `3e_C1.1/_generation/voix_herschel/` ; `voix: "Audio/herschel_etape"` posé dans l'appel du lecteur ; attribution dans `SOURCES_MEDIAS.md`. `controle_animations_son.py --strict` : 20 animations sur 20 parlent, 0 page muette. **Les prises ne sont pas validées à l'oreille** : elles attendent l'écoute de Pascal.
 
-**Ce qui reste (dit franchement).** Les 19 films de `Films/` n'ont toujours pas de piste son : le film narré pilote n'est pas fait ici.
+**Le film narré pilote : le lampadaire (5e_C4.1, `#lampadaire-3d`).** Le film muet de 8 s est ralenti ×2 (ffmpeg, interpolation de mouvement, dernière image tenue : 21,5 s), quatre phrases SIWIS posées sur ses quatre temps (le jour ; la nuit et la LED en veille ; quelqu'un passe ; le coffret s'ouvre), sous-titres WebVTT français, `Films/lampadaire_3d_narre.mp4`, `.webm`, `.fr.vtt`. Dans la page : `<video controls>`, ni `muted` ni autoplay, bouton « ▶ Lancer avec le son » (le premier geste de l'élève lève l'interdit du navigateur). Le rendu Blender muet `lampadaire_3d.*` reste le film source du générateur et de son banc ; la page ne le montre plus. `tests_lampadaire_3d.py` : 30 / 30.
+
+**Ce qui reste (dit franchement).** Les 18 autres films (`trois-freins` ×3, `station-alerte_3d`, `jardin_3d` — réservé par la session « Film du jardin en cinq temps » —, la version sans numéros du lampadaire, et les films de 5e_C5.1 et 5e_C6.1) n'ont pas encore de piste son. Le dispositif est prêt : voix + sous-titres + `<video controls>`, un film après l'autre, chacun après l'écoute de Pascal du pilote.
 
 ## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
 

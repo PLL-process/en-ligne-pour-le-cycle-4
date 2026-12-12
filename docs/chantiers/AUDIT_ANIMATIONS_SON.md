@@ -8,14 +8,14 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Mesure | Valeur |
 |---|---|
-| Pages lues (hors archives) | 424 |
+| Pages lues (hors archives) | 427 |
 | Pages qui portent une animation pas à pas | 12 |
 | Animations pas à pas | 20 |
-| … sur une page dont la voix est complète | 10 |
-| Pages muettes (aucune voix) | 2 |
+| … sur une page dont la voix est complète | 20 |
+| Pages muettes (aucune voix) | 0 |
 | Pages à voix partielle | 0 |
-| Films dans `Films/` | 19 |
-| … sans piste son | 19 |
+| Films dans `Films/` | 20 |
+| … sans piste son | 18 |
 | La voix suit le geste (source du lecteur) | oui |
 | Pages qui parlent mais pas au geste | 0 |
 
@@ -23,11 +23,11 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Page | Animations | Voix | État | Au geste |
 |---|---|---|---|---|
-| `sequence_3e_C1.1-C1.4_tsinghua_feux.html` | 1 | — | muette | non |
-| `sequence_5e_C2_shenzhen_station_velos.html` | 9 | — | muette | non |
+| `sequence_3e_C1.1-C1.4_tsinghua_feux.html` | 1 | herschel_etape (7) | parle | oui |
 | `sequence-numerique-societe-economie-environnement-sante.html` | 1 | video_coute_etape (9) | parle | oui |
 | `sequence-cybersecurite-protection-donnees.html` | 1 | site_voit_etape (8) | parle | oui |
 | `sequence_5e_C1.1-C1.6_chengdu_air.html` | 1 | trois-principes_scene (11) | parle | oui |
+| `sequence_5e_C2_shenzhen_station_velos.html` | 9 | shenzhen_angle_etape (6), shenzhen_besoin_etape (6), shenzhen_bete_etape (7), shenzhen_frontiere_etape (5), shenzhen_interacteurs_etape (7), shenzhen_liaisons_etape (8), shenzhen_pluie_etape (6), shenzhen_reparer_etape (6), shenzhen_sainte_luce_etape (6) | parle | oui |
 | `sequence_5e_C3.1-C3.4_shanghai.html` | 1 | velo-cargo_scene (6) | parle | oui |
 | `sequence_3e_C4.7-C4.8_internet_sainte_luce.html` | 1 | aller_retour_etape (9) | parle | oui |
 | `sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html` | 1 | trois_adresses_etape (8) | parle | oui |
@@ -57,7 +57,8 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 | `jardin_3d.mp4` | **aucune** |
 | `jardin_3d.webm` | **aucune** |
 | `lampadaire_3d.mp4` | **aucune** |
-| `lampadaire_3d.webm` | **aucune** |
+| `lampadaire_3d_narre.mp4` | oui |
+| `lampadaire_3d_narre.webm` | oui |
 | `lampadaire_3d_sans_numeros.mp4` | **aucune** |
 
 ## À compléter ou à remplacer

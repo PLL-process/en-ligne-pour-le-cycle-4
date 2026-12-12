@@ -152,3 +152,10 @@ les noms et les équipements du SVG (deux PC, l'imprimante du CDI, le serveur, l
 adresse par appareil. Les captures sont prises par la fenêtre elle-même (PrintWindow), sans les autres fenêtres de
 l'écran ; seuls le recadrage et la réduction les modifient. Chaque emploi porte le crédit « interface © Cisco Systems,
 Inc. ». Le SVG d'avant est archivé dans `_archive-anciennes-versions/C4-decrire-et-caracteriser-lorganisation/5e_C4.1/`.
+
+## Le film du lampadaire, version avec la voix (11/12/2026, pilote de la n°387)
+
+| Fichier | Ce qu'il montre | Provenance | Droits |
+|---|---|---|---|
+| `Films/lampadaire_3d_narre.mp4` · `.webm` · `.fr.vtt` | Le film « du jour à la nuit » (le rendu Blender de `lampadaire_3d`, de 8 s, ralenti ×2 par ffmpeg avec interpolation de mouvement, dernière image tenue), 21,5 s, avec la voix des quatre temps et ses sous-titres | Image : modèle et rendu Blender originaux de ce dépôt (`_generation/film_lampadaire/`). Voix : Piper « fr_FR-siwis-medium », générateur `_generation/voix_film_lampadaire/`, phrases posées sur le film par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **à écouter par Pascal** avant d'être dites validées. |
+| `Audio/film_lampadaire_phrase1…4` | Les quatre phrases du film, une par temps (secours et réécoute) | Idem | Idem |
