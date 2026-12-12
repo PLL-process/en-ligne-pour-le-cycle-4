@@ -14,9 +14,9 @@ donne le détail et la décision par dessin).
 | 2 | `5e_C4.7` réseau de la salle techno | `5e_reseau_local_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 12 | ✅ fait le 11/12 (9 captures, plan de la salle en fond) |
 | 3 | `3e_C4.8` pont numérique | `3e_routage_MQ_NY_TECHNO-C4.pkt` | séquence, QCM, synthèse élève | 11 | ✅ fait le 11/12 (9 captures, plan Martinique · océan · New York en fond) |
 | 4 | `4e_C4.7` SOS serre | `4e_serre_TECHNO-C4.pkt`, `_DEPART`, `_PANNE_A/B/C` | séquence, QCM SOS serre, QCM XXL, synthèse élève | 18 | ✅ fait le 11/12 (14 captures, plan salle · local technique · serre en fond ; 2 dessins du QCM XXL gardés comme concepts) |
-| 5 | `3e_C4.7` Internet jusqu'à Sainte-Luce (Filius) | aucun | séquence | 1 (`reseau_college_vers_internet.svg`) | à faire : capture Filius si Filius est sur le poste, sinon Packet Tracer |
+| 5 | `3e_C4.7` Internet jusqu'à Sainte-Luce (Filius) | construit le 11/12 : `3e_internet_sainte_luce_TECHNO-C4.pkt` | séquence | 1 (`reseau_college_vers_internet.svg`) | ✅ fait le 11/12 (1 capture, plan collège · Internet · mairie et maison en fond ; Packet Tracer et non Filius, qui ne pose pas d'arrière-plan) |
 
-Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4) ; après la vague 2 : 30 dans 8 ; après la vague 3 : 19 dans 5 ; après la vague 4 : 1 dans 1.
+Total au 11/12/2026, après le pilote : **44 dessins dans 13 pages** ; après la vague 1 : 42 dans 11, tous du thème 2 (C4) ; après la vague 2 : 30 dans 8 ; après la vague 3 : 19 dans 5 ; après la vague 4 : 1 dans 1 ; après la vague 5 : **0**.
 
 ## Le détail, dessin par dessin
 
@@ -50,7 +50,7 @@ le logiciel ; **D** = reste un dessin (écrit dans `GARDES` du contrôle, avec s
 | `4e_C4.7` | `reseau_local_schema.svg`, `reseau_routeur_lan_internet.svg` (QCM XXL) | un réseau local, un routeur vers Internet | C (le réseau de la serre, ou un réseau construit pour la question) → gardé (GARDES, 11/12 : concepts génériques, pas le réseau de la classe) |
 | `4e_C4.7` | `reseau_zigbee_maillage.svg`, `reseau_nfc_paiement.svg`, `reseau_rfid_portique.svg`, `reseau_bluetooth_paire.svg`, `reseau_filaire_vs_sansfil.svg` | des technologies sans fil | D (concepts, pas un réseau de la classe) |
 | `4e_C4.7` | `reseau_rj45_cable.svg`, `reseau_switch_ports.svg` | une prise, une face avant | D (objets vus de près) |
-| `3e_C4.7` | `reseau_college_vers_internet.svg` | le réseau du collège jusqu'à Internet | C (Filius ou Packet Tracer) |
+| `3e_C4.7` | `reseau_college_vers_internet.svg` | le réseau du collège jusqu'à Internet | C — fait (Packet Tracer), archivé |
 | `3e_C4.7` | `table_routage_jeu.svg`, `doc_table_routage_r2.svg`, `decoupage_en_paquets.svg`, `trajet_message_martinique_monde.svg` | tables, paquets, carte | hors contrôle (pas un réseau à construire) |
 | `4e_C4.7` | `plan_adressage_serre.svg`, `doc_plan_adressage_serre.svg` | le plan d'adressage (une table) | hors contrôle |
 
@@ -60,12 +60,9 @@ Une séquence par PR, branche transversale `fable/packet-tracer-<code>` (la list
 hors du périmètre d'un thème) : ouvrir le `.pkt` du dépôt sur le poste de Pascal, construire ou ranger, capturer, poser,
 archiver les SVG remplacés, baisser la ligne d'`EN_ATTENTE`, cocher la ligne ci-dessus. Skill `reseau-packet-tracer`.
 
-## Ce qui reste (11/12/2026, fin de la session des vagues 1 à 4)
+## Ce qui reste (11/12/2026, fin de la session des vagues 1 à 5)
 
-- **Vague 5, `3e_C4.7`** : `reseau_college_vers_internet.svg` (le réseau local du collège, puis Internet en maillage de
-  sept routeurs) reste au registre EN_ATTENTE. À construire dans Packet Tracer (ou Filius, l'outil de la séquence) :
-  deux PC, la station d'alerte, le commutateur, le routeur du collège, puis quelques routeurs vers la maison, la mairie
-  et le réseau mobile, posés sur un plan des lieux (collège de Sainte-Luce, câble sous-marin, Paris).
+- **Vague 5, `3e_C4.7`** : faite le 11/12/2026 au soir. Le registre `EN_ATTENTE` est vide.
 - **Fichiers `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt`** : sans plan des lieux. Y poser le même arrière-plan
   (`4e_C4.7/_generation/reseau_packet_tracer/fond_serre_4e.jpg`, en PNG 720 px) et les mêmes places que le fichier maître.
 - **Animation « trois adresses » (`4e_C4.7`)** : elle dit « de 0 à 12 millisecondes » (mesure du 06/08), la page dit
