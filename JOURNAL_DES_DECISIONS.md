@@ -44846,6 +44846,25 @@ ligne `badges ms-entete`. Vérifié : 54 lexiques engendrés à jour ; `tests_ge
 n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs × (page complète, mode mission) : une
 étiquette visible au premier écran, bulle dans l'écran, 0 erreur.
 
+## 11/12/2026 (soir, suite) — n°390 : la ligne des compétences dans 58 synthèses élève (Claude, carte blanche)
+
+- `_outils/infobulle_competences/ligne_page.py` (nouveau) pose la ligne sous le titre et le sous-titre d'une page qui
+  n'en a pas, avant la barre d'outils : les codes sont ceux de la ligne de la séquence (ou du TP) que mène le lien
+  « ← Séquence » de la navigation — rien d'inventé ; une précision passe telle quelle (« 3e_C4.2 (appui) »). Son style
+  prend la couleur du texte de la page (aucune couleur ajoutée, n°381), plus petit à l'impression.
+- 58 synthèses élève la reçoivent. Les 7 synthèses des ateliers de représentation viennent avec les ateliers ; les
+  synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, réservées par « Captures Packet Tracer », attendent sa fin
+  (`en_attente.json` : à vider, puis `ligne_page.py --syntheses` et le mode mission reposé sur ces quatre pages).
+- Les lexiques reprennent la précision des étiquettes (`generer_lexique.py`) : 16 lexiques régénérés.
+- **Impression vérifiée** : les 69 synthèses s'impriment sur deux pages A4 avant comme après (PDF A4 mesuré, n°316).
+- **Correction d'une erreur de méthode** (audit du 10/12, #1236 et #1244) : les libellés LSU de l'auto-positionnement
+  imprimé de 5e_C9.1 et 3e_C9.1 avaient été écrits DANS le bloc « fiche-papier », source unique commune ; le contrôle
+  `controle_impression_papier.py` le refusait. Le bloc est reposé depuis sa source, et les cinq règles LSU vivent à côté,
+  dans un `<style id="ae-lsu-papier">` plus précis. Vérifié : contrôle vert, la feuille imprimée dit « insuffisante,
+  fragile, satisfaisante, très bonne », bancs 82/82, 96/96, 104/104, 34/34.
+- Vérifié aussi : contrôle n°388/n°390 261 pages, 0 défaut ; 640 étiquettes de code, toutes avec leur bulle ; au
+  navigateur, 58 synthèses et 16 lexiques × 2 largeurs × (page complète, mode mission) : 0 échec.
+
 ## 2026-12-11 (suite 10) — n°389, vague 5 : le réseau du collège jusqu'à Internet (3e_C4.7) dans Packet Tracer — le registre est vide (Claude, branche `fable/packet-tracer-3e-c47`)
 
 Pascal, 19 h 51 : « Continue et termine ». La dernière figure de réseau encore dessinée, `reseau_college_vers_internet.svg`
