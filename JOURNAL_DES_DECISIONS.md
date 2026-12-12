@@ -44757,3 +44757,59 @@ bulle), `en_attente.json` est vide, et les synthèses de 4e_C4.1 et du Book Trai
 Les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, encore réservées, l'attendent : à la fin de la session,
 `python3 _outils/mode_mission/poser.py` sur ces quatre pages. Vérifié : contrôle n°388/n°390 (143 pages, 0 en attente,
 0 défaut) ; bancs de 4e_C4.1 (75/75, 34/34) et du Book Train (49/49, 38/38).
+
+## 11/12/2026 — Audit Copilot « backlog technique », EPIC-04 : le parcours de révision personnalisé (Claude, branche `fable/parcours-revision`)
+
+**Demande.** Dernier lot du backlog (Pascal : « tout devra être fait ») : « parcours personnalisés — diagnostic,
+recommandations, révisions ciblées ». Contrainte du dépôt : le site est public et **sans comptes** (choix du
+08/11/2026 : pas d'Éléa pour l'instant) ; le parcours se fait donc dans le navigateur de l'élève, sans rien envoyer.
+
+**Ce qui est livré.**
+- `parcours-revision.html` (engendrée par `_outils/catalogue/pages.py`, liée depuis l'index et le menu des
+  pages-outils), moteur `_ressources-communes/parcours/parcours.js` et `.css` :
+  ① le niveau ; ② **le diagnostic** — par compétence, les réponses des QCM du site faits sur cet appareil (chaque page
+  de QCM les garde déjà sous sa `KEY`), et des révisions, au premier essai ; plus l'auto-positionnement de l'élève sur
+  l'échelle du bulletin (pas encore / un peu / bien / très bien = les quatre niveaux de maîtrise) ; ③ **les
+  recommandations** — les compétences « à reprendre » ou « fragiles » d'abord (3 au plus), avec le repère le plus
+  fragile et la synthèse, le QCM et la séquence à rouvrir ; ce qui va déjà ; ④ **la révision ciblée**, « 7 questions au
+  plus » annoncé (préférence de Pascal), avec après chaque réponse la correction complète.
+- La banque : `_outils/catalogue/banque_parcours.mjs` (node, relancé par `make_index.py`) tire des 68 QCM de niveau
+  2 061 questions avec leurs corrections, un fichier par niveau (`_ressources-communes/parcours/banque_<niveau>.js`,
+  670 à 900 Ko, chargé au choix du niveau). Aucune question écartée : toutes ont leur image et un repère.
+- `_outils/catalogue/banc_parcours.py` (52 vérifications) ; la page et les trois banques ajoutées aux fichiers engendrés
+  de `resoudre_conflits_communs.py`.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Le diagnostic lit ce qui existe déjà** : les réponses que chaque QCM garde dans le navigateur (au premier essai
+   quand la page le note), sans toucher aux QCM. Une compétence se juge sur **4 réponses au moins** (moins de 50 %
+   justes : à reprendre ; moins de 70 % : fragile ; moins de 90 % : bien ; au-delà : très bien) ; en dessous, c'est
+   l'auto-positionnement qui compte, et la page le dit.
+2. **La révision est fixe, sans hasard** (décision du 23/10/2026 sur les QCM) : les questions ratées d'abord, puis
+   celles jamais faites, **jamais une question déjà réussie** ; un tour par compétence (n°371) ; 7 au plus. Une
+   question ratée revient en tête de la révision suivante ; « Refaire mes erreurs » la reprend tout de suite.
+3. **La correction est complète** (préférence de Pascal) : bonne réponse, pourquoi la réponse choisie ne va pas (le
+   `d[i]` du QCM), explication, exemple, erreur fréquente, nuance, les autres propositions repliées, à retenir. La
+   question et son image restent à l'écran pendant la correction (n°300 ; le contexte avec la question).
+4. Une question dont le champ `c` n'est pas un repère (390 questions, étiquettes de famille propres à leur page :
+   « MOD », « LIR »…) travaille **les repères de sa page**, lus dans le catalogue de l'index.
+5. **Le texte des QCM est assaini** : les balises de mise en forme passent (b, em, code, br, sup…), toute autre
+   s'affiche telle quelle (« <masque> », « <1 ms »).
+6. **Vie privée** : tout reste dans ce navigateur (`parcours-revision:v1`) ; la page le dit et offre « Effacer mon
+   parcours ». Hors ligne (n°384) : banques en `<script src>`, annoncées par `data-banque` pour que « garder » la page
+   les garde.
+7. Sigles dits en clair (QCM = questionnaire à choix multiples) ; menu des pages-outils resserré au téléphone.
+
+**Vérifié** : `banc_parcours.py` 52/52 (banque à jour des QCM, chaque QCM de niveau sous sa clé, 2 061 questions qui
+se tiennent, page à jour, liée, atteinte, licence, hors ligne ; Chromium en `file://` à 390 et 1 280 px : niveau gardé,
+un QCM simulé compte « 5 justes sur 10 — fragile », auto-positionnement gardé, recommandations et liens existants,
+7 questions dont la ratée en tête, « Vérifier » attend un choix, correction complète, question visible, propositions
+verrouillées, bilan juste, question réussie qui ne revient pas, assainissement, rien ne déborde, « Effacer », aucune
+erreur, aucune requête extérieure) ; `banc_pages.py` 41/41 ; `banc_catalogue.py` 41/41 ; `tests_index.py` 31/31 ;
+`tests_resoudre_conflits_communs.py` 18/18 ; `controle_axe.mjs parcours-revision.html` (aucun défaut) ;
+`controle_atteignabilite.py` ; `controle_licence.py` 428/428 ; `hors_ligne/poser.py --verifier` ; deux générations
+identiques.
+
+**Touché (n°302)** : transversal — `_outils/catalogue/pages.py`, `banque_parcours.mjs` et `banc_parcours.py` (nouveaux),
+`_outils/make_index.py`, `_outils/resoudre_conflits_communs.py`, `_ressources-communes/parcours/` (nouveau),
+`parcours-revision.html` (nouveau, engendré), `index.html`, `competences.html`, `tableau-de-bord-qualite.html`,
+`nouveautes.json`, `_outils/catalogue/LISEZMOI.md`. Aucun QCM ni aucune séquence modifiés.
