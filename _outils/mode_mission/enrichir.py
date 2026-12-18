@@ -63,7 +63,8 @@ vérifie teste calcule trace dessine repère associe glisse explique justifie pr
 enregistre retrouve souligne entoure classe mesure fais va prends mets lance copie colle remplis sélectionne déplace ajoute
 modifie supprime rédige décris identifie cherche reprends compte pense essaie imagine suis remonte relève examine refais demande
 pose garde retourne isole écoute touche additionne multiplie divise convertis applique attends reviens tape saisis vois relance
-rejoue recompte retiens remets reporte situe localise""".split())
+rejoue recompte retiens remets reporte situe localise
+réécris estime liste repasse descends monte distingue pars fixe exécute""".split())
 TETE = re.compile(r"(?:^|[:;.!?—]\s+|,\s+(?:puis|et|alors|donc)\s+|\(\s*)([A-Za-zÀ-ÿ]+(?:-toi|-le|-la|-les)?)\b")
 
 

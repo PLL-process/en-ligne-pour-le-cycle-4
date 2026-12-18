@@ -45434,3 +45434,13 @@ dimanche liste les chantiers menés et ceux qui restent.
 ## 2026-12-18 (suite 6) — Thème 1 · Shenzhen (5e_C2.1) : la voix de la carte « bête à cornes avant la pieuvre » validée à l'oreille (Claude)
 
 Pascal a réécouté la prise `c8f7bafd90a` (« Coche une réponse à chaque question… », version à boutons radio posée par la session d'audit du 18/12, qui avait remplacé ma première prise `c1fd1153176`) : « Validée ». Statut passé à « validée à l'oreille » dans `voix/consignes.json`.
+
+## 2026-12-18 — Mode mission : chaque explication d'une mauvaise réponse dit maintenant quoi faire ensuite (Claude, branche `fable/etapes-mission-bilan`)
+
+**La demande.** Pascal, 18/12/2026 : « Oui pour tout », en réponse à la question laissée par la vérification du thème 3 : 79 % des explications du mode mission (« pourquoi » d'une mauvaise réponse) disaient ce qui est faux sans dire quoi faire ensuite.
+
+**Ce qui est fait.** 1 046 explications reprises dans 25 lots du thème 3, une PR par lot (#1300 à #1325). Chaque explication garde sa phrase et reçoit une étape à faire (« Relis… », « Compare… », « Teste… ») qui renvoie l'élève vers la page ou le schéma, **sans jamais donner la bonne réponse**. Seuls `mission_<lot>.json` et la séquence du lot ont changé ; chaque page a été regénérée par `enrichir.py`. `enrichir.py --verifier-tout` : 25 fichiers, 0 refus. Bancs node de chaque lot : tous verts.
+
+**Cet outil.** La mesure `enrichir.py --etapes` ne reconnaissait pas dix verbes que j'ai employés (réécris, estime, liste, repasse, descends, monte, distingue, pars, fixe, exécute) : ils sont ajoutés à `IMPERATIFS`. Mesure finale : **0 pourquoi sur 1 322** sans étape suivante (17 faux négatifs avant l'ajout).
+
+**Reste, dit franchement.** Les explications des groupes sans « pourquoi » par option (grilles, reprises, auto-positionnement) n'ont pas été touchées : elles n'en portent pas par construction. Le mode mission n'a pas été essayé avec des élèves : l'étape est écrite pour guider, pas encore mesurée en classe.
