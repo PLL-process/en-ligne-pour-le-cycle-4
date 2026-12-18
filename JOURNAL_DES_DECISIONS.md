@@ -45328,3 +45328,27 @@ voix de 5e_C2.1 entrées sur `main` sans lui — `controle_site_garde.py` sortai
 **Touché (n°302)** : `_outils/make_index.py`, `_outils/catalogue/pages.py`, `_outils/controle_sauvegarde_locale.py`,
 les pages engendrées (`index.html`, `competences.html`, `parcours-revision.html`, `tableau-de-bord-qualite.html`,
 `_ressources-communes/recherche/plein_texte.js`), ce journal.
+
+## 18/12/2026 — Thème 1, suites de l'audit du 18/12 : Shenzhen (5e_C2.1) sans liste déroulante qui pose une question, le CSV d'un clic, le moteur des essais prédits à jour (thème 1)
+
+Sur la carte blanche de Pascal (18/12). La session Shenzhen a fini (#1280, #1284, #1290 : ligne « fini » sur le
+relais) : 5e_C2.1 se reprend.
+- **n°300** : les trois questions de « ✏️ Avant la pieuvre : la bête à cornes de la station, de mémoire » (#1284) étaient
+  des listes déroulantes **hors du dessin** (une liste à puces) : elles deviennent des **groupes de boutons radio**
+  (`.choix-radios`, la même cale que 3e_C7.1 et 5e_C7.1 pour le script de vérification, qui lit `value`). La consigne
+  dit « 1. Coche une réponse à chaque question. » (au lieu de « Complète les menus ») ; **sa voix est refaite** (Piper,
+  SIWIS medium, empreinte vérifiée, `generer.py` : prise `c8f7bafd90a` « à écouter ») et l'ancienne prise retirée.
+  Les deux menus de la comparaison des solutions (`cmp-s1`, `cmp-s2`) choisissent **quelles solutions comparer** : ce
+  sont des listes d'interface, déclarées `data-interface` (le mécanisme de la n°300 depuis le 07/11). **Décision prise
+  sur la carte blanche du 05/12/2026.** `verif_regles_audit.py` : **0 ✘ sur tout le site**.
+- **Le fichier des valeurs simulées** (`solutions_station_shenzhen_simulees.csv`) se prend d'un clic (n°289).
+- **Le moteur des essais prédits** est reposé (`essai_predit/poser.py`) : la page était la dernière en attente
+  (`controle_essai_predit.py` ✅).
+
+**Vérifié** : `verif_regles_audit.py` (0 ✘) ; `controle_fichiers_telechargeables.py` ✅ ; `controle_essai_predit.py` ✅ ;
+`controle_voix_consignes.py` (68/573, 0 bouton sans fichier) ; un essai au navigateur (deux justes sur trois : « 2 / 3 » ;
+trois justes : « 3 / 3 : tu as retrouvé la bête à cornes » ; aucune erreur JS) ; bancs `tests_5e_C2.1-C2.2_shenzhen.py`
+157/157, n°311 34/34. **Non exécuté** : la prise écoutée (à Pascal) ; `fichiers.json` (hors ligne) se met à jour dans la
+PR transversale qui suit.
+
+**Touché (n°302)** : 5e_C2.1 — la séquence, `voix/consignes.json`, une prise ajoutée, une retirée ; ce journal.
