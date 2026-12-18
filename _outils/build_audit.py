@@ -283,7 +283,7 @@ OVERLAY = {
                 "rattachée à un résultat d'essai précis — « une amélioration qui ne cite aucun "
                 "résultat d'essai est une idée, pas une correction » — et l'élève doit dire "
                 "quels essais rejouer après modification.",
-        anomalies="Aucune. Dossier squelette, README pointeur à écrire.",
+        anomalies="Aucune. Dossier sans séquence propre : son README pointe vers la séquence qui porte le code.",
         accessibilite="s.o.", medias="s.o.",
     ),
     "5e_C8.3": dict(
@@ -294,7 +294,7 @@ OVERLAY = {
         qualite="Porté par le mini-projet d'objet de 5e (5e_C7.1) : vérifier le comportement "
                 "d'un objet en suivant un protocole fourni. Le README de 5e_C8.1 documente "
                 "déjà cette mutualisation pour le code voisin.",
-        anomalies="Aucune. Dossier squelette, README pointeur à écrire.",
+        anomalies="Aucune. Dossier sans séquence propre : son README pointe vers la séquence qui porte le code.",
         accessibilite="s.o.", medias="s.o.",
     ),
     "3e_C1.2": dict(

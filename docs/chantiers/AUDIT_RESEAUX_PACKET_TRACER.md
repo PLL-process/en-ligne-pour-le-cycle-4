@@ -65,5 +65,5 @@ archiver les SVG remplacés, baisser la ligne d'`EN_ATTENTE`, cocher la ligne ci
 - **Vague 5, `3e_C4.7`** : faite le 11/12/2026 au soir. Le registre `EN_ATTENTE` est vide.
 - **Fichiers `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt`** : faits le 11/12/2026 au soir — refaits à partir du
   fichier maître (même plan des lieux, mêmes places), puis la seule différence de chacun.
-- **Animation « trois adresses » (`4e_C4.7`)** : elle dit « de 0 à 12 millisecondes » (mesure du 06/08), la page dit
-  « 0 à 17 ms » (mesure du 11/12). Changer le nombre demande une nouvelle prise de voix (Piper) et l'écoute de Pascal.
+- **Animation « trois adresses » (`4e_C4.7`)** : faite le 18/12/2026 — l'étape 7 dit « de 0 à 17 millisecondes »,
+  la barre de la serre suit ; la prise de l'étape 7 est **à écouter** par Pascal (`voix.json`, « prises »).
