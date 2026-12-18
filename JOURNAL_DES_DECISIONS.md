@@ -45392,3 +45392,22 @@ la clé USB de la classe) ; une sauvegarde de la version à cinq séances relue 
 9/9, 30/30, 47/47. **Non exécuté** : le film narré sur la clé USB.
 
 **Touché (n°302)** : thème 2 — 3e_C4.3, 5e_C4.1, 3e_C6.1, 4e_C6.1, 5e_C6.1 (séquences) ; ce journal.
+
+## 2026-12-18 (audit, chantier 6) — n°370 : le contrôle du zoom ne compte plus pour « coupé » un texte qui ne l'est pas (Fable, branche `fable/audit-1812-n370`)
+
+**Constat** : `controle_zoom_espacement.mjs` relevait 18 textes coupés au zoom 200 % et à l'espacement élargi ; la plupart
+étaient de faux positifs : un cadre qui défile d'un seul côté (overflow-x) jugé coupé dans les deux sens, et les textes pour
+lecteur d'écran de 1 × 1 px.
+
+**Décision (carte blanche)** : la coupure se mesure axe par axe (un cadre qui défile en largeur ne coupe pas en hauteur) et les
+éléments de 1 × 1 px ou moins sont laissés de côté. Restent 6 relevés réels : le billet de 4e_C6.1 (`.jumeau-jardin`, corrigé
+dans #1295) et `div.cac-dessin` dans cinq pages, **laissé tel quel** : ouvrir ce cadre ferait déborder la cellule qui le porte,
+la règle n°370 reste en essai.
+
+**Exécuté** : `tests_controle_zoom_espacement.mjs` 2/2 (cas nouveaux : cadre qui défile de côté, texte pour lecteur d'écran) ;
+`hors_ligne/poser.py --tout` 427/427 (la liste des fichiers hors ligne suit la nouvelle voix de 5e_C2.1, #1294).
+**Bancs rouges déjà rouges sur main** (non causés par ce lot, notés pour la suite) : séquence 5e_C4.1 65/71 et
+`objet3d_lampadaire` 43/45 (piste `.vtt` refusée en `file://`), 3e_C6.1 59/60.
+
+**Touché (n°302)** : `_outils/controle_zoom_espacement.mjs`, `_outils/tests_controle_zoom_espacement.mjs`,
+`_ressources-communes/hors-ligne/fichiers.json`, ce journal.

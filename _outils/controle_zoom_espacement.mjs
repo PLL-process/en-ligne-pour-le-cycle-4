@@ -77,10 +77,14 @@ for (const fichier of liste) {
         const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden') continue;
         if (el.closest('details:not([open])') || el.closest('svg') || el.closest('[aria-hidden="true"]')) continue;  // un calque d'éditeur (aria-hidden) défile avec sa zone de saisie (n°364)
-        const cache = /hidden|clip/.test(cs.overflowX + cs.overflowY);
-        if (!cache || !(el.innerText || '').trim()) continue;
-        if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) {
-          if (el.clientHeight === 0 && el.clientWidth === 0) continue;
+        /* 18/12/2026 (audit hebdomadaire) : un texte n'est coupé que sur l'axe qui CACHE. Un cadre qui défile de côté
+           (`overflow-x:auto`, `overflow-y:hidden` : les petites cases des synthèses, la chaîne à compléter, n°376) déborde
+           en largeur sans rien couper — l'élève le fait glisser ; il était compté coupé. Et un texte « pour lecteur
+           d'écran » (`.sr-seul`, un en-tête de tableau masqué : 1 × 1 px, découpé exprès) n'est pas un texte coupé. */
+        const cacheX = /hidden|clip/.test(cs.overflowX), cacheY = /hidden|clip/.test(cs.overflowY);
+        if ((!cacheX && !cacheY) || !(el.innerText || '').trim()) continue;
+        if ((cacheY && el.scrollHeight > el.clientHeight + 2) || (cacheX && el.scrollWidth > el.clientWidth + 2)) {
+          if (el.clientHeight <= 1 && el.clientWidth <= 1) continue;
           coupes.push((el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')).slice(0, 40));
         }
       }
