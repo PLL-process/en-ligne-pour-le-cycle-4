@@ -2,31 +2,31 @@
  "_lire": "Révision du 15/11/2026 (3e_C7.5, ligne 34 du suivi) : le pourquoi de chaque mauvaise proposition, sans dire la bonne ; une phrase par ligne de grille ; des réponses de trop dans les grilles, pour que la dernière ligne ne se devine pas. Écrit dans la page par _outils/mode_mission/enrichir.py.",
  "pourquoi": {
   "be_1": {
-   "TRAITER": "Traiter, c'est décider à partir d'une mesure : le capteur, lui, prend la mesure.",
-   "ALIMENTER": "Alimenter, c'est fournir l'énergie : le capteur n'en fournit pas, il en consomme."
+   "TRAITER": "Traiter, c'est décider à partir d'une mesure : le capteur, lui, prend la mesure. Relis le rôle du capteur et cherche si sa fonction est de décider ou de mesurer.",
+   "ALIMENTER": "Alimenter, c'est fournir l'énergie : le capteur n'en fournit pas, il en consomme. Cherche dans la chaîne qui fournit l'énergie, puis compare avec le capteur."
   },
   "be_2": {
-   "marche normalement : le port USB s'adapte à la demande": "Une source a une limite : au-delà de ce qu'elle fournit, elle ne s'adapte pas.",
-   "marche, mais un peu moins vite qu'avec une pile": "Un courant qui manque ne ralentit pas la carte : il la fait décrocher."
+   "marche normalement : le port USB s'adapte à la demande": "Une source a une limite : au-delà de ce qu'elle fournit, elle ne s'adapte pas. Compare le courant demandé à celui que fournit le port, puis cherche ce qui se passe au-delà.",
+   "marche, mais un peu moins vite qu'avec une pile": "Un courant qui manque ne ralentit pas la carte : il la fait décrocher. Repère ce que fait la carte quand le courant manque, et compare avec « ralentir »."
   },
   "be_3": {
-   "un deuxième fil sur la même sortie, pour doubler": "Un fil de plus ne donne pas plus de courant : la sortie reste aussi faible.",
-   "rien : une sortie de la carte suffit à la pompe": "Une sortie de la carte donne quelques dizaines de milliampères : bien trop peu pour un moteur."
+   "un deuxième fil sur la même sortie, pour doubler": "Un fil de plus ne donne pas plus de courant : la sortie reste aussi faible. Relis la limite de la sortie et cherche si un fil change ce qu'elle fournit.",
+   "rien : une sortie de la carte suffit à la pompe": "Une sortie de la carte donne quelques dizaines de milliampères : bien trop peu pour un moteur. Compare le courant d'une sortie à celui d'un moteur, et cherche un montage qui fournit plus."
   },
   "a0q1": {
-   "les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »": "Les quatre fonctions décrivent ce qui fait fonctionner l'objet ; garder l'historique est une exigence de la commission.",
+   "les quatre fonctions sont incomplètes : il en existe une cinquième, « mémoriser »": "Les quatre fonctions décrivent ce qui fait fonctionner l'objet ; garder l'historique est une exigence de la commission. Relis les exigences une à une et repère celle que les quatre fonctions ne couvrent pas.",
    "il s'agit d'une erreur du fournisseur : ce module n'a rien à faire dans le carton": "Relis l'exigence 4 : un historique consultable après l'événement. Quelqu'un l'a demandé.",
-   "la carte SD est un constituant facultatif, qu'on peut retirer sans conséquence": "Retirée, la station alerte encore, mais l'exigence 4 n'est plus tenue."
+   "la carte SD est un constituant facultatif, qu'on peut retirer sans conséquence": "Retirée, la station alerte encore, mais l'exigence 4 n'est plus tenue. Relis l'exigence 4 et cherche quel constituant la tient."
   },
   "a2q1": {
-   "parce que D6 est le seul port numérique libre du Base Shield": "D2, D3, D5 sont libres aussi : la raison n'est pas la place.",
-   "parce que D2 ne supporte pas les 480 mA du bandeau": "Le port donne l'ordre, il ne porte pas le courant du bandeau : la raison est ailleurs.",
+   "parce que D6 est le seul port numérique libre du Base Shield": "D2, D3, D5 sont libres aussi : la raison n'est pas la place. Compare la liste des ports libres avec celui choisi, puis cherche la vraie raison.",
+   "parce que D2 ne supporte pas les 480 mA du bandeau": "Le port donne l'ordre, il ne porte pas le courant du bandeau : la raison est ailleurs. Relis ce que porte un port : l'ordre ou le courant, puis cherche d'où vient le courant.",
    "parce que les ports au-delà de D5 sont les seuls à piloter des DEL": "Tous les ports numériques savent allumer une DEL : regarde ce que lit le programme."
   },
   "a4q1": {
-   "il fallait renoncer au bandeau et accepter un écran LCD": "L'écran LCD ne se lit pas depuis la cour : l'exigence 2 tomberait.",
-   "le budget de courant n'a rien imposé : il se constate après coup": "580 mA demandés, 500 fournis : le budget a imposé la batterie et le panneau.",
-   "il fallait deux cartes, une par constituant gourmand": "Une seule carte suffit : ce qui manque, c'est du courant, pas des ports."
+   "il fallait renoncer au bandeau et accepter un écran LCD": "L'écran LCD ne se lit pas depuis la cour : l'exigence 2 tomberait. Relis l'exigence 2 et vérifie si l'écran LCD la tient.",
+   "le budget de courant n'a rien imposé : il se constate après coup": "580 mA demandés, 500 fournis : le budget a imposé la batterie et le panneau. Compare les 580 mA demandés aux 500 fournis, puis cherche ce que le budget a imposé.",
+   "il fallait deux cartes, une par constituant gourmand": "Une seule carte suffit : ce qui manque, c'est du courant, pas des ports. Compte les ports nécessaires et compare-les à ceux d'une carte, puis cherche ce qui manque."
   }
  },
  "indices": {
@@ -44,8 +44,15 @@
   "a2s3": "Sans elle, il reste une seule source : combien donne-t-elle, et combien faut-il ?"
  },
  "leurres": {
-  "a0r0": ["elle impose l'écran LCD : il affiche la vitesse exacte du vent"],
-  "a1x0": ["le capteur de pluie", "l'écran LCD"],
-  "a2s0": ["rien ne change : ce constituant était en double"]
+  "a0r0": [
+   "elle impose l'écran LCD : il affiche la vitesse exacte du vent"
+  ],
+  "a1x0": [
+   "le capteur de pluie",
+   "l'écran LCD"
+  ],
+  "a2s0": [
+   "rien ne change : ce constituant était en double"
+  ]
  }
 }
