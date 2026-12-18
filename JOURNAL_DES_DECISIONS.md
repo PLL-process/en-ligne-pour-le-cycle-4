@@ -45213,3 +45213,7 @@ Book Train (0 ✘) ; `verif_regles_audit.py` sur le thème 2 (0 ✘) ; `controle
 
 **Touché (n°302)** : thème 2 — quatre synthèses élève, `3e_C4.1`, `5e_C4.7`, Book Train (séquences), `3e_C6.2`
 (séquence, atelier de Toulouse, entraînement DNB), `4e_C6.2` (TP) ; ce journal.
+
+## 2026-12-18 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la voix de la carte « bête à cornes avant la pieuvre » (Claude, branche `fable/theme-1/shenzhen-voix-carte-bac`)
+
+Pascal : « 1 : oui ». La consigne de la carte de la séance 3 devient une `consigne-reprise` (trois lignes) et reçoit son bouton 🔊 (Piper SIWIS medium, prise `c1fd1153176`, produite dans la session cloud). **Prise « à écouter » : seule l'écoute de Pascal la passe à « validée à l'oreille »** (règle n°379). Contrôles : voix des consignes, tests du lot 157/157, règle 311 34/34 ; séance 3 inchangée en mots.
