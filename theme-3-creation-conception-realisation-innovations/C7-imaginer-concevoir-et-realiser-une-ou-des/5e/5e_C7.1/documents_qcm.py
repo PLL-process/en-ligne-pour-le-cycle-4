@@ -35,6 +35,15 @@ def prevue(i):
     return "séance %d" % (t0 + 1) if d == 1 else "séances %d à %d" % (t0 + 1, t0 + d)
 
 
+def seance_courte(i):
+    """La séance du document du QCM, sans le mot « séance » (il est dans l'en-tête) : à 350 unités de large,
+    « séances 3 à 4 » sortait du cadre (audit de couverture du 18/12/2026)."""
+    t0, d = CORRIGE["debut_au_plus_tot"][i], CORRIGE["duree_tache"][i]
+    if d == 0:
+        return "fin %d" % t0
+    return "%d" % (t0 + 1) if d == 1 else "%d à %d" % (t0 + 1, t0 + d)
+
+
 def lignes_1a():
     """Les lignes du tableau de l'activité 1a, telles que la séquence doit les porter."""
     out = []
@@ -62,7 +71,7 @@ assert sorted(COURT) == sorted(CORRIGE["libelle"])
 
 def donnees():
     lignes = [["%s · %s" % (i, COURT[i]), str(CORRIGE["duree_tache"][i]),
-               ", ".join(CORRIGE["anteriorite"][i]) or "—", prevue(i)] for i in sorted(CORRIGE["libelle"])]
+               ", ".join(CORRIGE["anteriorite"][i]) or "—", seance_courte(i)] for i in sorted(CORRIGE["libelle"])]
     def phrase(i):
         d, att, p = CORRIGE["duree_tache"][i], CORRIGE["anteriorite"][i], prevue(i)
         nom = COURT[i].replace(" ◆ jalon", "").lower()
@@ -94,9 +103,10 @@ def donnees():
                 "sous_titre": "L'indicateur du hall : les tâches, leur durée, ce qu'elles attendent.",
                 "desc": "Le planning de l'équipe pour l'indicateur du hall, une ligne par tâche, avec sa durée en "
                         "séances, la tâche qu'elle attend et la séance où elle est prévue. " + dire,
-                "blocs": [{"tableau": {"colonnes": ["Tâche", "Durée", "Attend", "Prévue"],
-                                       "largeurs": [140, 46, 50, 86], "lignes": lignes}}],
+                "blocs": [{"tableau": {"colonnes": ["Tâche", "Durée", "Attend", "Séance"],
+                                       "largeurs": [170, 46, 50, 56], "lignes": lignes}}],
                 "note": "Durée en séances · « Attend » : la tâche qui doit être finie avant de commencer · "
+                        "Séance : celle où la tâche est prévue (« fin 7 » : à la fin de la séance 7) · "
                         "◆ jalon : un point de contrôle, sans durée.",
             },
         },
