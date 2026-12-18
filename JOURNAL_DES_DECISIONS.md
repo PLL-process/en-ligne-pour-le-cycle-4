@@ -45189,8 +45189,9 @@ du jour (#1283). Décisions prises sur la carte blanche du 05/12/2026, chacune d
 `controle_regles_visibles.py` ✅, `controle_atteignabilite.py` ✅, `controle_licence.py` ✅ (432 pages) ; bancs
 `tests_controle_sigles.py` 13/13, `tests_controle_regle4.py` 28/28, `tests_controle_atteignabilite.py` 9/9,
 `tests_controle_licence.py` vert, `tests_controle_regles_visibles.py` 34/34. `controle_tactile.py` : les maquettes
-passent ; restent `index.html` et `parcours-revision.html` (chantier 1, PR à part). **Non exécuté** : `controle_axe.mjs`
-sur les maquettes avant la fusion (rejoué au bilan) ; les maquettes à l'œil.
+passent ; restent `index.html` et `parcours-revision.html` (chantier 1, PR à part) ; `controle_axe.mjs` sur les maquettes
+(✅ 0 — la mention de licence posée dans un `<footer>`, sinon hors repère), `controle_hors_ligne.mjs` et
+`hors_ligne/poser.py --verifier` sur les quatre. **Non exécuté** : les maquettes à l'œil.
 
 **Touché (n°302)** : `_outils/controle_verrous.mjs`, `controle_regle4.py`, `controle_sigles.py`,
 `tests_controle_sigles.py`, `controle_regles_visibles.py`, `controle_atteignabilite.py`, les quatre maquettes, le skill
