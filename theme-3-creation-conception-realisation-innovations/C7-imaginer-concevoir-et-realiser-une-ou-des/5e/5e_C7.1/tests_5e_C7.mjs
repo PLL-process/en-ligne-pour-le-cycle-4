@@ -54,6 +54,16 @@ function _groupesRadio(page){
   return page;
 }
 
+
+/* n°300 (audit du 18/12/2026) : les cases 4 et 5 des algorigrammes se complètent par des groupes de boutons radio
+   (`.choix-radios`), plus par des listes déroulantes. `cocher` coche la proposition de cette valeur et prévient la page
+   (événement change), `valeurDe` lit la valeur cochée ('' si rien) : ce que faisaient selectOption et inputValue. */
+const cocher = (p, sel, v) => p.evaluate(([s, v]) => {
+  const g = document.querySelector(s); const i = g && [...g.querySelectorAll('input[type=radio]')].find(x => x.value === v);
+  if (!i) throw new Error('aucune proposition ' + v + ' dans ' + s);
+  i.checked = true; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new Event('change', {bubbles: true}));
+}, [sel, v]);
+const valeurDe = (p, sel) => p.evaluate(s => { const i = document.querySelector(s + ' input[type=radio]:checked'); return i ? i.value : ''; }, sel);
 /* ── ce qui change d'un lot à l'autre ── */
 const CFG = {
   seq: "sequence_5e_C7_mini-projet-objet.html",
@@ -202,17 +212,17 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
   ok("act. 3a : dessin visible et d'au moins 300 px à 390 px", await svg.count() === 1 && await svg.isVisible() && (await svg.boundingBox()).width >= 300);
   if (await svg.count()) {
     const oui = p.locator("#rgtCommandeOui"), non = p.locator("#rgtCommandeNon");
-    await oui.selectOption("vert"); await non.selectOption("rouge");
+    await cocher(p, "#rgtCommandeOui", "vert"); await cocher(p, "#rgtCommandeNon", "rouge");
     await p.locator('[data-rgt-case="occupee"]').click();
     await p.locator('[data-rgt-run]').click();
     ok("act. 3a : un choix faux est exécuté puis expliqué", /verte/.test(await p.locator("[data-rgt-result]").textContent()) &&
       /ne respecte pas/.test(await p.locator("[data-rgt-feedback]").textContent()));
     await p.locator('[data-rgt-slot="oui"]').press("Enter");
     await p.locator('[data-rgt-choice="rouge"]').click();
-    await non.selectOption("vert");
+    await cocher(p, "#rgtCommandeNon", "vert");
     await p.reload();
-    ok("act. 3a : commandes et dessin relus après rechargement", await oui.inputValue() === "rouge" &&
-      await non.inputValue() === "vert" && /verte/.test(await svg.locator('[data-rgt-label="non"]').textContent()));
+    ok("act. 3a : commandes et dessin relus après rechargement", await valeurDe(p, "#rgtCommandeOui") === "rouge" &&
+      await valeurDe(p, "#rgtCommandeNon") === "vert" && /verte/.test(await svg.locator('[data-rgt-label="non"]').textContent()));
     await p.locator('[data-rgt-run]').click();
     ok("act. 3a : branche Non verte après rechargement", /verte/.test(await p.locator("[data-rgt-result]").textContent()));
     await p.locator('[data-rgt-case="occupee"]').click();
@@ -235,8 +245,8 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
        await p.locator("#rgt-python-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#prog")) & Node.DOCUMENT_POSITION_FOLLOWING)));
     if (await pythonSchema.count()) {
       ok("3b : le dessin reprend les choix de 3a", /LED rouge/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
-      await p.locator('#rgt-python-schema [data-rgt-miroir="oui"]').selectOption("vert");
-      ok("3b : modifier le schéma synchronise la même commande en 3a", await oui.inputValue() === "vert" &&
+      await cocher(p, '#rgt-python-schema [data-rgt-miroir="oui"]', "vert");
+      ok("3b : modifier le schéma synchronise la même commande en 3a", await valeurDe(p, "#rgtCommandeOui") === "vert" &&
          /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
       await p.reload();
       ok("3b : le schéma synchronisé est restauré après rechargement", /LED verte/.test(await pythonSchema.locator('[data-rgt-label="oui"]').textContent()));
@@ -249,13 +259,13 @@ ok("séquence : chargement file:// sans erreur JS", erreurs.length === 0, erreur
      await livre.isVisible() && await livre.locator("[data-rgt-label]").allTextContents().then(x=>x.every(t=>/À compléter/.test(t))) &&
      await p.locator("#rgt-livre-schema").evaluate(n => Boolean(n.compareDocumentPosition(document.querySelector("#reinv")) & Node.DOCUMENT_POSITION_FOLLOWING)));
   if (await livre.count()) {
-    await p.locator("#rgtLivreOui").selectOption("rouge");
-    await p.locator("#rgtLivreNon").selectOption("vert");
+    await cocher(p, "#rgtLivreOui", "rouge");
+    await cocher(p, "#rgtLivreNon", "vert");
     await p.locator('[data-rgt-livre-essai="oui"]').click();
     ok("séance 3 : le banc exécute la commande fausse choisie", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
        /ne respecte pas/.test(await p.locator("#rgtLivreRetour").textContent()));
-    await p.locator("#rgtLivreOui").selectOption("vert");
-    await p.locator("#rgtLivreNon").selectOption("rouge");
+    await cocher(p, "#rgtLivreOui", "vert");
+    await cocher(p, "#rgtLivreNon", "rouge");
     await p.reload();
     await p.locator('[data-rgt-livre-essai="non"]').click();
     ok("séance 3 : le tracé du livre absent suit le choix sauvegardé", /rouge/.test(await p.locator("#rgtLivreRetour").textContent()) &&
