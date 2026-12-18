@@ -45270,6 +45270,8 @@ l'audit Copilot (EPIC-01 à 04) et l'index sortaient de quatre contrôles :
   il lit `TOLEREES` d'`controle_atteignabilite.py`, rempli par #1289.
 
 `make_index.py` relancé : index, catalogue, plein texte, carte, parcours, tableau de bord et README régénérés.
+`hors_ligne/poser.py --tout` relancé : `fichiers.json` (la liste que garde le site hors ligne) avait perdu deux prises de
+voix de 5e_C2.1 entrées sur `main` sans lui — `controle_site_garde.py` sortait à 1 refus.
 
 **Vérifié** : `controle_tactile.py` ✅ (184 pages), `controle_sauvegarde_locale.py` ✅, `controle_regles_visibles.py` ✅,
 `controle_sigles.py` ✅, `controle_atteignabilite.py` ✅, `controle_licence.py` ✅, `controle_impression.mjs`
