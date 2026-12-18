@@ -1,60 +1,315 @@
 {
-  "_lire": "Révision du 15/11/2026 (4e_C9.1, ligne 47 du suivi) : le pourquoi de chaque mauvaise proposition, sans dire la bonne. Écrit dans la page par _outils/mode_mission/enrichir.py. Audit du 19/11/2026 : les groupes de l'activité 1 (six fonctions, sept flèches), a2_q5, les « observé » de l'activité 4 et l'enquête de la séance 3 (e7_*). Même jour : les cinq étiquettes des chaînes du lampadaire (a6_c1 à a6_c5).",
-  "pourquoi": {
-  "a1_1": {"CONVERTIR": "Il ne transforme pas d'énergie pour agir.", "DISTRIBUER": "Il ne laisse passer aucune énergie vers un actionneur.", "COMMUNIQUER": "Il ne s'adresse pas au jardinier : il renseigne la carte.", "ALIMENTER": "Il ne fournit pas d'énergie au système.", "TRAITER": "Le capteur ne décide rien : il prend une mesure.", "TRANSMETTRE": "Il ne transmet aucun mouvement."},
-  "a1_2": {"CONVERTIR": "Elle ne transforme pas l'énergie en mouvement.", "ACQUÉRIR": "Elle reçoit la mesure du capteur, elle ne la prend pas.", "DISTRIBUER": "Elle commande le relais : elle ne laisse pas passer l'énergie de la pompe.", "COMMUNIQUER": "Elle décide ; d'autres constituants montrent l'état au jardinier.", "ALIMENTER": "Elle consomme de l'énergie, elle n'en fournit pas.", "TRANSMETTRE": "La carte ne transmet aucun mouvement."},
-  "a1_3": {"CONVERTIR": "L'affichage n'actionne rien : il informe.", "ACQUÉRIR": "Il ne mesure rien : il montre.", "DISTRIBUER": "Il ne laisse passer aucune énergie vers la pompe.", "ALIMENTER": "Il consomme de l'énergie, il n'en fournit pas.", "TRAITER": "Il montre ce que la carte a décidé : il ne décide rien.", "TRANSMETTRE": "Il ne transmet aucun mouvement."},
-  "a1_6": {"CONVERTIR": "Il en sort toujours de l'énergie électrique : sa forme ne change pas.", "ACQUÉRIR": "Elle ne mesure rien.", "DISTRIBUER": "Elle fournit l'énergie ; un autre constituant la laisse passer, ou non.", "COMMUNIQUER": "Elle ne s'adresse pas au jardinier.", "TRAITER": "Elle ne décide rien.", "TRANSMETTRE": "Elle ne transmet aucun mouvement."},
-  "a1_5": {"CONVERTIR": "Il ne transforme pas l'énergie : il l'aiguille.", "ACQUÉRIR": "Le relais ne mesure rien.", "COMMUNIQUER": "Il ne s'adresse pas au jardinier.", "ALIMENTER": "Il ne fournit pas l'énergie : il la laisse passer, ou non.", "TRAITER": "Il obéit à la carte : il ne décide rien.", "TRANSMETTRE": "Il ne transmet aucun mouvement."},
-  "a1_4": {"ACQUÉRIR": "Le moteur ne mesure rien.", "DISTRIBUER": "Il reçoit l'énergie que le relais laisse passer : il ne la distribue pas.", "COMMUNIQUER": "Il ne s'adresse pas au jardinier.", "ALIMENTER": "Il consomme l'énergie, il ne la fournit pas.", "TRAITER": "Il ne décide rien : il obéit.", "TRANSMETTRE": "Il produit le mouvement ; le transmettre, c'est le faire passer plus loin."},
-  "a1_f1": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, le capteur et l'horloge renseignent la carte.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, le capteur et l'horloge renseignent la carte.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, le capteur et l'horloge renseignent la carte.", "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, le capteur et l'horloge renseignent la carte.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, le capteur et l'horloge renseignent la carte.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, le capteur et l'horloge renseignent la carte."},
-  "a1_f2": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, la carte commande le relais.", "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la carte commande le relais.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la carte commande le relais.", "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la carte commande le relais.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, la carte commande le relais.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la carte commande le relais."},
-  "a1_f3": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, la carte s'adresse au jardinier.", "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la carte s'adresse au jardinier.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la carte s'adresse au jardinier.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, la carte s'adresse au jardinier.", "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la carte s'adresse au jardinier.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la carte s'adresse au jardinier."},
-  "a1_f4": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe.", "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe."},
-  "a1_f5": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit.", "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit."},
-  "a1_f6": {"Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge.", "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge.", "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge."},
-  "a1_f7": {"Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, on suit ce qui coule du réservoir jusqu'au sol.", "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, on suit ce qui coule du réservoir jusqu'au sol.", "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, on suit ce qui coule du réservoir jusqu'au sol.", "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, on suit ce qui coule du réservoir jusqu'au sol.", "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, on suit ce qui coule du réservoir jusqu'au sol.", "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, on suit ce qui coule du réservoir jusqu'au sol."},
-  "a1_r1": {"parce que les broches sont déjà toutes utilisées": "Il reste des broches libres : le problème est ailleurs.", "c'est possible, mais": "Ce n'est pas possible : une broche ne fournit qu'un petit courant.", "parce que la pompe n'a pas de fil": "Un fil s'adapte : c'est le courant qui pose problème."},
-  "a1_r2": {"oui, il amplifie": "Un relais n'amplifie rien : il ouvre ou ferme un contact.", "non, il ne sert qu'à protéger": "Il ne protège pas les fils : il commande le passage de l'énergie.", "oui, il la produit": "Un relais ne produit pas d'énergie : elle vient de l'alimentation."},
-  "a2_q1": {"parce que le ET est interdit": "Le ET est permis dans un losange.", "parce que l'heure ne change rien": "L'heure compte : hors de la plage, on n'arrose pas.", "parce qu'on n'a pas la place": "La place n'est pas la raison : compte les décisions."},
-  "a2_q2": {"oui, il manque un bloc FIN": "Un programme qui boucle ne finit jamais : il n'a pas de FIN.", "oui, tout algorigramme": "Un programme qui tourne sans fin n'a pas de FIN.", "non, mais seulement parce que": "Le dessin est complet : relis la flèche qui remonte."},
-  "a2_q3": {"5 : tous les blocs": "Le terminal et le losange ne sont pas des rectangles.", "2 : allumer et éteindre": "Mesurer est aussi une action.", "4 : les trois rectangles et le losange": "Le losange est une décision, pas un traitement."},
-  "a2_q4": {"la sortie OUI": "La terre est sèche, mais il faut AUSSI être dans la plage d'heures.", "aucune des deux": "Un losange répond toujours OUI ou NON.", "les deux sorties": "Une mesure ne suit qu'un seul chemin."},
-  "a2_q5": {"par les deux, l'un après l'autre : 4 puis 5": "Le losange n'a qu'une sortie à la fois. Suis une seule flèche : OUI, ou NON.", "toujours par le 4, puis par le 5 au tour suivant": "Rien n'alterne tout seul : c'est la réponse du losange qui choisit le chemin. Relis la question qu'il pose.", "par aucun des deux : il remonte tout de suite": "Chaque sortie du losange mène à une action. Suis la flèche OUI, puis la flèche NON."},
-  "a3_q1": {"parce que Python interdit": "Python accepte un nombre dans un if.", "c'est une décoration": "Un réglage écrit en haut se change à un seul endroit : ce n'est pas rien.", "pour que le programme s'exécute plus vite": "La vitesse ne change pas."},
-  "a3_q2": {"à la flèche de retour": "La boucle, c'est le while.", "au terminal DÉBUT": "Le début, c'est le haut du programme.", "au rectangle « mesurer »": "Mesurer, c'est la lecture de H."},
-  "a3_q3": {"le programme refuse": "or est un mot de Python : pas d'erreur.", "rien : and et or": "and exige les deux conditions, or une seule.", "la pompe ne s'allume plus": "Avec or, il suffit d'une condition vraie."},
-  "a3_q4": {"uniquement la ligne du if": "La décision reste la même dans le vrai jardin.", "aucune : le programme": "Les valeurs écrites à la main seront lues sur le capteur et l'horloge.", "les trois lignes de réglage": "Les réglages restent : ce sont les seuils du jardin."},
-  "a4_a1": {"pompe OFF": "Sol sec, et l'heure est dans la plage : relis la règle."},
-  "a4_o1": {"pompe OFF": "Ce n'est pas ce que le banc affiche avec H = 25 et 8 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."},
-  "a4_a2": {"pompe ON": "Le sol est humide : rien à arroser."},
-  "a4_o2": {"pompe ON": "Ce n'est pas ce que le banc affiche avec H = 55 et 8 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."},
-  "a4_a3": {"pompe ON": "L'heure sort de la plage : même sol sec, on n'arrose pas."},
-  "a4_o3": {"pompe ON": "Ce n'est pas ce que le banc affiche avec H = 25 et 23 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."},
-  "a4_a4": {"pompe OFF": "39 est sous 40, et l'heure est dans la plage."},
-  "a4_o4": {"pompe OFF": "Ce n'est pas ce que le banc affiche avec H = 39 et 7 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."},
-  "a4_a5": {"pompe ON": "40 < 40 est faux : relis la condition."},
-  "a4_o5": {"pompe ON": "Ce n'est pas ce que le banc affiche avec H = 40 et 7 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."},
-  "a4_a6": {"le programme s'arrête": "250 est un nombre comme un autre : le programme ne plante pas.", "pompe ON": "250 n'est pas sous 40 : la condition est fausse."},
-  "a4_o6": {"pompe ON": "Ce n'est pas ce que le banc affiche avec H = 250 et 8 h. Écris 250 dans « valeur exacte », puis lis la première ligne de son écran.", "pompe OFF, avec une alerte à l'écran": "Relis les deux lignes de l'écran du banc : y vois-tu un message d'alerte ?"},
-  "a4_m1": {"parce que 39 est trop proche": "39 est un essai fiable : c'est 40 qui teste la frontière.", "parce qu'il faut un nombre rond": "Le nombre rond n'y est pour rien : c'est la frontière qui compte.", "il n'est pas indispensable": "Sans lui, une erreur entre < et ≤ passerait inaperçue."},
-  "a4_m2": {"non : il devrait arroser": "250 % est une valeur impossible : arroser n'aurait aucun sens.", "oui, car 250": "Une humidité de 250 % n'existe pas : le programme devrait le signaler.", "oui : il n'arrose pas": "Ne pas arroser est juste, mais il devrait aussi signaler la valeur absurde."},
-  "e7_q1": {"non : à 30 %, le sol est encore assez humide": "Relis la règle : on arrose si H est sous 40. Compare 30 à 40.", "non : à 8 h, on est hors de la plage d'arrosage": "La plage va de 6 h à 10 h. Place 8 h dans cette plage.", "on ne peut pas le savoir tant que l'eau ne coule pas": "L'ordre se décide avec la règle, pas avec l'eau. Applique la règle à H = 30 et 8 h."},
-  "e7_q2": {"TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus bas, dans la chaîne d'énergie.", "DISTRIBUER — le relais": "Le relais ne peut laisser passer que ce qu'il reçoit. Regarde le point ② : que reçoit-il ?", "CONVERTIR — la pompe": "La pompe ne reçoit rien (point ③ : 0 V) : elle ne peut pas tourner. Remonte vers ce qui devrait l'alimenter.", "aucun des quatre : c'est le circuit d'eau": "La pompe ne tourne même pas (point ④) : le défaut est avant l'eau. Remonte la chaîne d'énergie."},
-  "e7_q3": {"TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus bas, dans la chaîne d'énergie.", "ALIMENTER — l'alimentation 12 V": "L'alimentation fait son travail : 12 V au point ②. Avance d'un maillon.", "CONVERTIR — la pompe": "La pompe ne reçoit rien (point ③ : 0 V) : ce n'est pas elle qui est en cause. Regarde ce qu'il y a entre ② et ③.", "aucun des quatre : c'est le circuit d'eau": "La pompe ne tourne pas (point ④) : le défaut est avant l'eau. Remonte la chaîne d'énergie."},
-  "e7_q4": {"le programme : son seuil de 40 est mal réglé": "L'écran affiche POMPE ON : le programme a pris la bonne décision. Le défaut est après lui.", "le niveau de l'eau dans le réservoir": "La pompe ne tourne pas : même avec un réservoir plein, rien ne coulerait. Cherche pourquoi elle ne reçoit pas ses 12 V.", "le capteur d'humidité, dans le sol": "Le capteur a bien mesuré 30 %, et l'ordre est parti. Le défaut est plus loin : suis l'énergie."},
-  "e7_q5": {"TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus loin.", "ALIMENTER — l'alimentation 12 V": "L'alimentation fait son travail : 12 V au point ②. Avance.", "DISTRIBUER — le relais": "Le relais a laissé passer l'énergie : 12 V au point ③. Avance encore.", "CONVERTIR — la pompe": "La pompe tourne (point ④) : elle convertit bien l'énergie électrique en mouvement. Regarde ce qui vient après."},
-  "e7_q6": {"que la pompe tourne, puisqu'elle est allumée": "Aucune flèche ne revient de la pompe vers la carte : l'écran ne sait pas ce que fait la pompe. Regarde d'où part le message.", "que l'eau arrive bien au pied des plantes": "Rien ne mesure l'eau qui coule : l'écran ne peut pas le savoir. Regarde d'où part le message.", "que l'alimentation 12 V fournit de l'énergie": "Jardin B : l'écran affiche POMPE ON, et pourtant 0 V au point ②. L'écran ne dit rien de l'alimentation."},
-  "a5_q1": {"2 fois": "Relis la trace : la pompe change bien plus souvent.", "8 fois": "Compte les changements, pas les lignes.", "aucune": "Relis la trace : la pompe s'allume et s'éteint."},
-  "a5_q2": {"non : il inverse": "Relis la trace : chaque état suit bien la règle.", "non : il y a une erreur de code": "Le code fait exactement ce qu'on lui a demandé.", "impossible à dire": "La trace suffit : compare chaque ligne à la règle."},
-  "a5_q3": {"de la pompe qui arrose": "L'humidité tremble aussi quand la pompe est éteinte.", "de l'heure": "L'heure ne change pas la mesure d'humidité.", "d'un bug du programme": "Le programme lit H, il ne le modifie pas."},
-  "a5_q4": {"allumer la pompe": "Dans la bande, on ne décide rien : on garde l'état.", "alterner": "Alterner, c'est justement l'affolement qu'on veut éviter.", "éteindre la pompe": "Éteindre dans la bande, c'est revenir à un seul seuil."},
-  "a5_q5": {"un troisième seuil": "Un seuil de plus ne dit pas ce que faisait la pompe.", "rien de plus": "Sans variable, le programme oublie tout à chaque tour.", "un capteur supplémentaire": "La mesure ne manque pas : c'est le souvenir de l'état qui manque."},
-  "a6_c1": {"Énergie lumineuse": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "Ordre": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "TRANSMETTRE": "TRANSMETTRE, c'est déplacer un mouvement : rien ne bouge dans ce lampadaire.", "Énergie électrique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "CONVERTIR": "CONVERTIR, c'est changer la forme de l'énergie. Le relais, lui, la laisse passer telle quelle, ou non.", "Énergie cinétique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches."},
-  "a6_c2": {"Énergie lumineuse": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "DISTRIBUER": "DISTRIBUER, c'est laisser passer l'énergie, ou non. La lampe, elle, en change la forme.", "Ordre": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "TRANSMETTRE": "TRANSMETTRE, c'est déplacer un mouvement : rien ne bouge dans ce lampadaire.", "Énergie électrique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches.", "Énergie cinétique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches."},
-  "a6_c3": {"Énergie lumineuse": "L'énergie lumineuse n'apparaît qu'à la sortie de la lampe.", "DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Énergie électrique": "Cette flèche est en pointillés et descend de la carte. La carte ne fournit pas l'énergie de la lampe : elle la commande.", "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire."},
-  "a6_c4": {"Énergie lumineuse": "La lumière n'apparaît qu'après la lampe. Avant elle, l'énergie a encore la forme que fournit l'alimentation.", "DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Ordre": "L'ordre s'arrête au relais. Après lui, c'est ce que l'alimentation fournit qui passe.", "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire."},
-  "a6_c5": {"DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Ordre": "L'ordre est une information : il s'arrête au relais.", "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Énergie électrique": "La lampe a changé la forme de l'énergie. Qu'en sort-il, qui éclaire la cour ?", "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc.", "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire."},
-  "a6_q1": {"la structure": "La structure à deux seuils reste utile : la lumière tremble aussi.", "le sens : on allume": "On allume quand il fait sombre, donc quand la mesure est basse.", "rien : on recopie": "La grandeur et les valeurs ne sont pas les mêmes."}
+ "_lire": "Révision du 15/11/2026 (4e_C9.1, ligne 47 du suivi) : le pourquoi de chaque mauvaise proposition, sans dire la bonne. Écrit dans la page par _outils/mode_mission/enrichir.py. Audit du 19/11/2026 : les groupes de l'activité 1 (six fonctions, sept flèches), a2_q5, les « observé » de l'activité 4 et l'enquête de la séance 3 (e7_*). Même jour : les cinq étiquettes des chaînes du lampadaire (a6_c1 à a6_c5).",
+ "pourquoi": {
+  "a1_1": {
+   "CONVERTIR": "Il ne transforme pas d'énergie pour agir. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma.",
+   "DISTRIBUER": "Il ne laisse passer aucune énergie vers un actionneur. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma.",
+   "COMMUNIQUER": "Il ne s'adresse pas au jardinier : il renseigne la carte. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma.",
+   "ALIMENTER": "Il ne fournit pas d'énergie au système. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma.",
+   "TRAITER": "Le capteur ne décide rien : il prend une mesure. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma.",
+   "TRANSMETTRE": "Il ne transmet aucun mouvement. Relis le verbe du bloc ACQUÉRIR, puis compare-le au rôle du capteur dans le schéma."
+  },
+  "a1_2": {
+   "CONVERTIR": "Elle ne transforme pas l'énergie en mouvement. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé.",
+   "ACQUÉRIR": "Elle reçoit la mesure du capteur, elle ne la prend pas. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé.",
+   "DISTRIBUER": "Elle commande le relais : elle ne laisse pas passer l'énergie de la pompe. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé.",
+   "COMMUNIQUER": "Elle décide ; d'autres constituants montrent l'état au jardinier. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé.",
+   "ALIMENTER": "Elle consomme de l'énergie, elle n'en fournit pas. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé.",
+   "TRANSMETTRE": "La carte ne transmet aucun mouvement. Relis ce que fait la carte dans le schéma, puis compare-le au verbe proposé."
+  },
+  "a1_3": {
+   "CONVERTIR": "L'affichage n'actionne rien : il informe. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé.",
+   "ACQUÉRIR": "Il ne mesure rien : il montre. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé.",
+   "DISTRIBUER": "Il ne laisse passer aucune énergie vers la pompe. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé.",
+   "ALIMENTER": "Il consomme de l'énergie, il n'en fournit pas. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé.",
+   "TRAITER": "Il montre ce que la carte a décidé : il ne décide rien. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé.",
+   "TRANSMETTRE": "Il ne transmet aucun mouvement. Relis ce que fait l'écran pour le jardinier, puis compare-le au verbe proposé."
+  },
+  "a1_6": {
+   "CONVERTIR": "Il en sort toujours de l'énergie électrique : sa forme ne change pas. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé.",
+   "ACQUÉRIR": "Elle ne mesure rien. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé.",
+   "DISTRIBUER": "Elle fournit l'énergie ; un autre constituant la laisse passer, ou non. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé.",
+   "COMMUNIQUER": "Elle ne s'adresse pas au jardinier. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé.",
+   "TRAITER": "Elle ne décide rien. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé.",
+   "TRANSMETTRE": "Elle ne transmet aucun mouvement. Relis ce que fait l'alimentation au début de la chaîne du bas, puis compare-la au verbe proposé."
+  },
+  "a1_5": {
+   "CONVERTIR": "Il ne transforme pas l'énergie : il l'aiguille. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé.",
+   "ACQUÉRIR": "Le relais ne mesure rien. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé.",
+   "COMMUNIQUER": "Il ne s'adresse pas au jardinier. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé.",
+   "ALIMENTER": "Il ne fournit pas l'énergie : il la laisse passer, ou non. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé.",
+   "TRAITER": "Il obéit à la carte : il ne décide rien. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé.",
+   "TRANSMETTRE": "Il ne transmet aucun mouvement. Relis ce que fait le relais dans la chaîne du bas, puis compare-le au verbe proposé."
+  },
+  "a1_4": {
+   "ACQUÉRIR": "Le moteur ne mesure rien. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé.",
+   "DISTRIBUER": "Il reçoit l'énergie que le relais laisse passer : il ne la distribue pas. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé.",
+   "COMMUNIQUER": "Il ne s'adresse pas au jardinier. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé.",
+   "ALIMENTER": "Il consomme l'énergie, il ne la fournit pas. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé.",
+   "TRAITER": "Il ne décide rien : il obéit. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé.",
+   "TRANSMETTRE": "Il produit le mouvement ; le transmettre, c'est le faire passer plus loin. Relis ce que fait le moteur de la pompe, puis compare-le au verbe proposé."
+  },
+  "a1_f1": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, le capteur et l'horloge renseignent la carte. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f2": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la carte commande le relais. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f3": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la carte s'adresse au jardinier. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f4": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, l'alimentation 12 V fournit de quoi faire tourner la pompe. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f5": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, le relais laisse passer, ou non, ce que l'alimentation fournit. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f6": {
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Eau": "L'eau est de la matière : elle a son propre circuit, à part. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, la pompe a transformé ce qu'elle a reçu : l'eau bouge. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_f7": {
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : elle n'apparaît qu'à la sortie de la pompe. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Mesures": "Les mesures partent d'ACQUÉRIR vers la carte. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Ordre": "L'ordre part de la carte et descend vers le relais. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie électrique": "L'énergie électrique circule dans la chaîne du bas, jusqu'à la pompe. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Message": "Le message va de la carte vers l'écran, pour le jardinier. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte.",
+   "Énergie lumineuse": "Aucune lumière ne circule dans ces chaînes : ce jardin n'a ni panneau solaire ni lampe. Ici, on suit ce qui coule du réservoir jusqu'au sol. Suis cette flèche sur le schéma de sa source jusqu'à son arrivée, puis relis ce qu'elle porte."
+  },
+  "a1_r1": {
+   "parce que les broches sont déjà toutes utilisées": "Il reste des broches libres : le problème est ailleurs. Compte les broches libres de la carte, puis cherche ce qui limite le courant.",
+   "c'est possible, mais": "Ce n'est pas possible : une broche ne fournit qu'un petit courant. Relis ce que peut fournir une broche, puis compare-le à ce que demande la pompe.",
+   "parce que la pompe n'a pas de fil": "Un fil s'adapte : c'est le courant qui pose problème. Relis la raison donnée et cherche si elle parle du courant."
+  },
+  "a1_r2": {
+   "oui, il amplifie": "Un relais n'amplifie rien : il ouvre ou ferme un contact. Relis ce que fait un relais entre la carte et la pompe.",
+   "non, il ne sert qu'à protéger": "Il ne protège pas les fils : il commande le passage de l'énergie. Relis ce que laisse passer le relais, puis cherche ce qu'il commande.",
+   "oui, il la produit": "Un relais ne produit pas d'énergie : elle vient de l'alimentation. Cherche d'où vient l'énergie de la pompe dans le schéma."
+  },
+  "a2_q1": {
+   "parce que le ET est interdit": "Le ET est permis dans un losange. Relis le losange et cherche si les deux conditions peuvent s'écrire ensemble.",
+   "parce que l'heure ne change rien": "L'heure compte : hors de la plage, on n'arrose pas. Teste le cas où la terre est sèche mais l'heure est hors de la plage.",
+   "parce qu'on n'a pas la place": "La place n'est pas la raison : compte les décisions."
+  },
+  "a2_q2": {
+   "oui, il manque un bloc FIN": "Un programme qui boucle ne finit jamais : il n'a pas de FIN. Relis le bas de l'algorigramme et cherche où va la flèche après la dernière action.",
+   "oui, tout algorigramme": "Un programme qui tourne sans fin n'a pas de FIN. Relis le bas de l'algorigramme et cherche où va la flèche après la dernière action.",
+   "non, mais seulement parce que": "Le dessin est complet : relis la flèche qui remonte."
+  },
+  "a2_q3": {
+   "5 : tous les blocs": "Le terminal et le losange ne sont pas des rectangles. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse.",
+   "2 : allumer et éteindre": "Mesurer est aussi une action. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse.",
+   "4 : les trois rectangles et le losange": "Le losange est une décision, pas un traitement. Compte les blocs de chaque forme sur l'algorigramme, puis compare à la réponse."
+  },
+  "a2_q4": {
+   "la sortie OUI": "La terre est sèche, mais il faut AUSSI être dans la plage d'heures. Reprends le cas décrit et suis-le dans le losange, condition après condition.",
+   "aucune des deux": "Un losange répond toujours OUI ou NON. Reprends le cas décrit et suis-le dans le losange, condition après condition.",
+   "les deux sorties": "Une mesure ne suit qu'un seul chemin. Reprends le cas décrit et suis-le dans le losange, condition après condition."
+  },
+  "a2_q5": {
+   "par les deux, l'un après l'autre : 4 puis 5": "Le losange n'a qu'une sortie à la fois. Suis une seule flèche : OUI, ou NON.",
+   "toujours par le 4, puis par le 5 au tour suivant": "Rien n'alterne tout seul : c'est la réponse du losange qui choisit le chemin. Relis la question qu'il pose.",
+   "par aucun des deux : il remonte tout de suite": "Chaque sortie du losange mène à une action. Suis la flèche OUI, puis la flèche NON."
+  },
+  "a3_q1": {
+   "parce que Python interdit": "Python accepte un nombre dans un if. Relis les trois lignes écrites en haut du programme et cherche à quoi elles servent.",
+   "c'est une décoration": "Un réglage écrit en haut se change à un seul endroit : ce n'est pas rien. Relis les trois lignes écrites en haut du programme et cherche à quoi elles servent.",
+   "pour que le programme s'exécute plus vite": "La vitesse ne change pas. Relis les trois lignes écrites en haut du programme et cherche à quoi elles servent."
+  },
+  "a3_q2": {
+   "à la flèche de retour": "La boucle, c'est le while. Relis le programme ligne par ligne et cherche laquelle répète sans fin.",
+   "au terminal DÉBUT": "Le début, c'est le haut du programme. Relis le programme ligne par ligne et cherche laquelle répète sans fin.",
+   "au rectangle « mesurer »": "Mesurer, c'est la lecture de H. Relis le programme ligne par ligne et cherche laquelle répète sans fin."
+  },
+  "a3_q3": {
+   "le programme refuse": "or est un mot de Python : pas d'erreur. Relis les deux mots and et or, puis teste-les avec une condition vraie et une fausse.",
+   "rien : and et or": "and exige les deux conditions, or une seule. Relis les deux mots and et or, puis teste-les avec une condition vraie et une fausse.",
+   "la pompe ne s'allume plus": "Avec or, il suffit d'une condition vraie. Relis les deux mots and et or, puis teste-les avec une condition vraie et une fausse."
+  },
+  "a3_q4": {
+   "uniquement la ligne du if": "La décision reste la même dans le vrai jardin. Repère dans le programme les lignes qui ne dépendent pas du capteur, puis relis la question.",
+   "aucune : le programme": "Les valeurs écrites à la main seront lues sur le capteur et l'horloge. Repère dans le programme les lignes qui ne dépendent pas du capteur, puis relis la question.",
+   "les trois lignes de réglage": "Les réglages restent : ce sont les seuils du jardin. Repère dans le programme les lignes qui ne dépendent pas du capteur, puis relis la question."
+  },
+  "a4_a1": {
+   "pompe OFF": "Sol sec, et l'heure est dans la plage : relis la règle."
+  },
+  "a4_o1": {
+   "pompe OFF": "Ce n'est pas ce que le banc affiche avec H = 25 et 8 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."
+  },
+  "a4_a2": {
+   "pompe ON": "Le sol est humide : rien à arroser. Relis la valeur d'humidité et compare-la au seuil du programme."
+  },
+  "a4_o2": {
+   "pompe ON": "Ce n'est pas ce que le banc affiche avec H = 55 et 8 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."
+  },
+  "a4_a3": {
+   "pompe ON": "L'heure sort de la plage : même sol sec, on n'arrose pas. Relis l'heure et compare-la à la plage du programme."
+  },
+  "a4_o3": {
+   "pompe ON": "Ce n'est pas ce que le banc affiche avec H = 25 et 23 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."
+  },
+  "a4_a4": {
+   "pompe OFF": "39 est sous 40, et l'heure est dans la plage. Compare 39 au seuil, puis l'heure à la plage."
+  },
+  "a4_o4": {
+   "pompe OFF": "Ce n'est pas ce que le banc affiche avec H = 39 et 7 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."
+  },
+  "a4_a5": {
+   "pompe ON": "40 < 40 est faux : relis la condition."
+  },
+  "a4_o5": {
+   "pompe ON": "Ce n'est pas ce que le banc affiche avec H = 40 et 7 h. Refais l'essai sur la règle « UN seuil », puis lis la première ligne de son écran."
+  },
+  "a4_a6": {
+   "le programme s'arrête": "250 est un nombre comme un autre : le programme ne plante pas. Compare 250 au seuil du programme, puis relis ce que fait la condition.",
+   "pompe ON": "250 n'est pas sous 40 : la condition est fausse. Compare 250 au seuil du programme, puis relis ce que fait la condition."
+  },
+  "a4_o6": {
+   "pompe ON": "Ce n'est pas ce que le banc affiche avec H = 250 et 8 h. Écris 250 dans « valeur exacte », puis lis la première ligne de son écran.",
+   "pompe OFF, avec une alerte à l'écran": "Relis les deux lignes de l'écran du banc : y vois-tu un message d'alerte ?"
+  },
+  "a4_m1": {
+   "parce que 39 est trop proche": "39 est un essai fiable : c'est 40 qui teste la frontière. Relis ce que teste le seuil 40 et compare avec 39.",
+   "parce qu'il faut un nombre rond": "Le nombre rond n'y est pour rien : c'est la frontière qui compte. Relis ce que teste le seuil 40 et compare avec 39.",
+   "il n'est pas indispensable": "Sans lui, une erreur entre < et ≤ passerait inaperçue. Relis ce que teste le seuil 40 et compare avec 39."
+  },
+  "a4_m2": {
+   "non : il devrait arroser": "250 % est une valeur impossible : arroser n'aurait aucun sens. Relis la valeur 250 et cherche si elle peut exister pour une humidité.",
+   "oui, car 250": "Une humidité de 250 % n'existe pas : le programme devrait le signaler. Relis la valeur 250 et cherche si elle peut exister pour une humidité.",
+   "oui : il n'arrose pas": "Ne pas arroser est juste, mais il devrait aussi signaler la valeur absurde. Relis la valeur 250 et cherche si elle peut exister pour une humidité."
+  },
+  "e7_q1": {
+   "non : à 30 %, le sol est encore assez humide": "Relis la règle : on arrose si H est sous 40. Compare 30 à 40.",
+   "non : à 8 h, on est hors de la plage d'arrosage": "La plage va de 6 h à 10 h. Place 8 h dans cette plage.",
+   "on ne peut pas le savoir tant que l'eau ne coule pas": "L'ordre se décide avec la règle, pas avec l'eau. Applique la règle à H = 30 et 8 h."
+  },
+  "e7_q2": {
+   "TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus bas, dans la chaîne d'énergie.",
+   "DISTRIBUER — le relais": "Le relais ne peut laisser passer que ce qu'il reçoit. Regarde le point ② : que reçoit-il ?",
+   "CONVERTIR — la pompe": "La pompe ne reçoit rien (point ③ : 0 V) : elle ne peut pas tourner. Remonte vers ce qui devrait l'alimenter.",
+   "aucun des quatre : c'est le circuit d'eau": "La pompe ne tourne même pas (point ④) : le défaut est avant l'eau. Remonte la chaîne d'énergie."
+  },
+  "e7_q3": {
+   "TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus bas, dans la chaîne d'énergie.",
+   "ALIMENTER — l'alimentation 12 V": "L'alimentation fait son travail : 12 V au point ②. Avance d'un maillon. Mesure la tension au point suivant de la chaîne, puis compare à la valeur attendue.",
+   "CONVERTIR — la pompe": "La pompe ne reçoit rien (point ③ : 0 V) : ce n'est pas elle qui est en cause. Regarde ce qu'il y a entre ② et ③.",
+   "aucun des quatre : c'est le circuit d'eau": "La pompe ne tourne pas (point ④) : le défaut est avant l'eau. Remonte la chaîne d'énergie."
+  },
+  "e7_q4": {
+   "le programme : son seuil de 40 est mal réglé": "L'écran affiche POMPE ON : le programme a pris la bonne décision. Le défaut est après lui. Relis l'écran, puis cherche en aval le premier point où la tension manque.",
+   "le niveau de l'eau dans le réservoir": "La pompe ne tourne pas : même avec un réservoir plein, rien ne coulerait. Cherche pourquoi elle ne reçoit pas ses 12 V.",
+   "le capteur d'humidité, dans le sol": "Le capteur a bien mesuré 30 %, et l'ordre est parti. Le défaut est plus loin : suis l'énergie."
+  },
+  "e7_q5": {
+   "TRAITER — la carte et son programme": "La carte a donné le bon ordre : l'écran l'affiche. Cherche plus loin.",
+   "ALIMENTER — l'alimentation 12 V": "L'alimentation fait son travail : 12 V au point ②. Avance. Mesure la tension au point suivant de la chaîne, puis compare à la valeur attendue.",
+   "DISTRIBUER — le relais": "Le relais a laissé passer l'énergie : 12 V au point ③. Avance encore. Mesure la tension au point suivant de la chaîne, puis compare à la valeur attendue.",
+   "CONVERTIR — la pompe": "La pompe tourne (point ④) : elle convertit bien l'énergie électrique en mouvement. Regarde ce qui vient après."
+  },
+  "e7_q6": {
+   "que la pompe tourne, puisqu'elle est allumée": "Aucune flèche ne revient de la pompe vers la carte : l'écran ne sait pas ce que fait la pompe. Regarde d'où part le message.",
+   "que l'eau arrive bien au pied des plantes": "Rien ne mesure l'eau qui coule : l'écran ne peut pas le savoir. Regarde d'où part le message.",
+   "que l'alimentation 12 V fournit de l'énergie": "Jardin B : l'écran affiche POMPE ON, et pourtant 0 V au point ②. L'écran ne dit rien de l'alimentation. Relis l'écran du jardin B et la tension mesurée, puis cherche ce que l'écran ne peut pas montrer."
+  },
+  "a5_q1": {
+   "2 fois": "Relis la trace : la pompe change bien plus souvent.",
+   "8 fois": "Compte les changements, pas les lignes.",
+   "aucune": "Relis la trace : la pompe s'allume et s'éteint."
+  },
+  "a5_q2": {
+   "non : il inverse": "Relis la trace : chaque état suit bien la règle.",
+   "non : il y a une erreur de code": "Le code fait exactement ce qu'on lui a demandé. Relis le code et compare-le à ce que tu lui as demandé de faire.",
+   "impossible à dire": "La trace suffit : compare chaque ligne à la règle."
+  },
+  "a5_q3": {
+   "de la pompe qui arrose": "L'humidité tremble aussi quand la pompe est éteinte. Compare l'humidité quand la pompe est éteinte, puis relis ce que lit le programme.",
+   "de l'heure": "L'heure ne change pas la mesure d'humidité. Compare l'humidité quand la pompe est éteinte, puis relis ce que lit le programme.",
+   "d'un bug du programme": "Le programme lit H, il ne le modifie pas. Compare l'humidité quand la pompe est éteinte, puis relis ce que lit le programme."
+  },
+  "a5_q4": {
+   "allumer la pompe": "Dans la bande, on ne décide rien : on garde l'état. Relis ce que la bande entre les deux seuils doit éviter, puis compare à la réponse.",
+   "alterner": "Alterner, c'est justement l'affolement qu'on veut éviter. Relis ce que la bande entre les deux seuils doit éviter, puis compare à la réponse.",
+   "éteindre la pompe": "Éteindre dans la bande, c'est revenir à un seul seuil. Relis ce que la bande entre les deux seuils doit éviter, puis compare à la réponse."
+  },
+  "a5_q5": {
+   "un troisième seuil": "Un seuil de plus ne dit pas ce que faisait la pompe. Relis ce que doit savoir le programme à chaque tour, puis cherche ce qui lui manque.",
+   "rien de plus": "Sans variable, le programme oublie tout à chaque tour. Relis ce que doit savoir le programme à chaque tour, puis cherche ce qui lui manque.",
+   "un capteur supplémentaire": "La mesure ne manque pas : c'est le souvenir de l'état qui manque. Relis ce que doit savoir le programme à chaque tour, puis cherche ce qui lui manque."
+  },
+  "a6_c1": {
+   "Énergie lumineuse": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Ordre": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "TRANSMETTRE": "TRANSMETTRE, c'est déplacer un mouvement : rien ne bouge dans ce lampadaire. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Énergie électrique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "CONVERTIR": "CONVERTIR, c'est changer la forme de l'énergie. Le relais, lui, la laisse passer telle quelle, ou non. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Énergie cinétique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné."
+  },
+  "a6_c2": {
+   "Énergie lumineuse": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "DISTRIBUER": "DISTRIBUER, c'est laisser passer l'énergie, ou non. La lampe, elle, en change la forme. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Ordre": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "TRANSMETTRE": "TRANSMETTRE, c'est déplacer un mouvement : rien ne bouge dans ce lampadaire. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Énergie électrique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné.",
+   "Énergie cinétique": "Dans un bloc, on écrit un verbe : ce qui est fait. Ce qui circule s'écrit sur les flèches. Relis ce qu'on écrit dans un bloc et ce qu'on écrit sur une flèche, puis regarde le bloc concerné."
+  },
+  "a6_c3": {
+   "Énergie lumineuse": "L'énergie lumineuse n'apparaît qu'à la sortie de la lampe. Relis ce qui circule sur cette flèche et compare-le à la proposition.",
+   "DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche et compare-le à la proposition.",
+   "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche et compare-le à la proposition.",
+   "Énergie électrique": "Cette flèche est en pointillés et descend de la carte. La carte ne fournit pas l'énergie de la lampe : elle la commande. Relis ce qui circule sur cette flèche et compare-le à la proposition.",
+   "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche et compare-le à la proposition.",
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire. Relis ce qui circule sur cette flèche et compare-le à la proposition."
+  },
+  "a6_c4": {
+   "Énergie lumineuse": "La lumière n'apparaît qu'après la lampe. Avant elle, l'énergie a encore la forme que fournit l'alimentation. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition.",
+   "DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition.",
+   "Ordre": "L'ordre s'arrête au relais. Après lui, c'est ce que l'alimentation fournit qui passe. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition.",
+   "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition.",
+   "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition.",
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire. Relis ce qui circule sur cette flèche avant la lampe et compare-le à la proposition."
+  },
+  "a6_c5": {
+   "DISTRIBUER": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition.",
+   "Ordre": "L'ordre est une information : il s'arrête au relais. Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition.",
+   "TRANSMETTRE": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition.",
+   "Énergie électrique": "La lampe a changé la forme de l'énergie. Qu'en sort-il, qui éclaire la cour ? Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition.",
+   "CONVERTIR": "Sur une flèche, on écrit ce qui circule. Un verbe va dans un bloc. Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition.",
+   "Énergie cinétique": "L'énergie cinétique est celle du mouvement : rien ne bouge dans ce lampadaire. Relis ce qui circule sur cette flèche après la lampe et compare-le à la proposition."
+  },
+  "a6_q1": {
+   "la structure": "La structure à deux seuils reste utile : la lumière tremble aussi. Relis la grandeur mesurée et le sens de la décision, puis compare à la proposition.",
+   "le sens : on allume": "On allume quand il fait sombre, donc quand la mesure est basse. Relis la grandeur mesurée et le sens de la décision, puis compare à la proposition.",
+   "rien : on recopie": "La grandeur et les valeurs ne sont pas les mêmes. Relis la grandeur mesurée et le sens de la décision, puis compare à la proposition."
   }
+ }
 }
