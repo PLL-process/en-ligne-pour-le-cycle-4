@@ -45415,3 +45415,18 @@ la règle n°370 reste en essai.
 ## 2026-12-18 (suite 5) — Thème 2 · Vittascience : faut-il un éditeur intégré dans les cinq pages ? (Claude, branche `fable/theme-2/vittascience-bilan`)
 
 Pascal : « Oui » (regarder page par page). Résultat : **aucun éditeur Python à ajouter**. 3e_C6.1 a son banc d'essai intégré (les 10 essais se jouent dans la page) ; 3e_C4.3, 5e_C4.1 et 5e_C6.1 ont leurs simulateurs intégrés (version 🅲) ; 4e_C6.1 ne cite Vittascience/mBlock que dans la description du matériel. Aucune de ces pages ne fait écrire ni exécuter du Python : Vittascience/mBlock n'y est que la version 🅱 (blocs, simulation en ligne) ou la maquette réelle (🅰), désormais avec son lien (#1288). La règle n°320 ne s'applique donc pas. Aucune modification de page.
+
+## 2026-12-18 (soir) — La tâche du dimanche mène désormais les chantiers de son audit (transversal)
+
+**Décision de Pascal** (18/12/2026) : à la question « la tâche du dimanche se lance-t-elle directement dans les chantiers sur ta carte
+blanche, ou continue-t-elle à seulement les proposer ? », il a répondu « Oui » (lu comme : elle s'y lance), après « Avec ma carte
+blanche continue et termine tous les chantiers ».
+
+**Fait** : l'invite de la tâche planifiée « Audit hebdomadaire du dépôt cycle 4 » a une étape 4 bis. Après la fusion de la PR d'audit,
+qui reste une PR de mesure et ne corrige rien, la session mène les chantiers proposés, dans l'ordre. Elle réserve d'abord dans
+`CHANTIERS_EN_COURS.md`, fait un lot par branche (`fable/theme-N/audit-<date>-<slug>` ou `fable/audit-<date>-<slug>`), corrige une page
+engendrée dans sa source, relance bancs et contrôle, écrit au journal et fusionne selon `session-autonome`. Restent à Pascal : le code
+tiers, `.github/`, une voix ou un média à valider, et une décision irréversible qui peut aller dans les deux sens. Le compte rendu du
+dimanche liste les chantiers menés et ceux qui restent.
+
+**Touché (n°302)** : ce journal. L'invite elle-même vit hors du dépôt (tâche planifiée du compte de Pascal).
