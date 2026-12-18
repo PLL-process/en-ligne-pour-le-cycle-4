@@ -1454,6 +1454,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </div></header>
 <main class="frame">
  <noscript><p class="scriptless">Active JavaScript pour faire fonctionner le jumeau. Le corrigé d’origine reste disponible par le lien en bas de page.</p></noscript>
+ <p class="saved-note" data-note="poste-partage" style="font-size:.9em;margin:10px 0 14px;line-height:1.5">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d'information)&nbsp;: tes algorigrammes restent dans ce navigateur ; un autre élève qui ouvre cette page sur la même session les verra.<br>Quand tu as fini&nbsp;: imprime en PDF si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;» (les neuf situations).<br><button class="btn ghost" id="btnEffacer" type="button" title="Effacer de ce navigateur les algorigrammes des neuf situations. Un second clic te sera demandé.">🗑 Effacer ma sauvegarde</button></p><style>@media print{[data-note="poste-partage"]{display:none}}</style>
  <nav class="controls" aria-label="Choisir le travail">
   <div><label class="label" for="case">Situation</label><select id="case"></select></div>
   <div><span class="label">Sens de travail</span><div class="row"><button id="mode-graph" type="button" aria-pressed="true">Tableau → Schéma</button><button id="mode-table" type="button" aria-pressed="false">Schéma → Tableau</button></div></div>
@@ -1754,7 +1755,7 @@ window.toulouseEngine={create,options};
         <circle cx="459" cy="101" r="9" fill="#1a2e52"/><circle cx="459" cy="101" r="4" fill="#9eeaff"/><rect x="480" y="94" width="23" height="12" rx="3" fill="#304e81"/>
         ${flash ? '<g class="tl-rays" fill="none" stroke="#fff6c1" stroke-width="4" stroke-linecap="round"><path d="M441 97l-65-29m66 44l-86 7m94 6l-74 32"/></g>':''}
         ${sent ? '<g class="tl-data" fill="none" stroke="#87e9e3" stroke-width="3" stroke-linecap="round"><path d="M508 85l36-54h84" stroke-dasharray="4 7"/><path d="M559 42h46v31h-46z m1-30l22 17 22-17"/></g>':''}
-        ${txt(476,155,'RADAR',{anchor:'middle',size:10,fill:C.ink,weight:850})}`+
+        ${txt(479,136,'RADAR',{anchor:'middle',size:10,fill:C.ink,weight:850})}`+
         badge(19,22,126,s.vehicle===false?'Voie vide':speed+' km/h')+badge(153,22,126,flash?'Flash déclenché':'Pas de flash',flash?C.yellow:C.muted)+
         (s.plate ? badge(20,225,176,s.plate===true?'Plaque : capture préparée':'Plaque : '+String(s.plate).slice(0,20),C.muted):'')+
         badge(427,225,192,sent?'Données transmises':'Aucun envoi',sent?C.green:C.muted);
@@ -1845,7 +1846,7 @@ window.toulouseEngine={create,options};
     if (theme === 'Distributeur') theme = 'vending';
     if (!Object.hasOwn(draw,theme)) return '';
     const s = state && typeof state === 'object' ? state : {};
-    return `<svg class="tl-scene" viewBox="0 0 640 260" role="img" aria-label="${esc(names[theme]+'. '+toDescribe[theme](s).filter(Boolean).join(' · '))}" xmlns="http://www.w3.org/2000/svg" width="640" height="260">
+    return `<svg class="tl-scene" data-illustration="le jumeau numérique de la situation : une scène dessinée (paysage, route, appareil), pas un schéma à cadres et flèches" viewBox="0 0 640 260" role="img" aria-label="${esc(names[theme]+'. '+toDescribe[theme](s).filter(Boolean).join(' · '))}" xmlns="http://www.w3.org/2000/svg" width="640" height="260">
     <title>${esc(names[theme])}</title>
     <style>
     svg.tl-scene{display:block;width:100%;height:auto;max-height:23rem;background:#243b62;border-radius:17px;font-family:system-ui,Arial,sans-serif}
@@ -2276,4 +2277,16 @@ selectCase();
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script>/* Audit du 18/12/2026 (controle_sauvegarde_locale.py) : effacer TOUTE la sauvegarde de l'atelier — les algorigrammes des neuf situations (« Repartir d'une fiche vierge » n'efface que la situation affichée) — en deux clics, sans boîte modale. */
+(function(){
+  var b = document.getElementById("btnEffacer"); if (!b) return;
+  var arme = 0, texte = b.textContent; b.setAttribute("aria-live", "polite");
+  b.addEventListener("click", function(){
+    var t = Date.now();
+    if (arme && t - arme < 6000){ try { localStorage.removeItem("tls-logique-v1"); } catch (e) {} location.reload(); return; }
+    arme = t; b.textContent = "🗑 Clique encore pour confirmer l'effacement";
+    setTimeout(function(){ if (arme === t){ arme = 0; b.textContent = texte; } }, 6000);
+  });
+})();
+</script>
 </body></html>
