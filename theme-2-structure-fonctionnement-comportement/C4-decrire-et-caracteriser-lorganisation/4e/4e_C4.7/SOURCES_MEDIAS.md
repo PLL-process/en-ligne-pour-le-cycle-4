@@ -41,7 +41,7 @@ avec leur README (règle n°12) ; les trois dessins de méthode (recette, plan, 
 Le mini-simulateur « la clinique du réseau » (act. 4) est un SVG interactif embarqué dans
 la page, création originale du lot. Alt/desc présents dans chaque SVG (title + desc,
 role="img"). Transcriptions du terminal : valeurs réellement mesurées lors de nos sessions
-de pilotage (pings 0-12 ms, moyenne 5 ms ; pannes provoquées, testées au ping puis réparées en conditions
+de pilotage (pings 0-12 ms, moyenne 5 ms, en août ; 0-17 ms, moyenne 4 ms, sur les captures du 11/12/2026 ; pannes provoquées, testées au ping puis réparées en conditions
 réelles, les 07 et 08/08/2026).
 
 **Honnêteté technique.** La panne « doublon d'adresse IP » n'a pas pu être fabriquée en fichier : l'interface
@@ -178,7 +178,7 @@ Dessin original du lot (Fable), tracé à la main dans `_generation/trois_adress
 | Donnée | Valeur montrée | Source |
 |---|---|---|
 | Adresse en 169.254 | adresse que l'appareil se donne lui-même quand aucun distributeur d'adresses ne répond | plage 169.254.0.0/16, « lien local », réservée à cet usage |
-| Temps de réponse dans la serre | de 0 à 12 ms | nos pings dans Packet Tracer (transcriptions de l'activité 3) |
+| Temps de réponse dans la serre | de 0 à 17 ms | nos pings dans Packet Tracer (capture de l'activité 3, 11/12/2026 ; voix de l'étape 7 refaite le 18/12/2026, à écouter) |
 | Temps de réponse depuis la Martinique, au minimum (ms) | Pointe-à-Pitre 2 · Miami 23 · Paris 69 · Tokyo 140 | calcul : distance à vol d'oiseau × 2 ÷ 200 000 km/s, comme dans 3e_C4.7 |
 
 Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
