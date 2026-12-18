@@ -2,82 +2,82 @@
  "_lire": "Révision du 15/11/2026 (4e_C7.5, ligne 43 du suivi) : le pourquoi de chaque mauvaise proposition, sans dire la bonne ; une phrase par ligne de la grille ; une réponse de trop dans la grille, pour que la dernière ligne ne se devine pas. Écrit dans la page par _outils/mode_mission/enrichir.py. Révision du 15/11/2026 : l'activité 0 se joue dans le schéma du prototype (_outils/chaine_a_completer/).",
  "pourquoi": {
   "a0q1": {
-   "le relais sert de rechange": "Le relais ne pousse pas d'eau : il ne peut pas remplacer la pompe.",
-   "la pompe est trop lente": "Le relais ne change pas la vitesse de la pompe : il laisse passer le courant, ou non.",
-   "c'est une redondance": "Les deux ne font pas la même chose : l'un distribue l'énergie, l'autre la convertit en mouvement de l'eau."
+   "le relais sert de rechange": "Le relais ne pousse pas d'eau : il ne peut pas remplacer la pompe. Cherche ce que fait la pompe et ce que fait le relais, puis compare.",
+   "la pompe est trop lente": "Le relais ne change pas la vitesse de la pompe : il laisse passer le courant, ou non. Cherche ce que fait le relais sur le courant de la pompe.",
+   "c'est une redondance": "Les deux ne font pas la même chose : l'un distribue l'énergie, l'autre la convertit en mouvement de l'eau. Compare ce que fait chaque constituant dans la chaîne d'énergie."
   },
   "a1q1": {
-   "seulement alimenter": "Si la mesure s'affiche, elle a été prise, puis traitée.",
-   "aucune": "L'écran affiche la mesure : une partie de la chaîne fonctionne.",
-   "toutes les quatre": "L'affichage ne prouve pas que la pompe reçoit un ordre."
+   "seulement alimenter": "Si la mesure s'affiche, elle a été prise, puis traitée. Cherche ce que montre l'écran et quelles fonctions il suppose.",
+   "aucune": "L'écran affiche la mesure : une partie de la chaîne fonctionne. Repère ce que l'écran affiche, puis cherche les fonctions qui marchent.",
+   "toutes les quatre": "L'affichage ne prouve pas que la pompe reçoit un ordre. Cherche ce que l'écran ne dit pas sur la pompe."
   },
   "a1q2": {
    "l'alimentation externe": "Ce cas ne demande pas plus de courant : relis le symptôme et teste.",
-   "le Base Shield": "Sans Base Shield, rien ne serait branché, pas même l'écran.",
-   "le capteur d'humidité": "La mesure s'affiche : le capteur est là."
+   "le Base Shield": "Sans Base Shield, rien ne serait branché, pas même l'écran. Cherche ce qui est branché et affiché, puis conclus sur le Base Shield.",
+   "le capteur d'humidité": "La mesure s'affiche : le capteur est là. Cherche ce qui s'affiche à l'écran et ce que cela dit du capteur."
   },
   "a2q2": {
-   "la pompe envoie de l'eau": "Rien ne mouille la carte : le redémarrage tombe pile au démarrage de la pompe.",
-   "le relais coupe": "Le relais commande la pompe, pas l'alimentation de la carte.",
-   "le programme redémarre": "Aucune ligne du programme ne redémarre la carte."
+   "la pompe envoie de l'eau": "Rien ne mouille la carte : le redémarrage tombe pile au démarrage de la pompe. Relis le moment du redémarrage et compare-le au démarrage de la pompe.",
+   "le relais coupe": "Le relais commande la pompe, pas l'alimentation de la carte. Cherche ce que commande le relais et ce qui alimente la carte.",
+   "le programme redémarre": "Aucune ligne du programme ne redémarre la carte. Cherche dans le programme une ligne qui relance la carte."
   },
   "a3q1": {
    "le capteur d'humidité du sol": "Relis ce qui est branché sur A0 dans ce cas.",
-   "aucun capteur": "La valeur lue change : quelque chose est branché sur A0.",
-   "les deux capteurs": "Un port ne lit qu'un capteur à la fois."
+   "aucun capteur": "La valeur lue change : quelque chose est branché sur A0. Observe la valeur lue sur A0 et cherche ce qui la fait changer.",
+   "les deux capteurs": "Un port ne lit qu'un capteur à la fois. Cherche combien de capteurs un port peut lire à la fois."
   },
   "a3q2": {
-   "le capteur de température doit être branché": "Il est bien lu sur A0 : le branchement n'est pas en cause.",
+   "le capteur de température doit être branché": "Il est bien lu sur A0 : le branchement n'est pas en cause. Relis la valeur lue sur A0 et vérifie le branchement.",
    "un capteur de température consomme": "Il consomme très peu : relis le tableau de l'établi.",
-   "deux capteurs analogiques": "Une carte a plusieurs entrées analogiques : ce n'est pas la question."
+   "deux capteurs analogiques": "Une carte a plusieurs entrées analogiques : ce n'est pas la question. Compte les entrées analogiques de la carte, puis relis la question."
   },
   "a0r0": {
-   "STOCKER": "Le capteur ne garde aucune énergie.",
-   "RELIER": "Le capteur ne branche rien : il prend une mesure.",
-   "ALIMENTER": "Le capteur consomme de l'énergie, il n'en fournit pas.",
-   "TRAITER": "Le capteur ne décide rien : il donne une mesure à la carte.",
-   "DISTRIBUER": "Le capteur ne laisse passer aucune énergie vers la pompe : il prend une mesure.",
-   "CONVERTIR": "Le capteur ne produit aucun effet : il n'arrose pas."
+   "STOCKER": "Le capteur ne garde aucune énergie. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit.",
+   "RELIER": "Le capteur ne branche rien : il prend une mesure. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit.",
+   "ALIMENTER": "Le capteur consomme de l'énergie, il n'en fournit pas. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit.",
+   "TRAITER": "Le capteur ne décide rien : il donne une mesure à la carte. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit.",
+   "DISTRIBUER": "Le capteur ne laisse passer aucune énergie vers la pompe : il prend une mesure. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit.",
+   "CONVERTIR": "Le capteur ne produit aucun effet : il n'arrose pas. Relis ce que fait le capteur dans la chaîne, puis cherche la fonction qui le décrit."
   },
   "a0r1": {
-   "STOCKER": "La carte ne garde pas d'énergie en réserve.",
-   "ACQUÉRIR": "La carte ne mesure rien : elle reçoit la mesure du capteur.",
-   "RELIER": "Ce n'est pas la carte qui branche les modules : un autre constituant s'en charge.",
-   "ALIMENTER": "La carte ne fournit pas l'énergie de la pompe.",
-   "DISTRIBUER": "La carte ne laisse pas passer l'énergie de la pompe : elle envoie seulement un ordre.",
-   "CONVERTIR": "La carte n'arrose pas elle-même : elle envoie un ordre."
+   "STOCKER": "La carte ne garde pas d'énergie en réserve. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit.",
+   "ACQUÉRIR": "La carte ne mesure rien : elle reçoit la mesure du capteur. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit.",
+   "RELIER": "Ce n'est pas la carte qui branche les modules : un autre constituant s'en charge. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit.",
+   "ALIMENTER": "La carte ne fournit pas l'énergie de la pompe. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit.",
+   "DISTRIBUER": "La carte ne laisse pas passer l'énergie de la pompe : elle envoie seulement un ordre. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit.",
+   "CONVERTIR": "La carte n'arrose pas elle-même : elle envoie un ordre. Relis ce que fait la carte dans la chaîne, puis cherche la fonction qui la décrit."
   },
   "a0r2": {
-   "STOCKER": "Le relais ne garde aucune énergie.",
-   "ACQUÉRIR": "Le relais ne mesure rien.",
-   "RELIER": "Le relais ne branche pas les modules sur la carte : il fait quelque chose quand la carte le lui dit.",
-   "ALIMENTER": "Le relais ne fournit pas l'énergie : il la laisse passer, ou non.",
-   "TRAITER": "Le relais ne décide rien : il obéit à l'ordre de la carte.",
-   "CONVERTIR": "Le relais ne change pas l'énergie de forme : il la laisse passer, ou non."
+   "STOCKER": "Le relais ne garde aucune énergie. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit.",
+   "ACQUÉRIR": "Le relais ne mesure rien. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit.",
+   "RELIER": "Le relais ne branche pas les modules sur la carte : il fait quelque chose quand la carte le lui dit. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit.",
+   "ALIMENTER": "Le relais ne fournit pas l'énergie : il la laisse passer, ou non. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit.",
+   "TRAITER": "Le relais ne décide rien : il obéit à l'ordre de la carte. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit.",
+   "CONVERTIR": "Le relais ne change pas l'énergie de forme : il la laisse passer, ou non. Relis ce que fait le relais dans la chaîne, puis cherche la fonction qui le décrit."
   },
   "a0r3": {
-   "STOCKER": "La pompe ne garde pas l'énergie : elle s'en sert.",
-   "ACQUÉRIR": "La pompe ne mesure rien.",
-   "RELIER": "La pompe ne branche rien.",
-   "ALIMENTER": "La pompe consomme de l'énergie, elle n'en fournit pas.",
-   "TRAITER": "La pompe ne décide rien : elle tourne quand on l'alimente.",
-   "DISTRIBUER": "La pompe ne laisse pas passer l'énergie vers un autre constituant : elle la change en mouvement de l'eau."
+   "STOCKER": "La pompe ne garde pas l'énergie : elle s'en sert. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit.",
+   "ACQUÉRIR": "La pompe ne mesure rien. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit.",
+   "RELIER": "La pompe ne branche rien. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit.",
+   "ALIMENTER": "La pompe consomme de l'énergie, elle n'en fournit pas. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit.",
+   "TRAITER": "La pompe ne décide rien : elle tourne quand on l'alimente. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit.",
+   "DISTRIBUER": "La pompe ne laisse pas passer l'énergie vers un autre constituant : elle la change en mouvement de l'eau. Relis ce que fait la pompe dans la chaîne, puis cherche la fonction qui la décrit."
   },
   "a0r4": {
-   "STOCKER": "Branchée au secteur, l'alimentation ne garde pas d'énergie en réserve.",
-   "ACQUÉRIR": "L'alimentation ne mesure rien.",
-   "RELIER": "L'alimentation ne branche pas les modules sur la carte.",
-   "TRAITER": "L'alimentation ne décide rien.",
-   "DISTRIBUER": "L'alimentation fournit l'énergie ; ce n'est pas elle qui la laisse passer ou la coupe sur ordre.",
-   "CONVERTIR": "L'alimentation ne produit aucun effet dans le jardin."
+   "STOCKER": "Branchée au secteur, l'alimentation ne garde pas d'énergie en réserve. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit.",
+   "ACQUÉRIR": "L'alimentation ne mesure rien. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit.",
+   "RELIER": "L'alimentation ne branche pas les modules sur la carte. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit.",
+   "TRAITER": "L'alimentation ne décide rien. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit.",
+   "DISTRIBUER": "L'alimentation fournit l'énergie ; ce n'est pas elle qui la laisse passer ou la coupe sur ordre. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit.",
+   "CONVERTIR": "L'alimentation ne produit aucun effet dans le jardin. Relis ce que fait l'alimentation dans la chaîne, puis cherche la fonction qui la décrit."
   },
   "a0r5": {
-   "STOCKER": "Le Base Shield ne garde aucune énergie.",
-   "ACQUÉRIR": "Le Base Shield ne mesure rien.",
-   "ALIMENTER": "Le Base Shield ne fournit pas l'énergie : il la fait seulement passer.",
-   "TRAITER": "Le Base Shield ne décide rien : il n'a pas de programme.",
-   "DISTRIBUER": "Le Base Shield fait passer les connexions, mais il ne coupe ni ne laisse passer l'énergie sur ordre.",
-   "CONVERTIR": "Le Base Shield ne produit aucun effet dans le jardin."
+   "STOCKER": "Le Base Shield ne garde aucune énergie. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit.",
+   "ACQUÉRIR": "Le Base Shield ne mesure rien. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit.",
+   "ALIMENTER": "Le Base Shield ne fournit pas l'énergie : il la fait seulement passer. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit.",
+   "TRAITER": "Le Base Shield ne décide rien : il n'a pas de programme. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit.",
+   "DISTRIBUER": "Le Base Shield fait passer les connexions, mais il ne coupe ni ne laisse passer l'énergie sur ordre. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit.",
+   "CONVERTIR": "Le Base Shield ne produit aucun effet dans le jardin. Relis ce que fait le Base Shield dans la chaîne, puis cherche la fonction qui le décrit."
   }
  },
  "indices": {
