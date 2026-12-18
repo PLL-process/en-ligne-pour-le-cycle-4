@@ -14,7 +14,11 @@ const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'banc-zoom-'));
 const MAUVAISE = '<!doctype html><html><body><div style="width:900px">large</div>'
   + '<div style="height:20px;overflow:hidden;width:200px">Un texte assez long qui sera coupé une fois les lignes '
   + 'espacées comme le demande la norme</div></body></html>';
-const BONNE = '<!doctype html><html><body><p>Une page sobre qui se lit à toutes les tailles.</p></body></html>';
+const BONNE = '<!doctype html><html><body><p>Une page sobre qui se lit à toutes les tailles.</p>'
+  // 18/12/2026 : un cadre qui défile de côté (overflow-x:auto, overflow-y:hidden) et un texte pour lecteur d'écran (1 × 1 px)
+  + '<div style="width:200px;overflow-x:auto;overflow-y:hidden;white-space:nowrap">Une chaîne très longue qui défile de côté sans rien couper du tout</div>'
+  + '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Texte pour lecteur d\'écran</span>'
+  + '</body></html>';
 fs.writeFileSync(path.join(dossier, 'sequence_mauvaise.html'), MAUVAISE);
 fs.writeFileSync(path.join(dossier, 'sequence_bonne.html'), BONNE);
 
@@ -32,7 +36,7 @@ console.log(okM ? '✔' : '✘', 'page qui défile à 200 % et coupe un texte : 
 echecs += !okM;
 const b = lancer(path.join(dossier, 'sequence_bonne.html'));
 const okB = b.code === 0 && /✅/.test(b.out);
-console.log(okB ? '✔' : '✘', 'page sobre : acceptée');
+console.log(okB ? '✔' : '✘', 'page sobre, avec un cadre qui défile de côté et un texte pour lecteur d\'écran : acceptée');
 echecs += !okB;
 fs.rmSync(dossier, { recursive: true, force: true });
 console.log(`${2 - echecs}/2 cas passent`);
