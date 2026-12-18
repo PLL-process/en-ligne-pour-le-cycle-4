@@ -75,6 +75,16 @@ TOLEREES = {
     #     et ce fichier-ci le pose maintenant au pied de l'index.
     # Une entrée ne s'ajoute ici qu'avec sa raison ET ce qui la débloquera
     # (règle d'or n°273 : une liste d'exceptions ne peut que rétrécir).
+    #
+    # 18/12/2026 (audit hebdomadaire, décision prise sur la carte blanche de Pascal, journal du jour) : les quatre
+    # maquettes d'animations de réseau (#1270, 11/12) ne sont câblées dans aucune séquence, PAR DÉCISION — la clé de
+    # voûte n°389 veut une vraie capture de Packet Tracer pour tout réseau montré à l'élève, et elles dessinent leurs
+    # appareils (voir leur LISEZMOI.md). Ce qui les débloquera : leur scénario rejoué en mode Simulation sur le poste de
+    # Pascal (skill `reseau-packet-tracer`), puis la page câblée dans 4e_C4.7, 3e_C4.7-C4.8 ou 5e_C4.7 — ou leur archive.
+    "docs/maquettes/animations-reseau/dhcp.html": "maquette n°389, non câblée par décision (11/12)",
+    "docs/maquettes/animations-reseau/dns_en_detail.html": "maquette n°389, non câblée par décision (11/12)",
+    "docs/maquettes/animations-reseau/ping.html": "maquette n°389, non câblée par décision (11/12)",
+    "docs/maquettes/animations-reseau/trajet_d_une_page_web.html": "maquette n°389, non câblée par décision (11/12)",
 }
 
 #: Un lien local vers une page. On lit `href`, `src` et `data` : une séquence

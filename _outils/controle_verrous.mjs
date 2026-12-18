@@ -79,6 +79,10 @@ const PAS_DES_OBSERVATIONS = {
      page par `window.__horsLigne384 = true` : le témoin d'un bloc commun, pas un geste d'élève. Sans cette ligne, les
      121 pages à verrous sortaient à 1 depuis le 05/12 (vu par l'audit hebdomadaire du 10/12). */
   __horsLigne384: 'le témoin du bloc « réseau » (n°384), posé au chargement par le bloc commun — pas une trace',
+  /* 18/12/2026 — l'infobulle des compétences (règle d'or n°388, `_outils/infobulle_competences/infobulle.js`, 11/12) se
+     garde d'une double pose par `window.__infobulleComp = true` : le témoin d'un bloc commun, comme `__horsLigne384`.
+     Le contrôle sortait à 1 sur 120 pages depuis le 11/12 (audit hebdomadaire du 18/12). */
+  __infobulleComp: 'le témoin de l\'infobulle des compétences (n°388), posé au chargement par le bloc commun — pas une trace',
 };
 
 /** Toutes les pages susceptibles de porter un verrou expérientiel. */
