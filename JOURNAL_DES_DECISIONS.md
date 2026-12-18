@@ -44959,6 +44959,16 @@ fichier maître n'a pas été réenregistré. `controle_medias.py` vert. **Non e
 poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MEDIAS) ; transversal —
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
 
+## 2026-12-18 — Les films qui restent muets le sont exprès ; les cinq autres attendent la fin du rendu (Claude, branche `fable/films-muets-voulus`)
+
+**La demande.** Pascal, 18/12/2026 : « passe aux autres films » (suite du film narré pilote du lampadaire, #1270).
+
+**Ce qui a été regardé, film par film.** Des 18 films restés sans piste son : **12** sont des films qu'une voix abîmerait. Les six `trois-principes` (5e_C1.1) jouent sous une étape déjà parlée de l'animation : une seconde voix couvrirait celle de l'étape. Les six `trois-freins` (5e_C1.2) sont un **document d'observation** : l'élève regarde dans le rond, nomme les deux pièces qui se touchent, puis répond ; le bouton « Arrêt au premier contact » dit déjà « regarde », jamais la réponse (n°177) ; une narration dirait « les patins pincent la jante » avant qu'il ait regardé, et le moment d'arrêt (`CONTACT`) n'est valable qu'à la vitesse du rendu. **1** est le film source muet du lampadaire (`lampadaire_3d.mp4`), plus montré par la page depuis #1270. Les **cinq** autres (`station-alerte_3d`, `jardin_3d`, `lampadaire_3d_sans_numeros`) sont ceux de la session « Films en cinq temps et en pleine qualité » (rendu en cours sur le PC) : les narrer maintenant, c'est refaire la voix quand ils seront rendus de nouveau.
+
+**Ce qui est fait.** `audit_animations_son.py` connaît les **muets voulus** (`MUETS_VOULUS`, une raison écrite par exception) : ils sont comptés à part et ne font plus échouer `controle_animations_son.py --strict`, qui n'accuse plus que les cinq films à venir. Un film neuf sans son n'entre pas dans la liste sans une décision écrite ici. Banc : trois cas de plus, vert.
+
+**Reste, dit franchement.** Les cinq films de la session « Films en cinq temps » : voix, sous-titres et `<video controls>` sur le modèle du lampadaire, **après** la fin de son rendu et l'écoute du pilote par Pascal. Aucun numéro de règle pris.
+
 ## 2026-12-18 — n°389, dernier reste : l'animation « trois adresses » (4e_C4.7) dit « de 0 à 17 millisecondes » (Claude, branche `fable/voix-trois-adresses-17ms`)
 
 Pascal, 12/12 puis 18/12 : « prêt », « oui » — la nouvelle prise de voix est demandée. L'étape 7 de l'animation disait
