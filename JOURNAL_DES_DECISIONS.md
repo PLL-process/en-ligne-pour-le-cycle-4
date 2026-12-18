@@ -45179,6 +45179,10 @@ Contrôle demandé par Pascal (« 2 : oui »), même défaut que 3e_C9.1 : les s
 
 **Vérifié à la source.** Le communiqué d'EDF Martinique du 26/03/2025 (« Bilan et perspectives ») donne bien « un quart » de production renouvelable en 2024. Il ne nomme que l'éolien ; « biomasse, soleil, vent, déchets » et « fioul » n'y figurent pas. **Corrigé** dans `sequence_3e_C7.4_energie-de-la-station.html` : la source est accolée au seul chiffre, les filières sont données « par exemple » (vent, soleil, biomasse). Bancs du lot verts (35/35, 59/59, 34/34). Les commandes mBot2 de la séquence (`forward(speed, run_time)`, `turn(angle, speed)`, `straight`, `ultrasonic2.get`, `led.on`) correspondent à la documentation Makeblock (manuel Python mb10132) ; le sens du signe de `turn` n'y est pas écrit, il reste à constater sur le robot. **Touché (n°302)** : 3e_C7.4, ce journal.
 
+## 2026-12-18 (suite 3) — Thème 2 · liens Vittascience manquants dans cinq pages (Claude, branche `fable/theme-2/vittascience-liens`)
+
+Recherche « mêmes défauts ailleurs » demandée par Pascal (« 2 : oui »). Toutes les séquences du dépôt qui citent Vittascience ont été passées : celles du thème 3 (3e_C9.1, 3e_C9.2 stations 2 et alerte, 4e_C9.1, 5e_C9.1, 5e_C7.1, 3e_C7.1) portent déjà leur lien. Cinq pages du thème 2 présentaient Vittascience comme version 🅱 (simulation) sans lien : 3e_C6.1, 3e_C4.3, 5e_C4.1, 5e_C6.1, 4e_C6.1. Le nom devient un lien vers fr.vittascience.com/arduino, une phrase par page ; la version 🅲 / le simulateur de la page reste le repli sans Internet. Non fait : la station 1 de 3e_C9.2 ne demande pas d'ouvrir l'interface (mentions descriptives).
+
 ## 18/12/2026 — Thème 2, suites de l'audit du 18/12 : quatre synthèses réseaux remises au mode mission, Toulouse s'efface en entier, Book Train desserré, trois énumérations en liste, un mur à repères, la carte de 3e_C6.2 recomptée (thème 2)
 
 Sur la carte blanche de Pascal (18/12 : « continue et termine tous les chantiers »), les défauts du thème 2 que l'audit
