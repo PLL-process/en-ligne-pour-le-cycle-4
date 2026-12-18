@@ -45412,6 +45412,10 @@ la règle n°370 reste en essai.
 **Touché (n°302)** : `_outils/controle_zoom_espacement.mjs`, `_outils/tests_controle_zoom_espacement.mjs`,
 `_ressources-communes/hors-ligne/fichiers.json`, ce journal.
 
+## 2026-12-18 (suite 5) — Thème 2 · Vittascience : faut-il un éditeur intégré dans les cinq pages ? (Claude, branche `fable/theme-2/vittascience-bilan`)
+
+Pascal : « Oui » (regarder page par page). Résultat : **aucun éditeur Python à ajouter**. 3e_C6.1 a son banc d'essai intégré (les 10 essais se jouent dans la page) ; 3e_C4.3, 5e_C4.1 et 5e_C6.1 ont leurs simulateurs intégrés (version 🅲) ; 4e_C6.1 ne cite Vittascience/mBlock que dans la description du matériel. Aucune de ces pages ne fait écrire ni exécuter du Python : Vittascience/mBlock n'y est que la version 🅱 (blocs, simulation en ligne) ou la maquette réelle (🅰), désormais avec son lien (#1288). La règle n°320 ne s'applique donc pas. Aucune modification de page.
+
 ## 2026-12-18 (soir) — La tâche du dimanche mène désormais les chantiers de son audit (transversal)
 
 **Décision de Pascal** (18/12/2026) : à la question « la tâche du dimanche se lance-t-elle directement dans les chantiers sur ta carte
