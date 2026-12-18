@@ -167,6 +167,7 @@ FAUX = [
 #: page → (clé, ce qu'elle garde). Seulement des préférences d'affichage, jamais une réponse ni un nom.
 PREFERENCES_SEULES = {
     "index.html": ("index:acces-rapide", "les groupes de l'accès rapide laissés ouverts sur téléphone (21/11/2026)"),
+    "competences.html": ("carte-competences:niveau", "le niveau choisi dans le filtre de la carte des compétences (18/12/2026)"),
 }
 
 

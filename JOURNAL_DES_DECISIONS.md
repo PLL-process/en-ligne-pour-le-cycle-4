@@ -45298,3 +45298,33 @@ remplit le dessin et le miroir ; 5e : le miroir de 3b recopie le choix en 3a ; a
 
 **Touché (n°302)** : thème 3 — 3e_C7.1, 5e_C7.1 (séquence, banc, chaîne), 5e_C7.4, 4e_C7.5, 3e_C8.1, 4e_C8.1, TP
 mBot2, atelier CAO (`build_tp.py`, quatre TP, modèle, coupe de la casquette) ; ce journal.
+
+## 18/12/2026 — Suites de l'audit du 18/12 : les pages de l'audit Copilot aux gabarits communs (16 px, préférence déclarée, papier) (transversal : `_outils/make_index.py`, `_outils/catalogue/pages.py`, pages engendrées)
+
+Chantier 1 de l'audit du jour (#1283), sur la carte blanche de Pascal (18/12). Les trois pages livrées le 11/12 par
+l'audit Copilot (EPIC-01 à 04) et l'index sortaient de quatre contrôles :
+- **La règle des 16 px au toucher** (iOS zoomait sur le champ de recherche de la page d'accueil et sur le parcours de
+  révision) : posée dans le gabarit de l'index (`make_index.py`) et dans le squelette commun des pages du catalogue
+  (`_outils/catalogue/pages.py`, `CSS_COMMUN`) — la carte, le parcours et le tableau de bord la reçoivent ensemble.
+- **`competences.html` garde le niveau choisi dans son filtre** (`carte-competences:niveau`) : une préférence
+  d'affichage, aucune réponse ni nom — déclarée dans `PREFERENCES_SEULES` de `controle_sauvegarde_locale.py`, comme
+  l'accès rapide de l'index (décision prise sur la carte blanche du 05/12/2026 : un bouton « Effacer » et une note
+  « poste partagé » pour un filtre de niveau feraient croire à l'élève que la page garde son travail).
+- **`competences.html` sur papier** : les codes des repères (`.fiche .cc`, fond bleu translucide) passent en encre
+  foncée sur fond clair à l'impression (76 textes à 3,94 : 1 → 0).
+- **Le tableau de bord** compte maintenant les maquettes réseau comme déclarées (0 page orpheline, au lieu de 4) :
+  il lit `TOLEREES` d'`controle_atteignabilite.py`, rempli par #1289.
+
+`make_index.py` relancé : index, catalogue, plein texte, carte, parcours, tableau de bord et README régénérés.
+`hors_ligne/poser.py --tout` relancé : `fichiers.json` (la liste que garde le site hors ligne) avait perdu deux prises de
+voix de 5e_C2.1 entrées sur `main` sans lui — `controle_site_garde.py` sortait à 1 refus.
+
+**Vérifié** : `controle_tactile.py` ✅ (184 pages), `controle_sauvegarde_locale.py` ✅, `controle_regles_visibles.py` ✅,
+`controle_sigles.py` ✅, `controle_atteignabilite.py` ✅, `controle_licence.py` ✅, `controle_impression.mjs`
+(`competences.html` n'y est plus ; reste un texte de 4e_C6.1, tenu par une autre session), `hors_ligne/poser.py
+--verifier` sur les quatre pages ; bancs `banc_pages.py` 41/41, `banc_parcours.py` 52/52, `banc_catalogue.py` 41/41,
+`banc_moteur.mjs`. **Non exécuté** : la recherche à l'œil sur un iPhone.
+
+**Touché (n°302)** : `_outils/make_index.py`, `_outils/catalogue/pages.py`, `_outils/controle_sauvegarde_locale.py`,
+les pages engendrées (`index.html`, `competences.html`, `parcours-revision.html`, `tableau-de-bord-qualite.html`,
+`_ressources-communes/recherche/plein_texte.js`), ce journal.
