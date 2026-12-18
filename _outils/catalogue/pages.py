@@ -84,6 +84,8 @@ footer{max-width:1080px;margin:34px auto 0;text-align:center;color:#7f9bd0;font-
 @media(max-width:680px){body{padding-left:10px;padding-right:10px}.bloc{padding:14px 12px}h1{font-size:1.45em}
 .outils-nav{gap:6px}.outils-nav a{padding:4px 10px;font-size:.88em}}
 @media print{body{background:#fff;color:#111}.bloc{background:#fff;border-color:#999}.outils-nav,.skip{display:none}h1,.bloc>h2{color:#274a8a}a{color:#00309e}}
+/* 18/12/2026 (audit hebdomadaire) : un champ sous 16 px fait zoomer iOS au toucher (controle_tactile.py) */
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 """
 
 OUTILS = [("index.html", "🔎 Index et recherche"), (CARTE, "🗺️ Carte des compétences"),
@@ -214,7 +216,7 @@ main[data-niveau] .comp-ligne{grid-template-columns:minmax(220px,1.1fr) minmax(0
   .comp-entetes{display:none}
   .theme-carte>h2{padding:12px}
 }
-@media print{.js .fiche{display:block}.filtre-niv{display:none}.tuile{border-color:#666}.theme-carte,.couv-niv,.fiche{background:#fff;border-color:#999}}
+@media print{.js .fiche{display:block}.filtre-niv{display:none}.tuile{border-color:#666}.theme-carte,.couv-niv,.fiche{background:#fff;border-color:#999}.fiche .cc{background:#e8eef8;color:#111}}
 """
 
 SCRIPT_CARTE = """<script>

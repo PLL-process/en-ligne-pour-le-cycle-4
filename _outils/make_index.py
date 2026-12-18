@@ -511,6 +511,8 @@ parts.append("""<!DOCTYPE html>
 <meta name="color-scheme" content="dark light">
 <link rel="stylesheet" href="_ressources-communes/recherche/recherche.css">
 <style>
+/* 18/12/2026 (audit hebdomadaire) : le champ de recherche sous 16 px faisait zoomer iOS au toucher */
+@media (pointer:coarse){input,textarea,select{font-size:16px!important}}
 :root{--bg:#050f24;--panel:#0d2347;--panel2:#0a1b3d;--border:#274a8a;--title:#81aaff;--sub:#9bbefc;--head:#c68ef2;--text:#e4eaf5;--hl:#61dafb}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:'Poppins','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;margin:0;padding:0 18px 60px;line-height:1.5}
