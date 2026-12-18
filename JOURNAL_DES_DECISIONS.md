@@ -44959,6 +44959,87 @@ fichier maître n'a pas été réenregistré. `controle_medias.py` vert. **Non e
 poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MEDIAS) ; transversal —
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
 
+## 2026-12-18 — Les films qui restent muets le sont exprès ; les cinq autres attendent la fin du rendu (Claude, branche `fable/films-muets-voulus`)
+
+**La demande.** Pascal, 18/12/2026 : « passe aux autres films » (suite du film narré pilote du lampadaire, #1270).
+
+**Ce qui a été regardé, film par film.** Des 18 films restés sans piste son : **12** sont des films qu'une voix abîmerait. Les six `trois-principes` (5e_C1.1) jouent sous une étape déjà parlée de l'animation : une seconde voix couvrirait celle de l'étape. Les six `trois-freins` (5e_C1.2) sont un **document d'observation** : l'élève regarde dans le rond, nomme les deux pièces qui se touchent, puis répond ; le bouton « Arrêt au premier contact » dit déjà « regarde », jamais la réponse (n°177) ; une narration dirait « les patins pincent la jante » avant qu'il ait regardé, et le moment d'arrêt (`CONTACT`) n'est valable qu'à la vitesse du rendu. **1** est le film source muet du lampadaire (`lampadaire_3d.mp4`), plus montré par la page depuis #1270. Les **cinq** autres (`station-alerte_3d`, `jardin_3d`, `lampadaire_3d_sans_numeros`) sont ceux de la session « Films en cinq temps et en pleine qualité » (rendu en cours sur le PC) : les narrer maintenant, c'est refaire la voix quand ils seront rendus de nouveau.
+
+**Ce qui est fait.** `audit_animations_son.py` connaît les **muets voulus** (`MUETS_VOULUS`, une raison écrite par exception) : ils sont comptés à part et ne font plus échouer `controle_animations_son.py --strict`, qui n'accuse plus que les cinq films à venir. Un film neuf sans son n'entre pas dans la liste sans une décision écrite ici. Banc : trois cas de plus, vert.
+
+**Reste, dit franchement.** Les cinq films de la session « Films en cinq temps » : voix, sous-titres et `<video controls>` sur le modèle du lampadaire, **après** la fin de son rendu et l'écoute du pilote par Pascal. Aucun numéro de règle pris.
+
+## 2026-12-18 — n°389, dernier reste : l'animation « trois adresses » (4e_C4.7) dit « de 0 à 17 millisecondes » (Claude, branche `fable/voix-trois-adresses-17ms`)
+
+Pascal, 12/12 puis 18/12 : « prêt », « oui » — la nouvelle prise de voix est demandée. L'étape 7 de l'animation disait
+« de 0 à 12 millisecondes » (mesure du 06/08) alors que la page montre, depuis le 11/12, la capture des pings du fichier
+maître : de moins d'1 ms à 17 ms, moyenne 4 ms.
+
+**Ce qui est fait.** Fiche (`animation.json` : phrase, description, source), dessin (barre de la serre à l'échelle,
+17 → 24,3 unités, et son nombre), `voix.json` (« dit » et « envoye »), bloc reposé par `poser.py` ; prise de l'étape 7
+refaite par `voix.py --scene 7`, même modèle SIWIS (empreinte vérifiée par le script), mêmes réglages (143 mots par minute,
+comme avant). Les autres traces de l'ancienne mesure suivent : la question « TTL et bonne santé » du QCM (« time=17ms »,
+exemple, réfutation, à retenir : « de 0 à ~20 ms »), la banque du parcours 4e régénérée, la synthèse professeur, la
+matrice, `SOURCES_MEDIAS.md` (la mesure d'août y reste écrite, datée).
+
+**Décision prise sur la carte blanche du 05/12/2026.** Les exports Moodle (`_exports/moodle/`) ne sont pas régénérés
+dans ce lot : la régénération changeait aussi 3e, 5e et les ateliers (écarts laissés par d'autres lots) ; elle revient au
+prochain passage de `export_moodle_xml.mjs`.
+
+**À écouter (Pascal)** : `Audio/trois_adresses_etape7.ogg` / `.mp3` — marquée « À ÉCOUTER » dans `voix.json`.
+
+**Vérifié** : `voix.py --verifier`, `poser.py --verifier`, `banc_lecteur.py` (8 étapes, 1 280 et 390 px, mouvement
+réduit, impression, lien), `mesurer_voix.py`, `tests_4e_C4.7_questions.mjs` 28/28, `tests_regle_311_4e_C4.7.mjs` 34/34,
+`controle_page_ouverte.mjs`, `controle_squelette.mjs`, `controle_medias.py` verts. **Non exécuté** : l'écoute.
+**Touché (n°302)** : thème 2 (4e_C4.7) ; transversal — `_ressources-communes/parcours/banque_4e.js`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
+
+## 2026-12-18 — Ce que la vérification du thème 3 n'avait pas couvert : fait, sauf ce qui exige un autre poste (Claude, branche `fable/couverture-t3-1812`)
+
+**La demande.** Pascal, 18/12/2026 : couvrir de façon autonome les six points listés en fin du rapport « Vérification du thème 3 ».
+
+**Fait, avec la mesure.** (1) Mode mission : `enrichir.py --verifier-tout` lit les 25 `mission_*.json` du thème, 0 refus ; sur les 3253 boutons radio du texte, 510 groupes à réponse unique sont entièrement expliqués, 23 le sont en partie (grilles à leurres voulues), 259 n'ont pas de « pourquoi » par option par construction (grilles, reprises, auto-positionnement). Mesure seule : 79 % des « pourquoi » du dépôt (1046 sur 1322) ne nomment pas de prochaine étape. (2) Images : les 416 images uniques du thème regardées sur 21 planches, et les 85 SVG passés dans Chromium pour le texte qui déborde ou se chevauche. **Un vrai défaut** : `5e_C7.1/Images/doc_planning_equipe.svg`, chiffres de durée écrits sur les noms de tâches, trois mentions de séances qui sortaient de la carte. Corrigé à la source (`documents_qcm.py` : colonne « Séance » courte, largeurs 170/46/50/56), régénéré, relu à l'écran. Le texte alternatif et la séquence ne changent pas. (3) Bancs : `controle_verification_execute.py` lit 417 pages, aucun programme jugé sur son texte ; bancs node du thème verts à la lecture ; le `.ino` de référence de 3e_C9.2 joué en C++ sur un faux Arduino : 0 écart sur la recette. (4) Documents professeur : 230 liens relatifs des `.md` du thème, 0 cassé. Une note périmée trouvée et corrigée dans `build_audit.py` puis `audit_couverture.*` : 4e_C8.3 et 5e_C8.3 disaient « README pointeur à écrire » alors que les README existent.
+
+**Pas faisable depuis la session, dit franchement.** Le code produit par Vittascience (blocs des paliers) n'a pas été joué dans son simulateur ni sur une carte ; les documents professeur n'ont pas été relus mot à mot (environ 173 000 mots) ; les captures n'ont été vues qu'en planche ; les ateliers du thème 1 renvoyés par 4e_C7.2 et 4e_C8.3 restent hors périmètre ; l'essai en classe reste à faire. **Touché (n°302)** : 5e_C7.1 (carte planning) ; transversal — `build_audit.py`, `audit_couverture.*`, ce journal.
+
+## 18/12/2026 — 3e_C4.3 : le film de la station filmé en cinq temps ; station, jardin et lampadaire rendus en pleine qualité (thème 2)
+
+**D'où ça vient.** Après le jardin (#1266), Claude propose (1) de passer le film de la station en cinq temps et
+(2) de refaire en pleine qualité, sur la carte graphique du PC de Pascal, les deux films rendus sans carte graphique.
+Pascal, le 11/12 : « 1. Oui 2.oui ».
+
+**Ce qui est fait.**
+1. **Station (3e_C4.3).** Le récit ne change pas (le calme, le vent et la pluie, l'alerte, le coffret qui s'ouvre, la
+   loupe, les pastilles). Le léger travelling de la vue large devient le découpage en cinq temps (`cinq_temps` dans
+   `_generation/film_station/generer.py`) :
+   - situer : la station entière (0 à 0,8 s) ;
+   - approcher : le haut du mât quand le vent se lève (0,8 à 2,1 s) ;
+   - tenir : capteurs, gyrophare, antenne et sirène pendant le vent et l'alerte (2,1 à 3,7 s) ;
+   - revenir : l'image complète, avant la loupe (3,7 à 4,3 s) ;
+   - conclure : l'image complète tenue jusqu'au bout (4,3 à 7 s), la même qu'avant (n°176).
+   La première image d'essai coupait l'anémomètre : visée remontée au haut du mât.
+2. **Pleine qualité.** Station, jardin (4e_C4.1) et lampadaire (5e_C4.1, avec et sans numéros) rendus sur la carte
+   graphique du PC (Cycles, 160 échantillons, comme les films d'origine), au lieu de 48 sur processeur pour le jardin
+   et le lampadaire. Générateurs du jardin et du lampadaire inchangés.
+
+**Vérifications.** Films contrôlés : 960 × 676 ; 168 images (station) et 192 images (jardin, lampadaire).
+`tests_station_3d.py`, `tests_jardin_3d.py`, `tests_lampadaire_3d.py` : 29 / 29 chacun. Cinq images par film regardées
+sur les films assemblés : les cinq temps sont lisibles, les pastilles retombent sur leurs pièces.
+
+**Limites.** Films muets, comme avant ; les pages ne sont pas touchées.
+
+**Thème par thème** (n°302) : thème 2 seulement (3e_C4.3, 4e_C4.1, 5e_C4.1 : générateur de la station, films, affiches).
+
+## 2026-12-18 — Thème 1 · Shenzhen (5e_C2.1) et 3e_C9.1 : audit externe relu remarque par remarque (Claude, branche `fable/theme-1/shenzhen-rappel-bete-a-cornes`)
+
+Pascal a transmis cinq remarques (skill `relire-un-audit-externe`). Classement après vérification sur la page rendue et dans l'historique git :
+- « Les deux premières réponses se ressemblent… ne cite pas la fonction d'usage » : **déjà corrigée** — le texte cité n'existe plus dans le dépôt ; le volet actuel (séance 1, QCM d'ouverture) dit « c'est la fonction d'usage ».
+- « Plus d'exercice sur la bête à cornes avant les interacteurs et la pieuvre » : **confirmée en partie**. La reprise d'ouverture de la séance 3 (`#repriseS3`) passe de deux à **trois questions** : la troisième fait retrouver de mémoire les trois questions de la bête à cornes (`rp3_3`, renvoi à l'activité 1 de la séance 1). Densité inchangée (séance 3 sous 1 200 mots) ; la consigne voixée est identique, aucune voix à refaire.
+- « Entoure… impossible sur une page HTML » : **non reproduite à l'écran** — « Entoure uniquement ce qui appartient à la station. » est le texte `pp-papier`, masqué à l'écran ; l'élève lit « Touche chaque élément… pour l'entourer ».
+- 3e_C9.1, « interface Vittascience non jointe » et « fossé télécharger / ouvrir » : **déjà corrigées le 05/11/2026** (règle d'or n°320, commit 01843ecb : éditeur Python intégré à la page, gestes réécrits sans fossé). Pascal lisait sans doute une copie ancienne (cache ou service worker).
+À examiner ensuite (non fait) : 3e_C9.2, qui garde Vittascience Arduino en blocs (simulateur non intégrable).
+Contrôles : tests du lot 157/157, règle 311 34/34, `controle_reprise_espacee` vert, essai navigateur (3 réponses justes → « 3 / 3 retrouvée(s) »).
+
 ## 18/12/2026 — Veille : la forme du texte qui gêne l'élève dyslexique, deux ⚠ de plus sur les schémas (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
 
 Veille de l'audit hebdomadaire (la tâche du dimanche 13/12 n'a pas tourné ; celle-ci est partie le vendredi 18/12 à

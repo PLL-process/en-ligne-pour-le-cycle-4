@@ -8,14 +8,15 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Mesure | Valeur |
 |---|---|
-| Pages lues (hors archives) | 427 |
+| Pages lues (hors archives) | 432 |
 | Pages qui portent une animation pas à pas | 12 |
 | Animations pas à pas | 20 |
 | … sur une page dont la voix est complète | 20 |
 | Pages muettes (aucune voix) | 0 |
 | Pages à voix partielle | 0 |
 | Films dans `Films/` | 20 |
-| … sans piste son | 18 |
+| … sans piste son, à voiser | 5 |
+| … sans piste son, muets voulus (raison au tableau) | 13 |
 | La voix suit le geste (source du lecteur) | oui |
 | Pages qui parlent mais pas au geste | 0 |
 
@@ -40,23 +41,23 @@ Demande de Pascal (10/12/2026) : toutes les animations doivent avoir une bande s
 
 | Film | Piste son |
 |---|---|
-| `trois-principes_p1_lumiere.mp4` | **aucune** |
-| `trois-principes_p1_lumiere.webm` | **aucune** |
-| `trois-principes_p2_pesee.mp4` | **aucune** |
-| `trois-principes_p2_pesee.webm` | **aucune** |
-| `trois-principes_p3_rayonnement.mp4` | **aucune** |
-| `trois-principes_p3_rayonnement.webm` | **aucune** |
-| `trois-freins_disque.mp4` | **aucune** |
-| `trois-freins_disque.webm` | **aucune** |
-| `trois-freins_patins.mp4` | **aucune** |
-| `trois-freins_patins.webm` | **aucune** |
-| `trois-freins_tambour.mp4` | **aucune** |
-| `trois-freins_tambour.webm` | **aucune** |
+| `trois-principes_p1_lumiere.mp4` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-principes_p1_lumiere.webm` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-principes_p2_pesee.mp4` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-principes_p2_pesee.webm` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-principes_p3_rayonnement.mp4` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-principes_p3_rayonnement.webm` | muet voulu : joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait |
+| `trois-freins_disque.mp4` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
+| `trois-freins_disque.webm` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
+| `trois-freins_patins.mp4` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
+| `trois-freins_patins.webm` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
+| `trois-freins_tambour.mp4` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
+| `trois-freins_tambour.webm` | muet voulu : document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177) |
 | `station-alerte_3d.mp4` | **aucune** |
 | `station-alerte_3d.webm` | **aucune** |
 | `jardin_3d.mp4` | **aucune** |
 | `jardin_3d.webm` | **aucune** |
-| `lampadaire_3d.mp4` | **aucune** |
+| `lampadaire_3d.mp4` | muet voulu : film source du générateur et de son banc, plus montré : la page montre `lampadaire_3d_narre` |
 | `lampadaire_3d_narre.mp4` | oui |
 | `lampadaire_3d_narre.webm` | oui |
 | `lampadaire_3d_sans_numeros.mp4` | **aucune** |
