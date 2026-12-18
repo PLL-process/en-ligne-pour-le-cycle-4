@@ -3144,6 +3144,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <section class="card">
   <h2>🔀 Trois façons de vivre la séquence</h2>
+  <p class="activite-en-ligne">🌐 <b>Vittascience demande une connexion Internet.</b> <br>Sans elle, choisis une autre version&nbsp;: le reste de la séquence se fait hors ligne.</p>
   <div class="donnees">
     <p>🅰 <b>Avec matériel</b> : la maquette du jardin (carte + capteur + pompe, <b>très basse tension
     uniquement — jamais le secteur</b>) et son programme à modifier sous <a href="https://fr.vittascience.com/arduino/" target="_blank" rel="noopener">Vittascience</a>/mBlock — après
@@ -3382,7 +3383,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       #jcross-algo .arrow{fill:none;stroke:#375965;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#jc-arrow)}
       #jcross-algo .sac-passe .arrow,#jcross-algo .sac-actif .arrow{marker-end:url(#jc-arrow-active)}
       /* le jumeau : le jardin en 3D (4e_C4.1) ; l'eau tombe sur les bacs quand la pompe tourne, la terre fonce avec H */
-      .jumeau-jardin{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b1a3a;margin:0}
+      .jumeau-jardin{position:relative;aspect-ratio:4/3;overflow:visible;clip-path:inset(0);background:#0b1a3a;margin:0}  /* 18/12/2026 : l'image se recadre par clip-path ; la légende n'est jamais coupée (n°370) */
       .jumeau-jardin img{position:absolute;left:0;top:-52.4%;width:171.4%;height:auto;max-width:none}
       .jumeau-jardin .sol{position:absolute;left:24%;top:44%;width:72%;height:14%;background:#4a2a12;mix-blend-mode:multiply;opacity:calc(var(--h,0) * .7);transition:opacity .4s}
       .jumeau-jardin .eau{position:absolute;left:22%;top:20%;width:76%;height:40%;opacity:0;transition:opacity .35s;
@@ -3392,6 +3393,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       @keyframes jc-pluie{from{background-position:0 0}to{background-position:-20px 34px}}
       @media (prefers-reduced-motion: reduce){.jumeau-jardin[data-pompe="en marche"] .eau{animation:none}}
       .jumeau-jardin figcaption{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(5,15,36,.85);color:#e4eaf5;border-radius:8px;padding:4px 8px;font-weight:700}
+      @media print{.jumeau-jardin figcaption{background:#fff;color:#111;border:1px solid #999}}  /* 18/12/2026 : sur le papier, encre foncée sur fond clair */
       .jumeau-jardin[data-pompe="en marche"] .etat::after{content:"en marche 💧"}
       .jumeau-jardin[data-pompe="à l’arrêt"] .etat::after{content:"à l’arrêt"}
       @media print{.jumeau-jardin{display:none}}

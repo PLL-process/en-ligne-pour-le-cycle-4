@@ -45367,3 +45367,28 @@ le générateur la reporte dans les stations 2, 3 et 4 (le banc y est le même ;
 `tests_3e_C9.2-C8.3.mjs` 173/173 ; `tests_regle_311_3e_C9.2.mjs` 34/34.
 
 **Touché (n°302)** : 3e_C9.2 — la page source tout-en-un et les stations 2, 3, 4 (engendrées), ce journal.
+
+## 18/12/2026 — Thème 2 : les cinq liens Vittascience disent qu'ils demandent Internet ; le jumeau du jardin (4e_C6.1) sur papier et à 200 % (thème 2)
+
+Sur la carte blanche de Pascal (18/12). La PR « liens Vittascience » (#1288, fusionnée à 12 h, session « audit Shenzhen
+suite 2 », finie) a posé un lien vers `fr.vittascience.com` dans cinq séquences (3e_C4.3, 5e_C4.1, 3e_C6.1, 4e_C6.1,
+5e_C6.1) sans la mention 🌐 que la n°305 exige au début d'un bloc qui renvoie vers un outil en ligne :
+`controle_hors_ligne.mjs` — **un contrôle bloquant (P1)** — sortait à 1 sur `main`. Chaque carte « 🔀 Trois façons de
+vivre la séquence » s'ouvre maintenant sur « 🌐 Vittascience demande une connexion Internet. Sans elle, choisis une autre
+version : le reste de la séquence se fait hors ligne. » (même manque dans 3e_C9.2, #1285 : PR du thème 3).
+**4e_C6.1, le jumeau du jardin** : l'image se recadre par `clip-path` (et non plus `overflow:hidden`), la légende
+« Pompe : … » n'est plus coupée quand l'élève espace les lettres (n°370) ; sur papier, elle passe en encre foncée sur
+fond clair (`controle_impression.mjs` : 1,84 : 1 → ✅, le dernier refus du site).
+
+**Bancs rouges trouvés en passant, déjà rouges sur `main`** (rejoués sur `main` à l'identique, hors de ce lot) :
+`tests_5e_C4.1-C4.8_sequence.mjs` 65/71 et `tests_objet3d_lampadaire.py` 43/45 — le sous-titre `.vtt` du film narré se
+charge mal en `file://` (« Unsafe attempt to load URL », Chromium refuse une piste de sous-titres locale : à vérifier sur
+la clé USB de la classe) ; une sauvegarde de la version à cinq séances relue 7/9 au lieu de l'attendu ;
+`tests_3e_C6.1-C6.3.mjs` 59/60 (le parcours « 10 questions »). À reprendre par une session du thème 2.
+
+**Vérifié** : `controle_hors_ligne.mjs` sur le thème 2 ✅ ; `controle_impression.mjs` ✅ (site) ; la légende du jumeau à
+200 % (plus de texte coupé) ; une capture du jumeau à 390 px (recadrage inchangé) ; bancs 3e_C6.1 (n°311 34/34),
+5e_C6.1 38/38, 34/34, 11/11, 18/18, 4e_C6.1 32/32, 34/34, 3e_C4.3 29/29, 34/34, 35/35, 29/29, 5e_C4.1 QCM 25/25, 34/34,
+9/9, 30/30, 47/47. **Non exécuté** : le film narré sur la clé USB.
+
+**Touché (n°302)** : thème 2 — 3e_C4.3, 5e_C4.1, 3e_C6.1, 4e_C6.1, 5e_C6.1 (séquences) ; ce journal.
