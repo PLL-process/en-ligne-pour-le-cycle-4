@@ -3410,7 +3410,7 @@ impératif.</span></td></tr></tbody></table></div></div><p><button type="button"
   s'arrose — même quand on assèche le pot et que l'écran descend à 20 %.</p><div id="etabli">
   <div class="etabli">
     <p style="font-size:.92em;color:var(--sub);margin:0 0 8px"><b>L'établi : charge un cas, lis le symptôme, teste — et l'établi te dit ce qui manque. Complète, re-teste, et vérifie que le symptôme a disparu.</b></p>
-    <div class="symp"><b>Cas chargé :</b> <span id="casTxt">aucun — choisis un cas ci-dessous.</span></div>
+    <div class="symp"><b>Cas chargé :</b> <span id="casTxt">aucun — choisis un cas dans « Charger un prototype livré ».</span></div>
 
     <p class="chaine-titre">Chaîne d'information</p>
     <div class="chaine six">
@@ -3978,7 +3978,7 @@ const CAS = {
 };
 document.getElementById("cas").addEventListener("change", e => {
   const k = e.target.value, c = CAS[k];
-  document.getElementById("casTxt").textContent = c ? c.txt : "aucun — choisis un cas ci-dessous.";
+  document.getElementById("casTxt").textContent = c ? c.txt : "aucun — choisis un cas dans « Charger un prototype livré ».";
   if(!c) return;
   CONST.forEach(x => { document.getElementById("pt_" + x.id).value = c.ports[x.id] || ""; });
   window.__exp["cas" + k] = true;

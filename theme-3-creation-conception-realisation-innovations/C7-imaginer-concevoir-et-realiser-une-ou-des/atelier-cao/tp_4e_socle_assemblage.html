@@ -128,8 +128,11 @@
   .niveau.resultat{border-color:var(--ok);color:var(--ok)}
   ol.etapes{padding-left:22px;margin:10px 0}
   ol.etapes > li{margin:12px 0}
-  .voir{display:block;color:var(--head);font-style:italic;margin-top:4px;
+  /* 18/12/2026 (audit hebdomadaire, mesure dys) : ce que l'élève doit voir n'est plus en italique — une phrase en
+     italique se lit mal pour l'élève dyslexique (British Dyslexia Association) ; le repère 👁 et le filet le disent. */
+  .voir{display:block;color:var(--head);margin-top:4px;
     border-left:3px solid var(--head);padding-left:10px}
+  .voir::before{content:"👁 a0";}
   .btn-icone{height:1.35em;vertical-align:-.3em;margin:0 3px;border-radius:3px;
     background:#fff;padding:1px}
   .avertir{background:#3a2a0d;border:1px solid var(--warn);border-left-width:5px;
@@ -2037,7 +2040,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <p class="o3d-note">C'est un modèle simplifié, calculé avec les mêmes variables que ton Variable Studio&nbsp;: ce n'est pas une capture d'Onshape.</p>
 </details>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
-En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
+Après <span style="color:var(--head)">👁, dans un filet coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
 Les encadrés orange préviennent des pièges. À la fin de chaque partie, une image te montre
 <b>ce que tu dois obtenir</b>&nbsp;: compare, tu n'as besoin de personne pour te corriger.</p>

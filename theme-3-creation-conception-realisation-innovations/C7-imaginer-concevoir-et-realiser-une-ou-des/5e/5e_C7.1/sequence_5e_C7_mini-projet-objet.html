@@ -2009,6 +2009,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 .rgt-hall h4{margin-bottom:8px}
 .rgt-liens{display:flex;gap:.45rem 1rem;flex-wrap:wrap;padding:0;list-style:none}
 .rgt-liens a{display:inline-flex;align-items:center;min-height:44px}
+.rgt-liens a,.rgt-liens a:visited{color:#9ecbff}  /* n°303 (audit du 18/12/2026) : le bleu du navigateur faisait 1,66 : 1 sur la carte */
 #rgt-trajet .rgt-menus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #rgt-trajet .rgt-menus label{display:grid;gap:3px;align-content:start;margin:0}
 #rgt-trajet .rgt-menus select,.rgt-local .rgt-menus select{width:100%;min-width:0;min-height:44px;font-size:1rem}
@@ -2691,10 +2692,10 @@ print("2 + 3 =", 2 + 3)
 </svg>
 <p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans sac.</p>
 <div class="rgt-ui">
-<p>① Complète les cases 4 et 5 en touchant le dessin ou avec les deux menus.</p>
+<p>① Complète les cases 4 et 5 en touchant le dessin, ou en cochant ci-dessous.</p>
 <div class="rgt-menus">
- <label for="rgtCommandeOui"><strong>4 · Branche Oui</strong><select id="rgtCommandeOui" data-rgt-select="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label>
- <label for="rgtCommandeNon"><strong>5 · Branche Non</strong><select id="rgtCommandeNon" data-rgt-select="non"><option value="">Choisir…</option><option value="rouge">LED rouge</option><option value="vert">LED verte</option></select></label>
+ <div class="choix-radios" role="radiogroup" aria-labelledby="rgtCommandeOui-titre" id="rgtCommandeOui" data-rgt-select="oui"><span class="choix-titre" id="rgtCommandeOui-titre"><strong>4 · Branche Oui</strong></span><label class="choix-radio"><input type="radio" name="rgtCommandeOui-r" value="vert"> LED verte</label><label class="choix-radio"><input type="radio" name="rgtCommandeOui-r" value="rouge"> LED rouge</label></div>
+ <div class="choix-radios" role="radiogroup" aria-labelledby="rgtCommandeNon-titre" id="rgtCommandeNon" data-rgt-select="non"><span class="choix-titre" id="rgtCommandeNon-titre"><strong>5 · Branche Non</strong></span><label class="choix-radio"><input type="radio" name="rgtCommandeNon-r" value="rouge"> LED rouge</label><label class="choix-radio"><input type="radio" name="rgtCommandeNon-r" value="vert"> LED verte</label></div>
 </div>
 <p hidden data-rgt-menu-label>Choisis une commande</p>
 <div class="rgt-boutons" hidden data-rgt-menu role="group" aria-label="Choisir la commande du voyant">
@@ -2781,7 +2782,7 @@ print("2 + 3 =", 2 + 3)
 </svg>
  <p class="rgt-fiche-papier">Complète les deux commandes avant d’écrire ta règle.</p>
  <div class="rgt-ui"><p>Les choix de 3a sont repris ici. Complète ou ajuste les deux commandes si besoin.</p>
- <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-miroir="oui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-miroir="non"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div></div>
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><div class="choix-radios" role="radiogroup" aria-labelledby="rgt-3-titre" data-rgt-miroir="oui"><span class="choix-titre" id="rgt-3-titre"><strong>4 · Branche Oui</strong></span><label class="choix-radio"><input type="radio" name="rgt-3-r" value="vert"> LED verte</label><label class="choix-radio"><input type="radio" name="rgt-3-r" value="rouge"> LED rouge</label></div><div class="choix-radios" role="radiogroup" aria-labelledby="rgt-4-titre" data-rgt-miroir="non"><span class="choix-titre" id="rgt-4-titre"><strong>5 · Branche Non</strong></span><label class="choix-radio"><input type="radio" name="rgt-4-r" value="vert"> LED verte</label><label class="choix-radio"><input type="radio" name="rgt-4-r" value="rouge"> LED rouge</label></div></div></div>
 </figure>
 <textarea rows="5" id="prog" placeholder="SI place occupée ALORS&#10;  LED rouge&#10;SINON&#10;  LED verte&#10;FIN SI" aria-label="Mon programme, en pseudo-code"></textarea>
 <div class="editeur-py" id="vs1" data-fichier="5e-HALL-TON NOM">
@@ -2871,7 +2872,9 @@ else:
 </svg>
  <p class="rgt-fiche-papier">Écris les commandes dans les cases 4 et 5. Suis ensuite les flèches avec et sans livre.</p>
  <div class="rgt-ui">
- <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><label><strong>4 · Branche Oui</strong><select data-rgt-livre-select="oui" id="rgtLivreOui"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label><label><strong>5 · Branche Non</strong><select data-rgt-livre-select="non" id="rgtLivreNon"><option value="">Choisir…</option><option value="vert">LED verte</option><option value="rouge">LED rouge</option></select></label></div>
+ <div class="rgt-menus" role="group" aria-label="Commandes du voyant"><div class="choix-radios" role="radiogroup" aria-labelledby="rgtLivreOui-titre" id="rgtLivreOui" data-rgt-livre-select="oui"><span class="choix-titre" id="rgtLivreOui-titre"><strong>4 · Branche Oui</strong></span><label class="choix-radio"><input type="radio" name="rgtLivreOui-r" value="vert"> LED verte</label><label class="choix-radio"><input type="radio" name="rgtLivreOui-r" value="rouge"> LED rouge</label></div><div class="choix-radios" role="radiogroup" aria-labelledby="rgtLivreNon-titre" id="rgtLivreNon" data-rgt-livre-select="non"><span class="choix-titre" id="rgtLivreNon-titre"><strong>5 · Branche Non</strong></span><label class="choix-radio"><input type="radio" name="rgtLivreNon-r" value="vert"> LED verte</label><label class="choix-radio"><input type="radio" name="rgtLivreNon-r" value="rouge"> LED rouge</label></div><style>/* n°300 (audit du 18/12/2026) : les choix des cases à compléter, en boutons radio dans le flux */.choix-radios{display:grid;gap:4px;align-content:start;min-width:0}.choix-radios .choix-titre{display:block}.choix-radios label.choix-radio{display:flex!important;align-items:center;gap:8px;min-height:44px;margin:0;cursor:pointer;font-weight:400}.choix-radios input[type=radio]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--hl,#61dafb)}.choix-radios .sr-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><script>/* n°300 (audit du 18/12/2026) : un groupe de boutons radio qui se lit comme un menu — `value`, `focus()`, l'événement `change` — pour les scripts de la page écrits pour des listes déroulantes. */
+(function(){document.querySelectorAll(".choix-radios:not([data-cale])").forEach(function(g){g.setAttribute("data-cale","1");var vide=g.getAttribute("data-vide")||"";var r=function(){return Array.prototype.slice.call(g.querySelectorAll("input[type=radio]"));};Object.defineProperty(g,"value",{configurable:true,get:function(){var x=r().filter(function(i){return i.checked;})[0];return x?x.value:vide;},set:function(v){r().forEach(function(i){i.checked=(i.value===String(v));});}});g.focus=function(){var x=r().filter(function(i){return i.checked;})[0]||r()[0];if(x)x.focus();};});})();</script>
+</div>
  <p>Prévois le résultat, puis teste le trajet choisi.</p>
  <div class="rang-boutons"><button class="btn" type="button" data-rgt-livre-essai="oui">Tester avec le livre</button>
  <button class="btn" type="button" data-rgt-livre-essai="non">Tester sans le livre</button></div>
@@ -3343,7 +3346,7 @@ document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("cli
 /* sauvegarde locale (règle n°15) */
 function save(){
   const o = {inputs: {}, exp: window.__exp || {}, par};
-  document.querySelectorAll("input, select, textarea, fieldset.qcm-groupe").forEach(e => { if(!e.id) return;
+  document.querySelectorAll("input, select, textarea, fieldset.qcm-groupe, .choix-radios").forEach(e => { if(!e.id) return;   // .choix-radios : n°300, 18/12/2026
     if(e.type === "radio" && e.closest(".qcm-groupe")) return;   // n°300 : le groupe porte sa valeur, pas ses boutons
     o.inputs[e.id] = e.value; });
   // le positionnement (boutons radio, sans identifiant) et l'onglet en cours (vague n°311, 04/11/2026)
