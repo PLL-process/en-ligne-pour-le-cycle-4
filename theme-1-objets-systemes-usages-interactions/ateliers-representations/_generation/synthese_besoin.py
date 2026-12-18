@@ -60,8 +60,8 @@ PARTIES = [
             '<div class="ko"><b>La draisienne ✘</b>À qui&nbsp;? À un jeune enfant, pas à Léa.</div>'
             '<div class="ko"><b>La trottinette ✘</b>Sur quoi&nbsp;? Elle ne porte que Léa.</div>'
             '<div class="ko"><b>La voiture ✘</b>Dans quel but&nbsp;? Léa veut s\'en passer.</div></div>'),
-        retenir="un objet <b>répond au besoin</b> s'il remplit <b>les trois branches à la fois</b>. <b>Une seule "
-                "branche</b> qui échoue suffit à l'<b>écarter</b>.",
+        retenir="un objet <b>répond au besoin</b> s'il remplit <b>les trois branches à la fois</b>. <b>Une seule</b> "
+                "qui échoue suffit à l'<b>écarter</b>.",
         piege="garder la voiture parce qu'elle fait «&nbsp;presque tout&nbsp;». Elle transporte tout, mais le but dit "
               "«&nbsp;sans voiture&nbsp;».",
     ),
@@ -149,11 +149,11 @@ LEXIQUE = [
     ("rendre service", "to help", "aider quelqu'un, lui être utile."),
     ("agir sur", "to act on", "déplacer, toucher ou transformer."),
     ("but", "purpose", "ce pour quoi l'objet existe."),
-    ("solution technique", "technical solution", "comment l'objet fait son travail."),
+    ("solution technique", "technical solution", "comment l'objet s'y prend."),
     ("fonction d'usage", "use function", "ce à quoi sert l'objet&nbsp;: le but."),
     ("méthode APTE", "APTE method", "<i>APplication aux Techniques d'Entreprise</i>, d'où vient la bête à cornes."),
     ("évolution", "evolution", "un objet nouveau pour un besoin nouveau."),
-    ("innovation", "innovation", "une invention entrée dans la vie courante."),
+    ("innovation", "innovation", "une invention adoptée par tous."),
     ("développement durable", "sustainable development", "ne pas gâcher ce qu'il faudra demain."),
     ("canicule", "heat wave", "une longue période de très forte chaleur."),
     ("caractéristique", "characteristic", "ce qui décrit un modèle et se compare."),

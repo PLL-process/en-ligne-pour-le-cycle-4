@@ -528,11 +528,11 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      page. Mesuré le 14/11/2026 ; retirées.) */
   /* « Je me positionne » en pastilles : les pastilles sont des boutons, que la fiche retire ; sur la feuille, des cases
      (la pastille choisie à l'écran est déjà cochée) */
-  html body .ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
-  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
-  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
-  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
+  html body .ae-row::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ pas encore    ☐ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ pas encore    ☒ avec aide    ☐ seul·e    ☐ je peux l\'expliquer'}
+  html body .ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ pas encore    ☐ avec aide    ☒ seul·e    ☐ je peux l\'expliquer'}
+  html body .ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ pas encore    ☐ avec aide    ☐ seul·e    ☒ je peux l\'expliquer'}
 }
 </style>
 <script>
@@ -764,6 +764,18 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 })();
 </script>
 <!-- fiche-papier v1 : fin -->
+<style id="ae-lsu-papier">
+/* La fiche papier dit les quatre niveaux du livret (LSU) que la page montre à l'écran — insuffisante, fragile,
+   satisfaisante, très bonne (audit du 10/12/2026). Hors du bloc « fiche-papier », source unique commune à toutes les
+   séquences (`_outils/impression_papier/`) : la page le redit ici, plus précise (règle d'or n°290). */
+@media print{
+  html body .ae-row.ae-row::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne';display:block;width:100%;margin-top:1mm;font-size:9pt;color:#111827}
+  html body .ae-row.ae-row:has(.ae-b.sel[data-v="🔴"])::after{content:'☒ insuffisante    ☐ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row.ae-row:has(.ae-b.sel[data-v="🟡"])::after{content:'☐ insuffisante    ☒ fragile    ☐ satisfaisante    ☐ très bonne'}
+  html body .ae-row.ae-row:has(.ae-b.sel[data-v="🟢"])::after{content:'☐ insuffisante    ☐ fragile    ☒ satisfaisante    ☐ très bonne'}
+  html body .ae-row.ae-row:has(.ae-b.sel[data-v="⭐"])::after{content:'☐ insuffisante    ☐ fragile    ☐ satisfaisante    ☒ très bonne'}
+}
+</style>
 <link rel="stylesheet" href="../../../../_ressources-communes/editeur-python/editeur-python.css">
 <link rel="stylesheet" href="../../../../_ressources-communes/code-colore/code-colore.css">
 <script>

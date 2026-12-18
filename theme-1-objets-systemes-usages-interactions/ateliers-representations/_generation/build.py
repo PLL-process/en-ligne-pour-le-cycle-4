@@ -39,6 +39,15 @@ _spec_ep = _iu_lis.spec_from_file_location("poser_epingle", next(d / "_outils" /
 EPINGLE = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(EPINGLE)  # l'épinglé du contexte des panneaux (n°375)
 _spec_sac = _iu_lis.spec_from_file_location("poser_schema", next(d / "_outils" / "schema_a_completer" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "schema_a_completer" / "poser.py").is_file()))
 SCHEMA = _iu_lis.module_from_spec(_spec_sac); _spec_sac.loader.exec_module(SCHEMA)  # le schéma à compléter (n°386, 10/12/2026)
+# Le bloc « hors-ligne » (n°384, 05/12/2026), DERNIER des blocs communs : sans lui, une régénération l'effaçait des 59 pages
+# engendrées ici (constaté le 11/12/2026, avant la n°390). Source unique `_outils/hors_ligne/poser.py`.
+_spec_hl = _iu_lis.spec_from_file_location("poser_hors_ligne", moteur.DEPOT / "_outils" / "hors_ligne" / "poser.py")
+HORS_LIGNE = _iu_lis.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LIGNE)
+# La ligne des compétences au premier écran, chaque code avec sa bulle (n°388, n°390, 11/12/2026) : la ligne et son style
+# viennent de `_outils/infobulle_competences/ligne_page.py`, la bulle de `poser.py` — posées ici, une régénération les garde.
+_spec_lp = _iu_lis.spec_from_file_location("ligne_page", moteur.DEPOT / "_outils" / "infobulle_competences" / "ligne_page.py")
+LIGNE = _iu_lis.module_from_spec(_spec_lp); _spec_lp.loader.exec_module(LIGNE)
+syntheses.LIGNE = LIGNE
 
 
 def avec_schema(contenu):
@@ -151,11 +160,14 @@ def ecrire(chemin, contenu, mission=False, epingler=False):
         # posé ici, une régénération ne l'efface pas (n°283)
         contenu = infobuller(contenu)
         contenu = avec_schema(contenu)
+        contenu = LIGNE.intituler_codes.poser_texte(contenu)   # chaque code dit sa compétence (17/11/2026)
+        contenu = LIGNE.INFOBULLE.poser(contenu)               # et l'ouvre au doigt comme à la souris (n°388)
         if mission:          # les pages d'atelier, les cahiers (25/11/2026), les synthèses élève (26/11/2026)
             contenu = MODE_MISSION.poser(contenu)
         contenu = LISIBILITE.poser_page(contenu, chemin)   # la lisibilité à l'écran, en dernier (n°283)
         if epingler:         # n°375 (28/11/2026) : un panneau incruste son exercice comme la séquence, sans épinglé du
             contenu = EPINGLE.poser(contenu)   # moteur ; il reçoit celui des séquences (_outils/epingle_contexte/)
+        contenu = HORS_LIGNE.poser(contenu, HORS_LIGNE.racine_de(chemin))   # le site se garde (n°384), en dernier
     chemin.parent.mkdir(parents=True, exist_ok=True)
     ancien = chemin.read_text(encoding="utf-8") if chemin.exists() else None
     if ancien != contenu:
@@ -287,12 +299,13 @@ def ecrire_panneaux(at):
                 '<!DOCTYPE html>\n<html lang="fr">\n<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
                 '<meta name="description" content="%s">' % moteur.e("Atelier de %s : %s, pour le code %s." % (niv, at.TITRE_COURT, code)),
                 '<title>%s</title>' % moteur.e("%s — Atelier : %s (%s)" % (niv, at.TITRE_COURT, code)),
-                "<style>%s</style></head>\n<body>" % PANNEAU_CSS,
+                "<style>%s</style>\n%s</head>\n<body>" % (PANNEAU_CSS, LIGNE.STYLE),
                 '<a class="evitement" href="#contenu">Aller au contenu</a>',
                 '<nav id="navharm" aria-label="Navigation du site">%s</nav>' % "".join(liens),
                 '<main id="contenu" class="page">',
                 "<h1>%s %s</h1>" % (at.EMOJI, at.TITRE),
                 '<p class="sous">%s · %s — %s</p>' % (niv, code, moteur.avec_sigles(moteur.formulation(code))),
+                LIGNE.ligne([code]).rstrip("\n"),   # la ligne des compétences, au premier écran (n°390)
                 '<div class="card"><p>%s</p>' % at.PANNEAU_TEXTE[niv],
                 '<p><a class="btn" href="%s">%s Ouvrir l\'atelier de %s</a></p>' % (moteur.rel(d, page_niveau(at, niv)), at.EMOJI, niv),
                 '<p class="note">%d exercices corrigés, environ %d minutes en tout. Ton travail s\'enregistre dans ce navigateur, '

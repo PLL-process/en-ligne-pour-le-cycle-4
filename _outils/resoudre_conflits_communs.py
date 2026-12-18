@@ -19,7 +19,8 @@ Ce que fait l'outil, fichier par fichier (les autres conflits restent à la main
                              d'`acces_rapide` et de `ranges_ailleurs` ajoutés ou modifiés (clé : groupe ou code + chemin).
                              Refus si les deux côtés ont changé le même groupe différemment.
   index.html, README.md, audit_couverture.csv / .json, catalogue_ressources.json et _ressources-communes/recherche/
-                             (catalogue, plein_texte, lexique .js), competences.html, tableau-de-bord-qualite.html
+                             (catalogue, plein_texte, lexique .js), competences.html, tableau-de-bord-qualite.html,
+                             parcours-revision.html, _ressources-communes/parcours/banque_*.js
                              fichiers engendrés : jamais fusionnés à la main ; la version de main, puis
                              `build_audit.py` et `make_index.py` (sauf --sans-regenerer).
 
@@ -40,7 +41,10 @@ ENGENDRES = ["index.html", "README.md", "audit_couverture.csv", "audit_couvertur
              "catalogue_ressources.json", "_ressources-communes/recherche/catalogue.js",
              "_ressources-communes/recherche/plein_texte.js", "_ressources-communes/recherche/lexique.js",
              # la carte des compétences et le tableau de bord qualité (_outils/catalogue/pages.py), même génération
-             "competences.html", "tableau-de-bord-qualite.html"]
+             "competences.html", "tableau-de-bord-qualite.html",
+             # le parcours de révision et sa banque de questions (pages.py, banque_parcours.mjs), même génération
+             "parcours-revision.html", "_ressources-communes/parcours/banque_5e.js",
+             "_ressources-communes/parcours/banque_4e.js", "_ressources-communes/parcours/banque_3e.js"]
 JOURNAL, NOUVEAUTES, COMPLEMENTS = "JOURNAL_DES_DECISIONS.md", "nouveautes.json", "_outils/index_complements.json"
 BLOC = re.compile(r"^<<<<<<< [^\n]*\n(.*?)^=======\n(.*?)^>>>>>>> [^\n]*\n", re.S | re.M)
 

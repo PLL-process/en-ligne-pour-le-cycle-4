@@ -58,8 +58,8 @@ EN_ATTENTE = {
     # serre en arrière-plan) ; les deux dessins du QCM XXL sont des concepts génériques, rangés dans GARDES
     # 3e_C4.8 — le pont numérique : fait le 11/12/2026 (captures de 3e_routage_MQ_NY_TECHNO-C4.pkt, plan des lieux
     # Martinique · océan · New York en arrière-plan)
-    # 3e_C4.7 — Internet jusqu'à Sainte-Luce (l'outil de la séquence est Filius)
-    C4 + "3e/3e_C4.7/sequence_3e_C4.7-C4.8_internet_sainte_luce.html": 1,
+    # 3e_C4.7 — Internet jusqu'à Sainte-Luce : fait le 11/12/2026 (capture de 3e_internet_sainte_luce_TECHNO-C4.pkt,
+    # plan collège · Internet · mairie et maison en arrière-plan ; Packet Tracer plutôt que Filius, qui n'a pas d'arrière-plan)
 }
 
 # Dessin justifié → sa raison. Ce n'est pas un réseau à construire dans le logiciel : il reste un dessin.

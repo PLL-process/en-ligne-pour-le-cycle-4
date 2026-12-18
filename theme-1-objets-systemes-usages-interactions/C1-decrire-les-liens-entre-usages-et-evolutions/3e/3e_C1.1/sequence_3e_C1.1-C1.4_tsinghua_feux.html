@@ -4381,6 +4381,7 @@ majEssentiel(); majProgress(); majHyp();
   var lpp = LecteurPasAPas(bloc, {
     scenes: TEXTES.map(function(t){ return {p: (Array.isArray(t) ? t : [t]).join("</p><p>")}; }),
     onglet: "tab-s1",
+    voix: "Audio/herschel_etape",                         // une voix par étape : Audio/herschel_etape1…7 (.ogg, .mp3)
     imprimer: false,                                     // à l'impression : le schéma fixe, dans son volet
     entrer: function(etape){
       bloc.querySelectorAll("[data-monte]").forEach(function(el){

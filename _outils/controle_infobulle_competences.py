@@ -10,6 +10,10 @@ Pour chaque page qui porte une étiquette `badge code` d'un code connu :
 Pour chaque page qui porte une ligne `<div class="badges">` avec un code (n°390, `infobulle_competences/premier_ecran.py`) :
   · une étiquette `badge code` par code (« 4e_C7.1 · C7.2 », « 5e_C9.1 → C9.3 » n'ont pas de bulle) ;
   · dans une page à volet d'ouverture (#ouverture, n°311), la ligne est le premier bloc du volet.
+Toute page d'élève d'un thème porte une ligne de compétences (n°390, « partout », Pascal, 11/12/2026) : séquences,
+QCM, TP, ateliers et leurs cahiers, synthèses élève, lexiques, activités, entraînements, vues « en pièces ». Hors
+champ : les pages de renvoi (http-equiv refresh), les pages d'images (`Images/`, cadres d'une séquence), les synthèses
+professeur et fiches de l'enseignant, et les pages nommées dans SANS_LIGNE (une carte qui ne sert aucune compétence).
 Sortie 1 : une page sans bloc, avec un bloc périmé, ou une étiquette dont le code n'a pas de données.
 Sortie 2 : aucune étiquette lue (règle n°299 : un contrôle qui n'a rien vérifié est en panne, pas vert).
 Les pages de `en_attente.json` (réservées par une autre session) sont comptées à part, jamais cachées.
@@ -25,6 +29,13 @@ sys.path.insert(0, str(ICI / "infobulle_competences"))
 import poser as P  # noqa: E402
 import premier_ecran as PE  # noqa: E402
 
+PAGES_ELEVES = re.compile(r"^(sequence|qcm_|tp_|atelier|cahier_|synthese_eleve|lexique_|activite|entrainement|miniquiz)"
+                          r"|_en_pieces\.html$")
+SANS_LIGNE = {
+    # le modèle d'un TP de CAO, pour l'enseignant qui en écrit un autre ; aucune compétence propre
+    "tp_modele_demonstration.html",
+}
+
 
 def controler(racine):
     racine = pathlib.Path(racine).resolve()
@@ -39,6 +50,9 @@ def controler(racine):
         t = p.read_text(encoding="utf-8", errors="replace")
         rel = str(p.relative_to(racine))
         n390 = PE.defauts(t)
+        if (PAGES_ELEVES.search(p.name) and p.name not in SANS_LIGNE and "Images" not in p.parts
+                and 'http-equiv="refresh"' not in t and not PE.LIGNE.search(t)):
+            n390 = n390 + ["page d'élève sans ligne de compétences (ligne_page.py --depuis / --codes)"]
         if n390:
             (attente if any(rel.startswith(x) for x in att) else err).extend(
                 "✘ %s : n°390 — %s" % (rel, d) for d in n390)

@@ -81,7 +81,8 @@ main{max-width:1080px;margin:0 auto}
 .bloc>h2{margin:0 0 10px;color:var(--title);font-size:1.15em}
 .note{color:var(--sub);font-size:.85em}
 footer{max-width:1080px;margin:34px auto 0;text-align:center;color:#7f9bd0;font-size:.8em}
-@media(max-width:680px){body{padding-left:10px;padding-right:10px}.bloc{padding:14px 12px}h1{font-size:1.45em}}
+@media(max-width:680px){body{padding-left:10px;padding-right:10px}.bloc{padding:14px 12px}h1{font-size:1.45em}
+.outils-nav{gap:6px}.outils-nav a{padding:4px 10px;font-size:.88em}}
 @media print{body{background:#fff;color:#111}.bloc{background:#fff;border-color:#999}.outils-nav,.skip{display:none}h1,.bloc>h2{color:#274a8a}a{color:#00309e}}
 """
 
@@ -89,7 +90,7 @@ OUTILS = [("index.html", "🔎 Index et recherche"), (CARTE, "🗺️ Carte des 
           (PARCOURS, "🎯 Mon parcours de révision"), (TABLEAU, "📊 Tableau de bord (enseignant)")]
 # Les pages que ce module engendre aujourd'hui (une page pas encore livrée n'est pas proposée). Une liste fixe, et non
 # « le fichier existe-t-il ? » : sinon la première génération différerait de la suivante.
-ENGENDREES = {"index.html", CARTE, TABLEAU}
+ENGENDREES = {"index.html", CARTE, TABLEAU, PARCOURS}
 
 
 def nav_outils(page, racine):
@@ -102,7 +103,7 @@ def nav_outils(page, racine):
     return f'<nav aria-label="Les outils du site"><ul class="outils-nav">{"".join(lis)}</ul></nav>'
 
 
-def squelette(page, titre, description, h1, sous, corps, css, script, racine, mention_licence):
+def squelette(page, titre, description, h1, sous, corps, css, script, racine, mention_licence, tete=""):
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -115,7 +116,7 @@ def squelette(page, titre, description, h1, sous, corps, css, script, racine, me
 <link rel="manifest" href="manifeste.webmanifest">
 <link rel="icon" href="_ressources-communes/hors-ligne/icone-192.png">
 <!-- FICHIER ENGENDRÉ par _outils/make_index.py (_outils/catalogue/pages.py) — ne pas l'écrire à la main. -->
-<style>{CSS_COMMUN}{css}</style>
+<style>{CSS_COMMUN}{css}</style>{tete}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -605,3 +606,84 @@ def ecrire_tableau(ressources, comp_by_level, c_parent, theme_titles, statut_par
                      corps, CSS_TABLEAU, "", racine, mention_licence)
     _ecrire(os.path.join(racine, TABLEAU), poser_hors_ligne(page, "./"))
     return m
+
+
+# ───────────────────────────────────────────────────────────────── EPIC-04 — le parcours de révision
+# La page est engendrée ici (sa structure : niveaux, compétences de chaque niveau, échelle du bulletin) ; ce qu'elle
+# calcule est écrit à la main dans `_ressources-communes/parcours/parcours.js`, et la banque de questions est tirée des
+# QCM du site par `banque_parcours.mjs` (node), relancé ici.
+ECHELLE = [("1", "Pas encore", "maîtrise insuffisante"), ("2", "Un peu", "maîtrise fragile"),
+           ("3", "Bien", "maîtrise satisfaisante"), ("4", "Très bien", "très bonne maîtrise")]
+
+
+def page_parcours(comp_by_level, c_parent):
+    niveaux = ('<section class="bloc" id="pr-niveau" aria-labelledby="t-niv"><h2 id="t-niv">① Ton niveau</h2>'
+               '<div class="pr-niveaux" role="group" aria-label="Ton niveau">'
+               # data-banque : le service worker (n°384) lit les attributs data-* d'une page qu'on « garde » ; la
+               # banque du niveau est ainsi gardée avec la page, pas seulement après un premier chargement en ligne.
+               + "".join(f'<button type="button" data-niveau="{n}" data-banque="_ressources-communes/parcours/banque_{n}.js" '
+                         f'aria-pressed="false">{n}</button>' for n in NIVEAUX)
+               + '</div><p class="pr-statut note" id="pr-statut" role="status" aria-live="polite"></p>'
+               '<p class="pr-sans-js note">Cette page a besoin de JavaScript : sans lui, rouvre les QCM depuis '
+               '<a href="index.html">l\'index</a> ou <a href="competences.html">la carte des compétences</a>.</p></section>')
+    listes = []
+    for niv in NIVEAUX:
+        fs = []
+        for cnum in sorted(comp_by_level[niv], key=lambda x: int(x[1:])):
+            if not comp_by_level[niv][cnum]:
+                continue
+            nom = f"auto-{niv}-{cnum}"
+            opts = "".join(f'<label title="{e(b)}"><input type="radio" name="{nom}" value="{v}" data-comp="{cnum}">'
+                           f'<span>{l}</span></label>' for v, l, b in ECHELLE)
+            fs.append(f'<fieldset class="pr-comp" data-comp="{cnum}"><legend><b>{cnum}</b>{e(c_parent[cnum][0])}</legend>'
+                      f'<div class="pr-echelle">{opts}</div><p class="pr-preuve"></p></fieldset>')
+        listes.append(f'<div class="pr-comp-liste" data-niveau="{niv}" hidden>{"".join(fs)}</div>')
+    point = ('<section class="bloc" id="pr-point" aria-labelledby="t-point" hidden><h2 id="t-point">② Où tu en es</h2>'
+             '<p class="note pr-echelle-aide">Pour chaque compétence, dis où tu en es. C\'est l\'échelle du bulletin :'
+             '<br>Pas encore = maîtrise insuffisante · Un peu = fragile · Bien = satisfaisante · Très bien = très bonne.'
+             '<br>Si tu as fait des QCM (questionnaires à choix multiples) du site sur cet appareil, tes réponses '
+             'comptent aussi.</p>' + "".join(listes) + '</section>')
+    conseils = ('<section class="bloc" id="pr-conseils" aria-labelledby="t-cons" hidden><h2 id="t-cons">③ Ce que tu devrais revoir</h2>'
+                '<div id="pr-conseils-liste" aria-live="polite"></div></section>')
+    revision = ('<section class="bloc" id="pr-revision" aria-labelledby="t-rev" hidden><h2 id="t-rev">④ Ta révision ciblée : '
+                '7 questions au plus</h2><p class="note">Des questions des QCM du site, sur ce que tu dois revoir : '
+                'd\'abord celles que tu as ratées, puis celles que tu n\'as jamais faites. Après chaque réponse, la '
+                'correction complète.</p><p class="pr-actions"><button type="button" class="pr-btn" id="pr-commencer">'
+                'Commencer ma révision (7 questions au plus)</button></p><div id="pr-quiz"></div></section>')
+    prive = ('<section class="bloc" id="pr-vie-privee" aria-labelledby="t-prive"><h2 id="t-prive">🔒 Ce que garde cet appareil</h2>'
+             '<p class="note">Ton niveau, ce que tu dis de toi et tes révisions restent dans ce navigateur, sur cet '
+             'appareil : rien n\'est envoyé, personne d\'autre ne les voit. Sur un autre appareil, tout recommence.</p>'
+             '<p class="pr-actions"><button type="button" class="pr-btn pr-btn2" id="pr-effacer">Effacer mon parcours</button></p>'
+             '<p class="pr-efface" id="pr-efface" role="status" aria-live="polite"></p></section>')
+    return niveaux + point + conseils + revision + prive
+
+
+def banque(racine):
+    """Relance `banque_parcours.mjs` (node). Sans node, garde la banque du dépôt et le dit (la page reste juste tant
+    qu'aucun QCM n'a changé ; `banc_parcours.py` le vérifie)."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        print("⚠ node absent : banque du parcours non régénérée (_ressources-communes/parcours/banque_*.js)")
+        return False
+    r = subprocess.run(["node", os.path.join(ICI, "banque_parcours.mjs"), "--racine", racine],
+                       capture_output=True, text=True, encoding="utf-8")
+    if r.returncode not in (0,):
+        print("⚠ banque du parcours :", (r.stderr or r.stdout).strip()[:600])
+    return r.returncode == 0
+
+
+def ecrire_parcours(comp_by_level, c_parent, racine, poser_hors_ligne, mention_licence):
+    banque(racine)
+    corps = page_parcours(comp_by_level, c_parent)
+    tete = ('\n<link rel="stylesheet" href="_ressources-communes/parcours/parcours.css">')
+    script = ('<script src="_ressources-communes/recherche/catalogue.js"></script>\n'
+              '<script src="_ressources-communes/parcours/parcours.js"></script>')
+    page = squelette(PARCOURS, "Mon parcours de révision — Technologie cycle 4",
+                     "Choisis ton niveau, dis où tu en es : la page te montre quoi revoir et te fait réviser 7 questions "
+                     "au plus, tirées des QCM du site, avec la correction complète. Rien n'est envoyé.",
+                     "🎯 Mon parcours de révision",
+                     "Choisis ton niveau, dis où tu en es : la page te montre quoi revoir, puis te fait réviser "
+                     "7 questions au plus, avec la correction complète.",
+                     corps, "", script, racine, mention_licence, tete=tete)
+    _ecrire(os.path.join(racine, PARCOURS), poser_hors_ligne(page, "./"))

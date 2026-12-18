@@ -1,0 +1,47 @@
+{
+  "commentaire": "La voix du film du lampadaire (5e_C4.1) : SIWIS medium, mêmes réglages et même chaîne audio que les animations.",
+  "moteur": "Piper (piper-tts 1.8.0), synthèse neuronale hors ligne",
+  "modele": "fr_FR-siwis-medium (locutrice unique) — le modèle de rhasspy/piper-voices, celui des autres animations",
+  "modele_utilise": {
+    "fichier": "fr_FR-siwis-medium.onnx (et son .onnx.json)",
+    "provenance": "archive vits-piper-fr_FR-siwis-medium.tar.bz2 de la version « tts-models » du dépôt GitHub k2-fsa/sherpa-onnx, téléchargée le 04/12/2026, gardée hors du dépôt",
+    "sha256_onnx": "b015076c2bedcff22fbedd5da6ffb49b7d0abb2e3bdc51e1a7906e0000e411ed",
+    "sha256_onnx_json": "39479916c2db192b5ac9764daddd0c744d83e023ad890c6976c0633ae4df8959",
+    "verification": "les deux empreintes ont été recalculées le 04/12/2026 sur les fichiers extraits : identiques à celles du lampadaire (5e_C4.1/_generation/voix_chaines/voix.json)"
+  },
+  "jeu_de_donnees": "SIWIS — Université d'Édimbourg (datashare.is.ed.ac.uk/handle/10283/2353)",
+  "licence_du_jeu": "CC BY 4.0",
+  "attribution": "Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0.",
+  "reglages_piper": {
+    "length_scale": 1.15,
+    "noise_scale": 0.667,
+    "noise_w_scale": 0.8
+  },
+  "chaine_audio": {
+    "silences": "début et fin coupés sous -45 dB, puis marge remise : 200 ms devant, 300 ms derrière",
+    "volume": "loudnorm, cible -16 LUFS, crête vraie -1,5 dB",
+    "opus": "mono, 32 kb/s, 48 kHz (.ogg)",
+    "mp3": "mono, 48 kb/s, 44,1 kHz (secours)"
+  },
+  "prises": {
+    "etat": "Prises du 11/12/2026, à écouter par Pascal : non validées à l'oreille."
+  },
+  "etapes": [
+    {
+      "n": 1,
+      "dit": "Le jour, le panneau solaire reçoit la lumière du soleil."
+    },
+    {
+      "n": 2,
+      "dit": "La nuit tombe : la LED s'allume faiblement."
+    },
+    {
+      "n": 3,
+      "dit": "Quelqu'un passe : le détecteur la fait briller à pleine puissance."
+    },
+    {
+      "n": 4,
+      "dit": "Le coffret s'ouvre : on y voit la batterie, le régulateur, la carte et l'interrupteur."
+    }
+  ]
+}

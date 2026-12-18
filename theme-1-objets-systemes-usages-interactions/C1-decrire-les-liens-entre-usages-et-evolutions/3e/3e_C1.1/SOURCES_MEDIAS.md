@@ -73,3 +73,9 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 |---|---|---|---|---|
 | `Images/synthese_drone_foret.png` | Un drone de reconnaissance à quatre hélices au-dessus d'une forêt de pins sèche, une fumée au loin. PNG 1 536 × 1 024, 2.7 Mo. | **Image générée par IA** avec Canva (génération d'image), compte de Pascal, 29/10/2026. Demande : « Realistic photo of a small quadcopter drone with a thermal camera hovering above a dry Mediterranean pine forest, a thin plume of grey smoke rising from the trees in the distance, clear morning light, no people, no text, no logos, no markings on the drone, the drone clearly visible in the left half of the frame » | Conditions Canva AI Product Terms : l'image appartient à Pascal, sans attribution exigée ; interdit de la présenter comme faite par un humain (légende « Image générée par IA (Canva) ») et d'en retirer les métadonnées de provenance (manifeste C2PA et XMP Canva gardés : **fichier non modifié**, d'où son poids). | Synthèse élève, carte « Ce que je dois retenir » ; et la situation déclenchante de la séquence (05/11/2026) |
 
+
+## Voix de l'expérience de Herschel (11/12/2026)
+
+| Fichier | Ce qu'il porte | Provenance | Droits |
+|---|---|---|---|
+| `Audio/herschel_etape1…7` (.ogg, .mp3) | La voix des sept étapes de « L'expérience de Herschel pas à pas » | Voix de synthèse Piper « fr_FR-siwis-medium » (jamais une voix humaine enregistrée), produite sur le poste de Pascal ; générateur : `_generation/voix_herschel/` | Voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **à écouter par Pascal** avant d'être dites validées. |

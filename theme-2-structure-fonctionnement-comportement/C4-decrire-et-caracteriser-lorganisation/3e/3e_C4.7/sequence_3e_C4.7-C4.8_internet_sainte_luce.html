@@ -229,6 +229,12 @@ details.fiche-activite[open]>summary{margin-bottom:6px}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+/* ══ Clé de voûte n°389 — un réseau se montre par une vraie capture de Packet Tracer (11/12/2026) ══ */
+.capture-pt-figure{margin:.6rem 0}
+.capture-pt-figure img.capture-pt{display:block;width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px;border:1px solid var(--border)}
+.capture-pt-figure figcaption{font-size:.9rem;color:var(--sub);text-align:center;margin-top:.3rem}
+.capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
+.capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3096,10 +3102,15 @@ body.ms details.epingle{display:none!important}
       <div><b>Objectif :</b> identifier les équipements d'un réseau local et leur rôle, et situer la porte de sortie vers Internet.</div>
       <div><b>Compétence :</b> 3e_C4.7.</div>
       <div><b>Production attendue :</b> 6 rôles attribués + 2 vrai/faux justifiés.</div>
-      <div><b>Ressources :</b> schéma du réseau ci-dessous.</div>
+      <div><b>Ressources :</b> capture Packet Tracer du réseau ci-dessous, et son fichier .pkt.</div>
     </div></details>
-    <object class="figure" data="Images/reseau_college_vers_internet.svg" type="image/svg+xml" aria-label="Schéma : réseau local du collège avec PC, station d'alerte, commutateur et routeur relié par fibre à Internet, représenté comme un maillage de routeurs desservant maison, mairie et réseau mobile">Schéma du réseau local relié à Internet (SVG)</object>
-    <div class="consigne"><b>Consigne :</b><br>① Observe le schéma.<br>② Attribue son rôle à chaque équipement.<br>③ Réponds aux vrai/faux.</div>
+    <figure class="capture-pt-figure">
+      <img class="capture-pt" src="Images/reseau_college_internet_packet_tracer.png" width="1440" height="803" alt="Le réseau du collège relié à Internet, construit dans Packet Tracer et posé sur le plan des lieux. À gauche, COLLÈGE DE SAINTE-LUCE : PC-Techno, PC-CDI et Station-Alerte (sur le toit) sont reliés chacun par un câble à Switch-College ; Switch-College est relié à Routeur-College. Au centre, INTERNET · UN RÉSEAU DE RÉSEAUX : Routeur-College est relié au routeur R1 ; R1, R2 et R3 sont reliés entre eux en triangle. À droite, LA MAIRIE · UNE MAISON : R2 est relié au PC de la Mairie, R3 au portable de la Maison. Toutes les liaisons sont vertes.">
+      <figcaption>Le réseau du collège et son chemin vers Internet, montés dans Packet Tracer 8.2 (liaisons toutes vertes).</figcaption>
+      <p class="agrandir"><a href="Images/reseau_college_internet_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📥 Le fichier Packet Tracer (.pkt), si ta salle a le logiciel</a></p>
+      <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
+    </figure>
+    <div class="consigne"><b>Consigne :</b><br>① Observe la capture.<br>② Attribue son rôle à chaque équipement.<br>③ Réponds aux vrai/faux.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b1_1" data-melange="1">
   <legend>Que sont les ordinateurs et la station d'alerte ?</legend>
@@ -3112,15 +3123,15 @@ body.ms details.epingle{display:none!important}
   <legend>Quel équipement relie les appareils DU réseau local entre eux ?</legend>
   <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__2" value="le commutateur (switch)"><label for="b1_2__2">le commutateur (switch)</label></div>
   <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__1" value="le terminal" data-pourquoi="Un terminal utilise le réseau : il est au bout d'un câble, il ne relie pas les autres."><label for="b1_2__1">le terminal</label></div>
-  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__4" value="la box de la maison" data-pourquoi="La box est chez toi, pas au collège : regarde, sur le schéma, le milieu du réseau local."><label for="b1_2__4">la box de la maison</label></div>
-  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__3" value="le routeur" data-pourquoi="Sur le schéma, suis les traits : quel équipement est relié à tous les appareils du réseau local ?"><label for="b1_2__3">le routeur</label></div>
+  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__4" value="la box de la maison" data-pourquoi="La box est chez toi, pas au collège : regarde, sur la capture, le milieu du réseau local."><label for="b1_2__4">la box de la maison</label></div>
+  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__3" value="le routeur" data-pourquoi="Sur la capture, suis les traits : quel équipement est relié à tous les appareils du réseau local ?"><label for="b1_2__3">le routeur</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b1_3" data-melange="1">
   <legend>Quel équipement est la « porte de sortie » qui relie le réseau du collège AUX AUTRES réseaux ?</legend>
   <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__4" value="l&#x27;écran" data-pourquoi="Un écran affiche : aucun message ne passe par lui pour sortir du collège."><label for="b1_3__4">l'écran</label></div>
   <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__3" value="le routeur"><label for="b1_3__3">le routeur</label></div>
   <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__1" value="le terminal" data-pourquoi="Un terminal envoie ou reçoit le message : il ne le fait pas passer d'un réseau à l'autre."><label for="b1_3__1">le terminal</label></div>
-  <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__2" value="le commutateur (switch)" data-pourquoi="Le commutateur ne connaît que son réseau local : cherche l'équipement d'où part la fibre."><label for="b1_3__2">le commutateur (switch)</label></div>
+  <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__2" value="le commutateur (switch)" data-pourquoi="Le commutateur ne connaît que son réseau local : cherche l'équipement relié à R1, le premier routeur d'Internet."><label for="b1_3__2">le commutateur (switch)</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b1_4" data-melange="1">
   <legend>Pour être joignable sur le réseau, que possède chaque équipement ?</legend>
@@ -3142,7 +3153,7 @@ body.ms details.epingle{display:none!important}
       <button class="btn small" data-check="1" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb1" role="status"></div>
     </div>
-    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Sur le schéma, suis les traits : qui est relié à qui ? <br>Le commutateur est AU MILIEU du réseau local. <br>Le routeur est À LA FRONTIÈRE, là où part la fibre.</p></details>
+    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Sur la capture, suis les traits : qui est relié à qui ? <br>Le commutateur est AU MILIEU du réseau local. <br>Le routeur est À LA FRONTIÈRE : c'est lui qui est relié à R1, vers Internet.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Terminaux = les appareils qui utilisent le réseau (PC, station, téléphone). <br>Le commutateur distribue à l'intérieur ; le routeur fait passer d'un réseau à l'autre. <br>« Inter-net » signifie littéralement « entre les réseaux » : des milliers de réseaux indépendants interconnectés — personne n'en est propriétaire.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>Réponses :</b> <br>

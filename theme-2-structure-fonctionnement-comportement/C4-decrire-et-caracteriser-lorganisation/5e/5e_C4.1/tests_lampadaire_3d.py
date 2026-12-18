@@ -120,14 +120,20 @@ t("un seul bloc #lampadaire-3d", html.count('id="lampadaire-3d"') == 1 and debut
 t("posé après le schéma annoté et avant la figure à manipuler",
   html.find('data="Images/lampadaire_fonctions_solutions.svg"') < debut < html.find('id="a1-figure-lampadaire"'))
 v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : muet, playsinline, preload=\"none\", une affiche ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="Images/lampadaire_3d.jpg"'))
-  and "autoplay" not in bloc and " loop" not in bloc, v)
+t("le lecteur : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (le film parle, n°387)",
+  all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/lampadaire_3d.jpg"'))
+  and " muted" not in v and "autoplay" not in bloc and " loop" not in bloc, v)
 t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
-  re.search(r'<source src="Films/lampadaire_3d\.mp4" type="video/mp4">\s*<source src="Films/lampadaire_3d\.webm" '
-            r'type="video/webm">', bloc) and MP4.exists() and WEBM.exists())
+  re.search(r'<source src="Films/lampadaire_3d_narre\.mp4" type="video/mp4">\s*<source src="Films/lampadaire_3d_narre\.webm" '
+            r'type="video/webm">', bloc) and (ICI / "Films" / "lampadaire_3d_narre.mp4").exists()
+  and (ICI / "Films" / "lampadaire_3d_narre.webm").exists())
+t("sous-titres WebVTT français posés sur le film, et la piste son existe dans le .mp4 et le .webm",
+  '<track kind="captions" src="Films/lampadaire_3d_narre.fr.vtt" srclang="fr"' in bloc
+  and (ICI / "Films" / "lampadaire_3d_narre.fr.vtt").read_text(encoding="utf-8").startswith("WEBVTT")
+  and all("audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
+          str(ICI / "Films" / ("lampadaire_3d_narre." + e))], capture_output=True, text=True).stdout for e in ("mp4", "webm")))
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film muet de 8 secondes[^"]{200,}"', v) and not re.search(r"capte|stocke|convertit|transforme|alimente|acqu|traite", v, re.I), v[:200])
+  re.search(r'aria-label="Film de 21 secondes[^"]{200,}"', v) and not re.search(r"capte|stocke|convertit|transforme|alimente|acqu|traite", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('l3dFilm'), b = document.getElementById('l3dJouer');
@@ -148,7 +154,7 @@ def ouvrir(b, largeur=390, calme=False):
 
 
 def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u]
+    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]   # les sous-titres (quelques octets) ne sont pas un film
 
 
 with sync_playwright() as p:
@@ -159,15 +165,15 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#lampadaire-3d").scroll_into_view_if_needed()
     pg.click("#l3dJouer")
-    pg.wait_for_timeout(8800)
+    pg.wait_for_timeout(22300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (8 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 8.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
-    t("seul le .mp4 est demandé", set(films(demandes)) == {"lampadaire_3d.mp4"}, str(films(demandes)))
-    pg.click("#l3dFilm")
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (21,5 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 21.5) < 0.3 and e["bouton"].startswith("↻"), str(e))
+    t("seul le .mp4 est demandé", set(films(demandes)) == {"lampadaire_3d_narre.mp4"}, str(films(demandes)))
+    pg.click("#l3dJouer")
     pg.wait_for_timeout(700)
     e = pg.evaluate(ETAT)
-    t("un geste sur le film le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
+    t("« Revoir le film » le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
     t("aucune ressource distante, aucune erreur JavaScript",
       not [u for u in demandes if u.startswith(("http://", "https://"))] and not erreurs, str(erreurs)[:300])
     ctx.close()

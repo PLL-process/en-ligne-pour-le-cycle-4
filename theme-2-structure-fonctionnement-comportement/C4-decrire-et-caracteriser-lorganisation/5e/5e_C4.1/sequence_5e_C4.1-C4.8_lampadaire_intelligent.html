@@ -4529,17 +4529,18 @@ body.ms .sac-reserve{--sac-bas:84px}
     <object class="figure" data="Images/lampadaire_fonctions_solutions.svg" type="image/svg+xml" aria-label="Lampadaire solaire annoté reliant chaque fonction technique à sa solution : panneau solaire, bloc LED, carte électronique, batterie, capteurs, mât">Le lampadaire annoté : fonctions et solutions (SVG)</object>
     <!-- le lampadaire en 3D : film du lot (_generation/film_lampadaire/), lisible sans Internet (n°305) -->
     <section class="s3d" id="lampadaire-3d" aria-labelledby="l3dTitre">
-      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire, du jour à la nuit <span class="s3d-duree">film en 3D, 8 secondes, sans son</span></h4>
+      <h4 aria-level="4" class="s3d-titre" id="l3dTitre">🎥 Le lampadaire, du jour à la nuit <span class="s3d-duree">film en 3D, 21 secondes, avec la voix</span></h4>
       <p class="s3d-regarder"><b>Regarde</b> ce que fait chaque pièce, du jour à la nuit&nbsp;: <br>ce qui reçoit la lumière du soleil, ce qui s'allume, ce qui réagit quand quelqu'un passe.</p>
       <figure class="s3d-ecran">
-        <video id="l3dFilm" muted playsinline preload="none" width="960" height="676"
+        <video id="l3dFilm" controls playsinline preload="none" width="960" height="676"
           poster="Images/lampadaire_3d.jpg"
-          aria-label="Film muet de 8 secondes, en 3D : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
-          <source src="Films/lampadaire_3d.mp4" type="video/mp4">
-          <source src="Films/lampadaire_3d.webm" type="video/webm">
+          aria-label="Film de 21 secondes, en 3D, avec la voix et les sous-titres : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
+          <source src="Films/lampadaire_3d_narre.mp4" type="video/mp4">
+          <source src="Films/lampadaire_3d_narre.webm" type="video/webm">
+          <track kind="captions" src="Films/lampadaire_3d_narre.fr.vtt" srclang="fr" label="Français" default>
         </video>
       </figure>
-      <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer le film (8 secondes)</button></p>
+      <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer avec le son (21 secondes)</button></p>
 
 <details class="o3d-volet" id="vue-lampadaire-3d-volet">
   <summary>🔍 Explorer en 3D : lampadaire solaire</summary>
@@ -4598,7 +4599,6 @@ body.ms .sac-reserve{--sac-bas:84px}
           if (essai && essai.catch) essai.catch(function () {});
         }
         bouton.addEventListener("click", lancer);
-        film.addEventListener("click", lancer);
         film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
       })();
       </script>

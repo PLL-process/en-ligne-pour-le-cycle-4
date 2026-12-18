@@ -43992,6 +43992,22 @@ recommencer » touché deux fois remet les essais à zéro.
 34/34, 34/34) ; page ouverte à 390 px avec axe-core (un seul défaut, le contraste de « Pièges classiques » de
 `5e_C5.1`, sans lien avec le moteur). **Non vérifié** : Edge sur le téléphone de Pascal.
 
+## 2026-12-11 (suite 7) — Les quatre animations de réseau sont déposées comme maquettes, pas câblées (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 10/12/2026 : « tu as carte blanche pour tout » (ajouter au dépôt le trajet d'une page web, le DNS en détail, le ping, le DHCP) ; 11/12 : « termine les deux ».
+
+**La décision (carte blanche du 05/12/2026).** Les quatre fichiers HTML entrent dans le dépôt, dans `docs/maquettes/animations-reseau/` (avec leur `LISEZMOI.md`), **sans être câblés dans aucune séquence**. Motif : la clé de voûte n°389 (11/12/2026, le matin, après les prototypes) exige une capture réelle de Packet Tracer pour tout réseau montré à l'élève ; ces animations dessinent leurs appareils. Les câbler aurait rouvert exactement ce que la n°389 vient de fermer. Elles servent de scénarios pour des captures du mode Simulation, à prendre sur le poste de Pascal dans les vagues de la session « Captures Packet Tracer ». Retouches au dépôt : liens vers les polices en ligne retirés (n°305), bloc « réseau » posé (n°384, liste `fichiers.json` régénérée). Aucun numéro de règle pris.
+
+## 2026-12-11 (suite 6) — L'expérience de Herschel (3e_C1.1) parle : la dernière animation muette a sa voix (Claude, branche `fable/voix-animations-muettes`)
+
+**La demande.** Pascal, 11/12/2026 : « Tu as carte blanche, termine les deux » (voix des animations muettes, film narré pilote). Au relevé du jour, 19 animations sur 20 parlaient déjà (les neuf de Shenzhen ont reçu leur voix d'une autre session) : il ne restait que l'expérience de Herschel, sur la page Tsinghua.
+
+**Ce qui est fait.** Sept prises SIWIS (mêmes réglages, même chaîne audio que les autres animations), produites sur le poste de Pascal par `_outils/animation_scenes/voix.py` à partir de `3e_C1.1/_generation/voix_herschel/` ; `voix: "Audio/herschel_etape"` posé dans l'appel du lecteur ; attribution dans `SOURCES_MEDIAS.md`. `controle_animations_son.py --strict` : 20 animations sur 20 parlent, 0 page muette. **Les prises ne sont pas validées à l'oreille** : elles attendent l'écoute de Pascal.
+
+**Le film narré pilote : le lampadaire (5e_C4.1, `#lampadaire-3d`).** Le film muet de 8 s est ralenti ×2 (ffmpeg, interpolation de mouvement, dernière image tenue : 21,5 s), quatre phrases SIWIS posées sur ses quatre temps (le jour ; la nuit et la LED en veille ; quelqu'un passe ; le coffret s'ouvre), sous-titres WebVTT français, `Films/lampadaire_3d_narre.mp4`, `.webm`, `.fr.vtt`. Dans la page : `<video controls>`, ni `muted` ni autoplay, bouton « ▶ Lancer avec le son » (le premier geste de l'élève lève l'interdit du navigateur). Le rendu Blender muet `lampadaire_3d.*` reste le film source du générateur et de son banc ; la page ne le montre plus. `tests_lampadaire_3d.py` : 30 / 30.
+
+**Ce qui reste (dit franchement).** Les 18 autres films (`trois-freins` ×3, `station-alerte_3d`, `jardin_3d` — réservé par la session « Film du jardin en cinq temps » —, la version sans numéros du lampadaire, et les films de 5e_C5.1 et 5e_C6.1) n'ont pas encore de piste son. Le dispositif est prêt : voix + sous-titres + `<video controls>`, un film après l'autre, chacun après l'écoute de Pascal du pilote.
+
 ## 2026-12-11 (suite 5) — Shenzhen (5e_C2.1) : les outils et le bandeau suivent les six séances (Claude, branche `fable/shenzhen-outils-six-seances`, PR transversale)
 
 Pascal, 11/12/2026 : « 1 : traite-les ». Le bandeau de la page disait encore « 4 séances de 55 min » : corrigé en « 6 séances » ; `mesurer_temps_seances.py` lit ce bandeau et donne maintenant 6 × 55 = 330 min pour 256 min d'activités (+74 min de marge, contre −36 min avant). `build_audit.py` : texte de 5e_C2.1 (6 séances, 5 activités) et de 5e_C2.2 (séances 5 et 6) ; `audit_couverture.csv/json` régénérés par l'outil. Tests du lot 157/157.
@@ -44748,6 +44764,200 @@ les douze pastilles retombent sur leurs pièces.
 **Limites.** Film muet, comme avant ; pas de version sans numéros (le jardin n'en a pas).
 
 **Thème par thème** (n°302) : thème 2, 4e_C4.1 seulement (générateur, films, affiche).
+
+## 11/12/2026 (soir) — n°390 : le QCM du jardin connecté rangé, la liste d'attente vidée (Claude)
+
+La session « Captures Packet Tracer » a laissé la ligne d'étiquettes (`.badges`) à la n°390 et fini sa vague 4e_C4.1 :
+le QCM du jardin connecté reçoit une étiquette par code (« 4e_C4.1 → C4.9 » devient neuf étiquettes, chacune avec sa
+bulle), `en_attente.json` est vide, et les synthèses de 4e_C4.1 et du Book Train reçoivent le mode mission à jour.
+Les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, encore réservées, l'attendent : à la fin de la session,
+`python3 _outils/mode_mission/poser.py` sur ces quatre pages. Vérifié : contrôle n°388/n°390 (143 pages, 0 en attente,
+0 défaut) ; bancs de 4e_C4.1 (75/75, 34/34) et du Book Train (49/49, 38/38).
+
+## 11/12/2026 — Audit Copilot « backlog technique », EPIC-04 : le parcours de révision personnalisé (Claude, branche `fable/parcours-revision`)
+
+**Demande.** Dernier lot du backlog (Pascal : « tout devra être fait ») : « parcours personnalisés — diagnostic,
+recommandations, révisions ciblées ». Contrainte du dépôt : le site est public et **sans comptes** (choix du
+08/11/2026 : pas d'Éléa pour l'instant) ; le parcours se fait donc dans le navigateur de l'élève, sans rien envoyer.
+
+**Ce qui est livré.**
+- `parcours-revision.html` (engendrée par `_outils/catalogue/pages.py`, liée depuis l'index et le menu des
+  pages-outils), moteur `_ressources-communes/parcours/parcours.js` et `.css` :
+  ① le niveau ; ② **le diagnostic** — par compétence, les réponses des QCM du site faits sur cet appareil (chaque page
+  de QCM les garde déjà sous sa `KEY`), et des révisions, au premier essai ; plus l'auto-positionnement de l'élève sur
+  l'échelle du bulletin (pas encore / un peu / bien / très bien = les quatre niveaux de maîtrise) ; ③ **les
+  recommandations** — les compétences « à reprendre » ou « fragiles » d'abord (3 au plus), avec le repère le plus
+  fragile et la synthèse, le QCM et la séquence à rouvrir ; ce qui va déjà ; ④ **la révision ciblée**, « 7 questions au
+  plus » annoncé (préférence de Pascal), avec après chaque réponse la correction complète.
+- La banque : `_outils/catalogue/banque_parcours.mjs` (node, relancé par `make_index.py`) tire des 68 QCM de niveau
+  2 061 questions avec leurs corrections, un fichier par niveau (`_ressources-communes/parcours/banque_<niveau>.js`,
+  670 à 900 Ko, chargé au choix du niveau). Aucune question écartée : toutes ont leur image et un repère.
+- `_outils/catalogue/banc_parcours.py` (52 vérifications) ; la page et les trois banques ajoutées aux fichiers engendrés
+  de `resoudre_conflits_communs.py`.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. **Le diagnostic lit ce qui existe déjà** : les réponses que chaque QCM garde dans le navigateur (au premier essai
+   quand la page le note), sans toucher aux QCM. Une compétence se juge sur **4 réponses au moins** (moins de 50 %
+   justes : à reprendre ; moins de 70 % : fragile ; moins de 90 % : bien ; au-delà : très bien) ; en dessous, c'est
+   l'auto-positionnement qui compte, et la page le dit.
+2. **La révision est fixe, sans hasard** (décision du 23/10/2026 sur les QCM) : les questions ratées d'abord, puis
+   celles jamais faites, **jamais une question déjà réussie** ; un tour par compétence (n°371) ; 7 au plus. Une
+   question ratée revient en tête de la révision suivante ; « Refaire mes erreurs » la reprend tout de suite.
+3. **La correction est complète** (préférence de Pascal) : bonne réponse, pourquoi la réponse choisie ne va pas (le
+   `d[i]` du QCM), explication, exemple, erreur fréquente, nuance, les autres propositions repliées, à retenir. La
+   question et son image restent à l'écran pendant la correction (n°300 ; le contexte avec la question).
+4. Une question dont le champ `c` n'est pas un repère (390 questions, étiquettes de famille propres à leur page :
+   « MOD », « LIR »…) travaille **les repères de sa page**, lus dans le catalogue de l'index.
+5. **Le texte des QCM est assaini** : les balises de mise en forme passent (b, em, code, br, sup…), toute autre
+   s'affiche telle quelle (« <masque> », « <1 ms »).
+6. **Vie privée** : tout reste dans ce navigateur (`parcours-revision:v1`) ; la page le dit et offre « Effacer mon
+   parcours ». Hors ligne (n°384) : banques en `<script src>`, annoncées par `data-banque` pour que « garder » la page
+   les garde.
+7. Sigles dits en clair (QCM = questionnaire à choix multiples) ; menu des pages-outils resserré au téléphone.
+
+**Vérifié** : `banc_parcours.py` 52/52 (banque à jour des QCM, chaque QCM de niveau sous sa clé, 2 061 questions qui
+se tiennent, page à jour, liée, atteinte, licence, hors ligne ; Chromium en `file://` à 390 et 1 280 px : niveau gardé,
+un QCM simulé compte « 5 justes sur 10 — fragile », auto-positionnement gardé, recommandations et liens existants,
+7 questions dont la ratée en tête, « Vérifier » attend un choix, correction complète, question visible, propositions
+verrouillées, bilan juste, question réussie qui ne revient pas, assainissement, rien ne déborde, « Effacer », aucune
+erreur, aucune requête extérieure) ; `banc_pages.py` 41/41 ; `banc_catalogue.py` 41/41 ; `tests_index.py` 31/31 ;
+`tests_resoudre_conflits_communs.py` 18/18 ; `controle_axe.mjs parcours-revision.html` (aucun défaut) ;
+`controle_atteignabilite.py` ; `controle_licence.py` 428/428 ; `hors_ligne/poser.py --verifier` ; deux générations
+identiques.
+
+**Touché (n°302)** : transversal — `_outils/catalogue/pages.py`, `banque_parcours.mjs` et `banc_parcours.py` (nouveaux),
+`_outils/make_index.py`, `_outils/resoudre_conflits_communs.py`, `_ressources-communes/parcours/` (nouveau),
+`parcours-revision.html` (nouveau, engendré), `index.html`, `competences.html`, `tableau-de-bord-qualite.html`,
+`nouveautes.json`, `_outils/catalogue/LISEZMOI.md`. Aucun QCM ni aucune séquence modifiés.
+
+## 11/12/2026 (soir) — n°390 étendue aux lexiques, aux synthèses élève et aux ateliers (Claude, carte blanche de Pascal)
+
+Pascal, à 19 h 52, sur la question laissée ouverte (la ligne des compétences aussi dans les ateliers, les synthèses et
+les lexiques ?) : « Tu as carte blanche ». Décision : **oui, partout** — c'est le sens de sa demande du matin
+(« Partout elles doivent être impérativement à la première page »). Chaque page d'élève porte sa ligne de compétences
+sous son titre, une étiquette par code, chacune avec sa bulle ; les codes sont ceux de la séquence (ou du TP) que la
+page accompagne, sans en inventer.
+
+**Lexiques (60).** `generer_lexique.py` écrit la ligne sous le titre (classe `ms-entete` : elle se lit au premier écran
+du mode mission, comme le sous-titre), avec les codes de la ligne de la page de retour du lot, et pose la bulle
+(`intituler_codes`, `infobulle_competences/poser.py`) : une régénération la garde (n°283). 58 lexiques régénérés ;
+les deux lexiques écrits à la main (3e_C8.1, 5e_C8.1) reçoivent la ligne à la main. `premier_ecran.py` lit aussi une
+ligne `badges ms-entete`. Vérifié : 54 lexiques engendrés à jour ; `tests_generer_lexique.py` 34/34 ; contrôle
+n°388/n°390 203 pages, 0 défaut ; au navigateur, 60 lexiques × 2 largeurs × (page complète, mode mission) : une
+étiquette visible au premier écran, bulle dans l'écran, 0 erreur.
+
+## 11/12/2026 (soir, suite) — n°390 : la ligne des compétences dans 58 synthèses élève (Claude, carte blanche)
+
+- `_outils/infobulle_competences/ligne_page.py` (nouveau) pose la ligne sous le titre et le sous-titre d'une page qui
+  n'en a pas, avant la barre d'outils : les codes sont ceux de la ligne de la séquence (ou du TP) que mène le lien
+  « ← Séquence » de la navigation — rien d'inventé ; une précision passe telle quelle (« 3e_C4.2 (appui) »). Son style
+  prend la couleur du texte de la page (aucune couleur ajoutée, n°381), plus petit à l'impression.
+- 58 synthèses élève la reçoivent. Les 7 synthèses des ateliers de représentation viennent avec les ateliers ; les
+  synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et 5e_C4.7, réservées par « Captures Packet Tracer », attendent sa fin
+  (`en_attente.json` : à vider, puis `ligne_page.py --syntheses` et le mode mission reposé sur ces quatre pages).
+- Les lexiques reprennent la précision des étiquettes (`generer_lexique.py`) : 16 lexiques régénérés.
+- **Impression vérifiée** : les 69 synthèses s'impriment sur deux pages A4 avant comme après (PDF A4 mesuré, n°316).
+- **Correction d'une erreur de méthode** (audit du 10/12, #1236 et #1244) : les libellés LSU de l'auto-positionnement
+  imprimé de 5e_C9.1 et 3e_C9.1 avaient été écrits DANS le bloc « fiche-papier », source unique commune ; le contrôle
+  `controle_impression_papier.py` le refusait. Le bloc est reposé depuis sa source, et les cinq règles LSU vivent à côté,
+  dans un `<style id="ae-lsu-papier">` plus précis. Vérifié : contrôle vert, la feuille imprimée dit « insuffisante,
+  fragile, satisfaisante, très bonne », bancs 82/82, 96/96, 104/104, 34/34.
+- Vérifié aussi : contrôle n°388/n°390 261 pages, 0 défaut ; 640 étiquettes de code, toutes avec leur bulle ; au
+  navigateur, 58 synthèses et 16 lexiques × 2 largeurs × (page complète, mode mission) : 0 échec.
+
+## 11/12/2026 (soir, suite) — n°390 : la ligne des compétences dans les ateliers (Claude, carte blanche)
+
+- **Ateliers de représentation** (générateur du thème 1) : la ligne d'étiquettes des 17 ateliers et des 3 cahiers monte
+  juste sous le titre et la mission (`badges etiquettes`, styles du kit inchangés), chaque code en `badge code` avec sa
+  bulle ; les 34 panneaux des dossiers de code et les 7 synthèses élève reçoivent la ligne de `ligne_page.py`. Le
+  générateur pose aussi la bulle et le bloc hors ligne (n°384), qu'une régénération effaçait jusqu'ici des 59 pages ;
+  les retouches à la main des trois synthèses raccourcies le 05/12 (commit 498d5ab, « deux pages A4 », n°316) sont reportées dans
+  leurs sources (`synthese_besoin.py`, `synthese_exigences.py`, `synthese_interacteurs.py`) : la régénération redonne
+  les pages publiées à l'octet.
+- **Atelier de planification** (`build_atelier.py`) : l'étiquette « C7.1 » porte son niveau (5e_C7.1, 4e_C7.1, 3e_C7.1)
+  et sa bulle ; `verif_chaine.py` vert, banc 51/51.
+- **Six pages à la main** : les trois panneaux C7.1 des dossiers de code, l'atelier de Toulouse (3e_C6.2), les coupes
+  des composants (5e_C4.1, codes de la séquence du lampadaire), l'atelier Pix du jardin (4e_C4.1, codes de sa séquence) :
+  `ligne_page.py --codes` ou `--depuis`.
+- `ligne_page.py` et `premier_ecran.py` chargent la bulle par son chemin : un `import poser` inscrivait « poser » dans
+  `sys.modules`, et `build_qcm.py` des ateliers ne trouvait plus le sien (constaté au banc, corrigé avant livraison).
+- Vérifié : contrôle n°388/n°390 322 pages, 0 défaut ; navigateur, 58 pages × 2 largeurs × (page, mission) : 0 échec ;
+  banc des ateliers 523/530 — les 7 échecs sont « le QCM se régénère à l'octet », déjà rouges sur `main` (le gabarit des
+  QCM d'atelier est en retard sur les pages : à reprendre à part) ; épinglé 17/17, incrustations 5/5 et 17/17, rappels
+  321/321 ; hors ligne 427/427.
+
+## 11/12/2026 (soir, fin) — n°390 : les dernières pages d'élève, et le contrôle qui les compte (Claude, carte blanche)
+
+- Ligne posée (`ligne_page.py --codes` / `--depuis`) dans les **12 dernières pages d'élève** qui n'en avaient pas : les
+  six panneaux des TP de CAO dans les dossiers de code (3e_C7.2, 3e_C7.6, 4e_C7.2, 4e_C7.6, 5e_C7.2, 5e_C7.6), l'activité
+  « 2FA » (4e_C1.4), l'activité CRCN du freinage (5e_C1.2), les entraînements 3e_C4.5 (binaire) et 3e_C6.2 (DNB : le code
+  entre dans la ligne d'étiquettes qui existait, pas de seconde ligne), les vues « en pièces » du lampadaire (5e_C4.1) et
+  de la station (3e_C4.3), avec les codes de leur séquence ; leurs générateurs (`build.mjs`) appellent `ligne_page.py`.
+- `infobulle_competences/poser.py` : quand une chaîne de script porte un second `</head>`, la bulle se pose dans la
+  vraie tête, la première refermée avant `<body>` (les vues « en pièces »).
+- **Le contrôle compte désormais les pages sans ligne** (`controle_infobulle_competences.py`) : toute page d'élève d'un
+  thème — séquence, QCM, TP, atelier, cahier, synthèse élève, lexique, activité, entraînement, vue « en pièces » — porte
+  sa ligne. Hors champ : les renvois, les pages d'images (cadres d'une séquence), les pages de l'enseignant, le modèle de
+  TP de CAO. Résultat : 334 pages à jour, 0 en défaut, 4 en attente (les synthèses de 3e_C4.7, 3e_C4.8, 4e_C4.7 et
+  5e_C4.7, réservées par « Captures Packet Tracer » : à sa fin, vider `en_attente.json`, puis `ligne_page.py --syntheses`
+  et `_outils/mode_mission/poser.py` sur ces quatre pages).
+- Vérifié : navigateur, 12 pages × 2 largeurs × (page, mission), 0 échec ; bancs 4e_C1.4 32/32 34/34, 5e_C1.2 34/34,
+  3e_C4.3 29/29 34/34, 3e_C6.2 34/34, QCM de CAO 31-32/31-32, 5e_C4.1 65/71 comme sur `main` (vidéos absentes en local,
+  sans rapport) ; banc de la bulle 24/24.
+
+## 2026-12-11 (suite 10) — n°389, vague 5 : le réseau du collège jusqu'à Internet (3e_C4.7) dans Packet Tracer — le registre est vide (Claude, branche `fable/packet-tracer-3e-c47`)
+
+Pascal, 19 h 51 : « Continue et termine ». La dernière figure de réseau encore dessinée, `reseau_college_vers_internet.svg`
+(activité 1 de 3e_C4.7, « Le réseau local du collège »), est remplacée par une vraie capture de Packet Tracer 8.2.
+
+**Ce qui est fait.** Sur le poste de Pascal, un montage neuf, `3e_internet_sainte_luce_TECHNO-C4.pkt` : PC-Techno,
+PC-CDI et Station-Alerte reliés à Switch-College (2960), Switch-College à Routeur-College (2911), puis Internet en
+maillage — Routeur-College relié à R1, R1, R2 et R3 en triangle, R2 vers la Mairie, R3 vers la Maison. Les interfaces
+des quatre routeurs sont allumées (`int range g0/0-2`, `no shutdown`) : toutes les liaisons sont vertes. Chaque appareil
+est posé dans son lieu sur l'arrière-plan Canva (média MAHdd3UZR7k : COLLÈGE DE SAINTE-LUCE · INTERNET, UN RÉSEAU DE
+RÉSEAUX · LA MAIRIE, UNE MAISON), embarqué dans le `.pkt`. Capture de la fenêtre, recadrée, 1 440 px. La page montre
+la capture, son crédit et le lien vers le `.pkt` (« si ta salle a le logiciel » : la page dit Packet Tracer « à
+confirmer », Filius suffit). « Sur le schéma » devient « sur la capture » ; « là où part la fibre » devient « relié à R1 »
+(séquence et `mission_3e_C4.7.json`). Le SVG est archivé avec son README (n°12). `EN_ATTENTE` est vide.
+
+**Décisions prises sur la carte blanche du 05/12/2026.**
+1. Packet Tracer et non Filius, bien que Filius soit l'outil de la séquence et soit installé sur le poste : Filius ne
+   pose pas d'arrière-plan, et l'arrière-plan des lieux est impératif (Pascal, 11/12, n°389 point 7).
+2. Deux notes posées d'abord (« Commutateur (switch) : relie les appareils d'UN réseau », « Routeur : relie les réseaux
+   ENTRE EUX ») ont été retirées avant la capture : elles donnaient la réponse des questions 2 et 3 de l'activité
+   (n°348). Le SVG portait la même légende ; elle reste dans les aides et la correction.
+3. Trois routeurs pour Internet au lieu de sept, et pas de réseau mobile : le maillage se voit, la capture reste lisible.
+4. Le banc `tests_3e_C4.7-C4.8.mjs` (test 24) compte désormais les images `.svg` et `.png` et exige la capture.
+
+**Vérifié** : `controle_reseau_packet_tracer.py` (0 dessin en attente, sortie 0) et son banc 25/25 ;
+`tests_3e_C4.7-C4.8.mjs` 41/41 ; `tests_regle_311_3e_C4.7.mjs` 34/34 ; `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `audit_aeration.py --strict`, `controle_medias.py`, `controle_liens.py`,
+`controle_site_garde.py` verts ; rendu Chromium à 390 et 1 280 px : la capture s'affiche, 0 erreur JS.
+**Non exécuté** : écoute en classe ; le `.pkt` n'a pas été rouvert sur un autre poste.
+**Touché (n°302)** : thème 2 (3e_C4.7 : séquence, mission, banc, SOURCES, manifest, capture, `.pkt`, fond) ;
+transversal — `_outils/controle_reseau_packet_tracer.py`, `_outils/index_complements.json` (accès rapide),
+`_ressources-communes/hors-ligne/fichiers.json`, `_archive-anciennes-versions/…/3e_C4.7/`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, index et audit régénérés, ce journal.
+
+## 2026-12-11 (suite 11) — n°389 : les fichiers de départ et de panne de SOS serre (4e_C4.7) sur le plan des lieux (Claude, branche `fable/packet-tracer-4e-fichiers`)
+
+Reste de la vague 4, écrit au suivi : `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt` n'avaient pas le plan des
+lieux. **Décision prise sur la carte blanche du 05/12/2026** : plutôt que de poser l'arrière-plan dans chacun et d'y
+redéplacer les cinq appareils à la main, les quatre fichiers sont **refaits à partir du fichier maître**
+`4e_serre_TECHNO-C4.pkt` (arrière-plan, places et notes du plan d'adressage identiques), puis chacun reçoit sa seule
+différence, comme Fable les avait faits le 26/11 :
+- `PANNE_A` : Capteur-Serre en 192.168.21.50 ;
+- `PANNE_C` : Capteur-Serre en 255.255.255.240 ;
+- `PANNE_B` : Port Status de l'imprimante sur Off (triangles rouges) ;
+- `DEPART` : IP, masque et passerelle vidés sur les quatre terminaux (PC-Prof, Serveur-Serre, Imprimante, Capteur-Serre),
+  câblage et noms gardés. Les notes du plan d'adressage restent sur le plan : c'est le plan que l'activité donne à
+  appliquer, pas une réponse cachée.
+
+**Vérifié** : sur le poste de Pascal, ping de PC-Prof vers 192.168.20.50 dans `PANNE_A` et dans `PANNE_C` : quatre
+« Request timed out » chaque fois ; dans `PANNE_B`, les deux triangles de la liaison de l'imprimante sont rouges ; le
+fichier maître n'a pas été réenregistré. `controle_medias.py` vert. **Non exécuté** : ouverture des fichiers sur un autre
+poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MEDIAS) ; transversal —
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
 
 ## 18/12/2026 — 3e_C4.3 : le film de la station filmé en cinq temps ; station, jardin et lampadaire rendus en pleine qualité (thème 2)
 

@@ -40,7 +40,7 @@ PARTIES = [
             "<p>Les interacteurs du vélo-cargo, famille par famille&nbsp;:</p>"
             '<div class="chaine">'
             "<div><b>Les usagers</b>Léa, ses enfants&nbsp;: des personnes.</div>"
-            "<div><b>Les données</b>L'itinéraire&nbsp;: on le lit, on ne le touche pas.</div>"
+            "<div><b>Les données</b>L'itinéraire&nbsp;: on le lit, sans y toucher.</div>"
             "<div><b>Les autres objets</b>Le téléphone, les courses&nbsp;: on les touche.</div>"
             "<div><b>L'environnement</b>La route en pente, la pluie&nbsp;: le lieu, la météo.</div></div>"),
         retenir="il y a <b>quatre familles</b>&nbsp;: usagers, données, autres objets, environnement. Une pièce, une "
@@ -78,7 +78,7 @@ PARTIES = [
             '<div class="chaine">'
             "<div><b>Rebords hauts, ceintures</b>Pour que les enfants ne tombent pas&nbsp;: la sécurité.</div>"
             "<div><b>Huit vitesses</b>Pour monter la pente avec moins d'effort&nbsp;: l'ergonomie.</div>"
-            "<div><b>Chaîne sous un carter</b>Contre la pluie, le vélo dure plus longtemps&nbsp;: le développement "
+            "<div><b>Chaîne sous un carter</b>Contre la pluie, le vélo dure plus&nbsp;: le développement "
             "durable.</div></div>"),
         retenir="un <b>choix de conception</b> s'explique par <b>l'interacteur qu'il sert</b> et par son domaine&nbsp;: "
                 "<b>sécurité</b>, <b>ergonomie</b> ou <b>développement durable</b>.",
@@ -113,7 +113,7 @@ PARTIES = [
             "<p>Au jardin du collège, «&nbsp;prendre seulement l'eau dont les plantes ont besoin&nbsp;» entre dans le "
             "cahier des charges&nbsp;:</p>"
             '<div class="chaine">'
-            "<div><b>Le critère</b>Ce qu'on mesure&nbsp;: le volume d'eau par jour.</div>"
+            "<div><b>Le critère</b>On mesure le volume d'eau par jour.</div>"
             "<div><b>Le niveau</b>La valeur à atteindre&nbsp;: 10 litres au plus.</div>"
             "<div><b>D'où vient le niveau</b>D'une norme (IPX4 pour la pluie), d'un label ou du client.</div></div>"),
         retenir="une contrainte devient une <b>exigence</b> avec un <b>critère</b> et un <b>niveau</b>. Le niveau vient "
@@ -132,21 +132,21 @@ PARTIES = [
             "<div><b>F1, peu négociable</b>IPX3 au lieu d'IPX4&nbsp;: «&nbsp;seulement sous l'abri&nbsp;».</div>"
             "<div><b>F2, négociable</b>10 litres&nbsp;: «&nbsp;9 ou 11 litres, ça ira&nbsp;».</div>"
             "<div><b>F3, très négociable</b>Régler en 2 minutes&nbsp;: «&nbsp;même 5 minutes, ça ira&nbsp;».</div></div>"),
-        retenir="la <b>flexibilité</b> dit <b>l'écart que le client accepte</b> autour du niveau. Elle se note de "
+        retenir="la <b>flexibilité</b> dit <b>l'écart que le client accepte</b> autour du niveau. Elle va de "
                 "<b>F0</b>, impératif, à <b>F3</b>, très négociable.",
         piege="choisir la classe d'après l'importance de la fonction&nbsp;: elle dépend de l'écart que le client accepte.",
     ),
 ]
 
 LEXIQUE = [
-    ("interacteur extérieur", "external interactor", "dehors, et en relation avec l'objet."),
-    ("diagramme pieuvre", "interactor diagram", "l'objet au centre, le reste autour."),
+    ("interacteur extérieur", "external interactor", "dehors, lié à l'objet."),
+    ("diagramme pieuvre", "interactor diagram", "l'objet au centre."),
     ("usager", "user", "une personne qui se sert de l'objet."),
     ("donnée", "data", "une information, qu'on ne touche pas."),
     ("environnement", "environment", "le lieu, la nature, la météo."),
     ("fonction principale (FP)", "main function", "le service rendu."),
-    ("fonction contrainte (FC)", "constraint function", "une condition à respecter."),
-    ("choix de conception", "design choice", "une décision du concepteur."),
+    ("fonction contrainte (FC)", "constraint function", "à respecter."),
+    ("choix de conception", "design choice", "décidé par le concepteur."),
     ("ergonomie", "ergonomics", "le confort, avec moins d'effort."),
     ("développement durable", "sustainable development", "faire durer, réparer, économiser."),
     ("fiabilité", "reliability", "fonctionner longtemps sans panne."),
@@ -156,5 +156,5 @@ LEXIQUE = [
     ("niveau", "level", "la valeur à atteindre."),
     ("flexibilité", "flexibility", "l'écart accepté, de F0 à F3."),
     ("norme", "standard", "une règle commune aux fabricants."),
-    ("cahier des charges", "specifications", "ce que le client demande à l'objet."),
+    ("cahier des charges", "specifications", "ce que le client demande."),
 ]

@@ -1,0 +1,597 @@
+<title>Le ping</title>
+<meta name="claude:search" content="Animation pédagogique pour le collège sur la commande ping. Un message d’écho part de l’ordinateur, traverse la box, arrive au serveur, puis revient. Vitesse réglable, pause à chaque étape, vocabulaire expliqué, trois questions corrigées sur le temps de réponse et les pannes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+
+/* Mise en page : une seule chaîne horizontale, de gauche à droite.
+   Les appareils ne se touchent pas : le paquet circule sur un rail placé sous eux. */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --soft:#e6eef3; --ink:#132033; --muted:#4a5a6b; --line:#c9d4dd;
+  --accent:#0a6a82; --accent-ink:#ffffff;
+  --dns:#1d4ed8; --req:#9a5a05; --rep:#15803d;
+  --font-head:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1621; --surface:#15212e; --soft:#1b2b3a; --ink:#e8eef4; --muted:#a3b1bf; --line:#2c3d4e;
+    --accent:#4cc3dc; --accent-ink:#06222a;
+    --dns:#86a8ff; --req:#f0b35a; --rep:#62d38c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1621; --surface:#15212e; --soft:#1b2b3a; --ink:#e8eef4; --muted:#a3b1bf; --line:#2c3d4e;
+  --accent:#4cc3dc; --accent-ink:#06222a;
+  --dns:#86a8ff; --req:#f0b35a; --rep:#62d38c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font:16px/1.55 var(--font-body);
+  padding-block:20px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:22px;min-width:0}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.65rem,5vw,2.35rem);font-weight:700}
+h2{font-size:1.3rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch}
+.eyebrow{font:600 .78rem var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+button,select,summary{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--font-mono);font-size:.92em}
+
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tab{
+  text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;cursor:pointer;display:grid;gap:2px;min-height:56px;
+}
+.tab b{font:600 .78rem var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tab span{font-weight:600;line-height:1.25}
+.tab[aria-current="step"]{border-color:var(--accent);background:var(--soft)}
+.tab[aria-current="step"] b{color:var(--accent)}
+
+.stage{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));text-align:center}
+.node{padding:10px 2px 8px;border:2px solid transparent;border-radius:12px;margin:0 2px;transition:background .2s,border-color .2s;min-width:0}
+.node.on{border-color:var(--accent);background:var(--soft)}
+.node svg{width:var(--ico);height:var(--ico);stroke:var(--ink);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.node .nm{display:block;font-weight:600;line-height:1.25;font-size:var(--nmsize)}
+.node .ip{display:block;font:500 .74rem var(--font-mono);color:var(--muted);overflow-wrap:anywhere}
+.rail{position:relative;height:64px;margin-top:4px}
+.rail::before{content:"";position:absolute;left:var(--edge);right:var(--edge);top:50%;border-top:3px dashed var(--line)}
+.dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--line);transform:translate(-50%,-50%)}
+.pkt{
+  position:absolute;top:50%;left:var(--edge);transform:translate(-50%,-50%);
+  display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:var(--surface);border:2px solid var(--k);color:var(--k);
+  font:600 .9rem var(--font-mono);white-space:nowrap;
+}
+[data-kind="dns"]{--k:var(--dns)}
+[data-kind="req"]{--k:var(--req)}
+[data-kind="rep"]{--k:var(--rep)}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:132px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;background:var(--surface);border:0;border-right:1px solid var(--line);cursor:pointer;font:600 .95rem var(--font-mono)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.lbl{font-size:.85rem;color:var(--muted);font-weight:500}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:.95rem}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+
+.cap{display:grid;gap:12px}
+.cap .txt{max-width:66ch}
+.hop{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:6px}
+.hop .row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.kind{border:2px solid var(--k);color:var(--k);border-radius:999px;padding:1px 10px;font:600 .85rem var(--font-body)}
+.route{font-weight:600}
+.what{font-size:1.05rem}
+.note{color:var(--muted);font-size:.92rem;min-height:1.4em}
+
+dl.words{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+dl.words div{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+@media (min-width:640px){dl.words div{grid-template-columns:200px minmax(0,1fr);gap:16px}}
+
+.q{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;min-width:0}
+.ctx{background:var(--soft);border-radius:10px;padding:10px 12px}
+.todo{font-weight:600}
+.hint{color:var(--muted);font-size:.92rem}
+details.corr summary{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;list-style:none;
+}
+details.corr summary::-webkit-details-marker{display:none}
+details.corr[open] summary{background:var(--soft)}
+.corr-body{margin-top:10px;display:grid;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.corr-body ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.chain{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:4px 0}
+.chain span.c{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:6px 12px;font-weight:600;white-space:nowrap}
+.chain span.a{color:var(--muted)}
+.foot{color:var(--muted);font-size:.88rem}
+@media (max-width:480px){
+  .pkt{font-size:.82rem;padding:4px 9px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--n:3;--edge:16.667%;--ico:64px;--nmsize:1rem;--nmsm:1rem;--ipsize:.74rem;--icosm:52px}
+.node .ip{font-size:var(--ipsize)}
+@media (max-width:480px){
+  .card{padding:12px}
+  .node{margin:0;padding-inline:0}
+  .node svg{width:var(--icosm);height:var(--icosm)}
+  .node .nm{font-size:var(--nmsm);overflow-wrap:anywhere}
+}
+</style>
+
+<main class="wrap">
+  <header style="display:grid;gap:8px">
+    <p class="eyebrow">Réseau et Internet · 4e</p>
+    <h1>Le ping</h1>
+    <p class="lede">Le ping sert à poser une question simple à un appareil : « es-tu là ? ». S’il répond, on sait qu’on peut le joindre. Regarde le message faire l’aller, puis le retour.</p>
+  </header>
+
+  <section aria-label="Animation" class="card" style="display:grid;gap:12px">
+    <div class="tabs" role="group" aria-label="Choisir une étape">
+      <button class="tab" type="button" data-i="0"><b>Étape 1</b><span>L’aller</span></button>
+      <button class="tab" type="button" data-i="1"><b>Étape 2</b><span>Le retour</span></button>
+    </div>
+    <div>
+      <div class="stage">
+        <div class="node" data-n="0"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="15" y="14" width="42" height="30" rx="3"/><path d="M8 52h56l-4 7H12z"/></svg><span class="nm">Ordinateur</span><span class="ip">192.<wbr>168.<wbr>1.<wbr>10</span></div>
+        <div class="node" data-n="1"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="40" width="52" height="16" rx="4"/><path d="M20 40 16 18M52 40l4-22"/><circle cx="22" cy="48" r="1.5"/><circle cx="30" cy="48" r="1.5"/></svg><span class="nm">Box</span><span class="ip">192.<wbr>168.<wbr>1.<wbr>1</span></div>
+        <div class="node" data-n="2"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="14" y="12" width="44" height="20" rx="3"/><rect x="14" y="38" width="44" height="20" rx="3"/><circle cx="24" cy="22" r="1.5"/><circle cx="24" cy="48" r="1.5"/></svg><span class="nm">Serveur</span><span class="ip">203.<wbr>0.<wbr>113.<wbr>10</span></div>
+      </div>
+      <div class="rail" aria-hidden="true">
+        <span class="dot" style="left:16.667%"></span>
+        <span class="dot" style="left:50.000%"></span>
+        <span class="dot" style="left:83.333%"></span>
+        <div class="pkt" id="pkt" data-kind="dns"><span id="pktArrow">→</span><span id="pktTag">?</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="play" type="button">Lancer</button>
+      <button class="btn" id="next" type="button">Étape suivante</button>
+      <button class="btn" id="restart" type="button">Recommencer</button>
+    </div>
+    <div class="controls" style="margin-top:0">
+      <span class="lbl" id="speedLbl">Vitesse</span>
+      <div class="seg" role="group" aria-labelledby="speedLbl">
+        <button type="button" data-speed="0.25" aria-pressed="false">0,25×</button>
+        <button type="button" data-speed="0.5" aria-pressed="true">0,5×</button>
+        <button type="button" data-speed="1" aria-pressed="false">1×</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="pauseEnd" checked> Pause à la fin de chaque étape</label>
+    </div>
+  </section>
+
+  <section class="cap" aria-live="polite">
+    <p class="eyebrow" id="kicker">Étape 1</p>
+    <h2 id="stepTitle"></h2>
+    <p class="txt" id="stepText"></p>
+    <div class="hop" id="hop" data-kind="dns">
+      <div class="row"><span class="kind" id="hopKind"></span><span class="route" id="hopRoute"></span></div>
+      <p class="what" id="hopWhat"></p>
+      <p class="note" id="hopNote"></p>
+    </div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>Mots à connaître</h2>
+    <dl class="words">
+      <div><dt>Ping</dt><dd>Commande qui envoie un petit message à un appareil pour savoir s’il répond et en combien de temps.</dd></div>
+      <div><dt>ICMP</dt><dd>« Internet Control Message Protocol », protocole de messages de contrôle d’Internet. C’est la langue que le ping utilise.</dd></div>
+      <div><dt>Aller-retour</dt><dd>Le trajet complet : la demande qui part, plus la réponse qui revient.</dd></div>
+      <div><dt>ms</dt><dd>Milliseconde, un millième de seconde. 24 ms = 0,024 seconde.</dd></div>
+      <div><dt>Adresse IP</dt><dd>IP veut dire « Internet Protocol », le protocole d’Internet. C’est l’adresse postale d’un appareil sur le réseau.</dd></div>
+      <div><dt>Box</dt><dd>Appareil qui relie ton réseau à Internet. Son vrai nom est routeur.</dd></div>
+    </dl>
+    <p class="foot">Les adresses sont des exemples réservés aux démonstrations. Le temps de 24 ms est un exemple.</p>
+  </section>
+
+  <section style="display:grid;gap:18px">
+    <div style="display:grid;gap:4px">
+      <h2>3 questions pour vérifier</h2>
+      <p class="hint">Réponds sur une feuille de brouillon, puis ouvre la correction.</p>
+    </div>
+    <article class="q">
+      <h3>Question 1</h3>
+      <div class="ctx">Dans l’invite de commandes, Inès tape <span class='mono'>ping 203.0.113.10</span>. L’ordinateur affiche : <span class='mono'>Réponse de 203.0.113.10 : temps=24 ms</span>.</div>
+      <p class="todo">Que prouve cette ligne ? Que ne prouve-t-elle pas ?</p>
+      <details class="corr">
+        <summary>Voir la correction</summary>
+        <div class="corr-body"><ul><li><b>Elle prouve</b> que le serveur est allumé, qu’on peut le joindre, et que le message a fait l’aller-retour en 24 ms.</li>
+<li><b>Elle ne prouve pas</b> que le site web fonctionne : le ping teste le chemin jusqu’à l’appareil, pas la page.</li>
+<li>Un serveur peut répondre au ping alors que son site web est en panne.</li></ul></div>
+      </details>
+    </article>
+    <article class="q">
+      <h3>Question 2</h3>
+      <div class="ctx">Inès refait la commande <span class='mono'>ping 203.0.113.10</span>. Cette fois, l’ordinateur affiche : <span class='mono'>Délai d’attente de la demande dépassé</span>. Elle sait que la box est à l’adresse <span class='mono'>192.168.1.1</span>.</div>
+      <p class="todo">Cite deux causes possibles. Puis explique comment Inès peut chercher où se trouve le problème.</p>
+      <details class="corr">
+        <summary>Voir la correction</summary>
+        <div class="corr-body"><ul><li><b>Causes possibles :</b> le Wi-Fi ou le câble est coupé ; la box est éteinte ; le serveur est éteint ; un pare-feu (programme qui filtre les messages) bloque les pings.</li>
+<li><b>Méthode :</b> elle tape d’abord <span class='mono'>ping 192.168.1.1</span> pour tester la box.</li>
+<li>Si la box répond mais pas le serveur, le problème est après la box. Si la box ne répond pas, le problème est dans le réseau de la maison.</li>
+<li>On teste appareil par appareil, du plus proche au plus lointain.</li></ul></div>
+      </details>
+    </article>
+    <article class="q">
+      <h3>Question 3</h3>
+      <div class="ctx">Inès fait deux tests. <span class='mono'>ping 192.168.1.1</span> (la box) : <span class='mono'>temps = 2 ms</span>. <span class='mono'>ping 203.0.113.10</span> (le serveur) : <span class='mono'>temps = 24 ms</span>.</div>
+      <p class="todo">Pourquoi le temps est-il plus long vers le serveur ? Convertis 24 ms en secondes.</p>
+      <details class="corr">
+        <summary>Voir la correction</summary>
+        <div class="corr-body"><ul><li>Le serveur est plus loin que la box : le message traverse plus d’appareils et plus de câbles, donc le trajet est plus long.</li>
+<li>24 ms = 24 millièmes de seconde = <b>0,024 s</b>.</li>
+<li>Pour comparer : 2 ms = 0,002 s.</li></ul></div>
+      </details>
+    </article>
+  </section>
+</main>
+
+<script>
+
+(function(){
+  var CFG={"nodes": [{"name": "Ordinateur"}, {"name": "Box"}, {"name": "Serveur"}], "steps": [{"title": "Envoyer la demande d’écho", "text": "Tu tapes « ping 203.0.113.10 ». L’ordinateur envoie un tout petit message qui veut dire « es-tu là ? ». Il passe par la box, qui le transmet vers le serveur.", "hops": [{"a": 0, "b": 1, "tag": "écho ?", "kind": "req", "label": "Demande d’écho", "what": "« Es-tu là, 203.0.113.10 ? »", "note": ""}, {"a": 1, "b": 2, "tag": "écho ?", "kind": "req", "label": "Demande d’écho", "what": "« Es-tu là, 203.0.113.10 ? »", "note": "La box fait suivre le message sans le modifier."}]}, {"title": "Recevoir la réponse d’écho", "text": "Si le serveur est allumé et joignable, il répond « je suis là ». La réponse fait le chemin inverse. L’ordinateur mesure le temps écoulé entre le départ de la demande et l’arrivée de la réponse.", "hops": [{"a": 2, "b": 1, "tag": "écho !", "kind": "rep", "label": "Réponse d’écho", "what": "« Je suis là ! »", "note": ""}, {"a": 1, "b": 0, "tag": "écho !", "kind": "rep", "label": "Réponse d’écho", "what": "« Je suis là ! »", "note": "Exemple : aller-retour en 24 ms (0,024 seconde). L’ordinateur affiche « temps = 24 ms »."}]}]};
+  var NODES=CFG.nodes, STEPS=CFG.steps, N=NODES.length;
+  var X=NODES.map(function(_,i){return (2*i+1)/(2*N)});
+  var HOP=2000, DWELL=300;
+  var $=function(id){return document.getElementById(id)};
+  var pkt=$("pkt"), tagEl=$("pktTag"), arrow=$("pktArrow");
+  var playBtn=$("play"), nextBtn=$("next"), restartBtn=$("restart"), pauseEnd=$("pauseEnd");
+  var tabs=[].slice.call(document.querySelectorAll(".tab"));
+  var nodes=[].slice.call(document.querySelectorAll(".node"));
+  var segs=[].slice.call(document.querySelectorAll(".seg button"));
+  var reduce=false;
+  try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var cur=0, t=0, playing=false, speed=0.5, last=0, raf=0, lastKey="";
+
+  function dur(i){var n=STEPS[i].hops.length;return n*HOP+(n-1)*DWELL}
+  function ease(u){return u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+  function locate(s,tt){
+    var hs=s.hops,i,start,end;
+    for(i=0;i<hs.length;i++){
+      start=i*(HOP+DWELL); end=start+HOP;
+      if(tt<start){return {i:i-1,u:1}}
+      if(tt<end){return {i:i,u:(tt-start)/HOP}}
+    }
+    return {i:hs.length-1,u:1};
+  }
+  function setStepText(){
+    var s=STEPS[cur];
+    $("kicker").textContent="Étape "+(cur+1)+" sur "+STEPS.length;
+    $("stepTitle").textContent=s.title;
+    $("stepText").textContent=s.text;
+    tabs.forEach(function(b,k){
+      if(k===cur){b.setAttribute("aria-current","step")}else{b.removeAttribute("aria-current")}
+    });
+  }
+  function playLabel(){
+    var D=dur(cur), isLast=cur===STEPS.length-1;
+    if(playing)return "Pause";
+    if(t>=D)return isLast?"Rejouer":"Continuer";
+    if(t>0)return "Reprendre";
+    return "Lancer";
+  }
+  function render(){
+    var s=STEPS[cur], L=locate(s,t), h=s.hops[L.i], pos;
+    if(reduce){pos=L.u>=1?X[h.b]:X[h.a]}
+    else{pos=X[h.a]+(X[h.b]-X[h.a])*ease(L.u)}
+    pkt.style.left=(pos*100)+"%";
+    pkt.setAttribute("data-kind",h.kind);
+    tagEl.textContent=h.tag;
+    arrow.textContent=h.b>h.a?"→":"←";
+    var act=-1;
+    if(L.u<=0.001){act=h.a}else if(L.u>=0.999){act=h.b}
+    nodes.forEach(function(n,k){n.classList.toggle("on",k===act)});
+    var arrived=L.u>=1;
+    var key=cur+"-"+L.i+"-"+(arrived?"e":"m");
+    if(key!==lastKey){
+      lastKey=key;
+      $("hop").setAttribute("data-kind",h.kind);
+      $("hopKind").textContent=h.label;
+      $("hopRoute").textContent=NODES[h.a].name+" → "+NODES[h.b].name;
+      $("hopWhat").textContent=h.what;
+      $("hopNote").textContent=arrived?(h.note||""):"";
+    }
+    playBtn.textContent=playLabel();
+    nextBtn.disabled=cur>=STEPS.length-1;
+  }
+  function startLoop(){ if(raf)return; last=performance.now(); raf=requestAnimationFrame(tick); }
+  function tick(ts){
+    raf=0;
+    if(!playing)return;
+    var dt=ts-last; if(dt>100)dt=100; if(dt<0)dt=0;
+    last=ts; t+=dt*speed;
+    var D=dur(cur);
+    if(t>=D){
+      t=D;
+      if(!pauseEnd.checked&&cur<STEPS.length-1){go(cur+1,true);return}
+      playing=false; render(); return;
+    }
+    render();
+    raf=requestAnimationFrame(tick);
+  }
+  function go(i,auto){
+    cur=i; t=0; playing=!!auto; lastKey="";
+    setStepText(); render();
+    if(playing)startLoop();
+  }
+  function toggle(){
+    var D=dur(cur);
+    if(playing){playing=false;render();return}
+    if(t>=D){ if(cur<STEPS.length-1){go(cur+1,true)}else{go(0,true)} return }
+    playing=true; render(); startLoop();
+  }
+  playBtn.addEventListener("click",toggle);
+  nextBtn.addEventListener("click",function(){if(cur<STEPS.length-1)go(cur+1,true)});
+  restartBtn.addEventListener("click",function(){go(0,false)});
+  tabs.forEach(function(b){b.addEventListener("click",function(){go(parseInt(b.getAttribute("data-i"),10),false)})});
+  segs.forEach(function(b){
+    b.addEventListener("click",function(){
+      speed=parseFloat(b.getAttribute("data-speed"));
+      segs.forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});
+    });
+  });
+  document.addEventListener("keydown",function(e){
+    var tg=e.target&&e.target.tagName;
+    if(e.code==="Space"&&["BUTTON","SELECT","INPUT","SUMMARY","TEXTAREA","A"].indexOf(tg)<0){e.preventDefault();toggle()}
+  });
+  go(0,false);
+})();
+
+</script>
+<!-- hors-ligne v1 : début — règle d'or n°384, le site se garde ; source unique : _outils/hors_ligne/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Règle d'or n°384 — le bandeau du réseau et le bouton « garder ». Couleurs de la palette commune (n°381), écrites en
+   valeurs : le bloc ne définit aucun jeton de la page. */
+.hl-bandeau{position:relative;z-index:60;margin:0 0 12px;padding:10px 14px;background:#0d2347;color:#e4eaf5;
+  border:2px solid #ffd66b;border-radius:10px;font-size:.95rem;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hl-bandeau[hidden],.hl-garder [hidden]{display:none!important}
+.hl-bandeau.hl-revenu{border-color:#81fba1}
+.hl-bandeau p{margin:0}
+.hl-bandeau a,.hl-bandeau a:visited{color:#9bbefc;text-decoration:underline}
+.hl-bouton{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:8px 8px 0 0;padding:8px 14px;
+  border:1px solid #2e5d9f;border-radius:10px;background:#1d4e89;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.hl-bouton:hover{background:#2966b1}
+.hl-bouton:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+.hl-bouton[disabled]{opacity:.65;cursor:progress}
+.hl-garder{margin:14px 0 0;padding:10px 0 0;border-top:1px dashed #274a8a;font-size:.9rem;line-height:1.45}
+.hl-garder .hl-etat{display:block;margin-top:6px;color:inherit}
+.hl-sans-reseau{display:inline-block;margin:0 6px 4px 0;padding:2px 8px;border:1px solid #ffd66b;border-radius:6px;
+  background:#0a1b3d;color:#ffd66b;font-weight:700;font-size:.92em}
+@media print{.hl-bandeau,.hl-garder,.hl-sans-reseau{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hl-bouton{transition:none}}
+</style>
+<script data-racine="../../../">
+/* Règle d'or n°384 — le site se garde. Bloc posé dans chaque page par `_outils/hors_ligne/poser.py` ; ne pas le
+   modifier dans la page. Il fait trois choses, et rien d'autre :
+   1. en ligne (https), il inscrit le service worker du site (`sw.js`, à la racine) : la page ouverte une fois se
+      rouvrira sans réseau ;
+   2. sans réseau, il le dit en haut de la page, avec la date de la copie, et marque les activités qui demandent un
+      outil en ligne (`.activite-en-ligne`, n°305) ; quand le réseau revient, il propose la dernière version ;
+   3. dans le pied de page, un bouton garde la séquence entière (la page, les pages de son dossier qu'elle relie,
+      leurs images et leurs voix).
+   Ouverte depuis un fichier (le kit sur clé USB), la page est déjà sans réseau : ni service worker, ni bouton. */
+(function () {
+  'use strict';
+  var moi = document.currentScript;
+  var RACINE = (moi && moi.getAttribute('data-racine')) || './';
+  try { if (window.top !== window.self) return; } catch (e) { return; }   // figure montrée dans le cadre de sa séquence
+  if (window.__horsLigne384) return; window.__horsLigne384 = true;
+
+  var servi = location.protocol === 'https:' || /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var swOk = servi && 'serviceWorker' in navigator && 'caches' in window;
+  var ICI = location.href.split('#')[0].split('?')[0];
+  var DOSSIER = ICI.replace(/[^/]*$/, '');
+  var etat = { depuisCopie: false, copieDu: null, gardee: null };
+
+  function el(nom, attrs, texte) {
+    var n = document.createElement(nom);
+    for (var k in attrs || {}) n.setAttribute(k, attrs[k]);
+    if (texte) n.textContent = texte;
+    return n;
+  }
+  function date(iso) {
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var z = function (x) { return (x < 10 ? '0' : '') + x; };
+    return 'le ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + z(d.getMinutes());
+  }
+  function mo(octets) {
+    if (!octets) return '';
+    return octets < 1048576 ? Math.max(1, Math.round(octets / 1024)) + ' Ko' : (octets / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  /* ── 1. Le bandeau ─────────────────────────────────────────────────────────────────────────────────────────── */
+  var bandeau = el('div', { 'class': 'hl-bandeau', role: 'status', 'aria-live': 'polite' });
+  bandeau.hidden = true;
+  var phrase = el('p');
+  bandeau.appendChild(phrase);
+  function poserBandeau() {
+    // dans le contenu principal s'il y en a un (tout texte se range dans un repère : axe-core `region`)
+    var hote = document.querySelector('main') || document.body;
+    var saut = hote === document.body ? document.querySelector('body > a.skip, body > .skip') : null;
+    if (saut) hote.insertBefore(bandeau, saut.nextSibling);
+    else hote.insertBefore(bandeau, hote.firstChild);
+  }
+
+  function lienGardees() {
+    if (!swOk) return null;
+    var a = el('a', { href: RACINE + 'hors-ligne.html' }, 'Voir ce qui est gardé sur cet appareil');
+    return a;
+  }
+
+  function direSansReseau() {
+    marquerActivites(true);
+    majGarder();
+    if (!servi) return;              // le kit, ouvert depuis un fichier : sans réseau par nature, pas de bandeau sur chaque page
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = etat.depuisCopie
+      ? '📴 Pas de réseau. Tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. Tes réponses s’enregistrent quand même.'
+      : '📴 Pas de réseau en ce moment. Tu peux continuer : tes réponses s’enregistrent sur cet appareil.';
+    var a = lienGardees();
+    if (a) { phrase.appendChild(document.createTextNode(' ')); phrase.appendChild(a); phrase.appendChild(document.createTextNode('.')); }
+    bandeau.hidden = false;
+  }
+
+  /* Le réseau est là mais n'a pas répondu à temps (8 s) : la page vient de la copie. */
+  function direCopieLente() {
+    bandeau.classList.remove('hl-revenu');
+    phrase.textContent = '🐢 Le réseau ne répond pas assez vite : tu lis la copie gardée sur cet appareil' + (etat.copieDu ? ' ' + date(etat.copieDu) : '') + '. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  function direRevenu() {
+    marquerActivites(false);
+    majGarder();
+    if (!etat.depuisCopie) { bandeau.hidden = true; return; }
+    bandeau.classList.add('hl-revenu');
+    phrase.textContent = '📶 Le réseau est revenu. ';
+    var b = el('button', { type: 'button', 'class': 'hl-bouton' }, '🔄 Charger la dernière version');
+    b.addEventListener('click', function () { location.reload(); });
+    phrase.appendChild(b);
+    bandeau.hidden = false;
+  }
+
+  /* ── 2. Les activités qui demandent un outil en ligne (n°305) ───────────────────────────────────────────────── */
+  function marquerActivites(sans) {
+    // La mention 🌐 dit déjà ce que l'activité demande et son repli : on ne la double pas d'une phrase, on lui pose
+    // seulement, en tête, l'état du moment (n°378 : pas un mot de plus que nécessaire).
+    var mentions = document.querySelectorAll('.activite-en-ligne');
+    for (var i = 0; i < mentions.length; i++) {
+      var m = mentions[i], marque = m.querySelector(':scope > .hl-sans-reseau');
+      if (sans && !marque) m.insertBefore(el('strong', { 'class': 'hl-sans-reseau' }, '📴 Pas de réseau en ce moment'), m.firstChild);
+      else if (!sans && marque) m.removeChild(marque);
+    }
+  }
+
+  /* ── 3. Garder la séquence ───────────────────────────────────────────────────────────────────────────────── */
+  var garder = null, bouton = null, etiquette = null;
+
+  function pagesLiees() {
+    var vues = {}, out = [];
+    var liens = document.querySelectorAll('a[href]');
+    for (var i = 0; i < liens.length; i++) {
+      var h = liens[i].getAttribute('href');
+      if (!h || /^(?:[a-z]+:|\/\/|#)/i.test(h)) continue;
+      var u;
+      try { u = new URL(h, ICI); } catch (e) { continue; }
+      u.hash = ''; u.search = '';
+      var s = u.href;
+      if (s === ICI || !/\.html?$/i.test(u.pathname) || s.indexOf(DOSSIER) !== 0 || vues[s]) continue;
+      vues[s] = 1; out.push(s);
+    }
+    return out.length > 40 ? [] : out;          // une page d'accueil relie tout le site : elle se garde seule
+  }
+
+  function poserGarder() {
+    if (!swOk) return;
+    var liees = pagesLiees();
+    garder = el('div', { 'class': 'hl-garder' });
+    bouton = el('button', { type: 'button', 'class': 'hl-bouton' },
+      liees.length ? '📥 Garder cette séquence pour la lire sans réseau' : '📥 Garder cette page pour la lire sans réseau');
+    etiquette = el('span', { 'class': 'hl-etat', role: 'status', 'aria-live': 'polite' });
+    bouton.addEventListener('click', function () { lancerGarde(liees); });
+    garder.appendChild(bouton);
+    garder.appendChild(etiquette);
+    var lic = document.querySelector('.licence-cc');
+    var pied = (lic && lic.closest('footer')) || document.querySelector('body > footer:last-of-type') || null;
+    if (pied) pied.appendChild(garder);
+    else document.body.appendChild(garder);
+    majGarder();
+  }
+
+  function majGarder() {
+    if (!garder) return;
+    var sans = navigator.onLine === false;
+    bouton.hidden = sans;
+    if (etat.gardee) {
+      etiquette.textContent = '✅ Gardée sur cet appareil ' + date(etat.gardee) + '.' + (sans ? '' : ' Le bouton met la copie à jour.');
+      if (!sans) bouton.textContent = '🔄 Mettre à jour la copie gardée';
+    } else if (sans) {
+      etiquette.textContent = '';
+    }
+  }
+
+  function lancerGarde(liees) {
+    var sw = navigator.serviceWorker.controller;
+    if (!sw) { etiquette.textContent = '⏳ Un instant : la page se prépare. Réessaie dans quelques secondes.'; return; }
+    if (navigator.storage && navigator.storage.persist) { try { navigator.storage.persist(); } catch (e) { /* refus : la copie reste, mais le navigateur pourra la vider */ } }
+    bouton.disabled = true;
+    etiquette.textContent = '⏳ Je garde la séquence…';
+    var canal = new MessageChannel();
+    canal.port1.onmessage = function (ev) {
+      var d = ev.data || {};
+      if (d.type === 'progres') {
+        etiquette.textContent = '⏳ ' + d.faits + ' fichier' + (d.faits > 1 ? 's' : '') + ' sur ' + d.total + (d.poids ? ' (' + mo(d.poids) + ')' : '') + '…';
+      } else if (d.type === 'fini') {
+        bouton.disabled = false;
+        etat.gardee = d.le;
+        majGarder();
+        var n = (d.rates || []).length;
+        etiquette.textContent = (n
+          ? '⚠️ Copie incomplète : ' + n + ' fichier' + (n > 1 ? 's' : '') + ' sur ' + d.total + ' n’' + (n > 1 ? 'ont' : 'a') + ' pas pu être gardé' + (n > 1 ? 's' : '') + '. Réessaie avec le réseau.'
+          : '✅ Gardée sur cet appareil ' + date(d.le) + ' : ' + d.total + ' fichiers' + (d.poids ? ', ' + mo(d.poids) : '') + '.');
+      } else if (d.type === 'erreur') {
+        bouton.disabled = false;
+        etiquette.textContent = '⚠️ La copie n’a pas pu se faire (' + d.message + '). Réessaie avec le réseau.';
+      }
+    };
+    sw.postMessage({ type: 'garder', url: ICI, pages: liees }, [canal.port2]);
+  }
+
+  /* ── Le service worker : l'inscrire, puis lui demander d'où vient la page ─────────────────────────────────── */
+  function demanderEtat() {
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw) return Promise.resolve();
+    return new Promise(function (ok) {
+      var canal = new MessageChannel(), fini = false;
+      canal.port1.onmessage = function (ev) {
+        fini = true;
+        var d = ev.data || {};
+        etat.depuisCopie = !!d.depuisCopie; etat.copieDu = d.copieDu || null; etat.gardee = d.gardee || null;
+        ok();
+      };
+      sw.postMessage({ type: 'etat', url: ICI }, [canal.port2]);
+      setTimeout(function () { if (!fini) ok(); }, 1500);
+    });
+  }
+
+  function demarrer() {
+    poserBandeau();
+    poserGarder();
+    var suite = Promise.resolve();
+    if (swOk) {
+      navigator.serviceWorker.register(RACINE + 'sw.js').catch(function () { /* refusé (navigation privée…) : la page marche comme avant */ });
+      suite = demanderEtat();
+    }
+    suite.then(function () {
+      if (navigator.onLine === false) direSansReseau();
+      else if (etat.depuisCopie) direCopieLente();
+      majGarder();
+    });
+    window.addEventListener('offline', direSansReseau);
+    window.addEventListener('online', direRevenu);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
+  else demarrer();
+})();
+</script>
+<!-- hors-ligne v1 : fin -->

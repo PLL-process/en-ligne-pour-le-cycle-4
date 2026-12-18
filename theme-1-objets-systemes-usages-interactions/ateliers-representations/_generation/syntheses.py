@@ -13,6 +13,7 @@ l'atelier sur la chaîne d'analyse, le verbe de chaque niveau, le déroulé et l
 corrigés résumés.
 """
 import moteur
+LIGNE = None   # `_outils/infobulle_competences/ligne_page.py`, chargé par build.py (n°390)
 
 e = moteur.e
 
@@ -252,11 +253,16 @@ def eleve(at, page_niveau, chemins_fn, chemin):
     a = o.append
     a('<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="UTF-8">\n'
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-      '<meta name="description" content="%s">\n<title>%s</title>\n<style>%s</style>\n</head>\n<body>'
-      % (e("Trace à garder de l'atelier : %s." % at.TITRE_COURT), e("Synthèse élève — %s" % at.TITRE_COURT), CSS_ELEVE))
+      '<meta name="description" content="%s">\n<title>%s</title>\n<style>%s</style>\n%s</head>\n<body>'
+      % (e("Trace à garder de l'atelier : %s." % at.TITRE_COURT), e("Synthèse élève — %s" % at.TITRE_COURT), CSS_ELEVE, LIGNE.STYLE))
     a('<a class="evitement" href="#contenu">Aller au contenu</a>')
     a('<nav id="navharm" aria-label="Navigation du site">%s</nav>' % "".join(nav))
     a('<main id="contenu" class="page">\n<h1>%s Synthèse élève — %s</h1>\n<p class="pb">%s</p>' % (at.EMOJI, S.H1, S.PB))
+    # la ligne des compétences de l'atelier, tous niveaux servis, sous le titre (n°390, 11/12/2026)
+    codes = []
+    for niv in at.NIVEAUX:
+        codes += [c for c in at.NIVEAUX[niv]["codes"] if c not in codes]
+    a(LIGNE.ligne(codes).rstrip("\n"))
     a('<div class="toolbar"><button class="btn" type="button" onclick="window.print()">🖨 Imprimer (2 pages A4)</button></div>')
     # La carte « Ce que je dois retenir »
     a('<section class="carte" aria-labelledby="carte-titre">\n  <h2 id="carte-titre">🧠 Ce que je dois retenir</h2>')

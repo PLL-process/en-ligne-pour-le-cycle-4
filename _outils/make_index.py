@@ -668,6 +668,7 @@ _opts_comp = "".join(f'<option value="{c}">{c} — {html.escape(C_PARENT[c][0])}
 # Les pages que `_outils/catalogue/pages.py` engendre en fin de script (même génération) : liées ici, sous la recherche,
 # pour qu'elles s'atteignent depuis l'index (n°272).
 OUTILS_SITE = [("competences.html", "🗺️ La carte des compétences"),
+               ("parcours-revision.html", "🎯 Mon parcours de révision"),
                ("tableau-de-bord-qualite.html", "📊 Le tableau de bord (enseignant)")]
 parts.append(
     '<section class="rch" id="recherche" aria-labelledby="titre-recherche" data-racine="./">'
@@ -980,8 +981,10 @@ print("catalogue_ressources.json engendré —", len(_ressources_cat), "ressourc
 _spec_pages = _iu.spec_from_file_location("catalogue_pages", os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalogue", "pages.py"))
 _pages = _iu.module_from_spec(_spec_pages); _spec_pages.loader.exec_module(_pages)
 _pages.ecrire_carte(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
+# Le parcours (EPIC-04) avant le tableau : le tableau compte toutes les pages du site, celle-ci comprise.
+_pages.ecrire_parcours(COMP_BY_LEVEL, C_PARENT, DST, poser_hors_ligne, MENTION_LICENCE)   # page + banque (node)
 _m_tab = _pages.ecrire_tableau(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
-print("competences.html et tableau-de-bord-qualite.html engendrés —", len(_m_tab["orphelines"]), "page(s) orpheline(s),",
+print("competences.html, parcours-revision.html et tableau-de-bord-qualite.html engendrés —", len(_m_tab["orphelines"]), "page(s) orpheline(s),",
       len(_m_tab["heritees"]), "héritée(s)")
 
 # ---------------------------------------------------------------- README.md

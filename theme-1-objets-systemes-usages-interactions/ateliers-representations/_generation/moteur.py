@@ -793,6 +793,16 @@ def page_atelier(at, niv, chemins):
     panneaux.append(("".join(fin), "p-fin"))
 
     titre = "%s %s" % (at.EMOJI, at.TITRE)
+    # La ligne des compétences, juste sous le titre et la mission : au premier écran (règle d'or n°390, Pascal, 11/12/2026 :
+    # « Partout elles doivent être impérativement à la première page »). `badges` : le mode mission part d'elle au premier
+    # écran et le contrôle n°390 la lit ; `badge code` : chaque code ouvre sa bulle (n°388). Les styles restent ceux du kit.
+    etq = ['<div class="badges etiquettes">',
+           '<span class="etiquette niveau" title="Niveau de classe" aria-label="Niveau : %s">%s</span>' % (niv, niv)]
+    for c in codes:
+        etq.append('<span class="etiquette badge code" title="%s" aria-label="Compétence %s : %s">%s</span>' % (e(formulation(c)), e(c), e(formulation(c)), e(c)))
+    etq.append('<span class="etiquette duree" title="Durée indicative de tous les exercices" aria-label="Durée indicative : environ %d minutes">⏱ ≈ %d min</span>' % (total_min, total_min))
+    etq.append('<span class="etiquette" title="%s" aria-label="Représentation : %s">%s</span>' % (e(at.TITRE_COMPLET), e(at.TITRE_COMPLET), e(at.ETIQUETTE)))
+    etq.append("</div>")
     h = [entete("Thème 1 · %s — Atelier : %s (%s)" % (niv, at.TITRE_COURT, " · ".join(codes)),
                 "Atelier de %s : %s — exercices corrigés, %s." % (niv, at.TITRE_COURT, " · ".join(codes)),
                 _replier_outil()["CSS"] + EPINGLE_CSS),   # la feuille du dépliant (n°298 amendée), sur la page élève seulement ; l'épinglé (n°375)
@@ -801,6 +811,7 @@ def page_atelier(at, niv, chemins):
          '<main id="contenu" class="page">',
          '<h1>%s</h1>' % titre,
          '<p class="mission">%s</p>' % N["mission"],
+         "".join(etq),
          '<div class="toolbar"><button type="button" class="btn" id="btnImprimer">🖨 Imprimer</button>'
          '<button type="button" class="btn ghost" id="btnEffacer">🗑 Effacer ma sauvegarde</button>'
          '<button type="button" class="btn ghost" id="btnEssentiel" aria-pressed="false">🎯 Mode essentiel : désactivé</button></div>',
@@ -808,14 +819,7 @@ def page_atelier(at, niv, chemins):
          # Audit externe A05 (08/11/2026) : sur un poste partagé, l'élève suivant lit les réponses du précédent.
          '<p class="note" data-note="poste-partage" style="text-align:center">🖥️ <b>Ordinateur partagé</b> (salle de techno, CDI — le centre de documentation et d\'information)&nbsp;: '
          'un autre élève qui ouvre cette page sur la même session verra tes réponses.<br>Quand tu as fini&nbsp;: imprime en PDF '
-         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>',
-         '<div class="etiquettes">',
-         '<span class="etiquette niveau" title="Niveau de classe" aria-label="Niveau : %s">%s</span>' % (niv, niv)]
-    for c in codes:
-        h.append('<span class="etiquette code" title="%s" aria-label="Compétence %s : %s">%s</span>' % (e(formulation(c)), e(c), e(formulation(c)), e(c)))
-    h.append('<span class="etiquette duree" title="Durée indicative de tous les exercices" aria-label="Durée indicative : environ %d minutes">⏱ ≈ %d min</span>' % (total_min, total_min))
-    h.append('<span class="etiquette" title="%s" aria-label="Représentation : %s">%s</span>' % (e(at.TITRE_COMPLET), e(at.TITRE_COMPLET), e(at.ETIQUETTE)))
-    h.append("</div>")
+         'si tu veux garder une trace, puis clique sur «&nbsp;🗑 Effacer ma sauvegarde&nbsp;».</p>']
     h.append(referentiel_replie(at))          # n°298 amendée : replié, fermé, sous les étiquettes
     # Ouverture (repliée à partir du 2e onglet)
     h.append('<details class="rappel-ouverture" open><summary>📖 Rappel : la situation et ton hypothèse</summary>')
