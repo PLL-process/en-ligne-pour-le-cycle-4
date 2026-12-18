@@ -44958,3 +44958,63 @@ différence, comme Fable les avait faits le 26/11 :
 fichier maître n'a pas été réenregistré. `controle_medias.py` vert. **Non exécuté** : ouverture des fichiers sur un autre
 poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MEDIAS) ; transversal —
 `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
+
+## 18/12/2026 — Veille : la forme du texte qui gêne l'élève dyslexique, deux ⚠ de plus sur les schémas (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire (la tâche du dimanche 13/12 n'a pas tourné ; celle-ci est partie le vendredi 18/12 à
+7 h 17 — voir l'entrée « Audit hebdomadaire » du même jour), sous le mandat de Pascal du 05/12/2026 : « installe
+automatiquement ce qui se doit et ce qui sera nécessaire à l'avenir ». Onze requêtes, quatorze dépôts clonés en lecture
+seule, aucun code tiers exécuté ; le registre `SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour,
+section « Veille »). **Deux idées installées, réécrites de zéro, aucune page élève touchée** :
+
+1. **La forme du texte qui gêne l'élève dyslexique** (`_outils/controle_lisibilite_dys.mjs`, banc
+   `tests_controle_lisibilite_dys.mjs` : 10 cas verts). Idée du mode `--dyslexia` de `isatimur/worksheet-md` (MIT :
+   lettres espacées, pas d'italique, papier crème), qui reprend les règles de forme du British Dyslexia Association
+   Style Guide et d'Inclusion Europe (FALC) ; rien de tiers n'est copié. Le dépôt vérifiait qu'un espacement imposé ne
+   coupe rien (n°370) et proposait Luciole (`identite-visuelle-commune`), mais une phrase en italique ou en capitales
+   passait inaperçue. Au navigateur, sur les styles calculés de chaque page élève : I1 une phrase (8 mots ou plus) en
+   italique, hors listing ; M1 une phrase (6 mots) en capitales ; J1 un paragraphe justifié ; L1 un paragraphe à
+   l'interligne sous 1,3 (la médiane est donnée) ; S1 un texte souligné qui n'est ni un lien ni un bouton. **Décision
+   prise sur la carte blanche du 05/12/2026** : les seuils (8, 6, 20 mots) laissent passer le mot mis en valeur, le sigle
+   et l'étiquette courte — « Ce qu'il faut regarder » en petites capitales est une étiquette, pas une phrase. **Mesuré** :
+   336 pages, **I1 397 phrases dans 57 pages — 188 dans les quatre TP de l'atelier CAO** (le gabarit de `build_tp.py`
+   pose « ce que tu dois voir » en italique coloré : `span.voir`), 29 dans Book Train, le reste épars (`i`, `p`,
+   `figcaption`, `p.competence-visee`) ; M1 44 dans 29 pages (étiquettes de six mots : `p.roles-etiq`, `p.cac-reserve-t`,
+   `p.ressource-etiq`) ; J1 0 ; L1 1 (une légende à 1,25, synthèse de 3e_C9.1) ; S1 1 (`<u>` dans l'activité 2FA de
+   4e_C1.4) ; **interligne médian 1,55** (repère BDA : 1,5). Mesure, sortie 0 ; `--strict` refuse I1, M1, J1. Le premier
+   chantier qu'elle désigne : la convention « ce que tu dois voir » des TP CAO (un repère 👁 et le romain, à régler dans
+   le générateur, pas dans les pages).
+2. **Deux ⚠ de plus sur les schémas** (`_outils/controle_schemas.mjs`, banc `tests_controle_schemas.mjs` : 31 cas
+   verts, 27 + 4). Idée du `check` de `gregodouglas/explainer-scenes-skill` (MIT ; le kit lui-même est refusé : des
+   schémas d'architecture logicielle pour lettres d'information, quand les nôtres sont dessinés, n°310) : « des boîtes
+   d'une rangée presque de même taille », « une flèche trop courte pour montrer un trait ». ⚠ **presque égaux** : deux
+   cadres alignés (même rangée ou même colonne, à 2 unités) dont la taille diffère de 2 à 10 % — l'œil lit une
+   différence sans savoir ce qu'elle veut dire ; cellules de tableau et pastilles exclues ; un ⚠ par schéma, qui
+   compte les paires. ⚠ **flèche courte** : une flèche de moins de 12 unités, une pointe sans trait. Ni l'un ni l'autre
+   ne change la sortie. **Mesuré** : 717 schémas, **55 presque égaux** (3e_C4.3 le codage des données, 4e_C3.1 du
+   besoin aux caractéristiques : 8 paires, Book Train n°15 et n°25, le montage Grove de 3e_C9.2…), **9 flèches
+   courtes** (algorigrammes de Book Train, du TP domotique 4e_C6.2, de l'auto-test 3e_C6.2 ; les freins de 5e_C1.2).
+
+La mesure dys entre dans la liste `CONTROLES_MJS` de `rapport_audit.py` (sortie 0, dernière ligne = bilan) et dans la
+table de `controle-qualite-lot`, avec les deux ⚠. **Refusés** (voir le registre) : `stass-1/A4print` (son `fit-check`
+est `mesurer_impression.py` et `banc_papier.py`), `chuonglife/lesson-assessment-designer-skill` (ses règles d'items sont
+`controle_indices_qcm.mjs`, `controle_cle_reponses.py`, `controle_longueurs.py`), `praveenvijayan/animdiagram`,
+`Angelopvtac/explainer-pack`, `yokingma/flow-diagram-skill`, `OLDyade/animated-sketch-diagram` (kits de dessin, n°310),
+`AccessLint/skills` (serveur MCP `npx -y …@latest`), `sailorstale/simple-language` (crochets), sans licence :
+`HansTydecks/Worksheet-Skill`, `FaintKom/lxd-claude-skills` (port de GarethManning), `chriscantey/skill-3d-printing` ;
+hors sujet : `Institut-du-Numerique-Responsable/claude_skill_accessibilite` (déclaration RGAA d'un site public).
+**Idée gardée, pas installée** (de `Worksheet-Skill`, « tout se lit sans la couleur ») : 94 pages élève nomment une
+couleur dans une consigne (« la flèche rouge », « en vert ») — la règle existe (n°119, `identite-visuelle-commune`), la
+mesure non ; à décider avec le mot « vert » du fil électrique, qui est une vraie couleur.
+
+**Vérifié** : les deux bancs (10 et 31 cas verts) ; les deux outils joués sur tout le dépôt (chiffres ci-dessus),
+sortie 0 pour la mesure dys, sortie 1 pour `controle_schemas.mjs` sur le site (quatre schémas en ✘ qui ne sont pas de
+ce lot : au crible de l'audit du jour) ; `python3 -m py_compile _outils/rapport_audit.py` ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : aucun script des quatorze dépôts ; aucune page élève modifiée, aucune régénération ; la lecture par un
+élève dyslexique (la mesure dit la forme, pas l'effet) ; `rapport_audit.py` en entier sur cette branche.
+
+**Touché (n°302)** : `_outils/controle_lisibilite_dys.mjs`, `_outils/tests_controle_lisibilite_dys.mjs` (créés),
+`_outils/controle_schemas.mjs`, `_outils/tests_controle_schemas.mjs`, `_outils/rapport_audit.py`, le skill
+`controle-qualite-lot`, `SKILLS_AUDIT.md` (la ligne « Veille du 18/12/2026 »), ce journal.
