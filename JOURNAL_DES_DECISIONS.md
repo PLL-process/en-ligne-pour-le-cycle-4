@@ -44968,3 +44968,28 @@ poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MED
 **Ce qui est fait.** `audit_animations_son.py` connaît les **muets voulus** (`MUETS_VOULUS`, une raison écrite par exception) : ils sont comptés à part et ne font plus échouer `controle_animations_son.py --strict`, qui n'accuse plus que les cinq films à venir. Un film neuf sans son n'entre pas dans la liste sans une décision écrite ici. Banc : trois cas de plus, vert.
 
 **Reste, dit franchement.** Les cinq films de la session « Films en cinq temps » : voix, sous-titres et `<video controls>` sur le modèle du lampadaire, **après** la fin de son rendu et l'écoute du pilote par Pascal. Aucun numéro de règle pris.
+
+## 2026-12-18 — n°389, dernier reste : l'animation « trois adresses » (4e_C4.7) dit « de 0 à 17 millisecondes » (Claude, branche `fable/voix-trois-adresses-17ms`)
+
+Pascal, 12/12 puis 18/12 : « prêt », « oui » — la nouvelle prise de voix est demandée. L'étape 7 de l'animation disait
+« de 0 à 12 millisecondes » (mesure du 06/08) alors que la page montre, depuis le 11/12, la capture des pings du fichier
+maître : de moins d'1 ms à 17 ms, moyenne 4 ms.
+
+**Ce qui est fait.** Fiche (`animation.json` : phrase, description, source), dessin (barre de la serre à l'échelle,
+17 → 24,3 unités, et son nombre), `voix.json` (« dit » et « envoye »), bloc reposé par `poser.py` ; prise de l'étape 7
+refaite par `voix.py --scene 7`, même modèle SIWIS (empreinte vérifiée par le script), mêmes réglages (143 mots par minute,
+comme avant). Les autres traces de l'ancienne mesure suivent : la question « TTL et bonne santé » du QCM (« time=17ms »,
+exemple, réfutation, à retenir : « de 0 à ~20 ms »), la banque du parcours 4e régénérée, la synthèse professeur, la
+matrice, `SOURCES_MEDIAS.md` (la mesure d'août y reste écrite, datée).
+
+**Décision prise sur la carte blanche du 05/12/2026.** Les exports Moodle (`_exports/moodle/`) ne sont pas régénérés
+dans ce lot : la régénération changeait aussi 3e, 5e et les ateliers (écarts laissés par d'autres lots) ; elle revient au
+prochain passage de `export_moodle_xml.mjs`.
+
+**À écouter (Pascal)** : `Audio/trois_adresses_etape7.ogg` / `.mp3` — marquée « À ÉCOUTER » dans `voix.json`.
+
+**Vérifié** : `voix.py --verifier`, `poser.py --verifier`, `banc_lecteur.py` (8 étapes, 1 280 et 390 px, mouvement
+réduit, impression, lien), `mesurer_voix.py`, `tests_4e_C4.7_questions.mjs` 28/28, `tests_regle_311_4e_C4.7.mjs` 34/34,
+`controle_page_ouverte.mjs`, `controle_squelette.mjs`, `controle_medias.py` verts. **Non exécuté** : l'écoute.
+**Touché (n°302)** : thème 2 (4e_C4.7) ; transversal — `_ressources-communes/parcours/banque_4e.js`,
+`docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`, ce journal.
