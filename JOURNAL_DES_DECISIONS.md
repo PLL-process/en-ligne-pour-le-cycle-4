@@ -45029,3 +45029,13 @@ sur les films assemblés : les cinq temps sont lisibles, les pastilles retombent
 **Limites.** Films muets, comme avant ; les pages ne sont pas touchées.
 
 **Thème par thème** (n°302) : thème 2 seulement (3e_C4.3, 4e_C4.1, 5e_C4.1 : générateur de la station, films, affiches).
+
+## 2026-12-18 — Thème 1 · Shenzhen (5e_C2.1) et 3e_C9.1 : audit externe relu remarque par remarque (Claude, branche `fable/theme-1/shenzhen-rappel-bete-a-cornes`)
+
+Pascal a transmis cinq remarques (skill `relire-un-audit-externe`). Classement après vérification sur la page rendue et dans l'historique git :
+- « Les deux premières réponses se ressemblent… ne cite pas la fonction d'usage » : **déjà corrigée** — le texte cité n'existe plus dans le dépôt ; le volet actuel (séance 1, QCM d'ouverture) dit « c'est la fonction d'usage ».
+- « Plus d'exercice sur la bête à cornes avant les interacteurs et la pieuvre » : **confirmée en partie**. La reprise d'ouverture de la séance 3 (`#repriseS3`) passe de deux à **trois questions** : la troisième fait retrouver de mémoire les trois questions de la bête à cornes (`rp3_3`, renvoi à l'activité 1 de la séance 1). Densité inchangée (séance 3 sous 1 200 mots) ; la consigne voixée est identique, aucune voix à refaire.
+- « Entoure… impossible sur une page HTML » : **non reproduite à l'écran** — « Entoure uniquement ce qui appartient à la station. » est le texte `pp-papier`, masqué à l'écran ; l'élève lit « Touche chaque élément… pour l'entourer ».
+- 3e_C9.1, « interface Vittascience non jointe » et « fossé télécharger / ouvrir » : **déjà corrigées le 05/11/2026** (règle d'or n°320, commit 01843ecb : éditeur Python intégré à la page, gestes réécrits sans fossé). Pascal lisait sans doute une copie ancienne (cache ou service worker).
+À examiner ensuite (non fait) : 3e_C9.2, qui garde Vittascience Arduino en blocs (simulateur non intégrable).
+Contrôles : tests du lot 157/157, règle 311 34/34, `controle_reprise_espacee` vert, essai navigateur (3 réponses justes → « 3 / 3 retrouvée(s) »).
