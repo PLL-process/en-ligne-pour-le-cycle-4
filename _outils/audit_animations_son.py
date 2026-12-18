@@ -32,6 +32,24 @@ VOIX = re.compile(r'["\']?voix["\']?\s*:\s*["\'](Audio/[^"\']+)["\']')
 FILM = re.compile(r'Films/([\w.\-]+\.(?:mp4|webm))')
 MARQUEUR = "VOIX-AU-GESTE"
 
+# Un film sans piste son n'est pas toujours un défaut : certains sont un DOCUMENT D'OBSERVATION que l'élève regarde avant
+# de répondre (une voix dirait la réponse : n°177, n°348), ou jouent sous une étape déjà parlée (deux voix se couvriraient),
+# ou ne sont plus montrés. Chaque exception porte sa raison ; un film neuf n'y entre que par une décision écrite au journal
+# (11/12/2026 + 18/12/2026, suite 8). Ce qui n'y figure pas reste compté comme film sans son.
+MUETS_VOULUS = (
+    ("5e_C1.1/Films/trois-principes_", "joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait"),
+    ("5e_C1.2/Films/trois-freins_", "document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177)"),
+    ("5e_C4.1/Films/lampadaire_3d.", "film source du générateur et de son banc, plus montré : la page montre `lampadaire_3d_narre`"),
+)
+
+
+def raison_muet_voulu(chemin):
+    c = str(chemin).replace("\\", "/")
+    for fragment, raison in MUETS_VOULUS:
+        if fragment in c:
+            return raison
+    return None
+
 
 def pages_de(racine):
     for p in sorted(racine.rglob("*.html")):
@@ -122,7 +140,10 @@ def resume(a):
         "pages_muettes": [p["page"] for p in pa if p["etat"] == "muette"],
         "pages_partielles": [p["page"] for p in pa if p["etat"] == "partielle"],
         "films": len(a["films"]),
-        "films_muets": sorted(str(f.relative_to(a["racine"])) for f, s in a["films"].items() if s is False),
+        "films_muets": sorted(str(f.relative_to(a["racine"])) for f, s in a["films"].items()
+                              if s is False and not raison_muet_voulu(f)),
+        "films_muets_voulus": sorted(str(f.relative_to(a["racine"])) for f, s in a["films"].items()
+                                     if s is False and raison_muet_voulu(f)),
         "films_inconnus": sorted(str(f.relative_to(a["racine"])) for f, s in a["films"].items() if s is None),
         "voix_au_geste_dans_la_source": a["source_geste"],
         "pages_sans_geste": [p["page"] for p in pa if p["etat"] == "parle" and not p["geste"]],
@@ -146,7 +167,8 @@ def rapport(a):
          "| Pages muettes (aucune voix) | %d |" % len(r["pages_muettes"]),
          "| Pages à voix partielle | %d |" % len(r["pages_partielles"]),
          "| Films dans `Films/` | %d |" % r["films"],
-         "| … sans piste son | %d |" % len(r["films_muets"]),
+         "| … sans piste son, à voiser | %d |" % len(r["films_muets"]),
+         "| … sans piste son, muets voulus (raison au tableau) | %d |" % len(r["films_muets_voulus"]),
          "| La voix suit le geste (source du lecteur) | %s |" % ("oui" if r["voix_au_geste_dans_la_source"] else "non"),
          "| Pages qui parlent mais pas au geste | %d |" % len(r["pages_sans_geste"]), "",
          "## Pages avec animation", "",
@@ -158,7 +180,10 @@ def rapport(a):
                                                     "oui" if p["geste"] else "non"))
     L += ["", "## Films", "", "| Film | Piste son |", "|---|---|"]
     for f, s in sorted(a["films"].items(), key=lambda kv: str(kv[0])):
-        L.append("| `%s` | %s |" % (f.name, {True: "oui", False: "**aucune**", None: "inconnue (ffprobe absent)"}[s]))
+        etat = {True: "oui", False: "**aucune**", None: "inconnue (ffprobe absent)"}[s]
+        if s is False and raison_muet_voulu(f):
+            etat = "muet voulu : " + raison_muet_voulu(f)
+        L.append("| `%s` | %s |" % (f.name, etat))
     L += ["", "## À compléter ou à remplacer", "",
           "1. **P0, animation muette** : les pages ci-dessus classées « muette » : écrire la voix (`voix.py`, Piper, "
           "PC de Pascal), poser `voix` dans l'appel du lecteur, écoute de Pascal.",
@@ -182,8 +207,8 @@ def main(argv):
           (r["pages_lues"], r["animations"], r["pages_avec_animation"]))
     print("voix complète : %d animation(s) ; pages muettes : %d ; partielles : %d" %
           (r["animations_sur_pages_qui_parlent"], len(r["pages_muettes"]), len(r["pages_partielles"])))
-    print("films : %d, sans piste son : %d ; la voix suit le geste (source) : %s" %
-          (r["films"], len(r["films_muets"]), "oui" if r["voix_au_geste_dans_la_source"] else "non"))
+    print("films : %d, sans piste son à voiser : %d (muets voulus : %d) ; la voix suit le geste (source) : %s" %
+          (r["films"], len(r["films_muets"]), len(r["films_muets_voulus"]), "oui" if r["voix_au_geste_dans_la_source"] else "non"))
     if ecrire:
         cible = racine / "docs" / "chantiers" / "AUDIT_ANIMATIONS_SON.md"
         cible.parent.mkdir(parents=True, exist_ok=True)
