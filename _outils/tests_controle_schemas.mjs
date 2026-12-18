@@ -45,6 +45,13 @@ const CAS = {
     + `<path d="M168 150 H 432" stroke="#336" stroke-width="2" fill="none" marker-end="url(#m)"/><text x="250" y="144">énergie</text>`),
   etiquettePosee: svg(cadre(20, 120, 140, 60, 'Départ') + cadre(440, 120, 140, 60, 'Arrivée')
     + `<path d="M168 150 H 432" stroke="#336" stroke-width="2" fill="none" marker-end="url(#m)"/><text x="250" y="136">énergie</text>`),
+  // presque égaux (18/12/2026) : trois boîtes d'une même rangée, 160, 150 et 160 de large (6 % d'écart) ;
+  // puis les mêmes franchement différentes (160, 110, 160) — un choix, rien à dire
+  presqueEgaux: svg(cadre(20, 40, 160, 60, 'Acquérir') + cadre(220, 40, 150, 60, 'Traiter') + cadre(410, 40, 160, 60, 'Communiquer')),
+  differents: svg(cadre(20, 40, 160, 60, 'Acquérir') + cadre(220, 40, 110, 60, 'Traiter') + cadre(410, 40, 160, 60, 'Communiquer')),
+  // flèche courte (18/12/2026) : une flèche de 6 unités entre deux cadres à 16 unités — une pointe sans trait
+  flecheCourte: svg(cadre(20, 120, 140, 60, 'Départ') + cadre(176, 120, 140, 60, 'Arrivée')
+    + `<path d="M163 150 H 169" stroke="#336" stroke-width="2" fill="none" marker-end="url(#m)"/>`),
   // un tableau de douze cellules : douze cadres, aucune entité
   grandTableau: svg(Array.from({ length: 12 }, (_, i) => cadre(20 + (i % 4) * 130, 30 + Math.floor(i / 4) * 40, 130, 40, 'Case ' + (i + 1))).join('')),
 };
@@ -68,6 +75,10 @@ t('une pastille sur le coin d\'un cadre : pas un contact', R.pastille.croix === 
 t('un cadre dans un autre : pas un contact', R.inclus.croix === 0, JSON.stringify(R.inclus.defauts));
 t('étiquette à 3 unités de sa flèche : ⚠ étiquette collée', R.etiquetteCollee.defauts.some(d => d.type === 'étiquette collée') && R.etiquetteCollee.croix === 0, JSON.stringify(R.etiquetteCollee.defauts));
 t('étiquette à 10 unités de sa flèche : rien', R.etiquettePosee.score === 0, JSON.stringify(R.etiquettePosee.defauts));
+t('trois boîtes alignées à 6 % près : ⚠ presque égaux, une paire, aucun ✘', R.presqueEgaux.defauts.filter(d => d.type === 'presque égaux').length === 1 && /2 paire/.test(R.presqueEgaux.defauts.find(d => d.type === 'presque égaux').detail) && R.presqueEgaux.croix === 0, JSON.stringify(R.presqueEgaux.defauts));
+t('FAUX COUPABLE — trois boîtes franchement différentes : rien', R.differents.score === 0, JSON.stringify(R.differents.defauts));
+t('une flèche de 6 unités : ⚠ flèche courte, aucun ✘', R.flecheCourte.defauts.some(d => d.type === 'flèche courte') && R.flecheCourte.croix === 0, JSON.stringify(R.flecheCourte.defauts));
+t('les autres schémas propres ne portent ni presque égaux ni flèche courte', ['propre', 'traversee', 'chaines', 'charge', 'neuf', 'tableauAere', 'grandTableau'].every(n => !R[n].defauts.some(d => d.type === 'presque égaux' || d.type === 'flèche courte')), JSON.stringify(['propre', 'traversee', 'chaines', 'charge', 'neuf', 'tableauAere', 'grandTableau'].map(n => [n, R[n].defauts])));
 // ── la charge : une mesure, jamais un défaut ──
 t('schéma propre : 2 entités, 4 mots, pas chargé', R.propre.entites === 2 && R.propre.mots === 4 && R.propre.charge === false, JSON.stringify([R.propre.entites, R.propre.mots, R.propre.charge]));
 t('dix boîtes séparées : 10 entités, chargé', R.charge.entites === 10 && R.charge.charge === true, JSON.stringify([R.charge.entites, R.charge.charge]));

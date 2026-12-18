@@ -36,6 +36,10 @@
  *                 toucher (veille du 15/11/2026 : idée prise de `luffy666code/diagram-design-skill`, MIT, réécrite ici —
  *                 « une étiquette de flèche ne touche jamais son trait »). Le trait SUR l'étiquette est la traversée ;
  *                 le fond d'une étiquette qui chevauche un cadre est le contact : les deux étaient déjà mesurés.
+ *   ⚠ presque égaux  deux cadres alignés (même rangée ou même colonne) dont la taille diffère de 2 à 10 % : l'œil lit
+ *                 une différence sans savoir ce qu'elle veut dire (veille du 18/12/2026 : idée prise de
+ *                 `gregodouglas/explainer-scenes-skill`, MIT, réécrite ici). Un ⚠ par schéma, qui compte les paires.
+ *   ⚠ flèche courte  une flèche de moins de 12 unités : une pointe sans trait, on ne voit pas d'où elle part (même veille).
  *
  * Score = 3 × ✘ + ⚠. Les schémas sont rangés du pire au meilleur.
  *
@@ -331,6 +335,34 @@ const MESURER = (svg) => {
     const lig = (A, B) => Math.abs(A.b.y - B.b.y) < tol && Math.abs(A.b.Y - B.b.Y) < tol;
     const grille = rects.filter(c => rects.some(d => d !== c && col(c, d)) && rects.some(d => d !== c && lig(c, d)));
     if (grille.length >= 6) for (const c of grille) c.cellule = true;
+  }
+  // ⚠ presque égaux (veille du 18/12/2026, idée de `gregodouglas/explainer-scenes-skill`, MIT, réécrite ici) : deux
+  // cadres d'une même rangée (même bord haut, à 2 u près) ou d'une même colonne (même bord gauche) dont la taille
+  // diffère de 2 à 10 % — l'œil lit une différence sans savoir ce qu'elle veut dire. Des cadres franchement
+  // différents (plus de 10 %) sont un choix ; des cadres égaux à 2 % près sont égaux. Les cellules d'un tableau et
+  // les pastilles ne comptent pas. Un seul ⚠ par schéma, qui compte les paires.
+  {
+    const boites = cadres.filter(c => c.rect && !c.cellule && !c.pastille);
+    let paires = 0, exemple = '';
+    const presque = (a, b) => { const q = Math.min(a, b) / Math.max(a, b); return q > 0.90 && q < 0.98; };
+    for (let i = 0; i < boites.length; i++) for (let j = i + 1; j < boites.length; j++) {
+      const A = boites[i], B = boites[j];
+      const memeRangee = Math.abs(U(A.b.y - B.b.y)) <= 2, memeColonne = Math.abs(U(A.b.x - B.b.x)) <= 2;
+      if (!memeRangee && !memeColonne) continue;
+      const touche = (memeRangee && presque(A.b.w, B.b.w)) || (memeColonne && presque(A.b.h, B.b.h));
+      if (!touche) continue;
+      paires++;
+      if (!exemple) { const ta = textes.find(t => A.dedans(t.a)), tb = textes.find(t => B.dedans(t.a));
+        exemple = `« ${court(ta ? ta.s : '?')} » (${U(A.b.w).toFixed(0)} × ${U(A.b.h).toFixed(0)}) / « ${court(tb ? tb.s : '?')} » (${U(B.b.w).toFixed(0)} × ${U(B.b.h).toFixed(0)})`; }
+    }
+    if (paires) dit('⚠', 'presque égaux', `${paires} paire(s) de cadres alignés presque de même taille (écart de 2 à 10 %) : ${exemple}`);
+  }
+  // ⚠ flèche courte (même veille) : une flèche de moins de 12 unités n'est plus qu'une pointe — l'élève ne voit pas
+  // d'où elle part. Compté une fois par schéma.
+  {
+    let courtes = 0;
+    for (const f of fleches) { let L; try { L = f.getTotalLength(); } catch (e) { continue; } if (L > 0 && U(L) < 12) courtes++; }
+    if (courtes) dit('⚠', 'flèche courte', `${courtes} flèche(s) de moins de 12 u : une pointe sans trait`);
   }
   const entites = cadres.filter(c => !c.cellule && !c.pastille).length, cellules = cadres.filter(c => c.cellule).length;
   const mots = textes.reduce((n, t) => n + (t.s.trim().match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) || []).length, 0);

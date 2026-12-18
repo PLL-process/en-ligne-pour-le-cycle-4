@@ -44,7 +44,10 @@ ENGENDRES = ["index.html", "README.md", "audit_couverture.csv", "audit_couvertur
              "competences.html", "tableau-de-bord-qualite.html",
              # le parcours de révision et sa banque de questions (pages.py, banque_parcours.mjs), même génération
              "parcours-revision.html", "_ressources-communes/parcours/banque_5e.js",
-             "_ressources-communes/parcours/banque_4e.js", "_ressources-communes/parcours/banque_3e.js"]
+             "_ressources-communes/parcours/banque_4e.js", "_ressources-communes/parcours/banque_3e.js",
+             # l'export Moodle des QCM pour Éléa (export_moodle_xml.mjs, relancé par make_index.py depuis le 18/12/2026)
+             "_exports/moodle/5e.xml", "_exports/moodle/4e.xml", "_exports/moodle/3e.xml",
+             "_exports/moodle/ateliers.xml", "_exports/moodle/INVENTAIRE.md"]
 JOURNAL, NOUVEAUTES, COMPLEMENTS = "JOURNAL_DES_DECISIONS.md", "nouveautes.json", "_outils/index_complements.json"
 BLOC = re.compile(r"^<<<<<<< [^\n]*\n(.*?)^=======\n(.*?)^>>>>>>> [^\n]*\n", re.S | re.M)
 

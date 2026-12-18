@@ -90,7 +90,9 @@ CONTROLES_PY = ["controle_liens.py", "controle_regles_visibles.py", "controle_ta
 #: (sortie 2) tant qu'`axe-core` manque à la session : c'est la vérité (règle n°299), pas un rouge à cribler.
 CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_impression.mjs",
                  "controle_verrous.mjs", "controle_contraste_liens.mjs", "controle_code_colore.mjs",
-                 "controle_indices_qcm.mjs", "controle_axe.mjs"]
+                 "controle_indices_qcm.mjs", "controle_axe.mjs",
+                 # 18/12/2026 — veille : la forme du texte ne gêne pas l'élève dyslexique (mesure en essai, sortie 0)
+                 "controle_lisibilite_dys.mjs"]
 #: un rouge ici empêche d'utiliser la page : P1
 BLOQUANTS = {"controle_liens.py", "controle_regles_visibles.py", "controle_tactile.py",
              "controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_medias.py"}
