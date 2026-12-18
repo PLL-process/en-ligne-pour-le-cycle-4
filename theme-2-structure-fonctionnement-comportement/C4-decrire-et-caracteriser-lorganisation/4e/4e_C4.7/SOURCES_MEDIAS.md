@@ -178,7 +178,7 @@ Dessin original du lot (Fable), tracé à la main dans `_generation/trois_adress
 | Donnée | Valeur montrée | Source |
 |---|---|---|
 | Adresse en 169.254 | adresse que l'appareil se donne lui-même quand aucun distributeur d'adresses ne répond | plage 169.254.0.0/16, « lien local », réservée à cet usage |
-| Temps de réponse dans la serre | de 0 à 17 ms | nos pings dans Packet Tracer (capture de l'activité 3, 11/12/2026 ; voix de l'étape 7 refaite le 18/12/2026, à écouter) |
+| Temps de réponse dans la serre | de 0 à 17 ms | nos pings dans Packet Tracer (capture de l'activité 3, 11/12/2026 ; voix de l'étape 7 refaite le 18/12/2026, écoutée et validée par Pascal) |
 | Temps de réponse depuis la Martinique, au minimum (ms) | Pointe-à-Pitre 2 · Miami 23 · Paris 69 · Tokyo 140 | calcul : distance à vol d'oiseau × 2 ÷ 200 000 km/s, comme dans 3e_C4.7 |
 
 Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).

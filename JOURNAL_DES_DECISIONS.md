@@ -45161,3 +45161,12 @@ seule dans 94 consignes (mesurer ?).
 ## 2026-12-18 (suite) — Thème 1 · Shenzhen (5e_C2.1) : la bête à cornes de la station, de mémoire, avant la pieuvre (Claude, branche `fable/theme-1/shenzhen-bete-a-cornes-avant-pieuvre`)
 
 Suite de l'audit de Pascal (« plus d'exercice sur la bête à cornes avant les interacteurs et la pieuvre », « 1 : oui »). Séance 3, juste après la reprise : carte `#bete-avant-pieuvre` — trois menus (utilisateur, matière d'œuvre, fonction d'usage, chacun avec ses intrus), le dessin refait sur une feuille de brouillon, bouton Vérifier, correction détaillée repliée. La carte ne valide rien (hors `TACHES`). Densité : séance 3 à 1 199 mots (sous 1 200). Contrôles : tests du lot 157/157, règle 311 34/34, essai navigateur à 390 px (3 / 3, aucune erreur JS). Non fait : la consigne n'a pas de voix 🔊 (à générer au prochain passage voix).
+
+## 2026-12-18 (suite) — la voix de l'étape 7 de « trois adresses » (4e_C4.7) est validée (Claude, branche `fable/voix-trois-adresses-validee`)
+
+Pascal, 10 h 48 : « validé ». La prise refaite le matin (« de 0 à 17 millisecondes », #1278) passe de « À ÉCOUTER » à
+« écoutée et validée » dans `voix.json`, `SOURCES_MEDIAS.md` et le suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md`.
+Les exports Moodle, laissés de côté par #1278, ont été refaits entre-temps par une autre session (#1282) : `4e.xml` dit
+déjà « time=17ms », et `export_moodle_xml.mjs` relancé ne change rien. Le chantier de la clé de voûte n°389 n'a plus
+de reste. **Vérifié** : `voix.py --verifier` et `poser.py --verifier` verts. **Touché (n°302)** : thème 2 (4e_C4.7 :
+`voix.json`, SOURCES) ; transversal — le suivi du chantier, ce journal.

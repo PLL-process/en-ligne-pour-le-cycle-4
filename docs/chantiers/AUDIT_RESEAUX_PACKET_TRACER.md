@@ -66,4 +66,4 @@ archiver les SVG remplacés, baisser la ligne d'`EN_ATTENTE`, cocher la ligne ci
 - **Fichiers `4e_serre_DEPART.pkt` et `4e_serre_PANNE_A/B/C.pkt`** : faits le 11/12/2026 au soir — refaits à partir du
   fichier maître (même plan des lieux, mêmes places), puis la seule différence de chacun.
 - **Animation « trois adresses » (`4e_C4.7`)** : faite le 18/12/2026 — l'étape 7 dit « de 0 à 17 millisecondes »,
-  la barre de la serre suit ; la prise de l'étape 7 est **à écouter** par Pascal (`voix.json`, « prises »).
+  la barre de la serre suit ; la prise de l'étape 7 a été écoutée et validée par Pascal le 18/12.
