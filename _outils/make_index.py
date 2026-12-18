@@ -983,6 +983,16 @@ _pages = _iu.module_from_spec(_spec_pages); _spec_pages.loader.exec_module(_page
 _pages.ecrire_carte(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
 # Le parcours (EPIC-04) avant le tableau : le tableau compte toutes les pages du site, celle-ci comprise.
 _pages.ecrire_parcours(COMP_BY_LEVEL, C_PARENT, DST, poser_hors_ligne, MENTION_LICENCE)   # page + banque (node)
+# 18/12/2026 — l'export Moodle des QCM (pour Éléa) suit les QCM à chaque génération : resté figé une semaine, il aurait
+# fait importer dans Éléa des QCM d'avant leurs corrections. Sans node, il reste tel quel (le dire).
+import shutil as _sh, subprocess as _sp
+if _sh.which("node"):
+    _r = _sp.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "export_moodle_xml.mjs")],
+                 capture_output=True, text=True, encoding="utf-8")
+    print("export Moodle des QCM (_exports/moodle) :", (_r.stdout.strip().splitlines() or ["?"])[0] if _r.returncode == 0
+          else "⚠ " + (_r.stderr or _r.stdout).strip()[:300])
+else:
+    print("⚠ node absent : export Moodle des QCM non régénéré (_exports/moodle)")
 _m_tab = _pages.ecrire_tableau(_ressources_cat, COMP_BY_LEVEL, C_PARENT, THEME_TITLES, STATUT_PAR_CODE, DST, poser_hors_ligne, MENTION_LICENCE)
 print("competences.html, parcours-revision.html et tableau-de-bord-qualite.html engendrés —", len(_m_tab["orphelines"]), "page(s) orpheline(s),",
       len(_m_tab["heritees"]), "héritée(s)")

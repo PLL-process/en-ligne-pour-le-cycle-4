@@ -18,7 +18,9 @@
  * « Format XML Moodle ». Un fichier par niveau suffit (5e, 4e, 3e, ateliers) : les
  * catégories sont créées à l'import.
  *
- * Usage : node _outils/export_moodle_xml.mjs [--sortie _exports/moodle] [--racine .]
+ * Usage : node _outils/export_moodle_xml.mjs [--sortie _exports/moodle] [--racine .] [--verifier]
+ *   --verifier (18/12/2026) : n'écrit rien ; sort 1 si `<niveau>.xml` ou `INVENTAIRE.md` du dépôt n'est plus à jour des
+ *   QCM (l'export du 11/12 l'était resté une semaine : 7 images et des corrections manquaient à l'import dans Éléa).
  * Sortie : <sortie>/<niveau>.xml (4 fichiers), <sortie>/par-qcm/<slug>.xml (un par page),
  *          <sortie>/INVENTAIRE.md (ce qui est sorti, ce qui ne l'est pas, et pourquoi).
  * Code de sortie : 1 si aucune question n'a été exportée, ou si une page QUESTIONS ne se
@@ -35,6 +37,15 @@ const opt = (nom, defaut) => { const i = args.indexOf(nom); return i >= 0 ? args
 const RACINE = path.resolve(opt('--racine', path.dirname(ICI)));
 const SORTIE = path.resolve(RACINE, opt('--sortie', '_exports/moodle'));
 const EXCLUS = ['_archive-anciennes-versions', 'node_modules', '.git', '_exports'];
+const VERIFIER = args.includes('--verifier');
+const perimes = [];
+/* Écrit un fichier ; en --verifier, compare seulement (les fichiers par-qcm, hors dépôt, ne sont pas jugés). */
+function ecrire(f, texte, juge = true) {
+  if (!VERIFIER) { fs.writeFileSync(f, texte, 'utf8'); return; }
+  if (!juge) return;
+  const ancien = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+  if (ancien !== texte) perimes.push(path.relative(RACINE, f));
+}
 
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 
@@ -202,7 +213,7 @@ function main() {
     const xmlQ = questions.map((q, i) => questionXml(q, i, ctx));
     const blocCat = categorieXml(chemin, `Source : ${rel} (site pll-process.github.io). ${questions.length} questions, corrigé exhaustif en rétroaction.`);
     parNiveau[niveau].push(blocCat, ...xmlQ);
-    fs.writeFileSync(path.join(SORTIE, 'par-qcm', `${slug}.xml`), envelopper([blocCat, ...xmlQ]), 'utf8');
+    ecrire(path.join(SORTIE, 'par-qcm', `${slug}.xml`), envelopper([blocCat, ...xmlQ]), false);
     inventaire.exportes.push({ rel, niveau, code, titre, n: questions.length, images: ctx.images });
     totalQ += questions.length; totalImg += ctx.images;
   }
@@ -211,7 +222,7 @@ function main() {
   for (const [niveau, blocs] of Object.entries(parNiveau)) {
     if (!blocs.length) continue;
     const f = path.join(SORTIE, `${niveau}.xml`);
-    fs.writeFileSync(f, envelopper(blocs), 'utf8');
+    ecrire(f, envelopper(blocs));
     fichiers.push([niveau, f, blocs.filter(b => b.includes('type="multichoice"')).length]);
   }
 
@@ -225,12 +236,16 @@ function main() {
     `## Pages QCM non exportées (${inventaire.ignores.length})`, '',
     ...(inventaire.ignores.length ? inventaire.ignores.map(i => `- \`${i.rel}\` — ${i.raison}`) : ['- aucune']), '');
   if (erreurs.length) md.push(`## Erreurs`, '', ...erreurs.map(e => `- ${e}`), '');
-  fs.writeFileSync(path.join(SORTIE, 'INVENTAIRE.md'), md.join('\n'), 'utf8');
+  ecrire(path.join(SORTIE, 'INVENTAIRE.md'), md.join('\n'));
 
   console.log(`${inventaire.exportes.length} QCM → ${totalQ} questions, ${totalImg} images ; ${inventaire.ignores.length} pages laissées de côté.`);
   for (const [n, f, k] of fichiers) console.log(`  ${n.padEnd(8)} ${k.toString().padStart(4)} q  ${path.relative(RACINE, f)}`);
   for (const e of erreurs) console.error('ERREUR ' + e);
-  if (erreurs.length || totalQ === 0) process.exit(1);
+  if (VERIFIER) {
+    if (perimes.length) console.error('✘ export pas à jour des QCM : ' + perimes.join(', ') + ' — relancer node _outils/export_moodle_xml.mjs');
+    else console.log('✔ export à jour des QCM');
+  }
+  if (erreurs.length || totalQ === 0 || perimes.length) process.exit(1);
 }
 
 function envelopper(blocs) {

@@ -59,9 +59,13 @@ que côté serveur : c'est la vraie protection du travail.
 
 ## Régénérer après une modification d'un QCM
 
+Depuis le 18/12/2026, `python3 _outils/make_index.py` relance l'export à chaque génération : les fichiers de ce
+dossier suivent les QCM. À la main :
+
 ```bash
 node _outils/export_moodle_xml.mjs
-node _outils/tests_export_moodle_xml.mjs   # le banc
+node _outils/export_moodle_xml.mjs --verifier   # sort 1 si un fichier n'est plus à jour des QCM
+node _outils/tests_export_moodle_xml.mjs        # le banc
 ```
 
 Puis, dans Éléa, supprimer la catégorie du QCM modifié et importer son fichier `par-qcm/<slug>.xml`.
