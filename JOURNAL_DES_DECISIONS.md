@@ -45253,6 +45253,52 @@ passent ; restent `index.html` et `parcours-revision.html` (chantier 1, PR à pa
 `tests_controle_sigles.py`, `controle_regles_visibles.py`, `controle_atteignabilite.py`, les quatre maquettes, le skill
 `controle-qualite-lot`, ce journal. Aucune page élève.
 
+## 18/12/2026 — Thème 3, suites de l'audit du 18/12 : la n°300 appliquée (boutons radio dans les algorigrammes de 3e_C7.1 et 5e_C7.1), les TP de CAO sans italique, liens lisibles, unités nommées, murs à repères (thème 3)
+
+Sur la carte blanche de Pascal (18/12 : « continue et termine tous les chantiers ») ; chantiers 5 à 7 de l'audit du jour
+(#1283), pour le thème 3.
+
+1. **n°300 — la décision du 10/12 appliquée** (elle était restée « à la session FAST ») : dans **3e_C7.1** (les trois
+   cases de l'algorigramme du capteur de confort, repris en 3a) et **5e_C7.1** (les cases 4 et 5 de l'indicateur du
+   hall, leur miroir en 3b, le schéma du livre en séance 3), les neuf listes déroulantes deviennent des **groupes de
+   boutons radio dans le flux** (`.choix-radios`, `role="radiogroup"`, cibles de 44 px), le geste sur le dessin inchangé.
+   Les scripts de ces pages étaient écrits pour des menus : une **cale** de quelques lignes, posée juste après le dernier
+   groupe, donne au groupe la même interface (`value`, `focus()`, l'événement `change`) — **décision prise sur la carte
+   blanche du 05/12/2026** : la cale plutôt que la réécriture de deux moteurs qui marchent et ont leurs bancs. La
+   sauvegarde locale de 5e_C7.1 lit les groupes (`.choix-radios` ajouté à sa liste). `verif_regles_audit.py` : la n°300
+   ne tombe plus que sur 5e_C2.1 (tenue par une autre session). Banc de 5e_C7.1 adapté (`cocher`, `valeurDe` à la place
+   de `selectOption`, `inputValue`).
+2. **Les quatre TP de CAO et leur modèle** : « ce que tu dois voir » n'est plus en italique coloré — **un repère 👁 et le
+   filet** le disent (gabarit de `build_tp.py`, les quatre TP régénérés ; le modèle de démonstration retouché à la
+   main, il n'a pas de scénario) — première suite de la mesure dys de la veille (#1281) : **I1 188 → 0** dans l'atelier
+   CAO.
+3. **Liens lisibles** (n°303) : les trois liens d'accès de la séance 2 de 5e_C7.1 et « 📖 Les mots de cette séance » de
+   4e_C8.1 prennent la couleur des liens du site (1,66 : 1 → lisibles) — `controle_contraste_liens.mjs` à 0 sur le site.
+4. **Unités** (n°312) : 3e_C7.1, le leurre du cahier des charges s'écrit « Rafales de 250 mètres par seconde au moins »
+   (le nom en toutes lettres dans l'option, sans en faire la seule option à parenthèse) ; 3e_C8.1 « 331 N·m
+   (newtons-mètres) ».
+5. **Murs à repères** (H2) : 3e_C7.1 (la correction du planning, « Avant de fabriquer »), 5e_C7.4 (situation
+   déclenchante), TP mBot2 (correction de l'essai prédit à 15 cm) — un repère en gras en tête de chaque paragraphe.
+6. **Petits** : 4e_C7.5 « choisis un cas ci-dessous » → « dans « Charger un prototype livré » » (le contrôle lisait un
+   renvoi vers un schéma) ; la chaîne de l'indicateur du hall (5e_C7.1) a ses flux animés (`animer_flux.py`) ; la coupe
+   de la casquette (TP 3e) : « nervure dans la gorge » sorti du cadre du couvercle.
+
+**En attente, hors de ce lot** : 5e_C2.1 (n°300 `cmp-s1`/`cmp-s2`, le lien vers le CSV, le moteur des essais prédits à
+reposer) est tenue par la session Shenzhen ; `_ressources-communes/hors-ligne/fichiers.json` est périmé sur `main`
+(deux prises de voix de 5e_C2.1 non inscrites) — relancé dans la PR transversale.
+
+**Vérifié** : `verif_regles_audit.py` (1 ✘, 5e_C2.1) ; `controle_unites.py` ✅ ; `controle_hierarchie.py` ✅ (le site
+entier) ; `controle_schema_sous_les_yeux.py` (0 ✘) ; `controle_flux_animes.py` ✅ ; `controle_schemas.mjs` sur la
+casquette (0) ; `controle_contraste_liens.mjs` ✅ (site) ; `controle_lisibilite_dys.mjs` sur l'atelier CAO (I1 0) ;
+`controle_mode_mission.py` ✅ ; `verif_guidage.py` sur les quatre TP ; un essai au navigateur des groupes (3e : un clic
+remplit le dessin et le miroir ; 5e : le miroir de 3b recopie le choix en 3a ; aucune erreur JS) ; bancs
+`tests_5e_C7.mjs` 92/92, `tests_3e_C7.mjs` 107/107, n°311 de 3e_C7.1 et 5e_C7.1 34/34, TP mBot2 104/104,
+`tests_objet3d_mbot.py` 35/35, 5e_C7.4 séquence 40/40, 3e_C8.1 séquence 72/72, 4e_C8.1 56/56, 18/18, 13/13,
+4e_C7.5 séquence 46/46 et n°311 34/34. **Non exécuté** : les groupes au lecteur d'écran ; les TP à l'œil.
+
+**Touché (n°302)** : thème 3 — 3e_C7.1, 5e_C7.1 (séquence, banc, chaîne), 5e_C7.4, 4e_C7.5, 3e_C8.1, 4e_C8.1, TP
+mBot2, atelier CAO (`build_tp.py`, quatre TP, modèle, coupe de la casquette) ; ce journal.
+
 ## 18/12/2026 — Suites de l'audit du 18/12 : les pages de l'audit Copilot aux gabarits communs (16 px, préférence déclarée, papier) (transversal : `_outils/make_index.py`, `_outils/catalogue/pages.py`, pages engendrées)
 
 Chantier 1 de l'audit du jour (#1283), sur la carte blanche de Pascal (18/12). Les trois pages livrées le 11/12 par

@@ -2962,13 +2962,13 @@ while True:
       <br>2. Dis si elle est vraie ou fausse.
       <br>3. Cherche le signe Python qui veut dire « plus petit ou égal » (tu as écrit son cousin <code>&gt;=</code> dans les exercices).</p></details>
       <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
-        <p><code>15 &lt; 15</code> est <b>faux</b> : « plus petit que » exclut l'égalité.
+        <p><b>La réponse</b> : <code>15 &lt; 15</code> est <b>faux</b>, « plus petit que » exclut l'égalité.
         <br>Le programme saute le cas 2 et passe au <code>else</code> : lumières vertes, le robot avance.</p>
-        <p>C'est bien ce que demande le cas 2, « un obstacle <b>à moins de</b> 15 centimètres » : 15&nbsp;cm, ce n'est pas moins de 15.</p>
-        <p>Pour qu'il s'arrête aussi à 15&nbsp;cm pile : <code>elif d &lt;= SEUIL:</code>
+        <p><b>Est-ce une erreur ?</b> Non : c'est bien ce que demande le cas 2, « un obstacle <b>à moins de</b> 15 centimètres » : 15&nbsp;cm, ce n'est pas moins de 15.</p>
+        <p><b>Pour s'arrêter à 15 cm pile</b> : <code>elif d &lt;= SEUIL:</code>
         <br><code>&lt;=</code> se lit « plus petit ou égal » : 15 est compris.</p>
-        <p>Écrire <code>SEUIL = 16</code> arrête aussi le robot à 15&nbsp;cm… mais encore à 15,5&nbsp;cm (le capteur donne des décimales) : ce n'est plus la même règle.</p>
-        <p>Sur le vrai robot, la mesure suivante arrive un dixième de seconde plus tard.
+        <p><b>Le piège</b> : écrire <code>SEUIL = 16</code> arrête aussi le robot à 15&nbsp;cm… mais encore à 15,5&nbsp;cm (le capteur donne des décimales) : ce n'est plus la même règle.</p>
+        <p><b>Sur le vrai robot</b>, la mesure suivante arrive un dixième de seconde plus tard.
         <br>Il a roulé d'environ 2&nbsp;cm (50 tours par minute, 20&nbsp;cm par tour de roue) : il s'arrête alors.
         <br>À 15&nbsp;cm pile, c'est la mesure d'après qui l'arrête, pas celle-ci.</p>
         <p><b>Phrase à recopier :</b> « &lt; exclut la valeur du seuil, &lt;= l'inclut : à la limite, un seul signe change ce que fait le robot. »</p>

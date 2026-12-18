@@ -103,8 +103,9 @@
   .niveau.resultat{border-color:var(--ok);color:var(--ok)}
   ol.etapes{padding-left:22px;margin:10px 0}
   ol.etapes > li{margin:12px 0}
-  .voir{display:block;color:var(--head);font-style:italic;margin-top:4px;
+  .voir{display:block;color:var(--head);margin-top:4px;
     border-left:3px solid var(--head);padding-left:10px}
+  .voir::before{content:"👁\00a0";}
   .btn-icone{height:1.35em;vertical-align:-.3em;margin:0 3px;border-radius:3px;
     background:#fff;padding:1px}
   .avertir{background:#3a2a0d;border:1px solid var(--warn);border-left-width:5px;
@@ -1457,7 +1458,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="badges"><span class="badge niveau">modèle</span>
 <span class="badge code">tout logiciel</span><span class="badge theme">Règles n°72 à n°82</span><span class="badge theme">Ne pas distribuer aux élèves</span></div>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
-En <span style="color:var(--head);font-style:italic">italique coloré, ce que tu dois voir se
+Après <span style="color:var(--head)">👁, dans un filet coloré, ce que tu dois voir se
 produire à l'écran</span> — si tu ne le vois pas, ne continue pas&nbsp;: reprends l'étape.
 Les encadrés orange préviennent des pièges. À la fin de chaque partie, une image te montre
 <b>ce que tu dois obtenir</b>&nbsp;: compare, tu n'as besoin de personne pour te corriger.</p>
