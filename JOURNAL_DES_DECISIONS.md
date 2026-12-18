@@ -44968,3 +44968,31 @@ poste. **Touché (n°302)** : thème 2 (4e_C4.7 : les quatre `.pkt`, SOURCES_MED
 **Ce qui est fait.** `audit_animations_son.py` connaît les **muets voulus** (`MUETS_VOULUS`, une raison écrite par exception) : ils sont comptés à part et ne font plus échouer `controle_animations_son.py --strict`, qui n'accuse plus que les cinq films à venir. Un film neuf sans son n'entre pas dans la liste sans une décision écrite ici. Banc : trois cas de plus, vert.
 
 **Reste, dit franchement.** Les cinq films de la session « Films en cinq temps » : voix, sous-titres et `<video controls>` sur le modèle du lampadaire, **après** la fin de son rendu et l'écoute du pilote par Pascal. Aucun numéro de règle pris.
+
+## 18/12/2026 — Éléa : l'export Moodle des QCM remis à jour, et désormais régénéré avec l'index (Claude, branche `fable/export-moodle-a-jour`)
+
+**Demande.** Pascal, après le parcours de révision (#1268) : « il faudrait des comptes (Éléa) : eh bien, créons ces
+comptes ». Rappel vérifié dans la FAQ Éléa : les élèves n'ont **pas de compte à créer** — ils entrent par l'ENT
+Colibri, leur classe se crée à leur première connexion, et une classe inscrite vide se remplit à mesure qu'ils se
+connectent. Ce qui reste à faire est dans le compte de Pascal : créer les parcours, importer les QCM, inscrire ses
+classes (voir `_exports/moodle/MODE_D_EMPLOI_ELEA.md`).
+
+**Constat.** L'export Moodle (#615) était resté figé depuis le 11/12 : les QCM avaient changé depuis (7 images de plus,
+des corrections). Importé tel quel, Éléa aurait reçu des QCM d'avant leurs corrections.
+
+**Ce qui est livré.**
+- `_exports/moodle/` régénéré : 76 QCM, 2 301 questions, 502 images.
+- `export_moodle_xml.mjs --verifier` : n'écrit rien, sort 1 si un fichier n'est plus à jour des QCM.
+- **Décision prise sur la carte blanche du 05/12/2026** : `make_index.py` relance l'export à chaque génération (comme
+  la banque du parcours) ; les cinq fichiers entrent dans les fichiers engendrés de `resoudre_conflits_communs.py`.
+  Raison : un export qui suit les QCM sans qu'on y pense.
+
+**Vérifié** : `--verifier` sort 0 sur l'export régénéré et 1 quand on lui remet l'ancien `5e.xml` ;
+`tests_export_moodle_xml.mjs` vert ; `tests_resoudre_conflits_communs.py` 18/18 ; `tests_index.py` 31/31.
+
+**En attente** : la création des parcours dans Éléa, dans le navigateur de Pascal — commencée le 18/12 (page de
+connexion académique atteinte), interrompue quand son ordinateur s'est déconnecté ; elle demande qu'il se connecte
+lui-même.
+
+**Touché (n°302)** : transversal — `_exports/moodle/` (régénéré, mode d'emploi), `_outils/export_moodle_xml.mjs`,
+`_outils/make_index.py`, `_outils/resoudre_conflits_communs.py`.
