@@ -45178,3 +45178,34 @@ Contrôle demandé par Pascal (« 2 : oui »), même défaut que 3e_C9.1 : les s
 ## 2026-12-18 — Le chiffre EDF de 3e_C7.4 : la source dit « un quart », pas la liste des filières (Claude, branche `fable/theme-3/source-edf-3e-c7-4`)
 
 **Vérifié à la source.** Le communiqué d'EDF Martinique du 26/03/2025 (« Bilan et perspectives ») donne bien « un quart » de production renouvelable en 2024. Il ne nomme que l'éolien ; « biomasse, soleil, vent, déchets » et « fioul » n'y figurent pas. **Corrigé** dans `sequence_3e_C7.4_energie-de-la-station.html` : la source est accolée au seul chiffre, les filières sont données « par exemple » (vent, soleil, biomasse). Bancs du lot verts (35/35, 59/59, 34/34). Les commandes mBot2 de la séquence (`forward(speed, run_time)`, `turn(angle, speed)`, `straight`, `ultrasonic2.get`, `led.on`) correspondent à la documentation Makeblock (manuel Python mb10132) ; le sens du signe de `turn` n'y est pas écrit, il reste à constater sur le robot. **Touché (n°302)** : 3e_C7.4, ce journal.
+
+## 18/12/2026 — Thème 2, suites de l'audit du 18/12 : quatre synthèses réseaux remises au mode mission, Toulouse s'efface en entier, Book Train desserré, trois énumérations en liste, un mur à repères, la carte de 3e_C6.2 recomptée (thème 2)
+
+Sur la carte blanche de Pascal (18/12 : « continue et termine tous les chantiers »), les défauts du thème 2 que l'audit
+du jour (#1283) listait — hors 4e_C6.1, tenu ce jour par la session « Vittascience » (#1288 ; le jeton du listing sur
+papier attend sa fin) :
+- **Synthèses élève 3e_C4.7, 3e_C4.8 (atelier), 4e_C4.7, 5e_C4.7** : `mode_mission/poser.py` — réécrites le 11/12 (revue
+  des lots réseaux, n°390) sans le reposer (`controle_mode_mission.py` M3 4 → 0).
+- **3e_C6.2, atelier de Toulouse** : un vrai bouton « 🗑 Effacer ma sauvegarde » (deux clics, sans boîte modale) qui
+  retire les algorigrammes des neuf situations — « Repartir d'une fiche vierge » n'effaçait que la situation affichée —
+  et la note « Ordinateur partagé », en haut de page, avant les contrôles (sinon `banc_effacement.mjs` jouait le bouton
+  partiel, premier dans la page) ; le jumeau numérique (une scène dessinée : paysage, route, radar) est déclaré
+  `data-illustration`, et l'étiquette « RADAR » passe dans le boîtier, hors du trait de la route.
+- **3e_C6.2, séquence** : la carte « Prêt·e à t'entraîner » dit **6 illustrées**, comme le QCM (n°54, le dernier).
+- **3e_C6.2, entraînement DNB** : « Choisis un emplacement ①, ② ou ③ » → « Touche, sur le dessin, l'un des trois
+  emplacements numérotés », une consigne par ligne (H1).
+- **Book Train, svg n°15** : les deux cases « Choisir » raccourcies (57 → 48), « Charger le livre » à la hauteur de
+  « Avancer vers le 3ᵉ » (n°315 : 2 ✘ contact → 0 ; ⚠ presque égaux → 0).
+- **3e_C4.1** : le texte de repli des essais prédits (`noscript`) en liste de trois essais ; **5e_C4.7** : « le geste en
+  quatre temps » en liste ; **4e_C6.2, TP** : la correction complète ouvre ses trois paragraphes sur un repère en gras
+  (« Avec peu de vent », « L'erreur de B », « Le bon essai »).
+
+**Vérifié** : `controle_mode_mission.py` ✅ ; `controle_sauvegarde_locale.py` (reste `competences.html`, chantier 1) ;
+`banc_effacement.mjs` sur Toulouse ✅ (rien ne reste, mode mission compris) ; `controle_schemas.mjs` sur Toulouse et
+Book Train (0 ✘) ; `verif_regles_audit.py` sur le thème 2 (0 ✘) ; `controle_hierarchie.py` (le thème 2 en sort) ;
+`controle_site_garde.py` ✅ ; bancs `tests_4e_C4.1-C4.2-C4.4_book-train.mjs` 49/49, `tests_3e_C6.2.py` 27/27,
+`tests_entrainement_dnb.py` 54/54, `tests_tp_algorigrammes_4e_C6.2.mjs` 35/35, 5e_C4.7 34/34, 3e_C4.1 34/34.
+**Non exécuté** : les pages à l'œil sur téléphone.
+
+**Touché (n°302)** : thème 2 — quatre synthèses élève, `3e_C4.1`, `5e_C4.7`, Book Train (séquences), `3e_C6.2`
+(séquence, atelier de Toulouse, entraînement DNB), `4e_C6.2` (TP) ; ce journal.
