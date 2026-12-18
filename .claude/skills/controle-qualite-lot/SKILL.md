@@ -35,6 +35,8 @@ dit lesquels ont tourné (n°299) — « règles d'or : vertes » ne s'écrit qu
 | `node _outils/controle_contraste_liens.mjs` | un lien nu dans une carte sombre (n°303) |
 | `node _outils/controle_code_colore.mjs` | un listing posé sans ses couleurs (n°13) |
 | `node _outils/controle_schemas.mjs <dossier>` | deux cadres qui se touchent, un trait sur un texte dans un SVG neuf (n°315) |
+| `node _outils/controle_verrous.mjs` | un bloc commun neuf qui pose un témoin `window.__…` au chargement : **l'inscrire le jour même dans `PAS_DES_OBSERVATIONS`** de `controle_verrous.mjs`, avec sa raison (sinon toutes les pages qui portent le bloc sortent en rouge : `__horsLigne384` le 05/12, `__infobulleComp` le 11/12) |
+| `node _outils/controle_axe.mjs` et `python3 _outils/controle_licence.py` | une page hors séquence (maquette, démo, tableau de bord) livrée sans `lang`, sans licence ou sans `main` : **toute page `.html` du dépôt est lue**, même hors du site ; une page de fabrique se déclare (`TOLEREES` d'`controle_atteignabilite.py`, exemptions de `controle_regles_visibles.py`) ou reçoit les gabarits communs |
 
 Les skills qui posent une vague (`question-qui-se-lit-seule`, `moins-lire-voir-entendre`, `cadrage-cles-de-voute`,
 `un-visuel-par-ecran`, `voix-consignes`, `threejs-objet-3d-pedagogique`) renvoient à ce tableau.

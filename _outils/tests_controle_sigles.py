@@ -54,6 +54,10 @@ verifier("le mot cité « fast » passe ; « Fast » hors guillemets est refusé
 code, out = jouer('<p>Ouvre qcm_fast.html ou fast/index.html.</p><pre>module = "fast"</pre><code>fast</code>'
                   '<script>const K = {"gps": 1}; localStorage.getItem("rep_fast_3e_e6");</script>')
 verifier("noms de fichiers, chemins, listing et identifiants de script ne sont pas lus", code == 0, out)
+code, out = jouer('<script>const L = [{"libelle": "Tous les QCM de 4e", "url": "index.html?niveau=4e&type=qcm#recherche"}];</script>')
+verifier("une adresse dans un script (paramètre ?type=qcm) n'est pas lue ; son libellé « QCM » l'est", code == 0, out)
+code, out = jouer('<script>const L = [{"libelle": "Tous les qcm de 4e", "url": "index.html?type=qcm"}];</script>')
+verifier("le libellé « qcm » à côté de l'adresse reste refusé, une fois", code == 1 and out.count("au lieu de") == 1, out)
 code, out = jouer('<script>const QUESTIONS = [{q:"Que montre le diagramme fast ?",o:["a","b"],r:0}];</script>')
 verifier("une question de QCM écrite « fast » est refusée", code == 1 and "(script)" in out, out)
 code, out = jouer('<img src="x.svg" alt="Diagramme fast du lampadaire"><p>Un diagramme Sysml, un Qcm.</p>')

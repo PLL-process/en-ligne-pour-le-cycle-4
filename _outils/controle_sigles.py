@@ -93,6 +93,10 @@ def textes(chemin):
             t = next(g for g in m.groups() if g is not None)
             if re.fullmatch(r"[\w-]+", t):  # un identifiant, pas un texte lu
                 continue
+            # une adresse (`index.html?niveau=4e&type=qcm#recherche`) : un paramètre d'URL, pas un texte lu
+            # (18/12/2026, audit hebdomadaire : la recherche de l'index, #1263)
+            if re.fullmatch(r"[\w./#?=&%:~+-]+", t) and re.search(r"\.html\b|[?&#]\w+=", t):
+                continue
             out.append(("script", BeautifulSoup(t, "html.parser").get_text(" ")))
     for t in soup(["script", "style", "pre", "code", "template"]):
         t.decompose()

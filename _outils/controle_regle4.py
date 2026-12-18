@@ -121,6 +121,12 @@ TOLEREES = {
     "une-ou-des/atelier-cao/tp_modele_demonstration.html":
         "modèle de TP destiné à l'enseignant (« Modèle de TP de prise en main ») : "
         "il montre la forme d'un TP, il n'en est pas un, et aucun QCM ne lui correspond.",
+    # 18/12/2026 (audit hebdomadaire, carte blanche) : depuis qu'elle porte le mode mission (#1214), la planche est
+    # lue comme une page élève close ; c'est un document compagnon de 5e_C4.1, pas une séquence.
+    "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.1/"
+    "atelier_coupes_composants.html":
+        "planche d'observation des composants en coupe (DEL, résistance, photorésistance, carte), document "
+        "compagnon de la séquence du lampadaire : la séquence close par « Prêt·e » et « Bonus », pas la planche.",
 }
 
 #: les DEUX apostrophes, droite et typographique

@@ -66,6 +66,9 @@ PROFESSEUR = re.compile(r"^(synthese_professeur|fiche_|rapport_tests)", re.I)
 #: fichiers dont aucun élève n'est lecteur, nommés un à un, avec la raison.
 MODELES = {
     "tp_modele_demonstration.html": "modèle de scénario pour les auteurs de TP : ni dans l'index, ni dans une séquence",
+    # 18/12/2026 (audit hebdomadaire, carte blanche) : engendré par make_index.py (EPIC-03, #1265), il compte les
+    # règles et les outils du dépôt pour l'enseignant — l'index le dit « (enseignant) ».
+    "tableau-de-bord-qualite.html": "tableau de bord de l'enseignant : il nomme les règles et les outils qu'il compte",
 }
 #: phrases exactes tolérées dans un fichier nommé : (fin du chemin, phrase) -> raison.
 EXEMPTES = {

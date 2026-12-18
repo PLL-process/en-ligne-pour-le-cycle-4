@@ -45217,3 +45217,38 @@ Book Train (0 ✘) ; `verif_regles_audit.py` sur le thème 2 (0 ✘) ; `controle
 ## 2026-12-18 (suite 4) — Thème 1 · Shenzhen (5e_C2.1) : la voix de la carte « bête à cornes avant la pieuvre » (Claude, branche `fable/theme-1/shenzhen-voix-carte-bac`)
 
 Pascal : « 1 : oui ». La consigne de la carte de la séance 3 devient une `consigne-reprise` (trois lignes) et reçoit son bouton 🔊 (Piper SIWIS medium, prise `c1fd1153176`, produite dans la session cloud). **Prise « à écouter » : seule l'écoute de Pascal la passe à « validée à l'oreille »** (règle n°379). Contrôles : voix des consignes, tests du lot 157/157, règle 311 34/34 ; séance 3 inchangée en mots.
+
+## 18/12/2026 — Suites de l'audit du 18/12, sur la carte blanche de Pascal : quatre contrôles rattrapent les pages neuves, les quatre maquettes réseau déclarées (transversal : `_outils/`, `docs/maquettes/`, skill `controle-qualite-lot`)
+
+Pascal, le 18/12/2026 : « Avec ma carte blanche continue et termine tous les chantiers. » Chantiers 2 et 3 de l'audit
+du jour (#1283). Décisions prises sur la carte blanche du 05/12/2026, chacune défaisable d'une PR :
+
+1. **`controle_verrous.mjs`** : `__infobulleComp` (le témoin de l'infobulle des compétences, n°388) entre dans
+   `PAS_DES_OBSERVATIONS` — **120 pages → 0**, comme `__horsLigne384` le 10/12.
+2. **`controle_regle4.py`** : la planche des coupes de composants (5e_C4.1) entre dans `TOLEREES` avec sa raison —
+   un document compagnon de la séquence, pas une séquence ; depuis qu'elle porte le mode mission, elle était jugée
+   comme une page close.
+3. **`controle_sigles.py`** : une adresse dans un script (`index.html?niveau=4e&type=qcm#recherche`) n'est pas lue ;
+   son libellé l'est toujours. Banc : deux cas de plus (13/13).
+4. **`controle_regles_visibles.py`** : `tableau-de-bord-qualite.html` entre dans `MODELES` — la page de l'enseignant
+   (EPIC-03) compte les règles et les outils, elle les nomme.
+5. **Les quatre maquettes réseau** (`docs/maquettes/animations-reseau/`, #1270) : `lang="fr"`, la règle des 16 px au
+   toucher, la mention de licence (`controle_licence.py --corriger`) — trois lignes chacune, elles finiront câblées ;
+   et **déclarées dans `TOLEREES` de `controle_atteignabilite.py`**, avec la raison (non câblées par décision, n°389)
+   et ce qui les débloquera (le scénario rejoué en mode Simulation sur le poste de Pascal, puis la page câblée — ou
+   l'archive).
+6. **Règle de fabrique** écrite dans le tableau de `controle-qualite-lot` : un bloc commun qui pose un témoin
+   `window.__…` l'inscrit le jour même dans `PAS_DES_OBSERVATIONS` ; une page hors séquence (maquette, démo, tableau
+   de bord) reçoit les gabarits communs ou se déclare.
+
+**Vérifié** : `controle_verrous.mjs` sur le site (✅ 0 verrou), `controle_regle4.py` ✅, `controle_sigles.py` ✅,
+`controle_regles_visibles.py` ✅, `controle_atteignabilite.py` ✅, `controle_licence.py` ✅ (432 pages) ; bancs
+`tests_controle_sigles.py` 13/13, `tests_controle_regle4.py` 28/28, `tests_controle_atteignabilite.py` 9/9,
+`tests_controle_licence.py` vert, `tests_controle_regles_visibles.py` 34/34. `controle_tactile.py` : les maquettes
+passent ; restent `index.html` et `parcours-revision.html` (chantier 1, PR à part) ; `controle_axe.mjs` sur les maquettes
+(✅ 0 — la mention de licence posée dans un `<footer>`, sinon hors repère), `controle_hors_ligne.mjs` et
+`hors_ligne/poser.py --verifier` sur les quatre. **Non exécuté** : les maquettes à l'œil.
+
+**Touché (n°302)** : `_outils/controle_verrous.mjs`, `controle_regle4.py`, `controle_sigles.py`,
+`tests_controle_sigles.py`, `controle_regles_visibles.py`, `controle_atteignabilite.py`, les quatre maquettes, le skill
+`controle-qualite-lot`, ce journal. Aucune page élève.
