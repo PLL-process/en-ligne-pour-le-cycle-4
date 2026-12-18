@@ -45353,6 +45353,21 @@ PR transversale qui suit.
 
 **Touché (n°302)** : 5e_C2.1 — la séquence, `voix/consignes.json`, une prise ajoutée, une retirée ; ce journal.
 
+## 2026-12-18 (audit, chantier 7) — Thème 3 · 3e_C9.2 : le lien Vittascience du banc dit qu'il faut Internet, et vient du générateur (Fable, branche `fable/theme-3/audit-1812-vittascience`)
+
+**Constat (contrôle `controle_hors_ligne.mjs`, P1 du 18/12)** : la ligne « Tu préfères ton programme en blocs ? Ouvre ▶ Vittascience » avait été
+ajoutée à la main dans les pages engendrées des stations 3 et 4 (#1285), sans la mention 🌐 de la règle n°384, et ni dans la
+page source ni dans `generer_les_quatre_pages.py` : une régénération l'aurait effacée.
+
+**Décision (carte blanche)** : la ligne va dans la page source, au début du banc (`section#bancCard`), précédée de
+`<p class="activite-en-ligne">🌐 Vittascience demande une connexion Internet. Sans elle, le banc ci-dessous suffit : c'est la même station.</p>` ;
+le générateur la reporte dans les stations 2, 3 et 4 (le banc y est le même ; la station 2 la gagne, c'est voulu).
+
+**Exécuté** : `generer_les_quatre_pages.py` ; `controle_hors_ligne.mjs` thème 3 ✅ ; `hors_ligne/poser.py --verifier` 8/8 à jour ;
+`tests_3e_C9.2-C8.3.mjs` 173/173 ; `tests_regle_311_3e_C9.2.mjs` 34/34.
+
+**Touché (n°302)** : 3e_C9.2 — la page source tout-en-un et les stations 2, 3, 4 (engendrées), ce journal.
+
 ## 2026-12-18 (audit, chantier 6) — n°370 : le contrôle du zoom ne compte plus pour « coupé » un texte qui ne l'est pas (Fable, branche `fable/audit-1812-n370`)
 
 **Constat** : `controle_zoom_espacement.mjs` relevait 18 textes coupés au zoom 200 % et à l'espacement élargi ; la plupart
