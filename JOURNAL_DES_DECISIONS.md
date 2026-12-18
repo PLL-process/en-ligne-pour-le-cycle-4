@@ -45157,3 +45157,7 @@ seule dans 94 consignes (mesurer ?).
 `chantiers_en_cours.py --verifier`. **Non exécuté** : les bancs des lots ; un lecteur d'écran ; la mesure en classe.
 
 **Touché (n°302)** : `docs/audits/RAPPORT_AUDIT_2026-12-18.md`, ce journal. Aucune page élève, aucun numéro de règle.
+
+## 2026-12-18 (suite 2) — Thème 3 · 3e_C9.2 : le lien Vittascience joint aux stations 3 et 4 (Claude, branche `fable/theme-3/vittascience-lien-stations-3-4`)
+
+Contrôle demandé par Pascal (« 2 : oui »), même défaut que 3e_C9.1 : les stations 3 (palier 4, « ajoute à ton programme ») et 4 (recette) parlent de Vittascience sans lien ; seules la station 2 et la station alerte cyclonique en ont un. Ajout, sous le titre du banc d'essai de chacune, d'une ligne « Tu préfères ton programme en blocs ? Ouvre Vittascience (Arduino, bascule BLOCS) — sans Internet, le banc suffit ». La station 1 ne demande pas d'ouvrir l'interface (mentions descriptives seulement). Vittascience Arduino en blocs ne s'intègre pas à la page (simulateur en ligne) : le banc d'essai reste la version toujours disponible.
