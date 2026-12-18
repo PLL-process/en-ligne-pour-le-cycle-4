@@ -45430,3 +45430,7 @@ tiers, `.github/`, une voix ou un média à valider, et une décision irréversi
 dimanche liste les chantiers menés et ceux qui restent.
 
 **Touché (n°302)** : ce journal. L'invite elle-même vit hors du dépôt (tâche planifiée du compte de Pascal).
+
+## 2026-12-18 (suite 6) — Thème 1 · Shenzhen (5e_C2.1) : la voix de la carte « bête à cornes avant la pieuvre » validée à l'oreille (Claude)
+
+Pascal a réécouté la prise `c8f7bafd90a` (« Coche une réponse à chaque question… », version à boutons radio posée par la session d'audit du 18/12, qui avait remplacé ma première prise `c1fd1153176`) : « Validée ». Statut passé à « validée à l'oreille » dans `voix/consignes.json`.
