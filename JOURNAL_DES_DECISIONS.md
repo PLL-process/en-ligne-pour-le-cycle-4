@@ -45157,3 +45157,7 @@ seule dans 94 consignes (mesurer ?).
 `chantiers_en_cours.py --verifier`. **Non exécuté** : les bancs des lots ; un lecteur d'écran ; la mesure en classe.
 
 **Touché (n°302)** : `docs/audits/RAPPORT_AUDIT_2026-12-18.md`, ce journal. Aucune page élève, aucun numéro de règle.
+
+## 2026-12-18 (suite) — Thème 1 · Shenzhen (5e_C2.1) : la bête à cornes de la station, de mémoire, avant la pieuvre (Claude, branche `fable/theme-1/shenzhen-bete-a-cornes-avant-pieuvre`)
+
+Suite de l'audit de Pascal (« plus d'exercice sur la bête à cornes avant les interacteurs et la pieuvre », « 1 : oui »). Séance 3, juste après la reprise : carte `#bete-avant-pieuvre` — trois menus (utilisateur, matière d'œuvre, fonction d'usage, chacun avec ses intrus), le dessin refait sur une feuille de brouillon, bouton Vérifier, correction détaillée repliée. La carte ne valide rien (hors `TACHES`). Densité : séance 3 à 1 199 mots (sous 1 200). Contrôles : tests du lot 157/157, règle 311 34/34, essai navigateur à 390 px (3 / 3, aucune erreur JS). Non fait : la consigne n'a pas de voix 🔊 (à générer au prochain passage voix).
