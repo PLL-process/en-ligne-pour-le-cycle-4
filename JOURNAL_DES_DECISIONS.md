@@ -44748,3 +44748,31 @@ les douze pastilles retombent sur leurs pièces.
 **Limites.** Film muet, comme avant ; pas de version sans numéros (le jardin n'en a pas).
 
 **Thème par thème** (n°302) : thème 2, 4e_C4.1 seulement (générateur, films, affiche).
+
+## 18/12/2026 — 3e_C4.3 : le film de la station filmé en cinq temps ; station, jardin et lampadaire rendus en pleine qualité (thème 2)
+
+**D'où ça vient.** Après le jardin (#1266), Claude propose (1) de passer le film de la station en cinq temps et
+(2) de refaire en pleine qualité, sur la carte graphique du PC de Pascal, les deux films rendus sans carte graphique.
+Pascal, le 11/12 : « 1. Oui 2.oui ».
+
+**Ce qui est fait.**
+1. **Station (3e_C4.3).** Le récit ne change pas (le calme, le vent et la pluie, l'alerte, le coffret qui s'ouvre, la
+   loupe, les pastilles). Le léger travelling de la vue large devient le découpage en cinq temps (`cinq_temps` dans
+   `_generation/film_station/generer.py`) :
+   - situer : la station entière (0 à 0,8 s) ;
+   - approcher : le haut du mât quand le vent se lève (0,8 à 2,1 s) ;
+   - tenir : capteurs, gyrophare, antenne et sirène pendant le vent et l'alerte (2,1 à 3,7 s) ;
+   - revenir : l'image complète, avant la loupe (3,7 à 4,3 s) ;
+   - conclure : l'image complète tenue jusqu'au bout (4,3 à 7 s), la même qu'avant (n°176).
+   La première image d'essai coupait l'anémomètre : visée remontée au haut du mât.
+2. **Pleine qualité.** Station, jardin (4e_C4.1) et lampadaire (5e_C4.1, avec et sans numéros) rendus sur la carte
+   graphique du PC (Cycles, 160 échantillons, comme les films d'origine), au lieu de 48 sur processeur pour le jardin
+   et le lampadaire. Générateurs du jardin et du lampadaire inchangés.
+
+**Vérifications.** Films contrôlés : 960 × 676 ; 168 images (station) et 192 images (jardin, lampadaire).
+`tests_station_3d.py`, `tests_jardin_3d.py`, `tests_lampadaire_3d.py` : 29 / 29 chacun. Cinq images par film regardées
+sur les films assemblés : les cinq temps sont lisibles, les pastilles retombent sur leurs pièces.
+
+**Limites.** Films muets, comme avant ; les pages ne sont pas touchées.
+
+**Thème par thème** (n°302) : thème 2 seulement (3e_C4.3, 4e_C4.1, 5e_C4.1 : générateur de la station, films, affiches).
