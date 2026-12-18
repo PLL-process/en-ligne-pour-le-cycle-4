@@ -1,18 +1,63 @@
 {
  "_lire": "Révision du 15/11/2026 (5e_C7.1, ligne 48 du suivi) : le pourquoi de chaque mauvaise proposition, sans dire la bonne. Écrit dans la page par _outils/mode_mission/enrichir.py.",
  "pourquoi": {
-  "a0q1": {"éteinte": "Pose un sac au simulateur : la LED reste allumée, elle change seulement de couleur.", "verte": "Le vert dit « libre, pose ton sac ». Une place occupée dit l'inverse."},
-  "a0q2": {"L'écran": "L'écran montre la page : il ne détecte pas si un sac est posé.", "La LED": "La LED affiche la décision : c'est l'actionneur. Qu'est-ce qui détecte le sac ?"},
-  "a2a1": {"LED verte": "Un sac posé occupe la place : le vert dirait « libre », c'est l'inverse."},
-  "a2c1": {"Non": "Pose le sac au simulateur : la LED devient bien rouge, comme attendu."},
-  "a2a2": {"LED rouge": "Sac enlevé, rien n'appuie plus sur le capteur : la place redevient libre."},
-  "a2c2": {"Non": "Enlève le sac au simulateur : la LED redevient bien verte, comme attendu."},
-  "a2c3": {"Oui": "L’écran ne reproduit ni la distance ni l’éclairage du hall. Il faut observer le vrai voyant à trois mètres.", "Non": "Non vérifié ne veut pas dire non conforme. Le banc n’a pas mesuré la visibilité réelle."},
-  "a2dec": {"À améliorer": "Aucun test n'a échoué : il n'y a rien à corriger pour l'instant.", "Rejetée": "Aucune ligne n'échoue : rien ne justifie de rejeter la place."},
-  "a3o1": {"2": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT.", "3": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT.", "4": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT.", "5": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT."},
-  "a3o2": {"1": "Le premier bloc est le terminal DÉBUT.", "3": "Pour décider, il faut d'abord savoir si un sac est posé.", "4": "La LED s'allume après la lecture et la décision.", "5": "Sans lecture, aucune LED ne peut s'allumer : la lecture vient tôt."},
-  "a3o3": {"1": "Le premier bloc est le terminal DÉBUT.", "2": "Pour répondre « occupée ? », il faut d'abord lire le capteur.", "4": "Les sorties OUI et NON suivent la question, pas l'inverse.", "5": "Les sorties OUI et NON suivent la question, pas l'inverse."},
-  "a3o4": {"1": "Le premier bloc est le terminal DÉBUT.", "2": "Avant d'allumer, il faut lire le capteur.", "3": "L'action OUI répond à la question : elle vient après elle.", "5": "Le repère 5 se trouve sur la branche Non. Cherche le repère sur la branche Oui."},
-  "a3o5": {"1": "Le premier bloc est le terminal DÉBUT.", "2": "Lire le capteur vient avant toute action.", "3": "La question vient avant ses sorties.", "4": "Le repère 4 se trouve sur la branche Oui. Cherche le repère sur la branche Non."}
+  "a0q1": {
+   "éteinte": "Pose un sac au simulateur : la LED reste allumée, elle change seulement de couleur.",
+   "verte": "Le vert dit « libre, pose ton sac ». Une place occupée dit l'inverse. Relis la règle de la LED et compare-la à la situation d'une place occupée."
+  },
+  "a0q2": {
+   "L'écran": "L'écran montre la page : il ne détecte pas si un sac est posé. Cherche le constituant qui détecte la présence d'un sac, et distingue-le de celui qui affiche.",
+   "La LED": "La LED affiche la décision : c'est l'actionneur. Qu'est-ce qui détecte le sac ? Cherche le constituant qui détecte le sac et distingue-le de celui qui montre la décision."
+  },
+  "a2a1": {
+   "LED verte": "Un sac posé occupe la place : le vert dirait « libre », c'est l'inverse. Repère l'état de la place avec un sac posé, puis choisis la couleur qui le dit."
+  },
+  "a2c1": {
+   "Non": "Pose le sac au simulateur : la LED devient bien rouge, comme attendu."
+  },
+  "a2a2": {
+   "LED rouge": "Sac enlevé, rien n'appuie plus sur le capteur : la place redevient libre. Regarde ce que fait le capteur quand on enlève le sac, puis rejoue l'essai."
+  },
+  "a2c2": {
+   "Non": "Enlève le sac au simulateur : la LED redevient bien verte, comme attendu. Rejoue l'essai au simulateur : enlève le sac et compare la LED à l'attendu."
+  },
+  "a2c3": {
+   "Oui": "L’écran ne reproduit ni la distance ni l’éclairage du hall. Il faut observer le vrai voyant à trois mètres. Relis ce que le banc a mesuré et ce qu'il n'a pas mesuré.",
+   "Non": "Non vérifié ne veut pas dire non conforme. Le banc n’a pas mesuré la visibilité réelle. Relis ce que le banc a mesuré, puis fais la différence entre « non vérifié » et « non conforme »."
+  },
+  "a2dec": {
+   "À améliorer": "Aucun test n'a échoué : il n'y a rien à corriger pour l'instant. Compte les lignes en échec du tableau avant de décider.",
+   "Rejetée": "Aucune ligne n'échoue : rien ne justifie de rejeter la place. Compte les lignes en échec du tableau avant de rejeter."
+  },
+  "a3o1": {
+   "2": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT. Cherche le terminal qui ouvre l'algorigramme et donne-lui le rang 1.",
+   "3": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT. Cherche le terminal qui ouvre l'algorigramme et donne-lui le rang 1.",
+   "4": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT. Cherche le terminal qui ouvre l'algorigramme et donne-lui le rang 1.",
+   "5": "Un algorigramme s'ouvre toujours sur son terminal DÉBUT. Cherche le terminal qui ouvre l'algorigramme et donne-lui le rang 1."
+  },
+  "a3o2": {
+   "1": "Le premier bloc est le terminal DÉBUT. Cherche le bloc qui ouvre l'algorigramme, puis place celui-ci après lui.",
+   "3": "Pour décider, il faut d'abord savoir si un sac est posé. Cherche ce qu'il faut savoir avant de décider, puis replace ce bloc.",
+   "4": "La LED s'allume après la lecture et la décision. Repère l'étape qui allume la LED et place-la après la lecture et la décision.",
+   "5": "Sans lecture, aucune LED ne peut s'allumer : la lecture vient tôt. Repère ce qui doit être lu avant toute action et replace ce bloc plus tôt."
+  },
+  "a3o3": {
+   "1": "Le premier bloc est le terminal DÉBUT. Cherche le bloc qui ouvre l'algorigramme, puis place celui-ci après lui.",
+   "2": "Pour répondre « occupée ? », il faut d'abord lire le capteur. Cherche ce qu'il faut lire avant de répondre à la question, puis replace ce bloc.",
+   "4": "Les sorties OUI et NON suivent la question, pas l'inverse. Repère le bloc de la question et place ses sorties après lui.",
+   "5": "Les sorties OUI et NON suivent la question, pas l'inverse. Repère le bloc de la question et place ses sorties après lui."
+  },
+  "a3o4": {
+   "1": "Le premier bloc est le terminal DÉBUT. Cherche le bloc qui ouvre l'algorigramme, puis place celui-ci après lui.",
+   "2": "Avant d'allumer, il faut lire le capteur. Cherche ce qu'il faut lire avant d'allumer, puis replace ce bloc.",
+   "3": "L'action OUI répond à la question : elle vient après elle. Cherche la question à laquelle répond cette action, puis place-la après elle.",
+   "5": "Le repère 5 se trouve sur la branche Non. Cherche le repère sur la branche Oui."
+  },
+  "a3o5": {
+   "1": "Le premier bloc est le terminal DÉBUT. Cherche le bloc qui ouvre l'algorigramme, puis place celui-ci après lui.",
+   "2": "Lire le capteur vient avant toute action. Cherche ce qu'il faut lire avant toute action, puis replace ce bloc.",
+   "3": "La question vient avant ses sorties. Repère la question et place ses sorties après elle.",
+   "4": "Le repère 4 se trouve sur la branche Oui. Cherche le repère sur la branche Non."
+  }
  }
 }
