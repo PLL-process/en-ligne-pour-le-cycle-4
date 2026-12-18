@@ -45127,3 +45127,33 @@ lui-même.
 
 **Touché (n°302)** : transversal — `_exports/moodle/` (régénéré, mode d'emploi), `_outils/export_moodle_xml.mjs`,
 `_outils/make_index.py`, `_outils/resoudre_conflits_communs.py`.
+
+## 18/12/2026 — Audit hebdomadaire (celui du dimanche 13/12, qui n'a pas tourné ; fait le vendredi) : 4 ✘ (−3), dérive 0 (−119), 20 contrôles rouges (+10) dont 11 en quatre familles (transversal)
+
+`rapport_audit.py --complet --generateurs` sur `main` à #1275 (vendredi 18/12, 7 h 20 → 7 h 44, Martinique ; la tâche du
+dimanche 13/12 n'a laissé aucune trace — quatrième dimanche de suite). Rapport : `docs/audits/RAPPORT_AUDIT_2026-12-18.md`,
+avec la section « Depuis la semaine dernière » (10/12 → 18/12), le crible, la veille. **Ce qui a bougé** : les chantiers
+du 10/12 sont faits (dérive des générateurs 119 → 0, quatre n°54 sur cinq, verrous de la n°384, planche des coupes,
+volts, fiches papier) ; 83 PR en deux jours, cinq règles neuves (n°386 à n°390, 378 numéros) ; la voix des consignes
+3 % → 11,7 % (cinq séquences à voix Piper) ; la densité remonte (médiane 914 → 948 mots, 62 séances sur 200 au-dessus de
+1 200 : les corrections du thème 3 ajoutent du texte). **Ce qui remonte** vient de cinq règles neuves en deux jours et
+de pages de fabrique livrées comme des pages élève : les quatre maquettes réseau de `docs/maquettes/` (quatre contrôles
+rouges pour quatre fichiers hors site), les trois pages de l'audit Copilot (`index.html` et `parcours-revision.html`
+zooment sur iPhone — P1 ; `competences.html` sans « Effacer », noir sur noir au papier ; `tableau-de-bord-qualite.html`
+nomme les règles), le témoin `__infobulleComp` de la n°388 lu comme un verrou (120 pages, comme `__horsLigne384` la
+semaine passée), quatre synthèses réseaux en retard sur `mode_mission/poser.py`. **Chantiers proposés, dans l'ordre** :
+1. les trois pages Copilot aux gabarits (16 px, Effacer, palette papier, exemption du tableau de bord) ; 2. les maquettes
+déclarées (ou `lang`, licence, 16 px) ; 3. trois lignes d'outil (`__infobulleComp`, la planche écartée de `regle4`, le
+`?type=qcm`) et la règle « un témoin `window.__…` s'inscrit le jour même » ; 4. deux commandes (`poser.py`,
+`animer_flux.py`) ; 5. ce que le 10/12 avait laissé « à la session FAST » et que personne n'a repris (n°300 sur trois
+pages, liens pâles, Book Train svg n°15, note de Toulouse, n°54 de 3e_C6.2) ; 6. les petits neufs. **Veille** : deux
+idées installées, réécrites de zéro et fusionnées (#1281 : `controle_lisibilite_dys.mjs` — 397 phrases en italique dans
+57 pages, dont 188 « ce que tu dois voir » des TP CAO — et deux ⚠ dans `controle_schemas.mjs`) ; rien de tiers n'attend
+un « oui ». **Reste à Pascal** : l'heure ou le jour de la tâche du dimanche ; la n°300 contre les menus dans une case
+de schéma (appliquer la décision du 10/12, ou l'amender) ; le gabarit des TP CAO (👁 et le romain) ; la couleur nommée
+seule dans 94 consignes (mesurer ?).
+
+**Vérifié** : tout ce que le rapport nomme dans « Ce qui a tourné » (règle n°299) ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier`. **Non exécuté** : les bancs des lots ; un lecteur d'écran ; la mesure en classe.
+
+**Touché (n°302)** : `docs/audits/RAPPORT_AUDIT_2026-12-18.md`, ce journal. Aucune page élève, aucun numéro de règle.
