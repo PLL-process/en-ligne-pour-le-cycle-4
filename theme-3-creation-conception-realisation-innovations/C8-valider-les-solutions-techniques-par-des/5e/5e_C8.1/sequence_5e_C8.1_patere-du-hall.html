@@ -2633,7 +2633,7 @@ body.ms details.epingle{display:none!important}
     12 kg ?</legend>
   <div class="qcm-option"><input type="radio" name="a1q1" id="a1q1__4" value="1,18 MPa" data-pourquoi="Relis la place de la virgule dans le nombre affiché par le simulateur."><label for="a1q1__4">1,18 MPa (mégapascals)</label></div>
   <div class="qcm-option"><input type="radio" name="a1q1" id="a1q1__3" value="12 MPa" data-pourquoi="Relis le nombre exact affiché, avec sa décimale."><label for="a1q1__3">12 MPa (mégapascals)</label></div>
-  <div class="qcm-option"><input type="radio" name="a1q1" id="a1q1__2" value="140 MPa" data-pourquoi="140 MPa, c'est la limite élastique de l'aluminium, pas la contrainte qu'il subit."><label for="a1q1__2">140 MPa (mégapascals)</label></div>
+  <div class="qcm-option"><input type="radio" name="a1q1" id="a1q1__2" value="140 MPa" data-pourquoi="140 MPa, c'est la limite élastique de l'aluminium, pas la contrainte qu'il subit. Repère la contrainte que subit le bras, pas la limite du matériau."><label for="a1q1__2">140 MPa (mégapascals)</label></div>
   <div class="qcm-option"><input type="radio" name="a1q1" id="a1q1__1" value="11,8 MPa"><label for="a1q1__1">11,8 MPa (mégapascals)</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a1q2" data-melange="1">
@@ -2641,12 +2641,12 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__3" value="augmente beaucoup" data-pourquoi="Regarde la ligne « contrainte » avant et après : le nombre est-il différent ?"><label for="a1q2__3">augmente beaucoup</label></div>
   <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__1" value="ne change pas"><label for="a1q2__1">ne change pas</label></div>
   <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__2" value="diminue beaucoup" data-pourquoi="Regarde la ligne « contrainte » avant et après : le nombre est-il différent ?"><label for="a1q2__2">diminue beaucoup</label></div>
-  <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__4" value="devient nulle" data-pourquoi="Le sac pèse toujours 12 kg : le bras subit toujours une contrainte."><label for="a1q2__4">devient nulle</label></div>
+  <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__4" value="devient nulle" data-pourquoi="Le sac pèse toujours 12 kg : le bras subit toujours une contrainte. Relis le poids du sac et cherche si le bras le porte encore."><label for="a1q2__4">devient nulle</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a1q3" data-melange="1">
   <legend>3. Pourquoi ?</legend>
-  <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__4" value="l&#x27;acier est plus lourd, et son poids compense la charge du sac" data-pourquoi="Le poids du crochet n'entre pas dans le calcul : à peine 1 % d'un sac."><label for="a1q3__4">l'acier est plus lourd, et son poids compense la charge du sac</label></div>
-  <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__2" value="l&#x27;acier est plus solide, donc il subit moins de contrainte que l&#x27;alu" data-pourquoi="Plus solide veut dire qu'il supporte plus, pas qu'il subit moins : la contrainte ne parle pas du matériau."><label for="a1q3__2">l'acier est plus solide, donc il subit moins de contrainte que l'alu</label></div>
+  <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__4" value="l&#x27;acier est plus lourd, et son poids compense la charge du sac" data-pourquoi="Le poids du crochet n'entre pas dans le calcul : à peine 1 % d'un sac. Compare le poids du crochet à celui du sac."><label for="a1q3__4">l'acier est plus lourd, et son poids compense la charge du sac</label></div>
+  <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__2" value="l&#x27;acier est plus solide, donc il subit moins de contrainte que l&#x27;alu" data-pourquoi="Plus solide veut dire qu'il supporte plus, pas qu'il subit moins : la contrainte ne parle pas du matériau. Distingue ce que supporte un matériau de ce que subit la pièce."><label for="a1q3__2">l'acier est plus solide, donc il subit moins de contrainte que l'alu</label></div>
   <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__1" value="la contrainte ne dépend que de la charge et de la forme du bras"><label for="a1q3__1">la contrainte ne dépend que de la charge et de la forme du bras</label></div>
   <div class="qcm-option"><input type="radio" name="a1q3" id="a1q3__3" value="le simulateur garde en mémoire le calcul précédent, sans le refaire" data-pourquoi="Le simulateur recalcule à chaque clic : relis les trois nombres de la formule."><label for="a1q3__3">le simulateur garde en mémoire le calcul précédent, sans le refaire</label></div>
 </fieldset>
@@ -2685,25 +2685,25 @@ body.ms details.epingle{display:none!important}
     seul ; il ne se remplit que si tu le fais.</p>
     <fieldset class="qcm-groupe" id="a2q1">
   <legend>1. Combien de matériaux sont retenus (coefficient ≥ 3) ?</legend>
-  <div class="qcm-option"><input type="radio" name="a2q1" id="a2q1__1" value="5" data-pourquoi="Un matériau a un coefficient sous 3 : il est écarté."><label for="a2q1__1">5</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q1" id="a2q1__1" value="5" data-pourquoi="Un matériau a un coefficient sous 3 : il est écarté. Compare le coefficient de chaque matériau à 3 et compte ceux qui passent."><label for="a2q1__1">5</label></div>
   <div class="qcm-option"><input type="radio" name="a2q1" id="a2q1__2" value="4"><label for="a2q1__2">4</label></div>
   <div class="qcm-option"><input type="radio" name="a2q1" id="a2q1__3" value="3" data-pourquoi="Compte les coefficients d'au moins 3 dans le tableau."><label for="a2q1__3">3</label></div>
   <div class="qcm-option"><input type="radio" name="a2q1" id="a2q1__4" value="2" data-pourquoi="Compte les coefficients d'au moins 3 dans le tableau."><label for="a2q1__4">2</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a2q2" data-melange="1">
   <legend>2. Lequel est écarté ?</legend>
-  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__4" value="Aluminium" data-pourquoi="L'aluminium a un coefficient de 11,9 : il est retenu."><label for="a2q2__4">Aluminium</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__4" value="Aluminium" data-pourquoi="L'aluminium a un coefficient de 11,9 : il est retenu. Compare son coefficient à ceux des autres matériaux du tableau."><label for="a2q2__4">Aluminium</label></div>
   <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__1" value="Bois (pin)"><label for="a2q2__1">Bois (pin)</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__2" value="PLA imprimé en 3D" data-pourquoi="Le PLA a un coefficient de 3,8 : il passe, de peu."><label for="a2q2__2">PLA imprimé en 3D</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__5" value="Acier doux" data-pourquoi="L'acier doux a le plus grand coefficient : 20."><label for="a2q2__5">Acier doux</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__3" value="PVC rigide" data-pourquoi="Le PVC a un coefficient de 3,8 : il passe, de peu."><label for="a2q2__3">PVC rigide</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__2" value="PLA imprimé en 3D" data-pourquoi="Le PLA a un coefficient de 3,8 : il passe, de peu. Compare son coefficient à ceux des autres matériaux du tableau."><label for="a2q2__2">PLA imprimé en 3D</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__5" value="Acier doux" data-pourquoi="L'acier doux a le plus grand coefficient : 20. Compare son coefficient à ceux des autres matériaux du tableau."><label for="a2q2__5">Acier doux</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__3" value="PVC rigide" data-pourquoi="Le PVC a un coefficient de 3,8 : il passe, de peu. Compare son coefficient à ceux des autres matériaux du tableau."><label for="a2q2__3">PVC rigide</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a2q3">
   <legend>3. Quel est son coefficient de sécurité ?</legend>
   <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__1" value="2,1"><label for="a2q3__1">2,1</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__2" value="3,8" data-pourquoi="3,8, c'est le coefficient du PLA et du PVC."><label for="a2q3__2">3,8</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__3" value="11,9" data-pourquoi="11,9, c'est celui de l'aluminium."><label for="a2q3__3">11,9</label></div>
-  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__4" value="20,0" data-pourquoi="20, c'est celui de l'acier doux."><label for="a2q3__4">20,0</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__2" value="3,8" data-pourquoi="3,8, c'est le coefficient du PLA et du PVC. Repère de quels matériaux vient cette valeur, puis cherche celui de la question."><label for="a2q3__2">3,8</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__3" value="11,9" data-pourquoi="11,9, c'est celui de l'aluminium. Repère de quel matériau vient cette valeur, puis cherche celui de la question."><label for="a2q3__3">11,9</label></div>
+  <div class="qcm-option"><input type="radio" name="a2q3" id="a2q3__4" value="20,0" data-pourquoi="20, c'est celui de l'acier doux. Repère de quel matériau vient cette valeur, puis cherche celui de la question."><label for="a2q3__4">20,0</label></div>
 </fieldset>
     <button class="btn" data-check="2">Vérifier l'activité 2</button>
     <p class="feedback" id="fb2"></p>
@@ -2771,25 +2771,25 @@ body.ms details.epingle{display:none!important}
     <h4 aria-level="3">Compare, puis réponds</h4>
     <fieldset class="qcm-groupe" id="a3q1" data-melange="1">
   <legend>1. D'après le banc, le bois aurait-il été retenu ?</legend>
-  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__2" value="non, il casse trop tôt pour le poids d&#x27;un sac trempé" data-pourquoi="Au banc, le bois a tenu 41 kg : plus de trois fois le sac."><label for="a3q1__2">non, il casse trop tôt pour le poids d'un sac trempé</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__3" value="oui, mais seulement s&#x27;il est verni contre l&#x27;humidité" data-pourquoi="Le banc ne parle pas de vernis : il donne une charge de rupture."><label for="a3q1__3">oui, mais seulement s'il est verni contre l'humidité</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__2" value="non, il casse trop tôt pour le poids d&#x27;un sac trempé" data-pourquoi="Au banc, le bois a tenu 41 kg : plus de trois fois le sac. Compare les 41 kg du banc au poids du sac, en divisant."><label for="a3q1__2">non, il casse trop tôt pour le poids d'un sac trempé</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__3" value="oui, mais seulement s&#x27;il est verni contre l&#x27;humidité" data-pourquoi="Le banc ne parle pas de vernis : il donne une charge de rupture. Cherche si le vernis figure parmi les données du banc."><label for="a3q1__3">oui, mais seulement s'il est verni contre l'humidité</label></div>
   <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__1" value="oui, son coefficient sur la rupture vaut 3,4"><label for="a3q1__1">oui, son coefficient sur la rupture vaut 3,4</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__4" value="on ne peut pas savoir avec ces chiffres-là, il en manque" data-pourquoi="Les chiffres suffisent : 41 kg ÷ 12 kg, c'est plus que 3."><label for="a3q1__4">on ne peut pas savoir avec ces chiffres-là, il en manque</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q1" id="a3q1__4" value="on ne peut pas savoir avec ces chiffres-là, il en manque" data-pourquoi="Les chiffres suffisent : 41 kg ÷ 12 kg, c'est plus que 3. Calcule 41 kg divisés par 12 kg et compare à 3."><label for="a3q1__4">on ne peut pas savoir avec ces chiffres-là, il en manque</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a3q2" data-melange="1">
   <legend>2. Pourquoi les deux instruments ne concluent-ils pas pareil sur le bois ?</legend>
   <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__1" value="ils ne mesurent pas la même chose : le banc mesure la rupture, la simulation la déformation permanente"><label for="a3q2__1">ils ne mesurent pas la même chose : le banc mesure la rupture, la simulation la déformation permanente</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__3" value="la simulation est plus sévère parce qu&#x27;elle est théorique : elle ajoute une marge de prudence pour le bois" data-pourquoi="Les deux sont justes : ils ne répondent pas à la même question."><label for="a3q2__3">la simulation est plus sévère parce qu'elle est théorique : elle ajoute une marge de prudence pour le bois</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__4" value="le bois a changé entre les deux essais : il a séché, et un bois sec casse plus facilement" data-pourquoi="Le même bois : c'est la question posée qui change, casser ou rester tordu."><label for="a3q2__4">le bois a changé entre les deux essais : il a séché, et un bois sec casse plus facilement</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__2" value="le banc s&#x27;est trompé : les relevés étaient mal faits, la charge a été lue trop tôt sur la balance" data-pourquoi="Le banc ne s'est pas trompé : il mesure quand ça casse, pas quand ça reste tordu."><label for="a3q2__2">le banc s'est trompé : les relevés étaient mal faits, la charge a été lue trop tôt sur la balance</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__3" value="la simulation est plus sévère parce qu&#x27;elle est théorique : elle ajoute une marge de prudence pour le bois" data-pourquoi="Les deux sont justes : ils ne répondent pas à la même question. Cherche la question à laquelle répond chacun des deux essais."><label for="a3q2__3">la simulation est plus sévère parce qu'elle est théorique : elle ajoute une marge de prudence pour le bois</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__4" value="le bois a changé entre les deux essais : il a séché, et un bois sec casse plus facilement" data-pourquoi="Le même bois : c'est la question posée qui change, casser ou rester tordu. Compare la question posée dans chaque essai, casser ou rester tordu."><label for="a3q2__4">le bois a changé entre les deux essais : il a séché, et un bois sec casse plus facilement</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q2" id="a3q2__2" value="le banc s&#x27;est trompé : les relevés étaient mal faits, la charge a été lue trop tôt sur la balance" data-pourquoi="Le banc ne s'est pas trompé : il mesure quand ça casse, pas quand ça reste tordu. Cherche ce que mesure le banc, une rupture ou une déformation."><label for="a3q2__2">le banc s'est trompé : les relevés étaient mal faits, la charge a été lue trop tôt sur la balance</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a3q3" data-melange="1">
   <legend>3. Au banc, le PVC (53 kg) a battu le PLA
     (51 kg). Que dit la simulation de ces deux-là ?</legend>
   <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__2" value="le PVC est meilleur, la simulation le confirme : sa contrainte reste la plus basse des deux" data-pourquoi="La contrainte est la même pour les cinq : relis leurs limites élastiques."><label for="a3q3__2">le PVC est meilleur, la simulation le confirme : sa contrainte reste la plus basse des deux</label></div>
   <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__1" value="leur limite élastique est la même (45 MPa) : le classement du banc ne prouve rien entre eux"><label for="a3q3__1">leur limite élastique est la même (45 mégapascals) : le classement du banc ne prouve rien entre eux</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__4" value="la simulation ne sait pas comparer deux plastiques, elle ne connaît que les métaux et le bois" data-pourquoi="Elle les compare : leurs limites élastiques sont égales."><label for="a3q3__4">la simulation ne sait pas comparer deux plastiques, elle ne connaît que les métaux et le bois</label></div>
-  <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__3" value="le PLA est meilleur, la simulation inverse le classement parce qu&#x27;il est imprimé en 3D" data-pourquoi="La simulation ne classe pas l'un devant l'autre : 45 MPa pour les deux."><label for="a3q3__3">le PLA est meilleur, la simulation inverse le classement parce qu'il est imprimé en 3D</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__4" value="la simulation ne sait pas comparer deux plastiques, elle ne connaît que les métaux et le bois" data-pourquoi="Elle les compare : leurs limites élastiques sont égales. Compare les limites élastiques des deux plastiques."><label for="a3q3__4">la simulation ne sait pas comparer deux plastiques, elle ne connaît que les métaux et le bois</label></div>
+  <div class="qcm-option"><input type="radio" name="a3q3" id="a3q3__3" value="le PLA est meilleur, la simulation inverse le classement parce qu&#x27;il est imprimé en 3D" data-pourquoi="La simulation ne classe pas l'un devant l'autre : 45 MPa pour les deux. Compare les 45 MPa des deux plastiques."><label for="a3q3__3">le PLA est meilleur, la simulation inverse le classement parce qu'il est imprimé en 3D</label></div>
 </fieldset>
     <button class="btn" data-check="3">Vérifier l'activité 3</button>
     <p class="feedback" id="fb3"></p>
@@ -2830,33 +2830,33 @@ body.ms details.epingle{display:none!important}
     <h4 aria-level="3">Décide</h4>
     <fieldset class="qcm-groupe" id="a4q1" data-melange="1">
   <legend>1. Quel est le moins cher des retenus ?</legend>
-  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__4" value="Acier doux" data-pourquoi="L'acier doux coûte 220 € : c'est le plus cher."><label for="a4q1__4">Acier doux</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__2" value="PVC rigide" data-pourquoi="Le PVC coûte 84 € : un autre est moins cher."><label for="a4q1__2">PVC rigide</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__4" value="Acier doux" data-pourquoi="L'acier doux coûte 220 € : c'est le plus cher. Compare son prix à ceux des autres matériaux dans le tableau."><label for="a4q1__4">Acier doux</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__2" value="PVC rigide" data-pourquoi="Le PVC coûte 84 € : un autre est moins cher. Compare son prix à ceux des autres matériaux dans le tableau."><label for="a4q1__2">PVC rigide</label></div>
   <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__1" value="PLA imprimé en 3D"><label for="a4q1__1">PLA imprimé en 3D</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__3" value="Aluminium" data-pourquoi="L'aluminium coûte 192 €."><label for="a4q1__3">Aluminium</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q1" id="a4q1__3" value="Aluminium" data-pourquoi="L'aluminium coûte 192 €. Compare son prix à ceux des autres matériaux dans le tableau."><label for="a4q1__3">Aluminium</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a4q2" data-melange="1">
   <legend>2. Combien d'heures d'atelier demanderait-il pour les
     40 patères ?</legend>
   <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__1" value="6,7 h" data-pourquoi="6,7 h, c'est le PVC : relis la ligne du moins cher des retenus."><label for="a4q2__1">6,7 h</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__3" value="24,0 h" data-pourquoi="24, c'est son prix en euros, pas ses heures."><label for="a4q2__3">24,0 h</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__3" value="24,0 h" data-pourquoi="24, c'est son prix en euros, pas ses heures. Repère l'unité de cette valeur dans le tableau."><label for="a4q2__3">24,0 h</label></div>
   <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__4" value="30,0 h"><label for="a4q2__4">30,0 h</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__2" value="10,0 h" data-pourquoi="10 h, c'est l'aluminium ou l'acier."><label for="a4q2__2">10,0 h</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q2" id="a4q2__2" value="10,0 h" data-pourquoi="10 h, c'est l'aluminium ou l'acier. Repère le matériau qui demande 10 h dans le tableau."><label for="a4q2__2">10,0 h</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a4q3" data-melange="1">
   <legend>3. Quel matériau tient à la fois le coefficient, le délai et
     l'humidité ?</legend>
-  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__5" value="Acier doux" data-pourquoi="L'acier doux rouillerait dans un hall où entre la pluie."><label for="a4q3__5">Acier doux</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__2" value="PLA imprimé en 3D" data-pourquoi="Le PLA demande 30 h d'atelier pour 8 disponibles."><label for="a4q3__2">PLA imprimé en 3D</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__1" value="Bois (pin)" data-pourquoi="Le bois est écarté : son coefficient vaut 2,1."><label for="a4q3__1">Bois (pin)</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__5" value="Acier doux" data-pourquoi="L'acier doux rouillerait dans un hall où entre la pluie. Relis les conditions du hall et compare avec la tenue de l'acier."><label for="a4q3__5">Acier doux</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__2" value="PLA imprimé en 3D" data-pourquoi="Le PLA demande 30 h d'atelier pour 8 disponibles. Compare les heures du PLA aux 8 heures disponibles."><label for="a4q3__2">PLA imprimé en 3D</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__1" value="Bois (pin)" data-pourquoi="Le bois est écarté : son coefficient vaut 2,1. Compare son coefficient à la valeur minimale."><label for="a4q3__1">Bois (pin)</label></div>
   <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__3" value="PVC rigide"><label for="a4q3__3">PVC rigide</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__4" value="Aluminium" data-pourquoi="L'aluminium demande 10 h d'atelier pour 8 disponibles."><label for="a4q3__4">Aluminium</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q3" id="a4q3__4" value="Aluminium" data-pourquoi="L'aluminium demande 10 h d'atelier pour 8 disponibles. Compare ses heures d'atelier aux 8 heures disponibles."><label for="a4q3__4">Aluminium</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a4q4" data-melange="1">
   <legend>4. Quelle réserve écris-tu dans l'avis ?</legend>
-  <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__3" value="le PVC risque de rouiller dans un hall humide : il faudra le repeindre chaque année" data-pourquoi="Le PVC est un plastique : il ne rouille pas."><label for="a4q4__3">le PVC risque de rouiller dans un hall humide : il faudra le repeindre chaque année</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__3" value="le PVC risque de rouiller dans un hall humide : il faudra le repeindre chaque année" data-pourquoi="Le PVC est un plastique : il ne rouille pas. Cherche si un plastique rouille."><label for="a4q4__3">le PVC risque de rouiller dans un hall humide : il faudra le repeindre chaque année</label></div>
   <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__2" value="aucune réserve : le PVC est parfait partout, au soleil comme à l&#x27;humidité du hall" data-pourquoi="Relis sa ligne : quelque chose l'abîme au fil des années, dehors."><label for="a4q4__2">aucune réserve : le PVC est parfait partout, au soleil comme à l'humidité du hall</label></div>
-  <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__4" value="le PVC ramollit vers 55 °C dans un hall couvert, il faut l&#x27;éloigner des fenêtres" data-pourquoi="Ramollir vers 55 °C, c'est le PLA, pas le PVC."><label for="a4q4__4">le PVC ramollit vers 55 °C dans un hall couvert, il faut l'éloigner des fenêtres</label></div>
+  <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__4" value="le PVC ramollit vers 55 °C dans un hall couvert, il faut l&#x27;éloigner des fenêtres" data-pourquoi="Ramollir vers 55 °C, c'est le PLA, pas le PVC. Repère le matériau qui ramollit vers 55 °C."><label for="a4q4__4">le PVC ramollit vers 55 °C dans un hall couvert, il faut l'éloigner des fenêtres</label></div>
   <div class="qcm-option"><input type="radio" name="a4q4" id="a4q4__1" value="le PVC devient cassant sous les UV : cette patère ne conviendrait pas en extérieur"><label for="a4q4__1">le PVC devient cassant sous les UV : cette patère ne conviendrait pas en extérieur</label></div>
 </fieldset>
     <button class="btn" data-check="4">Vérifier l'activité 4</button>
@@ -2887,18 +2887,18 @@ body.ms details.epingle{display:none!important}
   <div class="exo">
     <fieldset class="qcm-groupe" id="a5q1" data-melange="1">
   <legend>1. Sans calculer, que sera la contrainte dans le bras ?</legend>
-  <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__2" value="la même : c&#x27;est toujours de la flexion, et la forme du bras ne change pas" data-pourquoi="La formule contient la charge et la longueur : les deux augmentent."><label for="a5q1__2">la même : c'est toujours de la flexion, et la forme du bras ne change pas</label></div>
+  <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__2" value="la même : c&#x27;est toujours de la flexion, et la forme du bras ne change pas" data-pourquoi="La formule contient la charge et la longueur : les deux augmentent. Reprends la formule et vérifie ce qui augmente quand on passe à l'étagère."><label for="a5q1__2">la même : c'est toujours de la flexion, et la forme du bras ne change pas</label></div>
   <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__4" value="impossible à dire sans connaître le matériau de l&#x27;étagère et sa limite" data-pourquoi="La contrainte ne dépend pas du matériau : relis la formule."><label for="a5q1__4">impossible à dire sans connaître le matériau de l'étagère et sa limite</label></div>
-  <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__3" value="plus petite : une étagère est plus solide qu&#x27;un crochet, elle a deux appuis" data-pourquoi="Même principe, bras plus long, charge plus lourde : la contrainte grandit."><label for="a5q1__3">plus petite : une étagère est plus solide qu'un crochet, elle a deux appuis</label></div>
+  <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__3" value="plus petite : une étagère est plus solide qu&#x27;un crochet, elle a deux appuis" data-pourquoi="Même principe, bras plus long, charge plus lourde : la contrainte grandit. Compare la longueur du bras et la charge de l'étagère à celles du crochet."><label for="a5q1__3">plus petite : une étagère est plus solide qu'un crochet, elle a deux appuis</label></div>
   <div class="qcm-option"><input type="radio" name="a5q1" id="a5q1__1" value="beaucoup plus grande : le bras est plus long ET la charge plus lourde"><label for="a5q1__1">beaucoup plus grande : le bras est plus long ET la charge plus lourde</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a5q2" data-melange="1">
   <legend>2. Quand tu changes de matériau dans le simulateur, laquelle de ces
     quatre grandeurs change ?</legend>
   <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__1" value="la limite élastique"><label for="a5q2__1">la limite élastique</label></div>
-  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__2" value="la contrainte" data-pourquoi="Tu l'as vu à l'activité 1 : la contrainte ne bouge pas."><label for="a5q2__2">la contrainte</label></div>
-  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__3" value="la charge" data-pourquoi="La charge, c'est toi qui la règles : le matériau ne la change pas."><label for="a5q2__3">la charge</label></div>
-  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__4" value="la longueur du bras" data-pourquoi="La longueur du bras ne dépend pas du matériau."><label for="a5q2__4">la longueur du bras</label></div>
+  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__2" value="la contrainte" data-pourquoi="Tu l'as vu à l'activité 1 : la contrainte ne bouge pas. Relis l'activité 1 et cherche si la contrainte dépend du matériau."><label for="a5q2__2">la contrainte</label></div>
+  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__3" value="la charge" data-pourquoi="La charge, c'est toi qui la règles : le matériau ne la change pas. Cherche qui règle la charge, le matériau ou toi."><label for="a5q2__3">la charge</label></div>
+  <div class="qcm-option"><input type="radio" name="a5q2" id="a5q2__4" value="la longueur du bras" data-pourquoi="La longueur du bras ne dépend pas du matériau. Cherche de quoi dépend la longueur du bras."><label for="a5q2__4">la longueur du bras</label></div>
 </fieldset>
     <button class="btn" data-check="5">Vérifier le réinvestissement</button>
     <p class="feedback" id="fb5"></p>
