@@ -64,8 +64,8 @@ with sync_playwright() as p:
     pg.evaluate("() => { const o = document.querySelector('.seance-tab[data-panel=\"s6\"]'); if (o) o.click(); }")
     pg.wait_for_timeout(500)
     e = pg.evaluate(ETAT)
-    t("les « Erreurs fréquentes » sont toutes dans un volet titré, fermé à l'ouverture (7)",
-      e["erreurs"] == 7 and e["dansVolet"] == 7 and e["volets"] == 7 and e["fermes"] == 7 and e["titres"] == 7, str(e)[:300])
+    t("les « Erreurs fréquentes » sont toutes dans un volet titré, fermé à l'ouverture (8 depuis l'activité 6 bis, 19/12/2026)",
+      e["erreurs"] == 8 and e["dansVolet"] == 8 and e["volets"] == 8 and e["fermes"] == 8 and e["titres"] == 8, str(e)[:300])
     t("la synthèse de la clôture : titre visible, contenu dans un volet fermé (5 notions et le lexique anglais)",
       e["synthese"] == 6, str(e["synthese"]))
     t("le positionnement reste visible à la séance 6 : huit groupes (n°306)",

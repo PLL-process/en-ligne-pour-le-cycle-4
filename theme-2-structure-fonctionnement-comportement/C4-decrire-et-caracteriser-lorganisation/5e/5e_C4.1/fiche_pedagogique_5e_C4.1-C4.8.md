@@ -55,7 +55,7 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 | S2 | Projeter l'animation des deux chaînes et faire voter la prédiction de l'étape 4 à main levée ; circuler sur l'act. 2. | La chaîne d'énergie complétée, avec la nature de l'énergie à chaque étape. |
 | S3 | Faire la démonstration du simulateur puis exiger les trois situations réellement observées (jour / nuit / nuit + passage — le verrou le vérifie) ; circuler sur l'act. 3. | La chaîne d'information et la règle de décision (« si nuit ET passage : pleine puissance »). |
 | S4 | Cadrer les descripteurs ; faire lire la table des 6 lampadaires POUR AGIR (lequel dépanner en premier, pourquoi). | Le tableau descripteurs / types / formats des lampadaires de la mairie. |
-| S5 | Animer le jeu du courrier débranché : distribuer les enveloppes, provoquer le doublon et l'enveloppe sans nom ; circuler sur l'act. 5. | Le schéma du réseau local en étoile et la règle d'identification des terminaux. |
+| S5 | Animer le jeu du courrier débranché : distribuer les enveloppes, provoquer le doublon et l'enveloppe sans nom ; circuler sur l'act. 5 ; act. 6 bis (12 min) : lire, vérifier et choisir une adresse IP sur la capture, puis `ping` dans Packet Tracer (version 🅰) ou Filius (Bonus). | Le schéma du réseau local en étoile et la règle d'identification des terminaux. |
 | S6 | Accompagner le FAST (act. 7) ; laisser le réinvestissement sonnette SANS modèle et observer ; animer la synthèse, le bilan, lancer le QCM. | Le FAST complété et les deux chaînes de la sonnette connectée (transfert). |
 
 ## Outils, versions, sécurité
