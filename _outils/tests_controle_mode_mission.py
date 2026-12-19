@@ -81,6 +81,11 @@ def main():
     r, t = jouer({"theme-1/x/vittascience_x.html": page('<meta http-equiv="refresh" content="0;url=sequence_a.html">'),
                   "theme-1/x/sequence_a.html": page(QUESTION, BLOC)})
     cas("une page de renvoi (meta refresh) : hors mission, comptée", r == 0 and "1 page de renvoi" in t)
+    r, t = jouer({"theme-1/x/smart-city-lab-evaluation.html": page(QUESTION), "theme-1/x/evaluation_blocs.html": page(QUESTION),
+                  "theme-1/x/sequence_a.html": page(QUESTION, BLOC)})
+    cas("un sujet d'évaluation à imprimer : hors mission, compté (19/12/2026)", r == 0 and "2 sujet d'évaluation à imprimer" in t)
+    r, t = jouer({"theme-1/x/atelier_autoevaluation.html": page(QUESTION)})
+    cas("… mais « evaluation » au milieu d'un autre mot n'est pas une dispense : M1", r == 1 and "M1" in t)
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
         r = c.main([os.path.dirname(os.path.dirname(os.path.abspath(__file__)))])
