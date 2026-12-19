@@ -45634,3 +45634,33 @@ varié et longueurs équilibrées ; 0 validation sans lire.
 **Non exécuté** : le ping dans Packet Tracer sur ce fichier (la réponse « Reply from » est celle d'un réseau câblé dont
 l'adresse existe ; à revérifier en classe) ; l'écoute de la prise. **Touché (n°302)** : thème 2 (5e_C4.1 : séquence,
 voix, bancs, fiche, matrice, synthèse professeur) ; ce journal.
+
+## 2026-12-19 — Jardin connecté 4e_C4.1, séance 3 : l'activité 4 bis « Même rue ou pas ? », l'adresse IP sur et sans Packet Tracer (Claude, branche `fable/theme-2/jardin-adresses-ip`)
+
+Pascal, 19 h 39, après l'activité 6 bis du lampadaire (5e) : « Fais la même chose pour les séquences de 4e et 3e ». En
+4e, l'activité 4 travaillait déjà l'IP fixe, le DHCP, le conflit et la passerelle ; ce qui manquait, c'est la structure
+de l'adresse (le masque qui la coupe en deux) et la lecture de la fiche réseau d'un appareil. La 4e reprend donc la 5e
+(lire, choisir, tester une adresse) un cran plus loin.
+
+**Fait.** Une activité « 4 bis — Même rue ou pas ? Lire la fiche réseau d'un appareil » (10 min), après le dépannage :
+un encadré (avec 255.255.255.0, les trois premiers nombres = la rue, le dernier = l'appareil ; rue différente = la
+passerelle), la fiche réseau de Tablette-Classe sous les yeux (adresse, masque, passerelle, et les adresses des autres
+appareils, celles de la capture de l'activité 4), six questions — la ligne de la passerelle, la partie réseau de
+192.168.1.23, l'adresse hors du réseau, l'effet d'une carte réglée en 192.168.2.60, et deux pings prédits puis vérifiés
+dans Packet Tracer (`ipconfig`, `ping 192.168.1.50`, `ping 192.168.1.77`, pas à pas dans un volet) ; aides à deux
+niveaux, correction exhaustive aérée, à retenir, pièges, critère 6/6.
+
+**Décisions prises sur la carte blanche du 05/12/2026.** 1. L'activité 4 passe de 45 à 40 min pour que la séance 3
+tienne : 40 + 10 + 5 (billet de sortie) = 55 min (repère n°23). 2. Pas de bouton 🔊 : la page n'a encore aucune voix
+(séquence « voix à faire » au suivi de la clé n°378) ; une voix seule ferait exception, elle viendra avec la passe. 3. La
+fiche réseau est un tableau de la page, pas un écran de Packet Tracer reconstitué (n°308, n°389) : le volet dit de la
+retrouver avec `ipconfig` dans le logiciel, et que le dernier nombre de la tablette peut changer (DHCP).
+
+**Vérifié** : `tests_4e_C4.1-C4.9.mjs` 75/75 (test 4 : 7 vérificateurs, ≥ 36 champs), `tests_regle_311_4e_C4.1.mjs`
+34/34, `eleve_qui_ne_lit_pas.py` (0 validation sans lire), `audit_aeration.py --strict`, `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `controle_medias.py`, `controle_liens.py`, `controle_reseau_packet_tracer.py` ;
+`mesurer_temps_seances.py` 227 → 232 min (+5 : il comptait déjà deux fois le quart d'heure du cahier des charges) ;
+rendu Chromium à 390 et 1 280 px : 0/6 puis 6/6 validé, aucun défilement de côté, 0 erreur JS.
+**Non exécuté** : les deux pings dans le `.pkt` (réponses attendues : « Reply from » pour une adresse portée,
+« Request timed out » pour une adresse que personne ne porte ; à revérifier en classe). **Touché (n°302)** : thème 2
+(4e_C4.1 : séquence, banc, fiche, matrice, synthèse professeur) ; ce journal.

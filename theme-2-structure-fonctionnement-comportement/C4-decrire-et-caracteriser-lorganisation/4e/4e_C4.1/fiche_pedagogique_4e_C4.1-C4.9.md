@@ -18,7 +18,7 @@
 | Domaines du socle | D1.3, D2, D3, D4, D5 (déclarés en tête de séquence) |
 | CRCN | 1.3 (traiter des données : table structurée, filtres) · 3.4 (programmer — amorce, par le comportement de la carte) · 5.1 (résoudre un problème technique : les trois pannes réseau) |
 | Objet-fil | Le jardin pédagogique du collège, à Brooklyn (New York). Suite du lampadaire intelligent de 5ᵉ, préparation de la station d'alerte de 3ᵉ |
-| Durée annoncée | 4 séances de 55 min (220 min) · **209 min écrites dans la page** : S1 49 (billet d'entrée 4 + act. 1), S2 55, S3 50 (act. 4 + billet de sortie 5), S4 55. `_outils/mesurer_temps_seances.py` en lit 224 : il compte deux fois le quart d'heure du cahier des charges, compris dans les 55 min de l'activité 5 |
+| Durée annoncée | 4 séances de 55 min (220 min) · **214 min écrites dans la page** : S1 49 (billet d'entrée 4 + act. 1), S2 55, S3 55 (act. 4 en 40 min + act. 4 bis « adresse IP » en 10 min + billet de sortie 5), S4 55. `_outils/mesurer_temps_seances.py` en lit 232 : il compte deux fois le quart d'heure du cahier des charges, compris dans les 55 min de l'activité 5 |
 | Version | 🅰 réel / 🅱 simulation intégrée / 🅲 documents imprimés — déclarées en tête |
 
 ## Sous-compétences
@@ -30,7 +30,7 @@
 | 4e_C4.4 | Constituants de la chaîne d'information | Act. 2 | 20 min | 4 associations |
 | 4e_C4.5 | Transformation d'une donnée téléversée | Act. 3 | 35 min | exploration 3 bacs |
 | 4e_C4.6 | Structure de la table qui range la donnée | Act. 3 | (idem) | 6 réponses |
-| 4e_C4.7 | Adresse IP fixe sur un réseau local | Act. 4 | 45 min | 3 pannes résolues |
+| 4e_C4.7 | Adresse IP fixe sur un réseau local ; partie réseau / partie appareil (masque), passerelle | Act. 4 · Act. 4 bis | 40 min + 10 min | 3 pannes résolues · 6 réponses |
 | 4e_C4.8 | Résoudre un problème de communication | Act. 4 | (idem) | 4 réponses |
 | 4e_C4.9 | Compléter une simulation fournie | Act. 4 | (idem) | simulateur intégré |
 | 4e_C4.3 | Forme d'une pièce → procédé de réalisation | Act. 5 | 55 min, dont 15 pour le rappel du cahier des charges | 4 diagnostics + 2 justifications |
@@ -89,7 +89,7 @@ brute (612) devient donnée utile (60 %) et **horodatée**. Pièges : confondre 
 l'horodatage ; croire qu'une ligne = un bac.
 Critère : 3 bacs explorés (3/3) et 6 / 6.
 
-**S3 — Le réseau du jardin et ses adresses (C4.7 · C4.8 · C4.9) · act. 4, 45 min, puis le billet de sortie, 5 min.**
+**S3 — Le réseau du jardin et ses adresses (C4.7 · C4.8 · C4.9) · act. 4, 40 min, act. 4 bis « Même rue ou pas ? » (adresse IP, masque, passerelle, ping prédit puis vérifié dans Packet Tracer), 10 min, puis le billet de sortie, 5 min.**
 Question directrice : pourquoi la carte a-t-elle une adresse FIXE, et que faire quand ça ne
 communique plus ? Simulateur de dépannage intégré, **trois pannes** : conflit, passerelle, portée.
 Pour chacune, l'élève désigne la cause, puis choisit la remise en service. Il ajoute ensuite la carte

@@ -121,7 +121,7 @@ const ATT = await p.evaluate(() => {
 });
 const champs = Object.values(ATT).reduce((s, o) => s + Object.keys(o).length, 0);
 ok(`4 · ${champs} champs attendus extraits des CHECKS de la page, billet d'entrée compris`,
-   Object.keys(ATT).length === 6 && champs >= 30, String(champs));
+   Object.keys(ATT).length === 7 && champs >= 36, String(champs));   /* 7 : l'activité 4 bis (adresse IP, 19/12/2026) */
 
 const ONGLETS = onglets;
 /* Un groupe posé dans le schéma d'une chaîne à compléter (révision du 15/11/2026) est caché : on le voit à son schéma. */
