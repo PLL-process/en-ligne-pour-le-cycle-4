@@ -114,7 +114,7 @@ const ATT = await p.evaluate(() => {
 });
 const totalChamps = Object.values(ATT).reduce((s, o) => s + Object.keys(o).length, 0);
 ok('5 · les bonnes réponses sont extraites de la page, pas recopiées ici',
-   Object.keys(ATT).length === 9 && totalChamps >= 45,
+   Object.keys(ATT).length === 10 && totalChamps >= 51,
    `${Object.keys(ATT).length} activités · ${totalChamps} champs`);
 
 /* Les activités vivent dans six onglets de séance, et un onglet inactif est
@@ -383,8 +383,8 @@ const decoupe = await p.evaluate(() => {
 ok('31 · six onglets, et le bandeau dit « 6 séances de 55 min »',
    decoupe.ong.join() === 's1,s2,s3,s4,s5,s6' && /6 séances de 55 min/.test(decoupe.bandeau),
    decoupe.ong.join() + ' · ' + decoupe.bandeau);
-ok('32 · chaque séance annonce 55 min d\'activités au plus (s5 : 50, s6 : 40)',
-   decoupe.minutes.every(m => m > 0 && m <= 55) && decoupe.minutes[4] === 50 && decoupe.minutes[5] === 40,
+ok('32 · chaque séance annonce 55 min d\'activités au plus (s5 : 52 depuis l\'activité 6 bis sur l\'adresse IP, 19/12/2026 ; s6 : 40)',
+   decoupe.minutes.every(m => m > 0 && m <= 55) && decoupe.minutes[4] === 52 && decoupe.minutes[5] === 40,
    decoupe.minutes.join(' / '));
 await ouvrirSeance(5);
 await p.click('#s5 .vers-seance[data-vers="s6"]');

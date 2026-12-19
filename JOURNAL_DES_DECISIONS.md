@@ -45607,3 +45607,30 @@ en v2 puis v3, absente jusqu'ici de l'accès rapide), les deux évaluations not�
 nouveau au TP Python. **Vérifié** : les 17 liens et leurs ancres existent ; `controle_liens.py` sur l'archive, 0 lien
 mort ; index et audit régénérés. **Touché (n°302)** : transversal — l'accès rapide, l'index, une redirection de
 l'archive, ce journal.
+
+## 2026-12-19 — Lampadaire 5e_C4.1, séance 5 : l'activité 6 bis « L'adresse IP », sur et sans Packet Tracer (Claude, branche `fable/theme-2/lampadaire-adresses-ip`)
+
+Pascal, 19 h 26 : « il faudrait pouvoir questionner et faire les élèves aborder et pratiquer le IP, sur et sans Packet
+Tracer », puis « Ajouter des questions ». La séance 5 montrait les adresses IP sur la capture (activité 5) sans jamais
+les faire travailler ; seul le défi Filius du Bonus les faisait régler.
+
+**Fait.** Une activité « 6 bis — L'adresse IP : le vrai « nom » pour le réseau » (12 min), après le jeu du courrier, qui
+la prépare (« le réseau livre à l'adresse ») : un encadré de quatre lignes (quatre nombres de 0 à 255, des points), la
+capture du réseau sous les yeux (n°331), six questions — lire l'adresse de l'imprimante, retrouver l'appareil d'une
+adresse, reconnaître une adresse bien écrite, choisir l'adresse d'une nouvelle tablette, prévoir l'effet d'un doublon,
+et une prédiction vérifiée dans Packet Tracer (`ping 192.168.1.20` depuis PC-TECHNO-01, pas à pas dans un volet ; sans
+Packet Tracer, le défi Filius du Bonus) ; aides à deux niveaux, correction exhaustive aérée, erreurs fréquentes,
+À retenir, critère 6/6, bouton 🔊 (prise Piper, « dit » : « Pakètte Trésseur », à écouter).
+
+**Décisions prises sur la carte blanche du 05/12/2026.** 1. L'activité 5 passe de 25 à 15 min (six identifications)
+pour que la séance 5 tienne : 15 + 25 + 12 = 52 min (repère n°23). 2. Après coup, `eleve_qui_ne_lit_pas.py` validait
+l'activité « toujours la 1re » et deux bonnes réponses étaient les plus longues : propositions remises dans un ordre
+varié et longueurs équilibrées ; 0 validation sans lire.
+
+**Vérifié** : `tests_5e_C4.1-C4.8_sequence.mjs` 71/71 (test 5 : 10 activités ; test 32 : séance 5 à 52 min),
+`tests_regle_311_5e_C4.1.mjs` 34/34, `tests_cle378_5e_C4.1.py` 9/9 (8 volets d'erreurs), `eleve_qui_ne_lit_pas.py`,
+`controle_page_ouverte.mjs`, `controle_squelette.mjs`, `audit_aeration.py --strict`, `controle_voix_consignes.py`
+17/17, `controle_medias.py`, `controle_liens.py` ; rendu à 1 280 et 390 px, 6/6 validé, 0 erreur JS.
+**Non exécuté** : le ping dans Packet Tracer sur ce fichier (la réponse « Reply from » est celle d'un réseau câblé dont
+l'adresse existe ; à revérifier en classe) ; l'écoute de la prise. **Touché (n°302)** : thème 2 (5e_C4.1 : séquence,
+voix, bancs, fiche, matrice, synthèse professeur) ; ce journal.

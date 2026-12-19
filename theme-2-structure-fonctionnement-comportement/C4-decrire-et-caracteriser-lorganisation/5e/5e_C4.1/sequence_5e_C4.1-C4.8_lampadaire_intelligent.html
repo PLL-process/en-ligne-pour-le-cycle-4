@@ -308,6 +308,8 @@ img.capture-pt{background:#fff}
 section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;border:1px solid var(--border,rgba(127,127,127,.35));background:var(--panel,rgba(127,127,127,.08))}
 .trois-lignes-liste{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
 .trois-lignes-liste li{border-left:3px solid var(--head,#61dafb);padding:2px 0 2px 12px;line-height:1.55}
+.rappel-ip{margin:.5rem 0;padding:.6rem .8rem;border-left:4px solid var(--hl,#61dafb);background:rgba(97,218,251,.08);border-radius:8px;line-height:1.55}
+.pt-pas-a-pas{margin:.6rem 0}.pt-pas-a-pas ol{margin:.4rem 0 .4rem 1.2rem;line-height:1.6}
 </style>
 <!-- fiche-papier v1 : début — la séquence imprimée en fiche d'élève ; source unique : _outils/impression_papier/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
@@ -5637,7 +5639,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <p style="color:var(--hl);font-weight:600">Question directrice : comment les équipements du collège se parlent-ils — et comment se reconnaissent-ils ?</p>
 
   <div class="activite cote-a-cote" id="act5">
-    <header><span class="num">Activité 5</span><h3>Les habitants du réseau local</h3><span class="duree">⏱ 25 min</span></header>
+    <header><span class="num">Activité 5</span><h3>Les habitants du réseau local</h3><span class="duree">⏱ 15 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> identifier les composants d'un réseau local et distinguer liaisons filaires et sans fil.</div>
       <div><b>Compétence :</b> 5e_C4.7.</div>
@@ -5793,6 +5795,92 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div></details>
     <div class="retenir"><b>📌 À retenir :</b> sur un réseau, chaque terminal a une <b>identification unique</b> (nom, adresse). Sans elle : impossible de livrer les messages — comme un courrier sans adresse. Deux identiques = <b>conflit</b>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes + une justification claire sur l'unicité.</div>
+  </div>
+  <div class="activite cote-a-cote" id="act6b">
+    <header><span class="num">Activité 6 bis</span><h3>L'adresse IP : le vrai « nom » pour le réseau</h3><span class="duree">⏱ 12 min</span></header>
+    <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
+      <div><b>Objectif :</b> lire, vérifier et choisir une adresse IP dans le réseau du collège ; tester qu'un appareil répond.</div>
+      <div><b>Compétence :</b> 5e_C4.7 · 5e_C4.8.</div>
+      <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Packet Tracer (version 🅰).</div>
+      <div><b>Ressources :</b> la capture du réseau, juste ici ; le fichier Packet Tracer (facultatif) ; sans Packet Tracer, le défi Filius du Bonus.</div>
+    </div></details>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8b1db169d1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> lis l'encadré, puis réponds avec la capture. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer si ta salle l'a.</div>
+    <div class="rappel-ip"><b>🔢 Une adresse IP, c'est quoi ?</b> <br>C'est le numéro d'un appareil dans le réseau, comme le numéro d'une maison dans une rue. <br>Elle s'écrit avec <b>quatre nombres de 0 à 255</b>, séparés par des <b>points</b>. <br>Exemple : 192.168.1.20.</div>
+        <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
+      <img class="figure capture-pt" src="Images/reseau_local_college_5e_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Le réseau local du collège dans Packet Tracer, avec l'adresse IP sous chaque appareil : PC-TECHNO-01 192.168.1.11, PC-TECHNO-02 192.168.1.12, IMPRIMANTE-CDI 192.168.1.20, SERVEUR-COLLEGE 192.168.1.2, TABLETTE-07 192.168.1.107, TABLETTE-12 192.168.1.112. Le commutateur et la borne Wi-Fi n'ont pas d'adresse écrite.">
+      <figcaption>Le même réseau : sous chaque appareil, son nom puis son adresse IP.</figcaption>
+      <p class="agrandir"><a href="Images/reseau_local_college_5e_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a> · <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 Le fichier Packet Tracer</a></p>
+      <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan du collège : illustration générée avec Canva</p>
+    </figure>
+    <div class="exo">
+      <fieldset class="qcm-groupe" id="e10_1" data-melange="1">
+  <legend>1. Lis la capture : quelle est l'adresse IP de l'imprimante du CDI ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_1" id="e10_1__2" value="192.168.1.2" data-pourquoi="Cherche l&#x27;adresse écrite sous IMPRIMANTE-CDI : celle-ci est écrite sous un autre appareil."><label for="e10_1__2">192.168.1.2</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_1" id="e10_1__3" value="IMPRIMANTE-CDI" data-pourquoi="C&#x27;est son nom, écrit pour les personnes. Une adresse IP, ce sont quatre nombres séparés par des points."><label for="e10_1__3">IMPRIMANTE-CDI</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_1" id="e10_1__1" value="192.168.1.20"><label for="e10_1__1">192.168.1.20</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_1" id="e10_1__4" value="192.168.1.12" data-pourquoi="Cherche l&#x27;adresse écrite sous IMPRIMANTE-CDI : celle-ci appartient à un PC de la salle de techno."><label for="e10_1__4">192.168.1.12</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="e10_2" data-melange="1">
+  <legend>2. Quel appareil a l'adresse 192.168.1.2 ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_2" id="e10_2__2" value="PC-TECHNO-02" data-pourquoi="Son adresse finit par .12, pas par .2 : lis le dernier nombre en entier."><label for="e10_2__2">PC-TECHNO-02</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_2" id="e10_2__1" value="SERVEUR-COLLEGE"><label for="e10_2__1">SERVEUR-COLLEGE</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_2" id="e10_2__3" value="TABLETTE-12" data-pourquoi="Son adresse finit par .112 : lis le dernier nombre en entier."><label for="e10_2__3">TABLETTE-12</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_2" id="e10_2__4" value="le commutateur" data-pourquoi="Sur la capture, aucune adresse n&#x27;est écrite sous le commutateur : cherche l&#x27;appareil qui porte 192.168.1.2."><label for="e10_2__4">le commutateur</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="e10_3" data-melange="1">
+  <legend>3. Laquelle de ces adresses IP est bien écrite ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_3" id="e10_3__2" value="192.168.1" data-pourquoi="Compte les nombres : une adresse IP en a quatre."><label for="e10_3__2">192.168.1</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_3" id="e10_3__3" value="192.168.1.300" data-pourquoi="Chaque nombre va de 0 à 255 : regarde le dernier."><label for="e10_3__3">192.168.1.300</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_3" id="e10_3__4" value="192,168,1,30" data-pourquoi="Regarde ce qui sépare les nombres sur la capture."><label for="e10_3__4">192,168,1,30</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_3" id="e10_3__1" value="192.168.1.30"><label for="e10_3__1">192.168.1.30</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="e10_4" data-melange="1">
+  <legend>4. Une nouvelle tablette, TABLETTE-15, arrive dans la cour. Quelle adresse lui donner ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_4" id="e10_4__1" value="192.168.1.115"><label for="e10_4__1">192.168.1.115</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_4" id="e10_4__2" value="192.168.1.107" data-pourquoi="Cherche sur la capture si un appareil a déjà cette adresse."><label for="e10_4__2">192.168.1.107</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_4" id="e10_4__3" value="192.168.2.115" data-pourquoi="Compare le début avec les adresses du collège : un seul nombre a le droit de changer."><label for="e10_4__3">192.168.2.115</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_4" id="e10_4__4" value="TABLETTE-15" data-pourquoi="C&#x27;est son nom. Le réseau a besoin de quatre nombres séparés par des points."><label for="e10_4__4">TABLETTE-15</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="e10_5" data-melange="1">
+  <legend>5. Par erreur, on donne à PC-TECHNO-02 l'adresse 192.168.1.11. Que se passe-t-il ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_5" id="e10_5__2" value="rien ne change : les deux PC gardent chacun leur nom différent" data-pourquoi="Rappelle-toi le jeu du courrier : le réseau livre à l&#x27;adresse, pas au nom."><label for="e10_5__2">rien ne change : les deux PC gardent chacun leur nom différent</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_5" id="e10_5__3" value="le PC devient plus rapide, car il partage l&#x27;adresse de l&#x27;autre" data-pourquoi="Une adresse ne change pas la vitesse d&#x27;un appareil : elle sert à le retrouver."><label for="e10_5__3">le PC devient plus rapide, car il partage l&#x27;adresse de l&#x27;autre</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_5" id="e10_5__1" value="deux appareils ont la même adresse : le réseau ne sait plus à qui livrer"><label for="e10_5__1">deux appareils ont la même adresse : le réseau ne sait plus à qui livrer</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_5" id="e10_5__4" value="l&#x27;imprimante change d&#x27;adresse pour laisser la place au PC" data-pourquoi="Personne n&#x27;a touché à l&#x27;imprimante : regarde quelle adresse est en double."><label for="e10_5__4">l&#x27;imprimante change d&#x27;adresse pour laisser la place au PC</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="e10_6" data-melange="1">
+  <legend>6. 🅰 Prédis, puis vérifie dans Packet Tracer : sur PC-TECHNO-01, tu tapes ping 192.168.1.20. Que s'affiche-t-il ?</legend>
+  <div class="qcm-option"><input type="radio" name="e10_6" id="e10_6__2" value="Reply from IMPRIMANTE-CDI : elle répond avec son nom" data-pourquoi="Le ping s&#x27;envoie à une adresse : c&#x27;est une adresse qui revient dans la réponse."><label for="e10_6__2">Reply from IMPRIMANTE-CDI : elle répond avec son nom</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_6" id="e10_6__1" value="Reply from 192.168.1.20 : l&#x27;imprimante répond"><label for="e10_6__1">Reply from 192.168.1.20 : l&#x27;imprimante répond</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_6" id="e10_6__3" value="Request timed out : personne ne répond au message" data-pourquoi="Ce message veut dire que personne n&#x27;a répondu. Ici, l&#x27;imprimante est bien reliée et son adresse existe."><label for="e10_6__3">Request timed out : personne ne répond au message</label></div>
+  <div class="qcm-option"><input type="radio" name="e10_6" id="e10_6__4" value="Reply from 192.168.1.11 : ton propre PC se répond" data-pourquoi="192.168.1.11, c&#x27;est l&#x27;adresse de ton propre PC : la réponse vient de l&#x27;appareil que tu as appelé."><label for="e10_6__4">Reply from 192.168.1.11 : ton propre PC se répond</label></div>
+</fieldset>
+      <details class="pt-pas-a-pas"><summary>🖥 Version 🅰 — la question 6 dans Packet Tracer, pas à pas</summary>
+        <ol>
+          <li>Ouvre <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 le fichier du réseau</a> dans Packet Tracer.</li>
+          <li>Clique sur <b>PC-TECHNO-01</b>, onglet <b>Desktop</b>, puis <b>IP Configuration</b> : lis son adresse (IPv4 Address).</li>
+          <li>Ferme cette fenêtre. Ouvre <b>Command Prompt</b> (l'invite de commande).</li>
+          <li>Tape <code>ping 192.168.1.20</code>, puis appuie sur Entrée. Attends les quatre lignes de réponse.</li>
+          <li>Compare avec ta prédiction, puis coche ce que tu as vu.</li>
+        </ol>
+        <p>Sans Packet Tracer : fais le défi Filius du Bonus (même réseau, même commande <code>ping</code>).</p>
+      </details>
+      <button class="btn small" data-check="10" style="margin-top:8px">✔ Vérifier mes réponses</button>
+      <div class="feedback" id="fb10" role="status"></div>
+    </div>
+    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Sur la capture, sous chaque appareil : d'abord son nom, puis son adresse. <br>Toutes les adresses du collège commencent pareil : 192.168.1.</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Dans un même réseau, <b>seul le dernier nombre change</b> d'un appareil à l'autre, et il n'est jamais deux fois le même. <br>Le réseau ne lit pas le nom : il livre à l'adresse. <br>« Reply from » = « réponse de » ; « Request timed out » = « personne n'a répondu ».</p></details>
+    <details class="correction"><summary>✅ Correction complète</summary>
+      <p><b>1.</b> L'imprimante du CDI a l'adresse <b>192.168.1.20</b> (écrite sous IMPRIMANTE-CDI). <br>IMPRIMANTE-CDI est son <b>nom</b>, pour les personnes. <br>192.168.1.2 est le serveur. <br>192.168.1.12 est PC-TECHNO-02.
+      <br><b>2.</b> 192.168.1.2, c'est <b>SERVEUR-COLLEGE</b>. <br>Attention au dernier nombre : .2, .12 et .112 sont trois adresses différentes.
+      <br><b>3.</b> <b>192.168.1.30</b> est bien écrite : quatre nombres, chacun entre 0 et 255, séparés par des points. <br>192.168.1 n'a que trois nombres. <br>300 dépasse 255. <br>Les virgules ne sont pas des points.
+      <br><b>4.</b> <b>192.168.1.115</b> : le même début que tout le collège (192.168.1.), et un dernier nombre qu'aucun appareil n'a encore. <br>192.168.1.107 est déjà TABLETTE-07. <br>192.168.2.115 commence autrement : c'est un autre réseau. <br>TABLETTE-15 est un nom.
+      <br><b>5.</b> <b>Deux appareils ont la même adresse : le réseau ne sait plus à qui livrer</b> (c'est le doublon du jeu du courrier). <br>Le nom différent n'y change rien : le réseau livre à l'adresse.
+      <br><b>6.</b> Quatre lignes <b>« Reply from 192.168.1.20 »</b> : l'imprimante a reçu le message et répond. <br>La réponse porte l'adresse de l'appareil appelé, pas son nom. <br>« Request timed out » s'afficherait si l'imprimante était débranchée ou si l'adresse tapée n'existait pas.</p>
+    </details>
+    <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre le nom et l'adresse ; lire .2 au lieu de .12 ou .112 ; écrire un nombre plus grand que 255 ; changer le début de l'adresse (on sort du réseau du collège) ; donner une adresse déjà prise.</div></details>
+    <div class="retenir"><b>📌 À retenir :</b> dans un réseau, chaque appareil a une <b>adresse IP unique</b> : quatre nombres de 0 à 255 séparés par des points. <br>Dans un même réseau local, le début est le même ; seul le dernier nombre change. <br>La commande <b>ping</b> vérifie qu'un appareil répond à son adresse.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
 </section>
 <!-- smart-city-lab: séance 5 — le labo du poste de la mairie se déplace ici quand la séance 5 est ouverte (19/12/2026) -->
@@ -6602,6 +6690,15 @@ const CHECKS = {
   5: function(){
     let ok=0;
     const att={e5_1:"terminaux",e5_2:"le commutateur",e5_3:"la borne Wi-Fi",e5_4:"le serveur",e5_5:"une liaison filaire (câble)",e5_6:"une liaison sans fil (Wi-Fi)"};
+    Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
+    return {score:ok,total:6,valide:ok===6};
+  },
+  10: function(){
+    /* activité 6 bis (19/12/2026) : l'adresse IP, avec et sans Packet Tracer */
+    let ok=0;
+    const att={e10_1:"192.168.1.20",e10_2:"SERVEUR-COLLEGE",e10_3:"192.168.1.30",e10_4:"192.168.1.115",
+               e10_5:"deux appareils ont la même adresse : le réseau ne sait plus à qui livrer",
+               e10_6:"Reply from 192.168.1.20 : l'imprimante répond"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
     return {score:ok,total:6,valide:ok===6};
   },
