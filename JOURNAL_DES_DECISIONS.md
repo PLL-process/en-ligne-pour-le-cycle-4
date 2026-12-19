@@ -45582,3 +45582,13 @@ vert. **Non exécuté** : l'écoute. **Touché (n°302)** : thème 2 (5e_C6.1 : 
 Pascal, 17 h 46 : « Validé ». Les cinq prises de #1334 passent à « validée à l'oreille » dans `voix/consignes.json`, et
 `SOURCES_MEDIAS.md` le dit. **Vérifié** : `controle_voix_consignes.py` vert. **Touché (n°302)** : thème 2 (5e_C6.1) ;
 ce journal.
+
+## 2026-12-19 (suite 2) — Le lecteur des voix reposé à sa place dans trois pages (Claude, branche `fable/voix-lecteur-repose`)
+
+Pascal, 17 h 46 : « Validé continue ». `voix_consignes/poser.py --verifier` disait trois pages « pas à jour » depuis le
+10/12 (`5e_C4.1`, `5e_C5.1`, `4e_C9.1`) : le bloc du lecteur n'était plus juste avant `</head>` depuis que d'autres blocs
+étaient entrés dans l'en-tête. Une session l'avait laissé (« le reposer déplacerait 140 lignes par page »). **Décision
+prise sur la carte blanche (Pascal, 19/12)** : le reposer. Vérifié ligne à ligne : les lignes retirées et ajoutées sont
+les mêmes (le bloc change seulement de place, avant `</head>`), rien d'autre ne bouge.
+**Vérifié** : `poser.py --verifier` (0 page à mettre à jour), `controle_voix_consignes.py`, les bancs des trois pages
+et `controle_page_ouverte.mjs`. **Touché (n°302)** : thème 2 (5e_C4.1, 5e_C5.1), thème 3 (4e_C9.1) ; ce journal.
