@@ -231,3 +231,31 @@ billet à 1 280 px.
 
 **Non fait** : la voix des consignes (n°379) — Piper et son modèle validé ne sont que sur le poste de Pascal ; la séance 6
 reste à 2 263 mots (voir le journal) ; un vrai téléphone.
+
+## 19/12/2026 — Les labos du Smart City Lab, repris à hauteur d'élève de 5e
+
+**Ce qui est testé** : la page après la reprise de l'après-midi (labos après les activités, boutons radio, unités écrites, dessins lisibles), le sujet d'évaluation, et le fichier autonome refabriqué avec l'outil commun. Tout a été rejoué le 19/12 entre 15 h 30 et 16 h, dans Chromium (Playwright), réseau coupé.
+
+### Banc neuf : `tests_smart_city_lab.py` — 35 / 35
+
+Il ouvre la page (ou le fichier autonome, donné en argument), déplie chaque labo et s'en sert : place des labos, « facultatif » et durée, n°300, n°312, mots retirés, parcours « Guidé », Mode essentiel, SolarLab (il manque 24 Wh avec un ciel très couvert et une batterie vide ; plus rien avec une batterie à moitié pleine), deux chaînes, banc des capteurs (détecté à 4 m ; pas détecté trop loin, derrière un mur, en plein jour), poste de la mairie, dépannage (un retour visible à chaque clic ; la mauvaise cause n'est pas validée), ciel de nuit, fichier enregistré puis relu, sauvegarde d'avant le 19/12 ; à 390 et 1 280 px : contraste ≥ 4,5, commandes ≥ 44 px, textes des dessins ≥ 13 px, pas de défilement de côté. Rejoué dix fois de suite sans échec. Dans le fichier autonome : 35 / 35.
+
+**Il ne voit pas** : si un élève de 5e comprend la consigne ; la justesse des modèles (ils n'ont pas été modifiés) ; la durée réelle de chaque labo ; un vrai téléphone.
+
+### Bancs existants, rejoués
+
+`tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71 · `tests_5e_C4.1-C4.8_qcm.mjs` 25 / 25 · `tests_regle_311_5e_C4.1.mjs` 34 / 34 · `tests_cle378_5e_C4.1.py` 9 / 9 · `tests_objet3d_composants.py` 47 / 47 · `tests_objet3d_lampadaire.py` 45 / 45 · `tests_lampadaire_3d.py` **30 / 30** — il disait 29 / 30 depuis le matin : la piste de sous-titres est écrite dans la page (`data:text/vtt`) depuis la livraison du labo, et le banc attendait le chemin du fichier. Il accepte maintenant les deux écritures, à condition que la piste de la page soit, au caractère près, `Films/lampadaire_3d_narre.fr.vtt` (c'est le cas).
+
+### Contrôles de `_outils/`
+
+Sur la page : `controle_labos.py --navigateur` (101 volets ouverts, 4 boutons cliqués : L1 0 · L2 0 · L3 0), `controle_unites.py`, `controle_sigles_expliques.py`, `controle_hierarchie.py`, `controle_reprise_espacee.py`, `controle_squelette.mjs`, `controle_validations.py`, `controle_reseau_packet_tracer.py`, `eleve_qui_ne_lit_pas.py` (98 groupes, aucune activité validée), `controle_zoom_espacement.mjs`, `controle_schemas.mjs` (0 ✘, 1 ⚠), `controle_contraste_liens.mjs`, `controle_hors_ligne.mjs` : verts. Sur le site : `verif_regles_audit.py` (n°300 ✔ sur la page), `controle_mode_mission.py`, `hors_ligne/poser.py --verifier --tout`, `controle_licence.py`, `controle_liens.py`, `controle_medias.py`, `controle_tactile.py`, `controle_sauvegarde_locale.py`, `controle_mode_essentiel.py`, `controle_atteignabilite.py` : verts. Les trois premiers refusaient le sujet d'évaluation livré le matin (ni bloc « réseau », ni licence, ni dispense de mode mission) : corrigé.
+
+**Deux rouges restent, et ils ne viennent pas des labos** (ils y étaient avant, page du 18/12) : `controle_page_ouverte.mjs --axe` et `controle_axe.mjs` signalent le bouton « 🐢 Plus lent » de la voix (son nom accessible ne contient pas son texte : il vient de `_outils/voix_consignes/poser.py`, quatre pages) et, volets ouverts, les sept titres « ⚠ Erreurs fréquentes » (contraste 4,41 pour 4,5). `controle_consignes_a_la_ligne.py` : deux ⚠ N3 à juger, d'avant.
+
+### Fichier autonome
+
+`fabriquer_smart_city_hors_ligne.py` (outil commun) : 11,3 Mo, 41 fichiers emballés, quatre pages jointes (QCM, lexique, sujet, lampadaire en pièces). `_outils/fichier_autonome/banc.py --source` : ouvert seul dans un dossier vide, réseau coupé, 390 et 1 280 px — 6 onglets, 18 images, 8 téléchargements (le `.pkt` porte son nom), voix, film, vue 3D : aucun défaut. Le fichier du matin (14,2 Mo), passé au même banc : l'affiche du lampadaire 3D manque à 390 px, le `.pkt` se télécharge sous le nom « download ».
+
+### Ce qui n'est pas vérifié
+
+Aucun appareil réel (téléphone, tablette, postes du collège), ni Firefox, ni Safari. Les durées des labos (5 à 12 min) sont des estimations. Le corrigé privé de l'évaluation, hors dépôt, n'a pas été relu. Aucun élève n'a essayé les labos.

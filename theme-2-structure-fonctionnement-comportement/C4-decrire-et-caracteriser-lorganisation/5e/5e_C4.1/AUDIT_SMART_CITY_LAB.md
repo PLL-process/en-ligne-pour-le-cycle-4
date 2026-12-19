@@ -44,3 +44,27 @@ Les productions du cours restent identiques : FAST, chaînes fournies, descripte
 
 ## Fichiers et reprise
 La séquence publiée est le document source de la version autonome ; le fichier `fabriquer_smart_city_hors_ligne.py` produit le fichier portable depuis ce dossier. Le sujet seul est public. Les exercices et clés de stockage existants sont conservés. Périmètre : uniquement 5e C4.1–C4.8 (plus le journal racine). Le chantier C6.1 « Lampadaire Pascal » n’est pas impacté.
+
+## Reprise du 19/12 après-midi · les labos à hauteur d'élève de 5e (branche `fable/theme-2/smart-city-lab-niveau-5e`)
+
+Pascal a ouvert la page et le fichier autonome et demandé un avis (13 h 24), puis décidé : « 1, 2, 3 : oui » (14 h 11). Ce paragraphe corrige les quatre audits ci-dessus là où la page ouverte, volets dépliés, au téléphone, disait autre chose.
+
+**Ce que la relecture a mesuré sur la version du matin.** Les labos étaient au-dessus du titre de chaque séance et de la « 🔁 Reprise ». Trois règles vertes la veille étaient passées au rouge : n°300 (23 listes déroulantes, dont des questions), n°312 (5 unités non écrites), n°44 (un sigle nu). Cinq titres de volets avaient un contraste de 1,2. Le bouton « Vérifier le diagnostic » écrivait sa réponse dans un élément masqué. Au téléphone, les textes des dessins faisaient 5 à 10 px. Dans le fichier autonome, l'affiche du lampadaire 3D manquait à 390 px et le `.pkt` se téléchargeait sous le nom « download ».
+
+**Ce qui a changé.**
+- **Place** : chaque séance s'ouvre de nouveau sur son titre et sa reprise ; les labos sont dans « 🔬 Pour aller plus loin… facultatif », après les activités (séance 6 : dans la carte Bonus, le billet de sortie reste juste avant). Chaque volet dit « facultatif · environ N min ». Le bloc porte `approfondissement` : le Mode essentiel le masque. Le parcours interne « Essentiel » s'appelle « Guidé ».
+- **Questions** : boutons radio (gabarit `.choix-radios`, lu comme un menu par les scripts) ; 19 réglages de simulateur restent des listes, marquées `data-interface="reglage"`.
+- **Mots et unités** : « en watts (W) », « en wattheures (Wh) », « en lux (lx) » ; « LED » comme dans le cours (83 fois avant le labo, qui écrivait « DEL ») ; retirés : « P = U × I », ampères et ampères-heures, masque de sous-réseau, adresse MAC, UTF-8. Les modèles et leurs calculs n'ont pas été modifiés.
+- **Réglages** : SolarLab et le banc des capteurs n'en montrent plus que quatre, le reste sous « Réglages avancés » ; SolarLab reçoit « Batterie à minuit », sans quoi la consigne ne pouvait pas faire manquer d'énergie.
+- **Dessins** : le banc des capteurs a un dessin qui suit les réglages (zone du détecteur, piéton, mur) ; les textes des dessins font au moins 13 px à 390 px ; les titres et les volets prennent les couleurs de la page (contraste ≥ 4,5) ; `summary` et boutons font 44 px de haut.
+- **Chaînes** : le labo « Les deux chaînes » ne réécrit plus la chaîne en ligne de texte fléchée ; il renvoie au schéma de l'activité (n°310).
+- **Dépannage** : la réponse s'affiche (`p.sc-retour`).
+- **Ciel de nuit** : le paragraphe sur les tortues dit ce que dit la source citée (OFB, page 16 : Le Carbet, tests de réduction de l'éclairage public).
+
+**Décision sur les trois labos qui recoupent un outil de la page** (Pascal, 15 h 39 : « 2. Tu as carte blanche ») — le Labo 3D (la page a déjà « le lampadaire en pièces »), le Banc des capteurs (le banc jour / nuit / passage de la séance 3), le Poste de la mairie (la table et le réseau des séances 4 et 5). Ils sont **gardés**, facultatifs et repliés : chacun pose une question que l'outil de l'activité ne pose pas (relier une pièce à sa fonction ; la distance, l'orientation, l'immobilité ; filtrer un tableau puis vérifier sur le réseau). Les fondre dans les outils des activités demanderait de réécrire des scripts livrés le matin, sans gain mesuré : à revoir après un passage en classe.
+
+**Ce qui reste vrai des audits du matin, et ce qui ne l'est plus.** « Les cibles atteignent 44 px » et « à 390 px les volets restent dans la largeur » n'étaient vrais que volets fermés ; ils le sont maintenant volets ouverts (banc `tests_smart_city_lab.py`). Les durées des labos sont des estimations : aucune n'est mesurée en classe. Le corrigé privé de l'évaluation, hors dépôt, n'a pas été relu : il dit peut-être encore « DEL ».
+
+**Le sujet d'évaluation** (`smart-city-lab-evaluation.html`) : « LED (diode électroluminescente) » ; il reçoit le bloc « réseau » (n°384) et la mention de licence, que trois contrôles du site refusaient ; il s'imprime toujours sur deux pages A4. C'est un sujet sur papier : il est déclaré hors mode mission.
+
+**Fichier autonome** : `fabriquer_smart_city_hors_ligne.py` appelle maintenant l'outil commun `_outils/fichier_autonome/empaqueter.py` (skill `fichier-autonome`). Fichier de 11,3 Mo ; ouvert seul, réseau coupé, à 390 et 1 280 px : 6 onglets, 18 images, 8 téléchargements, la voix, le film, la vue 3D — sans défaut ; le banc des labos y passe aussi (35 / 35).
