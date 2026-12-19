@@ -45535,3 +45535,28 @@ pas de flèche décalée. **Vérifié** : rendus avant / après à 1 280 et 390 
 **Laissé, dit franchement.** Les fichiers ne sont pas sur le PC de Pascal (voir 2). `voix_consignes/poser.py --verifier` dit que trois pages sont à reposer (`5e_C4.1`, `5e_C5.1`, `4e_C9.1`) : le bloc du lecteur n'y est plus à la place où l'outil le poserait, depuis que d'autres blocs sont entrés dans l'en-tête ; il le disait avant ce lot, et le reposer déplacerait 140 lignes par page : non fait. `5e_C6.1` porte le même fond à 7 % : la page est réservée (« Lampadaire Pascal »), non touchée. Aucun appareil réel n'a ouvert ces fichiers.
 
 **Touché (n°302)** : `_outils/fichier_autonome/` (outil, banc, tests), `.claude/skills/fichier-autonome/SKILL.md`, `SKILLS_AUDIT.md`, `_outils/voix_consignes/poser.py`, les séquences `5e_C2.1`, `5e_C4.1`, `5e_C5.1`, `4e_C9.1` (une ligne chacune ; deux pour `5e_C4.1` et `5e_C5.1`), `rapport_tests_5e_C4.1-C4.8.md`, ce journal.
+
+## 2026-12-19 — Reprise des chantiers en attente (1/3) : l'algorigramme de 5e_C6.1, activité 2d, au pied de sa consigne (Claude, branche `fable/lampadaire-c61-algorigramme`)
+
+Pascal, 17 h 31 : « Vérifie s'il n'y aurait pas de sessions en attente. Si oui tu as carte blanche pour la réalisation
+jusqu'à la fin et la fusion. » Au relais : « Lampadaire Pascal (08/12) », « en cours » depuis onze jours, sans branche
+poussée ni PR ; elle tenait `5e_C6.1` séance 2 et bloquait l'écart de la n°385 (registre
+`AUDIT_ALGORIGRAMMES_AU_PIED_DE_LA_CONSIGNE.md`, ligne « Lampadaire 5e C6.1, activité 2d »), le schéma à compléter
+(n°386) et la voix de la page. **Décision prise sur la carte blanche (Pascal, 19/12)** : la reprendre, sur ce que le
+registre en disait.
+
+**Fait.** Au pied de la consigne d) (« associe chaque étape à sa forme »), l'algorigramme du lampadaire, **toutes formes
+effacées** : chaque étape dans un cadre en pointillés neutre, pour ne pas souffler la réponse (n°348) ; quatre cases
+numérotées ① à ④ (mesurer, le test de luminosité, la veille, « et ensuite, pour recommencer ? »). L'élève touche une case
+puis une forme (moteur `schema_a_completer`, `propres` : chaque case n'offre que ses propositions) ; les quatre groupes
+de boutons `ag1` à `ag4`, la vérification `data-check="5"` et le corrigé complet (dans son volet) sont inchangés. **La
+boucle n'est pas dessinée** : la dessiner répondait à la question ④. Pas de banc d'essai : l'exercice porte sur les
+formes, pas sur la logique du programme.
+
+**Vérifié** : `tests_5e_C6.1-C6.3.mjs` 39/39 (dont un test neuf, 8b : quatre cases vierges, hors du corrigé, aucune
+forme nommée dans le dessin ; le banc voit désormais un groupe caché sous son schéma), `tests_regle_311_5e_C6.1.mjs`
+34/34, `tests_cle378_5e_C6.1.py` 11/11, `tests_lampadaire_3d_programme.py` 18/18, `banc_schema.mjs` (0 défaut),
+`controle_schema_a_completer.py`, `controle_page_ouverte.mjs`, `controle_squelette.mjs`, `audit_aeration.py --strict`,
+`controle_mode_mission.py` verts ; rendus à 1 280 et 390 px regardés (au téléphone, le dessin défile de côté, comme le
+veut le moteur). **Non exécuté** : la page sur un vrai téléphone. **Touché (n°302)** : thème 2 (5e_C6.1 : séquence,
+banc) ; transversal — les deux registres de `docs/chantiers/`, ce journal.
