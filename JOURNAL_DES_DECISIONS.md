@@ -45634,3 +45634,33 @@ varié et longueurs équilibrées ; 0 validation sans lire.
 **Non exécuté** : le ping dans Packet Tracer sur ce fichier (la réponse « Reply from » est celle d'un réseau câblé dont
 l'adresse existe ; à revérifier en classe) ; l'écoute de la prise. **Touché (n°302)** : thème 2 (5e_C4.1 : séquence,
 voix, bancs, fiche, matrice, synthèse professeur) ; ce journal.
+
+## 2026-12-19 — Internet depuis Sainte-Luce 3e_C4.7, séance 1 : l'activité 1 bis « L'adresse IP : la rue et le numéro », sur et sans Packet Tracer (Claude, branche `fable/theme-2/sainte-luce-adresses-ip`)
+
+Pascal, 19 h 39 : « Fais la même chose pour les séquences de 4e et 3e ». En 3e, le repère 3e_C4.7 nomme « le rôle et la
+structure d'une adresse IP » ; la séquence ne la faisait travailler que par une question (« chaque équipement a une
+adresse IP unique ») et le billet d'entrée. La 3e reprend la 4e (la rue et le numéro) et y ajoute la passerelle vue
+depuis le réseau du collège, avant le routage de la séance 2.
+
+**Fait.** Une activité « 1 bis — L'adresse IP : la rue et le numéro » (12 min), après l'activité 1 : un encadré (partie
+réseau, partie machine, masque 255.255.255.0 ; même rue = le commutateur suffit, autre rue = la passerelle), le plan
+d'adressage du réseau de la capture (passerelle 192.168.20.1, PC-Techno .12, PC-CDI .13, Station-Alerte .40 — les
+adresses du billet d'entrée —, Mairie 192.168.30.10, Maison 192.168.50.20), six questions — la partie machine, la
+machine du même réseau (piège 192.168.2.40), l'adresse vers laquelle part un paquet pour la mairie, l'effet d'une
+passerelle fausse, l'adresse d'un nouveau poste, et un ping prédit puis vérifié (`ping 192.168.20.40`, pas à pas dans
+Packet Tracer ou le même essai dans Filius) ; aides, correction exhaustive aérée, erreurs, à retenir, critère 6/6.
+
+**Décisions prises sur la carte blanche du 05/12/2026.** 1. L'activité 1 passe de 25 à 13 min (six questions sur la
+capture) : la séance 1 garde 13 + 12 + 30 = 55 min ; `mesurer_temps_seances.py` lit 178 min avant comme après.
+2. Le plan d'adressage est un tableau de la page : la capture ne porte pas d'adresses, et le `.pkt` n'a été
+monté qu'avec ses liaisons (journal du 11/12, suite 10). Le pas à pas fait donc régler les adresses en « Static »
+(« si elles y sont déjà, vérifie-les seulement ») avant le ping. 3. Pas de bouton 🔊 : la page n'a encore aucune voix
+(« voix à faire »).
+
+**Vérifié** : `tests_3e_C4.7-C4.8.mjs` 41/41 (test 4 : 7 vérificateurs, ≥ 24 égalités), `tests_regle_311_3e_C4.7.mjs`
+34/34, `eleve_qui_ne_lit_pas.py` (0 validation sans lire), `audit_aeration.py --strict`, `controle_page_ouverte.mjs`,
+`controle_squelette.mjs`, `controle_medias.py`, `controle_liens.py`, `controle_reseau_packet_tracer.py` ; rendu
+Chromium à 390 et 1 280 px : 0/6 puis 6/6 validé, aucun défilement de côté, 0 erreur JS.
+**Non exécuté** : le réglage des adresses et le ping dans le `.pkt` ni dans Filius (réponse attendue : « Reply from
+192.168.20.40 », deux postes sur un même commutateur ; la première ligne peut expirer, le volet le dit).
+**Touché (n°302)** : thème 2 (3e_C4.7 : séquence, banc, fiche, matrice, synthèse professeur) ; ce journal.

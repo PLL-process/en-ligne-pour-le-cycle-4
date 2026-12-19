@@ -35,7 +35,7 @@
 ## Déroulé
 
 ### Séance 1 — Par où passe le message ? (C4.7)
-Accroche + hypothèses (10 min) · Activité 1 : le réseau local du collège (25 min) · Activité 2 : le grand voyage Sainte-Luce → Paris, schéma fléché au cahier (20 min).
+Accroche + hypothèses (10 min) · Activité 1 : le réseau local du collège (13 min) · Activité 1 bis : l'adresse IP, partie réseau et partie machine, passerelle, ping prédit puis vérifié dans Packet Tracer ou Filius (12 min, 19/12/2026) · Activité 2 : le grand voyage Sainte-Luce → Paris, schéma fléché au cahier (20 min).
 
 ### Séance 2 — Paquets et routage (C4.7 → C4.8)
 Activité 3 : simulateur de découpage/réassemblage (30 min) · Activité 4 : jeu du routeur — en ligne ou débranché par équipes avec enveloppes (25 min).
