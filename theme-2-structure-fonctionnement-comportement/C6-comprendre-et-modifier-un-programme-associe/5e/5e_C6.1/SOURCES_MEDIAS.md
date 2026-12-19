@@ -43,3 +43,16 @@ objet). Activité 3, avant le document « paramètres et effets » : « Le lampa
 `_generation/captures_film_lampadaire/avant-390.png` (l'activité telle que `main` l'affichait) et `apres-390.png` (la
 même zone, avec le film). Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucune page élève
 ne les affiche.
+
+## La voix des consignes (règle d'or n°379) — 19/12/2026
+
+Les 7 boutons « 🔊 Écouter » de la séquence lisent 5 fichiers (les trois reprises partagent la même consigne) :
+`voix/<id>.ogg` (Opus mono) et `voix/<id>.mp3` (MP3 mono, secours). L'identifiant est l'empreinte du texte affiché :
+une consigne réécrite ne rejoue jamais une voix ancienne. Texte affiché, texte dit (les majuscules d'insistance, le
+pictogramme ✔, « trompé·e », « SEUIL_NUIT » et les symboles mis en toutes lettres) et état de chaque prise :
+`voix/consignes.json`. Produites le 19/12/2026 par Claude en session cloud, par `_outils/voix_consignes/generer.py`.
+- **Moteur** : Piper (GPL-3, outil seulement : ni Piper ni le modèle ne sont dans le dépôt).
+- **Modèle** : `fr_FR-siwis-medium` (empreinte `b015076c…`, vérifiée par le script), redistribué par k2-fsa/sherpa-onnx.
+- **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
+  d'Édimbourg), CC BY 4.0. »
+- **État** : les cinq prises sont **à écouter** par Pascal (`voix/consignes.json`, « prise »).
