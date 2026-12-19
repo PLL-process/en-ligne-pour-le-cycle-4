@@ -73,10 +73,18 @@ def page_neuve(nav, largeur, stockage=None):
     pg.erreurs, pg.requetes = [], []
     pg.on("pageerror", lambda e: pg.erreurs.append(str(e)[:200]))
     pg.on("request", lambda r: pg.requetes.append(r.url[:100]) if r.url.startswith("http") else None)
-    if stockage:
-        pg.add_init_script("(()=>{try{const s=%s;for(const k in s) if(localStorage.getItem(k)===null) localStorage.setItem(k,s[k])}catch(e){}})()" % json.dumps(stockage))
     pg.goto("file://" + PAGE, wait_until="load", timeout=120000)
     pg.wait_for_timeout(600)
+    if stockage:
+        # Un état de départ se pose DANS la page, puis on recharge. Surtout pas par un script d'initialisation : lu pendant le
+        # rechargement, le stockage local de Chromium se vide une fois sur cinq (mesuré le 19/12/2026) — un défaut du banc, que
+        # l'élève ne rencontre pas, mais qui faisait échouer « après rechargement » au hasard.
+        pg.evaluate("s=>{for(const k in s) localStorage.setItem(k,s[k])}", stockage)
+        pg.wait_for_timeout(300)
+        pg.reload(wait_until="load")
+        pg.wait_for_timeout(600)
+        pg.erreurs.clear()
+        pg.requetes.clear()
     return ctx, pg
 
 
@@ -201,8 +209,12 @@ with sync_playwright() as p:
     test("le fichier enregistré contient les traces des labos et le parcours choisi",
          all(x in contenu for x in ("TRACE_SOLAR", "TRACE_TABLEAU", "TRACE_RESEAU", "TRACE_RAPPORT")) and '"sc-route-r": "expert"' in contenu, contenu[:200])
     pg.evaluate("if(typeof save==='function') save(false)")
+    pg.wait_for_timeout(300)
     pg.reload(wait_until="load")
-    pg.wait_for_timeout(600)
+    try:   # la page relit sa sauvegarde à son chargement : on attend qu'elle l'ait fait (8 s au plus), au lieu de parier sur une durée
+        pg.wait_for_function("document.readyState==='complete' && document.getElementById('sc-route') && document.getElementById('sc-route').value==='expert'", timeout=8000)
+    except Exception:
+        pass
     r = pg.evaluate("({route:document.getElementById('sc-route').value, trace:document.getElementById('sc-tel-trace').value})")
     test("après rechargement, le parcours et les traces sont retrouvés", r["route"] == "expert" and r["trace"] == "TRACE_TABLEAU", str(r))
     test("au fil des labos : aucune erreur JavaScript, aucun appel réseau", not pg.erreurs and not pg.requetes, str(pg.erreurs + pg.requetes)[:300])

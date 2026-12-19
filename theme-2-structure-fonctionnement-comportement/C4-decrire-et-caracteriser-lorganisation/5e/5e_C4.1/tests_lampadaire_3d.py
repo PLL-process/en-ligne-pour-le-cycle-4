@@ -16,6 +16,7 @@ Ce qu'il NE vérifie PAS : que le film soit juste et clair pour un élève (cela
 les postes du collège, sous Safari ou sur tablette (seul Chromium tourne ici) ; l'impression hors Chromium.
 Codes de sortie : 0 tout passe, 1 un contrôle échoue, 2 un outil manque (ffmpeg, ffprobe, Pillow, Playwright).
 """
+import base64
 import ast
 import html as H
 import importlib.util
@@ -127,9 +128,17 @@ t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
   re.search(r'<source src="Films/lampadaire_3d_narre\.mp4" type="video/mp4">\s*<source src="Films/lampadaire_3d_narre\.webm" '
             r'type="video/webm">', bloc) and (ICI / "Films" / "lampadaire_3d_narre.mp4").exists()
   and (ICI / "Films" / "lampadaire_3d_narre.webm").exists())
-t("sous-titres WebVTT français posés sur le film, et la piste son existe dans le .mp4 et le .webm",
-  '<track kind="captions" src="Films/lampadaire_3d_narre.fr.vtt" srclang="fr"' in bloc
-  and (ICI / "Films" / "lampadaire_3d_narre.fr.vtt").read_text(encoding="utf-8").startswith("WEBVTT")
+# 19/12/2026 : depuis la livraison du Smart City Lab (a2338d73), la piste est écrite DANS la page (`data:text/vtt`), pour que
+# les sous-titres s'affichent aussi quand la page s'ouvre depuis un dossier (Chromium refuse une piste `file://`). Le banc
+# attendait le chemin du fichier et disait 29 / 30. Il accepte les deux écritures ; la piste écrite dans la page doit être,
+# au caractère près, le fichier `Films/lampadaire_3d_narre.fr.vtt`, qui reste la source (sinon les deux textes divergent).
+VTT = (ICI / "Films" / "lampadaire_3d_narre.fr.vtt").read_text(encoding="utf-8")
+_piste = re.search(r'<track kind="captions" src="([^"]+)" srclang="fr"', bloc)
+_src = _piste.group(1) if _piste else ""
+_dans_la_page = _src.startswith("data:text/vtt;charset=utf-8;base64,") and base64.b64decode(_src.split(",", 1)[1]).decode("utf-8") == VTT
+t("sous-titres WebVTT français posés sur le film (le fichier, ou sa copie exacte écrite dans la page), et la piste son existe dans le .mp4 et le .webm",
+  (_src == "Films/lampadaire_3d_narre.fr.vtt" or _dans_la_page)
+  and VTT.startswith("WEBVTT")
   and all("audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
           str(ICI / "Films" / ("lampadaire_3d_narre." + e))], capture_output=True, text=True).stdout for e in ("mp4", "webm")))
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
