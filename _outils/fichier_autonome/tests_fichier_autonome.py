@@ -152,6 +152,30 @@ def main():
             defauts2, _ = banc.jouer(nav, casse)
             test("une image absente : l'emballage le dit (code 1) et le banc le voit", code2 == 1 and any("image" in d or "appel" in d for d in defauts2), f"code {code2} · {defauts2[:2]}")
             nav.close()
+        # 19/12/2026 (soir) — l'outil ne dépend pas de la machine : types écrits dans ses tables, fichier écrit en octets
+        import mimetypes
+        source = (ICI / "empaqueter.py").read_text(encoding="utf-8")
+        e = empaqueter.Emballeur(())
+        for nom in ("essai.py", "essai.xyz", "essai.pkt"):
+            (lot / nom).write_bytes(b"x = 1\n")
+        vrai = mimetypes.guess_type
+        mimetypes.guess_type = lambda *a, **k: ("application/x-selon-la-machine", None)   # ce qu'un registre Windows pourrait répondre
+        try:
+            types = [e.uri(lot / n).split(";")[0] for n in ("essai.py", "essai.xyz", "essai.pkt")]
+        finally:
+            mimetypes.guess_type = vrai
+        test("le type d'un fichier ne vient jamais de la machine : .py connu, extension inconnue en application/octet-stream",
+             types == ["data:text/x-python", "data:application/octet-stream", "data:application/octet-stream"] and "import mimetypes" not in source, str(types))
+        test("le fichier est écrit en octets (pas de fin de ligne ajoutée selon le système)", "write_bytes(h.encode(" in source and "cible.write_text" not in source
+             and fichier.read_bytes() == h.encode("utf-8"))
+        test("le niveau se lit dans le dossier de la séquence, sinon dans son nom",
+             [empaqueter.niveau(Path(x)) for x in ("/d/theme-2/C4/5e/5e_C4.1/sequence_x.html", "/d/theme-1/C1/sequence_3e_C1.1_y.html", "/d/theme-1/C1/sequence-z.html")]
+             == ["5e", "3e", "tous niveaux"])
+        a1, a2 = travail / "a.bin", travail / "sous" / "b.bin"
+        a2.parent.mkdir(exist_ok=True); a1.write_bytes(b"un"); a2.write_bytes(b"deux")
+        a3 = travail / "c.bin"; a3.write_bytes(b"deux ")
+        test("l'empreinte d'un lot ne dépend ni de l'ordre ni des dossiers, et change avec un seul octet",
+             empaqueter.empreinte([a1, a2]) == empaqueter.empreinte([a2, a1]) != empaqueter.empreinte([a1, a3]))
         if not son or not film:
             print("ℹ Non joué : " + ("le son " if not son else "") + ("le film " if not film else "") + "(aucun fichier de ce type trouvé dans le dépôt).")
     finally:
