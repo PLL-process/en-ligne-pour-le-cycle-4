@@ -45592,3 +45592,18 @@ prise sur la carte blanche (Pascal, 19/12)** : le reposer. Vérifié ligne à li
 les mêmes (le bloc change seulement de place, avant `</head>`), rien d'autre ne bouge.
 **Vérifié** : `poser.py --verifier` (0 page à mettre à jour), `controle_voix_consignes.py`, les bancs des trois pages
 et `controle_page_ouverte.mjs`. **Touché (n°302)** : thème 2 (5e_C4.1, 5e_C5.1), thème 3 (4e_C9.1) ; ce journal.
+
+## 2026-12-19 — Accès rapide : une rubrique « Programmer avec Vittascience » (Claude, branche `fable/acces-rapide-vittascience`)
+
+Pascal, 19 h 15 : « On avait fait pas mal de séquences Vittascience, j'aimerais toutes les retrouver dans une rubrique
+propre ou dans l'accès rapide », puis « Je me souviens que tu avais amélioré des séquences ». Un groupe neuf de l'accès
+rapide (`_outils/index_complements.json`), 17 liens, de la 5e à la 3e : les deux TP (Vittascience en blocs, 5e – 4e ;
+Vittascience en Python, 3e — **la version complète et corrigée du TP des variables**, celle qu'il avait fait améliorer
+en v2 puis v3, absente jusqu'ici de l'accès rapide), les deux évaluations notées, puis les séquences qui font programmer
+(boîte étiquetée, mini-projet, jardin arrosage et jardin programmé, station d'alerte et sa page « programmer », variables
+3e, capteur de confort, station 3e_C4.3), et celles où Vittascience est la version 🅱 (lampadaire 5e, jardin 4e, alerte
+3e, TP mBot2). Liens vers l'activité quand elle a une ancre. **Corrigé au passage** :
+`vittascience_variables_v3_corrigee.html` (archive) redirigeait vers une page absente de son dossier ; elle mène de
+nouveau au TP Python. **Vérifié** : les 17 liens et leurs ancres existent ; `controle_liens.py` sur l'archive, 0 lien
+mort ; index et audit régénérés. **Touché (n°302)** : transversal — l'accès rapide, l'index, une redirection de
+l'archive, ce journal.
