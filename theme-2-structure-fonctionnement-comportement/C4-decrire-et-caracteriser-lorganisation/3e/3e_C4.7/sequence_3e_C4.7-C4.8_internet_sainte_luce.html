@@ -235,6 +235,9 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
 .capture-pt-figure figcaption{font-size:.9rem;color:var(--sub);text-align:center;margin-top:.3rem}
 .capture-pt-figure .agrandir{margin:.3rem 0 0;text-align:center;font-size:.9rem}
 .capture-pt-credit{font-size:.8rem;opacity:.8;margin:.2rem 0 0;text-align:center}
+.rappel-ip{margin:.5rem 0;padding:.6rem .8rem;border-left:4px solid var(--hl,#61dafb);background:rgba(97,218,251,.08);border-radius:8px;line-height:1.55}
+.pt-pas-a-pas{margin:.6rem 0}.pt-pas-a-pas ol{margin:.4rem 0 .4rem 1.2rem;line-height:1.6}
+.plan-ip{border-collapse:collapse;margin:.5rem 0;font-size:.95rem}.plan-ip th,.plan-ip td{border:1px solid rgba(127,127,127,.45);padding:.3rem .6rem;text-align:left}
 </style>
 <style id="roles-css">
 /* Bloc « rôles » — posé par poser_roles.py. Ne pas éditer à la main. */
@@ -3097,7 +3100,7 @@ body.ms details.epingle{display:none!important}
   <p style="color:var(--hl);font-weight:600">Question directrice : que traverse l'alerte entre la station du collège et un téléphone à Paris ?</p>
 
   <div class="activite" id="act1">
-    <header><span class="num">Activité 1</span><h3>Le réseau local du collège</h3><span class="duree">⏱ 25 min</span></header>
+    <header><span class="num">Activité 1</span><h3>Le réseau local du collège</h3><span class="duree">⏱ 13 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> identifier les équipements d'un réseau local et leur rôle, et situer la porte de sortie vers Internet.</div>
       <div><b>Compétence :</b> 3e_C4.7.</div>
@@ -3169,6 +3172,97 @@ body.ms details.epingle{display:none!important}
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et routeur (le commutateur ne connaît QUE son réseau local) ; croire qu'« Internet » est une entreprise ou « le Wi-Fi » (le Wi-Fi n'est qu'un moyen d'accès sans fil au réseau local).</div>
     <div class="retenir"><b>📌 À retenir :</b> réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (relie aux autres réseaux). Chaque équipement a une <b>adresse IP</b>. <b>Internet = le réseau des réseaux</b>, sans propriétaire unique.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
+  </div>
+
+  <div class="activite" id="act1b">
+    <header><span class="num">Activité 1 bis</span><h3>L'adresse IP : la rue et le numéro</h3><span class="duree">⏱ 12 min</span></header>
+    <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
+      <div><b>Objectif :</b> décrire la structure d'une adresse IP (partie réseau, partie machine), choisir une adresse, dire le rôle de la passerelle ; prédire puis vérifier un ping.</div>
+      <div><b>Compétence :</b> 3e_C4.7.</div>
+      <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Packet Tracer ou Filius (version 🅰).</div>
+      <div><b>Ressources :</b> le plan d'adressage ci-dessous, la capture de l'activité 1 ; le fichier Packet Tracer (facultatif).</div>
+    </div></details>
+    <div class="consigne"><b>Consigne :</b> lis l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
+    <div class="rappel-ip"><b>🔢 Une adresse IP a deux parties.</b> <br>Avec le masque <b>255.255.255.0</b>, dans 192.168.20.40 : <br>· <b>192.168.20</b> = la partie <b>réseau</b>, la « rue » du collège ; <br>· <b>40</b> = la partie <b>machine</b>, son numéro dans la rue. <br>Même rue : le commutateur suffit. <br>Autre rue : le paquet sort par la <b>passerelle</b>, le routeur.</div>
+    <table class="plan-ip">
+      <caption>📋 Le plan d'adressage (les adresses ne sont pas écrites sur la capture) — masque 255.255.255.0 partout</caption>
+      <tr><th>Appareil</th><th>Adresse IP</th></tr>
+      <tr><td>Routeur-College (côté collège) : la passerelle</td><td>192.168.20.1</td></tr>
+      <tr><td>PC-Techno</td><td>192.168.20.12</td></tr>
+      <tr><td>PC-CDI</td><td>192.168.20.13</td></tr>
+      <tr><td>Station-Alerte</td><td>192.168.20.40</td></tr>
+      <tr><td>PC de la Mairie</td><td>192.168.30.10</td></tr>
+      <tr><td>Portable de la Maison</td><td>192.168.50.20</td></tr>
+    </table>
+    <div class="exo">
+      <fieldset class="qcm-groupe" id="b7_1" data-melange="1">
+  <legend>1. Dans 192.168.20.40 (masque 255.255.255.0), quelle est la partie qui désigne la machine ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_1" id="b7_1__1" value="192.168.20" data-pourquoi="C&#x27;est la partie réseau : tous les appareils du collège la partagent."><label for="b7_1__1">192.168.20</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_1" id="b7_1__2" value="192.168" data-pourquoi="Ce début est commun à tout le collège, et même à d&#x27;autres réseaux : il ne désigne aucune machine."><label for="b7_1__2">192.168</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_1" id="b7_1__3" value="40"><label for="b7_1__3">40</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_1" id="b7_1__4" value="255.255.255.0" data-pourquoi="C&#x27;est le masque : il dit où couper l&#x27;adresse, il n&#x27;en fait pas partie."><label for="b7_1__4">255.255.255.0</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="b7_2" data-melange="1">
+  <legend>2. Quelle machine est dans le même réseau que la Station-Alerte (192.168.20.40) ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_2" id="b7_2__1" value="PC-CDI, en 192.168.20.13"><label for="b7_2__1">PC-CDI, en 192.168.20.13</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_2" id="b7_2__2" value="la Mairie, en 192.168.30.10" data-pourquoi="Compare le troisième nombre : 30 et non 20. Ce n&#x27;est pas la même rue."><label for="b7_2__2">la Mairie, en 192.168.30.10</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_2" id="b7_2__3" value="la Maison, en 192.168.50.20" data-pourquoi="Compare le troisième nombre : 50 et non 20. Ce n&#x27;est pas la même rue."><label for="b7_2__3">la Maison, en 192.168.50.20</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_2" id="b7_2__4" value="un serveur, en 192.168.2.40" data-pourquoi="La fin .40 est la même, mais c&#x27;est la rue qu&#x27;on compare : 192.168.2 n&#x27;est pas 192.168.20."><label for="b7_2__4">un serveur, en 192.168.2.40</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="b7_3" data-melange="1">
+  <legend>3. PC-Techno envoie un message à la Mairie (192.168.30.10). Vers quelle adresse son paquet part-il d'abord ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_3" id="b7_3__1" value="192.168.20.40 : la Station-Alerte, sur le toit" data-pourquoi="La station est un terminal : elle ne fait passer aucun message d&#x27;un réseau à l&#x27;autre."><label for="b7_3__1">192.168.20.40 : la Station-Alerte, sur le toit</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_3" id="b7_3__2" value="192.168.30.1 : la passerelle du réseau de la mairie" data-pourquoi="Cette passerelle est dans un autre réseau : PC-Techno ne peut pas la joindre directement."><label for="b7_3__2">192.168.30.1 : la passerelle du réseau de la mairie</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_3" id="b7_3__3" value="aucune : le commutateur l&#x27;envoie tout droit à la mairie" data-pourquoi="Le commutateur ne connaît que le réseau du collège : pour en sortir, il faut le routeur."><label for="b7_3__3">aucune : le commutateur l&#x27;envoie tout droit à la mairie</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_3" id="b7_3__4" value="192.168.20.1 : la passerelle, le routeur du collège"><label for="b7_3__4">192.168.20.1 : la passerelle, le routeur du collège</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="b7_4" data-melange="1">
+  <legend>4. Par erreur, la passerelle de la Station-Alerte est réglée sur 192.168.21.1. Que se passe-t-il ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_4" id="b7_4__1" value="plus rien ne passe, même vers les PC du collège" data-pourquoi="Entre machines de la même rue, la passerelle ne sert pas : le commutateur suffit."><label for="b7_4__1">plus rien ne passe, même vers les PC du collège</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_4" id="b7_4__2" value="elle joint les PC du collège, mais ne sort plus"><label for="b7_4__2">elle joint les PC du collège, mais ne sort plus</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_4" id="b7_4__3" value="rien : la passerelle ne sert qu&#x27;aux messages qui arrivent" data-pourquoi="La passerelle sert justement à SORTIR du réseau : c&#x27;est par elle que partent les alertes."><label for="b7_4__3">rien : la passerelle ne sert qu&#x27;aux messages qui arrivent</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_4" id="b7_4__4" value="elle sort quand même, par un autre routeur d&#x27;Internet" data-pourquoi="La station ne connaît qu&#x27;une porte de sortie, sa passerelle : sans elle, aucun routeur n&#x27;est joignable."><label for="b7_4__4">elle sort quand même, par un autre routeur d&#x27;Internet</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="b7_5" data-melange="1">
+  <legend>5. Un nouveau poste arrive au CDI (masque 255.255.255.0). Quelle adresse lui donner ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__1" value="192.168.20.40" data-pourquoi="Lis le plan d&#x27;adressage : la Station-Alerte a déjà cette adresse."><label for="b7_5__1">192.168.20.40</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__2" value="192.168.21.14" data-pourquoi="Le troisième nombre a changé : le poste serait dans une autre rue que le collège."><label for="b7_5__2">192.168.21.14</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__3" value="192.168.20.14"><label for="b7_5__3">192.168.20.14</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__4" value="192.168.20.256" data-pourquoi="Chaque nombre d&#x27;une adresse va de 0 à 255 : 256 n&#x27;existe pas."><label for="b7_5__4">192.168.20.256</label></div>
+</fieldset>
+      <fieldset class="qcm-groupe" id="b7_6" data-melange="1">
+  <legend>6. 🅰 Prédis, puis vérifie dans Packet Tracer : sur PC-Techno, tu tapes ping 192.168.20.40. Que s'affiche-t-il ?</legend>
+  <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__1" value="Reply from 192.168.20.40 : le commutateur suffit, sans routeur"><label for="b7_6__1">Reply from 192.168.20.40 : le commutateur suffit, sans routeur</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__2" value="Request timed out : sans routeur configuré, rien ne passe" data-pourquoi="PC-Techno et la station sont dans la même rue : le routeur ne sert qu&#x27;à sortir du collège."><label for="b7_6__2">Request timed out : sans routeur configuré, rien ne passe</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__3" value="Reply from 192.168.20.1 : le routeur répond à leur place" data-pourquoi="Le routeur ne répond pas pour les autres : la réponse vient de l&#x27;appareil appelé."><label for="b7_6__3">Reply from 192.168.20.1 : le routeur répond à leur place</label></div>
+  <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__4" value="Request timed out : une adresse fixe ne répond jamais" data-pourquoi="Une adresse fixe se joint comme les autres : on la fixe justement pour la retrouver."><label for="b7_6__4">Request timed out : une adresse fixe ne répond jamais</label></div>
+</fieldset>
+      <details class="pt-pas-a-pas"><summary>🖥 Version 🅰 — la question 6 dans Packet Tracer, pas à pas</summary>
+        <ol>
+          <li>Ouvre <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📦 le fichier du réseau</a> dans Packet Tracer.</li>
+          <li>Clique sur <b>PC-Techno</b>, onglet <b>Desktop</b>, puis <b>IP Configuration</b>. <br>Choisis <b>Static</b> et règle : IPv4 Address 192.168.20.12 · Subnet Mask 255.255.255.0 · Default Gateway 192.168.20.1. <br>Si ces valeurs y sont déjà, vérifie-les seulement.</li>
+          <li>Fais de même sur <b>Station-Alerte</b>, avec 192.168.20.40.</li>
+          <li>Sur PC-Techno, ouvre <b>Command Prompt</b>, tape <code>ping 192.168.20.40</code>, puis Entrée. <br>La première ligne peut dire « Request timed out » le temps que les appareils se présentent : regarde les suivantes.</li>
+          <li>Compare avec ta prédiction, puis coche ce que tu as vu.</li>
+        </ol>
+        <p>Sans Packet Tracer : le même essai se fait dans <b>Filius</b> (2 PC reliés à un switch, mêmes adresses, commande <code>ping</code>). <br>Sans aucun logiciel : raisonne avec le plan d'adressage.</p>
+      </details>
+      <button class="btn small" data-check="7" style="margin-top:8px">✔ Vérifier mes réponses</button>
+      <div class="feedback" id="fb7" role="status"></div>
+    </div>
+    <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relis l'encadré : avec 255.255.255.0, la rue, ce sont les <b>trois premiers nombres</b>. <br>Au collège, la rue est <b>192.168.20</b>.</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour savoir si deux machines sont dans le même réseau, compare les trois premiers nombres, <b>pas la fin</b>. <br>La passerelle ne sert qu'à <b>sortir</b> du réseau. <br>« Reply from » = « réponse de » ; « Request timed out » = « personne n'a répondu à temps ».</p></details>
+    <details class="correction"><summary>✅ Correction complète</summary>
+      <p><b>1.</b> La partie machine de 192.168.20.40, c'est <b>40</b>. <br>192.168.20 est la partie réseau, commune à tout le collège. <br>255.255.255.0 est le masque : il dit où couper.
+      <br><b>2.</b> <b>PC-CDI (192.168.20.13)</b> : même partie réseau, 192.168.20. <br>La Mairie (192.168.30) et la Maison (192.168.50) sont dans d'autres réseaux. <br>192.168.2.40 finit comme la station, mais sa rue est 192.168.2 : autre réseau.
+      <br><b>3.</b> Le paquet part vers <b>192.168.20.1, la passerelle</b> : le routeur du collège. <br>La Mairie est dans un autre réseau ; seul le routeur fait passer d'un réseau à l'autre. <br>Le commutateur ne connaît que le collège. <br>192.168.30.1 est hors de portée directe de PC-Techno.
+      <br><b>4.</b> La station <b>joint encore les PC du collège, mais ne sort plus</b>. <br>Dans la même rue, le commutateur suffit. <br>Pour sortir, elle envoie vers 192.168.21.1, une adresse hors de son réseau : ses alertes restent bloquées au collège.
+      <br><b>5.</b> <b>192.168.20.14</b> : même rue que le collège, et un numéro libre. <br>192.168.20.40 est déjà la station. <br>192.168.21.14 est dans une autre rue. <br>256 dépasse 255.
+      <br><b>6.</b> <b>« Reply from 192.168.20.40 »</b> : la station répond. <br>PC-Techno et la station sont dans le même réseau : le commutateur suffit, le routeur n'intervient pas. <br>Si la première ligne affiche « Request timed out », c'est le temps que les appareils se présentent ; les suivantes répondent.</p>
+    </details>
+    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> comparer la fin des adresses au lieu de la partie réseau ; prendre le masque pour une adresse ; croire que le routeur est nécessaire entre deux machines du même réseau ; donner une adresse déjà prise ou un nombre au-delà de 255.</div>
+    <div class="retenir"><b>📌 À retenir :</b> une adresse IP a une <b>partie réseau</b> et une <b>partie machine</b> ; le <b>masque</b> dit où couper. <br>Même réseau : le commutateur suffit. <br>Autre réseau : le paquet sort par la <b>passerelle</b> (le routeur). <br><code>ping</code> vérifie qu'une machine répond.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
 
@@ -4213,6 +4307,11 @@ window.__valid = window.__valid || {};
 const num = id => parseFloat(String($(id).value).replace(",","."));
 const txt = id => String($(id).value||"").trim().toLowerCase();
 const CHECKS = {
+  7: function(){
+    const att={b7_1:"40",b7_2:"PC-CDI, en 192.168.20.13",b7_3:"192.168.20.1 : la passerelle, le routeur du collège",b7_4:"elle joint les PC du collège, mais ne sort plus",b7_5:"192.168.20.14",b7_6:"Reply from 192.168.20.40 : le commutateur suffit, sans routeur"};
+    let ok=0; Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
+    return {score:ok,total:6,valide:ok===6};
+  },
   1: function(){
     const att={b1_1:"terminaux",b1_2:"le commutateur (switch)",b1_3:"le routeur",b1_4:"une adresse IP unique",b1_5:"faux",b1_6:"vrai"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
