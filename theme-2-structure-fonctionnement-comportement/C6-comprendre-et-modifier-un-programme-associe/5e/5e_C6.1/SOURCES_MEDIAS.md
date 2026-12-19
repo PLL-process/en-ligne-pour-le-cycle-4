@@ -55,4 +55,4 @@ pictogramme ✔, « trompé·e », « SEUIL_NUIT » et les symboles mis en toute
 - **Modèle** : `fr_FR-siwis-medium` (empreinte `b015076c…`, vérifiée par le script), redistribué par k2-fsa/sherpa-onnx.
 - **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
   d'Édimbourg), CC BY 4.0. »
-- **État** : les cinq prises sont **à écouter** par Pascal (`voix/consignes.json`, « prise »).
+- **État** : les cinq prises ont été écoutées et validées par Pascal le 19/12/2026 (« Validé »).
