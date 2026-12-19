@@ -4,8 +4,9 @@
 
     python3 _outils/fichier_autonome/empaqueter.py <page.html> [--sortie DOSSIER] [--nom NOM.html] [--avec PAGE.html …]
     python3 _outils/fichier_autonome/empaqueter.py --tout [--sortie DOSSIER] [--par-niveau]   # toutes les séquences du site
-    (sous Windows : `python` ; les fichiers produits sont les mêmes, à l'octet près, d'une machine à l'autre — l'outil
-     n'interroge ni le registre ni /etc/mime.types, et il écrit en octets : la dernière ligne donne l'empreinte du lot)
+    (sous Windows : `python` ; pour un même état du dépôt, les fichiers produits sont les mêmes, à l'octet près, d'une
+     machine à l'autre — l'outil n'interroge ni le registre ni /etc/mime.types, il écrit en octets, et il rend aux
+     fichiers texte emballés les fins de ligne du dépôt : la dernière ligne donne l'empreinte du lot, à comparer)
 
 Le fichier produit s'ouvre d'un double clic, sans Internet et sans le dossier du site : clé USB, ENT, tablette, courriel.
 Ce n'est ni le site gardé par le service worker (n°384, skill `site-hors-ligne`), ni le kit (le dossier entier sur une clé) :
@@ -38,6 +39,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -63,6 +65,31 @@ MIME_TELECHARGE = {".py": "text/x-python", ".md": "text/markdown", ".stl": "mode
                    ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                    ".zip": "application/zip"}
+# Fins de ligne. Sous Windows, git extrait souvent les fichiers texte avec des CRLF (`core.autocrlf`), et le dossier de
+# travail finit en mélange : le même dépôt donnait des fichiers autonomes différents d'un poste à l'autre (19/12/2026,
+# 14 séquences sur 60 sur le poste de Pascal). Un fichier texte emballé reprend donc les fins de ligne que le DÉPÔT
+# garde : LF, sauf pour les fichiers que git lui-même garde en CRLF (des CSV pour tableur). Sans git (une copie du site
+# sans son historique), les fichiers sont pris tels qu'ils sont.
+TEXTE = {".svg", ".css", ".js", ".mjs", ".csv", ".vtt", ".txt", ".json", ".py", ".md", ".ino"}
+_GARDES_EN_CRLF = None
+
+
+def gardes_en_crlf():
+    """Les fichiers que le dépôt garde en CRLF (ou mêlés), d'après git ; None si git ne répond pas."""
+    global _GARDES_EN_CRLF
+    if _GARDES_EN_CRLF is None:
+        _GARDES_EN_CRLF = False
+        try:
+            r = subprocess.run(["git", "-C", str(RACINE), "-c", "core.quotepath=false", "ls-files", "--eol"],
+                               capture_output=True, text=True, encoding="utf-8", timeout=120)
+            if r.returncode == 0 and r.stdout.strip():
+                _GARDES_EN_CRLF = {(RACINE / ligne.split("\t", 1)[1]).resolve() for ligne in r.stdout.splitlines()
+                                   if "\t" in ligne and ligne.startswith(("i/crlf", "i/mixed"))}
+        except Exception:
+            pass
+    return None if _GARDES_EN_CRLF is False else _GARDES_EN_CRLF
+
+
 # Ce qu'un lien fait télécharger (le navigateur n'ouvre pas une adresse `data:` dans un onglet).
 A_TELECHARGER = {".pkt", ".pdf", ".csv", ".ods", ".odt", ".xlsx", ".docx", ".zip", ".sb3", ".ino", ".py", ".txt", ".stl",
                  ".gan", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".mp3", ".mp4"}
@@ -86,6 +113,10 @@ class Emballeur:
         if fichier not in self.cache:
             brut = fichier.read_bytes()
             ext = fichier.suffix.lower()
+            if ext in TEXTE and b"\r\n" in brut:
+                gardes = gardes_en_crlf()
+                if gardes is not None and fichier not in gardes:
+                    brut = brut.replace(b"\r\n", b"\n")
             m = mime or MIME.get(ext) or MIME_TELECHARGE.get(ext) or "application/octet-stream"
             self.cache[fichier] = "data:" + m + ";base64," + base64.b64encode(brut).decode()
             try:
