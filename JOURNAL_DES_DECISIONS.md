@@ -45503,7 +45503,7 @@ Pascal a réécouté la prise `c8f7bafd90a` (« Coche une réponse à chaque que
 
 **Touché (n°302)** : `_outils/fichier_autonome/` (trois fichiers neufs), `_outils/controle_labos.py`, `_outils/tests_controle_labos.py`, `.claude/skills/fichier-autonome/`, `.claude/skills/labo-a-hauteur-d-eleve/`, `.claude/skills/controle-qualite-lot/SKILL.md` (deux lignes), `_outils/rapport_audit.py` (une ligne), `_outils/controle_mode_mission.py` et son banc (une sorte de page dispensée, deux cas), `SKILLS_AUDIT.md` (deux lignes), `.gitignore`, ce journal.
 
-## 2026-12-19 — Book Train (4e_C4.1) : les flèches mal placées (Claude, branche `fable/theme-2/book-train-fleches`)
+## 2026-12-19 — Book Train (4e_C4.1) : les flèches mal placées (Claude, branche `fable/book-train-fleches`)
 
 Pascal, 17 h : « les flèches sont mal positionnées » puis « vérifie la séquence ». Les 26 schémas de la page, rendus
 un par un dans Chromium et regardés : deux portaient le défaut.
