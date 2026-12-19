@@ -137,7 +137,7 @@ const compte = m => Object.values(PLAN)
   .reduce((s, o) => s + Object.values(o).filter(c => c.mode === m).length, 0);
 ok(`4 · attendus extraits des CHECKS : ${compte('exact')} égalités, ${compte('prefixe')} préfixes, `
    + `${compte('nombre')} nombre, ${compte('prose')} rédactions — rien n'est recopié ici`,
-   Object.keys(PLAN).length === 6 && compte('exact') >= 18 && compte('prefixe') >= 6
+   Object.keys(PLAN).length === 7 && compte('exact') >= 24 && compte('prefixe') >= 6   /* 7 : l'activité 1 bis (adresse IP, 19/12/2026) */
    && compte('prose') === 4, Object.keys(PLAN).join(','));
 
 const ONGLETS = onglets;
