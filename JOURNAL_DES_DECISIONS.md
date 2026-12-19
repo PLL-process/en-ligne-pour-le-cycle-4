@@ -45444,3 +45444,12 @@ Pascal a réécouté la prise `c8f7bafd90a` (« Coche une réponse à chaque que
 **Cet outil.** La mesure `enrichir.py --etapes` ne reconnaissait pas dix verbes que j'ai employés (réécris, estime, liste, repasse, descends, monte, distingue, pars, fixe, exécute) : ils sont ajoutés à `IMPERATIFS`. Mesure finale : **0 pourquoi sur 1 322** sans étape suivante (17 faux négatifs avant l'ajout).
 
 **Reste, dit franchement.** Les explications des groupes sans « pourquoi » par option (grilles, reprises, auto-positionnement) n'ont pas été touchées : elles n'en portent pas par construction. Le mode mission n'a pas été essayé avec des élèves : l'étape est écrite pour guider, pas encore mesurée en classe.
+
+
+## 19/12/2026 — Martinique Smart City Lab : le lampadaire intelligent (5e_C4.1–C4.8)
+
+**Mandat de Pascal.** Refonte pédagogique et technique de cette seule séquence, six séances conservées, version portable et évaluation indépendante. La séance C6.1 « Lampadaire Pascal » reste hors périmètre.
+
+**Livraison.** Le parking sert de repère aux six séances. Volets dédiés : démontage 3D et FAST, matériaux tropicaux, bilan énergétique sur 24 h, chaînes et capteurs, supervision et réseau simulé, maintenance et éclairage du littoral. Les activités et la sauvegarde existantes restent en place. Ajout d'un export/import JSON, d'un sujet /20 et d'un empaqueteur HTML autonome. Corrigé privé, non publié. Limites des modèles annoncées ; réalité augmentée étudiée, non activée.
+
+**Bancs.** Séquence 71/71 ; collision d’identifiants et piste VTT locale corrigées. Ouverture directe sous Chromium, réseau désactivé : Android émulé et bureau, export/import, capteur temporisé et absence de requête HTTP(S). 972 bilans SolarLab vérifiés. Évaluation et corrigé : deux pages A4 chacun. Pas de validation sur matériel du collège. Détails et quatre audits dans le dossier 5e_C4.1, fichier `AUDIT_SMART_CITY_LAB.md`.

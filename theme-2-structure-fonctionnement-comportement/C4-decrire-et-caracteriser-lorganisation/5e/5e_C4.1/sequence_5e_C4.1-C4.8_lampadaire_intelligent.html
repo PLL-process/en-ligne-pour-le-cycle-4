@@ -4304,6 +4304,30 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="sc-css">#smartcity{background:#102839;color:#f1faf9;border:1px solid #47788c;padding:clamp(.85rem,2.4vw,1.55rem);border-radius:1.1rem;margin:1.1rem 0;--sub:#c0d7dc}
+#smartcity h2,#smartcity p,#smartcity summary{color:inherit}
+#smartcity h2{font-size:clamp(1.35rem,3vw,2.1rem);margin:.35rem 0}
+.sc-kicker{font-size:.77rem;letter-spacing:.11em;font-weight:800}
+#smartcity .sc-kicker{color:#a7e7d2}
+.sc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.65rem;align-items:end}
+.sc-fields label,.sc-upload{display:grid;gap:.22rem}
+.sc-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.45rem 0}
+.sc-lab,.sc-park-wrap{overflow-wrap:anywhere;min-width:0}
+.sc-lab details,.sc-lab>div,.sc-lab summary{max-width:100%}
+.sc-lab #lab-pir input,.sc-lab #lab-maint input,.sc-fields select,.sc-fields input,.sc-upload input{max-width:100%;min-height:44px}
+.sc-lab button,#smartcity button{min-height:44px}
+.sc-lab :is(button,input,select,textarea):focus-visible,#smartcity :is(button,input,select,summary):focus-visible{outline:3px solid #dc8c38;outline-offset:3px}
+#sc-parking{display:block;width:100%;height:auto;border-radius:.6rem;margin:.5rem 0}
+.sc-lab{padding:.75rem 1rem;margin:.7rem 0;border:1px solid #5b7788;border-radius:.8rem}
+.sc-lab>summary{cursor:pointer;font-weight:750}
+.sc-flows{display:grid;gap:.5rem;list-style:none;padding:0}
+.sc-flows li{border-inline-start:5px solid #80909b;padding:.5rem}
+.sc-flows li[data-on=true]{border-color:#087568;background:#d9f6ec;color:#11252c}
+.sc-flows li[data-flow=ordre][data-on=true]{border-color:#b6531b;background:#ffedc8;color:#39220b}
+#sc-mat-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.5rem}
+#sc-mat-results article{border:1px solid #5b7788;border-radius:.6rem;padding:.65rem}
+@media print{#smartcity{color:#111;background:#fff;border:1px solid #333}.sc-actions,.sc-lab>summary a,#sc-parking,.sc-upload{display:none!important}.sc-lab,.sc-lab *{text-shadow:none}.sc-lab :is(p,button,summary,h3,h4,label){color:#111}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4495,6 +4519,40 @@ body.ms .sac-reserve{--sac-bas:84px}
 </section>
 </details>
 
+<!-- smart-city-lab: ouverture -->
+<section id="smartcity" aria-labelledby="smartcity-titre">
+  <p class="sc-kicker">SAINTE-LUCE · TECHNOLOGIE 5e · C4.1 À C4.8</p>
+  <h2 id="smartcity-titre">Martinique Smart City Lab</h2>
+  <p>Ton rôle : technicienne ou technicien du parking. À chaque séance tu ajoutes une preuve au dossier de la mairie : une pièce reconnue, une mesure, un essai ou un diagnostic.</p>
+  <div class="sc-fields sc-mode"><label>Mon parcours<select id="sc-route"><option value="standard">Standard · prévoir, comparer, justifier</option><option value="essentiel">Essentiel · un essai guidé et une phrase</option><option value="expert">Expert · optimiser et discuter les limites</option></select></label><p id="sc-route-note"></p></div>
+  <details id="sc-parking-view"><summary>Ouvrir le parking de Sainte-Luce</summary>
+   <div class="sc-park-wrap">
+   <svg id="sc-parking" viewBox="0 0 760 315" role="img" aria-labelledby="sc-park-title sc-park-desc">
+    <title id="sc-park-title">Parking solaire pédagogique de Sainte-Luce</title><desc id="sc-park-desc">Parking fictif vu de côté, avec mer, bâtiment, palmiers, véhicules, piéton, lampadaires solaires et poste local. Les états sont aussi indiqués en texte.</desc>
+    <defs><linearGradient id="sc-asph" x2="0" y2="1"><stop stop-color="#214658"/><stop offset="1" stop-color="#142d3e"/></linearGradient><linearGradient id="sc-jour" x2="0" y2="1"><stop stop-color="#8dd9ed"/><stop offset="1" stop-color="#fce8b6"/></linearGradient><linearGradient id="sc-nuit" x2="0" y2="1"><stop stop-color="#121f3d"/><stop offset="1" stop-color="#385678"/></linearGradient>
+      <g id="sc-palm"><path d="M0 42q7-20 1-42" fill="none" stroke="#794e3a" stroke-width="6"/><path d="M1 0q-17-13-37 5M1 0q-23-23-33-9M1 0q-4-25-21-26M1 0q17-23 32-19M1 0q16-10 33 4M1 0q16 4 25 14" stroke="#16604f" fill="none" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="sc-post"><path d="M0 84V0h29" fill="none" stroke="#263b4b" stroke-width="6"/><path d="M-16 -20h46l-6 14h-47z" fill="#133c57" stroke="#d4f1f3"/><path d="M-14 -14h42M1 -20L-5 -6M12 -20L6 -6" stroke="#a9d8e6"/><rect x="-7" y="34" width="13" height="22" rx="3" fill="#6c8594"/><path d="M22 4h15" stroke="#fff1bc" stroke-width="4"/></g>
+    </defs>
+    <rect id="scp-sky" width="760" height="180" fill="url(#sc-jour)"/><circle id="sc-sun" cx="604" cy="48" r="20" fill="#ffd47f"/>
+    <path d="M0 139L87 111l65 12 92-26 94 18 78-22 57 23 106-19 181 29v52H0z" fill="#509080"/>
+    <path d="M0 151q180-17 365 1t395-4v49H0" fill="#267b8a"/>
+    <path d="M0 179H760V315H0z" fill="url(#sc-asph)"/><path d="M0 260H760M42 279h114m28 0h114m28 0h114m28 0h114m28 0h114" stroke="#c3d5d9" stroke-width="3" stroke-dasharray="17 10"/>
+    <path d="M25 168v-55h139v55z" fill="#e1cfac"/><path d="M11 115l38-31h103l26 31z" fill="#a34a3c"/><path d="M42 128h30v21H42zm48 0h30v21H90zm47 8h15v32h-15z" fill="#1e5c70"/>
+    <path d="M441 178h90v-33h-90z" fill="#efe9d9"/><text x="452" y="165" font-size="12" fill="#122d43">POSTE</text>
+    <use href="#sc-palm" x="202" y="132"/><use href="#sc-palm" x="651" y="130"/><use href="#sc-palm" x="716" y="143"/>
+    <path id="scp-beam" d="M299 104L255 230h184z" fill="#ffe5a0" opacity="0"/>
+    <use href="#sc-post" x="270" y="103"/><use href="#sc-post" x="544" y="110"/><use href="#sc-post" x="677" y="112"/>
+    <path id="sc-link" d="M273 135Q375 73 485 145M548 145l-63 0M679 145Q576 70 485 145" fill="none" stroke="#f4da80" stroke-width="3" stroke-dasharray="5 6" visibility="hidden"/>
+    <g id="sc-vehicle"><path d="M42 223h106l-5-17h-18l-17-15H77l-13 15H43z" fill="#ea8d53"/><path d="M76 206l9-10h19l10 10z" fill="#b9e8ea"/><circle cx="66" cy="224" r="8" fill="#0b2936"/><circle cx="125" cy="224" r="8" fill="#0b2936"/></g>
+    <g id="sc-walker" transform="translate(358 211)"><circle cy="-12" r="6" fill="#f3bd91"/><path d="M0-5v17m-11-3L0 0l11 6M0 12l-8 12m8-12l10 9" fill="none" stroke="#9fe3bd" stroke-width="4" stroke-linecap="round"/></g>
+    <g id="sc-rain" visibility="hidden" fill="none" stroke="#f1fbff" stroke-width="2"><path d="m166 33-7 12m26 17-8 14m36-44-8 14m98 4-10 20m46-39-8 14m78 10-10 16m54-47-10 16m68-20-10 16m34 21-10 16m119-38-10 16"/></g>
+   </svg></div>
+   <div class="sc-fields"><label>Scénario <select id="scp-weather"><option value="day">Journée ensoleillée</option><option value="rain">Averse de jour</option><option value="night">Nuit calme</option><option value="nightwalk">Nuit avec passage</option></select></label><p id="sc-park-status" role="status"></p></div>
+   <p id="sc-park-step"></p><p><small>Vue de principe, pas un plan à l’échelle. Le scénario de repérage illustre les états ; le banc des capteurs mesure la temporisation et SolarLab calcule l’énergie.</small></p>
+  </details>
+  <div class="sc-actions"><button type="button" class="btn ghost" id="sc-export">Exporter mon travail (JSON)</button><label class="sc-upload">Importer une sauvegarde <input type="file" id="sc-import" accept=".json,application/json"></label><button type="button" id="sc-import-go" hidden>Confirmer le remplacement local</button></div>
+  <p id="sc-backup-result" role="status"></p><p><small>Le fichier d’export peut contenir ton nom et tes réponses. Ne le dépose pas sur un espace public. Sur un poste partagé, utilise le mode de la séance et retire tes fichiers à la fin.</small></p>
+</section>
 <div class="progress-wrap">
   <span class="progress-label">Ma progression : <b id="progTxt">0 / 9 activités validées</b></span>
   <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progBar" aria-label="Progression"><div id="progFill"></div></div>
@@ -4508,10 +4566,50 @@ body.ms .sac-reserve{--sac-bas:84px}
   <button class="seance-tab" data-panel="s5" aria-controls="s5" role="tab" aria-selected="false">Séance 5<br><small>Tous en réseau</small><span class="done" id="done-s5"></span></button>
   <button class="seance-tab" data-panel="s6" aria-controls="s6" role="tab" aria-selected="false">Séance 6<br><small>Défi final et bilan</small><span class="done" id="done-s6"></span></button>
 </div>
+<a class="btn ghost" data-sc-park-open href="#sc-parking-view">Retrouver le parking</a>
 <div id="tachesBandeau" aria-live="polite" aria-label="Tâches de la séance en cours"></div>
 
 <!-- ══════ SÉANCE 1 ══════ -->
 <div class="seance-panel active" id="s1" role="tabpanel">
+<!-- smart-city-lab: séance 1 -->
+<details class="sc-lab"><summary>Laboratoire 3D · démonter, sélectionner et relier au FAST</summary><section id="smart-model" aria-labelledby="sm-title">
+<style>
+#smart-model .sm-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+#smart-model canvas{display:block;width:100%;height:auto;background:#102839;border-radius:12px;touch-action:none}
+#smart-model button{min-height:44px;padding:.45rem .7rem;margin:.13rem;border:1px solid #587488;border-radius:.45rem;background:#edf8fb;color:#123048;font:inherit;cursor:pointer}
+#smart-model button[aria-pressed=true]{background:#087667;color:white}
+#smart-model button:focus-visible,#smart-model canvas:focus-visible{outline:3px solid #e19328;outline-offset:3px}
+#smart-model .sm-legend{display:flex;flex-wrap:wrap;gap:.45rem}
+</style>
+<h3 id="sm-title">Atelier 3D · Démonter le lampadaire</h3>
+<p>Comment éclairer un passage sans prise secteur ? Explore le lampadaire, puis relie chaque solution à sa fonction.</p>
+<div class="sm-layout">
+<div><canvas width="640" height="520" tabindex="0" aria-label="Maquette 3D interactive du lampadaire" aria-describedby="sm-help">Maquette : panneau solaire en haut du mât, bloc DEL et détecteur sous le bras, batterie à l’intérieur du coffret.</canvas>
+<p id="sm-help">Glisse pour tourner, pince pour zoomer, ou utilise les boutons. Flèches : tourner ; Maj + flèches : déplacer ; +/− : zoom ; 0 : recentrer.</p>
+<div aria-label="Commandes de la vue">
+<button type="button" data-sm="left" aria-label="Tourner à gauche">⟲</button><button type="button" data-sm="right" aria-label="Tourner à droite">⟳</button>
+<button type="button" data-sm="up" aria-label="Regarder par-dessus">↑</button><button type="button" data-sm="down" aria-label="Regarder par-dessous">↓</button>
+<button type="button" data-sm="pan" aria-pressed="false">Déplacer</button><button type="button" data-sm="in" aria-label="Agrandir">+</button><button type="button" data-sm="out" aria-label="Réduire">−</button><button type="button" data-sm="reset">Recentrer</button>
+<button type="button" data-sm="explode" aria-pressed="false">Vue éclatée</button><button type="button" data-sm="links" aria-pressed="false">Liaisons</button>
+</div></div>
+<div>
+<h4>Fonction d’usage : éclairer le passage</h4>
+<p>Lis vers la droite : <b>comment ?</b> Reviens vers la gauche : <b>pourquoi ?</b> Appuie sur une ligne ou sur la pièce dans la vue.</p>
+<div><button type="button" data-sm="prev">Étape précédente</button><button type="button" data-sm="next">Étape suivante</button><p id="sm-stage" aria-live="polite">Montage : lampadaire assemblé.</p></div>
+<div id="sm-fast" aria-label="Fonctions et solutions techniques"></div>
+<p id="sm-selection" role="status"></p>
+<p class="sm-legend"><span>🟡 Énergie électrique</span><span>🔵 Information de détection</span></p>
+<p><strong>Limites :</strong> maquette pédagogique sans échelle industrielle. Le trait est un repère de liaison, pas un plan de câblage. Les décalages de la vue éclatée ne sont pas des positions de fonctionnement.</p>
+<details><summary>Et la réalité augmentée ?</summary><p>Un affichage dans la pièce demanderait un navigateur ou une visionneuse compatible et un modèle exporté au bon format. Ce n’est ni nécessaire ni garanti en ouvrant un fichier hors ligne. Cette vue 3D reste utilisable sans caméra ni application.</p></details>
+</div></div>
+</section>
+</details><details class="sc-lab"><summary>Matériaux tropicaux · choisir selon la contrainte</summary><section id="sc-mat"><h3>Matériaux : que change l’exposition tropicale ?</h3>
+<p>Deux pièces n’ont pas les mêmes besoins. Choisis l’exposition, compare deux matériaux et décide lequel convient à une pièce. Ce sont des indices qualitatifs, pas des années de durée de vie ni une homologation météo.</p>
+<div class="sc-fields"><label>Contrainte dominante<select id="sc-mat-climat"><option value="humid">Humidité et pluie</option><option value="salt">Embruns salés</option><option value="uv">Soleil et UV</option><option value="wind">Vent fort</option></select></label><label>Matériau A<select id="sc-mat-a"></select></label><label>Matériau B<select id="sc-mat-b"></select></label></div>
+<div id="sc-mat-results" aria-live="polite"></div><details><summary>Aide pour décider</summary><p>Le mât, la vitre et le conducteur ne remplissent pas la même fonction. Suis cette phrase : « Pour la pièce … je préfère … parce que … ; pour décider vraiment, je vérifierais … ». Le vent impose une vérification de la section, des fixations et du sol, pas seulement le choix d’un matériau.</p></details>
+<label>Mon choix argumenté <textarea id="sc-mat-trace" rows="2"></textarea></label></section>
+</details>
+
 <section class="card" id="rp-act1">
   <h2>🔍 Séance 1 — Qui fait quoi ? Et en quoi c'est fait ?</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quelles fonctions le lampadaire doit-il remplir, et quels éléments (en quels matériaux) s'en chargent ?</p>
@@ -4538,7 +4636,7 @@ body.ms .sac-reserve{--sac-bas:84px}
           aria-label="Film de 21 secondes, en 3D, avec la voix et les sous-titres : le lampadaire solaire au bord du parking. Le jour, le soleil éclaire le panneau solaire. Le soleil se couche et la nuit tombe : la tête à LED s'allume faiblement. Une personne arrive le long du trottoir : la LED éclaire alors à pleine puissance. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur de charge, la carte programmable et l'interrupteur commandé.">
           <source src="Films/lampadaire_3d_narre.mp4" type="video/mp4">
           <source src="Films/lampadaire_3d_narre.webm" type="video/webm">
-          <track kind="captions" src="Films/lampadaire_3d_narre.fr.vtt" srclang="fr" label="Français" default>
+          <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC4wMDAKTGUgam91ciwgbGUgcGFubmVhdSBzb2xhaXJlIHJlw6dvaXQgbGEgbHVtacOocmUgZHUgc29sZWlsLgoKMDA6MDA6MDYuNjAwIC0tPiAwMDowMDowOS44MDAKTGEgbnVpdCB0b21iZSA6IGxhIExFRCBzJ2FsbHVtZSBmYWlibGVtZW50LgoKMDA6MDA6MTAuMDAwIC0tPiAwMDowMDoxNC4zMDAKUXVlbHF1J3VuIHBhc3NlIDogbGUgZMOpdGVjdGV1ciBsYSBmYWl0IGJyaWxsZXIgw6AgcGxlaW5lIHB1aXNzYW5jZS4KCjAwOjAwOjE0LjUwMCAtLT4gMDA6MDA6MjAuNjAwCkxlIGNvZmZyZXQgcydvdXZyZSA6IG9uIHkgdm9pdCBsYSBiYXR0ZXJpZSwgbGUgcsOpZ3VsYXRldXIsIGxhIGNhcnRlIGV0IGwnaW50ZXJydXB0ZXVyLgo=" srclang="fr" label="Français" default>
         </video>
       </figure>
       <p class="s3d-outils"><button type="button" class="btn" id="l3dJouer">▶ Lancer avec le son (21 secondes)</button></p>
@@ -4750,6 +4848,50 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
+<!-- smart-city-lab: séance 2 -->
+<details class="sc-lab"><summary>SolarLab · comparer deux journées et leurs stocks</summary><style>
+#sc-solar,#sc-night{box-sizing:border-box;padding:clamp(.65rem,3vw,1.3rem);margin-block:1rem;border:1px solid #709592;border-radius:1rem;background:#edf8f6;color:#102c37;min-width:0}
+#sc-solar h3,#sc-night h3,#sc-solar summary,#sc-night summary{color:#102c37}
+#sc-solar .sc-grid,#sc-night .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
+#sc-solar label,#sc-night label{display:grid;gap:.2rem;align-content:start}
+#sc-solar select,#sc-night select,#sc-solar button,#sc-night button{min-height:44px;background:white;color:#102c37;border:1px solid #547786;border-radius:.5rem;padding:.45rem;max-width:100%}
+#sc-solar textarea,#sc-night textarea{width:100%;min-height:5rem;background:white;color:#102c37}
+#sc-solar svg,#sc-night svg{display:block;width:100%;height:auto;margin:.5rem 0}
+#sc-solar .sc-table{overflow:auto}
+#sc-solar table{background:#fff;color:#102c37}
+#sc-solar table :is(th,td){background:#fff;color:#102c37}
+#sc-solar output,#sc-night output{display:block;padding:.6rem;border-left:4px solid #12664e;background:white;color:#102c37}
+</style>
+<section id="sc-solar" aria-labelledby="sc-solar-title">
+<h3 id="sc-solar-title">SolarLab · Le parking tient-il toute la nuit ?</h3>
+<p>Prévois ce qui arrivera si le ciel se couvre. Lance 24 h, note le déficit, puis ne change <strong>qu’un réglage</strong> pour tester ta solution.</p>
+<div class="sc-grid">
+<label>Météo <select id="sc-weather"><option value="1">Dégagé</option><option value=".45">Nuageux</option><option value=".2">Très couvert</option></select></label>
+<label>Panneau (puissance nominale) <select id="sc-panel"><option>40</option><option selected>80</option><option>120</option></select> W</label>
+<label>Batterie à 12 V (capacité utile) <select id="sc-cap"><option>120</option><option selected>240</option><option>360</option></select> Wh</label>
+<label>Charge à minuit <select id="sc-init"><option>0</option><option selected>50</option><option>100</option></select> %</label>
+<label>LED à pleine puissance <select id="sc-full"><option>15</option><option selected>24</option><option>36</option></select> W</label>
+<label>LED en veille <select id="sc-idle"><option>0</option><option selected>4</option><option>8</option></select> W</label>
+<label>Temps à pleine puissance par heure de nuit <select id="sc-traffic"><option value="0">0 min · aucun passage</option><option value=".1">6 min · peu de passages</option><option value=".35">21 min · parking fréquenté</option><option value="1">60 min · continu</option></select></label>
+<label>Rendement charge/décharge <select id="sc-eff"><option value=".75">75 % / 75 %</option><option value=".9" selected>90 % / 90 %</option><option value="1">100 % / 100 % · idéal</option></select></label>
+</div>
+<p><button type="button" id="sc-run">Simuler 24 h</button> <button type="button" id="sc-pin" disabled>Mémoriser cet essai</button></p>
+<output id="sc-summary" aria-live="polite">Aucun essai lancé.</output>
+<p id="sc-compare" aria-live="polite"></p>
+<svg id="sc-energyplot" viewBox="0 0 640 225" role="img" aria-label="Courbes horaires ; valeurs accessibles dans le tableau ci-dessous."></svg>
+<details><summary>Valeurs heure par heure et hypothèses</summary>
+<div class="sc-table" role="region" aria-label="Bilan horaire en Wh" tabindex="0"><table><caption>Bilan sur chaque heure (Wh)</caption><thead><tr><th scope="col">Début</th><th scope="col">Produit</th><th scope="col">Demandé</th><th scope="col">Stock en fin</th><th scope="col">Non fourni</th></tr></thead><tbody id="sc-hourly"></tbody></table></div>
+<p>Jour fixe de 6 h à 18 h, profil d’ensoleillement en cloche, météo constante. Les puissances sont moyennées sur 1 h : une puissance de 24 W durant 15 min demande 6 Wh. Pas de consommation du contrôleur, de vieillissement, de limite de courant ni de température. C’est un modèle d’apprentissage, pas un dimensionnement de chantier. En courant continu, P = U × I ; à 12 V, 24 W correspondent à 2 A. À tension supposée constante, 240 Wh correspondent à 20 Ah.</p>
+</details>
+<label>Trace · Quel réglage as-tu changé ? Cite le déficit avant et après (Wh), puis justifie ta proposition. <textarea id="sc-solar-trace" rows="3"></textarea></label>
+<details><summary>Besoin d’un indice ?</summary><p>Mémorise un essai par temps couvert à batterie vide. Augmente le panneau, sans modifier la demande. Le panneau ne peut pas aider avant le lever du soleil : repère le premier déficit dans le tableau.</p></details>
+</section>
+</details><details class="sc-lab"><summary>Flux synchronisés · expliquer un état</summary><section id="sc-flows"><h3>Deux chaînes, un même état</h3><p>Observe l’état du lampadaire. L’information est en haut, l’énergie en bas, l’ordre descend. La carte ne fournit pas la puissance à la DEL : elle commande le circuit de puissance.</p>
+<ol class="sc-flows"><li data-flow="info"><strong>Information →</strong> Acquérir : capteurs → Traiter : carte électronique → Communiquer : état transmis au poste.</li><li data-flow="ordre"><strong>Ordre ↓</strong> La carte choisit éteint, veille ou pleine puissance. Le dispositif de distribution exécute cet ordre.</li><li data-flow="energie"><strong>Énergie →</strong> Rayonnement → panneau, courant électrique → batterie (stockage chimique) → circuit de puissance → DEL (lumière + chaleur).</li></ol><p id="sc-flux-note" role="status"></p>
+<label>Dans la chaîne d’information, qui traite la mesure ? <select id="sc-flow-q"><option value="">Choisir</option><option value="c">La carte électronique</option><option value="p">Le panneau photovoltaïque</option><option value="d">La DEL</option></select></label><button type="button" id="sc-flow-check">Vérifier</button><p id="sc-flow-out" role="status"></p>
+<p><small>Les choix clavier/toucher remplacent le glisser-déposer obligatoire. Le schéma d’origine est également disponible dans l’activité.</small></p></section>
+</details>
+
 <section class="card" id="rp-act2">
   <h2>⚡ Séance 2 — Le chemin de l'énergie</h2>
 <section class="card reprise" data-reprise id="repriseS2">
@@ -5045,6 +5187,19 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
+<!-- smart-city-lab: séance 3 -->
+<details class="sc-lab"><summary>Capteurs · mesurer un délai et tester une orientation</summary><section id="lab-pir"><h3>Banc des capteurs</h3><p>Prédis le résultat, fais traverser un piéton, change un seul paramètre. Le PIR détecte une variation du rayonnement infrarouge, pas une présence immobile. Ici, un passage transversal est une impulsion, avec contraste thermique supposé suffisant.</p>
+<div class="sc-fields">
+<label>Lumière ambiante (lx)<input id="sc-lum" type="number" min="0" max="200" value="10"></label><label>Seuil jour/nuit (lx)<input id="sc-seuil" type="number" min="0" max="200" value="30"></label>
+<label>Distance du passage (m)<input id="sc-dist" type="number" min="1" max="15" value="4"></label><label>Portée indicative (m)<input id="sc-port" type="number" min="1" max="12" value="6"></label>
+<label>Orientation<select id="sc-axe"><option value="0">Vers l’allée</option><option value="65">À 65° de l’allée</option></select></label>
+<label>Obstacle opaque aux infrarouges<select id="sc-obs"><option value="0">Absent</option><option value="1">Présent</option></select></label>
+<label>Temporisation (s)<input id="sc-temps" type="number" min="2" max="15" value="5"></label>
+</div><div class="sc-actions"><button type="button" data-pir="pass">Faire traverser</button><button type="button" data-pir="stay">Piéton immobile</button><button type="button" data-pir="reset">Réinitialiser l’essai</button></div><p role="status" class="pir-state"></p><p class="pir-time"></p>
+<details><summary>Aide et limites</summary><p>Compare 4 et 8 m avec une portée de 6 m. Compare ensuite nuit et jour. Le PIR peut détecter un passage en plein jour sans allumer la lampe. La commande revient en veille après la dernière impulsion, ou coupe en plein jour. L’égalité au seuil est classée « jour ». Le secteur de ±35° est une convention ; la portée réelle dépend du capteur, de la vitesse, du contraste thermique et du montage.</p></details>
+<label>Trace : quelle variable a changé ? Qu’as-tu observé ?<textarea id="sc-pir-trace" rows="2"></textarea></label></section>
+</details>
+
 <section class="card" id="rp-act3">
   <h2>🧠 Séance 3 — Le lampadaire décide tout seul</h2>
 <section class="card reprise" data-reprise id="repriseS3">
@@ -5214,6 +5369,54 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 4 ══════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
+<!-- smart-city-lab: séance 4 -->
+<div id="sc-network-s4"><details class="sc-lab"><summary>Centre municipal · tableau et réseau</summary><section id="sc-telemetry" aria-labelledby="sc-telemetry-title">
+<style>
+#sc-telemetry .sc-table-scroll{overflow:auto}#sc-telemetry td,#sc-telemetry th{padding:.45rem;text-align:left}#sc-telemetry input,#sc-telemetry select,#sc-telemetry button{min-height:44px;max-width:100%;margin:.2rem}#sc-telemetry .sc-fields{display:flex;gap:.45rem;flex-wrap:wrap}#sc-telemetry pre{white-space:pre-wrap}#sc-telemetry svg{width:100%;height:auto;color:#12654f}#sc-telemetry .sc-off{stroke-dasharray:3 5;opacity:.5}#sc-telemetry .sc-wireless{stroke-dasharray:6 4}#sc-telemetry .sc-line{stroke:currentColor;stroke-width:3}#sc-telemetry .sc-hop{stroke:#ad4800;stroke-width:7}#sc-telemetry textarea{width:min(100%,36rem)}
+</style>
+<h3 id="sc-telemetry-title">Centre de supervision · données et réseau</h3>
+<p>Deux bancs vont ensemble : observe une anomalie dans le tableau, puis vérifie la communication avant d'intervenir. Les données, IP et échanges sont uniquement fictifs.</p>
+<details open><summary>Séance 4 · Lire et traiter les données</summary>
+<p><strong>Mission :</strong> filtre les alertes et trie les batteries. Quel lampadaire nécessite un diagnostic de liaison ? Cite son identifiant et l’information qui te permet de répondre.</p>
+<div class="sc-fields">
+<label>Recherche <input data-sc="search" type="search" placeholder="Identifiant, lieu, IP…"></label>
+<label>Afficher <select data-sc="filter"><option value="all">Tous</option><option value="alert">Alertes seulement</option></select></label>
+<label>Trier par <select data-sc="sort"><option value="id">Identifiant</option><option value="battery">Batterie croissante</option><option value="place">Emplacement</option></select></label>
+</div>
+<p data-sc="count" role="status"></p>
+<div class="sc-table-scroll" tabindex="0" role="region" aria-label="Table des lampadaires, défilement horizontal">
+<table><caption>État du parc simulé à 19 h 00</caption><thead><tr><th scope="col">id</th><th scope="col">emplacement</th><th scope="col">état</th><th scope="col">batterie_pct</th><th scope="col">adresse_ip</th><th scope="col">alerte</th></tr></thead><tbody data-sc="rows"></tbody></table>
+</div>
+<p><button type="button" data-sc="csv">Exporter la vue CSV</button></p>
+<p><label>Quel type pour <code>batterie_pct</code> ? <select data-sc="type"><option value="">Choisir</option><option value="int">Nombre entier</option><option value="date">Date</option><option value="text">Texte libre</option></select></label> <span data-sc="typefb" role="status"></span></p>
+<details><summary>Indice puis correction</summary><p>Une ligne représente un objet. Ne confonds pas batterie basse et liaison coupée. Au départ L3 a sa liaison interrompue ; L2 est joignable mais sa batterie est faible. Après modification, justifie avec l’état réel du tableau.</p></details>
+<p><strong>Entraînement PIX D1C3 :</strong> importe le fichier dans un tableur avec séparateur point-virgule et encodage UTF‑8 ; trie sur la valeur numérique de la batterie. <code>id</code> et <code>adresse_ip</code> sont des textes, respectivement au format L + chiffre et IPv4 décimale pointée. <code>batterie_pct</code> est ici un entier de 0 à 100. Le simulateur n’exige aucun compte PIX.</p>
+</details>
+<details><summary>Séance 5 · Construire et tester le réseau</summary>
+<p><strong>Mission :</strong> prédis si L3 répondra, puis connecte-le et teste. Attribue ensuite à L1 l’IP de L2 et compare. Rétablis trois adresses distinctes, puis note un résultat avant et après correction.</p>
+<svg viewBox="0 0 430 185" role="img" aria-labelledby="sc-topo-title">
+<title id="sc-topo-title">Topologie en étoile : poste, trois lampadaires et commutateur relié à un point d’accès Wi-Fi</title>
+<g fill="none" stroke-linecap="round">
+<path data-sc-line="0" class="sc-line" d="M75 89H188"/>
+<path data-sc-line="1" class="sc-line" d="M230 87H272V35H354"/>
+<path data-sc-line="ap" class="sc-line" d="M230 92H294"/>
+<path data-sc-line="2" class="sc-line sc-wireless" d="M315 99V111H354"/>
+<path data-sc-line="3" class="sc-line sc-wireless" d="M315 99V155H354"/>
+</g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="12">
+<text x="12" y="94">Poste</text><text x="152" y="74">Commutateur</text><text x="286" y="79">Point Wi-Fi</text><text x="362" y="39">L1</text><text x="362" y="115">L2</text><text x="362" y="159">L3</text>
+</g></svg>
+<p>Poste municipal : <code>192.168.10.1</code> · masque pour tous : <code>255.255.255.0</code> (ici préfixe commun 192.168.10).</p>
+<div data-sc="config"></div>
+<div class="sc-fields"><label>Destination locale (IP) <input data-sc="target" maxlength="15" value="192.168.10.13" spellcheck="false"></label><button type="button" data-sc="ping">Simuler le ping</button><button type="button" data-sc="step" disabled>Pas suivant</button><button type="button" data-sc="reset">Rétablir le scénario</button></div>
+<p data-sc="pingresult" role="status"></p>
+<p>Le pas-à-pas représente une demande puis une réponse. Une liaison sans fil passe par le point d’accès, relié au commutateur. Le banc ne simule ni Internet, ni résolution d’adresses MAC en détail, ni durées réelles de transmission. En cas de doublon, il signale un résultat ambigu : sur un vrai réseau, un équipement pourrait répondre sans être celui attendu.</p>
+<details><summary>Indice de diagnostic</summary><p>Vérifie d’abord le lien physique ou Wi-Fi, puis l’adresse et son unicité. Une réponse au ping indique que la liaison IP a fonctionné, pas que la DEL ou la batterie est en bon état.</p></details>
+</details>
+<details><summary>Historique des événements du banc</summary><ol data-sc="log" aria-label="Vingt derniers événements du banc"></ol></details>
+</section>
+</details></div>
+
 <section class="card" id="rp-act4">
   <h2>🗂 Séance 4 — Ranger les infos du parc de lampadaires</h2>
 <section class="card reprise" data-reprise id="repriseS4">
@@ -5338,6 +5541,9 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 5 ══════ -->
 <div class="seance-panel" id="s5" role="tabpanel">
+<!-- smart-city-lab: séance 5 -->
+<div id="sc-network-s5"></div>
+
 <section class="card" id="rp-act5">
   <h2>🌐 Séance 5 — Tous en réseau</h2>
 <section class="card reprise" data-reprise id="repriseS5">
@@ -5530,6 +5736,32 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 6 ══════ -->
 <div class="seance-panel" id="s6" role="tabpanel">
+<!-- smart-city-lab: séance 6 -->
+<details class="sc-lab"><summary>Maintenance · distinguer deux causes</summary><section id="lab-maint"><h3>Maintenance : trouver une cause, pas la deviner</h3><p>Une seule cause a été injectée. Note ton hypothèse, fais deux essais qui la distinguent d’une autre, puis propose une intervention. Le banc est simulé : n’interviens pas sur un lampadaire réel.</p>
+<button type="button" data-m="new">Autre mission</button><p class="symptom" role="status"></p><label>Hypothèse <input id="sc-m-hyp"></label>
+<fieldset><legend>Banc isolé : essais</legend><div class="sc-actions"><button type="button" data-t="0">Mesurer l’état de la batterie</button><button type="button" data-t="1">Comparer au panneau dégagé</button><button type="button" data-t="2">Commander la LED sur source de référence</button><button type="button" data-t="3">Traverser l’allée puis l’axe du PIR</button><button type="button" data-t="4">Vérifier lien et adresses réseau</button><button type="button" data-t="5">Inspecter le boîtier</button></div></fieldset>
+<ol class="observations" aria-live="polite"></ol><label>Cause <select id="sc-m-cause"></select></label><div class="sc-actions"><button type="button" data-m="check">Vérifier le diagnostic</button></div><p class="feedback" role="status"></p><label>Rapport : observations, conclusion et intervention proposée <textarea id="sc-m-report" rows="3"></textarea></label><button type="button" data-m="export">Exporter le rapport</button></section>
+</details><details class="sc-lab" data-sc-expert><summary>Pollution lumineuse · choisir un compromis</summary><section id="sc-night" aria-labelledby="sc-night-title">
+<h3 id="sc-night-title">Ciel nocturne · Éclairer où c’est utile</h3>
+<p>Le sentier doit rester éclairé sans diriger de lumière inutile vers le ciel ou le littoral. Compare deux orientations à puissance identique, puis ajuste la veille.</p>
+<div class="sc-grid">
+<label>Orientation <select id="sc-angle"><option value="0">Vers le sol, avec écran</option><option value="1">Incliné côté parking</option><option value="2">Incliné côté plage</option></select></label>
+<label>Puissance électrique <select id="sc-watt"><option>12</option><option selected>24</option><option>36</option></select> W</label>
+<label>Politique en l’absence de passage <select id="sc-mode"><option value="1">Pleine puissance en continu</option><option value=".4">Veille à 40 %</option><option value="0">Éteint</option></select></label>
+</div>
+<svg viewBox="0 0 400 160" role="img" aria-label="Zone d’éclairage illustrative : du parking à la plage">
+<rect width="400" height="160" fill="#16293c"/><g fill="#e2ecff" id="sc-stars"><circle cx="40" cy="24" r="2"/><circle cx="154" cy="16" r="2"/><circle cx="286" cy="30" r="2"/><circle cx="356" cy="14" r="2"/></g>
+<rect x="0" y="115" width="270" height="45" fill="#3c545f"/><rect x="270" y="115" width="130" height="45" fill="#786849"/>
+<path d="M170 115V52h17" fill="none" stroke="#fff" stroke-width="4"/><path id="sc-beam" fill="#ffeea2"/><path id="sc-sky" d="M187 52 120 0h210z" fill="#ffdd81"/>
+<text x="20" y="145" fill="white">Parking</text><text x="320" y="145" fill="white">Plage</text>
+</svg>
+<output id="sc-night-result" aria-live="polite"></output>
+<p>Les surfaces et fractions lumineuses sont fictives. Elles ne mesurent ni lux, ni sécurité réelle, ni visibilité astronomique. La clarté du ciel est illustrée qualitativement, et les Wh mesurent la consommation électrique, pas la quantité de lumière.</p>
+<details><summary>Pourquoi protéger le littoral ?</summary><p>Un éclairage artificiel visible depuis une plage peut perturber la ponte et désorienter les nouveau-nés. Ce risque est étudié au Carbet par l’Asso-Mer. Réduire la lumière hors zone et la durée d’éclairage limite l’exposition, sans garantir à lui seul la protection d’un site. <a href="https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-05/ofb_missionnature_a4_web_planches-1_0.pdf#page=9">Source OFB · en ligne</a>.</p></details>
+<label>Décision · Quelle combinaison satisfait le repère du sentier avec le moins de Wh ? Justifie avec deux résultats. <textarea id="sc-night-trace" rows="3"></textarea></label>
+</section>
+</details>
+
 <section class="card">
   <h2>🏁 Séance 6 — Le lampadaire de bout en bout… et le défi final</h2>
 <section class="card reprise" data-reprise id="repriseS6">
@@ -6142,7 +6374,8 @@ body.ms .sac-reserve{--sac-bas:84px}
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
   <p>36 questions — avec des schémas à lire — pour vérifier tout ce que tu sais sur le lampadaire.</p>
-  <a class="btn qcm" href="qcm_5e_C4.1-C4.8_lampadaire_intelligent.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le QCM d'entraînement</a>
+  <p><a href="smart-city-lab-evaluation.html">📄 Sujet indépendant sur 20 (imprimable)</a> · à utiliser sur indication du professeur.</p>
+<a class="btn qcm" href="qcm_5e_C4.1-C4.8_lampadaire_intelligent.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
 
 </div>
@@ -6162,7 +6395,7 @@ function collect(){
   const o = {inputs:{}, radios:{}, valid: window.__valid || {}, exp: window.__exp || {}};
   /* les exercices d'atelier insérés (.atelier-incruste) s'enregistrent sous leur propre clé : la page ne les capte pas */
   /* n°300 : chaque groupe de boutons radio (fieldset.qcm-groupe) porte sa valeur */
-  document.querySelectorAll("input[id],textarea[id],select[id],fieldset.qcm-groupe[id]").forEach(el=>{ if(el.type!=="radio" && !el.closest(".atelier-incruste")) o.inputs[el.id]=el.value; });
+  document.querySelectorAll("input[id],textarea[id],select[id],fieldset.qcm-groupe[id]").forEach(el=>{ if(!["radio","file"].includes(el.type) && !el.closest(".atelier-incruste")) o.inputs[el.id]=el.value; });
   document.querySelectorAll("input[type=radio]").forEach(r=>{ if(r.checked && !r.closest(".atelier-incruste")) o.radios[r.name]=r.value; });
   return o;
 }
@@ -6175,7 +6408,7 @@ function save(showNote){
 function restore(){
   let o; try{ o = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){ o=null; }
   if(!o) return;
-  Object.entries(o.inputs||{}).forEach(([id,v])=>{ const el=$(id); if(el && !el.closest(".atelier-incruste")) el.value=v; });
+  Object.entries(o.inputs||{}).forEach(([id,v])=>{ const el=$(id); if(el && el.type!=="file" && !el.closest(".atelier-incruste")) el.value=v; });
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=[...document.getElementsByName(n)].find(x=>x.value===v); if(r && !r.closest(".atelier-incruste")) r.checked=true; });
   window.__valid = o.valid || {};
   window.__exp = o.exp || {};
@@ -8471,5 +8704,444 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<script>(()=>{
+'use strict';
+const by=id=>document.getElementById(id), E=window.SmartCity=new EventTarget();
+const options={day:[0,80,false],rain:[0,52,false],night:[1,10,false],nightwalk:[2,10,true]};
+const park=by('sc-parking'), route=by('sc-route'), weather=by('scp-weather');
+const scenes=[
+ 'Identifier les pièces qui permettent au lampadaire de tenir, de capter et d’éclairer.',
+ 'Suivre l’énergie du panneau à la batterie puis à la DEL.',
+ 'Comparer un passage détecté en plein jour et le même passage la nuit.',
+ 'Observer les états et les alertes dans la table municipale.',
+ 'Tracer le trajet des données : terminaux, commutateur, point d’accès.',
+ 'Chercher un compromis et étayer une intervention avec des essais.'
+];
+function bySession(){const t=document.querySelector('.seance-tab.active');return Number((t?.dataset.panel||'s1').slice(1))||1}
+let scene=[0,80,false], demo=false;
+function paint(){
+ const [level,light,pedestrian]=scene,n=bySession(), w=weather.value;
+ const bench=document.querySelector('#sc-network-s4 > .sc-lab, #sc-network-s5 > .sc-lab');
+ if(bench && (n===4||n===5) && bench.parentNode.id!=='sc-network-s'+n){by('sc-network-s'+n).append(bench);
+   const view=bench.querySelectorAll('#sc-telemetry > details'); if(view.length>=2){view[0].open=n===4;view[1].open=n===5}
+ }
+ by('scp-sky').setAttribute('fill',light<30?'url(#sc-nuit)':'url(#sc-jour)');
+ by('sc-sun').setAttribute('visibility',light>=30&&w!=='rain'?'visible':'hidden');
+ by('sc-rain').setAttribute('visibility',demo&&w==='rain'?'visible':'hidden');
+ by('scp-beam').setAttribute('opacity',[0,.24,.63][level]);by('sc-link').setAttribute('visibility',n>=4?'visible':'hidden');
+ by('sc-walker').setAttribute('opacity',pedestrian?1:.28);
+ by('sc-walker').setAttribute('transform',pedestrian?'translate(306 211)':'translate(358 211)');
+ by('sc-vehicle').setAttribute('transform',demo&&w==='nightwalk'?'translate(24 0)':'translate(0 0)');
+ const state=['éteint','veille','pleine puissance'][level];
+ by('sc-park-status').textContent='L1 : '+state+' · '+light+' lx · '+(pedestrian?'passage détecté':'aucun passage détecté')+(n>=4?' · liaisons du plan affichées':'');
+ by('sc-park-step').textContent='Séance '+n+' : '+scenes[n-1];
+ const flow=by('sc-flows');
+ if(flow){
+  flow.querySelector('[data-flow=info]').dataset.on='true';
+  flow.querySelector('[data-flow=ordre]').dataset.on=String(level>0);
+  flow.querySelector('[data-flow=energie]').dataset.on=String(level>0||light>=30);
+  by('sc-flux-note').textContent=light>=30?'Jour : la DEL reste éteinte ; si le panneau produit assez et si la batterie le permet, elle se recharge.':level===2?'Nuit avec détection : la batterie fournit l’énergie, le circuit alimente la DEL à pleine puissance.':'Nuit sans détection : la batterie fournit l’énergie de veille.';
+ }
+ park.dataset.level=String(level);
+ E.dispatchEvent(new CustomEvent('parking',{detail:{level,light,pedestrian,session:n}}));
+}
+function pick(){scene=options[weather.value]||options.day;demo=true;paint()}
+function showRoute(){
+ const msgs={essentiel:'Fais l’essai guidé et complète une phrase de trace. Les défis experts sont masqués.',standard:'Prédis, compare deux essais et justifie avec tes observations.',expert:'Trouve un compromis chiffré, puis nomme une hypothèse du modèle qui limite ta conclusion.'};
+ by('sc-route-note').textContent=msgs[route.value]||msgs.standard;
+ document.querySelectorAll('[data-sc-expert]').forEach(x=>{x.hidden=route.value==='essentiel'});
+}
+route.addEventListener('change',showRoute);weather.addEventListener('change',pick);
+document.querySelectorAll('.seance-tab').forEach(t=>t.addEventListener('click',()=>setTimeout(paint,0)));
+document.querySelectorAll('[data-sc-park-open]').forEach(a=>a.addEventListener('click',()=>{by('sc-parking-view').open=true}));
+E.addEventListener('sensor-level',e=>{const {level,light,pedestrian}=e.detail;scene=[level,light,pedestrian];demo=false;paint()});
+const material=[
+ ['Acier brut','Mât ou structure, à protéger','L’acier humide peut rouiller.','Les sels favorisent la corrosion de l’acier non protégé.','Le métal ne se fragilise pas par les UV comme un plastique ; une peinture peut vieillir.','Rigide, mais section et assemblage restent à vérifier.','Réparable et recyclable ; un revêtement améliore sa durée d’usage.'],
+ ['Acier galvanisé','Mât, visserie selon spécification','Le zinc protège l’acier ; inspecter les zones abîmées.','Les dépôts salins attaquent le revêtement ; entretien et épaisseur comptent.','Les UV ne sont pas la cause principale du vieillissement de la galvanisation.','Le zinc protège contre la corrosion, il ne dimensionne pas mécaniquement le mât.','Recyclable ; le revêtement demande des ressources, mais peut prolonger l’usage.'],
+ ['Aluminium','Tête du luminaire ou mât conçu pour','Une couche d’oxyde protège généralement la surface.','Piqûres possibles ; isoler les contacts métalliques incompatibles.','Principalement surveiller le vieillissement des finitions.','Plus léger que l’acier : la forme et l’épaisseur restent déterminantes.','Recyclable ; la production primaire consomme beaucoup d’énergie.'],
+ ['Cuivre','Conducteur du câble, sous gaine','La surface peut se ternir ; protéger les jonctions.','Le sel et l’humidité peuvent dégrader un contact non protégé.','Protéger l’isolant du câble avec une gaine prévue pour les UV.','Ne pas utiliser les fils comme support ; attacher les câbles.','Très bon conducteur, recyclable, ressource minière.'],
+ ['Polycarbonate','Protection transparente si adapté en extérieur','Le matériau ne rouille pas ; l’étanchéité dépend surtout des joints.','La plaque ne rouille pas ; vérifier les fixations et joints exposés.','Sans protection ou formulation adaptée, risque de jaunissement et de fragilisation.','La vitre doit rester fixée ; vérifier l’épaisseur et le montage.','Léger, remplaçable ; durée d’usage et filière locale comptent.'],
+ ['Béton','Socle et ancrage','L’eau peut pénétrer les fissures ; inspecter après intempérie.','Les chlorures peuvent atteindre et faire corroder les armatures.','Les UV sont secondaires par rapport aux fissures et aux infiltrations.','Le socle stabilise le mât ; ancrage, géométrie et sol doivent être calculés.','Durable si adapté, lourd ; le ciment contribue à l’empreinte carbone.']
+];
+const a=by('sc-mat-a'),b=by('sc-mat-b'),c=by('sc-mat-climat');
+[a,b].forEach(x=>material.forEach((v,i)=>x.add(new Option(v[0],i)))); b.value='1';
+function mat(){const col=2+['humid','salt','uv','wind'].indexOf(c.value), res=by('sc-mat-results');res.replaceChildren();
+ for(const x of [a,b]){const m=material[+x.value];if(!m)continue;const art=document.createElement('article');
+  for(const [tag,msg] of [['h4',m[0]],['p','Usage : '+m[1]+'.'],['p',m[col]],['p',m[6]]]){const d=document.createElement(tag);d.textContent=msg;art.append(d)}res.append(art)}
+}
+[a,b,c].forEach(el=>el.addEventListener('change',mat));
+by('sc-flow-check').addEventListener('click',()=>{const v=by('sc-flow-q').value;by('sc-flow-out').textContent=v==='c'?'Oui. Le capteur transmet une mesure ; la carte compare au seuil.':v?'Reprends la chaîne du haut : panneau et DEL convertissent de l’énergie.':'Choisis d’abord un constituant.'});
+const backupMessage=by('sc-backup-result');
+const extras=['rep_fast_5e_e1','rep_fast_5e_e2','smartcity-maint-v1','smartcity-network-v1'];
+function validRecord(v){return v&&typeof v==='object'&&!Array.isArray(v)}
+function writeFile(obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='smart-city-lab-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+by('sc-export').addEventListener('click',()=>{const extra={};try{for(const k of extras){const v=localStorage.getItem(k);if(v!==null)extra[k]=v}}catch{}writeFile({schema:'martinique-smart-city-lab',version:1,sequence:collect(),extra});backupMessage.textContent='Copie préparée sur cet appareil.'});
+let pending=null;
+const confirm=by('sc-import-go');
+by('sc-import').addEventListener('change',async e=>{
+ const f=e.target.files[0];pending=null;confirm.hidden=true;if(!f)return;
+ try{
+  if(f.size>1500000)throw Error();
+  const o=JSON.parse(await f.text());
+  if(o.schema!=='martinique-smart-city-lab'||o.version!==1||!validRecord(o.sequence))throw Error();
+  const state={inputs:{},radios:{},valid:{},exp:{}};
+  for(const [id,v] of Object.entries(o.sequence.inputs||{})){const x=by(id);if(typeof v==='string'&&v.length<50000&&x&&!['file','password'].includes(x.type)&&x.matches('input,textarea,select,fieldset.qcm-groupe'))state.inputs[id]=v}
+  for(const [name,v] of Object.entries(o.sequence.radios||{}))if(typeof v==='string'&&Array.from(document.getElementsByName(name)).some(x=>x.type==='radio'&&x.value===v))state.radios[name]=v;
+  for(const [k,v] of Object.entries(o.sequence.valid||{}))if(/^[1-9]$/.test(k)&&typeof v==='boolean')state.valid[k]=v;
+  for(const [k,v] of Object.entries(o.sequence.exp||{}))if(/^[a-zA-Z0-9_+:-]{1,60}$/.test(k)&&!['constructor','prototype','__proto__'].includes(k)&&['string','number','boolean'].includes(typeof v))state.exp[k]=v;
+  const extra={};for(const k of extras)if(typeof o.extra?.[k]==='string'&&o.extra[k].length<20000){JSON.parse(o.extra[k]);extra[k]=o.extra[k]}
+  pending={state,extra};confirm.hidden=false;backupMessage.textContent='Sauvegarde reconnue. Confirme pour remplacer le travail local.';
+ }catch{backupMessage.textContent='Fichier incompatible. Le travail local n’a pas changé.'}
+});
+confirm.addEventListener('click',()=>{if(!pending)return;
+ try{localStorage.setItem(KEY,JSON.stringify(pending.state));for(const k of extras){if(Object.hasOwn(pending.extra,k))localStorage.setItem(k,pending.extra[k]);else localStorage.removeItem(k)}location.reload()}
+ catch{backupMessage.textContent='Le navigateur n’autorise pas l’import dans son stockage local.'}
+});
+document.addEventListener('DOMContentLoaded',()=>{restore();showRoute();mat();pick();E.dispatchEvent(new Event('restored'))},{once:true});
+})();
+</script>
+<script>/* Maillage du lampadaire d’étude du dépôt, Images/lampadaire_3d_modele.js, réutilisé sans modifier le modèle source. */
+(()=>{
+const mesh={"socle":[[[-0.271,-0.0,0.251,-0.271,0.014,0.265,-0.285,0.014,0.251,-0.271,0.004,0.261,-0.271,0.004,0.261,-0.279,0.005,0.259,-0.279,0.005,0.259,-0.279,0.005,0.259,-0.281,0.014,0.261,-0.281,0.014,0.261,-0.281,0.004,0.251,-0.281,0.004,0.251,-0.271,0.09,0.265,-0.271,0.104,0.251,-0.285,0.09,0.251,-0.271,0.1,0.261,-0.271,0.1,0.261,-0.279,0.099,0.259,-0.279,0.099,0.259,-0.279,0.099,0.259,-0.281,0.1,0.251,-0.281,0.1,0.251,-0.281,0.09,0.261,-0.281,0.09,0.261,-0.271,-0.0,-0.251,-0.285,0.014,-0.251,-0.271,0.014,-0.265,-0.281,0.004,-0.251,-0.281,0.004,-0.251,-0.279,0.005,-0.259,-0.279,0.005,-0.259,-0.279,0.005,-0.259,-0.281,0.014,-0.261,-0.281,0.014,-0.261,-0.271,0.004,-0.261,-0.271,0.004,-0.261,-0.271,0.104,-0.251,-0.271,0.09,-0.265,-0.285,0.09,-0.251,-0.271,0.1,-0.261,-0.271,0.1,-0.261,-0.279,0.099,-0.259,-0.279,0.099,-0.259,-0.279,0.099,-0.259,-0.281,0.09,-0.261,-0.281,0.09,-0.261,-0.281,0.1,-0.251,-0.281,0.1,-0.251,0.271,-0.0,0.251,0.285,0.014,0.251,0.271,0.014,0.265,0.281,0.004,0.251,0.281,0.004,0.251,0.279,0.005,0.259,0.279,0.005,0.259,0.279,0.005,0.259,0.281,0.014,0.261,0.281,0.014,0.261,0.271,0.004,0.261,0.271,0.004,0.261,0.271,0.104,0.251,0.271,0.09,0.265,0.285,0.09,0.251,0.271,0.1,0.261,0.271,0.1,0.261,0.279,0.099,0.259,0.279,0.099,0.259,0.279,0.099,0.259,0.281,0.09,0.261,0.281,0.09,0.261,0.281,0.1,0.251,0.281,0.1,0.251,0.271,-0.0,-0.251,0.271,0.014,-0.265,0.285,0.014,-0.251,0.271,0.004,-0.261,0.271,0.004,-0.261,0.279,0.005,-0.259,0.279,0.005,-0.259,0.279,0.005,-0.259,0.281,0.014,-0.261,0.281,0.014,-0.261,0.281,0.004,-0.251,0.281,0.004,-0.251,0.271,0.104,-0.251,0.285,0.09,-0.251,0.271,0.09,-0.265,0.281,0.1,-0.251,0.281,0.1,-0.251,0.279,0.099,-0.259,0.279,0.099,-0.259,0.279,0.099,-0.259,0.281,0.09,-0.261,0.281,0.09,-0.261,0.271,0.1,-0.261,0.271,0.1,-0.261],[50,61,12,50,12,1,74,85,62,74,62,49,84,36,13,84,13,60,2,14,38,2,38,25,26,37,86,26,86,73,0,4,6,0,6,10,1,8,5,1,5,3,2,11,7,2,7,9,12,15,17,12,17,22,13,20,18,13,18,16,14,23,19,14,19,21,24,27,30,24,30,35,25,33,31,25,31,28,26,34,29,26,29,32,36,40,42,36,42,46,37,44,41,37,41,39,38,47,43,38,43,45,48,51,54,48,54,59,49,57,55,49,55,52,50,58,53,50,53,56,60,64,66,60,66,70,61,68,65,61,65,63,62,71,67,62,67,69,72,76,78,72,78,82,73,80,77,73,77,75,74,83,79,74,79,81,84,87,90,84,90,95,85,93,91,85,91,88,86,94,89,86,89,92,24,0,10,24,10,27,28,11,2,28,2,25,1,12,22,1,22,8,9,23,14,9,14,2,13,36,46,13,46,20,21,47,38,21,38,14,37,26,32,37,32,44,45,33,25,45,25,38,72,24,35,72,35,76,75,34,26,75,26,73,36,84,95,36,95,40,39,94,86,39,86,37,85,74,81,85,81,93,92,80,73,92,73,86,48,72,82,48,82,51,52,83,74,52,74,49,84,60,70,84,70,87,88,71,62,88,62,85,61,50,56,61,56,68,69,57,49,69,49,62,0,48,59,0,59,4,3,58,50,3,50,1,60,13,16,60,16,64,63,15,12,63,12,61,24,72,48,24,48,0],0]],"mat":[[[0.0,0.085,-0.065,0.0,0.085,-0.065,0.0,2.065,-0.065,0.0,2.065,-0.065,0.017,0.085,-0.063,0.017,0.085,-0.063,0.017,2.065,-0.063,0.017,2.065,-0.063,0.032,0.085,-0.056,0.032,0.085,-0.056,0.032,2.065,-0.056,0.032,2.065,-0.056,0.046,0.085,-0.046,0.046,0.085,-0.046,0.046,2.065,-0.046,0.046,2.065,-0.046,0.056,0.085,-0.032,0.056,0.085,-0.032,0.056,2.065,-0.032,0.056,2.065,-0.032,0.063,0.085,-0.017,0.063,0.085,-0.017,0.063,2.065,-0.017,0.063,2.065,-0.017,0.065,0.085,-0.0,0.065,0.085,-0.0,0.065,2.065,-0.0,0.065,2.065,-0.0,0.063,0.085,0.017,0.063,0.085,0.017,0.063,2.065,0.017,0.063,2.065,0.017,0.056,0.085,0.032,0.056,0.085,0.032,0.056,2.065,0.032,0.056,2.065,0.032,0.046,0.085,0.046,0.046,0.085,0.046,0.046,2.065,0.046,0.046,2.065,0.046,0.032,0.085,0.056,0.032,0.085,0.056,0.032,2.065,0.056,0.032,2.065,0.056,0.017,0.085,0.063,0.017,0.085,0.063,0.017,2.065,0.063,0.017,2.065,0.063,0.0,0.085,0.065,0.0,0.085,0.065,0.0,2.065,0.065,0.0,2.065,0.065,-0.017,0.085,0.063,-0.017,0.085,0.063,-0.017,2.065,0.063,-0.017,2.065,0.063,-0.032,0.085,0.056,-0.032,0.085,0.056,-0.032,2.065,0.056,-0.032,2.065,0.056,-0.046,0.085,0.046,-0.046,0.085,0.046,-0.046,2.065,0.046,-0.046,2.065,0.046,-0.056,0.085,0.032,-0.056,0.085,0.032,-0.056,2.065,0.032,-0.056,2.065,0.032,-0.063,0.085,0.017,-0.063,0.085,0.017,-0.063,2.065,0.017,-0.063,2.065,0.017,-0.065,0.085,-0.0,-0.065,0.085,-0.0,-0.065,2.065,-0.0,-0.065,2.065,-0.0,-0.063,0.085,-0.017,-0.063,0.085,-0.017,-0.063,2.065,-0.017,-0.063,2.065,-0.017,-0.056,0.085,-0.032,-0.056,0.085,-0.032,-0.056,2.065,-0.032,-0.056,2.065,-0.032,-0.046,0.085,-0.046,-0.046,0.085,-0.046,-0.046,2.065,-0.046,-0.046,2.065,-0.046,-0.032,0.085,-0.056,-0.032,0.085,-0.056,-0.032,2.065,-0.056,-0.032,2.065,-0.056,-0.017,0.085,-0.063,-0.017,0.085,-0.063,-0.017,2.065,-0.063,-0.017,2.065,-0.063],[0,2,7,0,7,5,5,7,11,5,11,9,9,11,15,9,15,13,13,15,19,13,19,17,17,19,23,17,23,21,21,23,27,21,27,25,25,27,31,25,31,29,29,31,35,29,35,33,33,35,39,33,39,37,37,39,43,37,43,41,41,43,47,41,47,45,45,47,50,45,50,48,48,50,55,48,55,53,53,55,59,53,59,57,57,59,63,57,63,61,61,63,67,61,67,65,65,67,71,65,71,69,69,71,75,69,75,73,73,75,79,73,79,77,77,79,83,77,83,81,81,83,87,81,87,85,85,87,91,85,91,89,10,6,3,3,94,90,90,86,82,82,78,74,74,70,66,66,62,58,58,54,51,51,46,42,42,38,34,34,30,26,26,22,18,18,14,10,10,3,90,90,82,74,74,66,58,58,51,42,42,34,26,26,18,10,10,90,74,74,58,42,42,26,10,74,42,10,89,91,95,89,95,93,93,95,2,93,2,0,92,1,4,4,8,12,12,16,20,20,24,28,28,32,36,36,40,44,44,49,52,52,56,60,60,64,68,68,72,76,76,80,84,84,88,92,92,4,12,12,20,28,28,36,44,44,52,60,60,68,76,76,84,92,92,12,28,28,44,60,60,76,92,28,60,92],1]],"bras":[[[0.0,1.92,-0.041,0.0,1.92,-0.041,0.0,1.92,-0.041,0.21,2.13,-0.041,0.21,2.13,-0.041,0.21,2.13,-0.041,0.021,1.9,-0.029,0.021,1.9,-0.029,0.021,1.9,-0.029,0.23,2.11,-0.029,0.23,2.11,-0.029,0.23,2.11,-0.029,0.029,1.891,-0.0,0.029,1.891,-0.0,0.029,1.891,-0.0,0.239,2.101,-0.0,0.239,2.101,-0.0,0.239,2.101,-0.0,0.021,1.9,0.029,0.021,1.9,0.029,0.021,1.9,0.029,0.23,2.11,0.029,0.23,2.11,0.029,0.23,2.11,0.029,0.0,1.92,0.041,0.0,1.92,0.041,0.0,1.92,0.041,0.21,2.13,0.041,0.21,2.13,0.041,0.21,2.13,0.041,-0.02,1.941,0.029,-0.02,1.941,0.029,-0.02,1.941,0.029,0.189,2.151,0.029,0.189,2.151,0.029,0.189,2.151,0.029,-0.029,1.949,-0.0,-0.029,1.949,-0.0,-0.029,1.949,-0.0,0.181,2.159,-0.0,0.181,2.159,-0.0,0.181,2.159,-0.0,-0.02,1.941,-0.029,-0.02,1.941,-0.029,-0.02,1.941,-0.029,0.189,2.151,-0.029,0.189,2.151,-0.029,0.189,2.151,-0.029,0.21,2.13,-0.041,0.21,2.13,-0.041,0.21,2.13,-0.041,0.67,2.13,-0.041,0.67,2.13,-0.041,0.67,2.13,-0.041,0.21,2.101,-0.029,0.21,2.101,-0.029,0.21,2.101,-0.029,0.67,2.101,-0.029,0.67,2.101,-0.029,0.67,2.101,-0.029,0.21,2.089,-0.0,0.21,2.089,-0.0,0.21,2.089,-0.0,0.67,2.089,-0.0,0.67,2.089,-0.0,0.67,2.089,-0.0,0.21,2.101,0.029,0.21,2.101,0.029,0.21,2.101,0.029,0.67,2.101,0.029,0.67,2.101,0.029,0.67,2.101,0.029,0.21,2.13,0.041,0.21,2.13,0.041,0.21,2.13,0.041,0.67,2.13,0.041,0.67,2.13,0.041,0.67,2.13,0.041,0.21,2.159,0.029,0.21,2.159,0.029,0.21,2.159,0.029,0.67,2.159,0.029,0.67,2.159,0.029,0.67,2.159,0.029,0.21,2.171,-0.0,0.21,2.171,-0.0,0.21,2.171,-0.0,0.67,2.171,-0.0,0.67,2.171,-0.0,0.67,2.171,-0.0,0.21,2.159,-0.029,0.21,2.159,-0.029,0.21,2.159,-0.029,0.67,2.159,-0.029,0.67,2.159,-0.029,0.67,2.159,-0.029,0.224,2.166,-0.014,0.235,2.151,-0.025,0.239,2.13,-0.029,0.239,2.13,-0.029,0.235,2.11,-0.025,0.224,2.094,-0.014,0.23,2.166,-0.0,0.246,2.151,-0.0,0.251,2.13,-0.0,0.251,2.13,-0.0,0.246,2.11,-0.0,0.23,2.094,-0.0,0.224,2.166,0.014,0.235,2.151,0.025,0.239,2.13,0.029,0.239,2.13,0.029,0.235,2.11,0.025,0.224,2.094,0.014,0.21,2.166,0.021,0.21,2.151,0.036,0.21,2.13,0.041,0.21,2.13,0.041,0.21,2.11,0.036,0.21,2.094,0.021,0.196,2.166,0.014,0.185,2.151,0.025,0.181,2.13,0.029,0.181,2.13,0.029,0.185,2.11,0.025,0.196,2.094,0.014,0.21,2.089,-0.0,0.189,2.166,-0.0,0.174,2.151,-0.0,0.169,2.13,-0.0,0.169,2.13,-0.0,0.174,2.11,-0.0,0.189,2.094,-0.0,0.196,2.166,-0.014,0.185,2.151,-0.025,0.181,2.13,-0.029,0.181,2.13,-0.029,0.185,2.11,-0.025,0.196,2.094,-0.014,0.21,2.166,-0.021,0.21,2.171,-0.0,0.21,2.151,-0.036,0.21,2.13,-0.041,0.21,2.13,-0.041,0.21,2.11,-0.036,0.21,2.094,-0.021],[101,100,106,101,106,107,145,144,100,145,100,101,0,3,9,0,9,6,72,75,81,72,81,78,55,58,64,55,64,61,7,10,16,7,16,13,66,69,76,66,76,73,104,103,109,104,109,111,12,15,22,12,22,19,100,99,105,100,105,106,97,96,102,97,102,103,18,21,27,18,27,24,141,139,96,141,96,97,49,52,57,49,57,54,25,29,34,25,34,30,60,63,70,60,70,67,102,140,108,31,35,40,31,40,36,17,11,4,4,45,39,39,33,28,28,23,17,17,4,39,39,28,17,96,140,102,37,41,47,37,47,43,142,141,97,142,97,98,126,101,107,42,46,5,42,5,1,44,2,8,8,14,20,20,26,32,32,38,44,44,8,20,20,32,44,144,142,98,144,98,100,99,97,103,99,103,105,79,82,87,79,87,84,126,145,101,56,62,68,68,74,80,80,86,92,92,50,56,56,68,80,80,92,56,85,88,94,85,94,91,139,140,96,107,106,112,107,112,113,90,93,51,90,51,48,89,83,77,77,71,65,65,59,53,53,95,89,89,77,65,65,53,89,106,104,111,106,111,112,103,102,108,103,108,109,126,107,113,110,109,115,110,115,116,108,140,114,113,112,118,113,118,119,112,110,116,112,116,118,109,108,114,109,114,115,126,113,119,117,115,121,117,121,122,114,140,120,119,118,124,119,124,125,118,117,122,118,122,124,115,114,120,115,120,121,126,119,125,123,121,128,123,128,129,120,140,127,125,124,131,125,131,132,124,123,129,124,129,131,121,120,127,121,127,128,126,125,132,127,140,133,132,131,137,132,137,138,131,130,136,131,136,137,128,127,133,128,133,134,126,132,138,130,128,134,130,134,136,138,137,144,138,144,145,137,135,143,137,143,144,134,133,139,134,139,141,126,138,145,135,134,141,135,141,143,133,140,139],1]],"panneau":[[[-0.284,2.327,-0.186,-0.284,2.322,-0.188,-0.284,2.23,0.202,-0.284,2.225,0.2,-0.395,2.178,0.193,-0.395,2.185,0.205,-0.405,2.187,0.196,-0.395,2.179,0.201,-0.395,2.179,0.201,-0.401,2.18,0.2,-0.401,2.18,0.2,-0.401,2.18,0.2,-0.402,2.186,0.203,-0.402,2.186,0.203,-0.402,2.18,0.194,-0.402,2.18,0.194,-0.395,2.211,0.212,-0.395,2.223,0.205,-0.405,2.214,0.202,-0.395,2.219,0.211,-0.395,2.219,0.211,-0.401,2.218,0.209,-0.401,2.218,0.209,-0.401,2.218,0.209,-0.402,2.22,0.204,-0.402,2.22,0.204,-0.402,2.212,0.209,-0.402,2.212,0.209,-0.395,2.277,-0.205,-0.405,2.286,-0.202,-0.395,2.289,-0.212,-0.402,2.28,-0.204,-0.402,2.28,-0.204,-0.401,2.282,-0.209,-0.401,2.282,-0.209,-0.401,2.282,-0.209,-0.402,2.288,-0.209,-0.402,2.288,-0.209,-0.395,2.281,-0.211,-0.395,2.281,-0.211,-0.395,2.322,-0.193,-0.395,2.315,-0.205,-0.405,2.313,-0.196,-0.395,2.321,-0.201,-0.395,2.321,-0.201,-0.401,2.32,-0.2,-0.401,2.32,-0.2,-0.401,2.32,-0.2,-0.402,2.314,-0.203,-0.402,2.314,-0.203,-0.402,2.32,-0.194,-0.402,2.32,-0.194,0.215,2.178,0.193,0.225,2.187,0.196,0.215,2.185,0.205,0.222,2.18,0.194,0.222,2.18,0.194,0.221,2.18,0.2,0.221,2.18,0.2,0.221,2.18,0.2,0.222,2.186,0.203,0.222,2.186,0.203,0.215,2.179,0.201,0.215,2.179,0.201,0.215,2.223,0.205,0.215,2.211,0.212,0.225,2.214,0.202,0.215,2.219,0.211,0.215,2.219,0.211,0.221,2.218,0.209,0.221,2.218,0.209,0.221,2.218,0.209,0.222,2.212,0.209,0.222,2.212,0.209,0.222,2.22,0.204,0.222,2.22,0.204,0.215,2.277,-0.205,0.215,2.289,-0.212,0.225,2.286,-0.202,0.215,2.281,-0.211,0.215,2.281,-0.211,0.221,2.282,-0.209,0.221,2.282,-0.209,0.221,2.282,-0.209,0.222,2.288,-0.209,0.222,2.288,-0.209,0.222,2.28,-0.204,0.222,2.28,-0.204,0.215,2.322,-0.193,0.225,2.313,-0.196,0.215,2.315,-0.205,0.222,2.32,-0.194,0.222,2.32,-0.194,0.221,2.32,-0.2,0.221,2.32,-0.2,0.221,2.32,-0.2,0.222,2.314,-0.203,0.222,2.314,-0.203,0.215,2.321,-0.201,0.215,2.321,-0.201],[54,65,16,54,16,5,78,89,66,78,66,53,3,2,0,3,0,1,88,40,17,88,17,64,6,18,42,6,42,29,30,41,90,30,90,77,4,7,9,4,9,14,5,12,10,5,10,8,6,15,11,6,11,13,16,19,22,16,22,26,17,24,21,17,21,20,18,27,23,18,23,25,28,31,33,28,33,39,29,37,35,29,35,32,30,38,34,30,34,36,40,43,45,40,45,50,41,48,46,41,46,44,42,51,47,42,47,49,52,55,58,52,58,62,53,61,59,53,59,56,54,63,57,54,57,60,64,68,70,64,70,74,65,72,69,65,69,67,66,75,71,66,71,73,76,80,82,76,82,86,77,84,81,77,81,79,78,87,83,78,83,85,88,91,94,88,94,98,89,97,95,89,95,92,90,99,93,90,93,96,28,4,14,28,14,31,32,15,6,32,6,29,5,16,26,5,26,12,13,27,18,13,18,6,17,40,50,17,50,24,25,51,42,25,42,18,41,30,36,41,36,48,49,37,29,49,29,42,76,28,39,76,39,80,79,38,30,79,30,77,40,88,98,40,98,43,44,99,90,44,90,41,89,78,85,89,85,97,96,84,77,96,77,90,52,76,86,52,86,55,56,87,78,56,78,53,88,64,74,88,74,91,92,75,66,92,66,89,65,54,60,65,60,72,73,61,53,73,53,66,4,52,62,4,62,7,8,63,54,8,54,5,64,17,20,64,20,68,67,19,16,67,16,65],2],[[-0.276,2.327,-0.186,-0.276,2.327,-0.186,-0.276,2.327,-0.186,-0.276,2.322,-0.188,-0.276,2.322,-0.188,-0.276,2.322,-0.188,-0.276,2.23,0.202,-0.276,2.23,0.202,-0.276,2.23,0.202,-0.276,2.225,0.2,-0.276,2.225,0.2,-0.276,2.225,0.2,-0.284,2.327,-0.186,-0.284,2.327,-0.186,-0.284,2.322,-0.188,-0.284,2.322,-0.188,-0.284,2.23,0.202,-0.284,2.23,0.202,-0.284,2.225,0.2,-0.284,2.225,0.2,-0.395,2.178,0.193,-0.395,2.277,-0.205,0.215,2.178,0.193,0.215,2.277,-0.205,-0.104,2.225,0.2,-0.104,2.225,0.2,-0.104,2.225,0.2,-0.104,2.23,0.202,-0.104,2.23,0.202,-0.104,2.23,0.202,-0.104,2.322,-0.188,-0.104,2.322,-0.188,-0.104,2.322,-0.188,-0.104,2.327,-0.186,-0.104,2.327,-0.186,-0.104,2.327,-0.186,-0.096,2.225,0.2,-0.096,2.225,0.2,-0.096,2.225,0.2,-0.096,2.23,0.202,-0.096,2.23,0.202,-0.096,2.23,0.202,-0.096,2.322,-0.188,-0.096,2.322,-0.188,-0.096,2.322,-0.188,-0.096,2.327,-0.186,-0.096,2.327,-0.186,-0.096,2.327,-0.186,0.076,2.225,0.2,0.076,2.225,0.2,0.076,2.225,0.2,0.076,2.23,0.202,0.076,2.23,0.202,0.076,2.23,0.202,0.076,2.322,-0.188,0.076,2.322,-0.188,0.076,2.322,-0.188,0.076,2.327,-0.186,0.076,2.327,-0.186,0.076,2.327,-0.186,0.084,2.225,0.2,0.084,2.225,0.2,0.084,2.225,0.2,0.084,2.23,0.202,0.084,2.23,0.202,0.084,2.23,0.202,0.084,2.322,-0.188,0.084,2.322,-0.188,0.084,2.322,-0.188,0.084,2.327,-0.186,0.084,2.327,-0.186,0.084,2.327,-0.186],[21,23,22,21,22,20,14,12,0,14,0,3,5,2,8,5,8,11,9,7,17,9,17,18,15,4,10,15,10,19,1,13,16,1,16,6,26,29,35,26,35,32,30,33,45,30,45,42,44,47,41,44,41,38,36,40,28,36,28,24,31,43,37,31,37,25,46,34,27,46,27,39,50,53,59,50,59,56,54,57,69,54,69,66,68,71,65,68,65,62,60,64,52,60,52,48,55,67,61,55,61,49,70,58,51,70,51,63],0]],"bloc_led":[[[0.524,2.076,0.111,0.524,2.09,0.125,0.51,2.09,0.111,0.524,2.08,0.121,0.524,2.08,0.121,0.516,2.082,0.119,0.516,2.082,0.119,0.516,2.082,0.119,0.514,2.09,0.121,0.514,2.09,0.121,0.514,2.08,0.111,0.514,2.08,0.111,0.524,2.146,0.125,0.524,2.16,0.111,0.51,2.146,0.111,0.524,2.156,0.121,0.524,2.156,0.121,0.516,2.154,0.119,0.516,2.154,0.119,0.516,2.154,0.119,0.514,2.156,0.111,0.514,2.156,0.111,0.514,2.146,0.121,0.514,2.146,0.121,0.524,2.076,-0.111,0.51,2.09,-0.111,0.524,2.09,-0.125,0.514,2.08,-0.111,0.514,2.08,-0.111,0.516,2.082,-0.119,0.516,2.082,-0.119,0.516,2.082,-0.119,0.514,2.09,-0.121,0.514,2.09,-0.121,0.524,2.08,-0.121,0.524,2.08,-0.121,0.524,2.16,-0.111,0.524,2.146,-0.125,0.51,2.146,-0.111,0.524,2.156,-0.121,0.524,2.156,-0.121,0.516,2.154,-0.119,0.516,2.154,-0.119,0.516,2.154,-0.119,0.514,2.146,-0.121,0.514,2.146,-0.121,0.514,2.156,-0.111,0.514,2.156,-0.111,0.876,2.076,0.111,0.89,2.09,0.111,0.876,2.09,0.125,0.886,2.08,0.111,0.886,2.08,0.111,0.884,2.082,0.119,0.884,2.082,0.119,0.884,2.082,0.119,0.886,2.09,0.121,0.886,2.09,0.121,0.876,2.08,0.121,0.876,2.08,0.121,0.876,2.16,0.111,0.876,2.146,0.125,0.89,2.146,0.111,0.876,2.156,0.121,0.876,2.156,0.121,0.884,2.154,0.119,0.884,2.154,0.119,0.884,2.154,0.119,0.886,2.146,0.121,0.886,2.146,0.121,0.886,2.156,0.111,0.886,2.156,0.111,0.876,2.076,-0.111,0.876,2.09,-0.125,0.89,2.09,-0.111,0.876,2.08,-0.121,0.876,2.08,-0.121,0.884,2.082,-0.119,0.884,2.082,-0.119,0.884,2.082,-0.119,0.886,2.09,-0.121,0.886,2.09,-0.121,0.886,2.08,-0.111,0.886,2.08,-0.111,0.876,2.16,-0.111,0.89,2.146,-0.111,0.876,2.146,-0.125,0.886,2.156,-0.111,0.886,2.156,-0.111,0.884,2.154,-0.119,0.884,2.154,-0.119,0.884,2.154,-0.119,0.886,2.146,-0.121,0.886,2.146,-0.121,0.876,2.156,-0.121,0.876,2.156,-0.121],[50,61,12,50,12,1,74,85,62,74,62,49,84,36,13,84,13,60,2,14,38,2,38,25,26,37,86,26,86,73,0,4,5,0,5,10,1,8,6,1,6,3,2,11,7,2,7,9,12,15,17,12,17,22,13,20,18,13,18,16,14,23,19,14,19,21,24,27,29,24,29,35,25,33,31,25,31,28,26,34,30,26,30,32,36,40,42,36,42,46,37,44,41,37,41,39,38,47,43,38,43,45,48,51,53,48,53,59,49,57,55,49,55,52,50,58,54,50,54,56,60,64,66,60,66,70,61,68,65,61,65,63,62,71,67,62,67,69,72,76,77,72,77,82,73,80,78,73,78,75,74,83,79,74,79,81,84,87,90,84,90,95,85,93,91,85,91,88,86,94,89,86,89,92,24,0,10,24,10,27,28,11,2,28,2,25,1,12,22,1,22,8,9,23,14,9,14,2,13,36,46,13,46,20,21,47,38,21,38,14,37,26,32,37,32,44,45,33,25,45,25,38,72,24,35,72,35,76,75,34,26,75,26,73,36,84,95,36,95,40,39,94,86,39,86,37,85,74,81,85,81,93,92,80,73,92,73,86,48,72,82,48,82,51,52,83,74,52,74,49,84,60,70,84,70,87,88,71,62,88,62,85,61,50,56,61,56,68,69,57,49,69,49,62,0,48,59,0,59,4,3,58,50,3,50,1,60,13,16,60,16,64,63,15,12,63,12,61,24,72,48,24,48,0],1],[[0.859,2.075,-0.079,0.865,2.069,-0.079,0.859,2.069,-0.085,0.863,2.073,-0.079,0.863,2.073,-0.079,0.862,2.072,-0.082,0.862,2.072,-0.082,0.862,2.072,-0.082,0.863,2.069,-0.083,0.863,2.069,-0.083,0.859,2.073,-0.083,0.859,2.073,-0.083,0.859,2.049,-0.079,0.859,2.056,-0.085,0.865,2.056,-0.079,0.859,2.051,-0.083,0.859,2.051,-0.083,0.862,2.052,-0.082,0.862,2.052,-0.082,0.862,2.052,-0.082,0.863,2.056,-0.083,0.863,2.056,-0.083,0.863,2.051,-0.079,0.863,2.051,-0.079,0.859,2.075,0.079,0.859,2.069,0.085,0.865,2.069,0.079,0.859,2.073,0.083,0.859,2.073,0.083,0.862,2.072,0.082,0.862,2.072,0.082,0.862,2.072,0.082,0.863,2.069,0.083,0.863,2.069,0.083,0.863,2.073,0.079,0.863,2.073,0.079,0.859,2.049,0.079,0.865,2.056,0.079,0.859,2.056,0.085,0.863,2.051,0.079,0.863,2.051,0.079,0.862,2.052,0.082,0.862,2.052,0.082,0.862,2.052,0.082,0.863,2.056,0.083,0.863,2.056,0.083,0.859,2.051,0.083,0.859,2.051,0.083,0.601,2.075,-0.079,0.601,2.069,-0.085,0.595,2.069,-0.079,0.601,2.073,-0.083,0.601,2.073,-0.083,0.598,2.072,-0.082,0.598,2.072,-0.082,0.598,2.072,-0.082,0.597,2.069,-0.083,0.597,2.069,-0.083,0.597,2.073,-0.079,0.597,2.073,-0.079,0.601,2.049,-0.079,0.595,2.056,-0.079,0.601,2.056,-0.085,0.597,2.051,-0.079,0.597,2.051,-0.079,0.598,2.052,-0.082,0.598,2.052,-0.082,0.598,2.052,-0.082,0.597,2.056,-0.083,0.597,2.056,-0.083,0.601,2.051,-0.083,0.601,2.051,-0.083,0.601,2.069,0.085,0.601,2.075,0.079,0.595,2.069,0.079,0.601,2.073,0.083,0.601,2.073,0.083,0.598,2.072,0.082,0.598,2.072,0.082,0.598,2.072,0.082,0.597,2.073,0.079,0.597,2.073,0.079,0.597,2.069,0.083,0.597,2.069,0.083,0.601,2.049,0.079,0.601,2.056,0.085,0.595,2.056,0.079,0.601,2.051,0.083,0.601,2.051,0.083,0.598,2.052,0.082,0.598,2.052,0.082,0.598,2.052,0.082,0.597,2.056,0.083,0.597,2.056,0.083,0.597,2.051,0.079,0.597,2.051,0.079],[14,1,26,14,26,37,60,12,36,60,36,84,86,74,50,86,50,61,38,25,72,38,72,85,62,49,2,62,2,13,0,3,6,0,6,11,1,9,7,1,7,4,2,10,5,2,5,8,12,16,18,12,18,22,13,20,17,13,17,15,14,23,19,14,19,21,24,28,30,24,30,34,25,32,29,25,29,27,26,35,31,26,31,33,36,39,42,36,42,47,37,45,43,37,43,40,38,46,41,38,41,44,48,52,54,48,54,58,49,56,53,49,53,51,50,59,55,50,55,57,60,63,66,60,66,71,61,69,67,61,67,64,62,70,65,62,65,68,72,75,77,72,77,82,73,80,78,73,78,76,74,83,79,74,79,81,84,88,90,84,90,94,85,92,89,85,89,87,86,95,91,86,91,93,24,73,76,24,76,28,27,75,72,27,72,25,84,36,47,84,47,88,87,46,38,87,38,85,0,24,34,0,34,3,4,35,26,4,26,1,1,14,21,1,21,9,8,20,13,8,13,2,48,0,11,48,11,52,51,10,2,51,2,49,12,60,71,12,71,16,15,70,62,15,62,13,60,84,94,60,94,63,64,95,86,64,86,61,49,62,68,49,68,56,57,69,61,57,61,50,85,72,82,85,82,92,93,83,74,93,74,86,73,48,58,73,58,80,81,59,50,81,50,74,25,38,44,25,44,32,33,45,37,33,37,26,36,12,22,36,22,39,40,23,14,40,14,37,0,48,73,0,73,24],3]],"detecteur":[[[0.522,2.052,-0.046,0.522,2.041,-0.05,0.522,2.041,-0.05,0.522,2.03,-0.046,0.522,2.016,-0.019,0.529,2.066,-0.018,0.536,2.06,-0.033,0.54,2.052,-0.043,0.541,2.041,-0.046,0.541,2.041,-0.046,0.54,2.03,-0.043,0.536,2.022,-0.033,0.529,2.016,-0.018,0.536,2.066,-0.014,0.547,2.06,-0.025,0.555,2.052,-0.033,0.557,2.041,-0.035,0.557,2.041,-0.035,0.555,2.03,-0.033,0.547,2.022,-0.025,0.536,2.016,-0.014,0.54,2.066,-0.007,0.555,2.06,-0.014,0.565,2.052,-0.018,0.568,2.041,-0.019,0.568,2.041,-0.019,0.565,2.03,-0.018,0.555,2.022,-0.014,0.54,2.016,-0.007,0.541,2.066,0.0,0.557,2.06,0.0,0.568,2.052,0.0,0.572,2.041,0.0,0.572,2.041,0.0,0.568,2.03,0.0,0.557,2.022,0.0,0.541,2.016,0.0,0.54,2.066,0.007,0.555,2.06,0.014,0.565,2.052,0.018,0.568,2.041,0.019,0.568,2.041,0.019,0.565,2.03,0.018,0.555,2.022,0.014,0.54,2.016,0.007,0.536,2.066,0.014,0.547,2.06,0.025,0.555,2.052,0.033,0.557,2.041,0.035,0.557,2.041,0.035,0.555,2.03,0.033,0.547,2.022,0.025,0.536,2.016,0.014,0.529,2.066,0.018,0.536,2.06,0.033,0.54,2.052,0.043,0.541,2.041,0.046,0.541,2.041,0.046,0.54,2.03,0.043,0.536,2.022,0.033,0.529,2.016,0.018,0.522,2.066,0.019,0.522,2.06,0.035,0.522,2.052,0.046,0.522,2.041,0.05,0.522,2.041,0.05,0.522,2.03,0.046,0.522,2.022,0.035,0.522,2.016,0.019,0.522,2.013,-0.0,0.522,2.068,-0.0,0.515,2.066,0.018,0.508,2.06,0.033,0.504,2.052,0.043,0.503,2.041,0.046,0.503,2.041,0.046,0.504,2.03,0.043,0.508,2.022,0.033,0.515,2.016,0.018,0.508,2.066,0.014,0.497,2.06,0.025,0.489,2.052,0.033,0.487,2.041,0.035,0.487,2.041,0.035,0.489,2.03,0.033,0.497,2.022,0.025,0.508,2.016,0.014,0.504,2.066,0.007,0.489,2.06,0.014,0.479,2.052,0.018,0.476,2.041,0.019,0.476,2.041,0.019,0.479,2.03,0.018,0.489,2.022,0.014,0.504,2.016,0.007,0.503,2.066,-0.0,0.487,2.06,-0.0,0.476,2.052,-0.0,0.472,2.041,-0.0,0.472,2.041,-0.0,0.476,2.03,-0.0,0.487,2.022,-0.0,0.503,2.016,-0.0,0.504,2.066,-0.007,0.489,2.06,-0.014,0.479,2.052,-0.018,0.476,2.041,-0.019,0.476,2.041,-0.019,0.479,2.03,-0.018,0.489,2.022,-0.014,0.504,2.016,-0.007,0.508,2.066,-0.014,0.497,2.06,-0.025,0.489,2.052,-0.033,0.487,2.041,-0.035,0.487,2.041,-0.035,0.489,2.03,-0.033,0.497,2.022,-0.025,0.508,2.016,-0.014,0.515,2.066,-0.018,0.508,2.06,-0.033,0.504,2.052,-0.043,0.503,2.041,-0.046,0.503,2.041,-0.046,0.504,2.03,-0.043,0.508,2.022,-0.033,0.515,2.016,-0.018,0.522,2.066,-0.019,0.522,2.06,-0.035,0.522,2.022,-0.035],[4,129,11,4,11,12,3,2,9,3,9,10,0,128,6,0,6,7,127,70,5,69,4,12,129,3,10,129,10,11,1,0,7,1,7,8,128,127,5,128,5,6,5,70,13,69,12,20,11,10,18,11,18,19,8,7,15,8,15,16,6,5,13,6,13,14,12,11,19,12,19,20,10,9,17,10,17,18,7,6,14,7,14,15,19,18,26,19,26,27,16,15,23,16,23,24,14,13,21,14,21,22,20,19,27,20,27,28,18,17,25,18,25,26,15,14,22,15,22,23,13,70,21,69,20,28,28,27,35,28,35,36,26,25,33,26,33,34,23,22,30,23,30,31,21,70,29,69,28,36,27,26,34,27,34,35,24,23,31,24,31,32,22,21,29,22,29,30,34,33,41,34,41,42,31,30,38,31,38,39,29,70,37,69,36,44,35,34,42,35,42,43,32,31,39,32,39,40,30,29,37,30,37,38,36,35,43,36,43,44,69,44,52,43,42,50,43,50,51,40,39,47,40,47,48,38,37,45,38,45,46,44,43,51,44,51,52,42,41,49,42,49,50,39,38,46,39,46,47,37,70,45,48,47,55,48,55,56,46,45,53,46,53,54,52,51,59,52,59,60,50,49,57,50,57,58,47,46,54,47,54,55,45,70,53,69,52,60,51,50,58,51,58,59,60,59,67,60,67,68,58,57,65,58,65,66,55,54,62,55,62,63,53,70,61,69,60,68,59,58,66,59,66,67,56,55,63,56,63,64,54,53,61,54,61,62,63,62,72,63,72,73,61,70,71,69,68,78,67,66,76,67,76,77,64,63,73,64,73,74,62,61,71,62,71,72,68,67,77,68,77,78,66,65,75,66,75,76,69,78,86,77,76,84,77,84,85,74,73,81,74,81,82,72,71,79,72,79,80,78,77,85,78,85,86,76,75,83,76,83,84,73,72,80,73,80,81,71,70,79,80,79,87,80,87,88,86,85,93,86,93,94,84,83,91,84,91,92,81,80,88,81,88,89,79,70,87,69,86,94,85,84,92,85,92,93,82,81,89,82,89,90,94,93,101,94,101,102,92,91,99,92,99,100,89,88,96,89,96,97,87,70,95,69,94,102,93,92,100,93,100,101,90,89,97,90,97,98,88,87,95,88,95,96,95,70,103,69,102,110,101,100,108,101,108,109,98,97,105,98,105,106,96,95,103,96,103,104,102,101,109,102,109,110,100,99,107,100,107,108,97,96,104,97,104,105,109,108,116,109,116,117,106,105,113,106,113,114,104,103,111,104,111,112,110,109,117,110,117,118,108,107,115,108,115,116,105,104,112,105,112,113,103,70,111,69,110,118,118,117,125,118,125,126,116,115,123,116,123,124,113,112,120,113,120,121,111,70,119,69,118,126,117,116,124,117,124,125,114,113,121,114,121,122,112,111,119,112,119,120,124,123,2,124,2,3,121,120,128,121,128,0,119,70,127,69,126,4,125,124,3,125,3,129,122,121,0,122,0,1,120,119,127,120,127,128,126,125,129,126,129,4],4]],"coffret":[[[-0.18,0.27,0.14,-0.18,0.27,0.14,-0.18,0.27,0.14,-0.18,0.89,0.14,-0.18,0.89,0.14,-0.18,0.89,0.14,-0.18,0.27,-0.14,-0.18,0.27,-0.14,-0.18,0.27,-0.14,-0.18,0.89,-0.14,-0.18,0.89,-0.14,-0.18,0.89,-0.14,-0.162,0.27,0.14,-0.162,0.27,0.14,-0.162,0.27,0.14,-0.162,0.89,0.14,-0.162,0.89,0.14,-0.162,0.89,0.14,-0.162,0.27,-0.14,-0.162,0.27,-0.14,-0.162,0.27,-0.14,-0.162,0.89,-0.14,-0.162,0.89,-0.14,-0.162,0.89,-0.14,0.162,0.27,0.14,0.162,0.27,0.14,0.162,0.27,0.14,0.162,0.89,0.14,0.162,0.89,0.14,0.162,0.89,0.14,0.162,0.27,-0.14,0.162,0.27,-0.14,0.162,0.27,-0.14,0.162,0.89,-0.14,0.162,0.89,-0.14,0.162,0.89,-0.14,0.18,0.27,0.14,0.18,0.27,0.14,0.18,0.27,0.14,0.18,0.89,0.14,0.18,0.89,0.14,0.18,0.89,0.14,0.18,0.27,-0.14,0.18,0.27,-0.14,0.18,0.27,-0.14,0.18,0.89,-0.14,0.18,0.89,-0.14,0.18,0.89,-0.14,-0.162,0.27,0.14,-0.162,0.27,0.14,-0.162,0.27,0.14,-0.162,0.89,0.14,-0.162,0.89,0.14,-0.162,0.89,0.14,-0.162,0.27,0.122,-0.162,0.27,0.122,-0.162,0.27,0.122,-0.162,0.89,0.122,-0.162,0.89,0.122,-0.162,0.89,0.122,0.162,0.27,0.14,0.162,0.27,0.14,0.162,0.27,0.14,0.162,0.89,0.14,0.162,0.89,0.14,0.162,0.89,0.14,0.162,0.27,0.122,0.162,0.27,0.122,0.162,0.27,0.122,0.162,0.89,0.122,0.162,0.89,0.122,0.162,0.89,0.122,-0.162,0.27,-0.122,-0.162,0.27,-0.122,-0.162,0.27,-0.122,-0.162,0.89,-0.122,-0.162,0.89,-0.122,-0.162,0.89,-0.122,-0.162,0.27,-0.14,-0.162,0.27,-0.14,-0.162,0.27,-0.14,-0.162,0.89,-0.14,-0.162,0.89,-0.14,-0.162,0.89,-0.14,0.162,0.27,-0.122,0.162,0.27,-0.122,0.162,0.27,-0.122,0.162,0.89,-0.122,0.162,0.89,-0.122,0.162,0.89,-0.122,0.162,0.27,-0.14,0.162,0.27,-0.14,0.162,0.27,-0.14,0.162,0.89,-0.14,0.162,0.89,-0.14,0.162,0.89,-0.14,-0.162,0.27,0.122,-0.162,0.27,0.122,-0.162,0.27,0.122,-0.162,0.288,0.122,-0.162,0.288,0.122,-0.162,0.288,0.122,-0.162,0.27,-0.122,-0.162,0.27,-0.122,-0.162,0.27,-0.122,-0.162,0.288,-0.122,-0.162,0.288,-0.122,-0.162,0.288,-0.122,0.162,0.27,0.122,0.162,0.27,0.122,0.162,0.27,0.122,0.162,0.288,0.122,0.162,0.288,0.122,0.162,0.288,0.122,0.162,0.27,-0.122,0.162,0.27,-0.122,0.162,0.27,-0.122,0.162,0.288,-0.122,0.162,0.288,-0.122,0.162,0.288,-0.122,-0.162,0.872,0.122,-0.162,0.872,0.122,-0.162,0.872,0.122,-0.162,0.89,0.122,-0.162,0.89,0.122,-0.162,0.89,0.122,-0.162,0.872,-0.122,-0.162,0.872,-0.122,-0.162,0.872,-0.122,-0.162,0.89,-0.122,-0.162,0.89,-0.122,-0.162,0.89,-0.122,0.162,0.872,0.122,0.162,0.872,0.122,0.162,0.872,0.122,0.162,0.89,0.122,0.162,0.89,0.122,0.162,0.89,0.122,0.162,0.872,-0.122,0.162,0.872,-0.122,0.162,0.872,-0.122,0.162,0.89,-0.122,0.162,0.89,-0.122,0.162,0.89,-0.122],[2,5,11,2,11,8,6,9,21,6,21,18,20,23,17,20,17,14,12,15,3,12,3,0,7,19,13,7,13,1,22,10,4,22,4,16,26,29,35,26,35,32,30,33,45,30,45,42,44,47,41,44,41,38,36,39,27,36,27,24,31,43,37,31,37,25,46,34,28,46,28,40,50,53,59,50,59,56,54,57,69,54,69,66,68,71,65,68,65,62,60,63,51,60,51,48,55,67,61,55,61,49,70,58,52,70,52,64,74,77,83,74,83,80,78,81,93,78,93,90,92,95,89,92,89,86,84,87,75,84,75,72,79,91,85,79,85,73,94,82,76,94,76,88,98,101,107,98,107,104,102,105,117,102,117,114,116,119,113,116,113,110,108,111,99,108,99,96,103,115,109,103,109,97,118,106,100,118,100,112,122,125,131,122,131,128,126,129,141,126,141,138,140,143,137,140,137,134,132,135,123,132,123,120,127,139,133,127,133,121,142,130,124,142,124,136],1]],"batterie":[[[-0.138,0.4,0.056,-0.138,0.409,0.065,-0.147,0.409,0.056,-0.138,0.403,0.062,-0.138,0.403,0.062,-0.143,0.404,0.061,-0.143,0.404,0.061,-0.143,0.404,0.061,-0.144,0.409,0.062,-0.144,0.409,0.062,-0.144,0.403,0.056,-0.144,0.403,0.056,-0.138,0.641,0.065,-0.138,0.65,0.056,-0.147,0.641,0.056,-0.138,0.647,0.062,-0.138,0.647,0.062,-0.143,0.646,0.061,-0.143,0.646,0.061,-0.143,0.646,0.061,-0.144,0.647,0.056,-0.144,0.647,0.056,-0.144,0.641,0.062,-0.144,0.641,0.062,-0.138,0.4,-0.056,-0.147,0.409,-0.056,-0.138,0.409,-0.065,-0.144,0.403,-0.056,-0.144,0.403,-0.056,-0.143,0.404,-0.061,-0.143,0.404,-0.061,-0.143,0.404,-0.061,-0.144,0.409,-0.062,-0.144,0.409,-0.062,-0.138,0.403,-0.062,-0.138,0.403,-0.062,-0.138,0.65,-0.056,-0.138,0.641,-0.065,-0.147,0.641,-0.056,-0.138,0.647,-0.062,-0.138,0.647,-0.062,-0.143,0.646,-0.061,-0.143,0.646,-0.061,-0.143,0.646,-0.061,-0.144,0.641,-0.062,-0.144,0.641,-0.062,-0.144,0.647,-0.056,-0.144,0.647,-0.056,0.034,0.4,0.056,0.043,0.409,0.056,0.034,0.409,0.065,0.04,0.403,0.056,0.04,0.403,0.056,0.039,0.404,0.061,0.039,0.404,0.061,0.039,0.404,0.061,0.04,0.409,0.062,0.04,0.409,0.062,0.034,0.403,0.062,0.034,0.403,0.062,0.034,0.65,0.056,0.034,0.641,0.065,0.043,0.641,0.056,0.034,0.647,0.062,0.034,0.647,0.062,0.039,0.646,0.061,0.039,0.646,0.061,0.039,0.646,0.061,0.04,0.641,0.062,0.04,0.641,0.062,0.04,0.647,0.056,0.04,0.647,0.056,0.034,0.4,-0.056,0.034,0.409,-0.065,0.043,0.409,-0.056,0.034,0.403,-0.062,0.034,0.403,-0.062,0.039,0.404,-0.061,0.039,0.404,-0.061,0.039,0.404,-0.061,0.04,0.409,-0.062,0.04,0.409,-0.062,0.04,0.403,-0.056,0.04,0.403,-0.056,0.034,0.65,-0.056,0.043,0.641,-0.056,0.034,0.641,-0.065,0.04,0.647,-0.056,0.04,0.647,-0.056,0.039,0.646,-0.061,0.039,0.646,-0.061,0.039,0.646,-0.061,0.04,0.641,-0.062,0.04,0.641,-0.062,0.034,0.647,-0.062,0.034,0.647,-0.062],[50,61,12,50,12,1,74,85,62,74,62,49,84,36,13,84,13,60,2,14,38,2,38,25,26,37,86,26,86,73,0,4,6,0,6,10,1,8,5,1,5,3,2,11,7,2,7,9,12,15,17,12,17,22,13,20,18,13,18,16,14,23,19,14,19,21,24,27,30,24,30,35,25,33,31,25,31,28,26,34,29,26,29,32,36,40,42,36,42,46,37,44,41,37,41,39,38,47,43,38,43,45,48,51,54,48,54,59,49,57,55,49,55,52,50,58,53,50,53,56,60,64,66,60,66,70,61,68,65,61,65,63,62,71,67,62,67,69,72,76,78,72,78,82,73,80,77,73,77,75,74,83,79,74,79,81,84,87,90,84,90,95,85,93,91,85,91,88,86,94,89,86,89,92,24,0,10,24,10,27,28,11,2,28,2,25,1,12,22,1,22,8,9,23,14,9,14,2,13,36,46,13,46,20,21,47,38,21,38,14,37,26,32,37,32,44,45,33,25,45,25,38,72,24,35,72,35,76,75,34,26,75,26,73,36,84,95,36,95,40,39,94,86,39,86,37,85,74,81,85,81,93,92,80,73,92,73,86,48,72,82,48,82,51,52,83,74,52,74,49,84,60,70,84,70,87,88,71,62,88,62,85,61,50,56,61,56,68,69,57,49,69,49,62,0,48,59,0,59,4,3,58,50,3,50,1,60,13,16,60,16,64,63,15,12,63,12,61,24,72,48,24,48,0],5]]};
+const root=document.querySelector('#smart-model'); if(!root)return;
+const c=root.querySelector('canvas'), g=c.getContext('2d'), fast=root.querySelector('#sm-fast'), output=root.querySelector('#sm-selection');
+const choices=[
+ ['socle','Ancrer le lampadaire','Socle','Le socle assure la liaison au sol.'],
+ ['mat','Tenir les équipements en hauteur','Mât','Le mât reprend les efforts mécaniques.'],
+ ['bras','Déporter la lumière vers le passage','Bras','Le bras porte le luminaire et le détecteur.'],
+ ['panneau','Convertir une partie de l’énergie solaire en électricité','Panneau photovoltaïque','Il produit de l’énergie électrique seulement lorsqu’il reçoit de la lumière.'],
+ ['bloc_led','Émettre de la lumière','Bloc de DEL','La DEL convertit une partie de l’énergie électrique en lumière, et le reste est dissipé en chaleur.'],
+ ['detecteur','Détecter un passage','Détecteur de mouvement','Il transmet une information, il ne fournit pas l’énergie aux DEL.'],
+ ['coffret','Protéger les éléments électriques','Coffret','Il protège la batterie et les éléments de gestion. Le contrôleur interne n’est pas détaillé dans cette maquette.'],
+ ['batterie','Stocker l’énergie','Batterie','Elle se charge de jour si la production le permet et alimente l’éclairage de nuit.']
+];
+const rgb=[[119,147,176],[63,92,111],[47,97,186],[255,224,126],[53,171,122],[212,87,104]], moves={socle:[0,-.17,0],mat:[-.18,0,0],bras:[.28,.13,0],panneau:[-.45,.47,0],bloc_led:[.55,.24,0],detecteur:[.46,-.10,.14],coffret:[.60,.05,.38],batterie:[-.62,.02,.40]};
+const max=(x,a,b)=>Math.max(a,Math.min(x,b));
+let yaw=.45,pitch=-.12,zoom=1,px=0,py=0,sep=0,target=0,parts=[],selected='',links=false,pan=false,raf=0,stamp=0;
+const pointers=new Map();
+function select(id){selected=id;const row=choices.find(x=>x[0]===id);if(!row)return; fast.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.piece===id)));output.textContent=row[2]+' : '+row[3];draw();}
+for(const [id,f,s] of choices){const b=document.createElement('button');b.type='button';b.dataset.piece=id;b.setAttribute('aria-pressed','false');b.textContent=f+' → '+s;b.addEventListener('click',()=>select(id));fast.append(b);}
+function proj(x,y,z,id){
+ const m=moves[id]||[0,0,0];x+=m[0]*sep-.14;y+=m[1]*sep-1.10;z+=m[2]*sep;
+ const a=x*Math.cos(yaw)-z*Math.sin(yaw), b=x*Math.sin(yaw)+z*Math.cos(yaw), h=y*Math.cos(pitch)-b*Math.sin(pitch), d=y*Math.sin(pitch)+b*Math.cos(pitch);
+ return [320+px+a*152*zoom,260+py-h*152*zoom,d];
+}
+function draw(){
+ if(!g)return;
+ g.clearRect(0,0,640,520);
+ const bg=g.createLinearGradient(0,0,0,520);bg.addColorStop(0,'#1b4358');bg.addColorStop(1,'#0c2737');g.fillStyle=bg;g.fillRect(0,0,640,520);
+ g.lineWidth=1;g.strokeStyle='#5e8a9b50';
+ for(let i=-5;i<=5;i++){stroke([proj(i*.25,-.08,-1.3),proj(i*.25,-.08,1.3)]);stroke([proj(-1.3,-.08,i*.25),proj(1.3,-.08,i*.25)]);}
+ parts=[];
+ for(const [id,groups] of Object.entries(mesh)) for(const [p,ix,mat] of groups){
+ const pp=[]; for(let i=0;i<p.length;i+=3)pp.push(proj(p[i],p[i+1],p[i+2],id));
+ for(let i=0;i<ix.length;i+=3){const a=pp[ix[i]],b=pp[ix[i+1]],c=pp[ix[i+2]];const face=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(face>=0)continue;parts.push({id,p:[a,b,c],d:(a[2]+b[2]+c[2])/3,mat,face});}
+ }
+ parts.sort((a,b)=>a.d-b.d); g.lineWidth=.55;
+ for(const t of parts){const base=t.id===selected?[97,239,210]:rgb[t.mat];const k=.70+Math.min(.30,-t.face/250);g.fillStyle='rgb('+base.map(x=>Math.round(x*k)).join(',')+')';g.strokeStyle=g.fillStyle;g.beginPath();g.moveTo(...t.p[0].slice(0,2));for(const q of t.p.slice(1))g.lineTo(...q.slice(0,2));g.closePath();g.fill();g.stroke();}
+ if(links){
+ const panel=proj(-.19,2.1,.20,'panneau'), cell=proj(-.067,.52,.072,'batterie'), led=proj(.78,2.06,.105,'bloc_led'), pir=proj(.52,2.02,.04,'detecteur'), ctl=proj(0,.70,.16,'coffret'), mast=proj(0,1.98,.12), arm=proj(.52,1.98,.12);
+ g.lineWidth=3;g.setLineDash([6,4]);g.strokeStyle='#ffd476';stroke([panel,mast,ctl,cell]);stroke([ctl,mast,arm,led]);g.strokeStyle='#61d9fa';stroke([pir,arm,mast,ctl]);g.setLineDash([]);
+ for(const [p,color] of [[panel,'#ffd476'],[led,'#ffd476'],[cell,'#ffd476'],[pir,'#61d9fa'],[ctl,'#ffffff']]){g.beginPath();g.arc(p[0],p[1],5,0,Math.PI*2);g.fillStyle=color;g.fill();}
+ }
+}
+function stroke(path){g.beginPath();g.moveTo(path[0][0],path[0][1]);for(const p of path.slice(1))g.lineTo(p[0],p[1]);g.stroke();}
+function frame(t){if(!stamp)stamp=t;const d=Math.min(1,(t-stamp)/440);sep=from+(target-from)*(d*d*(3-2*d));draw();if(d<1)raf=requestAnimationFrame(frame);}
+const stages=[['Montage : lampadaire assemblé.',0,'mat'],['Retirer le luminaire pour lire le rôle des DEL.',.25,'bloc_led'],['Repérer le détecteur sous le bras.',.50,'detecteur'],['Distinguer le coffret de la batterie qu’il protège.',.75,'batterie'],['Vue éclatée : repérer les pièces avant de remonter.',1,'coffret']];
+let from=0,stage=0;
+function transition(v){target=v;from=sep;stamp=0;cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion: reduce)').matches)sep=target;else raf=requestAnimationFrame(frame);}
+function command(key){
+ if(['explode','prev','next'].includes(key)){stage=key==='explode'?(target===1?0:4):max(stage+(key==='next'?1:-1),0,4);const [label,v,id]=stages[stage];root.querySelector('#sm-stage').textContent=label;transition(v);select(id);}
+ if(key==='pan')pan=!pan;if(key==='links')links=!links;
+ if(key==='left')yaw-=.18;if(key==='right')yaw+=.18;if(key==='up')pitch=max(pitch-.14,-1.5,1.5);if(key==='down')pitch=max(pitch+.14,-1.5,1.5);
+ if(key==='in')zoom=max(zoom*1.14,.55,2.8);if(key==='out')zoom=max(zoom/1.14,.55,2.8);
+ if(key==='reset'){yaw=.45;pitch=-.12;zoom=1;px=py=0;}
+ for(const [k,v] of [['explode',target],['links',links],['pan',pan]])root.querySelector('[data-sm="'+k+'"]').setAttribute('aria-pressed',String(Boolean(v)));
+ draw();
+}
+root.querySelectorAll('[data-sm]').forEach(x=>x.addEventListener('click',()=>command(x.dataset.sm)));
+c.addEventListener('keydown',e=>{const key={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'in','=':'in','-':'out','0':'reset'}[e.key];if(!key)return;e.preventDefault();if(e.shiftKey&&e.key.startsWith('Arrow')){px+=key==='left'?-12:key==='right'?12:0;py+=key==='up'?-12:key==='down'?12:0;draw();}else command(key);});
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,moved:pointers.size>0});for(const [id,p] of pointers)if(id!==e.pointerId)p.moved=true;});
+c.addEventListener('pointermove',e=>{const p=pointers.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>.6)p.moved=true;
+ if(pointers.size===2){const q=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];const old=Math.hypot(p.x-q.x,p.y-q.y),d=Math.hypot(e.clientX-q.x,e.clientY-q.y);if(old>5)zoom=max(zoom*d/old,.55,2.8);}
+ else if(pan){px+=dx*c.width/c.clientWidth;py+=dy*c.height/c.clientHeight;}else{yaw+=dx*.012;pitch=max(pitch+dy*.01,-1.5,1.5);}
+ p.x=e.clientX;p.y=e.clientY;draw();});
+c.addEventListener('pointerup',e=>{const p=pointers.get(e.pointerId);pointers.delete(e.pointerId);if(!p||p.moved)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
+ const edge=(a,b)=>(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+ for(let i=parts.length-1;i>=0;i--){const [a,b,c]=parts[i].p;if(edge(a,b)<=0&&edge(b,c)<=0&&edge(c,a)<=0){select(parts[i].id);break;}}
+});
+c.addEventListener('pointercancel',e=>pointers.delete(e.pointerId));
+c.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();command(e.deltaY<0?'in':'out');},{passive:false});
+draw();
+})();
+</script>
+<script>(() => {
+  'use strict';
+  function balance(c) {
+    let stock = c.cap * c.init / 100;
+    const series = Array.from({length:24}, (_, h) => {
+      const sun = h >= 6 && h < 18;
+      const pv = sun ? c.panel * c.weather * Math.sin(Math.PI * (h + .5 - 6) / 12) : 0;
+      const demand = sun ? 0 : c.full * c.traffic + c.idle * (1 - c.traffic);
+      const direct = Math.min(demand, pv);
+      const charge = Math.min((pv - direct) * c.eff, c.cap - stock);
+      const servedBattery = Math.min(demand - direct, stock * c.eff);
+      const spill = Math.max(0, pv - direct - charge / c.eff);
+      const lost = charge * (1 / c.eff - 1) + servedBattery * (1 / c.eff - 1);
+      stock += charge - servedBattery / c.eff;
+      return {h,pv,demand,stock,spill,lost,deficit:demand-direct-servedBattery};
+    });
+    const sum = k => series.reduce((a,b) => a + b[k], 0);
+    return {series,stock,prod:sum('pv'),demand:sum('demand'),spill:sum('spill'),lost:sum('lost'),deficit:sum('deficit')};
+  }
+  window.SmartCitySolar = Object.freeze({balance});
+  function mount() {
+    const $ = id => document.getElementById('sc-' + id);
+    if (!$('solar') || !$('night')) return;
+    let current, previous;
+    const f = n => new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(n);
+    const val = k => Number($(k).value);
+    const settings = () => Object.fromEntries(['panel','weather','cap','init','full','idle','traffic','eff'].map(k => [k,val(k)]));
+    const name = c => [c.panel+' Wc',c.cap+' Wh','météo '+f(c.weather*100)+' %','charge '+c.init+' %','LED '+c.idle+'/'+c.full+' W','trafic '+f(c.traffic*60)+' min/h','rend. '+f(c.eff*100)+' %'].join(' · ');
+    const compare = () => {
+      $('compare').textContent = !previous || !current ? '' : 'Référence : ' + name(previous.c) + ' ; déficit ' + f(previous.r.deficit) + ' Wh. Essai courant : ' + name(current.c) + ' ; écart de déficit ' + f(current.r.deficit - previous.r.deficit) + ' Wh.';
+    };
+    $('run').addEventListener('click', () => {
+      const c = settings(), r = balance(c);
+      current = {c,r};
+      $('pin').disabled = false;
+      const shortage = r.series.find(o => o.deficit > 1e-8);
+      $('summary').textContent = 'Production : '+f(r.prod)+' Wh · Demande : '+f(r.demand)+' Wh · Stock final : '+f(r.stock)+' Wh · Non fourni : '+f(r.deficit)+' Wh'+(shortage?' (premier déficit : '+shortage.h+' h)':' (aucun déficit sur ces 24 h)')+' · Excédent non stocké : '+f(r.spill)+' Wh · Pertes : '+f(r.lost)+' Wh.';
+      $('hourly').replaceChildren(...r.series.map(o => {
+        const tr = document.createElement('tr');
+        for (const [i,v] of [o.h+' h',o.pv,o.demand,o.stock,o.deficit].entries()){
+          const cell = tr.appendChild(document.createElement(i?'td':'th'));
+          if (!i) cell.scope='row';
+          cell.textContent = i ? f(v) : v;
+        }
+        return tr;
+      }));
+      const max = Math.max(c.cap,...r.series.flatMap(o=>[o.pv,o.demand]));
+      const x = h => 55+24*h, y = n => 176-136*n/max;
+      $('energyplot').innerHTML = '<path d="M55 38V176H607" fill="none" stroke="#324758"/><g fill="#102c37" font-size="16"><text x="8" y="46">'+Math.round(max)+'</text><text x="12" y="174">0</text><text x="12" y="24">Wh</text><text x="53" y="197">0 h</text><text x="328" y="197">12 h</text><text x="562" y="197">23 h</text><text x="56" y="220">Production (plein) · Demande (tirets) · Stock (pointillés)</text></g>'+[['pv','#876100',''],['demand','#902941','9 5'],['stock','#005475','2 5']].map(([key,color,dash])=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+r.series.map(o=>x(o.h)+','+y(o[key])).join(' ')+'"/>').join('');
+      compare();
+    });
+    $('pin').addEventListener('click', () => {previous=current;compare();});
+    function night() {
+      const a = val('angle'), w = val('watt'), mode = val('mode');
+      const [area, sky, shore, beam] = [
+        [65,2,1,'M187 52 122 115h114z'],
+        [90,15,3,'M187 52 37 115h132z'],
+        [45,20,28,'M187 52 254 115h117z']
+      ][a];
+      const energy = w * (2+10*mode), skyIndex = w * sky / 100;
+      $('beam').setAttribute('d',beam);
+      $('beam').setAttribute('opacity', String(.38+w/70));
+      $('sky').setAttribute('opacity',String(Math.min(.55,skyIndex/18)));
+      $('stars').setAttribute('opacity',String(1-Math.min(.8,skyIndex/9)));
+      const useful = w >= 24 && area >= 60;
+      $('night-result').textContent = 'Repère fictif à pleine puissance : '+(useful?'atteint':'non atteint')+' (au moins 60 m² utiles et réglage d’au moins 24 W). Surface utile modélisée : '+area+' m² · Lumière vers le ciel : '+sky+' % · Vers la plage : '+shore+' % · Énergie pour 12 h, dont 2 h avec passages : '+f(energy)+' Wh. En l’absence de passage : '+ (mode===0?'aucun éclairage':'éclairage maintenu')+'.';
+    }
+    for (const k of ['angle','watt','mode']) $(k).addEventListener('change',night);
+    night();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',mount); else mount();
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const root = document.getElementById('sc-telemetry');
+  if (!root) return;
+  const $ = name => root.querySelector('[data-sc="' + name + '"]');
+  const id = '192.168.10.';
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const valid = s => /^192\.168\.10\.(?:[1-9][0-9]{0,2})$/.test(s) && Number(s.split('.').pop()) <= 254;
+  const seed = () => [
+    {id:'L1',place:'Entrée du parking',battery:84,link:true,ip:id+11,kind:'Câble Ethernet'},
+    {id:'L2',place:'Allée piétonne',battery:19,link:true,ip:id+12,kind:'Wi-Fi'},
+    {id:'L3',place:'Sortie du parking',battery:59,link:false,ip:id+13,kind:'Wi-Fi'}
+  ];
+  const key='smartcity-network-v1';
+  let nodes = seed(), queue = [], shown = [], tick = 0, parkingLevel=0;
+  let savedLog=[];
+  function keep(){try{localStorage.setItem(key,JSON.stringify({nodes:nodes.map(n=>({link:n.link,ip:n.ip})),log:savedLog,tick}))}catch{}}
+  function restoreNetwork(){
+    try{
+      const data=JSON.parse(localStorage.getItem(key));
+      if(!data||!Array.isArray(data.nodes)||data.nodes.length!==3)return;
+      nodes=seed().map((n,i)=>({...n,link:typeof data.nodes[i]?.link==='boolean'?data.nodes[i].link:n.link,ip:typeof data.nodes[i]?.ip==='string'?data.nodes[i].ip.slice(0,15):n.ip}));
+      savedLog=Array.isArray(data.log)?data.log.filter(x=>typeof x==='string').slice(0,20).map(x=>x.slice(0,140)):[];
+      tick=Number.isSafeInteger(data.tick)&&data.tick>=0?Math.min(data.tick,100000000):0;
+      $('log').replaceChildren(...savedLog.map(t=>{const el=document.createElement('li');el.textContent=t;return el}));
+    }catch{}
+  }
+  const conflict = n => n.ip === id+1 || nodes.some(m => m !== n && m.link && m.ip === n.ip);
+  function alerts(n) {
+    if (!n.link) return ['Injoignable','Liaison interrompue'];
+    if (!valid(n.ip)) return ['Injoignable','IP locale invalide'];
+    if (conflict(n)) return ['Adresse ambiguë','Conflit IP'];
+    if (n.battery < 25) return ['Joignable','Batterie faible'];
+    if(n.id==='L1')return ['Joignable · '+['éteint','veille','plein'][parkingLevel],'Aucune'];
+    return ['Joignable','Aucune'];
+  }
+  function log(s) {
+    const li = document.createElement('li');
+    li.textContent = 'Essai '+(++tick)+' : '+s;
+    $('log').prepend(li);
+    if ($('log').children.length > 20) $('log').lastElementChild.remove();
+    savedLog.unshift(li.textContent);savedLog.length=Math.min(savedLog.length,20);keep();
+  }
+  function lines(...active) {
+    root.querySelectorAll('[data-sc-line]').forEach(p => {
+      const k = p.dataset.scLine;
+      p.classList.toggle('sc-off',k !== '0' && k !== 'ap' && !nodes[Number(k)-1].link);
+      p.classList.toggle('sc-hop',active.includes(k));
+    });
+  }
+  function row(n) {
+    const [state,alert] = alerts(n);
+    return [n.id,n.place,state,n.battery,n.ip,alert];
+  }
+  function render() {
+    const term = norm($('search').value.trim());
+    shown = nodes.filter(n => ($('filter').value === 'all' || alerts(n)[1] !== 'Aucune') &&
+      norm(row(n).join(' ')).includes(term)).sort((a,b) => $('sort').value === 'battery' ?
+       a.battery-b.battery : $('sort').value === 'place' ? a.place.localeCompare(b.place,'fr') : a.id.localeCompare(b.id));
+    $('rows').replaceChildren(...shown.map(n => {
+      const tr = document.createElement('tr');
+      row(n).forEach((value,i) => {
+        const cell = document.createElement(i === 0 ? 'th' : 'td');
+        if (i===0) cell.scope = 'row';
+        cell.textContent = value;
+        tr.append(cell);
+      });
+      return tr;
+    }));
+    $('count').textContent = shown.length+' sur '+nodes.length+' lampadaires.';
+  }
+  function status(s) { $('pingresult').textContent = s; }
+  function clear() { queue = []; $('step').disabled = true; lines(); status(''); }
+  function setup() {
+    $('config').replaceChildren(...nodes.map(n => {
+      const field = document.createElement('fieldset');
+      const legend = document.createElement('legend'); legend.textContent = n.id+' · '+n.kind;
+      const link = document.createElement('input'); link.type='checkbox'; link.checked=n.link;
+      const address = document.createElement('input'); address.maxLength=15; address.value=n.ip; address.spellcheck=false;
+      const cLabel=document.createElement('label'), aLabel=document.createElement('label');
+      cLabel.append(link,' Liaison active '); aLabel.append('Adresse du lampadaire ',address);
+      link.addEventListener('change',()=> {n.link=link.checked; clear(); render(); log(n.id+' : liaison '+(n.link?'rétablie.':'coupée.'));});
+      address.addEventListener('input',()=>{n.ip=address.value.trim(); clear(); render();});
+      address.addEventListener('change',()=>log(n.id+' : réglage IP modifié.'));
+      field.append(legend,cLabel,aLabel);
+      return field;
+    }));
+  }
+  function step() {
+    const f = queue.shift(); if (!f) return;
+    lines(...f[0]); status(f[1]); $('step').disabled = !queue.length;
+    if (!queue.length) log(f[1]);
+  }
+  function ping() {
+    clear();
+    const target = $('target').value.trim();
+    if (!valid(target)) {status('Adresse hors du banc ou invalide : saisis 192.168.10.x, x compris entre 1 et 254.');return;}
+    const connected = nodes.filter(n => n.link && n.ip === target);
+    let result, path;
+    if (connected.length > 1 || (target === id+1 && connected.length)) result='Conflit IP : réponse ambiguë, vérifie les adresses.';
+    else if (target === id+1) {result='Le poste se répond à lui-même : aucun lampadaire testé.'; status(result); log(result); return;}
+    else if (connected.length === 0) result='Pas de réponse simulée : vérifie la liaison et l’adresse.';
+    else {
+      const n = connected[0]; const k = n.id.slice(1);
+      path = n.kind === 'Wi-Fi' ? ['ap',k] : [k];
+      result='Réponse de '+target+' ('+n.id+'). La liaison IP fonctionne.';
+    }
+    queue.push([['0'],'Demande du poste vers le commutateur.']);
+    if (path) {
+      queue.push([path,path.length === 2 ? 'Le commutateur transmet via le point d’accès Wi-Fi.' : 'Le commutateur transmet sur le câble Ethernet.'],[path,'Le lampadaire retourne une réponse par la même liaison.']);
+    }
+    queue.push([path ? ['0'] : [],result]);
+    step();
+  }
+  for (const [k,event] of [['sort','change'],['search','input'],['filter','change']]) $(k).addEventListener(event,render);
+  $('step').addEventListener('click',step);
+  $('ping').addEventListener('click',ping);
+  $('reset').addEventListener('click',()=> {nodes=seed();$('target').value=id+13;$('search').value='';$('sort').value='id';$('filter').value='all';setup();clear();render();log('Scénario initial rétabli.');});
+  $('type').addEventListener('change',()=> {
+    const v=$('type').value;
+    $('typefb').textContent=v==='int' ? 'Oui : stocké sans le symbole %, on peut le comparer et le trier numériquement.' :
+      v ? 'Relis le tableau : il s’agit d’un nombre sans virgule.' : '';
+  });
+  const quote = value => '"' + String(value).replace(/^[\s\u0000-\u001f]*[=+@-]/,m => "'"+m).replace(/"/g,'""') + '"';
+  $('csv').addEventListener('click',()=> {
+    if (!shown.length) { $('count').textContent='Aucune ligne à exporter.'; return; }
+    const csv = [['id','emplacement','etat','batterie_pct','adresse_ip','alerte'],...shown.map(row)].map(line=>line.map(quote).join(';')).join('\r\n');
+    const blob = new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link=document.createElement('a'); link.href=url; link.download='parking_sainte_luce.csv';
+    root.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+  restoreNetwork();setup();render();lines();if(!tick)log('Parc initial chargé.');
+  window.SmartCity?.addEventListener('parking',e=>{parkingLevel=e.detail.level;render()});
+  window.SmartCity?.addEventListener('restored',()=>{restoreNetwork();setup();render();lines()});
+})();
+</script>
+<script>(()=>{
+'use strict';
+const p=document.querySelector('#lab-pir'), by=n=>document.getElementById('sc-'+n), num=n=>{const x=by(n);return Math.max(+x.min,Math.min(+x.max,Number.isFinite(x.valueAsNumber)?x.valueAsNumber:+x.min))};
+let until=null,start=null,spent=null,reason='Prêt.',old='';
+function render(){
+  const now=performance.now();
+  if(until!==null&&now>=until){spent=(until-start)/1000;until=null}
+  const light=num('lum'), isNight=light<num('seuil'), level=!isNight?0:until!==null?2:1, label=reason+' Lampe : '+['éteinte (jour)','en veille','pleine puissance'][level]+'.';
+  if(p.querySelector('.pir-state').textContent!==label)p.querySelector('.pir-state').textContent=label;
+  p.querySelector('.pir-time').textContent=until!==null?'Retour prévu dans '+((until-now)/1000).toFixed(1)+' s.':spent!==null?'Consigne de temporisation : '+spent.toFixed(1)+' s depuis la dernière impulsion.':'';
+  const sig=[level,light,until!==null].join(',');
+  if(old!==sig){old=sig;window.SmartCity?.dispatchEvent(new CustomEvent('sensor-level',{detail:{level,light,pedestrian:until!==null}}))}
+}
+p.addEventListener('input',render);
+p.addEventListener('click',e=>{
+  switch(e.target.dataset.pir){
+    case 'pass':
+      if(+by('obs').value)reason='Pas de détection : obstacle.';
+      else if(num('dist')>num('port'))reason='Hors de portée.';
+      else if(Math.abs(+by('axe').value)>35)reason='Hors du secteur.';
+      else{reason='Impulsion du PIR.';start=performance.now();until=start+num('temps')*1000;spent=null}
+      break;
+    case 'stay':reason='Pas de nouvelle impulsion sur un piéton immobile.';break;
+    case 'reset':reason='Prêt.';until=start=spent=null;break;
+    default:return;
+  }
+  render();
+});
+setInterval(()=>{if(until!==null)render()},40);render();
+const m=document.querySelector('#lab-maint'), a=s=>m.querySelector(s), sel=by('m-cause'), hyp=by('m-hyp'), report=by('m-report'), out=a('.feedback'), log=a('.observations');
+const ref=['Batterie : 74 %, tension stable en charge.','Courant photovoltaïque comparable au témoin.','LED allumée lors de l’essai isolé.','Deux impulsions : allée et axe.','Lien actif ; adresses distinctes.','Boîtier sec, sans trace suspecte.'], empty='Batterie vide ; tension en baisse lors de la demande.', dark='Par faible lumière, la lampe ne réagit pas normalement.', silent='Le poste municipal ne reçoit plus ce lampadaire.',idle='La lampe reste en veille quand un piéton traverse.';
+const cases=[['Batterie déchargée',dark,{0:empty},[0,1]],['Panneau photovoltaïque masqué',dark,{0:empty,1:'Courant faible ; il remonte en enlevant le masque du panneau.'},[0,1]],['LED défectueuse',dark,{2:'Le bloc reste éteint sur la source de référence.'},[0,2]],['Capteur PIR défectueux',idle,{3:'Aucune impulsion, même dans l’axe du PIR alimenté.'},[2,3]],['Mauvaise orientation du capteur',idle,{3:'Pas d’impulsion sur l’allée, mais une dans l’axe décalé.'},[2,3]],['Conflit d’adresses IP',silent,{4:'Lien actif ; deux équipements ont la même adresse.'},[3,4]],['Interruption de communication',silent,{4:'Lien inactif ; les adresses du plan sont distinctes.'},[3,4]],['Dégradation liée à l’humidité',dark,{5:'Condensation et oxydation sur un connecteur de commande.'},[2,5]]];
+sel.add(new Option('Choisir après les essais',''));cases.forEach((c,i)=>sel.add(new Option(c[0],i)));
+const key='smartcity-maint-v1';
+let i=-1;try{const stored=JSON.parse(localStorage.getItem(key));if(Number.isInteger(stored)&&cases[stored])i=stored}catch{}
+const seen=new Set();
+function announce(){a('.symptom').textContent=cases[i][1];try{localStorage.setItem(key,JSON.stringify(i))}catch{}}
+function next(){const n=Math.floor(Math.random()*(cases.length-(i>=0)));i=n+(i>=0&&n>=i);announce();hyp.value=report.value=sel.value=out.textContent='';seen.clear();log.replaceChildren();if(typeof save==='function')save(false)}
+m.addEventListener('click',e=>{
+ const d=e.target.dataset,c=cases[i];
+ if(d.m==='new')next();
+ else if(d.t!==undefined){
+   if(!hyp.value.trim()){out.textContent='Commence par noter une hypothèse.';hyp.focus();return}
+   const k=+d.t;if(seen.has(k))return;seen.add(k);const li=document.createElement('li');li.textContent=c[2][k]??ref[k];log.append(li);
+ }else if(d.m==='check'){
+   out.textContent=seen.size<2?'Consigne deux essais distincts.':sel.value===''?'Choisis une cause.':+sel.value!==i?'Cherche l’essai qui permet de départager les causes.':!c[3].every(k=>seen.has(k))?'Cause plausible, preuve incomplète : isole le constituant et compare à une référence.':'Diagnostic étayé : '+c[0]+'. Explique ce qui écarte une cause concurrente.';
+ }else if(d.m==='export'){
+   if(!report.value.trim()){out.textContent='Rédige ton rapport.';return}
+   const file=new Blob([c[1], '\nHypothèse : ',hyp.value,'\nObservations :\n',Array.from(log.children,l=>l.textContent).join('\n'),'\nRapport : ',report.value],{type:'text/plain;charset=utf-8'}),link=document.createElement('a');
+   link.href=URL.createObjectURL(file);link.download='rapport-intervention.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ }
+});
+if(i<0){i=Math.floor(Math.random()*cases.length)}announce();
+window.SmartCity?.addEventListener('restored',()=>{
+ render();try{const n=JSON.parse(localStorage.getItem(key));if(Number.isInteger(n)&&cases[n]){i=n;seen.clear();log.replaceChildren();announce()}}catch{}
+});
+})();
+</script>
 </body>
 </html>
