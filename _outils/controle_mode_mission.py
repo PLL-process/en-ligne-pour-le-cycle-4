@@ -20,6 +20,7 @@ Toute page `.html` sous `theme-*`, hors archive et hors `_generation/`. Elle doi
 d'une de ces sortes (`HORS_MISSION`, chacune avec sa raison) :
   · un QCM (`qcm_*`, `miniquiz_*`) — son propre moteur, une question à la fois, score et « Mes erreurs » ;
   · un document pour l'enseignant (`synthese_professeur*`, `fiche_*` de l'atelier CAO pour les collègues) ;
+  · un sujet d'évaluation à imprimer (`…-evaluation.html`, `evaluation_…`) : il se fait sur papier, sans aide ;
   · une page de renvoi (`<meta http-equiv="refresh">`) : elle n'est jamais lue, elle mène à la page qui l'a remplacée.
 
 IL REFUSE
@@ -53,6 +54,8 @@ HORS_MISSION = [
     (re.compile(r"^(synthese_professeur|fiche_)", re.I), "document pour l'enseignant"),
     (re.compile(r"^labo_", re.I), "dessin d'un labo SimuLab, piloté depuis l'essai prédit de la page qui l'accueille "
                                   "(cadre `?pilote`) : ni écran ni exercice à lui (05/12/2026, `_outils/simulab/`)"),
+    (re.compile(r"(^|[-_])evaluation([-_.]|$)", re.I), "sujet d'évaluation à imprimer : l'élève y répond sur papier, sans aide ni "
+                                                       "découpage en écrans (19/12/2026, `smart-city-lab-evaluation.html`)"),
 ]
 
 
