@@ -45560,3 +45560,19 @@ forme nommée dans le dessin ; le banc voit désormais un groupe caché sous son
 `controle_mode_mission.py` verts ; rendus à 1 280 et 390 px regardés (au téléphone, le dessin défile de côté, comme le
 veut le moteur). **Non exécuté** : la page sur un vrai téléphone. **Touché (n°302)** : thème 2 (5e_C6.1 : séquence,
 banc) ; transversal — les deux registres de `docs/chantiers/`, ce journal.
+
+## 2026-12-19 — Reprise des chantiers en attente (2/3) : la voix des consignes de 5e_C6.1 (Claude, branche `fable/voix-consignes-5e-c61`)
+
+La voix de `5e_C6.1` attendait la fin de « Lampadaire Pascal (08/12) » (journal du 10/12, suite 3) ; ce chantier est
+livré (#1333). Les 7 consignes de la séquence ont leur bouton 🔊 (5 fichiers : les trois reprises partagent une
+consigne), dites par Piper, modèle SIWIS medium, mêmes réglages que 5e_C4.1 et 5e_C5.1. Le « dit » de chaque consigne
+a été écrit à la main avant la prise (`relire_dit.py` relevait ✔, « trompé·e », les majuscules d'insistance,
+« SEUIL_NUIT », « < », « = ») ; le texte affiché ne change pas. Prises marquées **« à écouter »**. Le reste des essais
+prédits (six pages, ligne « Claude (10/12 15 h 20) » du relais) était déjà fait : `controle_essai_predit.py` trouve le
+moteur à jour sur les treize pages qui le portent, dont les six attendues.
+
+**Vérifié** : `controle_voix_consignes.py` (7/7 consignes, 0 bouton sans fichier, 0 lecture automatique),
+`tests_voix_consignes.py` 10/10, `tests_5e_C6.1-C6.3.mjs` 39/39, `tests_regle_311_5e_C6.1.mjs` 34/34,
+`tests_cle378_5e_C6.1.py` 11/11, `controle_page_ouverte.mjs` ; `hors_ligne/poser.py --tout` puis `controle_site_garde.py`
+vert. **Non exécuté** : l'écoute. **Touché (n°302)** : thème 2 (5e_C6.1 : séquence, `voix/`, SOURCES) ; transversal —
+`_ressources-communes/hors-ligne/fichiers.json`, ce journal.
