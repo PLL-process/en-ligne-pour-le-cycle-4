@@ -45576,3 +45576,9 @@ moteur à jour sur les treize pages qui le portent, dont les six attendues.
 `tests_cle378_5e_C6.1.py` 11/11, `controle_page_ouverte.mjs` ; `hors_ligne/poser.py --tout` puis `controle_site_garde.py`
 vert. **Non exécuté** : l'écoute. **Touché (n°302)** : thème 2 (5e_C6.1 : séquence, `voix/`, SOURCES) ; transversal —
 `_ressources-communes/hors-ligne/fichiers.json`, ce journal.
+
+## 2026-12-19 (suite) — La voix des consignes de 5e_C6.1 est validée (Claude, branche `fable/voix-5e-c61-validee`)
+
+Pascal, 17 h 46 : « Validé ». Les cinq prises de #1334 passent à « validée à l'oreille » dans `voix/consignes.json`, et
+`SOURCES_MEDIAS.md` le dit. **Vérifié** : `controle_voix_consignes.py` vert. **Touché (n°302)** : thème 2 (5e_C6.1) ;
+ce journal.
