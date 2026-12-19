@@ -4304,29 +4304,56 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-<style id="sc-css">#smartcity{background:#102839;color:#f1faf9;border:1px solid #47788c;padding:clamp(.85rem,2.4vw,1.55rem);border-radius:1.1rem;margin:1.1rem 0;--sub:#c0d7dc}
-#smartcity h2,#smartcity p,#smartcity summary{color:inherit}
-#smartcity h2{font-size:clamp(1.35rem,3vw,2.1rem);margin:.35rem 0}
-.sc-kicker{font-size:.77rem;letter-spacing:.11em;font-weight:800}
-#smartcity .sc-kicker{color:#a7e7d2}
+<style id="sc-css">/* Martinique Smart City Lab — revu le 19/12/2026 : les couleurs de la page (n°381), des volets lisibles, des boutons radio (n°300) */
+#smartcity{max-width:940px;margin:1.1rem auto;background:var(--panel);color:var(--text);border:1px solid var(--border);padding:clamp(.85rem,2.4vw,1.55rem);border-radius:16px}
+#smartcity h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:.35rem 0}
+.sc-kicker{font-size:.77rem;letter-spacing:.11em;font-weight:800;color:var(--ok)}
 .sc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.65rem;align-items:end}
-.sc-fields label,.sc-upload{display:grid;gap:.22rem}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;align-items:end}
+.sc-fields label,.sc-grid label,.sc-upload,.sc-lab label{display:grid;gap:.22rem;align-content:start}
 .sc-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.45rem 0}
 .sc-lab,.sc-park-wrap{overflow-wrap:anywhere;min-width:0}
 .sc-lab details,.sc-lab>div,.sc-lab summary{max-width:100%}
-.sc-lab #lab-pir input,.sc-lab #lab-maint input,.sc-fields select,.sc-fields input,.sc-upload input{max-width:100%;min-height:44px}
-.sc-lab button,#smartcity button{min-height:44px}
-.sc-lab :is(button,input,select,textarea):focus-visible,#smartcity :is(button,input,select,summary):focus-visible{outline:3px solid #dc8c38;outline-offset:3px}
+.sc-lab :is(input,select,button),#smartcity :is(input,select,button){min-height:44px;max-width:100%}
+.sc-lab :is(button,input,select,textarea):focus-visible,#smartcity :is(button,input,select,summary):focus-visible{outline:3px solid var(--warn);outline-offset:3px}
 #sc-parking{display:block;width:100%;height:auto;border-radius:.6rem;margin:.5rem 0}
-.sc-lab{padding:.75rem 1rem;margin:.7rem 0;border:1px solid #5b7788;border-radius:.8rem}
-.sc-lab>summary{cursor:pointer;font-weight:750}
+.sc-plus>:is(h2,h3){margin-bottom:.2rem}
+div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.sc-quand{color:var(--sub);margin-top:0}
+.sc-lab{padding:.75rem 1rem;margin:.7rem 0}
+@media(max-width:520px){section.sc-plus{padding:16px 12px}.sc-lab{padding:.5rem .6rem}}
+.sc-lab>summary{cursor:pointer;font-weight:750;padding:.55rem 0;line-height:1.5}
+#smartcity details>summary,.sc-plus details>summary{min-height:44px;box-sizing:border-box;padding-block:.6rem}
+.sc-duree,.sc-facultatif{display:inline-block;margin-left:.3rem;font-size:.8em;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .sc-flows{display:grid;gap:.5rem;list-style:none;padding:0}
-.sc-flows li{border-inline-start:5px solid #80909b;padding:.5rem}
-.sc-flows li[data-on=true]{border-color:#087568;background:#d9f6ec;color:#11252c}
-.sc-flows li[data-flow=ordre][data-on=true]{border-color:#b6531b;background:#ffedc8;color:#39220b}
-#sc-mat-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.5rem}
-#sc-mat-results article{border:1px solid #5b7788;border-radius:.6rem;padding:.65rem}
-@media print{#smartcity{color:#111;background:#fff;border:1px solid #333}.sc-actions,.sc-lab>summary a,#sc-parking,.sc-upload{display:none!important}.sc-lab,.sc-lab *{text-shadow:none}.sc-lab :is(p,button,summary,h3,h4,label){color:#111}}
+.sc-flows li{border-inline-start:5px solid var(--border);padding:.5rem}
+.sc-flows li[data-on=true]{border-color:var(--ok);background:rgba(129,251,161,.14)}
+.sc-flows li[data-on=true]::after{content:" ✔ en ce moment";color:var(--ok);font-weight:700}
+.sc-flows li[data-flow=ordre][data-on=true]{border-color:var(--warn);background:rgba(255,214,102,.13)}
+#sc-mat-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.5rem}
+#sc-mat-results article{border:1px solid var(--border);border-radius:.6rem;padding:.65rem}
+#sc-summary,#sc-night-result,.sc-retour,.pir-state,.symptom{display:block;padding:.6rem;margin:.5rem 0;border-left:4px solid var(--ok);background:var(--input-bg);white-space:pre-line}
+.symptom{border-left-color:var(--warn);font-weight:700}
+.sc-retour:empty,.pir-state:empty{display:none}
+#sc-energyplot,#sc-night svg,.pir-scene{display:block;width:100%;max-width:560px;height:auto;margin:.5rem 0;border-radius:10px}
+#sc-energyplot{background:var(--input-bg)}
+.sc-c-pv{color:var(--warn)}.sc-c-dem{color:var(--err)}.sc-c-stock{color:var(--hl)}
+.sc-legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9em}
+.sc-l::before{content:"";display:inline-block;width:28px;margin-right:6px;vertical-align:middle;border-top:3px solid currentColor}
+.sc-l.sc-c-dem::before{border-top-style:dashed}.sc-l.sc-c-stock::before{border-top-style:dotted}
+.sc-l{color:var(--text)}.sc-l.sc-c-pv::before{color:var(--warn)}.sc-l.sc-c-dem::before{color:var(--err)}.sc-l.sc-c-stock::before{color:var(--hl)}
+#sc-solar .sc-table,#sc-telemetry .sc-table-scroll{overflow:auto;max-width:100%}
+.sc-lab table{overflow-wrap:normal;white-space:nowrap}
+.sc-lab input:not([type]),.sc-lab input[type=search]{background:var(--input-bg);border:1px solid var(--input-bd);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:.92em;width:100%}
+.sc-coche{display:flex!important;align-items:center;gap:.5rem;min-height:44px}.sc-coche input{width:22px;height:22px;min-height:0;flex:none}
+#sc-solar table{border-collapse:collapse}#sc-solar table :is(th,td){border:1px solid var(--border);padding:.3rem .5rem;text-align:right}
+.sc-essais{border:1px solid var(--border);border-radius:10px;min-width:0}
+/* n°300 : un groupe de boutons radio dans le flux, lu comme un menu par les scripts (même gabarit que 5e_C2.1, audit du 18/12/2026) */
+.choix-radios{display:grid;gap:4px;align-content:start;min-width:0;margin:.5rem 0}
+.choix-radios .choix-titre{display:block}
+.choix-radios label.choix-radio{display:flex!important;align-items:center;gap:8px;min-height:44px;margin:0;cursor:pointer;font-weight:400}
+.choix-radios input[type=radio]{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--hl)}
+@media print{#smartcity,.sc-plus{color:#111;background:#fff;border:1px solid #333}.sc-actions,#sc-parking,.sc-upload{display:none!important}.sc-lab :is(p,button,summary,h3,h4,label,li,output){color:#111}#sc-energyplot{background:#fff}.sc-c-pv,.sc-c-dem,.sc-c-stock{color:#111}}
 </style>
 </head>
 <body>
@@ -4521,14 +4548,19 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- smart-city-lab: ouverture -->
 <section id="smartcity" aria-labelledby="smartcity-titre">
-  <p class="sc-kicker">SAINTE-LUCE · TECHNOLOGIE 5e · C4.1 À C4.8</p>
+  <p class="sc-kicker">SAINTE-LUCE · TECHNOLOGIE 5e</p>
   <h2 id="smartcity-titre">Martinique Smart City Lab</h2>
-  <p>Ton rôle : technicienne ou technicien du parking. À chaque séance tu ajoutes une preuve au dossier de la mairie : une pièce reconnue, une mesure, un essai ou un diagnostic.</p>
-  <div class="sc-fields sc-mode"><label>Mon parcours<select id="sc-route"><option value="standard">Standard · prévoir, comparer, justifier</option><option value="essentiel">Essentiel · un essai guidé et une phrase</option><option value="expert">Expert · optimiser et discuter les limites</option></select></label><p id="sc-route-note"></p></div>
+  <p>Ton rôle : technicienne ou technicien du parking.<br>À chaque séance, tu ajoutes une preuve au dossier de la mairie : une pièce reconnue, une mesure, un essai ou un diagnostic.</p>
+  <p class="sc-ou">🔬 Les <b>labos</b> sont <b>facultatifs</b>.<br>Tu les trouves à la fin de chaque séance, après les activités.</p>
+  <div class="sc-mode"><div class="choix-radios" role="radiogroup" aria-labelledby="sc-route-titre" id="sc-route" data-vide="standard"><span class="choix-titre" id="sc-route-titre"><b>Mon parcours dans les labos</b></span>
+    <label class="choix-radio"><input type="radio" name="sc-route-r" value="essentiel"> Guidé · un essai et une phrase</label>
+    <label class="choix-radio"><input type="radio" name="sc-route-r" value="standard" checked> Standard · prévoir, comparer, justifier</label>
+    <label class="choix-radio"><input type="radio" name="sc-route-r" value="expert"> Expert · chercher le meilleur réglage</label></div>
+  <p id="sc-route-note"></p></div>
   <details id="sc-parking-view"><summary>Ouvrir le parking de Sainte-Luce</summary>
    <div class="sc-park-wrap">
    <svg id="sc-parking" viewBox="0 0 760 315" role="img" aria-labelledby="sc-park-title sc-park-desc">
-    <title id="sc-park-title">Parking solaire pédagogique de Sainte-Luce</title><desc id="sc-park-desc">Parking fictif vu de côté, avec mer, bâtiment, palmiers, véhicules, piéton, lampadaires solaires et poste local. Les états sont aussi indiqués en texte.</desc>
+    <title id="sc-park-title">Le parking solaire de Sainte-Luce (dessin)</title><desc id="sc-park-desc">Parking inventé, vu de côté : la mer, un bâtiment, des palmiers, une voiture, un piéton, trois lampadaires solaires et le poste de la mairie. L’état du lampadaire est aussi écrit sous le dessin.</desc>
     <defs><linearGradient id="sc-asph" x2="0" y2="1"><stop stop-color="#214658"/><stop offset="1" stop-color="#142d3e"/></linearGradient><linearGradient id="sc-jour" x2="0" y2="1"><stop stop-color="#8dd9ed"/><stop offset="1" stop-color="#fce8b6"/></linearGradient><linearGradient id="sc-nuit" x2="0" y2="1"><stop stop-color="#121f3d"/><stop offset="1" stop-color="#385678"/></linearGradient>
       <g id="sc-palm"><path d="M0 42q7-20 1-42" fill="none" stroke="#794e3a" stroke-width="6"/><path d="M1 0q-17-13-37 5M1 0q-23-23-33-9M1 0q-4-25-21-26M1 0q17-23 32-19M1 0q16-10 33 4M1 0q16 4 25 14" stroke="#16604f" fill="none" stroke-width="5" stroke-linecap="round"/></g>
       <g id="sc-post"><path d="M0 84V0h29" fill="none" stroke="#263b4b" stroke-width="6"/><path d="M-16 -20h46l-6 14h-47z" fill="#133c57" stroke="#d4f1f3"/><path d="M-14 -14h42M1 -20L-5 -6M12 -20L6 -6" stroke="#a9d8e6"/><rect x="-7" y="34" width="13" height="22" rx="3" fill="#6c8594"/><path d="M22 4h15" stroke="#fff1bc" stroke-width="4"/></g>
@@ -4538,7 +4570,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     <path d="M0 151q180-17 365 1t395-4v49H0" fill="#267b8a"/>
     <path d="M0 179H760V315H0z" fill="url(#sc-asph)"/><path d="M0 260H760M42 279h114m28 0h114m28 0h114m28 0h114m28 0h114" stroke="#c3d5d9" stroke-width="3" stroke-dasharray="17 10"/>
     <path d="M25 168v-55h139v55z" fill="#e1cfac"/><path d="M11 115l38-31h103l26 31z" fill="#a34a3c"/><path d="M42 128h30v21H42zm48 0h30v21H90zm47 8h15v32h-15z" fill="#1e5c70"/>
-    <path d="M441 178h90v-33h-90z" fill="#efe9d9"/><text x="452" y="165" font-size="12" fill="#122d43">POSTE</text>
+    <path d="M441 178h90v-33h-90z" fill="#efe9d9"/><path d="M455 178v-20h16v20zm30-24h30v12h-30z" fill="#1e5c70"/>
     <use href="#sc-palm" x="202" y="132"/><use href="#sc-palm" x="651" y="130"/><use href="#sc-palm" x="716" y="143"/>
     <path id="scp-beam" d="M299 104L255 230h184z" fill="#ffe5a0" opacity="0"/>
     <use href="#sc-post" x="270" y="103"/><use href="#sc-post" x="544" y="110"/><use href="#sc-post" x="677" y="112"/>
@@ -4547,11 +4579,11 @@ body.ms .sac-reserve{--sac-bas:84px}
     <g id="sc-walker" transform="translate(358 211)"><circle cy="-12" r="6" fill="#f3bd91"/><path d="M0-5v17m-11-3L0 0l11 6M0 12l-8 12m8-12l10 9" fill="none" stroke="#9fe3bd" stroke-width="4" stroke-linecap="round"/></g>
     <g id="sc-rain" visibility="hidden" fill="none" stroke="#f1fbff" stroke-width="2"><path d="m166 33-7 12m26 17-8 14m36-44-8 14m98 4-10 20m46-39-8 14m78 10-10 16m54-47-10 16m68-20-10 16m34 21-10 16m119-38-10 16"/></g>
    </svg></div>
-   <div class="sc-fields"><label>Scénario <select id="scp-weather"><option value="day">Journée ensoleillée</option><option value="rain">Averse de jour</option><option value="night">Nuit calme</option><option value="nightwalk">Nuit avec passage</option></select></label><p id="sc-park-status" role="status"></p></div>
-   <p id="sc-park-step"></p><p><small>Vue de principe, pas un plan à l’échelle. Le scénario de repérage illustre les états ; le banc des capteurs mesure la temporisation et SolarLab calcule l’énergie.</small></p>
+   <div class="sc-fields"><label>Scénario <select id="scp-weather" data-interface="reglage"><option value="day">Journée ensoleillée</option><option value="rain">Averse de jour</option><option value="night">Nuit calme</option><option value="nightwalk">Nuit avec un passage</option></select></label><p id="sc-park-status" role="status"></p></div>
+   <p id="sc-park-step"></p><p><small>Dessin simplifié, pas à l’échelle. Le petit bâtiment clair, au milieu, est le poste de la mairie.</small></p>
   </details>
-  <div class="sc-actions"><button type="button" class="btn ghost" id="sc-export">Exporter mon travail (JSON)</button><label class="sc-upload">Importer une sauvegarde <input type="file" id="sc-import" accept=".json,application/json"></label><button type="button" id="sc-import-go" hidden>Confirmer le remplacement local</button></div>
-  <p id="sc-backup-result" role="status"></p><p><small>Le fichier d’export peut contenir ton nom et tes réponses. Ne le dépose pas sur un espace public. Sur un poste partagé, utilise le mode de la séance et retire tes fichiers à la fin.</small></p>
+  <div class="sc-actions"><button type="button" class="btn ghost" id="sc-export">💾 Enregistrer mon travail dans un fichier</button><label class="sc-upload">Reprendre un fichier enregistré <input type="file" id="sc-import" accept=".json,application/json"></label><button type="button" class="btn small" id="sc-import-go" hidden>Oui, remplacer mon travail par ce fichier</button></div>
+  <p id="sc-backup-result" role="status"></p><p><small>Ce fichier contient ton nom et tes réponses : ne le publie pas.<br>Sur un ordinateur partagé, supprime-le quand tu as fini.</small></p>
 </section>
 <div class="progress-wrap">
   <span class="progress-label">Ma progression : <b id="progTxt">0 / 9 activités validées</b></span>
@@ -4571,45 +4603,6 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 1 ══════ -->
 <div class="seance-panel active" id="s1" role="tabpanel">
-<!-- smart-city-lab: séance 1 -->
-<details class="sc-lab"><summary>Laboratoire 3D · démonter, sélectionner et relier au FAST</summary><section id="smart-model" aria-labelledby="sm-title">
-<style>
-#smart-model .sm-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
-#smart-model canvas{display:block;width:100%;height:auto;background:#102839;border-radius:12px;touch-action:none}
-#smart-model button{min-height:44px;padding:.45rem .7rem;margin:.13rem;border:1px solid #587488;border-radius:.45rem;background:#edf8fb;color:#123048;font:inherit;cursor:pointer}
-#smart-model button[aria-pressed=true]{background:#087667;color:white}
-#smart-model button:focus-visible,#smart-model canvas:focus-visible{outline:3px solid #e19328;outline-offset:3px}
-#smart-model .sm-legend{display:flex;flex-wrap:wrap;gap:.45rem}
-</style>
-<h3 id="sm-title">Atelier 3D · Démonter le lampadaire</h3>
-<p>Comment éclairer un passage sans prise secteur ? Explore le lampadaire, puis relie chaque solution à sa fonction.</p>
-<div class="sm-layout">
-<div><canvas width="640" height="520" tabindex="0" aria-label="Maquette 3D interactive du lampadaire" aria-describedby="sm-help">Maquette : panneau solaire en haut du mât, bloc DEL et détecteur sous le bras, batterie à l’intérieur du coffret.</canvas>
-<p id="sm-help">Glisse pour tourner, pince pour zoomer, ou utilise les boutons. Flèches : tourner ; Maj + flèches : déplacer ; +/− : zoom ; 0 : recentrer.</p>
-<div aria-label="Commandes de la vue">
-<button type="button" data-sm="left" aria-label="Tourner à gauche">⟲</button><button type="button" data-sm="right" aria-label="Tourner à droite">⟳</button>
-<button type="button" data-sm="up" aria-label="Regarder par-dessus">↑</button><button type="button" data-sm="down" aria-label="Regarder par-dessous">↓</button>
-<button type="button" data-sm="pan" aria-pressed="false">Déplacer</button><button type="button" data-sm="in" aria-label="Agrandir">+</button><button type="button" data-sm="out" aria-label="Réduire">−</button><button type="button" data-sm="reset">Recentrer</button>
-<button type="button" data-sm="explode" aria-pressed="false">Vue éclatée</button><button type="button" data-sm="links" aria-pressed="false">Liaisons</button>
-</div></div>
-<div>
-<h4>Fonction d’usage : éclairer le passage</h4>
-<p>Lis vers la droite : <b>comment ?</b> Reviens vers la gauche : <b>pourquoi ?</b> Appuie sur une ligne ou sur la pièce dans la vue.</p>
-<div><button type="button" data-sm="prev">Étape précédente</button><button type="button" data-sm="next">Étape suivante</button><p id="sm-stage" aria-live="polite">Montage : lampadaire assemblé.</p></div>
-<div id="sm-fast" aria-label="Fonctions et solutions techniques"></div>
-<p id="sm-selection" role="status"></p>
-<p class="sm-legend"><span>🟡 Énergie électrique</span><span>🔵 Information de détection</span></p>
-<p><strong>Limites :</strong> maquette pédagogique sans échelle industrielle. Le trait est un repère de liaison, pas un plan de câblage. Les décalages de la vue éclatée ne sont pas des positions de fonctionnement.</p>
-<details><summary>Et la réalité augmentée ?</summary><p>Un affichage dans la pièce demanderait un navigateur ou une visionneuse compatible et un modèle exporté au bon format. Ce n’est ni nécessaire ni garanti en ouvrant un fichier hors ligne. Cette vue 3D reste utilisable sans caméra ni application.</p></details>
-</div></div>
-</section>
-</details><details class="sc-lab"><summary>Matériaux tropicaux · choisir selon la contrainte</summary><section id="sc-mat"><h3>Matériaux : que change l’exposition tropicale ?</h3>
-<p>Deux pièces n’ont pas les mêmes besoins. Choisis l’exposition, compare deux matériaux et décide lequel convient à une pièce. Ce sont des indices qualitatifs, pas des années de durée de vie ni une homologation météo.</p>
-<div class="sc-fields"><label>Contrainte dominante<select id="sc-mat-climat"><option value="humid">Humidité et pluie</option><option value="salt">Embruns salés</option><option value="uv">Soleil et UV</option><option value="wind">Vent fort</option></select></label><label>Matériau A<select id="sc-mat-a"></select></label><label>Matériau B<select id="sc-mat-b"></select></label></div>
-<div id="sc-mat-results" aria-live="polite"></div><details><summary>Aide pour décider</summary><p>Le mât, la vitre et le conducteur ne remplissent pas la même fonction. Suis cette phrase : « Pour la pièce … je préfère … parce que … ; pour décider vraiment, je vérifierais … ». Le vent impose une vérification de la section, des fixations et du sol, pas seulement le choix d’un matériau.</p></details>
-<label>Mon choix argumenté <textarea id="sc-mat-trace" rows="2"></textarea></label></section>
-</details>
-
 <section class="card" id="rp-act1">
   <h2>🔍 Séance 1 — Qui fait quoi ? Et en quoi c'est fait ?</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : quelles fonctions le lampadaire doit-il remplir, et quels éléments (en quels matériaux) s'en chargent ?</p>
@@ -4843,55 +4836,52 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider.</div>
   </div>
 </section>
+<!-- smart-city-lab: séance 1 — labos facultatifs, après les activités (19/12/2026) -->
+<section class="card sc-plus approfondissement" id="sc-plus-s1" aria-labelledby="sc-plus-s1-titre">
+<h2 id="sc-plus-s1-titre">🔬 Pour aller plus loin : les labos du parking <span class="sc-facultatif">facultatif</span></h2>
+<p class="sc-quand">À ouvrir quand tu as fini les activités de la séance.</p>
+<details class="sc-lab"><summary>Labo 3D · démonter le lampadaire <span class="sc-duree">facultatif · environ 8 min</span></summary><section id="smart-model" aria-labelledby="sm-title">
+<style>
+#smart-model .sm-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1rem}
+#smart-model canvas{display:block;width:100%;height:auto;border-radius:12px;touch-action:none}
+#smart-model button{min-height:44px;margin:.13rem}
+#smart-model button[aria-pressed=true]{background:var(--ok);color:#06210f}
+#smart-model .sm-legend{display:flex;flex-wrap:wrap;gap:.45rem}
+</style>
+<h3 id="sm-title">Atelier 3D · Démonter le lampadaire</h3>
+<p>Comment éclairer un passage sans brancher le lampadaire au réseau électrique&nbsp;?<br>Explore le lampadaire, puis relie chaque pièce à sa fonction.</p>
+<div class="sm-layout">
+<div><canvas width="640" height="520" tabindex="0" aria-label="Maquette 3D du lampadaire, à faire tourner" aria-describedby="sm-help">Maquette : le panneau solaire en haut du mât, le bloc de LED et le détecteur sous le bras, la batterie dans le coffret.</canvas>
+<p id="sm-help">Au doigt : glisse pour tourner, pince pour zoomer.<br>Au clavier : les flèches tournent, + et − zooment, 0 recentre.</p>
+<div aria-label="Commandes de la vue">
+<button type="button" class="btn small ghost" data-sm="left" aria-label="Tourner à gauche">⟲</button><button type="button" class="btn small ghost" data-sm="right" aria-label="Tourner à droite">⟳</button>
+<button type="button" class="btn small ghost" data-sm="up" aria-label="Regarder par-dessus">↑</button><button type="button" class="btn small ghost" data-sm="down" aria-label="Regarder par-dessous">↓</button>
+<button type="button" class="btn small ghost" data-sm="pan" aria-pressed="false">Déplacer</button><button type="button" class="btn small ghost" data-sm="in" aria-label="Agrandir">+</button><button type="button" class="btn small ghost" data-sm="out" aria-label="Réduire">−</button><button type="button" class="btn small ghost" data-sm="reset">Recentrer</button>
+<button type="button" class="btn small ghost" data-sm="explode" aria-pressed="false">Vue éclatée</button><button type="button" class="btn small ghost" data-sm="links" aria-pressed="false">Liaisons</button>
+</div></div>
+<div>
+<h4>Fonction d’usage : éclairer le passage</h4>
+<p>Lis vers la droite : <b>comment ?</b><br>Reviens vers la gauche : <b>pourquoi ?</b><br>Appuie sur une ligne, ou sur une pièce dans la vue.</p>
+<div><button type="button" class="btn small" data-sm="prev">‹ Étape précédente</button><button type="button" class="btn small" data-sm="next">Étape suivante ›</button><p id="sm-stage" aria-live="polite">Montage : lampadaire assemblé.</p></div>
+<div id="sm-fast" aria-label="Fonctions et solutions techniques"></div>
+<p id="sm-selection" role="status"></p>
+<p class="sm-legend"><span>🟡 Énergie électrique</span><span>🔵 Information de détection</span></p>
+<p><small>Maquette simplifiée : les traits montrent ce qui est relié, pas le vrai câblage.</small></p>
+</div></div>
+</section>
+</details><details class="sc-lab"><summary>Labo matériaux · résister au climat de la Martinique <span class="sc-duree">facultatif · environ 8 min</span></summary><section id="sc-mat"><h3>Quel matériau pour quelle pièce&nbsp;?</h3>
+<p>Le mât, le capot et le câble n’ont pas les mêmes besoins.<br>1. Choisis ce que le climat fait subir.<br>2. Compare deux matériaux.<br>3. Écris ton choix pour une pièce.</p>
+<div class="sc-fields"><label>Ce que le climat fait subir<select id="sc-mat-climat" data-interface="reglage"><option value="humid">Humidité et pluie</option><option value="salt">Air salé de la mer</option><option value="uv">Soleil fort</option><option value="wind">Vent fort</option></select></label><label>Matériau A<select id="sc-mat-a" data-interface="reglage"></select></label><label>Matériau B<select id="sc-mat-b" data-interface="reglage"></select></label></div>
+<div id="sc-mat-results" aria-live="polite"></div><details><summary>Aide pour décider</summary><p>Complète cette phrase :<br>«&nbsp;Pour … (la pièce), je choisis … parce que …&nbsp;»</p></details>
+<label>Mon choix, avec une raison <textarea id="sc-mat-trace" rows="2"></textarea></label>
+<p><small>Ces fiches sont simplifiées : elles servent à comparer.</small></p></section>
+</details>
+</section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s2" type="button">Séance 2 — Le chemin de l'énergie ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
-<!-- smart-city-lab: séance 2 -->
-<details class="sc-lab"><summary>SolarLab · comparer deux journées et leurs stocks</summary><style>
-#sc-solar,#sc-night{box-sizing:border-box;padding:clamp(.65rem,3vw,1.3rem);margin-block:1rem;border:1px solid #709592;border-radius:1rem;background:#edf8f6;color:#102c37;min-width:0}
-#sc-solar h3,#sc-night h3,#sc-solar summary,#sc-night summary{color:#102c37}
-#sc-solar .sc-grid,#sc-night .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem}
-#sc-solar label,#sc-night label{display:grid;gap:.2rem;align-content:start}
-#sc-solar select,#sc-night select,#sc-solar button,#sc-night button{min-height:44px;background:white;color:#102c37;border:1px solid #547786;border-radius:.5rem;padding:.45rem;max-width:100%}
-#sc-solar textarea,#sc-night textarea{width:100%;min-height:5rem;background:white;color:#102c37}
-#sc-solar svg,#sc-night svg{display:block;width:100%;height:auto;margin:.5rem 0}
-#sc-solar .sc-table{overflow:auto}
-#sc-solar table{background:#fff;color:#102c37}
-#sc-solar table :is(th,td){background:#fff;color:#102c37}
-#sc-solar output,#sc-night output{display:block;padding:.6rem;border-left:4px solid #12664e;background:white;color:#102c37}
-</style>
-<section id="sc-solar" aria-labelledby="sc-solar-title">
-<h3 id="sc-solar-title">SolarLab · Le parking tient-il toute la nuit ?</h3>
-<p>Prévois ce qui arrivera si le ciel se couvre. Lance 24 h, note le déficit, puis ne change <strong>qu’un réglage</strong> pour tester ta solution.</p>
-<div class="sc-grid">
-<label>Météo <select id="sc-weather"><option value="1">Dégagé</option><option value=".45">Nuageux</option><option value=".2">Très couvert</option></select></label>
-<label>Panneau (puissance nominale) <select id="sc-panel"><option>40</option><option selected>80</option><option>120</option></select> W</label>
-<label>Batterie à 12 V (capacité utile) <select id="sc-cap"><option>120</option><option selected>240</option><option>360</option></select> Wh</label>
-<label>Charge à minuit <select id="sc-init"><option>0</option><option selected>50</option><option>100</option></select> %</label>
-<label>LED à pleine puissance <select id="sc-full"><option>15</option><option selected>24</option><option>36</option></select> W</label>
-<label>LED en veille <select id="sc-idle"><option>0</option><option selected>4</option><option>8</option></select> W</label>
-<label>Temps à pleine puissance par heure de nuit <select id="sc-traffic"><option value="0">0 min · aucun passage</option><option value=".1">6 min · peu de passages</option><option value=".35">21 min · parking fréquenté</option><option value="1">60 min · continu</option></select></label>
-<label>Rendement charge/décharge <select id="sc-eff"><option value=".75">75 % / 75 %</option><option value=".9" selected>90 % / 90 %</option><option value="1">100 % / 100 % · idéal</option></select></label>
-</div>
-<p><button type="button" id="sc-run">Simuler 24 h</button> <button type="button" id="sc-pin" disabled>Mémoriser cet essai</button></p>
-<output id="sc-summary" aria-live="polite">Aucun essai lancé.</output>
-<p id="sc-compare" aria-live="polite"></p>
-<svg id="sc-energyplot" viewBox="0 0 640 225" role="img" aria-label="Courbes horaires ; valeurs accessibles dans le tableau ci-dessous."></svg>
-<details><summary>Valeurs heure par heure et hypothèses</summary>
-<div class="sc-table" role="region" aria-label="Bilan horaire en Wh" tabindex="0"><table><caption>Bilan sur chaque heure (Wh)</caption><thead><tr><th scope="col">Début</th><th scope="col">Produit</th><th scope="col">Demandé</th><th scope="col">Stock en fin</th><th scope="col">Non fourni</th></tr></thead><tbody id="sc-hourly"></tbody></table></div>
-<p>Jour fixe de 6 h à 18 h, profil d’ensoleillement en cloche, météo constante. Les puissances sont moyennées sur 1 h : une puissance de 24 W durant 15 min demande 6 Wh. Pas de consommation du contrôleur, de vieillissement, de limite de courant ni de température. C’est un modèle d’apprentissage, pas un dimensionnement de chantier. En courant continu, P = U × I ; à 12 V, 24 W correspondent à 2 A. À tension supposée constante, 240 Wh correspondent à 20 Ah.</p>
-</details>
-<label>Trace · Quel réglage as-tu changé ? Cite le déficit avant et après (Wh), puis justifie ta proposition. <textarea id="sc-solar-trace" rows="3"></textarea></label>
-<details><summary>Besoin d’un indice ?</summary><p>Mémorise un essai par temps couvert à batterie vide. Augmente le panneau, sans modifier la demande. Le panneau ne peut pas aider avant le lever du soleil : repère le premier déficit dans le tableau.</p></details>
-</section>
-</details><details class="sc-lab"><summary>Flux synchronisés · expliquer un état</summary><section id="sc-flows"><h3>Deux chaînes, un même état</h3><p>Observe l’état du lampadaire. L’information est en haut, l’énergie en bas, l’ordre descend. La carte ne fournit pas la puissance à la DEL : elle commande le circuit de puissance.</p>
-<ol class="sc-flows"><li data-flow="info"><strong>Information →</strong> Acquérir : capteurs → Traiter : carte électronique → Communiquer : état transmis au poste.</li><li data-flow="ordre"><strong>Ordre ↓</strong> La carte choisit éteint, veille ou pleine puissance. Le dispositif de distribution exécute cet ordre.</li><li data-flow="energie"><strong>Énergie →</strong> Rayonnement → panneau, courant électrique → batterie (stockage chimique) → circuit de puissance → DEL (lumière + chaleur).</li></ol><p id="sc-flux-note" role="status"></p>
-<label>Dans la chaîne d’information, qui traite la mesure ? <select id="sc-flow-q"><option value="">Choisir</option><option value="c">La carte électronique</option><option value="p">Le panneau photovoltaïque</option><option value="d">La DEL</option></select></label><button type="button" id="sc-flow-check">Vérifier</button><p id="sc-flow-out" role="status"></p>
-<p><small>Les choix clavier/toucher remplacent le glisser-déposer obligatoire. Le schéma d’origine est également disponible dans l’activité.</small></p></section>
-</details>
-
 <section class="card" id="rp-act2">
   <h2>⚡ Séance 2 — Le chemin de l'énergie</h2>
 <section class="card reprise" data-reprise id="repriseS2">
@@ -5182,24 +5172,57 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5.</div>
   </div>
 </section>
+<!-- smart-city-lab: séance 2 — labos facultatifs, après les activités (19/12/2026) -->
+<section class="card sc-plus approfondissement" id="sc-plus-s2" aria-labelledby="sc-plus-s2-titre">
+<h2 id="sc-plus-s2-titre">🔬 Pour aller plus loin : les labos du parking <span class="sc-facultatif">facultatif</span></h2>
+<p class="sc-quand">À ouvrir quand tu as fini les activités de la séance.</p>
+<details class="sc-lab"><summary>SolarLab · le lampadaire tient-il toute la nuit&nbsp;? <span class="sc-duree">facultatif · environ 12 min</span></summary>
+<section id="sc-solar" aria-labelledby="sc-solar-title">
+<h3 id="sc-solar-title">SolarLab · Le lampadaire tient-il toute la nuit&nbsp;?</h3>
+<p>1. Règle la météo sur «&nbsp;Très couvert&nbsp;» et la batterie à minuit sur «&nbsp;vide&nbsp;».<br>2. Prévois : le lampadaire éclaire-t-il toute la nuit&nbsp;?<br>3. Clique sur «&nbsp;Simuler 24&nbsp;h&nbsp;».<br>4. Change <strong>un seul réglage</strong> pour qu’il ne manque plus d’énergie, et recommence.</p>
+<div class="sc-grid">
+<label>Météo <select id="sc-weather" data-interface="reglage"><option value="1">Dégagé</option><option value=".45">Nuageux</option><option value=".2">Très couvert</option></select></label>
+<label>Puissance du panneau, en watts (W) <select id="sc-panel" data-interface="reglage"><option>40</option><option selected>80</option><option>120</option></select></label>
+<label>Énergie que la batterie peut stocker, en wattheures (Wh) <select id="sc-cap" data-interface="reglage"><option>120</option><option selected>240</option><option>360</option></select></label>
+<label>Batterie à minuit <select id="sc-init" data-interface="reglage"><option value="0">vide</option><option value="50" selected>à moitié pleine</option><option value="100">pleine</option></select></label>
+</div>
+<details class="sc-avances" data-sc-expert><summary>Réglages avancés (parcours Standard et Expert)</summary>
+<div class="sc-grid">
+<label>Puissance de la LED à fond, en watts (W) <select id="sc-full" data-interface="reglage"><option>15</option><option selected>24</option><option>36</option></select></label>
+<label>Puissance de la LED en veille, en watts (W) <select id="sc-idle" data-interface="reglage"><option>0</option><option selected>4</option><option>8</option></select></label>
+<label>Passages pendant la nuit <select id="sc-traffic" data-interface="reglage"><option value="0">aucun</option><option value=".1">peu (6 minutes par heure)</option><option value=".35">beaucoup (21 minutes par heure)</option><option value="1">sans arrêt</option></select></label>
+<label>Énergie perdue par la batterie <select id="sc-eff" data-interface="reglage"><option value=".75">beaucoup</option><option value=".9" selected>un peu</option><option value="1">aucune (cas idéal)</option></select></label>
+</div></details>
+<p><button type="button" class="btn small" id="sc-run">▶ Simuler 24 h</button> <button type="button" class="btn small ghost" id="sc-pin" disabled>📌 Mémoriser cet essai</button></p>
+<output id="sc-summary" aria-live="polite">Aucun essai lancé.</output>
+<p id="sc-compare" aria-live="polite"></p>
+<svg id="sc-energyplot" viewBox="0 0 360 196" role="img" aria-label="Courbes sur 24 heures. Les valeurs sont dans le tableau ci-dessous."></svg>
+<p class="sc-legende"><span class="sc-l sc-c-pv">Panneau : énergie produite</span> <span class="sc-l sc-c-dem">LED : énergie demandée</span> <span class="sc-l sc-c-stock">Batterie : énergie en stock</span></p>
+<details><summary>Le tableau, heure par heure</summary>
+<div class="sc-table" role="region" aria-label="Bilan heure par heure, en wattheures" tabindex="0"><table><caption>Énergie à chaque heure, en wattheures (Wh)</caption><thead><tr><th scope="col">Heure</th><th scope="col">Produit</th><th scope="col">Demandé</th><th scope="col">Dans la batterie</th><th scope="col">A manqué</th></tr></thead><tbody id="sc-hourly"></tbody></table></div>
+<p>Ce simulateur simplifie : le soleil se lève à 6&nbsp;h et se couche à 18&nbsp;h, et la météo ne change pas de la journée.<br>Exemple : une LED de 24 watts allumée pendant 15 minutes consomme 6 wattheures.</p>
+</details>
+<label>Ma trace · Quel réglage as-tu changé&nbsp;? Combien d’énergie manquait avant, et après&nbsp;? <textarea id="sc-solar-trace" rows="3"></textarea></label>
+<details><summary>Besoin d’un indice&nbsp;?</summary><p>Le panneau ne produit rien avant le lever du soleil.<br>Regarde dans le tableau à quelle heure l’énergie manque en premier.<br>Quel réglage aide à ce moment-là&nbsp;?</p></details>
+</section>
+</details><details class="sc-lab"><summary>Les deux chaînes · laquelle travaille, le jour, la nuit&nbsp;? <span class="sc-duree">facultatif · environ 5 min</span></summary><section id="sc-flows"><h3>Deux chaînes, un même lampadaire</h3>
+<p>1. Choisis un moment.<br>2. Regarde quelle chaîne travaille.</p>
+<div class="sc-actions"><button type="button" class="btn small ghost" data-sc-scene="day">☀️ Le jour</button><button type="button" class="btn small ghost" data-sc-scene="night">🌙 La nuit, personne</button><button type="button" class="btn small ghost" data-sc-scene="nightwalk">🚶 La nuit, quelqu’un passe</button></div>
+<p><a href="#chlBoite">↑ Revoir le schéma des deux chaînes, dans l’activité de la séance</a></p>
+<ol class="sc-flows"><li data-flow="info"><strong>Information</strong> (en haut) : les capteurs mesurent, la carte électronique décide.</li><li data-flow="ordre"><strong>Ordre</strong> (il descend) : la carte commande l’allumage de la LED.</li><li data-flow="energie"><strong>Énergie</strong> (en bas) : elle circule du panneau à la batterie, ou de la batterie à la LED.</li></ol><p id="sc-flux-note" role="status"></p>
+<div class="choix-radios" role="radiogroup" aria-labelledby="sc-flow-q-titre" id="sc-flow-q"><span class="choix-titre" id="sc-flow-q-titre"><b>Dans la chaîne d’information, qui traite la mesure&nbsp;?</b></span>
+<label class="choix-radio"><input type="radio" name="sc-flow-q-r" value="p"> Le panneau photovoltaïque</label>
+<label class="choix-radio"><input type="radio" name="sc-flow-q-r" value="c"> La carte électronique</label>
+<label class="choix-radio"><input type="radio" name="sc-flow-q-r" value="d"> La LED</label></div>
+<button type="button" class="btn small" id="sc-flow-check">✔ Vérifier</button><p id="sc-flow-out" role="status"></p>
+</section>
+</details>
+</section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Le lampadaire décide ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 3 ══════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
-<!-- smart-city-lab: séance 3 -->
-<details class="sc-lab"><summary>Capteurs · mesurer un délai et tester une orientation</summary><section id="lab-pir"><h3>Banc des capteurs</h3><p>Prédis le résultat, fais traverser un piéton, change un seul paramètre. Le PIR détecte une variation du rayonnement infrarouge, pas une présence immobile. Ici, un passage transversal est une impulsion, avec contraste thermique supposé suffisant.</p>
-<div class="sc-fields">
-<label>Lumière ambiante (lx)<input id="sc-lum" type="number" min="0" max="200" value="10"></label><label>Seuil jour/nuit (lx)<input id="sc-seuil" type="number" min="0" max="200" value="30"></label>
-<label>Distance du passage (m)<input id="sc-dist" type="number" min="1" max="15" value="4"></label><label>Portée indicative (m)<input id="sc-port" type="number" min="1" max="12" value="6"></label>
-<label>Orientation<select id="sc-axe"><option value="0">Vers l’allée</option><option value="65">À 65° de l’allée</option></select></label>
-<label>Obstacle opaque aux infrarouges<select id="sc-obs"><option value="0">Absent</option><option value="1">Présent</option></select></label>
-<label>Temporisation (s)<input id="sc-temps" type="number" min="2" max="15" value="5"></label>
-</div><div class="sc-actions"><button type="button" data-pir="pass">Faire traverser</button><button type="button" data-pir="stay">Piéton immobile</button><button type="button" data-pir="reset">Réinitialiser l’essai</button></div><p role="status" class="pir-state"></p><p class="pir-time"></p>
-<details><summary>Aide et limites</summary><p>Compare 4 et 8 m avec une portée de 6 m. Compare ensuite nuit et jour. Le PIR peut détecter un passage en plein jour sans allumer la lampe. La commande revient en veille après la dernière impulsion, ou coupe en plein jour. L’égalité au seuil est classée « jour ». Le secteur de ±35° est une convention ; la portée réelle dépend du capteur, de la vitesse, du contraste thermique et du montage.</p></details>
-<label>Trace : quelle variable a changé ? Qu’as-tu observé ?<textarea id="sc-pir-trace" rows="2"></textarea></label></section>
-</details>
-
 <section class="card" id="rp-act3">
   <h2>🧠 Séance 3 — Le lampadaire décide tout seul</h2>
 <section class="card reprise" data-reprise id="repriseS3">
@@ -5364,59 +5387,43 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète.</div>
   </div>
 </section>
+<!-- smart-city-lab: séance 3 — labo facultatif, après les activités (19/12/2026) -->
+<section class="card sc-plus approfondissement" id="sc-plus-s3" aria-labelledby="sc-plus-s3-titre">
+<h2 id="sc-plus-s3-titre">🔬 Pour aller plus loin : le labo du parking <span class="sc-facultatif">facultatif</span></h2>
+<p class="sc-quand">À ouvrir quand tu as fini les activités de la séance.</p>
+<details class="sc-lab"><summary>Banc des capteurs · le détecteur voit-il le piéton&nbsp;? <span class="sc-duree">facultatif · environ 10 min</span></summary><section id="lab-pir"><h3>Banc des capteurs</h3>
+<p>1. Prévois : la lampe va-t-elle passer à pleine puissance&nbsp;?<br>2. Clique sur «&nbsp;Faire traverser&nbsp;».<br>3. Change <strong>un seul réglage</strong> et recommence.</p>
+<p>Le détecteur de mouvement réagit à ce qui <b>bouge</b>, pas à une personne immobile.</p>
+<svg class="pir-scene" viewBox="0 0 360 150" role="img" aria-labelledby="pir-scene-titre">
+<title id="pir-scene-titre">Le lampadaire, la zone que voit son détecteur, et le piéton</title>
+<rect class="pir-ciel" width="360" height="118" fill="#8dd9ed"/><rect y="118" width="360" height="32" fill="#3c545f"/>
+<path class="pir-zone" d="M34 40 L34 118 L154 118 Z" fill="#61dafb" opacity=".45"/>
+<path d="M30 118V34h26" fill="none" stroke="currentColor" stroke-width="5"/><circle class="pir-lampe" cx="58" cy="38" r="9" fill="#fff1bc" stroke="currentColor" stroke-width="2"/>
+<rect class="pir-mur" x="0" y="74" width="9" height="44" fill="#7a4a35" visibility="hidden"/>
+<g class="pir-pieton"><circle cy="84" r="7" fill="#f3bd91" stroke="currentColor" stroke-width="1.5"/><path d="M0 91v16m-9-9h18M0 107l-7 11m7-11l7 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g>
+<text class="pir-dist" x="180" y="141" font-size="17" fill="#fff" text-anchor="middle"></text>
+</svg>
+<div class="sc-fields">
+<label>Lumière autour, en lux (lx)<input id="sc-lum" type="number" min="0" max="200" value="10"></label>
+<label>Distance du piéton, en mètres (m)<input id="sc-dist" type="number" min="1" max="15" value="4"></label>
+<label>Le détecteur regarde<select id="sc-axe" data-interface="reglage"><option value="0">vers l’allée</option><option value="65">à côté de l’allée</option></select></label>
+<label>Un mur cache le piéton<select id="sc-obs" data-interface="reglage"><option value="0">non</option><option value="1">oui</option></select></label>
+</div>
+<details class="sc-avances" data-sc-expert><summary>Réglages avancés (parcours Standard et Expert)</summary><div class="sc-fields">
+<label>Seuil : en dessous, c’est la nuit, en lux (lx)<input id="sc-seuil" type="number" min="0" max="200" value="30"></label>
+<label>Portée du détecteur, en mètres (m)<input id="sc-port" type="number" min="1" max="12" value="6"></label>
+<label>Durée d’allumage après un passage, en secondes (s)<input id="sc-temps" type="number" min="2" max="15" value="5"></label>
+</div></details>
+<div class="sc-actions"><button type="button" class="btn small" data-pir="pass">🚶 Faire traverser</button><button type="button" class="btn small ghost" data-pir="stay">🧍 Piéton immobile</button><button type="button" class="btn small ghost" data-pir="reset">↺ Recommencer</button></div><p role="status" class="pir-state"></p><p class="pir-time"></p>
+<details><summary>Besoin d’une aide&nbsp;?</summary><p>Essaie un piéton à 4 mètres, puis à 8 mètres : le détecteur porte à 6 mètres.<br>Essaie ensuite en plein jour, avec 80 lux : le détecteur voit le piéton, mais la lampe reste éteinte.</p></details>
+<label>Ma trace · Quel réglage as-tu changé&nbsp;? Qu’as-tu observé&nbsp;?<textarea id="sc-pir-trace" rows="2"></textarea></label></section>
+</details>
+</section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Ranger les infos du parc ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 4 ══════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
-<!-- smart-city-lab: séance 4 -->
-<div id="sc-network-s4"><details class="sc-lab"><summary>Centre municipal · tableau et réseau</summary><section id="sc-telemetry" aria-labelledby="sc-telemetry-title">
-<style>
-#sc-telemetry .sc-table-scroll{overflow:auto}#sc-telemetry td,#sc-telemetry th{padding:.45rem;text-align:left}#sc-telemetry input,#sc-telemetry select,#sc-telemetry button{min-height:44px;max-width:100%;margin:.2rem}#sc-telemetry .sc-fields{display:flex;gap:.45rem;flex-wrap:wrap}#sc-telemetry pre{white-space:pre-wrap}#sc-telemetry svg{width:100%;height:auto;color:#12654f}#sc-telemetry .sc-off{stroke-dasharray:3 5;opacity:.5}#sc-telemetry .sc-wireless{stroke-dasharray:6 4}#sc-telemetry .sc-line{stroke:currentColor;stroke-width:3}#sc-telemetry .sc-hop{stroke:#ad4800;stroke-width:7}#sc-telemetry textarea{width:min(100%,36rem)}
-</style>
-<h3 id="sc-telemetry-title">Centre de supervision · données et réseau</h3>
-<p>Deux bancs vont ensemble : observe une anomalie dans le tableau, puis vérifie la communication avant d'intervenir. Les données, IP et échanges sont uniquement fictifs.</p>
-<details open><summary>Séance 4 · Lire et traiter les données</summary>
-<p><strong>Mission :</strong> filtre les alertes et trie les batteries. Quel lampadaire nécessite un diagnostic de liaison ? Cite son identifiant et l’information qui te permet de répondre.</p>
-<div class="sc-fields">
-<label>Recherche <input data-sc="search" type="search" placeholder="Identifiant, lieu, IP…"></label>
-<label>Afficher <select data-sc="filter"><option value="all">Tous</option><option value="alert">Alertes seulement</option></select></label>
-<label>Trier par <select data-sc="sort"><option value="id">Identifiant</option><option value="battery">Batterie croissante</option><option value="place">Emplacement</option></select></label>
-</div>
-<p data-sc="count" role="status"></p>
-<div class="sc-table-scroll" tabindex="0" role="region" aria-label="Table des lampadaires, défilement horizontal">
-<table><caption>État du parc simulé à 19 h 00</caption><thead><tr><th scope="col">id</th><th scope="col">emplacement</th><th scope="col">état</th><th scope="col">batterie_pct</th><th scope="col">adresse_ip</th><th scope="col">alerte</th></tr></thead><tbody data-sc="rows"></tbody></table>
-</div>
-<p><button type="button" data-sc="csv">Exporter la vue CSV</button></p>
-<p><label>Quel type pour <code>batterie_pct</code> ? <select data-sc="type"><option value="">Choisir</option><option value="int">Nombre entier</option><option value="date">Date</option><option value="text">Texte libre</option></select></label> <span data-sc="typefb" role="status"></span></p>
-<details><summary>Indice puis correction</summary><p>Une ligne représente un objet. Ne confonds pas batterie basse et liaison coupée. Au départ L3 a sa liaison interrompue ; L2 est joignable mais sa batterie est faible. Après modification, justifie avec l’état réel du tableau.</p></details>
-<p><strong>Entraînement PIX D1C3 :</strong> importe le fichier dans un tableur avec séparateur point-virgule et encodage UTF‑8 ; trie sur la valeur numérique de la batterie. <code>id</code> et <code>adresse_ip</code> sont des textes, respectivement au format L + chiffre et IPv4 décimale pointée. <code>batterie_pct</code> est ici un entier de 0 à 100. Le simulateur n’exige aucun compte PIX.</p>
-</details>
-<details><summary>Séance 5 · Construire et tester le réseau</summary>
-<p><strong>Mission :</strong> prédis si L3 répondra, puis connecte-le et teste. Attribue ensuite à L1 l’IP de L2 et compare. Rétablis trois adresses distinctes, puis note un résultat avant et après correction.</p>
-<svg viewBox="0 0 430 185" role="img" aria-labelledby="sc-topo-title">
-<title id="sc-topo-title">Topologie en étoile : poste, trois lampadaires et commutateur relié à un point d’accès Wi-Fi</title>
-<g fill="none" stroke-linecap="round">
-<path data-sc-line="0" class="sc-line" d="M75 89H188"/>
-<path data-sc-line="1" class="sc-line" d="M230 87H272V35H354"/>
-<path data-sc-line="ap" class="sc-line" d="M230 92H294"/>
-<path data-sc-line="2" class="sc-line sc-wireless" d="M315 99V111H354"/>
-<path data-sc-line="3" class="sc-line sc-wireless" d="M315 99V155H354"/>
-</g>
-<g fill="currentColor" font-family="system-ui,sans-serif" font-size="12">
-<text x="12" y="94">Poste</text><text x="152" y="74">Commutateur</text><text x="286" y="79">Point Wi-Fi</text><text x="362" y="39">L1</text><text x="362" y="115">L2</text><text x="362" y="159">L3</text>
-</g></svg>
-<p>Poste municipal : <code>192.168.10.1</code> · masque pour tous : <code>255.255.255.0</code> (ici préfixe commun 192.168.10).</p>
-<div data-sc="config"></div>
-<div class="sc-fields"><label>Destination locale (IP) <input data-sc="target" maxlength="15" value="192.168.10.13" spellcheck="false"></label><button type="button" data-sc="ping">Simuler le ping</button><button type="button" data-sc="step" disabled>Pas suivant</button><button type="button" data-sc="reset">Rétablir le scénario</button></div>
-<p data-sc="pingresult" role="status"></p>
-<p>Le pas-à-pas représente une demande puis une réponse. Une liaison sans fil passe par le point d’accès, relié au commutateur. Le banc ne simule ni Internet, ni résolution d’adresses MAC en détail, ni durées réelles de transmission. En cas de doublon, il signale un résultat ambigu : sur un vrai réseau, un équipement pourrait répondre sans être celui attendu.</p>
-<details><summary>Indice de diagnostic</summary><p>Vérifie d’abord le lien physique ou Wi-Fi, puis l’adresse et son unicité. Une réponse au ping indique que la liaison IP a fonctionné, pas que la DEL ou la batterie est en bon état.</p></details>
-</details>
-<details><summary>Historique des événements du banc</summary><ol data-sc="log" aria-label="Vingt derniers événements du banc"></ol></details>
-</section>
-</details></div>
-
 <section class="card" id="rp-act4">
   <h2>🗂 Séance 4 — Ranger les infos du parc de lampadaires</h2>
 <section class="card reprise" data-reprise id="repriseS4">
@@ -5536,14 +5543,71 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> 7 réponses justes sur 7.</div>
   </div>
 </section>
+<!-- smart-city-lab: séance 4 — labo facultatif, après les activités (19/12/2026) -->
+<section class="card sc-plus approfondissement" id="sc-plus-s4" aria-labelledby="sc-plus-s4-titre">
+<h2 id="sc-plus-s4-titre">🔬 Pour aller plus loin : le labo du parking <span class="sc-facultatif">facultatif</span></h2>
+<p class="sc-quand">À ouvrir quand tu as fini les activités de la séance.</p>
+<div id="sc-network-s4"><details class="sc-lab"><summary>Poste de la mairie · surveiller les lampadaires <span class="sc-duree">facultatif · environ 10 min par séance</span></summary><section id="sc-telemetry" aria-labelledby="sc-telemetry-title">
+<style>
+#sc-telemetry td,#sc-telemetry th{padding:.45rem;text-align:left}#sc-telemetry input,#sc-telemetry select,#sc-telemetry button{min-height:44px;max-width:100%;margin:.2rem}#sc-telemetry .sc-fields{display:flex;gap:.45rem;flex-wrap:wrap}#sc-telemetry svg{width:100%;max-width:560px;height:auto;color:var(--ok);background:var(--input-bg);border-radius:10px}#sc-telemetry .sc-off{stroke-dasharray:3 5;opacity:.5}#sc-telemetry .sc-wireless{stroke-dasharray:6 4}#sc-telemetry .sc-line{stroke:currentColor;stroke-width:3}#sc-telemetry .sc-hop{stroke:var(--warn);stroke-width:7}#sc-telemetry textarea{width:min(100%,36rem)}
+</style>
+<h3 id="sc-telemetry-title">Poste de la mairie · le tableau et le réseau</h3>
+<p>Le tableau montre une alerte.<br>Avant d’envoyer un technicien, on vérifie si le lampadaire répond sur le réseau.<br>Tout est inventé : les lampadaires, les adresses, les messages.</p>
+<details open><summary>Séance 4 · Lire le tableau</summary>
+<p><strong>Mission :</strong><br>1. Affiche seulement les alertes.<br>2. Trie par batterie.<br>3. Quel lampadaire ne répond plus&nbsp;? Écris son identifiant, et l’information qui te le montre.</p>
+<div class="sc-fields">
+<label>Chercher <input data-sc="search" type="search" placeholder="Identifiant, lieu, adresse…"></label>
+<label>Afficher <select data-sc="filter" data-interface="reglage"><option value="all">tous les lampadaires</option><option value="alert">les alertes seulement</option></select></label>
+<label>Trier par <select data-sc="sort" data-interface="reglage"><option value="id">identifiant</option><option value="battery">batterie, de la plus faible à la plus pleine</option><option value="place">emplacement</option></select></label>
+</div>
+<p data-sc="count" role="status"></p>
+<div class="sc-table-scroll" tabindex="0" role="region" aria-label="Tableau des lampadaires, à faire défiler">
+<table><caption>Les lampadaires du parking, à 19 h 00 (données inventées)</caption><thead><tr><th scope="col">id</th><th scope="col">emplacement</th><th scope="col">état</th><th scope="col">batterie_pct</th><th scope="col">adresse_ip</th><th scope="col">alerte</th></tr></thead><tbody data-sc="rows"></tbody></table>
+</div>
+<label>Ma réponse <textarea id="sc-tel-trace" rows="2"></textarea></label>
+<div class="choix-radios" role="radiogroup" aria-labelledby="sc-type-titre" data-sc="type"><span class="choix-titre" id="sc-type-titre"><b>Quel est le type de la donnée <code>batterie_pct</code>&nbsp;?</b></span>
+<label class="choix-radio"><input type="radio" name="sc-type-r" value="text"> Texte libre</label>
+<label class="choix-radio"><input type="radio" name="sc-type-r" value="int"> Nombre entier</label>
+<label class="choix-radio"><input type="radio" name="sc-type-r" value="date"> Date</label></div>
+<p data-sc="typefb" role="status"></p>
+<details><summary>Besoin d’un indice&nbsp;?</summary><p>Une ligne du tableau = un lampadaire.<br>Une batterie faible et une liaison coupée, ce n’est pas la même panne.</p>
+<details class="correction"><summary>Correction</summary><p>Au départ, <b>L3</b> ne répond plus : la colonne <code>alerte</code> dit «&nbsp;Liaison interrompue&nbsp;» et la colonne <code>état</code> dit «&nbsp;Injoignable&nbsp;».<br>L2 répond, mais sa batterie est faible : 19&nbsp;%.<br><code>batterie_pct</code> est un nombre entier : on peut le trier et le comparer.</p></details></details>
+<p><button type="button" class="btn small ghost" data-sc="csv">⬇ Enregistrer ce tableau (fichier pour tableur)</button></p>
+<p><small>Pour t’entraîner à Pix (compétence «&nbsp;Traiter des données&nbsp;») : ouvre ce fichier dans un tableur, puis trie la colonne <code>batterie_pct</code>.</small></p>
+</details>
+<details><summary>Séance 5 · Tester le réseau</summary>
+<p><strong>Mission :</strong><br>1. Prévois : L3 va-t-il répondre&nbsp;?<br>2. Rétablis sa liaison, puis envoie un message de test.<br>3. Donne à L1 la même adresse que L2, et teste : que se passe-t-il&nbsp;?<br>4. Redonne trois adresses différentes.</p>
+<svg viewBox="0 0 430 185" role="img" aria-labelledby="sc-topo-title">
+<title id="sc-topo-title">Réseau en étoile : le poste, le commutateur, le point d’accès Wi-Fi et les trois lampadaires</title>
+<g fill="none" stroke-linecap="round">
+<path data-sc-line="0" class="sc-line" d="M75 89H188"/>
+<path data-sc-line="1" class="sc-line" d="M230 87H272V35H354"/>
+<path data-sc-line="ap" class="sc-line" d="M230 92H294"/>
+<path data-sc-line="2" class="sc-line sc-wireless" d="M315 99V111H354"/>
+<path data-sc-line="3" class="sc-line sc-wireless" d="M315 99V155H354"/>
+</g>
+<g fill="currentColor"><circle cx="75" cy="89" r="6"/><rect x="188" y="78" width="42" height="22" rx="4"/><rect x="294" y="84" width="42" height="16" rx="4"/><circle cx="354" cy="35" r="6"/><circle cx="354" cy="111" r="6"/><circle cx="354" cy="155" r="6"/></g>
+<g fill="currentColor" font-family="system-ui,sans-serif" font-size="21">
+<text x="4" y="72">Poste</text><text x="112" y="66">Commutateur</text><text x="284" y="74">Point Wi-Fi</text><text x="368" y="42">L1</text><text x="368" y="118">L2</text><text x="368" y="162">L3</text>
+</g></svg>
+<p><small>Trait plein : câble. Tirets : Wi-Fi. Ce schéma sert au banc ; le même réseau, tel que Packet Tracer le montre, est dans l’activité de la séance.</small></p>
+<p>Adresse du poste de la mairie : <code>192.168.10.1</code>.<br>Ici, toutes les adresses commencent par <code>192.168.10</code>.</p>
+<div data-sc="config"></div>
+<div class="sc-fields"><label>Adresse à tester <input data-sc="target" maxlength="15" value="192.168.10.13" spellcheck="false"></label><button type="button" class="btn small" data-sc="ping">▶ Envoyer un message de test</button><button type="button" class="btn small ghost" data-sc="step" disabled>Étape suivante ›</button><button type="button" class="btn small ghost" data-sc="reset">↺ Tout remettre comme au début</button></div>
+<p data-sc="pingresult" role="status"></p>
+<label>Ma trace · un résultat avant, un résultat après <textarea id="sc-net-trace" rows="2"></textarea></label>
+<p>Un test, c’est une question puis une réponse.<br>En Wi-Fi, le message passe par le point d’accès.<br>Si deux lampadaires ont la même adresse, on ne sait plus lequel répond.</p>
+<details><summary>Besoin d’un indice&nbsp;?</summary><p>Vérifie d’abord la liaison (câble ou Wi-Fi), puis l’adresse : est-elle unique&nbsp;?<br>Une réponse au test prouve que le réseau marche, pas que la LED ou la batterie vont bien.</p></details>
+</details>
+<details><summary>Historique de mes essais</summary><ol data-sc="log" aria-label="Les vingt derniers essais"></ol></details>
+</section>
+</details></div>
+</section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s5" type="button">Séance 5 — Tous en réseau ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 5 ══════ -->
 <div class="seance-panel" id="s5" role="tabpanel">
-<!-- smart-city-lab: séance 5 -->
-<div id="sc-network-s5"></div>
-
 <section class="card" id="rp-act5">
   <h2>🌐 Séance 5 — Tous en réseau</h2>
 <section class="card reprise" data-reprise id="repriseS5">
@@ -5731,37 +5795,17 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes + une justification claire sur l'unicité.</div>
   </div>
 </section>
+<!-- smart-city-lab: séance 5 — le labo du poste de la mairie se déplace ici quand la séance 5 est ouverte (19/12/2026) -->
+<section class="card sc-plus approfondissement" id="sc-plus-s5" aria-labelledby="sc-plus-s5-titre">
+<h2 id="sc-plus-s5-titre">🔬 Pour aller plus loin : le labo du parking <span class="sc-facultatif">facultatif</span></h2>
+<p class="sc-quand">À ouvrir quand tu as fini les activités de la séance.</p>
+<div id="sc-network-s5"></div>
+</section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s6" type="button">Séance 6 — Défi final et bilan ›</button></p>
 </div>
 
 <!-- ══════ SÉANCE 6 ══════ -->
 <div class="seance-panel" id="s6" role="tabpanel">
-<!-- smart-city-lab: séance 6 -->
-<details class="sc-lab"><summary>Maintenance · distinguer deux causes</summary><section id="lab-maint"><h3>Maintenance : trouver une cause, pas la deviner</h3><p>Une seule cause a été injectée. Note ton hypothèse, fais deux essais qui la distinguent d’une autre, puis propose une intervention. Le banc est simulé : n’interviens pas sur un lampadaire réel.</p>
-<button type="button" data-m="new">Autre mission</button><p class="symptom" role="status"></p><label>Hypothèse <input id="sc-m-hyp"></label>
-<fieldset><legend>Banc isolé : essais</legend><div class="sc-actions"><button type="button" data-t="0">Mesurer l’état de la batterie</button><button type="button" data-t="1">Comparer au panneau dégagé</button><button type="button" data-t="2">Commander la LED sur source de référence</button><button type="button" data-t="3">Traverser l’allée puis l’axe du PIR</button><button type="button" data-t="4">Vérifier lien et adresses réseau</button><button type="button" data-t="5">Inspecter le boîtier</button></div></fieldset>
-<ol class="observations" aria-live="polite"></ol><label>Cause <select id="sc-m-cause"></select></label><div class="sc-actions"><button type="button" data-m="check">Vérifier le diagnostic</button></div><p class="feedback" role="status"></p><label>Rapport : observations, conclusion et intervention proposée <textarea id="sc-m-report" rows="3"></textarea></label><button type="button" data-m="export">Exporter le rapport</button></section>
-</details><details class="sc-lab" data-sc-expert><summary>Pollution lumineuse · choisir un compromis</summary><section id="sc-night" aria-labelledby="sc-night-title">
-<h3 id="sc-night-title">Ciel nocturne · Éclairer où c’est utile</h3>
-<p>Le sentier doit rester éclairé sans diriger de lumière inutile vers le ciel ou le littoral. Compare deux orientations à puissance identique, puis ajuste la veille.</p>
-<div class="sc-grid">
-<label>Orientation <select id="sc-angle"><option value="0">Vers le sol, avec écran</option><option value="1">Incliné côté parking</option><option value="2">Incliné côté plage</option></select></label>
-<label>Puissance électrique <select id="sc-watt"><option>12</option><option selected>24</option><option>36</option></select> W</label>
-<label>Politique en l’absence de passage <select id="sc-mode"><option value="1">Pleine puissance en continu</option><option value=".4">Veille à 40 %</option><option value="0">Éteint</option></select></label>
-</div>
-<svg viewBox="0 0 400 160" role="img" aria-label="Zone d’éclairage illustrative : du parking à la plage">
-<rect width="400" height="160" fill="#16293c"/><g fill="#e2ecff" id="sc-stars"><circle cx="40" cy="24" r="2"/><circle cx="154" cy="16" r="2"/><circle cx="286" cy="30" r="2"/><circle cx="356" cy="14" r="2"/></g>
-<rect x="0" y="115" width="270" height="45" fill="#3c545f"/><rect x="270" y="115" width="130" height="45" fill="#786849"/>
-<path d="M170 115V52h17" fill="none" stroke="#fff" stroke-width="4"/><path id="sc-beam" fill="#ffeea2"/><path id="sc-sky" d="M187 52 120 0h210z" fill="#ffdd81"/>
-<text x="20" y="145" fill="white">Parking</text><text x="320" y="145" fill="white">Plage</text>
-</svg>
-<output id="sc-night-result" aria-live="polite"></output>
-<p>Les surfaces et fractions lumineuses sont fictives. Elles ne mesurent ni lux, ni sécurité réelle, ni visibilité astronomique. La clarté du ciel est illustrée qualitativement, et les Wh mesurent la consommation électrique, pas la quantité de lumière.</p>
-<details><summary>Pourquoi protéger le littoral ?</summary><p>Un éclairage artificiel visible depuis une plage peut perturber la ponte et désorienter les nouveau-nés. Ce risque est étudié au Carbet par l’Asso-Mer. Réduire la lumière hors zone et la durée d’éclairage limite l’exposition, sans garantir à lui seul la protection d’un site. <a href="https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-05/ofb_missionnature_a4_web_planches-1_0.pdf#page=9">Source OFB · en ligne</a>.</p></details>
-<label>Décision · Quelle combinaison satisfait le repère du sentier avec le moins de Wh ? Justifie avec deux résultats. <textarea id="sc-night-trace" rows="3"></textarea></label>
-</section>
-</details>
-
 <section class="card">
   <h2>🏁 Séance 6 — Le lampadaire de bout en bout… et le défi final</h2>
 <section class="card reprise" data-reprise id="repriseS6">
@@ -6251,6 +6295,41 @@ body.ms .sac-reserve{--sac-bas:84px}
     </details>
   </div>
 </details>
+<!-- smart-city-lab: séance 6 — labos facultatifs, rangés dans la carte Bonus, après les trois défis (19/12/2026) -->
+<div class="sc-plus approfondissement" id="sc-plus-s6" role="group" aria-labelledby="sc-plus-s6-titre">
+<h3 id="sc-plus-s6-titre">🔬 Pour aller plus loin : les labos du parking <span class="sc-facultatif">facultatif</span></h3>
+<p class="sc-quand">À ouvrir quand tu as fini le défi final et ton billet de sortie.</p>
+<details class="sc-lab"><summary>Dépannage · trouver la panne <span class="sc-duree">facultatif · environ 12 min</span></summary><section id="lab-maint"><h3>Dépannage : trouver la panne avec des essais</h3>
+<p>Un lampadaire a une panne, une seule.<br>1. Écris ce que tu penses : c’est ton hypothèse.<br>2. Fais au moins deux essais.<br>3. Choisis la cause, puis vérifie.</p>
+<p><small>C’est un simulateur : on ne touche jamais à un vrai lampadaire.</small></p>
+<p class="symptom" role="status"></p>
+<label>Mon hypothèse <input id="sc-m-hyp" type="text"></label>
+<fieldset class="sc-essais"><legend>Mes essais</legend><div class="sc-actions"><button type="button" class="btn small ghost" data-t="0">Mesurer la charge de la batterie</button><button type="button" class="btn small ghost" data-t="1">Comparer avec un panneau bien dégagé</button><button type="button" class="btn small ghost" data-t="2">Brancher la LED sur une autre batterie</button><button type="button" class="btn small ghost" data-t="3">Passer sur l’allée, puis juste devant le détecteur</button><button type="button" class="btn small ghost" data-t="4">Vérifier la liaison et les adresses du réseau</button><button type="button" class="btn small ghost" data-t="5">Ouvrir le coffret et regarder</button></div></fieldset>
+<ol class="observations" aria-live="polite"></ol>
+<div class="choix-radios" role="radiogroup" aria-labelledby="sc-m-cause-titre" id="sc-m-cause"><span class="choix-titre" id="sc-m-cause-titre"><b>La cause de la panne</b></span></div>
+<div class="sc-actions"><button type="button" class="btn small" data-m="check">✔ Vérifier mon diagnostic</button><button type="button" class="btn small ghost" data-m="new">🎲 Une autre panne</button></div><p class="sc-retour" role="status"></p>
+<label>Mon rapport : ce que j’ai observé, ma conclusion, la réparation proposée <textarea id="sc-m-report" rows="3"></textarea></label><button type="button" class="btn small ghost" data-m="export">⬇ Enregistrer mon rapport</button></section>
+</details><details class="sc-lab" data-sc-expert><summary>Ciel de nuit · éclairer sans gêner <span class="sc-duree">facultatif · environ 10 min</span></summary><section id="sc-night" aria-labelledby="sc-night-title">
+<h3 id="sc-night-title">Ciel de nuit · Éclairer seulement là où c’est utile</h3>
+<p>Le sentier doit être éclairé, sans envoyer de lumière vers le ciel ni vers la plage.<br>1. Compare deux orientations, à puissance égale.<br>2. Règle ensuite ce que fait la lampe quand personne ne passe.</p>
+<div class="sc-grid">
+<label>La lampe est tournée <select id="sc-angle" data-interface="reglage"><option value="0">vers le sol, avec un cache</option><option value="1">vers le parking</option><option value="2">vers la plage</option></select></label>
+<label>Puissance de la lampe, en watts (W) <select id="sc-watt" data-interface="reglage"><option>12</option><option selected>24</option><option>36</option></select></label>
+<label>Quand personne ne passe <select id="sc-mode" data-interface="reglage"><option value="1">elle reste à fond</option><option value=".4">elle passe en veille</option><option value="0">elle s’éteint</option></select></label>
+</div>
+<svg viewBox="0 0 400 160" role="img" aria-label="Dessin : la lampe éclaire entre le parking et la plage">
+<rect width="400" height="160" fill="#16293c"/><g fill="#e2ecff" id="sc-stars"><circle cx="40" cy="24" r="2"/><circle cx="154" cy="16" r="2"/><circle cx="286" cy="30" r="2"/><circle cx="356" cy="14" r="2"/></g>
+<rect x="0" y="115" width="270" height="45" fill="#3c545f"/><rect x="270" y="115" width="130" height="45" fill="#786849"/>
+<path d="M170 115V52h17" fill="none" stroke="#fff" stroke-width="4"/><path id="sc-beam" fill="#ffeea2"/><path id="sc-sky" d="M187 52 120 0h210z" fill="#ffdd81"/>
+<text x="20" y="147" fill="#fff" font-size="20">Parking</text><text x="312" y="147" fill="#fff" font-size="20">Plage</text>
+</svg>
+<output id="sc-night-result" aria-live="polite"></output>
+<p><small>Ces nombres sont inventés pour comparer : ce ne sont pas de vraies mesures.</small></p>
+<details><summary>Pourquoi protéger la plage&nbsp;?</summary><p>Les tortues marines viennent pondre sur les plages de Martinique, la nuit.<br>La lumière des lampadaires fait partie de ce qui les menace.<br>Au Carbet, l’association Asso-Mer teste avec la commune une réduction de l’éclairage public pour les protéger. <a href="https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-05/ofb_missionnature_a4_web_planches-1_0.pdf#page=16">Source : Office français de la biodiversité (en ligne)</a>.</p></details>
+<label>Ma décision · Quel réglage éclaire assez le sentier en consommant le moins&nbsp;? Donne deux résultats. <textarea id="sc-night-trace" rows="3"></textarea></label>
+</section>
+</details>
+</div>
 </section>
 
 <section class="card">
@@ -8707,15 +8786,17 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 <script>(()=>{
 'use strict';
 const by=id=>document.getElementById(id), E=window.SmartCity=new EventTarget();
+/* n°300 : un groupe de boutons radio se lit comme un menu — `value`, `focus()`, l'événement `change` (même cale que 5e_C2.1). */
+document.querySelectorAll('.choix-radios:not([data-cale])').forEach(g=>{g.setAttribute('data-cale','1');const vide=g.getAttribute('data-vide')||'',r=()=>Array.from(g.querySelectorAll('input[type=radio]'));Object.defineProperty(g,'value',{configurable:true,get(){const x=r().find(i=>i.checked);return x?x.value:vide},set(v){r().forEach(i=>{i.checked=(i.value===String(v))})}});g.focus=()=>{const x=r().find(i=>i.checked)||r()[0];if(x)x.focus()}});
 const options={day:[0,80,false],rain:[0,52,false],night:[1,10,false],nightwalk:[2,10,true]};
 const park=by('sc-parking'), route=by('sc-route'), weather=by('scp-weather');
 const scenes=[
  'Identifier les pièces qui permettent au lampadaire de tenir, de capter et d’éclairer.',
- 'Suivre l’énergie du panneau à la batterie puis à la DEL.',
+ 'Suivre l’énergie du panneau à la batterie, puis à la LED.',
  'Comparer un passage détecté en plein jour et le même passage la nuit.',
  'Observer les états et les alertes dans la table municipale.',
  'Tracer le trajet des données : terminaux, commutateur, point d’accès.',
- 'Chercher un compromis et étayer une intervention avec des essais.'
+ 'Trouver une panne avec des essais, puis choisir un bon réglage.'
 ];
 function bySession(){const t=document.querySelector('.seance-tab.active');return Number((t?.dataset.panel||'s1').slice(1))||1}
 let scene=[0,80,false], demo=false;
@@ -8733,21 +8814,21 @@ function paint(){
  by('sc-walker').setAttribute('transform',pedestrian?'translate(306 211)':'translate(358 211)');
  by('sc-vehicle').setAttribute('transform',demo&&w==='nightwalk'?'translate(24 0)':'translate(0 0)');
  const state=['éteint','veille','pleine puissance'][level];
- by('sc-park-status').textContent='L1 : '+state+' · '+light+' lx · '+(pedestrian?'passage détecté':'aucun passage détecté')+(n>=4?' · liaisons du plan affichées':'');
+ by('sc-park-status').textContent='Lampadaire L1 : '+state+' · lumière autour : '+light+' lux · '+(pedestrian?'un passage détecté':'aucun passage')+(n>=4?' · liaisons réseau affichées':'');
  by('sc-park-step').textContent='Séance '+n+' : '+scenes[n-1];
  const flow=by('sc-flows');
  if(flow){
   flow.querySelector('[data-flow=info]').dataset.on='true';
   flow.querySelector('[data-flow=ordre]').dataset.on=String(level>0);
   flow.querySelector('[data-flow=energie]').dataset.on=String(level>0||light>=30);
-  by('sc-flux-note').textContent=light>=30?'Jour : la DEL reste éteinte ; si le panneau produit assez et si la batterie le permet, elle se recharge.':level===2?'Nuit avec détection : la batterie fournit l’énergie, le circuit alimente la DEL à pleine puissance.':'Nuit sans détection : la batterie fournit l’énergie de veille.';
+  by('sc-flux-note').textContent=light>=30?'Le jour : la LED est éteinte. Si le soleil suffit, le panneau recharge la batterie.':level===2?'La nuit, quelqu’un passe : la carte donne l’ordre, et la batterie alimente la LED à pleine puissance.':'La nuit, personne : la batterie alimente la LED en veille.';
  }
  park.dataset.level=String(level);
  E.dispatchEvent(new CustomEvent('parking',{detail:{level,light,pedestrian,session:n}}));
 }
 function pick(){scene=options[weather.value]||options.day;demo=true;paint()}
 function showRoute(){
- const msgs={essentiel:'Fais l’essai guidé et complète une phrase de trace. Les défis experts sont masqués.',standard:'Prédis, compare deux essais et justifie avec tes observations.',expert:'Trouve un compromis chiffré, puis nomme une hypothèse du modèle qui limite ta conclusion.'};
+ const msgs={essentiel:'Fais l’essai guidé, puis complète une phrase. Les réglages avancés sont masqués.',standard:'Prévois, compare deux essais, puis justifie avec ce que tu as observé.',expert:'Cherche le meilleur réglage avec des nombres, puis dis une limite du simulateur.'};
  by('sc-route-note').textContent=msgs[route.value]||msgs.standard;
  document.querySelectorAll('[data-sc-expert]').forEach(x=>{x.hidden=route.value==='essentiel'});
 }
@@ -8756,26 +8837,27 @@ document.querySelectorAll('.seance-tab').forEach(t=>t.addEventListener('click',(
 document.querySelectorAll('[data-sc-park-open]').forEach(a=>a.addEventListener('click',()=>{by('sc-parking-view').open=true}));
 E.addEventListener('sensor-level',e=>{const {level,light,pedestrian}=e.detail;scene=[level,light,pedestrian];demo=false;paint()});
 const material=[
- ['Acier brut','Mât ou structure, à protéger','L’acier humide peut rouiller.','Les sels favorisent la corrosion de l’acier non protégé.','Le métal ne se fragilise pas par les UV comme un plastique ; une peinture peut vieillir.','Rigide, mais section et assemblage restent à vérifier.','Réparable et recyclable ; un revêtement améliore sa durée d’usage.'],
- ['Acier galvanisé','Mât, visserie selon spécification','Le zinc protège l’acier ; inspecter les zones abîmées.','Les dépôts salins attaquent le revêtement ; entretien et épaisseur comptent.','Les UV ne sont pas la cause principale du vieillissement de la galvanisation.','Le zinc protège contre la corrosion, il ne dimensionne pas mécaniquement le mât.','Recyclable ; le revêtement demande des ressources, mais peut prolonger l’usage.'],
- ['Aluminium','Tête du luminaire ou mât conçu pour','Une couche d’oxyde protège généralement la surface.','Piqûres possibles ; isoler les contacts métalliques incompatibles.','Principalement surveiller le vieillissement des finitions.','Plus léger que l’acier : la forme et l’épaisseur restent déterminantes.','Recyclable ; la production primaire consomme beaucoup d’énergie.'],
- ['Cuivre','Conducteur du câble, sous gaine','La surface peut se ternir ; protéger les jonctions.','Le sel et l’humidité peuvent dégrader un contact non protégé.','Protéger l’isolant du câble avec une gaine prévue pour les UV.','Ne pas utiliser les fils comme support ; attacher les câbles.','Très bon conducteur, recyclable, ressource minière.'],
- ['Polycarbonate','Protection transparente si adapté en extérieur','Le matériau ne rouille pas ; l’étanchéité dépend surtout des joints.','La plaque ne rouille pas ; vérifier les fixations et joints exposés.','Sans protection ou formulation adaptée, risque de jaunissement et de fragilisation.','La vitre doit rester fixée ; vérifier l’épaisseur et le montage.','Léger, remplaçable ; durée d’usage et filière locale comptent.'],
- ['Béton','Socle et ancrage','L’eau peut pénétrer les fissures ; inspecter après intempérie.','Les chlorures peuvent atteindre et faire corroder les armatures.','Les UV sont secondaires par rapport aux fissures et aux infiltrations.','Le socle stabilise le mât ; ancrage, géométrie et sol doivent être calculés.','Durable si adapté, lourd ; le ciment contribue à l’empreinte carbone.']
+ ['Acier brut','Mât, s’il est protégé','L’acier mouillé rouille.','Le sel fait rouiller l’acier encore plus vite.','Le soleil n’abîme pas l’acier, mais il use la peinture.','Solide. L’épaisseur du mât et ses fixations comptent aussi.','Il se répare et se recycle. Une peinture le fait durer.'],
+ ['Acier galvanisé','Mât, vis','Une couche de zinc protège l’acier de la rouille. À surveiller là où elle est rayée.','Le sel use peu à peu la couche de zinc : à contrôler.','Le soleil ne l’abîme presque pas.','Le zinc protège de la rouille. Il ne rend pas le mât plus solide.','Il se recycle. La couche de zinc le fait durer plus longtemps.'],
+ ['Aluminium','Tête du lampadaire, parfois le mât','Il ne rouille pas : une fine couche le protège.','Le sel peut le piquer de petits trous. À surveiller.','Le soleil use surtout sa peinture.','Plus léger que l’acier. Sa forme et son épaisseur comptent.','Il se recycle très bien. Le fabriquer demande beaucoup d’énergie.'],
+ ['Cuivre','Fils du câble, sous une gaine','Il ternit. Les raccords doivent rester au sec.','Le sel et l’humidité abîment un raccord mal protégé.','C’est la gaine du câble qu’il faut protéger du soleil.','Un fil ne porte rien : le câble doit être attaché.','Très bon conducteur. Il se recycle. Il vient d’une mine.'],
+ ['Polycarbonate (plastique transparent)','Capot transparent','Il ne rouille pas. L’eau passe par les joints s’ils sont abîmés.','Il ne rouille pas. Surveiller les fixations et les joints.','Sans protection, le soleil le jaunit et le rend cassant.','Le capot doit être bien fixé.','Léger. Il se remplace facilement.'],
+ ['Béton','Socle','L’eau entre par les fissures : à contrôler après une forte pluie.','Le sel peut faire rouiller les barres d’acier à l’intérieur.','Le soleil ne l’abîme presque pas.','Il tient le mât debout. Sa taille et le sol comptent.','Il dure longtemps. Il est lourd. Fabriquer le ciment pollue.']
 ];
 const a=by('sc-mat-a'),b=by('sc-mat-b'),c=by('sc-mat-climat');
 [a,b].forEach(x=>material.forEach((v,i)=>x.add(new Option(v[0],i)))); b.value='1';
 function mat(){const col=2+['humid','salt','uv','wind'].indexOf(c.value), res=by('sc-mat-results');res.replaceChildren();
  for(const x of [a,b]){const m=material[+x.value];if(!m)continue;const art=document.createElement('article');
-  for(const [tag,msg] of [['h4',m[0]],['p','Usage : '+m[1]+'.'],['p',m[col]],['p',m[6]]]){const d=document.createElement(tag);d.textContent=msg;art.append(d)}res.append(art)}
+  for(const [tag,msg] of [['h4',m[0]],['p','Pour : '+m[1].toLowerCase()+'.'],['p',m[col]],['p',m[6]]]){const d=document.createElement(tag);d.textContent=msg;art.append(d)}res.append(art)}
 }
 [a,b,c].forEach(el=>el.addEventListener('change',mat));
-by('sc-flow-check').addEventListener('click',()=>{const v=by('sc-flow-q').value;by('sc-flow-out').textContent=v==='c'?'Oui. Le capteur transmet une mesure ; la carte compare au seuil.':v?'Reprends la chaîne du haut : panneau et DEL convertissent de l’énergie.':'Choisis d’abord un constituant.'});
+by('sc-flow-check').addEventListener('click',()=>{const v=by('sc-flow-q').value;by('sc-flow-out').textContent=v==='c'?'Oui : le capteur envoie sa mesure, et la carte la compare au seuil.':v?'Pas tout à fait. Le panneau et la LED sont dans la chaîne d’énergie. Relis la chaîne du haut.':'Choisis d’abord une réponse.'});
+document.querySelectorAll('[data-sc-scene]').forEach(b=>b.addEventListener('click',()=>{weather.value=b.dataset.scScene;pick()}));
 const backupMessage=by('sc-backup-result');
 const extras=['rep_fast_5e_e1','rep_fast_5e_e2','smartcity-maint-v1','smartcity-network-v1'];
 function validRecord(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function writeFile(obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='smart-city-lab-sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-by('sc-export').addEventListener('click',()=>{const extra={};try{for(const k of extras){const v=localStorage.getItem(k);if(v!==null)extra[k]=v}}catch{}writeFile({schema:'martinique-smart-city-lab',version:1,sequence:collect(),extra});backupMessage.textContent='Copie préparée sur cet appareil.'});
+by('sc-export').addEventListener('click',()=>{const extra={};try{for(const k of extras){const v=localStorage.getItem(k);if(v!==null)extra[k]=v}}catch{}writeFile({schema:'martinique-smart-city-lab',version:1,sequence:collect(),extra});backupMessage.textContent='Fichier enregistré sur cet appareil.'});
 let pending=null;
 const confirm=by('sc-import-go');
 by('sc-import').addEventListener('change',async e=>{
@@ -8790,12 +8872,12 @@ by('sc-import').addEventListener('change',async e=>{
   for(const [k,v] of Object.entries(o.sequence.valid||{}))if(/^[1-9]$/.test(k)&&typeof v==='boolean')state.valid[k]=v;
   for(const [k,v] of Object.entries(o.sequence.exp||{}))if(/^[a-zA-Z0-9_+:-]{1,60}$/.test(k)&&!['constructor','prototype','__proto__'].includes(k)&&['string','number','boolean'].includes(typeof v))state.exp[k]=v;
   const extra={};for(const k of extras)if(typeof o.extra?.[k]==='string'&&o.extra[k].length<20000){JSON.parse(o.extra[k]);extra[k]=o.extra[k]}
-  pending={state,extra};confirm.hidden=false;backupMessage.textContent='Sauvegarde reconnue. Confirme pour remplacer le travail local.';
- }catch{backupMessage.textContent='Fichier incompatible. Le travail local n’a pas changé.'}
+  pending={state,extra};confirm.hidden=false;backupMessage.textContent='Fichier reconnu. Confirme pour remplacer ton travail par ce fichier.';
+ }catch{backupMessage.textContent='Ce fichier ne vient pas de cette page. Ton travail n’a pas changé.'}
 });
 confirm.addEventListener('click',()=>{if(!pending)return;
  try{localStorage.setItem(KEY,JSON.stringify(pending.state));for(const k of extras){if(Object.hasOwn(pending.extra,k))localStorage.setItem(k,pending.extra[k]);else localStorage.removeItem(k)}location.reload()}
- catch{backupMessage.textContent='Le navigateur n’autorise pas l’import dans son stockage local.'}
+ catch{backupMessage.textContent='Le navigateur refuse d’enregistrer. Ton travail n’a pas changé.'}
 });
 document.addEventListener('DOMContentLoaded',()=>{restore();showRoute();mat();pick();E.dispatchEvent(new Event('restored'))},{once:true});
 })();
@@ -8806,21 +8888,21 @@ const mesh={"socle":[[[-0.271,-0.0,0.251,-0.271,0.014,0.265,-0.285,0.014,0.251,-
 const root=document.querySelector('#smart-model'); if(!root)return;
 const c=root.querySelector('canvas'), g=c.getContext('2d'), fast=root.querySelector('#sm-fast'), output=root.querySelector('#sm-selection');
 const choices=[
- ['socle','Ancrer le lampadaire','Socle','Le socle assure la liaison au sol.'],
- ['mat','Tenir les équipements en hauteur','Mât','Le mât reprend les efforts mécaniques.'],
- ['bras','Déporter la lumière vers le passage','Bras','Le bras porte le luminaire et le détecteur.'],
- ['panneau','Convertir une partie de l’énergie solaire en électricité','Panneau photovoltaïque','Il produit de l’énergie électrique seulement lorsqu’il reçoit de la lumière.'],
- ['bloc_led','Émettre de la lumière','Bloc de DEL','La DEL convertit une partie de l’énergie électrique en lumière, et le reste est dissipé en chaleur.'],
- ['detecteur','Détecter un passage','Détecteur de mouvement','Il transmet une information, il ne fournit pas l’énergie aux DEL.'],
- ['coffret','Protéger les éléments électriques','Coffret','Il protège la batterie et les éléments de gestion. Le contrôleur interne n’est pas détaillé dans cette maquette.'],
- ['batterie','Stocker l’énergie','Batterie','Elle se charge de jour si la production le permet et alimente l’éclairage de nuit.']
+ ['socle','Ancrer le lampadaire','Socle','Le socle fixe le lampadaire au sol.'],
+ ['mat','Tenir les équipements en hauteur','Mât','Le mât porte en hauteur le panneau, la lampe et le détecteur.'],
+ ['bras','Amener la lumière au-dessus du passage','Bras','Le bras porte la tête à LED et le détecteur au-dessus du passage.'],
+ ['panneau','Convertir une partie de l’énergie solaire en électricité','Panneau photovoltaïque','Il produit de l’électricité seulement quand il reçoit de la lumière.'],
+ ['bloc_led','Émettre de la lumière','Bloc de LED','La LED transforme l’électricité en lumière. Une partie part en chaleur.'],
+ ['detecteur','Détecter un passage','Détecteur de mouvement','Il envoie une information à la carte. Il ne donne pas d’énergie aux LED.'],
+ ['coffret','Protéger les éléments électriques','Coffret','Il protège la batterie et la carte électronique de la pluie.'],
+ ['batterie','Stocker l’énergie','Batterie','Elle se charge le jour et alimente la LED la nuit.']
 ];
 const rgb=[[119,147,176],[63,92,111],[47,97,186],[255,224,126],[53,171,122],[212,87,104]], moves={socle:[0,-.17,0],mat:[-.18,0,0],bras:[.28,.13,0],panneau:[-.45,.47,0],bloc_led:[.55,.24,0],detecteur:[.46,-.10,.14],coffret:[.60,.05,.38],batterie:[-.62,.02,.40]};
 const max=(x,a,b)=>Math.max(a,Math.min(x,b));
 let yaw=.45,pitch=-.12,zoom=1,px=0,py=0,sep=0,target=0,parts=[],selected='',links=false,pan=false,raf=0,stamp=0;
 const pointers=new Map();
 function select(id){selected=id;const row=choices.find(x=>x[0]===id);if(!row)return; fast.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.piece===id)));output.textContent=row[2]+' : '+row[3];draw();}
-for(const [id,f,s] of choices){const b=document.createElement('button');b.type='button';b.dataset.piece=id;b.setAttribute('aria-pressed','false');b.textContent=f+' → '+s;b.addEventListener('click',()=>select(id));fast.append(b);}
+for(const [id,f,s] of choices){const b=document.createElement('button');b.type='button';b.className='btn small ghost';b.dataset.piece=id;b.setAttribute('aria-pressed','false');b.textContent=f+' → '+s;b.addEventListener('click',()=>select(id));fast.append(b);}
 function proj(x,y,z,id){
  const m=moves[id]||[0,0,0];x+=m[0]*sep-.14;y+=m[1]*sep-1.10;z+=m[2]*sep;
  const a=x*Math.cos(yaw)-z*Math.sin(yaw), b=x*Math.sin(yaw)+z*Math.cos(yaw), h=y*Math.cos(pitch)-b*Math.sin(pitch), d=y*Math.sin(pitch)+b*Math.cos(pitch);
@@ -8847,7 +8929,7 @@ function draw(){
 }
 function stroke(path){g.beginPath();g.moveTo(path[0][0],path[0][1]);for(const p of path.slice(1))g.lineTo(p[0],p[1]);g.stroke();}
 function frame(t){if(!stamp)stamp=t;const d=Math.min(1,(t-stamp)/440);sep=from+(target-from)*(d*d*(3-2*d));draw();if(d<1)raf=requestAnimationFrame(frame);}
-const stages=[['Montage : lampadaire assemblé.',0,'mat'],['Retirer le luminaire pour lire le rôle des DEL.',.25,'bloc_led'],['Repérer le détecteur sous le bras.',.50,'detecteur'],['Distinguer le coffret de la batterie qu’il protège.',.75,'batterie'],['Vue éclatée : repérer les pièces avant de remonter.',1,'coffret']];
+const stages=[['Montage : lampadaire assemblé.',0,'mat'],['La tête s’écarte : on voit le bloc de LED.',.25,'bloc_led'],['Repérer le détecteur sous le bras.',.50,'detecteur'],['Le coffret s’écarte : il protège la batterie.',.75,'batterie'],['Vue éclatée : toutes les pièces sont séparées.',1,'coffret']];
 let from=0,stage=0;
 function transition(v){target=v;from=sep;stamp=0;cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion: reduce)').matches)sep=target;else raf=requestAnimationFrame(frame);}
 function command(key){
@@ -8902,16 +8984,17 @@ draw();
     const f = n => new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(n);
     const val = k => Number($(k).value);
     const settings = () => Object.fromEntries(['panel','weather','cap','init','full','idle','traffic','eff'].map(k => [k,val(k)]));
-    const name = c => [c.panel+' Wc',c.cap+' Wh','météo '+f(c.weather*100)+' %','charge '+c.init+' %','LED '+c.idle+'/'+c.full+' W','trafic '+f(c.traffic*60)+' min/h','rend. '+f(c.eff*100)+' %'].join(' · ');
+    const meteo = c => c.weather>=1?'ciel dégagé':c.weather>=.4?'ciel nuageux':'ciel très couvert';
+    const name = c => [meteo(c),'panneau de '+c.panel+' watts','batterie de '+c.cap+' wattheures',c.init>=100?'pleine à minuit':c.init>0?'à moitié pleine à minuit':'vide à minuit'].join(', ');
     const compare = () => {
-      $('compare').textContent = !previous || !current ? '' : 'Référence : ' + name(previous.c) + ' ; déficit ' + f(previous.r.deficit) + ' Wh. Essai courant : ' + name(current.c) + ' ; écart de déficit ' + f(current.r.deficit - previous.r.deficit) + ' Wh.';
+      $('compare').textContent = !previous || !current ? '' : 'Essai mémorisé (' + name(previous.c) + ') : il a manqué ' + f(previous.r.deficit) + ' wattheures. Cet essai (' + name(current.c) + ') : il a manqué ' + f(current.r.deficit) + ' wattheures.';
     };
     $('run').addEventListener('click', () => {
       const c = settings(), r = balance(c);
       current = {c,r};
       $('pin').disabled = false;
       const shortage = r.series.find(o => o.deficit > 1e-8);
-      $('summary').textContent = 'Production : '+f(r.prod)+' Wh · Demande : '+f(r.demand)+' Wh · Stock final : '+f(r.stock)+' Wh · Non fourni : '+f(r.deficit)+' Wh'+(shortage?' (premier déficit : '+shortage.h+' h)':' (aucun déficit sur ces 24 h)')+' · Excédent non stocké : '+f(r.spill)+' Wh · Pertes : '+f(r.lost)+' Wh.';
+      $('summary').textContent = 'Énergie produite par le panneau : '+f(r.prod)+' wattheures (Wh).\nÉnergie demandée par la LED : '+f(r.demand)+' Wh.\nÉnergie qui a manqué : '+f(r.deficit)+' Wh'+(shortage?' (elle manque pour la première fois à '+shortage.h+' h).':' (il n’a jamais manqué d’énergie).')+'\nReste dans la batterie à minuit : '+f(r.stock)+' Wh.';
       $('hourly').replaceChildren(...r.series.map(o => {
         const tr = document.createElement('tr');
         for (const [i,v] of [o.h+' h',o.pv,o.demand,o.stock,o.deficit].entries()){
@@ -8922,8 +9005,8 @@ draw();
         return tr;
       }));
       const max = Math.max(c.cap,...r.series.flatMap(o=>[o.pv,o.demand]));
-      const x = h => 55+24*h, y = n => 176-136*n/max;
-      $('energyplot').innerHTML = '<path d="M55 38V176H607" fill="none" stroke="#324758"/><g fill="#102c37" font-size="16"><text x="8" y="46">'+Math.round(max)+'</text><text x="12" y="174">0</text><text x="12" y="24">Wh</text><text x="53" y="197">0 h</text><text x="328" y="197">12 h</text><text x="562" y="197">23 h</text><text x="56" y="220">Production (plein) · Demande (tirets) · Stock (pointillés)</text></g>'+[['pv','#876100',''],['demand','#902941','9 5'],['stock','#005475','2 5']].map(([key,color,dash])=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+r.series.map(o=>x(o.h)+','+y(o[key])).join(' ')+'"/>').join('');
+      const x = h => 48+12.8*h, y = n => 158-122*n/max;
+      $('energyplot').innerHTML = '<path d="M48 30V158H346" fill="none" stroke="currentColor"/><g fill="currentColor" font-size="17"><text x="4" y="18">Wh</text><text x="4" y="41">'+Math.round(max)+'</text><text x="30" y="163">0</text><text x="40" y="184">0 h</text><text x="186" y="184">12 h</text><text x="346" y="184" text-anchor="end">23 h</text></g>'+[['pv','sc-c-pv',''],['demand','sc-c-dem','9 5'],['stock','sc-c-stock','2 5']].map(([key,cls,dash])=>'<polyline class="'+cls+'" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="'+dash+'" points="'+r.series.map(o=>x(o.h).toFixed(1)+','+y(o[key]).toFixed(1)).join(' ')+'"/>').join('');
       compare();
     });
     $('pin').addEventListener('click', () => {previous=current;compare();});
@@ -8940,7 +9023,7 @@ draw();
       $('sky').setAttribute('opacity',String(Math.min(.55,skyIndex/18)));
       $('stars').setAttribute('opacity',String(1-Math.min(.8,skyIndex/9)));
       const useful = w >= 24 && area >= 60;
-      $('night-result').textContent = 'Repère fictif à pleine puissance : '+(useful?'atteint':'non atteint')+' (au moins 60 m² utiles et réglage d’au moins 24 W). Surface utile modélisée : '+area+' m² · Lumière vers le ciel : '+sky+' % · Vers la plage : '+shore+' % · Énergie pour 12 h, dont 2 h avec passages : '+f(energy)+' Wh. En l’absence de passage : '+ (mode===0?'aucun éclairage':'éclairage maintenu')+'.';
+      $('night-result').textContent = 'Sentier assez éclairé : '+(useful?'oui':'non')+' (il faut au moins 60 mètres carrés éclairés et une lampe de 24 watts).\nSurface éclairée : '+area+' mètres carrés.\nLumière perdue vers le ciel : '+sky+' %. Vers la plage : '+shore+' %.\nÉnergie consommée en une nuit de 12 heures, dont 2 heures avec des passages : '+f(energy)+' wattheures (Wh).\nQuand personne ne passe : '+(mode===0?'la lampe est éteinte':mode<1?'la lampe est en veille':'la lampe reste à fond')+'.';
     }
     for (const k of ['angle','watt','mode']) $(k).addEventListener('change',night);
     night();
@@ -8957,7 +9040,7 @@ draw();
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const valid = s => /^192\.168\.10\.(?:[1-9][0-9]{0,2})$/.test(s) && Number(s.split('.').pop()) <= 254;
   const seed = () => [
-    {id:'L1',place:'Entrée du parking',battery:84,link:true,ip:id+11,kind:'Câble Ethernet'},
+    {id:'L1',place:'Entrée du parking',battery:84,link:true,ip:id+11,kind:'câble'},
     {id:'L2',place:'Allée piétonne',battery:19,link:true,ip:id+12,kind:'Wi-Fi'},
     {id:'L3',place:'Sortie du parking',battery:59,link:false,ip:id+13,kind:'Wi-Fi'}
   ];
@@ -8978,10 +9061,10 @@ draw();
   const conflict = n => n.ip === id+1 || nodes.some(m => m !== n && m.link && m.ip === n.ip);
   function alerts(n) {
     if (!n.link) return ['Injoignable','Liaison interrompue'];
-    if (!valid(n.ip)) return ['Injoignable','IP locale invalide'];
-    if (conflict(n)) return ['Adresse ambiguë','Conflit IP'];
+    if (!valid(n.ip)) return ['Injoignable','Adresse invalide'];
+    if (conflict(n)) return ['Adresse en double','Deux appareils ont la même adresse'];
     if (n.battery < 25) return ['Joignable','Batterie faible'];
-    if(n.id==='L1')return ['Joignable · '+['éteint','veille','plein'][parkingLevel],'Aucune'];
+    if(n.id==='L1')return ['Joignable · '+['éteint','en veille','à fond'][parkingLevel],'Aucune'];
     return ['Joignable','Aucune'];
   }
   function log(s) {
@@ -9017,7 +9100,7 @@ draw();
       });
       return tr;
     }));
-    $('count').textContent = shown.length+' sur '+nodes.length+' lampadaires.';
+    $('count').textContent = shown.length+' lampadaire'+(shown.length>1?'s':'')+' affiché'+(shown.length>1?'s':'')+' sur '+nodes.length+'.';
   }
   function status(s) { $('pingresult').textContent = s; }
   function clear() { queue = []; $('step').disabled = true; lines(); status(''); }
@@ -9028,10 +9111,10 @@ draw();
       const link = document.createElement('input'); link.type='checkbox'; link.checked=n.link;
       const address = document.createElement('input'); address.maxLength=15; address.value=n.ip; address.spellcheck=false;
       const cLabel=document.createElement('label'), aLabel=document.createElement('label');
-      cLabel.append(link,' Liaison active '); aLabel.append('Adresse du lampadaire ',address);
+      cLabel.className='sc-coche';cLabel.append(link,' Liaison branchée '); aLabel.append('Adresse du lampadaire ',address);
       link.addEventListener('change',()=> {n.link=link.checked; clear(); render(); log(n.id+' : liaison '+(n.link?'rétablie.':'coupée.'));});
       address.addEventListener('input',()=>{n.ip=address.value.trim(); clear(); render();});
-      address.addEventListener('change',()=>log(n.id+' : réglage IP modifié.'));
+      address.addEventListener('change',()=>log(n.id+' : adresse modifiée.'));
       field.append(legend,cLabel,aLabel);
       return field;
     }));
@@ -9044,20 +9127,20 @@ draw();
   function ping() {
     clear();
     const target = $('target').value.trim();
-    if (!valid(target)) {status('Adresse hors du banc ou invalide : saisis 192.168.10.x, x compris entre 1 et 254.');return;}
+    if (!valid(target)) {status('Cette adresse n’existe pas ici. Écris 192.168.10. suivi d’un nombre entre 1 et 254.');return;}
     const connected = nodes.filter(n => n.link && n.ip === target);
     let result, path;
-    if (connected.length > 1 || (target === id+1 && connected.length)) result='Conflit IP : réponse ambiguë, vérifie les adresses.';
-    else if (target === id+1) {result='Le poste se répond à lui-même : aucun lampadaire testé.'; status(result); log(result); return;}
-    else if (connected.length === 0) result='Pas de réponse simulée : vérifie la liaison et l’adresse.';
+    if (connected.length > 1 || (target === id+1 && connected.length)) result='Deux appareils ont cette adresse : on ne sait pas lequel répond. Vérifie les adresses.';
+    else if (target === id+1) {result='C’est l’adresse du poste : aucun lampadaire n’est testé.'; status(result); log(result); return;}
+    else if (connected.length === 0) result='Pas de réponse : vérifie la liaison et l’adresse.';
     else {
       const n = connected[0]; const k = n.id.slice(1);
       path = n.kind === 'Wi-Fi' ? ['ap',k] : [k];
-      result='Réponse de '+target+' ('+n.id+'). La liaison IP fonctionne.';
+      result=n.id+' a répondu (adresse '+target+') : le réseau fonctionne jusqu’à lui.';
     }
-    queue.push([['0'],'Demande du poste vers le commutateur.']);
+    queue.push([['0'],'Le poste envoie sa question au commutateur.']);
     if (path) {
-      queue.push([path,path.length === 2 ? 'Le commutateur transmet via le point d’accès Wi-Fi.' : 'Le commutateur transmet sur le câble Ethernet.'],[path,'Le lampadaire retourne une réponse par la même liaison.']);
+      queue.push([path,path.length === 2 ? 'Le commutateur l’envoie au point d’accès Wi-Fi.' : 'Le commutateur l’envoie par le câble.'],[path,'Le lampadaire répond par le même chemin.']);
     }
     queue.push([path ? ['0'] : [],result]);
     step();
@@ -9065,22 +9148,22 @@ draw();
   for (const [k,event] of [['sort','change'],['search','input'],['filter','change']]) $(k).addEventListener(event,render);
   $('step').addEventListener('click',step);
   $('ping').addEventListener('click',ping);
-  $('reset').addEventListener('click',()=> {nodes=seed();$('target').value=id+13;$('search').value='';$('sort').value='id';$('filter').value='all';setup();clear();render();log('Scénario initial rétabli.');});
+  $('reset').addEventListener('click',()=> {nodes=seed();$('target').value=id+13;$('search').value='';$('sort').value='id';$('filter').value='all';setup();clear();render();log('Tout est remis comme au début.');});
   $('type').addEventListener('change',()=> {
     const v=$('type').value;
-    $('typefb').textContent=v==='int' ? 'Oui : stocké sans le symbole %, on peut le comparer et le trier numériquement.' :
-      v ? 'Relis le tableau : il s’agit d’un nombre sans virgule.' : '';
+    $('typefb').textContent=v==='int' ? 'Oui : c’est un nombre sans virgule. On peut le comparer et le trier.' :
+      v ? 'Pas tout à fait. Regarde la colonne : que peut-on faire avec ces valeurs ? Les trier ? Les comparer ?' : '';
   });
   const quote = value => '"' + String(value).replace(/^[\s\u0000-\u001f]*[=+@-]/,m => "'"+m).replace(/"/g,'""') + '"';
   $('csv').addEventListener('click',()=> {
-    if (!shown.length) { $('count').textContent='Aucune ligne à exporter.'; return; }
+    if (!shown.length) { $('count').textContent='Aucune ligne à enregistrer.'; return; }
     const csv = [['id','emplacement','etat','batterie_pct','adresse_ip','alerte'],...shown.map(row)].map(line=>line.map(quote).join(';')).join('\r\n');
     const blob = new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'});
     const url = URL.createObjectURL(blob);
     const link=document.createElement('a'); link.href=url; link.download='parking_sainte_luce.csv';
     root.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   });
-  restoreNetwork();setup();render();lines();if(!tick)log('Parc initial chargé.');
+  restoreNetwork();setup();render();lines();if(!tick)log('Tableau de départ.');
   window.SmartCity?.addEventListener('parking',e=>{parkingLevel=e.detail.level;render()});
   window.SmartCity?.addEventListener('restored',()=>{restoreNetwork();setup();render();lines()});
 })();
@@ -9089,12 +9172,19 @@ draw();
 'use strict';
 const p=document.querySelector('#lab-pir'), by=n=>document.getElementById('sc-'+n), num=n=>{const x=by(n);return Math.max(+x.min,Math.min(+x.max,Number.isFinite(x.valueAsNumber)?x.valueAsNumber:+x.min))};
 let until=null,start=null,spent=null,reason='Prêt.',old='';
+const scene=p.querySelector('.pir-scene'), q=s=>scene.querySelector(s);
 function render(){
   const now=performance.now();
   if(until!==null&&now>=until){spent=(until-start)/1000;until=null}
-  const light=num('lum'), isNight=light<num('seuil'), level=!isNight?0:until!==null?2:1, label=reason+' Lampe : '+['éteinte (jour)','en veille','pleine puissance'][level]+'.';
+  const light=num('lum'), isNight=light<num('seuil'), level=!isNight?0:until!==null?2:1, label=reason+'\nLampe : '+['éteinte, car il fait jour','en veille','à pleine puissance'][level]+'.';
   if(p.querySelector('.pir-state').textContent!==label)p.querySelector('.pir-state').textContent=label;
-  p.querySelector('.pir-time').textContent=until!==null?'Retour prévu dans '+((until-now)/1000).toFixed(1)+' s.':spent!==null?'Consigne de temporisation : '+spent.toFixed(1)+' s depuis la dernière impulsion.':'';
+  p.querySelector('.pir-time').textContent=until!==null?'Retour en veille dans '+((until-now)/1000).toFixed(1).replace('.',',')+' secondes.':spent!==null?'La lampe est restée allumée '+spent.toFixed(1).replace('.',',')+' secondes après le passage.':'';
+  if(scene){const d=num('dist'),po=num('port'),X=34+d*20,cote=Math.abs(+by('axe').value)>35;
+    q('.pir-pieton').setAttribute('transform','translate('+X+' 0)');
+    q('.pir-zone').setAttribute('d',cote?'M34 40L34 118L62 118Z':'M34 40L34 118L'+(34+po*20)+' 118Z');
+    q('.pir-mur').setAttribute('visibility',+by('obs').value?'visible':'hidden');q('.pir-mur').setAttribute('x',String(Math.max(44,X-24)));
+    q('.pir-ciel').setAttribute('fill',isNight?'#16293c':'#8dd9ed');scene.style.color=isNight?'#f1faf9':'#1b2f3d';q('.pir-lampe').setAttribute('fill',['#66727d','#b9a45a','#fff1bc'][level]);
+    q('.pir-dist').textContent='Piéton à '+d+' mètres · portée : '+po+' mètres';}
   const sig=[level,light,until!==null].join(',');
   if(old!==sig){old=sig;window.SmartCity?.dispatchEvent(new CustomEvent('sensor-level',{detail:{level,light,pedestrian:until!==null}}))}
 }
@@ -9102,22 +9192,22 @@ p.addEventListener('input',render);
 p.addEventListener('click',e=>{
   switch(e.target.dataset.pir){
     case 'pass':
-      if(+by('obs').value)reason='Pas de détection : obstacle.';
-      else if(num('dist')>num('port'))reason='Hors de portée.';
-      else if(Math.abs(+by('axe').value)>35)reason='Hors du secteur.';
-      else{reason='Impulsion du PIR.';start=performance.now();until=start+num('temps')*1000;spent=null}
+      if(+by('obs').value)reason='Pas de détection : le mur cache le piéton.';
+      else if(num('dist')>num('port'))reason='Pas de détection : le piéton est trop loin.';
+      else if(Math.abs(+by('axe').value)>35)reason='Pas de détection : le détecteur ne regarde pas l’allée.';
+      else{reason='Passage détecté.';start=performance.now();until=start+num('temps')*1000;spent=null}
       break;
-    case 'stay':reason='Pas de nouvelle impulsion sur un piéton immobile.';break;
+    case 'stay':reason='Rien de nouveau : un piéton immobile n’est pas détecté.';break;
     case 'reset':reason='Prêt.';until=start=spent=null;break;
     default:return;
   }
   render();
 });
 setInterval(()=>{if(until!==null)render()},40);render();
-const m=document.querySelector('#lab-maint'), a=s=>m.querySelector(s), sel=by('m-cause'), hyp=by('m-hyp'), report=by('m-report'), out=a('.feedback'), log=a('.observations');
-const ref=['Batterie : 74 %, tension stable en charge.','Courant photovoltaïque comparable au témoin.','LED allumée lors de l’essai isolé.','Deux impulsions : allée et axe.','Lien actif ; adresses distinctes.','Boîtier sec, sans trace suspecte.'], empty='Batterie vide ; tension en baisse lors de la demande.', dark='Par faible lumière, la lampe ne réagit pas normalement.', silent='Le poste municipal ne reçoit plus ce lampadaire.',idle='La lampe reste en veille quand un piéton traverse.';
-const cases=[['Batterie déchargée',dark,{0:empty},[0,1]],['Panneau photovoltaïque masqué',dark,{0:empty,1:'Courant faible ; il remonte en enlevant le masque du panneau.'},[0,1]],['LED défectueuse',dark,{2:'Le bloc reste éteint sur la source de référence.'},[0,2]],['Capteur PIR défectueux',idle,{3:'Aucune impulsion, même dans l’axe du PIR alimenté.'},[2,3]],['Mauvaise orientation du capteur',idle,{3:'Pas d’impulsion sur l’allée, mais une dans l’axe décalé.'},[2,3]],['Conflit d’adresses IP',silent,{4:'Lien actif ; deux équipements ont la même adresse.'},[3,4]],['Interruption de communication',silent,{4:'Lien inactif ; les adresses du plan sont distinctes.'},[3,4]],['Dégradation liée à l’humidité',dark,{5:'Condensation et oxydation sur un connecteur de commande.'},[2,5]]];
-sel.add(new Option('Choisir après les essais',''));cases.forEach((c,i)=>sel.add(new Option(c[0],i)));
+const m=document.querySelector('#lab-maint'), a=s=>m.querySelector(s), sel=by('m-cause'), hyp=by('m-hyp'), report=by('m-report'), out=a('.sc-retour'), log=a('.observations');
+const ref=['Batterie : chargée à 74 %.','Le panneau produit normalement.','La LED s’allume sur l’autre batterie.','Le détecteur réagit aux deux passages : sur l’allée, et juste devant lui.','La liaison marche ; les adresses sont toutes différentes.','Le coffret est sec et propre.'], empty='Batterie vide.', dark='Quand il fait sombre, la lampe ne s’allume pas comme prévu.', silent='Le poste de la mairie ne reçoit plus ce lampadaire.',idle='La lampe reste en veille quand un piéton traverse.';
+const cases=[['Batterie déchargée',dark,{0:empty},[0,1]],['Panneau caché (feuilles, saleté)',dark,{0:empty,1:'Le panneau produit très peu. Il produit de nouveau quand on enlève ce qui le cache.'},[0,1]],['LED en panne',dark,{2:'La LED reste éteinte, même sur l’autre batterie.'},[0,2]],['Détecteur de mouvement en panne',idle,{3:'Le détecteur ne réagit à aucun passage, même juste devant lui.'},[2,3]],['Détecteur mal orienté',idle,{3:'Le détecteur ne réagit pas sur l’allée, mais il réagit juste devant lui.'},[2,3]],['Deux lampadaires ont la même adresse',silent,{4:'La liaison marche, mais deux appareils ont la même adresse.'},[3,4]],['Liaison réseau coupée',silent,{4:'La liaison est coupée ; les adresses sont toutes différentes.'},[3,4]],['Humidité dans le coffret',dark,{5:'De l’eau et de la rouille sur un connecteur, dans le coffret.'},[2,5]]];
+cases.forEach((c,i)=>{const l=document.createElement('label'),r=document.createElement('input');l.className='choix-radio';r.type='radio';r.name='sc-m-cause-r';r.value=String(i);l.append(r,' '+c[0]);sel.append(l)});
 const key='smartcity-maint-v1';
 let i=-1;try{const stored=JSON.parse(localStorage.getItem(key));if(Number.isInteger(stored)&&cases[stored])i=stored}catch{}
 const seen=new Set();
@@ -9127,12 +9217,12 @@ m.addEventListener('click',e=>{
  const d=e.target.dataset,c=cases[i];
  if(d.m==='new')next();
  else if(d.t!==undefined){
-   if(!hyp.value.trim()){out.textContent='Commence par noter une hypothèse.';hyp.focus();return}
+   if(!hyp.value.trim()){out.textContent='Commence par écrire ton hypothèse.';hyp.focus();return}
    const k=+d.t;if(seen.has(k))return;seen.add(k);const li=document.createElement('li');li.textContent=c[2][k]??ref[k];log.append(li);
  }else if(d.m==='check'){
-   out.textContent=seen.size<2?'Consigne deux essais distincts.':sel.value===''?'Choisis une cause.':+sel.value!==i?'Cherche l’essai qui permet de départager les causes.':!c[3].every(k=>seen.has(k))?'Cause plausible, preuve incomplète : isole le constituant et compare à une référence.':'Diagnostic étayé : '+c[0]+'. Explique ce qui écarte une cause concurrente.';
+   out.textContent=seen.size<2?'Fais d’abord deux essais différents.':sel.value===''?'Choisis une cause.':+sel.value!==i?'Ce n’est pas cette cause. Quel essai permettrait de trancher ?':!c[3].every(k=>seen.has(k))?'C’est possible, mais il manque une preuve : fais l’essai qui teste cette pièce toute seule.':'Bravo, c’est prouvé : '+c[0].toLowerCase()+'. Dans ton rapport, explique pourquoi ce n’est pas une autre cause.';
  }else if(d.m==='export'){
-   if(!report.value.trim()){out.textContent='Rédige ton rapport.';return}
+   if(!report.value.trim()){out.textContent='Écris d’abord ton rapport.';return}
    const file=new Blob([c[1], '\nHypothèse : ',hyp.value,'\nObservations :\n',Array.from(log.children,l=>l.textContent).join('\n'),'\nRapport : ',report.value],{type:'text/plain;charset=utf-8'}),link=document.createElement('a');
    link.href=URL.createObjectURL(file);link.download='rapport-intervention.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
  }
