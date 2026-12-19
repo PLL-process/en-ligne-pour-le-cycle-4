@@ -2524,7 +2524,7 @@ body.ms details.epingle{display:none!important}
 details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{margin:10px 0;border:1px dashed rgba(127,127,127,.6);border-radius:10px;padding:4px 12px}
 details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px;display:flex;align-items:center}
 details.erreurs-repliees>summary:focus-visible,details.synthese-repliee>summary:focus-visible,details.positionnement-replie>summary:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
-details.erreurs-repliees .erreurs{margin:4px 0 8px}
+details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.04)}  /* 19/12/2026 : fond à 4 % au lieu de 7 % — le titre « ⚠ Erreurs fréquentes : » (rouge de la page) y passe de 4,42 à 4,5 et plus (WCAG 1.4.3) */
 @media print{details.erreurs-repliees,details.synthese-repliee,details.positionnement-replie{border:0;padding:0}details.erreurs-repliees>summary,details.synthese-repliee>summary,details.positionnement-replie>summary{display:none}}
 </style>
 
@@ -2915,7 +2915,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px}
       <object data="Images/lampadaire_six_zones.svg" type="image/svg+xml" aria-label="Le lampadaire en panne avec six zones numérotées à inspecter" style="width:100%"></object>
       <figcaption>Le lampadaire n°3 lundi matin, en dessin. <br>Examine chaque zone numérotée AVANT de répondre.</figcaption>
     </figure>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf39ea3bbec" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Voix plus lente">🐢 <span>Plus lent</span></button><b>Consigne&nbsp;:</b><br>① Clique sur les 6 zones de l'inspecteur et lis ce que tu VOIS : le compteur doit atteindre 6&nbsp;/&nbsp;6.<br>② Classe chaque observation.<br>③ Désigne la pièce défectueuse, puis réponds à la question de sécurité.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf39ea3bbec" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne&nbsp;:</b><br>① Clique sur les 6 zones de l'inspecteur et lis ce que tu VOIS : le compteur doit atteindre 6&nbsp;/&nbsp;6.<br>② Classe chaque observation.<br>③ Désigne la pièce défectueuse, puis réponds à la question de sécurité.</div>
     <div class="exo">
       <h4>a) J'examine zone par zone</h4>
       <div class="simu" style="margin:10px 0">

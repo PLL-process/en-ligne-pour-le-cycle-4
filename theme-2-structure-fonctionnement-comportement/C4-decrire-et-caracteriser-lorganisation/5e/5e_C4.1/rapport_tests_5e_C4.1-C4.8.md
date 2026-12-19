@@ -259,3 +259,7 @@ Sur la page : `controle_labos.py --navigateur` (101 volets ouverts, 4 boutons cl
 ### Ce qui n'est pas vérifié
 
 Aucun appareil réel (téléphone, tablette, postes du collège), ni Firefox, ni Safari. Les durées des labos (5 à 12 min) sont des estimations. Le corrigé privé de l'évaluation, hors dépôt, n'a pas été relu. Aucun élève n'a essayé les labos.
+
+### 19/12/2026, 17 h — les deux rouges d'accessibilité sont levés
+
+Le bouton « 🐢 Plus lent » porte un nom accessible qui commence par son texte (« Plus lent : la voix lit moins vite ») : `controle_axe.mjs` ne signale plus de recul sur la page. Le fond du bloc « ⚠ Erreurs fréquentes » replié passe de 7 % à 4 % de rouge : le titre y a un contraste de 4,59 (4,42 avant). `controle_page_ouverte.mjs --axe` : « rien à signaler, page ouverte ». Rejoués après ces deux retouches : `tests_5e_C4.1-C4.8_sequence.mjs` 71 / 71, `tests_cle378_5e_C4.1.py` 9 / 9, `tests_smart_city_lab.py` 35 / 35.

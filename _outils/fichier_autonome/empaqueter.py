@@ -3,7 +3,10 @@
 """Fichier autonome — une page du site, avec tout ce qu'elle charge, dans UN SEUL fichier HTML (19/12/2026).
 
     python3 _outils/fichier_autonome/empaqueter.py <page.html> [--sortie DOSSIER] [--nom NOM.html] [--avec PAGE.html …]
-    python3 _outils/fichier_autonome/empaqueter.py --tout [--sortie DOSSIER]      # toutes les séquences du site
+    python3 _outils/fichier_autonome/empaqueter.py --tout [--sortie DOSSIER] [--par-niveau]   # toutes les séquences du site
+    (sous Windows : `python` ; pour un même état du dépôt, les fichiers produits sont les mêmes, à l'octet près, d'une
+     machine à l'autre — l'outil n'interroge ni le registre ni /etc/mime.types, il écrit en octets, et il rend aux
+     fichiers texte emballés les fins de ligne du dépôt : la dernière ligne donne l'empreinte du lot, à comparer)
 
 Le fichier produit s'ouvre d'un double clic, sans Internet et sans le dossier du site : clé USB, ENT, tablette, courriel.
 Ce n'est ni le site gardé par le service worker (n°384, skill `site-hors-ligne`), ni le kit (le dossier entier sur une clé) :
@@ -32,10 +35,11 @@ hors du dépôt.
 """
 import argparse
 import base64
+import hashlib
 import json
-import mimetypes
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -51,6 +55,41 @@ MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jp
         ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
         ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".csv": "text/csv;charset=utf-8",
         ".txt": "text/plain;charset=utf-8", ".glb": "model/gltf-binary", ".html": "text/html;charset=utf-8"}
+# Les fichiers qui ne font que se télécharger. Le type est écrit ICI, jamais demandé à la machine : `mimetypes` lit le
+# registre de Windows ou /etc/mime.types, et le même dépôt donnait alors des fichiers différents d'un poste à l'autre
+# (19/12/2026). Une extension absente des deux tables part en `application/octet-stream` : elle se télécharge quand même.
+MIME_TELECHARGE = {".py": "text/x-python", ".md": "text/markdown", ".stl": "model/stl",
+                   ".ods": "application/vnd.oasis.opendocument.spreadsheet",
+                   ".odp": "application/vnd.oasis.opendocument.presentation",
+                   ".odt": "application/vnd.oasis.opendocument.text",
+                   ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                   ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                   ".zip": "application/zip"}
+# Fins de ligne. Sous Windows, git extrait souvent les fichiers texte avec des CRLF (`core.autocrlf`), et le dossier de
+# travail finit en mélange : le même dépôt donnait des fichiers autonomes différents d'un poste à l'autre (19/12/2026,
+# 14 séquences sur 60 sur le poste de Pascal). Un fichier texte emballé reprend donc les fins de ligne que le DÉPÔT
+# garde : LF, sauf pour les fichiers que git lui-même garde en CRLF (des CSV pour tableur). Sans git (une copie du site
+# sans son historique), les fichiers sont pris tels qu'ils sont.
+TEXTE = {".svg", ".css", ".js", ".mjs", ".csv", ".vtt", ".txt", ".json", ".py", ".md", ".ino"}
+_GARDES_EN_CRLF = None
+
+
+def gardes_en_crlf():
+    """Les fichiers que le dépôt garde en CRLF (ou mêlés), d'après git ; None si git ne répond pas."""
+    global _GARDES_EN_CRLF
+    if _GARDES_EN_CRLF is None:
+        _GARDES_EN_CRLF = False
+        try:
+            r = subprocess.run(["git", "-C", str(RACINE), "-c", "core.quotepath=false", "ls-files", "--eol"],
+                               capture_output=True, text=True, encoding="utf-8", timeout=120)
+            if r.returncode == 0 and r.stdout.strip():
+                _GARDES_EN_CRLF = {(RACINE / ligne.split("\t", 1)[1]).resolve() for ligne in r.stdout.splitlines()
+                                   if "\t" in ligne and ligne.startswith(("i/crlf", "i/mixed"))}
+        except Exception:
+            pass
+    return None if _GARDES_EN_CRLF is False else _GARDES_EN_CRLF
+
+
 # Ce qu'un lien fait télécharger (le navigateur n'ouvre pas une adresse `data:` dans un onglet).
 A_TELECHARGER = {".pkt", ".pdf", ".csv", ".ods", ".odt", ".xlsx", ".docx", ".zip", ".sb3", ".ino", ".py", ".txt", ".stl",
                  ".gan", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".mp3", ".mp4"}
@@ -73,7 +112,12 @@ class Emballeur:
         fichier = fichier.resolve()
         if fichier not in self.cache:
             brut = fichier.read_bytes()
-            m = mime or MIME.get(fichier.suffix.lower()) or mimetypes.guess_type(fichier.name)[0] or "application/octet-stream"
+            ext = fichier.suffix.lower()
+            if ext in TEXTE and b"\r\n" in brut:
+                gardes = gardes_en_crlf()
+                if gardes is not None and fichier not in gardes:
+                    brut = brut.replace(b"\r\n", b"\n")
+            m = mime or MIME.get(ext) or MIME_TELECHARGE.get(ext) or "application/octet-stream"
             self.cache[fichier] = "data:" + m + ";base64," + base64.b64encode(brut).decode()
             try:
                 self.poids[fichier.relative_to(RACINE).as_posix()] = len(brut)
@@ -316,7 +360,7 @@ def emballer(page, sortie=SORTIE, nom=None, avec=()):
     sortie = Path(sortie)
     sortie.mkdir(parents=True, exist_ok=True)
     cible = sortie / (nom or (page.stem + "_AUTONOME.html"))
-    cible.write_text(h, encoding="utf-8")
+    cible.write_bytes(h.encode("utf-8"))        # en octets : en mode texte, Windows écrirait des fins de ligne CRLF, et le fichier différerait d'un poste à l'autre
     medias = sum(e.poids.values())
     print(f"✔ {cible.name} — {cible.stat().st_size/1e6:.1f} Mo · {len(e.poids)} fichier(s) emballé(s) ({medias/1e6:.1f} Mo avant codage)"
           + (f" · pages jointes : {', '.join(e.pages[1:])}" if len(e.pages) > 1 else ""))
@@ -330,22 +374,47 @@ def sequences():
                   if "_archive" not in p.as_posix() and "_generation" not in p.as_posix() and "/Archives/" not in p.as_posix())
 
 
+def niveau(page):
+    """Le niveau d'une séquence, d'après son dossier (…/5e/5e_C4.1/…), sinon d'après son nom ; « tous niveaux » à défaut."""
+    page = Path(page).resolve()
+    for morceau in page.parts:
+        if morceau in ("5e", "4e", "3e"):
+            return morceau
+    m = re.search(r"(?:^|[_-])(5e|4e|3e)(?:[_.-]|$)", page.name)
+    return m.group(1) if m else "tous niveaux"
+
+
+def empreinte(fichiers):
+    """Empreinte d'un lot de fichiers, indépendante de leur ordre et de leurs dossiers : deux lots de même empreinte sont
+    les mêmes fichiers, à l'octet près. Elle sert à dire qu'un lot refabriqué ailleurs (le poste de Pascal, sous Windows)
+    est bien celui que le banc a ouvert ici."""
+    sommes = sorted(hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in fichiers)
+    return hashlib.sha256("".join(sommes).encode("ascii")).hexdigest()[:16]
+
+
 def main():
+    if hasattr(sys.stdout, "reconfigure"):      # console Windows (cp1252) : « ✔ » y ferait tomber l'outil
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     cli = argparse.ArgumentParser(description="Une page du site dans un seul fichier HTML, sans Internet ni dossier.")
     cli.add_argument("pages", nargs="*")
     cli.add_argument("--tout", action="store_true", help="toutes les séquences du site")
     cli.add_argument("--sortie", default=str(SORTIE))
     cli.add_argument("--nom", help="nom du fichier produit (une seule page)")
     cli.add_argument("--avec", action="append", default=[], help="page du même dossier à joindre en téléchargement (répétable)")
+    cli.add_argument("--par-niveau", action="store_true", help="range les fichiers dans 5e/, 4e/, 3e/, d'après le dossier de chaque séquence")
     a = cli.parse_args()
     pages = [Path(p) for p in a.pages] or (sequences() if a.tout else [])
     if not pages:
         cli.print_help()
         return 2
-    pire = 0
+    pire, faits = 0, []
     for p in pages:
-        code, _ = emballer(p, a.sortie, a.nom if len(pages) == 1 else None, a.avec)
+        code, cible = emballer(p, Path(a.sortie) / niveau(p) if a.par_niveau else a.sortie, a.nom if len(pages) == 1 else None, a.avec)
         pire = max(pire, code)
+        if cible:
+            faits.append(cible)
+    if len(faits) > 1:
+        print(f"{len(faits)} fichier(s) · {sum(f.stat().st_size for f in faits) / 1e6:.0f} Mo · empreinte du lot : {empreinte(faits)}")
     return pire
 
 

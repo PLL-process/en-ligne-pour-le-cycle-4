@@ -37,7 +37,9 @@ def bouton(ident):
             'aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>' % (commun.DOSSIER_VOIX, ident))
 
 
-LENT = ('<button type="button" class="voix-lent" aria-pressed="false" aria-label="Voix plus lente">'
+# 19/12/2026 : le nom accessible COMMENCE par le texte visible (« Plus lent »). « Voix plus lente » ne le contenait pas :
+# une commande vocale qui dit ce qu'elle lit ne trouvait pas le bouton (WCAG 2.5.3 ; axe `label-content-name-mismatch`).
+LENT = ('<button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">'
         '🐢 <span>Plus lent</span></button>')
 
 

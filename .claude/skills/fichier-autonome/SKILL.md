@@ -23,7 +23,7 @@ l'élève. Mode d'emploi technique en tête de `_outils/fichier_autonome/empaque
 
 1. **Emballer** — la page publiée est la source :
    `python3 _outils/fichier_autonome/empaqueter.py <page.html> [--sortie DOSSIER] [--nom NOM.html] [--avec PAGE.html]`
-   (`--tout` : les 60 séquences, 5 s). Sortie 1 = un chemin relatif mène à un fichier absent : c'est la **page** qui
+   (`--tout` : les 60 séquences, 5 s ; `--par-niveau` les range dans `5e/`, `4e/`, `3e/`). Sortie 1 = un chemin relatif mène à un fichier absent : c'est la **page** qui
    est à corriger.
 2. **Ouvrir seul, réseau coupé** — `python3 _outils/fichier_autonome/banc.py <fichier> --source <page.html>` : dossier
    vide, 390 puis 1 280 px, chaque onglet et chaque volet ouverts, le premier 🔊, le film, la vue 3D, chaque
@@ -35,6 +35,31 @@ l'élève. Mode d'emploi technique en tête de `_outils/fichier_autonome/empaque
 
 Un lot qui a un nom de fichier convenu ou une page à joindre garde un petit script à lui, qui appelle l'outil commun
 (modèle : `5e_C4.1/fabriquer_smart_city_hors_ligne.py`, une quinzaine de lignes utiles).
+
+## D'une machine à l'autre, le même fichier
+
+Pour un même état du dépôt, l'outil donne les mêmes fichiers, à l'octet près, sous Linux et sous Windows (`python` au
+lieu de `python3`). La dernière ligne de `--tout` donne l'**empreinte du lot** : même empreinte, mêmes fichiers. Prouvé
+le 19/12/2026 sur le poste de Pascal (Windows, Python 3.14, dossier de travail mêlant CRLF et LF) et ici (Linux,
+Python 3.13), au même commit : 60 fichiers, même empreinte. Trois choses le permettent, à ne pas défaire :
+
+- les types des fichiers sont écrits dans l'outil (`MIME`, `MIME_TELECHARGE`), jamais demandés à la machine ;
+- le fichier est écrit en octets (en mode texte, Windows ajoute des CRLF) ;
+- un fichier texte emballé reprend les fins de ligne que le **dépôt** garde, d'après `git ls-files --eol` (les CSV que
+  le dépôt garde en CRLF les gardent). Sans git, les fichiers sont pris tels qu'ils sont.
+
+Donc un lot que le banc a ouvert ici vaut pour le lot refabriqué ailleurs **si l'empreinte est la même** ; sinon on
+rejoue le banc.
+
+## Remettre un lot entier à Pascal
+
+- **Dans la conversation** : un zip du dossier rangé par niveau, avec un LISEZ-MOI (ce qui est vérifié, ce qui ne l'est
+  pas). C'est ce qui marche toujours.
+- **Sur son PC** : la passerelle ne porte pas 300 Mo quand sa liaison est lente (19/12 : un fichier de 4,6 Mo passe, un
+  de 11 Mo échoue en « wall-clock timeout », un clone git avance à 5 Ko/s). Ne pas insister : chaque essai prend sa
+  bande passante. Quand son clone est à jour, une commande refabrique tout chez lui, sans transfert :
+  `python _outils\fichier_autonome\empaqueter.py --tout --par-niveau --sortie <dossier>`, et l'empreinte se compare.
+- **Jamais** un `git pull` ni un `git fetch` dans le clone de Pascal à sa place.
 
 ## Ce qui entre dans le fichier, ce qui n'y entre pas
 
@@ -79,6 +104,6 @@ Un lot qui a un nom de fichier convenu ou une page à joindre garde un petit scr
 
 ## Vérifier l'outil lui-même
 
-`python3 _outils/fichier_autonome/tests_fichier_autonome.py` : un petit site piégé (14 cas), emballé puis ouvert seul ;
+`python3 _outils/fichier_autonome/tests_fichier_autonome.py` : un petit site piégé (20 cas), emballé puis ouvert seul ;
 il fabrique aussi un fichier cassé pour prouver que le banc le voit. À rejouer après tout changement de l'outil, et
 `empaqueter.py --tout` puis `banc.py --dossier` avant d'annoncer que « toutes les séquences » s'emballent.

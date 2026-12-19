@@ -146,6 +146,8 @@ def jouer(nav, fichier, source=None):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):      # console Windows (cp1252) : « ✅ » y ferait tomber le banc
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     cli = argparse.ArgumentParser(description="Ouvre un fichier autonome seul, réseau coupé, et dit ce qui ne marche pas.")
     cli.add_argument("fichiers", nargs="*")
     cli.add_argument("--dossier")
