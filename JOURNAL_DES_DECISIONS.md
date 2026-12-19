@@ -45503,6 +45503,22 @@ Pascal a réécouté la prise `c8f7bafd90a` (« Coche une réponse à chaque que
 
 **Touché (n°302)** : `_outils/fichier_autonome/` (trois fichiers neufs), `_outils/controle_labos.py`, `_outils/tests_controle_labos.py`, `.claude/skills/fichier-autonome/`, `.claude/skills/labo-a-hauteur-d-eleve/`, `.claude/skills/controle-qualite-lot/SKILL.md` (deux lignes), `_outils/rapport_audit.py` (une ligne), `_outils/controle_mode_mission.py` et son banc (une sorte de page dispensée, deux cas), `SKILLS_AUDIT.md` (deux lignes), `.gitignore`, ce journal.
 
+## 2026-12-19 — Book Train (4e_C4.1) : les flèches mal placées (Claude, branche `fable/book-train-fleches`)
+
+Pascal, 17 h : « les flèches sont mal positionnées » puis « vérifie la séquence ». Les 26 schémas de la page, rendus
+un par un dans Chromium et regardés : deux portaient le défaut.
+- **Atelier « deux branches à compléter »** (activité 3.2, depuis le 08/12) : la pointe de flèche était un triangle
+  rectangle (`M0 0H10L0 10Z`), donc penchée de côté, et sa taille suivait l'épaisseur du trait (≈ 18 unités) ; elle
+  mordait sur les blocs. Pointe symétrique (`M0 0L10 5L0 10Z`), 11 unités, la pointe au bout du trait ; les deux
+  flèches de retour s'arrêtent avant le point de jonction au lieu de le recouvrir.
+- **Chaîne d'information du Book Train** (correction de l'activité 2) : pointes de 25 à 35 unités pour des flèches de
+  40 ; ramenées à 11 à 18 et posées au bout du trait.
+Les autres schémas (chaînes d'énergie, coupe, conversions, algorigramme corrigé, symboles, captures reconstituées) n'ont
+pas de flèche décalée. **Vérifié** : rendus avant / après à 1 280 et 390 px ; `tests_4e_C4.1-C4.2-C4.4_book-train.mjs`
+49/49, `tests_regle_311_4e_C4.1_book-train.mjs` 38/38, `controle_page_ouverte.mjs`, `controle_squelette.mjs`,
+`audit_aeration.py --strict`, `controle_medias.py`, `controle_liens.py`, `verif_regles_audit.py` (0 manquement) verts.
+**Non exécuté** : la page sur ton téléphone. **Touché (n°302)** : thème 2 (Book Train, séquence) ; ce journal.
+
 ## 2026-12-19 (17 h) — Fichier autonome : le même fichier d'une machine à l'autre ; les 60 fichiers remis à Pascal ; deux rouges d'accessibilité levés (transversal, Fable, branche `fable/fichier-autonome-windows`)
 
 **La demande.** Pascal, 16 h 09, sur les deux questions restées ouvertes (lui remettre aussi les 59 autres fichiers autonomes ? proposer les deux skills pour son compte ?) : « Je te donne carte blanche ».
