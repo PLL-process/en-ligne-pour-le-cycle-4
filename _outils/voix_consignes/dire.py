@@ -16,7 +16,8 @@ que la voix lit comme un mot. Ce passage les écrit comme ils se disent :
   · une adresse IP lue « 192 point 168 point 1 point 10 » ;
   · un sigle épelé lettre par lettre (« Q C M ») — sauf LED, dit « lède » comme Pascal l'a validé le 20/12/2026, et les
     mots français écrits en capitales (OUI, NON, SI, ALORS…), dits comme des mots ;
-  · « Packet Tracer » dit « Paquette Traceur » (prise validée par Pascal le 20/12/2026).
+  · « Packet Tracer » reste « Packet Tracer » (Pascal, 20/12/2026 à 17 h 10 : « Packet Tracer » se dit « Packet
+    Tracer » ; « Paquette Traceur » est retiré).
 Une consigne déjà produite, écoutée ou validée garde son « dit ».
 """
 import glob
@@ -53,7 +54,6 @@ def epeler(mot):
 
 def dire(texte):
     t = texte.replace("\ufe0f", "").replace("\u200d", "")
-    t = re.sub(r"Packet\s+Tracer", "Paquette Traceur", t)
     t = t.replace("🅰", "A").replace("🅱", "B").replace("🅲", "C")
     t = re.sub(r"(?<=\w)·\w+", "", t)            # « sûr·e » se dit « sûr »
     t = re.sub(r"\s*\(°C\)", "", t) if "degrés Celsius" in t else t
