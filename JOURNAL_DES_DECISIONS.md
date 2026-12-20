@@ -46170,3 +46170,21 @@ pédagogique les reprend (`report_lsu.py`) : plus aucune ligne « voir le critè
 
 Pascal, 15 h 29, à « dis-moi si la voix te convient » : « Oui ». Les cinq prises (`5e_C4.7/_generation/film_gestes_pt`)
 passent à « validées » dans `voix.json` et `SOURCES_MEDIAS.md`. **Touché (n°302)** : thème 2 (5e_C4.7), ce journal.
+
+## 2026-12-20 — 4e_C4.1 : l'abaque des procédés du jardin (Claude, branche `fable/theme-2/abaque-materiaux-4e`)
+
+Suite de l'audit du Thème 2 (remarque 4, « TP sur vraies pièces + abaque ») ; Pascal, 15 h 38 : « Sers-t'en, fais-en bon
+usage. Tu as carte blanche. » L'activité 5 de 4e_C4.1 (« Enquête sur quatre pièces du jardin ») avait les indices écrits
+mais aucun abaque (la 3e en a un). Un abaque neuf, `Images/abaque_procedes_jardin.svg` (600 × 1 010, lisible au
+téléphone) : la forme et le nombre de pièces désignent le procédé (laser, impression 3D, injection, « on compare les
+coûts » entre les deux), puis quatre indices dessinés le confirment. Posé dans l'**aide de niveau 1**, repliée : il
+ne souffle pas les six réponses avant que l'élève ait cherché (n°348).
+Décisions prises sur la carte blanche du 05/12/2026 :
+- **pas de photos « réalistes » fabriquées** : une image générée inventerait des stries ou une ligne de joint, alors
+  que l'activité apprend justement à lire les vraies ; les vraies pièces restent en 🅰, et des photos de Pascal
+  pourront s'ajouter plus tard ;
+- le fichier d'essai `5E-RESEAU-PRENOM-NOM.pkt` (réseau vide, resté dans `blender-essais`) n'a pas d'autre usage :
+  donner aux élèves un fichier déjà nommé retirerait le geste 2. Il reste où il est.
+**Vérifié** : `tests_4e_C4.1-C4.9.mjs` 75/75, `tests_regle_311_4e_C4.1.mjs` 34/34, `tests_jardin_3d.py` 29/29,
+`controle_page_ouverte.mjs`, `eleve_qui_ne_lit_pas.py` (0 validée), `controle_liens.py` ; l'abaque rendu et regardé.
+**Touché (n°302)** : thème 2 (4e_C4.1), ce journal.
