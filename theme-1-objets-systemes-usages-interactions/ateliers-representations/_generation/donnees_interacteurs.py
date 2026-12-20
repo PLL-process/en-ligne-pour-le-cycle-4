@@ -380,7 +380,7 @@ E3 = dict(
         "la matière d'œuvre, «&nbsp;sur quoi&nbsp;?&nbsp;» (la bulle d'arrivée)&nbsp;; <br>transporter, la fonction, «&nbsp;dans quel "
         "but&nbsp;?&nbsp;» (la phrase)&nbsp;; <br>le vélo-cargo, le produit, au centre des deux schémas. <br>La FP1 dit la <b>fonction "
         "d'usage</b>&nbsp;: c'est la corne de la bête à cornes",
-        '<figure class="figure">' + BETE_VERS_PIEUVRE + '<figcaption>La corne devient la FP1.</figcaption></figure>',
+        '<figure class="figure">' + BETE_VERS_PIEUVRE.replace("pv-bp", "pv-bp-bis") + '<figcaption>La corne devient la FP1.</figcaption></figure>',
         "<b>FC1</b> → au bout de FP1, les enfants imposent aussi une contrainte → «&nbsp;protéger les enfants pendant le trajet&nbsp;» "
         "(c'est souvent le cas&nbsp;: ce sur quoi l'objet agit lui impose une condition)",
         "<b>FC3</b> → le vélo-cargo et la route en pente → « monter les pentes sans trop d'effort »",

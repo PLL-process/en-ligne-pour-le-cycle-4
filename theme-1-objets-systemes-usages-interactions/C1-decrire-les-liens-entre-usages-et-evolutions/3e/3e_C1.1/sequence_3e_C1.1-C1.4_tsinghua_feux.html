@@ -3910,7 +3910,134 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   </details>
 </section>
 <section class="card">
-  <h2>🎁 Bonus <span style="color:var(--sub);font-size:.8em">(facultatif — hors parcours obligatoire)</span></h2>
+  <h2>🎁 Bonus <span style="color:var(--sub);font-size:.8em">(facultatif — hors parcours obligatoire)</span></h2><!-- transfert t1 v1 début --><div id="nouvelle-donnee" style="scroll-margin-top:12rem"><!-- Un exercice indépendant des scores de la page. -->
+<details style="margin:.8rem 0;border:1px solid #678697;border-radius:12px;padding:.65rem"><!-- Facultatif, sans alourdir la lecture. -->
+<summary style="cursor:pointer;min-height:44px;font-weight:700;line-height:1.55">À toi de décider · Tsinghua · Une alerte utile ? <small> · 4 min · facultatif</small></summary><!-- Point d’entrée. -->
+<div id="preuve-t1"></div><!-- Les champs restent séparés de ceux des exercices notés. -->
+
+<template id="modele-t1"><!-- Modèle local, sans dépendance réseau. -->
+<style>/* Palette claire à contraste élevé, isolée du gabarit hôte. */
+:host{display:block;color:#17364b;background:white;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere;text-align:left} /* Lecture sur écran étroit. */
+*{box-sizing:border-box} [hidden]{display:none!important} /* Un seul temps de travail à la fois. */
+header,footer{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap} /* Commandes adaptées au tactile. */
+header{color:#185668;font-weight:700} p{margin:.5rem 0} /* Titres et énoncé. */
+article{margin:.5rem 0;padding:.75rem;border-radius:.5rem;background:#edf5fa;border-inline-start:5px solid #276397} /* Premier document. */
+article+article{background:#fff4d8;border-color:#a46405} /* Nouvelle contrainte. */
+label,summary{font-weight:650} summary{padding:.65rem 0;cursor:pointer;min-height:44px} /* Aides accessibles au clavier. */
+textarea{width:100%;font:inherit;padding:.6rem;min-height:6rem;color:inherit;background:white;border:1px solid #526779;border-radius:.4rem;resize:vertical} /* Réponse sans proposition. */
+button{font:inherit;font-weight:650;border:1px solid #17546b;border-radius:.55rem;min-height:44px;padding:.5rem .75rem;cursor:pointer;background:#fff;color:#17546b} /* Cibles tactiles. */
+button.principal{background:#105468;color:white} :focus-visible{outline:3px solid #ad5200;outline-offset:2px} /* Action et focus. */
+aside{padding:.8rem;background:#e4f6ed;border-radius:.5rem;margin:.5rem 0} /* Exemple à comparer. */
+small{display:block;font-size:.88em;color:#3d586b;margin:.55rem 0} /* État de la sauvegarde. */
+input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:block;padding:.55rem 0} /* Relecture personnelle. */
+@media print{:host{display:none}} /* Les réponses sont imprimées en texte intégral. */
+</style><!-- Fin du style du composant. -->
+<header><span id="etape" tabindex="-1"></span><button type="button" id="lire" hidden>Écouter</button></header><!-- Repère d’étape et lecture volontaire. -->
+<p>Justifier sa réponse avec un fait du document. Données simulées.</p><!-- Critère de réussite. -->
+<article><b>Document 1</b><br>Sur 10 feux simulés, le drone signale 9 feux. La patrouille en signale 7.</article><!-- Données de départ. -->
+<article hidden><b>Document 2 · Ce qui change</b><br>Le drone émet aussi 12 fausses alertes, la patrouille une seule. Chaque alerte mobilise une équipe.</article><!-- Nouveau contexte. -->
+<div id="premier"><label for="avant">Quel dispositif détecte le plus de feux réels ?</label><textarea id="avant" rows="3" maxlength="1200"></textarea></div><!-- Première décision. -->
+<div id="second" hidden><!-- La deuxième question reste masquée avant le premier essai. -->
+<details><summary>Relire mon premier raisonnement</summary><p id="souvenir"></p></details><!-- Trace de la prévision. -->
+<label for="apres">Peut-on affirmer que le drone allège le travail des équipes ?</label><textarea id="apres" rows="3" maxlength="1200"></textarea><!-- Révision argumentée. -->
+</div><!-- Fin de la seconde étape. -->
+<details id="aide"><summary>Indice</summary><p id="indice"></p><details><summary>Voir la démarche</summary><p id="methode"></p></details></details><!-- Aide graduée avant la correction. -->
+<aside hidden tabindex="-1"><b>Exemple de réponse · à comparer</b><p>Le drone détecte 9 feux contre 7. Il déclenche pourtant 21 interventions contre 8. Il repère mieux les feux de cet essai, mais mobilise plus souvent les équipes.</p><!-- Aucune note sur la rédaction. -->
+<label><input type="checkbox" id="fait"> J’ai cité un fait précis.</label><!-- Premier critère. -->
+<label><input type="checkbox" id="lien"> J’ai expliqué son effet sur ma décision.</label><!-- Deuxième critère. -->
+<p id="retour" role="status"></p></aside><!-- Bilan sans validation automatique. -->
+<p role="status" id="message"></p><!-- Retour en cas de réponse vide. -->
+<footer><button type="button" id="retourner" hidden>Revoir le départ</button><button type="button" class="principal" id="suivant">Découvrir la suite</button></footer><!-- Navigation. -->
+<small id="stock" data-note="poste-partage">Sur un ordinateur partagé, effacer le travail avant de partir. Ne saisir aucun nom.</small><!-- Vie privée. -->
+<footer><button type="button" id="vider-t1">Effacer cet exercice</button><button type="button" id="imprimer">Imprimer ma trace</button></footer><!-- Contrôle par l’élève. -->
+</template><!-- Fin de l’exercice. -->
+<script>
+(() => { // Chaque document conserve sa propre progression.
+  const bloc=document.getElementById("preuve-t1"), vue=bloc.attachShadow({mode:"open"}); // Ne pas influer sur les notes des autres activités.
+  vue.append(document.getElementById("modele-t1").content.cloneNode(true)); // La copie ne contient que le texte pédagogique.
+  const q=s=>vue.querySelector(s), cle="transfert-v1:sequence_3e_C1.1-C1.4_tsinghua_feux"; // Identifiant distinct par activité.
+  const a=q("#avant"), b=q("#apres"), suite=q("#suivant"), exemple=q("aside"), aide=q("#aide"); // Champs de travail.
+  const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
+  let phase=1, arme=0, voix=null; // État initial.
+  function retour(){ // Autoévaluation explicite.
+    q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
+  } // Fin du bilan.
+  function sauver(){ // Enregistrement limité aux deux textes et à leur relecture.
+    try { // Certains appareils bloquent le stockage.
+      localStorage.setItem(cle,JSON.stringify([a.value,b.value,phase,fait.checked,lien.checked])); // Sauver sur cet appareil.
+      stock.textContent="Enregistré dans ce navigateur. "+note; // Informer du lieu de conservation.
+    } catch { stock.textContent="Stockage indisponible. Imprimer la trace avant de quitter."; } // Repli utilisable hors réseau.
+  } // Fin de la sauvegarde.
+  function stop(){if(voix){voix=null;window.speechSynthesis.cancel();q("#lire").textContent="Écouter";}} // Interrompre la lecture en cours.
+  function afficher(n,focus=true){ // Une question par étape.
+    stop();phase=n;msg.textContent=""; // Retirer le retour précédent.
+    q("#etape").textContent=["","1 / 3 · Ma décision","2 / 3 · Je réexamine","3 / 3 · Je compare"][n]; // Position dans l’exercice.
+    q("#premier").hidden=n!==1;q("#second").hidden=q("article+article").hidden=n===1; // Révélation progressive.
+    q("#souvenir").textContent="Quel dispositif détecte le plus de feux réels ? "+a.value; // Aucun texte saisi n’est interprété comme du HTML.
+    q("#indice").textContent=n===1?"Repérer dans le premier document ce que demande la question.":"Une détection et une alerte ne se comptent pas de la même façon."; // Aide sans dévoiler la suite.
+    q("#methode").textContent=n===1?"Écrire « Je pense que… parce que… » en reprenant une donnée ou un mot précis.":"Additionner les vraies et les fausses alertes pour chaque dispositif."; // Étayage.
+    vue.querySelectorAll("details").forEach(d=>d.open=false); // Fermer les aides lors d’un changement.
+    exemple.hidden=n!==3;aide.hidden=n===3;suite.hidden=n===3;q("#retourner").hidden=n===1; // Contrôle de la correction.
+    suite.textContent=n===1?"Découvrir la suite":"Comparer ma réponse";retour(); // Rappeler les critères.
+    if(focus)(n===3?exemple:q("#etape")).focus(); // Suivi de lecture au clavier.
+  } // Fin du rendu.
+  try { // Reprendre sans imposer de connexion.
+    const v=JSON.parse(localStorage.getItem(cle)); // Lire seulement la clé de cet exercice.
+    if(Array.isArray(v)&&typeof v[0]==="string"&&typeof v[1]==="string"){ // Écarter une sauvegarde incomplète.
+      a.value=v[0];b.value=v[1];fait.checked=v[3]===true;lien.checked=v[4]===true; // Restaurer la production.
+      phase=!a.value.trim()?1:v[2]===3&&b.value.trim()?3:v[2]===2?2:1;stock.textContent="Travail retrouvé. "+note; // Réouvrir à la bonne étape.
+    } // Fin de la vérification.
+  } catch {stock.textContent="Reprise indisponible. Pense à imprimer ta trace.";} // Une erreur ne bloque pas la page.
+  afficher(phase,false); // Aucun changement de focus au démarrage.
+  suite.onclick=()=>{ // Respecter la prévision avant la suite.
+    const champ=phase===1?a:b; // Identifier la question active.
+    if(!champ.value.trim()){msg.textContent="Écrire une première idée ou utiliser l’indice.";champ.focus();return;} // Une case vide reste à faire.
+    afficher(phase+1);sauver(); // Aucun score de justesse sur le texte.
+  }; // Fin de la progression.
+  q("#retourner").onclick=()=>{afficher(1);sauver();}; // Première réponse modifiable.
+  for(const champ of [a,b])champ.oninput=()=>{ // Toute modification invalide la relecture.
+    msg.textContent="";fait.checked=lien.checked=false; // Retirer les coches.
+    if(phase===3){afficher(2,false);b.focus();} // Masquer le modèle après correction.
+    sauver(); // Ne pas perdre les modifications.
+  }; // Fin de la saisie.
+  for(const c of [fait,lien])c.onchange=()=>{retour();sauver();}; // Sauvegarder l’autoévaluation.
+  function effacer(){ // Effacement isolé ou conjoint avec celui de la page.
+    a.value=b.value="";fait.checked=lien.checked=false;afficher(1,false); // Remettre les champs à zéro.
+    try{localStorage.removeItem(cle);stock.textContent="Exercice effacé. "+note;}catch{stock.textContent="Effacement du stockage impossible sur cet appareil.";} // Signaler tout échec.
+  } // Fin de l’effacement.
+  document.addEventListener("effacer-transfert",effacer); // Relais de la commande principale confirmée.
+  q("#vider-t1").onclick=()=>{ // Éviter les effacements accidentels.
+    if(Date.now()<arme){arme=0;effacer();q("#vider-t1").textContent="Effacer cet exercice";q("#etape").focus();return;} // Deuxième action.
+    arme=Date.now()+6000;q("#vider-t1").textContent="Confirmer l’effacement"; // Délai de confirmation.
+    setTimeout(()=>{if(Date.now()>=arme)q("#vider-t1").textContent="Effacer cet exercice";},6100); // Revenir au libellé initial.
+  }; // Fin de la confirmation.
+  const lecteur=q("#lire"), synth=window.speechSynthesis; // Secours par voix française locale du navigateur.
+  function choisir(){return synth?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));} // Aucun envoi vers un service distant.
+  function disponible(){lecteur.hidden=!choisir();} // Ne proposer qu’une voix disponible.
+  if(synth){disponible();synth.addEventListener("voiceschanged",disponible);} // Chargement différé des voix.
+  lecteur.onclick=()=>{ // Lecture volontaire.
+    if(voix){stop();return;}const fr=choisir();if(!fr)return; // Une seconde pression arrête la lecture.
+    const lu=[q("article").innerText,phase>1?q("article+article").innerText:"",q(phase===1?"#premier label":"#second label").innerText]; // Ne lire ni la réponse ni le corrigé.
+    const u=new SpeechSynthesisUtterance(lu.join(". "));u.voice=fr;u.lang=fr.lang;u.rate=.9; // Débit modéré.
+    u.onend=u.onerror=()=>{if(voix===u){voix=null;lecteur.textContent="Écouter";}}; // Réarmer le bouton.
+    voix=u;lecteur.textContent="Arrêter";synth.speak(u); // Démarrer au clic seulement.
+  }; // Fin du lecteur.
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")stop();});window.addEventListener("pagehide",stop); // Arrêt clavier ou changement de page.
+  bloc.parentElement.addEventListener("toggle",()=>{if(!bloc.parentElement.open)stop();}); // Arrêt au repli.
+  const feuille=document.createElement("div");feuille.id="trace-t1";feuille.hidden=true; // Préparer la copie papier.
+  window.addEventListener("beforeprint",()=>{ // N’imprimer que les productions commencées.
+    if(!a.value.trim()&&!b.value.trim())return; // Aucune page vide supplémentaire.
+    feuille.textContent=["À toi de décider · Tsinghua · Une alerte utile ? · Données simulées","Sur 10 feux simulés, le drone signale 9 feux. La patrouille en signale 7.","Quel dispositif détecte le plus de feux réels ?",a.value,phase>1||b.value?"Le drone émet aussi 12 fausses alertes, la patrouille une seule. Chaque alerte mobilise une équipe.\nPeut-on affirmer que le drone allège le travail des équipes ?\n"+b.value:"",phase===3?"Autoévaluation · fait cité "+(fait.checked?"oui":"à revoir")+" · effet expliqué "+(lien.checked?"oui":"à revoir"):""].join("\n\n"); // Garder le texte intégral, sans corrigé.
+    feuille.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;color:black;background:white;font:12pt/1.4 sans-serif;display:block!important";feuille.hidden=false;document.body.append(feuille); // Rendre la trace imprimable même en mode mission.
+  }); // Fin de la préparation.
+  window.addEventListener("afterprint",()=>{feuille.remove();document.body.classList.remove("imprime-t1");}); // Restaurer la page.
+  q("#imprimer").onclick=()=>{if(!a.value.trim()){msg.textContent="Écrire une réponse avant d’imprimer.";return;}document.body.classList.add("imprime-t1");window.print();}; // Isoler cette trace.
+  if(location.hash==="#nouvelle-donnee")bloc.parentElement.open=true; // Entrée par le lien direct.
+})(); // Fin du module.
+</script>
+</details><!-- Fin du volet facultatif. -->
+<style>@media print{html body.imprime-t1>:not(#trace-t1),html body #nouvelle-donnee{display:none!important}}</style><!-- Éviter la double impression. -->
+</div><!-- Fin du transfert. --><!-- transfert t1 v1 fin -->
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p class="meta">Réponds dans les cadres avant d'ouvrir le corrigé : c'est en cherchant
   que le corrigé devient utile.</p>
@@ -4118,7 +4245,7 @@ document.addEventListener("input", ev=>{ if(ev.target.tagName==="TEXTAREA") save
 
 $("btnPrint").addEventListener("click", ()=>window.print());
 $("btnReset").addEventListener("click", ()=>{
-  if(demande("effacer-definitivement-ta-sauvegarde","Effacer définitivement ta sauvegarde locale ?")){ localStorage.removeItem(KEY); location.reload(); }
+  if(demande("effacer-definitivement-ta-sauvegarde","Effacer définitivement ta sauvegarde locale ?")){ document.dispatchEvent(new Event("effacer-transfert")); /* Effacer aussi la décision. */ localStorage.removeItem(KEY); location.reload(); }
 });
 
 /* ══════ Onglets de séance ══════ */

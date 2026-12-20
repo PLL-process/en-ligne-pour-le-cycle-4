@@ -46247,3 +46247,22 @@ reposés dans les trois ateliers) et les quatre consignes qui le nommaient (3e_C
 « à écouter ». LED reste « lède ». **Vérifié** : `controle_voix_consignes.py`, `poser.py --verifier`, `construire.py`
 (39,2 s). **Touché (n°302)** : thème 2 (5e_C4.7, 3e_C4.7, 4e_C4.1, 4e_C4.7, 3e_C4.8), `_outils/voix_consignes/dire.py`,
 ce journal.
+
+## 2026-12-20 — Thème 1 · À toi de décider, réexaminer sa première réponse (Codex, branche `fable/theme-1/defis-transfert-cycle4`)
+
+Pascal demande l’audit du thème 1 et autorise les innovations didactiques et la publication, dans le respect des règles d’or.
+Un seul composant transversal au thème, généré à partir de 37 cas distincts. Un document, une première décision écrite,
+puis une contrainte nouvelle, une justification et une autoévaluation après comparaison avec un exemple. Deux niveaux
+d’aide, effacement avec la page, trace imprimable sans corrigé. Facultatif, sans point automatique, sans allonger les
+séances obligatoires et sans modifier les QCM. Le cas du cahier est distinct des cas d’ateliers. Aucun numéro de règle pris.
+Deux figures reprises deux fois dans quatre documents ont désormais des identifiants distincts (dessins et générateurs).
+
+**Vérifié** sur le thème 1 à partir de #1374, en conservant #1375. Inventaire de 134 pages, 31 repères couverts dans les
+banques locales ou partagées, 22 QCM et 671 questions. Reprises 45/45, mode mission 91/91, Bonus 33/33. 74 parcours
+réussis dans Qt WebEngine à 390 et 1 024 px, y compris recharge, modification, effacement et contenu de la trace.
+**Limites**. Voix locale française de secours pour les nouveaux cas si disponible, enregistrement Piper encore à produire.
+Pas de validation à l’oreille, de tablette physique ni de contrôle de l’impression sur papier. Le moteur de test ancien
+signale un sélecteur CSS partagé préexistant. Les bancs du site entier et la relecture exhaustive des 671 questions
+ne sont pas revendiqués. Détails et matrice dans [l’audit](./theme-1-objets-systemes-usages-interactions/_gouvernance/audit_theme_1_2026-12-20.md).
+**Touché (n°302)**. Thème 1 uniquement (14 séquences, 2 activités, 18 ateliers, 3 cahiers, deux sources de dessins,
+`_transfert/`, `_gouvernance/`) et ce journal. Après régénération, relancer `_transfert/poser.py` du thème.
