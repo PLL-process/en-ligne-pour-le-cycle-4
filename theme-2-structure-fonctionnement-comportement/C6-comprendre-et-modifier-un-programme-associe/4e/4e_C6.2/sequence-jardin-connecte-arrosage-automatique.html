@@ -2722,7 +2722,8 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>« Acquérir », c'est capter une grandeur du monde réel. Quel composant touche la terre du pot ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Suis le schéma des chaînes fonctionnelles ci-dessus, de gauche à droite : ce qui capte → ce qui traite → ce qui affiche. Reporte chaque bloc dans la bonne case.</p></div></details>
-    <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 3/3 : tu places le capteur d'humidité (il acquiert), la carte programmable (elle traite) et l'écran LCD (il communique) dans la chaîne d'information.</div>
+<button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>Chaque fonction a son élément&nbsp;:</b>
@@ -2773,7 +2774,8 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>1023 × 100 / 1023 : simplifie avant de calculer. Et 512, c'est à peu près la moitié de 1023…</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>La formule est une proportionnalité : (valeur ÷ 1023) × 100. Pour la dernière question : le capteur ne sait QUE mesurer — tout calcul est fait par le programme (4e_C4.5 : transformation des données).</p></div></details>
-    <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 4/4 : tu donnes le pourcentage d'humidité pour les trois valeurs du capteur, et tu dis que c'est le programme de la carte qui fait la conversion.</div>
+<button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>Les trois conversions</b> — la formule&nbsp;: humidité = valeur_brute × 100 ÷ 1&nbsp;023.
@@ -2955,7 +2957,8 @@ def attendre(secondes): time.sleep(secondes)
 </div>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>On ne peut pas convertir une valeur qu'on n'a pas encore lue. Et « répéter sans fin » englobe tout ce qui doit se refaire chaque seconde.</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Ordre logique du technicien :<br>① ouvrir la répétition (<code>while True:</code>) →<br>② LIRE le capteur →<br>③ CONVERTIR la valeur →<br>④ AFFICHER le résultat →<br>⑤ ATTENDRE avant la mesure suivante. Vérifie ta prédiction dans l'éditeur avant de valider.</p></div></details>
-    <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 5/5 : les cinq blocs sont dans le bon ordre, ET ton programme, exécuté (▶) dans l'éditeur Python, affiche « Humidité du sol ».</div>
+<button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>L'ordre des cinq lignes&nbsp;:</b>
@@ -3036,7 +3039,8 @@ def attendre(secondes): time.sleep(secondes)
 </fieldset>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Un sol SEC, c'est une humidité BASSE. Basse par rapport à quoi ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Déroule la frontière À LA MAIN : humidite = 30, seuil = 30 → « 30 &lt; 30 » est FAUX → on passe dans le SINON. Le cas limite se décide toujours en revenant au BESOIN.</p></div></details>
-    <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 3/3 : tu écris la condition « humidité inférieure au seuil » et tu prévois l'état de la pompe, y compris au cas frontière (30 &lt; 30 est faux : la pompe reste à l'arrêt).</div>
+<button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>La règle complète&nbsp;:</b>
@@ -3122,7 +3126,8 @@ def attendre(secondes): time.sleep(secondes)
 </div>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Reprends ta règle de l'activité 4 : elle se traduit mot à mot. « inférieure » → quel symbole ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Trou par trou :<br>① la condition du SI est la traduction directe de « humidité inférieure au seuil » ;<br>② DANS le SI (sol sec), on démarre ;<br>③ dans le SINON (sol assez humide), on arrête. Puis exécute : pour une mesure de 12 %, quelle branche s'affiche ?</p></div></details>
-    <button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 4/4 : les trois trous du programme sont justes, tu prévois que la pompe démarre à 12 %, ET le programme complété passe l'essai dans l'éditeur.</div>
+<button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
     <p class="feedback" id="fb5" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <pre class="code">seuil = 30
@@ -3176,7 +3181,8 @@ while True:
 </fieldset>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Si le programmeur avait écrit <code>&lt;=</code> au lieu de <code>&lt;</code>, T1 et T2 passeraient quand même… et T3 ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Un banc de tests couvre chaque cas du besoin + chaque FRONTIÈRE. « Ça a marché une fois » n'est pas une preuve : trois tests verts, frontière comprise, en sont une. (Souviens-toi du lampadaire : même démarche.)</p></div></details>
-    <button class="btn check" data-check="6" type="button">✅ Vérifier l'activité 6</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 1/1, ET les trois tests du banc exécutés (▶), le cas frontière T3 compris : tu sais dire pourquoi on teste la valeur exactement égale au seuil.</div>
+<button class="btn check" data-check="6" type="button">✅ Vérifier l'activité 6</button>
     <p class="feedback" id="fb6" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>Les trois tests, avec un seuil de 30&nbsp;:</b>
@@ -3293,7 +3299,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
     </div>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Lis le <b>critère</b> de la ligne, puis cherche dans «&nbsp;Tes preuves, rappelées&nbsp;» le test ou la mesure qui vérifie <b>exactement</b> ce critère — pas un autre, et pas seulement la moitié.</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>C'est la démarche de VALIDATION&nbsp;: besoin → critère → test → verdict. <br>Pour chaque proposition du menu, pose-toi trois questions&nbsp;: Est-ce un test ou une mesure, et pas un composant ni une valeur recopiée du programme&nbsp;? Vérifie-t-il le critère de CETTE ligne&nbsp;? Le vérifie-t-il en entier (la frontière, les deux cas)&nbsp;? La sécurité électrique n'est pas négociable&nbsp;: un prototype de collège fonctionne en très basse tension, toujours.</p></div></details>
-    <button class="btn check" data-check="7" type="button">✅ Vérifier l'activité 7</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 4/4 : chaque ligne du cahier des charges reçoit sa preuve (mesure, tests T1-T2, test T3, très basse tension).</div>
+<button class="btn check" data-check="7" type="button">✅ Vérifier l'activité 7</button>
     <p class="feedback" id="fb7" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
       <p><b>Les quatre lignes sont respectées</b>, et chacune a SA preuve. Valider, c'est relier chaque ligne du cahier des charges au test qui vérifie son critère&nbsp;: besoin → critère → test → verdict.</p>
@@ -3333,7 +3340,8 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ce système économise l'eau parce que … »</li><li>« Par rapport à un arrosage à heure fixe, il … quand … »</li><li>« Sa limite : si le capteur … , alors … »</li></ul></details></label>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><div><p>Que se passe-t-il un jour de pluie avec l'arrosage à heure fixe ? Et avec le nôtre ?</p></div></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><div><p>Pense aussi aux LIMITES (usage raisonné 4e_C1.4) : un capteur peut dériver ou s'encrasser, le seuil dépend de la plante, et fabriquer le système a aussi un coût. <br>Un bon argument reconnaît les limites.</p></div></details>
-    <button class="btn check" data-check="8" type="button">✅ Vérifier l'activité 8</button>
+    <div class="critere"><b>🎯 Critère de réussite :</b> 2/2 : tu expliques que le prototype n'arrose que si le sol est sec, et tu écris au moins une phrase complète sur l'eau économisée.</div>
+<button class="btn check" data-check="8" type="button">✅ Vérifier l'activité 8</button>
     <p class="feedback" id="fb8" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary><div>
 <p><b>La réponse&nbsp;:</b> ce système n'arrose QUE si le sol est sec.
@@ -4419,6 +4427,7 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 .atelier-incruste .retenir b{color:var(--ok)}
 .atelier-incruste .piege{border-left:4px solid var(--err);padding:6px 12px;margin:10px 0;background:rgba(255,123,136,.07);border-radius:0 8px 8px 0}
 .atelier-incruste .piege b{color:#ffb0b8}
+.critere{font-size:.92em;border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(255,214,107,.06);border-radius:0 8px 8px 0}.critere b{color:var(--warn)}@media print{.critere{background:#fff!important}.critere b{color:#7a5a00}}
 .atelier-incruste .critere{border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:rgba(255,214,107,.06);border-radius:0 8px 8px 0}
 .atelier-incruste .critere b{color:var(--warn)}
 .atelier-incruste .figure{margin:12px 0}

@@ -46155,3 +46155,13 @@ Ma réponse de 14 h 12 l'avait dit absent : j'avais lu la page-pointeur de 5e_C7
 `controle_page_ouverte.mjs` (3 pages, 0 en panne), `controle_liens.py`, `audit_animations_son.py` (61 films, 0 à voiser) ;
 lecture du film dans Chromium depuis 4e_C4.7 (40,2 s, sous-titres affichés) ; planches et capture à 390 px regardées.
 **Non exécuté** : écoute des prises (à faire par Pascal). **Touché (n°302)** : thème 2 (5e_C4.7, 4e_C4.7, 3e_C4.8), ce journal.
+
+## 2026-12-20 — 4e_C6.2 : un critère de réussite par activité (Claude, branche `fable/theme-2/criteres-4e-c6-2`)
+
+Suite de l'audit du Thème 2 (décision 3, « oui » de Pascal à 14 h 14). La séquence du jardin à arrosage automatique
+n'écrivait aucun critère de réussite sous ses huit activités (le seul `.critere` de la page était celui de la piqûre de
+rappel). Chaque activité reçoit le sien, juste avant son bouton « Vérifier », avec les seuils exacts du code (`CHECKS` :
+100 % des encoches, plus l'exécution dans l'éditeur pour les activités 3, 5 et 6 — n°338). Le report LSU de la fiche
+pédagogique les reprend (`report_lsu.py`) : plus aucune ligne « voir le critère dans la séquence » dans le Thème 2.
+**Vérifié** : `tests_4e_C6.2.mjs` 75/75, `tests_regle_311_4e_C6.2.mjs` 34/34, `controle_page_ouverte.mjs` (0 en panne),
+`eleve_qui_ne_lit_pas.py` (0 validée), capture à 390 px regardée. **Touché (n°302)** : thème 2 (4e_C6.2), ce journal.
