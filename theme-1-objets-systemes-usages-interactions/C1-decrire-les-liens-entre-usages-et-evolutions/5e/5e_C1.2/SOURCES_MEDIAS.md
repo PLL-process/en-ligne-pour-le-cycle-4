@@ -173,9 +173,9 @@ levier) ; mêmes numéros pour les trois freins : ① le levier, ② ce qui tran
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/trois-freins_patins.mp4` · `.webm` | frein à patins : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (377,8 Ko) et VP9 de secours (380,7 Ko) |
-| `Films/trois-freins_disque.mp4` · `.webm` | frein à disque : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (404,9 Ko) et VP9 de secours (439,4 Ko) |
-| `Films/trois-freins_tambour.mp4` · `.webm` | frein à tambour : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (466,1 Ko) et VP9 de secours (510,1 Ko) |
+| `Films/trois-freins_patins.mp4` · `.webm` | frein à patins : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (325,8 Ko) et VP9 de secours (343,3 Ko) |
+| `Films/trois-freins_disque.mp4` · `.webm` | frein à disque : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (393,0 Ko) et VP9 de secours (424,2 Ko) |
+| `Films/trois-freins_tambour.mp4` · `.webm` | frein à tambour : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (530,3 Ko) et VP9 de secours (529,3 Ko) |
 | `Images/trois-freins_patins_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 82,2 Ko : son affiche |
 | `Images/trois-freins_disque_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 79,5 Ko : son affiche |
 | `Images/trois-freins_tambour_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 80,5 Ko : son affiche |

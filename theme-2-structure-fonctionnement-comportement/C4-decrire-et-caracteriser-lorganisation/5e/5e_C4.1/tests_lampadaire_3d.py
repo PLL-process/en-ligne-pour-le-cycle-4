@@ -70,13 +70,13 @@ if presents:
                             str(chemin)], capture_output=True, text=True)
         flux = json.loads(r.stdout or "{}").get("streams", [])
         v = [s for s in flux if s.get("codec_type") == "video"]
-        t("%s : %s, 960 × 676, 24 images/s, 192 images (8 s), sans son" % (chemin.suffix, codec),
+        t("%s : %s, 960 × 676, 24 images/s, 248 images (10,3 s), sans son" % (chemin.suffix, codec),
           len(flux) == 1 and v and v[0]["codec_name"] == codec and (v[0]["width"], v[0]["height"]) == (960, 676)
-          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "192",
+          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "248",
           str(flux))
     with tempfile.TemporaryDirectory() as tmp:
         fin = pathlib.Path(tmp) / "fin.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,191)", "-frames:v", "1", str(fin)])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,247)", "-frames:v", "1", str(fin)])
         ecart = 255.0
         if fin.exists():
             a, b = Image.open(fin).convert("RGB"), Image.open(JPG).convert("RGB")
@@ -142,7 +142,7 @@ t("sous-titres WebVTT français posés sur le film (le fichier, ou sa copie exac
   and all("audio" in subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
           str(ICI / "Films" / ("lampadaire_3d_narre." + e))], capture_output=True, text=True).stdout for e in ("mp4", "webm")))
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film de 21 secondes[^"]{200,}"', v) and not re.search(r"capte|stocke|convertit|transforme|alimente|acqu|traite", v, re.I), v[:200])
+  re.search(r'aria-label="Film de 28 secondes[^"]{200,}"', v) and not re.search(r"capte|stocke|convertit|transforme|alimente|acqu|traite", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('l3dFilm'), b = document.getElementById('l3dJouer');
@@ -174,10 +174,10 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#lampadaire-3d").scroll_into_view_if_needed()
     pg.click("#l3dJouer")
-    pg.wait_for_timeout(22300)
+    pg.wait_for_timeout(28800)
     e = pg.evaluate(ETAT)
-    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (21,5 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 21.5) < 0.3 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (27,9 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 27.9) < 0.3 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 est demandé", set(films(demandes)) == {"lampadaire_3d_narre.mp4"}, str(films(demandes)))
     pg.click("#l3dJouer")
     pg.wait_for_timeout(700)

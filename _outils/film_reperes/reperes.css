@@ -1,0 +1,13 @@
+/* Les numéros d'un film se touchent (clé de voûte n°392) — source unique : _outils/film_reperes/ */
+.fr-cadre{position:relative}
+.fr-reperes{position:absolute;inset:0;pointer-events:none;display:none}
+.fr-cadre.fr-arret>.fr-reperes{display:block}
+.fr-rep{position:absolute;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;
+  background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.fr-rep:hover,.fr-rep:focus-visible,.fr-rep[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.fr-bulle{position:absolute;margin:0;max-width:calc(100% - 8px);background:var(--panel,#0d2347);color:var(--text,#e4eaf5);
+  border:2px solid var(--hl,#61dafb);border-radius:10px;padding:6px 10px;font-size:1rem;line-height:1.3;pointer-events:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center}
+.fr-bulle[hidden],.fr-aide[hidden]{display:none}
+.fr-aide{margin:6px 0 0;font-size:.92em;color:var(--sub,#9bbefc)}
+@media print{.fr-reperes,.fr-aide{display:none!important}}

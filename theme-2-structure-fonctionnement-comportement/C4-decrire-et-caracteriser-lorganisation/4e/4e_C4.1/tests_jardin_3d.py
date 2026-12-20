@@ -71,13 +71,13 @@ if presents:
                             str(chemin)], capture_output=True, text=True)
         flux = json.loads(r.stdout or "{}").get("streams", [])
         v = [s for s in flux if s.get("codec_type") == "video"]
-        t("%s : %s, 960 × 676, 24 images/s, 192 images (8 s), sans son" % (chemin.suffix, codec),
+        t("%s : %s, 960 × 676, 24 images/s, 248 images (10,3 s), sans son" % (chemin.suffix, codec),
           len(flux) == 1 and v and v[0]["codec_name"] == codec and (v[0]["width"], v[0]["height"]) == (960, 676)
-          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "192",
+          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "248",
           str(flux))
     with tempfile.TemporaryDirectory() as tmp:
         fin = pathlib.Path(tmp) / "fin.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,191)", "-frames:v", "1", str(fin)])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,247)", "-frames:v", "1", str(fin)])
         ecart = 255.0
         if fin.exists():
             a, b = Image.open(fin).convert("RGB"), Image.open(JPG).convert("RGB")
@@ -135,7 +135,7 @@ t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
   re.search(r'<source src="Films/jardin_3d\.mp4" type="video/mp4">\s*<source src="Films/jardin_3d\.webm" '
             r'type="video/webm">', bloc) and MP4.exists() and WEBM.exists())
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film muet de 8 secondes[^"]{200,}"', v) and not re.search(r"\bcapte\b|stock|convert|transform|aliment|acqui|trait|distribu|communiqu|cinétique", v, re.I), v[:200])
+  re.search(r'aria-label="Film muet de 10 secondes[^"]{200,}"', v) and not re.search(r"\bcapte\b|stock|convert|transform|aliment|acqui|trait|distribu|communiqu|cinétique", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('j3dFilm'), b = document.getElementById('j3dJouer');
@@ -167,10 +167,10 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#jardin-3d").scroll_into_view_if_needed()
     pg.click("#j3dJouer")
-    pg.wait_for_timeout(8800)
+    pg.wait_for_timeout(11300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (8 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 8.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (10,3 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 10.33) < 0.2 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 est demandé", set(films(demandes)) == {"jardin_3d.mp4"}, str(films(demandes)))
     pg.click("#j3dFilm")
     pg.wait_for_timeout(700)

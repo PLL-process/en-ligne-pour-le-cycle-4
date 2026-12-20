@@ -5,7 +5,7 @@
     python3 tests_trois_freins_3d.py
 
 Ce qu'il vérifie : les douze fichiers (trois films en .mp4 et .webm, trois affiches, trois images d'impression), leur
-forme et leur poids ; que chaque film fait 4,5 s, 960 × 676, 24 images/s, sans son ; que sa dernière image est son
+forme et leur poids ; que chaque film fait 5,75 s, 960 × 676, 24 images/s, sans son ; que sa dernière image est son
 affiche (règle d'or n°176) ; les scripts de fabrication ; dans la page : le bloc posé après les trois vidéos et avant la
 manipulation, les blocs « ressource » intacts, le lecteur (muet, sans boucle, sans lecture automatique,
 `preload="none"`), les adresses écrites en entier, la légende aux mêmes numéros que les pastilles ; dans Chromium : rien
@@ -77,11 +77,11 @@ for f in FREINS:
         flux = sonder(chemin)
         v = [s for s in flux if s.get("codec_type") == "video"]
         ok = (len(flux) == 1 and v and v[0]["codec_name"] == codec and (v[0]["width"], v[0]["height"]) == (960, 676)
-              and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "108")
-        t("%s %s : %s, 960 × 676, 24 images/s, 108 images (4,5 s), sans son" % (f, chemin.suffix, codec), ok, str(flux))
+              and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "138")
+        t("%s %s : %s, 960 × 676, 24 images/s, 138 images (5,75 s), sans son" % (f, chemin.suffix, codec), ok, str(flux))
     with tempfile.TemporaryDirectory() as tmp:
         fin = pathlib.Path(tmp) / "fin.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vf", "select=eq(n\\,107)", "-frames:v", "1",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-vf", "select=eq(n\\,137)", "-frames:v", "1",
                         str(fin)], check=False)
         ecart = 255.0
         if fin.exists():
@@ -190,10 +190,10 @@ with sync_playwright() as p:
       and "disque" in e["nom"].lower() and "étrier" in e["coupe"], str(e))
     t("changer de frein ne demande aucun film", not films(demandes), str(films(demandes)))
     pg.click("#f3dJouer")
-    pg.wait_for_timeout(5600)
+    pg.wait_for_timeout(7200)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (4,5 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 4.5) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (5,75 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 5.75) < 0.2 and e["bouton"].startswith("↻"), str(e))
     t("seul le film choisi est demandé (le .mp4)", set(films(demandes)) == {"trois-freins_disque.mp4"}, str(films(demandes)))
     pg.click("#f3dFilm")
     pg.wait_for_timeout(700)

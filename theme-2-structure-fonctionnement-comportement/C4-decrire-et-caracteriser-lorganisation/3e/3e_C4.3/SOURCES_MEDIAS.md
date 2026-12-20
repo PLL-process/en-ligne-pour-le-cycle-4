@@ -64,7 +64,7 @@ photo** : le vent, la pluie, le son et les ondes radio sont dessinés, le temps 
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/station-alerte_3d.mp4` · `.webm` | film muet de 7 s, 960 × 676, 24 images/s : la station entière, puis, dans un rond, le coffret ouvert ; H.264 (472,2 Ko) et VP9 de secours (513,3 Ko) |
+| `Films/station-alerte_3d.mp4` · `.webm` | film muet de 9 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s : la station entière, puis, dans un rond, le coffret ouvert ; H.264 (581,4 Ko) et VP9 de secours (492,7 Ko) |
 | `Images/station-alerte_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 86,8 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
 
 - **À l'écran** : activité 1, entre le schéma annoté et la figure à manipuler. L'élève lance le film ; il se joue une fois

@@ -108,7 +108,7 @@ secondes ; la page l'écrit.
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/lampadaire_3d.mp4` · `.webm` | film muet de 8 s, 960 × 676, 24 images/s : le lampadaire entier, du jour à la nuit, puis, dans un rond, le coffret ouvert ; H.264 (363,6 Ko) et VP9 de secours (333,7 Ko) |
+| `Films/lampadaire_3d.mp4` · `.webm` | film muet de 10,3 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s : le lampadaire entier, du jour à la nuit, puis, dans un rond, le coffret ouvert ; H.264 (386,8 Ko) et VP9 de secours (331,1 Ko) |
 | `Images/lampadaire_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 76,5 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
 
 - **À l'écran** : activité 1, entre le schéma annoté et la figure à manipuler. L'élève lance le film ; il se joue une fois
@@ -157,5 +157,5 @@ Inc. ». Le SVG d'avant est archivé dans `_archive-anciennes-versions/C4-decrir
 
 | Fichier | Ce qu'il montre | Provenance | Droits |
 |---|---|---|---|
-| `Films/lampadaire_3d_narre.mp4` · `.webm` · `.fr.vtt` | Le film « du jour à la nuit » (le rendu Blender de `lampadaire_3d`, de 8 s, ralenti ×2 par ffmpeg avec interpolation de mouvement, dernière image tenue), 21,5 s, avec la voix des quatre temps et ses sous-titres | Image : modèle et rendu Blender originaux de ce dépôt (`_generation/film_lampadaire/`). Voix : Piper « fr_FR-siwis-medium », générateur `_generation/voix_film_lampadaire/`, phrases posées sur le film par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **à écouter par Pascal** avant d'être dites validées. |
+| `Films/lampadaire_3d_narre.mp4` · `.webm` · `.fr.vtt` | Le film « du jour à la nuit » (le rendu Blender de `lampadaire_3d`, de 8 s, ralenti ×2 par ffmpeg avec interpolation de mouvement, dernière image tenue), 21,5 s, puis ralenti encore ×1,3 le 20/12/2026 (27,9 s), avec la voix des quatre temps et ses sous-titres | Image : modèle et rendu Blender originaux de ce dépôt (`_generation/film_lampadaire/`). Voix : Piper « fr_FR-siwis-medium », générateur `_generation/voix_film_lampadaire/`, phrases posées sur le film par ffmpeg | Image CC0 de ce dépôt ; voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **à écouter par Pascal** avant d'être dites validées. |
 | `Audio/film_lampadaire_phrase1…4` | Les quatre phrases du film, une par temps (secours et réécoute) | Idem | Idem |

@@ -161,9 +161,9 @@ les 24 heures de la pesée passent en quelques secondes. La page l'écrit sous c
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/trois-principes_p1_lumiere.mp4` · `.webm` | P1, étape 2 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (297,4 Ko) et VP9 de secours (271,8 Ko) |
-| `Films/trois-principes_p2_pesee.mp4` · `.webm` | P2, étape 5 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (372,5 Ko) et VP9 de secours (322,9 Ko) |
-| `Films/trois-principes_p3_rayonnement.mp4` · `.webm` | P3, étape 8 : film muet de 4,5 s, 960 × 676, 24 images/s ; H.264 (279,6 Ko) et VP9 de secours (220,0 Ko) |
+| `Films/trois-principes_p1_lumiere.mp4` · `.webm` | P1, étape 2 : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (297,9 Ko) et VP9 de secours (258,8 Ko) |
+| `Films/trois-principes_p2_pesee.mp4` · `.webm` | P2, étape 5 : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (289,7 Ko) et VP9 de secours (238,7 Ko) |
+| `Films/trois-principes_p3_rayonnement.mp4` · `.webm` | P3, étape 8 : film muet de 5,75 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s ; H.264 (178,2 Ko) et VP9 de secours (153,6 Ko) |
 | `Images/trois-principes_p1_lumiere_3d.jpg` | la dernière image du film (l'image complète), JPEG, 57,0 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
 | `Images/trois-principes_p2_pesee_3d.jpg` | la dernière image du film (l'image complète), JPEG, 64,1 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
 | `Images/trois-principes_p3_rayonnement_3d.jpg` | la dernière image du film (l'image complète), JPEG, 61,1 Ko : son affiche, et ce qui reste sous « mouvement réduit » |

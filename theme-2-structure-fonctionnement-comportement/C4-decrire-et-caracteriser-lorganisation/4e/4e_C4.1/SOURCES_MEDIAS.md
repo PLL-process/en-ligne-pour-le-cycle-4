@@ -89,7 +89,7 @@ pour les trois bacs (la « vanne commune » du schéma) ; la page l'écrit.
 
 | Fichier | Ce que c'est |
 |---|---|
-| `Films/jardin_3d.mp4` · `.webm` | film muet de 8 s, 960 × 676, 24 images/s : le jardin entier, les capteurs qui mesurent, le Wi-Fi, l'arrosage, puis, dans un rond, le boîtier ouvert ; H.264 (450,4 Ko) et VP9 de secours (422,6 Ko) |
+| `Films/jardin_3d.mp4` · `.webm` | film muet de 10,3 s (ralenti ×1,3 le 20/12/2026), 960 × 676, 24 images/s : le jardin entier, les capteurs qui mesurent, le Wi-Fi, l'arrosage, puis, dans un rond, le boîtier ouvert ; H.264 (508,2 Ko) et VP9 de secours (428,3 Ko) |
 | `Images/jardin_3d.jpg` | la dernière image du film (l'image complète, n°176), JPEG, 78,7 Ko : son affiche, et ce qui reste sous « mouvement réduit » |
 
 - **À l'écran** : activité 1, après la fiche de l'activité et avant sa consigne. L'élève lance le film ; il se joue une

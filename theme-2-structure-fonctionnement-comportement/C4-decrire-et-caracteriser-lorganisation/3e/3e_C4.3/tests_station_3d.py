@@ -69,13 +69,13 @@ if presents:
                             str(chemin)], capture_output=True, text=True)
         flux = json.loads(r.stdout or "{}").get("streams", [])
         v = [s for s in flux if s.get("codec_type") == "video"]
-        t("%s : %s, 960 × 676, 24 images/s, 168 images (7 s), sans son" % (chemin.suffix, codec),
+        t("%s : %s, 960 × 676, 24 images/s, 216 images (9 s), sans son" % (chemin.suffix, codec),
           len(flux) == 1 and v and v[0]["codec_name"] == codec and (v[0]["width"], v[0]["height"]) == (960, 676)
-          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "168",
+          and v[0]["pix_fmt"] == "yuv420p" and v[0]["r_frame_rate"] == "24/1" and v[0].get("nb_read_frames") == "216",
           str(flux))
     with tempfile.TemporaryDirectory() as tmp:
         fin = pathlib.Path(tmp) / "fin.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,167)", "-frames:v", "1", str(fin)])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(MP4), "-vf", "select=eq(n\\,215)", "-frames:v", "1", str(fin)])
         ecart = 255.0
         if fin.exists():
             a, b = Image.open(fin).convert("RGB"), Image.open(JPG).convert("RGB")
@@ -127,7 +127,7 @@ t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
   re.search(r'<source src="Films/station-alerte_3d\.mp4" type="video/mp4">\s*<source src="Films/station-alerte_3d\.webm" '
             r'type="video/webm">', bloc) and MP4.exists() and WEBM.exists())
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film muet de 7 secondes[^"]{200,}"', v) and not re.search(r"acqu|trait|communiqu|aliment", v, re.I), v[:200])
+  re.search(r'aria-label="Film muet de 9 secondes[^"]{200,}"', v) and not re.search(r"acqu|trait|communiqu|aliment", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('s3dFilm'), b = document.getElementById('s3dJouer');
@@ -159,10 +159,10 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#station-3d").scroll_into_view_if_needed()
     pg.click("#s3dJouer")
-    pg.wait_for_timeout(7800)
+    pg.wait_for_timeout(9800)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (7 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 7.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (9 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 9.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 est demandé", set(films(demandes)) == {"station-alerte_3d.mp4"}, str(films(demandes)))
     pg.click("#s3dFilm")
     pg.wait_for_timeout(700)
