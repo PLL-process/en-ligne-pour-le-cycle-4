@@ -681,8 +681,20 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
         _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
         _mod_hl = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(_mod_hl)
         page = _mod_hl.poser(page, _mod_hl.racine_de(D / s["fichier_sortie"]))
-    page = FILM_PIECES.poser_texte(page, sortie)   # le film « pièce par pièce » de l'objet 3D (chantier « animations uniformes »)
+    # le film « pièce par pièce » de l'objet 3D (chantier « animations uniformes ») : `Films/` se cherche à côté de la page
+    # du dépôt, pas de `--sortie` — `verif_chaine.py` engendre dans un dossier temporaire et compare octet par octet
+    # (audit du 20/12/2026 : le TP de 4e perdait son film dans le témoin)
+    page = FILM_PIECES.poser_texte(page, D / s["fichier_sortie"])
     page = FILM_REPERES.poser_texte(page)   # les numéros de l'objet 3D se touchent (n°392), en dernier : avant </body>
+    # la voix des consignes (n°379, #1373 du 20/12/2026), source unique `_outils/voix_consignes/` : sans elle, une
+    # régénération effaçait les boutons 🔊 et le lecteur (audit du 20/12/2026 : 28 fichiers de dérive)
+    _vx = pathlib.Path(__file__).resolve().parents[4] / "_outils" / "voix_consignes" / "poser.py"
+    if _vx.exists():
+        _spec_vx = _iu.spec_from_file_location("voix_poser", _vx)
+        _mod_vx = _iu.module_from_spec(_spec_vx); _spec_vx.loader.exec_module(_mod_vx)
+        # les fichiers `voix/` se cherchent à côté de la page du dépôt, pas de `--sortie` (verif_chaine.py engendre dans
+        # un dossier temporaire et compare octet par octet)
+        page, _ = _mod_vx.poser(page, str(D / s["fichier_sortie"]))
     sortie.write_text(page, encoding="utf-8")
     n_etapes = sum(len(p.get("etapes", [])) for p in paliers)
     print("TP écrit : %s (%d paliers, %d étapes, %d o)"
