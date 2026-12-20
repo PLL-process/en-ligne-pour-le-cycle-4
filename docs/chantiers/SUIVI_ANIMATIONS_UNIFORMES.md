@@ -32,11 +32,23 @@ touchables — #1348, #1351, #1352).
 | Vague | Quoi | Pages | État |
 |---|---|---|---|
 | 0 | Pilote lampadaire | 5e_C4.1 | ✔ (#1348, #1351, #1352) |
-| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1, 4e_C6.1 | à faire |
-| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | à faire |
-| 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | à faire |
+| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix à écouter |
+| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix à écouter |
+| 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | en cours — d'abord corrigé : l'arrêt au premier contact (#1356) |
 | 4 | Trois principes : voix + 3 films Manim | 5e_C1.1 | à faire |
 | 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | à faire |
 | 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | à faire |
 
 Chaque prise de voix neuve reste « à écouter » jusqu'à l'écoute de Pascal (skill `voix-consignes`).
+
+## Recette d'une vague « film » (éprouvée sur le jardin et la station)
+
+1. Quatre phrases dans `<lot>/_generation/voix_film_<objet>/` (`animation.json`, `voix.json` copié d'un film voisin),
+   sans verbe de fonction quand le film précède des questions sur les fonctions ; `voix.py` (Piper).
+2. Film 3D narré : le rendu Blender d'origine (avant #1348) ralenti ×3,5 à ×3,8 avec `minterpolate`, les deux dernières
+   images remplacées par la dernière image d'origine tenue ≈ 2 s (n°176, écart < 4) ; phrases posées par `adelay`.
+3. Film 2D : un script Manim dans `<lot>/_generation/film_<objet>_2d/` sur la planche du lampadaire, rendu
+   `-r 1440,1014 --fps 30`, mêmes instants de voix ; affiche = dernière image ; repères par `detecter.py` + planche.
+4. Page : lecteur `controls` (le film parle), sources `_narre`, piste `.vtt` écrite dans la page, « ▶ Lancer avec le son
+   (N secondes) », volet « 🎬 Le même film en 2D » sous la légende ; `film_reperes/poser.py` ; bancs mis à jour.
+5. `SOURCES_MEDIAS.md`, `audit_animations_son.py` (le film source passe dans les « muets voulus »), journal.
