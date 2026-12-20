@@ -46032,3 +46032,22 @@ les noms du disque ; l'arrêt au premier contact tombe à 4,375 s ; images des f
 thème 1 (5e_C1.2) ; toutes les pages à film ou objet 3D (bloc `film-reperes` reposé, `reperes.js`) et le générateur de
 l'atelier CAO (page régénérée identique au bloc près) ; `_outils/film_narre/`, `_outils/film_reperes/`,
 `_outils/audit_animations_son.py` ; le suivi du chantier ; ce journal.
+
+## 2026-12-20 — Animations uniformes, vague 4 : les trois appareils de Chengdu parlent (Claude, branche `fable/animations-uniformes-vague4`)
+
+Suite du chantier (`docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`), en autonomie (Pascal, 10 h 16).
+
+**Fait.** 5e_C1.1 : les trois films des appareils (lumière, pesée, rayonnement) parlent — rendu d'origine ralenti ×3,4,
+dernière image d'origine tenue, 16,5 s, trois phrases par appareil (`_generation/voix_film_<appareil>/`), sous-titres
+écrits dans la page. À l'étape (2, 5, 8), le film se joue **sans le son** sous la voix de l'étape ; un bouton « 🔊 Revoir
+le film avec le son » arrête la voix de l'étape et relance le film avec la sienne ; ouvrir le son par les commandes du
+film fait de même (une seule voix à la fois : décision 2 du suivi). *Décision prise sur la carte blanche du 05/12/2026* :
+pas de film Manim pour ces trois appareils — leur version 2D est déjà là, le schéma animé du même cadre ; la vague 6 lui
+donne l'esthétique commune. Corrigé en passant : `tests_animation_trois_principes.py` attendait encore un film de 4,5 s
+(faux depuis #1348).
+
+**Vérifié** : `tests_animation_trois_principes.py` 72/72, `tests_5e_C1.1_chengdu.py` 44/44 ; dans Chromium à 390 px,
+étape 5 : film muet qui joue, piste présente ; « Revoir avec le son » : film non muet qui joue ; contrôles verts
+(`controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`,
+`controle_mode_mission.py`). **Touché (n°302)** : thème 1 (5e_C1.1) ; `_outils/audit_animations_son.py` ; le suivi ;
+ce journal.

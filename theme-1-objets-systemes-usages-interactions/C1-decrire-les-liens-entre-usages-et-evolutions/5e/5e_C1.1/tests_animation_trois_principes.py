@@ -310,14 +310,14 @@ with sync_playwright() as p:
         e = pg.evaluate(ETAT_3D)
         t("3D, étape %d : le film %s à la place du dessin, son affiche, sa description, %d repères en légende, la note"
           % (n, nom, pastilles),
-          e["film"] and e["source"] == "Films/trois-principes_%s.mp4" % nom and e["affiche"] == "Images/trois-principes_%s_3d.jpg" % nom
+          e["film"] and e["source"] == "Films/trois-principes_%s_narre.mp4" % nom and e["affiche"] == "Images/trois-principes_%s_3d.jpg" % nom
           and e["description"] > 80 and len(e["legende"]) == pastilles and e["legendeVisible"] and len(e["note"]) > 20
           and e["dessinCache"] == "true" and e["bouton"] == "✏️ Voir le schéma", str(e))
         t("3D, étape %d : le film se joue (sans mouvement réduit)" % n, e["temps"] > 0 or not e["enPause"], str(e["temps"]))
     pg.evaluate(ALLER, 2)
-    pg.wait_for_timeout(5400)
+    pg.wait_for_timeout(17400)
     e = pg.evaluate("(() => { const v = document.getElementById('tpa3dFilm'); return [v.ended, v.loop, v.duration]; })()")
-    t("3D : le film ne tourne pas en boucle, il s'arrête sur sa dernière image (4,5 s)", e[0] and not e[1] and abs(e[2] - 4.5) < 0.2, str(e))
+    t("3D : le film ne tourne pas en boucle, il s'arrête sur sa dernière image (16,5 s : le film qui parle, joué muet à l'étape)", e[0] and not e[1] and abs(e[2] - 16.54) < 0.3, str(e))
     pg.click("#tpa3dBouton")
     e = pg.evaluate(ETAT_3D)
     t("3D : « Voir le schéma » rend le dessin, le bouton propose de revoir l'appareil en 3D",

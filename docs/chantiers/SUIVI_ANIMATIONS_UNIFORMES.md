@@ -24,6 +24,7 @@ touchables — #1348, #1351, #1352).
    l'étape pendant le film (une seule voix à la fois) ; le texte de l'étape reste affiché.
 3. **Objets 3D** : « refaire en Manim » = un **film 2D court, narré**, « pièce par pièce », posé dans le volet de
    l'objet, à côté de la vue qu'on fait tourner (la vue reste : on ne la remplace pas).
+4bis. **Trois principes (5e_C1.1)** : leur version 2D existe déjà — le schéma animé du lecteur pas à pas, dans le même cadre ; pas de film Manim en double (vague 6 lui donne l'esthétique commune).
 4. **Animations pas à pas** : l'esthétique commune passe par une feuille commune du lecteur
    (`_outils/lecteur_pas_a_pas/lecteur.css`) quand c'est possible, sinon page par page ; les voix restent.
 
@@ -35,7 +36,7 @@ touchables — #1348, #1351, #1352).
 | 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (#1354) — voix à écouter |
 | 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix à écouter |
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | ✔ (branche `fable/animations-uniformes-vague3`) |
-| 4 | Trois principes : voix + 3 films Manim | 5e_C1.1 | à faire |
+| 4 | Trois principes : voix (3 films narrés) ; leur 2D est le schéma animé du lecteur, restylé en vague 6 | 5e_C1.1 | ✔ (branche `fable/animations-uniformes-vague4`) |
 | 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | à faire |
 | 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | à faire |
 
