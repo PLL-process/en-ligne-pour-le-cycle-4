@@ -55,12 +55,12 @@ t("un seul bloc #station-3d", html.count('id="station-3d"') == 1 and debut > 0)
 t("posé après le relevé des symptômes et avant la figure à manipuler",
   html.find('data="Images/station_en_panne_symptomes.svg"') < debut < html.find('id="a1-figure-station"'))
 v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : muet, playsinline, preload=\"none\", l'affiche de 3e_C4.3 ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="%sImages/station-alerte_3d.jpg"' % R))
+t("le lecteur : controls, playsinline, preload=\"none\", l'affiche de 3e_C4.3 ; ni muet, ni autoplay, ni loop (le film parle)",
+  " muted" not in v and all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="%sImages/station-alerte_3d.jpg"' % R))
   and "autoplay" not in bloc and " loop" not in bloc, v)
 sources = re.findall(r'<source src="([^"]+)" type="video/(mp4|webm)">', bloc)
 t("deux sources, .mp4 puis .webm, vers les fichiers de 3e_C4.3, qui existent",
-  [s for s, _ in sources] == [R + "Films/station-alerte_3d.mp4", R + "Films/station-alerte_3d.webm"]
+  [s for s, _ in sources][:2] == [R + "Films/station-alerte_3d_narre.mp4", R + "Films/station-alerte_3d_narre.webm"]
   and all((ICI / s).resolve().exists() for s, _ in sources), str(sources))
 legende = re.findall(r'<li value="(\d+)">([^<]+)</li>', bloc)
 t("la légende est celle de 3e_C4.3, numéro pour numéro et mot pour mot (n°348)",
@@ -69,7 +69,7 @@ texte = H.unescape(re.sub(r"<[^>]+>", " ", bloc))
 t("le texte dit : avant le cyclone, quand tout marche ; et il fait comparer avec le relevé",
   "avant le cyclone, quand tout marche" in texte and "Compare" in texte and "relevé" in texte, texte[:300])
 t("le film est décrit (aria-label), et le texte ne dit pas quelle pièce est en panne",
-  re.search(r'aria-label="Film muet de 9 secondes[^"]{200,}"', v)
+  re.search(r'aria-label="Film de 28 secondes[^"]{200,}"', v)
   and not re.search(r"en panne|cass|coupé|fondu|grill", texte, re.I), texte[:300])
 
 # 2 · dans Chromium
@@ -91,7 +91,7 @@ def ouvrir(b, largeur=390, calme=False):
 
 
 def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u]
+    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
 
 
 with sync_playwright() as p:
@@ -102,13 +102,13 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#station-3d").scroll_into_view_if_needed()
     pg.click("#s3dJouer")
-    pg.wait_for_timeout(9800)
+    pg.wait_for_timeout(29300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (9 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 9.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (28,3 s ; chantier « animations uniformes », 20/12/2026)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 28.29) < 0.3 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 est demandé, celui de 3e_C4.3",
-      [u for u in demandes if "/Films/" in u] and all("/3e_C4.3/Films/station-alerte_3d.mp4" in u
-                                                      for u in demandes if "/Films/" in u), str(films(demandes)))
+      [u for u in demandes if "/Films/" in u] and all("/3e_C4.3/Films/station-alerte_3d_narre.mp4" in u
+                                                      for u in demandes if "/Films/" in u and not u.endswith(".vtt")), str(films(demandes)))
     copie = pg.evaluate("""() => { const d = document.querySelector('#act1 details.epingle');
       if (!d) return -1; d.open = true; return d.querySelectorAll('video, #station-3d, .s3d').length }""")
     t("l'épinglé du contexte (n°375) ne copie pas le film", copie <= 0, str(copie))

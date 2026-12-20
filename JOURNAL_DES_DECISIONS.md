@@ -45971,6 +45971,26 @@ source `jardin_3d` rejoint les « muets voulus » de `audit_animations_son.py` (
 2D regardées. **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (4e_C4.1) ;
 `_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; ce journal (le suivi du chantier se met à jour dans une PR transversale).
 
+## 2026-12-20 — Animations uniformes, vague 2 : la station 3e parle, et a son film en 2D (Claude, branche `fable/theme-2/station-films-narres`)
+
+Suite du chantier « uniformiser toutes les animations » (`docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`).
+
+**Fait.** (1) Le film en 3D de la station, muet, devient `3e_C4.3/Films/station-alerte_3d_narre.mp4` et `.webm`
+(28,3 s) : le rendu Blender d'origine ralenti ×3,8 avec interpolation, dernière image d'origine tenue (écart à
+l'affiche 3,9), quatre phrases Piper (`3e_C4.3/_generation/voix_film_station/`), sous-titres `.fr.vtt` et piste écrite
+dans la page, lecteur avec ses commandes, « ▶ Lancer avec le son (28 secondes) » ; dans 3e_C4.3 et dans 3e_C5.1 (qui
+montre le même film, « avant le cyclone, quand tout marche »). Les phrases décrivent sans nommer de fonction
+(ni « acquérir », ni « traiter », ni « communiquer », ni « alimenter ») et sans dire de panne. (2) Le même film en 2D
+(Manim, `3e_C4.3/_generation/film_station_2d/station_manim.py`, fond d'orage, bandeau, pastilles ; sans 8 ni 10 comme
+le film en 3D), dans un volet sous la légende des deux pages, mêmes voix et sous-titres, 16 numéros touchables. Le film
+source `station-alerte_3d` rejoint les « muets voulus » (plus montré). Les prises sont « à écouter ».
+
+**Vérifié** : `tests_station_3d.py` 29/29 et `tests_station_3d_sos.py` 18/18 (bancs mis à jour : lecteur qui parle,
+film narré, 28,3 s) ; `controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`,
+`audit_animations_son.py`, `controle_mode_mission.py` verts ; à 390 px en toucher, les 16 numéros du film 2D donnent leur
+nom dans les deux pages ; images du film 2D regardées. **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** :
+thème 2 (3e_C4.3, 3e_C5.1) ; `_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; ce journal.
+
 ## 2026-12-20 — Trois freins 5e_C1.2 : « Arrêt au premier contact » recalé sur les films ralentis (Claude, branche `fable/theme-1/freins-films-narres`)
 
 Trouvé en préparant la vague 3 du chantier « animations uniformes » : depuis le ralenti ×1,3 de tous les films (#1348),

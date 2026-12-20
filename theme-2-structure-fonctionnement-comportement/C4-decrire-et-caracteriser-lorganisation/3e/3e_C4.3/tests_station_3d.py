@@ -120,14 +120,14 @@ t("un seul bloc #station-3d", html.count('id="station-3d"') == 1 and debut > 0)
 t("posé après le schéma annoté et avant la figure à manipuler",
   html.find('data="Images/station_alerte_annotee.svg"') < debut < html.find('id="a1-figure-station"'))
 v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : muet, playsinline, preload=\"none\", une affiche ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="Images/station-alerte_3d.jpg"'))
+t("le lecteur : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (le film parle)",
+  " muted" not in v and all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/station-alerte_3d.jpg"'))
   and "autoplay" not in bloc and " loop" not in bloc, v)
 t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
-  re.search(r'<source src="Films/station-alerte_3d\.mp4" type="video/mp4">\s*<source src="Films/station-alerte_3d\.webm" '
-            r'type="video/webm">', bloc) and MP4.exists() and WEBM.exists())
+  re.search(r'<source src="Films/station-alerte_3d_narre\.mp4" type="video/mp4">\s*<source src="Films/station-alerte_3d_narre\.webm" '
+            r'type="video/webm">', bloc) and (ICI / "Films" / "station-alerte_3d_narre.mp4").exists() and (ICI / "Films" / "station-alerte_3d_narre.webm").exists())
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film muet de 9 secondes[^"]{200,}"', v) and not re.search(r"acqu|trait|communiqu|aliment", v, re.I), v[:200])
+  re.search(r'aria-label="Film de 28 secondes[^"]{200,}"', v) and not re.search(r"acqu|trait|communiqu|aliment", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('s3dFilm'), b = document.getElementById('s3dJouer');
@@ -148,7 +148,7 @@ def ouvrir(b, largeur=390, calme=False):
 
 
 def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u]
+    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
 
 
 with sync_playwright() as p:
@@ -159,15 +159,15 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#station-3d").scroll_into_view_if_needed()
     pg.click("#s3dJouer")
-    pg.wait_for_timeout(9800)
+    pg.wait_for_timeout(29300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (9 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 9.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
-    t("seul le .mp4 est demandé", set(films(demandes)) == {"station-alerte_3d.mp4"}, str(films(demandes)))
-    pg.click("#s3dFilm")
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (28,3 s ; chantier « animations uniformes », 20/12/2026)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 28.29) < 0.3 and e["bouton"].startswith("↻"), str(e))
+    t("seul le .mp4 est demandé", set(films(demandes)) == {"station-alerte_3d_narre.mp4"}, str(films(demandes)))
+    pg.click("#s3dJouer")
     pg.wait_for_timeout(700)
     e = pg.evaluate(ETAT)
-    t("un geste sur le film le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
+    t("« Revoir le film » le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
     t("aucune ressource distante, aucune erreur JavaScript",
       not [u for u in demandes if u.startswith(("http://", "https://"))] and not erreurs, str(erreurs)[:300])
     ctx.close()
