@@ -38,7 +38,9 @@ MARQUEUR = "VOIX-AU-GESTE"
 # (11/12/2026 + 18/12/2026, suite 8). Ce qui n'y figure pas reste compté comme film sans son.
 MUETS_VOULUS = (
     ("5e_C1.1/Films/trois-principes_", "joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait"),
-    ("5e_C1.2/Films/trois-freins_", "document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177)"),
+    ("5e_C1.2/Films/trois-freins_patins.", "film source, plus montré : la page montre `trois-freins_patins_narre` (20/12/2026)"),
+    ("5e_C1.2/Films/trois-freins_disque.", "film source, plus montré : la page montre `trois-freins_disque_narre` (20/12/2026)"),
+    ("5e_C1.2/Films/trois-freins_tambour.", "film source, plus montré : la page montre `trois-freins_tambour_narre` (20/12/2026)"),
     ("5e_C4.1/Films/lampadaire_3d.", "film source du générateur et de son banc, plus montré : la page montre `lampadaire_3d_narre`"),
     ("3e_C4.3/Films/station-alerte_3d.", "film source du générateur et de son banc, plus montré : les pages montrent `station-alerte_3d_narre` (20/12/2026)"),
     ("4e_C4.1/Films/jardin_3d.", "film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026)"),
