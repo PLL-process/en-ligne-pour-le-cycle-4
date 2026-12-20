@@ -114,3 +114,4 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Claude (20/12 14 h 15, suites audits T2-T3) | Premiers pas Onshape (déjà là), critères 4e_C6.2, film des gestes Packet Tracer | fable/theme-2/criteres-4e-c6-2, fable/theme-2/film-gestes-pt, fable/acces-rapide-gestes-pt | — | fini (#1367, #1368, #1369) |
 | Claude (20/12 15 h 40, abaque 4e) | Abaque des procédés 4e_C4.1 | fable/theme-2/abaque-materiaux-4e | — | fini (#1371) |
 | Claude (20/12 16 h, révision pointilleuse) | Révision des trois thèmes : passage de tous les contrôles, corrections | fable/revision-pointilleuse-20-12 (+ branches de thème) | pages touchées au fil des corrections, annoncées ici | en cours |
+| Codex (20/12, audit thème 1) | Audit des séquences et ateliers, exercices de transfert | fable/theme-1/defis-transfert-cycle4 | Thème 1, séquences C1–C3 et ateliers de représentations | en cours |
