@@ -4709,6 +4709,20 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
         </ol>
         <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le soleil et ses rayons sont dessinés ; le passant est une silhouette. <br>Une journée passe en quelques secondes. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
       </details>
+      <!-- le même film en 2D, dessiné avec Manim (_generation/film_lampadaire_2d/), décision de Pascal du 20/12/2026 -->
+      <details class="s3d-legende" id="lampadaire-2d">
+        <summary>🎬 Le même film en 2D, en schéma (34 secondes, avec la voix)</summary>
+        <p>Les mêmes pièces, dessinées à plat, avec les mêmes numéros que la légende ci-dessus.</p>
+        <figure class="s3d-ecran">
+          <video id="l2dFilm" controls playsinline preload="none" width="960" height="676"
+            poster="Images/lampadaire_2d.jpg"
+            aria-label="Film de 34 secondes, en 2D, avec la voix et les sous-titres : le lampadaire solaire dessiné à plat. Le jour, les rayons du soleil remplissent la batterie. La nuit, la LED éclaire faiblement. Un passant arrive : le détecteur de mouvement fait briller la LED à pleine puissance. Dans un rond, le coffret ouvert montre la batterie, le régulateur, la carte et l'interrupteur. À la fin, les treize pièces portent leur numéro.">
+            <source src="Films/lampadaire_2d_narre.mp4" type="video/mp4">
+            <source src="Films/lampadaire_2d_narre.webm" type="video/webm">
+            <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowNC41OTAKTGUgam91ciwgbGUgcGFubmVhdSBzb2xhaXJlIHJlw6dvaXQgbGEgbHVtacOocmUgZHUgc29sZWlsLgoKMDA6MDA6MDguMTAwIC0tPiAwMDowMDoxMS4zNDAKTGEgbnVpdCB0b21iZSA6IGxhIExFRCBzJ2FsbHVtZSBmYWlibGVtZW50LgoKMDA6MDA6MTUuMDAwIC0tPiAwMDowMDoxOS42NzAKUXVlbHF1J3VuIHBhc3NlIDogbGUgZMOpdGVjdGV1ciBsYSBmYWl0IGJyaWxsZXIgw6AgcGxlaW5lIHB1aXNzYW5jZS4KCjAwOjAwOjIyLjEwMCAtLT4gMDA6MDA6MjguNjEwCkxlIGNvZmZyZXQgcydvdXZyZSA6IG9uIHkgdm9pdCBsYSBiYXR0ZXJpZSwgbGUgcsOpZ3VsYXRldXIsIGxhIGNhcnRlIGV0IGwnaW50ZXJydXB0ZXVyLgo=" srclang="fr" label="Français" default>
+          </video>
+        </figure>
+      </details>
       <script>
       /* Le lampadaire en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
          le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
@@ -9378,7 +9392,7 @@ window.SmartCity?.addEventListener('restored',()=>{
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"lampadaire_3d.jpg":{"reperes":[[1,426,59],[2,70,188],[3,77,83],[4,261,92],[5,253,313],[6,391,243],[7,404,521],[8,575,474],[9,842,459],[10,583,294],[11,840,211],[12,396,388],[13,400,613]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"lampadaire_2d.jpg":{"reperes":[[1,424,54],[2,94,133],[3,137,73],[4,298,99],[5,323,274],[6,424,240],[7,482,447],[8,694,354],[9,810,345],[10,716,255],[11,827,235],[12,340,353],[13,462,544]]},"lampadaire_3d.jpg":{"reperes":[[1,426,59],[2,70,188],[3,77,83],[4,261,92],[5,253,313],[6,391,243],[7,404,521],[8,575,474],[9,842,459],[10,583,294],[11,840,211],[12,396,388],[13,400,613]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
