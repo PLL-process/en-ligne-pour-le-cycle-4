@@ -123,3 +123,23 @@ apprendre), D4 (systèmes naturels et techniques).
 Aucun. L'atelier se mène sur la page, hors ligne, sans compte et sans envoi de données. Le
 banc d'essai est intégré à la séquence. Le papier et le crayon restent l'outil de la séance 1 :
 l'algorigramme se conçoit à la main.
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C6.2 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | 3 réponses + orientation automatique ; Classement des 8 éléments ; Justification écrite | critères de l'atelier, sous le tableau | q1, q2, q3, q4, q5, q9, q11, q12 |
+
+Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
+
+- **🔎 Activité 1 — De quoi l'auto-test a-t-il besoin ? (~20 min)** — je sais dire, pour chaque information, si mon algorithme la reçoit ou la produit.
+- **✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence (~30 min)** — mon algorigramme contient un compteur bien placé, une boucle sur les organes, un test par organe et une décision finale. Aucune flèche ne mène nulle part.
+- **⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction (~30 min)** — mes huit instructions sont dans l'ordre, et j'ai écrit celle qui manquait.
+- **🧪 Activité 4 — Le banc d'essai : mon algorithme face à la panne (~22 min)** — j'ai lancé le banc au moins deux fois : une fois sans panne, une fois avec au moins deux pannes. Je sais lire le journal produit.
+- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, nommer la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.
+
+<!-- report-lsu : fin -->

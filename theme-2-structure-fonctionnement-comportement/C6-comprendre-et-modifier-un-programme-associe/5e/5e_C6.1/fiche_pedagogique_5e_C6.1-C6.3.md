@@ -74,3 +74,17 @@ billet 5), et 1 451 mots visibles. La clé de voûte n°378 la découpe (décisi
 reprise neuve (la DURÉE et son compromis, séance 3 ; RÉPÉTER, séance 2), l'arrosage du jardin, le billet, le Bonus, le
 bilan et le QCM. Mots visibles à 390 px : séance 3, 1 451 → 646 ; séance 4, 965.
 Le classeur de progression de 5e (à macros) n'est pas modifié : il compte une séance de plus pour cette séquence.
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 5e_C6.1 | Act. 1 | Classement 6 données ; Classement ; Valeur relevée | Act. 1 : 8 / 8 réponses et la carte d'identité recopiée sur une feuille de brouillon (entrées / paramètres / sorties). | q1, q5, q2, q7, q3, q4, q6, q8 |
+| 5e_C6.2 | Act. 2 | Algorithme recopié ; 6 étapes ordonnées ; Trous complétés | Act. 2 : 9 / 9 et l'algorithme recopié sur une feuille de brouillon. | q11, q19, q12, q13, q14, q15, q16, q17 |
+| 5e_C6.3 | Act. 3 | Prédiction q3_3 ; q3_1 + essais ; Lecture | Act. 3 : mission mairie vérifiée au simulateur (réglage d'origine testé AUSSI) et 3 prédictions justes. | q21, q22, q23, q24, q25, q26, q27, q28 |
+
+<!-- report-lsu : fin -->

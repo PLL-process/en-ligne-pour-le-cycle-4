@@ -143,3 +143,17 @@ sens. Le rail porte et amène l'énergie ; c'est la commande de puissance (varia
 
 - Cette page n'a pas d'onglets de séance que le contrôle reconnaisse : pas de reprise posée ici. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C4.1 | Act. 1 | 3 réponses + orientation automatique ; Remise en ordre des 6 étapes ; Les 6 étapes ordonnées | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. | q1, q5, q2, q8, q4, q3, q6, q7 |
+| 4e_C4.2 | Act. 1 ; Act. 2 | Tableau entrées/sorties complété ; Énergies d'entrée et de sortie ; Repérage argumenté | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. ; Act. 2 : je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme. | q6, q1, q2, q3, q4, q5, q7, q8 |
+| 4e_C4.4 | Act. 1 ; Act. 2 ; Act. 3 | Classement des 5 éléments ; Capteurs placés dans le schéma ; Classement argumenté | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. ; Act. 2 : je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme. | q1, q2, q3, q4, q5, q6, q7, q8 |
+
+<!-- report-lsu : fin -->

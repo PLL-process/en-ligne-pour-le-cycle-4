@@ -86,3 +86,16 @@ Vers 3e_C4.1/C4.2 (infrastructures : énergie et matériaux des câbles) ; vers 
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité 4 passe de 25 à 22 minutes ; la séance 3 (50 minutes) garde la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C4.7 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 5 | Vrai/faux justifié ; 6 attributions ; Sélection justifiée | Act. 1 : 6 réponses justes sur 6. ; Act. 2 : les 6 étapes bien ordonnées, la bonne réponse « câbles sous-marins », et un schéma légendé sur une feuille de brouillon. ; Act. 3 : message réassemblé au simulateur + 3 bonnes réponses. | q1, q2, q3, q4, q6, q7, q5, q8 |
+| 3e_C4.8 | Act. 4 ; Act. 5 | 4 aiguillages ; Aiguillage justifié ; Rédaction | Act. 4 : 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes. ; Act. 5 : les 2 expériences réellement menées, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables. ; Act. 5 : 6/6 et une justification complète, sans avoir rouvert les corrections. | q16, q17, q18, q19, q20, q24, q29, q21 |
+
+<!-- report-lsu : fin -->

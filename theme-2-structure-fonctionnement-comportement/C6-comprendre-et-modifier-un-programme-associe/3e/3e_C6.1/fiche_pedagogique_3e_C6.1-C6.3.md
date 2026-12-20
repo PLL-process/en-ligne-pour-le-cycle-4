@@ -54,3 +54,16 @@ réinvestissement de la bouée passe de 25 à 20 minutes : la séance tient en 5
 ## Bilan et prolongements
 
 Vers 3e_C9.x (écrire un programme complet — Thème 3) ; défi pression (validation croisée, lien C4.3) ; transposition mBot2 ; EPI mathématiques (inéquations, encadrements).
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C6.1 | Act. 1 ; Act. 2 ; Act. 4 | 6 classements à trois choix ; Classements + lignes 6 et 21 relevées ; Discussion guidée | Act. 1 : 10 réponses justes sur 10. ; Act. 2 : 3 réponses justes, et une justification écrite que tu compares à la correction (elle sera relue par ton professeur). ; Act. 4 : le banc trouve ton programme conforme au cahier des charges pour les 10 vents (10 / 10). | q1, q15, q2, q10, q12, q3, q11, q4 |
+| 3e_C6.3 | Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | Ligne 2 modifiée ; 4 ajouts ; Code indenté | Act. 2 : 3 réponses justes, et une justification écrite que tu compares à la correction (elle sera relue par ton professeur). ; Act. 3 : le banc lit SEUIL_ORANGE = 60 dans ton programme et le voit envoyer « Vigilance verte » à 55 km/h, + 2 réponses justes. ; Act. 4 : le banc trouve ton programme conforme au cahier des charges pour les 10 vents (10 / 10). | q16, q17, q18, q19, q27, q20, q21, q22 |
+
+<!-- report-lsu : fin -->

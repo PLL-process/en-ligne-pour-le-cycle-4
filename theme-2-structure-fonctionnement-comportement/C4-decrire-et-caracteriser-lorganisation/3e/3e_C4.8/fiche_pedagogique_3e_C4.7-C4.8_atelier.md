@@ -133,3 +133,24 @@ Static Routes et sa commande `ip route 192.168.30.0 255.255.255.0 10.0.0.2`, le 
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les onglets de cette page s'appellent « seance2 », « seance3 » : le contrôle ne les voyait pas, la PR #1033 n'avait posé que le champ « flou ». Les reprises des séances 2 et 3 sont posées ici. Séance 3 : l'activité 5 (la simulation saut par saut) passe de 25 à 22 minutes ; « Explique comme au brevet » se fait à la maison. Vérifié aussi avec le contrôle qui reconnaît les onglets « seanceN » (PR transversale à venir) : 2 séances, 0 manque.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C4.7 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | Plan rédigé (≥25 car., routeur/pont/10.0.0) ; Choix e1c_1 ; Choix e1c_2 | critères de l'atelier, sous le tableau | q4, q7, q2, q12, q1, q11, q3, q10 |
+| 3e_C4.8 | Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | Jeu joué e2_1 à e2_5 ; Choix e2_2 e2_3 e2_4 ; Choix e2_4 + verrou frontiere_sans | critères de l'atelier, sous le tableau | q4, q8, q1, q2, q12, q3, q5, q6 |
+
+Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
+
+- **② COMPARER — le schéma de référence** — 7 bonnes réponses + TON schéma rédigé et relu par le binôme voisin.
+- **🎲 À toi de jouer le routeur R-MQ — quatre enveloppes arrivent** — 5 bonnes décisions + ta justification rédigée de la nécessité du protocole.
+- **🔎 Tes relevés de chantier (à lire sur TON écran)** — 4 bons relevés + tes 5 liaisons vertes + les 2 routes ajoutées dans TON fichier.
+- **🧾 Activité 4 — Les preuves du voyage : ping, TTL et tracert (~25 min)** — 5 bonnes interprétations — et, en version 🅱, tes trois commandes rejouées dans TON fichier.
+- **🛃 Le poste-frontière à l'épreuve — tes deux expériences (obligatoires)** — 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.
+
+<!-- report-lsu : fin -->

@@ -209,3 +209,23 @@ en viewport 390×844, hors ligne, aucune erreur JavaScript sur les deux pages.
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité 3 passe de 35 à 32 minutes ; séance 4 : l'activité 5 passe de 55 à 52 minutes. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C4.1 | Act. 1a ; Act. 1b | 5 associations ; Identification | Act. 1a : 15 réponses justes sur 16, et la chaîne recopiée sur une feuille de brouillon avec les formes d'énergie. ; Act. 1b : 15 réponses justes sur 16, et la chaîne recopiée sur une feuille de brouillon avec les formes d'énergie. | q1, q2, q7 |
+| 4e_C4.2 | Act. 1 ; Act. 1b | Trajet complet ; Distinction ; Lecture flux | Act. 1 : 15 réponses justes sur 16, et la chaîne recopiée sur une feuille de brouillon avec les formes d'énergie. ; Act. 1b : 15 réponses justes sur 16, et la chaîne recopiée sur une feuille de brouillon avec les formes d'énergie. | q3, q4, q5, q6 |
+| 4e_C4.3 | Act. 5 | Diagnostic pièce ; Justification | Act. 5 : les vingt-deux cases du tableau justes, la bonne origine pour IPX4, et une exigence qui contient un nombre et son unité. ; Act. 5 : l'exercice du cahier des charges réussi, puis 6 / 6 et le tableau indices → procédés recopié sur une feuille de brouillon. | q28, q29, q30 |
+| 4e_C4.4 | Act. 2 | 4 associations ; Distinction | Act. 2 : 4 / 4 et la chaîne sur une feuille de brouillon. | q8, q16 |
+| 4e_C4.5 | Act. 3 ; Act. 3b | Explication calcul ; Justification ; Vocabulaire | Act. 3 : 3 bacs explorés (3/3) et 6 / 6 réponses. ; Act. 3b : 3 bacs explorés (3/3) et 6 / 6 réponses. | q9, q10, q15, q17 |
+| 4e_C4.6 | Act. 3a ; Act. 3b | Règle énoncée ; Filtres exécutés ; Analyse ligne 356 | Act. 3a : 3 bacs explorés (3/3) et 6 / 6 réponses. ; Act. 3b : 3 bacs explorés (3/3) et 6 / 6 réponses. | q11, q12, q13, q14 |
+| 4e_C4.7 | Act. 4 ; Act. 4b | Lecture du plan ; Justification ; Règle du technicien | Act. 4 : 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses. ; Act. 4 : 6 réponses justes sur 6. ; Act. 4b : 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses. | q18, q19, q20, q24, q27 |
+| 4e_C4.8 | Act. 4a | Diagnostic simulé ; 3 pannes résolues | Act. 4a : 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses. ; Act. 4a : 6 réponses justes sur 6. | q21, q22, q23, q25 |
+| 4e_C4.9 | Act. 4 ; Act. 4a | Expérience vécue ; 6 réponses, dont 2 pings vérifiés dans Packet Tracer (version 🅰) | Act. 4 : 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses. ; Act. 4 : 6 réponses justes sur 6. ; Act. 4a : 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses. | q26 |
+
+<!-- report-lsu : fin -->

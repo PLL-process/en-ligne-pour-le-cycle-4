@@ -167,3 +167,19 @@ Rapport de tests : **27 / 27**, suite Playwright réelle sous Chromium en 390×8
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité 5 (le Python à trous) passe de 25 à 22 minutes ; la séance 3 (40 minutes) garde la place des 3 minutes. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C1.4 | Act. 3 ; Act. 8 | 2 arguments pour le débat de classe ; usage raisonné de l'éditeur | voir le critère de réussite de l'activité dans la séquence | q29, q30 |
+| 4e_C4.1 | réinvestissement, bilan | lecture du schéma SVG | voir le critère de réussite de l'activité dans la séquence | q6, q8 |
+| 4e_C4.4 | Act. 1 | 3 cases complétées | voir le critère de réussite de l'activité dans la séquence | q1, q5 |
+| 4e_C4.5 | Act. 2 | conversion vers 0-100 % ; principe de la table de données | voir le critère de réussite de l'activité dans la séquence | q9, q11, q12 |
+| 4e_C6.2 | Act. 3 ; Act. 4 ; Act. 5 ; Act. 6 ; Act. 7 | 5 lignes remises en ordre + exécution dans l'éditeur ; règle complétée, pseudo-code généré en direct ; 3 trous prédits puis exécutés dans l'éditeur | Act. 6 : les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas. | q19, q27, q13, q15, q25, q16, q18, q26 |
+
+<!-- report-lsu : fin -->

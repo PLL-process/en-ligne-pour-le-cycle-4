@@ -146,3 +146,26 @@ saisie d'une IP déjà utilisée — elle reste traitée à l'oral.
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité 3 passe de 25 à 22 minutes ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C4.7 | Act. 1 ; Act. 3 | Plan rédigé (≥25 car., rue 192.168.20) + revue croisée ; Choix justifié dans la recette ; Lecture d'adresse rue/maison | critères de l'atelier, sous le tableau | q7, q3, q5, q4, q9, q8, q1, q2 |
+| 4e_C4.8 | Act. 2 ; Act. 3 ; Act. 4 ; Act. 5 | Fichier serre_4X_NOM_Prenom.pkt câblé vert ; Relevé e2_3 + choix raisonné ; Relevé e2_5 | critères de l'atelier, sous le tableau | q9, q1, q7, q2, q3, q4, q5, q6 |
+| 4e_C4.9 | Act. 5 | Choix e5 + manipulation 🅱 ; Ajout du PDU au fichier fourni ; Scénario créé | critères de l'atelier, sous le tableau | q1, q2, q3, q4, q5, q6, q7, q8 |
+
+Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
+
+- **🎫 Passeport réseau — je vérifie mes bagages de 5e (5 min, sans note)** — au moins 4 réponses justes sur 5.
+- **② COMPARER — le plan de référence de M. Firmin** — 9 bonnes réponses + TON plan rédigé et relu par le binôme voisin.
+- **🔎 Tes relevés de chantier (à lire sur TON écran)** — 5 bons relevés + le fichier .pkt nommé et sauvegardé.
+- **🧪 Preuves n°2 et 3 — la validation du reste du quartier** — 5 bonnes réponses + TON ping vers le capteur (192.168.20.50) réussi dans TON fichier, puis les deux pings de validation.
+- **🏥 La clinique du réseau — tes deux consultations (obligatoires)** — 5 bonnes réponses + les DEUX consultations de la clinique réellement jouées + ton diagnostic rédigé.
+- **🎬 Compléter la simulation fournie — le contrat de 4e_C4.9** — 6 bonnes réponses — et, en version 🅱, ton enveloppe ajoutée au fichier fourni avec verdict Successful.
+
+<!-- report-lsu : fin -->

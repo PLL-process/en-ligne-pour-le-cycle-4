@@ -67,3 +67,17 @@ d'activités.
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les séances 2 et 3 comptent 45 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C5.1 | Act. 1 ; Act. 1b ; Act. 1c | Faits relevés et verbalisés ; Distinction verbalisée ; Protocole ordonné au cahier | Act. 1 : diagnostic mené au poste jusqu'à 6/6, 8/8 réponses, et TON protocole recopié sur une feuille de brouillon en 6 lignes numérotées. ; Act. 1b : diagnostic mené au poste jusqu'à 6/6, 8/8 réponses, et TON protocole recopié sur une feuille de brouillon en 6 lignes numérotées. ; Act. 1c : diagnostic mené au poste jusqu'à 6/6, 8/8 réponses, et TON protocole recopié sur une feuille de brouillon en 6 lignes numérotées. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 4e_C5.2 | Act. 2 ; Act. 2a ; Act. 2c | Ordre construit par l'élève ; Geste placé en n°1 ; Justification écrite | Act. 2 : remplacement simulé mené jusqu'à 6/6 sans protocole affiché, 8/8 réponses, et ta méthode en 6 gestes recopiée sur une feuille de brouillon. ; Act. 2a : remplacement simulé mené jusqu'à 6/6 sans protocole affiché, 8/8 réponses, et ta méthode en 6 gestes recopiée sur une feuille de brouillon. ; Act. 2c : remplacement simulé mené jusqu'à 6/6 sans protocole affiché, 8/8 réponses, et ta méthode en 6 gestes recopiée sur une feuille de brouillon. | q11, q12, q13, q14, q15, q16, q17, q18 |
+| 4e_C5.3 | Act. 3 ; Act. 3a ; Act. 3b ; Act. 4 | Tableau critère→procédé ; Justification par la forme ; Choix PETG justifié | Act. 3 : 7/7 réponses, et le tableau « critère → procédé retenu » recopié sur une feuille de brouillon avec ta justification en une phrase. ; Act. 3a : 7/7 réponses, et le tableau « critère → procédé retenu » recopié sur une feuille de brouillon avec ta justification en une phrase. ; Act. 3b : 7/7 réponses, et le tableau « critère → procédé retenu » recopié sur une feuille de brouillon avec ta justification en une phrase. | q21, q22, q23, q24, q25, q26, q27, q28 |
+
+<!-- report-lsu : fin -->
