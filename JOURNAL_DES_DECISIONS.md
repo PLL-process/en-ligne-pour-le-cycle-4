@@ -46413,3 +46413,27 @@ avant ce lot, vert après) ; `verif_guidage.py` sur les quatre TP (0) ; `tests_v
 
 **Touché (n°302)** : `atelier-cao/_generation/build_tp.py`, `atelier-planification/_generation/build_atelier.py` ; ce journal.
 Aucune page élève ne change.
+
+## 20/12/2026 (audit, chantier 5) — La démo des étiquettes (n°388) propre pour `axe` : un `main`, un vert plus sombre (transversal, Fable, branche `fable/audit-2026-12-20-demo-etiquettes`)
+
+**Constat** (audit du 20/12, la même ligne qu'au 18/12) : `_ressources-communes/etiquettes/demo-etiquettes.html`, la page de
+démonstration du composant « étiquettes à placer », était la dernière page du site en recul pour `controle_axe.mjs` :
+pas de `main` (`landmark-one-main`, et 20 nœuds hors région), et le vert `--etq-juste` (#17804a) des résumés de
+correction à 4,4 : 1 sur son fond doux (`color-contrast`). Le chantier 1 du 18/12 avait pris les pages Copilot et les
+maquettes, pas la démo.
+
+**Décision** (carte blanche du 05/12/2026) : le `div.page` devient `main.page#principal` (même style) ; `--etq-juste`
+passe à #14703f (5,4 : 1) dans `etiquettes.css` — la démo est la seule page qui charge cette feuille, le composant garde
+sa couleur partout où il sera posé. Rien d'autre ne change : la démo sert de modèle, autant qu'elle soit propre.
+
+**Exécuté** : `controle_axe.mjs` sur la page (0 nœud) puis sur le site (426 pages, 0 recul — pour la première fois
+depuis le 10/12) ; `controle_contraste_liens.mjs` sur la page ✅ ; `hors_ligne/poser.py --verifier` (à jour) ;
+`controle_licence.py` ✅ ; `tests_etiquettes.js` 51/52 — **le même échec sur `main` avant ce lot** (« zéro erreur dans la
+console » : un script en 404 dans le serveur de test, sans lien avec la page) ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : un lecteur d'écran ; l'échec de `tests_etiquettes.js` n'est pas repris ici (hors lot, à relire par qui
+touchera le composant).
+
+**Touché (n°302)** : `_ressources-communes/etiquettes/demo-etiquettes.html`, `_ressources-communes/etiquettes/etiquettes.css` ;
+ce journal.
