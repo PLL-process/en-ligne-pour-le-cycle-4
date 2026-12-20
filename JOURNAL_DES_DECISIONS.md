@@ -46237,3 +46237,13 @@ didactiques mesurées sur tout le site pendant la révision :
 Décision prise sur la carte blanche du 05/12/2026 : produire les voix en session cloud plutôt qu'attendre le PC de
 Pascal (le modèle est le même, empreinte vérifiée par le script).
 **Vérifié** : `controle_voix_consignes.py` (576/576, 0 lecture automatique), `voix_consignes/tests_voix_consignes.py` (10 cas), `poser.py --verifier` (0 page à reprendre) ; `controle_mode_mission.py` (264 pages, 0 refus) ; `banc_generique.mjs` sur le jardin 4e_C4.1 et l'atelier de Toulouse (aucun refus), puis sur les pages du site dans l'ordre (39 premières lues au moment de livrer : un seul refus, 5e_C6.1 séance 2, **déjà présent sur `main`** — rejoué dans une copie de `main` : mêmes deux refus — et tenu par la session « Lampadaire Pascal ») ; `banc_mission.mjs` refuse aussi sur `main` (écran 2, « 0 / 27 » étoiles) : antérieur, non touché ; captures à 390 px du premier écran regardées. **Non exécuté** : l'écoute des 426 prises (à Pascal) ; le banc générique sur les 225 pages restantes. **Touché (n°302)** : les trois thèmes (dossiers `voix/`, boutons 🔊, bloc du mode mission), `_outils/voix_consignes/` (`dire.py` neuf, `poser.py`), `_outils/mode_mission/mission.js`, ce journal.
+
+## 2026-12-20 — « Packet Tracer » se dit « Packet Tracer » (Claude, branche `fable/voix-packet-tracer`)
+
+Pascal, 17 h 10 : « LED se dit « lède » et Packet Tracer « Packet Tracer ». » La graphie phonétique « Paquette Traceur »,
+écrite pour la voix dans le film des gestes (#1368) puis reprise par `dire.py` (#1373), est retirée : la voix lit le nom
+du logiciel tel quel. Refaits : les phrases 1 et 4 du film des quatre gestes (5e_C4.7 ; film, sous-titres et pistes
+reposés dans les trois ateliers) et les quatre consignes qui le nommaient (3e_C4.7, 4e_C4.1, deux en 5e_C4.7). Prises
+« à écouter ». LED reste « lède ». **Vérifié** : `controle_voix_consignes.py`, `poser.py --verifier`, `construire.py`
+(39,2 s). **Touché (n°302)** : thème 2 (5e_C4.7, 3e_C4.7, 4e_C4.1, 4e_C4.7, 3e_C4.8), `_outils/voix_consignes/dire.py`,
+ce journal.
