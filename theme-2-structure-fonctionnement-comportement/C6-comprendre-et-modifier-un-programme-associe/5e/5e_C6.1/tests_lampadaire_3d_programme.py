@@ -58,7 +58,7 @@ t("aucune légende numérotée (les numéros de la figure n'ont pas cours ici)",
 t("le texte : le vrai lampadaire, avec ses réglages d'origine, que le simulateur fait varier ; et ce que le modèle simplifie",
   all(m in texte for m in ('vrai lampadaire', "réglages d'origine", 'simulateur')) and "Modèle simplifié" in texte, texte[:300])
 t("le film est décrit (aria-label), sans nommer de fonction ni de panne",
-  re.search(r'aria-label="Film muet de 8 secondes[^"]{200,}"', v)
+  re.search(r'aria-label="Film muet de 10 secondes[^"]{200,}"', v)
   and not re.search(r"capte|stocke|convertit|transforme|en panne|cass|grill", v, re.I), v[:200])
 
 ETAT = """() => { const v = document.getElementById('l3dFilm'), b = document.getElementById('l3dJouer');
@@ -97,10 +97,10 @@ with sync_playwright() as p:
     t("à 390 px, dans sa séance : le bouton fait 44 px de haut au moins ; aucun débordement",
       e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.click("#l3dJouer")
-    pg.wait_for_timeout(8800)
+    pg.wait_for_timeout(11300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (8 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 8.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (10,3 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 10.33) < 0.2 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 sans numéros est demandé, celui de 5e_C4.1",
       films(demandes) and all("/5e_C4.1/Films/lampadaire_3d_sans_numeros.mp4" in u for u in films(demandes)), str(films(demandes)))
     copie = pg.evaluate("""() => { const d = document.querySelector('#act3 details.epingle');

@@ -81,6 +81,7 @@
 | 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; point 7 du 11/12, 10 h 15 (Pascal : « un arrière-plan ultra premium avec Canva ou mieux afin de matérialiser, représenter la situation ») : les lieux de la séance posés derrière le réseau, dans Packet Tracer (`fond.py`, contrôle R4) ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 | 390 | La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle | Pascal (11/12/2026, sur 3e_C9.2 : « Partout elles doivent être impérativement à la première page comme sur la capture d'écran. Ici elles sont manquantes ») | ✅ En vigueur |
 | 391 | 🔑 Une question par écran : toute séquence et tout TP s'ouvrent en mode mission ; un TP l'est en mission forcée, une étape par écran (clé de voûte pédagogique 13) | Pascal (20/12/2026, sur `tp_5e_de_onshape` : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode mission forcé », puis « Toutes les séquences doivent aussi s'ouvrir en mode mission », « Clef de voûte ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/mode_mission/mission.js` (`<meta name="mode-mission" content="force">`, séquences), `controle_mode_mission.py` (M6), `banc_defaut.mjs` ; skill `cadrage-cles-de-voute` (clé 13) |
+| 392 | 🔑 Les numéros d'un film se touchent : film arrêté sur une image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches, 7 pages |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -45843,3 +45844,41 @@ prises sont « à écouter ».
 **Vérifié** : `controle_voix_consignes.py` 17/17 ; `voix.py --verifier` (les quatre phrases sont celles de la fiche) ;
 `tests_lampadaire_3d.py` 30/30 ; `audit_animations_son.py`, `controle_medias.py` verts ; aucune autre voix du site
 n'épelle « LED » sans « envoye ». **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (5e_C4.1) ; ce journal.
+
+## 2026-12-20 — Tous les films ralentis ×1,3 ; les numéros d'un film se touchent (clé de voûte n°392) (Claude, branche `fable/films-ralentis`)
+
+Pascal, après le film du lampadaire : « C'est trop rapide », « Légèrement », puis « slightly slower (≈ ×1.3), devrait
+être appliquée à tous les films ». Puis : « Est-ce possible : toucher les numéros du film et on a sa désignation ? »,
+et « Si c'est possible, on devrait créer ce skill et une clef de voûte. On devrait aussi rendre cela possible dans les
+anciennes vidéos ».
+
+**1. Ralenti ×1,3, tous les films.** Les onze films (`Films/*.mp4` et `.webm`) repartent de leur version de `main` :
+`setpts=1.3*PTS` puis `minterpolate` (interpolation de mouvement, 24 i/s gardées), H.264 CRF 23 et VP9 CRF 36 (station :
+25 et 40, pour rester sous 600 Ko). Pour le lampadaire et la station, les deux dernières images sont la dernière image
+d'origine : l'image interpolée s'écartait de l'affiche (écart 4,1 et 4,6, seuil 4) et la n°176 veut que le film finisse
+sur son affiche — *décision prise sur la carte blanche du 05/12/2026*. Durées : trois principes et trois freins
+4,5 → 5,75 s (138 images) ; station 7 → 9 s (216) ; jardin et lampadaire 8 → 10,3 s (248). Le film narré du lampadaire
+21,5 → 27,9 s : les quatre phrases reposées aux nouveaux instants (0,39 ; 8,58 ; 13,0 ; 18,85 s), sous-titres `.fr.vtt`
+et piste intégrée à la page recalculés. Les durées écrites dans les pages (« N secondes ») et dans les `SOURCES_MEDIAS`
+suivent ; les bancs des films aussi (images, dernière image, attentes de lecture).
+
+**2. Les numéros d'un film se touchent — clé de voûte n°392 (registre).** Quand un film est arrêté sur son affiche (au
+début, ou dans sa dernière seconde et demie), chaque pastille numérotée devient un bouton transparent : le toucher
+affiche « n — nom », le nom lu dans la légende numérotée de la page (`ol.s3d-liste`, `ol.f3d-liste`, `ol.tpa-3d-liste`),
+dans une bulle qui ne sort pas de l'image ; une ligne d'aide le dit sous le film ; Échap ou un toucher ailleurs ferme.
+Moteur `_outils/film_reperes/` (`reperes.js`, `reperes.css`, `reperes.json`, `poser.py`, `detecter.py`) ; les
+positions sont relevées par affiche (disques blancs détectés, numéros lus sur une planche) : 9 affiches, 70 repères.
+Contrôle `_outils/controle_film_reperes.py` (R1 affiche à pastilles sans repères, R2 bloc pas à jour, R3 repère à plus
+de 12 px d'une pastille). Les « anciennes vidéos » : le bloc est posé dans les sept pages à film numéroté (5e_C1.1,
+5e_C1.2, 3e_C4.3, 4e_C4.1, 5e_C4.1, 3e_C5.1, 4e_C6.1) ; les points chauds écrits à la main la veille dans 5e_C4.1 sont
+retirés au profit du moteur. Skill `film-reperes-touchables` ; clé 14 du skill `cadrage-cles-de-voute`.
+
+**Vérifié** : les sept bancs des films 3D (`tests_trois_freins_3d.py`, `tests_station_3d.py` 29/29,
+`tests_station_3d_sos.py` 18/18, `tests_jardin_3d.py`, `tests_lampadaire_3d.py` 30/30, `tests_lampadaire_3d_depanner.py`,
+`tests_lampadaire_3d_programme.py`) sortent 0 ; `controle_film_reperes.py`, `film_reperes/poser.py --verifier` (419 pages,
+0 à reprendre), `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`, `controle_mode_mission.py` verts ;
+dans Chromium, chaque repère des six pages affiche « n — nom » (chengdu : après l'ouverture de la vue 3D, qui remplit
+la légende) ; capture à 390 px du lampadaire, bulle « 5 — le détecteur de mouvement (PIR) ». **Non exécuté** :
+l'essai en classe sur tablette ; le film Manim (hors page, non touché). **Touché (n°302)** : thème 1 (5e_C1.1, 5e_C1.2 :
+films, pages, banc, sources) ; thème 2 (3e_C4.3, 4e_C4.1, 5e_C4.1, 3e_C5.1, 5e_C5.1, 4e_C6.1, 5e_C6.1 : films, pages,
+bancs, sources) ; `_outils/film_reperes/`, `_outils/controle_film_reperes.py` ; `.claude/skills/` ; ce journal.

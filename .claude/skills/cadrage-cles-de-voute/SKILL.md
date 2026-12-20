@@ -1,6 +1,6 @@
 ---
 name: cadrage-cles-de-voute
-description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les treize clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine » et la n°391 « Une question par écran : séquences et TP en mode mission »), une checklist de vingt-deux questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
+description: Cadrer une séquence du dépôt en-ligne-pour-le-cycle-4 avant de l'écrire, puis l'auditer avant de la valider, avec les quatorze clés de voûte (n°306, 87/311, 337, 343, 346, 347, 348, la n°378 « Moins à lire, plus à voir et à entendre » (en essai depuis le 05/12/2026), la n°385 « L’algorigramme se travaille là où la consigne se lit », la n°386 « Le schéma est la question, le jumeau la met à l'essai », la n°387 « Une animation parle » la n°389 « Un réseau se montre tel que Packet Tracer le dessine », la n°391 « Une question par écran : séquences et TP en mode mission » et la n°392 « Les numéros d'un film se touchent »), une checklist de vingt-deux questions à réponse vérifiable et une grille sur 100 points où un zéro aux critères 1 ou 2 bloque. À utiliser au début de tout lot, à chaque révision, et pour noter une page après un audit externe.
 ---
 
 # Cadrer, puis auditer, avec neuf clés de voûte
@@ -39,6 +39,11 @@ principes cadrent une séquence, et les autres règles se rangent sous eux. Gril
     (`<meta name="mode-mission" content="force">`, sans bouton « Page complète ») ; chaque écran tient une question, et
     dans un TP une étape (`ol.etapes > li` : « étape 3 sur 12 », le titre du palier en tête, « ce que tu dois obtenir »
     au dernier écran). Contrôles : `python3 _outils/controle_mode_mission.py` (M6), `node _outils/mode_mission/banc_defaut.mjs`.
+14. **Les numéros d'un film se touchent (n°392, en vigueur depuis le 20/12/2026)** : tout film qui numérote des pièces
+    finit sur son image complète numérotée ; ses pastilles sont relevées dans `_outils/film_reperes/reperes.json`, la page
+    porte la légende numérotée et le bloc posé par `poser.py` ; l'élève touche un numéro, le nom s'affiche. Skill
+    `film-reperes-touchables`, contrôle `python3 _outils/controle_film_reperes.py`. Un film se règle aussi à la vitesse
+    d'un élève : ×1,3 sur tous les films le 20/12/2026 (Pascal : « légèrement » trop rapide).
 
 Sept, pas neuf (22/11/2026, audit #867) : la n°331 se range sous la clé 4, la n°369 sous la clé 2 ; la n°361
 (un contrôle regarde la page ouverte) est une règle de fabrique — elle dit comment on vérifie, pas ce qu'une

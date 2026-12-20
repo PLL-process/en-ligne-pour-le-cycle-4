@@ -69,7 +69,7 @@ texte = H.unescape(re.sub(r"<[^>]+>", " ", bloc))
 t("le texte dit : avant le cyclone, quand tout marche ; et il fait comparer avec le relevé",
   "avant le cyclone, quand tout marche" in texte and "Compare" in texte and "relevé" in texte, texte[:300])
 t("le film est décrit (aria-label), et le texte ne dit pas quelle pièce est en panne",
-  re.search(r'aria-label="Film muet de 7 secondes[^"]{200,}"', v)
+  re.search(r'aria-label="Film muet de 9 secondes[^"]{200,}"', v)
   and not re.search(r"en panne|cass|coupé|fondu|grill", texte, re.I), texte[:300])
 
 # 2 · dans Chromium
@@ -102,10 +102,10 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#station-3d").scroll_into_view_if_needed()
     pg.click("#s3dJouer")
-    pg.wait_for_timeout(7800)
+    pg.wait_for_timeout(9800)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (7 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 7.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (9 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 9.0) < 0.2 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 est demandé, celui de 3e_C4.3",
       [u for u in demandes if "/Films/" in u] and all("/3e_C4.3/Films/station-alerte_3d.mp4" in u
                                                       for u in demandes if "/Films/" in u), str(films(demandes)))
