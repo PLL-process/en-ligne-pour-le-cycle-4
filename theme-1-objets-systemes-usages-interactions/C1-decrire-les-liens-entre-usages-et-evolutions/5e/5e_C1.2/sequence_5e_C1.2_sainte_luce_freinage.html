@@ -2773,7 +2773,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     /* « Arrêt au premier contact » (audit ChatGPT du 04/12/2026, relu le 05/12) : le film s'arrête à l'image où les
        pièces se touchent (image 36 sur 108 du rendu, T_CONTACT de _generation/films_trois_freins/generer.py), pour
        regarder dans le rond, avant que la roue ralentisse. Le bouton dit ce qu'il faut regarder, pas la réponse (n°177). */
-    var CONTACT = 35 / 24, arret = false, dit = document.getElementById("f3dDit"), bContact = document.getElementById("f3dContact");
+    /* 20/12/2026 : tous les films sont ralentis ×1,3 (Pascal) ; l'image 36 du rendu tombe donc à 35 × 1,3 / 24 s. */
+    var CONTACT = 35 * 1.3 / 24, arret = false, dit = document.getElementById("f3dDit"), bContact = document.getElementById("f3dContact");
     function guetter() {
       if (!arret) return;
       if (film.currentTime >= CONTACT || film.ended) {

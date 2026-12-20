@@ -45970,3 +45970,11 @@ source `jardin_3d` rejoint les « muets voulus » de `audit_animations_son.py` (
 `controle_mode_mission.py` verts ; à 390 px en toucher, les 12 numéros des deux films donnent leur nom ; images du film
 2D regardées. **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (4e_C4.1) ;
 `_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; ce journal (le suivi du chantier se met à jour dans une PR transversale).
+
+## 2026-12-20 — Trois freins 5e_C1.2 : « Arrêt au premier contact » recalé sur les films ralentis (Claude, branche `fable/theme-1/freins-films-narres`)
+
+Trouvé en préparant la vague 3 du chantier « animations uniformes » : depuis le ralenti ×1,3 de tous les films (#1348),
+le bouton « ⏸ Arrêt au premier contact » arrêtait le film à 35/24 s, une image **avant** que les pièces se touchent
+(écart 6,9 à l'image 36 du rendu d'origine). Le banc ne le mesurait pas. Corrigé : `CONTACT = 35 × 1,3 / 24` (écart 2,5).
+**Vérifié** : dans Chromium, le film s'arrête à 1,896 s et la phrase « Arrêt au premier contact… » s'affiche ;
+`tests_trois_freins_3d.py` 47/47. **Touché (n°302)** : thème 1 (5e_C1.2) ; ce journal.
