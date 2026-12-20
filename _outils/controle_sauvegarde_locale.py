@@ -80,6 +80,8 @@ Depuis le 26/11/2026 (Pascal : « tout doit être en mode mission »), les synth
 et la carte des représentations portent eux aussi le mode mission, à la place du « mode lecture » de la veille, retiré ;
 `mode_mission/banc_lecture.mjs` joue les documents à lire (L10 : rien que `v` et `on`). Un bloc du mode lecture resté
 dans une page est encore lu à part — `controle_mode_mission.py` le refuse (M5).
+Depuis le 20/12/2026 (audit du jour), le bloc des voix (n°379) se retire de même : sa préférence « Plus lent »
+(`voix-consignes-lent`) n'est pas une sauvegarde d'élève.
 
 Usage : python3 _outils/controle_sauvegarde_locale.py [--racine .] [--corriger] [--muet]
 Sortie 0 si rien à refuser, 1 s'il reste un écart (effacement ou note manquants sur une
@@ -152,11 +154,17 @@ SCRIPT_RESET = '''
 
 #: les blocs du mode mission et du mode lecture, tels que leur `poser.py` les pose (deux marqueurs chacun)
 _MISSION_RE = re.compile(r"<!-- mode-(mission|lecture) [^ ]+ : début.*?<!-- mode-\1 [^ ]+ : fin -->", re.S)
+#: 20/12/2026 (audit) : le bloc des voix (n°379, `_outils/voix_consignes/`, posé dans toutes les pages par #1373) garde la
+#: préférence « 🐢 Plus lent » dans `localStorage` — une préférence d'écoute, aucune réponse ni nom. Lu tel quel, il faisait
+#: de deux TP de CAO qui n'enregistrent rien des pages « qui stockent sans moyen d'effacer ». Même geste que pour le mode
+#: mission : le bloc se retire avant la mesure.
+_VOIX_RE = re.compile(r"<!-- voix-consignes [^ ]+ : début.*?<!-- voix-consignes : fin -->", re.S)
 
 
 def sans_mission(src):
-    """La page sans les blocs du mode mission et du mode lecture : ce contrôle juge ce que la page enregistre elle-même."""
-    return _MISSION_RE.sub("", src)
+    """La page sans les blocs du mode mission, du mode lecture et des voix : ce contrôle juge ce que la page enregistre
+    elle-même (les blocs communs posés par un outil ne gardent que des préférences d'affichage ou d'écoute)."""
+    return _VOIX_RE.sub("", _MISSION_RE.sub("", src))
 
 
 FAUX = [

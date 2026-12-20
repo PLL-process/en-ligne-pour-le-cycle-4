@@ -115,6 +115,13 @@ GENERATEURS = [
 ]
 
 
+#: poseurs rejoués dans la copie après les générateurs et le bloc n°384 (20/12/2026) : (dossier, commande, libellé)
+POSEURS_APRES = [
+    (".", "_outils/voix_consignes/poser.py", "les voix des consignes reposées, n°379"),
+    ("theme-1-objets-systemes-usages-interactions", "_transfert/poser.py", "les contre-épreuves du thème 1 reposées"),
+]
+
+
 def lancer(cmd, cwd=RACINE, timeout=1800):
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout,
@@ -326,6 +333,18 @@ def derive_generateurs():
                        cwd=copie, timeout=900)
     rapports.append(("_outils/hors_ligne", "poser.py --tout (le bloc n°384 reposé après les générateurs)", code,
                      out.strip().split("\n")[-1][:160] if out.strip() else ""))
+    # 20/12/2026 (audit du jour, carte blanche) : même règle pour tout bloc commun qu'un poseur pose dans toutes les
+    # pages. Le bloc des voix (n°379, #1373) et les contre-épreuves du thème 1 (`_transfert/poser.py`, #1376 : « après
+    # régénération, relancer ») faisaient passer 28 pages pour une dérive qu'elles n'avaient pas. Les générateurs du
+    # thème 3 posent les voix eux-mêmes depuis ce jour ; `build.py` du thème 1 le fera après la fin de la session qui le
+    # tient. Reposés dans la copie, jamais dans le dépôt : ce qui reste après eux est une vraie dérive.
+    for dossier, cmd, libelle in POSEURS_APRES:
+        chemin = os.path.join(copie, dossier)
+        if not os.path.isfile(os.path.join(chemin, cmd.split()[0])):
+            rapports.append((dossier, cmd, 2, "poseur introuvable : non rejoué"))
+            continue
+        code, out = lancer([sys.executable] + cmd.split(), cwd=chemin, timeout=900)
+        rapports.append((dossier, "%s (%s)" % (cmd, libelle), code, out.strip().split("\n")[-1][:160] if out.strip() else ""))
     apres = empreintes(copie)
     changes = sorted(p for p in apres if avant.get(p) != apres[p])
     shutil.rmtree(tmp, ignore_errors=True)
