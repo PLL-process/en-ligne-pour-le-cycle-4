@@ -46165,3 +46165,8 @@ rappel). Chaque activité reçoit le sien, juste avant son bouton « Vérifier �
 pédagogique les reprend (`report_lsu.py`) : plus aucune ligne « voir le critère dans la séquence » dans le Thème 2.
 **Vérifié** : `tests_4e_C6.2.mjs` 75/75, `tests_regle_311_4e_C6.2.mjs` 34/34, `controle_page_ouverte.mjs` (0 en panne),
 `eleve_qui_ne_lit_pas.py` (0 validée), capture à 390 px regardée. **Touché (n°302)** : thème 2 (4e_C6.2), ce journal.
+
+## 2026-12-20 — Film des gestes de Packet Tracer : voix validée (Claude, branche `fable/theme-2/voix-gestes-pt-validees`)
+
+Pascal, 15 h 29, à « dis-moi si la voix te convient » : « Oui ». Les cinq prises (`5e_C4.7/_generation/film_gestes_pt`)
+passent à « validées » dans `voix.json` et `SOURCES_MEDIAS.md`. **Touché (n°302)** : thème 2 (5e_C4.7), ce journal.
