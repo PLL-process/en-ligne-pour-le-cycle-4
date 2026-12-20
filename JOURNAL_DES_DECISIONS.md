@@ -45826,3 +45826,20 @@ poste de Pascal).
 **Vérifié** : le rendu (trois passes), la durée (26,0 s), la dernière image regardée (pastilles 1 à 13 lisibles).
 **Non exécuté** : le film en classe ; Manim sur le PC de Pascal. **Touché (n°302)** : `.claude/skills/manim-film-pedagogique/` ;
 ce journal. Thèmes : rien.
+
+## 2026-12-20 — Lampadaire 5e_C4.1 : « LED » se dit « lède » dans la voix du film narré et d'une consigne (Claude, branche `fable/theme-2/lampadaire-led-voix`)
+
+Pascal, 8 h 16, après le film du lampadaire : « LED est mal prononcée ». La voix (Piper, SIWIS) épelait « L-E-D »
+(phonèmes lus : `ɛl ə de`). Le site a déjà tranché pour « lède » (4e_C8.1, voix de la situation) ; deux voix du site
+gardaient encore « LED » épelé : l'étape 2 du film narré et la consigne `c6b94398578` de la séance du simulateur.
+
+**Fait.** `voix_film_lampadaire/voix.json` : étape 2, « envoye » = « La nuit tombe : la lède s'allume faiblement. »
+(la phrase affichée et les sous-titres gardent « LED ») ; nouvelle prise `Audio/film_lampadaire_phrase2` (2,87 s) ;
+la piste son de `Films/lampadaire_3d_narre.mp4` et `.webm` refaite avec les quatre phrases aux instants des sous-titres
+(0,3 ; 6,6 ; 10,0 ; 14,5 s), image copiée sans réencodage, durée inchangée (21,5 s), −17,0 LUFS (−16,6 avant).
+`voix/consignes.json` : le « dit » de `c6b94398578` dit « l'état de la lède » ; prise refaite (`generer.py`). Les deux
+prises sont « à écouter ».
+
+**Vérifié** : `controle_voix_consignes.py` 17/17 ; `voix.py --verifier` (les quatre phrases sont celles de la fiche) ;
+`tests_lampadaire_3d.py` 30/30 ; `audit_animations_son.py`, `controle_medias.py` verts ; aucune autre voix du site
+n'épelle « LED » sans « envoye ». **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (5e_C4.1) ; ce journal.
