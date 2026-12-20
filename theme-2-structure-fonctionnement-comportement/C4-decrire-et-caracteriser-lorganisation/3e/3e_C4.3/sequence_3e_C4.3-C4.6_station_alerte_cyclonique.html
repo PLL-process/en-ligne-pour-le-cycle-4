@@ -1698,6 +1698,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2920,7 +2926,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3007,7 +3081,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais nommer les fonctions d'une chaîne d'information — acquérir, traiter, communiquer — et je sais qu'un capteur informe, il ne décide pas. <span class="code-verif">4e_C4.4</span></label></div>
@@ -3400,9 +3474,9 @@ body.ms details.epingle{display:none!important}
         });
       </script>
     </details>
-    <div class="consigne"><b>Consigne :</b><br>① Observe le schéma.<br>② Attribue à chacun des 8 éléments sa <b>fonction</b> dans la station : <b>Acquérir</b> (capter une grandeur), <b>Traiter</b> (décider), <b>Communiquer</b> (diffuser), ou <b>Alimenter</b> (fournir l'énergie).<br>③ Justifie ensuite le cas du panneau solaire.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf430d33746" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Observe le schéma.<br>② Attribue à chacun des 8 éléments sa <b>fonction</b> dans la station : <b>Acquérir</b> (capter une grandeur), <b>Traiter</b> (décider), <b>Communiquer</b> (diffuser), ou <b>Alimenter</b> (fournir l'énergie).<br>③ Justifie ensuite le cas du panneau solaire.</div>
     <div class="exo">
-      <p class="consigne-grille">Attribue à chacun des 8 éléments sa fonction dans la station.</p>
+      <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c3c5fe635f1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Attribue à chacun des 8 éléments sa fonction dans la station.</p>
       <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;:</p><ol><li><b>A</b>Acquérir</li><li><b>B</b>Traiter</li><li><b>C</b>Communiquer</li><li><b>D</b>Alimenter</li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="a1_1" data-indice="Ces deux instruments mesurent le vent : que font-ils de cette grandeur du monde réel ?">
   <legend>1. Anémomètre + girouette</legend>
@@ -3506,7 +3580,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> chaîne complète (fonctions + signaux) + schéma recopié sur une feuille de brouillon.</div>
       <div><b>Ressources :</b> le schéma de la chaîne, à compléter ; le schéma complet, replié après la vérification, pour te corriger.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> pose les fonctions dans les blocs du schéma, dans l'ordre où l'information circule. <br>Pose ensuite la <b>nature du signal</b> sur chaque flèche. <br>Termine par l'exemple chiffré.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2f1ed87aa3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> pose les fonctions dans les blocs du schéma, dans l'ordre où l'information circule. <br>Pose ensuite la <b>nature du signal</b> sur chaque flèche. <br>Termine par l'exemple chiffré.</div>
     <div class="exo">
       <h4>a) Les fonctions, dans l'ordre où l'information circule</h4>
       <p>Sous chaque bloc, les éléments de la station que tu as décodés. <br>Pose dans chaque bloc sa fonction. <br>Une étiquette ne va dans aucun bloc.</p>
@@ -3607,7 +3681,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 lectures de simulateur + 3 calculs vérifiés + 1 explication rédigée.</div>
       <div><b>Ressources :</b> simulateur ci-dessous (version 🅲) — ou montage Arduino/Grove (🅰), VittaScience (🅱).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Déplace le curseur du simulateur pour reproduire les situations demandées.<br>② Lis les valeurs.<br>③ Effectue les calculs.<br>Le baromètre simulé mesure de <b>868 hPa (hectopascals)</b> à <b>1018 hPa</b> et son CAN travaille sur <b>10 bits</b> (0 à 1023).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c49b48fa5d9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Déplace le curseur du simulateur pour reproduire les situations demandées.<br>② Lis les valeurs.<br>③ Effectue les calculs.<br>Le baromètre simulé mesure de <b>868 hPa (hectopascals)</b> à <b>1018 hPa</b> et son CAN travaille sur <b>10 bits</b> (0 à 1023).</div>
 
     <div class="exo">
       <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b>&nbsp;: le capteur est parfaitement régulier et sa mesure ne tremble pas. <br>Un vrai capteur a une petite erreur : c'est pour cela qu'on répète une mesure.</p>
@@ -3679,7 +3753,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans la station, l'anémomètre mesure la vitesse du vent.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3718,7 +3792,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 6 typages + 1 enregistrement complet + le codage binaire de la vigilance.</div>
       <div><b>Ressources :</b> le schéma des types, à compléter, juste ici (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Attribue un type à chaque information.<br>b) Construis l'enregistrement d'une mesure.<br>c) Code les niveaux de vigilance en binaire.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c53d79a225a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Attribue un type à chaque information.<br>b) Construis l'enregistrement d'une mesure.<br>c) Code les niveaux de vigilance en binaire.</div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <object class="figure" data="Images/types_et_codage_donnees_muet.svg" type="image/svg+xml" aria-label="Tableau à compléter : pour chaque information de la station, l&#x27;exemple de valeur est donné, le type de donnée et le descripteur sont à trouver. En bas, le codage de la vigilance sur 3 bits : 000 verte, 001 jaune, 010 orange, le code du rouge est à trouver, 100 violette.">Types de données de la station et codage binaire de la vigilance — à compléter (SVG)</object>
       <figcaption>Le tableau des types, à compléter : l'exemple de valeur te guide. <br>Le code de la vigilance, en bas, sert à la question c) : celui du rouge est caché.</figcaption>
@@ -3818,7 +3892,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un CAN (convertisseur analogique-numérique) code sur 3&nbsp;bits.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3857,7 +3931,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 5 associations + 2 vrai/faux justifiés.</div>
       <div><b>Ressources :</b> le schéma du parcours de la donnée, juste ici — les extensions sont à trouver (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Choisis le format le plus adapté à chaque fichier produit par le système d'alerte.<br>b) Réponds par vrai ou faux et corrige mentalement les affirmations fausses.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8d946abcf2" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Choisis le format le plus adapté à chaque fichier produit par le système d'alerte.<br>b) Réponds par vrai ou faux et corrige mentalement les affirmations fausses.</div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <object class="figure" data="Images/transmission_stockage_fichiers_muet.svg" type="image/svg+xml" aria-label="Parcours de la donnée, extensions à trouver : la station met en forme ses mesures dans un fichier, le transmet par radio à la passerelle, qui l&#x27;envoie par Internet au serveur ; une copie reste sur la station. Encart : quatre natures d&#x27;information, tableau, message structuré, image, son, dont le format est à trouver.">Parcours de la donnée : mise en forme, transmission, stockage — à compléter (SVG)</object>
       <figcaption>Le parcours de la donnée : il sert à la question b). Les extensions, en point d'interrogation, sont ce que la question a) te demande.</figcaption>
@@ -3865,7 +3939,7 @@ body.ms details.epingle{display:none!important}
     </figure>
     <div class="exo">
       <h4>a) Associer format et information</h4>
-      <p class="consigne-grille">Choisis le format le plus adapté à chaque fichier produit par le système d'alerte.</p>
+      <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c6d61f6f126" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Choisis le format le plus adapté à chaque fichier produit par le système d'alerte.</p>
       <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;:</p><ol><li><b>A</b>.csv</li><li><b>B</b>.png</li><li><b>C</b>.mp3</li><li><b>D</b>.txt libre</li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="a5_1" data-indice="Ce fichier contient des lignes et des colonnes de nombres, avec lesquels on doit pouvoir calculer.">
   <legend>Le tableau des 48 h de mesures</legend>
@@ -3944,7 +4018,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 4 réponses chiffrées + 1 conclusion argumentée.</div>
       <div><b>Ressources :</b> table ci-dessous (48 h de mesures simulées) — aussi en <a href="donnees/mesures_station_48h_simulees.csv">.csv</a>, <a href="donnees/mesures_station_48h_simulees.ods">.ods</a> (LibreOffice) et <a href="donnees/mesures_station_48h_simulees.xlsx">.xlsx</a>.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la station a enregistré 48 h de mesures pendant l'approche d'un cyclone (données <b>simulées</b> à but pédagogique). Fouille la table (ou ouvre le fichier dans LibreOffice Calc) et réponds. Chaque ligne est un <b>enregistrement</b> horodaté.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c23e5d4cca5" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la station a enregistré 48 h de mesures pendant l'approche d'un cyclone (données <b>simulées</b> à but pédagogique). Fouille la table (ou ouvre le fichier dans LibreOffice Calc) et réponds. Chaque ligne est un <b>enregistrement</b> horodaté.</div>
     <div class="exo">
       <details class="bonus-replie" id="table48h"><summary>📊 La table des 48 h de mesures — ouvre-la pour fouiller (48 lignes, 6 colonnes)</summary>
       <div class="table-scroll" tabindex="0" aria-label="Table des 48 heures de mesures de la station, défilable">
@@ -3996,7 +4070,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> L'information à représenter&nbsp;: «&nbsp;alarme déclenchée&nbsp;: oui ou non&nbsp;».</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -4035,7 +4109,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> chaîne d'information + calcul CAN + choix de données et de format, justifiés.</div>
       <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la commune de Sainte-Anne installe une <b>bouée houlographe</b> : elle mesure la hauteur des vagues (houle cyclonique) grâce à un accéléromètre, et transmet ses mesures par liaison satellite aux pêcheurs et à la mairie. Réponds sans recopier les corrections précédentes : la situation a changé !</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd05e657964" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la commune de Sainte-Anne installe une <b>bouée houlographe</b> : elle mesure la hauteur des vagues (houle cyclonique) grâce à un accéléromètre, et transmet ses mesures par liaison satellite aux pêcheurs et à la mairie. Réponds sans recopier les corrections précédentes : la situation a changé !</div>
     <div class="exo">
       <h4>a) Sa chaîne d'information</h4>
       <p>Pose sous chaque fonction l'élément de la bouée qui l'assure. <br>Une étiquette ne va sous aucun bloc.</p>
@@ -4114,7 +4188,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu veux transmettre un tableau de mesures horodatées, pour le relire dans un tableur.</p>
   <fieldset class="qcm-groupe" id="rp5_1">

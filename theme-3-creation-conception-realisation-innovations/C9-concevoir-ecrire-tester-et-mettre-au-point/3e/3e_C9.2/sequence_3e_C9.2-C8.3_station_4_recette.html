@@ -1815,6 +1815,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2466,7 +2472,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-<body>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --><body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2605,7 +2679,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Ressources :</b> l'anatomie d'un protocole ci-dessous + le courrier de la mairie.</div>
     </div></details>
     <img class="figure" src="Images/protocole_recette_anatomie.svg" alt="Anatomie d'un protocole de test : une droite graduée du vent en kilomètres par heure porte les trois seuils 63, 118 et 178, avec six valeurs de test groupées par paires, 62 et 63, 117 et 118, 177 et 178 ; un tableau de recette à cinq colonnes numéro, condition d'entrée, résultat attendu, résultat observé, verdict avec trois lignes d'exemple ; un chronomètre illustre la mesure du temps de réponse, exigence moins d'une seconde ; une phrase conclut qu'un test non écrit à l'avance n'est pas un test">
-    <div class="consigne"><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c72a2ca3afc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
     <div class="exo">
       <h4>a) Les valeurs d'essai</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a6_v1" data-melange="1">
@@ -2676,7 +2750,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </section>
 <section class="card reprise" data-reprise id="repriseS7">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
   <fieldset class="qcm-groupe" id="rp7_1">
@@ -2713,10 +2787,10 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + <abbr class="sigle" title="procès-verbal : le compte rendu écrit et signé des essais" tabindex="0">PV</abbr> signé.</div>
       <div><b>Ressources :</b> le banc d'essai de la station (en haut de page) — ou la carte réelle (version 🅰).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
       <h4>Le tableau de recette</h4>
-      <p class="consigne-tableau">① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
       <table class="recette" aria-label="Tableau de recette à remplir">
         <tr><th>N°</th><th>Essai</th><th>Résultat attendu</th><th>Observé ?</th></tr>
         <tr><td>1</td><td>vent 40 km/h</td><td>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td><fieldset class="qcm-groupe" id="a7_r1">
@@ -2892,7 +2966,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </section>
 <section class="card reprise" data-reprise id="repriseS8">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: à partir de 118&nbsp;km/h. Tu écris le protocole de test.</p>
   <fieldset class="qcm-groupe" id="rp8_1">

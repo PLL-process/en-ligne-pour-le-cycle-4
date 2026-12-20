@@ -1652,6 +1652,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2810,7 +2816,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
 <style id="navharm-css">
@@ -3002,7 +3076,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 <div class="activite">
   <header><span class="num">Billet d'entrée</span><h3>Je vérifie mes bagages avant de partir</h3><span class="duree">⏱ 4 min, sans note</span></header>
-  <div class="consigne"><b>Aucune note, aucun piège&nbsp;:</b> juste trois questions pour savoir d'où tu pars.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb615e9c81e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Aucune note, aucun piège&nbsp;:</b> juste trois questions pour savoir d'où tu pars.
   Ce qui devrait être en place depuis la 6e sur les objets techniques suffit largement.
   <br>➜ <b>3 bonnes réponses&nbsp;:</b> tu peux jouer l'activité 1 tout de suite.
   <br>➜ <b>2 ou moins&nbsp;:</b> ouvre la capsule «&nbsp;Les mots de départ&nbsp;» juste en dessous — 3 minutes, et tu repars à égalité.</div>
@@ -3095,7 +3169,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> 5 cartes-prénoms, des enveloppes, le schéma «&nbsp;Le facteur du réseau&nbsp;» ci-dessous.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D2 «&nbsp;Les méthodes et outils pour apprendre&nbsp;» — coopération dans le jeu de rôles (facteur, destinataires, observateur) · D4 «&nbsp;Les systèmes naturels et les systèmes techniques&nbsp;» — première analyse du réseau comme système.</p></details>
   </div></details>
-  <div class="consigne"><b>Consigne (on joue d'abord, on nomme ensuite)&nbsp;:</b> former un groupe de six&nbsp;: un
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6c1a8a11d6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne (on joue d'abord, on nomme ensuite)&nbsp;:</b> former un groupe de six&nbsp;: un
   <b>facteur</b> debout au centre, quatre <b>destinataires</b> assis aux quatre coins, un <b>observateur</b> qui note.
   <br>① <b>Manche 1&nbsp;:</b> chaque destinataire reçoit une carte-prénom différente. L'observateur écrit un mot,
   le glisse dans une enveloppe, écrit un prénom dessus et la donne au facteur. Livrer. Facile&nbsp;?
@@ -3183,7 +3257,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> le schéma d'ensemble ci-dessous — c'est le réseau que TU construiras en séance 2.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 «&nbsp;conception, création, réalisation&nbsp;» — CONCEVOIR son schéma avant de lire la référence · D2 — organiser l'information sous forme de schéma normé (traits pleins / pointillés).</p></details>
   </div></details>
-  <div class="consigne"><b>Consigne (dans cet ordre — on conçoit AVANT de regarder la solution)&nbsp;:</b><br>① Lire l'encadré «&nbsp;les 4 mots du réseau&nbsp;».<br>② CONCEVOIR ton propre schéma sur une feuille de brouillon en suivant la
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccb703e983a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne (dans cet ordre — on conçoit AVANT de regarder la solution)&nbsp;:</b><br>① Lire l'encadré «&nbsp;les 4 mots du réseau&nbsp;».<br>② CONCEVOIR ton propre schéma sur une feuille de brouillon en suivant la
   recette ci-dessous.<br>③ Seulement ensuite, comparer avec le schéma du technicien et faire l'exercice de lecture.</div>
   <div class="retenir"><b>🆕 Les 4 mots du réseau (les seuls à connaître en 5e)&nbsp;:</b><br>
   • un <b>terminal</b>&nbsp;: un appareil qui envoie ou reçoit des messages (ordinateur, imprimante, tablette, smartphone…) — les «&nbsp;destinataires&nbsp;» du jeu&nbsp;;<br>
@@ -3341,7 +3415,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <div class="seance-panel" id="seance2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un message part dans le réseau local de la salle.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3400,7 +3474,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> Cisco Packet Tracer 8.2 (un poste pour deux) — guide A→H ci-dessous, capture par capture.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D2 «&nbsp;coopération et réalisation de projets&nbsp;» — binôme pilote/copilote à rôles tournants, protocole suivi pas à pas · D4 «&nbsp;conception, création, réalisation&nbsp;» — réaliser SON schéma en simulation.</p></details>
   </div></details>
-  <div class="consigne"><b>Consigne&nbsp;:</b> suivre le guide étape par étape, à deux&nbsp;: l'un manipule («&nbsp;pilote&nbsp;»), l'autre lit le guide à voix haute («&nbsp;copilote&nbsp;») — échanger les rôles à l'étape E. Les questions 🔎 se répondent en OBSERVANT ton écran&nbsp;: elles prouvent que tu as vraiment fait la manipulation.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce4c7a54da8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> suivre le guide étape par étape, à deux&nbsp;: l'un manipule («&nbsp;pilote&nbsp;»), l'autre lit le guide à voix haute («&nbsp;copilote&nbsp;») — échanger les rôles à l'étape E. Les questions 🔎 se répondent en OBSERVANT ton écran&nbsp;: elles prouvent que tu as vraiment fait la manipulation.
   <br>🖊 <b>Important — c'est TON schéma qui se construit&nbsp;:</b> poser les appareils selon le plan que tu as conçu à
   l'activité 2 (ton commutateur au centre, tes terminaux autour). Le guide t'enseigne les GESTES du logiciel, capture
   par capture, comme une recette — la disposition, elle, reste la tienne.</div>
@@ -3553,7 +3627,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 <div class="seance-panel" id="seance3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans Packet Tracer, tu relies un ordinateur au commutateur.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3585,7 +3659,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> la capture «&nbsp;IP Configuration&nbsp;» et l'analogie de la rue, ci-dessous.</div>
     <details class="socle-replie" style="grid-column:1/-1"><summary>Le socle commun travaillé</summary><p>D4 — paramétrer un composant d'un système technique (adresse d'un terminal) · D2 «&nbsp;outils numériques&nbsp;» — utiliser méthodiquement une fenêtre de configuration.</p></details>
   </div></details>
-  <div class="consigne"><b>Consigne&nbsp;:</b> observer d'abord l'image de la rue (sous la capture), puis, dans
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd9bde78038" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> observer d'abord l'image de la rue (sous la capture), puis, dans
   Packet Tracer, ouvrir chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → cocher <b>Static</b> →
   taper l'adresse de la table. Faire les cinq, puis répondre.</div>
   <figure class="capture-pt-figure">
@@ -3809,7 +3883,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <b>Réussite&nbsp;:</b> vérificateur de l'activité 5 au vert.
   </div>
   </details>
-  <div class="consigne"><b>Consigne — trois preuves à rapporter&nbsp;:</b>
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1ce6ae2b96" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
   <br>① <b>Le ping.</b> Dans Packet Tracer, ouvrir PC0 → Desktop → <b>Command Prompt</b>, taper
   <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lire la réponse. Recommencer vers le smartphone&nbsp;:
   <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. Comparer les temps.

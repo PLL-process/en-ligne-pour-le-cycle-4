@@ -1631,6 +1631,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2978,7 +2984,75 @@ body.ms .cac-reserve{--cac-bas:84px}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3061,7 +3135,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais nommer les blocs d'une chaîne d'énergie et la fonction de chacun : alimenter, stocker, distribuer, convertir. <span class="code-verif">4e_C4.1</span></label></div>
@@ -3289,7 +3363,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <figcaption>Les cinq conversions du programme. <br>Le panneau de la station n'y est pas&nbsp;: à toi de nommer ce qui y entre et ce qui en sort.</figcaption>
     </figure>
     </details>
-    <div class="consigne"><b>Consigne :</b><br>a) Pose chaque composant à sa place, d'après les branchements.<br>b) Écris la fonction de chaque bloc.<br>c) Pose la forme de l'énergie sur chaque flèche.<br>d) Démasque les deux intrus.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c187e9f6a8f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Pose chaque composant à sa place, d'après les branchements.<br>b) Écris la fonction de chaque bloc.<br>c) Pose la forme de l'énergie sur chaque flèche.<br>d) Démasque les deux intrus.</div>
     <div class="exo">
       <h4>a) Je place les composants</h4>
       <p>Les blocs sont vides : c'est toi qui élabores la chaîne. <br>Pose chaque composant à sa place, d'après les flèches qui relient les blocs. <br>Deux étiquettes ne vont dans aucun bloc : ce sont les intrus.</p>
@@ -3482,7 +3556,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- ep:ep-station-nuit : début -->
 <div class="activite" id="act1-nuit">
   <header><span class="num">Essai</span><h3>La nuit tombe, le secteur se coupe : qui alimente encore la carte&nbsp;?</h3><span class="duree">⏱ 7 min</span></header>
-  <p class="consigne"><b>Consigne :</b><br>Ta chaîne d'énergie est construite.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cee640c99be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>Ta chaîne d'énergie est construite.
   <br>Fais-la fonctionner, en trois essais.
   <br>Avant chaque essai, prévois quelle source alimentera la carte.
   <br>Puis avance pas à pas, et suis les flèches.</p>
@@ -3572,7 +3646,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-station-nuit">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cbe9f937125" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel des trois essais : nuit et secteur disponible ; nuit et secteur coupé ; nuit et secteur revenu.
     <br>Il fait nuit dans les trois essais, et la carte reste allumée.
     <br><b>Pourquoi la batterie se décharge-t-elle seulement pendant l'essai 2&nbsp;?</b></p>
     <label for="ep-station-nuit-rep">Ta réponse, en deux ou trois phrases :</label>
@@ -3672,7 +3746,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div><b>Production attendue :</b> 2 calculs + 1 choix de batterie + 2 essais au simulateur (un qui échoue, un qui réussit).</div>
       <div><b>Ressources :</b> conso de la station : 6 W en continu ; batterie 12 V (volts) ; énergie (Wh) = puissance (W) × durée (h) ; capacité (Ah) = énergie (Wh) ÷ tension (V).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Calcule l'énergie pour 72 h puis la capacité minimale.<br>b) Choisis la batterie du commerce.<br>c) Au simulateur, teste D'ABORD une configuration insuffisante, PUIS ta solution — la page vérifie que tu as vraiment fait les deux essais.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c95adbb796f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Calcule l'énergie pour 72 h puis la capacité minimale.<br>b) Choisis la batterie du commerce.<br>c) Au simulateur, teste D'ABORD une configuration insuffisante, PUIS ta solution — la page vérifie que tu as vraiment fait les deux essais.</div>
     <div class="exo">
       <h4>a) Mes calculs de concepteur</h4>
       <div class="assoc"><label for="d2_1">Énergie nécessaire pour 72 h : 6 W × 72 h = … Wh</label><input type="number" id="d2_1" min="0" max="2000" step="1" inputmode="numeric"></div>
@@ -3720,7 +3794,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- ep:ep-station-batteries : début -->
 <div class="activite" id="act2-batteries">
   <header><span class="num">Essai</span><h3>Deux batteries identiques : laquelle a fourni le plus d'énergie&nbsp;?</h3><span class="duree">⏱ 7 min</span></header>
-  <p class="consigne"><b>Consigne :</b><br>Deux batteries identiques, pleines, alimentent deux stations.
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c7ef4f6fa6f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>Deux batteries identiques, pleines, alimentent deux stations.
   <br>A : la station consomme 6 W (watts) pendant 2 heures.
   <br>B : la station consomme 12 W pendant 1 heure, puis elle s'arrête.
   <br>Avant chaque essai, prévois. Puis fais avancer l'horloge, pas à pas.</p>
@@ -3772,7 +3846,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <div class="ep-panneau"></div>
   </figure>
   <div class="ep-question-ecrite" data-ep="ep-station-batteries">
-    <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : A consomme 6 W pendant 2 h ; B consomme 12 W pendant 1 h, puis s'arrête.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdc0ee05278" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : A consomme 6 W pendant 2 h ; B consomme 12 W pendant 1 h, puis s'arrête.
     <br>Au bout de 2 h, les deux batteries ont fourni la même énergie.
     <br><b>Qu'est-ce qui les distingue&nbsp;? Réponds avec les mots puissance (en W) et énergie (en Wh, wattheures).</b></p>
     <label for="ep-station-batteries-rep">Ta réponse, en deux ou trois phrases :</label>
@@ -3850,7 +3924,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <object data="Images/contraintes_site_cyclonique.svg" type="image/svg+xml" aria-label="La station et les contraintes du site : vent, embruns, UV, chaleur, environnement" style="width:100%"></object>
       <figcaption>Cinq contraintes pèsent sur chaque pièce de la station.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b> pour chaque contrainte, choisis l'exigence qu'elle impose.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb976966f64" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> pour chaque contrainte, choisis l'exigence qu'elle impose.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="c3_1" data-melange="1">
   <legend>💨 Vent cyclonique (230 km/h) : quelle exigence impose-t-il ?</legend>
@@ -3913,7 +3987,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div><b>Production attendue :</b> 3 calculs de technicien.</div>
       <div><b>Ressources :</b> P = U × I (puissance) · U = R × I (loi d'Ohm) · la station consomme 6 W sous 12 V (volts) · le câble mesure R = 0,4 Ω.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Calcule le courant absorbé par la station.<br>b) Calcule la tension « perdue » dans le câble grâce à la loi d'Ohm.<br>c) Choisis le fusible qui protège sans gêner.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccf21e456bc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Calcule le courant absorbé par la station.<br>b) Calcule la tension « perdue » dans le câble grâce à la loi d'Ohm.<br>c) Choisis le fusible qui protège sans gêner.</div>
     <div class="exo">
       <div class="assoc"><label for="b6_1">a) Courant absorbé : I = P ÷ U = 6 W ÷ 12 V = … A</label><input type="number" id="b6_1" min="0" max="10" step="0.1" inputmode="decimal"></div>
       <div class="assoc"><label for="b6_2">b) Chute de tension dans le câble : U = R × I = 0,4 Ω × (ton courant du a) = … V</label><input type="number" id="b6_2" min="0" max="5" step="0.1" inputmode="decimal"></div>
@@ -3942,7 +4016,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans la chaîne d'énergie autonome de la station, il y a un panneau solaire.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3984,7 +4058,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <object data="Images/materiaux_procedes_abaque.svg" type="image/svg+xml" aria-label="Abaque des matériaux et procédés pour les pièces de la station" style="width:100%"></object>
       <figcaption>L'abaque du bureau d'études : matériau, procédé, et le POURQUOI.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b><br>a) Choisis matériau et procédé pour chaque pièce (l'abaque t'aide, mais des pièges rôdent).<br>b) Rédige la justification COMPLÈTE pour le mât : au moins deux contraintes croisées.
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0490f19ce6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Choisis matériau et procédé pour chaque pièce (l'abaque t'aide, mais des pièges rôdent).<br>b) Rédige la justification COMPLÈTE pour le mât : au moins deux contraintes croisées.
     <br>Le mât, le coffret et le support sont fabriqués <b>en série</b>, pour équiper les stations de toute l'île ; le carénage est une pièce unique.</div>
     <div class="exo">
       <h4>a) Mes choix de bureau d'études</h4>
@@ -4080,7 +4154,7 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div><b>Production attendue :</b> 5 réponses de concepteur.</div>
       <div><b>Ressources :</b> tout ce que tu viens d'apprendre — sans document.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la mairie veut 200 bornes solaires pour le stade. Réponds en concepteur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c52c604fafc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la mairie veut 200 bornes solaires pour le stade. Réponds en concepteur.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="r5_1" data-melange="1">
   <legend>Quel bloc est INDISPENSABLE entre le panneau et la lampe (la nuit, pas de soleil !) ?</legend>
@@ -4134,7 +4208,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un capteur consomme 2&nbsp;W (watts) pendant 24&nbsp;h (heures).</p>
   <fieldset class="qcm-groupe" id="rp3_1">

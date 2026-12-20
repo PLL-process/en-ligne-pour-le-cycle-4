@@ -1927,6 +1927,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2579,7 +2585,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2714,7 +2788,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1" data-save><label for="ouv_1">Je sais dire ce qu'une partie d'un objet doit <b>faire</b> (sa fonction technique) et <b>avec quoi</b> on le fait (sa solution technique). <span class="code-verif">5e_C4.1</span></label></div>
@@ -2798,7 +2872,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <h4 aria-level="3" class="ressource-titre">New York Public Library installed a book train conveyor system</h4>
   <p class="ressource-source">Tech Insider (YouTube), 29 septembre 2016 — vidéo relayée par la revue Poets & Writers</p>
   <div class="ressource-corps">
-    <div class="ressource-consigne">
+    <div class="ressource-consigne"><button type="button" class="voix-consigne" data-voix="voix/c9323bdd38c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>
       <p class="ressource-etiq">Ce qu'il faut regarder</p>
       <p>Ne cherche pas à tout comprendre : regarde <strong>les wagonnets</strong>. La vidéo dure 1 min 44 s, sans voix ; ses phrases, écrites en anglais, sont traduites juste en dessous.</p><p>Deux questions, et seulement deux : roulent-ils <strong>accrochés les uns aux autres</strong> ou <strong>chacun seul</strong> ? Et vers <strong>0:54</strong>, quand le rail monte à la verticale, que fait la <strong>nacelle rouge</strong> qui porte les livres ? Réponds juste en dessous.</p>
       <a class="ressource-lien" href="https://www.youtube.com/watch?v=4IOv1O6SULY" target="_blank" rel="noopener noreferrer">▶ Ouvrir la vidéo</a>
@@ -3049,7 +3123,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 
   <div class="carte">
     <h3>📄 Document d'appui — le schéma d'ensemble du système</h3>
-    <div class="consigne">📌 <strong>Avant de commencer :</strong><br>① Observe ce schéma d'ensemble du Book Train.<br>② Repère la <strong>chaîne d'information</strong> (en haut : Acquérir → Traiter → Communiquer), les <strong>ordres</strong> qui descendent, et la <strong>chaîne d'énergie</strong> (en bas). Les activités des séances 1 et 2 s'appuient dessus.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca6c364b156" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Avant de commencer :</strong><br>① Observe ce schéma d'ensemble du Book Train.<br>② Repère la <strong>chaîne d'information</strong> (en haut : Acquérir → Traiter → Communiquer), les <strong>ordres</strong> qui descendent, et la <strong>chaîne d'énergie</strong> (en bas). Les activités des séances 1 et 2 s'appuient dessus.</div>
     <figure>
       <img src="fichiers_drawio/schema_ensemble_book-train.jpg" alt="Schéma d'ensemble du Book Train de la NYPL : en haut la chaîne d'information (demande du lecteur, acquérir avec identification du livre, localisation, liste de prélèvement et station de départ ; traiter avec contrôle central et microprocesseur embarqué ; communiquer avec échanges et retours d'information), au centre les ordres envoyés à la chaîne d'énergie, en bas la chaîne d'énergie (alimenter, distribuer, convertir, transmettre, agir, action utile) avec la stabilisation pendulaire du chargement." style="max-width:100%;border-radius:12px;border:1px solid var(--border)">
       <figcaption>Schéma d'étude d'ensemble — généré avec une <abbr class="sigle" title="intelligence artificielle" tabindex="0">IA</abbr> à partir des sources officielles, puis <strong>vérifié et corrigé par ton professeur</strong> (souviens-toi du Défi 5 : l'IA propose, on audite !).<br>Trois points restent à préciser, et c'est TOI qui vas les préciser dans les activités : l'énergie qui entre dans ALIMENTER (480 V (volts) ~), le trajet exact des ordres, et les retours d'information.</figcaption>
@@ -3060,13 +3134,13 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <h3>Activité 1.1 — Le trajet d'un livre, dans l'ordre <span style="font-size:.7em;font-weight:normal;opacity:.8">(~15 min)</span></h3>
     <details class="aide1"><summary>📖 Rappel de la mission (situation déclenchante)</summary><div class="contenu"><p>« Quand un lecteur commande un livre depuis la Rose Main Reading Room, au 3ᵉ étage, l'ouvrage doit traverser un tunnel, grimper le long des murs et franchir les plafonds… en restant parfaitement à plat. »</p><p><strong>Attention, deux personnes différentes</strong> encadrent le voyage : au sous-sol, le <strong>magasinier</strong> des stacks charge la nacelle ; au 3ᵉ étage, le <strong>bibliothécaire du comptoir</strong> reçoit le livre et prévient le lecteur.</p></div></details>
     <p class="competence-visee">🎯 <strong>4e_C4 (compétence-mère — mise en route)</strong> — Décrire et caractériser l'organisation interne d'un objet ou système technique et ses échanges avec son environnement (énergies, données) : tu remets d'abord le fonctionnement global dans l'ordre, avant d'identifier les chaînes (activités suivantes, 4e_C4.1 · 4e_C4.4).</p>
-    <div class="consigne">📌 <strong>Consigne :</strong> le carnet de l'ingénieur est tombé, les étapes sont mélangées ! Pour chaque position (de 1 à 6), choisis l'étape qui s'y déroule. <strong>Document de référence :</strong> le <strong>schéma d'ensemble</strong> (juste ici) et le récit de la mission — les positions 1 à 6 suivent le voyage du livre, de la demande du lecteur jusqu'au comptoir du 3ᵉ étage.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c26c441fce6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> le carnet de l'ingénieur est tombé, les étapes sont mélangées ! Pour chaque position (de 1 à 6), choisis l'étape qui s'y déroule. <strong>Document de référence :</strong> le <strong>schéma d'ensemble</strong> (juste ici) et le récit de la mission — les positions 1 à 6 suivent le voyage du livre, de la demande du lecteur jusqu'au comptoir du 3ᵉ étage.</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <img src="fichiers_drawio/schema_ensemble_book-train.jpg" alt="Schéma d'ensemble du Book Train : en haut la chaîne d'information (Acquérir, Traiter, Communiquer), au centre les ordres envoyés vers la chaîne d'énergie, en bas la chaîne d'énergie (Alimenter, Distribuer, Convertir, Transmettre, Agir) ; chaque bloc porte sa fonction technique et sa solution technique, jamais la forme d'énergie." loading="lazy">
       <figcaption>Le schéma d'ensemble, pour suivre le voyage du livre de la position 1 à la position 6. Clique dessus pour l'agrandir.</figcaption>
     </figure>
     <div id="exo11">
-      <p class="consigne-grille">Pour chaque position, de 1 à 6, choisis l'étape qui s'y déroule.</p>
+      <p class="consigne-grille"><button type="button" class="voix-consigne" data-voix="voix/c9694e4ed94" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque position, de 1 à 6, choisis l'étape qui s'y déroule.</p>
       <div class="qcm-cles"><p class="qcm-cles-titre">Les réponses possibles — choisis une lettre pour chaque ligne&nbsp;:</p><ol><li><b>A</b>Le magasinier dépose le livre dans un wagonnet vacant</li><li><b>B</b>Le lecteur commande le livre depuis un terminal de la salle de lecture</li><li><b>C</b>Le wagonnet vide repart automatiquement vers le sous-sol</li><li><b>D</b>Le wagonnet traverse le tunnel puis monte à la verticale</li><li><b>E</b>Le magasinier trouve l'ouvrage dans les rayonnages souterrains</li><li><b>F</b>Le bibliothécaire du 3ᵉ étage remet le livre au lecteur</li></ol></div>
 <fieldset class="qcm-groupe qcm-grille" id="e11a" data-bonne="Le lecteur commande le livre depuis un terminal de la salle de lecture">
         <legend><span class="num" aria-hidden="true">1</span> Étape 1 du voyage du livre</legend>
@@ -3152,7 +3226,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 1.2 — Qui informe, qui agit ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~10 min)</span></h3>
     <p class="competence-visee">🎯 <strong>4e_C4.4</strong> — Identifier les constituants de la chaîne d'information d'un objet réel et les associer à leur fonction.</p>
-    <div class="consigne">📌 <strong>Consigne :</strong> classe chaque élément du Book Train : appartient-il à la <strong>chaîne d'information</strong> (il capte, traite ou transmet des informations) ou à la <strong>chaîne d'énergie</strong> (il alimente, distribue, convertit ou transmet de l'énergie) ?</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c12f6768bb2" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> classe chaque élément du Book Train : appartient-il à la <strong>chaîne d'information</strong> (il capte, traite ou transmet des informations) ou à la <strong>chaîne d'énergie</strong> (il alimente, distribue, convertit ou transmet de l'énergie) ?</div>
     <div class="encadre-regle">
       <p style="margin:.2rem 0 .6rem"><strong>📐 Le mot officiel :</strong> ces schémas s'appellent des <strong>diagrammes fonctionnels</strong> — c'est LA représentation attendue par la compétence <code>4e_C4.1</code> : chaque bloc porte une <em>fonction</em> (un verbe à l'infinitif !), les flèches portent les <em>flux</em>. <br>Quand un sujet d'évaluation dit « complète le diagramme fonctionnel », c'est de ceci qu'il parle.</p>📐 <strong>Règle d'or du schéma :</strong> l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRES qui descend — le cerveau au-dessus des muscles, la commande au-dessus de la puissance. La disposition EST une leçon : elle montre qui commande, sans un mot.</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c12">
@@ -3280,7 +3354,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 1.3 — Le diagramme fonctionnel : quelle solution pour quelle fonction ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~12 min)</span></h3>
     <p class="competence-visee">🎯 <strong>5e_C4.1 (compétence de 5e, reprise ici)</strong> — Associer des solutions techniques à une ou des fonctions techniques.</p>
-    <div class="consigne">📌 <strong>Consigne :</strong> avant de suivre l'énergie, remplis le <strong>diagramme fonctionnel</strong> du Book Train.<br>Pour chaque <strong>fonction technique</strong>, choisis la <strong>solution technique</strong> que les ingénieurs ont retenue.<br><em>(En 3e, tu ajouteras une colonne « fonction d'usage » à gauche pour bâtir le schéma-bloc complet — compétence 3e_C4.1.)</em></div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2c4a070c27" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> avant de suivre l'énergie, remplis le <strong>diagramme fonctionnel</strong> du Book Train.<br>Pour chaque <strong>fonction technique</strong>, choisis la <strong>solution technique</strong> que les ingénieurs ont retenue.<br><em>(En 3e, tu ajouteras une colonne « fonction d'usage » à gauche pour bâtir le schéma-bloc complet — compétence 3e_C4.1.)</em></div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c13">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c13t c13d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c13flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c13t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c13d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -3463,7 +3537,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 2.1 — Que devient l'énergie entre les blocs ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~10 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Repérer les transformations d'énergie et les flux d'énergie au sein de l'OST">4e_C4.2</span></h3>
     <p class="competence-visee">🎯 <strong>4e_C4.2</strong> — Repérer les transformations d'énergie et les flux d'énergie au sein de l'<abbr class="sigle" title="objet ou système technique" tabindex="0">OST</abbr>.</p>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>① Regarde bien les schémas : les blocs fonctionnels ne contiennent QUE la fonction et la solution technique — les énergies, c'est TON travail (c'est la compétence <code>4e_C4.2</code>).<br>② Remplis le tableau : pour chaque bloc, l'énergie qui <strong>entre</strong> et celle qui <strong>sort</strong>.<br>③ Repère où l'énergie <em>change de forme</em> (de l'électrique au cinétique). Ces énergies sont exactement les étiquettes que tu poseras sur les flèches de TON diagramme (activité 2.2).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd486c81eca" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Regarde bien les schémas : les blocs fonctionnels ne contiennent QUE la fonction et la solution technique — les énergies, c'est TON travail (c'est la compétence <code>4e_C4.2</code>).<br>② Remplis le tableau : pour chaque bloc, l'énergie qui <strong>entre</strong> et celle qui <strong>sort</strong>.<br>③ Repère où l'énergie <em>change de forme</em> (de l'électrique au cinétique). Ces énergies sont exactement les étiquettes que tu poseras sur les flèches de TON diagramme (activité 2.2).</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c21">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c21t c21d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c21flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c21t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c21d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -3557,7 +3631,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       </svg>
       <figcaption style="font-size:.8rem;opacity:.75;font-style:italic">Les quatre visages de l'énergie dans le Book Train — repère-les avant de remplir le tableau.</figcaption>
       </figure>
-      <p class="consigne-tableau">Pour chaque bloc, choisis l'énergie qui entre et l'énergie qui sort.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/cdcb1af088c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pour chaque bloc, choisis l'énergie qui entre et l'énergie qui sort.</p>
       <table class="tableau-qcm" style="width:100%;border-collapse:collapse;margin:.6rem 0">
         <thead><tr>
           <th style="padding:.5rem;border:1px solid var(--border);text-align:left">Bloc fonctionnel</th>
@@ -3855,7 +3929,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte cote-a-cote">
     <h3>Activité 2.2 — Complète TA chaîne d'énergie <span style="font-size:.7em;font-weight:normal;opacity:.8">(~15 min)</span> <span class="badge code" style="font-size:.7em;vertical-align:middle" title="Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions">4e_C4.1</span></h3>
     <p class="competence-visee">🎯 <strong>4e_C4.1</strong> — Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions.</p>
-    <div class="consigne">📌 <strong>Consigne :</strong> assez observé — à toi de construire !<br>① Ouvre <code>chaine_energie_a_completer.drawio</code> (bloc 📥 de l'activité 2.3) : quatre blocs vides t'attendent, avec trois réserves d'étiquettes.<br>② Place les <strong>fonctions</strong>.<br>③ Associe les <strong>composants</strong> (ton diagramme fonctionnel de l'activité 1.3 t'y aide !).<br>④ Étiquette les <strong>énergies</strong> sur les flèches (ton tableau 2.1 les contient toutes).<br>C'est LE geste de la compétence <code>4e_C4.1</code> : une chaîne d'énergie complétée de ta main.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c41e734de7a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> assez observé — à toi de construire !<br>① Ouvre <code>chaine_energie_a_completer.drawio</code> (bloc 📥 de l'activité 2.3) : quatre blocs vides t'attendent, avec trois réserves d'étiquettes.<br>② Place les <strong>fonctions</strong>.<br>③ Associe les <strong>composants</strong> (ton diagramme fonctionnel de l'activité 1.3 t'y aide !).<br>④ Étiquette les <strong>énergies</strong> sur les flèches (ton tableau 2.1 les contient toutes).<br>C'est LE geste de la compétence <code>4e_C4.1</code> : une chaîne d'énergie complétée de ta main.</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" data-chaines="question" data-prefixe="c22">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c22t c22d" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c22flux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c22t">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c22d">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les flèches d’énergie portent un point d’interrogation : les énergies sont à trouver. Unités : V (volts).</desc>
@@ -4084,7 +4158,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
       <button type="button" data-fichier="bibliotheque_chaines_book-train.xml">🧩 <strong>bibliotheque_chaines_book-train.xml</strong> — la bibliothèque de formes « chaînes » : NOS blocs dans TA palette (voir Étape H du guide)</button>
       <p style="font-size:.88rem;color:#5a6068;margin:.5rem 0 .2rem">Les fichiers sont vierges de toute numérotation — si des pastilles jaunes apparaissent chez toi, c'est un réglage d'affichage : panneau Diagramme (rien de sélectionné) → décoche <em>Numbered</em>.</p>
     </div>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>① Ouvre <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② Complète la chaîne d'information, étape par étape.<br>③ Coche chaque étape quand elle est faite.<br>④ Vérifie.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c69e8991759" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Ouvre <code>chaine_information_a_completer.drawio</code> dans draw.io.<br>② Complète la chaîne d'information, étape par étape.<br>③ Coche chaque étape quand elle est faite.<br>④ Vérifie.</div>
     <div id="exo13">
       <div class="ligne-exo"><input type="checkbox" id="e13a" data-save style="width:1.3rem;height:1.3rem"><label for="e13a"><strong>Étape 1 —</strong> J'ai ouvert le fichier dans draw.io et repéré la <strong>réserve de blocs</strong> en bas de la page ainsi que les trois emplacements en pointillés du bloc ACQUÉRIR.</label></div>
       <div class="ligne-exo"><input type="checkbox" id="e13b" data-save style="width:1.3rem;height:1.3rem"><label for="e13b"><strong>Étape 2 —</strong> J'ai glissé les <strong>3 blocs d'acquisition</strong> (terminal de commande, capteurs de station, capteur « wagonnet vacant ») dans les bons emplacements — en réfléchissant à ce que chacun mesure.</label></div>
@@ -4331,7 +4405,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 </section>
 <!-- /roles: 4e_C4-1_book-train -->
     <p class="competence-visee">🎯 <strong>CRCN 3.4 Programmer</strong> — lire et construire un algorigramme normalisé (niveau 2).</p>
-    <div class="consigne">📌 <strong>Consigne :</strong> associe chaque élément du trajet du livre au symbole normalisé qui doit le représenter dans l'algorigramme.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1f8fa9cdc9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong> associe chaque élément du trajet du livre au symbole normalisé qui doit le représenter dans l'algorigramme.</div>
     <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <svg viewBox="0 0 360 255" role="img" aria-labelledby="fig2t-b fig2d-b">
         <title id="fig2t-b">Les quatre symboles normalisés de l'algorigramme, sans leurs exemples</title>
@@ -4460,7 +4534,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
           </div>
         </div>
     </section>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5e738af053" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Ouvre draw.io.<br>② Construis l'algorigramme complet du trajet du livre, du Début à la Fin, avec <strong>au moins les deux tests</strong> (« wagonnet vacant ? » et « arrivé au 3ᵉ étage ? »).<br>③ Enregistre ton fichier sous le nom <code>book-train.drawio</code>.</div>
     <details class="guide-replie" id="guide-drawio"><summary>🧭 Guide draw.io pas à pas (étapes A à H) — ouvre-le si tu ne sais pas faire : personne ne reste sur le quai !</summary>
 
     <p><strong>Étape A — Ouvrir draw.io</strong> (aucun compte nécessaire, aucun envoi de tes fichiers sur internet) :</p>
@@ -4730,7 +4804,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.1 — L'expérience du zoom 🔍 <span style="font-size:.7em;font-weight:normal;opacity:.8">(~5 min)</span> <span style="font-size:.8rem;background:var(--laiton);color:#fff;border-radius:999px;padding:.1rem .6rem;vertical-align:middle">manipulation obligatoire</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom <strong>au maximum</strong>.<br>② Observe la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2216f16e14" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>Le même losange a été exporté deux fois : à gauche en image <strong>vectorielle</strong> (comme un SVG), à droite en image <strong>matricielle</strong> (comme un PNG basse résolution).<br>① Pousse le zoom <strong>au maximum</strong>.<br>② Observe la différence.<br>Cette manipulation est exigée par le vérificateur.</div>
     <div class="comparateur">
       <div class="fenetre-zoom"><span class="etiquette">Vectoriel (type SVG)</span>
         <div class="scene scene-zoom">
@@ -4758,7 +4832,7 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.2 — Le verdict : SVG ou PNG ? <span style="font-size:.7em;font-weight:normal;opacity:.8">(~15 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne">📌 <strong>Consigne :</strong><br>① Complète le tableau comparatif à l'aide de ton expérience.<br>② Rédige ta justification. C'est elle qui compte pour ta certification : un bon choix <em>sans</em> justification ne vaut rien.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6571e6e10f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne :</strong><br>① Complète le tableau comparatif à l'aide de ton expérience.<br>② Rédige ta justification. C'est elle qui compte pour ta certification : un bon choix <em>sans</em> justification ne vaut rien.</div>
     <table class="comparatif">
       <caption class="visually-hidden">Tableau comparatif des formats SVG et PNG à compléter</caption>
       <thead><tr><th scope="col">Critère</th><th scope="col">SVG (vectoriel)</th><th scope="col">PNG (matriciel)</th></tr></thead>
@@ -4847,8 +4921,8 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   <div class="carte">
     <h3>Activité 4.3 — Exporter, puis construire le diaporama <span style="font-size:.7em;font-weight:normal;opacity:.8">(~30 min)</span></h3>
     <p class="competence-visee">🎯 <strong>CRCN 3.3 Adapter les documents à leur finalité</strong> — choisir et justifier un format d'export (niveau 2).</p>
-    <div class="consigne">📌 <strong>Consigne A — l'export :</strong><br>① Dans draw.io, choisis <em>Fichier → Exporter sous → SVG…</em><br>② Coche « Inclure une copie de mon diagramme » : ton SVG restera modifiable dans draw.io !<br>③ Recommence avec <em>→ PNG…</em> en réglant le zoom d'export à 300 % minimum.<br>Tu obtiens <code>book-train.svg</code> et <code>book-train.png</code>.</div>
-    <div class="consigne">📌 <strong>Consigne B — le diaporama (production finale) :</strong> construis un diaporama de <strong>6 diapositives</strong> en suivant le plan imposé. Insère ton algorigramme exporté (Insertion → Image) sur la diapositive 4 — en SVG si ton logiciel l'accepte, sinon ton PNG haute résolution.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c52a1823301" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne A — l'export :</strong><br>① Dans draw.io, choisis <em>Fichier → Exporter sous → SVG…</em><br>② Coche « Inclure une copie de mon diagramme » : ton SVG restera modifiable dans draw.io !<br>③ Recommence avec <em>→ PNG…</em> en réglant le zoom d'export à 300 % minimum.<br>Tu obtiens <code>book-train.svg</code> et <code>book-train.png</code>.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c87acbc2772" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>📌 <strong>Consigne B — le diaporama (production finale) :</strong> construis un diaporama de <strong>6 diapositives</strong> en suivant le plan imposé. Insère ton algorigramme exporté (Insertion → Image) sur la diapositive 4 — en SVG si ton logiciel l'accepte, sinon ton PNG haute résolution.</div>
     <table class="comparatif">
       <caption class="visually-hidden">Plan imposé du diaporama en six diapositives</caption>
       <thead><tr><th scope="col">Diapo</th><th scope="col">Contenu attendu</th></tr></thead>

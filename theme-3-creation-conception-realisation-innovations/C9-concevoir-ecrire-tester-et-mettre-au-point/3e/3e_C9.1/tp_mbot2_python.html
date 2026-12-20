@@ -1255,6 +1255,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2202,7 +2208,75 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
   
 <!-- ===================== Fin SECTION 1 — HEAD + CSS ===================== -->
 
@@ -2250,7 +2324,7 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 
   <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
     <h2 id="rap-spi">🔄 Avant de commencer&nbsp;: ce que je vérifie</h2>
-    <p class="verif-consigne">Pour toi, sans note&nbsp;: coche ce qui est déjà en place. <br>Sous chaque ligne, un lien pour le reprendre si tu n’en es pas sûr·e.</p>
+    <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/c24e261fa8d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note&nbsp;: coche ce qui est déjà en place. <br>Sous chaque ligne, un lien pour le reprendre si tu n’en es pas sûr·e.</p>
     <ul class="verif">
       <li>
         <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais ce qu’est une variable&nbsp;: un nom, et une valeur qu’on peut changer.</label></div>
@@ -2336,7 +2410,7 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 
   <section class="card" id="api" aria-labelledby="api-titre">
     <h3 id="api-titre">📚 Aide-mémoire — les commandes du robot</h3>
-    <p class="consigne">Garde ce tableau sous les yeux pendant tout le TP. <br>Le robot s’appelle mBot2&nbsp;; son boîtier à écran s’appelle CyberPi.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce85ae42898" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Garde ce tableau sous les yeux pendant tout le TP. <br>Le robot s’appelle mBot2&nbsp;; son boîtier à écran s’appelle CyberPi.</p>
     <div class="table-wrap">
       <table class="table empile" id="apiTable">
         <thead><tr><th scope="col">Ce que fait le robot</th><th scope="col">Commande</th><th scope="col">Entre les parenthèses</th><th scope="col">Exemple</th></tr></thead>
@@ -2362,7 +2436,7 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
   <section class="card" id="m1" aria-labelledby="m1-titre">
     <h3 id="m1-titre"><span class="qnum">A1</span> Écrire sur l’écran du robot</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd1">pas encore fait</span></p>
-    <p class="consigne">Remets les quatre lignes dans l’ordre du programme. <br>À la fin, l’écran du robot doit montrer exactement ceci&nbsp;:</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c35c6c75a2f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Remets les quatre lignes dans l’ordre du programme. <br>À la fin, l’écran du robot doit montrer exactement ceci&nbsp;:</p>
     <div class="attendu"><span class="ecran-robot" role="img" aria-label="Écran du robot. Ligne 1 : Y. Ligne 2 : X et Z côte à côte.">Y
 XZ</span></div>
     <p class="geste-etiquettes">Fais glisser chaque étiquette dans «&nbsp;Ton programme&nbsp;», à sa place. <br>Tu peux aussi la toucher&nbsp;: elle s’ajoute à la suite. Touchée dans le programme, elle retourne dans la réserve. <br>Au clavier&nbsp;: Tab pour atteindre une étiquette, Entrée pour la déplacer, ↑ et ↓ pour la monter ou la descendre.</p>
@@ -2411,7 +2485,7 @@ cyberpi.console.println(&quot;Z&quot;)</pre>
   <section class="card" id="m2" aria-labelledby="m2-titre">
     <h3 id="m2-titre"><span class="qnum">A2</span> Allumer les lumières du robot</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd2">pas encore fait</span></p>
-    <p class="consigne">Remets les quatre lignes dans l’ordre du programme. <br>Les lumières du robot s’allument en rouge pendant 1&nbsp;seconde, puis s’éteignent.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4928eb322f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Remets les quatre lignes dans l’ordre du programme. <br>Les lumières du robot s’allument en rouge pendant 1&nbsp;seconde, puis s’éteignent.</p>
     
     
     <div class="grid">
@@ -2459,7 +2533,7 @@ cyberpi.led.off()</pre>
   <section class="card" id="m3" aria-labelledby="m3-titre">
     <h3 id="m3-titre"><span class="qnum">A3</span> Attendre un geste, puis avancer</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd3">pas encore fait</span></p>
-    <p class="consigne">Remets les quatre lignes dans l’ordre du programme. <br>Le robot ne bouge pas tant que personne ne pousse sa manette vers le haut. <br>Ensuite, il avance pendant 1&nbsp;seconde, à la vitesse 40 (en tours de roue par minute).</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb4706db10d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Remets les quatre lignes dans l’ordre du programme. <br>Le robot ne bouge pas tant que personne ne pousse sa manette vers le haut. <br>Ensuite, il avance pendant 1&nbsp;seconde, à la vitesse 40 (en tours de roue par minute).</p>
     
     
     <div class="grid">
@@ -2507,7 +2581,7 @@ cyberpi.mbot2.forward(speed=40, run_time=1)</pre>
   <section class="card" id="m4" aria-labelledby="m4-titre">
     <h3 id="m4-titre"><span class="qnum">A4</span> Faire une pause entre deux actions</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd4">pas encore fait</span></p>
-    <p class="consigne">Remets les quatre lignes dans l’ordre du programme. <br>L’écran affiche «&nbsp;Action 1&nbsp;». <br>Deux secondes plus tard, il affiche «&nbsp;Action 2&nbsp;» sur la ligne suivante.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c7cd61e1463" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Remets les quatre lignes dans l’ordre du programme. <br>L’écran affiche «&nbsp;Action 1&nbsp;». <br>Deux secondes plus tard, il affiche «&nbsp;Action 2&nbsp;» sur la ligne suivante.</p>
     
     
     <div class="grid">
@@ -2555,7 +2629,7 @@ cyberpi.console.println(&quot;Action 2&quot;)</pre>
   <section class="card" id="m5" aria-labelledby="m5-titre">
     <h3 id="m5-titre"><span class="qnum">A5</span> Reculer, puis s’arrêter</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd5">pas encore fait</span></p>
-    <p class="consigne">Remets les trois lignes dans l’ordre du programme. <br>Le robot recule pendant une demi-seconde, à la vitesse 30 (en tours de roue par minute). <br>Puis ses deux moteurs s’arrêtent.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdb142da1bb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Remets les trois lignes dans l’ordre du programme. <br>Le robot recule pendant une demi-seconde, à la vitesse 30 (en tours de roue par minute). <br>Puis ses deux moteurs s’arrêtent.</p>
     
     
     <div class="grid">
@@ -2602,7 +2676,7 @@ cpi.mbot2.EM_stop(port=&quot;all&quot;)</pre>
   <section class="card" id="m6" aria-labelledby="m6-titre">
     <h3 id="m6-titre"><span class="qnum">A6</span> Tourner d’un quart de tour</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-qd6">pas encore fait</span></p>
-    <p class="consigne">Construis le programme&nbsp;: le robot fait un quart de tour <b>vers la gauche</b>. <br>Attention&nbsp;: une étiquette est en trop. Laisse-la dans la réserve.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ca809423a59" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Construis le programme&nbsp;: le robot fait un quart de tour <b>vers la gauche</b>. <br>Attention&nbsp;: une étiquette est en trop. Laisse-la dans la réserve.</p>
     
     
     <div class="grid">
@@ -2654,7 +2728,7 @@ cpi.mbot2.turn(-90, speed=50)</pre>
   <section class="card" id="A7" aria-labelledby="A7-titre">
     <h3 id="A7-titre"><span class="qnum">A7</span> Le robot qui évite les obstacles</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-A7">pas encore fait</span></p>
-    <p class="consigne">Le programme est presque écrit&nbsp;: il lui manque dix morceaux. <br>Lis d’abord ce que le robot doit faire. <br>Place ensuite chaque étiquette dans son trou.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cacb879fc37" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Le programme est presque écrit&nbsp;: il lui manque dix morceaux. <br>Lis d’abord ce que le robot doit faire. <br>Place ensuite chaque étiquette dans son trou.</p>
     <ul class="cas" aria-label="Ce que le robot doit faire, cas par cas">
       <li><b>Cas 1 — le capteur ne mesure rien</b> (pas de mesure, ou 0) <br>💡 lumières rouges <br>🔊 son «&nbsp;buzzing&nbsp;» (un bourdonnement) <br>🛞 moteurs arrêtés</li>
       <li><b>Cas 2 — un obstacle à moins de 15&nbsp;centimètres</b> <br>💡 lumières orange <br>🔊 son «&nbsp;laugh&nbsp;» (un rire) <br>🛞 arrêt, recul, puis virage de 135 degrés</li>
@@ -2759,7 +2833,7 @@ while True:
 <!-- ep:ep-mbot-echo : début -->
 <section class="card" id="essai-echo" aria-labelledby="essai-echo-titre">
     <h3 id="essai-echo-titre"><span class="qnum">🔬</span> D'où vient le nombre <code>d</code>&nbsp;? Le capteur mesure, le programme décide</h3>
-    <p class="consigne">Dans le programme d'A7, la ligne <code>d = cyberpi.ultrasonic2.get(index=PORT)</code> range une distance dans <code>d</code>.
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9bad9b5f35" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Dans le programme d'A7, la ligne <code>d = cyberpi.ultrasonic2.get(index=PORT)</code> range une distance dans <code>d</code>.
     <br>1. Regarde comment le capteur à ultrasons trouve ce nombre.
     <br>2. Puis change le seuil du programme, sans bouger le mur.
     <br>Avant chaque essai, prévois. Ensuite, avance pas à pas.</p>
@@ -2835,7 +2909,7 @@ while True:
       <div class="ep-panneau"></div>
     </figure>
     <div class="ep-question-ecrite" data-ep="ep-mbot-echo">
-      <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
+      <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd896ca168d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : le mur est à 20&nbsp;cm du capteur. L'écho revient après 1&nbsp;166&nbsp;µs (microsecondes). Avec <code>SEUIL = 15</code>, le robot avance&nbsp;; avec <code>SEUIL = 25</code>, il recule. Le mur n'a pas bougé.
       <br><b>1. Pourquoi le capteur divise-t-il par 2 la distance parcourue par le son&nbsp;?</b>
       <br><b>2. Le robot a reculé sans que le mur bouge. Qui a changé&nbsp;: le capteur, le programme ou les moteurs&nbsp;? Justifie.</b></p>
       <label for="ep-mbot-echo-rep">Ta réponse, en trois ou quatre phrases :</label>
@@ -2938,7 +3012,7 @@ while True:
 <!-- ep:ep-mbot-15cm : début -->
 <section class="card" id="essai-15cm" aria-labelledby="essai-15cm-titre">
     <h3 id="essai-15cm-titre"><span class="qnum">🔬</span> 14, 15, 16&nbsp;cm : le robot s'arrête-t-il&nbsp;?</h3>
-    <p class="consigne">Le programme d'A7 est juste. <br>On pose le robot devant un mur, à 14&nbsp;cm, puis à 15&nbsp;cm, puis à 16&nbsp;cm. <br>Avant chaque essai, prévois ce que fait le robot. <br>Puis avance ligne par ligne&nbsp;: la ligne lue s'éclaire.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9a37ed48e5" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Le programme d'A7 est juste. <br>On pose le robot devant un mur, à 14&nbsp;cm, puis à 15&nbsp;cm, puis à 16&nbsp;cm. <br>Avant chaque essai, prévois ce que fait le robot. <br>Puis avance ligne par ligne&nbsp;: la ligne lue s'éclaire.</p>
     <figure class="ep" id="ep-mbot-15cm">
       <figcaption class="ep-titre">🔬 Le programme lit la distance, puis choisit son cas</figcaption>
       <div class="ep-scene">
@@ -2992,7 +3066,7 @@ while True:
       <div class="ep-panneau"></div>
     </figure>
     <div class="ep-question-ecrite" data-ep="ep-mbot-15cm">
-      <p class="consigne"><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
+      <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0dc4385ebc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>✍️ Question :</b><br>📌 Rappel : <code>SEUIL = 15</code> et <code>elif d &lt; SEUIL:</code>. À 14&nbsp;cm, le robot recule et se détourne&nbsp;; à 15 et à 16&nbsp;cm, il avance.
       <br><b>À exactement 15&nbsp;cm, pourquoi le robot avance-t-il&nbsp;?</b>
       <br><b>Le cahier des charges change : le robot doit aussi s'arrêter à 15&nbsp;cm pile. Que modifies-tu dans le programme&nbsp;?</b></p>
       <label for="ep-mbot-15cm-rep">Ta réponse, en deux ou trois phrases :</label>
@@ -3103,7 +3177,7 @@ while True:
 <!-- ep:ep-mbot-15cm : fin -->
   <section class="card" id="bac-a-sable" aria-labelledby="bac-titre">
     <h3 id="bac-titre">🧪 Le robot simulé — pour essayer ton propre programme</h3>
-    <p class="consigne">Pas de robot libre, ou tu travailles chez toi&nbsp;? <br>Écris ton programme dans la zone. <br>Clique sur ▶&nbsp;Exécuter&nbsp;: la console raconte ce que ferait le robot, ordre après ordre.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccbcd44ed4d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Pas de robot libre, ou tu travailles chez toi&nbsp;? <br>Écris ton programme dans la zone. <br>Clique sur ▶&nbsp;Exécuter&nbsp;: la console raconte ce que ferait le robot, ordre après ordre.</p>
     <details class="aide"><summary>🔌 Ce que le robot simulé sait faire, et ce qu’il ne sait pas</summary>
       <p>Il connaît les commandes de l’aide-mémoire. <br>
       Il compte le temps sans l’attendre&nbsp;: une pause de 2 secondes est comptée, pas attendue. <br>
@@ -3322,7 +3396,7 @@ cyberpi.led.off()
 
   <section class="card" id="hexrgb" aria-labelledby="hexrgb-titre">
     <h3 id="hexrgb-titre">🌈 Convertisseur de couleurs</h3>
-    <p class="consigne">Une couleur de lumière se règle avec trois nombres de 0 à 255&nbsp;: rouge, vert, bleu. <br>Le même réglage peut s’écrire en un seul code, le code hexadécimal&nbsp;: le signe #, puis deux caractères par couleur. <br>Change une case&nbsp;: l’autre écriture et l’aperçu suivent.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd08a8afbf1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Une couleur de lumière se règle avec trois nombres de 0 à 255&nbsp;: rouge, vert, bleu. <br>Le même réglage peut s’écrire en un seul code, le code hexadécimal&nbsp;: le signe #, puis deux caractères par couleur. <br>Change une case&nbsp;: l’autre écriture et l’aperçu suivent.</p>
     <div class="grid">
       <div>
         <label for="hex">Code hexadécimal</label>
@@ -3342,7 +3416,7 @@ cyberpi.led.off()
   <section class="card exo" id="exo-q2a" aria-labelledby="exo-q2a-titre">
     <h3 id="exo-q2a-titre"><span class="qnum">E1</span> La couleur jaune, en code hexadécimal (2 points)</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-q2a">pas encore fait</span></p>
-    <p class="consigne"><label for="q2a">Rouge = 255, vert = 255, bleu = 0. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8ed1cd150f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><label for="q2a">Rouge = 255, vert = 255, bleu = 0. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
     <input type="text" id="q2a" data-garde="q2a" placeholder="#??????" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:180px">
     <div class="actions"><button class="btn neon" type="button" data-verifier="q2a">Vérifier</button></div>
     <div class="retour" id="fb-q2a" role="status" aria-live="polite"></div>
@@ -3357,7 +3431,7 @@ cyberpi.led.off()
   <section class="card exo" id="exo-q2b" aria-labelledby="exo-q2b-titre">
     <h3 id="exo-q2b-titre"><span class="qnum">E2</span> La couleur cyan, en code hexadécimal (2 points)</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-q2b">pas encore fait</span></p>
-    <p class="consigne"><label for="q2b">Rouge = 0, vert = 255, bleu = 255. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c52c6838eda" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><label for="q2b">Rouge = 0, vert = 255, bleu = 255. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
     <input type="text" id="q2b" data-garde="q2b" placeholder="#??????" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:180px">
     <div class="actions"><button class="btn neon" type="button" data-verifier="q2b">Vérifier</button></div>
     <div class="retour" id="fb-q2b" role="status" aria-live="polite"></div>
@@ -3372,7 +3446,7 @@ cyberpi.led.off()
   <section class="card exo" id="exo-q2c" aria-labelledby="exo-q2c-titre">
     <h3 id="exo-q2c-titre"><span class="qnum">E3</span> La couleur magenta, en code hexadécimal (2 points)</h3>
     <p class="etat-ligne"><span class="etat-item" id="etat-q2c">pas encore fait</span></p>
-    <p class="consigne"><label for="q2c">Rouge = 255, vert = 0, bleu = 255. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c56a823f2ac" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><label for="q2c">Rouge = 255, vert = 0, bleu = 255. <br>Écris le code de cette couleur, sous la forme <code>#RRVVBB</code>.</label></p>
     <input type="text" id="q2c" data-garde="q2c" placeholder="#??????" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:180px">
     <div class="actions"><button class="btn neon" type="button" data-verifier="q2c">Vérifier</button></div>
     <div class="retour" id="fb-q2c" role="status" aria-live="polite"></div>
@@ -3415,7 +3489,7 @@ cyberpi.led.off()
     <p class="etat-ligne"><span class="etat-item" id="etat-q4">pas encore fait</span></p>
     <pre class="code" data-code-colore="python">import time
 time.sleep(____)   # le programme attend 2 secondes</pre>
-    <p class="consigne"><label for="q4">Écris ce qui remplace le trou <code>____</code>.</label></p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb0323b83c9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><label for="q4">Écris ce qui remplace le trou <code>____</code>.</label></p>
     <input type="text" id="q4" data-garde="q4" placeholder="ta réponse" autocomplete="off" spellcheck="false" style="max-width:180px">
     <div class="actions"><button class="btn neon" type="button" data-verifier="q4">Vérifier</button></div>
     <div class="retour" id="fb-q4" role="status" aria-live="polite"></div>
@@ -3433,7 +3507,7 @@ time.sleep(2)   # le programme attend 2 secondes</pre>
     <p class="etat-ligne"><span class="etat-item" id="etat-q5">pas encore fait</span></p>
     <pre class="code" data-code-colore="python">import cyberpi as cpi
 cpi.mbot2.forward(speed=____, run_time=____)</pre>
-    <p class="consigne">Le robot avance pendant 1 seconde, à 50 tours de roue par minute. <br>Écris les deux nombres qui remplacent les trous.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdb3c062946" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Le robot avance pendant 1 seconde, à 50 tours de roue par minute. <br>Écris les deux nombres qui remplacent les trous.</p>
     <div class="exo-champs">
       <div><label for="q5a">speed (la vitesse)</label><input type="number" id="q5a" data-garde="q5a" inputmode="decimal"></div>
       <div><label for="q5b">run_time (la durée)</label><input type="number" id="q5b" data-garde="q5b" inputmode="decimal" step="any"></div>
@@ -3496,7 +3570,7 @@ cpi.mbot2.forward(speed=50, run_time=1)</pre>
     <pre class="code" data-code-colore="python">for i in range(3):
     print("Bonjour !")   # décalée : répétée 3 fois
 print("Fini")            # pas décalée : une seule fois, après la boucle</pre>
-    <p class="consigne">Dans les exercices B1 à B20, un petit programme a perdu une ligne. <br>Tu écris cette ligne. <br>La page exécute alors le programme avec ta ligne, et te montre ce qu’il fait. <br>Une ligne écrite autrement que la correction est juste si le programme fait le même travail avec elle. <br>Les espaces ne comptent pas&nbsp;; les majuscules, les deux-points et les guillemets comptent. <br>Bloqué·e&nbsp;? Ouvre l’aide 1, puis l’aide 2, avant la correction.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c080123c631" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Dans les exercices B1 à B20, un petit programme a perdu une ligne. <br>Tu écris cette ligne. <br>La page exécute alors le programme avec ta ligne, et te montre ce qu’il fait. <br>Une ligne écrite autrement que la correction est juste si le programme fait le même travail avec elle. <br>Les espaces ne comptent pas&nbsp;; les majuscules, les deux-points et les guillemets comptent. <br>Bloqué·e&nbsp;? Ouvre l’aide 1, puis l’aide 2, avant la correction.</p>
   </section>
   <div id="blanks"></div>
 
@@ -3523,7 +3597,7 @@ cyberpi.mbot2.forward(speed=v, run_time=t)
 </textarea>
       <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone&nbsp;? Écris ton programme sur une feuille de brouillon.</p>
     </div>
-    <p class="consigne">1. Écris tes réponses dans les cases, ou sur une feuille de brouillon. <br>2. Ouvre ensuite le corrigé, et compare.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c15b5c120b7" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Écris tes réponses dans les cases, ou sur une feuille de brouillon. <br>2. Ouvre ensuite le corrigé, et compare.</p>
     <details class="correction"><summary>📖 Corrigé du Bonus (à ouvrir APRÈS ton essai)</summary>
       <p><b>1. La variable qui ment.</b></p>
       <p>Exemple&nbsp;: on met la vitesse entre guillemets.</p>
@@ -3551,14 +3625,14 @@ duree_s = 0.5</pre>
 
   <section class="card" id="bilan" aria-labelledby="bilan-titre">
     <h2 id="bilan-titre">📊 Mon bilan</h2>
-    <p class="consigne">Regarde ton suivi, en haut de la page. <br>Choisis ensuite la phrase qui te ressemble le plus aujourd’hui.</p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8e01b50569" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Regarde ton suivi, en haut de la page. <br>Choisis ensuite la phrase qui te ressemble le plus aujourd’hui.</p>
     <fieldset class="choix positionnement"><legend>Programmer un robot en Python&nbsp;: où j’en suis</legend>
       <label style="font-family:inherit"><input type="radio" name="position" value="1"> <span><b>1 — Je débute.</b> J’ai besoin de la correction pour remettre un programme dans l’ordre.</span></label>
       <label style="font-family:inherit"><input type="radio" name="position" value="2"> <span><b>2 — C’est fragile.</b> Je remets un programme dans l’ordre, avec les aides.</span></label>
       <label style="font-family:inherit"><input type="radio" name="position" value="3"> <span><b>3 — C’est acquis.</b> Je remets un programme dans l’ordre sans aide, et j’écris une ligne de boucle.</span></label>
       <label style="font-family:inherit"><input type="radio" name="position" value="4"> <span><b>4 — Je maîtrise.</b> J’écris un programme pour le robot, je l’essaie et je le corrige sans aide.</span></label>
     </fieldset>
-    <p class="consigne"><label for="flou">Ce qui reste flou pour moi (une phrase suffit). <br>Tu le reprendras avec les exercices marqués «&nbsp;à reprendre&nbsp;» dans ton suivi.</label></p>
+    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc4285beebb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><label for="flou">Ce qui reste flou pour moi (une phrase suffit). <br>Tu le reprendras avec les exercices marqués «&nbsp;à reprendre&nbsp;» dans ton suivi.</label></p>
     <textarea id="flou" data-flou rows="2"></textarea>
   </section>
 
