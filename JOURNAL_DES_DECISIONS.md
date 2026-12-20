@@ -45921,3 +45921,20 @@ l'essai sur une vraie tablette. **Touché (n°302)** : thème 1 (3e_C2.1, 4e_C2.
 5e_C4.1 deux pages) ; thème 3 (atelier CAO : page et générateur ; 3e_C9.1 ; 4e_C9.1) ; `_outils/film_reperes/`,
 `_outils/controle_film_reperes.py` ; `_ressources-communes/objet3d/LISEZMOI.md` ; skill `film-reperes-touchables` ;
 ce journal.
+
+## 2026-12-20 — Lampadaire 5e_C4.1 : le film Manim en 2D entre dans la page ; les quatre phrases du film narré validées (Claude, branche `fable/theme-2/lampadaire-manim`)
+
+Pascal, 9 h 43 : « Oui » — précisé : les trois autres phrases du film narré sont écoutées, et le film Manim va dans la page.
+
+**Fait.** Sous le film en 3D (séance 1, activité 1), un volet « 🎬 Le même film en 2D, en schéma (34 secondes, avec la
+voix) » : `Films/lampadaire_2d_narre.mp4` et `.webm` (Manim, 960 × 676, 30 i/s, déjà ralenti ×1,3 au rendu), la voix
+des quatre temps (les prises du film en 3D, aux instants 0,5 ; 8,1 ; 15,0 ; 22,1 s), sous-titres `.fr.vtt` (et piste
+intégrée, n°305), affiche `Images/lampadaire_2d.jpg` = dernière image (n°176), les 13 numéros touchables (n°392 :
+`reperes.json`, mêmes numéros que la légende `ol.s3d-liste`). Le script est rangé dans
+`_generation/film_lampadaire_2d/lampadaire_manim.py`. `voix_film_lampadaire/voix.json` et `SOURCES_MEDIAS.md` : les
+quatre prises sont « validées à l'oreille par Pascal le 20/12/2026 ».
+
+**Vérifié** : `tests_lampadaire_3d.py` 30/30 ; `controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`,
+`controle_liens.py`, `audit_animations_son.py`, `controle_mode_mission.py` verts ; à 390 px en toucher, les 13 numéros
+du film 2D donnent leur nom, capture regardée. **Non exécuté** : l'écoute du mélange final (mêmes prises qu'en 3D).
+**Touché (n°302)** : thème 2 (5e_C4.1) ; `_outils/film_reperes/reperes.json` ; ce journal.
