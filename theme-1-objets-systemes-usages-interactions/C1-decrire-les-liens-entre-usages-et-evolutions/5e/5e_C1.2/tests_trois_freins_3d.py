@@ -126,15 +126,15 @@ t("les trois blocs « ressource » sont intacts (une ouverture, une fermeture ch
   "marqueurs")
 video = re.search(r"<video[^>]*>", bloc)
 v = video.group(0) if video else ""
-t("le lecteur : muet, playsinline, preload=\"none\", une affiche ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="Images/trois-freins_patins_3d.jpg"'))
+t("le lecteur : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (le film parle ; chantier « animations uniformes », 20/12/2026)",
+  " muted" not in v and all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/trois-freins_patins_3d.jpg"'))
   and "autoplay" not in bloc and " loop" not in bloc, v)
-t("deux sources : .mp4 puis .webm", re.search(r'<source src="Films/trois-freins_patins\.mp4" type="video/mp4">\s*'
-                                             r'<source src="Films/trois-freins_patins\.webm" type="video/webm">', bloc))
+t("deux sources : .mp4 puis .webm", re.search(r'<source src="Films/trois-freins_patins_narre\.mp4" type="video/mp4">\s*'
+                                             r'<source src="Films/trois-freins_patins_narre\.webm" type="video/webm">', bloc))
 adresses = set(re.findall(r'"((?:Films|Images)/trois-freins_[a-z_0-9]+\.(?:mp4|webm|jpg))"', bloc))
-attendues = {"Films/trois-freins_%s.%s" % (f, x) for f in FREINS for x in ("mp4", "webm")} | \
-            {"Images/trois-freins_%s_3d%s.jpg" % (f, s) for f in FREINS for s in ("", "_impression")}
-t("les douze adresses écrites en entier dans le bloc, et chacune existe",
+attendues = {"Films/trois-freins_%s_%snarre.%s" % (f, d, x) for f in FREINS for d in ("", "2d_") for x in ("mp4", "webm")} | \
+            {"Images/trois-freins_%s_%s.jpg" % (f, s) for f in FREINS for s in ("3d", "3d_impression", "2d")}
+t("les vingt-quatre adresses (films narrés 3D et 2D, affiches) écrites en entier dans le bloc, et chacune existe",
   adresses == attendues and all((ICI / a).exists() for a in adresses), str(sorted(attendues - adresses)))
 papier = re.findall(r'<div><img src="Images/trois-freins_(\w+)_3d_impression\.jpg"[^>]*alt="([^"]+)"[^>]*><p>.*?</p>'
                     r'<ol class="f3d-mini">(.*?)</ol></div>', bloc)
@@ -168,7 +168,7 @@ def ouvrir(b, largeur=390, calme=False, ecrit=True):
 
 
 def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u]
+    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
 
 
 with sync_playwright() as p:
@@ -185,20 +185,20 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     e = pg.evaluate(ETAT)
     t("« à disque » : bouton enfoncé, affiche, sources, description, légende et coupe du disque",
-      e["choisi"] == ["disque"] and e["affiche"].endswith("disque_3d.jpg") and e["source"][0].endswith("disque.mp4")
+      e["choisi"] == ["disque"] and e["affiche"].endswith("disque_3d.jpg") and e["source"][0].endswith("disque_narre.mp4")
       and "frein à disque" in e["etiquette"] and all(m in " ".join(e["legende"]) for m in MOTS["disque"])
       and "disque" in e["nom"].lower() and "étrier" in e["coupe"], str(e))
     t("changer de frein ne demande aucun film", not films(demandes), str(films(demandes)))
     pg.click("#f3dJouer")
-    pg.wait_for_timeout(7200)
+    pg.wait_for_timeout(15800)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (5,75 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 5.75) < 0.2 and e["bouton"].startswith("↻"), str(e))
-    t("seul le film choisi est demandé (le .mp4)", set(films(demandes)) == {"trois-freins_disque.mp4"}, str(films(demandes)))
-    pg.click("#f3dFilm")
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (14,8 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 14.79) < 0.3 and e["bouton"].startswith("↻"), str(e))
+    t("seul le film choisi est demandé (le .mp4)", set(films(demandes)) == {"trois-freins_disque_narre.mp4"}, str(films(demandes)))
+    pg.click("#f3dJouer")
     pg.wait_for_timeout(700)
     e = pg.evaluate(ETAT)
-    t("un geste sur le film le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
+    t("« Revoir le film » le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
     pg.click('#freins-3d button[data-frein="tambour"]')
     pg.wait_for_timeout(400)
     e = pg.evaluate(ETAT)

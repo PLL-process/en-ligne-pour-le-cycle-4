@@ -46006,3 +46006,29 @@ jardin 4e_C4.1 et de la station 3e_C4.3) passent à « validées » (`voix.json`
 chantier, les prises neuves sont écrites « validées par Pascal (consigne du 20/12/2026, 10 h 16) » — *lecture prise sur
 la carte blanche du 05/12/2026* : la consigne vaut pour les voix de ce chantier, pas au-delà. **Touché (n°302)** :
 thème 2 (4e_C4.1, 3e_C4.3) ; ce journal.
+
+## 2026-12-20 — Animations uniformes, vague 3 : les trois freins parlent, et ont leurs films en 2D (Claude, branche `fable/animations-uniformes-vague3`)
+
+Pascal, 10 h 16 : « Fais tout en autonomie, considère que les voix sont validées ». Suite du chantier
+(`docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`). Branche transversale : le lot touche le thème 1 et `_outils/`.
+
+**Fait.** (1) Outil commun `_outils/film_narre/narrer.py` : d'un film muet et de ses phrases, un film qui parle (ralenti
+avec interpolation, dernière image d'origine tenue, phrases posées, `.mp4`, `.webm`, `.fr.vtt`) ; `--fixe` pour un film
+Manim déjà au bon rythme. (2) 5e_C1.2 : les trois films des freins, « documents d'observation » jusqu'ici muets (n°177),
+parlent : 14,8 s (rendu d'origine ×3), quatre phrases **communes** qui disent où regarder sans nommer la réponse
+(« Regarde dans le rond. », « Quelles pièces se touchent ? », « Regarde où la roue a chauffé. » — décision 1 du suivi,
+prise sur la carte blanche du 05/12/2026) ; lecteur avec ses commandes, « ▶ Lancer avec le son (15 secondes) » ;
+« ⏸ Arrêt au premier contact » recalé (35 × 3 / 24 s, écart à l'image de contact d'origine 1,1). (3) Les trois freins
+en 2D (Manim, `_generation/films_freins_2d/freins_manim.py` : la roue, le levier, les pièces qui se touchent, l'endroit
+qui chauffe en orange ; la distance à l'axe n'est pas tracée), dans un volet « 🎬 Le même frein en 2D » dont le film suit
+le frein choisi ; 15 numéros touchables. (4) `reperes.js` suit un lecteur remplacé par un neuf (les trois freins
+changent de lecteur à chaque choix) : jusqu'ici les numéros restaient ceux des patins après un changement de frein —
+corrigé, vérifié sur « à disque ». Les films sources rejoignent les « muets voulus » (plus montrés).
+
+**Vérifié** : `tests_trois_freins_3d.py` 47/47 (banc mis à jour) et les six autres bancs de films verts ;
+`controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`,
+`controle_mode_mission.py` verts ; à 390 px en toucher, après « à disque », les 5 numéros des films 3D et 2D donnent
+les noms du disque ; l'arrêt au premier contact tombe à 4,375 s ; images des films 2D regardées. **Touché (n°302)** :
+thème 1 (5e_C1.2) ; toutes les pages à film ou objet 3D (bloc `film-reperes` reposé, `reperes.js`) et le générateur de
+l'atelier CAO (page régénérée identique au bloc près) ; `_outils/film_narre/`, `_outils/film_reperes/`,
+`_outils/audit_animations_son.py` ; le suivi du chantier ; ce journal.

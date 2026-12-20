@@ -4960,8 +4960,16 @@ window.addEventListener("load", function () { rendreChamps(); majTrace(); $all("
       cadre.classList.toggle("fr-arret", !!montre);
       if (!montre) fermer();
     }
-    ["play", "playing", "pause", "ended", "seeked", "loadedmetadata", "emptied"].forEach(function (ev) { v.addEventListener(ev, etat); });
-    if (window.MutationObserver) new MutationObserver(construire).observe(v, { attributes: true, attributeFilter: ["poster"] });
+    function suivre() {
+      ["play", "playing", "pause", "ended", "seeked", "loadedmetadata", "emptied"].forEach(function (ev) { v.addEventListener(ev, etat); });
+      if (window.MutationObserver) new MutationObserver(construire).observe(v, { attributes: true, attributeFilter: ["poster"] });
+    }
+    suivre();
+    /* une page qui remplace son lecteur par un neuf (les trois freins : un lecteur par frein choisi) : on suit le neuf */
+    if (window.MutationObserver) new MutationObserver(function () {
+      var n = cadre.querySelector(":scope > video");
+      if (n && n !== v) { v = n; suivre(); construire(); }
+    }).observe(cadre, { childList: true });
     D.addEventListener("click", function (ev) { if (ouvert && !(ev.target.closest && ev.target.closest(".fr-rep"))) fermer(); });
     D.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
     construire();
