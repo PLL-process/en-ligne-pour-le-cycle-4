@@ -5,6 +5,28 @@ Décision de Pascal du 11/11/2026 (voir `docs/mode-mission/PLAN.md` et le journa
 Le mode mission est une **seconde vue de la même page**. Il n'invente aucun exercice : il montre ceux de la
 séquence, un écran à la fois, avec une barre d'étapes et trois boutons — Précédent · Vérifier · Suivant.
 
+## Mission forcée : les TP, une étape par écran ; les séquences s'ouvrent en mission (20/12/2026, clé de voûte n°391)
+
+Pascal, le 20/12/2026, sur `tp_5e_de_onshape.html` : « pour ce TP ainsi que les autres, il faudrait voir une question par
+page en mode mission forcé ». Une page qui porte `<meta name="mode-mission" content="force">` :
+
+- **s'ouvre toujours en mission**, même si l'élève avait choisi « 📄 Page complète » avant ce jour ;
+- **n'a plus de bouton « 📄 Page complète »** (un navigateur de test le garde : les bancs comparent la page complète) ;
+- **fait un écran par étape** : une carte qui range ses consignes en `ol.etapes` (les paliers des TP de CAO) donne un écran
+  par `li`, titré « <palier> · étape 3 sur 12 », le titre du palier restant en tête ; ce qui précède la liste s'ouvre
+  avec la première étape ; ce qui la suit (« Ce que tu dois obtenir », le critère, le point de reprise) fait le dernier
+  écran du palier. Chaque étape garde son numéro (`value`).
+
+Pages qui la portent : les quatre TP de CAO (posée par `atelier-cao/_generation/build_tp.py`),
+`tp_algorigrammes_domotique` et `tp_mbot2_python` (posée à la main ; leurs écrans tenaient déjà une question).
+Le TP du dé passe de 14 à 83 écrans, le boîtier étanche à 55, le socle à 63, le dé à calottes à 48.
+
+Le même matin, Pascal : « Toutes les séquences doivent aussi s'ouvrir en mode mission », puis « Clef de voûte ». Une page
+`sequence_*.html` s'ouvre en mission à **chaque** visite : « 📄 Page complète » y reste, mais pour la visite en cours
+seulement (la page ne s'en souvient plus au rechargement). `controle_mode_mission.py` refuse un TP sans la balise (M6) ;
+`banc_defaut.mjs` vérifie qu'une séquence et un TP forcé reviennent en mission après « Page complète » et un rechargement,
+et qu'un TP forcé ne montre pas le bouton à l'élève.
+
 ## Tout en mode mission (26/11/2026)
 
 Pascal, le 26/11/2026 : « Tout doit être en mode mission ». À la question « et les QCM ? », sa réponse : garder leur

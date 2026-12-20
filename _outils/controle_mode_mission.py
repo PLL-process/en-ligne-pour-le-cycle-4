@@ -28,7 +28,10 @@ IL REFUSE
   M1  une page élève sans le bloc (poser.py, ou le générateur de la page) ;
   M2  une page qui porte deux blocs ;
   M3  une page dont le bloc n'est pas celui de la source (relancer `poser.py`, ou le générateur de la page) ;
-  M5  une page qui porte encore le bloc du mode lecture (retiré le 26/11/2026 : `poser.py` le remplace).
+  M5  une page qui porte encore le bloc du mode lecture (retiré le 26/11/2026 : `poser.py` le remplace) ;
+  M6  un TP (une page `tp_*.html` de plus de 60 000 caractères hors du bloc — les panneaux de renvoi en font moins de
+      30 000) sans `<meta name="mode-mission" content="force">` : clé de voûte n°391 (20/12/2026), un TP s'ouvre
+      toujours en mission, une étape par écran.
 
 Ce contrôle lit le source : il ne dit pas que le découpage est bon. `mode_mission/banc_generique.mjs` joue chaque page
 qui porte le bloc, écran par écran ; `mode_mission/banc_lecture.mjs` joue les documents à lire (synthèses, lexiques).
@@ -86,6 +89,10 @@ def sorte(nom):
     return m.group(1).lower().rstrip("_") if m else "autre"
 
 
+_FORCE_RE = __import__("re").compile(r'<meta name="mode-mission" content="force">')
+_BLOC_SEUL_RE = __import__("re").compile(r"<!-- mode-mission [^ ]+ : début.*?<!-- mode-mission [^ ]+ : fin -->", __import__("re").S)
+
+
 def main(argv):
     detail = "--detail" in argv
     args = [a for a in argv if not a.startswith("--")]
@@ -117,6 +124,9 @@ def main(argv):
             refus.append((chemin, "M2", "%d blocs du mode mission" % len(blocs)))
         elif blocs[0] != source:
             refus.append((chemin, "M3", "bloc différent de la source (relancer _outils/mode_mission/poser.py, ou le générateur)"))
+        if nom.startswith("tp_") and nom != "tp_modele_demonstration.html" and not _FORCE_RE.search(html) \
+                and len(_BLOC_SEUL_RE.sub("", html)) > 60000:
+            refus.append((chemin, "M6", "TP sans <meta name=\"mode-mission\" content=\"force\"> (clé de voûte n°391 : mission forcée, une étape par écran)"))
     if lus == 0:
         print("⛔ EN PANNE — aucune page élève lue sous %s. Ce contrôle n'a RIEN vérifié (règle d'or n°299)." % racine)
         return 2

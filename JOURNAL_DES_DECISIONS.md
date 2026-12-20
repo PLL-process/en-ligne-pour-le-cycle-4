@@ -80,6 +80,7 @@
 | 388 | Une étiquette de compétence se lit en toutes lettres au survol, au clavier et au toucher | Pascal (11/12/2026, sur 5e_C4.1 : « en survolant, découvrir l'intégralité en toutes lettres de la compétence… à quoi elle est liée. Et ce n'est pas le cas dans aucune des séquences ») ; écrite par Claude | ✅ En vigueur — `_outils/infobulle_competences/` (moteur, poseur, banc), `_outils/controle_infobulle_competences.py` ; prolonge n°298 (la ligne d'étiquettes garde ses infobulles) et n°314 |
 | 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; point 7 du 11/12, 10 h 15 (Pascal : « un arrière-plan ultra premium avec Canva ou mieux afin de matérialiser, représenter la situation ») : les lieux de la séance posés derrière le réseau, dans Packet Tracer (`fond.py`, contrôle R4) ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 | 390 | La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle | Pascal (11/12/2026, sur 3e_C9.2 : « Partout elles doivent être impérativement à la première page comme sur la capture d'écran. Ici elles sont manquantes ») | ✅ En vigueur |
+| 391 | 🔑 Une question par écran : toute séquence et tout TP s'ouvrent en mode mission ; un TP l'est en mission forcée, une étape par écran (clé de voûte pédagogique 13) | Pascal (20/12/2026, sur `tp_5e_de_onshape` : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode mission forcé », puis « Toutes les séquences doivent aussi s'ouvrir en mode mission », « Clef de voûte ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/mode_mission/mission.js` (`<meta name="mode-mission" content="force">`, séquences), `controle_mode_mission.py` (M6), `banc_defaut.mjs` ; skill `cadrage-cles-de-voute` (clé 13) |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -45722,3 +45723,52 @@ WebP ou JPEG : un autre nom obligerait à toucher des centaines de liens, de cap
 `main` (« fichiers.json périmé », sans rapport avec ce lot).
 **Non exécuté** : la lenteur de GitHub ne se corrige pas d'ici ; elle n'a pas été revérifiée plus tard dans la soirée.
 **Touché (n°302)** : thèmes 1, 2 et 3 (images seulement, contenu binaire) ; ce journal.
+
+## 2026-12-20 — 🔑 Clé de voûte n°391 : une question par écran — les TP en mission forcée (une étape par écran), les séquences s'ouvrent toujours en mission (Claude, branche `fable/mission-forcee-tp`)
+
+Pascal, 6 h 56, sur `atelier-cao/tp_5e_de_onshape.html` : « on disait que pour ce TP ainsi que les autres, il faudrait
+voir une question par page en mode mission forcé » ; 7 h 16 : « Toutes les séquences doivent aussi s'ouvrir en mode
+mission », puis « Clef de voûte ».
+
+**Mesuré sur `main`.** Le TP du dé faisait 14 écrans en mission : un par palier, chacun de 7 à 12 étapes, jusqu'à
+7 000 px à défiler à 390 px. Une séquence s'ouvrait en mission à la première visite, mais « 📄 Page complète » était
+retenu par le navigateur : l'élève qui l'avait touché une fois ne revoyait plus la mission.
+
+**La règle n°391 — clé de voûte pédagogique 13 : une question par écran.** Toute séquence et tout TP s'ouvrent en mode
+mission, à chaque visite. Un TP l'est en mission forcée : pas de bouton « Page complète » pour l'élève, et une étape
+par écran. Une séquence garde son bouton « Page complète », pour la visite en cours seulement.
+
+**Fait (`_outils/mode_mission/`).**
+- `mission.js` : une page qui porte `<meta name="mode-mission" content="force">` s'ouvre toujours en mission, cache le
+  bouton « 📄 Page complète » (un navigateur de test le garde : les bancs comparent la page complète), et découpe toute
+  carte rangée en `ol.etapes` en un écran par étape — « 2 · Esquisser le carré · étape 3 sur 12 », le titre du palier
+  restant en tête, ce qui précède la liste avec la première étape, « Ce que tu dois obtenir », le critère et le point
+  de reprise au dernier écran ; chaque étape garde son numéro. Une page `sequence_*.html` s'ouvre en mission à chaque
+  visite. La barre des écrans se serre au-delà de 40 écrans (83 au TP du dé : elle dépassait 390 px de 33 px, vu par
+  `banc_generique`).
+- La balise est posée par `atelier-cao/_generation/build_tp.py` (les quatre TP de CAO, régénérés) et à la main dans
+  `tp_algorigrammes_domotique` et `tp_mbot2_python` (leurs écrans tenaient déjà une question ; seul le Bonus,
+  facultatif, en garde deux à quatre). Le bloc est reposé sur ses 264 pages (`poser.py`).
+- `controle_mode_mission.py` refuse un TP sans la balise (M6 : une page `tp_*.html` de plus de 60 000 caractères hors
+  du bloc ; les panneaux de renvoi en font moins de 30 000 ; le modèle de démonstration, pour l'enseignant, est laissé) ;
+  `banc_defaut.mjs` vérifie qu'une séquence et un TP forcé reviennent en mission après « Page complète » et un
+  rechargement, et qu'un TP forcé ne montre pas le bouton à l'élève.
+- Au passage, `build_tp.py` : `content:"👁\00a0"` dans une chaîne Python posait un caractère nul dans le CSS des quatre
+  TP ; l'élève lisait « 👁�a0 » devant chaque retour d'écran. Écrit `\\00a0` : l'œil est suivi d'une espace insécable.
+- Skill `cadrage-cles-de-voute` : la clé 13 ; registre : n°391.
+
+**Écrans** : TP du dé 14 → 83, boîtier étanche 55, socle 63, dé à calottes 48 (une étape par écran).
+
+**Vérifié** : `controle_mode_mission.py` 264 pages, 0 refus, M6 refuse un TP privé de sa balise (essai sur copie) ;
+`tests_controle_mode_mission.py` 18/18 ; `poser.py --verifier` sur les 264 pages ; `verif_chaine.py` (chaque TP est ce
+que son scénario produit) ; `banc_defaut` 264 pages ; `banc_barre` 264/264 ; `banc_ancre` 12/12 ; `banc_editeur` 5 pages ;
+`banc_lecture` ; `banc_generique` sur les 7 TP et les 9 séquences du C4 thème 2, aucun refus ; Chromium « élève »
+(sans drapeau de robot) avec un « Page complète » mémorisé : le TP s'ouvre en mission, bouton caché, 0 erreur JS ;
+captures regardées à 390 px (écran 1, étape 3 sur 12, « ce que tu dois obtenir »).
+**Non exécuté / sans rapport** : `banc_generique` sur toutes les séquences (arrêté par la limite de temps ; les 9
+séquences du C4 passent) ; `banc_mission.mjs` échoue sur `main` comme ici (tests 2 et 2b de la page du lampadaire,
+qui a changé depuis le banc) ; `verif_guidage.py` sort 1 sur `main` comme ici. Un vrai téléphone, un élève.
+**Touché (n°302)** : `_outils/mode_mission/` (moteur, style, README, banc), `_outils/controle_mode_mission.py`,
+`.claude/skills/cadrage-cles-de-voute` ; thème 1 : le bloc reposé (synthèses, lexiques, ateliers, séquences) ;
+thème 2 : le bloc reposé, `tp_algorigrammes_domotique` (balise) ; thème 3 : le bloc reposé, `build_tp.py` et les quatre
+TP de CAO régénérés, `tp_mbot2_python` (balise) ; ce journal (registre : n°391).
