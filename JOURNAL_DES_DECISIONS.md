@@ -46051,3 +46051,13 @@ donne l'esthétique commune. Corrigé en passant : `tests_animation_trois_princi
 (`controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`,
 `controle_mode_mission.py`). **Touché (n°302)** : thème 1 (5e_C1.1) ; `_outils/audit_animations_son.py` ; le suivi ;
 ce journal.
+
+## 2026-12-20 — Animations uniformes : le lampadaire sans numéros parle aussi (5e_C5.1, 5e_C6.1) (Claude, branche `fable/theme-2/lampadaire-sans-numeros-narre`)
+
+Dernier film muet encore montré (`audit_animations_son.py` : « à voiser : 1 »). `5e_C4.1/Films/lampadaire_3d_sans_numeros_narre`
+(27,6 s, rendu d'origine ×2,6, dernière image tenue, les quatre phrases validées du film narré aux mêmes instants), dans
+les pages « dépanner » (5e_C5.1) et « programmer » (5e_C6.1) : lecteur avec ses commandes, « ▶ Lancer avec le son
+(28 secondes) », sous-titres écrits dans la page. Le film source rejoint les « muets voulus » (plus montré).
+**Vérifié** : `tests_lampadaire_3d_depanner.py` 18/18 et `tests_lampadaire_3d_programme.py` 18/18 (bancs mis à jour) ;
+`controle_medias.py`, `controle_liens.py`, `audit_animations_son.py` (« à voiser : 0 »), `controle_mode_mission.py`
+verts. **Touché (n°302)** : thème 2 (5e_C4.1, 5e_C5.1, 5e_C6.1) ; `_outils/audit_animations_son.py` ; ce journal.
