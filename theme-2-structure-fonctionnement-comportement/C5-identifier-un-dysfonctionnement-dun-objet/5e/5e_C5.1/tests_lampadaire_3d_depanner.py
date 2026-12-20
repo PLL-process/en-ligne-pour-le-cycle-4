@@ -46,19 +46,19 @@ t("un seul bloc #lampadaire-3d, dans l'activité 1",
   html.count('id="lampadaire-3d"') == 1 and html.find('id="act1"') < debut < html.find('id="act2"'))
 t("posé juste avant le dessin des six zones", 0 < debut < html.find('data="Images/lampadaire_six_zones.svg"') and html.find('data="Images/lampadaire_six_zones.svg"') - debut < 6000)
 v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : muet, playsinline, preload=\"none\", l'affiche sans numéros de 5e_C4.1 ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="%sImages/lampadaire_3d_sans_numeros.jpg"' % R))
+t("le lecteur : controls, playsinline, preload=\"none\", l'affiche sans numéros de 5e_C4.1 ; ni muet, ni autoplay, ni loop (le film parle ; chantier « animations uniformes », 20/12/2026)",
+  " muted" not in v and all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="%sImages/lampadaire_3d_sans_numeros.jpg"' % R))
   and "autoplay" not in bloc and " loop" not in bloc, v)
 sources = re.findall(r'<source src="([^"]+)" type="video/(mp4|webm)">', bloc)
 t("deux sources, .mp4 puis .webm, vers les fichiers sans numéros de 5e_C4.1, qui existent",
-  [s for s, _ in sources] == [R + "Films/lampadaire_3d_sans_numeros.mp4", R + "Films/lampadaire_3d_sans_numeros.webm"]
+  [s for s, _ in sources] == [R + "Films/lampadaire_3d_sans_numeros_narre.mp4", R + "Films/lampadaire_3d_sans_numeros_narre.webm"]
   and all((ICI / s).resolve().exists() for s, _ in sources), str(sources))
 texte = H.unescape(re.sub(r"<[^>]+>", " ", bloc))
 t("aucune légende numérotée (les numéros de la figure n'ont pas cours ici)", "<li value=" not in bloc and "<ol" not in bloc)
 t("le texte : un lampadaire qui marche, à comparer avec le lampadaire n°3 ; et ce que le modèle simplifie",
   all(m in texte for m in ('qui marche', 'Compare', 'lampadaire n°3', 'gardien')) and "Modèle simplifié" in texte, texte[:300])
 t("le film est décrit (aria-label), sans nommer de fonction ni de panne",
-  re.search(r'aria-label="Film muet de 10 secondes[^"]{200,}"', v)
+  re.search(r'aria-label="Film de 28 secondes[^"]{200,}"', v)
   and not re.search(r"capte|stocke|convertit|transforme|en panne|cass|grill", v, re.I), v[:200])
 
 ETAT = """() => { const v = document.getElementById('l3dFilm'), b = document.getElementById('l3dJouer');
@@ -79,7 +79,7 @@ def ouvrir(b, largeur=390, calme=False):
 
 
 def films(demandes):
-    return [u for u in demandes if "/Films/" in u]
+    return [u for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
 
 
 with sync_playwright() as p:
@@ -97,12 +97,12 @@ with sync_playwright() as p:
     t("à 390 px, dans sa séance : le bouton fait 44 px de haut au moins ; aucun débordement",
       e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.click("#l3dJouer")
-    pg.wait_for_timeout(11300)
+    pg.wait_for_timeout(28600)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (10,3 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 10.33) < 0.2 and e["bouton"].startswith("↻"), str(e))
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (27,6 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 27.62) < 0.3 and e["bouton"].startswith("↻"), str(e))
     t("seul le .mp4 sans numéros est demandé, celui de 5e_C4.1",
-      films(demandes) and all("/5e_C4.1/Films/lampadaire_3d_sans_numeros.mp4" in u for u in films(demandes)), str(films(demandes)))
+      films(demandes) and all("/5e_C4.1/Films/lampadaire_3d_sans_numeros_narre.mp4" in u for u in films(demandes)), str(films(demandes)))
     copie = pg.evaluate("""() => { const d = document.querySelector('#act1 details.epingle');
       if (!d) return -1; d.open = true; return d.querySelectorAll('video, #lampadaire-3d, .s3d').length }""")
     t("l'épinglé du contexte (n°375) ne copie pas le film", copie <= 0, str(copie))

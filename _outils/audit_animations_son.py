@@ -45,6 +45,7 @@ MUETS_VOULUS = (
     ("5e_C1.2/Films/trois-freins_tambour.", "film source, plus montré : la page montre `trois-freins_tambour_narre` (20/12/2026)"),
     ("5e_C4.1/Films/lampadaire_3d.", "film source du générateur et de son banc, plus montré : la page montre `lampadaire_3d_narre`"),
     ("3e_C4.3/Films/station-alerte_3d.", "film source du générateur et de son banc, plus montré : les pages montrent `station-alerte_3d_narre` (20/12/2026)"),
+    ("5e_C4.1/Films/lampadaire_3d_sans_numeros.", "film source, plus montré : 5e_C5.1 et 5e_C6.1 montrent `lampadaire_3d_sans_numeros_narre` (20/12/2026)"),
     ("4e_C4.1/Films/jardin_3d.", "film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026)"),
 )
 
