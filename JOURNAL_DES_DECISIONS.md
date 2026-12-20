@@ -46326,3 +46326,11 @@ entier sur cette branche (il tourne sur `main` pour le rapport du jour, dans la 
 **Touché (n°302)** : `_outils/controle_propositions_jumelles.py` et son banc (neufs), `_outils/rapport_audit.py` (une
 ligne), `.claude/skills/controle-qualite-lot/SKILL.md`, `.claude/skills/qcm-html-accessible/SKILL.md`,
 `.claude/skills/propositions-sans-indice/SKILL.md`, `SKILLS_AUDIT.md`, ce journal.
+
+## 2026-12-20 — Les voix des consignes validées (Claude, branche `fable/voix-consignes-validees`)
+
+Pascal, 18 h 13, à « quand une voix te convient, dis-le-moi » : « Validée ». Toutes les prises des consignes passent à
+« validée à l'oreille » dans les fiches `voix/consignes.json` (les 352 « à écouter » et 96 prises déjà produites restées
+notées « à produire ») ; le film des quatre gestes de Packet Tracer (phrases 1 et 4 refaites à 17 h 15) aussi.
+**Vérifié** : `extraire.py --verifier`, `controle_voix_consignes.py` (576/576). **Touché (n°302)** : les trois thèmes
+(fiches `voix/consignes.json`), 5e_C4.7 (`film_gestes_pt/voix.json`), ce journal.
