@@ -1982,10 +1982,15 @@ HORS_LIGNE = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(HORS_LI
 import intituler_codes
 _spec_ib = _iu.spec_from_file_location("poser_infobulle", _hl.parent.parent / "infobulle_competences" / "poser.py")
 INFOBULLE = _iu.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
+# la voix des consignes (n°379, #1373 du 20/12/2026), source unique `_outils/voix_consignes/` : posée en dernier — sans
+# elle, une régénération effaçait les boutons 🔊 et le lecteur (audit du 20/12/2026 : 28 fichiers de dérive)
+_spec_vx = _iu.spec_from_file_location("voix_poser", _hl.parent.parent / "voix_consignes" / "poser.py")
+VOIX = _iu.module_from_spec(_spec_vx); _spec_vx.loader.exec_module(VOIX)
 
 for _niv in ("5e", "4e", "3e"):
     _s = D / ("atelier_%s_C7.1_planification_taches.html" % _niv)
     _p = INFOBULLE.poser(intituler_codes.poser_texte(infobuller(page(_niv))))   # infobulles des sigles (n°283), bulles des codes (n°388)
     _p = LISIBILITE.poser_page(MODE_MISSION.poser(_p), _s)                       # puis le mode mission
-    _s.write_text(HORS_LIGNE.poser(_p, HORS_LIGNE.racine_de(_s)), encoding="utf-8")
+    _p = HORS_LIGNE.poser(_p, HORS_LIGNE.racine_de(_s))
+    _s.write_text(VOIX.poser(_p, str(_s))[0], encoding="utf-8")   # n°379, chaque consigne s'écoute (20/12/2026)
     print("écrit : %s (%d o)" % (_s.name, _s.stat().st_size))
