@@ -45796,3 +45796,33 @@ marques, musique, rythme publicitaire) y est écrit, avec une planche de contrô
 
 **Vérifié** : la licence (MIT) ; aucun passage recopié mot pour mot. **Non exécuté** : aucun film n'a encore été fait
 avec cette planche. **Touché (n°302)** : `.claude/skills/remotion-film-pedagogique/` ; ce journal. Thèmes : rien.
+
+## 2026-12-20 — Films 2D : Manim Community installé et essayé, le film du lampadaire refait en 2D ; skill `manim-film-pedagogique` (Claude, branche `fable/manim-film-pedagogique`)
+
+Pascal, 8 h 07 à 8 h 09 : « cherche et installe quelques choses qui donneraient de meilleurs résultats », « puis
+essaie de refaire un film existant », « dans les GitHub également fais tes recherches et installations ».
+
+**Recherche (GitHub).** Les skills officiels de Remotion (`remotion-dev/remotion`, `packages/skills`) : utiles sur le
+poste de Pascal (`npx skills add remotion-dev/skills`), leur licence n'est pas dite : rien n'en entre au dépôt
+(décision du 28/11/2026 maintenue). `adithya-s-k/manim_skill` (MIT, 1 200 étoiles) : les règles d'emploi de Manim
+Community ; lu `SKILL.md`, `rules/timing.md`, `rules/text.md`, aucun appel réseau dans `SKILL.md`, `rules/` ni
+`templates/`. Manim Community (MIT) : le moteur des vidéos d'explication de 3Blue1Brown, en Python, sans navigateur ni
+carte graphique.
+
+**Installé (session cloud).** `libpango1.0-dev`, `libcairo2-dev` (apt) puis `manim` 0.22.1 (pip).
+
+**Essai.** « Le lampadaire, du jour à la nuit » (5e_C4.1, film Blender de 21,5 s) refait en 2D avec Manim, avec la
+même voix (les quatre phrases Piper d'`Audio/`), selon la planche d'esthétique de la veille : 26 s, 960 × 676,
+379 Ko. Trois rendus : le premier coupait le haut et le bas (cadre 16:9 par défaut), le deuxième avait des pastilles
+illisibles et le détecteur sous la tête (le film 3D le met sur le mât) ; corrigés. **Verdict honnête** : le film
+Blender reste meilleur pour voir l'objet (matières, volume) ; le film Manim est plus net et plus sobre pour comprendre
+le fonctionnement. Il n'entre pas dans la page : c'est à Pascal de choisir.
+
+**Décision prise sur la carte blanche du 05/12/2026.** Un skill du dépôt, `manim-film-pedagogique`, garde la recette
+testée (installation, cadre, palette, mouvements, voix posée par ffmpeg) et le script de l'essai
+(`exemple_lampadaire.py`), plutôt que recopier le skill `manimce-best-practices` (renvoyé à `npx skills add` sur le
+poste de Pascal).
+
+**Vérifié** : le rendu (trois passes), la durée (26,0 s), la dernière image regardée (pastilles 1 à 13 lisibles).
+**Non exécuté** : le film en classe ; Manim sur le PC de Pascal. **Touché (n°302)** : `.claude/skills/manim-film-pedagogique/` ;
+ce journal. Thèmes : rien.
