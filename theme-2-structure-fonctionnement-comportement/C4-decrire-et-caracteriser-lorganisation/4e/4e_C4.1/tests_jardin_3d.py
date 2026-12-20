@@ -9,7 +9,7 @@ que le film fait 8 s, 960 × 676, 24 images/s, sans son ; que sa dernière image
 les scripts de fabrication ; que les numéros des pastilles sont ceux de la légende, et que chaque mot de la légende est
 un mot du schéma des deux chaînes, sauf « le boîtier de la carte », absent du schéma et nommé comme la séquence le nomme
 (n°348 ; la séquence n'a pas de figure « pièce par pièce ») ; dans la page : le bloc
-posé dans l'activité 1, avant sa consigne et le schéma à compléter, le lecteur (muet, sans
+posé dans l'activité 1, avant sa consigne et le schéma à compléter, le lecteur (qui parle, sans
 boucle ni lecture automatique, `preload="none"`) ; dans Chromium : rien de demandé ni joué à l'ouverture, un film joué
 une fois jusqu'à son image complète, aucun débordement à 390 px, le mode mission, le « mouvement réduit », aucune
 ressource distante, zéro erreur JavaScript ; à l'impression : le bloc caché, et pas une page de plus qu'avant
@@ -128,14 +128,14 @@ t("un seul bloc #jardin-3d", html.count('id="jardin-3d"') == 1 and debut > 0)
 t("posé dans l'activité 1, avant sa consigne et le schéma à compléter",
   html.find('id="act1"') < debut < html.find("a) Pose chaque fonction dans son bloc", debut) < html.find('data-cac=', debut))
 v = (re.search(r"<video[^>]*>", bloc) or re.search("", "")).group(0)
-t("le lecteur : muet, playsinline, preload=\"none\", une affiche ; ni autoplay ni loop",
-  all(m in v for m in (" muted", " playsinline", 'preload="none"', 'poster="Images/jardin_3d.jpg"'))
-  and "autoplay" not in bloc and " loop" not in bloc, v)
+t("le lecteur : controls, playsinline, preload=\"none\", une affiche ; ni muet, ni autoplay, ni loop (le film parle, n°387 ; chantier « animations uniformes », 20/12/2026)",
+  all(m in v for m in (" controls", " playsinline", 'preload="none"', 'poster="Images/jardin_3d.jpg"'))
+  and " muted" not in v and "autoplay" not in bloc and " loop" not in bloc, v)
 t("deux sources écrites en entier : .mp4 puis .webm, et elles existent",
-  re.search(r'<source src="Films/jardin_3d\.mp4" type="video/mp4">\s*<source src="Films/jardin_3d\.webm" '
-            r'type="video/webm">', bloc) and MP4.exists() and WEBM.exists())
+  re.search(r'<source src="Films/jardin_3d_narre\.mp4" type="video/mp4">\s*<source src="Films/jardin_3d_narre\.webm" '
+            r'type="video/webm">', bloc) and (ICI / "Films" / "jardin_3d_narre.mp4").exists() and (ICI / "Films" / "jardin_3d_narre.webm").exists())
 t("le film est décrit (aria-label) : ce qu'on y voit, sans dire à quoi sert chaque pièce",
-  re.search(r'aria-label="Film muet de 10 secondes[^"]{200,}"', v) and not re.search(r"\bcapte\b|stock|convert|transform|aliment|acqui|trait|distribu|communiqu|cinétique", v, re.I), v[:200])
+  re.search(r'aria-label="Film de 29 secondes[^"]{200,}"', v) and not re.search(r"\bcapte\b|stock|convert|transform|aliment|acqui|trait|distribu|communiqu|cinétique", v, re.I), v[:200])
 
 # 5 · dans Chromium
 ETAT = """() => { const v = document.getElementById('j3dFilm'), b = document.getElementById('j3dJouer');
@@ -156,7 +156,7 @@ def ouvrir(b, largeur=390, calme=False):
 
 
 def films(demandes):
-    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u]
+    return [u.rsplit("/", 1)[-1] for u in demandes if "/Films/" in u and not u.endswith(".vtt")]
 
 
 with sync_playwright() as p:
@@ -167,15 +167,15 @@ with sync_playwright() as p:
     t("à 390 px : le bouton fait 44 px de haut au moins ; aucun débordement", e["haut"] >= 44 and e["deborde"] <= 0, str(e))
     pg.locator("#jardin-3d").scroll_into_view_if_needed()
     pg.click("#j3dJouer")
-    pg.wait_for_timeout(11300)
+    pg.wait_for_timeout(30300)
     e = pg.evaluate(ETAT)
-    t("« Lancer le film » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (10,3 s)",
-      e["fini"] and not e["boucle"] and abs(e["temps"] - 10.33) < 0.2 and e["bouton"].startswith("↻"), str(e))
-    t("seul le .mp4 est demandé", set(films(demandes)) == {"jardin_3d.mp4"}, str(films(demandes)))
-    pg.click("#j3dFilm")
+    t("« Lancer avec le son » : il se joue une fois, sans boucle, et s'arrête sur sa dernière image (29,25 s)",
+      e["fini"] and not e["boucle"] and abs(e["temps"] - 29.25) < 0.3 and e["bouton"].startswith("↻"), str(e))
+    t("seul le .mp4 est demandé", set(films(demandes)) == {"jardin_3d_narre.mp4"}, str(films(demandes)))
+    pg.click("#j3dJouer")
     pg.wait_for_timeout(700)
     e = pg.evaluate(ETAT)
-    t("un geste sur le film le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
+    t("« Revoir le film » le relance depuis le début", not e["enPause"] and 0 < e["temps"] < 2, str(e))
     t("aucune ressource distante, aucune erreur JavaScript",
       not [u for u in demandes if u.startswith(("http://", "https://"))] and not erreurs, str(erreurs)[:300])
     ctx.close()

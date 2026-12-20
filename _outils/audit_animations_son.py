@@ -40,6 +40,7 @@ MUETS_VOULUS = (
     ("5e_C1.1/Films/trois-principes_", "joue sous une étape déjà parlée de l'animation : la voix de l'étape porte le propos, une seconde voix la couvrirait"),
     ("5e_C1.2/Films/trois-freins_", "document d'observation : l'élève regarde dans le rond puis répond ; une voix dirait la réponse (n°177)"),
     ("5e_C4.1/Films/lampadaire_3d.", "film source du générateur et de son banc, plus montré : la page montre `lampadaire_3d_narre`"),
+    ("4e_C4.1/Films/jardin_3d.", "film source du générateur et de son banc, plus montré : la page montre `jardin_3d_narre` (20/12/2026)"),
 )
 
 
