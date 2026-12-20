@@ -26,6 +26,11 @@ _spec.loader.exec_module(_poser)
 BLOC = _poser.bloc()
 #: l'ancien bloc du mode lecture (25/11/2026, retiré le 26/11/2026 : `controle_mode_mission.py` le refuse, M5) — tel
 #: qu'il écrivait sa marque ; une page qui l'aurait gardé se lit encore à part
+#: le bloc des voix (n°379, 20/12/2026) : sa préférence « Plus lent » n'est pas une sauvegarde d'élève
+_spec_vx = importlib.util.spec_from_file_location("poser_voix", ICI / "voix_consignes" / "poser.py")
+_poser_vx = importlib.util.module_from_spec(_spec_vx)
+_spec_vx.loader.exec_module(_poser_vx)
+BLOC_VOIX = _poser_vx.bloc()
 BLOC_LECTURE = ("<!-- mode-lecture v1 : début — une partie par écran ; source unique : _outils/mode_lecture/ (poser.py). "
                 "Ne pas le modifier dans la page. -->\n<script>try { localStorage.setItem(\"lecture:x\", \"0\"); } catch (e) {}</script>\n"
                 "<!-- mode-lecture v1 : fin -->")
@@ -93,6 +98,14 @@ def main():
     cas("l'ancien bloc du mode lecture n'excuse pas une page qui enregistre sans bouton ni note : deux refus", r == 1 and "2 refus" in t)
     cas("sans_mission : retire aussi l'ancien bloc du mode lecture, et les deux ensemble",
         c.sans_mission(page("<p>a</p>", BLOC + BLOC_LECTURE)) == page("<p>a</p>"))
+    r, t = jouer({"t/sequence_a.html": conforme, "t/tp_a.html": page("<p>un TP qui n'enregistre rien</p>", BLOC + BLOC_VOIX)})
+    cas("le bloc des voix (20/12/2026) : un TP qui ne garde que « Plus lent » est compté à part, pas refusé",
+        r == 0 and "0 refus" in t and "1 page(s) n'enregistrent rien" in t)
+    r, t = jouer({"t/sequence_a.html": page(ENREGISTRE, BLOC + BLOC_VOIX)})
+    cas("le bloc des voix n'excuse pas une page qui enregistre sans bouton ni note : deux refus", r == 1 and "2 refus" in t)
+    cas("sans_mission : retire aussi le bloc des voix, et les trois ensemble",
+        c.sans_mission(page("<p>a</p>", BLOC + BLOC_VOIX + BLOC_LECTURE)) == page("<p>a</p>"))
+    assert "localStorage.setItem" in BLOC_VOIX, "le banc suppose que le bloc des voix écrit une préférence"
     tampon = io.StringIO()
     with contextlib.redirect_stdout(tampon):
         r = c.main(["--racine", str(ICI.parent), "--muet"])
