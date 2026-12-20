@@ -45998,3 +45998,11 @@ le bouton « ⏸ Arrêt au premier contact » arrêtait le film à 35/24 s, une 
 (écart 6,9 à l'image 36 du rendu d'origine). Le banc ne le mesurait pas. Corrigé : `CONTACT = 35 × 1,3 / 24` (écart 2,5).
 **Vérifié** : dans Chromium, le film s'arrête à 1,896 s et la phrase « Arrêt au premier contact… » s'affiche ;
 `tests_trois_freins_3d.py` 47/47. **Touché (n°302)** : thème 1 (5e_C1.2) ; ce journal.
+
+## 2026-12-20 — Les voix des films du jardin et de la station validées ; le chantier « animations uniformes » en autonomie (Claude, branche `fable/theme-2/voix-jardin-station-validees`)
+
+Pascal, 10 h 16 : « Fais tout en autonomie, considère que les voix sont validées ». Les huit prises du 20/12 (films du
+jardin 4e_C4.1 et de la station 3e_C4.3) passent à « validées » (`voix.json`, `SOURCES_MEDIAS.md`). Pour la suite du
+chantier, les prises neuves sont écrites « validées par Pascal (consigne du 20/12/2026, 10 h 16) » — *lecture prise sur
+la carte blanche du 05/12/2026* : la consigne vaut pour les voix de ce chantier, pas au-delà. **Touché (n°302)** :
+thème 2 (4e_C4.1, 3e_C4.3) ; ce journal.
