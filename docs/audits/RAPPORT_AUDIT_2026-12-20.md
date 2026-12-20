@@ -439,6 +439,6 @@ Fichiers qu'une régénération changerait (35) — une retouche faite à la mai
 - [ ] **Chantier 5 — la démo des étiquettes** (`_ressources-communes/etiquettes/demo-etiquettes.html`, `axe` 3 reculs, la même qu'au 18/12) : `main`, régions, contraste.
 - [ ] **En attente de Codex (thème 1 réservé)** : le champ sans 16 px de `5e_C1.2/activite_crcn_donnees_freinage` (P1, #1376) ; les trois pages en retard d'un identifiant d'épingle (régénérer) ; `build.py` et le poseur des voix.
 - [ ] **Les n°370** (5 textes coupés, tous `div.cac-dessin`) : une PR d'outil sur la chaîne à compléter — à part.
-- [ ] **Règles en essai** : la voix est à 100 % des consignes — les deux pages à synthèse seule, et les prises de #1373 (426 voix) sont-elles validées à l'oreille ? La densité stagne (médiane 950 ; les activités « adresse IP » ajoutent) : la vague n°378 reste à 4 séquences sur 60.
+- [ ] **Règles en essai** : la voix est à 100 % des consignes — les prises de #1373 (426 voix) sont **validées par Pascal** (#1379, 18 h 13, fusionnée pendant la rédaction de ce rapport) ; restent les deux pages à synthèse seule. La densité stagne (médiane 950 ; les activités « adresse IP » ajoutent) : la vague n°378 reste à 4 séquences sur 60.
 - [ ] **Veille du 20/12** (ci-dessus) : une idée installée et fusionnée (#1378) ; **rien de tiers n'attend un « oui »**.
 - [ ] **Codes COUVERT non mesurables (8)** : chantier 6 du 03/12, toujours à décider.

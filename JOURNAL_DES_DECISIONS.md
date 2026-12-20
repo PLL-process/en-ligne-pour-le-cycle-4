@@ -46359,5 +46359,5 @@ réservé) : le champ sans 16 px de 5e_C1.2 (P1), trois pages à régénérer, `
 **Veille** : une idée installée, réécrite de zéro et fusionnée (#1378) — `controle_propositions_jumelles.py`, deux
 propositions d'une même question ne disent pas la même chose (J1 0 sur 2 301 questions) ; rien de tiers n'attend.
 
-**Reste à Pascal** : les 426 prises de #1373 et les deux pages à synthèse seule, à valider à l'oreille ; les huit codes
+**Reste à Pascal** : les deux pages à synthèse seule (les 426 prises de #1373 sont validées, #1379, 18 h 13) ; les huit codes
 COUVERT non mesurables (chantier 6 du 03/12) ; la vague n°378 (4 séquences sur 60).
