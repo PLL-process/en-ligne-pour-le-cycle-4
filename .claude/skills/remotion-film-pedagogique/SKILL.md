@@ -35,6 +35,13 @@ Pour **diriger** le film (valeur de plan, mouvement de caméra, angle, lumière,
 - **Moins de mouvement** : la page montre l'affiche seule.
 - **n°305** : fichiers du lot, chemins relatifs ; rien n'est chargé avant le geste.
 
+## L'esthétique (20/12/2026)
+
+Avant d'écrire la scène, lire **`esthetique.md`** (dans ce dossier) : l'exigence de goût de cinetic (Leonxlnx, MIT),
+reprise en nos mots et filtrée par nos règles — un sujet par image, deux à six mots lisibles le double de leur temps de
+lecture, fonds nets, couleurs du site, mouvements doux sans arrêt sec ni rebond, liaisons qui gardent l'objet, une
+police — et sa **planche de contrôle en 12 points** à cocher avant le rendu final.
+
 ## La recette (testée le 28/11/2026)
 
 Les sources vont dans `<lot>/_generation/films_<sujet>/` (comme `films_trois_appareils/` de 5e_C1.1) ; `node_modules/`
@@ -87,6 +94,10 @@ dans `SOURCES_MEDIAS.md` (film, affiche, script, version de Remotion). Revue d'�
 **Ce qu'aucun banc ne dit** : que le film est clair pour un élève. Se regarde en classe ; s'écrit « non vérifié ».
 
 ## Lu, rien recopié
+
+cinetic (`github.com/Leonxlnx/cinetic`, MIT) : lu le 20/12/2026 (`taste.md`, `type.md`), non installé — un outil de films
+publicitaires (marques, logos, musique) ; son esthétique est reprise en nos mots dans `esthetique.md`.
+
 
 Skills officiels de Remotion (`remotion-dev/skills`, dont `remotion-render` et `remotion-best-practices`) : utiles en
 complément sur le PC de Pascal (`npx skills add remotion-dev/skills`) ; pas de fichier de licence dans leur dépôt, donc
