@@ -104,3 +104,9 @@ pour les trois bacs (la « vanne commune » du schéma) ; la page l'écrit.
 **Les captures de comparaison** de la PR, dans `_generation/film_jardin/captures/` : `avant-390-activite1.png`
 (l'activité 1 telle que `main` l'affichait) et `apres-390-activite1.png` (la même zone, avec le bloc du film), à 390 px.
 Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucune page élève ne les affiche.
+
+## Abaque des procédés (20/12/2026)
+
+| Fichier | Ce qu'il montre | Origine | Licence | Où |
+|---|---|---|---|---|
+| `Images/abaque_procedes_jardin.svg` | L'abaque forme × nombre de pièces → découpe laser, impression 3D, injection ; puis les quatre indices dessinés (couches, ligne de joint et nervures, bords brunis, trou net). | Dessin original, SVG écrit à la main, palette du site. Suite de l'audit externe du Thème 2. | CC0 | Activité 5, aide de niveau 1 |
