@@ -1,0 +1,42 @@
+# Uniformiser toutes les animations des séquences — suivi
+
+Pascal, 20/12/2026, 9 h 44 : « Puis uniformiser toutes les animations des séquences ». Précisé (questionnaire) : **même
+rythme et voix**, **même esthétique 2D**, **tout refaire en Manim** ; pour **les films vidéo, les animations pas à pas
+et les objets 3D**. Pilote : le lampadaire 5e_C4.1 (film 3D narré ralenti ×1,3, film Manim 2D narré, numéros
+touchables — #1348, #1351, #1352).
+
+## Le patron commun (ce qui doit être pareil partout)
+
+| | Film 3D (Blender) | Film 2D (Manim) | Animation pas à pas | Objet 3D (three.js) |
+|---|---|---|---|---|
+| Rythme | ralenti ×1,3 (fait, #1348) | rendu au rythme du pilote | durées d'étape ×1,3 | — |
+| Voix | Piper siwis, une phrase par temps, sous-titres `.vtt` + piste intégrée | la même voix que le film 3D | déjà parlée (n°387, 20/20) | voix du film 2D qui l'accompagne |
+| Esthétique 2D | — | planche du pilote (`remotion-film-pedagogique/esthetique.md`, palette `_outils/jetons/palette.json`, légende-bandeau en bas, pastilles blanches) | même palette, même bandeau, mêmes pastilles | — |
+| Numéros | touchables (n°392, fait) | touchables (n°392) | légende numérotée sous l'écran | touchables (n°392, fait) |
+| Lecture | pas de boucle ni d'autoplay (n°175), dernière image = affiche (n°176), bouton « ▶ Lancer avec le son (N s) » | idem | lecteur pas à pas | bouton « Tourner » |
+
+## Décisions prises sur la carte blanche du 05/12/2026 (défaisables)
+
+1. **Films « document d'observation »** (trois freins, 5e_C1.2) : ils étaient muets pour qu'une voix ne dise pas la
+   réponse (n°177). Ils reçoivent une voix qui **dit où regarder sans nommer la réponse** (« Regarde ce qui frotte,
+   et où »), écrite pour cela.
+2. **Films joués sous une étape déjà parlée** (trois principes, 5e_C1.1) : la voix du film **remplace** celle de
+   l'étape pendant le film (une seule voix à la fois) ; le texte de l'étape reste affiché.
+3. **Objets 3D** : « refaire en Manim » = un **film 2D court, narré**, « pièce par pièce », posé dans le volet de
+   l'objet, à côté de la vue qu'on fait tourner (la vue reste : on ne la remplace pas).
+4. **Animations pas à pas** : l'esthétique commune passe par une feuille commune du lecteur
+   (`_outils/lecteur_pas_a_pas/lecteur.css`) quand c'est possible, sinon page par page ; les voix restent.
+
+## Les vagues (une séquence par PR, dans cet ordre)
+
+| Vague | Quoi | Pages | État |
+|---|---|---|---|
+| 0 | Pilote lampadaire | 5e_C4.1 | ✔ (#1348, #1351, #1352) |
+| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1, 4e_C6.1 | à faire |
+| 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | à faire |
+| 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | à faire |
+| 4 | Trois principes : voix + 3 films Manim | 5e_C1.1 | à faire |
+| 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | à faire |
+| 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | à faire |
+
+Chaque prise de voix neuve reste « à écouter » jusqu'à l'écoute de Pascal (skill `voix-consignes`).
