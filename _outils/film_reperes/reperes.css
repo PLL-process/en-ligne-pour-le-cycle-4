@@ -10,4 +10,8 @@
   box-shadow:0 6px 18px rgba(0,0,0,.4);text-align:center}
 .fr-bulle[hidden],.fr-aide[hidden]{display:none}
 .fr-aide{margin:6px 0 0;font-size:.92em;color:var(--sub,#9bbefc)}
-@media print{.fr-reperes,.fr-aide{display:none!important}}
+/* objets 3D : la couche suit l'image fixe ; dans la vue qu'on tourne, les pastilles du moteur se touchent */
+.o3d.fr-cadre>.fr-reperes{inset:auto}
+.o3d>.fr-bulle{z-index:1000}
+.o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+@media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}

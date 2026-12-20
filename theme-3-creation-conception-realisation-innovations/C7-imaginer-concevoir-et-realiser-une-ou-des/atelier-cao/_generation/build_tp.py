@@ -80,6 +80,8 @@ ESSAI_PREDIT = _iu_lis.module_from_spec(_spec_ep); _spec_ep.loader.exec_module(E
 # La bulle des compétences (n°388) : posée ici, sinon une régénération l'efface (n°283)
 _spec_ib = _iu_lis.spec_from_file_location("poser_infobulle", next(d / "_outils" / "infobulle_competences" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "infobulle_competences" / "poser.py").is_file()))
 INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFOBULLE)
+_spec_fr = _iu_lis.spec_from_file_location("poser_film_reperes", next(d / "_outils" / "film_reperes" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "film_reperes" / "poser.py").is_file()))
+FILM_REPERES = _iu_lis.module_from_spec(_spec_fr); _spec_fr.loader.exec_module(FILM_REPERES)
 
 
 def essai_predit_html(ident):
@@ -677,6 +679,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
         _spec_hl = _iu.spec_from_file_location("hors_ligne_poser", _hl)
         _mod_hl = _iu.module_from_spec(_spec_hl); _spec_hl.loader.exec_module(_mod_hl)
         page = _mod_hl.poser(page, _mod_hl.racine_de(D / s["fichier_sortie"]))
+    page = FILM_REPERES.poser_texte(page)   # les numéros de l'objet 3D se touchent (n°392), en dernier : avant </body>
     sortie.write_text(page, encoding="utf-8")
     n_etapes = sum(len(p.get("etapes", [])) for p in paliers)
     print("TP écrit : %s (%d paliers, %d étapes, %d o)"

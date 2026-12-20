@@ -1,6 +1,6 @@
 ---
 name: "film-reperes-touchables"
-description: "Clé de voûte n°392 : dans un film du dépôt qui montre des pastilles numérotées, l'élève touche un numéro et lit le nom de la pièce. À utiliser pour tout film neuf ou refait qui numérote des pièces (Blender, Manim, Remotion), à chaque audit d'une page à film, et quand une affiche change."
+description: "Clé de voûte n°392 : dans un film ou un objet 3D du dépôt qui montre des pastilles numérotées, l'élève touche un numéro et lit le nom de la pièce. À utiliser pour tout film ou objet 3D neuf ou refait qui numérote des pièces (Blender, Manim, Remotion, three.js), à chaque audit d'une page à film ou à objet 3D, et quand une affiche change."
 ---
 
 # Les numéros d'un film se touchent (clé de voûte n°392)
@@ -12,6 +12,20 @@ ce skill et une clef de voûte. On devrait aussi rendre cela possible dans les a
 film est arrêté sur une image qui les montre — l'affiche, avant de lancer, et la dernière image (n°176). Le nom s'affiche
 dans une bulle, dans l'image ; il est lu dans la **légende numérotée de la page** (n°119, n°178 : la légende écrite
 reste la référence, la bulle ne fait que l'amener sous le doigt). Pendant la lecture, rien ne recouvre le film.
+
+**Les objets 3D aussi** (Pascal, 20/12/2026 : « Les numéros des objets en 3D aussi doivent être pareillement
+nomenclaturés », « Partout »). Chaque `<figure class="o3d">` (vue commune `_ressources-communes/objet3d/`) :
+- **l'image fixe** (ses deux affiches, `…_affiche.png` et `…_affiche_etroite.png`) porte des boutons comme un film
+  arrêté ; dans `reperes.json`, l'entrée donne sa `taille` [largeur, hauteur] et ses `estompes` (pastilles estompées,
+  pièce cachée, que le détecteur ne voit pas) ; la couche suit la partie de la figure où l'image est dessinée ;
+- **la vue qu'on fait tourner** : un toucher sans glisser sur une pastille du moteur (`.o3d-pastille`) affiche son nom ;
+  un glisser qui part d'un numéro tourne toujours l'objet ; au clavier, les pastilles prennent le focus (Entrée).
+- Le nom vient de la légende `<ol>` qui suit la figure : le texte en **gras** de chaque ligne, sinon la ligne entière.
+- **Relever les positions d'un objet neuf** : ouvrir la vue dans Chromium et lire la place de chaque `.o3d-pastille`
+  (même direction que l'affiche), puis la recaler sur les disques que trouve `detecter.pastilles_o3d()` ; reporter
+  les deux affiches. `controle_film_reperes.py` refuse une affiche d'objet 3D à pastilles absente de `reperes.json`.
+- Une page **engendrée** reçoit le bloc par son générateur : `build_tp.py` (atelier CAO) appelle
+  `poser.poser_texte(page)` en dernier.
 
 ## Comment c'est fait (source unique : `_outils/film_reperes/`)
 
