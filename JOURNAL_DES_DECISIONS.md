@@ -46061,3 +46061,27 @@ les pages « dépanner » (5e_C5.1) et « programmer » (5e_C6.1) : lecteur avec
 **Vérifié** : `tests_lampadaire_3d_depanner.py` 18/18 et `tests_lampadaire_3d_programme.py` 18/18 (bancs mis à jour) ;
 `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py` (« à voiser : 0 »), `controle_mode_mission.py`
 verts. **Touché (n°302)** : thème 2 (5e_C4.1, 5e_C5.1, 5e_C6.1) ; `_outils/audit_animations_son.py` ; ce journal.
+
+## 2026-12-20 — Animations uniformes, vague 5 : chaque objet 3D a son film « pièce par pièce » qui parle (Claude, branche `fable/animations-uniformes-vague5`)
+
+Suite du chantier (`docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`), en autonomie (Pascal, 10 h 16). Branche
+transversale (thèmes 1, 2, 3 et `_outils/`).
+
+**Fait.** Outils `_outils/film_2d/` : `piece_par_piece.py` (scène Manim : l'image fixe de l'objet, recadrée autour de ses
+pastilles sur le fond des vues 3D ; un anneau entoure chaque pièce à son tour, le bandeau dit « n — nom » ; à la fin,
+toutes entourées, immobile 1,5 s) et `objets.py` (pour chaque `<figure class="o3d">` : les noms lus dans la légende, la
+voix « Numéro n : nom. » par Piper avec « envoye » pour LED, DEL, CyberPi, mBot2, le film par Manim, les phrases posées
+par `narrer.py --fixe`, l'affiche, les numéros touchables dans `reperes.json`, le volet « 🎬 Les pièces, une à une »
+posé sous la légende ; `--verifier`). Les neuf objets : bornes de Pékin et de Hangzhou, vélo-cargo, station, composants,
+lampadaire, presse-papier (page engendrée : `build_tp.py` appelle `objets.poser_texte`, régénérée identique), mBot2,
+jardin. `reperes.js` trouve la légende d'un film « pièce par pièce » (la figure 3D du même bloc) ;
+`controle_film_reperes.py` lit les affiches de ces films avec le détecteur des objets 3D (pastilles estompées notées).
+
+**Vérifié** : `objets.py --verifier` (9 objets, 0 sans film) ; à 390 px en toucher, chaque numéro de chaque film donne
+son nom (9 pages) ; images des films regardées (Pékin) ; huit bancs `tests_objet3d_*.py` verts (le neuvième demande
+`trimesh`, absent, comme avant) ; les sept bancs des films verts ; `controle_film_reperes.py` (36 affiches, 0 refus),
+`poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py` (59 films, à voiser 0),
+`controle_mode_mission.py` verts. **Touché (n°302)** : thème 1 (3e_C2.1, 4e_C2.1, 5e_C3.1) ; thème 2 (3e_C4.3, 5e_C4.1
+×2) ; thème 3 (atelier CAO : page et générateur, 3e_C9.1, 4e_C9.1) ; toutes les pages à film ou objet 3D (bloc
+`film-reperes` reposé) ; `_outils/film_2d/`, `_outils/film_narre/`, `_outils/film_reperes/`,
+`_outils/controle_film_reperes.py` ; le suivi ; ce journal.

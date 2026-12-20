@@ -4687,6 +4687,20 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
     <li>Coffret fixé au mât</li>
     <li>Batterie, cachée dans le coffret</li>
   </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vue-lampadaire-3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 19 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vue-lampadaire-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/lampadaire_pieces.jpg"
+      aria-label="Film de 19 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/lampadaire_pieces.mp4" type="video/mp4">
+      <source src="Films/lampadaire_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4zOTAKTnVtw6lybyAxIDogcGFubmVhdSBzb2xhaXJlLgoKMDA6MDA6MDIuODQwIC0tPiAwMDowMDowNC44MDgKTnVtw6lybyAyIDogYmxvYyBkZSBMRUQuCgowMDowMDowNS4yNjAgLS0+IDAwOjAwOjA3Ljc2OQpOdW3DqXJvIDMgOiBkw6l0ZWN0ZXVyIGRlIG1vdXZlbWVudC4KCjAwOjAwOjA4LjIyMCAtLT4gMDA6MDA6MTAuMDk5Ck51bcOpcm8gNCA6IG3DonQuCgowMDowMDoxMC41NTAgLS0+IDAwOjAwOjEzLjA0NwpOdW3DqXJvIDUgOiBjb2ZmcmV0IGZpeMOpIGF1IG3DonQuCgowMDowMDoxMy40OTAgLS0+IDAwOjAwOjE2LjcxOQpOdW3DqXJvIDYgOiBiYXR0ZXJpZSwgY2FjaMOpZSBkYW5zIGxlIGNvZmZyZXQuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
   <p><a href="atelier_coupes_composants.html#vue-composants-3d-volet">🔍 Prolongement : observer la <abbr class="sigle" title="diode électroluminescente">DEL</abbr> et trois autres composants en coupe</a>.</p>
 </details>
 
@@ -9392,7 +9406,7 @@ window.SmartCity?.addEventListener('restored',()=>{
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"lampadaire_2d.jpg":{"reperes":[[1,424,54],[2,94,133],[3,137,73],[4,298,99],[5,323,274],[6,424,240],[7,482,447],[8,694,354],[9,810,345],[10,716,255],[11,827,235],[12,340,353],[13,462,544]]},"lampadaire_3d.jpg":{"reperes":[[1,426,59],[2,70,188],[3,77,83],[4,261,92],[5,253,313],[6,391,243],[7,404,521],[8,575,474],[9,842,459],[10,583,294],[11,840,211],[12,396,388],[13,400,613]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"lampadaire_2d.jpg":{"reperes":[[1,424,54],[2,94,133],[3,137,73],[4,298,99],[5,323,274],[6,424,240],[7,482,447],[8,694,354],[9,810,345],[10,716,255],[11,827,235],[12,340,353],[13,462,544]]},"lampadaire_3d.jpg":{"reperes":[[1,426,59],[2,70,188],[3,77,83],[4,261,92],[5,253,313],[6,391,243],[7,404,521],[8,575,474],[9,842,459],[10,583,294],[11,840,211],[12,396,388],[13,400,613]]},"lampadaire_3d_affiche.png":{"estompes":[6],"reperes":[[1,629,123],[2,1065,143],[3,956,169],[4,722,487],[5,750,745],[6,712,820]],"taille":[1600,1200]},"lampadaire_3d_affiche_etroite.png":{"estompes":[6],"reperes":[[1,308,30],[2,504,38],[3,454,50],[4,350,193],[5,362,309],[6,345,343]],"taille":[720,540]},"lampadaire_pieces.jpg":{"estompes":[6],"reperes":[[1,374,85],[2,586,95],[3,533,108],[4,420,262],[5,433,388],[6,415,424]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -9426,6 +9440,8 @@ window.SmartCity?.addEventListener('restored',()=>{
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }

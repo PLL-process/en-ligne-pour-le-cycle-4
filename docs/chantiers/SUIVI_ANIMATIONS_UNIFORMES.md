@@ -37,7 +37,7 @@ touchables — #1348, #1351, #1352).
 | 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | ✔ (#1355) — voix à écouter |
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | ✔ (branche `fable/animations-uniformes-vague3`) |
 | 4 | Trois principes : voix (3 films narrés) ; leur 2D est le schéma animé du lecteur, restylé en vague 6 | 5e_C1.1 | ✔ (branche `fable/animations-uniformes-vague4`) |
-| 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | à faire |
+| 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | ✔ (branche `fable/animations-uniformes-vague5`) |
 | 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | à faire |
 
 Chaque prise de voix neuve reste « à écouter » jusqu'à l'écoute de Pascal (skill `voix-consignes`).

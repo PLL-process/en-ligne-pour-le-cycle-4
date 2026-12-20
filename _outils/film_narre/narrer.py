@@ -66,6 +66,7 @@ def main():
     else:
         shutil.copy(a.source, src)
     sortie = pathlib.Path(a.sortie)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
     entrees, filtre = [], []
     if a.fixe:
         entrees = ["-i", str(src)]

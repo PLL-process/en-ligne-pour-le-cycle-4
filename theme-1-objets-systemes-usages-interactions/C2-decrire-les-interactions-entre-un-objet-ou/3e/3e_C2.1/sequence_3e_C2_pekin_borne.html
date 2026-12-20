@@ -2410,6 +2410,20 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <li>Imprimante et rouleau de papier</li>
     <li>Carte interne de commande</li>
   </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vue-pekin-3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 17 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vue-pekin-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/pekin_pieces.jpg"
+      aria-label="Film de 17 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/pekin_pieces.mp4" type="video/mp4">
+      <source src="Films/pekin_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi44NTMKTnVtw6lybyAxIDogw6ljcmFuIGPDtHTDqSB1c2FnZXIuCgowMDowMDowMy4zMDAgLS0+IDAwOjAwOjA1LjA2NgpOdW3DqXJvIDIgOiBmZW50ZSBkZSBwYWllbWVudC4KCjAwOjAwOjA1LjUyMCAtLT4gMDA6MDA6MDguMTI2Ck51bcOpcm8gMyA6IGJhYyBkZSBzb3J0aWUgZHUgdGlja2V0LgoKMDA6MDA6MDguNTcwIC0tPiAwMDowMDoxMS44MzYKTnVtw6lybyA0IDogaW1wcmltYW50ZSBldCByb3VsZWF1IGRlIHBhcGllci4KCjAwOjAwOjEyLjI5MCAtLT4gMDA6MDA6MTUuMTczCk51bcOpcm8gNSA6IGNhcnRlIGludGVybmUgZGUgY29tbWFuZGUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
 </details>
 
 
@@ -5293,7 +5307,7 @@ window.addEventListener("load", () => requestAnimationFrame(() => {
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"pekin_3d_affiche.png":{"estompes":[4,5],"reperes":[[1,703,293],[2,861,486],[3,725,726],[4,853,566],[5,898,260]],"taille":[1600,1200]},"pekin_3d_affiche_etroite.png":{"estompes":[4,5],"reperes":[[1,341,106],[2,412,193],[3,351,301],[4,408,229],[5,429,91]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"pekin_3d_affiche.png":{"estompes":[4,5],"reperes":[[1,703,293],[2,861,486],[3,725,726],[4,853,566],[5,898,260]],"taille":[1600,1200]},"pekin_3d_affiche_etroite.png":{"estompes":[4,5],"reperes":[[1,341,106],[2,412,193],[3,351,301],[4,408,229],[5,429,91]],"taille":[720,540]},"pekin_pieces.jpg":{"estompes":[4,5],"reperes":[[1,413,154],[2,522,287],[3,429,453],[4,517,343],[5,548,132]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -5327,6 +5341,8 @@ window.addEventListener("load", () => requestAnimationFrame(() => {
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }

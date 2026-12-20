@@ -2769,6 +2769,20 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <li>Verrou du point d’attache, rapproché sur ce modèle</li>
     <li>Carte interne de commande</li>
   </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vue-hangzhou-3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 16 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vue-hangzhou-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/hangzhou_pieces.jpg"
+      aria-label="Film de 16 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/hangzhou_pieces.mp4" type="video/mp4">
+      <source src="Films/hangzhou_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi45MzMKTnVtw6lybyAxIDogw6ljcmFuIGPDtHTDqSB1c2FnZXIuCgowMDowMDowMy4zODAgLS0+IDAwOjAwOjA2LjA0MApOdW3DqXJvIDIgOiBsZWN0ZXVyIGRlIGNhcnRlLgoKMDA6MDA6MDYuNDkwIC0tPiAwMDowMDoxMC43NDMKTnVtw6lybyAzIDogdmVycm91IGR1IHBvaW50IGTigJlhdHRhY2hlLCByYXBwcm9jaMOpIHN1ciBjZSBtb2TDqGxlLgoKMDA6MDA6MTEuMjAwIC0tPiAwMDowMDoxNC4yODYKTnVtw6lybyA0IDogY2FydGUgaW50ZXJuZSBkZSBjb21tYW5kZS4K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
 </details>
 
 
@@ -5798,7 +5812,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"hangzhou_3d_affiche.png":{"estompes":[4],"reperes":[[1,520,265],[2,672,496],[3,1190,644],[4,732,230]],"taille":[1600,1200]},"hangzhou_3d_affiche_etroite.png":{"estompes":[4],"reperes":[[1,259,93],[2,327,197],[3,560,264],[4,354,77]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"hangzhou_3d_affiche.png":{"estompes":[4],"reperes":[[1,520,265],[2,672,496],[3,1190,644],[4,732,230]],"taille":[1600,1200]},"hangzhou_3d_affiche_etroite.png":{"estompes":[4],"reperes":[[1,259,93],[2,327,197],[3,560,264],[4,354,77]],"taille":[720,540]},"hangzhou_pieces.jpg":{"estompes":[4],"reperes":[[1,263,181],[2,362,330],[3,697,426],[4,400,158]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -5832,6 +5846,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }
