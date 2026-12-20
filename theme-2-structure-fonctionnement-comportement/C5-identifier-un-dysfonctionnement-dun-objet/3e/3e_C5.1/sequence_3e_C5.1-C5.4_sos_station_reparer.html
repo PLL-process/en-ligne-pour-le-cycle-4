@@ -2696,17 +2696,18 @@ body.ms details.epingle{display:none!important}
     <object class="figure" data="Images/station_en_panne_symptomes.svg" type="image/svg+xml" aria-label="Relevé des 4 symptômes après le cyclone : sirène muette, LED d'alimentation allumée, mesures encore reçues par l'application, support de girouette cassé">Relevé des symptômes de la station (SVG)</object>
     <!-- la station en 3D : le film de 3e_C4.3, sans copie (comme la figure pièce par pièce), lisible sans Internet (n°305) -->
     <section class="s3d" id="station-3d" aria-labelledby="s3dTitre">
-      <h4 aria-level="4" class="s3d-titre" id="s3dTitre">🎥 La station quand tout marche <span class="s3d-duree">film en 3D, 9 secondes, sans son</span></h4>
+      <h4 aria-level="4" class="s3d-titre" id="s3dTitre">🎥 La station quand tout marche <span class="s3d-duree">film en 3D, 28 secondes, avec la voix</span></h4>
       <p class="s3d-regarder">Le film montre la station <b>avant le cyclone, quand tout marche</b>&nbsp;: <br>le vent se lève, puis l'alerte part. <br><b>Compare</b> avec le relevé&nbsp;: ce que la station devait faire, et ce qu'on constate après le cyclone.</p>
       <figure class="s3d-ecran">
-        <video id="s3dFilm" muted playsinline preload="none" width="960" height="676"
+        <video id="s3dFilm" controls playsinline preload="none" width="960" height="676"
           poster="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Images/station-alerte_3d.jpg"
-          aria-label="Film muet de 9 secondes, en 3D : la station d'alerte sur le toit du collège. Le vent se lève et la pluie tombe : l'anémomètre tourne de plus en plus vite, la girouette se tourne vers le vent. Puis le gyrophare clignote, la sirène sonne et l'antenne émet. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur, le fusible, le convertisseur, le microcontrôleur, le baromètre et le module radio.">
-          <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d.mp4" type="video/mp4">
-          <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d.webm" type="video/webm">
+          aria-label="Film de 28 secondes, en 3D, avec la voix et les sous-titres : la station d'alerte sur le toit du collège. Le vent se lève et la pluie tombe : l'anémomètre tourne de plus en plus vite, la girouette se tourne vers le vent. Puis le gyrophare clignote, la sirène sonne et l'antenne émet. Le coffret s'ouvre : dans un rond, on voit de près la batterie, le régulateur, le fusible, le convertisseur, le microcontrôleur, le baromètre et le module radio.">
+          <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d_narre.mp4" type="video/mp4">
+          <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_3d_narre.webm" type="video/webm">
+          <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNDAwIC0tPiAwMDowMDowNC4yMjMKTGUgdmVudCBzZSBsw6h2ZSBldCBsYSBwbHVpZSB0b21iZSBzdXIgbGUgdG9pdCBkdSBjb2xsw6hnZS4KCjAwOjAwOjA0LjgwMCAtLT4gMDA6MDA6MDkuODI5CkwnYW7DqW1vbcOodHJlIHRvdXJuZSBkZSBwbHVzIGVuIHBsdXMgdml0ZSA7IGxhIGdpcm91ZXR0ZSBzZSB0b3VybmUgdmVycyBsZSB2ZW50LgoKMDA6MDA6MTIuMDAwIC0tPiAwMDowMDoxOS4wMDYKTCdhbGVydGUgcGFydCA6IGxlIGd5cm9waGFyZSBjbGlnbm90ZSwgbGEgc2lyw6huZSBzb25uZSwgZXQgbCdhbnRlbm5lIGVudm9pZSB1biBtZXNzYWdlIHJhZGlvLgoKMDA6MDA6MTkuNjAwIC0tPiAwMDowMDoyNi4zMDcKTGUgY29mZnJldCBzJ291dnJlIDogb24geSB2b2l0IGxlIG1pY3JvY29udHLDtGxldXIsIGxlIG1vZHVsZSByYWRpbywgbGEgYmF0dGVyaWUgZXQgbGUgcsOpZ3VsYXRldXIuCg==" srclang="fr" label="Français" default>
         </video>
       </figure>
-      <p class="s3d-outils"><button type="button" class="btn" id="s3dJouer">▶ Lancer le film (9 secondes)</button></p>
+      <p class="s3d-outils"><button type="button" class="btn" id="s3dJouer">▶ Lancer avec le son (28 secondes)</button></p>
       <details class="s3d-legende">
         <summary>Les numéros de l'image : ceux de la figure « pièce par pièce »</summary>
         <ol class="s3d-liste">
@@ -2729,6 +2730,20 @@ body.ms details.epingle{display:none!important}
         </ol>
         <p class="s3d-note">🔍 <b>Modèle simplifié, en 3D</b> : le vent, la pluie, le son et les ondes radio sont dessinés. <br>Le temps est accéléré. <br>Dans le rond, le coffret est ouvert, vu de près.</p>
       </details>
+      <!-- le même film en 2D, dessiné avec Manim (3e_C4.3/_generation/film_station_2d/) — chantier « animations uniformes », 20/12/2026 -->
+      <details class="s3d-legende" id="station-2d">
+        <summary>🎬 Le même film en 2D, en schéma (29 secondes, avec la voix)</summary>
+        <p>Les mêmes pièces, dessinées à plat, avec les mêmes numéros que la légende ci-dessus.</p>
+        <figure class="s3d-ecran">
+          <video id="s2dFilm" controls playsinline preload="none" width="960" height="676"
+            poster="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Images/station-alerte_2d.jpg"
+            aria-label="Film de 29 secondes, en 2D, avec la voix et les sous-titres : la station d'alerte dessinée à plat, sur le toit du collège. Le vent souffle et la pluie tombe ; l'anémomètre tourne de plus en plus vite et la girouette se tourne vers le vent. Le gyrophare s'allume, des ondes sortent de la sirène et de l'antenne. Dans un rond, le coffret ouvert montre sept pièces : le module radio, le baromètre, le microcontrôleur, le convertisseur, le fusible, le régulateur et la batterie. À la fin, toutes les pièces portent leur numéro.">
+            <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_2d_narre.mp4" type="video/mp4">
+            <source src="../../../C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.3/Films/station-alerte_2d_narre.webm" type="video/webm">
+            <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNDAwIC0tPiAwMDowMDowNC4yMjMKTGUgdmVudCBzZSBsw6h2ZSBldCBsYSBwbHVpZSB0b21iZSBzdXIgbGUgdG9pdCBkdSBjb2xsw6hnZS4KCjAwOjAwOjA0LjgwMCAtLT4gMDA6MDA6MDkuODI5CkwnYW7DqW1vbcOodHJlIHRvdXJuZSBkZSBwbHVzIGVuIHBsdXMgdml0ZSA7IGxhIGdpcm91ZXR0ZSBzZSB0b3VybmUgdmVycyBsZSB2ZW50LgoKMDA6MDA6MTIuMDAwIC0tPiAwMDowMDoxOS4wMDYKTCdhbGVydGUgcGFydCA6IGxlIGd5cm9waGFyZSBjbGlnbm90ZSwgbGEgc2lyw6huZSBzb25uZSwgZXQgbCdhbnRlbm5lIGVudm9pZSB1biBtZXNzYWdlIHJhZGlvLgoKMDA6MDA6MTkuNjAwIC0tPiAwMDowMDoyNi4zMDcKTGUgY29mZnJldCBzJ291dnJlIDogb24geSB2b2l0IGxlIG1pY3JvY29udHLDtGxldXIsIGxlIG1vZHVsZSByYWRpbywgbGEgYmF0dGVyaWUgZXQgbGUgcsOpZ3VsYXRldXIuCg==" srclang="fr" label="Français" default>
+          </video>
+        </figure>
+      </details>
       <script>
       /* La station en 3D : rien n'est demandé au réseau avant « Lancer » (preload="none") ;
          le film se joue une fois, quand l'élève le demande, et s'arrête sur son image complète. */
@@ -2740,8 +2755,7 @@ body.ms details.epingle{display:none!important}
           var essai = film.play();
           if (essai && essai.catch) essai.catch(function () {});
         }
-        bouton.addEventListener("click", lancer);
-        film.addEventListener("click", lancer);
+        bouton.addEventListener("click", lancer);   /* le film a ses commandes (il parle) : un toucher sur l'image les montre */
         film.addEventListener("ended", function () { bouton.textContent = "↻ Revoir le film"; });
       })();
       </script>
@@ -4369,7 +4383,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"station-alerte_3d.jpg":{"reperes":[[1,126,80],[2,404,59],[3,409,213],[4,366,306],[5,95,239],[6,113,180],[7,300,355],[9,334,491],[11,318,557],[12,849,213],[13,549,214],[14,795,298],[15,550,362],[16,857,361],[17,849,469],[18,570,484]]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"station-alerte_2d.jpg":{"reperes":[[1,162,84],[2,521,87],[3,471,198],[4,496,242],[5,217,295],[6,262,172],[7,268,333],[9,280,417],[11,382,486],[12,782,189],[13,705,187],[14,714,242],[15,672,305],[16,836,301],[17,788,351],[18,688,351]]},"station-alerte_3d.jpg":{"reperes":[[1,126,80],[2,404,59],[3,409,213],[4,366,306],[5,95,239],[6,113,180],[7,300,355],[9,334,491],[11,318,557],[12,849,213],[13,549,214],[14,795,298],[15,550,362],[16,857,361],[17,849,469],[18,570,484]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
