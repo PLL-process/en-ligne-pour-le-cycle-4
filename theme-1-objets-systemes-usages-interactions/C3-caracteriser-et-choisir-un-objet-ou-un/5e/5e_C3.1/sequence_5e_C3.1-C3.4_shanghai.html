@@ -3011,6 +3011,20 @@ corrections et les compléments si la page te paraît chargée.</p>
       <li><b>Le moteur dans le moyeu arrière</b>. Fonction CONVERTIR&nbsp;: il convertit l'énergie électrique en énergie mécanique.</li>
       <li><b>Le cadre en aluminium</b>, léger et résistant&nbsp;: il porte toutes les pièces.</li>
     </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vc3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 14 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vc3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/velo_cargo_pieces.jpg"
+      aria-label="Film de 14 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/velo_cargo_pieces.mp4" type="video/mp4">
+      <source src="Films/velo_cargo_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4xNDYKTnVtw6lybyAxIDogbGEgYmF0dGVyaWUuCgowMDowMDowMi42MDAgLS0+IDAwOjAwOjA1LjIzNgpOdW3DqXJvIDIgOiBsZSBjb250csO0bGV1ciBkZSBwdWlzc2FuY2UuCgowMDowMDowNS42ODAgLS0+IDAwOjAwOjA4LjY0MgpOdW3DqXJvIDMgOiBsZSBtb3RldXIgZGFucyBsZSBtb3lldSBhcnJpw6hyZS4KCjAwOjAwOjA5LjA5MCAtLT4gMDA6MDA6MTEuNzk0Ck51bcOpcm8gNCA6IGxlIGNhZHJlIGVuIGFsdW1pbml1bS4K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
     <p style="font-size:.85em;color:var(--sub)">Les câbles orange portent l'énergie électrique. C'est un modèle simplifié,
     dessiné pour la séquence&nbsp;: ce n'est ni une photo, ni un vélo du commerce.</p>
   </details>
@@ -5941,7 +5955,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.png":{"reperes":[[1,1364,482],[2,1057,570],[3,1323,746],[4,865,344]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.png":{"reperes":[[1,638,191],[2,501,231],[3,620,310],[4,414,129]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"velo_cargo_3d_affiche.png":{"reperes":[[1,1364,482],[2,1057,570],[3,1323,746],[4,865,344]],"taille":[1600,1200]},"velo_cargo_3d_affiche_etroite.png":{"reperes":[[1,638,191],[2,501,231],[3,620,310],[4,414,129]],"taille":[720,540]},"velo_cargo_pieces.jpg":{"reperes":[[1,675,243],[2,436,312],[3,643,449],[4,286,135]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -5975,6 +5989,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }

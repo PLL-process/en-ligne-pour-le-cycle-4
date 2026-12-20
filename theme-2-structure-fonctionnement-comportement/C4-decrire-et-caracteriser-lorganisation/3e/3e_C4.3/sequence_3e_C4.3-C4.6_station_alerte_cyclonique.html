@@ -3370,6 +3370,20 @@ body.ms details.epingle{display:none!important}
     <li>Mât qui élève les capteurs</li>
     <li>Boîtier qui protège l’électronique</li>
   </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vue-station-3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 16 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vue-station-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/station_pieces.jpg"
+      aria-label="Film de 16 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/station_pieces.mp4" type="video/mp4">
+      <source src="Films/station_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowNC4xNDYKTnVtw6lybyAxIDogYW7DqW1vbcOodHJlIMOgIGNvdXBlbGxlcyA6IHZpdGVzc2UgZHUgdmVudC4KCjAwOjAwOjA0LjYwMCAtLT4gMDA6MDA6MDcuNDc3Ck51bcOpcm8gMiA6IGdpcm91ZXR0ZSA6IGRpcmVjdGlvbiBkdSB2ZW50LgoKMDA6MDA6MDcuOTIwIC0tPiAwMDowMDoxMC44NzYKTnVtw6lybyAzIDogbcOidCBxdWkgw6lsw6h2ZSBsZXMgY2FwdGV1cnMuCgowMDowMDoxMS4zMzAgLS0+IDAwOjAwOjE0LjQyNgpOdW3DqXJvIDQgOiBib8OudGllciBxdWkgcHJvdMOoZ2UgbOKAmcOpbGVjdHJvbmlxdWUuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
 </details>
 
       <p class="fig-station-lien">📱 Sur un téléphone, la figure s'ouvre en grand, sur sa page&nbsp;: <br><a href="station_en_pieces.html" target="_blank" rel="noopener">🔍 La station pièce par pièce</a>.</p>
@@ -5252,7 +5266,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"station-alerte_2d.jpg":{"reperes":[[1,162,84],[2,521,87],[3,471,198],[4,496,242],[5,217,295],[6,262,172],[7,268,333],[9,280,417],[11,382,486],[12,782,189],[13,705,187],[14,714,242],[15,672,305],[16,836,301],[17,788,351],[18,688,351]]},"station-alerte_3d.jpg":{"reperes":[[1,126,80],[2,404,59],[3,409,213],[4,366,306],[5,95,239],[6,113,180],[7,300,355],[9,334,491],[11,318,557],[12,849,213],[13,549,214],[14,795,298],[15,550,362],[16,857,361],[17,849,469],[18,570,484]]},"station_3d_affiche.png":{"reperes":[[1,591,152],[2,1051,139],[3,788,486],[4,778,700]],"taille":[1600,1200]},"station_3d_affiche_etroite.png":{"reperes":[[1,291,43],[2,498,37],[3,379,193],[4,375,289]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"station-alerte_2d.jpg":{"reperes":[[1,162,84],[2,521,87],[3,471,198],[4,496,242],[5,217,295],[6,262,172],[7,268,333],[9,280,417],[11,382,486],[12,782,189],[13,705,187],[14,714,242],[15,672,305],[16,836,301],[17,788,351],[18,688,351]]},"station-alerte_3d.jpg":{"reperes":[[1,126,80],[2,404,59],[3,409,213],[4,366,306],[5,95,239],[6,113,180],[7,300,355],[9,334,491],[11,318,557],[12,849,213],[13,549,214],[14,795,298],[15,550,362],[16,857,361],[17,849,469],[18,570,484]]},"station_3d_affiche.png":{"reperes":[[1,591,152],[2,1051,139],[3,788,486],[4,778,700]],"taille":[1600,1200]},"station_3d_affiche_etroite.png":{"reperes":[[1,291,43],[2,498,37],[3,379,193],[4,375,289]],"taille":[720,540]},"station_pieces.jpg":{"reperes":[[1,345,115],[2,616,107],[3,461,311],[4,455,437]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -5286,6 +5300,8 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }

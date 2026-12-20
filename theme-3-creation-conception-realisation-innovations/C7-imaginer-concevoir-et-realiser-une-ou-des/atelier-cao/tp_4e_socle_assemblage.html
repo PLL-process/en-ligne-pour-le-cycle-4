@@ -2066,6 +2066,20 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <button type="button" class="o3d-btn" aria-controls="pp3d" hidden>🔄 Tourner le presse-papier en 3D</button>
 <p class="o3d-aide" id="pp3dAide">Fais glisser pour tourner&nbsp;; molette ou deux doigts pour zoomer. Au clavier&nbsp;: flèches pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
 <ol class="o3d-legende"><li><b>La plinthe</b>&nbsp;: l'octogone de 89 mm d'un côté plat à l'autre (<code>#M</code>), épais d'environ 13 mm (<code>#Hsocle</code>), ses huit angles arrondis (<code>#Rsocle</code>).</li><li><b>La moulure</b>&nbsp;: ton profil, tourné autour de l'axe&nbsp;; son dessus est à 19 mm.</li><li><b>Le dé</b> de 55 mm (<code>#C</code>), dressé sur sa pointe&nbsp;: il monte d'environ 55,8 mm et s'enfonce d'environ 5 mm (<code>#penetr</code>) dans l'empreinte.</li></ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="pp3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 9 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="pp3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/presse_papier_pieces.jpg"
+      aria-label="Film de 9 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/presse_papier_pieces.mp4" type="video/mp4">
+      <source src="Films/presse_papier_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMi4yNzgKTnVtw6lybyAxIDogbGEgcGxpbnRoZS4KCjAwOjAwOjAyLjczMCAtLT4gMDA6MDA6MDQuNTk4Ck51bcOpcm8gMiA6IGxhIG1vdWx1cmUuCgowMDowMDowNS4wNTAgLS0+IDAwOjAwOjA2LjYwNQpOdW3DqXJvIDMgOiBsZSBkw6kuCg==" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
 <p class="o3d-note">C'est un modèle simplifié, calculé avec les mêmes variables que ton Variable Studio&nbsp;: ce n'est pas une capture d'Onshape.</p>
 </details>
 <p class="legende-badges">🧭 <b>Comment lire ce TP.</b> En clair, <b>ce que tu fais</b>.
@@ -2817,7 +2831,7 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"presse_papier_3d_affiche.png":{"reperes":[[1,676,1002],[2,723,861],[3,747,484]],"taille":[1600,1200]},"presse_papier_3d_affiche_etroite.png":{"reperes":[[1,329,425],[2,350,361],[3,361,192]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"presse_papier_3d_affiche.png":{"reperes":[[1,676,1002],[2,723,861],[3,747,484]],"taille":[1600,1200]},"presse_papier_3d_affiche_etroite.png":{"reperes":[[1,329,425],[2,350,361],[3,361,192]],"taille":[720,540]},"presse_papier_pieces.jpg":{"reperes":[[1,458,455],[2,488,366],[3,503,129]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -2851,6 +2865,8 @@ Les encadrés orange préviennent des pièges. À la fin de chaque partie, une i
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }

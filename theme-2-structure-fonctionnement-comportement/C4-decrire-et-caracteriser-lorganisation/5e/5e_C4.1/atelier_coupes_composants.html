@@ -1489,6 +1489,20 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <li><strong>Photorésistance.</strong> C’est un exemple de capteur de luminosité. Sur la face exposée à la lumière, la piste sensible change de résistance selon l’éclairement. Ce modèle ne représente pas tous les capteurs de luminosité.</li>
     <li><strong>Carte électronique.</strong> Les pistes conductrices relient les composants. Le support isolant les maintient sans les relier électriquement ; ce n’est pas une plaque entièrement métallique.</li>
   </ol>
+<!-- film-pieces v1 : début — chantier « animations uniformes » ; engendré par _outils/film_2d/objets.py -->
+<details class="o3d-film" id="vue-composants-3d-film-volet">
+  <summary>🎬 Les pièces, une à une (film en 2D, 14 secondes, avec la voix)</summary>
+  <figure class="o3d-film-ecran" style="margin:6px 0">
+    <video id="vue-composants-3d-film" controls playsinline preload="none" width="960" height="676" style="width:100%;height:auto;border-radius:10px"
+      poster="Images/composants_pieces.jpg"
+      aria-label="Film de 14 secondes, avec la voix et les sous-titres : l'image de l'objet ; un anneau entoure chaque pièce à son tour, et le bandeau dit son numéro et son nom. À la fin, toutes les pièces sont entourées.">
+      <source src="Films/composants_pieces.mp4" type="video/mp4">
+      <source src="Films/composants_pieces.webm" type="video/webm">
+      <track kind="captions" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuNTAwIC0tPiAwMDowMDowMy4yNDcKTnVtw6lybyAxIDogREVMIChkaW9kZSDDqWxlY3Ryb2x1bWluZXNjZW50ZSkuCgowMDowMDowMy43MDAgLS0+IDAwOjAwOjA2LjA3MgpOdW3DqXJvIDIgOiByw6lzaXN0YW5jZSDDoCBjb3VjaGUuCgowMDowMDowNi41MjAgLS0+IDAwOjAwOjA4Ljg2NwpOdW3DqXJvIDMgOiBwaG90b3LDqXNpc3RhbmNlLgoKMDA6MDA6MDkuMzIwIC0tPiAwMDowMDoxMS43NjIKTnVtw6lybyA0IDogY2FydGUgw6lsZWN0cm9uaXF1ZS4K" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+</details>
+<!-- film-pieces v1 : fin -->
   <p>Maquettes de principe, agrandies et sans échelle commune. Les couleurs distinguent les matériaux ; elles ne reproduisent pas une référence commerciale.</p>
 </section>
 <section class="cartouche" aria-labelledby="preuve">
@@ -1761,7 +1775,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .o3d .o3d-pastille[data-fr]:focus-visible,.o3d .o3d-pastille[aria-expanded="true"]{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
 @media print{.o3d>.fr-bulle,.fr-reperes,.fr-aide{display:none!important}}
 </style>
-<script type="application/json" id="film-reperes-donnees">{"composants_3d_affiche.png":{"reperes":[[1,164,495],[2,620,523],[3,1008,483],[4,1366,456]],"taille":[1600,1200]},"composants_3d_affiche_etroite.png":{"reperes":[[1,99,197],[2,304,210],[3,478,192],[4,640,179]],"taille":[720,540]}}</script>
+<script type="application/json" id="film-reperes-donnees">{"composants_3d_affiche.png":{"reperes":[[1,164,495],[2,620,523],[3,1008,483],[4,1366,456]],"taille":[1600,1200]},"composants_3d_affiche_etroite.png":{"reperes":[[1,99,197],[2,304,210],[3,478,192],[4,640,179]],"taille":[720,540]},"composants_pieces.jpg":{"reperes":[[1,198,245],[2,400,257],[3,572,240],[4,731,228]]}}</script>
 <script>
 /* Les numéros d'un film se touchent — clé de voûte n°392 (Pascal, 20/12/2026 : « toucher les numéros du film et on a
    sa désignation »). Source unique : _outils/film_reperes/ (poser.py). Ne pas le modifier dans la page.
@@ -1795,6 +1809,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   }
   function legende(v) {
     var f = v.closest && v.closest("figure.o3d"); if (f) return legendeO3d(f);
+    var fp = v.closest && v.closest("details.o3d-film");            /* le film « pièce par pièce » d'un objet 3D */
+    if (fp && fp.parentNode.querySelector("figure.o3d")) return legendeO3d(fp.parentNode.querySelector("figure.o3d"));
     for (var p = v.parentNode; p && p !== D.documentElement; p = p.parentNode) {
       for (var i = 0; i < LISTES.length; i++) { var o = p.querySelector(LISTES[i]); if (o) return o; }
     }
