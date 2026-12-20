@@ -45694,3 +45694,31 @@ rendu Chromium à 390 et 1 280 px : 0/6 puis 6/6 validé, aucun défilement de c
 **Non exécuté** : les deux pings dans le `.pkt` (réponses attendues : « Reply from » pour une adresse portée,
 « Request timed out » pour une adresse que personne ne porte ; à revérifier en classe). **Touché (n°302)** : thème 2
 (4e_C4.1 : séquence, banc, fiche, matrice, synthèse professeur) ; ce journal.
+
+## 2026-12-19 (20 h 45) — Les images « qui n'apparaissent pas » : le site est servi lentement, les 111 images les plus lourdes sont allégées (Claude, branche `fable/images-allegees`)
+
+Pascal, 20 h 25, capture du jardin connecté (4e_C4.1, mode mission, séance 3) à l'appui : « Il y a plusieurs images
+qui n'apparaissent pas dans cette séquence. Vérifie aussi les autres séquences. »
+
+**Diagnostic.** 1. Aucune image n'est cassée dans le dépôt : les 420 pages HTML sous `theme-*` et l'index, ouvertes dans
+Chromium, chargent leurs 630 images sans exception (les deux seules pages en erreur sont des renvois `meta refresh`) ;
+`controle_medias.py` et `controle_liens.py` sont verts. 2. Sur le poste de Pascal (Chrome), à 20 h 30 : la page arrive,
+mais `pll-process.github.io` ne livre plus rien ensuite — `sw.js` (quelques Ko) et la capture du réseau (284 Ko) ne
+sont pas arrivés en 15 à 60 s, et `raw.githubusercontent.com` pas davantage, alors que 600 Ko viennent de cdnjs en
+0,6 s. La connexion de Pascal est bonne ; c'est GitHub qui sert très lentement ce soir vers la Martinique. Une image qui
+n'arrive pas montre son texte de remplacement : c'est ce que montre la capture. 3. Le poids aggrave : 111 images de plus
+de 500 Ko (208 Mo), dont des illustrations de 3,2 Mo posées dans une séquence (`synthese_jardin_new_york_solaire.png`).
+
+**Fait.** Les 111 images de plus de 500 Ko sous `theme-*` sont réencodées sous le MÊME nom (aucune adresse ne change) :
+PNG en 256 couleurs avec tramage (Floyd-Steinberg), JPEG en qualité 82 progressif ; une image n'est remplacée que si elle
+perd au moins un quart de son poids. 208 Mo → 67 Mo ; l'illustration du jardin passe de 3,2 à 1,0 Mo. Contrôle à l'œil
+sur un extrait d'illustration (jardin) et d'une capture d'Onshape : pas de différence visible à la taille d'affichage.
+
+**Décision prise sur la carte blanche du 05/12/2026.** Alléger en gardant le nom et le format plutôt que passer en
+WebP ou JPEG : un autre nom obligerait à toucher des centaines de liens, de captures déclarées et de listes hors ligne.
+
+**Vérifié** : les 111 images se rouvrent (Pillow) ; `controle_medias.py`, `controle_liens.py`,
+`controle_reseau_packet_tracer.py` verts ; `tests_4e_C4.1-C4.9.mjs` 75/75. `controle_site_garde.py` sort 1 comme sur
+`main` (« fichiers.json périmé », sans rapport avec ce lot).
+**Non exécuté** : la lenteur de GitHub ne se corrige pas d'ici ; elle n'a pas été revérifiée plus tard dans la soirée.
+**Touché (n°302)** : thèmes 1, 2 et 3 (images seulement, contenu binaire) ; ce journal.
