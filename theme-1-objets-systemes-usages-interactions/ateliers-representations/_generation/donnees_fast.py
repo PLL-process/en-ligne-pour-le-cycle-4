@@ -765,7 +765,7 @@ E7 = dict(
            "impérative de la station&nbsp;: le 230 volts, sous la pluie d'un cyclone, serait un danger mortel."),
           ("exigence impérative", "une exigence dont on ne peut pas s'écarter (flexibilité F0&nbsp;: nulle)&nbsp;: une solution qui ne la "
            "remplit pas est écartée.")],
-    documents=[dict(svg=STATION, legende="Le FAST corrigé de la station&nbsp;: la fonction «&nbsp;diffuser l'alerte aux habitants&nbsp;» "
+    documents=[dict(svg=STATION.replace("fa-stat2", "fa-stat2-bis"), legende="Le FAST corrigé de la station&nbsp;: la fonction «&nbsp;diffuser l'alerte aux habitants&nbsp;» "
                                          "a trois solutions possibles.",
                     description="<p>Fonction d'usage&nbsp;: <b>prévenir les habitants quand un cyclone approche</b>. Cinq branches&nbsp;: "
                                 "mesurer la vitesse du vent → l'anémomètre&nbsp;; décider du niveau d'alerte → la carte programmable&nbsp;; "
