@@ -4,6 +4,8 @@
 // Un navigateur d'élève (navigator.webdriver faux) :
 //   · arrive en mission à sa première visite, sur toute page dont le mode reconnaît les séances ;
 //   · « 📄 Page complète » le ramène à la page qui défile, et la page s'en souvient au rechargement ;
+//     — sauf une séquence ou un TP forcé (clé de voûte n°391, 20/12/2026) : ils reviennent en mission au rechargement,
+//       et un TP forcé ne montre pas le bouton à l'élève ;
 //   · « 🎮 Mode mission » l'y renvoie, et la page s'en souvient aussi ;
 //   · une sauvegarde effacée (stockage vidé) le remet en mission ;
 //   · imprimé en mission, il sort la même fiche que la page complète (tout ce qui cache est sous @media screen) ;
@@ -50,6 +52,11 @@ for (const page of pages) {
   let e = await etat(p);
   if (!e.bouton) { telles.push(rel); faute(e.ms ? 'mission allumée sans bouton pour la quitter' : 'la page porte le mode mission, et le mode ne reconnaît pas son gabarit : aucun bouton'); await p.close(); continue; }
   reconnues++;
+  /* une page qui s'ouvre toujours en mission (20/12/2026) : un TP forcé (<meta name="mode-mission" content="force">,
+     sans bouton « Page complète » pour l'élève) ou une séquence (le bouton reste, pour la visite en cours seulement) */
+  const force = await p.evaluate(() => !!document.querySelector('meta[name="mode-mission"][content~="force"]'));
+  const ouvre = force || /^sequence[-_]/i.test(path.basename(page));
+  if (force && await p.evaluate(() => { const q = document.getElementById('msQuitter'); return !!q && !!q.offsetParent; })) faute('mission forcée : le bouton « 📄 Page complète » est visible');
   if (!e.ms) faute('première visite d\'un élève : la page ne s\'ouvre pas en mission');
   // imprimée en mission, la fiche est celle de la page complète
   await p.emulateMedia({ media: 'print' }); const enMission = await texteImprime(p); await p.emulateMedia({ media: 'screen' });
@@ -61,11 +68,12 @@ for (const page of pages) {
   /* Chromium écrit `localStorage` en deux temps : rechargée dans les millisecondes qui suivent l'écriture, une page ne la
      retrouve pas toujours (mesuré le 25/11/2026, machine chargée : 3 sur 150 ; banc_lecture.mjs le dit). Aucun élève ne
      recharge si vite : avant de refuser, on rejoue le geste une fois, en laissant au navigateur le temps d'écrire. */
-  if ((await etat(p)).ms) {
+  if (!ouvre && (await etat(p)).ms) {
     await p.evaluate(() => document.getElementById('msQuitter').click()); await p.waitForTimeout(900);
     await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(200);
   }
-  if ((await etat(p)).ms) faute('après « 📄 Page complète » et un rechargement, la page revient en mission');
+  if (!ouvre && (await etat(p)).ms) faute('après « 📄 Page complète » et un rechargement, la page revient en mission');
+  if (ouvre && !(await etat(p)).ms) faute('séquence ou TP forcé : après « 📄 Page complète » et un rechargement, la page ne revient pas en mission');
   await p.evaluate(() => document.getElementById('btnMission').click()); await p.waitForTimeout(150); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(200);
   if (!(await etat(p)).ms) faute('après « 🎮 Mode mission » et un rechargement, la page ne revient pas en mission');
   // « Effacer ma sauvegarde » : la page retire sa propre clé (KEY) puis se recharge. La page avait enregistré quelque chose
@@ -109,4 +117,4 @@ console.log(`« Effacer ma sauvegarde » éprouvé sur ${effacees} page(s)` + (s
 for (const t of sansCle) console.log('   · sans clé lue : ' + t);
 console.log(`${sansBouton} page(s) sans bouton d'effacement : le mode n'y garde que le choix d'affichage`);
 if (refus.length) { for (const r of refus) console.log('❌ ' + r); process.exit(1); }
-console.log('✅ chaque page à mode mission s\'ouvre en mission pour l\'élève, se quitte et s\'en souvient, revient en mission après une sauvegarde effacée, s\'imprime entière ; un robot de test ouvre la page complète');
+console.log('✅ chaque page à mode mission s\'ouvre en mission pour l\'élève, se quitte et s\'en souvient (une séquence et un TP forcé y reviennent), revient en mission après une sauvegarde effacée, s\'imprime entière ; un robot de test ouvre la page complète');

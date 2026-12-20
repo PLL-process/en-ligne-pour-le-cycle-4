@@ -127,7 +127,7 @@ STYLE_TP = """
      italique se lit mal pour l'élève dyslexique (British Dyslexia Association) ; le repère 👁 et le filet le disent. */
   .voir{display:block;color:var(--head);margin-top:4px;
     border-left:3px solid var(--head);padding-left:10px}
-  .voir::before{content:"👁\00a0";}
+  .voir::before{content:"👁\\00a0";}
   .btn-icone{height:1.35em;vertical-align:-.3em;margin:0 3px;border-radius:3px;
     background:#fff;padding:1px}
   .avertir{background:#3a2a0d;border:1px solid var(--warn);border-left-width:5px;
@@ -575,6 +575,7 @@ def construire(scenario_path: pathlib.Path, sortie_ailleurs=None) -> pathlib.Pat
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="%(desc)s">
+<meta name="mode-mission" content="force">
 <title>%(titre_page)s</title>
 <style>
 %(css)s

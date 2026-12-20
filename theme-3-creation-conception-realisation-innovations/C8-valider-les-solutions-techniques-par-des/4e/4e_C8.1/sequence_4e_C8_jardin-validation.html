@@ -991,6 +991,7 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
   @keyframes ms-monte{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
   .ms-rail{list-style:none;margin:0;padding:0;display:flex;gap:5px}
   .ms-rail li{flex:1 1 0;min-width:0}
+  .ms-rail.ms-dense{gap:1px}
   .ms-pas{width:100%;height:26px;border:0;background:none;padding:10px 0;cursor:pointer;display:block}
   .ms-pas::before{content:"";display:block;height:6px;border-radius:3px;background:var(--border,#274a8a)}
   .ms-pas.fait::before{background:var(--sub,#9bbefc)}   /* vu, vérifié ou écrit — jamais « réussi » : le vert est aux étoiles (audit du 17/11/2026) */
@@ -1127,6 +1128,15 @@ function net(t){ return String(t || "").replace(/\s+/g, " ").trim(); }
    (`navigator.webdriver`) ouvre la page complète, comme avant : les bancs et les contrôles mesurent la page qui défile,
    et ceux du mode (banc_generique, banc_mission, banc_defaut) l'allument eux-mêmes. */
 var DEFAUT = !(navigator && navigator.webdriver);
+/* Mission forcée (Pascal, 20/12/2026 : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode
+   mission forcé ») : une page qui porte <meta name="mode-mission" content="force"> s'ouvre toujours en mission, sans
+   bouton « 📄 Page complète », et chacune de ses étapes (`ol.etapes > li`) fait son propre écran. Un navigateur de test
+   garde son ouverture habituelle (page complète) et son bouton de retour : les bancs allument le mode eux-mêmes, et
+   comparent ensuite la page complète. */
+var FORCE = !!document.querySelector('meta[name="mode-mission"][content~="force"]');
+/* Les séquences s'ouvrent toujours en mission (Pascal, 20/12/2026 : « Toutes les séquences doivent aussi s'ouvrir en mode
+   mission »). « 📄 Page complète » y reste, pour la visite en cours : la page ne s'en souvient plus au rechargement. */
+var OUVRIR = FORCE || /^sequence[-_]/i.test(decodeURIComponent(location.pathname).split("/").pop() || "");
 /* Le bouton de la page qui efface TOUTE sa sauvegarde (règle d'or n°322 ; les mêmes identifiants que
    controle_sauvegarde_locale.py et banc_effacement.mjs). Deux usages :
    · une page qui n'en a pas n'enregistre rien d'elle-même (un TP, une activité : ses champs se vident au
@@ -1606,6 +1616,7 @@ function construire(P){
     /* en tête de séance, un lien seul n'est pas un écran (il n'ouvrait la séance que sur lui) : il accompagne le premier */
     if (!E.length && lienSeul(C)){ portes.push(C); return; }
     if (estActivite(C)){ activite(C, E); return; }
+    if (FORCE && etapes(C)) return;
     var acts = enfants(C).filter(estActivite);
     if (!acts.length){ E.push({ t:"carte", titre:titreDe(C) || (E.length ? titreSans([C]) || "Suite" : "La séance"), n:[C] }); return; }          // sans titre : le premier écran ouvre la séance
     var avant = [], vu = false, suite = [];
@@ -1617,6 +1628,19 @@ function construire(P){
       else if (!vu) avant.push(x); else if (rendu(x) && !x.classList.contains("page-suivante")) suite.push(x);
     });
     vider();
+  }
+  /* mission forcée : une carte qui range ses consignes en étapes (`ol.etapes`, les paliers des TP de CAO) fait un écran
+     par étape. Le titre de la carte (et son niveau) reste sur chaque écran ; ce qui précède la liste s'ouvre avec la
+     première étape ; ce qui la suit (« ce que tu dois obtenir », le critère) fait le dernier écran. Chaque étape garde
+     son numéro (`value`) : seule à l'écran, elle se numérotait « 1 ». */
+  function etapes(C){
+    var ol = enfants(C).filter(function(x){ return x.matches("ol.etapes"); })[0]; if (!ol) return false;
+    var lis = enfants(ol).filter(function(x){ return x.tagName === "LI"; }); if (lis.length < 2) return false;
+    var kids = enfants(C), i = kids.indexOf(ol), avant = kids.slice(0, i), apres = kids.slice(i + 1).filter(rendu);
+    var haut = avant.filter(function(x){ return x.matches("h2, h3, .niveau"); }), titre = titreDe(C) || nomPage() || "Suite";
+    lis.forEach(function(li, j){ li.value = j + 1; E.push({ t:"carte", titre:titre + " · étape " + (j + 1) + " sur " + lis.length, n:(j ? haut : avant).concat([li]) }); });
+    if (apres.length) E.push({ t:"carte", titre:titre + " · ce que tu dois obtenir", n:haut.concat(apres) });
+    return true;
   }
   if (portes.length){ if (E.length) E[0].n = portes.concat(E[0].n); else E.push({ t:"carte", titre:"La séance", n:portes }); }
   /* la situation de départ s'ouvre au PREMIER écran, toujours : un billet d'entrée posé en tête de séance devenait le
@@ -1780,6 +1804,7 @@ function chrome(){
   D.body.appendChild(pied);
   var tCale = null; window.addEventListener("resize", function(){ if (!actif) return; clearTimeout(tCale); tCale = setTimeout(caler, 120); });
   $("#msQuitter").addEventListener("click", sortir);
+  if (FORCE && DEFAUT){ $("#msQuitter").hidden = true; $("#msQuitter").style.display = "none"; }          // mission forcée : pas de retour à la page complète (un banc, lui, le garde pour comparer)
   $("#msPrec").addEventListener("click", function(){ aller(k - 1); });
   $("#msSuiv").addEventListener("click", suivant);
   $("#msVerif").addEventListener("click", verifier);
@@ -1824,6 +1849,8 @@ function barre(){
   $("#msGains").hidden = !max;                          // rien à gagner ici (un TP à suivre pas à pas) : pas de « ⭐ 0 / 0 »
   $("#msGains").setAttribute("aria-label", gagne + " étoiles gagnées sur " + max + " dans cette séance. Chaque écran en rapporte jusqu'à 3 : 3 sans erreur, 2 avec une erreur (deux si l'écran a trois réponses ou plus), 1 au-delà");
   $("#msGains").title = "Chaque écran rapporte jusqu'à 3 étoiles : 3 sans erreur, 2 avec une erreur (deux si l'écran a trois réponses ou plus), 1 au-delà. Ouvrir une aide ne retire rien.";
+  /* un TP en mission forcée a jusqu'à 83 écrans (20/12/2026) : à 5 px d'écart, la barre dépassait 390 px — serrée au-delà de 40 */
+  $("#msRail").classList.toggle("ms-dense", ecrans.length > 40);
   $("#msRail").innerHTML = ecrans.map(function(e, j){ var et = etatPas(e, j); return '<li><button type="button" class="ms-pas' + (et ? " " + et : "") + (j === k ? " ici" : "") + '" data-k="' + j + '"' + (j === k ? ' aria-current="step"' : "") + ' aria-label="Écran ' + (j + 1) + " sur " + ecrans.length + " : " + esc(e.titre) + (et === "fait" ? (e.t !== "partie" ? ", vu" : (e.champs.some(function(f){ return cle(f) !== undefined; }) || e.check) ? ", vérifié" : ", écrit") : et === "repondu" ? ", répondu, pas encore vérifié" : "") + '"></button></li>'; }).join("");
   var exo = s.t === "partie", aVerifier = exo && (s.champs.some(function(f){ return cle(f) !== undefined; }) || (s.dernier && s.check));
   $("#msPrec").disabled = k === 0 && !voisine(-1);
@@ -2210,6 +2237,7 @@ function init(){
     }
   });
   var suite = false; try { suite = sessionStorage.getItem("mission:suite") === "1"; sessionStorage.removeItem("mission:suite"); } catch (e) {}
+  if (OUVRIR && DEFAUT) M.on = true;          // mission forcée, ou une séquence : même après un « Page complète »
   if (M.on || suite) entrer();
   /* une page ouverte par « page.html#ancre » : l'écran de l'ancre, et l'ancre en haut, sous la barre. D'abord pour les
      documents à lire (la séquence renvoie au lexique par « #seance-s2 », 26/11/2026) ; depuis le 04/12/2026 pour toute
