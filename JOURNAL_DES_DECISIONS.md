@@ -45969,4 +45969,4 @@ source `jardin_3d` rejoint les « muets voulus » de `audit_animations_son.py` (
 `controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`,
 `controle_mode_mission.py` verts ; à 390 px en toucher, les 12 numéros des deux films donnent leur nom ; images du film
 2D regardées. **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (4e_C4.1) ;
-`_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; le suivi du chantier ; ce journal.
+`_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; ce journal (le suivi du chantier se met à jour dans une PR transversale).
