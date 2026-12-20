@@ -45882,3 +45882,12 @@ la légende) ; capture à 390 px du lampadaire, bulle « 5 — le détecteur de 
 l'essai en classe sur tablette ; le film Manim (hors page, non touché). **Touché (n°302)** : thème 1 (5e_C1.1, 5e_C1.2 :
 films, pages, banc, sources) ; thème 2 (3e_C4.3, 4e_C4.1, 5e_C4.1, 3e_C5.1, 5e_C5.1, 4e_C6.1, 5e_C6.1 : films, pages,
 bancs, sources) ; `_outils/film_reperes/`, `_outils/controle_film_reperes.py` ; `.claude/skills/` ; ce journal.
+
+## 2026-12-20 — Lampadaire 5e_C4.1 : les deux prises « lède » validées à l'oreille (Claude, branche `fable/theme-2/voix-lede-validees`)
+
+Pascal, 9 h 00, après écoute : « Oui ». La consigne `c6b94398578` (`voix/consignes.json`) passe à « validée à l'oreille » ;
+l'étape 2 du film narré (`voix_film_lampadaire/voix.json`) est dite validée. Les trois autres phrases du film narré
+(prises du 11/12) et les autres consignes « à écouter » restent à écouter. Le même jour, Pascal a essayé les numéros à
+toucher sur tablette (#1348) : « Trop cool ».
+
+**Vérifié** : `controle_voix_consignes.py` 17/17 ; les deux JSON se lisent. **Touché (n°302)** : thème 2 (5e_C4.1) ; ce journal.
