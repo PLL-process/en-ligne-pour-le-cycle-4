@@ -106,3 +106,4 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Images allégées (19/12 20 h 45) | Images qui « n'apparaissent pas » : diagnostic (GitHub lent) et allègement des 111 images de plus de 500 Ko | fable/images-allegees | images .png/.jpg sous theme-* | fini (#1343 ✔) |
 | Mission forcée TP (20/12 7 h) | Clé de voûte n°391 : TP en mission forcée (une étape par écran), séquences toujours ouvertes en mission | fable/mission-forcee-tp | _outils/mode_mission/, controle_mode_mission.py, build_tp.py, 264 pages (bloc) | fini (#1344 ✔) |
 | Esthétique des films (20/12 8 h) | cinetic : l'esthétique reprise dans le skill remotion-film-pedagogique | fable/esthetique-films | .claude/skills/remotion-film-pedagogique/ | fini (#1345 ✔) |
+| Manim (20/12 8 h 10) | Films 2D : Manim installé et essayé (lampadaire refait), skill manim-film-pedagogique | fable/manim-film-pedagogique | .claude/skills/manim-film-pedagogique/ | en cours |
