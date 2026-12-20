@@ -46414,6 +46414,29 @@ avant ce lot, vert après) ; `verif_guidage.py` sur les quatre TP (0) ; `tests_v
 **Touché (n°302)** : `atelier-cao/_generation/build_tp.py`, `atelier-planification/_generation/build_atelier.py` ; ce journal.
 Aucune page élève ne change.
 
+## 20/12/2026 (audit, chantier 4) — Thème 2 · Jardin connecté 4e_C4.1 : quatre corrections en liste (n°33), « ipconfig » lisible sur le papier (Fable, branche `fable/theme-2/audit-2026-12-20-jardin-connecte`)
+
+**Constat** (audit du 20/12) : la séquence portait quatre « Correction complète » écrites en un seul `<p>` à retours `<br>`
+(activités 2, 3, 4 et 4 bis : les chaînes, l'humidité, les trois pannes, l'adresse IP), de 149 à 313 mots — le seul ✘
+de règle d'or du site (n°33), passé le seuil quand l'activité 4 bis « Même rue ou pas ? » (#1340) a grossi la correction
+des pannes. Et la synthèse professeur, qui a reçu `ipconfig` et `ping` avec la même activité, imprimait `code` sombre sur
+fond marine (1,02 : 1, `controle_impression.mjs`).
+
+**Décision** (carte blanche du 05/12/2026) : chaque correction devient une liste — un item par question (« a) », « 1. »)
+avec ses sous-points en liste imbriquée, un item par ligne sinon ; le texte ne change pas d'un mot. La synthèse
+professeur reçoit la règle `code` de la palette papier (fond blanc, texte noir, filet).
+
+**Exécuté** : `verif_regles_audit.py` ✔ n°33 (0 pavé) ; `controle_hierarchie.py` ✅ (199 pages) ; `audit_aeration.py` sur la
+page (C1 0, C2 0) ; `controle_impression.mjs` sur la synthèse ✅ ; `tests_4e_C4.1-C4.9.mjs` 75/75 ; `tests_jardin_3d.py`
+29/29 ; `tests_regle_311_4e_C4.1.mjs` 34/34 ; `controle_impression_papier.py` ✅ ; `controle_mode_mission.py` ✅ ;
+`voix_consignes/poser.py --verifier` (12 boutons, à jour) ; `hors_ligne/poser.py --verifier` (2 pages à jour) ;
+`controle_correction_complete.py` ✅ ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : l'impression sur papier réelle ; `rapport_audit.py` en entier.
+
+**Touché (n°302)** : `4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html` (quatre corrections), `Synthèses/synthese_professeur_4e_C4.1-C4.9.html`
+(une règle d'impression) ; ce journal.
+
 ## 20/12/2026 (audit, chantier 5) — La démo des étiquettes (n°388) propre pour `axe` : un `main`, un vert plus sombre (transversal, Fable, branche `fable/audit-2026-12-20-demo-etiquettes`)
 
 **Constat** (audit du 20/12, la même ligne qu'au 18/12) : `_ressources-communes/etiquettes/demo-etiquettes.html`, la page de
