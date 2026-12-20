@@ -163,19 +163,19 @@ with sync_playwright() as p:
     pg.evaluate(ALLER, 4)
     pg.locator("#tpaDessin").scroll_into_view_if_needed()
     c0 = int(pg.evaluate(TEXTE, "tpaP1Compte"))
-    pg.wait_for_timeout(4000)
+    pg.wait_for_timeout(5400)          # 4 s × 1,3 : le lecteur commun a le rythme des films (20/12/2026)
     c1 = int(pg.evaluate(TEXTE, "tpaP1Compte"))
-    t("étape 4 : le compteur d'éclats monte (%d → %d en 4 s)" % (c0, c1), c1 >= c0 + 3)
+    t("étape 4 : le compteur d'éclats monte (%d → %d en 5,4 s)" % (c0, c1), c1 >= c0 + 3)
     pg.click("#tpaLentille")
     c2 = int(pg.evaluate(TEXTE, "tpaP1Compte"))
-    pg.wait_for_timeout(4000)
+    pg.wait_for_timeout(5400)
     c3 = int(pg.evaluate(TEXTE, "tpaP1Compte"))
-    t("lentille sale : le compteur monte plus vite (%d en 4 s contre %d), la note s'affiche" % (c3 - c2, c1 - c0),
+    t("lentille sale : le compteur monte plus vite (%d en 5,4 s contre %d), la note s'affiche" % (c3 - c2, c1 - c0),
       c3 - c2 > c1 - c0 and pg.is_visible("#tpaNoteSale") and pg.get_attribute("#tpaLentille", "aria-pressed") == "true")
     # 8 · P2 : l'horloge va de 0 à 24 h et s'arrête
     pg.evaluate(ALLER, 5)
     h0 = pg.evaluate(TEXTE, "tpaP2Heures")
-    pg.wait_for_timeout(9000)
+    pg.wait_for_timeout(11700)
     t("étape 5 : l'horloge part de 0 h et s'arrête à 24 h", h0 == "0 h" and pg.evaluate(TEXTE, "tpaP2Heures") == "24 h",
       h0 + " → " + pg.evaluate(TEXTE, "tpaP2Heures"))
     pg.evaluate(ALLER, 6)
