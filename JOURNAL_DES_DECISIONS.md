@@ -46085,3 +46085,22 @@ son nom (9 pages) ; images des films regardées (Pékin) ; huit bancs `tests_obj
 ×2) ; thème 3 (atelier CAO : page et générateur, 3e_C9.1, 4e_C9.1) ; toutes les pages à film ou objet 3D (bloc
 `film-reperes` reposé) ; `_outils/film_2d/`, `_outils/film_narre/`, `_outils/film_reperes/`,
 `_outils/controle_film_reperes.py` ; le suivi ; ce journal.
+
+## 2026-12-20 — Animations uniformes, vague 6 : les animations pas à pas au rythme et au style des films ; fin du chantier (Claude, branche `fable/animations-uniformes-vague6`)
+
+**Fait.** Lecteur pas à pas commun (`_outils/lecteur_pas_a_pas/`, reposé dans ses 12 pages) : (1) **rythme** — le temps
+des animations passe 1,3 fois plus lentement, comme les films (`dt / 1,3`) ; la voix et « Regarder » restent menés par
+la voix ; (2) **esthétique** — le dessin dans un cadre arrondi, la phrase de l'étape dans un bandeau sombre, comme le
+bandeau des films 2D (palette du site). `tests_animation_trois_principes.py` : les attentes mesurées en temps passent
+×1,3 (compteur 4 → 5,4 s ; horloge 9 → 11,7 s). Le suivi du chantier a son bilan ; le skill `manim-film-pedagogique`
+nomme les outils communs.
+
+**Vérifié** : `controle_lecteur_pas_a_pas.py` vert ; `banc_lecteur.py` vert (chaque animation se parcourt, 1 280 et
+390 px) ; `tests_controle_lecteur_pas_a_pas.py` 11/11 ; `tests_animation_trois_principes.py` 72/72 ;
+`tests_5e_C1.1_chengdu.py` 44/44 ; `tests_voix_velo_cargo.py` 24/24 ; `tests_5e_C4.1-C4.8_sequence.mjs` 71/71 ; les bancs
+des pages à animation (3e_C1.1, 3e_C1.5, 4e_C1.4, 5e_C2.1, 3e_C4.7, 4e_C4.7, 5e_C4.7, 4e_C8.1, 4e_C9.1, 5e_C3.1 : règle 311,
+questions, séances, protocole, simulation) verts. **Non exécuté / déjà en échec sur main** :
+`tests_3e_C1.1-C1.4_tsinghua.py` (synthèse introuvable), `tests_5e_C2.1-C2.2_shenzhen.py` (page introuvable),
+`tests_4e_C8.mjs` et `tests_4e_C9.mjs` (erreur au lancement) — mêmes échecs sur `main` avant ce lot. **Touché
+(n°302)** : thèmes 1, 2, 3 (les 12 pages à animation pas à pas : bloc du lecteur reposé ; 5e_C1.1 : banc) ;
+`_outils/lecteur_pas_a_pas/` ; `.claude/skills/manim-film-pedagogique/` ; le suivi ; ce journal.

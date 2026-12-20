@@ -2531,6 +2531,11 @@ body.ms details.epingle{display:none!important}
 [data-lpp-racine] .lpp-cache{opacity:0!important;visibility:hidden;translate:0 6px;transition:opacity .4s cubic-bezier(.3,0,1,1),translate 0s linear .4s,visibility 0s linear .4s}
 [data-lpp-racine] [data-aller][aria-current]{outline:2px solid currentColor;outline-offset:2px}
 .lpp-imprime{display:none}
+/* Même esthétique que les films 2D (chantier « animations uniformes », 20/12/2026) : le dessin dans un cadre arrondi,
+   la phrase de l'étape dans un bandeau sombre, comme le bandeau des films Manim (palette _outils/jetons/palette.json). */
+[data-lpp-racine] [data-lpp="dessin"]{border:1px solid #274a8a;border-radius:14px}
+[data-lpp-racine] [data-lpp="texte"]{background:rgba(5,15,36,.92);color:#e4eaf5;border:1px solid #274a8a;border-radius:12px;
+  padding:10px 14px;line-height:1.45;font-weight:500}
 @media (prefers-reduced-motion: reduce){
   [data-lpp-racine] [data-de],[data-lpp-racine] [data-a],[data-lpp-racine] [data-des],[data-lpp-racine] [data-seul],[data-lpp-racine] .lpp-cache{transition:none!important;translate:0 0!important}
 }
@@ -2593,7 +2598,8 @@ body.ms details.epingle{display:none!important}
     function boucle(ts){
       raf = 0;
       if (!doitTourner()) { avantT = 0; return; }
-      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) : 0;
+      /* même rythme que les films (chantier « animations uniformes », 20/12/2026 : tous ralentis ×1,3) */
+      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) / 1.3 : 0;
       avantT = ts; tScene += dt; o.maj(dt, scene, tScene);
       raf = requestAnimationFrame(boucle);
     }

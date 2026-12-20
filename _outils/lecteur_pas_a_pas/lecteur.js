@@ -47,7 +47,8 @@
     function boucle(ts){
       raf = 0;
       if (!doitTourner()) { avantT = 0; return; }
-      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) : 0;
+      /* même rythme que les films (chantier « animations uniformes », 20/12/2026 : tous ralentis ×1,3) */
+      var dt = avantT ? Math.min(.05, (ts - avantT) / 1000) / 1.3 : 0;
       avantT = ts; tScene += dt; o.maj(dt, scene, tScene);
       raf = requestAnimationFrame(boucle);
     }

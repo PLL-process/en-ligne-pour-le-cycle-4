@@ -38,7 +38,7 @@ touchables — #1348, #1351, #1352).
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | ✔ (branche `fable/animations-uniformes-vague3`) |
 | 4 | Trois principes : voix (3 films narrés) ; leur 2D est le schéma animé du lecteur, restylé en vague 6 | 5e_C1.1 | ✔ (branche `fable/animations-uniformes-vague4`) |
 | 5 | Objets 3D : un film Manim narré par objet (9) | 3e_C2.1, 4e_C2.1, 5e_C3.1, 3e_C4.3, 5e_C4.1 ×2, TP CAO 4e, 3e_C9.1, 4e_C9.1 | ✔ (branche `fable/animations-uniformes-vague5`) |
-| 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | à faire |
+| 6 | Animations pas à pas : esthétique commune (20 animations, 12 pages) | voir `audit_animations_son.py` | ✔ (branche `fable/animations-uniformes-vague6`) : rythme ×1,3, cadre et bandeau communs |
 
 Chaque prise de voix neuve reste « à écouter » jusqu'à l'écoute de Pascal (skill `voix-consignes`).
 
@@ -53,3 +53,11 @@ Chaque prise de voix neuve reste « à écouter » jusqu'à l'écoute de Pascal 
 4. Page : lecteur `controls` (le film parle), sources `_narre`, piste `.vtt` écrite dans la page, « ▶ Lancer avec le son
    (N secondes) », volet « 🎬 Le même film en 2D » sous la légende ; `film_reperes/poser.py` ; bancs mis à jour.
 5. `SOURCES_MEDIAS.md`, `audit_animations_son.py` (le film source passe dans les « muets voulus »), journal.
+
+## Bilan (20/12/2026)
+
+Toutes les vagues sont faites. Chaque film du site parle (`audit_animations_son.py` : 59 films, « à voiser » 0) ; les
+films des séquences ont leur version 2D (Manim) ou leur schéma animé ; chaque objet 3D a son film « pièce par pièce » ;
+les numéros se touchent partout (n°392) ; les animations pas à pas ont le rythme des films (×1,3) et le cadre et le
+bandeau des films 2D. Outils : `_outils/film_narre/narrer.py`, `_outils/film_2d/` (`piece_par_piece.py`, `objets.py`).
+Un film neuf suit la recette ci-dessus ; un objet 3D neuf : `python3 _outils/film_2d/objets.py <figure-id>`.
