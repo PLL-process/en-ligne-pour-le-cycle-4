@@ -46104,3 +46104,11 @@ questions, séances, protocole, simulation) verts. **Non exécuté / déjà en �
 `tests_4e_C8.mjs` et `tests_4e_C9.mjs` (erreur au lancement) — mêmes échecs sur `main` avant ce lot. **Touché
 (n°302)** : thèmes 1, 2, 3 (les 12 pages à animation pas à pas : bloc du lecteur reposé ; 5e_C1.1 : banc) ;
 `_outils/lecteur_pas_a_pas/` ; `.claude/skills/manim-film-pedagogique/` ; le suivi ; ce journal.
+
+## 2026-12-20 — Rectificatif : les quatre bancs « en échec sur main » passent (Claude, branche `fable/journal-bancs-rectif`)
+
+L'entrée « Animations uniformes, vague 6 » disait `tests_3e_C1.1-C1.4_tsinghua.py`, `tests_5e_C2.1-C2.2_shenzhen.py`,
+`tests_4e_C8.mjs` et `tests_4e_C9.mjs` en échec, déjà sur `main`. C'était faux : ces bancs se lancent **depuis le dossier
+de leur séquence** (ils ouvrent la page par un chemin relatif), et je les avais lancés depuis la racine. Relancés depuis
+leur dossier, sur `main` après #1364 : tsinghua 51/51, shenzhen 157/157, 4e_C8 56/56, 4e_C9 170/170. Rien n'était cassé.
+**Touché (n°302)** : ce journal.
