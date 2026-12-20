@@ -176,10 +176,10 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 
 | Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
 |---|---|---|---|---|
-| 4e_C1.4 | Act. 3 ; Act. 8 | 2 arguments pour le débat de classe ; usage raisonné de l'éditeur | voir le critère de réussite de l'activité dans la séquence | q29, q30 |
+| 4e_C1.4 | Act. 3 ; Act. 8 | 2 arguments pour le débat de classe ; usage raisonné de l'éditeur | Act. 3 : 5/5 : les cinq blocs sont dans le bon ordre, ET ton programme, exécuté (▶) dans l'éditeur Python, affiche « Humidité du sol ». ; Act. 8 : 2/2 : tu expliques que le prototype n'arrose que si le sol est sec, et tu écris au moins une phrase complète sur l'eau économisée. | q29, q30 |
 | 4e_C4.1 | réinvestissement, bilan | lecture du schéma SVG | voir le critère de réussite de l'activité dans la séquence | q6, q8 |
-| 4e_C4.4 | Act. 1 | 3 cases complétées | voir le critère de réussite de l'activité dans la séquence | q1, q5 |
-| 4e_C4.5 | Act. 2 | conversion vers 0-100 % ; principe de la table de données | voir le critère de réussite de l'activité dans la séquence | q9, q11, q12 |
-| 4e_C6.2 | Act. 3 ; Act. 4 ; Act. 5 ; Act. 6 ; Act. 7 | 5 lignes remises en ordre + exécution dans l'éditeur ; règle complétée, pseudo-code généré en direct ; 3 trous prédits puis exécutés dans l'éditeur | Act. 6 : les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas. | q19, q27, q13, q15, q25, q16, q18, q26 |
+| 4e_C4.4 | Act. 1 | 3 cases complétées | Act. 1 : 3/3 : tu places le capteur d'humidité (il acquiert), la carte programmable (elle traite) et l'écran LCD (il communique) dans la chaîne d'information. | q1, q5 |
+| 4e_C4.5 | Act. 2 | conversion vers 0-100 % ; principe de la table de données | Act. 2 : 4/4 : tu donnes le pourcentage d'humidité pour les trois valeurs du capteur, et tu dis que c'est le programme de la carte qui fait la conversion. | q9, q11, q12 |
+| 4e_C6.2 | Act. 3 ; Act. 4 ; Act. 5 ; Act. 6 ; Act. 7 | 5 lignes remises en ordre + exécution dans l'éditeur ; règle complétée, pseudo-code généré en direct ; 3 trous prédits puis exécutés dans l'éditeur | Act. 3 : 5/5 : les cinq blocs sont dans le bon ordre, ET ton programme, exécuté (▶) dans l'éditeur Python, affiche « Humidité du sol ». ; Act. 4 : 3/3 : tu écris la condition « humidité inférieure au seuil » et tu prévois l'état de la pompe, y compris au cas frontière (30 < 30 est faux : la pompe reste à l'arrêt). ; Act. 5 : 4/4 : les trois trous du programme sont justes, tu prévois que la pompe démarre à 12 %, ET le programme complété passe l'essai dans l'éditeur. | q19, q27, q13, q15, q25, q16, q18, q26 |
 
 <!-- report-lsu : fin -->

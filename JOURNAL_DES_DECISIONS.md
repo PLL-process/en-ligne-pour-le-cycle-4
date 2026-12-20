@@ -46136,3 +46136,13 @@ inventer un critère que la séquence ne porte pas.
 `tests_regle_311_3e_C4.1.mjs` 34/34) et 5e_C4.1 (`tests_5e_C4.1-C4.8_sequence.mjs` 71/71), lancés depuis leur dossier.
 **Non exécuté** : revue d'écran des fiches (fichiers Markdown, non lus par l'élève).
 **Touché (n°302)** : thème 2 (17 fiches pédagogiques, 3e_C4.1, 5e_C4.1), `_outils/report_lsu.py`, ce journal.
+
+## 2026-12-20 — 4e_C6.2 : un critère de réussite par activité (Claude, branche `fable/theme-2/criteres-4e-c6-2`)
+
+Suite de l'audit du Thème 2 (décision 3, « oui » de Pascal à 14 h 14). La séquence du jardin à arrosage automatique
+n'écrivait aucun critère de réussite sous ses huit activités (le seul `.critere` de la page était celui de la piqûre de
+rappel). Chaque activité reçoit le sien, juste avant son bouton « Vérifier », avec les seuils exacts du code (`CHECKS` :
+100 % des encoches, plus l'exécution dans l'éditeur pour les activités 3, 5 et 6 — n°338). Le report LSU de la fiche
+pédagogique les reprend (`report_lsu.py`) : plus aucune ligne « voir le critère dans la séquence » dans le Thème 2.
+**Vérifié** : `tests_4e_C6.2.mjs` 75/75, `tests_regle_311_4e_C6.2.mjs` 34/34, `controle_page_ouverte.mjs` (0 en panne),
+`eleve_qui_ne_lit_pas.py` (0 validée), capture à 390 px regardée. **Touché (n°302)** : thème 2 (4e_C6.2), ce journal.
