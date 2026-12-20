@@ -45772,3 +45772,27 @@ qui a changé depuis le banc) ; `verif_guidage.py` sort 1 sur `main` comme ici. 
 `.claude/skills/cadrage-cles-de-voute` ; thème 1 : le bloc reposé (synthèses, lexiques, ateliers, séquences) ;
 thème 2 : le bloc reposé, `tp_algorigrammes_domotique` (balise) ; thème 3 : le bloc reposé, `build_tp.py` et les quatre
 TP de CAO régénérés, `tp_mbot2_python` (balise) ; ce journal (registre : n°391).
+
+## 2026-12-20 — Films : l'esthétique de cinetic reprise dans le skill `remotion-film-pedagogique`, sans installer l'outil (Claude, branche `fable/esthetique-films`)
+
+Pascal, 7 h 31 : « https://github.com/Leonxlnx/cinetic qu'en penses-tu ? Si c'est positif, installe-le » ; après un
+avis réservé (un outil de films publicitaires, doublon de `remotion-film-pedagogique` et de `bible-cinema`), 8 h 01 :
+« Mais l'esthétique liée pourrait être bénéfique ».
+
+**Lu** (clone du 20/12/2026, commit `3f7836b`) : 372 fichiers, dont 342 pour le kit Remotion (scripts, logos de
+sociétés en SVG, catalogues de musiques et de bruitages) et 28 références (781 Ko). Licence MIT, © 2026 Leonxlnx.
+Lus en entier : `references/taste.md` (ce qui distingue un film soigné d'un film « généré », 20 points de contrôle) et
+le début de `references/type.md`.
+
+**Décision prise sur la carte blanche du 05/12/2026.** cinetic n'est pas installé : il fabrique des films de lancement
+de produit (marques, logos d'autres sociétés, musique de synthèse, chute sur un logo), demande Node 22, ffmpeg,
+Chromium et sept bibliothèques Python, et ses 342 fichiers de kit n'ont pas été relus un à un. Son exigence de goût
+est reprise **en nos mots** dans `.claude/skills/remotion-film-pedagogique/esthetique.md` : un sujet par image, deux à
+six mots à la fois lisibles le double du temps de lecture (n°378), aucun texte en brouillard ni coupé, fonds nets,
+couleurs du site (n°381), mouvements doux sans arrêt sec ni rebond, sorties franches, liaisons qui gardent l'objet, une
+police. Ce qui est adapté (la dernière image immobile, n°176 ; le tempo de la voix, n°387) et ce qui est écarté (logos,
+marques, musique, rythme publicitaire) y est écrit, avec une planche de contrôle en 12 points avant le rendu final.
+`SKILL.md` y renvoie.
+
+**Vérifié** : la licence (MIT) ; aucun passage recopié mot pour mot. **Non exécuté** : aucun film n'a encore été fait
+avec cette planche. **Touché (n°302)** : `.claude/skills/remotion-film-pedagogique/` ; ce journal. Thèmes : rien.
