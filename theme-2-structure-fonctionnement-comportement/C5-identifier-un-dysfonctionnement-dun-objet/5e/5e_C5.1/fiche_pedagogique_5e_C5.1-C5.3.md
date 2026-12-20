@@ -79,3 +79,17 @@ neuve (la sécurité à l'atelier, séance 3 ; l'état normal qui sert de repèr
 ou le billet demandent), le vélo, le billet, le Bonus, le bilan et le
 QCM (28 min, le reste pour le QCM). Mots visibles à 390 px : séance 3, 1 714 → 805 ; séance 4, 1 068.
 Le classeur de progression de 5e (à macros) n'est pas modifié : il compte une séance de plus pour cette séquence.
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 5e_C5.1 | Act. 1 ; Act. 1c | 6 zones examinées (verrou 6/6) ; Distinction verbalisée ; Classement justifié | Act. 1 : 6 zones examinées (6/6 au carnet), 8/8 réponses, et le tableau d'inspection recopié sur une feuille de brouillon. ; Act. 1c : 6 zones examinées (6/6 au carnet), 8/8 réponses, et le tableau d'inspection recopié sur une feuille de brouillon. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 5e_C5.2 | Act. 2 ; Act. 2b ; Act. 2c | Ordre + exécution ; Remise en ordre 1→6 ; Expérience vécue | Act. 2 : 8/8 réponses ET la réparation simulée menée jusqu'au « 6/6 — lampadaire réparé ». ; Act. 2b : 8/8 réponses ET la réparation simulée menée jusqu'au « 6/6 — lampadaire réparé ». ; Act. 2c : 8/8 réponses ET la réparation simulée menée jusqu'au « 6/6 — lampadaire réparé ». | q11, q12, q13, q14, q15, q16, q17, q18 |
+| 5e_C5.3 | Act. 3 ; Act. 3b | Association ; Choix justifié ; 2 familles notées au cahier | Act. 3 : 7/7 et les deux familles notées sur une feuille de brouillon avec un exemple chacune. ; Act. 3b : 7/7 et les deux familles notées sur une feuille de brouillon avec un exemple chacune. | q21, q22, q23, q24, q25, q26, q27, q28 |
+
+<!-- report-lsu : fin -->

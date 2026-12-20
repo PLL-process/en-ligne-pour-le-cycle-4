@@ -125,3 +125,16 @@ Simulation sur Switch0. Les six reconstitutions SVG du 05/08/2026 sont archivée
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les panneaux de séance s'appellent « seance2 », « seance3 » : le contrôle ne les reconnaît pas, la reprise est posée quand même. Les séances 2 et 3 gardent la place des 3 minutes. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 5e_C4.7 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 5 | Association rôle du jeu → mot du réseau ; Identification sur le schéma d'ensemble ; Règle rédigée + observation du trajet | Act. 1 : 4 bonnes réponses + une règle qui contient « unique ». ; Act. 2 : 11 bonnes réponses sur 11 + ton schéma dessiné sur une feuille de brouillon et décrit dans la page. ; Act. 3 : les 4 relevés 🔎 justes + les 2 questions de contrôle + ton fichier .pkt enregistré au bon nom. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 5e_C4.8 | Act. 1 ; Act. 4 ; Act. 5 | Constat de jeu + règle rédigée ; Constat de jeu + schéma du facteur ; Lecture guidée de l'adresse | Act. 1 : 4 bonnes réponses + une règle qui contient « unique ». ; Act. 4 : 4 bonnes réponses + une justification qui relie doublon et livraison. ; Act. 5 : 5 bonnes réponses + les DEUX expériences du mini-simulateur réellement faites. | q17, q18, q19, q20, q21, q22, q23, q24 |
+
+<!-- report-lsu : fin -->

@@ -75,3 +75,16 @@ La compétence C4 de 3e est complète (C4.1 → C4.8) : la station est comprise,
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les séances 2 et 3 comptent 45 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C4.1 | Act. 1 ; Act. 2 | Schéma-bloc élaboré ; 5 blocs placés ; Placement + lecture | Act. 1 : 16 / 16 réponses et le schéma-bloc recopié sur une feuille de brouillon, avec les fonctions et les natures. ; Act. 2 : les 2 calculs justes, le bon choix, ET les deux essais réellement faits au simulateur. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 3e_C4.2 | Act. 3 ; Act. 4 | Rédaction ≥ 2 contraintes ; Association + choix ; Association | Act. 3 : 5 / 5 associations. ; Act. 3 : 3 / 3 — activité bonus : elle ne compte pas dans la barre de progression, mais elle compte pour ta culture de technicien ! ; Act. 4 : 8 / 8 choix et une justification citant 2 contraintes. | q16, q25, q17, q18, q19, q20, q21, q29 |
+
+<!-- report-lsu : fin -->

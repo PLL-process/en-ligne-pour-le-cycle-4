@@ -93,3 +93,22 @@ Vers 4e_C4 (chaînes complètes, flux) et l'îlot 5e_C6 (comportement programmé
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Les séances 2 à 6 gardent la place des 3 minutes sans retouche. Le champ « à revoir » du bilan devient « ce qui reste flou, et quand je le reprends ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 5e_C4.1 | Act. 1 ; Act. 7 | 5 associations élément→fonction + 3 cases du FAST et l'intrus ; Lecture du lampadaire annoté ; Discussion guidée | Act. 1 : six étiquettes bien rangées, et deux lectures justes : tu sais dire dans quel sens tu as lu. ; Act. 1 : l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider. ; Act. 7 : les trois cases sont justes, tu donnes la bonne raison pour l'intrus, et tu remontes de la batterie jusqu'à la fonction d'usage. | q1, q2, q3, q4, q5 |
+| 5e_C4.2 | Act. 2 | Ordre des 4 blocs ; Classement + nature ; Discussion | Act. 2 : les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5. | q6, q7, q8, q9, q10 |
+| 5e_C4.3 | Act. 2 | Liste des natures ; Chaîne fléchée recopiée ; Explication orale ou écrite du devenir des pertes | Act. 2 : les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5. | q11, q12, q13, q14, q15 |
+| 5e_C4.4 | Act. 1 | 4 matériaux associés ; Justification rédigée (sel marin) ; Discussion | Act. 1 : six étiquettes bien rangées, et deux lectures justes : tu sais dire dans quel sens tu as lu. ; Act. 1 : l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider. | q16, q17, q18, q19 |
+| 5e_C4.5 | Act. 3 | 3 blocs identifiés ; Tableau des comportements ; 3 situations observées | Act. 3 : les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète. | q20, q21, q22, q23 |
+| 5e_C4.6 | Act. 4 | Choix batterie_pct + colonne ajoutée ; Lecture de la table des 6 lampadaires ; 3 réponses extraites | Act. 4 : 7 réponses justes sur 7. | q24, q25, q26, q27, q28 |
+| 5e_C4.7 | Act. 5 ; Act. 6 | Identification sur schéma ; 2 liaisons qualifiées ; 6 réponses dont une prédiction vérifiée | Act. 5 : 6 réponses justes sur 6. ; Act. 6 : 5 réponses justes + une justification claire sur l'unicité. ; Act. 6 : 6 réponses justes sur 6. | q29, q30, q31, q32 |
+| 5e_C4.8 | Act. 6 | Justification rédigée ; 6 réponses dont une prédiction vérifiée ; Analyse du conflit TABLETTE-07 | Act. 6 : 5 réponses justes + une justification claire sur l'unicité. ; Act. 6 : 6 réponses justes sur 6. ; Act. 6 : les huit fonctions justes, sans avoir rouvert les séances 2 et 3. | q33, q34, q35, q36 |
+
+<!-- report-lsu : fin -->

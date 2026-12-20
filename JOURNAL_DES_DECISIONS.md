@@ -46112,3 +46112,27 @@ L'entrée « Animations uniformes, vague 6 » disait `tests_3e_C1.1-C1.4_tsinghu
 de leur séquence** (ils ouvrent la page par un chemin relatif), et je les avais lancés depuis la racine. Relancés depuis
 leur dossier, sur `main` après #1364 : tsinghua 51/51, shenzhen 157/157, 4e_C8 56/56, 4e_C9 170/170. Rien n'était cassé.
 **Touché (n°302)** : ce journal.
+
+## 2026-12-20 — Audit externe du Thème 2 : relecture et mise en œuvre (Claude, branche `fable/audit-theme2-relecture`)
+
+Pascal a joint un audit du Thème 2 (cinq recommandations). Relu remarque par remarque (skill `relire-un-audit-externe`) :
+
+| Remarque | Statut | Ce que dit le dépôt |
+|---|---|---|
+| 1. Traçabilité LSU : activité → repère → maîtrise attendue | 💡 retenue, faite | La correspondance activité → code existait (matrices, « Sous-compétences ») ; la colonne « maîtrise attendue » manquait. |
+| 2. Packet Tracer : une prise en main | ♻️ déjà là | Chaque atelier PT (5e_C4.7, 4e_C4.7, 3e_C4.8) ouvre sur « les quatre gestes de Packet Tracer » (`#gestes-packettracer`). Ajout : un lien vers ces gestes là où 5e_C4.1 fait ouvrir le .pkt. Un tutoriel vidéo demanderait la voix de Pascal : écarté (refus d'octobre 2026). |
+| 3. 3e : exemples chiffrés intermédiaires | ✅ en partie | L'aide 2 de 3e_C4.1 (Activité 2) donnait déjà le calcul complet ; l'aide 1 reçoit un exemple sur un autre objet (lampe 10 W × 24 h = 240 Wh ; ÷ 12 V = 20 Ah). |
+| 4. 4e matériaux : TP sur vraies pièces + abaque | ❌ en partie | 4e_C4.1 Activité 5 (52 min) fait déjà circuler les vraies pièces en 🅰. L'abaque existe en 3e, pas en 4e. Un TP photo demande les pièces et les photos de Pascal : laissé à sa décision. |
+| 5. 3e : défi autonomie réel (panneau, batterie, multimètre, TBT) | ♻️ déjà là | Version 🅰 de 3e_C4.1 Activité 2 : « petit panneau solaire, batterie et multimètre au labo (très basse tension uniquement) ». |
+
+**Outil neuf** : `_outils/report_lsu.py` écrit dans chaque fiche pédagogique du Thème 2 (17 fiches) un tableau « Report LSU
+— activité → repère → maîtrise attendue », entre deux balises, à partir de la matrice de couverture et des critères de
+réussite de la séquence. Un atelier sans « Activité N » (4e_C4.7, 3e_C4.8, 3e_C6.2) reçoit la liste de ses critères dans
+l'ordre de la page. `--verifier` sort 1 si une fiche n'est pas à jour. Reste « voir le critère dans la séquence » là où la
+page n'en écrit pas (4e_C6.2 : un seul critère dans la page) — décision prise sur la carte blanche du 05/12/2026 : ne pas
+inventer un critère que la séquence ne porte pas.
+
+**Vérifié** : `report_lsu.py --verifier` (17 fiches, 0 à reprendre) ; bancs 3e_C4.1 (`tests_3e_C4.1-C4.2.mjs` 30/30,
+`tests_regle_311_3e_C4.1.mjs` 34/34) et 5e_C4.1 (`tests_5e_C4.1-C4.8_sequence.mjs` 71/71), lancés depuis leur dossier.
+**Non exécuté** : revue d'écran des fiches (fichiers Markdown, non lus par l'élève).
+**Touché (n°302)** : thème 2 (17 fiches pédagogiques, 3e_C4.1, 5e_C4.1), `_outils/report_lsu.py`, ce journal.

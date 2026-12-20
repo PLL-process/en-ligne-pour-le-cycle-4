@@ -66,3 +66,16 @@ un verre d'eau et le plant témoin pour la validation réelle.
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 2 : l'activité 3 (le banc de test) passe de 40 à 37 minutes. Le bilan reçoit un champ « ce qui reste flou ».
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 4e_C6.1 | Act. 1 ; Act. 1a ; Act. 1b ; Act. 2 | Anomalie n°1 nommée ; Comparaison verbalisée ; Cas normal identifié | Act. 1 : 5/5, et les 2 anomalies + leurs causes recopiées sur une feuille de brouillon. ; Act. 1a : 5/5, et les 2 anomalies + leurs causes recopiées sur une feuille de brouillon. ; Act. 1b : 5/5, et les 2 anomalies + leurs causes recopiées sur une feuille de brouillon. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 4e_C6.3 | Act. 3 ; Act. 3a ; Act. 3b ; Act. 3c ; Act. 4 | Méthode restituée ; Justification écrite ; Rôle de la simulation | Act. 3 : 4 scénarios joués au banc (4/4), 6/6 réponses, et le tableau scénario→verdict recopié sur une feuille de brouillon. ; Act. 3a : 4 scénarios joués au banc (4/4), 6/6 réponses, et le tableau scénario→verdict recopié sur une feuille de brouillon. ; Act. 3b : 4 scénarios joués au banc (4/4), 6/6 réponses, et le tableau scénario→verdict recopié sur une feuille de brouillon. | q16, q17, q18, q19, q20, q21, q22, q23 |
+
+<!-- report-lsu : fin -->

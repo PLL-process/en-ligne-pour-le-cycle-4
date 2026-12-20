@@ -124,3 +124,18 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
   renvoie à l'activité à relire. La reprise ne valide rien.
 - Séance 4 : l'activité 6 passe de 35 à 32 minutes ; les autres séances (40, 40, 35 minutes) gardent la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
+
+<!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
+
+## Report LSU — activité → repère → maîtrise attendue
+
+Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la production de l'élève, et la maîtrise attendue en fin d'activité (le critère de réussite écrit dans la séquence ; atteint = maîtrise satisfaisante, niveau 3 du LSU). Les numéros du QCM permettent de croiser. Source : la matrice de couverture et la page de la séquence (`_outils/report_lsu.py`, audit du 20/12/2026).
+
+| Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
+|---|---|---|---|---|
+| 3e_C4.3 | Act. 1 ; Act. 2 | Tableau des rôles + chaîne ordonnée ; Justification rédigée ; Sélections + schéma recopié | Act. 1 : au moins 7 attributions correctes sur 8 et une justification qui distingue information et énergie. Ton travail est sauvegardé automatiquement sur cet appareil. ; Act. 2 : les 3 fonctions dans l'ordre, les 3 natures de signaux exactes et le seuil correct (7/7). | q1, q2, q5, q6, q7, q8, q3, q4 |
+| 3e_C4.4 | Act. 3 | Explication rédigée (paliers/continu) ; Lectures au simulateur ; Calculs vérifiés | Act. 3 : 5 réponses numériques justes sur 5 et une explication utilisant correctement « continu » et « paliers ». | q13, q9, q10, q11, q12, q15, q14, q16 |
+| 3e_C4.5 | Act. 4 | 6 typages ; Choix justifié du descripteur ; Ligne d'enregistrement + lecture de table | Act. 4 : 6 typages justes, le bon descripteur, le code du rouge trouvé en comptant en binaire, et le nombre de bits pour 12 niveaux justifié par une puissance de 2. Au moins 8 réponses justes sur 9 suffisent à valider. | q17, q18, q24, q19, q20, q21, q22, q23 |
+| 3e_C4.6 | Act. 5 ; Act. 6 | 5 associations de formats ; Vrai/faux justifié ; Justification redondance | Act. 5 : 5 formats justes + les 2 vrai/faux corrects avec la bonne justification. ; Act. 6 : 4 réponses chiffrées exactes et une conclusion qui mentionne la variation en sens inverse ET l'intérêt du croisement des mesures. Au moins 3 réponses justes sur 4 suffisent à valider. ; Act. 6 : 7 réponses justes sur 7 et une justification complète — sans avoir rouvert les corrections des activités 1 à 6. | q25, q26, q30, q31, q32, q27, q28, q29 |
+
+<!-- report-lsu : fin -->
