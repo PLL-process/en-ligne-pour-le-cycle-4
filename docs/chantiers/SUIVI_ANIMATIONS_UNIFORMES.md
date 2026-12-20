@@ -32,7 +32,7 @@ touchables — #1348, #1351, #1352).
 | Vague | Quoi | Pages | État |
 |---|---|---|---|
 | 0 | Pilote lampadaire | 5e_C4.1 | ✔ (#1348, #1351, #1352) |
-| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1, 4e_C6.1 | à faire |
+| 1 | Jardin : film 3D narré + film Manim 2D | 4e_C4.1 (4e_C6.1 ne montre que l'affiche) | ✔ (branche `fable/theme-2/jardin-films-narres`) |
 | 2 | Station : film 3D narré + film Manim 2D | 3e_C4.3, 3e_C5.1 | à faire |
 | 3 | Trois freins : voix « où regarder » + 3 films Manim | 5e_C1.2 | à faire |
 | 4 | Trois principes : voix + 3 films Manim | 5e_C1.1 | à faire |

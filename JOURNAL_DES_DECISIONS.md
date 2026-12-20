@@ -45949,3 +45949,24 @@ dit où regarder sans nommer la réponse (n°177 tenue) ; (2) sous une étape d�
 de l'étape pendant le film ; (3) « refaire en Manim » un objet 3D = un film 2D narré « pièce par pièce » à côté de la
 vue qu'on tourne, qui reste ; (4) l'esthétique commune des animations pas à pas passe d'abord par la feuille commune du
 lecteur. **Touché (n°302)** : `docs/chantiers/` ; ce journal.
+
+## 2026-12-20 — Animations uniformes, vague 1 : le jardin 4e_C4.1 parle, et a son film en 2D (Claude, branche `fable/theme-2/jardin-films-narres`)
+
+Suite du chantier « uniformiser toutes les animations » (`docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`).
+
+**Fait.** (1) Le film en 3D du jardin, jusqu'ici muet, devient `Films/jardin_3d_narre.mp4` et `.webm` (29,25 s) : le
+rendu Blender d'origine ralenti ×3,5 avec interpolation, dernière image d'origine tenue (n°176 : écart à l'affiche 3,7),
+quatre phrases Piper (`_generation/voix_film_jardin/`, `Audio/film_jardin_phrase1..4`, « Wi-Fi » dit « oui fi »),
+sous-titres `.fr.vtt` et piste écrite dans la page ; le lecteur a ses commandes, le bouton dit « ▶ Lancer avec le son
+(29 secondes) ». Les phrases décrivent sans nommer de fonction (le film précède les questions sur les fonctions :
+« éclaire », « mesure », « envoie », « coule » ; ni « stocke », ni « convertit », ni « alimente »). (2) Le même film en
+2D, dessiné avec Manim sur la planche du lampadaire (`_generation/film_jardin_2d/jardin_manim.py`, fond « jour », bandeau,
+pastilles), dans un volet sous la légende, mêmes voix et sous-titres, 12 numéros touchables (`reperes.json`). Le film
+source `jardin_3d` rejoint les « muets voulus » de `audit_animations_son.py` (plus montré). Les prises sont « à
+écouter ».
+
+**Vérifié** : `tests_jardin_3d.py` 29/29 (banc mis à jour : lecteur qui parle, film narré, 29,25 s) ;
+`controle_film_reperes.py`, `poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `audit_animations_son.py`,
+`controle_mode_mission.py` verts ; à 390 px en toucher, les 12 numéros des deux films donnent leur nom ; images du film
+2D regardées. **Non exécuté** : l'écoute (Pascal). **Touché (n°302)** : thème 2 (4e_C4.1) ;
+`_outils/film_reperes/reperes.json`, `_outils/audit_animations_son.py` ; le suivi du chantier ; ce journal.
