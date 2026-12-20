@@ -46267,6 +46267,16 @@ ne sont pas revendiqués. Détails et matrice dans [l’audit](./theme-1-objets-
 **Touché (n°302)**. Thème 1 uniquement (14 séquences, 2 activités, 18 ateliers, 3 cahiers, deux sources de dessins,
 `_transfert/`, `_gouvernance/`) et ce journal. Après régénération, relancer `_transfert/poser.py` du thème.
 
+## 2026-12-20 — Complément : les bancs du mode mission rejoués après la révision (Claude, branche `fable/journal-bancs-mission`)
+
+L'entrée « Toutes les consignes s'écoutent, le premier écran montre le titre » (#1373) laissait le banc générique « non
+exécuté » sur la plupart des pages. Rejoués depuis, sur `main` après #1375 : `banc_generique.mjs` (60 séquences, 59
+passent ; le seul refus, 5e_C6.1 séance 2, est antérieur et identique sur l'ancien `main`), `banc_barre.mjs` (264/264),
+`banc_defaut.mjs` ✅, `banc_lecture.mjs` (133 documents, 0 refus), `banc_ancre.mjs` (12/12), `banc_editeur.mjs` ✅.
+Pascal ne voyait aucune image de 5e_C4.7 à 17 h 16 : mesuré dans son Chrome, la page a mis 52 s à arriver et une image
+de 9 Ko n'arrivait pas en 8 s — son réseau, pas le site (les 12 images sont publiées à la bonne adresse).
+**Touché (n°302)** : ce journal.
+
 ## 20/12/2026 — Veille : deux propositions d'une même question ne disent pas la même chose (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
 
 Veille de l'audit hebdomadaire du dimanche (17 h 35, Martinique ; voir l'entrée « Audit hebdomadaire » du même jour),
