@@ -111,3 +111,4 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 | Objets 3D numéros (20/12 9 h 05) | Les numéros des 9 objets 3D se touchent (n°392 étendue) | fable/objets-3d-numeros (#1351 ✔) | plus rien | fini (#1351 ✔) |
 | Animations uniformes (20/12 9 h 50) | Uniformiser toutes les animations : rythme, voix, esthétique 2D, Manim (vagues 1 à 6) | #1352 à #1364 ✔ | plus rien | fini (#1352–#1364 ✔) — bilan dans docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md |
 | Claude (20/12 audit Thème 2) | Relecture audit externe Thème 2 | fable/audit-theme2-relecture | _outils/report_lsu.py, fiches pédagogiques Thème 2 | fini (#1366) |
+| Claude (20/12 14 h 15, suites audits T2-T3) | Premiers pas Onshape, critères 4e_C6.2, film des gestes Packet Tracer | fable/theme-3/onshape-premiers-pas, fable/theme-2/criteres-4e-c6-2, fable/theme-2/film-gestes-pt | tp_5e_de_onshape.html, 4e_C6.2, sections gestes-packettracer | en cours |
