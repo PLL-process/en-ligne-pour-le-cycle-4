@@ -46387,6 +46387,33 @@ pages sera lue dimanche prochain).
 
 **Touché (n°302)** : `3e_C9.2/generer_les_quatre_pages.py`, les quatre pages `station_1` à `station_4` ; ce journal.
 
+## 20/12/2026 (audit, chantier 2) — Thème 3 · atelier CAO et atelier planification : les deux générateurs posent les voix, et cherchent voix et films à côté de la page du dépôt (Fable, branche `fable/theme-3/audit-2026-12-20-generateurs-voix`)
+
+**Constat** (audit du 20/12, dérive des générateurs) : `build_tp.py` (quatre TP de CAO) et `build_atelier.py` (trois ateliers
+de planification) ignoraient le bloc des voix (n°379) posé dans leurs pages par #1373 : régénérer effaçait les boutons 🔊
+et le lecteur — sept des 35 fichiers de dérive. Et `atelier-cao/verif_chaine.py` était rouge sur `main` pour deux raisons :
+le bloc des voix (absent du témoin engendré dans un dossier temporaire) et, pour le TP de 4e, le film « pièce par pièce »
+(#1362) que `build_tp.py` cherchait à côté de `--sortie` — le témoin temporaire n'a pas de `Films/`.
+
+**Décision** (carte blanche du 05/12/2026) : les deux générateurs appellent `voix_consignes.poser` en dernier, comme la
+n°384 et le mode mission ; `build_tp.py` cherche les voix ET les films à côté de la page du dépôt (`D / fichier_sortie`),
+jamais à côté de `--sortie` — la même règle que `hors_ligne.racine_de`. Les sept pages régénérées sont identiques à
+l'octet à celles de `main` : la dérive tombe, rien ne change pour l'élève.
+
+**Exécuté** : les deux générateurs (sept pages, identiques à `main`) ; `atelier-cao/verif_chaine.py` ✅ (rouge sur `main`
+avant ce lot, vert après) ; `verif_guidage.py` sur les quatre TP (0) ; `tests_verif_effectifs.py` 21/21 ;
+`verif_effectifs.py` ✅ ; `atelier-planification/tests_atelier_C7.1.py` 51/51 ; `atelier-planification/verif_chaine.py` ✅ ;
+`voix_consignes/poser.py --verifier` sur les sept pages (0 à mettre à jour, 9 boutons) ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier` à 0.
+
+**Rouge sur `main`, pas de ce lot** : `atelier-planification/verif_chaine_qcm.py` — `build_qcm.py` refuse de tourner
+(« Restes du gabarit 3e non remplacés : 3e_C3.1 à 3e_C3.4 ») ; à reprendre par la session du thème 3 qui touchera ce QCM.
+
+**Non exécuté** : `rapport_audit.py --generateurs` en entier ; `build.py` du thème 1 (réservé par Codex, en attente).
+
+**Touché (n°302)** : `atelier-cao/_generation/build_tp.py`, `atelier-planification/_generation/build_atelier.py` ; ce journal.
+Aucune page élève ne change.
+
 ## 20/12/2026 (audit, chantier 3) — Un bloc commun posé partout est connu le jour même des contrôles et de la dérive : `controle_sauvegarde_locale.py`, `rapport_audit.py`, `controle-qualite-lot` (transversal, Fable, branche `fable/audit-2026-12-20-outils-bloc-commun`)
 
 **Constat** (audit du 20/12) : le bloc des voix (n°379), posé dans toutes les pages par #1373, était lu par trois endroits
