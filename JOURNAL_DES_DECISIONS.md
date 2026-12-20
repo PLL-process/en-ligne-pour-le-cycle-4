@@ -46334,3 +46334,30 @@ Pascal, 18 h 13, à « quand une voix te convient, dis-le-moi » : « Validée �
 notées « à produire ») ; le film des quatre gestes de Packet Tracer (phrases 1 et 4 refaites à 17 h 15) aussi.
 **Vérifié** : `extraire.py --verifier`, `controle_voix_consignes.py` (576/576). **Touché (n°302)** : les trois thèmes
 (fiches `voix/consignes.json`), 5e_C4.7 (`film_gestes_pt/voix.json`), ce journal.
+
+## 20/12/2026 — Audit hebdomadaire : 1 bloquant, 1 ✘ de règle, 35 fichiers de dérive (transversal)
+
+La tâche du dimanche a tourné à son heure (17 h 35, Martinique), sur `main` à #1376, deux jours et demi après le rapport du
+18/12. Rapport : `docs/audits/RAPPORT_AUDIT_2026-12-20.md` (sections « Depuis la semaine dernière » et « Crible »).
+
+**Ce qui a bougé depuis le 18/12.** Les sept chantiers du 18/12 ont été faits le jour même (#1289 à #1297) : les rouges
+passent de 20 à 4, les ✘ de règles d'or de 4 à 1, `verrous` de 120 à 0, la lisibilité dys de 397 à 204 italiques, le
+zoom de 18 à 5 textes coupés. La voix passe de 11,7 % à 100 % des consignes (#1373, 426 voix Piper) ; 53 séquences
+sur 60 citent un `.ogg`. Deux clés de voûte (n°391, n°392) ; 95 PR fusionnées. Ce qui remonte vient d'un seul geste,
+la pose du bloc des voix dans toutes les pages, que ni les générateurs, ni `controle_sauvegarde_locale.py`, ni la
+dérive de `rapport_audit.py` ne connaissent : 28 fichiers de dérive, 2 TP « sans effacement », et le générateur de
+3e_C9.2 qui prend un commentaire de `mission.js` pour le `<h1>` (une régénération effacerait le titre de quatre pages).
+
+**Chantiers proposés, dans l'ordre** (menés ensuite par cette session, carte blanche du 18/12) : (1) thème 3, le
+générateur de 3e_C9.2 (titre = la ligne qui commence par `<h1>`, poseur des voix, quatre pages régénérées) ; (2) thème
+3, `build_tp.py` et `build_atelier.py` appellent le poseur des voix ; (3) outils : le bloc des voix retiré avant la
+mesure de `controle_sauvegarde_locale.py`, la dérive de `rapport_audit.py` repose les voix et les contre-épreuves du
+thème 1, la règle de fabrique dans `controle-qualite-lot` ; (4) thème 2, 4e_C4.1 : quatre corrections en liste (n°33),
+le `code` de la synthèse professeur sur le papier ; (5) la démo des étiquettes (`axe`). En attente de Codex (thème 1
+réservé) : le champ sans 16 px de 5e_C1.2 (P1), trois pages à régénérer, `build.py`.
+
+**Veille** : une idée installée, réécrite de zéro et fusionnée (#1378) — `controle_propositions_jumelles.py`, deux
+propositions d'une même question ne disent pas la même chose (J1 0 sur 2 301 questions) ; rien de tiers n'attend.
+
+**Reste à Pascal** : les deux pages à synthèse seule (les 426 prises de #1373 sont validées, #1379, 18 h 13) ; les huit codes
+COUVERT non mesurables (chantier 6 du 03/12) ; la vague n°378 (4 séquences sur 60).
