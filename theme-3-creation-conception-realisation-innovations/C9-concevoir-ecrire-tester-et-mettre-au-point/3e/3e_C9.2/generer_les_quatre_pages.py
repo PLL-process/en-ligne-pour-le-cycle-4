@@ -71,6 +71,10 @@ _spec_m.loader.exec_module(MODE_MISSION)
 import importlib.util as _iu_lis  # la lisibilité à l'écran, source unique `_outils/lisibilite_ecran/` : posée ici,
 _spec_lis = _iu_lis.spec_from_file_location("poser_lisibilite", next(d / "_outils" / "lisibilite_ecran" / "poser.py" for d in __import__("pathlib").Path(__file__).resolve().parents if (d / "_outils" / "lisibilite_ecran" / "poser.py").is_file()))
 LISIBILITE = _iu_lis.module_from_spec(_spec_lis); _spec_lis.loader.exec_module(LISIBILITE)  # une régénération ne l'efface pas (n°283)
+# la voix des consignes (n°379, #1373 du 20/12/2026), source unique `_outils/voix_consignes/` : posée ici, après tout le
+# reste, pour qu'une régénération ne retire pas les boutons 🔊 ni le lecteur (audit du 20/12/2026 : 28 fichiers de dérive)
+_spec_voix = _iu_lis.spec_from_file_location("poser_voix", _racine / "_outils" / "voix_consignes" / "poser.py")
+VOIX = _iu_lis.module_from_spec(_spec_voix); _spec_voix.loader.exec_module(VOIX)
 # l'épinglé du contexte (n°375, 28/11/2026), source unique `_outils/epingle_contexte/` : posé en dernier, comme sur les
 # pages écrites à la main ; une régénération ne l'efface pas (n°283)
 _spec_ep = _iu_lis.spec_from_file_location("poser_epingle", _racine / "_outils" / "epingle_contexte" / "poser.py")
@@ -160,7 +164,10 @@ NAVCSS      = seg(_navcss, ferme(_navcss, "</style>"))
 NAV         = seg(ligne('<nav id="navharm"'), ligne('<nav id="navharm"'))   # la barre tient sur une ligne
 # « Aller au contenu » : le premier lien du corps de la page, avant la barre (_outils/controle_tactile.py, 06/11/2026)
 SAUT        = seg(ligne('class="skip-link"'), ligne('class="skip-link"'))
-H1          = seg(ligne("<h1>"), ligne("<h1>"))
+# Le titre est la ligne qui COMMENCE par <h1> : depuis le 20/12/2026 (#1373), `mission.js` porte un commentaire qui
+# contient « <h1> » avant le vrai titre, et `ligne("<h1>")` prenait ce bout de commentaire pour le titre (audit du 20/12).
+_h1         = next(i + 1 for i, l in enumerate(L) if l.startswith("<h1>"))
+H1          = seg(_h1, _h1)
 RAPPEL      = seg(_rappel, ferme(_rappel, "</section>"))
 TROIS       = [seg(_trois, ferme(_trois, "</section>"))] if _trois else []
 BILLET      = seg(_billet - 1, ferme(_billet, "</section>"))
@@ -455,5 +462,6 @@ for p in PAGES:
     page = infobuller(page)         # n°44, chaque sigle s'explique (22/11/2026)
     page = EPINGLE.poser(page)      # n°375, le contexte épinglé pendant les questions (28/11/2026)
     page = INFOBULLE.poser(page)    # n°388, chaque étiquette de compétence ouvre sa bulle (11/12/2026)
+    page, _ = VOIX.poser(page, str(LOT / p["fichier"]))   # n°379, chaque consigne s'écoute (20/12/2026)
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")

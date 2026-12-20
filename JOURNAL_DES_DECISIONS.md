@@ -46362,6 +46362,31 @@ propositions d'une même question ne disent pas la même chose (J1 0 sur 2 301 q
 **Reste à Pascal** : les deux pages à synthèse seule (les 426 prises de #1373 sont validées, #1379, 18 h 13) ; les huit codes
 COUVERT non mesurables (chantier 6 du 03/12) ; la vague n°378 (4 séquences sur 60).
 
+## 20/12/2026 (audit, chantier 1) — Thème 3 · 3e_C9.2 : le générateur des quatre pages prenait un commentaire pour le titre ; il pose maintenant les voix (Fable, branche `fable/theme-3/audit-2026-12-20-generateur-c92`)
+
+**Constat** (audit du 20/12, dérive des générateurs) : `generer_les_quatre_pages.py` cherchait le titre par `ligne("<h1>")`, la
+première ligne qui *contient* `<h1>`. Depuis #1373, `mission.js` — posé dans la page tout-en-un — porte un commentaire
+« … ouvrait sous son `<h1>`, l'élève ne lisait jamais le nom de sa séquence » avant le vrai titre : une régénération aurait
+remplacé le `<h1>` des quatre pages par ce bout de commentaire. Et le générateur ignorait le bloc des voix (n°379) posé
+dans les pages par `voix_consignes/poser.py` : régénérer effaçait les 34 boutons 🔊 et le lecteur. Enfin les quatre
+pages étaient en retard sur leur source : les « Relis la phrase du cahier des charges… » de #1325 (le mode mission dit
+quoi faire ensuite) n'y étaient pas.
+
+**Décision** (carte blanche du 05/12/2026) : le titre est la ligne qui *commence* par `<h1>` ; le générateur appelle
+`voix_consignes.poser` en dernier, comme il appelle la fiche papier, le mode mission, l'épinglé et l'infobulle — le
+poseur sait depuis ce matin poser le lecteur avant `<body>` quand la page n'a pas de `</head>`. Les quatre pages sont
+régénérées : elles gardent leurs voix et reçoivent les textes de #1325.
+
+**Exécuté** : `generer_les_quatre_pages.py` deux fois (la seconde ne change rien : rejouable) ; `voix_consignes/poser.py
+--verifier` sur les quatre pages (0 à mettre à jour, 34 boutons) ; `controle_mode_mission.py` ✅ ; `controle_voix_consignes.py`
+sur le site (576 consignes sur 576 avec leur bouton) ; `tests_3e_C9.2-C8.3.mjs` 173/173, `tests_regle_311_3e_C9.2.mjs` 34/34, `tests_pont_en_h.mjs` 37/37 ;
+`qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : le banc Docker (poste enseignant) ; `rapport_audit.py --generateurs` en entier (la dérive de ces quatre
+pages sera lue dimanche prochain).
+
+**Touché (n°302)** : `3e_C9.2/generer_les_quatre_pages.py`, les quatre pages `station_1` à `station_4` ; ce journal.
+
 ## 20/12/2026 (audit, chantier 2) — Thème 3 · atelier CAO et atelier planification : les deux générateurs posent les voix, et cherchent voix et films à côté de la page du dépôt (Fable, branche `fable/theme-3/audit-2026-12-20-generateurs-voix`)
 
 **Constat** (audit du 20/12, dérive des générateurs) : `build_tp.py` (quatre TP de CAO) et `build_atelier.py` (trois ateliers
