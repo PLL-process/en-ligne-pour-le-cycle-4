@@ -58,3 +58,12 @@ Points de cours relus sur whatismypublicip.com (pages « IP address checker » e
 Prises du 04/12/2026, **écoutées et validées par Pascal le 05/12/2026** (`voix.json`, « prises »). Avant la
 prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
 et les mots anglais sont écrits pour la voix comme ils se disent.
+
+## Film « les quatre gestes de Packet Tracer » (20/12/2026)
+
+| Fichier | Ce qu'il montre | Origine | Licence | Où |
+|---|---|---|---|---|
+| `Films/gestes_packet_tracer.mp4`, `.webm`, `.jpg`, `.fr.vtt` | Les quatre gestes : File → New, File → Save As…, le nom du fichier, Save (Ctrl+S), le fichier .pkt dans la barre de titre. | **Vraies captures** de Cisco Packet Tracer 8.2.0, prises sur le poste de Pascal le 20/12/2026 (`_generation/film_gestes_pt/captures/`), encadrées en jaune ; le chemin du dossier du poste est retiré de la barre de titre. Assemblé par `_generation/film_gestes_pt/construire.py`. | Captures d'écran d'un logiciel employé en classe, à fin d'enseignement ; encadrés et montage : CC0. | encart « les quatre gestes », 5e_C4.7, 4e_C4.7 et 3e_C4.8 |
+| `Audio/gestes_pt_1` à `gestes_pt_5` (`.ogg`, `.mp3`) | La voix du film, une phrase par scène, mot pour mot celle des sous-titres. | **Voix de synthèse** Piper « fr_FR-siwis-medium », `_outils/animation_scenes/voix.py` sur `_generation/film_gestes_pt/voix.json` — demandée par Pascal : « Fais-le avec une autre voix que la mienne ». | Base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit sous le film. | le film |
+
+Prises du 20/12/2026, **à écouter par Pascal** (`voix.json`, « prises »).
