@@ -108,6 +108,7 @@ python3 _outils/qcm_aides/corriger_question.py <qcm> remplacements.json
 #   [["morceau unique de l'énoncé", "ancienne chaîne", "nouvelle chaîne"], …] — o et d au même rang ; r ne bouge pas
 node _outils/verif_qcm_coherence.mjs <qcm>        # positions et réfutations alignées
 python3 _outils/controle_longueurs.py             # la bonne réponse ne devient pas la plus longue
+python3 _outils/controle_propositions_jumelles.py # deux propositions ne disent pas la même chose (J1), ni à un mot près (J2 ⚠)
 ```
 
 Si le lot a un générateur (`_generation/q.py`, `build_qcm.py`), la même correction s'y écrit, sinon la prochaine
