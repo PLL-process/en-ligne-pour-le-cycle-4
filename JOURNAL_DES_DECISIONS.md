@@ -46386,3 +46386,32 @@ sur le site (576 consignes sur 576 avec leur bouton) ; `tests_3e_C9.2-C8.3.mjs` 
 pages sera lue dimanche prochain).
 
 **Touché (n°302)** : `3e_C9.2/generer_les_quatre_pages.py`, les quatre pages `station_1` à `station_4` ; ce journal.
+
+## 20/12/2026 (audit, chantier 3) — Un bloc commun posé partout est connu le jour même des contrôles et de la dérive : `controle_sauvegarde_locale.py`, `rapport_audit.py`, `controle-qualite-lot` (transversal, Fable, branche `fable/audit-2026-12-20-outils-bloc-commun`)
+
+**Constat** (audit du 20/12) : le bloc des voix (n°379), posé dans toutes les pages par #1373, était lu par trois endroits
+qui ne le connaissaient pas — `controle_sauvegarde_locale.py` prenait sa préférence « 🐢 Plus lent » (`voix-consignes-lent`)
+pour une sauvegarde d'élève (deux TP de CAO « sans effacement ») ; la dérive de `rapport_audit.py` comptait 28 fichiers
+que les générateurs réécriraient sans leurs voix (et sans les contre-épreuves du thème 1, #1376, que `_transfert/poser.py`
+repose « après régénération ») ; le générateur de 3e_C9.2 prenait une phrase de `mission.js` pour le titre (chantier 1,
+#1381). La même histoire que `__horsLigne384` (05/12) et `__infobulleComp` (18/12).
+
+**Décision** (carte blanche du 05/12/2026) : (1) `controle_sauvegarde_locale.py` retire le bloc des voix avant la mesure,
+comme le bloc du mode mission depuis le 25/11 (« ce contrôle juge ce que LA PAGE enregistre ») ; trois cas au banc. (2)
+`rapport_audit.py` rejoue dans sa copie, après les générateurs et la n°384, les poseurs de `POSEURS_APRES` — les voix et
+les contre-épreuves du thème 1 — pour que ce qui reste soit une vraie dérive (les générateurs du thème 3 posent les voix
+eux-mêmes depuis #1381 et le chantier 2 ; `build.py` du thème 1 le fera après la fin de Codex). (3) La règle de fabrique
+entre dans `controle-qualite-lot` : la PR qui pose un bloc commun partout l'inscrit le jour même dans les générateurs
+(ou `POSEURS_APRES`), dans `controle_sauvegarde_locale.py` s'il écrit dans `localStorage`, dans `PAS_DES_OBSERVATIONS`
+s'il pose un témoin, et rejoue `rapport_audit.py --generateurs` ; un repère de générateur se cherche en début de ligne.
+
+**Exécuté** : `tests_controle_sauvegarde_locale.py` 17/17 (14 + 3) ; `controle_sauvegarde_locale.py` sur le site : 176
+pages, 0 refus (2 avant) ; `python3 -m py_compile _outils/rapport_audit.py` ; `derive_generateurs()` rejouée à part sur
+cette branche (main à #1381) : neuf générateurs à 0, les voix reposées (31 pages écrites dans la copie), les contre-épreuves
+reposées, **3 fichiers changés** (les trois pages du thème 1 en retard d'un identifiant d'épingle — vraie dérive, réservée
+par Codex) contre 35 ce matin ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : `rapport_audit.py --complet` en entier sur cette branche ; les trois pages du thème 1 (en attente).
+
+**Touché (n°302)** : `_outils/controle_sauvegarde_locale.py` et son banc, `_outils/rapport_audit.py`,
+`.claude/skills/controle-qualite-lot/SKILL.md` ; ce journal. Aucune page élève.
