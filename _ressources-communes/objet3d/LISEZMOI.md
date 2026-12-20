@@ -46,6 +46,9 @@ pour tourner, + et − pour zoomer, 0 pour revenir au départ.</p>
 - **`etiquettes`** : une pastille par pièce (`piece` = nom de l'objet dans le modèle). Elle se pose sur l'objet vide
   `repere_<piece>` s'il existe (à placer dans Blender, sur une face que la vue de départ montre), sinon sur le point de
   la pièce le plus proche du centre de sa boîte. Une pastille dont la pièce est cachée par une autre s'estompe.
+  **Les numéros se touchent** (clé de voûte n°392, 20/12/2026) : sur l'image fixe comme dans la vue, toucher une
+  pastille affiche son nom, lu dans la légende qui suit la figure — bloc posé par `_outils/film_reperes/poser.py`,
+  positions des deux affiches dans `_outils/film_reperes/reperes.json` (skill `film-reperes-touchables`).
 - **Le bouton** est sous la figure (posé sur l'image, il en cachait le bas à 390 px). Il reste après l'ouverture et
   devient « ↺ Revenir à la vue de départ ». Le focus passe à la vue, qui se tourne aussi au clavier.
 - **Sans WebGL** : pas de bouton, l'affiche reste, l'aide le dit. **À l'impression** : l'affiche.

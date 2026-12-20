@@ -42,6 +42,17 @@ def affiches_de(html, D):
     return {k: D[k] for k in sorted(D) if re.search(r'["/]' + re.escape(k) + r'"', sans)}
 
 
+def poser_texte(html, D=None):
+    """Le texte de la page avec son bloc à jour (ou sans bloc si elle ne montre aucune affiche) : pour un générateur
+    de pages (n°283), qui l'appelle avant d'écrire sa page."""
+    a = affiches_de(html, D or donnees())
+    html = BLOC_RE.sub("", html)
+    if not a:
+        return html
+    i = html.rfind("</body>")
+    return html[:i] + bloc(a) + "\n" + html[i:]
+
+
 def pages():
     for t in sorted(RACINE.glob("theme-*")):
         for p in sorted(t.rglob("*.html")):

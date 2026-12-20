@@ -81,7 +81,7 @@
 | 389 | 🔑 Un réseau se montre tel que Packet Tracer le dessine : construit dans le logiciel, puis capturé (clé de voûte pédagogique 12) | Pascal (11/12/2026 : « fais la capture Packet Tracer ou autres toi-même sur mon PC », « pour cette séquence aussi il faudrait des captures d'écrans avec Packet Tracer », « Et partout ailleurs où on est dans le même cas. Faire skills et clefs de voûte pour imposer ce choix pour les séances ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — amende la n°1 pour les réseaux ; skill `reseau-packet-tracer`, `_outils/reseau_packet_tracer/` (capture par la fenêtre, recadrage), `_outils/controle_reseau_packet_tracer.py` (banc 24 cas) ; pilote `5e_C4.1` ; point 7 du 11/12, 10 h 15 (Pascal : « un arrière-plan ultra premium avec Canva ou mieux afin de matérialiser, représenter la situation ») : les lieux de la séance posés derrière le réseau, dans Packet Tracer (`fond.py`, contrôle R4) ; départ : 46 dessins de réseau dans 15 pages ; suivi `docs/chantiers/AUDIT_RESEAUX_PACKET_TRACER.md` |
 | 390 | La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle | Pascal (11/12/2026, sur 3e_C9.2 : « Partout elles doivent être impérativement à la première page comme sur la capture d'écran. Ici elles sont manquantes ») | ✅ En vigueur |
 | 391 | 🔑 Une question par écran : toute séquence et tout TP s'ouvrent en mode mission ; un TP l'est en mission forcée, une étape par écran (clé de voûte pédagogique 13) | Pascal (20/12/2026, sur `tp_5e_de_onshape` : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode mission forcé », puis « Toutes les séquences doivent aussi s'ouvrir en mode mission », « Clef de voûte ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/mode_mission/mission.js` (`<meta name="mode-mission" content="force">`, séquences), `controle_mode_mission.py` (M6), `banc_defaut.mjs` ; skill `cadrage-cles-de-voute` (clé 13) |
-| 392 | 🔑 Les numéros d'un film se touchent : film arrêté sur une image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches, 7 pages |
+| 392 | 🔑 Les numéros d'un film — et d'un objet 3D — se touchent : image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos » ; puis « Les numéros des objets en 3D aussi doivent être pareillement nomenclaturés », « Partout ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches de films et 18 affiches d'objets 3D (9 objets, image fixe et vue qu'on tourne), 14 pages |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -45891,3 +45891,33 @@ l'étape 2 du film narré (`voix_film_lampadaire/voix.json`) est dite validée. 
 toucher sur tablette (#1348) : « Trop cool ».
 
 **Vérifié** : `controle_voix_consignes.py` 17/17 ; les deux JSON se lisent. **Touché (n°302)** : thème 2 (5e_C4.1) ; ce journal.
+
+## 2026-12-20 — Les numéros des objets 3D se touchent aussi, partout (clé de voûte n°392 étendue) (Claude, branche `fable/objets-3d-numeros`)
+
+Pascal, 9 h 02, après l'essai sur tablette des films : « Les numéros des objets en 3D aussi doivent être pareillement
+nomenclaturés », « Partout », « Validé ».
+
+**Fait.** Les neuf objets 3D du site (`<figure class="o3d">` : borne de Pékin, borne de Hangzhou, vélo-cargo,
+station, composants en coupe, lampadaire, presse-papier, mBot2, jardin) :
+- **image fixe** (affiches large et étroite) : boutons transparents sur chaque pastille, comme sur un film arrêté ;
+  18 affiches ajoutées à `_outils/film_reperes/reperes.json` avec leur `taille`, et leurs `estompes` (pastilles
+  estompées des pièces cachées : Pékin 4 et 5, Hangzhou 4, lampadaire 6, jardin 4). Positions lues dans la vue 3D
+  elle-même (Chromium, même direction que l'affiche), recalées sur les disques détectés (écart résiduel ≤ 8 px) ;
+- **vue qu'on fait tourner** : un toucher sans glisser sur une pastille affiche son nom (la plus proche du doigt quand
+  deux se chevauchent) ; un glisser qui part d'un numéro tourne toujours l'objet (*décision prise sur la carte blanche
+  du 05/12/2026* : un premier essai où la pastille captait le doigt bloquait la rotation, vu par les bancs) ; au
+  clavier, les pastilles prennent le focus et s'ouvrent à Entrée ;
+- le nom est lu dans la légende `<ol>` qui suit la figure (le texte en gras de la ligne, sinon la ligne) ;
+- la page engendrée `tp_4e_socle_assemblage.html` reçoit le bloc par `build_tp.py` (n°283), qui appelle
+  `film_reperes/poser.py` (nouvelle fonction `poser_texte`) en dernier : régénérée, elle sort identique.
+`controle_film_reperes.py` lit aussi les affiches d'objets 3D (R1, R3 avec `detecter.pastilles_o3d`).
+
+**Vérifié** : dans Chromium, à 390 px en toucher (tablette émulée) et à 1 280 px, chaque numéro des neuf objets
+affiche « n — nom », sur l'image fixe et dans la vue ouverte (jardin 4e_C9.1 au clic à 390 et 1 280 px) ; captures de
+la borne de Pékin regardées ; les huit bancs `tests_objet3d_*.py` verts (le neuvième, presse-papier, demande `trimesh`,
+absent ici, comme avant) ; les sept bancs des films verts ; `controle_film_reperes.py` (23 affiches, 0 refus),
+`poser.py --verifier`, `controle_medias.py`, `controle_liens.py`, `controle_mode_mission.py` verts. **Non exécuté** :
+l'essai sur une vraie tablette. **Touché (n°302)** : thème 1 (3e_C2.1, 4e_C2.1, 5e_C3.1) ; thème 2 (3e_C4.3,
+5e_C4.1 deux pages) ; thème 3 (atelier CAO : page et générateur ; 3e_C9.1 ; 4e_C9.1) ; `_outils/film_reperes/`,
+`_outils/controle_film_reperes.py` ; `_ressources-communes/objet3d/LISEZMOI.md` ; skill `film-reperes-touchables` ;
+ce journal.

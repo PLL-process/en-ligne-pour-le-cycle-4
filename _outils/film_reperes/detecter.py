@@ -30,6 +30,23 @@ def pastilles(chemin, seuil=235):
     return out
 
 
+def pastilles_o3d(chemin):
+    """Les pastilles d'une affiche d'objet 3D (vue `_ressources-communes/objet3d/`) : disques #e4eaf5, de 16 à 100 px.
+    Une pastille estompée (pièce cachée, opacité 0,35) n'est pas vue : `reperes.json` la marque dans « estompes »."""
+    a = np.asarray(Image.open(chemin).convert("RGB")).astype(int)
+    clair = np.abs(a - np.array([228, 234, 245])).sum(2) < 40
+    lab, n = ndimage.label(ndimage.binary_fill_holes(clair))
+    out = []
+    for i in range(1, n + 1):
+        ys, xs = np.where(lab == i)
+        if len(xs) < 150:
+            continue
+        h, w = ys.max() - ys.min() + 1, xs.max() - xs.min() + 1
+        if 16 <= w <= 100 and 0.8 < w / h < 1.25 and len(xs) > 0.6 * w * h * 0.785:
+            out.append((int(xs.mean()), int(ys.mean())))
+    return out
+
+
 def main(argv):
     if not argv:
         print(__doc__)
