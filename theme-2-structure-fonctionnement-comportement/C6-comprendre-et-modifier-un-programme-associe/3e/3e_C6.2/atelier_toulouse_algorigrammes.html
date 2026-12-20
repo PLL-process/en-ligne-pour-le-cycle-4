@@ -1478,7 +1478,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- infobulle-competences v1 : fin -->
 </head>
-<body><header class="hero"><div class="frame"><p class="mininav"><a href="https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/entrainement_dnb_algorigrammes.html">← Entraînement DNB</a></p><p class="eyebrow">Cycle 4 · Technologie · S’entraîner pour le DNB</p><h1>Le schéma à l’épreuve</h1><p>Neuf situations, deux façons de les résoudre. Construis, prédis, puis observe ce que ton programme fait réellement.</p><div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C6.2 : Programmer un algorithme lié à une nouvelle fonctionnalité." class="badge code">3e_C6.2</span></div>
+<body><header class="hero"><div class="frame"><p class="mininav"><a href="https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/entrainement_dnb_algorigrammes.html">← Entraînement au <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr> (diplôme national du brevet)</a></p><p class="eyebrow">Cycle 4 · Technologie · S’entraîner pour le DNB</p><h1>Le schéma à l’épreuve</h1><p>Neuf situations, deux façons de les résoudre. Construis, prédis, puis observe ce que ton programme fait réellement.</p><div class="badges ligne-comp"><span class="badge niveau">Niveau 3e</span> <span title="Programme 2024 — 3e_C6.2 : Programmer un algorithme lié à une nouvelle fonctionnalité." class="badge code">3e_C6.2</span></div>
 </div></header>
 <main class="frame">
  <noscript><p class="scriptless">Active JavaScript pour faire fonctionner le jumeau. Le corrigé d’origine reste disponible par le lien en bas de page.</p></noscript>
@@ -1503,6 +1503,41 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
  <p class="feedback" id="feedback" role="status" hidden></p>
  <details class="hints"><summary>Un indice, puis la démarche</summary><p id="hint"></p><p>Lis le repère du premier bloc. Pour chaque question, annonce à voix basse « Oui » ou « Non », puis suis une seule flèche. Compare ta prédiction à l’état affiché. Change une seule réponse et refais le même essai.</p></details>
  <p class="print-only">Prédis deux résultats, dont un cas limite. Justifie-les en écrivant les réponses Oui/Non suivies et la commande finale.</p>
+ <section class="card" id="bonus">
+ <style>#bonus fieldset.choix{border:1px solid currentColor;border-radius:10px;padding:10px 12px;margin:12px 0}#bonus fieldset.choix legend{float:left;width:100%;padding:0 0 6px;font-weight:600}#bonus fieldset.choix legend+*{clear:left}#bonus .option{display:block;margin:6px 0;line-height:1.4}#bonus .label{display:block;margin:12px 0 6px;font-weight:600}#bonus textarea{font-size:16px}</style>
+  <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
+  <p><strong>Défi&nbsp;: le cas limite.</strong></p>
+  <p class="rappel-cas"><strong>📌 Le cas, sous tes yeux</strong>
+   <br>Un losange de l'algorigramme d'une serre pose la question «&nbsp;Température &gt; 30&nbsp;°C&nbsp;?&nbsp;».
+   <br>Si OUI, le ventilateur démarre&nbsp;; si NON, il reste arrêté.
+   <br>Le capteur lit exactement 30&nbsp;°C.</p>
+  <fieldset class="choix" id="bonusBranche"><legend>① Quelle flèche suit le programme quand le capteur lit 30&nbsp;°C&nbsp;?</legend>
+   <label class="option"><input type="radio" name="bonusBranche" value="oui"> La flèche OUI&nbsp;: le ventilateur démarre tout de suite</label>
+   <label class="option"><input type="radio" name="bonusBranche" value="non"> La flèche NON&nbsp;: le ventilateur reste arrêté</label>
+   <label class="option"><input type="radio" name="bonusBranche" value="aucune"> Aucune des deux&nbsp;: le programme s'arrête</label>
+  </fieldset>
+  <fieldset class="choix" id="bonusChange"><legend>② Le jardinier veut que le ventilateur démarre AUSSI à 30&nbsp;°C. Que changes-tu dans le losange&nbsp;?</legend>
+   <label class="option"><input type="radio" name="bonusChange" value="sup-egal"> «&nbsp;Température ≥ 30&nbsp;°C&nbsp;?&nbsp;»</label>
+   <label class="option"><input type="radio" name="bonusChange" value="inf"> «&nbsp;Température &lt; 30&nbsp;°C&nbsp;?&nbsp;», sans rien changer d'autre</label>
+   <label class="option"><input type="radio" name="bonusChange" value="31"> «&nbsp;Température &gt; 31&nbsp;°C&nbsp;?&nbsp;»</label>
+  </fieldset>
+  <label class="label" for="bonusLimite">③ Reprends la situation que tu viens de construire&nbsp;: écris son cas limite (la valeur exactement égale au seuil) et ce que fait ton algorigramme.</label>
+  <textarea id="bonusLimite" rows="3" style="width:100%" placeholder="Cas limite : … Mon algorigramme suit la flèche … donc …"></textarea>
+  <details class="correction"><summary>✅ Corrigé (à ouvrir après avoir cherché)</summary>
+   <p>① <strong>La flèche NON</strong>&nbsp;: 30 &gt; 30 est FAUX — 30 n'est pas plus grand que 30. Le ventilateur reste arrêté.</p>
+   <p>② <strong>«&nbsp;Température ≥ 30&nbsp;°C&nbsp;?&nbsp;»</strong>&nbsp;: le signe «&nbsp;≥&nbsp;» (supérieure ou égale) ajoute la valeur 30 au côté OUI.
+    <br>«&nbsp;&lt; 30&nbsp;» ferait démarrer le ventilateur quand il fait frais&nbsp;; «&nbsp;&gt; 31&nbsp;» laisse 30 et 31 du côté NON.</p>
+   <p>③ Une bonne réponse nomme la valeur égale au seuil, puis la flèche suivie, puis l'action. Par exemple&nbsp;: «&nbsp;Cas limite&nbsp;: 30&nbsp;°C. Mon losange demande &gt;&nbsp;30, la réponse est NON, donc le ventilateur reste arrêté.&nbsp;»
+    <br>Vérifie-la sur le jumeau numérique&nbsp;: règle l'entrée exactement au seuil et lance un essai.</p>
+   <p><strong>🧠 À retenir&nbsp;:</strong> les erreurs se cachent au cas limite&nbsp;; on le teste toujours.</p>
+  </details>
+ </section>
+ <section class="card" id="pret-a-s-entrainer" style="text-align:center">
+  <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
+  <p>Le QCM de la séquence&nbsp;: 30 questions sur les données, la conception, l'écriture et la mise à l'épreuve d'un algorithme.
+   <br>Chaque réponse est expliquée — même les mauvaises.</p>
+  <p><a class="btn qcm" href="qcm_3e_C6.2_auto_test.html">🩺 Lancer le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a></p>
+ </section>
  <footer id="sources" class="copy">Scénarios adaptés de <a href="https://pedagogie.ac-toulouse.fr/sii/sites/default/files/ressources/ressources-eleves/programmation/exo-logique-niv2-correction.pdf">N. Tourreau et P. Pujades, exercices de logique niveau 2, académie de Toulouse, novembre 2017</a>. Textes, schémas, illustrations et simulations redessinés pour cet atelier. Les jumeaux sont des modèles d’apprentissage, pas des dispositifs réels.<style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
 </main>
@@ -1947,7 +1982,7 @@ function graph(){
  const joins=[...terms].map(id=>'<circle class="junction" cx="'+cx+'" cy="'+helps[id]+'" r="3.7"/><path class="edge" d="M'+cx+' '+helps[id]+'V'+top(getY(id))+'"/>').join('');
  const useEnd=ns.some(n=>[n.next,n.yes,n.no].includes('END'));
  // Endpoints are drawn after routes so shapes remain readable even at a junction.
- by('graph').innerHTML='<svg viewBox="0 0 530 '+(useEnd?endY+29:bot(lookup[ns.at(-1).id])+24)+'" role="group" aria-label="Algorigramme. Les repères des blocs correspondent aux lignes du tableau."><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#526d7d"/></marker><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerWidth="7" markerHeight="7"><path d="M0 0L10 5L0 10Z" fill="#9b400e"/></marker></defs>'+edges.join('')+joins+terminator(25,'Début')+body+(useEnd?terminator(endY-18,'Fin'):'')+'</svg>';
+ by('graph').innerHTML='<svg viewBox="0 0 530 '+(useEnd?endY+29:bot(lookup[ns.at(-1).id])+24)+'" role="group" aria-label="Algorigramme. Les repères des blocs correspondent aux lignes du tableau."><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14"><path d="M0 0L10 5L0 10Z" fill="#526d7d"/></marker><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" markerWidth="28" markerHeight="28"><path d="M0 0L10 5L0 10Z" fill="#9b400e"/></marker></defs>'+edges.join('')+joins+terminator(25,'Début')+body+(useEnd?terminator(endY-18,'Fin'):'')+'</svg>';
  by('graph').querySelectorAll('[data-node]').forEach(n=>{
    n.onclick=()=>open(n.dataset.node);n.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();open(n.dataset.node);}};
  });
