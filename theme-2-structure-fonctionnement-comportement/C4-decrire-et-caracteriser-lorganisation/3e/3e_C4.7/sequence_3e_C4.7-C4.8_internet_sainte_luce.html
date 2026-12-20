@@ -1679,6 +1679,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2812,7 +2818,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2884,7 +2958,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais lire une adresse IP : la « rue » commune du réseau, puis le numéro de la machine. <span class="code-verif">4e_C4.7</span></label></div>
@@ -3147,7 +3221,7 @@ body.ms details.epingle{display:none!important}
       <p class="agrandir"><a href="Images/reseau_college_internet_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📥 Le fichier Packet Tracer (.pkt), si ta salle a le logiciel</a></p>
       <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
     </figure>
-    <div class="consigne"><b>Consigne :</b><br>① Observe la capture.<br>② Attribue son rôle à chaque équipement.<br>③ Réponds aux vrai/faux.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6069b82bbd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Observe la capture.<br>② Attribue son rôle à chaque équipement.<br>③ Réponds aux vrai/faux.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b1_1" data-melange="1">
   <legend>Que sont les ordinateurs et la station d'alerte ?</legend>
@@ -3217,7 +3291,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Packet Tracer ou Filius (version 🅰).</div>
       <div><b>Ressources :</b> le plan d'adressage ci-dessous, la capture de l'activité 1 ; le fichier Packet Tracer (facultatif).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> lis l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8fb53b46be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> lis l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
     <div class="rappel-ip"><b>🔢 Une adresse IP a deux parties.</b> <br>Avec le masque <b>255.255.255.0</b>, dans 192.168.20.40 : <br>· <b>192.168.20</b> = la partie <b>réseau</b>, la « rue » du collège ; <br>· <b>40</b> = la partie <b>machine</b>, son numéro dans la rue. <br>Même rue : le commutateur suffit. <br>Autre rue : le paquet sort par la <b>passerelle</b>, le routeur.</div>
     <table class="plan-ip">
       <caption>📋 Le plan d'adressage (les adresses ne sont pas écrites sur la capture) — masque 255.255.255.0 partout</caption>
@@ -3309,7 +3383,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> carte du trajet ci-dessous.</div>
     </div></details>
     <object class="figure" data="Images/trajet_message_martinique_monde.svg" type="image/svg+xml" aria-label="Carte stylisée : trajet du message depuis Sainte-Luce en Martinique, via le réseau de l'opérateur, un câble sous-marin transatlantique, un centre d'échange en Europe, jusqu'au téléphone du destinataire à Paris">Trajet d'un message de la Martinique vers Paris (SVG)</object>
-    <div class="consigne"><b>Consigne :</b> l'alerte part de la station pour prévenir la tante de Maëlle à Paris. Remets les 6 étapes du voyage dans l'ordre (place un numéro de 1 à 6 devant chacune), puis réponds.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb2b597f667" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> l'alerte part de la station pour prévenir la tante de Maëlle à Paris. Remets les 6 étapes du voyage dans l'ordre (place un numéro de 1 à 6 devant chacune), puis réponds.</div>
     <div class="exo">
 <fieldset class="qcm-groupe qcm-rangee" id="b2_e1" data-indice="Avant de plonger sous l'océan, le message doit avoir quitté le collège, puis traversé l'île.">
   <legend>Quel numéro, de 1 à 6, donnes-tu à l'étape « …le message plonge dans le câble sous-marin transatlantique » ?</legend>
@@ -3683,7 +3757,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> un message réassemblé dans le simulateur + 3 questions justifiées.</div>
       <div><b>Ressources :</b> simulateur ci-dessous.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Découpe, expédie, réassemble :<br>① Écris un court message d'alerte (au moins 12 caractères).<br>② Clique sur « Découper et expédier » : les paquets arrivent dans le désordre !<br>③ Remets-les dans l'ordre grâce à leur numéro.<br>④ Clique sur « Réassembler ».<br>b) Réponds ensuite aux questions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce7af851fc1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Découpe, expédie, réassemble :<br>① Écris un court message d'alerte (au moins 12 caractères).<br>② Clique sur « Découper et expédier » : les paquets arrivent dans le désordre !<br>③ Remets-les dans l'ordre grâce à leur numéro.<br>④ Clique sur « Réassembler ».<br>b) Réponds ensuite aux questions.</div>
     <div class="exo">
       <label for="simMsg"><b>Ton message d'alerte :</b></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -3770,7 +3844,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> schéma de la table de routage ci-dessous. Version débranchée : mêmes règles, par équipes, avec des enveloppes papier.</div>
     </div></details>
     <object class="figure" data="Images/table_routage_jeu.svg" type="image/svg+xml" aria-label="Le routeur R2 reçoit un paquet pour 203.0.113.25 ; sa table de routage indique de passer par R4 ; en cas de panne de R4 la table se met à jour et le trafic passe par R3">La table de routage du routeur R2 (SVG)</object>
-    <div class="consigne"><b>Consigne :</b> tu ES le routeur R2. Ta table : réseau <code>198.51.100.x</code> → R1 · réseau <code>203.0.113.x</code> → R4 · tout le reste → R3. Aiguille chaque paquet, puis justifie.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c55603b3719" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> tu ES le routeur R2. Ta table : réseau <code>198.51.100.x</code> → R1 · réseau <code>203.0.113.x</code> → R4 · tout le reste → R3. Aiguille chaque paquet, puis justifie.</div>
     <div class="exo">
 <fieldset class="qcm-groupe qcm-rangee" id="b4_p1" data-indice="Compare le début de l'adresse, 203.0.113, avec les réseaux de la table de R2.">
   <legend>Paquet A, destination <code>203.0.113.7</code> : vers quel routeur l'aiguilles-tu ?</legend>
@@ -3834,7 +3908,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le réseau du collège est relié à Internet.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3873,7 +3947,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 expériences menées au simulateur + 2 réponses + 1 explication.</div>
       <div><b>Ressources :</b> simulateur ci-dessous (réseau de 5 routeurs).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la station (reliée à R1) envoie son alerte vers la mairie (reliée à R5).<br>a) Note le chemin choisi.<br>b) Coupe une liaison DU chemin en cliquant dessus, et observe.<br>c) Continue de couper : que se passe-t-il quand plus AUCUN chemin n'existe ? Réponds ensuite.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c65e028a0e7" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la station (reliée à R1) envoie son alerte vers la mairie (reliée à R5).<br>a) Note le chemin choisi.<br>b) Coupe une liaison DU chemin en cliquant dessus, et observe.<br>c) Continue de couper : que se passe-t-il quand plus AUCUN chemin n'existe ? Réponds ensuite.</div>
     <div class="exo">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
         <button class="btn small" id="btnEnvoyer" type="button">📨 Envoyer l'alerte R1 → R5</button>
@@ -3948,7 +4022,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 6 réponses + 1 justification, sans rouvrir les corrections précédentes.</div>
       <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Les paquets transportent 1 500 octets de données chacun. Réponds sans recopier les activités précédentes.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c827e9b1319" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Les paquets transportent 1 500 octets de données chacun. Réponds sans recopier les activités précédentes.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b6_1" data-melange="1">
   <legend>Par quel équipement le mail SORT-il du réseau du lycée ?</legend>
@@ -4019,7 +4093,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un message est découpé en 5 paquets. Le paquet n°3 se perd en route.</p>
   <fieldset class="qcm-groupe" id="rp3_1">

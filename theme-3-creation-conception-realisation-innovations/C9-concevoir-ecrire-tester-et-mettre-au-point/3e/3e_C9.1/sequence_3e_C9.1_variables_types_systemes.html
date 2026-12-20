@@ -1840,6 +1840,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2638,7 +2644,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2717,7 +2791,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais lire un algorigramme : un rectangle fait, un losange demande, et la flèche qui remonte recommence. <span class="code-verif">4e_C9.1</span></label></div>
@@ -3002,7 +3076,7 @@ body.ms details.epingle{display:none!important}
       <p class="doc-question">🔎 À toi de lire : après la ligne 3, que contient chaque boîte ? Et que va afficher la ligne 4 ?</p>
       <figcaption>Document 1 — La mémoire vue comme une armoire de boîtes étiquetées.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b> clique sur <b>« ▶ Étape suivante »</b> pour exécuter le programme du panneau LIGNE PAR LIGNE, en regardant les boîtes changer. Tu dois dérouler les 6 étapes (c'est ton badge d'exécution 🔓), puis répondre aux questions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9bd800b0de" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> clique sur <b>« ▶ Étape suivante »</b> pour exécuter le programme du panneau LIGNE PAR LIGNE, en regardant les boîtes changer. Tu dois dérouler les 6 étapes (c'est ton badge d'exécution 🔓), puis répondre aux questions.</div>
     <div class="mem-wrap">
       <div class="mem-code" id="memCode" aria-label="Programme à exécuter pas à pas">
         <div data-l="0">train = "Q"</div>
@@ -3110,7 +3184,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> la table de suivi complète et les 5 réponses.</div>
       <div><b>Ressources :</b> le programme ci-dessous, ton cerveau, PAS l'ordinateur.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> voici le programme du compteur de voyageurs du tourniquet. SANS l'exécuter, complète la table de suivi : la valeur de chaque variable APRÈS chaque ligne.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c13c423cd5d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> voici le programme du compteur de voyageurs du tourniquet. SANS l'exécuter, complète la table de suivi : la valeur de chaque variable APRÈS chaque ligne.</div>
     <pre class="code">1  passages = 0
 2  groupe = 3
 3  passages = passages + groupe
@@ -3186,7 +3260,7 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel" aria-labelledby="tab-s2">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un programme exécute, dans l'ordre&nbsp;:<br><code>score = 4</code><br><code>score = 7</code><br><code>bonus = score</code></p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3318,7 +3392,7 @@ print("2 + 3 =", 2 + 3)
       <p class="doc-question">🔎 À toi de prédire : que donne <code>"1" + "2"</code> ? Et <code>int("1") + int("2")</code> ? Vérifie ensuite dans l'éditeur.</p>
       <figcaption>Document 2 — Quatre types, et la double vie du signe +.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b> pour chaque expérience&nbsp;: <br>① PRÉDIS le résultat, sans ordinateur&nbsp;; <br>② dans l'éditeur Python ci-dessous, où les quatre expériences sont déjà écrites, clique ▶&nbsp;Exécuter&nbsp;; <br>③ REPORTE ce que la console a VRAIMENT affiché. <br>Ta prédiction peut être fausse — ton report, lui, doit être exact.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c65fbf219c2" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> pour chaque expérience&nbsp;: <br>① PRÉDIS le résultat, sans ordinateur&nbsp;; <br>② dans l'éditeur Python ci-dessous, où les quatre expériences sont déjà écrites, clique ▶&nbsp;Exécuter&nbsp;; <br>③ REPORTE ce que la console a VRAIMENT affiché. <br>Ta prédiction peut être fausse — ton report, lui, doit être exact.</div>
     <div class="exo">
       <p><b>Expérience A :</b> <code class="code-ligne">print(3 + 4)</code></p>
       <fieldset class="qcm-groupe qcm-rangee" id="a3p1" data-melange="1">
@@ -3436,7 +3510,7 @@ print(type(3 + 4.5), 3 + 4.5 > 7)
 <div class="seance-panel" id="s3" role="tabpanel" aria-labelledby="tab-s3">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Dans l'éditeur Python&nbsp;: <code>a = "3"</code> et <code>b = 4</code>.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3472,7 +3546,7 @@ print(type(3 + 4.5), 3 + 4.5 > 7)
       <div><b>Production attendue :</b> 3 bugs identifiés, 2 corrections + test réel.</div>
       <div><b>Ressources :</b> le programme du panneau + l'éditeur Python de la page.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎 : ils n'ont que 2 causes, car l'un en cache un autre.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION (ou sa cause). <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb303533a27" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> voici le programme laissé par le stagiaire. <br>Le panneau doit afficher le train, le quai, le temps d'attente en minutes et la température en °C. <br>① Trouve les 3 bugs 🔎 : ils n'ont que 2 causes, car l'un en cache un autre.<br>Pour chacun, choisis sa LIGNE, puis sa CORRECTION (ou sa cause). <br>② Corrige le programme dans l'éditeur Python, plus bas : il y est déjà, bugs compris. <br>③ Exécute-le, pour PROUVER qu'il affiche la bonne chose (badge 🔓).</div>
     <pre class="code">1  train = "Q"
 2  quai = "96 St"
 3  minutes = "2" + "1"
@@ -3645,7 +3719,7 @@ print(message, minutes, "min |", temperature_c, "C")
 <div class="seance-panel" id="s4" role="tabpanel" aria-labelledby="tab-s4">
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un élève écrit <code>temperature = 25,5</code>.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -3719,7 +3793,7 @@ print(message, minutes, "min |", temperature_c, "C")
       <p class="doc-retenir"><b>Un programme n'est pas fini quand il « marche une fois »</b> : il est fini quand il passe TOUS les tests. <br><i>La vraie ventilation du métro de New York brasse l'air de 472 stations — et son programme a, lui aussi, commencé par un algorithme.</i></p>
       <figcaption>Document 3 — Élaborer, traduire, mettre au point : le trajet complet du besoin au programme prouvé.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b> la MTA veut automatiser la ventilation de la station : <b>air pollué (indice de simulation &gt; 100) → à fond (3) ; sinon, train qui arrive → moyen (2) ; sinon → doux (1)</b>. <br>Le panneau affichait des données ; la ventilation, elle, DÉCIDE. <br>Deux entrées (<code>air</code>, <code>train_arrive</code>) → la fonction décide → une sortie : la vitesse. <br>① Complète la traduction Python. <br>② Exécute les 4 tests du banc de démonstration (ton badge 🔓). <br>③ Tranche le cas limite. <br>④ Écris TA fonction dans l'éditeur : la page la teste.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2709f4fcfb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la MTA veut automatiser la ventilation de la station : <b>air pollué (indice de simulation &gt; 100) → à fond (3) ; sinon, train qui arrive → moyen (2) ; sinon → doux (1)</b>. <br>Le panneau affichait des données ; la ventilation, elle, DÉCIDE. <br>Deux entrées (<code>air</code>, <code>train_arrive</code>) → la fonction décide → une sortie : la vitesse. <br>① Complète la traduction Python. <br>② Exécute les 4 tests du banc de démonstration (ton badge 🔓). <br>③ Tranche le cas limite. <br>④ Écris TA fonction dans l'éditeur : la page la teste.</div>
     <div class="exo">
       <p><b>① La traduction — complète la fonction :</b></p>
       <pre class="code">def vitesse_ventilation(air, train_arrive):
@@ -3758,7 +3832,7 @@ print(message, minutes, "min |", temperature_c, "C")
   <div class="qcm-option"><input type="radio" name="a5t4" id="a5t4__4" value="ça rend le programme plus rapide" data-pourquoi="Une fonction ne fait pas gagner de temps à l'ordinateur : pense à ce que le banc en fait."><label for="a5t4__4">ça rend le programme plus rapide</label></div>
 </fieldset>
 </div>
-    <div class="consigne"><b>② Le banc de démonstration :</b> clique les 4 boutons ▶. <br>Il exécute la fonction du document 3, avec <code>air &gt; 100</code> — pas encore la tienne : elle passe au banc à l'étape ④.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c400c5b77bb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>② Le banc de démonstration :</b> clique les 4 boutons ▶. <br>Il exécute la fonction du document 3, avec <code>air &gt; 100</code> — pas encore la tienne : elle passe au banc à l'étape ④.</div>
     <div class="bench">
       <table aria-label="Banc de démonstration : la fonction du document 3, avec air &gt; 100">
         <tr><th>Test</th><th>air</th><th>train_arrive</th><th>Attendu (besoin)</th><th>Obtenu</th><td></td></tr>

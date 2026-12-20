@@ -1828,6 +1828,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2500,7 +2506,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2581,7 +2655,7 @@ body.ms details.epingle{display:none!important}
 <a href="sequence_3e_C9.2-C8.3_station_4_recette.html">4 · Protocole et recette — séances 7 et 8</a>.</p>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais nommer les fonctions d'une chaîne d'information — acquérir, traiter, communiquer — et je sais qu'un capteur informe, il ne décide pas. <span class="code-verif">4e_C4.4</span></label></div>
@@ -2927,7 +3001,7 @@ body.ms details.epingle{display:none!important}
 
 <!-- ateliers-representations:debut rc-station-programmee-3e -->
 <details class="incruste-repliee"><summary>🔁 Piqûre de rappel (3 min)&nbsp;: une ligne du cahier des charges, en tableau à menus — ouvre-la si tu ne sais plus ce qu'est un critère, un niveau, une flexibilité</summary>
-<section class="card atelier-incruste rappel-cdc" id="incruste-rc-station-programmee-3e" aria-labelledby="incruste-rc-station-programmee-3e-titre"><h3 id="incruste-rc-station-programmee-3e-titre">🔁 Piqûre de rappel&nbsp;: le cahier des charges</h3><p>Le programme décidera d'après le <b>cahier des charges</b> de la mairie. Avant de le relire, trois minutes pour retrouver ce que dit chaque case d'une ligne, sur celle du premier seuil.</p><p><b>Ce que dit un cahier des charges, en trois mots&nbsp;:</b> pour chaque fonction, un <b>critère</b>, un <b>niveau</b> et une <b>flexibilité</b>. Les mots de référence&nbsp;:</p><ul class="mots-reference"><li><b>fonction principale (FP)</b>&nbsp;: elle relie deux interacteurs <b>en passant par l'objet</b>&nbsp;: c'est le service rendu.</li><li><b>fonction contrainte (FC)</b>&nbsp;: elle relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une condition à respecter.</li><li><b>désignation</b>&nbsp;: la phrase de la fonction&nbsp;: elle commence par un <b>verbe à l'infinitif</b> («&nbsp;résister à la pluie&nbsp;»).</li><li><b>critère (on dit aussi critère d'appréciation)</b>&nbsp;: ce que l'on <b>mesure</b> ou contrôle pour savoir si la fonction est remplie.</li><li><b>niveau</b>&nbsp;: la <b>valeur à atteindre</b> pour ce critère (au moins…, au plus…), avec son <b>unité</b>.</li><li><b>flexibilité</b>&nbsp;: l'<b>écart que le client accepte</b> autour du niveau&nbsp;: <b>F0</b> impératif · <b>F1</b> peu négociable · <b>F2</b> négociable · <b>F3</b> très négociable.</li></ul><p class="note">🐙 La leçon complète, avec un cahier des charges entier à compléter&nbsp;: <a href="../../../../theme-1-objets-systemes-usages-interactions/ateliers-representations/interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html#pv_4e_e6">l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 6, «&nbsp;Le cahier des charges&nbsp;: critère, niveau, flexibilité&nbsp;», et son cours</a>.</p><section class="card exercice" id="rc_station_programmee_3e" data-exo="rc_station_programmee_3e" data-cle="rep_rappel-cdc_station-programmee-3e" aria-labelledby="rc_station_programmee_3e-titre"><h4 id="rc_station_programmee_3e-titre">Une ligne du cahier des charges de la mairie</h4><details class="fiche-activite"><summary>🗂 La fiche de l'exercice : objectif, compétence, ce que tu produis, durée</summary><div class="meta"><b>🎯 Objectif&nbsp;:</b> retrouver, sur la station, ce que dit chaque case d'une ligne du cahier des charges&nbsp;: la fonction (FP ou FC), sa désignation, son critère, son niveau et sa flexibilité.<br><b>🧩 Compétence&nbsp;:</b> <span title="Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." aria-label="4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs.">4e_C2.2</span><br><b>✍ Ce que tu produis&nbsp;:</b> une ligne du cahier des charges complétée (5 cases).<br><b>Durée&nbsp;:</b> environ 3 minutes, comptées dans celle de l'activité.</div></details><details class="mots"><summary>📖 Les mots de cet exercice</summary><dl><dt>verbe à l'infinitif</dt><dd>la forme du verbe qu'on trouve dans le dictionnaire, sans conjugaison&nbsp;: résister, permettre, prendre, être.</dd><dt>solution technique</dt><dd>le moyen concret choisi pour remplir une fonction&nbsp;: elle dit <b>avec quoi</b>&nbsp;; la fonction dit <b>ce que</b> l'objet doit faire.</dd><dt>interacteur</dt><dd>un élément extérieur à l'objet, qui agit sur lui ou sur lequel il agit (une personne, la pluie, un autre objet…).</dd></dl></details><div class="consigne"><p><b>Complète cette ligne du cahier des charges de la station, directement dans le tableau</b>&nbsp;: chaque case à menu attend une réponse.</p><ul><li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les interacteurs écrits dans la case.</li><li><b>Désignation</b>&nbsp;: la phrase qui commence par un <b>verbe à l'infinitif</b> — ni un nom, ni une phrase avec un sujet, ni une solution.</li><li><b>Critère</b>&nbsp;: ce qu'on mesure — ni la valeur à atteindre, ni une solution.</li><li><b>Niveau</b>&nbsp;: un nombre et l'unité de son critère.</li><li><b>Flexibilité</b>&nbsp;: d'après ce que répond la mairie, juste au-dessus du tableau.</li></ul></div><p class="critere"><b>✅ Tu as réussi si…</b> les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas.</p><div class="tableau-menus"><div><p><b>Ce que répond la mairie</b> à la question «&nbsp;Et si on n'atteint pas tout à fait ce niveau&nbsp;?&nbsp;»</p><ul class="paroles"><li><b>Le premier seuil</b>&nbsp;: «&nbsp;Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart&nbsp;»</li></ul></div><div class="defile"><table class="cdcf"><caption>Le cahier des charges de la station — une ligne à compléter (entre parenthèses&nbsp;: l'interacteur que la fonction concerne)</caption><colgroup><col style="width:14%"><col style="width:27%"><col style="width:22%"><col style="width:19%"><col style="width:18%"></colgroup><thead><tr><th scope="col">Fonction</th><th scope="col">Désignation</th><th scope="col">Critère</th><th scope="col">Niveau</th><th scope="col">Flexibilité</th></tr></thead><tbody><tr><td data-col="Fonction" class="case-menu"><span class="menu-case"><select id="rc_station_programmee_3e__cdcf_0_0" name="rc_station_programmee_3e__cdcf_0_0" aria-label="Ligne 1, le vent et les habitants — Fonction" aria-describedby="rc_station_programmee_3e__cdcf_0_0-retour"><option value="">— choisir —</option><option value="fp">FP</option><option value="fc">FC</option></select><span class="menu-vu" aria-hidden="true"></span><span class="menu-mesure" aria-hidden="true">FP
+<section class="card atelier-incruste rappel-cdc" id="incruste-rc-station-programmee-3e" aria-labelledby="incruste-rc-station-programmee-3e-titre"><h3 id="incruste-rc-station-programmee-3e-titre">🔁 Piqûre de rappel&nbsp;: le cahier des charges</h3><p>Le programme décidera d'après le <b>cahier des charges</b> de la mairie. Avant de le relire, trois minutes pour retrouver ce que dit chaque case d'une ligne, sur celle du premier seuil.</p><p><b>Ce que dit un cahier des charges, en trois mots&nbsp;:</b> pour chaque fonction, un <b>critère</b>, un <b>niveau</b> et une <b>flexibilité</b>. Les mots de référence&nbsp;:</p><ul class="mots-reference"><li><b>fonction principale (FP)</b>&nbsp;: elle relie deux interacteurs <b>en passant par l'objet</b>&nbsp;: c'est le service rendu.</li><li><b>fonction contrainte (FC)</b>&nbsp;: elle relie l'objet à <b>un seul</b> interacteur&nbsp;: c'est une condition à respecter.</li><li><b>désignation</b>&nbsp;: la phrase de la fonction&nbsp;: elle commence par un <b>verbe à l'infinitif</b> («&nbsp;résister à la pluie&nbsp;»).</li><li><b>critère (on dit aussi critère d'appréciation)</b>&nbsp;: ce que l'on <b>mesure</b> ou contrôle pour savoir si la fonction est remplie.</li><li><b>niveau</b>&nbsp;: la <b>valeur à atteindre</b> pour ce critère (au moins…, au plus…), avec son <b>unité</b>.</li><li><b>flexibilité</b>&nbsp;: l'<b>écart que le client accepte</b> autour du niveau&nbsp;: <b>F0</b> impératif · <b>F1</b> peu négociable · <b>F2</b> négociable · <b>F3</b> très négociable.</li></ul><p class="note">🐙 La leçon complète, avec un cahier des charges entier à compléter&nbsp;: <a href="../../../../theme-1-objets-systemes-usages-interactions/ateliers-representations/interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html#pv_4e_e6">l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 6, «&nbsp;Le cahier des charges&nbsp;: critère, niveau, flexibilité&nbsp;», et son cours</a>.</p><section class="card exercice" id="rc_station_programmee_3e" data-exo="rc_station_programmee_3e" data-cle="rep_rappel-cdc_station-programmee-3e" aria-labelledby="rc_station_programmee_3e-titre"><h4 id="rc_station_programmee_3e-titre">Une ligne du cahier des charges de la mairie</h4><details class="fiche-activite"><summary>🗂 La fiche de l'exercice : objectif, compétence, ce que tu produis, durée</summary><div class="meta"><b>🎯 Objectif&nbsp;:</b> retrouver, sur la station, ce que dit chaque case d'une ligne du cahier des charges&nbsp;: la fonction (FP ou FC), sa désignation, son critère, son niveau et sa flexibilité.<br><b>🧩 Compétence&nbsp;:</b> <span title="Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs." aria-label="4e_C2.2 : Repérer et expliquer les contraintes, exigences prises en compte (sécurité, incidences environnementales, formes et fonctions, ergonomie, qualité, fiabilité) pour répondre aux attentes des utilisateurs.">4e_C2.2</span><br><b>✍ Ce que tu produis&nbsp;:</b> une ligne du cahier des charges complétée (5 cases).<br><b>Durée&nbsp;:</b> environ 3 minutes, comptées dans celle de l'activité.</div></details><details class="mots"><summary>📖 Les mots de cet exercice</summary><dl><dt>verbe à l'infinitif</dt><dd>la forme du verbe qu'on trouve dans le dictionnaire, sans conjugaison&nbsp;: résister, permettre, prendre, être.</dd><dt>solution technique</dt><dd>le moyen concret choisi pour remplir une fonction&nbsp;: elle dit <b>avec quoi</b>&nbsp;; la fonction dit <b>ce que</b> l'objet doit faire.</dd><dt>interacteur</dt><dd>un élément extérieur à l'objet, qui agit sur lui ou sur lequel il agit (une personne, la pluie, un autre objet…).</dd></dl></details><div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2b3a55192f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><p><b>Complète cette ligne du cahier des charges de la station, directement dans le tableau</b>&nbsp;: chaque case à menu attend une réponse.</p><ul><li><b>Fonction</b>&nbsp;: FP ou FC&nbsp;? Compte les interacteurs écrits dans la case.</li><li><b>Désignation</b>&nbsp;: la phrase qui commence par un <b>verbe à l'infinitif</b> — ni un nom, ni une phrase avec un sujet, ni une solution.</li><li><b>Critère</b>&nbsp;: ce qu'on mesure — ni la valeur à atteindre, ni une solution.</li><li><b>Niveau</b>&nbsp;: un nombre et l'unité de son critère.</li><li><b>Flexibilité</b>&nbsp;: d'après ce que répond la mairie, juste au-dessus du tableau.</li></ul></div><p class="critere"><b>✅ Tu as réussi si…</b> les 5 cases justes, et tu sais dire pourquoi chaque piège ne va pas.</p><div class="tableau-menus"><div><p><b>Ce que répond la mairie</b> à la question «&nbsp;Et si on n'atteint pas tout à fait ce niveau&nbsp;?&nbsp;»</p><ul class="paroles"><li><b>Le premier seuil</b>&nbsp;: «&nbsp;Les seuils sont ceux de l'échelle des cyclones : pas un kilomètre par heure d'écart&nbsp;»</li></ul></div><div class="defile"><table class="cdcf"><caption>Le cahier des charges de la station — une ligne à compléter (entre parenthèses&nbsp;: l'interacteur que la fonction concerne)</caption><colgroup><col style="width:14%"><col style="width:27%"><col style="width:22%"><col style="width:19%"><col style="width:18%"></colgroup><thead><tr><th scope="col">Fonction</th><th scope="col">Désignation</th><th scope="col">Critère</th><th scope="col">Niveau</th><th scope="col">Flexibilité</th></tr></thead><tbody><tr><td data-col="Fonction" class="case-menu"><span class="menu-case"><select id="rc_station_programmee_3e__cdcf_0_0" name="rc_station_programmee_3e__cdcf_0_0" aria-label="Ligne 1, le vent et les habitants — Fonction" aria-describedby="rc_station_programmee_3e__cdcf_0_0-retour"><option value="">— choisir —</option><option value="fp">FP</option><option value="fc">FC</option></select><span class="menu-vu" aria-hidden="true"></span><span class="menu-mesure" aria-hidden="true">FP
 FC</span><span class="menu-fleche" aria-hidden="true">▾</span></span> <span class="case-texte">(le vent → les habitants)</span><span class="encoche" data-pour="rc_station_programmee_3e__cdcf_0_0"></span><span class="retour-case" id="rc_station_programmee_3e__cdcf_0_0-retour" data-pour="rc_station_programmee_3e__cdcf_0_0"></span><span class="retour-mesure" aria-hidden="true">interacteurs,
 habitants,
 condition.
@@ -3194,7 +3268,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <p>Le voyant <b>convertit de l’énergie électrique en lumière</b> dans l’analyse énergétique. Sa couleur <b>communique le niveau d’alerte</b> dans l’analyse informationnelle. Ce sont deux points de vue sur le même composant.</p>
       <p>La place de l’ordre dépend de la réalisation : sortie commandée de la carte, transistor intégré au module ou préactionneur séparé. <br>Une faible puissance ne suffit pas à déterminer le câblage. Le <a href="https://wiki.seeedstudio.com/Grove-Buzzer/" target="_blank" rel="noopener">buzzer Grove V1.1</a> comporte par exemple un transistor intégré.</p>
     </details>
-    <div class="consigne"><b>Consigne :</b><br>a) Relis le courrier de la mairie et repère les exigences.<br>b) Place chaque organe dans sa fonction.<br>c) Justifie la place du bouton d'acquittement — c'est LA nouveauté de cette séquence.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd1c67118c3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Relis le courrier de la mairie et repère les exigences.<br>b) Place chaque organe dans sa fonction.<br>c) Justifie la place du bouton d'acquittement — c'est LA nouveauté de cette séquence.</div>
     <div class="exo">
       <h4>a) Le courrier, ligne à ligne</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a1_e1" data-melange="1">
@@ -3310,7 +3384,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Production attendue :</b> algorithme complété + algorigramme recopié sur une feuille de brouillon.</div>
       <div><b>Ressources :</b> l'algorigramme ci-dessous (à lire APRÈS avoir complété l'algorithme).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Complète l'algorithme en langage naturel.<br>b) Lis l'algorigramme et réponds aux questions — l'ordre des tests va se révéler décisif.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c20a24eae30" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Complète l'algorithme en langage naturel.<br>b) Lis l'algorigramme et réponds aux questions — l'ordre des tests va se révéler décisif.</div>
     <div class="exo">
       <h4>a) L'algorithme en français</h4>
       <p style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;background:#08132c;padding:12px;border-radius:8px;line-height:2">
@@ -3458,7 +3532,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une fonction du cahier des charges d'une station&nbsp;: «&nbsp;Alerter la population&nbsp;». Critère&nbsp;: le volume de la sirène. Niveau&nbsp;: 90&nbsp;dB (décibels).</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3487,7 +3561,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Une station a trois seuils&nbsp;: tempête dès 63&nbsp;km/h (kilomètres par heure), ouragan dès 118&nbsp;km/h, ouragan majeur dès 178&nbsp;km/h.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3680,7 +3754,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       </details>
     </div>
 
-    <div class="consigne"><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c5bbebdc2dd" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> avance <b>palier par palier</b>.<br>Premier geste : <b>enregistre et nomme ton programme</b> <code>3e-STATION-palier1-TON NOM</code> (un programme sans nom est introuvable la semaine suivante).<br>Puis, à chaque palier :<br>① Construis les blocs.<br>② Lance le <b>simulateur</b>.<br>③ Compare avec la capture du résultat attendu.<br>④ <b>Enregistre sous le nom du palier</b>.<br>⑤ Passe au palier suivant.<br>Tes manipulations au banc d'essai de cette page (en haut) sont tracées et comptent aussi pour la validation.</div>
 
     <div class="palier" id="vitta-embed">
       <h4>🖥 L'interface Vittascience — dans l'onglet Vittascience</h4>
@@ -3953,7 +4027,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 </section>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu dessines l'algorigramme de la station.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
@@ -3992,7 +4066,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Production attendue :</b> palier 4 ajouté au programme + les 2 expériences d'acquittement tracées au banc.</div>
       <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf15bf0e13a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
     <figure style="margin:1rem 0">
       <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
         <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">
@@ -4061,7 +4135,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 </section>
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le sous-programme <code>mode_orange</code> allume seulement le voyant orange. Juste avant, la station était en rouge.</p>
   <fieldset class="qcm-groupe" id="rp5_1">
@@ -4100,7 +4174,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <div><b>Production attendue :</b> lecture guidée vérifiée + une trace d'exécution interprétée.</div>
       <div><b>Ressources :</b> extraits du programme de référence commenté (<a href="station_alerte_cyclonique/station_alerte_cyclonique.ino" download>le fichier complet</a>).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① Lis les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② Réponds aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce0bc2d8587" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① Lis les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② Réponds aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
     <div class="exo">
       <h4>Extrait 1 — les constantes et les variables (le début du fichier)</h4>
 <pre class="code" data-code-colore="arduino">const int BROCHE_VENT   = A1;  // potentiomètre « anémomètre » sur A1
@@ -4224,7 +4298,7 @@ vent(km/h)=186  niveau=3</pre>
 </section>
 <section class="card reprise" data-reprise id="repriseS6">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station passe de «&nbsp;tempête&nbsp;» à «&nbsp;ouragan&nbsp;» à 14&nbsp;h&nbsp;02, puis reste en ouragan jusqu'à 16&nbsp;h.</p>
   <fieldset class="qcm-groupe" id="rp6_1">
@@ -4264,7 +4338,7 @@ vent(km/h)=186  niveau=3</pre>
       <div><b>Ressources :</b> l'anatomie d'un protocole ci-dessous + le courrier de la mairie.</div>
     </div></details>
     <img class="figure" src="Images/protocole_recette_anatomie.svg" alt="Anatomie d'un protocole de test : une droite graduée du vent en kilomètres par heure porte les trois seuils 63, 118 et 178, avec six valeurs de test groupées par paires, 62 et 63, 117 et 118, 177 et 178 ; un tableau de recette à cinq colonnes numéro, condition d'entrée, résultat attendu, résultat observé, verdict avec trois lignes d'exemple ; un chronomètre illustre la mesure du temps de réponse, exigence moins d'une seconde ; une phrase conclut qu'un test non écrit à l'avance n'est pas un test">
-    <div class="consigne"><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c72a2ca3afc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> c'est TOI l'expert chargé de la recette.<br>a) Choisis les valeurs à tester.<br>&emsp;À côté de chacune, écris pourquoi tu la testes.<br>b) Écris le résultat attendu de chaque essai <b>avant</b> de toucher au banc.<br>c) Rédige la règle de décision du procès-verbal (PV), le compte rendu signé des essais. Ton protocole doit couvrir : les <b>4</b> comportements nominaux, les <b>6</b> frontières (deux par seuil), la performance, et l'acquittement (2 essais).</div>
     <div class="exo">
       <h4>a) Les valeurs d'essai</h4>
       <div class="assoc"><fieldset class="qcm-groupe" id="a6_v1" data-melange="1">
@@ -4335,7 +4409,7 @@ vent(km/h)=186  niveau=3</pre>
 </section>
 <section class="card reprise" data-reprise id="repriseS7">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station n'affiche rien. Le moniteur série montre la bonne vitesse du vent, puis le bon niveau.</p>
   <fieldset class="qcm-groupe" id="rp7_1">
@@ -4374,10 +4448,10 @@ vent(km/h)=186  niveau=3</pre>
       <div><b>Production attendue :</b> tableau de recette rempli PENDANT les essais + <abbr class="sigle" title="procès-verbal : le compte rendu écrit et signé des essais" tabindex="0">PV</abbr> signé.</div>
       <div><b>Ressources :</b> le banc d'essai de la station (en haut de page) — ou la carte réelle (version 🅰).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
       <h4>Le tableau de recette</h4>
-      <p class="consigne-tableau">① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
+      <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
       <table class="recette" aria-label="Tableau de recette à remplir">
         <tr><th>N°</th><th>Essai</th><th>Résultat attendu</th><th>Observé ?</th></tr>
         <tr><td>1</td><td>vent 40 km/h</td><td>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td><fieldset class="qcm-groupe" id="a7_r1">
@@ -4553,7 +4627,7 @@ vent(km/h)=186  niveau=3</pre>
 </section>
 <section class="card reprise" data-reprise id="repriseS8">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Seuil de l'ouragan&nbsp;: à partir de 118&nbsp;km/h. Tu écris le protocole de test.</p>
   <fieldset class="qcm-groupe" id="rp8_1">

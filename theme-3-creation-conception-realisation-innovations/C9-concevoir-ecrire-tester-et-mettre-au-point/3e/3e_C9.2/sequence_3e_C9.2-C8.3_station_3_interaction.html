@@ -1821,6 +1821,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2472,7 +2478,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-<body>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --><body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2610,7 +2684,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Production attendue :</b> palier 4 ajouté au programme + les 2 expériences d'acquittement tracées au banc.</div>
       <div><b>Ressources :</b> la capture du palier 4 + le chronogramme + le banc d'essai.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf15bf0e13a" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b><br>a) Ajoute le palier 4 à ton programme (ou reproduis-le au banc d'essai).<br>b) Fais les DEUX expériences : acquitter une alarme, puis déclencher une NOUVELLE alerte.<br>c) Lis le chronogramme et réponds.</div>
     <figure style="margin:1rem 0">
       <div class="bloc-cadre" tabindex="0" role="group" aria-label="Capture du palier 4 : sur un petit écran, fais défiler l'image vers la droite">
         <img class="figure bloc-capture" src="Images/vittascience/bloc_vitta_palier4_acquitter.png" style="--l:990px" width="990" height="1958" loading="lazy" alt="Capture d'écran réelle de Vittascience au palier 4. Le bloc « Au démarrage » reçoit trois affectations de plus : niveauAlerte à 0, niveauPrecedent à 0, alarmeAcquittee à faux. Dans « Répéter indéfiniment », chaque branche de la cascade range d'abord le numéro du niveau dans niveauAlerte — 3, 2, 1 ou 0 — puis appelle son mode. Dessous, quatre blocs : si le module bouton de la broche D2 est appuyé, alors affecter à alarmeAcquittee la valeur vrai ; si niveauAlerte est différent de niveauPrecedent, alors affecter à alarmeAcquittee la valeur faux ; si niveauAlerte = 3 (ouragan majeur) et non alarmeAcquittee, alors contrôler le buzzer à l'état HAUT sur la broche D5, sinon à l'état BAS ; enfin affecter à niveauPrecedent la valeur niveauAlerte, puis attendre 200 millisecondes.">
@@ -2679,7 +2753,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
 </section>
 <section class="card reprise" data-reprise id="repriseS5">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le sous-programme <code>mode_orange</code> allume seulement le voyant orange. Juste avant, la station était en rouge.</p>
   <fieldset class="qcm-groupe" id="rp5_1">
@@ -2716,7 +2790,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       <div><b>Production attendue :</b> lecture guidée vérifiée + une trace d'exécution interprétée.</div>
       <div><b>Ressources :</b> extraits du programme de référence commenté (<a href="station_alerte_cyclonique/station_alerte_cyclonique.ino" download>le fichier complet</a>).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① Lis les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② Réponds aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce0bc2d8587" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> qu'ils viennent de Vittascience ou d'un autre logiciel de blocs, tes blocs sont traduits en <b>C++</b> avant d'entrer dans la carte — la bascule <b>BLOCS / CODE</b> de Vittascience te le montre en direct.<br>① Lis les trois extraits du programme de référence — c'est le même programme que le tien, écrit dans la langue de la machine.<br>② Réponds aux questions.<br>Version 🅲 : la trace d'exécution en d) remplace le moniteur série réel.</div>
     <div class="exo">
       <h4>Extrait 1 — les constantes et les variables (le début du fichier)</h4>
 <pre class="code" data-code-colore="arduino">const int BROCHE_VENT   = A1;  // potentiomètre « anémomètre » sur A1
@@ -2840,7 +2914,7 @@ vent(km/h)=186  niveau=3</pre>
 </section>
 <section class="card reprise" data-reprise id="repriseS6">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> La station passe de «&nbsp;tempête&nbsp;» à «&nbsp;ouragan&nbsp;» à 14&nbsp;h&nbsp;02, puis reste en ouragan jusqu'à 16&nbsp;h.</p>
   <fieldset class="qcm-groupe" id="rp6_1">

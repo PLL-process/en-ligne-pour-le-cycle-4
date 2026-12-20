@@ -1827,6 +1827,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2485,7 +2491,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2579,7 +2653,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais comparer ce que fait un programme (les relevés) à ce qu'il devrait faire, et remonter à la règle en cause. <span class="code-verif">4e_C6.1</span></label></div>
@@ -2875,7 +2949,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 8 réponses + 2 numéros de lignes relevés dans la version 1 d'origine.</div>
       <div><b>Ressources :</b> la version 1 d'origine du programme, juste ici (ses numéros de ligne ne bougent pas) + le schéma à compléter (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Lis la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ Relève les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="20-23">✨ Surligner les lignes 20-23</button></div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c07616f3c00" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Lis la version 1 d'origine du programme, juste en dessous.<br>② Pour chaque donnée, dis d'où vient sa valeur.<br>③ Relève les deux lignes demandées.<br><button class="btn small ghost" type="button" data-hl="6-7">✨ Surligner les lignes 6-7</button> <button class="btn small ghost" type="button" data-hl="20-23">✨ Surligner les lignes 20-23</button></div>
 <div class="programme-fige" data-version="v1" aria-label="La version 1 d'origine du programme, sous tes yeux"></div>
     <div class="rappel-besoin" id="rappel-quatre-mots"><b>📌 Rappel — lire un programme avec quatre mots</b>
     <br>Une donnée <b>utilisée</b> est soit une <b>mesure</b> (le capteur fournit 95&nbsp;km/h), soit un <b>paramètre</b> (le concepteur a choisi 90).
@@ -2986,7 +3060,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 traces d'exécution + 1 justification.</div>
       <div><b>Ressources :</b> la version 1 d'origine, juste sous la consigne — <button class="btn small ghost" type="button" data-hl="12-19">✨ Surligner les lignes 12-19</button></div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Pour chaque situation, suis la version 1 d'origine ligne à ligne, dans ta tête ou sur une feuille de brouillon.<br>② Donne les valeurs produites.<br>③ Après «&nbsp;Vérifier&nbsp;», compare ta trace au chemin suivi par la machine.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccaed7c314b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Pour chaque situation, suis la version 1 d'origine ligne à ligne, dans ta tête ou sur une feuille de brouillon.<br>② Donne les valeurs produites.<br>③ Après «&nbsp;Vérifier&nbsp;», compare ta trace au chemin suivi par la machine.</div>
 <div class="programme-fige" data-version="v1" aria-label="La version 1 d'origine du programme, sous tes yeux"></div>
     <div class="exo">
       <p><b>Situation A :</b> <code>vent_kmh = 95</code></p>
@@ -3054,7 +3128,7 @@ body.ms details.epingle{display:none!important}
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
   <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Deux lignes du programme de la station&nbsp;:</p>
   <pre class="reprise-doc" data-code-colore="python">SEUIL_ROUGE = 90
@@ -3110,7 +3184,7 @@ elif vent_kmh &gt; 50:
       <div><b>Production attendue :</b> le seuil modifié dans CodeLab + l'effet prédit.</div>
       <div><b>Ressources :</b> CodeLab — <button class="btn small ghost" type="button" data-hl="2-4">✨ Surligner les lignes 2-4</button></div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> le club fixe son seuil expérimental&nbsp;: le seuil orange passe de 50 à <b>60&nbsp;km/h</b> (un réglage inventé pour l'exercice).<br>① Dans le programme de la station, <b>modifie la ligne 2</b> en conséquence.<br>② Réponds aux questions.<br>Ton programme devient la <b>version 1 recalibrée</b>&nbsp;: le gyrophare viendra à l'activité 4.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd947e820dc" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> le club fixe son seuil expérimental&nbsp;: le seuil orange passe de 50 à <b>60&nbsp;km/h</b> (un réglage inventé pour l'exercice).<br>① Dans le programme de la station, <b>modifie la ligne 2</b> en conséquence.<br>② Réponds aux questions.<br>Ton programme devient la <b>version 1 recalibrée</b>&nbsp;: le gyrophare viendra à l'activité 4.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="d3_1" data-melange="1">
@@ -3154,7 +3228,7 @@ elif vent_kmh &gt; 50:
       <div><b>Production attendue :</b> ta version 2 dans CodeLab, essayée par le banc sur 10 vents.</div>
       <div><b>Ressources :</b> le cahier des charges et l'algorigramme ci-dessus — c'est TA spécification.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① Relis le cahier des charges de la version 2&nbsp;: le tableau et l'algorigramme, ci-dessus.<br>② Complète TON programme pour qu'il le respecte. Le gyrophare suit le même modèle que la sirène&nbsp;: au repos au départ, décidé dans les branches, commandé à la fin.<br>③ Clique sur «&nbsp;▶ Essayer mon programme&nbsp;».<br>Le banc l'exécute sur dix vents inventés&nbsp;: il compare ses sorties au cahier des charges.<br>⚠ Respecte l'indentation (4 espaces)&nbsp;: en Python, elle fait partie du langage&nbsp;!</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8105c91335" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Relis le cahier des charges de la version 2&nbsp;: le tableau et l'algorigramme, ci-dessus.<br>② Complète TON programme pour qu'il le respecte. Le gyrophare suit le même modèle que la sirène&nbsp;: au repos au départ, décidé dans les branches, commandé à la fin.<br>③ Clique sur «&nbsp;▶ Essayer mon programme&nbsp;».<br>Le banc l'exécute sur dix vents inventés&nbsp;: il compare ses sorties au cahier des charges.<br>⚠ Respecte l'indentation (4 espaces)&nbsp;: en Python, elle fait partie du langage&nbsp;!</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
     <details class="etayage guide-a4"><summary>🪜 Je veux être guidé·e&nbsp;: où écrire les ajouts&nbsp;?</summary>
       <p>Le niveau attendu est <b>exactement le même</b>&nbsp;: ces repères retirent l'obstacle de la recherche, pas l'exigence.</p>
@@ -3233,7 +3307,7 @@ if gyrophare_actif:               # ④ nouveau bloc de commande
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ccd533fc0a9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers le rappel.</p>
   <p class="reprise-duree">⏱ 3 min · cette reprise ne compte pas dans tes étoiles&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Le club a changé une seule ligne&nbsp;: <code>SEUIL_ORANGE = 50</code> est devenu <code>SEUIL_ORANGE = 60</code>. Le reste ne change pas&nbsp;:</p>
   <pre class="reprise-doc" data-code-colore="python">vigilance = "verte"
@@ -3273,7 +3347,7 @@ message = "Vigilance " + vigilance</pre>
       <div><b>Production attendue :</b> 6 prévisions écrites avant d'exécuter, le journal d'essai de ta version (10 vents), le diagnostic d'un bug.</div>
       <div><b>Ressources :</b> le cahier des charges de la version 2 (rappelé ici), TON programme dans CodeLab et son banc d'essai, le plan de tests de la version 1 (le schéma complet est dans la correction).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions. On prévoit AVANT d'exécuter.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c396e9eee29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions. On prévoit AVANT d'exécuter.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
   <table class="refs exigences">
     <caption>📋 Cahier des charges de la version 2 — vent mesuré en km/h entiers</caption>
@@ -3395,7 +3469,7 @@ message = "Vigilance " + vigilance</pre>
       <div><b>Production attendue :</b> 6 réponses, sans rouvrir les corrections, puis 3 explications écrites, comme au brevet.</div>
       <div><b>Ressources :</b> uniquement le programme ci-dessous — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la bouée houlographe (souviens-toi !) embarque ce programme.<br>① Lis-le.<br>② Réponds aux questions.<br>③ Explique trois réponses par écrit, sans propositions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9422811779" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la bouée houlographe (souviens-toi !) embarque ce programme.<br>① Lis-le.<br>② Réponds aux questions.<br>③ Explique trois réponses par écrit, sans propositions.</div>
     <div class="programme-ici" aria-label="Le programme de la bouée, sous tes yeux">
       <pre style="background:#08132c;border-radius:10px;padding:12px;font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;font-size:.85em;overflow:auto;color:#d7e6ff" data-code-colore="python"><span style="display:inline-block;min-width:1.6em;margin-right:10px;text-align:right;color:#5b7bb8;user-select:none">1</span>SEUIL_HOULE = 4
 <span style="display:inline-block;min-width:1.6em;margin-right:10px;text-align:right;color:#5b7bb8;user-select:none">2</span>hauteur_m = lire_capteur("houlographe")

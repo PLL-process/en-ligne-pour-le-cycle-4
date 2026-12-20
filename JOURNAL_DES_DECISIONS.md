@@ -46216,3 +46216,23 @@ pages dont seul un marqueur a changé (rendu identique par construction). **Touc
 5e, moteur des ateliers), thème 2 (3e_C4.1, 3e_C4.8, 4e_C4.7, 5e_C4.1, 3e_C6.2, 4e_C6.1), thème 3 (3e_C7.1, 4e_C7.1,
 4e_C7.3, 5e_C7.1, 4e_C9.1), `_outils/controle_bonus_corrige.py`, `_ressources-communes/` (démo des étiquettes,
 hors-ligne), ce journal.
+
+## 2026-12-20 — Révision des trois thèmes (suite) : toutes les consignes s'écoutent, le premier écran montre le titre (Claude, branche `fable/voix-consignes-titre-premier-ecran`)
+
+Sur la carte blanche de Pascal (16 h 04 : « Si tu vois des améliorations didactiques ou autres »), deux améliorations
+didactiques mesurées sur tout le site pendant la révision :
+- **Chaque consigne s'écoute (n°379)** : 426 consignes de 87 pages n'avaient pas de voix (0 / N partout au suivi de la
+  n°378). Toutes produites avec Piper SIWIS medium, mêmes réglages que les films, posées en bouton 🔊 : le contrôle dit
+  **576 / 576 consignes avec leur voix (100 %)**, 92 pages qui parlent, 0 lecture automatique. Avant la prise, un
+  « dit » écrit par `_outils/voix_consignes/dire.py` (outil neuf) : pictogrammes retirés, ① dit « un : », unités en
+  toutes lettres et sans doublon (« 6 watts » et non « 6 watts (watts) »), heures, adresses IP lues « point », sigles
+  épelés (Q C M), LED dit « lède » et Packet Tracer « Paquette Traceur » comme Pascal les a validés. Le texte affiché ne
+  change pas. Les quatre pages engendrées de 3e_C9.2 n'ont pas de `</head>` : `voix_consignes/poser.py` pose alors son
+  lecteur avant `<body>` (comme le fait déjà la n°364). **Les 426 prises sont « à écouter »** : seule l'oreille de Pascal
+  les valide.
+- **Le titre au premier écran (n°4)** : en mode mission, une séquence s'ouvrait défilée sous son `<h1>` (la ligne des
+  compétences, n°390, était la cible du premier écran) ; l'élève ne lisait jamais le nom de sa séquence. Au premier
+  écran de la première séance, `mission.js` part maintenant du titre quand il est au plus 400 px au-dessus de la cible.
+  Reposé dans les 264 pages qui portent le mode mission (`controle_mode_mission.py` : 0 refus).
+Décision prise sur la carte blanche du 05/12/2026 : produire les voix en session cloud plutôt qu'attendre le PC de
+Pascal (le modèle est le même, empreinte vérifiée par le script).

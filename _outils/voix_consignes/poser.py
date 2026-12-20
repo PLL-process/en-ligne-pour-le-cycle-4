@@ -63,8 +63,11 @@ def poser(source, page):
         ajout = bouton(ident) + (LENT if pos == premier else "")
         sortie = sortie[:pos] + ajout + sortie[pos:]
     i = sortie.lower().rfind("</head>")
-    if i < 0:
-        raise ValueError("pas de </head>")
+    if i < 0:   # les quatre pages engendrées de 3e_C9.2 n'ont pas de </head> : le bloc se pose avant <body> (20/12/2026)
+        m = re.search(r"<body\b", sortie, re.I)
+        if not m:
+            raise ValueError("ni </head> ni <body>")
+        i = m.start()
     sortie = sortie[:i] + "\n" + bloc() + sortie[i:]   # BLOC_RE retire « \n » + bloc : rejouable à l'octet
     return sortie, len(poses)
 

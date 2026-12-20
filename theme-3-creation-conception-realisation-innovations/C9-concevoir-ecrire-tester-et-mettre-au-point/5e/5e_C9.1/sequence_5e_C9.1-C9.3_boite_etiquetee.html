@@ -1800,6 +1800,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2466,7 +2472,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2726,7 +2800,7 @@ body.ms details.epingle{display:none!important}
       <object class="figure" data="Images/compteur_cyclone_boites.svg" type="image/svg+xml" aria-label="Le compteur du Cyclone : le programme, les boîtes de la mémoire, le panneau" style="width:100%"></object>
       <figcaption>Document 1 — Le programme, la mémoire (des boîtes étiquetées), le panneau.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne :</b><br>① Clique sur <b>« ▶ Étape suivante »</b> pour exécuter le programme du compteur LIGNE PAR LIGNE.<br>② Regarde les boîtes se remplir et changer.<br>③ Déroule les 4 étapes (c'est ton badge 🔓).<br>④ Réponds.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c65bd4d04bb" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b><br>① Clique sur <b>« ▶ Étape suivante »</b> pour exécuter le programme du compteur LIGNE PAR LIGNE.<br>② Regarde les boîtes se remplir et changer.<br>③ Déroule les 4 étapes (c'est ton badge 🔓).<br>④ Réponds.</div>
     <div class="mem-wrap">
       <div class="mem-code" id="memCode" aria-label="Programme à exécuter pas à pas">
         <div data-l="0">places = 24</div>
@@ -2791,7 +2865,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 4 cases de la table.</div>
       <div><b>Ressources :</b> ton doigt, ta tête — pas l'ordinateur.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> une deuxième journée au Cyclone. SANS exécuter, suis les boîtes
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1f4be15827" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> une deuxième journée au Cyclone. SANS exécuter, suis les boîtes
     ligne par ligne avec ton doigt et complète.</div>
     <pre class="code">places = 24
 montes = 5
@@ -2849,7 +2923,7 @@ places = places + descendus</pre>
 <div class="seance-panel" id="s2" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un programme exécute <code>a = 3</code>, puis <code>a = 5</code>.</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -2933,7 +3007,7 @@ print("2 + 3 =", 2 + 3)
       <div><b>Production attendue :</b> 2 prédictions + 2 tests réels + 2 reports.</div>
       <div><b>Ressources :</b> l'éditeur Python de la page, ci-dessous.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>① PRÉDIS chaque résultat.<br>② Dans l'éditeur Python ci-dessous, où les deux expériences sont écrites, clique ▶&nbsp;Exécuter.<br>③ REPORTE ce que la console affiche vraiment.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb84200bfcf" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① PRÉDIS chaque résultat.<br>② Dans l'éditeur Python ci-dessous, où les deux expériences sont écrites, clique ▶&nbsp;Exécuter.<br>③ REPORTE ce que la console affiche vraiment.</div>
     <div class="exo">
       <p><b>Expérience A :</b> <code>print(20 + 4)</code></p>
       <fieldset class="qcm-groupe" id="a3p1" data-melange="1">
@@ -3011,7 +3085,7 @@ print("20" + "4")
       <div><b>Production attendue :</b> 3 tests exécutés + le verdict.</div>
       <div><b>Ressources :</b> le programme fourni + le banc de tests intégré.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> voici le programme JOINT au message du responsable. Le besoin :
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8abbd2a17b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> voici le programme JOINT au message du responsable. Le besoin :
     « après chaque embarquement, afficher le bon nombre de places libres ».<br>① Exécute les 3 tests du banc (badge 🔓).<br>② Compare « attendu » et « obtenu ».<br>③ Rends ton verdict.</div>
     <pre class="code">places = 24
 montes = 3
@@ -3073,7 +3147,7 @@ print("Places libres :", places)</pre>
 <div class="seance-panel" id="s3" role="tabpanel">
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne-reprise">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne-reprise"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Un programme exécute <code>print("2" + "3")</code>.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3109,7 +3183,7 @@ print("Places libres :", places)</pre>
       <div><b>Production attendue :</b> 2 modifications + le réglage de la barrière (3 tests) + le programme de la barrière.</div>
       <div><b>Ressources :</b> le document 2 + le banc de la barrière + l'éditeur.</div>
     </div></details>
-    <div class="consigne"><b>Consigne — partie ① MODIFIER :</b> le responsable valide ton diagnostic et
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c15c69f5835" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — partie ① MODIFIER :</b> le responsable valide ton diagnostic et
     annonce du neuf : le Cyclone reçoit un nouveau train de <b>32 places</b>. Deux modifications à faire.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="a5q1" data-melange="1">
@@ -3138,7 +3212,7 @@ print("Places libres :", places)</pre>
       <object class="figure" data="Images/barriere_cyclone_condition.svg" type="image/svg+xml" aria-label="La barrière du Cyclone commandée par la variable places : en haut, la chaîne d'information — ACQUÉRIR, le compteur des montées et des descentes ; TRAITER, le programme et sa variable places, SI places est plus grand que 0, OUVRIR, SINON, FERMER ; COMMUNIQUER, le panneau COMPLET. L'ordre descend de TRAITER et arrive sur DISTRIBUER. En bas, la chaîne d'énergie — ALIMENTER, DISTRIBUER (la commande du moteur), CONVERTIR (le moteur), TRANSMETTRE (le réducteur), puis la barrière s'ouvre ou se ferme. À droite, le banc de trois tests : 10, 32 et 0 places, le cas limite" style="width:100%"></object>
       <figcaption>Document 2 — Ta variable commande la barrière : l'information en haut, l'énergie en bas, l'ordre qui descend.</figcaption>
     </figure>
-    <div class="consigne"><b>Consigne — partie ② RÉGLER LA BARRIÈRE :</b> la barrière obéit à la règle
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c998eaec12d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — partie ② RÉGLER LA BARRIÈRE :</b> la barrière obéit à la règle
     <code>SI places &gt; 0 → OUVRIR, SINON → FERMER</code>. Exécute les 3 tests du banc (badge 🔓) —
     et méfie-toi du troisième…</div>
     <div class="bench">
@@ -3166,7 +3240,7 @@ print("Places libres :", places)</pre>
   <div class="qcm-option"><input type="radio" name="a5q5" id="a5q5__4" value="c&#x27;est le cas frontière, pile à la limite"><label for="a5q5__4">c'est le cas frontière, pile à la limite</label></div>
 </fieldset>
 </div>
-    <div class="consigne"><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. <br>La barrière du Cyclone est simulée, sous l'éditeur : elle se lève quand ton programme affiche <code>OUVERTE</code>, elle se baisse quand il affiche <code>FERMÉE</code>.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cee51db01d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — partie ③ ÉCRIRE LE PROGRAMME DE LA BARRIÈRE :</b> la règle est donnée en français ; à toi de l'écrire en Python. <br>La barrière du Cyclone est simulée, sous l'éditeur : elle se lève quand ton programme affiche <code>OUVERTE</code>, elle se baisse quand il affiche <code>FERMÉE</code>.</div>
     <p><b>La règle :</b> SI il reste au moins une place, ALORS ouvrir la barrière, SINON la fermer.</p>
     <div class="exo">
 <div class="editeur-py" id="vs2" data-fichier="5e-BOITE-act5-TON NOM">

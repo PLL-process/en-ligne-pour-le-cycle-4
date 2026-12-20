@@ -1687,6 +1687,12 @@ function montrer(haut){
   var ligne = $(".badges");
   if (k === 0 && premier && ligne && ligne.offsetParent && (ligne.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
       && (!tete || (ligne.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))) cible = ligne;
+  /* … et le titre de la page au-dessus d'elle (règle d'or n°4 : le titre d'abord ; révision du 20/12/2026 : le premier
+     écran d'une séquence ouvrait sous son <h1>, l'élève ne lisait jamais le nom de sa séquence) */
+  var h1 = $("h1");
+  if (k === 0 && premier && h1 && h1.offsetParent && (h1.compareDocumentPosition(cible) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && (!tete || (h1.compareDocumentPosition(tete) & Node.DOCUMENT_POSITION_FOLLOWING))
+      && cible.getBoundingClientRect().top - h1.getBoundingClientRect().top < 400) cible = h1;
   if (haut){ var y = Math.max(0, cible.getBoundingClientRect().top + window.scrollY - 52); try { window.scrollTo({ top:y, behavior:"instant" }); } catch (e) { window.scrollTo(0, y); } }
 }
 /* Les titres d'un écran se lisent sans sauter de niveau (audit du jardin connecté, 19/11/2026) : le titre d'écran est
@@ -2347,7 +2353,75 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2434,7 +2508,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card rappel-spiralaire" aria-labelledby="rap-spi">
   <h2 id="rap-spi">&#128260; Avant de commencer : ce que je vérifie</h2>
-  <p class="verif-consigne">Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
+  <p class="verif-consigne"><button type="button" class="voix-consigne" data-voix="voix/cd676a0201c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Pour toi, sans note : coche ce qui est déjà en place. Sous chaque ligne, un lien pour le reprendre si tu n'en es pas sûr·e.</p>
   <ul class="verif">
     <li>
       <div class="ligne"><input type="checkbox" id="ouv_1"><label for="ouv_1">Je sais séparer le symptôme (ce qu'on constate) de la cause (ce qui le provoque). <span class="code-verif">4e_C5.1</span></label></div>
@@ -2781,7 +2855,7 @@ body.ms details.epingle{display:none!important}
         });
       </script>
     </details>
-    <div class="consigne"><b>Consigne :</b><br>a) À partir des constats 2 et 3 du schéma, réponds aux déductions.<br>b) Classe ensuite les hypothèses restantes dans l'ordre où il faudra les tester.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc796dee76d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) À partir des constats 2 et 3 du schéma, réponds aux déductions.<br>b) Classe ensuite les hypothèses restantes dans l'ordre où il faudra les tester.</div>
     <div class="exo">
       <h4>a) Ce que les constats nous apprennent</h4>
       <fieldset class="qcm-groupe" id="c1_1" data-melange="1">
@@ -2854,7 +2928,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> arbre de diagnostic ci-dessous (à LIRE pour répondre).</div>
     </div></details>
     <object class="figure" data="Images/arbre_diagnostic_sirene.svg" type="image/svg+xml" aria-label="Organigramme de diagnostic de la sirène muette, avec trois questions successives : LED allumée ?, ordre envoyé ?, câble intact ?">Arbre de diagnostic de la sirène (SVG)</object>
-    <div class="consigne"><b>Consigne :</b> parcours l'arbre pour chaque situation et donne la conclusion atteinte, puis justifie l'ordre des questions.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c851fc71638" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> parcours l'arbre pour chaque situation et donne la conclusion atteinte, puis justifie l'ordre des questions.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="c2_1" data-melange="1">
   <legend>Situation A : LED éteinte. Conclusion de l'arbre ?</legend>
@@ -2921,7 +2995,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> protocole ordonné + règle de localisation complétée + protocole rédigé pour une 2e panne.</div>
       <div><b>Ressources :</b> le schéma des points de test, juste ici (à LIRE pour répondre).</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b><br>a) Remets les étapes du protocole dans l'ordre.<br>b) Complète la règle de localisation.<br>c) Réponds aux questions de sécurité.<br>d) Rédige un protocole pour la panne de la pompe du jardin connecté.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cd7469903e0" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Remets les étapes du protocole dans l'ordre.<br>b) Complète la règle de localisation.<br>c) Réponds aux questions de sécurité.<br>d) Rédige un protocole pour la panne de la pompe du jardin connecté.</div>
         <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux">
       <object class="figure" data="Images/chaine_sirene_points_test.svg" type="image/svg+xml" aria-label="Chaîne de la sirène avec quatre points de test : T1 batterie, T2 après fusible, T3 sortie du microcontrôleur, T4 entrée de la sirène">La chaîne de la sirène et ses 4 points de test (SVG)</object>
       <figcaption>La chaîne de la sirène et ses quatre points de test : lis-la pour répondre.</figcaption>
@@ -3033,7 +3107,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Constat noté par le gardien&nbsp;: «&nbsp;L'écran de la station est noir.&nbsp;»</p>
   <fieldset class="qcm-groupe" id="rp2_1">
@@ -3072,7 +3146,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 pannes résolues au simulateur + 2 questions.</div>
       <div><b>Ressources :</b> simulateur ci-dessous — les valeurs attendues sont : T1 ≈ 12 V (volts) · T2 ≈ 12 V · T3 = signal présent · T4 ≈ 12 V pendant le test.</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> la panne n°1 est active.<br>a) Mesure les points T1 → T4 <b>dans l'ordre</b>.<br>b) Désigne l'élément défectueux.<br>c) Remplace-le.<br>&emsp;Relance ensuite le test complet.<br>d) Résous la panne n°2.<br>Le compteur de mesures t'indique ton efficacité : un bon dépanneur ne mesure pas au hasard !</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc6b2cb2034" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la panne n°1 est active.<br>a) Mesure les points T1 → T4 <b>dans l'ordre</b>.<br>b) Désigne l'élément défectueux.<br>c) Remplace-le.<br>&emsp;Relance ensuite le test complet.<br>d) Résous la panne n°2.<br>Le compteur de mesures t'indique ton efficacité : un bon dépanneur ne mesure pas au hasard !</div>
     <div class="exo">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
         <span style="font-size:.9em">Panne active : <b id="simPanneNum" style="color:var(--warn)">n°1</b></span>
@@ -3125,7 +3199,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS3">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu mesures la tension de proche en proche&nbsp;: point A 12&nbsp;V (volts) correct, point B 12&nbsp;V correct, point C 0&nbsp;V anormal, point D 0&nbsp;V anormal.</p>
   <fieldset class="qcm-groupe" id="rp3_1">
@@ -3165,7 +3239,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Ressources :</b> plan coté et comparatif des procédés ci-dessous (à LIRE pour répondre).</div>
     </div></details>
     <object class="figure" data="Images/plan_cote_support_girouette.svg" type="image/svg+xml" aria-label="Plan coté du support de girouette : platine 60 par 40 par 8 millimètres, deux trous diamètre 5 entraxe 40, fût diamètre 12 hauteur 35, alésage diamètre 6">Plan coté du support de girouette (SVG)</object>
-    <div class="consigne"><b>Consigne :</b><br>a) Relève les cotes demandées sur le plan.<br>b) Choisis le procédé selon chaque contexte à l'aide du comparatif.<br>c) Choisis le matériau.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb9bde26300" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Relève les cotes demandées sur le plan.<br>b) Choisis le procédé selon chaque contexte à l'aide du comparatif.<br>c) Choisis le matériau.</div>
     <div class="exo">
       <h4>a) Relever les cotes (en mm)</h4>
       <div class="assoc"><label for="c5_c1">Longueur de la platine</label><input type="number" id="c5_c1"></div>
@@ -3226,7 +3300,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 5 réponses + 1 décision argumentée.</div>
       <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><b>Consigne :</b> le ventilateur sur pied du CDI (alimentation par bloc secteur basse tension 12 V, en volts) ne tourne plus. Constats : le voyant du bloc d'alimentation est allumé ; en position 2, on entend un léger bourdonnement ; les pales tournent librement à la main. Réponds sans rouvrir les corrections.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c78ae7fbad0" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> le ventilateur sur pied du CDI (alimentation par bloc secteur basse tension 12 V, en volts) ne tourne plus. Constats : le voyant du bloc d'alimentation est allumé ; en position 2, on entend un léger bourdonnement ; les pales tournent librement à la main. Réponds sans rouvrir les corrections.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="c6_1" data-melange="1">
   <legend>« Le voyant du bloc est allumé » : qu'est-ce que c'est ?</legend>
@@ -3294,7 +3368,7 @@ body.ms details.epingle{display:none!important}
 </section>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne">1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
   <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
   <p class="reprise-num"><b>1.</b> Tu as remplacé le fusible en cause. L'écran se rallume.</p>
   <fieldset class="qcm-groupe" id="rp4_1">
