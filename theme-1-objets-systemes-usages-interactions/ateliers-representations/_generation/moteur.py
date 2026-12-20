@@ -503,7 +503,7 @@ def niveau_aria(balise, niveau):
 def suffixer_ids(html, suffixe):
     """Une copie d'un morceau de page dont chaque `id` (et chaque renvoi à lui : `url(#…)`, `href="#…"`,
     `aria-labelledby`, `aria-describedby`, `for`) porte un suffixe — deux schémas identiques dans la page ne partagent
-    alors ni leurs flèches (`<marker>`), ni leurs titres."""
+    alors ni leurs flèches (leurs marqueurs SVG), ni leurs titres."""
     ids = set(re.findall(r'\bid="([^"]+)"', html))
     if not ids:
         return html

@@ -30,7 +30,7 @@ def t(nom, ok, detail=""):
 
 
 # ── la copie ne partage aucun identifiant avec l'original ────────────────────────────────────────────────────────
-svg = ('<svg aria-labelledby="t1 d1"><title id="t1">T</title><desc id="d1">D</desc><defs><marker id="m"/></defs>'
+svg = ('<svg aria-labelledby="t1 d1"><title id="t1">T</title><desc id="d1">D</desc><defs><marker id="m" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8"/></defs>'
        '<path marker-end="url(#m)"/><use href="#m"/><a href="#ailleurs">x</a></svg><label for="c">c</label>')
 s = M.suffixer_ids(svg, "-ep")
 t("suffixer_ids : chaque id et chaque renvoi à lui prennent le suffixe",

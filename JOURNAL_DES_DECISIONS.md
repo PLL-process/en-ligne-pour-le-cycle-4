@@ -46188,3 +46188,31 @@ Décisions prises sur la carte blanche du 05/12/2026 :
 **Vérifié** : `tests_4e_C4.1-C4.9.mjs` 75/75, `tests_regle_311_4e_C4.1.mjs` 34/34, `tests_jardin_3d.py` 29/29,
 `controle_page_ouverte.mjs`, `eleve_qui_ne_lit_pas.py` (0 validée), `controle_liens.py` ; l'abaque rendu et regardé.
 **Touché (n°302)** : thème 2 (4e_C4.1), ce journal.
+
+## 2026-12-20 — Révision pointilleuse des trois thèmes : tous les contrôles du dépôt rejoués, dix défauts corrigés (Claude, branche `fable/revision-pointilleuse-20-12`)
+
+Pascal, 16 h 01 : « Refais une révision pointilleuse des trois thèmes : séquences et TP », puis 16 h 04 : « Si tu vois
+des améliorations didactiques ou autres. Tu as carte blanche. » Les 75 contrôles Python de `_outils/` et sept contrôles
+Chromium (squelette, page ouverte, verrous, contexte sous les yeux, code coloré, indices des QCM, clôture), plus
+`eleve_qui_ne_lit_pas.py --tout` (76 pages, 0 validée) ont été rejoués sur `main`. Dix refus, tous traités :
+- **Bonus** : le contrôle B1 accusait le Book Train (4e_C4.1) d'un Bonus sans corrigé ; le corrigé y est, dans un
+  `<div class="bloc-bonus">` rangé après la dernière `<section>` — le contrôle lisait la section d'avant. Corrigé dans
+  `controle_bonus_corrige.py` (27/27 au banc).
+- **Banques de QCM** : cinq lignes « Banque » (Pékin 3e, capteur de confort 3e, jardin conception 4e, bac du jardin 4e,
+  mini-projet 5e) annonçaient une question illustrée de moins que leur QCM ; et trois manifestes (Pékin, algorigrammes
+  3e, jardin programmé 4e) un nombre faux. Remis à leur compte ; le générateur du QCM de Pékin dit 8.
+- **Porte et clôture** : l'atelier de Toulouse (3e_C6.2, « Le schéma à l'épreuve ») ne s'ouvrait depuis aucune
+  séquence et ne se fermait pas (n°366, n°4). La séquence 3e_C6.2 le relie dans « Prêt·e à t'entraîner » ; l'atelier
+  gagne un Bonus « le cas limite » (deux questions à boutons radio, une phrase, corrigé complet) et le renvoi au QCM.
+- **Sigles** : USB (3e_C4.8), DHCP et DNS (QCM d'adressage IP 4e), DNB (atelier de Toulouse) expliqués en clair.
+- **Pointes de flèche** : huit marqueurs de sept pages passés en `markerUnits="userSpaceOnUse"`, à la même taille à
+  l'écran (largeur × épaisseur du trait) ; deux faux positifs du contrôle (une docstring, un banc) réécrits.
+- **Lexique 4e_C4.7** régénéré (« de 0 à ~20 ms ») ; **hors-ligne** : `fichiers.json` reposé (`poser.py --tout`).
+- **Lu en passant** : l'atelier des coupes de composants (5e_C4.1) disait « Sur ton cahier » ; il dit « Sur une feuille
+  de brouillon » (les élèves de Pascal n'ont pas de cahier).
+**Vérifié** : chacun des dix contrôles refusés sort maintenant à 0 ; bancs 3e_C6.2 (27/27, 34/34), `banc_effacement.mjs`
+sur Toulouse, `tests_epingle.py` 17/17 ; Bonus de Toulouse regardé à 390 px. **Non exécuté** : les bancs des autres
+pages dont seul un marqueur a changé (rendu identique par construction). **Touché (n°302)** : thème 1 (Pékin, Shenzhen
+5e, moteur des ateliers), thème 2 (3e_C4.1, 3e_C4.8, 4e_C4.7, 5e_C4.1, 3e_C6.2, 4e_C6.1), thème 3 (3e_C7.1, 4e_C7.1,
+4e_C7.3, 5e_C7.1, 4e_C9.1), `_outils/controle_bonus_corrige.py`, `_ressources-communes/` (démo des étiquettes,
+hors-ligne), ce journal.

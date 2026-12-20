@@ -61,9 +61,15 @@ def bonus_etendue(s):
     « 🎁 Bonus (facultatif…) » — jamais un aparté du professeur, jamais un titre repris dans un <summary>"""
     for t in TITRE.finditer(s):
         k = s.rfind("<section", 0, t.start())
+        balise = "section"
+        # Un Bonus peut tenir dans un <div class="bloc-bonus"> rangé APRÈS la dernière <section> (Book Train,
+        # 4e_C4.1) : la <section> d'avant est alors déjà fermée, et le corrigé ne s'y trouvait pas (faux B1, 20/12/2026).
+        d = s.rfind('<div class="bloc-bonus"', 0, t.start())
+        if d > k:
+            k, balise = d, "div"
         if k < 0 or s[k:t.start()].count("<details") > s[k:t.start()].count("</details"):
             continue
-        fin = fin_bloc(s, k, "section")
+        fin = fin_bloc(s, k, balise)
         if fin > 0:
             return t.end(), fin
     return None
