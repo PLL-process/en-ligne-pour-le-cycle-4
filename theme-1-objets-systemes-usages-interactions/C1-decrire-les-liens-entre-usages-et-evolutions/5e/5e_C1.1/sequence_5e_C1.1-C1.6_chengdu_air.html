@@ -3447,7 +3447,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
            et s'arrête sur l'image complète (n°175, n°176) ; sous « mouvement réduit », seule cette image est montrée.
            Aucun son, aucun réseau (n°305) ; rien n'est demandé au serveur avant l'étape. -->
       <figure class="tpa-3d" id="tpa3d" hidden>
-        <video id="tpa3dFilm" muted playsinline preload="none" width="960" height="676" data-loupe="non"></video>
+        <video id="tpa3dFilm" muted controls playsinline preload="none" width="960" height="676" data-loupe="non"></video>
       </figure>
       <!-- trois_appareils_3d : fin -->
       <div class="tpa-final" id="tpaFinal" hidden>
@@ -3505,6 +3505,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <div class="tpa-outils">
       <button type="button" class="btn small ghost" id="tpaLentille" aria-pressed="false" hidden>🧽 Salir la lentille</button>
       <button type="button" class="btn small ghost" id="tpa3dBouton" aria-pressed="true" hidden>✏️ Voir le schéma</button>
+      <button type="button" class="btn small ghost" id="tpa3dSon" hidden>🔊 Revoir le film avec le son</button>
     </div>
     <div class="tpa-3d-legende" id="tpa3dLegende" hidden>
       <ol class="tpa-3d-liste" id="tpa3dListe" role="list"></ol>
@@ -5403,23 +5404,27 @@ majEssentiel(); majProgress(); majHyp();
   // « l » : la légende des pastilles numérotées du film, avec les mots du schéma ; « n » : ce que le modèle simplifie ;
   // « d » : la description du film pour un lecteur d'écran.
   var TROIS_D = {
-    2: {f: "p1_lumiere", mp4: "Films/trois-principes_p1_lumiere.mp4", webm: "Films/trois-principes_p1_lumiere.webm",
+    2: {f: "p1_lumiere", mp4: "Films/trois-principes_p1_lumiere_narre.mp4", webm: "Films/trois-principes_p1_lumiere_narre.webm",
         affiche: "Images/trois-principes_p1_lumiere_3d.jpg",
         l: ["la lampe", "le faisceau de lumière", "l'air et ses grains de poussière", "le capteur de lumière"],
         n: "les grains sont grossis. En vrai, ils sont trop petits pour être vus.",
-        d: "Film en 3D, sans son. Un boîtier blanc est fixé à un poteau ; l'air y entre par le haut avec ses grains de poussière. La façade devient transparente : à l'intérieur, une lampe envoie un faisceau de lumière ; les grains qui traversent le faisceau brillent ; un capteur est posé sur le côté, sous le faisceau."},
-    5: {f: "p2_pesee", mp4: "Films/trois-principes_p2_pesee.mp4", webm: "Films/trois-principes_p2_pesee.webm",
+        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un boîtier blanc est fixé à un poteau ; l'air y entre par le haut avec ses grains de poussière. La façade devient transparente : à l'intérieur, une lampe envoie un faisceau de lumière ; les grains qui traversent le faisceau brillent ; un capteur est posé sur le côté, sous le faisceau."},
+    5: {f: "p2_pesee", mp4: "Films/trois-principes_p2_pesee_narre.mp4", webm: "Films/trois-principes_p2_pesee_narre.webm",
         affiche: "Images/trois-principes_p2_pesee_3d.jpg",
         l: ["l'air aspiré, avec ses grains", "le filtre", "la pompe"],
         n: "les grains sont grossis, et les 24 heures passent en quelques secondes.",
-        d: "Film en 3D, sans son. Un tuyau transparent posé sur un socle ; au bout, une pompe dont l'hélice tourne. L'air entre par l'autre bout avec ses grains de poussière ; les grains s'arrêtent sur un filtre rond placé en travers du tuyau, qui se couvre peu à peu."},
-    8: {f: "p3_rayonnement", mp4: "Films/trois-principes_p3_rayonnement.mp4", webm: "Films/trois-principes_p3_rayonnement.webm",
+        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Un tuyau transparent posé sur un socle ; au bout, une pompe dont l'hélice tourne. L'air entre par l'autre bout avec ses grains de poussière ; les grains s'arrêtent sur un filtre rond placé en travers du tuyau, qui se couvre peu à peu."},
+    8: {f: "p3_rayonnement", mp4: "Films/trois-principes_p3_rayonnement_narre.mp4", webm: "Films/trois-principes_p3_rayonnement_narre.webm",
         affiche: "Images/trois-principes_p3_rayonnement_3d.jpg",
         l: ["la source scellée", "la bande de papier filtre", "le dépôt de poussière", "le compteur"],
         n: "le rayonnement est invisible. Ici, il est dessiné en points violets.",
-        d: "Film en 3D, sans son. Une bande de papier filtre est tendue entre deux rouleaux. Au-dessus, une source dans sa capsule envoie un rayonnement, dessiné en points violets, vers un compteur placé sous la bande. Un tuyau dépose de la poussière sur la bande : la tache grandit, et de moins en moins de points la traversent."}
+        d: "Film en 3D, de 17 secondes, qui parle : il se joue sans le son sous la voix de l’étape, « Revoir le film avec le son » donne sa voix. Une bande de papier filtre est tendue entre deux rouleaux. Au-dessus, une source dans sa capsule envoie un rayonnement, dessiné en points violets, vers un compteur placé sous la bande. Un tuyau dépose de la poussière sur la bande : la tache grandit, et de moins en moins de points la traversent."}
   };
-  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton");
+  var vue3d = $t("tpa3d"), film = $t("tpa3dFilm"), b3d = $t("tpa3dBouton"), bSon = $t("tpa3dSon");
+  /* Chantier « animations uniformes » (20/12/2026) : chaque film parle (`_narre`, sous-titres écrits ici). À l'étape,
+     il se joue muet sous la voix de l'étape ; « 🔊 Revoir le film avec le son » arrête la voix de l'étape et relance le
+     film avec la sienne (une seule voix à la fois : décision 2 du suivi du chantier). */
+  var PISTES = {"p1_lumiere": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNi4yMDcKVW4gYm/DrnRpZXIgZXN0IGZpeMOpIMOgIHVuIHBvdGVhdSA7IGwnYWlyIHkgZW50cmUgcGFyIGxlIGhhdXQsIGF2ZWMgc2VzIGdyYWlucyBkZSBwb3Vzc2nDqHJlLgoKMDA6MDA6MDYuNzAwIC0tPiAwMDowMDoxMC4zMzIKw4AgbCdpbnTDqXJpZXVyLCB1bmUgbGFtcGUgZW52b2llIHVuIGZhaXNjZWF1IGRlIGx1bWnDqHJlLgoKMDA6MDA6MTAuODAwIC0tPiAwMDowMDoxNS4zNTAKTGVzIGdyYWlucyBxdWkgdHJhdmVyc2VudCBsZSBmYWlzY2VhdSBicmlsbGVudCwgZXQgbGUgY2FwdGV1ciByZcOnb2l0IGNldHRlIGx1bWnDqHJlLgo=\" srclang=\"fr\" label=\"Français\">", "p2_pesee": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC44ODEKTCdhaXIgZW50cmUgZGFucyBsZSB0dXlhdSBhdmVjIHNlcyBncmFpbnMgZGUgcG91c3Npw6hyZSA6IGxhIHBvbXBlIGwnYXNwaXJlLgoKMDA6MDA6MDUuNDAwIC0tPiAwMDowMDowOS4zNjUKTGVzIGdyYWlucyBzJ2FycsOqdGVudCBzdXIgbGUgZmlsdHJlIHJvbmQsIHBsYWPDqSBlbiB0cmF2ZXJzIGR1IHR1eWF1LgoKMDA6MDA6MDkuOTAwIC0tPiAwMDowMDoxMi44OTYKTGUgZmlsdHJlIHNlIGNvdXZyZSBwZXUgw6AgcGV1IGRlIHBvdXNzacOocmUuCg==\" srclang=\"fr\" label=\"Français\">", "p3_rayonnement": "<track kind=\"captions\" src=\"data:text/vtt;charset=utf-8;base64,V0VCVlRUCktpbmQ6IGNhcHRpb25zCkxhbmd1YWdlOiBmcgoKMDA6MDA6MDAuMzAwIC0tPiAwMDowMDowNC40MzMKVW5lIGJhbmRlIGRlIHBhcGllciBmaWx0cmUgZXN0IHRlbmR1ZSBlbnRyZSBkZXV4IHJvdWxlYXV4LgoKMDA6MDA6MDQuOTAwIC0tPiAwMDowMDowOS43MTMKTGEgc291cmNlIGVudm9pZSB1biByYXlvbm5lbWVudCwgZGVzc2luw6kgZW4gcG9pbnRzIHZpb2xldHMsIHZlcnMgbGUgY29tcHRldXIuCgowMDowMDoxMC4yMDAgLS0+IDAwOjAwOjE0LjQ2OQpMYSBwb3Vzc2nDqHJlIHNlIGTDqXBvc2Ugc3VyIGxhIGJhbmRlIDogZGUgbW9pbnMgZW4gbW9pbnMgZGUgcG9pbnRzIGxhIHRyYXZlcnNlbnQuCg==\" srclang=\"fr\" label=\"Français\">"};
   var legende3d = $t("tpa3dLegende"), liste3d = $t("tpa3dListe"), note3d = $t("tpa3dNote");
   var en3d = false, pose3d = "";
   function jouer3d(){
@@ -5437,11 +5442,13 @@ majEssentiel(); majProgress(); majHyp();
       b3d.setAttribute("aria-pressed", String(en3d));
       b3d.textContent = en3d ? "✏️ Voir le schéma" : "🎥 Voir l'appareil en 3D";
     }
+    bSon.hidden = !en3d;
     if (!en3d) { film.pause(); return; }
+    film.muted = true;
     if (pose3d !== a.f) {
       pose3d = a.f;
       film.poster = a.affiche;
-      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">';
+      film.innerHTML = '<source src="' + a.mp4 + '" type="video/mp4"><source src="' + a.webm + '" type="video/webm">' + (PISTES[a.f] || "");
       film.setAttribute("aria-label", a.d);
       liste3d.innerHTML = a.l.map(function(x){ return "<li>" + x + "</li>"; }).join("");
       note3d.textContent = a.n;
@@ -5450,6 +5457,13 @@ majEssentiel(); majProgress(); majHyp();
     if (jouer) jouer3d();
   }
   b3d.addEventListener("click", function(){ if (lpp) lpp.arreter(); montrer3d(!en3d, true); });
+  bSon.addEventListener("click", function(){
+    if (lpp) lpp.arreter();
+    film.muted = false;
+    try { film.currentTime = 0; } catch (e) {}
+    var essai = film.play(); if (essai && essai.catch) essai.catch(function(){});
+  });
+  film.addEventListener("volumechange", function(){ if (!film.muted && lpp) lpp.arreter(); });   // le son ouvert par les commandes
   film.addEventListener("click", jouer3d);               // toucher le film le rejoue
   var chapitres = bloc.querySelectorAll("[data-aller]");
 
