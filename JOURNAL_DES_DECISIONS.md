@@ -46137,6 +46137,25 @@ inventer un critère que la séquence ne porte pas.
 **Non exécuté** : revue d'écran des fiches (fichiers Markdown, non lus par l'élève).
 **Touché (n°302)** : thème 2 (17 fiches pédagogiques, 3e_C4.1, 5e_C4.1), `_outils/report_lsu.py`, ce journal.
 
+## 2026-12-20 — Les quatre gestes de Packet Tracer en film narré (Claude, branche `fable/theme-2/film-gestes-pt`)
+
+Suite de l'audit du Thème 2 (décision 2) : Pascal, 14 h 14 — « Fais-le avec une autre voix que la mienne ». Un film de
+40 s, sur de **vraies captures** de Packet Tracer 8.2.0 prises sur son poste (n°389) : menu File et New, Save As…, le
+nom du fichier et Enregistrer, Save (Ctrl+S), le fichier .pkt dans la barre de titre. Voix Piper SIWIS (n°387),
+sous-titres, cadres jaunes sur ce qu'il faut regarder. Posé, replié, sous la liste des quatre gestes de 5e_C4.7,
+4e_C4.7 et 3e_C4.8 (un seul film, rangé dans 5e_C4.7).
+**Défaut trouvé en chemin** : les trois encarts disaient « Fichier → Nouveau » et « Fichier → Enregistrer sous… »,
+mais Packet Tracer 8.2.0 s'affiche en anglais (« File → New », « File → Save As… »). Les deux mots sont maintenant écrits.
+Le fichier d'essai `5E-RESEAU-PRENOM-NOM.pkt` est resté dans `blender-essais` sur le poste de Pascal.
+Décision prise sur la carte blanche du 05/12/2026 : des images fixes plutôt qu'un zoom lent (382 Ko au lieu de 914).
+**Audit Thème 3, remarque « prise en main d'Onshape »** : ♻️ déjà là — le TP du dé (atelier-cao, palier 1 « Ranger avant
+de commencer ») fait se connecter, créer et nommer le document, avec captures ; le cube d'orientation est au palier 3.
+Ma réponse de 14 h 12 l'avait dit absent : j'avais lu la page-pointeur de 5e_C7.6, pas le TP. Rien n'a été ajouté.
+**Vérifié** : bancs 5e_C4.7 (25/25, 34/34), 4e_C4.7 (28/28, 34/34), 3e_C4.8 (5/5, 34/34) ; `controle_gestes_outil.py`,
+`controle_page_ouverte.mjs` (3 pages, 0 en panne), `controle_liens.py`, `audit_animations_son.py` (61 films, 0 à voiser) ;
+lecture du film dans Chromium depuis 4e_C4.7 (40,2 s, sous-titres affichés) ; planches et capture à 390 px regardées.
+**Non exécuté** : écoute des prises (à faire par Pascal). **Touché (n°302)** : thème 2 (5e_C4.7, 4e_C4.7, 3e_C4.8), ce journal.
+
 ## 2026-12-20 — 4e_C6.2 : un critère de réussite par activité (Claude, branche `fable/theme-2/criteres-4e-c6-2`)
 
 Suite de l'audit du Thème 2 (décision 3, « oui » de Pascal à 14 h 14). La séquence du jardin à arrosage automatique
