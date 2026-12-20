@@ -45938,3 +45938,14 @@ quatre prises sont « validées à l'oreille par Pascal le 20/12/2026 ».
 `controle_liens.py`, `audit_animations_son.py`, `controle_mode_mission.py` verts ; à 390 px en toucher, les 13 numéros
 du film 2D donnent leur nom, capture regardée. **Non exécuté** : l'écoute du mélange final (mêmes prises qu'en 3D).
 **Touché (n°302)** : thème 2 (5e_C4.1) ; `_outils/film_reperes/reperes.json` ; ce journal.
+
+## 2026-12-20 — Chantier : uniformiser toutes les animations des séquences (Claude, branche `fable/animations-uniformes-plan`)
+
+Pascal, 9 h 44 : « Puis uniformiser toutes les animations des séquences » ; précisé au questionnaire : même rythme et
+voix, même esthétique 2D, tout refaire en Manim ; films vidéo, animations pas à pas et objets 3D. Le plan, le patron
+commun et les vagues sont dans `docs/chantiers/SUIVI_ANIMATIONS_UNIFORMES.md`. Quatre décisions prises sur la carte
+blanche du 05/12/2026, défaisables : (1) les films « document d'observation » des trois freins reçoivent une voix qui
+dit où regarder sans nommer la réponse (n°177 tenue) ; (2) sous une étape déjà parlée, la voix du film remplace celle
+de l'étape pendant le film ; (3) « refaire en Manim » un objet 3D = un film 2D narré « pièce par pièce » à côté de la
+vue qu'on tourne, qui reste ; (4) l'esthétique commune des animations pas à pas passe d'abord par la feuille commune du
+lecteur. **Touché (n°302)** : `docs/chantiers/` ; ce journal.
