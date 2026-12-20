@@ -46379,7 +46379,7 @@ régénérées : elles gardent leurs voix et reçoivent les textes de #1325.
 
 **Exécuté** : `generer_les_quatre_pages.py` deux fois (la seconde ne change rien : rejouable) ; `voix_consignes/poser.py
 --verifier` sur les quatre pages (0 à mettre à jour, 34 boutons) ; `controle_mode_mission.py` ✅ ; `controle_voix_consignes.py`
-sur le lot ; `tests_3e_C9.2-C8.3.mjs` 173/173, `tests_regle_311_3e_C9.2.mjs` 34/34, `tests_pont_en_h.mjs` 37/37 ;
+sur le site (576 consignes sur 576 avec leur bouton) ; `tests_3e_C9.2-C8.3.mjs` 173/173, `tests_regle_311_3e_C9.2.mjs` 34/34, `tests_pont_en_h.mjs` 37/37 ;
 `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
 
 **Non exécuté** : le banc Docker (poste enseignant) ; `rapport_audit.py --generateurs` en entier (la dérive de ces quatre
