@@ -188,6 +188,10 @@ Répartition des bonnes réponses (n°137) :
   lexique) vaut la taille réelle de la banque (n°261, 31/08/2026).
 - `python3 _outils/controle_echantillonnage.py` — codes évaluables (≥ 5 questions) ou seulement
   mobilisés (n°202). N'interdit rien.
+- `python3 _outils/controle_propositions_jumelles.py` — mesure en essai (veille du 20/12/2026) : deux propositions
+  d'une même question ne disent pas la même chose (J1 identiques, J2 ⚠ à un mot près, J3 ⚠ même énoncé deux
+  fois) — l'élève éliminerait les deux sans rien savoir ; un double se remplace par un leurre qui porte une autre
+  idée fausse.
 - `python3 _outils/controle_longueurs.py` — bonnes réponses détachées par leur longueur (n°144,
   n°198) ; banque signalée au-delà de 15 %. Et la **place par longueur** (15/11/2026, mesure) : la bonne réponse
   strictement la plus longue, la plus courte, ou au milieu — cible 15 / 15 / 70 ; ⚠ au-delà de 40 % de « la plus

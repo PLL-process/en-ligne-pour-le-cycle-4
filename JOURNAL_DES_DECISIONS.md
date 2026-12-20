@@ -46276,3 +46276,53 @@ passent ; le seul refus, 5e_C6.1 séance 2, est antérieur et identique sur l'an
 Pascal ne voyait aucune image de 5e_C4.7 à 17 h 16 : mesuré dans son Chrome, la page a mis 52 s à arriver et une image
 de 9 Ko n'arrivait pas en 8 s — son réseau, pas le site (les 12 images sont publiées à la bonne adresse).
 **Touché (n°302)** : ce journal.
+
+## 20/12/2026 — Veille : deux propositions d'une même question ne disent pas la même chose (transversal : `_outils/`, `.claude/skills/`, `SKILLS_AUDIT.md`)
+
+Veille de l'audit hebdomadaire du dimanche (17 h 35, Martinique ; voir l'entrée « Audit hebdomadaire » du même jour),
+deux jours après celle du 18/12, sous le mandat de Pascal du 05/12/2026 : « installe automatiquement ce qui se doit et ce
+qui sera nécessaire à l'avenir ». Sept requêtes, neuf dépôts clonés en lecture seule, aucun code tiers exécuté ; le
+registre `SKILLS_AUDIT.md` porte les verdicts (et le rapport d'audit du jour, section « Veille »). **Une idée installée,
+réécrite de zéro, aucune page élève touchée** :
+
+1. **Deux propositions d'une même question ne disent pas la même chose** (`_outils/controle_propositions_jumelles.py`,
+   banc `tests_controle_propositions_jumelles.py` : 13 cas verts). Idée du cadre ReQUESTA (article arXiv de 2025 sur la
+   fabrication de QCM à plusieurs niveaux de lecture), vu par le skill `cognitively-diverse-multiple-choice-question` de
+   `ndpvt-web/arxiv-claude-skills` (651 skills engendrés par script à partir de résumés d'articles, licence non déclarée :
+   l'idée seule est reprise, elle est celle de l'article). Son évaluateur renvoie au générateur l'« effondrement des
+   distracteurs » : deux mauvaises réponses qui disent la même chose avec d'autres mots — l'élève les élimine ensemble
+   sans rien savoir, et la question n'a plus que deux propositions réelles. Le dépôt mesurait la longueur
+   (`controle_longueurs.py`), les mots (`controle_indices_qcm.mjs`), la place (`mesures_qcm.mjs`,
+   `controle_ordre_propositions.py`), la suite des clés (`controle_cle_reponses.py`) ; aucun contrôle ne comparait les
+   propositions ENTRE ELLES. Sur chaque banque `const QUESTIONS` : J1 ✘ deux propositions identiques une fois normalisées
+   (casse, accents, balises, élisions, ponctuation finale — **les symboles d'un code restent** : « humidité < 30 % » et
+   « humidité > 30 % », « def arroser(): » et « def: arroser() » sont deux propositions, ce que la première version
+   de l'outil prenait pour des doubles) ; J2 ⚠ deux propositions de quatre mots ou plus qui ne diffèrent que par un mot,
+   sauf un couple contraire (oui/non, avec/sans…) ou une valeur (« 20 Ah / 40 Ah ») ; J3 ⚠ deux questions au même
+   énoncé. Mesure, sortie 0 ; `--strict` refuse J1. **Décision prise sur la carte blanche du 05/12/2026** : J2 reste un
+   ⚠ à lire, jamais un refus — « topologie en ligne / en étoile », « capteur de luminosité / de mouvement » sont des
+   choix réels à un mot près, et c'est la forme qu'on veut (`propositions-sans-indice` : des leurres de même registre).
+   **Mesuré** : 76 banques, 2 301 questions, **J1 0, J2 32 dans 16 pages, J3 0** — rien à corriger aujourd'hui ; l'outil
+   garde la porte pour les banques à venir. Il entre dans la liste de `rapport_audit.py` (sortie 0, dernière ligne =
+   bilan), dans la table de `controle-qualite-lot`, et dans les listes d'outils de `qcm-html-accessible` et
+   `propositions-sans-indice`.
+
+**Refusés** (voir le registre) : `cat-tj/visual-explainer` (MIT ; explainers pour développeurs, Google Fonts, images par
+Gemini, publication Vercel), `f-labs-io/agent-html-skills` (MIT ; un serveur local de bouclage injecté dans chaque page ;
+sa règle du texte qui déborde est `controle_schemas.mjs`), `jamesrochabrun/skills` (MIT ; `math-teacher` gamifié, points
+et classements), `whawkinsiv/claude-code-skills` (MIT ; marketing), `vishalsachdev/claude-skills` (MIT ; port du
+`quiz-generator` de `dmccreary`, déjà jugé) ; sans licence : `SecKatie/kmtools` (`piper` en anglais, voix téléchargées
+depuis Hugging Face — SIWIS est déjà la voix, vitesse et silences réglés dans `voix_consignes/generer.py`),
+`dbosk/claude-skills` (Canvas), `Human-Codex/skills` (copie des skills d'Anthropic) ; non clonable : `pauljbernard/content`.
+Rien de nouveau qui touche Filius, Packet Tracer, Vittascience, Arduino ou Python au collège.
+
+**Vérifié** : le banc (13 cas verts) ; l'outil joué sur tout le dépôt (chiffres ci-dessus), sortie 0 ;
+`python3 -m py_compile` sur `rapport_audit.py` et l'outil ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier`
+à 0 ; réservation posée sur `relais`.
+
+**Non exécuté** : aucun script des neuf dépôts ; aucune page élève modifiée, aucune régénération ; `rapport_audit.py` en
+entier sur cette branche (il tourne sur `main` pour le rapport du jour, dans la même session).
+
+**Touché (n°302)** : `_outils/controle_propositions_jumelles.py` et son banc (neufs), `_outils/rapport_audit.py` (une
+ligne), `.claude/skills/controle-qualite-lot/SKILL.md`, `.claude/skills/qcm-html-accessible/SKILL.md`,
+`.claude/skills/propositions-sans-indice/SKILL.md`, `SKILLS_AUDIT.md`, ce journal.
