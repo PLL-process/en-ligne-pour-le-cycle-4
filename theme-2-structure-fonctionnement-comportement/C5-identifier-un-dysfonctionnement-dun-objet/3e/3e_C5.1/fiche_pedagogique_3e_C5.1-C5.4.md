@@ -82,7 +82,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 |---|---|---|---|---|
 | 3e_C5.1 | Act. 1 ; Act. 2 | 4 déductions ; Classement 1-2-3 ; 3 parcours | Act. 1 : 7 réponses justes sur 7. ; Act. 2 : 3 parcours justes et une justification qui mentionne la rapidité du test LED ET la règle « une modification à la fois ». | q1, q2, q3, q4, q8, q5, q6, q7 |
 | 3e_C5.2 | Act. 3 ; Act. 3d | Ordre 1→5 ; Complétion + application ; Vrai/faux | Act. 3 : 9 réponses justes + un protocole rédigé comportant observation, test ordonné et vérification finale. Au moins 8 réponses justes sur 9 suffisent à valider. ; Act. 3d : 9 réponses justes + un protocole rédigé comportant observation, test ordonné et vérification finale. Au moins 8 réponses justes sur 9 suffisent à valider. | q9, q10, q13, q15, q16, q11, q12, q14 |
-| 3e_C5.3 | Act. 4 | 2 diagnostics justes ; Sélection justifiée ; Expérience vécue | Act. 4 : les 2 pannes résolues au simulateur (bon diagnostic + retest réussi) et les 2 questions justes. | q17, q18, q19, q20, q21, q22, q23, q24 |
+| 3e_C5.3 | Act. 4 | 2 diagnostics justes ; Sélection justifiée ; Expérience vécue | Act. 4 : les 2 pannes résolues au simulateur (bon diagnostic justifié par les mesures + retest déclenché par l’élève pour chaque panne) et les 2 questions justes. | q17, q18, q19, q20, q21, q22, q23, q24 |
 | 3e_C5.4 | Act. 5 ; Act. 5a ; Act. 5b ; Act. 5c | 4 cotes relevées ; 3 choix contextualisés ; 1 choix justifié | Act. 5 : 4 cotes exactes, 3 procédés bien choisis, le bon matériau. ; Act. 5 : 5/5 et une décision réellement argumentée (au moins deux critères pesés). ; Act. 5a : 4 cotes exactes, 3 procédés bien choisis, le bon matériau. | q25, q26, q27, q28, q29, q30, q31, q32 |
 
 <!-- report-lsu : fin -->

@@ -8,12 +8,10 @@
  *
  * CE QUE CETTE SUITE ÉPROUVE EN PROPRE
  * ------------------------------------
- * Le simulateur de dépannage de ce lot est le plus exigeant du dépôt : il ne
- * demande pas seulement de faire un geste, il fait **payer le mauvais**. Une
- * pièce saine remplacée est refusée (« cet élément était sain ») ET incrémente
- * le compteur de mesures — une réparation inutile coûte cher. La suite se
- * trompe donc exprès, vérifie le refus ET le coût, puis répare les deux pannes
- * successives, dont la seconde s'active toute seule.
+ * La suite mesure dans l’ordre et tente de remplacer une pièce saine : ce
+ * geste est refusé et ne compte pas comme mesure. Un remplacement correct ne
+ * valide rien tant que le retest n’a pas été déclenché. La seconde panne
+ * n’est proposée qu’après un retest réussi.
  *
  * CE QU'ELLE NE RECOPIE PAS
  * -------------------------
@@ -253,35 +251,35 @@ ok(`12 · remplacer une pièce saine (« ${saine} ») est refusé : « cet élé
    /était sain/.test(await p.textContent('#simVerdict'))
    && (await p.evaluate(() => window.__sim.resolues.length)) === 0,
    (await p.textContent('#simVerdict')).slice(0, 70));
-ok(`13 · et la réparation inutile COÛTE : le compteur passe de ${points.length} à `
-   + `${await p.textContent('#simNbMesures')}`,
-   Number(await p.textContent('#simNbMesures')) === points.length + 1,
+ok('13 · le compteur compte uniquement les mesures réellement effectuées',
+   Number(await p.textContent('#simNbMesures')) === points.length,
    await p.textContent('#simNbMesures'));
 
 await p.selectOption('#simDiag', SIM[0].coupable);
 await p.click('#btnRemplacer'); await p.waitForTimeout(80);
-ok(`14 · la bonne pièce (« ${SIM[0].coupable} ») réparée → la panne ${SIM[1].nom} s'active seule`,
-   /NOUVELLE panne/.test(await p.textContent('#simVerdict'))
-   && (await p.textContent('#simPanneNum')).includes(SIM[1].nom)
-   && (await p.evaluate(() => window.__sim.resolues.length)) === 1,
-   (await p.textContent('#simVerdict')).slice(0, 60));
+ok('14a · le remplacement ne valide pas avant le retest',
+   (await p.evaluate(() => window.__sim.phase)) === 'retest'
+   && (await p.evaluate(() => window.__sim.resolues.length)) === 0);
+await valider(4);
+ok('14a bis · les réponses justes ne valident pas sans retest', !await valide(4));
+await p.click('#btnTestSirene'); await p.waitForTimeout(80);
+ok('14b · seul le retest réussi active la deuxième panne',
+   (await p.textContent('#simPanneNum')).includes(SIM[1].nom)
+   && (await p.evaluate(() => window.__sim.resolues.length)) === 1);
 
-/* Panne 2 : deux mesures suffisent, et la page le dit dans ses propres relevés. */
+await p.click('#btnTestSirene');
 const anormal = points.find(t => /ANORMAL/.test(SIM[1].mesures[t]));
 const assez = points.slice(0, points.indexOf(anormal) + 1);
 for (const t of assez) { await p.click(`[data-mesure="${t}"]`); await p.waitForTimeout(45); }
 await p.selectOption('#simDiag', SIM[1].coupable);
 await p.click('#btnRemplacer'); await p.waitForTimeout(80);
-ok(`15 · panne ${SIM[1].nom} localisée en ${assez.length} mesures (${assez.join('→')}, `
-   + `premier relevé anormal) et réparée`,
-   /2 pannes sont résolues/.test(await p.textContent('#simVerdict'))
-   && (await p.evaluate(() => window.__sim.resolues.length)) === 2,
-   (await p.textContent('#simVerdict')).slice(0, 60));
-
+ok('15 · deuxième panne localisée en deux mesures, en attente du retest',
+   assez.length === 2 && (await p.evaluate(() => window.__sim.phase)) === 'retest'
+   && (await p.evaluate(() => window.__sim.resolues.length)) === 1);
 await p.click('#btnTestSirene'); await p.waitForTimeout(80);
-ok('16 · le retest final déclare la sirène opérationnelle',
-   /SIRÈNE OPÉRATIONNELLE/.test(await p.textContent('#simEtatSirene')),
-   (await p.textContent('#simEtatSirene')).slice(0, 60));
+ok('16 · le deuxième retest valide les deux pannes',
+   /sonne/.test(await p.textContent('#simEtatSirene'))
+   && (await p.evaluate(() => window.__sim.resolues.length)) === 2);
 
 await valider(4);
 ok('17 · activité 4 validée 2 / 2 une fois les deux pannes réellement résolues',
