@@ -227,3 +227,13 @@ programmes n'ont **pas** été joués au simulateur de Vittascience ni téléver
 **Écarts dits à l'élève dans la page, pas corrigés dans l'image.** Le palier 3 montre des voyants **fixes** : la
 pulsation est celle du programme de référence (captures `C_5` à `C_7`). Au palier 4, le bloc du buzzer **sort des
 quatre modes** : la légende le dit, les captures de `mode_vert` et `mode_rouge` sont celles du palier 3.
+
+## 21/12/2026 — Mini-labo de lecture de l’algorigramme
+
+L’algorigramme interactif (SVG incorporé) et l’écran de station sont des créations
+originales du lot. Aucun fond, film ni son tiers n’est chargé par le mini-labo ;
+l’état du buzzer est indiqué visuellement et en texte, sans diffusion sonore.
+
+Consigne `voix/c1f136e78a2.ogg` et `.mp3` : synthèse Piper, voix
+`fr_FR-siwis-medium` (corpus [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353),
+CC BY 4.0). La prise est produite, à écouter ; la lecture ne démarre que sur demande.

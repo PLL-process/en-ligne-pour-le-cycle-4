@@ -3731,6 +3731,133 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   });
 })();
 </script>
+<section class="card" id="mini-labo-algorigramme" data-cas="dans-la-question">
+  <link rel="stylesheet" href="station_mini_labo.css">
+  <h3>🧪 Mini-labo facultatif — Fais tourner ton algorigramme</h3>
+  <details data-lab-panel>
+    <summary>Ouvrir le banc d’essai de l’algorigramme</summary>
+    <p class="consigne lab-intro"><button type="button" class="voix-consigne" data-voix="voix/c1f136e78a2" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><strong>200 km/h dans la cour.</strong> Le programme teste 63 km/h en premier. Tu es devant l’écran de la station : quel niveau va-t-il afficher ? Fais ton pari, puis suis les flèches.</p>
+    <div class="lab-controls">
+      <fieldset class="lab-order">
+        <legend>1 · Dans quel ordre la station teste-t-elle les seuils ?</legend>
+        <div class="lab-order-choices">
+          <label>En premier
+            <select data-lab-order data-interface="mini-labo"><option selected value="63">≥ 63 km/h</option><option value="118">≥ 118 km/h</option><option value="178">≥ 178 km/h</option></select>
+          </label>
+          <label>En deuxième
+            <select data-lab-order data-interface="mini-labo"><option value="63">≥ 63 km/h</option><option selected value="118">≥ 118 km/h</option><option value="178">≥ 178 km/h</option></select>
+          </label>
+          <label>En troisième
+            <select data-lab-order data-interface="mini-labo"><option value="63">≥ 63 km/h</option><option value="118">≥ 118 km/h</option><option selected value="178">≥ 178 km/h</option></select>
+          </label>
+        </div>
+        <p>Choisir un seuil déjà placé échange les deux positions. Changer l’ordre redémarre le programme.</p>
+      </fieldset>
+      <fieldset class="lab-predict">
+        <legend>2 · Choisis la vitesse et fais ton pari</legend>
+        <div class="lab-predict-choices">
+          <label>Vitesse de scénario (0 à 250 km/h)
+            <input data-lab-speed type="number" step="1" min="0" max="250" inputmode="numeric" value="200">
+          </label>
+          <label>Quel niveau va s’afficher ?
+            <select data-lab-prediction data-interface="mini-labo"><option value="">Choisir un niveau…</option><option value="veille">Veille</option><option value="tempete">Tempête tropicale</option><option value="ouragan">Ouragan</option><option value="majeur">Ouragan majeur</option></select>
+          </label>
+        </div>
+        <div class="lab-presets" aria-label="Vitesses à essayer">
+          <button type="button" class="btn small" data-lab-preset="200">200 km/h</button>
+          <button type="button" class="btn small" data-lab-preset="177">177 km/h</button>
+          <button type="button" class="btn small" data-lab-preset="178">178 km/h</button>
+        </div>
+      </fieldset>
+    </div>
+    <div class="lab-work">
+      <div class="lab-console">
+        <h4>3 · Lance la mesure, puis suis les flèches</h4>
+        <div class="lab-actions">
+          <button type="button" class="btn" data-lab-launch disabled>Lancer la mesure</button>
+          <button type="button" class="btn" data-lab-step disabled>Pas suivant</button>
+          <button type="button" class="btn" data-lab-play disabled>Jouer le tour</button>
+          <button type="button" class="btn" data-lab-reset>Repartir de zéro</button>
+        </div>
+        <p class="lab-live" data-lab-live role="status" aria-live="polite" aria-atomic="true">Fais ton pari, puis lance la mesure. La sortie ne change qu’au bloc de commande.</p>
+        <div class="lab-device" data-lab-indicator data-level="attente">
+          <div class="lab-device-top"><span>STATION · SORTIE</span><span class="lab-device-led" aria-hidden="true"></span></div>
+          <p data-lab-level>En attente</p>
+          <p data-lab-outputs>Aucun ordre émis.</p>
+        </div>
+      </div>
+      <figure class="lab-figure">
+        <svg viewBox="0 0 360 505" role="img" aria-labelledby="titre-mini-labo-svg desc-mini-labo-svg" font-family="system-ui,sans-serif">
+          <title id="titre-mini-labo-svg">Algorigramme du mini-labo</title>
+          <desc id="desc-mini-labo-svg">Ovale de départ, lecture A1, conversion, trois décisions dans l’ordre choisi, quatre commandes et flèche de retour à la lecture. Le message sous les commandes donne le détail de chaque étape.</desc>
+          <defs><marker id="mini-labo-fleche" markerWidth="7" markerHeight="7" viewBox="0 0 7 7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke"/></marker></defs>
+          <rect width="360" height="505" rx="14" fill="#081529"/>
+          <g class="lab-links" fill="none" stroke="#7199bb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mini-labo-fleche)">
+            <path data-lab-edge="debut" d="M98 39V48"/>
+            <path data-lab-edge="lecture" d="M98 48V63"/>
+            <path data-lab-edge="conversion" d="M98 99V119"/>
+            <path data-lab-edge="test-0" d="M98 154V171"/>
+            <path data-lab-edge="non-0" d="M98 227V245"/>
+            <path data-lab-edge="non-1" d="M98 301V319"/>
+            <path data-lab-edge="non-2" d="M98 375V404"/>
+            <path data-lab-edge="oui-0" d="M171 199H217"/>
+            <path data-lab-edge="oui-1" d="M171 273H217"/>
+            <path data-lab-edge="oui-2" d="M171 347H217"/>
+            <path data-lab-edge="sortie-0" d="M327 199H344"/>
+            <path data-lab-edge="sortie-1" d="M327 273H344"/>
+            <path data-lab-edge="sortie-2" d="M327 347H344"/>
+            <path data-lab-edge="sortie-veille" d="M98 442V464"/>
+            <path data-lab-edge="retour" d="M344 199V464H13V48H98"/>
+            <path data-lab-edge="sens-bas" d="M344 399V430"/>
+            <path data-lab-edge="sens-gauche" d="M236 464H207"/>
+            <path data-lab-edge="sens-haut" d="M13 329V302"/>
+          </g>
+          <g fill="#9ad6ee">
+            <circle cx="98" cy="48" r="3"/><circle cx="98" cy="464" r="3"/><circle cx="344" cy="199" r="3"/><circle cx="344" cy="273" r="3"/><circle cx="344" cy="347" r="3"/>
+          </g>
+          <g class="lab-shapes" fill="#123255" stroke="#75a9d1" stroke-width="1.6">
+            <ellipse data-lab-node="debut" cx="98" cy="23" rx="43" ry="16"/>
+            <polygon data-lab-node="lecture" points="40,63 168,63 156,99 28,99"/>
+            <rect data-lab-node="conversion" x="30" y="119" width="136" height="35"/>
+            <polygon data-lab-node="test-0" points="98,171 171,199 98,227 25,199"/>
+            <polygon data-lab-node="test-1" points="98,245 171,273 98,301 25,273"/>
+            <polygon data-lab-node="test-2" points="98,319 171,347 98,375 25,347"/>
+            <rect data-lab-node="cmd-0" x="218" y="180" width="109" height="38"/>
+            <rect data-lab-node="cmd-1" x="218" y="254" width="109" height="38"/>
+            <rect data-lab-node="cmd-2" x="218" y="328" width="109" height="38"/>
+            <rect data-lab-node="cmd-veille" x="30" y="404" width="136" height="38"/>
+          </g>
+          <g fill="#eefaff" text-anchor="middle" font-size="14" font-weight="650">
+            <text x="98" y="28">Début</text><text x="98" y="86">Lire sur A1</text><text x="98" y="141">Convertir en km/h</text>
+            <text x="98" y="204" data-lab-test-label>≥ 63 km/h ?</text>
+            <text x="98" y="278" data-lab-test-label>≥ 118 km/h ?</text>
+            <text x="98" y="352" data-lab-test-label>≥ 178 km/h ?</text>
+            <text x="272.5" y="204" font-size="12" data-lab-action-label>Tempête tropicale</text>
+            <text x="272.5" y="278" font-size="12" data-lab-action-label>Ouragan</text>
+            <text x="272.5" y="352" font-size="12" data-lab-action-label>Ouragan majeur</text>
+            <text x="98" y="428">Veille</text>
+          </g>
+          <g fill="#cae6f4" font-size="12" font-weight="650">
+            <text x="182" y="192">Oui</text><text x="182" y="266">Oui</text><text x="182" y="340">Oui</text>
+            <text x="105" y="241">Non</text><text x="105" y="315">Non</text><text x="105" y="395">Non</text>
+            <text x="180" y="490" text-anchor="middle">Retour vers A1 : une nouvelle mesure</text>
+          </g>
+        </svg>
+        <figcaption>La flèche claire indique le pas courant ; les flèches bleues et la trace écrite gardent le trajet.</figcaption>
+      </figure>
+    </div>
+    <div class="lab-debrief">
+        <p class="lab-caption">Maquette pédagogique. Aucun bulletin de vigilance officiel. L’état du buzzer est indiqué, sans son.</p>
+      <h4>4 · Compare tes essais</h4>
+      <ol data-lab-history></ol>
+      <p>Remets les seuils dans l’ordre qui te semble fiable et reprends <strong>200 km/h</strong>. Ensuite, compare <strong>177</strong> et <strong>178 km/h</strong> sans changer l’ordre. À quel losange les trajets se séparent-ils ? Le second tour repasse-t-il par Début ? Justifie sur ta feuille avec le trajet observé.</p>
+      <details class="lab-limit"><summary>Ce que le banc représente, et ses limites</summary><p>La vitesse choisie est un nombre entier. Le banc en déduit une valeur brute comprise entre 0 et 1023 et la reconvertit en km/h arrondis, pour distinguer acquisition et conversion. Il simule la décision de la séance 2, pas l’acquittement étudié plus tard ni un vrai cyclone.</p></details>
+    </div>
+    <noscript><p>Le banc a besoin de JavaScript. Tu peux reprendre le schéma imprimé et tracer à la main deux passages successifs.</p></noscript>
+  </details>
+  <script src="station_mini_labo.js"></script>
+</section>
+
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
   <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
