@@ -12,3 +12,7 @@ Vérifié hors réseau avec Chromium : 40 contrôles en page complète et 40 en 
 ## Suite : bandeau ergonomique des deux CdC
 
 Le pilote du Jardin connecté est repris par le composant commun. Arrosage automatique reçoit la même présentation (`#rc_arrosage_4e`). Aucune adaptation de la grille de verdict et de preuve de la séance 3. La source et la décision globale sont dans le journal ; pas de deuxième moteur ni de changement des barèmes.
+
+## Lisibilité des libellés sur tablette
+
+La correction remontée sur Hangzhou s’applique aussi à ce thème : le bouton prend toute la largeur utile de la cellule, sans réserver l’ancien emplacement du chevron. Le journal global détaille la reproduction à 1 024 px et la vérification à quatre largeurs. Aucun contenu ni critère d’évaluation n’est modifié.
