@@ -1,109 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" font-family="system-ui, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t-algo d-algo">
-<title id="t-algo">Algorigramme de la station d'alerte : lecture du vent puis décision entre quatre niveaux avec trois losanges de test</title>
-<desc id="d-algo">Algorigramme au format attendu au DNB, à lire de haut en bas. Un ovale Début, puis un rectangle de traitement « Lire la vitesse du vent (A1) », qui convertit la mesure brute 0-1023 en kilomètres par heure de 0 à 250. Premier losange de décision : « vitesse supérieure ou égale à 178 kilomètres par heure ? », c'est le seuil de l'ouragan majeur. Si oui, on va au rectangle rouge « OURAGAN MAJEUR : LCD rouge, voyant rouge D4 et buzzer ». Si non, on descend au deuxième losange : « vitesse supérieure ou égale à 118 kilomètres par heure ? », le seuil de l'ouragan. Si oui, rectangle orange « OURAGAN : LCD orange et voyant orange D3 qui pulse ». Si non, on descend au troisième losange : « vitesse supérieure ou égale à 63 kilomètres par heure ? », le seuil de la tempête tropicale. Si oui, rectangle jaune « TEMPÊTE TROPICALE : LCD jaune et voyant jaune D7 qui pulse ». Si non, rectangle vert « VEILLE : LCD vert, voyant vert D6 fixe, rien d'autre ». Il y a donc trois losanges, cinq rectangles de traitement en comptant la lecture, et quatre issues possibles : ouragan majeur, ouragan, tempête tropicale, veille. Les quatre branches se rejoignent en bas, puis une flèche remonte le long du bord gauche jusqu'au rectangle de lecture : c'est la boucle, la station recommence sans fin, environ cinq fois par seconde. Une bulle à contour violet pointillé, rattachée par un trait pointillé à cette flèche de retour, porte la mention « commentaire — pas un symbole » : elle explique la boucle sans faire partie de l'algorigramme. En haut à droite, un encadré rappelle la légende des symboles : ovale début et fin, rectangle traitement ou action, losange décision à deux sorties oui et non, flèche du sens de lecture, bulle pointillée pour un commentaire. Les losanges se lisent dans l'ordre, du seuil le plus haut au plus bas.</desc>
-<rect width="900" height="800" fill="#050f24"/>
-<text x="370" y="30" text-anchor="middle" fill="#81aaff" font-size="20" font-weight="700">L'algorigramme de la station — quatre niveaux, trois questions</text>
-
-<defs>
-  <marker id="fa" markerWidth="20" markerHeight="20" refX="6" refY="4" orient="auto" viewBox="0 0 8 8" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#61dafb"/></marker>
-  <marker id="fa_2" markerWidth="16" markerHeight="16" refX="6" refY="4" orient="auto" viewBox="0 0 8 8" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 z" fill="#61dafb"/></marker>
-</defs>
-
-<!-- Début -->
-<ellipse cx="370" cy="78" rx="70" ry="24" fill="#123322" stroke="#81fba1" stroke-width="2"/>
-<text x="370" y="84" text-anchor="middle" fill="#81fba1" font-size="14" font-weight="700">DÉBUT</text>
-<line x1="370" y1="102" x2="370" y2="132" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-
-<!-- Rectangle de traitement 1 : lecture -->
-<rect x="250" y="134" width="240" height="52" rx="6" fill="#173666" stroke="#61dafb" stroke-width="2"/>
-<text x="370" y="156" text-anchor="middle" fill="#e4eaf5" font-size="13" font-weight="700">Lire la vitesse du vent (A1)</text>
-<text x="370" y="174" text-anchor="middle" fill="#9bbefc" font-size="11">mesure brute 0-1023 → km/h (0-250)</text>
-<line x1="370" y1="186" x2="370" y2="218" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-
-<!-- Losange 1 : 178 km/h -->
-<polygon points="370,220 480,272 370,324 260,272" fill="#0d2347" stroke="#ffd66b" stroke-width="2"/>
-<text x="370" y="266" text-anchor="middle" fill="#ffd66b" font-size="13" font-weight="700">vitesse ≥ 178 km/h ?</text>
-<text x="370" y="286" text-anchor="middle" fill="#9bbefc" font-size="11">(seuil ouragan majeur)</text>
-<text x="490" y="264" fill="#81fba1" font-size="13" font-weight="700">OUI</text>
-<text x="362" y="346" fill="#ff7b88" font-size="13" font-weight="700" text-anchor="end">NON</text>
-
-<!-- Branche OUI 1 : rectangle de traitement 2 -->
-<line x1="480" y1="272" x2="636" y2="272" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<rect x="638" y="244" width="246" height="58" rx="6" fill="#3a1218" stroke="#ff7b88" stroke-width="2"/>
-<text x="761" y="268" text-anchor="middle" fill="#ff7b88" font-size="13" font-weight="700">OURAGAN MAJEUR</text>
-<text x="761" y="288" text-anchor="middle" fill="#e4eaf5" font-size="11">LCD rouge + voyant rouge D4 + buzzer</text>
-<line x1="761" y1="302" x2="761" y2="724" stroke="#61dafb" stroke-width="2.5"/>
-
-<!-- Losange 2 : 118 km/h -->
-<line x1="370" y1="324" x2="370" y2="358" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<polygon points="370,360 480,412 370,464 260,412" fill="#0d2347" stroke="#ffd66b" stroke-width="2"/>
-<text x="370" y="406" text-anchor="middle" fill="#ffd66b" font-size="13" font-weight="700">vitesse ≥ 118 km/h ?</text>
-<text x="370" y="426" text-anchor="middle" fill="#9bbefc" font-size="11">(seuil ouragan)</text>
-<text x="490" y="404" fill="#81fba1" font-size="13" font-weight="700">OUI</text>
-<text x="362" y="486" fill="#ff7b88" font-size="13" font-weight="700" text-anchor="end">NON</text>
-
-<!-- Branche OUI 2 : rectangle de traitement 3 -->
-<line x1="480" y1="412" x2="636" y2="412" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<rect x="638" y="384" width="246" height="58" rx="6" fill="#3a2412" stroke="#ffb454" stroke-width="2"/>
-<text x="761" y="408" text-anchor="middle" fill="#ffb454" font-size="13" font-weight="700">OURAGAN</text>
-<text x="761" y="428" text-anchor="middle" fill="#e4eaf5" font-size="11">LCD orange + voyant orange D3 qui pulse</text>
-<line x1="761" y1="442" x2="761" y2="724" stroke="#61dafb" stroke-width="2.5"/>
-
-<!-- Losange 3 : 63 km/h -->
-<line x1="370" y1="464" x2="370" y2="498" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<polygon points="370,500 480,552 370,604 260,552" fill="#0d2347" stroke="#ffd66b" stroke-width="2"/>
-<text x="370" y="546" text-anchor="middle" fill="#ffd66b" font-size="13" font-weight="700">vitesse ≥ 63 km/h ?</text>
-<text x="370" y="566" text-anchor="middle" fill="#9bbefc" font-size="11">(seuil tempête tropicale)</text>
-<text x="490" y="544" fill="#81fba1" font-size="13" font-weight="700">OUI</text>
-<text x="362" y="626" fill="#ff7b88" font-size="13" font-weight="700" text-anchor="end">NON</text>
-
-<!-- Branche OUI 3 : rectangle de traitement 4 -->
-<line x1="480" y1="552" x2="636" y2="552" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<rect x="638" y="524" width="246" height="58" rx="6" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/>
-<text x="761" y="548" text-anchor="middle" fill="#ffd66b" font-size="13" font-weight="700">TEMPÊTE TROPICALE</text>
-<text x="761" y="568" text-anchor="middle" fill="#e4eaf5" font-size="11">LCD jaune + voyant jaune D7 qui pulse</text>
-<line x1="761" y1="582" x2="761" y2="724" stroke="#61dafb" stroke-width="2.5"/>
-
-<!-- Branche NON 3 : rectangle de traitement 5 (veille) -->
-<line x1="370" y1="604" x2="370" y2="638" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-<rect x="237" y="640" width="266" height="58" rx="6" fill="#123322" stroke="#81fba1" stroke-width="2"/>
-<text x="370" y="664" text-anchor="middle" fill="#81fba1" font-size="13" font-weight="700">VEILLE</text>
-<text x="370" y="684" text-anchor="middle" fill="#e4eaf5" font-size="11">LCD vert — voyant vert D6 fixe, rien d'autre</text>
-<line x1="370" y1="698" x2="370" y2="724" stroke="#61dafb" stroke-width="2.5"/>
-
-<!-- Rejonction des quatre branches + boucle de retour -->
-<line x1="28" y1="724" x2="761" y2="724" stroke="#61dafb" stroke-width="2.5"/>
-<line x1="28" y1="724" x2="28" y2="164" stroke="#61dafb" stroke-width="2.5"/>
-<line x1="28" y1="164" x2="248" y2="164" stroke="#61dafb" stroke-width="2.5" marker-end="url(#fa)"/>
-
-<!-- Repère de lecture — surtout PAS un symbole d'algorigramme.
-     Bulle très arrondie, contour pointillé violet (couleur réservée aux
-     commentaires, jamais celle du flux) + trait de rattachement pointillé
-     vers la flèche de retour : impossible de la confondre avec un
-     rectangle de traitement. -->
-<line x1="28" y1="412" x2="46" y2="412" stroke="#c68ef2" stroke-width="1.5" stroke-dasharray="3 4"/>
-<circle cx="28" cy="412" r="4" fill="#c68ef2"/>
-<rect x="46" y="362" width="200" height="100" rx="24" ry="24"
-      fill="#1c1233" stroke="#c68ef2" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="146" y="386" text-anchor="middle" fill="#c68ef2" font-size="11" font-style="italic">commentaire — pas un symbole</text>
-<text x="146" y="408" text-anchor="middle" fill="#c68ef2" font-size="12" font-weight="700">🔁 LA BOUCLE</text>
-<text x="146" y="430" text-anchor="middle" fill="#e4eaf5" font-size="11">la station recommence</text>
-<text x="146" y="448" text-anchor="middle" fill="#e4eaf5" font-size="11">sans fin (≈ 5 fois/seconde)</text>
-
-<!-- Légende DNB -->
-<rect x="596" y="48" width="288" height="176" rx="10" fill="#0a1b3d" stroke="#274a8a"/>
-<text x="740" y="70" text-anchor="middle" fill="#c68ef2" font-size="12" font-weight="700">🎓 Les symboles (attendus au DNB)</text>
-<ellipse cx="632" cy="92" rx="26" ry="11" fill="none" stroke="#81fba1" stroke-width="1.5"/>
-<text x="668" y="96" fill="#e4eaf5" font-size="11">ovale : début / fin</text>
-<rect x="608" y="112" width="50" height="18" fill="none" stroke="#61dafb" stroke-width="1.5"/>
-<text x="668" y="125" fill="#e4eaf5" font-size="11">rectangle : traitement (action)</text>
-<polygon points="633,141 657,152 633,163 609,152" fill="none" stroke="#ffd66b" stroke-width="1.5"/>
-<text x="668" y="156" fill="#e4eaf5" font-size="11">losange : décision → OUI / NON</text>
-<line x1="612" y1="180" x2="652" y2="180" stroke="#61dafb" stroke-width="2" marker-end="url(#fa_2)"/>
-<text x="668" y="184" fill="#e4eaf5" font-size="11">flèche : sens de lecture</text>
-<rect x="608" y="200" width="50" height="16" rx="8" fill="none" stroke="#c68ef2" stroke-width="1.5" stroke-dasharray="5 3"/>
-<text x="668" y="212" fill="#c68ef2" font-size="11">bulle pointillée : commentaire</text>
-
-<text x="450" y="756" text-anchor="middle" fill="#9bbefc" font-size="12" font-style="italic">Lire les losanges DANS L'ORDRE : on teste d'abord le seuil le plus haut (178) — sinon un vent à 200 km/h</text>
-<text x="450" y="776" text-anchor="middle" fill="#9bbefc" font-size="12" font-style="italic">serait rangé en « ouragan » au lieu d'« ouragan majeur ».</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 826" font-family="system-ui, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t-algo d-algo">
+<title id="t-algo">Station d’alerte : acquisition, conversion, décision et retour à la mesure</title>
+<desc id="d-algo">Après Début, le parallélogramme lit la mesure brute du vent sur A1. Le rectangle suivant la convertit en kilomètres par heure. Viennent trois losanges : à partir de 178 kilomètres par heure, ouragan majeur ; sinon à partir de 118, ouragan ; sinon à partir de 63, tempête tropicale ; sinon, veille. Chaque niveau a son rectangle de commande. Les quatre sorties rejoignent un couloir de retour en bas, puis la flèche remonte à gauche jusqu’à l’acquisition. Le commentaire violet pointillé est hors du flux. C’est une maquette pédagogique : ces seuils ne déclenchent pas une vigilance officielle.</desc>
+<rect width="960" height="826" fill="#050f24"/>
+<text x="480" y="33" text-anchor="middle" fill="#a8cbff" font-size="21" font-weight="700">Une mesure, trois tests, quatre niveaux</text>
+<defs><marker id="fa" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" viewBox="0 0 8 8" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#61dafb"/></marker></defs>
+<g fill="none" stroke="#61dafb" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Les segments des couloirs restent hors des blocs ; seuls les points d’entrée et de sortie les touchent. -->
+  <path id="debut" d="M350 94V116" marker-end="url(#fa)"/>
+  <path id="acquisition-conversion" d="M350 168V190" marker-end="url(#fa)"/>
+  <path id="conversion-test178" d="M350 242V254" marker-end="url(#fa)"/>
+  <path id="non178" d="M350 358V385" marker-end="url(#fa)"/>
+  <path id="non118" d="M350 489V516" marker-end="url(#fa)"/>
+  <path id="non63" d="M350 620V655" marker-end="url(#fa)"/>
+  <path id="oui178" d="M468 306H619" marker-end="url(#fa)"/>
+  <path id="oui118" d="M468 437H619" marker-end="url(#fa)"/>
+  <path id="oui63" d="M468 568H619" marker-end="url(#fa)"/>
+  <path id="sortie178" d="M890 306H930" marker-end="url(#fa)"/>
+  <path id="sortie118" d="M890 437H930" marker-end="url(#fa)"/>
+  <path id="sortie63" d="M890 568H930" marker-end="url(#fa)"/>
+  <path id="sortie-veille" d="M350 715V750" marker-end="url(#fa)"/>
+  <path id="collecteur" d="M930 306V750H30V105H350" marker-end="url(#fa)"/>
+  <path d="M930 650V681" marker-end="url(#fa)"/>
+  <path d="M670 750H623" marker-end="url(#fa)"/>
+  <path d="M30 303V262" marker-end="url(#fa)"/>
+</g>
+<g fill="#61dafb"><circle cx="350" cy="105" r="4"/><circle cx="930" cy="306" r="4"/><circle cx="930" cy="437" r="4"/><circle cx="930" cy="568" r="4"/><circle cx="350" cy="750" r="4"/></g>
+<ellipse cx="350" cy="74" rx="66" ry="20" fill="#123322" stroke="#81fba1" stroke-width="2"/>
+<text x="350" y="79" text-anchor="middle" fill="#b9ffd0" font-weight="700" font-size="15">DÉBUT</text>
+<polygon id="entree-a1" points="237,116 487,116 463,168 213,168" fill="#173666" stroke="#61dafb" stroke-width="2"/>
+<text x="350" y="139" text-anchor="middle" fill="#f3f8ff" font-weight="700" font-size="15">Lire l’entrée A1</text>
+<text x="350" y="157" text-anchor="middle" fill="#c6def9" font-size="12">Mesure brute entre 0 et 1023</text>
+<rect id="traitement-conversion" x="226" y="190" width="248" height="52" fill="#173666" stroke="#61dafb" stroke-width="2"/>
+<text x="350" y="213" text-anchor="middle" fill="#f3f8ff" font-weight="700" font-size="15">Convertir la mesure</text>
+<text x="350" y="231" text-anchor="middle" fill="#c6def9" font-size="12">Vitesse entre 0 et 250 km/h</text>
+<g fill="#0d2347" stroke="#ffd66b" stroke-width="2">
+  <polygon id="test178" points="350,254 468,306 350,358 232,306"/>
+  <polygon id="test118" points="350,385 468,437 350,489 232,437"/>
+  <polygon id="test63" points="350,516 468,568 350,620 232,568"/>
+</g>
+<g fill="#ffe392" font-size="16" font-weight="700" text-anchor="middle">
+  <text x="350" y="311">vitesse ≥ 178 km/h ?</text>
+  <text x="350" y="442">vitesse ≥ 118 km/h ?</text>
+  <text x="350" y="573">vitesse ≥ 63 km/h ?</text>
+</g>
+<g font-size="14" font-weight="700">
+  <g fill="#b9ffd0"><text x="488" y="295">OUI</text><text x="488" y="426">OUI</text><text x="488" y="557">OUI</text></g>
+  <g fill="#ffb5bd" text-anchor="end"><text x="339" y="377">NON</text><text x="339" y="508">NON</text><text x="339" y="644">NON</text></g>
+</g>
+<rect id="traitement-rouge" x="620" y="277" width="270" height="58" fill="#3a1218" stroke="#ff98a4" stroke-width="2"/>
+<rect id="traitement-orange" x="620" y="408" width="270" height="58" fill="#3a2412" stroke="#ffb454" stroke-width="2"/>
+<rect id="traitement-jaune" x="620" y="539" width="270" height="58" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/>
+<rect id="traitement-veille" x="221" y="655" width="258" height="60" fill="#123322" stroke="#81fba1" stroke-width="2"/>
+<g text-anchor="middle" font-weight="700" font-size="15">
+  <text x="755" y="301" fill="#ffb5bd">OURAGAN MAJEUR</text><text x="755" y="432" fill="#ffca8c">OURAGAN</text>
+  <text x="755" y="563" fill="#ffe392">TEMPÊTE TROPICALE</text><text x="350" y="681" fill="#b9ffd0">VEILLE</text>
+</g>
+<g text-anchor="middle" fill="#eef5ff" font-size="12">
+  <text x="755" y="321">Écran rouge · D4 pulse · buzzer</text><text x="755" y="452">Écran orange · D3 pulse</text>
+  <text x="755" y="583">Écran jaune · D7 pulse</text><text x="350" y="701">Écran vert · D6 fixe · buzzer muet</text>
+</g>
+<path d="M31 437H51" fill="none" stroke="#d2a4f5" stroke-dasharray="3 4"/>
+<rect x="51" y="395" width="161" height="84" rx="17" fill="#24183b" stroke="#d2a4f5" stroke-dasharray="5 4"/>
+<text x="131" y="418" text-anchor="middle" fill="#e1befa" font-size="11">Commentaire : la boucle</text>
+<text x="131" y="440" text-anchor="middle" fill="#f0ddfb" font-size="12">Une nouvelle mesure</text>
+<text x="131" y="458" text-anchor="middle" fill="#f0ddfb" font-size="12">à chaque tour.</text>
+<rect x="573" y="62" width="335" height="170" rx="12" fill="#0b1b38" stroke="#31518a"/>
+<text x="591" y="86" fill="#c9dbff" font-weight="700" font-size="15">Repères de lecture</text>
+<g fill="none" stroke="#8acaf7" stroke-width="1.5">
+  <ellipse cx="617" cy="111" rx="21" ry="9"/><polygon points="598,128 641,128 635,146 592,146"/>
+  <rect x="596" y="155" width="42" height="18"/><polygon points="617,180 640,190 617,200 594,190"/>
+  <path d="M596 213H638" marker-end="url(#fa)"/>
+</g>
+<g fill="#eef5ff" font-size="13">
+  <text x="657" y="115">Ovale : début / fin</text><text x="657" y="141">Parallélogramme : entrée / sortie</text>
+  <text x="657" y="168">Rectangle : traitement / action</text><text x="657" y="194">Losange : décision OUI / NON</text>
+  <text x="657" y="218">Flèche : sens de lecture</text>
+</g>
+<text x="480" y="785" text-anchor="middle" fill="#c6def9" font-size="13">Pourquoi commencer par 178 ? Si on teste 63 d’abord, 200 km/h est classé « tempête tropicale ».</text>
+<text x="480" y="805" text-anchor="middle" fill="#c6def9" font-size="12">Maquette pédagogique : le niveau affiché ne constitue pas un bulletin de vigilance officiel.</text>
 </svg>
