@@ -2421,7 +2421,95 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function installer() {
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour); groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent='✓ Les trois seuils sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3172,7 +3260,7 @@ body.ms details.epingle{display:none!important}
       <button class="btn small" id="btnRemplacer" type="button">🔧 Remplacer cet élément puis retester</button>
       <div id="simVerdict" role="status" aria-live="polite" style="margin-top:8px;font-weight:600;min-height:1.4em"></div>
       <h4 style="margin-top:14px">Questions</h4>
-      <div class="assoc"><label for="c4_q1">Pour la panne n°1, combien de mesures étaient STRICTEMENT nécessaires pour localiser la panne (en mesurant dans l'ordre) ?</label><input type="number" id="c4_q1" min="1" max="8"></div>
+      <div class="assoc"><label for="c4_q1">Pour la panne n°1, combien de mesures étaient STRICTEMENT nécessaires pour localiser la panne (en mesurant dans l'ordre) ?</label><input type="number" id="c4_q1" data-nombre-attendu="4" data-nombre-indice="Ne compte que les mesures réellement nécessaires après le premier constat, dans l’ordre du diagnostic." min="1" max="8"></div>
       <fieldset class="qcm-groupe" id="c4_q2" data-melange="1">
   <legend>Après remplacement, pourquoi faut-il relancer un test COMPLET plutôt que se contenter de « ça a l'air bon » ?</legend>
   <div class="qcm-option"><input type="radio" name="c4_q2" id="c4_q2__1" value="pour vérifier que le symptôme initial a disparu ET qu&#x27;aucun autre n&#x27;est apparu"><label for="c4_q2__1">pour vérifier que le symptôme initial a disparu ET qu'aucun autre n'est apparu</label></div>
@@ -3242,10 +3330,10 @@ body.ms details.epingle{display:none!important}
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb9bde26300" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Relève les cotes demandées sur le plan.<br>b) Choisis le procédé selon chaque contexte à l'aide du comparatif.<br>c) Choisis le matériau.</div>
     <div class="exo">
       <h4>a) Relever les cotes (en mm)</h4>
-      <div class="assoc"><label for="c5_c1">Longueur de la platine</label><input type="number" id="c5_c1"></div>
-      <div class="assoc"><label for="c5_c2">Entraxe des deux trous de fixation</label><input type="number" id="c5_c2"></div>
-      <div class="assoc"><label for="c5_c3">Diamètre des trous de fixation</label><input type="number" id="c5_c3"></div>
-      <div class="assoc"><label for="c5_c4">Diamètre de l'alésage recevant l'axe de la girouette</label><input type="number" id="c5_c4"></div>
+      <div class="assoc"><label for="c5_c1">Longueur de la platine</label><input type="number" id="c5_c1" data-nombre-attendu="60" data-nombre-unite="mm" data-nombre-indice="Relis sur le dessin la cote du détail demandé, en millimètres."></div>
+      <div class="assoc"><label for="c5_c2">Entraxe des deux trous de fixation</label><input type="number" id="c5_c2" data-nombre-attendu="40" data-nombre-unite="mm" data-nombre-indice="Relis sur le dessin la cote du détail demandé, en millimètres."></div>
+      <div class="assoc"><label for="c5_c3">Diamètre des trous de fixation</label><input type="number" id="c5_c3" data-nombre-attendu="5" data-nombre-unite="mm" data-nombre-indice="Relis sur le dessin la cote du détail demandé, en millimètres."></div>
+      <div class="assoc"><label for="c5_c4">Diamètre de l'alésage recevant l'axe de la girouette</label><input type="number" id="c5_c4" data-nombre-attendu="6" data-nombre-unite="mm" data-nombre-indice="Relis sur le dessin la cote du détail demandé, en millimètres."></div>
       <p style="font-size:.88em;color:var(--sub)">💡 Sans l'entraxe exact, les vis ne tomberont jamais en face des trous du mât : c'est LA cote critique d'une pièce « sur mesure ».</p>
       <h4>b) Choisir le procédé</h4>
       <object class="figure" data="Images/procedes_fabrication_piece.svg" type="image/svg+xml" aria-label="Comparatif de trois procédés : impression 3D pour pièce unique et formes complexes, découpe-assemblage rapide mais formes simples, moulage rentable en grande série">Comparatif des trois procédés (SVG)</object>
@@ -3689,17 +3777,17 @@ const CHECKS = {
   4: function(){
     const s=simEtat();
     let ok=0;
-    if(num("c4_q1")===4) ok++;
+    if(num("c4_q1")===Number(document.getElementById("c4_q1").dataset.nombreAttendu)) ok++;
     if($("c4_q2").value.startsWith("pour vérifier")) ok++;
     const simOk = (s.resolues||[]).length>=2;
     return {score:ok,total:2,extra:simOk?"":" Résous d'abord les DEUX pannes au simulateur (bonne pièce remplacée à chaque fois).",valide:ok===2&&simOk};
   },
   5: function(){
     let ok=0;
-    if(num("c5_c1")===60) ok++;
-    if(num("c5_c2")===40) ok++;
-    if(num("c5_c3")===5) ok++;
-    if(num("c5_c4")===6) ok++;
+    if(num("c5_c1")===Number(document.getElementById("c5_c1").dataset.nombreAttendu)) ok++;
+    if(num("c5_c2")===Number(document.getElementById("c5_c2").dataset.nombreAttendu)) ok++;
+    if(num("c5_c3")===Number(document.getElementById("c5_c3").dataset.nombreAttendu)) ok++;
+    if(num("c5_c4")===Number(document.getElementById("c5_c4").dataset.nombreAttendu)) ok++;
     if($("c5_p1").value==="impression 3D") ok++;
     if($("c5_p2").value==="découpe + assemblage") ok++;
     if($("c5_p3").value==="moulage par injection") ok++;

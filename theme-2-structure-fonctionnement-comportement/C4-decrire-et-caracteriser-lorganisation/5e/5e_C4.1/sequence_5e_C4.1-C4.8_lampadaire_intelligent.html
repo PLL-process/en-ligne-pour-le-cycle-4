@@ -4397,7 +4397,95 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function installer() {
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour); groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent='✓ Les trois seuils sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -5582,7 +5670,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__1" value="L3"><label for="e4_5__1">L3</label></div>
   <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__3" value="L2" data-pourquoi="L2 est à 78 : compare tous les nombres de la colonne « batterie_pct »."><label for="e4_5__3">L2</label></div>
 </fieldset>
-      <div class="assoc"><label for="e4_6">6. Combien de lampadaires ont été posés en 2025 ?</label><input type="number" id="e4_6" min="0" max="6"></div>
+      <div class="assoc"><label for="e4_6">6. Combien de lampadaires ont été posés en 2025 ?</label><input type="number" id="e4_6" data-nombre-attendu="2" data-nombre-indice="Filtre les lignes sur l’année demandée et compte seulement les lampadaires affichés." min="0" max="6"></div>
       <fieldset class="qcm-groupe" id="e4_7" data-melange="1">
   <legend>7. Que décrit la ligne « L4 · portail vélos · 91 · OK · 2025 » ?</legend>
   <div class="qcm-option"><input type="radio" name="e4_7" id="e4_7__3" value="une seule donnée, son numéro" data-pourquoi="Compte : la ligne contient cinq données, une par colonne."><label for="e4_7__3">une seule donnée, son numéro</label></div>
@@ -6752,7 +6840,7 @@ const CHECKS = {
     const att={e4_1:"batterie_pct",e4_2:"des nombres",e4_3:"une nouvelle colonne « couleur_mat »",
                e4_4:"L5",e4_5:"L3",e4_7:"un lampadaire complet"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
-    if(num("e4_6")===2) ok++;
+    if(num("e4_6")===Number(document.getElementById("e4_6").dataset.nombreAttendu)) ok++;
     return {score:ok,total:7,valide:ok===7};
   },
   5: function(){

@@ -2994,7 +2994,95 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function installer() {
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour); groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent='✓ Les trois seuils sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3705,13 +3793,13 @@ body.ms details.epingle{display:none!important}
       </div>
 
       <h4>a) Lectures au simulateur</h4>
-      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (cœur d'un ouragan). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" min="0" max="1023"></div>
-      <div class="assoc"><label for="a3_l2">Règle N sur sa valeur <b>maximale</b> (pression au maximum). Que vaut N ?</label><input type="number" id="a3_l2" min="0" max="1023"></div>
+      <div class="assoc"><label for="a3_l1">Règle la pression sur <b>943 hPa</b> (cœur d'un ouragan). Quelle valeur N sort du CAN ?</label><input type="number" id="a3_l1" data-nombre-attendu="512" data-nombre-marge="2" data-nombre-indice="Règle d’abord la pression demandée, puis relève le nombre entier affiché côté CAN." min="0" max="1023"></div>
+      <div class="assoc"><label for="a3_l2">Règle N sur sa valeur <b>maximale</b> (pression au maximum). Que vaut N ?</label><input type="number" id="a3_l2" data-nombre-attendu="1023" data-nombre-indice="Amène la pression au maximum et relève le nombre affiché par le convertisseur." min="0" max="1023"></div>
 
       <h4>b) Calculs (méthode au brouillon, résultat ici)</h4>
-      <div class="assoc"><label for="a3_c1">Combien de paliers différents un CAN 10 bits peut-il distinguer ?</label><input type="number" id="a3_c1"></div>
-      <div class="assoc"><label for="a3_c2">Quelle est la précision du baromètre, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="number" step="0.01" id="a3_c2"></div>
-      <div class="assoc"><label for="a3_c3">Le CAN affiche N = 700. Quelle pression en hPa ? (arrondis à l'entier : minimum + N × précision)</label><input type="number" id="a3_c3"></div>
+      <div class="assoc"><label for="a3_c1">Combien de paliers différents un CAN 10 bits peut-il distinguer ?</label><input type="number" id="a3_c1" data-nombre-attendu="1024" data-nombre-indice="Compte les codes possibles sur dix bits, en incluant le code zéro."></div>
+      <div class="assoc"><label for="a3_c2">Quelle est la précision du baromètre, en hPa par palier ? (étendue ÷ N maximal, ta lecture a ; 2 décimales)</label><input type="number" step="0.01" id="a3_c2" data-nombre-attendu="0.15" data-nombre-unite="hPa par palier" data-nombre-marge="0.01" data-nombre-indice="Divise l’étendue de pression par le numéro maximal affiché par le CAN."></div>
+      <div class="assoc"><label for="a3_c3">Le CAN affiche N = 700. Quelle pression en hPa ? (arrondis à l'entier : minimum + N × précision)</label><input type="number" id="a3_c3" data-nombre-attendu="971" data-nombre-unite="hPa" data-nombre-marge="1" data-nombre-indice="Ajoute au minimum de pression la variation qui correspond au code demandé, puis arrondis."></div>
 
       <h4>c) Explication</h4>
       <label for="a3_exp">Pourquoi dit-on que la donnée numérique est une <b>approximation</b> de la grandeur réelle ? Utilise les mots <i>paliers</i> et <i>continu</i>.</label>
@@ -4140,8 +4228,8 @@ body.ms details.epingle{display:none!important}
 </div>
       <h4>b) Son CAN</h4>
       <p>Le capteur mesure des vagues de 0 à 12 m avec un CAN <b>8 bits</b>.</p>
-      <div class="assoc"><label for="a7_4">Combien de paliers ce CAN distingue-t-il ?</label><input type="number" id="a7_4"></div>
-      <div class="assoc"><label for="a7_5">Le CAN sort N = 170. Quelle hauteur de vague en mètres ? (arrondis au dixième : 12 × N ÷ 255)</label><input type="number" step="0.1" id="a7_5"></div>
+      <div class="assoc"><label for="a7_4">Combien de paliers ce CAN distingue-t-il ?</label><input type="number" id="a7_4" data-nombre-attendu="256" data-nombre-indice="Compte les codes possibles, y compris zéro, sans confondre le nombre de paliers et le plus grand code."></div>
+      <div class="assoc"><label for="a7_5">Le CAN sort N = 170. Quelle hauteur de vague en mètres ? (arrondis au dixième : 12 × N ÷ 255)</label><input type="number" step="0.1" id="a7_5" data-nombre-attendu="8.0" data-nombre-unite="m" data-nombre-marge="0.1" data-nombre-indice="Applique la relation donnée, puis arrondis au dixième."></div>
       <h4>c) Ses données et son fichier</h4>
       <fieldset class="qcm-groupe" id="a7_6" data-melange="1">
   <legend>De quel type est la donnée hauteur_m, la hauteur que tu viens de calculer ?</legend>
@@ -4495,11 +4583,11 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    if(Math.abs(num("a3_l1")-512)<=2) ok++;
-    if(num("a3_l2")===1023) ok++;
-    if(num("a3_c1")===1024) ok++;
-    if(Math.abs(num("a3_c2")-0.15)<=0.01) ok++;
-    if(Math.abs(num("a3_c3")-971)<=1) ok++;   // 868 + 700 × 150 ÷ 1023 ≈ 970,6
+    if(Math.abs(num("a3_l1")-Number(document.getElementById("a3_l1").dataset.nombreAttendu))<=Number(document.getElementById("a3_l1").dataset.nombreMarge)) ok++;
+    if(num("a3_l2")===Number(document.getElementById("a3_l2").dataset.nombreAttendu)) ok++;
+    if(num("a3_c1")===Number(document.getElementById("a3_c1").dataset.nombreAttendu)) ok++;
+    if(Math.abs(num("a3_c2")-Number(document.getElementById("a3_c2").dataset.nombreAttendu))<=Number(document.getElementById("a3_c2").dataset.nombreMarge)) ok++;
+    if(Math.abs(num("a3_c3")-Number(document.getElementById("a3_c3").dataset.nombreAttendu))<=Number(document.getElementById("a3_c3").dataset.nombreMarge)) ok++;   // 868 + 700 × 150 ÷ 1023 ≈ 970,6
     const e=txt("a3_exp");
     const expOk = e.includes("palier") && e.includes("continu");
     return {score:ok,total:5,extra: expOk?"":" Ton explication doit utiliser les mots « paliers » et « continu ».",valide: ok===5 && expOk};
@@ -4536,8 +4624,8 @@ const CHECKS = {
     if($("a7_1").value==="l'accéléromètre") ok++;
     if($("a7_2").value==="le microcontrôleur") ok++;
     if($("a7_3").value==="l'émetteur satellite") ok++;
-    if(num("a7_4")===256) ok++;
-    if(Math.abs(num("a7_5")-8.0)<=0.1) ok++;
+    if(num("a7_4")===Number(document.getElementById("a7_4").dataset.nombreAttendu)) ok++;
+    if(Math.abs(num("a7_5")-Number(document.getElementById("a7_5").dataset.nombreAttendu))<=Number(document.getElementById("a7_5").dataset.nombreMarge)) ok++;
     if($("a7_6").value==="nombre décimal") ok++;
     if($("a7_7").value===".csv") ok++;
     const jOk = txt("a7_just").length>=25;
