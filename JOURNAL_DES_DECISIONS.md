@@ -46607,3 +46607,7 @@ visibles, le premier avant sa liste) ; `qui_touche_quoi.py` et `chantiers_en_cou
 
 **Touché (n°302)** : thème 1 — 5e_C1.2 (page de l'activité, `voix/` : fiche et 10 fichiers, `SOURCES_MEDIAS.md`), 4e_C1.4
 (page, `voix/` : fiche et 4 fichiers, `SOURCES_MEDIAS.md`) ; ce journal.
+
+## 21/12/2026 — Thème 1 : la ressource se lit au pied de la question
+**Suite d’audit demandée par Pascal.** Borne de Hangzhou 4e : les douze verbatims simulés V01–V12 sont lisibles dans la question qui demande de citer leur code. Flottes de Hangzhou 4e : les données brutes par vélo accompagnent la justification ; ni tableau calculé, ni classement livré avant le travail. Numérique 3e : les extraits existants et leur source reviennent aux questions qui les utilisent, sans afficher deux fois le document lorsque Mission le présente déjà.
+**Preuves.** 12 observations Chromium hors réseau (3 ancres, page complète et Mission, 390 px tactile émulé et 1280 px) : ressource et question présentes, aucun débordement horizontal ni exception. Pas de test sur tablette physique. Questions, réponses, barèmes et voix conservés, aucune ressource commune modifiée. Application des règles n°331, 343, 385 et 391 ; pas de nouvelle règle.

@@ -3569,7 +3569,7 @@ parce que des classes l'utilisent déjà.</p>
      
     
 
- <div class="container">
+ <div class="container" id="doc-metiers-2017">
     <p><b>L'impact du numérique sur le monde du travail</b></p>
   <div class="container">    
     
@@ -3650,6 +3650,7 @@ parce que des classes l'utilisent déjà.</p>
 </fieldset>
 <fieldset class="qcm-groupe" id="q15_metiers">
   <legend>Selon le document (Le Monde, 2017), que fait le numérique aux métiers ?</legend>
+  <div class="rappel-q15-metiers" data-cas="dans-la-question" role="region" tabindex="0" aria-label="Extrait étudié sur les métiers" style="max-block-size:14rem;overflow:auto;overflow-wrap:anywhere"></div>
   <div class="qcm-option"><input type="radio" name="q15_metiers" id="q15_metiers__1" value="supprime tous les métiers" data-pourquoi="Xavier Gendron dit aussi que d'autres métiers apparaissent."><label for="q15_metiers__1">supprime tous les métiers</label></div>
   <div class="qcm-option"><input type="radio" name="q15_metiers" id="q15_metiers__2" value="ne change rien aux métiers" data-pourquoi="« Tous les métiers sont influencés par le numérique », dit-il."><label for="q15_metiers__2">ne change rien aux métiers</label></div>
   <div class="qcm-option"><input type="radio" name="q15_metiers" id="q15_metiers__3" value="ne touche que l&#x27;informatique" data-pourquoi="La logistique de La Redoute est citée : ce n'est pas un métier de l'informatique."><label for="q15_metiers__3">ne touche que l&#x27;informatique</label></div>
@@ -3657,6 +3658,7 @@ parce que des classes l'utilisent déjà.</p>
 </fieldset>
 <fieldset class="qcm-groupe" id="q15_logistique">
   <legend>Chez La Redoute, quel métier est le plus influencé par la technologie ?</legend>
+  <div class="rappel-q15-metiers" data-cas="dans-la-question" role="region" tabindex="0" aria-label="Extrait étudié sur les métiers" style="max-block-size:14rem;overflow:auto;overflow-wrap:anywhere"></div>
   <div class="qcm-option"><input type="radio" name="q15_logistique" id="q15_logistique__1" value="la logistique"><label for="q15_logistique__1">la logistique</label></div>
   <div class="qcm-option"><input type="radio" name="q15_logistique" id="q15_logistique__2" value="la vente en magasin" data-pourquoi="Relis la citation de Nathalie Balla : elle parle des entrepôts."><label for="q15_logistique__2">la vente en magasin</label></div>
   <div class="qcm-option"><input type="radio" name="q15_logistique" id="q15_logistique__3" value="la comptabilité" data-pourquoi="Le document ne parle pas de comptabilité : relis Nathalie Balla."><label for="q15_logistique__3">la comptabilité</label></div>
@@ -7160,5 +7162,29 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+<style>
+.rappel-q15-metiers:empty { display:none; }
+</style>
+<script>
+(() => {
+  const source = document.getElementById('doc-metiers-2017');
+  if (!source) return;
+  const rappels = [...document.querySelectorAll('.rappel-q15-metiers')];
+  rappels.forEach((cible, i) => {
+    const extraits = [...source.querySelectorAll('.quote')];
+    const provenance = source.querySelector('.source');
+    const utiles = i === 1 ? extraits.slice(-1) : extraits;
+    utiles.concat(provenance ? [provenance] : []).forEach(e => cible.append(e.cloneNode(true)));
+  });
+  function sansDoublon() {
+    const ensembleVisible = document.body.classList.contains('ms') && !!source.getClientRects().length;
+    rappels.forEach(c => { if (c.hidden !== ensembleVisible) c.hidden = ensembleVisible; });
+  }
+  const obs = new MutationObserver(sansDoublon);
+  obs.observe(document.body, {attributes:true, attributeFilter:['class']});
+  obs.observe(source.closest('.seance-panel,[role=tabpanel]') || source.parentElement,{attributes:true,subtree:true,attributeFilter:['class']});
+  sansDoublon();
+})();
+</script>
 </body>
 </html>
