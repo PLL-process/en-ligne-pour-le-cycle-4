@@ -7,6 +7,9 @@ Chaque exercice a deux lectures, celles que son bouton « Écouter » faisait av
 Les fichiers vont dans le dossier `voix/` de la page : `<id>.ogg` et `<id>.mp3`, `<id>` = « t » + 10 caractères du SHA-1
 du texte lu (un texte qui change change de fichier). Le « dit » passe par `_outils/voix_consignes/dire.py`.
 
+Prises du 21/12/2026 (74 fichiers) : écoutées et validées par Pascal le 21/12/2026 à 6 h 23 (« validées »). Une prise
+neuve (un cas changé ou ajouté) est à faire écouter.
+
     python3 voix.py            # produit les fichiers qui manquent, puis rappelle poser.py
     python3 voix.py --liste    # n'écrit rien : les textes et leurs identifiants
 """

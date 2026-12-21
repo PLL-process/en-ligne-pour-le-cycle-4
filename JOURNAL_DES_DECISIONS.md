@@ -46536,3 +46536,9 @@ Piper ; `controle_voix_consignes.py` refusait 37 pages).
 le bouton cliqué dans Chromium sur trois pages (5e_C1.2, atelier FAST 4e, Pékin 3e : le fichier se charge, 8,8 à 11,7 s),
 `hors_ligne/poser.py --tout` et `controle_site_garde.py`. **Non exécuté** : l'écoute des 81 nouvelles prises (à Pascal).
 **Touché (n°302)** : thème 1 (37 pages, `_transfert/`), `_ressources-communes/hors-ligne/fichiers.json`, ce journal.
+
+## 2026-12-21 — Les voix des exercices « À toi de décider » validées (Claude, branche `fable/voix-t1-validees`)
+
+Pascal, 6 h 23 : « validées ». Les 81 prises du 21/12 (74 lectures des 37 exercices du thème 1, `_transfert/voix.py` ;
+7 retours vocaux de l'activité 1a de 4e_C1.4, `voix/retour_1a_<n>`) sont écoutées et validées ; la mention est écrite
+dans l'en-tête de `_transfert/voix.py`. **Touché (n°302)** : thème 1 (`_transfert/voix.py`), ce journal.
