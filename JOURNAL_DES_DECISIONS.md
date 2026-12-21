@@ -46921,3 +46921,24 @@ s'applique qu'au doigt) ; `controle_axe.mjs`.
 
 **Touché (n°302)** : `_outils/chaine_a_completer/chaine.css`, `README.md` ; `_outils/audit_design.mjs`,
 `_outils/tests_audit_design.mjs` ; le bloc reposé dans les 8 séquences ; ce journal.
+
+## 2026-12-21 (soir) — Design, chantier D3 : l'échelle des tailles et des espaces entre dans le skill (Fable, branche `fable/design-d3-echelle`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » (suite de `docs/audits/AUDIT_DESIGN_2026-12-21.md`).
+
+**Décidé** (carte blanche) : l'échelle vaut **pour toute page neuve** et pour un gabarit ou un générateur quand un lot le
+reprend ; **aucune page existante ne bouge pour cela seul**. Mesure du jour : 57 pages sur 69 portent plus de 8 tailles
+(médiane 11) ; 63 ont des espaces hors d'une échelle de 4 px, presque toujours 6, 10 et 14 px (le gabarit). Les aligner
+coûterait 63 relectures d'écran pour un gain que personne n'a mesuré en classe. Pas de règle d'or : un § du skill, la
+mesure existe déjà (`audit_design.mjs` : T4, T5, H2, E1, T2).
+
+**Fait** : `.claude/skills/identite-visuelle-commune/SKILL.md` § 5 — cinq tailles (0,85 · 1 · 1,15 · 1,35 · 1,6 rem) avec
+leur rôle, l'ordre `h1` ≥ `h2` ≥ `h3` à toutes les largeurs, deux familles au plus et `font-family: inherit` sur les
+commandes, six espaces (4 · 8 · 12 · 16 · 24 · 32 px), 75 caractères par ligne, 44 px au doigt par une zone transparente ;
+description du skill et ligne de `SKILLS_AUDIT.md` mises à jour ; `AUDIT_DESIGN_2026-12-21.md` : D3 et D5 cochés, tableau
+de la suite du soir.
+
+**Exécuté** : relecture du skill ; les chiffres cités viennent de `docs/audits/design-2026-12-21/mesures_apres.json`.
+**Non exécuté** : aucune page n'est écrite avec l'échelle dans ce lot — elle se jugera à la première page neuve.
+
+**Touché (n°302)** : le skill, `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md`, ce journal.
