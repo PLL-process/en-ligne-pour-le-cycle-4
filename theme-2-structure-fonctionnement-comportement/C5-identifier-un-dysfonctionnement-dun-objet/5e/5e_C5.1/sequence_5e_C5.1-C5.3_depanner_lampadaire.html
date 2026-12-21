@@ -3160,6 +3160,8 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
           <object data="Images/protocole_six_etapes.svg" type="image/svg+xml" aria-label="Le protocole de réparation fourni en six étapes ordonnées" style="width:100%"></object>
           <figcaption>Le protocole envoyé par le technicien. La sécurité est TOUJOURS l'étape n°1.</figcaption>
         </figure>
+        <p><b>Version texte (maquette en très basse tension ou simulation) :</b></p>
+        <ol><li>Couper l’alimentation.</li><li>Dans la simulation, inspecter et sécher le connecteur.</li><li>Rebrancher le câble du capteur.</li><li>Remplacer le capot fissuré.</li><li>Remettre l’alimentation sous la conduite de l’enseignant si l’on utilise la maquette.</li><li>Cacher le capteur et vérifier le passage en veille.</li></ol>
       </details>
       <h4>b) J'exécute la réparation au simulateur</h4>
       <div class="simu" style="margin:10px 0">
@@ -3201,11 +3203,11 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
       <p><b>a) L'ordre du protocole</b></p>
-      <ol class="refus"><li><b>Couper l&#x27;alimentation</b> : la sécurité d&#x27;abord : on ne travaille jamais sur un circuit alimenté.</li><li><b>Inspecter et sécher le connecteur</b> : on ne remet pas en place une pièce mouillée sans l&#x27;avoir regardée.</li><li><b>Rebrancher le câble du capteur</b> : jusqu&#x27;au clic : le connecteur est propre et sec.</li><li><b>Remplacer le capot fissuré</b> : sinon l&#x27;eau rentrera à la prochaine pluie, et la panne reviendra.</li><li><b>Remettre l&#x27;alimentation</b> : les travaux sont finis : le voyant du coffret repasse au vert.</li><li><b>Tester</b> : cacher le capteur simule la nuit : la lampe doit passer en veille. Seul ce test prouve la réparation.</li></ol>
+      <ol class="refus"><li><b>Couper l&#x27;alimentation</b> : la sécurité d&#x27;abord : on ne travaille jamais sur un circuit alimenté.</li><li><b>Inspecter et sécher le connecteur</b> : on ne remet pas en place une pièce mouillée sans l&#x27;avoir regardée.</li><li><b>Rebrancher le câble du capteur</b> : jusqu&#x27;au clic : le connecteur est propre et sec.</li><li><b>Remplacer le capot fissuré</b> : sinon l&#x27;eau rentrera à la prochaine pluie, et la panne reviendra.</li><li><b>Remettre l&#x27;alimentation</b> : les travaux sont finis : le voyant du coffret repasse au vert.</li><li><b>Tester</b> : cacher le capteur simule la nuit : la lampe doit passer en veille. Ce test vérifie la réaction à l’obscurité, pas toutes les fonctions du lampadaire.</li></ol>
       <p><b>c) Les questions du dépanneur</b></p>
       <p><b>1. Pourquoi couper l&#x27;alimentation AVANT tout le reste ?</b> → <b>pour ne jamais travailler sur un circuit alimenté</b>. <br>Pourquoi : couper d&#x27;abord, c&#x27;est se protéger, et protéger le circuit, pendant tout le reste du travail.</p>
       <ul class="refus"><li>Pas «&nbsp;pour économiser la batterie pendant les travaux&nbsp;» : la batterie n&#x27;est pas en jeu : couper protège la personne qui répare, et le circuit.</li><li>Pas «&nbsp;pour que le voyant du coffret repasse au vert&nbsp;» : le voyant repasse au vert quand on REMET l&#x27;alimentation, à l&#x27;étape 5.</li><li>Pas «&nbsp;parce que la lampe allumée éblouirait le dépanneur&nbsp;» : la lampe est en panne, éteinte : le danger, c&#x27;est le courant, pas la lumière.</li></ul>
-      <p><b>2. Pourquoi le TEST final fait-il partie du protocole ?</b> → <b>parce que seul le test prouve que la réparation a réussi</b>. <br>Pourquoi : tant qu&#x27;on n&#x27;a pas vu la lampe réagir, la réparation n&#x27;est qu&#x27;un espoir. Cacher le capteur simule la nuit : la lampe doit passer en veille.</p>
+      <p><b>2. Pourquoi le TEST final fait-il partie du protocole ?</b> → <b>parce que seul le test prouve que la réparation a réussi</b>. <br>Pourquoi : le voyant vert confirme l’alimentation, pas la réaction du capteur. Cacher le capteur simule la nuit : la lampe doit passer en veille. Pour vérifier le retour à l’état « éteint », il faudrait ensuite éclairer de nouveau le capteur.</p>
       <ul class="refus"><li>Pas «&nbsp;pour noter l&#x27;heure de fin sur le carnet de chantier du technicien&nbsp;» : noter l&#x27;heure ne prouve rien : on ne sait pas encore si la lampe réagit.</li><li>Pas «&nbsp;pour vérifier que le capot neuf a la bonne couleur&nbsp;» : la couleur ne dit rien du fonctionnement : il faut voir la lampe réagir au capteur.</li><li>Pas «&nbsp;pour roder la lampe avant sa première nuit de service&nbsp;» : une lampe <abbr class="sigle" title="Light-Emitting Diode, diode électroluminescente" tabindex="0">LED</abbr> ne se rode pas : le test sert à vérifier que la panne a disparu.</li></ul>
       <p>Suivre un protocole fourni, c'est la compétence 5e_C5.2. En 3e, tu apprendras à écrire ces protocoles toi-même.</p>
     </details>
@@ -3553,7 +3555,7 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
   <p>Un objet nouveau&nbsp;: <b>la lampe torche rechargeable du kit cyclone</b> de la classe. Elle ne s'allume plus.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
-  <p>Le carnet d'inspection&nbsp;: «&nbsp;Vitre propre, aucune trace. Interrupteur&nbsp;: il clique comme d'habitude. Voyant de charge&nbsp;: éteint quand on branche la lampe, d'habitude il est rouge. Câble de charge&nbsp;: la gaine est fendue près de la prise, on voit les fils. Clip de fixation&nbsp;: cassé.&nbsp;»</p>
+  <p>Le carnet d’inspection décrit cette <b>lampe torche à câble de charge USB amovible (5 V, jamais le secteur)</b>. «&nbsp;Vitre propre, aucune trace. Interrupteur : il clique comme d’habitude. Au dernier essai réalisé par l’enseignant, le voyant de charge est resté éteint alors qu’il est normalement rouge. Depuis, on a repéré des fils visibles sous la gaine fendue du câble USB. Clip de fixation cassé.&nbsp;» <b>Ici, tu lis le carnet : ne branche pas le câble abîmé.</b></p>
   <p><label for="bs_5e_C5_1_1"><b>1.</b> Classe chaque observation&nbsp;: état normal, anomalie qui gêne, ou anomalie grave qui peut expliquer la panne. Puis désigne la pièce défectueuse.</label></p>
   <textarea id="bs_5e_C5_1_1" data-save rows="4"></textarea>
   <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -3577,14 +3579,14 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
     <p><b>1. Une réponse possible.</b>
     <br>«&nbsp;État normal&nbsp;: la vitre et l'interrupteur.
     <br>Anomalie qui gêne, sans expliquer la panne&nbsp;: le clip cassé, et le voyant éteint, qui signale un problème de charge.
-    <br>Anomalie grave&nbsp;: le câble de charge, parce que sa gaine fendue empêche la batterie de se recharger. La pièce défectueuse est le câble.&nbsp;»
+    <br>Anomalie grave&nbsp;: le câble de charge, dont la gaine fendue laisse les fils visibles. Le câble est bien défectueux et pourrait expliquer l’absence de charge. Ce n’est pas une preuve que le câble est la seule cause.&nbsp;»
     <br><b>Critère</b>&nbsp;: chaque observation est classée, et la pièce désignée explique ce qu'on voit, le voyant de charge éteint compris.</p>
     <p>✘ «&nbsp;L'interrupteur est cassé&nbsp;»&nbsp;: le carnet dit qu'il clique comme d'habitude&nbsp;; rien ne le montre en panne.
     <br>✘ «&nbsp;Le clip est la cause&nbsp;»&nbsp;: un clip cassé gêne la fixation, mais n'empêche pas la lampe de s'allumer.</p>
     <p><b>2. Une réponse possible.</b>
-    <br>«&nbsp;Étape 1&nbsp;: débrancher la lampe de la prise. <br>Étape 2&nbsp;: vérifier que plus rien n'est branché, et poser le câble abîmé sans le toucher à mains nues. <br>Étape 3&nbsp;: retirer le câble abîmé et brancher un câble neuf, dans le bon sens.
+    <br>«&nbsp;Étape 1&nbsp;: arrêter l’essai et signaler le câble abîmé sans le manipuler. <br>Étape 2&nbsp;: l’enseignant coupe l’alimentation 5 V et met le câble défectueux de côté. <br>Étape 3&nbsp;: sous sa conduite, remplacer le câble USB par un câble compatible en bon état, puis refaire le même essai de charge.
     <br>Le clip sera refabriqué avec l'imprimante 3D, parce que c'est une petite pièce en volume, unique, introuvable en magasin.&nbsp;»
-    <br><b>Critère</b>&nbsp;: la sécurité d'abord, la prise débranchée avant tout geste, et un procédé de l'atelier adapté à une pièce en volume.</p>
+    <br><b>Critère</b>&nbsp;: la sécurité d’abord, l’alimentation 5 V coupée avant intervention, un nouvel essai de charge, et un procédé de l’atelier adapté à une pièce en volume.</p>
     <p>✘ «&nbsp;Étape 1&nbsp;: retirer le câble&nbsp;»&nbsp;: on ne touche à rien tant que la lampe est branchée.
     <br>✘ «&nbsp;La découpeuse laser&nbsp;»&nbsp;: elle découpe des formes plates&nbsp;; un clip en volume sort de l'imprimante 3D.</p>
     </div>
@@ -3594,7 +3596,23 @@ details.erreurs-repliees .erreurs{margin:4px 0 8px;background:rgba(255,123,136,.
 <section class="card bonus" id="bonus">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
-  <p>🕵 <b>Défi détective :</b> trouve chez toi un objet qui ne fonctionne plus et note 3 observations PUREMENT visuelles — sans l'ouvrir ni le brancher. Ta liste ferait-elle gagner du temps à un réparateur ?</p>
+  <details class="aide" id="defi-preuve-de-reparation">
+    <summary>🔎 Défi détective — Un essai vert suffit-il ?</summary>
+    <p>Deux équipes ont testé le lampadaire <b>sans passant</b>. Pour ces trois essais, le comportement attendu est : <b>éteint au jour, en veille dans le noir, de nouveau éteint au retour du jour</b>.</p>
+    <table style="width:100%;table-layout:fixed">
+      <caption>Relevés fictifs après réparation</caption>
+      <thead><tr><th scope="col">Condition</th><th scope="col">Relevé A</th><th scope="col">Relevé B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Jour</th><td>Éteint</td><td>Éteint</td></tr>
+        <tr><th scope="row">Obscurité</th><td>En veille</td><td>En veille</td></tr>
+        <tr><th scope="row">Retour du jour</th><td>En veille</td><td>Éteint</td></tr>
+      </tbody>
+    </table>
+    <p><b>Ta mission :</b> quel relevé confirme le fonctionnement attendu ? Cite la ligne qui départage les deux équipes. Quel autre test ferais-tu pour vérifier la réaction au passage d’un élève ?</p>
+    <details class="aide"><summary>Indice : cherche une différence</summary><p>Les deux relevés donnent le même état la nuit. Compare ce qui se passe quand on éclaire de nouveau le capteur.</p></details>
+    <details class="correction"><summary>Vérifier ma conclusion</summary><p><b>Le relevé B confirme</b> la réponse attendue à la luminosité : au retour du jour, le lampadaire s’éteint. Dans le relevé A, il reste en veille alors qu’il devrait s’éteindre.</p><p>On n’a vérifié ni la détection d’un passant ni la résistance à la pluie. Pour le passage, on garderait l’obscurité et on comparerait deux essais, sans puis avec un passant : veille dans le premier, pleine puissance dans le second.</p></details>
+  </details>
+  <p>🕵 <b>Variante du défi détective à la maison :</b> trouve chez toi un objet qui ne fonctionne plus et note 3 observations PUREMENT visuelles — sans l'ouvrir ni le brancher. Ta liste ferait-elle gagner du temps à un réparateur ?</p>
   <p>📐 <b>Défi conception :</b> dessine sur papier quadrillé le capot de rechange du capteur, avec ses dimensions en millimètres — c'est la première étape avant toute impression 3D.</p>
   <p>👨‍👩‍👧 <b>Défi famille :</b> demande à un adulte la dernière chose qu'il a réparée lui-même : quelle panne, quel outil, quelle pièce ? La réparation est un savoir qui se transmet.</p>
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
@@ -3762,7 +3780,7 @@ const REP_TXT = {
   3:"CLIC ! Le câble du capteur est rebranché sur sa borne.",
   4:"Capot neuf clipsé : le capteur est de nouveau à l'abri de la pluie.",
   5:"Alimentation remise : le voyant du coffret repasse au VERT.",
-  6:"Main sur le capteur… la lampe passe en VEILLE : réparation PROUVÉE !"
+  6:"L’obscurité simulée fait passer la lampe en VEILLE. On a vérifié cette réaction, pas les autres fonctions."
 };
 function repInit(){
   window.__repEtape = 0;
@@ -3781,7 +3799,7 @@ document.querySelectorAll(".repbtn").forEach(btn=>{
       $("repIcone").textContent = e===6 ? "🌗" : ["","🔌","🔍","🔗","🧩","⚡"][e];
       if(e===6){
         window.__exp.repare = true;
-        $("repEtat").textContent = "6 / 6 — lampadaire RÉPARÉ ✅";
+        $("repEtat").textContent = "6 / 6 — protocole terminé ✅";
       }
     } else {
       window.__repEtape = 0;
@@ -3878,7 +3896,7 @@ function majEssentiel(){
 })();
 restore();
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
-majEssentiel(); repInit(); if(window.__exp && window.__exp.repare){ $("repEtat").textContent="6 / 6 — lampadaire RÉPARÉ ✅ (déjà fait)"; }
+majEssentiel(); repInit(); if(window.__exp && window.__exp.repare){ $("repEtat").textContent="6 / 6 — protocole terminé ✅ (déjà fait)"; }
 majInspecteur(); majProgress(); majHyp();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
