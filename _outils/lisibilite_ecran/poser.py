@@ -26,7 +26,7 @@ Code de sortie (n°299) : 0 fait ou à jour · 1 des pages ne sont pas à jour (
 import re, sys
 from pathlib import Path
 
-VERSION = "8"
+VERSION = "9"
 DEBUT = "<!-- lisibilite-ecran v%s : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION
 FIN = "<!-- lisibilite-ecran : fin -->"
 # !important : sur 27 pages, la note de sauvegarde est centrée par un style écrit dans la balise.
@@ -72,6 +72,9 @@ TOUCHER = ("@media screen and (pointer:coarse){"
            "}")
 LIRE = ("@media screen and (max-width:480px){"
         "main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}"
+        # v9 (21/12/2026, banc_generique) : un texte remonté à 16 px qui porte un nom de fichier ou une adresse d'un seul
+        # tenant (`<code>`, `<a>`) faisait défiler la page de côté de 2 px — 28 écrans de 4 séquences. Le mot long se coupe.
+        "main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}"
         "}")
 TITRES = "@media screen{h1,h2,h3{text-wrap:balance}}"
 
