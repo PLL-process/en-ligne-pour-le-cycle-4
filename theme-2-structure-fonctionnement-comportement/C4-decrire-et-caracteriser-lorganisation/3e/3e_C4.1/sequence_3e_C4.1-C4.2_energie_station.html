@@ -3598,20 +3598,25 @@ body.ms .cac-reserve{--cac-bas:84px}
 </div>
 </div>
       <h4>d) Les intrus</h4>
-      <fieldset class="qcm-groupe" id="i1_a" data-melange="1">
-  <legend>Quel est le premier intrus ?</legend>
+      <div id="intrus-energie-station" aria-label="Les deux intrus, dans l’ordre de ton choix">
+      <p>Choisis les deux intrus. L’ordre ne compte pas.</p>
+<fieldset class="qcm-groupe" id="i1_a" data-melange="1">
+  <legend>Choisis un des deux intrus.</legend>
   <div class="qcm-option"><input type="radio" name="i1_a" id="i1_a__2" value="le haut-parleur"><label for="i1_a__2">le haut-parleur</label></div>
   <div class="qcm-option"><input type="radio" name="i1_a" id="i1_a__4" value="la batterie 12 V"><label for="i1_a__4">la batterie 12 V</label></div>
   <div class="qcm-option"><input type="radio" name="i1_a" id="i1_a__1" value="l&#x27;ampoule"><label for="i1_a__1">l'ampoule</label></div>
   <div class="qcm-option"><input type="radio" name="i1_a" id="i1_a__3" value="le régulateur de charge"><label for="i1_a__3">le régulateur de charge</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="i1_b" data-melange="1">
-  <legend>Quel est le second intrus ?</legend>
+  <legend>Choisis l’autre intrus.</legend>
   <div class="qcm-option"><input type="radio" name="i1_b" id="i1_b__3" value="le panneau solaire"><label for="i1_b__3">le panneau solaire</label></div>
   <div class="qcm-option"><input type="radio" name="i1_b" id="i1_b__4" value="le convertisseur 12 V → 5 V"><label for="i1_b__4">le convertisseur 12 V → 5 V</label></div>
   <div class="qcm-option"><input type="radio" name="i1_b" id="i1_b__1" value="l&#x27;ampoule"><label for="i1_b__1">l'ampoule</label></div>
   <div class="qcm-option"><input type="radio" name="i1_b" id="i1_b__2" value="le haut-parleur"><label for="i1_b__2">le haut-parleur</label></div>
 </fieldset>
+      <button type="button" class="btn small" id="verifierIntrus" aria-controls="verdictIntrus">Vérifier mes deux choix</button>
+      <p id="verdictIntrus" class="feedback" role="status"></p>
+      </div>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Repère le trajet : panneau → régulateur → sélection de source → adaptation à 5 V. <br>La batterie est une branche de stockage reliée au régulateur : identifie la charge et la décharge. <br>Pour chaque fonction, compare ce qui entre dans le bloc et ce qui en sort.</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le régulateur protège la batterie (ni surcharge, ni décharge totale). <br>Le basculement sélectionne une source disponible : alimentation secteur isolée si elle est présente, ou alimentation solaire/batterie selon le montage. <br>Une fonction se dit par un verbe : CONVERTIR change la forme de l'énergie, STOCKER la garde, DISTRIBUER choisit où elle va, ALIMENTER la fournit au bon niveau. <br>Les intrus sont des <b>actionneurs de sortie</b> : ils consomment de l'énergie, ils n'en fournissent pas à la station.</p></details>
@@ -4532,6 +4537,27 @@ $("simCap").addEventListener("input", ()=>majSim(true));
 $("simConso").addEventListener("input", ()=>majSim(true));
 
 /* ══════ Vérifications ══════ */
+function intrusChoisis(){
+  return [$("i1_a").value, $("i1_b").value];
+}
+function intrusCorrects(choix){
+  const lot = new Set(choix);
+  return lot.has("l'ampoule") && lot.has("le haut-parleur");
+}
+const retourIntrus=$("verdictIntrus");
+$("intrus-energie-station").addEventListener("change", ()=>{
+  retourIntrus.textContent="";
+  retourIntrus.className="feedback";
+});
+$("verifierIntrus").addEventListener("click", ()=>{
+  const choix=intrusChoisis(), complet=choix.every(Boolean), ok=complet && intrusCorrects(choix);
+  retourIntrus.className="feedback show "+(ok?"ok":complet?"mixte":"");
+  retourIntrus.textContent=ok?"✓ Correct : tu as repéré les deux intrus."
+    : !complet?"Choisis deux éléments avant de vérifier."
+    : choix[0]===choix[1]?"Choisis deux éléments différents."
+    :"À revoir : repère les éléments qui consomment sans alimenter la station.";
+});
+
 window.__valid = window.__valid || {};
 const num = id => parseFloat(String($(id).value).replace(",","."));
 const txt = id => String($(id).value||"").trim().toLowerCase();
@@ -4543,8 +4569,7 @@ const CHECKS = {
                f1_1:"CONVERTIR",f1_2:"ALIMENTER",f1_3:"STOCKER",f1_4:"DISTRIBUER",f1_5:"ALIMENTER",
                n1_1:"énergie lumineuse",n1_2:"énergie électrique",n1_3:"énergie chimique",n1_4:"énergie électrique"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
-    const intrus = new Set([$("i1_a").value, $("i1_b").value]);
-    const iOk = intrus.has("l'ampoule") && intrus.has("le haut-parleur");
+    const iOk = intrusCorrects(intrusChoisis());
     if(iOk) ok+=2;
     return {score:ok,total:16,extra:iOk?"":" Les intrus sont les deux blocs qui CONSOMMENT sans rien fournir à la station.",valide:ok===16};
   },

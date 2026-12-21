@@ -7,3 +7,5 @@ L’indice d’une réponse fausse invite à chercher sans afficher la bonne ré
 Intégration autonome : python _outils/verification_numerique/poser.py suivi des chemins HTML des pages opt-in. La pose est idempotente et ne fait aucun appel réseau. Les boutons et verdicts ne s’impriment pas.
 
 Pour des champs qui complètent un même pseudo-code, marquer leur bloc data-nombre-groupe et chaque champ data-nombre-nom. Le bouton commun termine le bloc sans couper ses phrases. Les seuils restent des hypothèses tant que l’élève ne vérifie pas. Les mises à l’essai du simulateur conservent leurs propres verrous.
+
+Les champs texte à réponse numérique, et eux seuls, peuvent aussi déclarer data-nombre-attendu. La lecture suit nb() du gabarit (virgule ou point, unité finale facultative). Pour des relevés formant un tableau, indiquer data-nombre-groupe-auto : le même bouton contrôle toutes les valeurs au pied du tableau ; l'élève peut corriger une ligne sans perdre les autres. Ne jamais annoter une valeur de réglage, une mesure personnelle non déterminée, ni une réponse à rédiger.

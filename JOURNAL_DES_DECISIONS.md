@@ -46726,3 +46726,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Remise en ordre.** Avec le pilote, 22 questions distinctes et 26 emplacements sur 10 pages : sept pages du thème 2 et trois pages du thème 3, dont deux sorties générées. Les trois seuils cycloniques partagent une commande, sans couper les phrases du pseudo-code. Ajout d’un indice en cas d’erreur sans dévoiler l’attendu. Les corrections globales réutilisent les mêmes nombres et tolérances, sans changer score, étoiles ou verrous. Le thème 1 est contrôlé sur les témoins issus du criblage ; pas de doublon pour la bête à cornes de Shenzhen.
 
 **Passation et preuve.** Audit, source et banc conservés dans _outils/verification_numerique/. 96 contrôles pour le pilote, puis 750 sur 75 scénarios, Chromium hors réseau, tactile émulé et clavier. Pas de test sur tablette physique. La génération station recolle le contrôle uniquement lorsqu’un champ formatif a un attendu numérique explicite.
+
+## 2026-12-21 — Mission : les réponses à choix et les relevés ont aussi leur retour
+
+**Suite demandée après publication du lot numérique.** Parcours de 129 pages en mode Mission, 2 263 observations d’écrans de réponse et 149 signaux à trier. Un signal n’est pas un défaut : la prévision puis l’expérience, le simulateur qui permet de retester, la justification et le croquis libre conservent leurs gestes.
+
+**Remise en ordre en trois lots.** 68 choix dont la clé existait rendent le bouton Mission disponible. Vingt groupes de cases à cocher se vérifient au même écran en comparant la sélection au corrigé initial. Trente-huit valeurs saisies en texte réutilisent le même attendu et sa marge ; un tableau de relevés a un seul bouton en pied. Les deux intrus de la chaîne d’énergie se vérifient ensemble, dans les deux ordres. Au total : 127 questions, groupes ou champs sur 29 pages. Les productions, le barème global et les verrous restent inchangés.
+
+**Passation et preuve.** Audit dans _outils/verification_numerique/AUDIT_MISSION_CHOIX_2026-12-21.md. Sources Gantt et console de jardinière mises à jour, et générateur des ateliers de représentations gardant l’aide de vérification des cases. Quatre bancs Chromium hors réseau : 60 + 224 + 54 + 1 140 assertions ; tablette physique non testée.
