@@ -3273,7 +3273,7 @@ impératif :
   <h2 id="seance-4-titre">🗓 Séance 4 — Décider, et signer l'avis</h2>
   <p class="seance-duree">Durée&nbsp;: 55 minutes · activité 5 et REFAIRE, puis le billet de sortie (environ 5 min, seul et sans aide) et le bilan de la séquence.</p>
   <p><b>La question de la séance&nbsp;:</b> quel avis peut-on signer devant la mairie, et que faut-il y écrire de ce que l'essai n'a pas vérifié&nbsp;?</p>
-  <p>L'avis s'appuie sur tes dix relevés de l'activité 3, à la séance 3. S'ils ont disparu (autre ordinateur, sauvegarde effacée), la correction de l'activité 3 les donne.</p>
+  <p>L’avis s’appuie sur les dix relevés affichés avec l’activité 5.</p>
 </section>
 <section class="card reprise" data-reprise id="repriseS4">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
@@ -3304,6 +3304,16 @@ impératif :
   <h2>⚖️ Activité 5 — Décider, et signer l'avis ⏱ ~20 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> transformer dix relevés en un avis qu'on assume devant la mairie.
   <b>Compétence :</b> 3e_C8.2. <b>Production attendue :</b> 3 réponses + un avis rédigé.</p></details>
+  <div id="releves-avis">
+    <p id="releves-avis-note">Relevé de flexion : les valeurs notées en séance 3 réapparaissent ici. Si une mesure manque, tu peux choisir les données de secours.</p>
+    <button class="btn small" id="releves-avis-secours" type="button" aria-pressed="false">Je n’ai pas tous mes relevés : afficher les données de secours</button>
+    <table class="releve" aria-describedby="releves-avis-note">
+      <caption>Les mesures à lire avant de décider</caption>
+      <thead><tr><th scope="col">Candidat</th><th scope="col">Flèche à 100 N (mm)</th><th scope="col">Charge de rupture (N)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <noscript><p>JavaScript est désactivé : lis tes dix mesures sur ta fiche de relevé de séance 3.</p></noscript>
+  </div>
   <div class="exo">
     <fieldset class="qcm-groupe" id="a5q1" data-melange="1">
   <legend><b>Question 1.</b> Combien de candidats passent le critère de <b>rupture</b>
@@ -3812,6 +3822,45 @@ function majProto(){
 if($("a2proto")) $("a2proto").addEventListener("input", majProto);
 
 restore(); bascule("flex");
+function afficherRelevesAvis(){
+  const corps = document.querySelector("#releves-avis tbody");
+  if(!corps) return;
+  const bouton = $("releves-avis-secours");
+  const avecSecours = bouton.getAttribute("aria-pressed") === "true";
+  let manquants = 0;
+  Object.entries(PROF).forEach(([nom, modele], i) => {
+    let ligne = corps.rows[i];
+    if(!ligne){
+      ligne = corps.insertRow();
+      const titre = document.createElement("th");
+      titre.scope = "row";
+      titre.textContent = nom;
+      ligne.append(titre);
+      ligne.insertCell();
+      ligne.insertCell();
+    }
+    const secours = [(100 * modele.kf).toFixed(1).replace(".", ","), String(modele.flex)];
+    ["fle", "rup"].forEach((prefixe, j) => {
+      const mesure = $(prefixe + i).value.trim();
+      if(!mesure) manquants++;
+      ligne.cells[j + 1].textContent = mesure || (avecSecours ? secours[j] + " (secours)" : "Non relevé");
+    });
+  });
+  const note = $("releves-avis-note");
+  bouton.hidden = !manquants;
+  note.textContent = manquants
+    ? (avecSecours ? "Les cellules « secours » proviennent du banc simulé. Elles ne remplissent ni ne valident le relevé de séance 3." : "Voici les valeurs que tu as notées. S’il en manque, tu peux demander les données de secours.")
+    : "Voici les dix valeurs que tu as notées en séance 3. Elles sont affichées telles quelles, sans verdict.";
+}
+afficherRelevesAvis();
+$("releves-avis-secours").addEventListener("click", e => {
+  const b = e.currentTarget;
+  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  afficherRelevesAvis();
+});
+document.addEventListener("input", e => {
+  if(e.target instanceof HTMLInputElement && /^(?:fle|rup)[0-4]$/.test(e.target.id)) afficherRelevesAvis();
+});
 placerOutil((document.querySelector(".seance-panel.active") || {}).id);   // l'outil rejoint la séance affichée
 
 /* ══ Règle d'or n°29 — mode essentiel (gabarit commun, V2 du 07/11/2026) ══ */
