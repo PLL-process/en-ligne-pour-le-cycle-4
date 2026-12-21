@@ -3290,6 +3290,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <p class="page-suivante"><a class="btn lien-seance" href="#seance-2">Séance 2 — De l'algorithme à l'algorigramme ›</a></p>
 </div>
 <div class="seance-bloc" id="seance-2">
+<link rel="stylesheet" href="station_lecture_algorigramme.css">
 <section class="card" id="rp-act2">
   <h2>🧭 Séance 2 — Du besoin à l'algorithme : l'algorigramme des quatre niveaux</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : dans quel ordre le programme doit-il décider ?</p>
@@ -3329,7 +3330,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <p>Vient ensuite une cascade de <b>trois losanges</b> de décision :</p>
         <ol>
           <li>« vitesse ≥ <b>178</b> km/h ? » (seuil ouragan majeur) — si <b>OUI</b> : rectangle
-            <b>OURAGAN MAJEUR</b>, écran rouge, voyant rouge D4, buzzer ;</li>
+            <b>OURAGAN MAJEUR</b>, écran rouge, voyant rouge D4 qui pulse, buzzer ;</li>
           <li>sinon « vitesse ≥ <b>118</b> km/h ? » (seuil ouragan) — si <b>OUI</b> : rectangle
             <b>OURAGAN</b>, écran orange, voyant orange D3 qui pulse ;</li>
           <li>sinon « vitesse ≥ <b>63</b> km/h ? » (seuil tempête tropicale) — si <b>OUI</b> : rectangle
@@ -3338,36 +3339,48 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <p>si <b>NON</b> au dernier losange : rectangle <b>VEILLE</b>, écran vert, voyant vert D6 fixe, rien d'autre.</p>
         <p>Les <b>quatre branches se rejoignent</b> en bas, puis une flèche remonte le long du bord gauche jusqu'au
         parallélogramme de lecture : c’est <b>la boucle</b>, la station reprend une mesure à chaque tour.</p>
-        <p>Une <b>bulle à contour violet en pointillés</b>, rattachée à cette flèche de retour par un trait pointillé,
-        porte la mention « commentaire — pas un symbole » : elle explique la boucle sans faire partie de
+        <p>Une <b>bulle à contour violet en pointillés</b>, rattachée à la flèche de retour,
+        explique la boucle : c’est un commentaire, pas un symbole de
         l'algorigramme.</p>
-        <p>En haut à droite, un encadré rappelle la <b>légende des symboles</b> attendus au <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr> : ovale = début / fin,
+        <p>Voici la <b>légende des symboles</b> attendus au <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr> : ovale = début / fin,
         parallélogramme = entrée / sortie, rectangle = traitement (action), losange = décision à deux sorties OUI / NON, flèche = sens de lecture,
         bulle pointillée = commentaire.</p>
       </details>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q1" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q1" data-cas="dans-la-question" data-melange="1">
   <legend>Le vent souffle à 130 km/h. Quel chemin l'algorigramme suit-il ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q1" id="a2_q1__2" value="losange 178 : OUI → ouragan majeur" data-pourquoi="130 n'atteint pas 178 : le premier losange répond NON. Suis la vitesse de 130 km/h dans l'algorigramme, en partant du premier losange."><label for="a2_q1__2">losange 178 : OUI → ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q1" id="a2_q1__3" value="losange 63 : OUI → losange 118 : OUI → ouragan majeur" data-pourquoi="Le premier losange testé est celui de 178, pas celui de 63. Suis la vitesse de 130 km/h dans l'algorigramme, en partant du premier losange."><label for="a2_q1__3">losange 63 : OUI → losange 118 : OUI → ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q1" id="a2_q1__1" value="losange 178 : NON → losange 118 : OUI → ouragan"><label for="a2_q1__1">losange 178 : NON → losange 118 : OUI → ouragan</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q1" id="a2_q1__4" value="aucun losange : la lecture du vent mène droit à « veille »" data-pourquoi="Chaque mesure passe par au moins un losange : le premier est celui de 178. Suis la vitesse de 130 km/h dans l'algorigramme, en partant du premier losange."><label for="a2_q1__4">aucun losange : la lecture du vent mène droit à « veille »</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q2" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q2" data-cas="dans-la-question" data-melange="1">
   <legend>Pourquoi teste-t-on 178 AVANT 118, et 118 avant 63 ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q2" id="a2_q2__3" value="par habitude : l&#x27;ordre des losanges ne change rien au niveau affiché" data-pourquoi="Change l'ordre et fais passer 200 km/h : le niveau affiché change. Teste 200 km/h avec les tests dans un ordre, puis dans l'autre."><label for="a2_q2__3">par habitude : l'ordre des losanges ne change rien au niveau affiché</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q2" id="a2_q2__2" value="parce que la carte compare plus vite les grands nombres, et gagne ainsi du temps" data-pourquoi="La carte compare tous les nombres à la même vitesse : la raison est ailleurs. Teste 200 km/h avec les tests dans un ordre, puis dans l'autre."><label for="a2_q2__2">parce que la carte compare plus vite les grands nombres, et gagne ainsi du temps</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q2" id="a2_q2__4" value="parce que le capteur envoie d&#x27;abord les grandes vitesses, puis les petites" data-pourquoi="Le capteur envoie une seule vitesse à la fois, dans n'importe quel ordre. Teste 200 km/h avec les tests dans un ordre, puis dans l'autre."><label for="a2_q2__4">parce que le capteur envoie d'abord les grandes vitesses, puis les petites</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q2" id="a2_q2__1" value="parce qu&#x27;un vent à 200 km/h doit finir en « ouragan majeur », pas en « ouragan »"><label for="a2_q2__1">parce qu'un vent à 200 km/h doit finir en « ouragan majeur », pas en « ouragan »</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q3" data-melange="1">
-  <legend>Que représente la flèche qui remonte vers « Lire la vitesse » ?</legend>
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q3" data-cas="dans-la-question" data-melange="1">
+  <legend>Que représente la flèche qui remonte vers « Lire l’entrée A1 » ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__1" value="la boucle : la station recommence sans fin"><label for="a2_q3__1">la boucle : la station recommence sans fin</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__3" value="le retour du courant électrique vers la pile" data-pourquoi="Un algorigramme ne dessine pas de fils : ses flèches disent l'ordre des étapes. Repère où va la flèche qui repart vers le haut, puis relis ce qu'elle fait."><label for="a2_q3__3">le retour du courant électrique vers la pile</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__4" value="la fin du programme : la station s&#x27;arrête là" data-pourquoi="La flèche repart vers le haut : le programme ne s'arrête pas. Repère où va la flèche qui repart vers le haut, puis relis ce qu'elle fait."><label for="a2_q3__4">la fin du programme : la station s'arrête là</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q3" id="a2_q3__2" value="une erreur de dessin, à effacer du schéma" data-pourquoi="Sans elle, la station ne mesurerait le vent qu'une fois. Repère où va la flèche qui repart vers le haut, puis relis ce qu'elle fait."><label for="a2_q3__2">une erreur de dessin, à effacer du schéma</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q4" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q4" data-cas="dans-la-question" data-melange="1">
   <legend>Dans un algorigramme, que représente le losange ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__2" value="une action, que la station exécute à coup sûr" data-pourquoi="Une action se dessine dans un rectangle. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__2">une action, que la station exécute à coup sûr</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__3" value="le début du programme, d&#x27;où partent les flèches" data-pourquoi="Le début se dessine dans un ovale. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__3">le début du programme, d'où partent les flèches</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__1" value="une décision, avec deux sorties OUI / NON"><label for="a2_q4__1">une décision, avec deux sorties OUI / NON</label></div>
@@ -3377,43 +3390,61 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <h4 id="lecture-algorigramme-detail" style="margin-top:18px">c) Lire l'algorigramme au millimètre — six questions de plus</h4>
       <img class="figure" data-cle="385" src="Images/algorigramme_alerte.svg" alt="Schéma de la station : lecture du vent, puis trois losanges et quatre niveaux d’alerte." aria-describedby="desc-algo">
       <p style="font-size:.92em;color:var(--sub)">Les quatre premières questions t'ont fait suivre un chemin. Ces six-là te font <b>lire les symboles</b> et <b>tester les frontières</b> : c'est exactement le geste demandé au DNB.</p>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q5" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q5" data-cas="dans-la-question" data-melange="1">
   <legend>Le vent souffle à <b>178 km/h PILE</b>. Où l'algorigramme t'emmène-t-il ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q5" id="a2_q5__2" value="ouragan : 178 n&#x27;est pas encore « au-dessus » de 178" data-pourquoi="« ≥ 178 » accepte 178 lui-même : le losange répond OUI. Teste 178 dans le losange en appliquant le signe ≥."><label for="a2_q5__2">ouragan : 178 n'est pas encore « au-dessus » de 178</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q5" id="a2_q5__3" value="veille : le losange ne répond ni OUI ni NON" data-pourquoi="Un losange répond toujours OUI ou NON. Teste 178 dans le losange en appliquant le signe ≥."><label for="a2_q5__3">veille : le losange ne répond ni OUI ni NON</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q5" id="a2_q5__1" value="ouragan majeur : « ≥ 178 » veut dire 178 COMPRIS"><label for="a2_q5__1">ouragan majeur : « ≥ 178 » veut dire 178 COMPRIS</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q5" id="a2_q5__4" value="impossible à savoir sans faire tourner le programme" data-pourquoi="L'algorigramme suffit : suis les losanges avec 178."><label for="a2_q5__4">impossible à savoir sans faire tourner le programme</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q6" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q6" data-cas="dans-la-question" data-melange="1">
   <legend>Combien cet algorigramme compte-t-il de <b>rectangles de traitement</b> ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__1" value="5 : la lecture du vent, puis les quatre niveaux"><label for="a2_q6__1">5 : la conversion, puis les quatre commandes de niveau</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__4" value="1 : la boucle, qui contient tout le reste" data-pourquoi="La boucle est une flèche, pas un rectangle. Compte les rectangles de l'algorigramme, puis compare à la réponse."><label for="a2_q6__4">1 : la boucle, qui contient tout le reste</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__2" value="3 : les trois losanges, qui sont des traitements" data-pourquoi="Les losanges sont des décisions, pas des traitements. Compte les rectangles de l'algorigramme, puis compare à la réponse."><label for="a2_q6__2">3 : les trois losanges, qui sont des traitements</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__3" value="4 : les quatre niveaux, la lecture n&#x27;en est pas un" data-pourquoi="Lire A1 est bien une entrée. Le rectangle oublié est celui qui convertit la mesure en km/h."><label for="a2_q6__3">4 : seulement les quatre commandes de niveau</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q7" data-melange="1">
-  <legend>La bulle violette en pointillés « Commentaire : la boucle », à gauche du dessin : qu’est-ce que c’est ?</legend>
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q7" data-cas="dans-la-question" data-melange="1">
+  <legend>La bulle violette en pointillés « Commentaire », reliée à la boucle : qu’est-ce que c’est ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__1" value="un commentaire de lecture : il explique le dessin sans faire partie de l&#x27;algorigramme"><label for="a2_q7__1">un commentaire de lecture : il explique le dessin sans faire partie de l'algorigramme</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__2" value="un rectangle de traitement : une action que la station exécute à chaque tour de boucle" data-pourquoi="La bulle est en pointillés et hors des flèches : la station ne l'exécute pas. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__2">un rectangle de traitement : une action que la station exécute à chaque tour de boucle</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__4" value="le symbole normalisé de la boucle, qu&#x27;on doit dessiner dans tout algorigramme" data-pourquoi="La boucle se dessine par la flèche qui remonte, pas par une bulle. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__4">le symbole normalisé de la boucle, qu'on doit dessiner dans tout algorigramme</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__3" value="un losange de décision déguisé, qui choisit de recommencer ou non" data-pourquoi="Un losange a deux sorties OUI / NON : la bulle n'en a aucune. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__3">un losange de décision déguisé, qui choisit de recommencer ou non</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q8" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q8" data-cas="dans-la-question" data-melange="1">
   <legend>On <b>efface la flèche qui remonte</b>. Que devient la station ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q8" id="a2_q8__4" value="elle repart au DÉBUT toute seule, comme tout programme qui arrive au bout" data-pourquoi="Rien ne la ramène au début : c'est justement le rôle de la flèche effacée. Relis le dessin sans la flèche de retour et suis le chemin après le dernier niveau."><label for="a2_q8__4">elle repart au DÉBUT toute seule, comme tout programme qui arrive au bout</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q8" id="a2_q8__3" value="rien ne change : la flèche est décorative, la carte boucle de toute façon" data-pourquoi="Sans la flèche, l'algorigramme s'arrête après le premier niveau affiché. Relis le dessin sans la flèche de retour et suis le chemin après le dernier niveau."><label for="a2_q8__3">rien ne change : la flèche est décorative, la carte boucle de toute façon</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q8" id="a2_q8__1" value="elle mesure le vent UNE SEULE FOIS, affiche un niveau, puis ne bouge plus"><label for="a2_q8__1">elle mesure le vent UNE SEULE FOIS, affiche un niveau, puis ne bouge plus</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q8" id="a2_q8__2" value="elle mesure deux fois plus vite, puisqu&#x27;il n&#x27;y a plus de retour à faire" data-pourquoi="Sans retour, elle ne mesure plus du tout après la première fois. Relis le dessin sans la flèche de retour et suis le chemin après le dernier niveau."><label for="a2_q8__2">elle mesure deux fois plus vite, puisqu'il n'y a plus de retour à faire</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q9" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q9" data-cas="dans-la-question" data-melange="1">
   <legend>Combien de <b>chemins différents</b> peut suivre une mesure, entre la lecture du vent et le retour de boucle ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q9" id="a2_q9__2" value="3 — un par losange : 178, 118 et 63, chacun mène à son niveau" data-pourquoi="Le dernier losange a deux sorties : compte les niveaux d'arrivée."><label for="a2_q9__2">3 — un par losange : 178, 118 et 63, chacun mène à son niveau</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q9" id="a2_q9__3" value="1 — l&#x27;algorigramme est une ligne droite, de la lecture au retour de boucle" data-pourquoi="Chaque losange partage le chemin en deux. Compte les chemins possibles à partir d'un losange, puis compare."><label for="a2_q9__3">1 — l'algorigramme est une ligne droite, de la lecture au retour de boucle</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q9" id="a2_q9__1" value="4 — un par niveau : ouragan majeur, ouragan, tempête tropicale, veille"><label for="a2_q9__1">4 — un par niveau : ouragan majeur, ouragan, tempête tropicale, veille</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q9" id="a2_q9__4" value="une infinité, puisque la boucle ne s&#x27;arrête jamais et repasse sans cesse" data-pourquoi="Chaque tour suit un seul chemin parmi un petit nombre : compte les niveaux."><label for="a2_q9__4">une infinité, puisque la boucle ne s'arrête jamais et repasse sans cesse</label></div>
 </fieldset></div>
-      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q10" data-melange="1">
+      <div class="assoc"><fieldset class="qcm-groupe" id="a2_q10" data-cas="dans-la-question" data-melange="1">
   <legend>Que ne dit <b>PAS</b> un algorigramme ?</legend>
+  <figure class="station-algo-question">
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
+  </figure>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__2" value="l&#x27;ordre dans lequel les tests se font : c&#x27;est au programmeur de le décider ensuite" data-pourquoi="L'ordre des tests se lit sur l'algorigramme, de haut en bas. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__2">l'ordre dans lequel les tests se font : c'est au programmeur de le décider ensuite</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__4" value="où se prennent les décisions : les losanges ne disent pas quelle question ils posent" data-pourquoi="Les décisions sont les losanges : l'algorigramme les montre. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__4">où se prennent les décisions : les losanges ne disent pas quelle question ils posent</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__3" value="ce que le système fait quand aucun seuil n&#x27;est atteint : ce cas-là n&#x27;a pas de rectangle à lui" data-pourquoi="Le dernier SINON y figure : c'est la veille. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__3">ce que le système fait quand aucun seuil n'est atteint : ce cas-là n'a pas de rectangle à lui</label></div>
@@ -3448,6 +3479,176 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </details>
   </div>
 </section>
+<details class="card station-rappel" id="rappel-algorigramme" data-cas="dans-la-question">
+  <summary>🧠 Défi facultatif : reconstruis l’algorigramme de mémoire</summary>
+  <h3>1. Replace les étiquettes, du début au retour</h3>
+  <p>Sans revenir aux questions, place une étiquette à chaque numéro. Commence par l’ovale vide, puis retrouve les blocs, les sorties des losanges et la destination du retour. Vérifie quand tu penses avoir terminé. Ce défi ne change pas ton score.</p>
+  <div class="station-rappel-grille">
+<svg xmlns="http://www.w3.org/2000/svg" class="station-rappel-plan" viewBox="0 0 360 531" role="img" aria-label="Plan numéroté à reconstituer" font-family="system-ui, sans-serif">
+<title>Plan numéroté à reconstituer</title>
+<rect width="360" height="531" rx="14" fill="#09162a"/>
+<defs><marker id="station-rappel-fleche" markerWidth="7" markerHeight="7" refX="7" refY="3.5" viewBox="0 0 7 7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#84d9ff"/></marker></defs>
+<g fill="none" stroke="#84d9ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 48V72" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 115V140" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 181V212" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 276V292" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 356V372" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 436V458" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 244H195" marker-end="url(#station-rappel-fleche)"/>
+<path d="M328 244H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 324H195" marker-end="url(#station-rappel-fleche)"/>
+<path d="M328 324H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 404H195" marker-end="url(#station-rappel-fleche)"/>
+<path d="M328 404H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M345 244V518H12" marker-end="url(#station-rappel-fleche)"/>
+<path d="M92 507V518" marker-end="url(#station-rappel-fleche)"/>
+<path d="M345 470V494" marker-end="url(#station-rappel-fleche)"/>
+<path d="M252 518H220" marker-end="url(#station-rappel-fleche)"/>
+<path data-retour d="M12 518V500" marker-end="url(#station-rappel-fleche)"/>
+</g>
+<g fill="#84d9ff">
+<circle cx="92" cy="518" r="2.8"/>
+<circle cx="345" cy="244" r="2.8"/>
+<circle cx="345" cy="324" r="2.8"/>
+<circle cx="345" cy="404" r="2.8"/>
+</g>
+<g fill="#173359" stroke="#8accec" stroke-width="1.5">
+<ellipse cx="92" cy="31" rx="48" ry="17"/>
+<polygon points="36,72 164,72 148,115 20,115"/>
+<rect x="26" y="140" width="132" height="41"/>
+<polygon points="92,212 158,244 92,276 26,244" fill="#242743" stroke="#ffd679"/>
+<polygon points="92,292 158,324 92,356 26,324" fill="#242743" stroke="#ffd679"/>
+<polygon points="92,372 158,404 92,436 26,404" fill="#242743" stroke="#ffd679"/>
+<rect x="196" y="220" width="132" height="48" fill="#173359" stroke="#8accec"/>
+<rect x="196" y="300" width="132" height="48" fill="#173359" stroke="#8accec"/>
+<rect x="196" y="380" width="132" height="48" fill="#173359" stroke="#8accec"/>
+<rect x="26" y="458" width="132" height="49" fill="#173359" stroke="#8accec"/>
+</g>
+<g fill="#f3f8ff" font-weight="680" text-anchor="middle" font-size="14">
+<text x="92" y="36" data-repere="1">1</text>
+<text x="92" y="91" data-repere="2">2</text>
+<text x="92" y="105" data-detail="2-0" font-weight="480" font-size="11"></text>
+<text x="92" y="118" data-detail="2-1" font-weight="480" font-size="11"></text>
+<text x="92" y="158" data-repere="3">3</text>
+<text x="92" y="172" data-detail="3-0" font-weight="480" font-size="11"></text>
+<text x="92" y="185" data-detail="3-1" font-weight="480" font-size="11"></text>
+<text x="92" y="249" data-repere="4">4</text>
+<text x="92" y="329" data-repere="5">5</text>
+<text x="92" y="409" data-repere="6">6</text>
+<text x="262" y="236" data-repere="7">7</text>
+<text x="262" y="250" data-detail="7-0" font-weight="480" font-size="11"></text>
+<text x="262" y="263" data-detail="7-1" font-weight="480" font-size="11"></text>
+<text x="262" y="318" data-repere="8">8</text>
+<text x="262" y="332" data-detail="8-0" font-weight="480" font-size="11"></text>
+<text x="262" y="345" data-detail="8-1" font-weight="480" font-size="11"></text>
+<text x="262" y="398" data-repere="9">9</text>
+<text x="262" y="412" data-detail="9-0" font-weight="480" font-size="11"></text>
+<text x="262" y="425" data-detail="9-1" font-weight="480" font-size="11"></text>
+<text x="92" y="476" data-repere="10">10</text>
+<text x="92" y="490" data-detail="10-0" font-weight="480" font-size="11"></text>
+<text x="92" y="503" data-detail="10-1" font-weight="480" font-size="11"></text>
+<text x="176" y="237" font-size="11" data-repere="11">11</text>
+<text x="110" y="288" font-size="11" data-repere="12">12</text>
+<text x="176" y="317" font-size="11" data-repere="13">13</text>
+<text x="110" y="368" font-size="11" data-repere="14">14</text>
+<text x="176" y="397" font-size="11" data-repere="15">15</text>
+<text x="110" y="448" font-size="11" data-repere="16">16</text>
+<text x="30" y="495" data-repere="17" font-size="11">17</text>
+</g>
+</svg>
+    <div class="station-rappel-form">
+<fieldset><legend>Démarrer et mesurer</legend>
+<label>1 · Ovale<select data-interface data-emplacement="1" data-attendu="debut" data-indice="Quel bloc n’est exécuté qu’au lancement ?"><option value="">Choisir une étiquette…</option><option value="conversion">Convertir en km/h</option><option value="a1">Lire l’entrée A1</option><option value="debut">Début</option><option value="fin">Fin</option></select></label>
+<label>2 · Parallélogramme<select data-interface data-emplacement="2" data-attendu="a1" data-indice="Quel bloc acquiert la valeur brute avant tout calcul ?"><option value="">Choisir une étiquette…</option><option value="conversion">Convertir en km/h</option><option value="a1">Lire l’entrée A1</option><option value="debut">Début</option><option value="fin">Fin</option></select></label>
+<label>3 · Rectangle sous l’entrée<select data-interface data-emplacement="3" data-attendu="conversion" data-indice="Après la mesure brute, il faut lui donner une unité exploitable."><option value="">Choisir une étiquette…</option><option value="conversion">Convertir en km/h</option><option value="a1">Lire l’entrée A1</option><option value="debut">Début</option><option value="fin">Fin</option></select></label>
+</fieldset>
+<fieldset><legend>Décider</legend>
+<label>4 · Premier losange<select data-interface data-emplacement="4" data-attendu="s178" data-indice="Rejoue mentalement 200 km/h : le premier test accepté doit annoncer le bon niveau."><option value="">Choisir une étiquette…</option><option value="s63">Vitesse ≥ 63 km/h ?</option><option value="s178">Vitesse ≥ 178 km/h ?</option><option value="s118">Vitesse ≥ 118 km/h ?</option></select></label>
+<label>5 · Deuxième losange<select data-interface data-emplacement="5" data-attendu="s118" data-indice="Rejoue mentalement 200 km/h : le premier test accepté doit annoncer le bon niveau."><option value="">Choisir une étiquette…</option><option value="s63">Vitesse ≥ 63 km/h ?</option><option value="s178">Vitesse ≥ 178 km/h ?</option><option value="s118">Vitesse ≥ 118 km/h ?</option></select></label>
+<label>6 · Troisième losange<select data-interface data-emplacement="6" data-attendu="s63" data-indice="Rejoue mentalement 200 km/h : le premier test accepté doit annoncer le bon niveau."><option value="">Choisir une étiquette…</option><option value="s63">Vitesse ≥ 63 km/h ?</option><option value="s178">Vitesse ≥ 178 km/h ?</option><option value="s118">Vitesse ≥ 118 km/h ?</option></select></label>
+</fieldset>
+<fieldset><legend>Commander les quatre niveaux</legend>
+<label>7 · Action à droite du premier losange<select data-interface data-emplacement="7" data-attendu="majeur" data-indice="Une réponse Oui au premier seuil annonce le niveau le plus fort."><option value="">Choisir une étiquette…</option><option value="tempete">Tempête tropicale : écran jaune, D7 pulse</option><option value="majeur">Ouragan majeur : écran rouge, D4 pulse, buzzer</option><option value="veille">Veille : écran vert, D6 fixe, buzzer muet</option><option value="ouragan">Ouragan : écran orange, D3 pulse</option></select></label>
+<label>8 · Action à droite du deuxième losange<select data-interface data-emplacement="8" data-attendu="ouragan" data-indice="Que reste-t-il comme niveau si le premier seuil n’est pas atteint mais le deuxième l’est ?"><option value="">Choisir une étiquette…</option><option value="tempete">Tempête tropicale : écran jaune, D7 pulse</option><option value="majeur">Ouragan majeur : écran rouge, D4 pulse, buzzer</option><option value="veille">Veille : écran vert, D6 fixe, buzzer muet</option><option value="ouragan">Ouragan : écran orange, D3 pulse</option></select></label>
+<label>9 · Action à droite du troisième losange<select data-interface data-emplacement="9" data-attendu="tempete" data-indice="Le troisième seuil est le dernier qui déclenche une alerte."><option value="">Choisir une étiquette…</option><option value="tempete">Tempête tropicale : écran jaune, D7 pulse</option><option value="majeur">Ouragan majeur : écran rouge, D4 pulse, buzzer</option><option value="veille">Veille : écran vert, D6 fixe, buzzer muet</option><option value="ouragan">Ouragan : écran orange, D3 pulse</option></select></label>
+<label>10 · Action tout en bas<select data-interface data-emplacement="10" data-attendu="veille" data-indice="Si aucun seuil n’est atteint, la station surveille toujours."><option value="">Choisir une étiquette…</option><option value="tempete">Tempête tropicale : écran jaune, D7 pulse</option><option value="majeur">Ouragan majeur : écran rouge, D4 pulse, buzzer</option><option value="veille">Veille : écran vert, D6 fixe, buzzer muet</option><option value="ouragan">Ouragan : écran orange, D3 pulse</option></select></label>
+</fieldset>
+<fieldset><legend>Nommer les six sorties et fermer la boucle</legend>
+<label>11 · Flèche vers la droite du premier losange<select data-interface data-emplacement="11" data-attendu="oui" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>12 · Flèche vers le bas du premier losange<select data-interface data-emplacement="12" data-attendu="non" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>13 · Flèche vers la droite du deuxième losange<select data-interface data-emplacement="13" data-attendu="oui" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>14 · Flèche vers le bas du deuxième losange<select data-interface data-emplacement="14" data-attendu="non" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>15 · Flèche vers la droite du troisième losange<select data-interface data-emplacement="15" data-attendu="oui" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>16 · Flèche vers le bas du troisième losange<select data-interface data-emplacement="16" data-attendu="non" data-indice="Si le test est vrai, on annonce un niveau. Sinon, on continue vers le bas."><option value="">Choisir une étiquette…</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label>17 · Destination de la flèche de retour<select data-interface data-emplacement="17" data-attendu="a1" data-indice="Pour surveiller en continu, il faut acquérir une nouvelle mesure sans relancer le programme."><option value="">Choisir une étiquette…</option><option value="conversion">Retour au rectangle de conversion</option><option value="debut">Retour à l’ovale Début</option><option value="a1">Retour au parallélogramme de lecture A1</option><option value="fin">Pas de retour : finir le programme</option></select></label>
+</fieldset>
+      <button type="button" class="btn small" data-verifier-rappel>Vérifier mon schéma</button>
+      <button type="button" class="btn small" data-reinitialiser-rappel>Repartir de zéro</button>
+      <p role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <h3>2. Au prochain cours, redessine-le de mémoire</h3>
+  <p>Sur feuille blanche, sans ouvrir le modèle ni regarder les étiquettes, dessine l’ovale de départ, les deux étapes avant les tests, les trois losanges, les quatre commandes et toutes les flèches. Puis trace le chemin pour <strong>177 km/h</strong> et celui pour <strong>178 km/h</strong>. Entoure l’endroit où les deux chemins se séparent.</p>
+  <details class="station-rappel-modele">
+    <summary>Comparer au modèle après avoir essayé</summary>
+    <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" width="360" height="564" alt="Modèle de la station cyclonique" aria-describedby="desc-algo">
+    <p>Au premier losange, 177 donne Non : le deuxième test donne Oui et la station annonce « ouragan ». À 178, le premier test donne Oui et la station annonce « ouragan majeur ». Les deux chemins ramènent ensuite à une nouvelle mesure, pas à l’ovale de départ.</p>
+  </details>
+</details>
+<script>
+(() => {
+  const box = document.getElementById('rappel-algorigramme');
+  if (!box) return;
+  const svg = box.querySelector('.station-rappel-plan');
+  const status = box.querySelector('[role="status"]');
+  const champs = [...box.querySelectorAll('select[data-emplacement]')];
+  const mots = {"debut": "Début", "a1": "Lire l’entrée A1", "conversion": "Convertir en km/h", "s178": "≥ 178 km/h ?", "s118": "≥ 118 km/h ?", "s63": "≥ 63 km/h ?", "majeur": "Ouragan majeur", "ouragan": "Ouragan", "tempete": "Tempête tropicale", "veille": "Veille", "oui": "Oui", "non": "Non"};
+  const details = {"debut": [], "a1": ["Mesure brute : 0 à 1023"], "conversion": ["Vitesse : 0 à 250 km/h"], "s178": [], "s118": [], "s63": [], "majeur": ["Écran rouge · D4 pulse", "Buzzer actif"], "ouragan": ["Écran orange · D3 pulse"], "tempete": ["Écran jaune · D7 pulse"], "veille": ["Écran vert · D6 fixe", "Buzzer muet"]};
+  const retours = {
+    a1:'M12 518V60H92', debut:'M12 518V31H44', conversion:'M12 518V160H26',
+    fin:'M12 518V501', '':'M12 518V500'
+  };
+  function peindre(champ) {
+    const n = champ.dataset.emplacement;
+    if (n === '17') {
+      svg.querySelector('[data-retour]').setAttribute('d', retours[champ.value] || retours['']);
+      return;
+    }
+    svg.querySelector('[data-repere="'+n+'"]').textContent = mots[champ.value] || n;
+    for (let i=0; i<2; i++) {
+      const ligne = svg.querySelector('[data-detail="'+n+'-'+i+'"]');
+      if (ligne) ligne.textContent = details[champ.value]?.[i] || '';
+    }
+  }
+  champs.forEach(champ => {
+    peindre(champ);
+    champ.addEventListener('change', () => {
+      peindre(champ);
+      champ.removeAttribute('aria-invalid');
+      status.textContent = '';
+    });
+  });
+  box.querySelector('[data-verifier-rappel]').addEventListener('click', () => {
+    const erreurs = champs.filter(c => c.value !== c.dataset.attendu);
+    champs.forEach(c => c.setAttribute('aria-invalid', String(Boolean(c.value) && erreurs.includes(c))));
+    const vides = erreurs.filter(c => !c.value).length;
+    if (!erreurs.length) {
+      status.textContent = '17 sur 17. Ton schéma part de Début et revient à la lecture A1 après chaque niveau. Essaie maintenant de le redessiner sans étiquettes, au prochain cours.';
+    } else {
+      const premier = erreurs[0];
+      status.textContent = (17-erreurs.length) + ' sur 17 en place. ' +
+        (vides ? vides + ' emplacements encore à compléter. ' : '') +
+        'À revoir : repère ' + premier.dataset.emplacement + '. ' + premier.dataset.indice;
+    }
+  });
+  box.querySelector('[data-reinitialiser-rappel]').addEventListener('click', () => {
+    champs.forEach(c => { c.value = ''; c.removeAttribute('aria-invalid'); peindre(c); });
+    box.querySelector('.station-rappel-modele').open = false;
+    status.textContent = 'Le schéma est de nouveau vide.';
+  });
+})();
+</script>
 <section class="card reprise" data-reprise id="repriseS2">
   <h3>🔁 Reprise : sans regarder, retrouve</h3>
   <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>

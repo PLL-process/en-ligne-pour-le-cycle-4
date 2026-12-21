@@ -1,0 +1,24 @@
+#act2 .station-algo-question { margin:.6rem 0 .85rem; width:min(100%, 360px); }
+#act2 .station-algo-question img { display:block; width:100%; height:auto; border-radius:12px; }
+#act2 .assoc:has(> fieldset[data-cas="dans-la-question"]) { display:block; }
+@media (max-width:600px) {
+  #rp-act2, #act2, #act2 > .exo { padding-inline:8px; }
+  #act2 fieldset:has(.station-algo-question) { padding-inline:4px; }
+}
+#act2 fieldset:has(.station-algo-question) { display:flow-root; }
+@media (min-width:820px) {
+  #act2 .station-algo-question { float:left; width:min(43%, 360px); margin-right:1rem; }
+}
+.station-rappel-grille { display:grid; gap:1rem; }
+.station-rappel-plan { width:min(100%, 410px); height:auto; display:block; }
+.station-rappel-form label { display:grid; gap:.3rem; margin:.6rem 0; }
+.station-rappel-form select { width:100%; min-width:0; max-width:100%; min-height:44px; font-size:1rem; }
+.station-rappel-form select[aria-invalid="true"] { outline:2px solid #ff9a9a; outline-offset:2px; }
+.station-rappel-form [role="status"] { min-height:1.75em; }
+.station-rappel-form button { min-height:44px; margin:.35rem .35rem .35rem 0; }
+.station-rappel-modele img { display:block; width:min(100%, 430px); height:auto; }
+@media (min-width:820px) { .station-rappel-grille { grid-template-columns:minmax(0, .9fr) minmax(0, 1fr); align-items:start; } }
+@media print {
+  #act2 .station-algo-question { display:none !important; }
+  #rappel-algorigramme .station-rappel-form, #rappel-algorigramme .station-rappel-plan, #rappel-algorigramme .station-rappel-modele { display:none !important; }
+}
