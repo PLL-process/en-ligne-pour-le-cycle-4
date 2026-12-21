@@ -2272,6 +2272,60 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<!-- verification-cases-mission : debut -->
+<style>
+.verif-cases-mission{display:none!important}
+@media screen{
+  body.ms .verif-cases-mission{display:block!important;grid-column:1/-1;margin:.6rem 0 .1rem}
+  .verif-cases-mission button{min-height:44px;background:#d9f3f5;color:#142d46;font-weight:720}
+  .verif-cases-mission p{margin:.4rem 0 0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px}
+  .verif-cases-mission p:empty{display:none}
+  .verif-cases-mission p[data-verdict="juste"]{border-color:#8dedbb}
+  .verif-cases-mission p[data-verdict="revoir"]{border-color:#ffd283}
+}
+</style>
+<script type="application/json" id="verification-cases-mission-config">["fa_3e_e6__err"]</script>
+<script>
+(() => {
+  'use strict';
+  function poser() {
+    const source = document.getElementById('donnees-page');
+    const config = document.getElementById('verification-cases-mission-config');
+    if (!source || !config) return;
+    let d, noms;
+    try { d=JSON.parse(source.textContent); noms=new Set(JSON.parse(config.textContent)); } catch(_){return;}
+    Object.values(d.exercices || {}).forEach(ex => (ex.widgets || []).forEach(w => {
+      if (w.type !== 'cases' || !noms.has(w.name) || !w.bonnes?.length) return;
+      const inputs=[...document.querySelectorAll('input[type="checkbox"][name="'+CSS.escape(w.name)+'"]')];
+      const groupe=inputs[0]?.closest('fieldset');
+      if(!groupe || !inputs.every(c=>groupe.contains(c)) || groupe.querySelector('.verif-cases-mission')) return;
+      const attendus=new Set(w.bonnes);
+      const zone=document.createElement('div'); zone.className='verif-cases-mission';
+      const bouton=document.createElement('button'); bouton.type='button'; bouton.className='btn small';
+      bouton.textContent='Vérifier mes cases'; bouton.dataset.verifierCases=w.name;
+      const retour=document.createElement('p'); retour.id=w.name+'-verdict-local'; retour.setAttribute('role','status');
+      bouton.setAttribute('aria-controls',retour.id);
+      zone.append(bouton,retour);groupe.append(zone);
+      groupe.addEventListener('change',()=> {retour.textContent='';retour.removeAttribute('data-verdict');});
+      bouton.addEventListener('click',()=>{
+        const choisis=new Set(inputs.filter(c=>c.checked).map(c=>c.value));
+        const manquent=[...attendus].filter(v=>!choisis.has(v)).length;
+        const hors=[...choisis].filter(v=>!attendus.has(v)).length;
+        if(!choisis.size){retour.dataset.verdict='vide';retour.textContent='Coche les cases qui correspondent à ta réponse.';}
+        else if(!manquent&&!hors){retour.dataset.verdict='juste';retour.textContent='✓ Correct : toutes les bonnes cases, et aucune autre.';}
+        else {
+          retour.dataset.verdict='revoir';
+          const a=manquent ? manquent+' choix à ajouter' : '';
+          const b=hors ? hors+' choix à retirer' : '';
+          retour.textContent='À revoir : '+[a,b].filter(Boolean).join(' et ')+'. '+(w.indice||'Relis la consigne et vérifie chaque proposition.');
+        }
+      });
+    }));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser,{once:true});else poser();
+})();
+</script>
+<!-- verification-cases-mission : fin -->
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
