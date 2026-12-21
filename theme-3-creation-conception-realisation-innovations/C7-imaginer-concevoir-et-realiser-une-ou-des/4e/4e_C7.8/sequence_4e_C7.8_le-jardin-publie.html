@@ -2737,7 +2737,7 @@ body.ms details.epingle{display:none!important}
     </table>
 
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 4px">Le message que l'objet envoie :</p>
-    <div class="trame" id="trame">{}</div>
+    <p style="font-size:.9em">Aperçu de structure avec valeurs d’exemple. Dans le journal, le champ <code>t</code> prend l’heure de la mesure simulée.</p><div class="trame" id="trame">{}</div>
     <p class="taille" id="taille">—</p>
 
     <p style="font-size:.9em;color:var(--sub);margin:10px 0 0">Ce que le récepteur peut en faire :</p>
@@ -3316,9 +3316,9 @@ const COMPORTEMENTS = {"perd la mesure et passe à la suivante": {"cls": "ko", "
 let coupe = false, tic = 0, mesures = 0;
 
 function prisEnCompte(){ return CHAMPS.map((c, i) => document.getElementById("ch" + i).checked); }
-function message(){
+function message(heureMesure){
   const on = prisEnCompte(), o = {};
-  CHAMPS.forEach((c, i) => { if(on[i]) o[c.cle] = c.val; });
+  CHAMPS.forEach((c, i) => { if(on[i]) o[c.cle] = c.cle === "t" && heureMesure ? heureMesure : c.val; });
   return o;
 }
 function majLien(){
@@ -3361,7 +3361,7 @@ function ligne(cls, txt){
 function horloge(){ tic += 5; const h = 14 + Math.floor(tic / 60), m = tic % 60;
   return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0"); }
 function envoyer(){
-  const t = horloge(), msg = JSON.stringify(message());
+  const t = horloge(), msg = JSON.stringify(message(t));
   if(!coupe){ ligne("ok", t + "  ✔ reçu   " + msg); mesures = 0; save(); return; }
   window.__exp.horsLigne = true;
   const c = COMPORTEMENTS[document.getElementById("hors").value];
@@ -3382,17 +3382,18 @@ document.getElementById("couper").addEventListener("click", () => {
   c.firstChild.textContent = coupe ? "──✂──" : "──▶";
   document.getElementById("canalTxt").textContent = coupe ? "lien coupé" : "lien établi";
   document.getElementById("couper").textContent = coupe ? "🔌 Rétablir le lien" : "✂ Couper le lien";
-  ligne(coupe ? "ko" : "ok", horloge() + (coupe ? "  ✂ lien coupé" : "  🔌 lien rétabli"));
+  const instant=horloge();
+  ligne(coupe ? "ko" : "ok", instant + (coupe ? "  ✂ lien coupé" : "  🔌 lien rétabli"));
   if(coupe) window.__exp.coupe = true;
   if(!coupe && mesures > 0){
-    ligne("ok", horloge() + "  ✔ " + mesures + " message(s) en attente envoyé(s) d'un coup");
+    ligne("ok", instant + "  ✔ " + mesures + " message(s) en attente envoyé(s) d'un coup");
     mesures = 0;
   }
   save();
 });
 document.getElementById("vider").addEventListener("click", () => {
   const j = document.getElementById("journal");
-  j.innerHTML = "<div>Journal vidé.</div>"; j.dataset.vide = ""; tic = 0; save();
+  j.innerHTML = "<div>Journal vidé.</div>"; j.dataset.vide = ""; save();
 });
 CHAMPS.forEach((c, i) =>
   document.getElementById("ch" + i).addEventListener("change", majLien));
