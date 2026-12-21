@@ -2512,6 +2512,27 @@ body.ms details.epingle{display:none!important}
   [data-reserve-cdc] .re-cdc-plus{display:block}
   [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:none!important}
 }
+
+/* Le menu natif réservait une colonne et un chevron. Le bouton qui le remplace
+   doit prendre toute la case, pas se ranger dans l'ancienne colonne du chevron. */
+@media screen{
+  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active{grid-template-columns:minmax(0,1fr)}
+  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active .menu-mesure{display:none!important}
+  [data-reserve-cdc] .re-cdc-plus .menu-case.re-active>.re-cible{grid-column:1/-1;grid-row:1;display:block;width:100%;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word;hyphens:auto}
+}
+
+/* Les cadres et retraits de Mission rognent la largeur utile sur tablette.
+   Jusqu'à 980 px d'écran, une ligne devient une carte à rubriques.
+   Les entêtes restent dans le document accessible. */
+@media screen and (max-width:980px){
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf,
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf :is(tbody,tr,td,caption){display:block;width:100%;box-sizing:border-box}
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf tbody>tr{margin:0 0 10px;padding:3px 12px 8px;border:1px solid var(--input-bd,#66839a);border-radius:10px}
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf tbody>tr>td{border:0;padding:7px 0 4px;max-width:none;min-width:0}
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf tbody>tr>td+td{border-top:1px dashed var(--input-bd,#66839a)}
+    [data-reserve-cdc] .re-cdc-plus .defile table.cdcf tbody>tr>td::before{content:attr(data-col);display:block;margin:0 0 3px;color:var(--sub,#46637a);font-size:.84em;font-weight:700}
+}
 </style>
 <script>
 /* Réserve d'étiquettes pour les cases qui ont déjà un select, n°385–386.
