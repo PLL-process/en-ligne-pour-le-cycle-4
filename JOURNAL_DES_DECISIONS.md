@@ -46942,3 +46942,31 @@ de la suite du soir.
 **Non exécuté** : aucune page n'est écrite avec l'échelle dans ce lot — elle se jugera à la première page neuve.
 
 **Touché (n°302)** : le skill, `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md`, ce journal.
+
+## 2026-12-21 (soir) — Voix des consignes : le poseur met son bloc à jour sur place (Fable, branche `fable/voix-poser-sur-place`)
+
+**Constat** (pendant la suite du design) : sur `main`, `voix_consignes/poser.py --verifier` disait **54 pages « pas à
+jour »** (40 dossiers des trois thèmes). Aucune n'avait un lecteur périmé : le poseur retirait son bloc puis le reposait
+**juste avant `</head>`**, donc toute page où un autre poseur avait ajouté son bloc après lui (hors-ligne, repères des
+films, chaîne…) passait pour périmée — 140 lignes déplacées par page, déjà signalé le 19/12 pour 3 pages. Un contrôle
+rouge en permanence ne dit plus rien le jour où un lecteur est vraiment périmé.
+
+**Décidé** : corriger le poseur, pas reposer 54 pages (dont 28 du thème 1, réservé par Codex) — elles seraient redevenues
+« pas à jour » au prochain bloc posé.
+
+**Fait** : `_outils/voix_consignes/poser.py` — une page qui porte déjà le bloc le garde **à sa place** (repère interne le
+temps de reposer les boutons) ; une page neuve le reçoit toujours avant `</head>` (les générateurs ne changent pas).
+Banc : 2 cas de plus (bloc suivi d'un autre bloc = à jour ; lecteur périmé = vu, remplacé sur place), rouges avec l'ancien
+poseur, verts avec le nouveau.
+
+**Mesuré** : `--verifier` **54 → 0 page à mettre à jour**, 208 pages lues, 585 boutons, **aucune page modifiée**.
+
+**Erreur de ma part, réparée avant tout commit** : `poser.py --help` n'existe pas ; lancé ainsi, le poseur a réécrit les 54
+pages (déplacements seulement). Tout rétabli par `git checkout` avant de toucher à quoi que ce soit.
+
+**Exécuté** : `tests_voix_consignes.py` 12/12 ; `poser.py --verifier` ; `controle_voix_consignes.py` (585/585) ;
+`atelier-planification/verif_chaine.py` ✅ ; `atelier-cao/verif_chaine.py` : les 4 pages engendrées sont identiques, **1 écart
+déjà présent sur `main`** (l'empreinte de `tp_4e_socle_assemblage.json`, scénario modifié par d3f63d412 ce 21/12 sans
+`--empreintes` — pas de ce lot, repris à part) ; `generer_les_quatre_pages.py` (3e_C9.2) rejoué : aucune différence. **Non exécuté** : `rapport_audit.py --generateurs` en entier (la dérive par copie).
+
+**Touché (n°302)** : `_outils/voix_consignes/poser.py`, `tests_voix_consignes.py` ; ce journal.
