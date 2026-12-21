@@ -1881,7 +1881,7 @@ small{display:block;font-size:.88em;color:#3d586b;margin:.55rem 0} /* État de l
 input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:block;padding:.55rem 0} /* Relecture personnelle. */
 @media print{:host{display:none}} /* Les réponses sont imprimées en texte intégral. */
 </style><!-- Fin du style du composant. -->
-<header><span id="etape" tabindex="-1"></span><button type="button" id="lire" hidden>Écouter</button></header><!-- Repère d’étape et lecture volontaire. -->
+<header><span id="etape" tabindex="-1"></span><button type="button" id="lire" data-voix1="voix/t30cee4e0e1" data-voix2="voix/t1fdf92ee8b">🔊 Écouter</button></header><!-- Repère d’étape et lecture volontaire. -->
 <p>Justifier sa réponse avec un fait du document. Données simulées.</p><!-- Critère de réussite. -->
 <article><b>Document 1</b><br>Le portail étudié comprend le moteur et le lecteur de badges. Un élève présente son badge pour entrer.</article><!-- Données de départ. -->
 <article hidden><b>Document 2 · Ce qui change</b><br>Un adulte de l’accueil utilise aussi une commande pour ouvrir le portail aux visiteurs.</article><!-- Nouveau contexte. -->
@@ -1907,7 +1907,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   const q=s=>vue.querySelector(s), cle="transfert-v1:atelier_5e_cas-utilisation-sysml"; // Identifiant distinct par activité.
   const a=q("#avant"), b=q("#apres"), suite=q("#suivant"), exemple=q("aside"), aide=q("#aide"); // Champs de travail.
   const fait=q("#fait"), lien=q("#lien"), stock=q("#stock"), msg=q("#message"), note=stock.textContent; // Suivi sans note.
-  let phase=1, arme=0, voix=null; // État initial.
+  let phase=1, arme=0, voix=null, son=null; // État initial (son : la voix Piper en cours).
   function retour(){ // Autoévaluation explicite.
     q("#retour").textContent=!fait.checked?"À reprendre • citer un fait du document.":!lien.checked?"À reprendre • relier ce fait à la décision.":"Relecture terminée. Faire discuter la justification en binôme. Aucune note automatique."; // Le choix des cases appartient à l’élève.
   } // Fin du bilan.
@@ -1917,7 +1917,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
       stock.textContent="Enregistré dans ce navigateur. "+note; // Informer du lieu de conservation.
     } catch { stock.textContent="Stockage indisponible. Imprimer la trace avant de quitter."; } // Repli utilisable hors réseau.
   } // Fin de la sauvegarde.
-  function stop(){if(voix){voix=null;window.speechSynthesis.cancel();q("#lire").textContent="Écouter";}} // Interrompre la lecture en cours.
+  function stop(){if(son){son.pause();son=null;}if(voix){voix=null;window.speechSynthesis.cancel();}q("#lire").textContent="🔊 Écouter";} // Interrompre la lecture en cours.
   function afficher(n,focus=true){ // Une question par étape.
     stop();phase=n;msg.textContent=""; // Retirer le retour précédent.
     q("#etape").textContent=["","1 / 3 · Ma décision","2 / 3 · Je réexamine","3 / 3 · Je compare"][n]; // Position dans l’exercice.
@@ -1960,16 +1960,23 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
     arme=Date.now()+6000;q("#vider-t1").textContent="Confirmer l’effacement"; // Délai de confirmation.
     setTimeout(()=>{if(Date.now()>=arme)q("#vider-t1").textContent="Effacer cet exercice";},6100); // Revenir au libellé initial.
   }; // Fin de la confirmation.
-  const lecteur=q("#lire"), synth=window.speechSynthesis; // Secours par voix française locale du navigateur.
-  function choisir(){return synth?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));} // Aucun envoi vers un service distant.
-  function disponible(){lecteur.hidden=!choisir();} // Ne proposer qu’une voix disponible.
-  if(synth){disponible();synth.addEventListener("voiceschanged",disponible);} // Chargement différé des voix.
-  lecteur.onclick=()=>{ // Lecture volontaire.
-    if(voix){stop();return;}const fr=choisir();if(!fr)return; // Une seconde pression arrête la lecture.
+  const lecteur=q("#lire"), synth=window.speechSynthesis; // Voix Piper d'abord (n°379, Pascal 21/12/2026), navigateur en secours.
+  function choisir(){return synth?.getVoices().find(v=>v.localService&&/^fr([-_]|$)/i.test(v.lang));} // Secours : aucune voix distante.
+  function secours(){ // La voix du navigateur, seulement si le fichier manque.
+    const fr=choisir();if(!fr){lecteur.textContent="🔊 Écouter";return;}
     const lu=[q("article").innerText,phase>1?q("article+article").innerText:"",q(phase===1?"#premier label":"#second label").innerText]; // Ne lire ni la réponse ni le corrigé.
     const u=new SpeechSynthesisUtterance(lu.join(". "));u.voice=fr;u.lang=fr.lang;u.rate=.9; // Débit modéré.
-    u.onend=u.onerror=()=>{if(voix===u){voix=null;lecteur.textContent="Écouter";}}; // Réarmer le bouton.
-    voix=u;lecteur.textContent="Arrêter";synth.speak(u); // Démarrer au clic seulement.
+    u.onend=u.onerror=()=>{if(voix===u){voix=null;lecteur.textContent="🔊 Écouter";}}; // Réarmer le bouton.
+    voix=u;synth.speak(u);
+  }
+  lecteur.onclick=()=>{ // Lecture volontaire.
+    if(voix||son){stop();return;} // Une seconde pression arrête la lecture.
+    const base=lecteur.dataset[phase>1?"voix2":"voix1"], a=new Audio(); // Le fichier de l'étape.
+    a.src=base+(a.canPlayType('audio/ogg; codecs="opus"')?".ogg":".mp3");
+    son=a;lecteur.textContent="Arrêter";
+    a.onended=()=>{if(son===a){son=null;lecteur.textContent="🔊 Écouter";}};
+    a.onerror=()=>{if(son===a){son=null;secours();}};
+    a.play().catch(()=>{if(son===a){son=null;secours();}});
   }; // Fin du lecteur.
   document.addEventListener("keydown",e=>{if(e.key==="Escape")stop();});window.addEventListener("pagehide",stop); // Arrêt clavier ou changement de page.
   bloc.parentElement.addEventListener("toggle",()=>{if(!bloc.parentElement.open)stop();}); // Arrêt au repli.

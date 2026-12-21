@@ -46517,3 +46517,22 @@ lecteur de page lit des fichiers Piper ; `speechSynthesis` n'est qu'un secours d
   `relais` ; ces 37 lecteurs passeront à Piper après sa fin (n°383), par la session qui la trouvera « fini ».
 **Vérifié** : `tests_controle_voix_consignes.py` (vert), `controle_voix_consignes.py` (576/576 consignes ; 37 N).
 **Touché (n°302)** : `_outils/controle_voix_consignes.py`, son banc, `.claude/skills/voix-consignes/SKILL.md`, ce journal.
+
+## 2026-12-21 — Thème 1 : les lecteurs « Écouter » des exercices « À toi de décider » parlent avec Piper (Claude, branche `fable/voix-piper-decider-t1`)
+
+Pascal, 6 h 13 : « vas-y » — passer outre la réservation de la session Codex (« Audit thème 1 », encore « en cours » sur
+`relais`, PR #1376 fusionnée la veille, aucune branche en cours). Suite de la décision de 6 h 07 (toute voix est une voix
+Piper ; `controle_voix_consignes.py` refusait 37 pages).
+- `theme-1/_transfert/voix.py` (neuf) : pour chacun des 37 exercices de `cas.json`, les deux lectures que faisait la
+  synthèse du navigateur (document 1 + première question ; documents 1 et 2 + deuxième question) sont produites avec
+  Piper SIWIS medium, « dit » écrit par `dire.py` : 74 fichiers `voix/t<sha1>.ogg|mp3` dans le dossier de chaque page.
+- `mission.html.in` : le bouton « 🔊 Écouter » est toujours visible ; il joue le fichier de l'étape (Opus, sinon MP3) ;
+  la voix du navigateur ne parle plus que si le fichier manque. `poser.py` renseigne les deux identifiants ; reposé
+  sur les 37 pages.
+- 4e_C1.4 (cybersécurité) : le retour vocal du glisser-déposer de l'activité 1a (« Bravo ! … », « N réponses correctes
+  sur 6 », plus un « Excellent ! 4 points » qui parlait en même temps) passe à sept fichiers Piper `voix/retour_1a_<n>`,
+  un seul par vérification ; la fonction `speak()` inutilisée est retirée.
+**Vérifié** : `controle_voix_consignes.py --strict` (0 N, 576/576 consignes), `_transfert/tests_parcours.py` (74/74),
+le bouton cliqué dans Chromium sur trois pages (5e_C1.2, atelier FAST 4e, Pékin 3e : le fichier se charge, 8,8 à 11,7 s),
+`hors_ligne/poser.py --tout` et `controle_site_garde.py`. **Non exécuté** : l'écoute des 81 nouvelles prises (à Pascal).
+**Touché (n°302)** : thème 1 (37 pages, `_transfert/`), `_ressources-communes/hors-ligne/fichiers.json`, ce journal.
