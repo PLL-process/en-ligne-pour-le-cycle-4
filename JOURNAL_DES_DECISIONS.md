@@ -46718,3 +46718,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Correctif de séance 1.** « Vérifier ma réponse » agit au pied du champ. Vide, incorrect et exact sont distingués ; un nouvel essai efface le verdict périmé. Le verdict faux donne une piste sans révéler la réponse. Le correcteur global lit le même attendu. Ni barème, ni étoiles, ni conditions du simulateur, ni séance 2, ni impression modifiés. Le modèle opt-in est dans les outils de vérification numérique.
 
 **Recette.** Chromium hors réseau : 96 contrôles sur 8 scénarios (390, 768, 1024, 1280 px, Mission et page complète), dont champ vide, 29/30/31, retour local et progression inchangée. Pas de tablette physique testée.
+
+## 2026-12-21 — Audit des réponses sans vérification accessible à l’écran
+
+**Suite du signalement de Pascal.** Criblage des 327 pages des trois thèmes, récupération des vérificateurs déjà présents et essais en mode Mission. Un bouton d’activité plus loin n’est pas un retour utilisable pour un champ intermédiaire. Les réglages de simulateur, les justifications libres, les évaluations et les corrections déjà accessibles ne gagnent pas un deuxième bouton.
+
+**Remise en ordre.** Avec le pilote, 22 questions distinctes et 26 emplacements sur 10 pages : sept pages du thème 2 et trois pages du thème 3, dont deux sorties générées. Les trois seuils cycloniques partagent une commande, sans couper les phrases du pseudo-code. Ajout d’un indice en cas d’erreur sans dévoiler l’attendu. Les corrections globales réutilisent les mêmes nombres et tolérances, sans changer score, étoiles ou verrous. Le thème 1 est contrôlé sur les témoins issus du criblage ; pas de doublon pour la bête à cornes de Shenzhen.
+
+**Passation et preuve.** Audit, source et banc conservés dans _outils/verification_numerique/. 96 contrôles pour le pilote, puis 750 sur 75 scénarios, Chromium hors réseau, tactile émulé et clavier. Pas de test sur tablette physique. La génération station recolle le contrôle uniquement lorsqu’un champ formatif a un attendu numérique explicite.

@@ -1,7 +1,40 @@
 (() => {
   'use strict';
   function installer() {
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour); groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent='✓ Les trois seuils sont justes.';
+        }
+      });
+    });
     document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
       const brut = champ.getAttribute('data-nombre-attendu');
       const attendu = Number(brut);
       const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
