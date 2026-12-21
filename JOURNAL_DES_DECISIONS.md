@@ -46860,3 +46860,29 @@ page à jour.
 Reste sur cette page : D1 (54 commandes au premier écran en mission : les jetons du premier exercice) et 15 cibles sous 44 px.
 
 **Touché (n°302)** : `3e_C9.1/tp_mbot2_python.html` ; ce journal.
+
+## 2026-12-21 (soir) — Design, chantier D5 au thème 2 : Book Train et le TP algorigrammes (Fable, branche `fable/theme-2/design-d5-titres`)
+
+**Demande** : Pascal, le 21/12, après l'avant / après du design : « Oui continue » — la suite de l'audit
+`docs/audits/AUDIT_DESIGN_2026-12-21.md` (restaient D3, D5, la chaîne à compléter).
+
+**Constat mesuré** (`audit_design.mjs --detail`, 390 et 1280 px) : l'inversion de titres n'était pas un `h3` plus gros qu'un
+`h2`, mais un **`h2` plus gros que le `h1` sur téléphone** — Book Train : `h1` 24 px, `h2` 24,5 px ; TP algorigrammes : `h1`
+16 px (`clamp(1rem, …)`), `h2` 24 px. Book Train : le pied de page (thème, licence) courait sur toute la largeur, 223
+caractères par ligne au poste. TP algorigrammes : les boutons en Arial dans une page en Verdana.
+
+**Fait** (un bloc `<style id="design-d5">` par page, posé avant le bloc des voix ; aucun texte, aucune question ne change) :
+1. `sequence_4e_C4.1-C4.2-C4.4_book-train.html` : sous 480 px, `h2` à 1,3 rem (21 px) et `h3` à 1,12 rem ; le pied de page
+   tient dans 75 caractères, centré. **H2 levé ; pire ligne 223 → 139** (la note « ordinateur partagé », bloc commun).
+2. `tp_algorigrammes_domotique.html` : `h1` à `clamp(1.4rem, …)` (22 px au téléphone), sous 480 px `h2` à 1,25 rem et `h3` à
+   1,1 rem ; `button{font-family:inherit}`. **H2 levé.**
+
+**Exécuté** : `audit_design.mjs` sur les deux pages avant et après (H2 2 → 0) ; ouverture à 390 px en vue élève, 0 erreur
+JS, capture relue ; `controle_mode_mission.py` ✅ ; `controle_debordement.py` ✅ ; `controle_tactile.py` ✅ ;
+`controle_impression_papier.py` ✅ ; `controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ;
+`voix_consignes/poser.py --verifier` : ces pages à jour (**54 pages en retard sur `main`, pas de ce lot** — à reprendre).
+
+**Non exécuté** : un vrai téléphone ; les bancs de mission ; `controle_axe.mjs`. La page `sequence_C1.3-C1.4_SI_gestion_donnees`
+(thème 1, même défaut) reste réservée par Codex : non touchée.
+
+**Touché (n°302)** : les deux pages ci-dessus ; ce journal.
