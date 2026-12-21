@@ -8,3 +8,7 @@ Suite à la décision de Pascal d’étendre le modèle du lampadaire aux trois 
 Les autres usages comparables du périmètre (FAST, Domotique, Toulouse, auto-test) sont déjà équipés ou portent sur une construction libre. Le DNB, les verdicts à justifier et les réglages de simulateur ne sont pas convertis.
 
 Vérifié hors réseau avec Chromium : 40 contrôles en page complète et 40 en Mission, à 390 px en tactile émulé et à 1 280 px au clavier. Placement, remplacement, accès à la réserve et impression émulée ; champs et réponses de référence conservés. Appareils physiques non testés. Aucun changement partagé.
+
+## Suite : bandeau ergonomique des deux CdC
+
+Le pilote du Jardin connecté est repris par le composant commun. Arrosage automatique reçoit la même présentation (`#rc_arrosage_4e`). Aucune adaptation de la grille de verdict et de preuve de la séance 3. La source et la décision globale sont dans le journal ; pas de deuxième moteur ni de changement des barèmes.
