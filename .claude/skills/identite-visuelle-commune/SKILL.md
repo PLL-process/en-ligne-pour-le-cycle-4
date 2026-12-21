@@ -1,6 +1,6 @@
 ---
 name: identite-visuelle-commune
-description: Tenir une identité visuelle commune sur les pages élèves du dépôt en-ligne-pour-le-cycle-4 — une couleur dit la même chose partout (règle d'or n°381, en essai, sous la clé de voûte n°378), palette gelée dans `_outils/jetons/palette.json`, mesurée par `_outils/controle_jetons_couleurs.py` — et conduire le test de la police Luciole en classe. À utiliser quand une page invente une couleur, quand un générateur pose sa propre palette, dans l'audit hebdomadaire, et avant tout changement de police.
+description: Tenir une identité visuelle commune sur les pages élèves du dépôt en-ligne-pour-le-cycle-4 — une couleur dit la même chose partout (règle d'or n°381, en essai, sous la clé de voûte n°378), palette gelée dans `_outils/jetons/palette.json`, mesurée par `_outils/controle_jetons_couleurs.py` — tenir l'échelle des tailles et des espaces d'une page neuve (cinq tailles, six espaces, 44 px au doigt ; mesure `_outils/audit_design.mjs`) — et conduire le test de la police Luciole en classe. À utiliser quand une page invente une couleur ou une taille, quand on écrit une page ou un gabarit neuf, quand un générateur pose sa propre palette, dans l'audit hebdomadaire, et avant tout changement de police.
 ---
 
 # Identité visuelle commune — une convention se lit sans se réapprendre
@@ -88,8 +88,50 @@ Protocole (une séance, deux classes du même niveau, ou deux moitiés de classe
    élèves (« laquelle se lit le mieux ? »), sur feuille de brouillon.
 4. Décision de Pascal après l'essai : garder (vague sur le site), laisser en option, ou abandonner.
 
-## 5. Livrer
+## 5. L'échelle des tailles et des espaces — pour toute page neuve (audit design du 21/12/2026, chantier D3)
+
+Une couleur dit la même chose partout ; une **taille** aussi. Mesure du 21/12/2026 (`audit_design.mjs`, 69 séquences et
+TP) : 57 pages portent plus de 8 tailles de police (médiane 11, jusqu'à 15) ; 63 pages ont des espaces de carte hors
+d'une échelle de 4 px — presque toujours les mêmes trois valeurs du gabarit, 6, 10 et 14 px. L'élève ne voit pas « 11
+tailles » : il voit une page où rien ne dit ce qui compte.
+
+**Cinq tailles, pas une de plus** (en `rem` ou en `em` du corps ; le corps fait 16 px au moins, T1) :
+
+| Rôle | Taille | Pour |
+|---|---|---|
+| petit | `0.85rem` | une mention, une légende, une unité — **jamais une consigne**, et `1rem` sous 480 px (bloc `lisibilite-ecran`) |
+| corps | `1rem` | tout ce qui se lit : consigne, question, proposition, aide |
+| appui | `1.15rem` | `h3`, un chiffre à retenir, le libellé d'un bouton principal |
+| titre | `1.35rem` | `h2` |
+| page | `1.6rem` | `h1` (au téléphone : jamais plus petit que le `h2` — vu le 21/12 sur Book Train et le TP algorigrammes) |
+
+L'ordre se tient à toutes les largeurs : `h1` ≥ `h2` ≥ `h3` ≥ corps (H2 de l'outil). Deux familles au plus : celle de la
+page et une à chasse fixe, la même partout (`ui-monospace, Consolas, Menlo, monospace`) ; un bouton, un champ, une liste
+**héritent** (`font-family: inherit`), sinon le navigateur leur donne Arial (T5).
+
+**Six espaces** : `4 · 8 · 12 · 16 · 24 · 32 px`. 4 entre une icône et son mot ; 8 entre deux éléments d'un même groupe ;
+12 à 16 dans une carte ; 24 entre deux cartes ; 32 entre deux parties. Ce qui va ensemble est plus proche que ce qui est
+séparé — c'est l'espace, pas un filet, qui dit le groupe. Une ligne de texte courant tient en 75 caractères au poste
+(`max-width: 75ch` sur le conteneur de lecture, pied de page compris, T2).
+
+**44 px pour ce qui se touche** (`pointer: coarse`) : le bloc `lisibilite-ecran` le pose pour les commandes communes ;
+un composant dessiné petit (repère d'un film, case d'une chaîne) garde son dessin et reçoit une zone transparente
+(`::after`), jamais un redessin.
+
+**À qui cela s'applique.** À toute page **neuve** et à tout gabarit ou générateur **quand un lot le reprend**. Les pages
+existantes ne bougent pas pour cela seul : passer 63 pages de 14 à 16 px d'espace coûterait 63 relectures d'écran pour un
+gain que personne n'a mesuré en classe. Une page reprise pour une autre raison rentre dans l'échelle au passage.
+
+```bash
+node _outils/audit_design.mjs <page>… --detail   # T4 tailles (≤ 8 toléré, 5 visé), T5 familles, H2 ordre des titres, E1 espaces, T2 longueur de ligne
+```
+
+Ce que la mesure ne voit pas : si la taille choisie dit le bon rôle (un « petit » sur une consigne passe le compte et
+rate l'élève) — c'est la lecture à l'œil du skill `audit-design-neuf-regards`.
+
+## 6. Livrer
 
 - Le relevé avant / après de `controle_jetons_couleurs.py` (pages du lot en `--strict`).
+- Pour une page neuve : le relevé `audit_design.mjs --detail` (T4, T5, H2, E1 de la page).
 - Captures à 390 px avant / après de chaque page dont la palette change (n°5 : la forme d'un bloc lu par l'élève).
 - `revue-ecran-trois-tours`, puis `verifier-avant-de-dire-fini`.
