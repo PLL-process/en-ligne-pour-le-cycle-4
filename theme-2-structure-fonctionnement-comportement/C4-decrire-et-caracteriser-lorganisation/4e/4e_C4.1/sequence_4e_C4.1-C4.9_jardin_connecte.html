@@ -3120,6 +3120,99 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- reserve-choix : fin -->
+<!-- Pilote : réserve du CdC à portée de la case. Extension visuelle de reserve_choix, sans saisir ni valider à sa place. -->
+<style>
+#pv_4e_e6 .re-cdc-plus{--re-top:64px;--re-haut:0px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+#pv_4e_e6 .re-cdc-plus>.defile{min-width:0;margin:0}
+#pv_4e_e6 .re-cdc-plus>.re-reserve{position:sticky;top:var(--re-top);z-index:4;margin:0;padding:10px 12px;border:1px solid #8da7b7;border-radius:14px;background:var(--panel2,#eaf5fa);color:var(--text,#123342);box-shadow:0 6px 16px #06182843}
+#pv_4e_e6 .re-plus-entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+#pv_4e_e6 .re-plus-progression{font-size:.875rem;font-weight:650;font-variant-numeric:tabular-nums}
+#pv_4e_e6 .re-plus-entete strong{font-size:1rem}
+#pv_4e_e6 .re-plus-aide{margin:4px 0 0;font-size:.86rem;line-height:1.35}
+#pv_4e_e6 .re-cdc-plus .re-guide{display:none}
+#pv_4e_e6 .re-cdc-plus .re-groupes{flex-wrap:nowrap;overflow-x:auto;padding:3px 4px 5px;margin:3px -4px 0}
+#pv_4e_e6 .re-cdc-plus .re-onglet{flex:0 0 auto;font-size:.86rem;border-style:solid!important}
+#pv_4e_e6 .re-cdc-plus .re-options{max-height:min(28vh,9rem);overflow-y:auto;padding:4px;margin:2px -4px;scrollbar-gutter:stable}
+#pv_4e_e6 .re-cdc-plus .re-etiquette{font-size:.93rem}
+#pv_4e_e6 .re-cdc-plus .re-annonce{font-size:.85rem;line-height:1.3}
+#pv_4e_e6 .re-cdc-plus .re-cible{scroll-margin-block-start:calc(var(--re-haut) + var(--re-top) + 10px)}
+@media(max-width:1119px){
+  #pv_4e_e6 .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,
+  #pv_4e_e6 .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+  #pv_4e_e6 .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+}
+@media(max-height:520px){#pv_4e_e6 .re-cdc-plus>.re-reserve{position:static}}
+@media(min-width:760px){
+  #pv_4e_e6 .re-cdc-plus>.re-reserve{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:start;gap:2px 12px}
+  #pv_4e_e6 .re-plus-entete{grid-row:1/4;align-content:start}
+  #pv_4e_e6 .re-plus-aide,#pv_4e_e6 .re-cdc-plus .re-groupes,#pv_4e_e6 .re-cdc-plus .re-banque,#pv_4e_e6 .re-cdc-plus .re-annonce{grid-column:2}
+  #pv_4e_e6 .re-cdc-plus .re-groupes{margin-top:0}
+  #pv_4e_e6 .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  #pv_4e_e6 .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,#pv_4e_e6 .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+}
+@media print{
+  #pv_4e_e6 .re-cdc-plus{display:block}
+  #pv_4e_e6 .re-cdc-plus>.re-reserve{display:none!important}
+}
+</style>
+<script>
+(() => {
+  'use strict';
+  function poser(){
+    const racine=document.getElementById('pv_4e_e6');
+    const reserve=racine?.querySelector('.re-reserve');
+    const tableau=racine?.querySelector('.tableau-menus > .defile');
+    if(!reserve || !tableau || reserve.parentElement!==tableau.parentElement || racine.querySelector('.re-cdc-plus')) return;
+    const zone=tableau.parentElement;
+    zone.classList.add('re-cdc-plus');
+    tableau.before(reserve);
+    const barre=document.createElement('div');barre.className='re-plus-entete';
+    const titre=document.createElement('strong');titre.textContent='Étiquettes';
+    const bilan=document.createElement('span');bilan.className='re-plus-progression';
+    barre.append(titre,bilan);reserve.prepend(barre);
+    const aide=document.createElement('p');aide.className='re-plus-aide';
+    aide.textContent='Choisis une case du tableau, puis son étiquette.';
+    barre.after(aide);
+    const champs=[...tableau.querySelectorAll('select')];
+    const maj=()=>{bilan.textContent=champs.filter(s=>s.value).length+' / '+champs.length+' cases remplies';};
+    const mesurer=()=>{
+      const barres=[document.getElementById('navharm'),document.querySelector('.ms-tete')];
+      const y=barres.reduce((bas,e)=>{
+        if (!e || !e.getClientRects().length || !['sticky','fixed'].includes(getComputedStyle(e).position)) return bas;
+        return Math.max(bas,(parseFloat(getComputedStyle(e).top)||0)+e.getBoundingClientRect().height);
+      },0);
+      zone.style.setProperty('--re-top',Math.round(y+8)+'px');
+      zone.style.setProperty('--re-haut',Math.ceil(reserve.getBoundingClientRect().height)+'px');
+    };
+    if(window.ResizeObserver){
+      const o=new ResizeObserver(mesurer);o.observe(reserve);
+      const bande=document.querySelector('.ms-tete');if(bande)o.observe(bande);
+    }
+    window.addEventListener('resize',mesurer,{passive:true});
+    racine.addEventListener('change',maj);
+    racine.addEventListener('focusin',()=>{mesurer();maj();});
+    racine.addEventListener('click',e=>{
+      const c=e.target.closest('.re-cible');if(!c)return;
+      requestAnimationFrame(()=>{
+        mesurer();
+        const tete=reserve.getBoundingClientRect();
+        const caseRect=c.getBoundingClientRect();
+        if (matchMedia('(min-height:521px)').matches && caseRect.top<tete.bottom && caseRect.bottom>tete.top)
+          c.scrollIntoView({block:'center',inline:'nearest'});
+        if(e.detail===0 && c.getAttribute('aria-pressed')==='true')
+          [...reserve.querySelectorAll('.re-etiquette')].find(x=>x.getClientRects().length)?.focus({preventScroll:true});
+      });
+    });
+    reserve.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      tableau.querySelector('.re-cible[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    maj();mesurer();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poser,{once:true});else poser();
+})();
+</script>
+<!-- /Pilote : réserve du CdC à portée de la case. -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>

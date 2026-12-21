@@ -1,0 +1,7 @@
+# Pilote : la réserve du CdC reste à portée de la case active
+
+**Décision à la suite de la remarque de Pascal.** Dans le CdC du jardin connecté (4e, `#pv_4e_e6`, 22 cases), le choix se faisait parfois loin sous le tableau. La réserve forme désormais un bandeau au-dessus du tableau. Elle se maintient dans son bloc pendant le défilement et ne montre plus que les choix de la case quand une case est active. Dans les fenêtres très basses, le bandeau reste dans le flux normal pour ne pas manger l’écran. Le suivi indique les cases remplies, pas les réponses justes.
+
+**Arbitrage.** Un panneau latéral a été essayé. Il réduisait trop la largeur du tableau et déclenchait sa présentation étroite même à 1 280 px. Le bandeau préserve la largeur des colonnes et la mise en page imprimée. Aucun moteur commun ni autre séquence n’est modifié. La couche visuelle se branche sur la réserve existante et ne saisit, ne sauvegarde ni ne valide à sa place. Réponses, critère/niveau/flexibilité, unités et écrit de synthèse inchangés.
+
+**Contrôles.** Chromium hors réseau : 390 px en tactile émulé, 1 280 px au clavier, en page complète et en Mission. Le bandeau et la case sont visibles ensemble après sélection et ne se recouvrent pas sur les scénarios testés (première et dernière ligne). Validation du placement et du compteur, effacement, retour à la case par Échap, papier sans bandeau ; aucun débordement horizontal ou défaut JavaScript sur ces scénarios. Aucun appareil physique testé.
