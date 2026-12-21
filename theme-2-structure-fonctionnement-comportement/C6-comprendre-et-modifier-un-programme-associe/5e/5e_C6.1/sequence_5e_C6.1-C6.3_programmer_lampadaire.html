@@ -3162,6 +3162,61 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale p{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale p:empty{display:none}
+.verif-nombre-locale p[data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale p[data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function installer() {
+    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3485,7 +3540,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
       <h4>b) Lecture fine</h4>
-      <div class="assoc"><label for="e1_7">Quelle valeur, en lux, le programme compare-t-il à la luminosité pour décider qu'il fait nuit ?</label><input type="number" id="e1_7" data-donnee="programme" min="0" max="100" step="1" inputmode="numeric"></div>
+      <div class="assoc"><label for="e1_7">Quelle valeur, en lux, le programme compare-t-il à la luminosité pour décider qu'il fait nuit ?</label><input type="number" id="e1_7" data-donnee="programme" data-nombre-attendu="30" data-nombre-unite="lux" data-nombre-indice="Cherche le seuil de nuit dans le programme, pas la luminosité mesurée à un instant donné." min="0" max="100" step="1" inputmode="numeric"></div>
       <fieldset class="qcm-groupe" id="e1_8" data-melange="1">
   <legend>Combien d'états différents la lampe peut-elle prendre ?</legend>
   <div class="qcm-option"><input type="radio" name="e1_8" id="e1_8__2" value="2" data-pourquoi="Relis le programme : « allumée » y existe en deux forces différentes."><label for="e1_8__2">2</label></div>
@@ -4220,7 +4275,7 @@ const CHECKS = {
                e1_4:"paramètre réglable",e1_5:"donnée PRODUITE (sortie)",e1_6:"donnée PRODUITE (sortie)",
                e1_8:"3"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
-    if(num("e1_7")===30) ok++;
+    if(num("e1_7")===Number($("e1_7").dataset.nombreAttendu)) ok++;
     return {score:ok,total:8,valide:ok===8};
   },
   2: function(){

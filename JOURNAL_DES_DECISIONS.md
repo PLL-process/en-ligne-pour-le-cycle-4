@@ -46710,3 +46710,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Périmètre et passation.** 67 occurrences dans 40 pages : T1 48/25 (CdC, besoins, usages, carte mentale, pieuvre, exigences), T2 3/3 (CdC et données du lampadaire), T3 16/12 (CdC, FAST et organes de la station). Une source aide_progressive reprise par le générateur, un bloc autonome par page et une sélection explicite d’exercices. Les formulaires, scores, sauvegardes et documents papier ne changent pas. Le guide « étiquettes au pied du diagramme » décrit les deux niveaux et leurs limites.
 
 **Recette.** Chromium hors réseau : 139 scénarios, 1 263 assertions à 390 px tactile émulé et à 1 280 px clavier, avec les cas Mission ciblés. Vérification du repli initial, de l’ouverture par paliers, d’un changement de case, de l’absence de réponse créée par l’aide et de son retrait à l’impression. Pas de test sur tablette physique.
+
+## 2026-12-21 — Vérifier une valeur sur l’écran où l’on la saisit
+
+**Signalement de Pascal.** Dans « b) Lecture fine » du lampadaire 5e C6.1, le mode Mission affichait le champ du seuil de nuit et deux aides, mais pas de bouton. Reproduit à 390, 1024 et 1280 px : l’écran intermédiaire n’identifie pas la valeur numérique comme un groupe radio ; la validation d’activité n’apparaît que plus loin.
+
+**Correctif de séance 1.** « Vérifier ma réponse » agit au pied du champ. Vide, incorrect et exact sont distingués ; un nouvel essai efface le verdict périmé. Le verdict faux donne une piste sans révéler la réponse. Le correcteur global lit le même attendu. Ni barème, ni étoiles, ni conditions du simulateur, ni séance 2, ni impression modifiés. Le modèle opt-in est dans les outils de vérification numérique.
+
+**Recette.** Chromium hors réseau : 96 contrôles sur 8 scénarios (390, 768, 1024, 1280 px, Mission et page complète), dont champ vide, 29/30/31, retour local et progression inchangée. Pas de tablette physique testée.
