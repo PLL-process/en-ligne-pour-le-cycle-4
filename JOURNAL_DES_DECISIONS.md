@@ -46638,3 +46638,9 @@ visibles, le premier avant sa liste) ; `qui_touche_quoi.py` et `chantiers_en_cou
 - **Passation Claude/Fable.** Guide [étiquettes au pied du diagramme](theme-1-objets-systemes-usages-interactions/ateliers-representations/_skills/etiquettes-au-pied-du-diagramme/SKILL.md), moteur n°386 pour les SVG ; couche opt-in autour des contrôles existants pour les deux pilotes à menus, sans nouvelle sauvegarde ni attribution de points. Ne pas étendre automatiquement aux tableaux de mesure, de rédaction ou de conception. Les autres CdC repérés restent à vérifier par famille avant propagation.
 
 **Vérifications.** Chromium hors réseau à 390 px tactile émulé et 1 280 px clavier : placement/remplacement et maintien de la réponse source, visibilité, impression simulée, aucune erreur JS dans les scénarios. Vérifié aussi en Mission aux écrans des ateliers. Aucun appareil physique testé.
+
+## 2026-12-21 — Le FAST du jardin se complète dans la branche du dessin (Pascal, lot thème 3)
+
+**4e C7.1, séance 2, « Refaire sur un système qui existe : lui ajouter une fonction ».** La version incrustée reprend le geste du FAST déjà présent dans l’atelier source : la réserve contient les quatre solutions d’origine ; l’étiquette choisie se place dans le bloc du schéma et met à jour la réponse qui est déjà évaluée. La fonction technique reste à écrire, les questions de réutilisation et les productions ouvertes ne changent pas. Une seule séquence, aucun moteur partagé modifié.
+
+**Vérifications.** Contrôle structurel du moteur n°386 ; mêmes 143 champs et 18 blocs de correction/configuration. Chromium hors réseau à 390 px en tactile émulé et à 1 280 px au clavier : placement, remplacement, réponse source, impression simulée et visibilité en Mission après sélection de la séance 2. Aucune tablette physique testée. Voir aussi la fiche du lot thème 1 : seules les attributions fermées profitent de la réserve.
