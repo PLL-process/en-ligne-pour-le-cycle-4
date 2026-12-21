@@ -752,7 +752,15 @@ function barre(){
   $("#msGains").title = "Chaque écran rapporte jusqu'à 3 étoiles : 3 sans erreur, 2 avec une erreur (deux si l'écran a trois réponses ou plus), 1 au-delà. Ouvrir une aide ne retire rien.";
   /* un TP en mission forcée a jusqu'à 83 écrans (20/12/2026) : à 5 px d'écart, la barre dépassait 390 px — serrée au-delà de 40 */
   $("#msRail").classList.toggle("ms-dense", ecrans.length > 40);
-  $("#msRail").innerHTML = ecrans.map(function(e, j){ var et = etatPas(e, j); return '<li><button type="button" class="ms-pas' + (et ? " " + et : "") + (j === k ? " ici" : "") + '" data-k="' + j + '"' + (j === k ? ' aria-current="step"' : "") + ' aria-label="Écran ' + (j + 1) + " sur " + ecrans.length + " : " + esc(e.titre) + (et === "fait" ? (e.t !== "partie" ? ", vu" : (e.champs.some(function(f){ return cle(f) !== undefined; }) || e.check) ? ", vérifié" : ", écrit") : et === "repondu" ? ", répondu, pas encore vérifié" : "") + '"></button></li>'; }).join("");
+  /* audit design du 21/12/2026 (D1) : au-delà de 20 écrans, un pas de la barre fait quelques pixels — 48 à 83 boutons que le doigt
+     ne peut pas viser et que le clavier traverse un par un avant d'arriver à la consigne. La barre devient alors un dessin
+     de l'avancement (des <span>, hors de l'ordre de tabulation, cachés aux lecteurs d'écran : « écran 3 sur 83 » est écrit
+     juste au-dessus) ; la souris peut encore y cliquer ; on avance par « Précédent » et « Suivant ». */
+  var long = ecrans.length > 20;
+  $("#msRail").classList.toggle("ms-long", long);
+  var railNav = $("#msRail").parentNode;                // le <nav> entier : un repère de navigation vide ne s'annonce pas
+  if (long) railNav.setAttribute("aria-hidden", "true"); else railNav.removeAttribute("aria-hidden");
+  $("#msRail").innerHTML = ecrans.map(function(e, j){ var et = etatPas(e, j); return '<li><' + (long ? "span" : 'button type="button"') + ' class="ms-pas' + (et ? " " + et : "") + (j === k ? " ici" : "") + '" data-k="' + j + '"' + (j === k ? ' aria-current="step"' : "") + ' aria-label="Écran ' + (j + 1) + " sur " + ecrans.length + " : " + esc(e.titre) + (et === "fait" ? (e.t !== "partie" ? ", vu" : (e.champs.some(function(f){ return cle(f) !== undefined; }) || e.check) ? ", vérifié" : ", écrit") : et === "repondu" ? ", répondu, pas encore vérifié" : "") + '"></' + (long ? "span" : "button") + '></li>'; }).join("");
   var exo = s.t === "partie", aVerifier = exo && (s.champs.some(function(f){ return cle(f) !== undefined; }) || (s.dernier && s.check));
   $("#msPrec").disabled = k === 0 && !voisine(-1);
   $("#msVerif").hidden = !aVerifier; $("#msVide").hidden = aVerifier || !exo;

@@ -224,6 +224,7 @@
   .ms-rail{list-style:none;margin:0;padding:0;display:flex;gap:5px}
   .ms-rail li{flex:1 1 0;min-width:0}
   .ms-rail.ms-dense{gap:1px}
+  .ms-rail.ms-long .ms-pas{padding:6px 0;height:18px}   /* plus de 20 écrans : un dessin de l'avancement, pas des boutons (21/12/2026) */
   .ms-pas{width:100%;height:26px;border:0;background:none;padding:10px 0;cursor:pointer;display:block}
   .ms-pas::before{content:"";display:block;height:6px;border-radius:3px;background:var(--border,#274a8a)}
   .ms-pas.fait::before{background:var(--sub,#9bbefc)}   /* vu, vérifié ou écrit — jamais « réussi » : le vert est aux étoiles (audit du 17/11/2026) */
@@ -1083,7 +1084,15 @@ function barre(){
   $("#msGains").title = "Chaque écran rapporte jusqu'à 3 étoiles : 3 sans erreur, 2 avec une erreur (deux si l'écran a trois réponses ou plus), 1 au-delà. Ouvrir une aide ne retire rien.";
   /* un TP en mission forcée a jusqu'à 83 écrans (20/12/2026) : à 5 px d'écart, la barre dépassait 390 px — serrée au-delà de 40 */
   $("#msRail").classList.toggle("ms-dense", ecrans.length > 40);
-  $("#msRail").innerHTML = ecrans.map(function(e, j){ var et = etatPas(e, j); return '<li><button type="button" class="ms-pas' + (et ? " " + et : "") + (j === k ? " ici" : "") + '" data-k="' + j + '"' + (j === k ? ' aria-current="step"' : "") + ' aria-label="Écran ' + (j + 1) + " sur " + ecrans.length + " : " + esc(e.titre) + (et === "fait" ? (e.t !== "partie" ? ", vu" : (e.champs.some(function(f){ return cle(f) !== undefined; }) || e.check) ? ", vérifié" : ", écrit") : et === "repondu" ? ", répondu, pas encore vérifié" : "") + '"></button></li>'; }).join("");
+  /* audit design du 21/12/2026 (D1) : au-delà de 20 écrans, un pas de la barre fait quelques pixels — 48 à 83 boutons que le doigt
+     ne peut pas viser et que le clavier traverse un par un avant d'arriver à la consigne. La barre devient alors un dessin
+     de l'avancement (des <span>, hors de l'ordre de tabulation, cachés aux lecteurs d'écran : « écran 3 sur 83 » est écrit
+     juste au-dessus) ; la souris peut encore y cliquer ; on avance par « Précédent » et « Suivant ». */
+  var long = ecrans.length > 20;
+  $("#msRail").classList.toggle("ms-long", long);
+  var railNav = $("#msRail").parentNode;                // le <nav> entier : un repère de navigation vide ne s'annonce pas
+  if (long) railNav.setAttribute("aria-hidden", "true"); else railNav.removeAttribute("aria-hidden");
+  $("#msRail").innerHTML = ecrans.map(function(e, j){ var et = etatPas(e, j); return '<li><' + (long ? "span" : 'button type="button"') + ' class="ms-pas' + (et ? " " + et : "") + (j === k ? " ici" : "") + '" data-k="' + j + '"' + (j === k ? ' aria-current="step"' : "") + ' aria-label="Écran ' + (j + 1) + " sur " + ecrans.length + " : " + esc(e.titre) + (et === "fait" ? (e.t !== "partie" ? ", vu" : (e.champs.some(function(f){ return cle(f) !== undefined; }) || e.check) ? ", vérifié" : ", écrit") : et === "repondu" ? ", répondu, pas encore vérifié" : "") + '"></' + (long ? "span" : "button") + '></li>'; }).join("");
   var exo = s.t === "partie", aVerifier = exo && (s.champs.some(function(f){ return cle(f) !== undefined; }) || (s.dernier && s.check));
   $("#msPrec").disabled = k === 0 && !voisine(-1);
   $("#msVerif").hidden = !aVerifier; $("#msVide").hidden = aVerifier || !exo;
@@ -1496,8 +1505,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- mode-mission v1 : fin -->
-<!-- lisibilite-ecran v8 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen and (max-width:700px){p.sub.ms-entete{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
+<!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){p.sub.ms-entete{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
 </head>
 <body>
