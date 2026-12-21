@@ -46688,3 +46688,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Périmètre et passation.** La page intégrale et la page 1 générée reçoivent le même bloc ; les dérives de régénération sans rapport ont été écartées. Les 17 choix et leurs indices, la vérification, le travail de mémoire sur feuille, le modèle replié et le mini-labo sont inchangés. Le bandeau indique une progression de placement, jamais un score.
 
 **Recette.** Chromium hors réseau : 16 scénarios (390, 768, 1024 et 1280 px, Mission et page complète), 320 assertions sur le toucher, le clavier, la géométrie, l'impression, la validation et la remise à zéro ; pas de test sur tablette physique.
+
+## 2026-12-21 — Station cyclonique : une réserve au lieu de six QCM répétés
+
+**Demande de Pascal.** Condenser les séries où l'élève associe plusieurs éléments au même petit ensemble de choix. En séance 1, « Chaque organe à sa place » devient un seul atelier à six emplacements et quatre étiquettes réutilisables : deux organes peuvent acquérir et deux communiquer. Les mêmes réponses sont enregistrées dans le formulaire d'origine. Le vérificateur garde les explications ; la justification écrite sur le bouton d'acquittement et l'anémomètre reste à rédiger. Pas de nouvelle réponse donnée par le compteur.
+
+**Périmètre.** Séquence intégrale et page 1 générée. Aucun autre exercice, barème ou choix modifié ; le formulaire initial reste disponible sans script et pour l'impression. En Mission, l'association forme un écran unique. Ne pas appliquer ce geste aux prévisions suivies d'observations, ni aux justifications libres.
+
+**Recette.** Chromium hors réseau : 248 assertions, deux pages, modes complet et Mission, 390/768/1024/1280 px. Placement dans les deux sens, réemploi d'une étiquette, remplacement et retrait, persistance, affichage papier et vérification existante. Pas d'essai sur une tablette physique.
