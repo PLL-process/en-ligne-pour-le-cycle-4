@@ -60,6 +60,11 @@ const iMax = args.indexOf('--max');
 const iJson = args.indexOf('--json');
 const max = iMax >= 0 ? parseInt(args[iMax + 1], 10) : Infinity;
 const sortieJson = iJson >= 0 ? args[iJson + 1] : null;
+// garde-fou (21/12/2026) : `--json` suivi d'une page l'écraserait avec les mesures — on refuse, on n'écrit rien
+if (iJson >= 0 && (!sortieJson || sortieJson.startsWith('--') || /\.html?$/i.test(sortieJson))) {
+  console.error('✘ --json attend un nom de fichier de mesures (.json), pas « ' + (sortieJson || 'rien') + ' » : rien n\'est écrit');
+  process.exit(2);
+}
 const departs = args.filter((a, i) => !a.startsWith('--') && !(iMax >= 0 && i === iMax + 1) && !(iJson >= 0 && i === iJson + 1));
 const MOTIF = /^(sequence_|tp_).*\.html$/;
 

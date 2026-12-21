@@ -46886,3 +46886,38 @@ JS, capture relue ; `controle_mode_mission.py` ✅ ; `controle_debordement.py` �
 (thème 1, même défaut) reste réservée par Codex : non touchée.
 
 **Touché (n°302)** : les deux pages ci-dessus ; ce journal.
+
+## 2026-12-21 (soir) — Design : les cases de la chaîne à compléter se touchent sur 44 px (Fable, branche `fable/design-chaine-44`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » — le reste de `docs/audits/AUDIT_DESIGN_2026-12-21.md` (famille F5 : les
+cases `cac-fonction` de 99 × 30 et `cac-et` de 24 px, laissées de côté par #1426 « à redessiner »).
+
+**Décidé** : ne pas redessiner. Le schéma garde ses proportions (n°376 : une chaîne se lit pareil partout) ; c'est la **zone
+de toucher** qui grandit, comme pour les repères des films (n°392) et les étiquettes de compétence (#1426).
+
+**Fait** : `_outils/chaine_a_completer/chaine.css` — sous `@media screen and (pointer:coarse)`, `.cac-case::after`
+transparent, qui déborde la case de ce qui lui manque pour 44 px (hauteur et largeur) ; les cases posées dans un bloc ou
+sous un bloc passent en `position:relative`. Rien à la souris, rien à l'impression. Bloc reposé par `poser.py` dans les
+**8 séquences** qui le portent (3e_C4.1, 3e_C4.3, 4e_C4.1, 5e_C4.1, 4e_C7.5, 5e_C7.4, 5e_C7.5, 4e_C9.1) : 7 lignes par page.
+
+**Mesuré** (`audit_design.mjs`, téléphone tactile de 390 px, ces 8 pages) : cibles sous 44 px **114 → 50** ; plus aucune
+case de chaîne dans le reste (restent : cases à cocher, deux `select`, étiquettes de 42 px, onglets de séance de 40 px).
+Essai au navigateur sur 7 pages, 50 cases : le centre de chaque case répond pour elle (50/50) ; 4 px au-dessus et
+au-dessous d'une case basse, la zone répond 97 fois sur 100 (3 points tombent sur le bloc voisin, comme avant) ; le bord
+visible de chaque case reste à elle (100/100) ; deux paires de zones se recouvrent de 17 et 26 px **hors** des cadres
+visibles. Essayé et écarté : `z-index:-1` sur la zone (le bloc voisin reprend alors la moitié des touchers).
+
+**Erreur de ma part, réparée avant tout commit** : `audit_design.mjs --json` attend un nom de fichier ; lancé sans, il a
+écrit ses mesures dans la première page de la liste (`sequence_3e_C4.1-C4.2_energie_station.html`). Vu au contrôle du mode
+mission (263 pages au lieu de 264), page rétablie depuis `main`, bloc reposé, contrôles rejoués. À corriger dans l'outil :
+refuser un `--json` suivi d'une page `.html` (fait dans ce lot).
+
+**Exécuté** : `controle_chaine_a_completer.py` ✅ ; `controle_mode_mission.py` ✅ (264) ; `controle_impression_papier.py` ✅ ;
+`controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ; `tests_audit_design.mjs` 18/18 ;
+`audit_design.mjs` avant (worktree propre) et après ; capture à 390 px, zones teintées, relue.
+
+**Non exécuté** : un vrai téléphone ; `mode_mission/banc_generique.mjs` (il joue les chaînes à la souris : la règle ne
+s'applique qu'au doigt) ; `controle_axe.mjs`.
+
+**Touché (n°302)** : `_outils/chaine_a_completer/chaine.css`, `README.md` ; `_outils/audit_design.mjs`,
+`_outils/tests_audit_design.mjs` ; le bloc reposé dans les 8 séquences ; ce journal.
