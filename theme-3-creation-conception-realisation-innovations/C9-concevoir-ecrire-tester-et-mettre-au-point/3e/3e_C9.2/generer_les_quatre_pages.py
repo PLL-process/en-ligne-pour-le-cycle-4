@@ -92,6 +92,10 @@ _generation_representations = _racine / "theme-1-objets-systemes-usages-interact
 _spec_reserve = importlib.util.spec_from_file_location("reserve_choix", _generation_representations / "reserve_choix.py")
 RESERVE = importlib.util.module_from_spec(_spec_reserve)
 _spec_reserve.loader.exec_module(RESERVE)
+# Le retour numérique est purement local et doit suivre le champ dans la page engendrée.
+_spec_num = importlib.util.spec_from_file_location("verification_numerique", _racine / "_outils" / "verification_numerique" / "poser.py")
+NOMBRE = importlib.util.module_from_spec(_spec_num)
+_spec_num.loader.exec_module(NOMBRE)
 
 SRC = LOT / "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"
 L = io.open(SRC, encoding="utf-8").read().split("\n")
@@ -485,5 +489,6 @@ document.addEventListener("DOMContentLoaded", () => {
     page = INFOBULLE.poser(page)    # n°388, chaque étiquette de compétence ouvre sa bulle (11/12/2026)
     page, _ = VOIX.poser(page, str(LOT / p["fichier"]))   # n°379, chaque consigne s'écoute (20/12/2026)
     page = RESERVE.poser(page)
+    page = NOMBRE.poser(page)
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")

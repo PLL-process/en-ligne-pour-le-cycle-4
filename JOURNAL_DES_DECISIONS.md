@@ -46719,6 +46719,14 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 
 **Recette.** Chromium hors réseau : 96 contrôles sur 8 scénarios (390, 768, 1024, 1280 px, Mission et page complète), dont champ vide, 29/30/31, retour local et progression inchangée. Pas de tablette physique testée.
 
+## 2026-12-21 — Audit des réponses sans vérification accessible à l’écran
+
+**Suite du signalement de Pascal.** Criblage des 327 pages des trois thèmes, récupération des vérificateurs déjà présents et essais en mode Mission. Un bouton d’activité plus loin n’est pas un retour utilisable pour un champ intermédiaire. Les réglages de simulateur, les justifications libres, les évaluations et les corrections déjà accessibles ne gagnent pas un deuxième bouton.
+
+**Remise en ordre.** Avec le pilote, 22 questions distinctes et 26 emplacements sur 10 pages : sept pages du thème 2 et trois pages du thème 3, dont deux sorties générées. Les trois seuils cycloniques partagent une commande, sans couper les phrases du pseudo-code. Ajout d’un indice en cas d’erreur sans dévoiler l’attendu. Les corrections globales réutilisent les mêmes nombres et tolérances, sans changer score, étoiles ou verrous. Le thème 1 est contrôlé sur les témoins issus du criblage ; pas de doublon pour la bête à cornes de Shenzhen.
+
+**Passation et preuve.** Audit, source et banc conservés dans _outils/verification_numerique/. 96 contrôles pour le pilote, puis 750 sur 75 scénarios, Chromium hors réseau, tactile émulé et clavier. Pas de test sur tablette physique. La génération station recolle le contrôle uniquement lorsqu’un champ formatif a un attendu numérique explicite.
+
 ## 21/12/2026 — Neuf regards de designers sur les pages élèves : skill `audit-design-neuf-regards`, outil `audit_design.mjs`, premier audit du design des 69 séquences et TP (transversal, Fable, branche `fable/design-neuf-regards`)
 
 **Demande de Pascal** (21/12) : « Installe tout cela [le plugin `ux-design` de `wondelai/skills`, neuf skills : refactoring-ui,
