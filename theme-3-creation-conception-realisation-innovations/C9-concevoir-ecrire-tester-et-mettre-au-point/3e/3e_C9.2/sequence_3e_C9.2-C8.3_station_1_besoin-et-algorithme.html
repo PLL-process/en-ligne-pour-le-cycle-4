@@ -3819,7 +3819,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <h3>1. Replace les étiquettes, du début au retour</h3>
   <p>Sans revenir aux questions, place une étiquette à chaque numéro. Commence par l’ovale vide, puis retrouve les blocs, les sorties des losanges et la destination du retour. Vérifie quand tu penses avoir terminé. Ce défi ne change pas ton score.</p>
   <div class="station-rappel-grille">
-<svg xmlns="http://www.w3.org/2000/svg" class="station-rappel-plan" viewBox="0 0 360 531" role="img" aria-label="Plan numéroté à reconstituer" font-family="system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" class="station-rappel-plan" data-loupe="non" viewBox="0 0 360 531" role="img" aria-label="Plan numéroté à reconstituer" font-family="system-ui, sans-serif">
 <title>Plan numéroté à reconstituer</title>
 <rect width="360" height="531" rx="14" fill="#09162a"/>
 <defs><marker id="station-rappel-fleche" markerWidth="7" markerHeight="7" refX="7" refY="3.5" viewBox="0 0 7 7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#84d9ff"/></marker></defs>
@@ -3989,6 +3989,91 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     box.querySelector('.station-rappel-modele').open = false;
     status.textContent = 'Le schéma est de nouveau vide.';
   });
+  // Présentation seulement : le moteur existant reste maître des choix, du dessin et de la correction.
+  document.addEventListener('DOMContentLoaded', () => {
+    const grille = box.querySelector('.station-rappel-grille');
+    const reserve = grille.querySelector('.re-reserve');
+    const formulaire = grille.querySelector('.station-rappel-form');
+    if (!reserve || !formulaire) return;
+    const groupes = [...formulaire.querySelectorAll('fieldset')];
+    const titreGroupe = g => g.querySelector('legend').textContent.trim();
+    const entete = document.createElement('div');
+    entete.className = 'station-rappel-entete station-rappel-interactif';
+    const progression = document.createElement('span');
+    progression.className = 'station-rappel-progress';
+    const barre = document.createElement('progress');
+    barre.max = champs.length;
+    barre.setAttribute('aria-label', 'Étiquettes posées, sans indication de réussite');
+    const retourPlan = document.createElement('button');
+    retourPlan.type = 'button';
+    retourPlan.textContent = 'Revoir le plan';
+    retourPlan.addEventListener('click', () => {
+      svg.focus({preventScroll:true});
+      svg.scrollIntoView({block:'start',behavior:'instant'});
+    });
+    entete.append(progression, barre, retourPlan);
+    const actif = document.createElement('p');
+    actif.id = 'station-rappel-repere-actif';
+    actif.className = 'station-rappel-interactif';
+    reserve.prepend(entete, actif);
+    svg.setAttribute('tabindex','-1');
+    const formes = svg.querySelectorAll('g[stroke="#8accec"] > :is(ellipse,polygon,rect)');
+    const marqueurs = [...svg.querySelectorAll('text[data-repere]')];
+    if (formes.length === 10) formes.forEach((forme,i) => {
+      // La forme entière est sensible, sans recouvrir une flèche voisine.
+      forme.dataset.stationPointe = String(i+1);
+      forme.classList.add('station-rappel-forme');
+    });
+    const liaisons = marqueurs.filter(m => +m.dataset.repere > 10);
+    for (const m of liaisons) {
+      const cible = document.createElementNS(svg.namespaceURI, 'rect');
+      cible.setAttribute('x', String(Number(m.getAttribute('x'))-9));
+      cible.setAttribute('y', String(Number(m.getAttribute('y'))-14));
+      cible.setAttribute('width','18');
+      cible.setAttribute('height','20');
+      cible.setAttribute('rx','4');
+      cible.setAttribute('fill','transparent');
+      cible.dataset.stationPointe = m.dataset.repere;
+      cible.classList.add('station-rappel-zone-liaison');
+      m.before(cible);
+    }
+    svg.addEventListener('click', e => {
+      const repere = e.target.closest('[data-station-pointe]')?.dataset.stationPointe;
+      if (repere) marqueurs.find(m => m.dataset.repere === repere)
+        ?.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+    });
+    function rafraichir() {
+      const section = reserve.querySelector('.re-onglet[aria-pressed="true"]');
+      const bouton = formulaire.querySelector('.re-cible[aria-pressed="true"]');
+      const champ = bouton?.parentElement.querySelector('select[data-emplacement]');
+      const remplis = champs.filter(c => c.value).length;
+      progression.textContent = remplis + ' / ' + champs.length + ' posées';
+      barre.value = remplis;
+      actif.textContent = champ?.getAttribute('aria-label') || 'Choisis un repère';
+      groupes.forEach(g => { g.hidden = !!section && titreGroupe(g) !== section.textContent.trim(); });
+      svg.querySelectorAll('[data-repere],[data-station-pointe]').forEach(n => {
+        n.classList.toggle('station-repere-actif', (n.dataset.repere || n.dataset.stationPointe) === champ?.dataset.emplacement);
+      });
+    }
+    for (const champ of champs) champ.addEventListener('change', () => queueMicrotask(rafraichir));
+    box.addEventListener('click', e => {
+      if (!e.target.closest('.re-cible,.re-reserve,[data-repere],[data-reinitialiser-rappel]')) return;
+      rafraichir();
+      const cible = formulaire.querySelector('.re-cible[aria-pressed="true"]');
+      const premierChoix = reserve.querySelector('.re-options:not([hidden]) .re-etiquette:not([hidden])');
+      if (cible && premierChoix && e.target.closest('.re-cible,[data-repere]')) {
+        const rect = premierChoix.getBoundingClientRect();
+        if (rect.bottom > innerHeight - 55 || rect.top < 105) {
+          reserve.scrollIntoView({block:'start',behavior:'instant'});
+        }
+      }
+    });
+    box.querySelector('[data-reinitialiser-rappel]').addEventListener('click', () => {
+      reserve.querySelector('.re-onglet')?.click();
+    });
+    grille.classList.add('station-rappel-atelier');
+    rafraichir();
+  }, {once:true});
 })();
 </script>
 <section class="card" id="mini-labo-algorigramme" data-cas="dans-la-question">
