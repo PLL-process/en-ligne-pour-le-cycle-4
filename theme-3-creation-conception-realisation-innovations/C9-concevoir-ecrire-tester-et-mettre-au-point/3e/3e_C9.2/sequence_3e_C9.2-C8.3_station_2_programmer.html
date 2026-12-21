@@ -2540,7 +2540,95 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --><body>
+<!-- voix-consignes : fin --><!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function installer() {
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour); groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+'. Relis le cahier des charges et conserve l’ordre des tests.';
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent='✓ Les trois seuils sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[type="number"][data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
+<body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2912,7 +3000,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         <div class="retenir">Parce que c'est la couleur qui se lit d'un coup d'œil sur la station, et parce que <code>seuilJaune</code> se retrouve instantanément dans le programme quand on cherche « le seuil du voyant jaune ». Le <b>niveau</b>, lui, garde son nom réel — <b>tempête tropicale</b>, <b>ouragan</b>, <b>ouragan majeur</b> — parce que c'est celui-là qui s'écrit sur l'écran, et qu'un habitant ne connaît pas nos variables. Deux vocabulaires, deux usages : celui du programmeur et celui de la population.</div>
       </details>
       <p>👀 <b>VÉRIFIE au simulateur :</b> tourne le <b>potentiomètre</b> — la valeur affichée au moniteur doit monter et descendre avec ton geste, entre <b>0 et 250 km/h</b>. <br>Si elle dépasse 250 ou reste bloquée à 0, c'est la conversion qu'il faut relire.</p>
-      <div class="assoc"><label for="a3_p1">Le potentiomètre est à mi-course : la lecture brute de A1 vaut environ 512. Que vaut alors <code>vitesseVent</code> ?</label><input type="number" id="a3_p1" placeholder="km/h"></div>
+      <div class="assoc"><label for="a3_p1">Le potentiomètre est à mi-course : la lecture brute de A1 vaut environ 512. Que vaut alors <code>vitesseVent</code> ?</label><input type="number" id="a3_p1" data-nombre-attendu="125" data-nombre-unite="km/h" data-nombre-marge="2" data-nombre-indice="Place la lecture brute dans la relation qui convertit les mesures du capteur en km/h." placeholder="km/h"></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="a3_p1b" data-melange="1">
   <legend>À cette vitesse, dans quel niveau la station se trouve-t-elle ?</legend>
   <div class="qcm-option"><input type="radio" name="a3_p1b" id="a3_p1b__1" value="ouragan : ta vitesse dépasse 118, sans atteindre 178"><label for="a3_p1b__1">ouragan : ta vitesse dépasse 118, sans atteindre 178</label></div>
@@ -3379,7 +3467,7 @@ const CHECKS = {
   3: function(){
     let ok=0;
     // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 (Saffir-Simpson).
-    if(Math.abs(num("a3_p1")-125)<=2) ok++;         // 512 x 250 / 1023
+    if(Math.abs(num("a3_p1")-Number(document.getElementById("a3_p1").dataset.nombreAttendu))<=Number(document.getElementById("a3_p1").dataset.nombreMarge)) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;
     if($("a3_p2b").value.startsWith("sur 178 pile")) ok++;
