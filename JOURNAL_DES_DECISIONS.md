@@ -46489,3 +46489,15 @@ touchera le composant).
 
 **Touché (n°302)** : `_ressources-communes/etiquettes/demo-etiquettes.html`, `_ressources-communes/etiquettes/etiquettes.css` ;
 ce journal.
+
+## 21/12/2026 — Les dernières prises « à écouter » validées : les sept étapes de Herschel (Fable, branche `fable/voix-validees-21-12`)
+
+Pascal, après le compte rendu de l'audit du 20/12 : « Les voix sont bonnes ». Les 426 prises des consignes l'étaient déjà
+(#1379, 18 h 13), les films du jardin, de la station, du lampadaire et des gestes Packet Tracer aussi. Restait une seule
+fiche « à écouter » dans tout le dépôt : les sept étapes de « L'expérience de Herschel pas à pas » (3e_C1.1, prises du
+11/12, `_generation/voix_herschel/voix.json` et `SOURCES_MEDIAS.md`). Elles passent à « validées à l'oreille par Pascal
+le 21/12/2026 ». Plus aucune prise du dépôt n'attend une oreille. **Non fait** : les deux pages du thème 1 qui ne parlent
+qu'avec la synthèse du navigateur (`5e_C1.2/activite_crcn_donnees_freinage`, `4e_C1.4/activite-bonus-cyber-immersive-2fa`)
+n'ont pas de prise à valider — elles attendent une production Piper, après la fin de la session Codex (thème 1 réservé).
+**Vérifié** : `grep` « à écouter » sur les fiches de voix du dépôt : plus aucune ; `chantiers_en_cours.py --verifier` à 0.
+**Touché (n°302)** : 3e_C1.1 (`voix.json` du générateur, `SOURCES_MEDIAS.md`), ce journal. Aucune page élève.
