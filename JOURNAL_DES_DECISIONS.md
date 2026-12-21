@@ -46970,3 +46970,17 @@ déjà présent sur `main`** (l'empreinte de `tp_4e_socle_assemblage.json`, scé
 `--empreintes` — pas de ce lot, repris à part) ; `generer_les_quatre_pages.py` (3e_C9.2) rejoué : aucune différence. **Non exécuté** : `rapport_audit.py --generateurs` en entier (la dérive par copie).
 
 **Touché (n°302)** : `_outils/voix_consignes/poser.py`, `tests_voix_consignes.py` ; ce journal.
+
+## 2026-12-21 (soir) — Atelier CAO : l'empreinte du scénario du socle remise à jour (Fable, branche `fable/theme-3/atelier-cao-empreinte`)
+
+**Constat** : `atelier-cao/verif_chaine.py` rouge sur `main` — « empreinte déclarée bc20a2242b720a24, mesurée
+e6ce8aa926600f07 » pour `scenarios/tp_4e_socle_assemblage.json`. Le lot d3f63d412 (21/12, 6 h 42, « améliorer les preuves
+d'essai ») a ajouté une phrase au critère de l'étape d'export, dans le scénario **et** dans la page, sans rejouer
+`--empreintes`. Les 4 pages engendrées sont bien identiques à ce que le générateur produit : seule l'empreinte était en
+retard.
+
+**Fait** : `python3 verif_chaine.py --empreintes` — une ligne de `manifest_cao.json`. Aucune page, aucun scénario touché.
+
+**Exécuté** : `verif_chaine.py` rouge avant (code 1, sur `main`), vert après (code 0). **Non exécuté** : rien d'autre.
+
+**Touché (n°302)** : `atelier-cao/manifest_cao.json` ; ce journal.
