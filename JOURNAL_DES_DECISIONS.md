@@ -46696,3 +46696,9 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Périmètre.** Séquence intégrale et page 1 générée. Aucun autre exercice, barème ou choix modifié ; le formulaire initial reste disponible sans script et pour l'impression. En Mission, l'association forme un écran unique. Ne pas appliquer ce geste aux prévisions suivies d'observations, ni aux justifications libres.
 
 **Recette.** Chromium hors réseau : 248 assertions, deux pages, modes complet et Mission, 390/768/1024/1280 px. Placement dans les deux sens, réemploi d'une étiquette, remplacement et retrait, persistance, affichage papier et vérification existante. Pas d'essai sur une tablette physique.
+
+## 2026-12-21 — Lampadaire 5e C6.1 : classer six données avec trois étiquettes
+
+**Demande de Pascal.** Après les organes de la station cyclonique, condenser une autre série qui réutilise les mêmes choix. En activité 1 du lampadaire à programmer, les six données se classent dans un seul atelier à trois étiquettes réutilisables : « Entrée mesurée », « Paramètre réglable », « Sortie produite ». Les valeurs du formulaire d'origine, ses indices, la sauvegarde, le vérificateur, la lecture fine en lux et la suite de la séance restent inchangés. Le formulaire original reste visible sans JavaScript et à l'impression.
+
+**Passation et recette.** Périmètre strict : 5e C6.1, pas le Smart City Lab ni ses fichiers hors ligne. 124 assertions Chromium hors réseau (page complète et Mission, 390/768/1024/1280 px) : pose dans les deux sens, réemploi, remplacement, retrait, sauvegarde et impression. Pas de test sur tablette physique. Banc livré dans le même dossier.

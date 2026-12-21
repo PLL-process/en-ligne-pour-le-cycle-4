@@ -3028,7 +3028,43 @@ body.ms .sac-reserve{--sac-bas:84px}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="classement-donnees-css">
+/* Réserve unique, affichage écran uniquement. */
+.donnees-association .donnees-assoc-reserve,.donnees-association .donnees-assoc-ligne { display:none; }
+@media screen {
+  .donnees-assoc-active { --donnees-assoc-fond:#0d2238; --donnees-assoc-texte:#eef8ff; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin:.75rem 0 1rem; }
+  .donnees-assoc-active > .assoc { min-width:0; display:block; margin:0; }
+  .donnees-assoc-active fieldset.qcm-groupe { margin:0; padding:0; border:0; min-width:0; height:100%; }
+  .donnees-assoc-active fieldset > legend,.donnees-assoc-active fieldset > .qcm-option { display:none !important; }
+  .donnees-assoc-active .donnees-assoc-reserve { display:block; grid-column:1/-1; padding:.8rem; border:1px solid #6abcc9; border-radius:14px; background:var(--donnees-assoc-fond); color:var(--donnees-assoc-texte); }
+  .donnees-assoc-entete { display:flex; flex-wrap:wrap; gap:.3rem .8rem; align-items:baseline; }
+  .donnees-assoc-entete .donnees-assoc-guide { flex:1 1 270px; margin:0; font-weight:700; }
+  .donnees-assoc-gestes,.donnees-assoc-annonce { margin:.25rem 0; color:#d5e9f8; font-size:.9rem; }
+  .donnees-assoc-annonce:empty { display:none; }
+  .donnees-assoc-compteur { color:#bfeced; font-variant-numeric:tabular-nums; font-weight:740; }
+  .donnees-assoc-choix { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+  .donnees-assoc-active button { min-height:44px; max-width:100%; border:1px solid #88b9d1; border-radius:9px; color:#14344d; background:#ecf6ff; font:inherit; padding:.45rem .68rem; cursor:pointer; }
+  .donnees-assoc-active button:focus-visible { outline:3px solid #ffd283; outline-offset:2px; }
+  .donnees-assoc-active button[aria-pressed="true"] { border:2px solid #ffd283; background:#273a50; color:#fff1d2; text-decoration:underline; }
+  .donnees-assoc-active .donnees-assoc-ligne { display:block; height:100%; }
+  .donnees-assoc-active .donnees-assoc-case { width:100%; height:100%; display:flex; flex-wrap:wrap; gap:.35rem .7rem; align-items:center; justify-content:space-between; text-align:left; background:#162f4b; color:#eef6ff; }
+  .donnees-assoc-organe { flex:1 1 11rem; overflow-wrap:break-word; }
+  .donnees-assoc-valeur { color:#d3ebff; border:1px dashed #85aac8; border-radius:7px; padding:.22rem .45rem; font-size:.9rem; }
+  .donnees-assoc-remplie .donnees-assoc-valeur { color:#173746; background:#c7f5f2; border-style:solid; font-weight:700; }
+  .donnees-assoc-active .donnees-assoc-effacer { margin-top:.45rem; }
+}
+@media screen and (max-width:680px) {
+  .donnees-assoc-active { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+}
+@media screen and (max-width:510px) {
+  .donnees-assoc-active { margin-inline:-.65rem; scroll-margin-top:9rem; }
+  .donnees-assoc-active .donnees-assoc-choix { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+  .donnees-assoc-active .donnees-assoc-etiquette { padding-inline:.25rem; font-size:.9rem; overflow-wrap:break-word; }
+  .donnees-assoc-active .donnees-assoc-organe { flex-basis:7rem; }
+}
+
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3213,6 +3249,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c34afc3dd6e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><b>Consigne :</b><br>a) Classe chaque donnée (utilisée, produite, ou paramètre réglable).<br>b) Réponds aux deux questions de lecture fine.</div>
     <div class="exo">
       <h4>a) Je classe les données</h4>
+      <div id="classement-donnees-lampadaire" class="donnees-association" aria-label="Classe les données du lampadaire">
       <fieldset class="qcm-groupe" id="e1_1" data-melange="1">
   <legend>La luminosité mesurée par le capteur : quelle sorte de donnée est-ce ?</legend>
   <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__1" value="donnée UTILISÉE (entrée)"><label for="e1_1__1">donnée UTILISÉE (entrée)</label></div>
@@ -3249,6 +3286,106 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="e1_6" id="e1_6__2" value="donnée UTILISÉE (entrée)" data-pourquoi="Le voyant ne mesure rien : il montre quelque chose. Demande-toi qui le commande."><label for="e1_6__2">donnée UTILISÉE (entrée)</label></div>
   <div class="qcm-option"><input type="radio" name="e1_6" id="e1_6__1" value="donnée PRODUITE (sortie)"><label for="e1_6__1">donnée PRODUITE (sortie)</label></div>
 </fieldset>
+      </div>
+<script>
+(() => {
+  const box = document.getElementById('classement-donnees-lampadaire');
+  if (!box) return;
+  const questions = [...box.querySelectorAll('fieldset.qcm-groupe')];
+  const titres = ['Luminosité mesurée', 'Passage détecté (PIR)', 'SEUIL_NUIT', 'DURÉE (5 s)',
+    'État de la lampe (éteinte / veille / 100 %)', 'Voyant d’état du coffret'];
+  const libelles = new Map([
+    ['donnée UTILISÉE (entrée)', 'Entrée mesurée'],
+    ['paramètre réglable', 'Paramètre réglable'],
+    ['donnée PRODUITE (sortie)', 'Sortie produite']
+  ]);
+  const choix = [...libelles.keys()];
+  const radios = questions.map(f => [...f.querySelectorAll('input[type="radio"]')]);
+  if (questions.length !== titres.length || radios.some(r => r.length !== choix.length || choix.some(v => !r.some(o => o.value === v)))) return;
+  let cible = -1, etiquette = '';
+  const creer = (balise,classe,texte='') => {
+    const e = document.createElement(balise); e.className = classe; e.textContent = texte; return e;
+  };
+  const b = (classe,texte) => {const e = creer('button',classe,texte); e.type = 'button'; return e;};
+  const reserve = creer('div','donnees-assoc-reserve');
+  const entete = creer('div','donnees-assoc-entete');
+  const total = creer('span','donnees-assoc-compteur');
+  const guide = creer('p','donnees-assoc-guide','Classe les six données du programme. Les étiquettes peuvent servir plusieurs fois.');
+  const consigne = creer('p','donnees-assoc-gestes','Choisis une étiquette puis sa donnée, ou l’inverse.');
+  entete.append(guide,total);
+  const annonce = creer('p','donnees-assoc-annonce');
+  annonce.setAttribute('role','status');
+  const boutons = creer('div','donnees-assoc-choix');
+  boutons.setAttribute('role','group'); boutons.setAttribute('aria-label','Catégories de données');
+  const effacer = b('donnees-assoc-effacer','Retirer l’étiquette');
+  const cases = questions.map((f,i) => {
+    const ligne = creer('div','donnees-assoc-ligne');
+    const t = creer('span','donnees-assoc-organe',titres[i]);
+    const v = creer('span','donnees-assoc-valeur');
+    const c = b('donnees-assoc-case','');
+    c.append(t,v); ligne.append(c); f.append(ligne);
+    c.addEventListener('click', e => {
+      if (etiquette) { placer(i,etiquette); return; }
+      cible = cible === i ? -1 : i; etiquette = ''; actualiser();
+      annonce.textContent = cible < 0 ? 'Donnée désélectionnée.' : titres[i] + ' : choisis sa catégorie.';
+      if (e.detail === 0 && cible >= 0) labels[0].focus();
+    });
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { cible=-1; etiquette=''; actualiser(); }
+    });
+    f.querySelectorAll('legend [tabindex]').forEach(x => { x.tabIndex=-1; });
+    return {c,v};
+  });
+  const labels = choix.map(valeur => {
+    const e = b('donnees-assoc-etiquette',libelles.get(valeur));
+    e.addEventListener('click', () => {
+      if (cible >= 0) { placer(cible,valeur); return; }
+      etiquette = etiquette === valeur ? '' : valeur;
+      actualiser();
+      annonce.textContent = etiquette ? libelles.get(etiquette) + ' : choisis une donnée.' : 'Étiquette désélectionnée.';
+    });
+    boutons.append(e); return e;
+  });
+  function selection(i) { return radios[i].find(o => o.checked); }
+  function actualiser() {
+    cases.forEach(({c,v},i) => {
+      const rep = selection(i)?.value || '';
+      v.textContent = libelles.get(rep) || 'À compléter';
+      c.setAttribute('aria-label', titres[i] + ' : ' + v.textContent);
+      c.setAttribute('aria-pressed',String(cible===i));
+      c.classList.toggle('donnees-assoc-remplie',Boolean(rep));
+    });
+    labels.forEach((l,i) => l.setAttribute('aria-pressed',String(etiquette===choix[i])));
+    total.textContent = cases.filter((_,i) => selection(i)).length + ' / ' + cases.length + ' posées';
+    effacer.hidden = cible < 0 || !selection(cible);
+  }
+  function placer(i,valeur) {
+    const r = radios[i].find(o => o.value === valeur);
+    if (!r) return;
+    r.click(); // Le formulaire d'origine conserve ses valeurs, événements, stockage et retours.
+    cible = -1; etiquette = ''; actualiser();
+    cases[i].c.focus({preventScroll:true});
+    annonce.textContent = titres[i] + ' : ' + libelles.get(valeur) + '.';
+  }
+  effacer.addEventListener('click', () => {
+    const i = cible, r = i >= 0 && selection(i);
+    if (!r) return;
+    r.checked = false;
+    r.dispatchEvent(new Event('input',{bubbles:true}));
+    r.dispatchEvent(new Event('change',{bubbles:true}));
+    cible = -1; etiquette = ''; actualiser();
+    cases[i].c.focus({preventScroll:true}); annonce.textContent = titres[i] + ' : étiquette retirée.';
+  });
+  reserve.append(entete,consigne,boutons,effacer,annonce);
+  box.prepend(reserve);
+  box.classList.add('donnees-assoc-active');
+  box.addEventListener('change',actualiser);
+  box.addEventListener('focusin',actualiser);
+  window.addEventListener('load',actualiser,{once:true});
+  window.addEventListener('pageshow',actualiser);
+  actualiser();
+})();
+</script>
       <h4>b) Lecture fine</h4>
       <div class="assoc"><label for="e1_7">Quelle valeur, en lux, le programme compare-t-il à la luminosité pour décider qu'il fait nuit ?</label><input type="number" id="e1_7" data-donnee="programme" min="0" max="100" step="1" inputmode="numeric"></div>
       <fieldset class="qcm-groupe" id="e1_8" data-melange="1">
