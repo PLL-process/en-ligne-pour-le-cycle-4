@@ -3271,7 +3271,7 @@ elif vent_kmh &gt; 50:
   <br>la <b>version 1 recalibrée</b>, après l'activité 3 (seuil orange 60)&nbsp;;
   <br>la <b>version 2</b>, après l'activité 4&nbsp;: l'alerte graduée, avec le gyrophare.</p>
   <table class="refs exigences">
-    <caption>📋 Cahier des charges de la version 2 — vent mesuré en km/h entiers</caption>
+    <caption>📋 Cahier des charges de la version 2 — un seul message par mesure de vent (km/h entiers)</caption>
     <tr><th>Vent mesuré</th><th>Niveau (le message)</th><th>Sirène</th><th>Gyrophare</th></tr>
     <tr><td>plus de 118</td><td>« Vigilance violette »</td><td>active</td><td>actif</td></tr>
     <tr><td>plus de 90, jusqu'à 118 inclus</td><td>« Vigilance rouge »</td><td>active</td><td>arrêté</td></tr>
@@ -3347,6 +3347,7 @@ elif vent_kmh &gt; 50:
       </details>
     </details>
     <div class="exo">
+      <p><b>Vérifie aussi le nombre de messages :</b> pour chaque vent, le banc attend une seule alerte de vigilance, pas simplement la bonne phrase en dernier.</p>
       <button class="btn small" data-check="4" style="margin-top:2px">▶ Essayer mon programme sur les 10 vents du banc</button>
       <div class="feedback" id="fb4" role="status"></div>
       <div class="banc-resultat" id="bancA4"></div>
@@ -3454,7 +3455,7 @@ message = "Vigilance " + vigilance</pre>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c396e9eee29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) D'après le cahier des charges, écris tes six prévisions. On prévoit AVANT d'exécuter.<br>b) Exécute ta version sur le banc.<br>Compare ce qu'elle fait à tes prévisions.<br>c) Analyse le plan de tests de la version 1 et le bug de la copie B.</div>
 <div class="codelab-ici" aria-label="Le programme de la station, sous tes yeux"></div>
   <table class="refs exigences">
-    <caption>📋 Cahier des charges de la version 2 — vent mesuré en km/h entiers</caption>
+    <caption>📋 Cahier des charges de la version 2 — un seul message par mesure de vent (km/h entiers)</caption>
     <tr><th>Vent mesuré</th><th>Niveau (le message)</th><th>Sirène</th><th>Gyrophare</th></tr>
     <tr><td>plus de 118</td><td>« Vigilance violette »</td><td>active</td><td>actif</td></tr>
     <tr><td>plus de 90, jusqu'à 118 inclus</td><td>« Vigilance rouge »</td><td>active</td><td>arrêté</td></tr>
@@ -3513,6 +3514,7 @@ message = "Vigilance " + vigilance</pre>
 </fieldset>
       <h4>b) Les essais de ma version, sur le banc</h4>
       <div class="banc" id="banc5" aria-label="Le banc d'essai : il exécute ton programme sur des vents inventés"></div>
+      <details class="aide" id="alerte-un-message"><summary>🧪 Quel test repère une alerte en double ?</summary><p>Imagine que ton programme affiche le bon niveau et active les bons organes, mais appelle <code>envoyer</code> une deuxième fois. Où chercherais-tu la preuve du problème dans le banc&nbsp;?</p><details class="correction"><summary>Vérifier mon raisonnement</summary><p>Regarde le nombre de messages dans « Obtenu avec ta version », puis suis les instructions avec « Voir le chemin ». Un dernier message correct ne rend pas les précédents conformes : il n’en faut qu’un par mesure.</p></details></details>
       <h4>c) Le bug de la copie B</h4>
       <fieldset class="qcm-groupe" id="d5_6" data-melange="1">
   <legend>Sur le schéma, la copie B obtient «&nbsp;violette&nbsp;» à 118 au lieu de «&nbsp;rouge&nbsp;» (test n°5). Quelle est la cause la plus probable dans son code&nbsp;?</legend>
@@ -4890,6 +4892,7 @@ document.querySelectorAll("[data-reprise-verif]").forEach(btn => btn.addEventLis
    l'empreinte de la version qu'il a essayée : modifiée, la version est « à rejouer ». */
 window.__banc = Object.assign({journal:[], valideSur:{}}, window.__banc || {});
 const VENTS_BANC = [55, 59, 60, 61, 89, 90, 91, 117, 118, 119];
+const CONTRAT_BANC = 2;  // contrôle explicite du nombre d’appels à envoyer()
 const SPECS = {
   v1:  {nom:"version 1 d'origine", orange:50, gyro:false},
   v1r: {nom:"version 1 recalibrée (seuil orange 60)", orange:60, gyro:false},
@@ -4923,19 +4926,20 @@ function essayerStation(code, cle, vents){
   const spec = SPECS[cle];
   return vents.map(v => {
     const att = attenduStation(spec, v), obs = executerStation(code, v);
-    return {v:v, att:att, obs:obs, conforme: obs.ok && obs.message === att.message && obs.sirene === att.sirene && obs.gyro === att.gyro};
+    return {v:v, att:att, obs:obs, conforme: obs.ok && obs.messages.length === 1 && obs.message === att.message && obs.sirene === att.sirene && obs.gyro === att.gyro};
   });
 }
 function niveauDe(m){ if(m === null) return "aucun message"; const r = /^Vigilance (verte|orange|rouge|violette)$/.exec(m); return r ? r[1] : "« " + m + " »"; }
 function decrireObs(obs){
   if(!obs.ok) return (obs.erreur.type === "NonPrisEnCharge" ? "le banc n'a pas pu l'essayer — " : "le programme s'arrête — ") + BancPython.phraseErreur(obs.erreur);
-  return niveauDe(obs.message) + " · sirène " + (obs.sirene ? "active" : "arrêtée") + " · gyrophare " + (obs.gyro ? "actif" : "arrêté");
+  return niveauDe(obs.message) + " · sirène " + (obs.sirene ? "active" : "arrêtée") + " · gyrophare " + (obs.gyro ? "actif" : "arrêté") + " · " + obs.messages.length + (obs.messages.length > 1 ? " messages simulés" : " message simulé");
 }
 /* « 118 km/h · niveau : rouge attendu, violette obtenu · gyrophare : arrêté attendu, actif obtenu » (critère de l'audit) */
 function ecart(v, att, obs){
   if(!obs.ok) return v + " km/h · " + (obs.erreur.type === "NonPrisEnCharge" ? "le banc n'a pas pu essayer ce vent — " : "") + BancPython.phraseErreur(obs.erreur);
   const p = [];
-  if(obs.message !== att.message) p.push("niveau : " + att.niveau + " attendu, " + niveauDe(obs.message) + " obtenu");
+  if(obs.messages.length !== 1) p.push("1 message attendu, " + obs.messages.length + (obs.messages.length > 1 ? " obtenus" : " obtenu"));
+  if(obs.message !== null && obs.message !== att.message) p.push("niveau : " + att.niveau + " attendu, " + niveauDe(obs.message) + " obtenu");
   if(obs.sirene !== att.sirene) p.push("sirène : " + (att.sirene ? "active" : "arrêtée") + " attendue, " + (obs.sirene ? "active" : "arrêtée") + " obtenue");
   if(obs.gyro !== att.gyro) p.push("gyrophare : " + (att.gyro ? "actif" : "arrêté") + " attendu, " + (obs.gyro ? "actif" : "arrêté") + " obtenu");
   return v + " km/h · " + p.join(" · ");
@@ -5082,12 +5086,12 @@ function construireBanc5(){
   $("banc5Tout").addEventListener("click", () => {
     if(!previsionsFaites()){ $("banc5Verrou").textContent = "✍️ Il manque des prévisions dans la partie a : écris-les toutes avant d'exécuter."; return; }
     const res = essayerStation($("clTa").value, "v2", VENTS_BANC);
-    window.__banc.a5 = {empreinte:BancPython.empreinte($("clTa").value), conformes:res.filter(x => x.conforme).length, total:res.length};
+    window.__banc.a5 = {contrat:CONTRAT_BANC, empreinte:BancPython.empreinte($("clTa").value), conformes:res.filter(x => x.conforme).length, total:res.length};
     tableBanc5(res); noteJournal("activité 5", res); majEtat5(); save(false);
   });
   $("banc5Un").addEventListener("click", () => {
-    const v = parseFloat(String($("bancVent").value).replace(",", "."));
-    if(!isFinite(v)){ $("banc5Etat").textContent = "Écris un vent en km/h, puis clique de nouveau."; return; }
+    const v = $("bancVent").valueAsNumber;
+    if(!Number.isInteger(v) || v < 0 || v > 400){ $("banc5Etat").textContent = "Choisis un nombre entier entre 0 et 400 km/h, puis relance l’essai."; return; }
     const res = essayerStation($("clTa").value, "v2", [v]);
     noteJournal("vent choisi", res);
     traceur($("banc5Trace"), {titre:"🔎 Le chemin suivi par ta version à " + v + " km/h", valeurs:[v], vent:v, code:() => $("clTa").value});
@@ -5130,6 +5134,7 @@ function etatEssais(){
   const a = window.__banc.a5, emp = BancPython.empreinte($("clTa").value);
   if(!a) return {texte:"à exécuter — lance « ▶ Exécuter ma version sur les 10 vents » (partie b).", valide:false};
   if(a.empreinte !== emp) return {texte:"à rejouer — ton programme a changé depuis le dernier essai.", valide:false};
+  if(a.contrat !== CONTRAT_BANC) return {texte:"ancien résultat conservé. Relance le banc pour vérifier aussi le nombre de messages.", valide:false};
   if(a.conformes !== a.total) return {texte:a.conformes + " / " + a.total + " vents conformes — corrige ta version, puis rejoue.", valide:false};
   return {texte:a.total + " / " + a.total + " vents conformes au cahier des charges ✔ (dix cas essayés, pas tous les vents possibles)", valide:true};
 }
@@ -5219,9 +5224,9 @@ const CHECKS = {
     else if(seuil!==60) lp="Le banc lit SEUIL_ORANGE = " + String(seuil) + " dans ton programme : le club a fixé 60. Modifie la ligne 2.";
     else if(!r.ok) lp="SEUIL_ORANGE vaut bien 60, mais " + (r.erreur.type==="NonPrisEnCharge" ? "le banc n'a pas pu essayer ton programme — " : "ton programme s'arrête — ") + BancPython.phraseErreur(r.erreur);
     else {
-      const r61=executerStation(code,61);
-      if(r.message==="Vigilance verte" && !r.sirene && r61.ok && r61.message==="Vigilance orange"){ ok++; lp="Le banc lit SEUIL_ORANGE = 60 ✔ ; à 55 km/h, ton programme envoie « Vigilance verte » ✔ ; à 61 km/h, « Vigilance orange » ✔."; }
-      else lp="SEUIL_ORANGE vaut bien 60, mais " + (r.message!=="Vigilance verte" ? "à 55 km/h ton programme envoie " + (r.message===null ? "aucun message" : "« " + r.message + " »") : "à 61 km/h il n'envoie pas « Vigilance orange »") + " : vérifie que les tests utilisent la constante.";
+      const premier=essayerStation(code,"v1r",[55,61]).find(x=>!x.conforme);
+      if(!premier){ ok++; lp="Le banc lit SEUIL_ORANGE = 60 ✔ ; à 55 km/h, ton programme envoie « Vigilance verte » ✔ ; à 61 km/h, « Vigilance orange » ✔."; }
+      else lp="SEUIL_ORANGE vaut bien 60. Premier écart : " + ecart(premier.v, premier.att, premier.obs) + ".";
     }
     let q=0;
     if($("d3_1").value==="« Vigilance verte » est envoyé, la sirène reste arrêtée") q++;
