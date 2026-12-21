@@ -2175,6 +2175,10 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
+<style id="design-d5">/* audit design du 21/12/2026, chantier D5 — sur téléphone le h1 (16 px) était plus petit que le h2 (24 px) ; les boutons parlaient en Arial dans une page en Verdana */
+@media screen{h1{font-size:clamp(1.4rem,2.1vw,1.55rem)}button{font-family:inherit}}
+@media screen and (max-width:480px){h2{font-size:1.25rem}h3{font-size:1.1rem}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
