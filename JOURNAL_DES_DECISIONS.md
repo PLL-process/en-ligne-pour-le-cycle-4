@@ -47090,3 +47090,23 @@ de bord et les exports qu'il engendre rattrapent aussi les lots fusionnés aujou
 Pascal demande une meilleure voix et une meilleure prononciation depuis SOS serre, séance 2. Il s’agit du même film intégré à SOS serre 4e, Salle techno 5e et Pont numérique 3e. On reprend ce seul film commun, sans toucher aux autres voix, consignes, activités ou captures. Nouvelle piste Piper avec le même modèle SIWIS medium vérifié par empreinte. Prononciation du nom du logiciel guidée en phonèmes au lieu de « trassé », commandes expliquées en français pendant que File → New et File → Save As restent à l’écran. Pause entre les phrases, tenue des écrans après la voix, et sous-titres français resynchronisés dans les trois lecteurs.
 
 **Preuves.** Deux formats d'origine MP4/AAC et WebM/Opus décodés, cinq étapes et cinq sous-titres, environ 33 s, niveau harmonisé. Comparaison des cinq cadrages Cisco, puis lecture et sous-titres vérifiés dans les lecteurs. L'appréciation de la nouvelle prise par Pascal reste à faire : une vérification technique n'est pas une validation à l'oreille. Source de reproduction : `_generation/film_gestes_pt/construire.py --modele …`. Chemins de médias conservés : aucun nouveau fichier à inclure dans la copie hors ligne.
+
+
+## 21/12/2026 — Film Packet Tracer validé par Pascal ; SOS serre, deux voix sur le ping remises au juste niveau de preuve
+
+Pascal répond « Validé continue » (16 h 14, Martinique) après publication de la narration du film des quatre gestes. Cette validation à l’oreille s’applique au film commun de 33 s publié par #1441, pas aux deux prises nouvelles qui suivent.
+
+**Constat et changement.** Dans le pas-à-pas « Trois adresses, trois diagnostics » de SOS serre, les étapes 7 et 8 présentaient la distance comme cause unique d’une réponse lente et l’absence de réponse comme preuve de panne. Corrections : les 0–17 ms sont les affichages des essais simulés du scénario, Paris et Tokyo des repères calculés ; un délai ou un silence n’identifie pas la cause. Réponse au ping = aller-retour observé, pas validation de tout un réseau. Schéma, texte, description accessible, rétroactions liées et prises 7–8 synchronisés. Étapes 1–6, plan, score et prédiction inchangés.
+
+**Contrôle.** Même moteur Piper SIWIS, deux prises au format .ogg et .mp3, avec pause entre phrases. Animations et reprises sonores testées sans effectuer de ping réel. Les deux nouvelles prises restent à écouter par Pascal. Référence : https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-tcp-ip-communication-guidance .
+
+## 21/12/2026 — Deuxième passe de l’audit réseau : des expériences comparables avant de valider
+
+Recoupement des six séquences Packet Tracer après #1439, avec les deux bancs C7.8. Les dix fichiers .pkt du lot sont toujours liés au téléchargement et les liens d’agrandissement pointent vers des fichiers présents. Pas d’ouverture dans Packet Tracer sur un vrai poste. Aucun trafic d’essai dirigé vers un hôte.
+
+- **Salle techno** : pour valider l’essai sur le doublon, conserver la même adresse ; deux traces incompatibles ne valident plus la comparaison. Les traces se restaurent et la progression déjà validée reste acquise. Le schéma pédagogique raccourci dit où la borne Wi-Fi intervient.
+- **Sainte-Luce** : l’écran montre le trajet de référence, un véritable détour après coupure d’une liaison utilisée, puis l’absence de chemin. Couper un câble inutilisé ne suffit plus. Les boutons de liaison sont disponibles en texte et synchronisés avec le dessin ; le graphique de latence possède aussi une consigne lisible sans couleur.
+- **Pont numérique, Jardin connecté et Lampadaire** : horodatage simulé distingué d’un temps de trajet réel ; commutateur distingué d’un saut IP ; fiche réseau à côté des deux prédictions du jardin ; motifs .0/.255 distincts ; facteur du jeu distingué d’un conflit IP. Pas de changement de valeur interne des choix, barème ou capture.
+- **C7.8 jardin et deux stations** : l’heure du message émis est celle de la mesure simulée. La date de l’exemple de structure reste fixe ; au rétablissement du lien, les états liés au même événement ont la même heure. Vider le journal n’efface pas l’horloge, la file ni la validation du banc.
+
+Preuves : 84 contrôles sur sept pages et 22 sur les deux nouvelles prises de SOS serre à 390/1280 px dans Chromium, y compris refus d’un faux détour et de deux essais vers des destinations différentes, restauration, confirmations au clavier et tactile émulé. Générateur de latence vérifié. L’animation de SOS serre a été produite à partir de sa fiche et de son dessin ; seules les prises 7 et 8 sont refaites. Pas de simulation sur le réseau du collège.

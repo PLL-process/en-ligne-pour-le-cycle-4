@@ -149,7 +149,7 @@ def bloc():
               "  " + "\n  ".join(svg),
               "  " + tableau,
               '  <div class="exo">',
-              '    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la barre jaune (mesurée) à la barre grise (minimum calculé). Que remarques-tu&nbsp;? Explique.</label>',
+              '    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la mesure de Fort-de-France et le minimum calculé (dans le graphique ou le tableau). Que remarques-tu&nbsp;? Explique.</label>',
               '    <textarea id="ml_q1" placeholder="La barre jaune est…"></textarea>',
               '    <label for="ml_q2" style="display:block;margin-top:10px"><b>2.</b> São Paulo, au Brésil, est plus près de la Martinique que Paris. <br>Pourtant, Paris a répondu plus vite. Propose une explication.</label>',
               '    <textarea id="ml_q2" placeholder="Le message ne va pas…"></textarea>',
