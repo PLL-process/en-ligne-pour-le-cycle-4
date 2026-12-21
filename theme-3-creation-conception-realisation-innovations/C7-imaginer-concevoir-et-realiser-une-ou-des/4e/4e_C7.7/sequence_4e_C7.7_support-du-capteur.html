@@ -2450,7 +2450,115 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale,.verif-nombre-ligne{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function lireValeur(champ) {
+    // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
+    return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
+  }
+  function installer() {
+    document.querySelectorAll('input[data-nombre-groupe-auto]').forEach(champ => {
+      const t=champ.closest('table');
+      if(t && !t.dataset.nombreGroupe){
+        t.dataset.nombreGroupe=champ.dataset.nombreGroupeAuto;
+        t.dataset.nombreGroupeTitre='Vérifier mes valeurs';
+      }
+    });
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour);
+      if (groupe.tagName === 'TABLE') {
+        const ligne=(groupe.tFoot || groupe.createTFoot()).insertRow();
+        ligne.className='verif-nombre-ligne';
+        const cellule=ligne.insertCell();
+        cellule.colSpan=Math.max(1,...[...groupe.rows].filter(r=>r!==ligne).map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));
+        cellule.append(zone);
+      } else groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const seuils=groupe.dataset.nombreGroupe==='seuils-cyclone';
+        const vides = champs.filter(c => !Number.isFinite(lireValeur(c)));
+        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && Math.abs(lireValeur(c) - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+(seuils?' seuil':' valeur')+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+(seuils?'. Relis le cahier des charges et conserve l’ordre des tests.':'. Compare ces valeurs à ta lecture du document ou du banc, puis réessaie.');
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent=seuils?'✓ Les trois seuils sont justes.':'✓ Toutes les valeurs sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        const v=lireValeur(champ);
+        if (champ.value.trim() === '' || !Number.isFinite(v)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(v - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
+</head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_4e_C7.7.html">📖 Lexique</a></nav>
@@ -2919,8 +3027,8 @@ cette pièce — et pas pour la raison qu'on croit. <br>Les deux qui restent la 
 
   <table class="releve">
     <tr><th>Ce que tu relèves dans la colonne « Ce qu'il fera de ton dessin »</th><th class="num">Ta valeur</th></tr>
-    <tr><td>Largeur réelle de la fente sortie de la découpe laser</td><td class="num"><input aria-label="Ta valeur — Largeur réelle de la fente sortie de la découpe laser" type="text" inputmode="decimal" id="rel0" placeholder="… mm"></td></tr>
-    <tr><td>Longueur droite utile de la fente sortie de la fraiseuse</td><td class="num"><input aria-label="Ta valeur — Longueur droite utile de la fente sortie de la fraiseuse" type="text" inputmode="decimal" id="rel1" placeholder="… mm"></td></tr>
+    <tr><td>Largeur réelle de la fente sortie de la découpe laser</td><td class="num"><input aria-label="Ta valeur — Largeur réelle de la fente sortie de la découpe laser" type="text" inputmode="decimal" id="rel0" data-nombre-attendu="3.2" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Ta valeur — Largeur réelle de la fente sortie de la découpe laser" placeholder="… mm"></td></tr>
+    <tr><td>Longueur droite utile de la fente sortie de la fraiseuse</td><td class="num"><input aria-label="Ta valeur — Longueur droite utile de la fente sortie de la fraiseuse" type="text" inputmode="decimal" id="rel1" data-nombre-attendu="17" data-nombre-marge="0.5" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Ta valeur — Longueur droite utile de la fente sortie de la fraiseuse" placeholder="… mm"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a2q1" data-melange="1">
   <legend><b>1.</b> La sonde fait 20 mm de long. Entre-t-elle dans la fente
@@ -3411,7 +3519,7 @@ const CHECKS = {
        return {score: s, total: 5, exp: !!window.__exp.evalue,
                expMsg: "Clique d'abord sur « 🏭 Lancer l'atelier » : on ne commente pas un tri qu'on n'a pas fait."}; },
   2(){ let s = 0;
-       s += nb("rel0", 3.2, 0.05); s += nb("rel1", 17, 0.5); s += sv("a2q1","non : les extrémités sont arrondies, il ne reste que 17 mm de fente droite"); s += sv("a2q2","non : un outil rond ne peut pas creuser un angle vif, c'est son domaine"); s += sv("a2q3","deux dégagements d'angle aux extrémités, qui libèrent la longueur droite");
+       s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += sv("a2q1","non : les extrémités sont arrondies, il ne reste que 17 mm de fente droite"); s += sv("a2q2","non : un outil rond ne peut pas creuser un angle vif, c'est son domaine"); s += sv("a2q3","deux dégagements d'angle aux extrémités, qui libèrent la longueur droite");
        return {score: s, total: 5, exp: true}; },
   3(){ let s = 0;
        s += sv("a3q1","oui : 18 min à la découpe laser, 1 h 13 à la fraiseuse numérique"); s += sv("a3q2","la fraiseuse sort du délai : 6 h 25 contre 1 h 10 à la découpe laser"); s += pres("a3j", 70);

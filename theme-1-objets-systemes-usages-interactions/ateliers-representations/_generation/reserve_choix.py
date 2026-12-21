@@ -7,6 +7,9 @@ ICI = Path(__file__).resolve().parent
 _spec_aide = importlib.util.spec_from_file_location("aide_progressive", ICI / "aide_progressive.py")
 AIDE = importlib.util.module_from_spec(_spec_aide)
 _spec_aide.loader.exec_module(AIDE)
+_spec_cases = importlib.util.spec_from_file_location("verification_cases", ICI / "verification_cases.py")
+CASES = importlib.util.module_from_spec(_spec_cases)
+_spec_cases.loader.exec_module(CASES)
 DEBUT = "<!-- reserve-choix : début -->"
 FIN = "<!-- reserve-choix : fin -->"
 # Exercices guidés du kit repérés au dépôt : ni mesures libres, ni écrits, ni évaluation.
@@ -31,7 +34,7 @@ def poser(texte):
     for ident in bac:
         texte = texte.replace(ident + ' data-reserve-bac-menu', ident).replace(ident, ident + ' data-reserve-bac-menu')
     if not (('id="bac_a"' in texte and 'id="bac_c"' in texte) or cdc or bac or 'data-reserve-rappel-station' in texte):
-        return AIDE.poser(texte)
+        return CASES.poser(AIDE.poser(texte))
     styles = (ICI / "reserve_choix.css").read_text(encoding="utf-8")
     scripts = (ICI / "reserve_choix.js").read_text(encoding="utf-8")
     if cdc:
@@ -41,4 +44,4 @@ def poser(texte):
     cible = "</head>" if "</head>" in texte else "<body>"
     if texte.count(cible) != 1:
         raise ValueError("La réserve attend un </head> ou <body> unique")
-    return AIDE.poser(texte.replace(cible, bloc + cible, 1))
+    return CASES.poser(AIDE.poser(texte.replace(cible, bloc + cible, 1)))

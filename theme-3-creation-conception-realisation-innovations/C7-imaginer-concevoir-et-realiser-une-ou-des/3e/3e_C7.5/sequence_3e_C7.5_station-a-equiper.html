@@ -2878,6 +2878,114 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale,.verif-nombre-ligne{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function lireValeur(champ) {
+    // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
+    return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
+  }
+  function installer() {
+    document.querySelectorAll('input[data-nombre-groupe-auto]').forEach(champ => {
+      const t=champ.closest('table');
+      if(t && !t.dataset.nombreGroupe){
+        t.dataset.nombreGroupe=champ.dataset.nombreGroupeAuto;
+        t.dataset.nombreGroupeTitre='Vérifier mes valeurs';
+      }
+    });
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour);
+      if (groupe.tagName === 'TABLE') {
+        const ligne=(groupe.tFoot || groupe.createTFoot()).insertRow();
+        ligne.className='verif-nombre-ligne';
+        const cellule=ligne.insertCell();
+        cellule.colSpan=Math.max(1,...[...groupe.rows].filter(r=>r!==ligne).map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));
+        cellule.append(zone);
+      } else groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const seuils=groupe.dataset.nombreGroupe==='seuils-cyclone';
+        const vides = champs.filter(c => !Number.isFinite(lireValeur(c)));
+        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && Math.abs(lireValeur(c) - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+(seuils?' seuil':' valeur')+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+(seuils?'. Relis le cahier des charges et conserve l’ordre des tests.':'. Compare ces valeurs à ta lecture du document ou du banc, puis réessaie.');
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent=seuils?'✓ Les trois seuils sont justes.':'✓ Toutes les valeurs sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        const v=lireValeur(champ);
+        if (champ.value.trim() === '' || !Number.isFinite(v)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(v - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
 </head>
 <body>
 
@@ -3632,9 +3740,9 @@ SINON
 
   <table class="releve">
     <tr><th>Configuration testée</th><th class="num">Courant demandé, en mA</th></tr>
-    <tr><td>Carte + anémomètre + écran LCD + carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + écran LCD + carte SD" type="text" inputmode="decimal" id="rel0" placeholder="… mA"></td></tr>
-    <tr><td>Carte + anémomètre + bandeau de DEL + carte SD</td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + bandeau de DEL + carte SD" type="text" inputmode="decimal" id="rel1" placeholder="… mA"></td></tr>
-    <tr><td>Ce que fournit le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Ce que fournit le câble USB" type="text" inputmode="decimal" id="rel2" placeholder="… mA"></td></tr>
+    <tr><td>Carte + anémomètre + écran LCD + carte <abbr class="sigle" title="Secure Digital : une petite carte mémoire" tabindex="0">SD</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + écran LCD + carte SD" type="text" inputmode="decimal" id="rel0" data-nombre-attendu="120" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Courant demandé, en mA — Carte + anémomètre + écran LCD + carte SD" placeholder="… mA"></td></tr>
+    <tr><td>Carte + anémomètre + bandeau de DEL + carte SD</td><td class="num"><input aria-label="Courant demandé, en mA — Carte + anémomètre + bandeau de DEL + carte SD" type="text" inputmode="decimal" id="rel1" data-nombre-attendu="580" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Courant demandé, en mA — Carte + anémomètre + bandeau de DEL + carte SD" placeholder="… mA"></td></tr>
+    <tr><td>Ce que fournit le câble <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr></td><td class="num"><input aria-label="Courant demandé, en mA — Ce que fournit le câble USB" type="text" inputmode="decimal" id="rel2" data-nombre-attendu="500" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Courant demandé, en mA — Ce que fournit le câble USB" placeholder="… mA"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a4q1" data-melange="1">
   <legend><b>Et la conclusion :</b> qu'est-ce que le budget de courant a
@@ -4017,7 +4125,7 @@ const CHECKS = {
        return {score: s, total: 4, exp: !!window.__exp.retire,
                expMsg: "Fais d'abord fonctionner la station, puis retire un constituant et re-teste : c'est le retrait qui montre ce que le choix apportait."}; },
   4(){ let s = 0;
-       s += nb("rel0", 120, 0); s += nb("rel1", 580, 0); s += nb("rel2", 500, 0); s += sv("a4q1","une exigence d'usage a fini par décider de la source d'énergie");
+       s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += nb("rel2", Number($("rel2").dataset.nombreAttendu), Number($("rel2").dataset.nombreMarge)); s += sv("a4q1","une exigence d'usage a fini par décider de la source d'énergie");
        return {score: s, total: 4, exp: !!window.__exp.diag_budget,
                expMsg: "Retire la batterie de ton montage complet et re-teste : l'établi te donnera le nombre exact qu'on te demande ici."}; },
   5(){ return {score: pres("reinv", 150), total: 1, exp: true, libre: true}; }

@@ -12,6 +12,8 @@ visuelle.
 """
 import importlib.util as _iu
 import json
+import re
+import html
 import pathlib
 import sys
 
@@ -1945,6 +1947,16 @@ def page(niv):
     pm = (pm_niv[:fin_pm] + '<p class="page-suivante"><button class="btn vers-seance" data-vers="%s" '
           'type="button">%s ›</button></p>\n' % (n["panel"], ETAPE_SUIVANTE[niv]) + pm_niv[fin_pm:])
     resultat = tete + haut + pm + corps + GP_HTML + bas + script
+    # Le mode Mission doit retrouver la réponse des menus intermédiaires.
+    # Les valeurs restent issues de la même table qui évalue la page.
+    def mission_menu(m):
+        ident = m[1]
+        local = (ident in {"be_1", "be_2", "a1_5_1", "a1_5_2", "p4_fin"}
+                 or re.fullmatch(r"(?:gp_[1-5]|p5_[1-4]|p4_[1-3]|p4a_[B-I]|p4d_[B-H])", ident))
+        if not local or ident not in ATTENDU:
+            return m[0]
+        return m[0] + ' data-bonne="' + html.escape(ATTENDU[ident], quote=True) + '"'
+    resultat = re.sub(r'<select id="([^"]+)"', mission_menu, resultat)
     # La loupe est posée ICI, après toute mise en forme « % » : le bloc contient
     # des « % » (max-width:100%) que l'opérateur de formatage prendrait pour des
     # jetons. Une seule source, importée, jamais recopiée (règle n°92).

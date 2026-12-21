@@ -2881,6 +2881,114 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<!-- verification-numerique : debut -->
+<style>
+.verif-nombre-locale{grid-column:1/-1;min-width:0;margin:.45rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.verif-nombre-locale button{min-height:44px;max-width:100%;padding:.4rem .8rem;border-radius:8px;border:1px solid #7eb7c9;background:#d9f3f5;color:#142d46;font:inherit;font-weight:720;cursor:pointer}
+.verif-nombre-locale button:focus-visible{outline:3px solid #ffbd62;outline-offset:3px}
+.verif-nombre-locale [role="status"]{margin:0;padding:.35rem .55rem;border-inline-start:3px solid #aacedb;background:#12273d;color:#eef8ff;border-radius:5px;line-height:1.45;overflow-wrap:break-word}
+.verif-nombre-locale [role="status"]:empty{display:none}
+.verif-nombre-locale [role="status"][data-verdict="juste"]{border-color:#8dedbb}
+.verif-nombre-locale [role="status"][data-verdict="revoir"]{border-color:#ffd283}
+@media print{.verif-nombre-locale,.verif-nombre-ligne{display:none!important}}
+</style>
+<script>
+(() => {
+  'use strict';
+  function lireValeur(champ) {
+    // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
+    return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
+  }
+  function installer() {
+    document.querySelectorAll('input[data-nombre-groupe-auto]').forEach(champ => {
+      const t=champ.closest('table');
+      if(t && !t.dataset.nombreGroupe){
+        t.dataset.nombreGroupe=champ.dataset.nombreGroupeAuto;
+        t.dataset.nombreGroupeTitre='Vérifier mes valeurs';
+      }
+    });
+    document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
+      const champs = [...groupe.querySelectorAll('input[data-nombre-attendu]')];
+      if (!champs.length || groupe.closest('[data-evaluation-sommative]')) return;
+      const zone = document.createElement('span');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = groupe.dataset.nombreGroupeTitre || 'Vérifier mes réponses';
+      const retour = document.createElement('span');
+      retour.setAttribute('role','status');
+      retour.id = groupe.dataset.nombreGroupe + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      champs.forEach(c => {
+        c.setAttribute('aria-describedby', [c.getAttribute('aria-describedby'),retour.id].filter(Boolean).join(' '));
+        c.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      });
+      zone.append(bouton,retour);
+      if (groupe.tagName === 'TABLE') {
+        const ligne=(groupe.tFoot || groupe.createTFoot()).insertRow();
+        ligne.className='verif-nombre-ligne';
+        const cellule=ligne.insertCell();
+        cellule.colSpan=Math.max(1,...[...groupe.rows].filter(r=>r!==ligne).map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)));
+        cellule.append(zone);
+      } else groupe.append(zone);
+      bouton.addEventListener('click', () => {
+        const seuils=groupe.dataset.nombreGroupe==='seuils-cyclone';
+        const vides = champs.filter(c => !Number.isFinite(lireValeur(c)));
+        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && Math.abs(lireValeur(c) - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        if (vides.length) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Il reste '+vides.length+(seuils?' seuil':' valeur')+(vides.length>1?'s':'')+' à renseigner.';
+        } else if (faux.length) {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir : '+faux.map(c=>c.dataset.nombreNom).filter(Boolean).join(', ')+(seuils?'. Relis le cahier des charges et conserve l’ordre des tests.':'. Compare ces valeurs à ta lecture du document ou du banc, puis réessaie.');
+        } else {
+          retour.dataset.verdict='juste';
+          retour.textContent=seuils?'✓ Les trois seuils sont justes.':'✓ Toutes les valeurs sont justes.';
+        }
+      });
+    });
+    document.querySelectorAll('input[data-nombre-attendu]').forEach(champ => {
+      if (champ.closest('[data-nombre-groupe]')) return;
+      const brut = champ.getAttribute('data-nombre-attendu');
+      const attendu = Number(brut);
+      const marge = Number(champ.getAttribute('data-nombre-marge') || 0);
+      if (!brut?.trim() || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0 ||
+          champ.closest('[data-evaluation-sommative]')) return;
+      const unite = champ.getAttribute('data-nombre-unite') || '';
+      const zone = document.createElement('div');
+      zone.className = 'verif-nombre-locale';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.textContent = 'Vérifier ma réponse';
+      const retour = document.createElement('p');
+      retour.setAttribute('role','status');
+      retour.id = champ.id + '-verdict-local';
+      bouton.setAttribute('aria-controls', retour.id);
+      const desc = champ.getAttribute('aria-describedby');
+      champ.setAttribute('aria-describedby',[desc, retour.id].filter(Boolean).join(' '));
+      zone.append(bouton,retour);
+      (champ.closest('label') || champ).after(zone);
+      champ.addEventListener('input', () => { retour.textContent=''; retour.removeAttribute('data-verdict'); });
+      bouton.addEventListener('click', () => {
+        const v=lireValeur(champ);
+        if (champ.value.trim() === '' || !Number.isFinite(v)) {
+          retour.dataset.verdict='vide';
+          retour.textContent='Saisis un nombre, puis vérifie.';
+        } else if (Math.abs(v - attendu) <= marge) {
+          retour.dataset.verdict='juste';
+          const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);
+          retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
+        } else {
+          retour.dataset.verdict='revoir';
+          retour.textContent='À revoir. ' + (champ.getAttribute('data-nombre-indice') || 'Relis la donnée ou le calcul demandé, puis réessaie.');
+        }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installer,{once:true}); else installer();
+})();
+</script>
+<!-- verification-numerique : fin -->
 </head>
 <body>
 
@@ -3294,11 +3402,11 @@ body.ms details.epingle{display:none!important}
     rupture, en kN.</p>
     <table class="releve">
       <tr><th>Candidat</th><th class="num">Rupture en traction (kN)</th></tr>
-    <tr><td>Tube aluminium Ø50 × 3</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube aluminium Ø50 × 3" type="text" inputmode="decimal" id="trac0" placeholder="… kN"></td></tr>
-    <tr><td>Barre pleine acier Ø20</td><td class="num"><input aria-label="Rupture en traction (kN) — Barre pleine acier Ø20" type="text" inputmode="decimal" id="trac1" placeholder="… kN"></td></tr>
-    <tr><td>Tube <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr> Ø50 × 3</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube PVC Ø50 × 3" type="text" inputmode="decimal" id="trac2" placeholder="… kN"></td></tr>
-    <tr><td>Poutre bois 40 × 40</td><td class="num"><input aria-label="Rupture en traction (kN) — Poutre bois 40 × 40" type="text" inputmode="decimal" id="trac3" placeholder="… kN"></td></tr>
-    <tr><td>Tube acier galvanisé Ø33,7 × 2,6</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube acier galvanisé Ø33,7 × 2,6" type="text" inputmode="decimal" id="trac4" placeholder="… kN"></td></tr>
+    <tr><td>Tube aluminium Ø50 × 3</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube aluminium Ø50 × 3" type="text" inputmode="decimal" id="trac0" data-nombre-attendu="84.2" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Rupture en traction (kN) — Tube aluminium Ø50 × 3" placeholder="… kN"></td></tr>
+    <tr><td>Barre pleine acier Ø20</td><td class="num"><input aria-label="Rupture en traction (kN) — Barre pleine acier Ø20" type="text" inputmode="decimal" id="trac1" data-nombre-attendu="125.7" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Rupture en traction (kN) — Barre pleine acier Ø20" placeholder="… kN"></td></tr>
+    <tr><td>Tube <abbr class="sigle" title="polychlorure de vinyle" tabindex="0">PVC</abbr> Ø50 × 3</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube PVC Ø50 × 3" type="text" inputmode="decimal" id="trac2" data-nombre-attendu="23.0" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Rupture en traction (kN) — Tube PVC Ø50 × 3" placeholder="… kN"></td></tr>
+    <tr><td>Poutre bois 40 × 40</td><td class="num"><input aria-label="Rupture en traction (kN) — Poutre bois 40 × 40" type="text" inputmode="decimal" id="trac3" data-nombre-attendu="64.0" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Rupture en traction (kN) — Poutre bois 40 × 40" placeholder="… kN"></td></tr>
+    <tr><td>Tube acier galvanisé Ø33,7 × 2,6</td><td class="num"><input aria-label="Rupture en traction (kN) — Tube acier galvanisé Ø33,7 × 2,6" type="text" inputmode="decimal" id="trac4" data-nombre-attendu="101.6" data-nombre-marge="0.05" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Rupture en traction (kN) — Tube acier galvanisé Ø33,7 × 2,6" placeholder="… kN"></td></tr>
     </table>
     <p style="font-size:.9em;color:var(--warn)">🔒 Le vérificateur attend que les cinq
     profilés aient réellement été rompus en traction au banc.</p>
@@ -3472,10 +3580,10 @@ impératif :
 </fieldset>
     <p id="lib-a2q4"><b>Décision 4 — le critère de rupture.</b> D'après le cahier des charges, la charge de
     rupture exigée en tête vaut, en newtons :</p>
-    <input aria-labelledby="lib-a2q4" type="text" inputmode="numeric" id="a2q4" placeholder="… N">
+    <input aria-labelledby="lib-a2q4" type="text" inputmode="numeric" id="a2q4" data-nombre-attendu="300" data-nombre-marge="0" placeholder="… N">
     <p id="lib-a2q5"><b>Décision 5 — la charge d'essai commune</b> sous laquelle on mesure la flèche de
     tous les candidats, en newtons :</p>
-    <input aria-labelledby="lib-a2q5" type="text" inputmode="numeric" id="a2q5" placeholder="… N">
+    <input aria-labelledby="lib-a2q5" type="text" inputmode="numeric" id="a2q5" data-nombre-attendu="100" data-nombre-marge="0" placeholder="… N">
     <fieldset class="qcm-groupe" id="a2q6" data-melange="1">
   <legend><b>Décision 6 — la règle de décision,</b> écrite AVANT de mesurer : laquelle choisis-tu ?</legend>
   <div class="qcm-option"><input type="radio" name="a2q6" id="a2q6__1" value="je retiens le mât qui casse le plus tard, un point c&#x27;est tout" data-pourquoi="Casser tard ne suffit pas : un mât qui plie trop fait mentir l'anémomètre. Relis le cahier des charges et compare la flèche à celle autorisée."><label for="a2q6__1">je retiens le mât qui casse le plus tard, un point c'est tout</label></div>
@@ -4116,7 +4224,7 @@ const CHECKS = {
                     + sv("a0q2","très différentes : il cède des centaines de fois plus tôt en flexion"),
                total: 2, exp: !!window.__exp.flex3,
                expMsg: "Casse d'abord trois profilés différents en flexion — c'est l'expérience qui fait foi."}; },
-  1(){ let s = 0; s += nb("trac0", 84.2, 0.05); s += nb("trac1", 125.7, 0.05); s += nb("trac2", 23.0, 0.05); s += nb("trac3", 64.0, 0.05); s += nb("trac4", 101.6, 0.05);
+  1(){ let s = 0; s += nb("trac0", Number($("trac0").dataset.nombreAttendu), Number($("trac0").dataset.nombreMarge)); s += nb("trac1", Number($("trac1").dataset.nombreAttendu), Number($("trac1").dataset.nombreMarge)); s += nb("trac2", Number($("trac2").dataset.nombreAttendu), Number($("trac2").dataset.nombreMarge)); s += nb("trac3", Number($("trac3").dataset.nombreAttendu), Number($("trac3").dataset.nombreMarge)); s += nb("trac4", Number($("trac4").dataset.nombreAttendu), Number($("trac4").dataset.nombreMarge));
        s += sv("a1q1", "Barre pleine acier Ø20")
           + sv("a1q2","non : celui qui gagne en traction n'est que quatrième en flexion")
           + sv("a1q3","parce qu'en flexion, ce qui compte est autant la forme que la matière")
@@ -4126,7 +4234,7 @@ const CHECKS = {
   2(){ let s = sv("a2q1","le pousser en tête, perpendiculairement, comme le vent")
              + sv("a2q2","la flèche en tête sous une charge d'essai commune")
              + sv("a2q3","la hauteur, la fixation au pied et le point d'application de la charge")
-             + nb("a2q4", 300, 0) + nb("a2q5", 100, 0)
+             + nb("a2q4", Number($("a2q4").dataset.nombreAttendu), Number($("a2q4").dataset.nombreMarge)) + nb("a2q5", Number($("a2q5").dataset.nombreAttendu), Number($("a2q5").dataset.nombreMarge))
              + sv("a2q6","je retiens un mât seulement s'il tient les DEUX critères")
              + lignes("a2proto", 5);
        return {score: s, total: 7, exp: true}; },
