@@ -2510,6 +2510,39 @@ body.ms .sac-reserve{--sac-bas:84px}
 [data-reserve-bac-menu] .ms-case.juste .re-cible{border:2px solid var(--ok,#087441)}
 [data-reserve-bac-menu] .ms-case.faux .re-cible{border:2px solid var(--err,#a00)}
 @media print{[data-reserve-rappel-station] .station-rappel-modele{display:none!important}}
+
+[data-reserve-cdc] .re-cdc-plus{--re-top:64px;--re-haut:0px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+[data-reserve-cdc] .re-cdc-plus>.defile{min-width:0;margin:0}
+[data-reserve-cdc] .re-cdc-plus>.re-reserve{position:sticky;top:var(--re-top);z-index:4;margin:0;padding:10px 12px;border:1px solid #8da7b7;border-radius:14px;background:var(--panel2,#eaf5fa);color:var(--text,#123342);box-shadow:0 6px 16px #06182843}
+[data-reserve-cdc] .re-plus-entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+[data-reserve-cdc] .re-plus-progression{font-size:.875rem;font-weight:650;font-variant-numeric:tabular-nums}
+[data-reserve-cdc] .re-plus-entete strong{font-size:1rem}
+[data-reserve-cdc] .re-plus-aide{margin:4px 0 0;font-size:.86rem;line-height:1.35}
+[data-reserve-cdc] .re-cdc-plus .re-guide{display:none}
+[data-reserve-cdc] .re-cdc-plus .re-groupes{flex-wrap:nowrap;overflow-x:auto;padding:3px 4px 5px;margin:3px -4px 0}
+[data-reserve-cdc] .re-cdc-plus .re-onglet{flex:0 0 auto;font-size:.86rem;border-style:solid!important}
+[data-reserve-cdc] .re-cdc-plus .re-options{max-height:min(28vh,9rem);overflow-y:auto;padding:4px;margin:2px -4px;scrollbar-gutter:stable}
+[data-reserve-cdc] .re-cdc-plus .re-etiquette{font-size:.93rem}
+[data-reserve-cdc] .re-cdc-plus .re-annonce{font-size:.85rem;line-height:1.3}
+[data-reserve-cdc] .re-cdc-plus .re-cible{scroll-margin-block-start:calc(var(--re-haut) + var(--re-top) + 10px)}
+@media(max-width:1119px){
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+  [data-reserve-cdc] .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+}
+@media(max-height:520px){[data-reserve-cdc] .re-cdc-plus>.re-reserve{position:static}}
+@media(min-width:760px){
+  [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:start;gap:2px 12px}
+  [data-reserve-cdc] .re-plus-entete{grid-row:1/4;align-content:start}
+  [data-reserve-cdc] .re-plus-aide,[data-reserve-cdc] .re-cdc-plus .re-groupes,[data-reserve-cdc] .re-cdc-plus .re-banque,[data-reserve-cdc] .re-cdc-plus .re-annonce{grid-column:2}
+  [data-reserve-cdc] .re-cdc-plus .re-groupes{margin-top:0}
+  [data-reserve-cdc] .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,[data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+}
+@media print{
+  [data-reserve-cdc] .re-cdc-plus{display:block}
+  [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:none!important}
+}
 </style>
 <script>
 /* Réserve d'étiquettes pour les cases qui ont déjà un select, n°385–386.
@@ -2655,6 +2688,101 @@ body.ms .sac-reserve{--sac-bas:84px}
     }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lancer,{once:true}); else lancer();
+})();
+
+(() => {
+  'use strict';
+  function poser(racine){
+    const reserve=racine?.querySelector('.re-reserve');
+    const tableau=racine?.querySelector('.tableau-menus > .defile');
+    if(!reserve || !tableau || reserve.parentElement!==tableau.parentElement || racine.querySelector('.re-cdc-plus')) return;
+    const zone=tableau.parentElement;
+    zone.classList.add('re-cdc-plus');
+    tableau.before(reserve);
+    const barre=document.createElement('div');barre.className='re-plus-entete';
+    const titre=document.createElement('strong');titre.textContent='Étiquettes';
+    const bilan=document.createElement('span');bilan.className='re-plus-progression';
+    barre.append(titre,bilan);reserve.prepend(barre);
+    const aide=document.createElement('p');aide.className='re-plus-aide';
+    aide.textContent='Choisis une case du tableau, puis son étiquette.';
+    barre.after(aide);
+    const champs=[...tableau.querySelectorAll('select')];
+    const maj=()=>{bilan.textContent=champs.filter(s=>s.value).length+' / '+champs.length+' cases remplies';};
+    const mesurer=()=>{
+      const barres=[document.getElementById('navharm'),document.querySelector('.ms-tete')];
+      const y=barres.reduce((bas,e)=>{
+        if (!e || !e.getClientRects().length || !['sticky','fixed'].includes(getComputedStyle(e).position)) return bas;
+        return Math.max(bas,(parseFloat(getComputedStyle(e).top)||0)+e.getBoundingClientRect().height);
+      },0);
+      zone.style.setProperty('--re-top',Math.round(y+8)+'px');
+      zone.style.setProperty('--re-haut',Math.ceil(reserve.getBoundingClientRect().height)+'px');
+    };
+    if(window.ResizeObserver){
+      const o=new ResizeObserver(mesurer);o.observe(reserve);
+      const bande=document.querySelector('.ms-tete');if(bande)o.observe(bande);
+    }
+    window.addEventListener('resize',mesurer,{passive:true});
+    racine.addEventListener('change',maj);
+    racine.addEventListener('focusin',()=>{mesurer();maj();});
+    racine.addEventListener('click',e=>{
+      const c=e.target.closest('.re-cible');if(!c)return;
+      requestAnimationFrame(()=>{
+        mesurer();
+        const tete=reserve.getBoundingClientRect();
+        const caseRect=c.getBoundingClientRect();
+        if (matchMedia('(min-height:521px)').matches && ((caseRect.top<tete.bottom && caseRect.bottom>tete.top) || caseRect.top<0 || caseRect.bottom>innerHeight))
+          c.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+        if(e.detail===0 && c.getAttribute('aria-pressed')==='true')
+          [...reserve.querySelectorAll('.re-etiquette')].find(x=>x.getClientRects().length)?.focus({preventScroll:true});
+      });
+    });
+    reserve.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      tableau.querySelector('.re-cible[aria-pressed="true"]')?.focus({preventScroll:true});
+    });
+    maj();mesurer();
+  }
+  function ouvrirLien(racine){
+    let id;
+    try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+    const cible=id ? document.getElementById(id) : null;
+    // Un lien d'exercice ou de cellule, pas un ancrage dans le corrigé.
+    if(cible!==racine && !(cible?.closest('table.cdcf') && racine.contains(cible)))return;
+    let change=false;
+    const panneau=racine.closest('.seance-panel[id],.panneau[id]');
+    if(panneau){
+      const o=[...document.querySelectorAll('button[role="tab"]')].find(t=>
+        (t.dataset.panel===panneau.id || t.getAttribute('aria-controls')===panneau.id));
+      if(o?.getAttribute('aria-selected')==='false'){o.click();change=true;}
+    }
+    for(let n=racine.parentElement;n;n=n.parentElement) if(n.tagName==='DETAILS'&&!n.open){n.open=true;change=true;}
+    return change || !racine.querySelector('.re-reserve')?.getClientRects().length;
+  }
+  function lancer(){
+    const rappels=[...document.querySelectorAll('[data-reserve-cdc]')];
+    rappels.forEach(poser);
+    window.addEventListener('hashchange',()=>rappels.forEach(ouvrirLien));
+    // La navigation Mission et l'ouverture native de la séance peuvent se faire après ce bloc.
+    const realigner=()=>{
+      const r=rappels.find(ouvrirLien);
+      if(!r)return;
+      setTimeout(()=>{
+        // Une fiche peut rester visible à l'écran d'introduction, alors que le tableau est sur l'écran suivant.
+        // On indique alors au mode Mission sa cellule, tout en préservant l'URL de partage de la fiche.
+        const choix=r.querySelector('table.cdcf select[id]');
+        const lien=location.href;
+        if(document.body.classList.contains('ms') && choix && location.hash==='#'+r.id
+            && !r.querySelector('.re-reserve')?.getClientRects().length){
+          history.replaceState(history.state,'','#'+encodeURIComponent(choix.id));
+          window.dispatchEvent(new Event('hashchange'));
+          history.replaceState(history.state,'',lien);
+        } else window.dispatchEvent(new Event('hashchange'));
+      },0);
+    };
+    setTimeout(realigner,0);
+    if(document.readyState!=='complete')window.addEventListener('load',()=>setTimeout(realigner,0),{once:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lancer,{once:true});else lancer();
 })();
 </script>
 <!-- reserve-choix : fin -->

@@ -1,0 +1,32 @@
+[data-reserve-cdc] .re-cdc-plus{--re-top:64px;--re-haut:0px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px}
+[data-reserve-cdc] .re-cdc-plus>.defile{min-width:0;margin:0}
+[data-reserve-cdc] .re-cdc-plus>.re-reserve{position:sticky;top:var(--re-top);z-index:4;margin:0;padding:10px 12px;border:1px solid #8da7b7;border-radius:14px;background:var(--panel2,#eaf5fa);color:var(--text,#123342);box-shadow:0 6px 16px #06182843}
+[data-reserve-cdc] .re-plus-entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
+[data-reserve-cdc] .re-plus-progression{font-size:.875rem;font-weight:650;font-variant-numeric:tabular-nums}
+[data-reserve-cdc] .re-plus-entete strong{font-size:1rem}
+[data-reserve-cdc] .re-plus-aide{margin:4px 0 0;font-size:.86rem;line-height:1.35}
+[data-reserve-cdc] .re-cdc-plus .re-guide{display:none}
+[data-reserve-cdc] .re-cdc-plus .re-groupes{flex-wrap:nowrap;overflow-x:auto;padding:3px 4px 5px;margin:3px -4px 0}
+[data-reserve-cdc] .re-cdc-plus .re-onglet{flex:0 0 auto;font-size:.86rem;border-style:solid!important}
+[data-reserve-cdc] .re-cdc-plus .re-options{max-height:min(28vh,9rem);overflow-y:auto;padding:4px;margin:2px -4px;scrollbar-gutter:stable}
+[data-reserve-cdc] .re-cdc-plus .re-etiquette{font-size:.93rem}
+[data-reserve-cdc] .re-cdc-plus .re-annonce{font-size:.85rem;line-height:1.3}
+[data-reserve-cdc] .re-cdc-plus .re-cible{scroll-margin-block-start:calc(var(--re-haut) + var(--re-top) + 10px)}
+@media(max-width:1119px){
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+  [data-reserve-cdc] .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+}
+@media(max-height:520px){[data-reserve-cdc] .re-cdc-plus>.re-reserve{position:static}}
+@media(min-width:760px){
+  [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:start;gap:2px 12px}
+  [data-reserve-cdc] .re-plus-entete{grid-row:1/4;align-content:start}
+  [data-reserve-cdc] .re-plus-aide,[data-reserve-cdc] .re-cdc-plus .re-groupes,[data-reserve-cdc] .re-cdc-plus .re-banque,[data-reserve-cdc] .re-cdc-plus .re-annonce{grid-column:2}
+  [data-reserve-cdc] .re-cdc-plus .re-groupes{margin-top:0}
+  [data-reserve-cdc] .re-cdc-plus .re-annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+  [data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-groupes,[data-reserve-cdc] .re-cdc-plus:has(.re-cible[aria-pressed="true"]) .re-plus-aide{display:none}
+}
+@media print{
+  [data-reserve-cdc] .re-cdc-plus{display:block}
+  [data-reserve-cdc] .re-cdc-plus>.re-reserve{display:none!important}
+}

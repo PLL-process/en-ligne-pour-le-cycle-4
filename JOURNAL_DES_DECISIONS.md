@@ -46662,3 +46662,13 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Passation Claude/Fable.** Thème 1 première extension #1401 ; thème 2 #1402 (deux CdC du jardin) ; thème 3 #1403 (dix rappels C7/C8). Le lot de la station C9 est séparé. Ne pas traiter les schémas donnés à lire, l’épreuve écrite, la construction autonome, les protocoles, mesures et conclusions libres comme des associations.
 
 **Preuves.** 458 contrôles Chromium hors réseau à 390 px en tactile émulé et à 1 280 px au clavier sur 33 occurrences ; contrôle des cibles et du non-chevauchement, choix répercuté dans le formulaire d’origine et réponses ouvertes toujours disponibles. Signatures des champs et corrections comparées. Pas de test sur tablette physique.
+
+## 2026-12-21 — Une réserve à portée de la case pour les CdC guidés des trois thèmes
+
+**Décision de Pascal.** Après le pilote #1406 du Jardin connecté, généraliser son bandeau aux trois thèmes. Uniquement les cahiers des charges et tableaux d’attribution déjà guidés ; une mesure, un verdict argumenté, une exigence à rédiger ou un protocole à imaginer ne reçoit pas de banque de réponses.
+
+**Périmètre.** 30 occurrences sur 22 pages, soit 260 cellules déjà à choix (15 occurrences T1, 2 T2, 13 T3). Le rappel de validation du jardin (`ex_4e_e3`, T3) est la copie d’un exercice déjà équipé dans l’atelier ; il reçoit le même traitement. La grille de verdict **et preuve** de l’arrosage (4e_C6.2 séance 3) reste distincte. Les doublons atelier/cahier/séquence ne sont pas de nouveaux exercices.
+
+**Présentation.** Bandeau compact au-dessus du tableau, à portée pendant le défilement, filtre sur les choix de la case active et nombre de cases remplies (pas une note). Les colonnes gardent leur largeur. Sur une fenêtre très basse, le bandeau revient dans le flux normal. Le clavier peut aller du champ à sa banque et revenir avec Échap. Les liens directs vers les rappels optionnels rouvrent leur encadré. Cette couche ne saisit, ne valide ni ne sauvegarde à la place du moteur d’origine. Impression, unités, consignes, réponses et corrigés conservés.
+
+**Passation Claude/Fable.** Source unique `reserve_cdc_dock.css/js` dans le générateur du thème 1, intégrée seulement aux pages opt-in CdC ; le bloc propre au pilote est retiré. Les formes non-CdC (bêtes à cornes, algorigrammes, FAST) conservent leurs gestes. Aucun changement de workflow. Vérification statique des signatures de champs/corrections et régénération idempotente ; essais Chromium hors réseau à 390 px en Mission et 1 280 px en page complète pour la réception. Pas d’appareil physique testé.

@@ -28,8 +28,12 @@ def poser(texte):
         texte = texte.replace(ident + ' data-reserve-bac-menu', ident).replace(ident, ident + ' data-reserve-bac-menu')
     if not (('id="bac_a"' in texte and 'id="bac_c"' in texte) or cdc or bac or 'data-reserve-rappel-station' in texte):
         return texte
-    bloc = DEBUT + "\n<style>\n" + (ICI / "reserve_choix.css").read_text(encoding="utf-8") + "</style>\n<script>\n"
-    bloc += (ICI / "reserve_choix.js").read_text(encoding="utf-8") + "</script>\n" + FIN + "\n"
+    styles = (ICI / "reserve_choix.css").read_text(encoding="utf-8")
+    scripts = (ICI / "reserve_choix.js").read_text(encoding="utf-8")
+    if cdc:
+        styles += "\n" + (ICI / "reserve_cdc_dock.css").read_text(encoding="utf-8")
+        scripts += "\n" + (ICI / "reserve_cdc_dock.js").read_text(encoding="utf-8")
+    bloc = DEBUT + "\n<style>\n" + styles + "</style>\n<script>\n" + scripts + "</script>\n" + FIN + "\n"
     cible = "</head>" if "</head>" in texte else "<body>"
     if texte.count(cible) != 1:
         raise ValueError("La réserve attend un </head> ou <body> unique")
