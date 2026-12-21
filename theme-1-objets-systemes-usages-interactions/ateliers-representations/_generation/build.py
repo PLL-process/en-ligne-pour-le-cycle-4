@@ -50,9 +50,13 @@ LIGNE = _iu_lis.module_from_spec(_spec_lp); _spec_lp.loader.exec_module(LIGNE)
 syntheses.LIGNE = LIGNE
 
 
+import reserve_choix
+
+
 def avec_schema(contenu):
     """Le moteur du schéma à compléter (n°386), une fois, dans une page qui en porte un ; retiré d'une page qui n'en
     porte plus."""
+    contenu = reserve_choix.poser(contenu)
     if 'class="sac"' in contenu:
         return SCHEMA.poser(contenu)
     for b in SCHEMA.blocs_de(contenu):

@@ -305,7 +305,7 @@ E3 = dict(
               "⑤ <b>Relie</b> la bête à cornes du vélo-cargo à son diagramme pieuvre.</p>"),
     critere="chaque bulle porte un interacteur de la famille annoncée, tu donnes la bonne raison pour les intrus, et tu "
             "retrouves FC3 et FC5.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + PIEUVRE_A_COMPLETER +
+    widgets=[dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + PIEUVRE_A_COMPLETER +
                   '<figcaption>Le diagramme pieuvre du vélo-cargo, avec ses fonctions. Tes choix s\'écrivent dans les bulles en pointillés.</figcaption></figure>',
                   slots=[dict(name="b1", cible="pv-b1", legende="Bulle ① — elle attend <b>un usager</b>",
                               options=["les enfants", "les courses", "la route en pente", "la pédale", "la chaîne"], bonnes=["les enfants"],
