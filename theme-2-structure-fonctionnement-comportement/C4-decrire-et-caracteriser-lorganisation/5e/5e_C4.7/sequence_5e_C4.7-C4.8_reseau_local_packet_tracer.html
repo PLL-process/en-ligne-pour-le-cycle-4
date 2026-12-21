@@ -3333,7 +3333,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="exo">
     <h4>Lire le schéma du technicien (après l'avoir conçu toi-même)</h4>
     <fieldset class="qcm-groupe" id="e2_1" data-melange="1">
-      <legend>Que sont PC0, PC1, le portable, la tablette, le smartphone et l'imprimante de la salle ?</legend>
+      <legend>Que sont PC0, PC1, le portable, la tablette, le smartphone ?</legend>
       <div class="qcm-option"><input type="radio" name="e2_1" id="e2_1__1" value="commutateurs" data-pourquoi="Le commutateur est le boîtier central ; ces appareils-là sont reliés à lui."><label for="e2_1__1">commutateurs</label></div>
       <div class="qcm-option"><input type="radio" name="e2_1" id="e2_1__2" value="terminaux"><label for="e2_1__2">terminaux</label></div>
       <div class="qcm-option"><input type="radio" name="e2_1" id="e2_1__3" value="liaisons" data-pourquoi="Une liaison est le chemin (câble ou WiFi), pas l'appareil."><label for="e2_1__3">liaisons</label></div>
@@ -3410,7 +3410,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <ul class="refus"><li>Pas «&nbsp;en pointillés, directement vers le commutateur&nbsp;» : le commutateur n&#x27;a pas d&#x27;antenne : les ondes arrivent à la borne WiFi.</li><li>Pas «&nbsp;je ne les dessine pas : sans câble, ils sont hors réseau&nbsp;» : sans câble, on est quand même dans le réseau : par le WiFi.</li></ul>
     <p>🍳 Étape 4 — recule d'un pas et regarde ton dessin terminé. Quelle forme vois-tu&nbsp;? <br>→ <b>une étoile : tout part du centre</b>. <br>Pourquoi : toutes les branches partent du commutateur, au centre.</p>
       <ul class="refus"><li>Pas «&nbsp;une ligne droite, d&#x27;un bout à l&#x27;autre&nbsp;» : les appareils ne sont pas à la suite : chacun est relié au centre.</li><li>Pas «&nbsp;un cercle fermé, qui fait le tour&nbsp;» : il n&#x27;y a pas de boucle : chaque branche s&#x27;arrête à un appareil.</li></ul>
-    <p>PC0, PC1, le portable, la tablette, le smartphone et l'imprimante de la salle sont des… <br>→ <b>terminaux</b>. <br>Pourquoi : ce sont les appareils qui envoient et reçoivent les messages : les terminaux.</p>
+    <p>PC0, PC1, le portable, la tablette et le smartphone sont des… <br>→ <b>terminaux</b>. <br>Pourquoi : ce sont les appareils qui envoient et reçoivent les messages : les terminaux.</p>
       <ul class="refus"><li>Pas «&nbsp;commutateurs&nbsp;» : le commutateur est le boîtier central ; ces appareils-là sont reliés à lui.</li><li>Pas «&nbsp;liaisons&nbsp;» : une liaison est le chemin (câble ou WiFi), pas l&#x27;appareil.</li><li>Pas «&nbsp;points d&#x27;accès&nbsp;» : le point d&#x27;accès est la borne WiFi ; ces appareils, eux, envoient et reçoivent.</li></ul>
     <p>Switch0, le boîtier central où arrivent les traits pleins, est… <br>→ <b>le commutateur</b>. <br>Pourquoi : le boîtier central où arrivent les câbles, c&#x27;est le commutateur.</p>
       <ul class="refus"><li>Pas «&nbsp;un terminal&nbsp;» : un terminal envoie et reçoit ; Switch0 relie tous les terminaux.</li><li>Pas «&nbsp;la box Internet de la salle&nbsp;» : la box relie à Internet ; ici, le boîtier central relie les appareils de la salle.</li><li>Pas «&nbsp;un gros câble&nbsp;» : switch0 est un appareil, au bout des câbles : pas un câble.</li></ul>
@@ -3958,6 +3958,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     </svg>
     <div class="net-preuves">
       <h5>Comparer les deux envois</h5>
+      <p>Le dessin raccourcit le trajet. Pour le portable et le téléphone, le commutateur rejoint d’abord la borne Wi-Fi par câble ; la borne relaie ensuite le message sans fil.</p>
       <p id="simMsg" role="status">Aucun envoi pour le moment.</p>
       <dl class="net-essais">
         <div><dt>Adresse unique</dt><dd id="traceUnique">Pas encore d’essai.</dd></div>
@@ -4267,6 +4268,7 @@ function restore(){
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
   window.__exp = o.exp || {};
+  afficherTraceEnvois();
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -4294,12 +4296,28 @@ const SIM_POS = {
   d20:[625,45], d30:[625,105], d50:[625,169], tablette:[625,169]
 };
 let simBusy=false;
-const derniereTrace = {};
+function traceEnvois() {
+  const exp=window.__exp || (window.__exp={});
+  return exp.comparaisonEnvois || (exp.comparaisonEnvois={});
+}
+function preuveMemeAdresse(exp, dejaValide) {
+  const t=exp && exp.comparaisonEnvois;
+  // Conserver les progressions effectivement validées avant cette correction.
+  if (!t) return !!dejaValide;
+  return !!t.unique && t.unique===t.doublon;
+}
 function noterEnvoi(dest, doublon) {
-  const etat = doublon ? "doublon" : "unique", adresse = "192.168.10." + dest;
-  derniereTrace[etat] = dest;
-  $(doublon ? "traceDoublon" : "traceUnique").textContent = adresse + (doublon
-    ? " · Livraison non garantie (doublon simulé)." : " · Enveloppe livrée dans le modèle.");
+  traceEnvois()[doublon ? "doublon" : "unique"] = dest;
+  afficherTraceEnvois();
+}
+function afficherTraceEnvois(){
+  const derniereTrace=(window.__exp||{}).comparaisonEnvois||{};
+  for(const [etat,id] of [["unique","traceUnique"],["doublon","traceDoublon"]]){
+    const dest=derniereTrace[etat];
+    $(id).textContent=dest ? "192.168.10."+dest+(etat==="doublon"
+      ? " · Livraison non garantie (doublon simulé)." : " · Enveloppe livrée dans le modèle.")
+      : "Pas encore d’essai.";
+  }
   $("traceComparaison").textContent = derniereTrace.unique && derniereTrace.doublon
     ? (derniereTrace.unique === derniereTrace.doublon
       ? "Même destination : tes deux essais isolent l’effet du doublon."
@@ -4319,7 +4337,7 @@ $("btnSimSend").addEventListener("click", ()=>{
       window.__exp["livraison_doublon"] = true;
     } else {
       simPlace(target[0]-60, target[1]);
-      $("simMsg").textContent = "✔ Livré ! Trajet : PC0 → Switch0 → ."+dest+" — le commutateur transmet sur la bonne liaison.";
+      $("simMsg").textContent = "✔ Livré ! Trajet : PC0 → Switch0 → ."+dest+" — transmission sur la bonne liaison.";
       window.__exp["livraison_ok"] = true;
     }
     noterEnvoi(dest, doublon);
@@ -4397,8 +4415,8 @@ const CHECKS = {
     const att=ATT5;
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     const e=window.__exp||{};
-    const expOk = e["livraison_ok"] && e["livraison_doublon"];
-    return {score:ok,total:5,extra:expOk?"":" Fais VRAIMENT les deux essais du mini-simulateur : une livraison normale ET une livraison avec doublon.",valide:ok===5&&expOk};
+    const expOk = preuveMemeAdresse(e, window.__valid && window.__valid[5]);
+    return {score:ok,total:5,extra:expOk?"":" Fais deux essais vers la même adresse : d’abord sans doublon, puis avec doublon.",valide:ok===5&&expOk};
   }
 };
 const ENC_OK=["Excellent travail : tout est validé !","Bravo, activité maîtrisée !","Très bien : tu peux passer à la suite en confiance."];

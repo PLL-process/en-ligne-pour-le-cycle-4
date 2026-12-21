@@ -3781,7 +3781,7 @@ body.ms details.epingle{display:none!important}
   </svg>
   <details><summary>Lire les valeurs en tableau</summary><div style="overflow-x:auto"><table><caption>Aller-retour en millisecondes</caption><thead><tr><th scope="col">Région</th><th scope="col">Modèle</th><th scope="col">Fort-de-France</th><th scope="col">Mesure actuelle</th></tr></thead><tbody><tr><th scope="row">Virginie</th><td>32</td><td>107</td><td id="ml-t-us-east-1">Non mesuré</td></tr><tr><th scope="row">Montréal</th><td>36</td><td>105</td><td id="ml-t-ca-central-1">Non mesuré</td></tr><tr><th scope="row">São Paulo</th><td>45</td><td>181</td><td id="ml-t-sa-east-1">Non mesuré</td></tr><tr><th scope="row">Paris</th><td>69</td><td>151</td><td id="ml-t-eu-west-3">Non mesuré</td></tr><tr><th scope="row">Tokyo</th><td>140</td><td>347</td><td id="ml-t-ap-northeast-1">Non mesuré</td></tr><tr><th scope="row">Sydney</th><td>161</td><td>276</td><td id="ml-t-ap-southeast-2">Non mesuré</td></tr></tbody></table></div></details>
   <div class="exo">
-    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la barre jaune (mesurée) à la barre grise (minimum calculé). Que remarques-tu&nbsp;? Explique.</label>
+    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la mesure de Fort-de-France et le minimum calculé (dans le graphique ou le tableau). Que remarques-tu&nbsp;? Explique.</label>
     <textarea id="ml_q1" placeholder="La barre jaune est…"></textarea>
     <label for="ml_q2" style="display:block;margin-top:10px"><b>2.</b> São Paulo, au Brésil, est plus près de la Martinique que Paris. <br>Pourtant, Paris a répondu plus vite. Propose une explication.</label>
     <textarea id="ml_q2" placeholder="Le message ne va pas…"></textarea>
@@ -4056,7 +4056,7 @@ body.ms details.epingle{display:none!important}
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> constater expérimentalement la résilience du routage et l'expliquer.</div>
       <div><b>Compétence :</b> 3e_C4.8.</div>
-      <div><b>Production attendue :</b> 2 expériences menées au simulateur + 2 réponses + 1 explication.</div>
+      <div><b>Production attendue :</b> Deux comparaisons au simulateur : trajet habituel puis détour ; trajet disponible puis aucun chemin. Deux réponses et une explication.</div>
       <div><b>Ressources :</b> simulateur ci-dessous (réseau de 5 routeurs).</div>
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c65e028a0e7" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la station (reliée à R1) envoie son alerte vers la mairie (reliée à R5).<br>a) Note le chemin choisi.<br>b) Coupe une liaison DU chemin en cliquant dessus, et observe.<br>c) Continue de couper : que se passe-t-il quand plus AUCUN chemin n'existe ? Réponds ensuite.</div>
@@ -4064,6 +4064,15 @@ body.ms details.epingle{display:none!important}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
         <button class="btn small" id="btnEnvoyer" type="button">📨 Envoyer l'alerte R1 → R5</button>
         <button class="btn small ghost" id="btnReparer" type="button">🔧 Tout réparer</button>
+      </div>
+      <div id="liaisons-clavier" role="group" aria-label="Choisir la liaison à couper ou à rétablir" style="display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .65rem">
+        <p style="flex:1 0 100%;margin:0">Tu peux utiliser le schéma ou ces boutons. Un bouton enfoncé indique une liaison coupée.</p>
+        <button type="button" class="btn small ghost" data-coupe-lien="R1-R2" aria-pressed="false" style="min-height:44px">R1–R2</button>
+        <button type="button" class="btn small ghost" data-coupe-lien="R1-R3" aria-pressed="false" style="min-height:44px">R1–R3</button>
+        <button type="button" class="btn small ghost" data-coupe-lien="R2-R4" aria-pressed="false" style="min-height:44px">R2–R4</button>
+        <button type="button" class="btn small ghost" data-coupe-lien="R3-R4" aria-pressed="false" style="min-height:44px">R3–R4</button>
+        <button type="button" class="btn small ghost" data-coupe-lien="R3-R5" aria-pressed="false" style="min-height:44px">R3–R5</button>
+        <button type="button" class="btn small ghost" data-coupe-lien="R4-R5" aria-pressed="false" style="min-height:44px">R4–R5</button>
       </div>
       <svg id="simReseau" viewBox="0 0 640 260" style="width:100%;max-width:640px;display:block;margin:0 auto;background:#08132c;border:1px solid var(--color-border,#274a8a);border-radius:12px" role="img" aria-label="Simulateur : cinq routeurs R1 à R5 reliés par des liaisons cliquables ; cliquer sur une liaison la coupe ou la répare">
         <g id="liens" stroke-width="5" style="cursor:pointer">
@@ -4084,6 +4093,11 @@ body.ms details.epingle{display:none!important}
         <text x="90" y="172" font-family="Verdana" font-size="10" fill="#9bbefc" text-anchor="middle">🌀 station</text>
         <text x="550" y="172" font-family="Verdana" font-size="10" fill="#9bbefc" text-anchor="middle">🏛 mairie</text>
       </svg>
+      <dl id="preuve-routage" style="border:1px solid var(--color-border,#466782);border-radius:10px;padding:.6rem .8rem;line-height:1.55">
+        <dt><b>1. Trajet de référence, toutes liaisons ouvertes</b></dt><dd id="traceRouteReference" style="margin:0 0 .35rem">À observer.</dd>
+        <dt><b>2. Nouveau trajet après la coupure d’une liaison utilisée</b></dt><dd id="traceRouteDetour" style="margin:0 0 .35rem">À observer.</dd>
+        <dt><b>3. Absence de chemin entre station et mairie</b></dt><dd id="traceRouteAbsence" style="margin:0">À observer.</dd>
+      </dl>
       <p id="simResultat" role="status" aria-live="polite" style="text-align:center;font-weight:600;margin:10px 0;min-height:1.4em">Clique sur « Envoyer l'alerte » pour commencer. (Astuce : clique sur une liaison pour la couper/réparer.)</p>
       <fieldset class="qcm-groupe" id="b5_q1" data-melange="1">
   <legend>Tu as coupé une liaison du chemin utilisé. Qu'a fait le réseau ?</legend>
@@ -4123,7 +4137,7 @@ body.ms details.epingle{display:none!important}
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le re-routage nécessite un technicien ; croire que le protocole peut « traverser » une coupure totale ; confondre lenteur (route de secours plus longue) et panne.</div>
     <div class="retenir"><b>📌 À retenir :</b> le <b>maillage</b> + le <b>protocole de routage</b> (tables mises à jour automatiquement) rendent Internet <b>résilient</b> : une route coupée peut être contournée si une autre route est disponible et retenue. Limite : un réseau physiquement isolé reste injoignable.</div>
-    <div class="critere"><b>🎯 Critère de réussite :</b> les 2 expériences réellement menées, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables.</div>
+    <div class="critere"><b>🎯 Critère de réussite :</b> un détour et une absence de chemin réellement observés, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables.</div>
   </div>
 
   <div class="activite" id="act6">
@@ -4402,7 +4416,7 @@ function collect(){
      `tests_3e_C4.7-C4.8.mjs` (contrôle 22). */
   const o = {inputs:{}, radios:{}, valid: window.__valid || {}, coupees: window.__coupees || [],
              simOk: !!window.__simOk, rerouteVu: !!window.__rerouteVu,
-             isoleVu: !!window.__isoleVu};
+             isoleVu: !!window.__isoleVu, preuveRoute: window.__preuveRoute || null};
   // n°300 : chaque groupe de boutons radio (fieldset.qcm-groupe) porte sa valeur ; ses boutons sont déjà sauvés par leur nom
   document.querySelectorAll("input[id],textarea[id],select[id],fieldset.qcm-groupe[id]").forEach(el=>{ if(el.type!=="radio") o.inputs[el.id]=el.value; });
   document.querySelectorAll("input[type=radio]").forEach(r=>{ if(r.checked) o.radios[r.name]=r.value; });
@@ -4427,6 +4441,8 @@ function restore(){
   window.__simOk = !!o.simOk;
   window.__rerouteVu = !!o.rerouteVu;
   window.__isoleVu = !!o.isoleVu;
+  window.__preuveRoute = o.preuveRoute || null;
+  dessinerPreuvesRoute();
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -4492,6 +4508,11 @@ function chemin(){ // BFS R1 → R5
   return null;
 }
 function majReseau(){
+  document.querySelectorAll("[data-coupe-lien]").forEach(b=>{
+    const coupe=window.__coupees.includes(b.dataset.coupeLien);
+    b.setAttribute("aria-pressed",coupe?"true":"false");
+    b.textContent=b.dataset.coupeLien.replace("-", "–")+(coupe?" · coupée":"");
+  });
   document.querySelectorAll("#liens line").forEach(l=>{
     const coupe = window.__coupees.includes(l.dataset.l);
     l.setAttribute("stroke", coupe ? "#ff7b88" : "#274a8a");
@@ -4511,11 +4532,46 @@ document.querySelectorAll("#liens line").forEach(l=>{
     $("simResultat").style.color = "";
   });
 });
+document.querySelectorAll("[data-coupe-lien]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    const l=[...document.querySelectorAll("#liens line")].find(x=>x.dataset.l===b.dataset.coupeLien);
+    if(l)l.dispatchEvent(new Event("click"));
+  });
+});
+function noterPreuveRoute(c){
+  const preuve = window.__preuveRoute || (window.__preuveRoute={});
+  if (!window.__coupees.length && c) preuve.reference = c.slice();
+  if (preuve.reference) {
+    if (!c) { preuve.absence = true; window.__isoleVu = true; }
+    else if (preuve.reference.slice(1).some((r,i)=>lienCoupe(preuve.reference[i],r)) &&
+             c.join("|")!==preuve.reference.join("|")) {
+      preuve.detour = c.slice();
+      window.__rerouteVu = true;
+    }
+  }
+  return preuve;
+}
+function dessinerPreuvesRoute(){
+  const e=window.__preuveRoute || {};
+  $("traceRouteReference").textContent=e.reference ? e.reference.join(" → ") : "À observer.";
+  $("traceRouteDetour").textContent=e.detour ? e.detour.join(" → ") : "À observer.";
+  $("traceRouteAbsence").textContent=e.absence ? "Aucune livraison : R1 et R5 ne sont plus reliés." : "À observer.";
+}
 $("btnEnvoyer").addEventListener("click", ()=>{
   const c = chemin();
+  const preuve = noterPreuveRoute(c);
   window.__envois = (window.__envois||0)+1;
-  if(c){ $("simResultat").textContent = "📨 Alerte livrée par le chemin : " + c.join(" → ") + " ✔"; $("simResultat").style.color = "#81fba1"; if(window.__coupees.length) window.__rerouteVu = true; }
-  else { $("simResultat").textContent = "🚫 Livraison impossible : R5 est isolé, plus aucun chemin n'existe."; $("simResultat").style.color = "#ff7b88"; window.__isoleVu = true; }
+  if(c){
+    $("simResultat").textContent = "Alerte livrée par " + c.join(" → ") +
+      (!preuve.reference ? ". Répare toutes les liaisons puis envoie pour relever la référence."
+       : window.__coupees.length && c.join("|")===preuve.reference.join("|")
+          ? ". Cette coupure ne change pas le trajet de référence." : ".");
+    $("simResultat").style.color = "#81fba1";
+  } else {
+    $("simResultat").textContent = "Livraison impossible : aucun chemin de R1 à R5 dans cette configuration.";
+    $("simResultat").style.color = "#ff7b88";
+  }
+  dessinerPreuvesRoute();
   save(false);
 });
 $("btnReparer").addEventListener("click", ()=>{ window.__coupees=[]; majReseau(); $("simResultat").textContent="🔧 Toutes les liaisons sont réparées."; $("simResultat").style.color=""; save(false); });
@@ -4566,9 +4622,10 @@ const CHECKS = {
     if($("b5_q2").value.startsWith("l'alerte ne peut plus")) ok++;
     const e=txt("b5_exp");
     const eOk = e.length>=30 && (e.includes("chemin")||e.includes("maill")||e.includes("route")) && (e.includes("table")||e.includes("jour")||e.includes("automatique"));
-    const expOk = !!window.__rerouteVu;
+    const p=window.__preuveRoute;
+    const expOk = p ? !!(p.reference && p.detour && p.absence) : !!(window.__valid && window.__valid[5]);
     let extra="";
-    if(!expOk) extra += " Fais vraiment l'expérience : envoie, coupe une liaison du chemin, renvoie.";
+    if(!expOk) extra += " Pour vérifier tes essais, relève le trajet sans coupure, observe un autre trajet après coupure d’une liaison utilisée, puis constate l’absence de chemin.";
     if(!eOk) extra += " Ton explication doit citer les chemins multiples ET la mise à jour des tables.";
     return {score:ok,total:2,extra,valide:ok===2&&eOk&&expOk};
   },

@@ -3607,7 +3607,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__3" value="parce qu&#x27;ils sont trop rapides pour être vus"><label for="e4_4__3">parce qu'ils sont trop rapides pour être vus</label></div>
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__4" value="parce qu&#x27;on a oublié de les brancher"><label for="e4_4__4">parce qu'on a oublié de les brancher</label></div>
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__1" value="parce qu&#x27;ils sont en panne depuis le début"><label for="e4_4__1">parce qu'ils sont en panne depuis le début</label></div>
-  <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__2" value="parce que tracert ne compte que les routeurs"><label for="e4_4__2">parce que tracert ne compte que les routeurs</label></div>
+  <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__2" value="parce que tracert ne compte que les routeurs"><label for="e4_4__2">parce qu’un commutateur ne constitue pas un saut IP : il relie les appareils du réseau local</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_5" data-melange="1">
   <legend>Quel outil choisir pour PROUVER par quel chemin passe le message (et pas seulement qu'il arrive)&nbsp;?</legend>
@@ -3683,8 +3683,8 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e5_2" id="e5_2__3" value="il a traduit le message en anglais pour New York"><label for="e5_2__3">il a traduit le message en anglais pour New York</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_3" data-melange="1">
-  <legend>Le voyage complet (aller-retour) tient entre 0.000 et 0.010 seconde. Qu'est-ce que cela illustre&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que chaque saut ne prend que des millisecondes"><label for="e5_3__2">que chaque saut ne prend que des millisecondes</label></div>
+  <legend>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que chaque saut ne prend que des millisecondes"><label for="e5_3__2">que cet aller-retour met 10 ms dans cette simulation</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__4" value="que le simulateur arrondit tous les temps à zéro"><label for="e5_3__4">que le simulateur arrondit tous les temps à zéro</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__1" value="que la simulation est truquée pour aller vite"><label for="e5_3__1">que la simulation est truquée pour aller vite</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__3" value="que le message a raté son voyage aller-retour"><label for="e5_3__3">que le message a raté son voyage aller-retour</label></div>
@@ -3754,8 +3754,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     0.003 — R-NY. <br>
     0.004 — Switch-NY. <br>
     0.005 — Serveur-NY. <br>
-    Puis le retour en miroir, jusqu'à 0.010. <br>Verdict&nbsp;: Successful. Chaque saut se compte en millisecondes — Internet «&nbsp;paraît&nbsp;»
-    direct, mais notre Event List montre le vrai film.</p>
+    Puis le retour en miroir, jusqu'à 0.010. <br>Verdict&nbsp;: Successful. Les événements affichés couvrent 10 ms dans cette simulation. Les horodatages sont cumulés : ce ne sont ni les durées des liaisons ni une mesure réelle Martinique–New York.</p>
     <p><b>L'expérience du poste-frontière&nbsp;:</b> une seule ligne effacée, et le message meurt à R-MQ. La nécessité
     du routage n'est plus une phrase à apprendre&nbsp;: tu l'as MESURÉE. Le protocole de routage (act. <br>2) est ce qui
     rend cette table possible à l'échelle des centaines de milliers de réseaux d'Internet.</p>
@@ -3765,7 +3764,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   verdict Successful (aller-retour simulé) avec «&nbsp;fichier sauvegardé&nbsp;»&nbsp;; refaire tout le montage au lieu
   d'utiliser le fichier fourni.</div></details>
   <div class="retenir"><b>📌 À retenir&nbsp;:</b> l'Event List est le passeport tamponné du message&nbsp;: 6 étapes à
-  l'aller, 6 au retour, ~1 ms par saut. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
+  l'aller et au retour dans ce relevé. Ces événements ne correspondent pas tous à des sauts IP. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
   communication entre réseaux&nbsp;: c'est la justification demandée par le programme, prouvée par l'expérience.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.</div>
 <!-- ep:ep-pont-retour : début -->

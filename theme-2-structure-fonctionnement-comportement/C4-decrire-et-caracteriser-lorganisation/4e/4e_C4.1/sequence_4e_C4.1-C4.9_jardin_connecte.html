@@ -4282,7 +4282,7 @@ body.ms details.epingle{display:none!important}
         <li>Une autre solution existe dans les vrais réseaux&nbsp;: la <b>réservation DHCP</b>, où la box donne toujours la même adresse à la même carte. Le principe reste le même&nbsp;: une adresse qui ne change pas, et que personne d'autre ne reçoit.</li>
       </ul>
     </details>
-    <div class="retenir"><b>🧠 À retenir :</b> sur un réseau local, chaque appareil a une adresse IP UNIQUE. Objet à joindre = IP FIXE ; appareil qui appelle = DHCP. Trois pannes classiques : conflit, passerelle, portée. La passerelle sert à SORTIR du réseau local : deux voisins de la même rue s'en passent.</div>
+    <div class="retenir"><b>🧠 À retenir :</b> sur un réseau local, chaque appareil a une adresse IP UNIQUE. Ici, la carte a une adresse stable pour qu’on puisse la joindre ; la tablette reçoit son adresse par DHCP. Une réservation DHCP peut aussi donner une adresse stable. Trois pannes classiques : conflit, passerelle, portée. La passerelle sert à SORTIR du réseau local : deux voisins de la même rue s'en passent.</div>
     <div class="erreurs"><b>⚠ Pièges classiques :</b> donner la même IP à deux appareils « pour simplifier » ; choisir une IP fixe DANS la plage DHCP (risque de conflit si la box l’attribue à un autre appareil) ; accuser le wifi quand c'est la passerelle ; croire qu'il faut la passerelle pour parler à son voisin de réseau (elle ne sert qu'à sortir).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses.</div>
   </div>
@@ -4334,14 +4334,14 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="ip6_4" id="ip6_4__4" value="elle entre en conflit d&#x27;adresses avec la carte du jardin (.50)" data-pourquoi="Un conflit, c&#x27;est la MÊME adresse en entier sur deux appareils. Ici, la fin (.60) et la rue (192.168.2) diffèrent."><label for="ip6_4__4">elle entre en conflit d&#x27;adresses avec la carte du jardin (.50)</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="ip6_5" data-melange="1">
-  <legend>5. 🅰 Prédis, puis vérifie : sur Tablette-Classe, tu tapes ping 192.168.1.50. Que s'affiche-t-il ?</legend>
+  <legend>5. 🅰 Prédis, puis vérifie : sur Tablette-Classe, tu tapes ping 192.168.1.50. Que s'affiche-t-il ?</legend><p class="rappel-ip" style="line-height:1.55"><b>Fiche du réseau :</b> tablette <code>192.168.1.23</code> (adresse d’exemple), masque <code>255.255.255.0</code>, passerelle <code>192.168.1.1</code>. Carte du jardin : <code>192.168.1.50</code>. Destination de la question dans la consigne.</p>
   <div class="qcm-option"><input type="radio" name="ip6_5" id="ip6_5__1" value="Reply from 192.168.1.1 : la box répond à la place de la carte" data-pourquoi="La carte est dans la même rue que la tablette : le message va droit à elle, sans passer par la passerelle."><label for="ip6_5__1">Reply from 192.168.1.1 : la box répond à la place de la carte</label></div>
   <div class="qcm-option"><input type="radio" name="ip6_5" id="ip6_5__2" value="Reply from 192.168.1.50 : la carte du jardin répond"><label for="ip6_5__2">Reply from 192.168.1.50 : la carte du jardin répond</label></div>
   <div class="qcm-option"><input type="radio" name="ip6_5" id="ip6_5__3" value="Request timed out : la carte en adresse fixe ne répond pas" data-pourquoi="Une adresse fixe se joint comme les autres : c&#x27;est même pour être toujours joignable qu&#x27;on la fixe."><label for="ip6_5__3">Request timed out : la carte en adresse fixe ne répond pas</label></div>
   <div class="qcm-option"><input type="radio" name="ip6_5" id="ip6_5__4" value="Reply from 192.168.1.23 : la tablette se répond à elle-même" data-pourquoi="192.168.1.23, c&#x27;est la tablette : la réponse vient de l&#x27;appareil appelé."><label for="ip6_5__4">Reply from 192.168.1.23 : la tablette se répond à elle-même</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="ip6_6" data-melange="1">
-  <legend>6. 🅰 Prédis, puis vérifie : toujours sur la tablette, tu tapes ping 192.168.1.77. Aucun appareil n'a cette adresse. Que s'affiche-t-il ?</legend>
+  <legend>6. 🅰 Prédis, puis vérifie : toujours sur la tablette, tu tapes ping 192.168.1.77. Aucun appareil n'a cette adresse. Que s'affiche-t-il ?</legend><p class="rappel-ip" style="line-height:1.55"><b>Fiche du réseau :</b> tablette <code>192.168.1.23</code> (adresse d’exemple), masque <code>255.255.255.0</code>, passerelle <code>192.168.1.1</code>. Carte du jardin : <code>192.168.1.50</code>. Destination de la question dans la consigne.</p>
   <div class="qcm-option"><input type="radio" name="ip6_6" id="ip6_6__1" value="Reply from 192.168.1.77 : toute adresse de la rue répond" data-pourquoi="Une adresse ne répond que si un appareil la porte. Relis l&#x27;énoncé : personne n&#x27;a .77."><label for="ip6_6__1">Reply from 192.168.1.77 : toute adresse de la rue répond</label></div>
   <div class="qcm-option"><input type="radio" name="ip6_6" id="ip6_6__2" value="Reply from 192.168.1.1 : la passerelle répond pour lui" data-pourquoi="La passerelle ne répond pas à la place des autres : elle fait seulement sortir ce qui quitte la rue."><label for="ip6_6__2">Reply from 192.168.1.1 : la passerelle répond pour lui</label></div>
   <div class="qcm-option"><input type="radio" name="ip6_6" id="ip6_6__3" value="Request timed out : la tablette n&#x27;a plus de passerelle" data-pourquoi="La passerelle de la tablette n&#x27;a pas changé (192.168.1.1). Le problème vient de l&#x27;adresse appelée."><label for="ip6_6__3">Request timed out : la tablette n&#x27;a plus de passerelle</label></div>
@@ -4355,7 +4355,7 @@ body.ms details.epingle{display:none!important}
           <li>Tape <code>ping 192.168.1.50</code>, puis Entrée. Attends les quatre lignes.</li>
           <li>Tape <code>ping 192.168.1.77</code>, puis Entrée. Compare avec tes prédictions, puis coche ce que tu as vu.</li>
         </ol>
-        <p>Sans Packet Tracer : raisonne avec la fiche. Un ping ne reçoit de réponse que si un appareil porte l'adresse appelée.</p>
+        <p>Sans logiciel : note le résultat que tu prédis à partir de la fiche. En Packet Tracer : note le résultat effectivement observé, puis compare. Une prédiction sur papier n’est pas une mesure.</p>
       </details>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Relis l'encadré : avec 255.255.255.0, la rue, ce sont les <b>trois premiers nombres</b>. <br>Dans le jardin, la rue est <b>192.168.1</b>.</p></details>
@@ -5098,7 +5098,8 @@ function diagParam(localSeulement = false){
   if(!ip) return "❌ Adresse IP illisible : quatre nombres de 0 à 255, séparés par des points.";
   if(ip[0] !== 192 || ip[1] !== 168 || ip[2] !== 1) return "❌ " + ip.join(".") + " n'est pas dans la rue 192.168.1 : la carte ne parlerait à aucun appareil du jardin.";
   const x = ip[3];
-  if(x === 0 || x === 255) return "❌ 192.168.1." + x + " est réservée au réseau lui-même : aucun appareil ne peut la prendre.";
+  if(x === 0) return "❌ 192.168.1.0 désigne le réseau, pas un appareil.";
+  if(x === 255) return "❌ 192.168.1.255 est l’adresse de diffusion de ce réseau /24, pas celle d’un appareil.";
   if(PRISES[x]) return "❌ 192.168.1." + x + " est déjà prise par " + PRISES[x] + " : deux appareils à la même adresse, c'est le conflit de la panne 2.";
   if(x >= 20 && x <= 49) return "❌ 192.168.1." + x + " est dans la plage DHCP (.20 à .49) : elle pourrait être attribuée à un autre appareil.";
   if(ma !== "255.255.255.0") return "❌ Masque à revoir : sur ce réseau, c'est celui de tous les appareils du plan.";
