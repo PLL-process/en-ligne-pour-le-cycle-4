@@ -46565,6 +46565,15 @@ dans l'en-tête de `_transfert/voix.py`. **Touché (n°302)** : thème 1 (`_tran
 
 **Touché (n°302, 383, 384, 385, 391).** Thème 3 uniquement, [compte rendu des preuves](./theme-3-creation-conception-realisation-innovations/_gouvernance/suite_audit_theme_3_2026-12-21.md) et ce journal. Aucun fichier commun modifié.
 
+
+## 21/12/2026 — Thème 3 · 3e C9.2 : lire la station sans quitter la question, puis reconstruire de mémoire
+
+**Demande de Pascal.** Dans l’activité 2 (b/c), l’élève ne doit pas remonter chercher l’algorigramme. Les dix questions affichent désormais la même vue compacte dans leur propre bloc, avant les réponses sur mobile et à côté sur grand écran. Le modèle garde le début, l’entrée A1, la conversion, les trois seuils inclusifs, les quatre commandes, les flèches et la boucle ; le commentaire est distinct du flux. La figure n’embarque pas l’explication de la question sur l’ordre des seuils. Les textes de repérage A1 et commentaire ont été alignés ; IDs, valeurs de réponse et réussite à 13/14 conservés.
+
+**Rappel actif facultatif, sans effet sur la progression.** Replacer 17 étiquettes : les dix blocs, les six sorties Oui/Non et la destination du retour. Le modèle n’est révélé qu’en ouvrant le volet de comparaison. Le contrôle donne d’abord un indice, pas la solution. Au prochain cours, refaire le dessin sans étiquettes, puis comparer 177 et 178 km/h. Aucun écran ajouté aux autres séquences. Le fil X de synthèse n’est pas exploitable ici ; on applique le rappel actif et la séparation entre lecture assistée et restitution.
+
+**Vérifications.** Chromium réseau coupé (390 px tactile émulé et 1280 px) : 112 contrôles en page complète, 152 en Mission, 76 sur le fichier autonome empaqueté ; dix questions chargées dans leur bloc, choix au clavier, boucle erronée rejetée, 17/17 accepté et remise à zéro. Aucune tablette physique testée. Les pages 2 à 4 restent identiques après régénération. Règles n°331, 369, 385 et 391. Les changements sont limités à 3e C9.2 et au journal.
+
 ## 21/12/2026 — Thème 1 · les deux activités qui ne parlaient qu'avec le navigateur ont leur voix Piper (Fable, branche `fable/theme-1/voix-activites-5e-c12-4e-c14`)
 
 **Demande de Pascal** (21/12, après le compte rendu de l'audit) : « deux pages du thème 1, il leur faut une production
