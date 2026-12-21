@@ -87,6 +87,23 @@ def main():
         if code != 0:
             echecs.append("--verifier dit pas à jour une page à jour (code %d)" % code)
 
+        # 21/12/2026 : un autre poseur ajoute son bloc APRÈS celui des voix — le bloc des voix reste à sa place, la page
+        # est à jour ; un lecteur périmé est remplacé sur place, sans passer derrière le bloc voisin.
+        suivi = apres.replace("</head>", "\n<!-- autre-bloc : début --><style>.x{}</style><!-- autre-bloc : fin -->\n</head>", 1)
+        open(page, "w", encoding="utf-8").write(suivi)
+        code, out = lancer("poser.py", "--verifier", page)
+        if code != 0:
+            echecs.append("--verifier dit pas à jour une page dont le bloc n'est plus le dernier de l'en-tête")
+        perime = suivi.replace("<style>\n/* Voix des consignes", "<style>\n/* vieux */\n/* Voix des consignes", 1)
+        open(page, "w", encoding="utf-8").write(perime)
+        code, out = lancer("poser.py", "--verifier", page)
+        if code != 1 or perime == suivi:
+            echecs.append("--verifier ne voit pas un lecteur périmé (code %d)" % code)
+        lancer("poser.py", page)
+        if open(page, encoding="utf-8").read() != suivi:
+            echecs.append("un lecteur périmé n'est pas remplacé sur place")
+        open(page, "w", encoding="utf-8").write(apres)
+
         # Le contrôle de la n°379 lit la page posée : 3 consignes sur 4 s'écoutent, aucun bouton sans fichier.
         p = subprocess.run([sys.executable, "-I", os.path.join(OUTILS, "controle_voix_consignes.py"), page, "--strict",
                             "--json", os.path.join(d, "r.json")], capture_output=True, text=True)
@@ -104,7 +121,7 @@ def main():
         for e in echecs:
             print("  - " + e)
         return 1
-    print("✔ tests_voix_consignes : 10 cas verts")
+    print("✔ tests_voix_consignes : 12 cas verts")
     return 0
 
 

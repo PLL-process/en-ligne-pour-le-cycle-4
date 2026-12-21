@@ -46887,6 +46887,90 @@ JS, capture relue ; `controle_mode_mission.py` ✅ ; `controle_debordement.py` �
 
 **Touché (n°302)** : les deux pages ci-dessus ; ce journal.
 
+## 2026-12-21 (soir) — Design : les cases de la chaîne à compléter se touchent sur 44 px (Fable, branche `fable/design-chaine-44`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » — le reste de `docs/audits/AUDIT_DESIGN_2026-12-21.md` (famille F5 : les
+cases `cac-fonction` de 99 × 30 et `cac-et` de 24 px, laissées de côté par #1426 « à redessiner »).
+
+**Décidé** : ne pas redessiner. Le schéma garde ses proportions (n°376 : une chaîne se lit pareil partout) ; c'est la **zone
+de toucher** qui grandit, comme pour les repères des films (n°392) et les étiquettes de compétence (#1426).
+
+**Fait** : `_outils/chaine_a_completer/chaine.css` — sous `@media screen and (pointer:coarse)`, `.cac-case::after`
+transparent, qui déborde la case de ce qui lui manque pour 44 px (hauteur et largeur) ; les cases posées dans un bloc ou
+sous un bloc passent en `position:relative`. Rien à la souris, rien à l'impression. Bloc reposé par `poser.py` dans les
+**8 séquences** qui le portent (3e_C4.1, 3e_C4.3, 4e_C4.1, 5e_C4.1, 4e_C7.5, 5e_C7.4, 5e_C7.5, 4e_C9.1) : 7 lignes par page.
+
+**Mesuré** (`audit_design.mjs`, téléphone tactile de 390 px, ces 8 pages) : cibles sous 44 px **114 → 50** ; plus aucune
+case de chaîne dans le reste (restent : cases à cocher, deux `select`, étiquettes de 42 px, onglets de séance de 40 px).
+Essai au navigateur sur 7 pages, 50 cases : le centre de chaque case répond pour elle (50/50) ; 4 px au-dessus et
+au-dessous d'une case basse, la zone répond 97 fois sur 100 (3 points tombent sur le bloc voisin, comme avant) ; le bord
+visible de chaque case reste à elle (100/100) ; deux paires de zones se recouvrent de 17 et 26 px **hors** des cadres
+visibles. Essayé et écarté : `z-index:-1` sur la zone (le bloc voisin reprend alors la moitié des touchers).
+
+**Erreur de ma part, réparée avant tout commit** : `audit_design.mjs --json` attend un nom de fichier ; lancé sans, il a
+écrit ses mesures dans la première page de la liste (`sequence_3e_C4.1-C4.2_energie_station.html`). Vu au contrôle du mode
+mission (263 pages au lieu de 264), page rétablie depuis `main`, bloc reposé, contrôles rejoués. À corriger dans l'outil :
+refuser un `--json` suivi d'une page `.html` (fait dans ce lot).
+
+**Exécuté** : `controle_chaine_a_completer.py` ✅ ; `controle_mode_mission.py` ✅ (264) ; `controle_impression_papier.py` ✅ ;
+`controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ; `tests_audit_design.mjs` 18/18 ;
+`audit_design.mjs` avant (worktree propre) et après ; capture à 390 px, zones teintées, relue.
+
+**Non exécuté** : un vrai téléphone ; `mode_mission/banc_generique.mjs` (il joue les chaînes à la souris : la règle ne
+s'applique qu'au doigt) ; `controle_axe.mjs`.
+
+**Touché (n°302)** : `_outils/chaine_a_completer/chaine.css`, `README.md` ; `_outils/audit_design.mjs`,
+`_outils/tests_audit_design.mjs` ; le bloc reposé dans les 8 séquences ; ce journal.
+
+## 2026-12-21 (soir) — Design, chantier D3 : l'échelle des tailles et des espaces entre dans le skill (Fable, branche `fable/design-d3-echelle`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » (suite de `docs/audits/AUDIT_DESIGN_2026-12-21.md`).
+
+**Décidé** (carte blanche) : l'échelle vaut **pour toute page neuve** et pour un gabarit ou un générateur quand un lot le
+reprend ; **aucune page existante ne bouge pour cela seul**. Mesure du jour : 57 pages sur 69 portent plus de 8 tailles
+(médiane 11) ; 63 ont des espaces hors d'une échelle de 4 px, presque toujours 6, 10 et 14 px (le gabarit). Les aligner
+coûterait 63 relectures d'écran pour un gain que personne n'a mesuré en classe. Pas de règle d'or : un § du skill, la
+mesure existe déjà (`audit_design.mjs` : T4, T5, H2, E1, T2).
+
+**Fait** : `.claude/skills/identite-visuelle-commune/SKILL.md` § 5 — cinq tailles (0,85 · 1 · 1,15 · 1,35 · 1,6 rem) avec
+leur rôle, l'ordre `h1` ≥ `h2` ≥ `h3` à toutes les largeurs, deux familles au plus et `font-family: inherit` sur les
+commandes, six espaces (4 · 8 · 12 · 16 · 24 · 32 px), 75 caractères par ligne, 44 px au doigt par une zone transparente ;
+description du skill et ligne de `SKILLS_AUDIT.md` mises à jour ; `AUDIT_DESIGN_2026-12-21.md` : D3 et D5 cochés, tableau
+de la suite du soir.
+
+**Exécuté** : relecture du skill ; les chiffres cités viennent de `docs/audits/design-2026-12-21/mesures_apres.json`.
+**Non exécuté** : aucune page n'est écrite avec l'échelle dans ce lot — elle se jugera à la première page neuve.
+
+**Touché (n°302)** : le skill, `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md`, ce journal.
+
+## 2026-12-21 (soir) — Voix des consignes : le poseur met son bloc à jour sur place (Fable, branche `fable/voix-poser-sur-place`)
+
+**Constat** (pendant la suite du design) : sur `main`, `voix_consignes/poser.py --verifier` disait **54 pages « pas à
+jour »** (40 dossiers des trois thèmes). Aucune n'avait un lecteur périmé : le poseur retirait son bloc puis le reposait
+**juste avant `</head>`**, donc toute page où un autre poseur avait ajouté son bloc après lui (hors-ligne, repères des
+films, chaîne…) passait pour périmée — 140 lignes déplacées par page, déjà signalé le 19/12 pour 3 pages. Un contrôle
+rouge en permanence ne dit plus rien le jour où un lecteur est vraiment périmé.
+
+**Décidé** : corriger le poseur, pas reposer 54 pages (dont 28 du thème 1, réservé par Codex) — elles seraient redevenues
+« pas à jour » au prochain bloc posé.
+
+**Fait** : `_outils/voix_consignes/poser.py` — une page qui porte déjà le bloc le garde **à sa place** (repère interne le
+temps de reposer les boutons) ; une page neuve le reçoit toujours avant `</head>` (les générateurs ne changent pas).
+Banc : 2 cas de plus (bloc suivi d'un autre bloc = à jour ; lecteur périmé = vu, remplacé sur place), rouges avec l'ancien
+poseur, verts avec le nouveau.
+
+**Mesuré** : `--verifier` **54 → 0 page à mettre à jour**, 208 pages lues, 585 boutons, **aucune page modifiée**.
+
+**Erreur de ma part, réparée avant tout commit** : `poser.py --help` n'existe pas ; lancé ainsi, le poseur a réécrit les 54
+pages (déplacements seulement). Tout rétabli par `git checkout` avant de toucher à quoi que ce soit.
+
+**Exécuté** : `tests_voix_consignes.py` 12/12 ; `poser.py --verifier` ; `controle_voix_consignes.py` (585/585) ;
+`atelier-planification/verif_chaine.py` ✅ ; `atelier-cao/verif_chaine.py` : les 4 pages engendrées sont identiques, **1 écart
+déjà présent sur `main`** (l'empreinte de `tp_4e_socle_assemblage.json`, scénario modifié par d3f63d412 ce 21/12 sans
+`--empreintes` — pas de ce lot, repris à part) ; `generer_les_quatre_pages.py` (3e_C9.2) rejoué : aucune différence. **Non exécuté** : `rapport_audit.py --generateurs` en entier (la dérive par copie).
+
+**Touché (n°302)** : `_outils/voix_consignes/poser.py`, `tests_voix_consignes.py` ; ce journal.
+
 ## 2026-12-21 (soir) — Atelier CAO : l'empreinte du scénario du socle remise à jour (Fable, branche `fable/theme-3/atelier-cao-empreinte`)
 
 **Constat** : `atelier-cao/verif_chaine.py` rouge sur `main` — « empreinte déclarée bc20a2242b720a24, mesurée

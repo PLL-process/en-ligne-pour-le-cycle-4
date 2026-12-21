@@ -71,3 +71,10 @@ chaînes, et qu'il y manipule.
 
 Le banc générique du mode mission (`_outils/mode_mission/banc_generique.mjs`) joue aussi ces étapes : il pose les
 bonnes étiquettes dans le schéma, comme un élève qui sait, puis vérifie.
+
+## Au doigt (21/12/2026)
+
+Une case du schéma est dessinée à la taille du mot qu'elle remplace (21 à 32 px de haut). Sur un écran tactile
+(`pointer: coarse`), une zone transparente (`.cac-case::after`) la déborde de ce qui lui manque pour faire 44 px, en hauteur
+comme en largeur : le dessin ne change pas, le doigt touche plus large. Le cadre visible d'une case voisine reste à elle
+(vérifié : le bord de chaque case répond pour sa case). Mesure : `node _outils/audit_design.mjs <page>` (C1).

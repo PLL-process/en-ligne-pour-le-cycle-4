@@ -78,14 +78,14 @@ page : le premier dit « chaque valeur se justifie » (T4, E1), le second est po
   → 44). Sources : `_ressources-communes/`, `_outils/infobulle_competences/`, `_outils/film_2d/`, `chaine_a_completer/`,
   les gabarits. *Hypothèse* : moins de ratés au doigt ; mesure : C1 (1 669 → sous 200), `controle_zoom_espacement.mjs`
   (293 pages à cible < 24 px → 0 pour `fr-rep`). Une PR par composant.
-- [ ] **Chantier D3 — une échelle de tailles et d'espaces** dans `identite-visuelle-commune` : cinq tailles (0,85 / 1 /
+- [x] **Chantier D3 — une échelle de tailles et d'espaces** *(fait le 21/12 au soir : § 5 du skill)* dans `identite-visuelle-commune` : cinq tailles (0,85 / 1 /
   1,15 / 1,35 / 1,6 em) et six espaces (4 / 8 / 12 / 16 / 24 / 32 px), **pour toute page neuve** ; les pages existantes
   ne bougent que quand un lot les reprend (T4 11 → 5, E1 → 0 sur les pages neuves). Une PR de skill ; pas de page.
 - [ ] **Chantier D4 — 16 px au moins sur téléphone pour ce qui se lit** : les textes secondaires à 0,84–0,92 em (notes,
   « comme », « idée », légendes, `.version`) passent à 1 em sur téléphone (`@media (max-width: 480px)`) et gardent leur
   taille au poste. Source : les gabarits et `lisibilite_ecran/`. *Hypothèse* : la n°378 (l'élève qui lit mal) ; mesure :
   T1 (17 → 0).
-- [ ] **Chantier D5 — trois pages** : les `h3` plus gros que les `h2` de `sequence_C1.3-C1.4_SI_gestion_donnees`, Book Train et
+- [x] **Chantier D5 — trois pages** *(fait le 21/12 au soir pour Book Train, le TP algorigrammes et le TP mBot2 — le défaut mesuré était un `h2` plus gros que le `h1` au téléphone ; la page du thème 1, réservée par Codex, reste à faire)* : les `h3` plus gros que les `h2` de `sequence_C1.3-C1.4_SI_gestion_donnees`, Book Train et
   `tp_algorigrammes_domotique` ; Book Train, un paragraphe de 223 caractères sur une ligne ; le TP mBot2, une famille de
   police en trop. Trois PR de thème.
 - [ ] **Chantier D6 — les détails vus sur les témoins** : les titres qui se coupent sur un mot (« sans note ) ») —
@@ -185,3 +185,15 @@ aucune correction.
 | `sequence_3e_C9.2-C8.3_station_alerte_cyclonique` | 3 | 14.88 ⚠ | 76 | 13 ⚠ | 19 / 108 | 14 ⚠ | 2, 6, 7, 10, 11, 14, 22 |
 | `sequence_4e_C9_jardin-programme` | 3 | 14.72 ⚠ | 68 | 13 ⚠ | 40 / 168 | 15 ⚠ | 6, 10, 14, 22 |
 | `sequence_5e_C9.1-C9.3_boite_etiquetee` | 3 | 16 | 83 | 12 ⚠ | 18 / 89 | 14 ⚠ | 6, 10, 14, 22 |
+
+## Suite du 21/12 au soir (« Oui continue » de Pascal)
+
+| Chantier | Ce qui a été fait | Mesure |
+|---|---|---|
+| D5, thème 2 | Book Train et TP algorigrammes : au téléphone le `h1` reste plus gros que le `h2` ; pied de page à 75 caractères ; boutons dans la police de la page | H2 2 → 0 ; pire ligne de Book Train 223 → 139 |
+| D5, thème 3 | TP mBot2 : consignes de 14,5 à 16 px ; une seule pile à chasse fixe ; boutons hérités | T1 14,5 → 16 px ; T5 3 → 2 familles |
+| F5, chaîne à compléter | zone de toucher de 44 px autour des cases, dessin inchangé ; 8 séquences reposées | cibles sous 44 px 114 → 50 sur ces 8 pages, plus aucune case de chaîne |
+| D3 | l'échelle (5 tailles, 6 espaces, 44 px au doigt) écrite dans `identite-visuelle-commune` § 5, pour les pages neuves | — (les pages existantes ne bougent pas pour cela seul) |
+
+Reste : `sequence_C1.3-C1.4_SI_gestion_donnees` (thème 1, réservée par Codex) ; D1 sur les TP à jetons (54 commandes au
+premier écran du TP mBot2) ; T4 et E1 sur les pages existantes, au fil des reprises.

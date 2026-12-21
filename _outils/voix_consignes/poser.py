@@ -52,16 +52,30 @@ def retirer(source):
     return BOUTON_RE.sub("", BLOC_RE.sub("", source))
 
 
+REPERE = "<!--\x00voix-consignes : ici\x00-->"   # tient la place du bloc pendant qu'on repose les boutons
+
+
 def poser(source, page):
+    # 21/12/2026 : une page qui porte déjà le bloc le garde À SA PLACE. Avant, il était retiré puis reposé juste avant
+    # </head> : dès qu'un autre poseur ajoutait son bloc après lui, --verifier disait la page « pas à jour » (54 pages le
+    # 21/12) pour 140 lignes simplement déplacées. Une page neuve le reçoit toujours avant </head>.
+    m = BLOC_RE.search(source)
+    if m:
+        source = source[:m.start()] + REPERE + source[m.end():]
     nu = retirer(source)
-    poses = [(pos, ident) for ident, _t, pos in commun.consignes(nu) if commun.fichiers_audio(page, ident)]
+    poses = [(pos, ident) for ident, _t, pos in commun.consignes(nu.replace(REPERE, "")) if commun.fichiers_audio(page, ident)]
     if not poses:
-        return nu, 0
+        return nu.replace(REPERE, ""), 0
+    if m:   # les positions des consignes sont comptées sans le repère : on les décale s'il est avant elles
+        r = nu.index(REPERE)
+        poses = [(pos + len(REPERE) if pos >= r else pos, ident) for pos, ident in poses]
     sortie = nu
     premier = min(p for p, _ in poses)
     for pos, ident in sorted(poses, reverse=True):
         ajout = bouton(ident) + (LENT if pos == premier else "")
         sortie = sortie[:pos] + ajout + sortie[pos:]
+    if m:
+        return sortie.replace(REPERE, "\n" + bloc(), 1), len(poses)
     i = sortie.lower().rfind("</head>")
     if i < 0:   # les quatre pages engendrées de 3e_C9.2 n'ont pas de </head> : le bloc se pose avant <body> (20/12/2026)
         m = re.search(r"<body\b", sortie, re.I)
