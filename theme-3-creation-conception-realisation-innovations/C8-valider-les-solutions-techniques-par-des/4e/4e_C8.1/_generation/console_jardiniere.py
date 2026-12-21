@@ -291,7 +291,7 @@ def fragment():
 %(svg)s
 <p><b>Q1 — Quelle charge entres-tu dans la simulation, pour UNE console&nbsp;?</b>
 <br>Fais le calcul sur une feuille de brouillon avant de choisir.</p>
-<fieldset class="qcm-groupe" id="a6q1">
+<fieldset class="qcm-groupe" id="a6q1" data-bonne="%(bonne1)s">
   <legend>Q1 — Quelle charge entres-tu dans la simulation, pour UNE console, dans le cas le plus lourd ?</legend>
 %(q1)s
 </fieldset>
@@ -318,19 +318,19 @@ def fragment():
 </div>
 
 <p><b>Q2 — Règle la simulation sur la console du club</b> (PLA imprimé en 3D, %(e0)d mm, %(L)d mm, et ta charge de Q1), lance-la. Que lis-tu&nbsp;?</p>
-<fieldset class="qcm-groupe" id="a6q2">
+<fieldset class="qcm-groupe" id="a6q2" data-bonne="%(bonne2)s">
   <legend>Q2 — Que dit la simulation pour la console du club ?</legend>
 %(q2)s
 </fieldset>
 
 <p><b>Q3 — Le club garde le PLA. Change UN SEUL réglage&nbsp;: l'épaisseur.</b>
 <br>Essaie au moins trois épaisseurs, puis réponds&nbsp;: quelle est la plus petite épaisseur qui respecte le cahier des charges&nbsp;?</p>
-<fieldset class="qcm-groupe" id="a6q3">
+<fieldset class="qcm-groupe" id="a6q3" data-bonne="%(bonne3)s">
   <legend>Q3 — Quelle est la plus petite épaisseur de PLA qui respecte le cahier des charges ?</legend>
 %(q3)s
 </fieldset>
 
-<fieldset class="qcm-groupe" id="a6q4">
+<fieldset class="qcm-groupe" id="a6q4" data-bonne="%(bonne4)s">
   <legend>Q4 — Pourquoi ne change-t-on qu'un seul réglage à la fois ?</legend>
 %(q4)s
 </fieldset>
@@ -447,6 +447,7 @@ def fragment():
         "k12": fr(pla12["k"], 2), "k15": fr(pla15["k"], 2), "tab_mat": tableau_materiaux(),
         "mats": json.dumps(mats, ensure_ascii=False), "b": repr(LARGEUR), "g": repr(G), "coef": COEF_EXIGE,
         "bonnes": js_bonnes,
+        **{"bonne%d" % i: html.escape(html.unescape(bonnes["Q%d" % i]), quote=True) for i in range(1, 5)},
     }
 
 
@@ -575,8 +576,8 @@ def fragment_protocole():
            "a7q5": "Q5 — De combien la console doit-elle descendre à %s kg ?" % kg(CHARGE_ESSAI),
            "a7q6": "Q6 — Quel critère, écrit avant l'essai, permet de décider sans discussion ?",
            "a7q7": "Q7 — Combien de consoles faut-il essayer ?"}
-    groupes = {k: '<fieldset class="qcm-groupe" id="%s">\n  <legend>%s</legend>\n%s\n</fieldset>'
-               % (k, LEG[k], options_radio(k, Q[k], B[k])) for k in Q}
+    groupes = {k: '<fieldset class="qcm-groupe" id="%s" data-bonne="%s">\n  <legend>%s</legend>\n%s\n</fieldset>'
+               % (k, html.escape(html.unescape(B[k]), quote=True), LEG[k], options_radio(k, Q[k], B[k])) for k in Q}
     js_bonnes = json.dumps({k: html.unescape(v) for k, v in B.items()}, ensure_ascii=False)
     d = {"e": e, "L": LONGUEUR, "kg_s": kg(CHARGE), "kg_e": kg(CHARGE_ESSAI), "kg_t": kg(TERRE + NEIGE),
          "sac": kg(SAC), "p1": kg(PALIERS[0]), "p2": kg(PALIERS[1]), "p3": kg(PALIERS[2]),
