@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 06 h 57) | Station cyclonique : lecture au pied de la question et rappel intégral | dot/theme-3/station-rappel-algorigramme | 3e_C9.2 : activité 2, page 1 générée, tests ; journal | en cours |
 | Audit premium (05/12 15 h 39) | n°378 à 381 : socle, palette, voix câblée, replis mécaniques ; n°383 automatisée | #1116, #1117, #1120, #1123, #1124 ✔ | plus rien (les 60 séquences sont libres pour les vagues : `docs/chantiers/VAGUES_CLE_378.md`) | fini (05/12 16 h 50) |
 | Leçons du 05/12 (autre session) | n°382 (outil Windows), conflits des fichiers communs, skill `labo-simulab` | `fable/lecons-du-5-12` (#1115 ✔ fusionnée) | n°382 | fini (#1115) |
 | Coordination des sessions (autre session, 05/12 ≈ 16 h) | Règle d'or n°383, `qui_touche_quoi.py`, `CLAUDE.md` | `fable/coordination-sessions` | n°383 | fini (#1121 ✔ ; automatisée par #1123) |
