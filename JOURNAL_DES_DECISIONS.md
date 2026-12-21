@@ -46869,7 +46869,7 @@ jour »** (40 dossiers des trois thèmes). Aucune n'avait un lecteur périmé : 
 films, chaîne…) passait pour périmée — 140 lignes déplacées par page, déjà signalé le 19/12 pour 3 pages. Un contrôle
 rouge en permanence ne dit plus rien le jour où un lecteur est vraiment périmé.
 
-**Décidé** : corriger le poseur, pas reposer 54 pages (dont 20 du thème 1, réservé par Codex) — elles seraient redevenues
+**Décidé** : corriger le poseur, pas reposer 54 pages (dont 28 du thème 1, réservé par Codex) — elles seraient redevenues
 « pas à jour » au prochain bloc posé.
 
 **Fait** : `_outils/voix_consignes/poser.py` — une page qui porte déjà le bloc le garde **à sa place** (repère interne le
@@ -46883,7 +46883,8 @@ poseur, verts avec le nouveau.
 pages (déplacements seulement). Tout rétabli par `git checkout` avant de toucher à quoi que ce soit.
 
 **Exécuté** : `tests_voix_consignes.py` 12/12 ; `poser.py --verifier` ; `controle_voix_consignes.py` (585/585) ;
-`atelier-cao/verif_chaine.py` et `atelier-planification/verif_chaine.py` ; `generer_les_quatre_pages.py` (3e_C9.2) rejoué :
-aucune différence. **Non exécuté** : `rapport_audit.py --generateurs` en entier (la dérive par copie).
+`atelier-planification/verif_chaine.py` ✅ ; `atelier-cao/verif_chaine.py` : les 4 pages engendrées sont identiques, **1 écart
+déjà présent sur `main`** (l'empreinte de `tp_4e_socle_assemblage.json`, scénario modifié par d3f63d412 ce 21/12 sans
+`--empreintes` — pas de ce lot, repris à part) ; `generer_les_quatre_pages.py` (3e_C9.2) rejoué : aucune différence. **Non exécuté** : `rapport_audit.py --generateurs` en entier (la dérive par copie).
 
 **Touché (n°302)** : `_outils/voix_consignes/poser.py`, `tests_voix_consignes.py` ; ce journal.
