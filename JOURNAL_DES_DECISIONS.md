@@ -46654,3 +46654,11 @@ visibles, le premier avant sa liste) ; `qui_touche_quoi.py` et `chantiers_en_cou
 - **Passation Claude/Fable.** Activation explicite par exercice, mêmes sources `donnees_cas_utilisation.py`, `moteur.py` et `reserve_choix`. La liste des rappels éligibles prépare des PR séparées par thème ; aucun changement diffus de gabarit. Mesures, réponses longues, conception seule et exercices déjà plus riches hors conversion.
 
 **Contrôles.** Comparaison des champs et corrections pour chaque fichier ; Chromium hors ligne à 390 px en tactile émulé et à 1 280 px au clavier : cibles, placements, familles, changements de réponse, absence de débordement et d’erreur JS. Le papier conserve ses exclusions existantes ; les séquences n’impriment pas de force les rappels facultatifs.
+
+## 2026-12-21 — Étiquettes : compléter les derniers diagrammes guidés recensés, sans toucher aux productions libres
+
+Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce lot thème 1** termine les familles repérées : bêtes à cornes (mots de référence et deux cases du lampadaire), cartes mentales du projet et de l’arrosage, schéma des exigences, CdC guidés du jardin et tableaux des exigences/critères. 33 emplacements pédagogiques sur 19 pages physiques (ateliers, cahiers et incrustations, donc des reproductions d’un même exercice). Les réponses existantes restent la seule source ; le but du lampadaire et les exigences à rédiger restent ouverts. Les figures reçoivent des cibles SVG à la place des cases, sans changer les liens ni l’échelle. Le générateur garde les activations par exercice et le mécanisme opt-in du rappel de la station pour le lot C9.
+
+**Passation Claude/Fable.** Thème 1 première extension #1401 ; thème 2 #1402 (deux CdC du jardin) ; thème 3 #1403 (dix rappels C7/C8). Le lot de la station C9 est séparé. Ne pas traiter les schémas donnés à lire, l’épreuve écrite, la construction autonome, les protocoles, mesures et conclusions libres comme des associations.
+
+**Preuves.** 458 contrôles Chromium hors réseau à 390 px en tactile émulé et à 1 280 px au clavier sur 33 occurrences ; contrôle des cibles et du non-chevauchement, choix répercuté dans le formulaire d’origine et réponses ouvertes toujours disponibles. Signatures des champs et corrections comparées. Pas de test sur tablette physique.

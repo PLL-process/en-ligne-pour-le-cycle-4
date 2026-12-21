@@ -14,6 +14,7 @@ Le verbe change d'un niveau à l'autre, pas la notion :
       d'après ce que dit le client, puis ARBITRER.
 """
 import figures
+from cadres_etiquettes import ajouter_cadres_etiquettes
 
 SLUG = "exigences-sysml"
 COURT = "ex"
@@ -141,6 +142,7 @@ EX_SUIVI = figures.exigences(
     DESC_SUIVI + "En bas, deux blocs encore vides, le bloc A à gauche et le bloc B à droite ; leur Id est un point "
     "d'interrogation. Aucun trait ne les relie encore aux exigences-mères. Tes choix s'écrivent dans leur nom et leur texte.",
     largeur=820, hauteur=372)
+EX_SUIVI = ajouter_cadres_etiquettes(EX_SUIVI, 'ex_4e_e2')
 
 EX_SUIVI_C = figures.exigences(
     "ex-suivi-c", _blocs_suivi(True),
@@ -387,7 +389,7 @@ E2 = dict(
               "des textes proposés n'a sa place dans aucun bloc.</p>"),
     critere="six réponses justes&nbsp;; chaque texte choisi contient un nombre et son unité, et tu sais dire pourquoi la "
             "carte Wi-Fi n'est pas une exigence.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + EX_SUIVI +
+    widgets=[dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + EX_SUIVI +
                   '<figcaption>Deux exigences-mères, deux blocs à remplir. Tes choix s\'écrivent dans les blocs A et B.</figcaption></figure>',
                   slots=[dict(name="anom", cible="ex-a-nom", legende="Bloc A — son <b>nom</b> (première ligne du tableau)",
                               options=NOMS_E2, bonnes=["Compte rendu"],
