@@ -274,7 +274,7 @@ E1 = dict(
                           "Le technicien est une personne ; il vient vérifier et réparer les bornes : c'est un but."),
                          ("Le vélo", "objet", "Le vélo est ce que la station prête : demande-t-il quelque chose à la station ?"),
                          ("L'itinéraire affiché sur l'écran", "donnee", "L'itinéraire se lit, il ne se touche pas : qu'est-ce que c'est ?")]),
-             dict(type="slots", intro='<figure class="figure schema-vivant">' + FIG_STATION +
+             dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + FIG_STATION +
                   "<figcaption>Le diagramme de cas d'utilisation de la station. Tes choix s'écrivent sous les trois bonshommes "
                   "vides (…).</figcaption></figure>",
                   slots=[dict(name="a1", cible="cu-a1",
@@ -569,7 +569,7 @@ E4 = dict(
               "s'écrivent dans le schéma. Deux mots de la banque sont des <b>intrus</b>&nbsp;:<br>"
               "② <b>Dis pourquoi</b>.</p>"),
     critere="les trois cases justes, et la bonne raison pour l'écran tactile et le vélo.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + FIG_BORNE +
+    widgets=[dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + FIG_BORNE +
                   "<figcaption>Le diagramme de cas d'utilisation de la borne. Tes choix s'écrivent dans les deux ellipses en "
                   "pointillés et sous le bonhomme de droite.</figcaption></figure>",
                   slots=[dict(name="c1", cible="cu-c1", legende="L'ellipse vide du haut — reliée seulement à l'usager",
@@ -869,7 +869,7 @@ E7 = dict(
               "③ <b>Dis</b> où va le vent.</p>"),
     critere="les cinq cases justes, une justification qui dit « autre système », « en dehors » et ce qu'il envoie, et la bonne "
             "place pour le vent.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + FIG_CYCLONE +
+    widgets=[dict(type="slots", sac=True, sac_propres=True, intro='<figure class="figure schema-vivant">' + FIG_CYCLONE +
                   "<figcaption>Le diagramme de cas d'utilisation de la station, à construire. Tes choix s'écrivent dans les "
                   "ellipses en pointillés et sous les bonshommes vides (…).</figcaption></figure>",
                   slots=[dict(name="a5", cible="cu-a5", legende="Le bonhomme du haut, à gauche — relié à l'ellipse vide du haut",

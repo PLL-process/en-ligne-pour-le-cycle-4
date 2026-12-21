@@ -124,8 +124,9 @@
       const r=document.getElementById(id);
       if (r?.classList.contains('bac')) activer(r,'.bac-ctrl select',r.querySelector('.bac-dessin'),'Étiquettes de la bête à cornes',false);
     }
-    const r=document.getElementById('rc_exigences_4e');
-    if(r) activer(r,'table.cdcf .case-menu select',r.querySelector('.tableau-menus > .defile'),'Étiquettes du cahier des charges',true);
+    for (const r of document.querySelectorAll('[data-reserve-cdc]')) {
+      activer(r,'table.cdcf .case-menu select',r.querySelector('.tableau-menus > .defile'),'Étiquettes du cahier des charges',true);
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',lancer,{once:true}); else lancer();
 })();
