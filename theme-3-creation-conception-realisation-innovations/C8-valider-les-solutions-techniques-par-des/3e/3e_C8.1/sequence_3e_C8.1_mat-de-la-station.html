@@ -2369,9 +2369,37 @@ qu'à la question que tu lui as posée.</p>
 
 </details><!-- /rappel-ouverture -->
 
-<!-- Un outil n'est pas du décor (n°311) : le simulateur sert aux activités 1 à 4, donc aux trois séances. Il quitte
-     l'activité 1. Sans JavaScript, il reste ici, au-dessus des séances ; avec, le script des onglets le place dans la
-     séance ouverte, juste après son en-tête. -->
+
+<nav class="seance-tabs" id="seances" role="tablist" aria-label="Séances de la séquence">
+  <button class="seance-tab active" id="tab-s1" data-panel="s1" role="tab" aria-controls="s1" aria-selected="true" type="button">Séance 1<br><small>Vérifier l'instrument</small></button>
+  <button class="seance-tab" id="tab-s2" data-panel="s2" role="tab" aria-controls="s2" aria-selected="false" type="button">Séance 2<br><small>Un réglage à la fois</small></button>
+  <button class="seance-tab" id="tab-s3" data-panel="s3" role="tab" aria-controls="s3" aria-selected="false" type="button">Séance 3<br><small>Décider, refaire, conclure</small></button>
+</nav>
+
+<div id="tachesBandeau" aria-live="polite" aria-atomic="true">
+  <span class="tb-titre">📋 Où j'en suis <span class="tb-compte"></span></span>
+  <ul>
+    <li data-tache="1"><span class="tb-etat">○</span> Vérifier l'activité 1</li>
+    <li data-tache="2"><span class="tb-etat">○</span> Vérifier l'activité 2</li>
+    <li data-tache="3"><span class="tb-etat">○</span> Vérifier l'activité 3</li>
+    <li data-tache="4"><span class="tb-etat">○</span> Vérifier l'activité 4</li>
+    <li data-tache="6"><span class="tb-etat">○</span> Vérifier l'activité 5</li>
+    <li data-tache="5"><span class="tb-etat">○</span> Vérifier le réinvestissement</li>
+  </ul>
+</div>
+<!-- ══════════════════ SÉANCE 1 ══════════════════ -->
+<div class="seance-panel active" id="s1" role="tabpanel" aria-labelledby="tab-s1">
+<section class="card seance-tete">
+<h2>🧭 Séance 1 — Vérifier l'instrument avant de s'en servir</h2>
+<p class="question-directrice">Question directrice : réglée comme le banc, la simulation retrouve-t-elle son verdict — et peut-on alors lui faire confiance ?</p>
+<p style="font-size:.92em;color:var(--sub)">Au programme : l'ouverture, puis refaire dire au calcul ce que le banc a dit (activité 1, environ 25 min). Avec l'ouverture, la séance tient dans 55 min.</p>
+</section>
+
+<section class="card" id="act1">
+  <h2>🖐️ Activité 1 — Refaire dire au calcul ce que le banc a dit <span class="chrono">⏱ ~25 min</span></h2>
+  <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, production attendue, ressources</summary><p><b>Objectif :</b> vérifier que la simulation est digne de confiance. <b>Production :</b>
+  deux réponses justes. <b>Ressources :</b> le simulateur ci-dessous et tes relevés de 3e_C8.2.</p></details>
+
 <section class="simu-carte" id="simuCard" aria-label="Le simulateur du mât">
 <div class="simu">
   <h4 aria-level="3">🖥️ Le simulateur — c'est toi qui le règles</h4>
@@ -2424,35 +2452,6 @@ qu'à la question que tu lui as posée.</p>
 </div>
 </section>
 
-<nav class="seance-tabs" id="seances" role="tablist" aria-label="Séances de la séquence">
-  <button class="seance-tab active" id="tab-s1" data-panel="s1" role="tab" aria-controls="s1" aria-selected="true" type="button">Séance 1<br><small>Vérifier l'instrument</small></button>
-  <button class="seance-tab" id="tab-s2" data-panel="s2" role="tab" aria-controls="s2" aria-selected="false" type="button">Séance 2<br><small>Un réglage à la fois</small></button>
-  <button class="seance-tab" id="tab-s3" data-panel="s3" role="tab" aria-controls="s3" aria-selected="false" type="button">Séance 3<br><small>Décider, refaire, conclure</small></button>
-</nav>
-
-<div id="tachesBandeau" aria-live="polite" aria-atomic="true">
-  <span class="tb-titre">📋 Où j'en suis <span class="tb-compte"></span></span>
-  <ul>
-    <li data-tache="1"><span class="tb-etat">○</span> Vérifier l'activité 1</li>
-    <li data-tache="2"><span class="tb-etat">○</span> Vérifier l'activité 2</li>
-    <li data-tache="3"><span class="tb-etat">○</span> Vérifier l'activité 3</li>
-    <li data-tache="4"><span class="tb-etat">○</span> Vérifier l'activité 4</li>
-    <li data-tache="6"><span class="tb-etat">○</span> Vérifier l'activité 5</li>
-    <li data-tache="5"><span class="tb-etat">○</span> Vérifier le réinvestissement</li>
-  </ul>
-</div>
-<!-- ══════════════════ SÉANCE 1 ══════════════════ -->
-<div class="seance-panel active" id="s1" role="tabpanel" aria-labelledby="tab-s1">
-<section class="card seance-tete">
-<h2>🧭 Séance 1 — Vérifier l'instrument avant de s'en servir</h2>
-<p class="question-directrice">Question directrice : réglée comme le banc, la simulation retrouve-t-elle son verdict — et peut-on alors lui faire confiance ?</p>
-<p style="font-size:.92em;color:var(--sub)">Au programme : l'ouverture, puis refaire dire au calcul ce que le banc a dit (activité 1, environ 25 min). Avec l'ouverture, la séance tient dans 55 min.</p>
-</section>
-
-<section class="card" id="act1">
-  <h2>🖐️ Activité 1 — Refaire dire au calcul ce que le banc a dit <span class="chrono">⏱ ~25 min</span></h2>
-  <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, production attendue, ressources</summary><p><b>Objectif :</b> vérifier que la simulation est digne de confiance. <b>Production :</b>
-  deux réponses justes. <b>Ressource :</b> le simulateur, <a class="lien-outil" href="#simuCard">plus haut</a>, et tes relevés de 3e_C8.2.</p></details>
   
 
   <div class="exo">
@@ -3338,10 +3337,13 @@ document.addEventListener("input", () => {
 /* ══ Séances à onglets (squelette n°306) — vague du 04/11/2026, sur le modèle du pilote 4e_C8.1 ══
    L'onglet en cours est mémorisé avec le travail (o.onglet), à part des verrous (__exp). */
 /* Un outil n'est pas du décor (n°311) : l'outil sert à plusieurs séances. C'est un seul nœud ; il suit la séance ouverte,
-   juste après son en-tête (question directrice et programme). Le déplacer garde son état (réglages, résultats). Sans
-   JavaScript, il reste à sa place, au-dessus des séances affichées à la suite. */
+   près de la consigne en activité 1, après l’en-tête ailleurs. Déplacer le nœud garde réglages et résultats. */
 function placerOutil(id){
   const outil = $("simuCard"), pan = $(id); if(!outil || !pan) return;
+  if(id === "s1"){
+    const exo = pan.querySelector("#act1 > .exo");
+    if(exo){ if(exo.previousElementSibling !== outil) exo.before(outil); return; }
+  }
   const tete = pan.querySelector(".seance-tete, .seance-entete");
   if(tete){ if(tete.nextElementSibling !== outil) tete.after(outil); }
   else if(pan.firstElementChild !== outil) pan.prepend(outil);

@@ -2665,7 +2665,8 @@ body.ms details.epingle{display:none!important}
   <strong>Casse au moins deux éprouvettes de matériaux différents</strong> avant de continuer&nbsp;: <br>par exemple le bois (pin), puis l'aluminium.</p>
   <p class="note"><b>Sécurité.</b> Le banc de cette page est un <b>simulateur</b>&nbsp;: rien n'y est suspendu pour de vrai. <br><b>Aucune manipulation électrique dans cette séquence&nbsp;: ni très basse tension, ni secteur.</b><br>Si ton professeur monte un banc réel, la charge se pose et se retire <b>à l'arrêt</b>, personne ne reste sous la masse, et c'est lui qui l'installe.</p>
 
-  <div class="banc">
+  <span id="retour-banc-patere" hidden></span>
+  <div class="banc" id="banc-patere-unique">
     <div>
       <svg viewBox="0 0 200 260" role="img" aria-labelledby="bancTitre bancDesc">
         <title id="bancTitre">Banc d'essai de traction</title>
@@ -2717,12 +2718,14 @@ body.ms details.epingle{display:none!important}
     <h4 aria-level="3">Après avoir cassé deux éprouvettes</h4>
     <fieldset class="qcm-groupe" id="a0q1" data-melange="1">
   <legend>À charge égale, que font deux matériaux différents ?</legend>
+  <div class="ressource-patere" data-emplacement-ressource="a0q1" data-cas="dans-la-question"><button type="button" class="btn" aria-controls="banc-patere-unique" data-placer-ressource>Afficher le banc ici</button></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__3" value="ne cassent jamais" data-pourquoi="Toutes les éprouvettes ont fini par casser : relis tes deux essais."><label for="a0q1__3">ne cassent jamais</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__1" value="cassent toujours au même moment" data-pourquoi="Relis tes deux relevés : la charge de rupture change d'un matériau à l'autre."><label for="a0q1__1">cassent toujours au même moment</label></div>
   <div class="qcm-option"><input type="radio" name="a0q1" id="a0q1__2" value="ne cassent pas au même moment"><label for="a0q1__2">ne cassent pas au même moment</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="a0q2" data-melange="1">
   <legend>Que mesure le banc ?</legend>
+  <div class="ressource-patere" data-emplacement-ressource="a0q2" data-cas="dans-la-question"><button type="button" class="btn" aria-controls="banc-patere-unique" data-placer-ressource>Afficher le banc ici</button></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__1" value="la couleur que prend le matériau quand on l&#x27;étire jusqu&#x27;au bout" data-pourquoi="Le banc ne regarde pas la couleur : il lit une charge, en kilogrammes. Cherche ce que lit le banc et en quelle unité."><label for="a0q2__1">la couleur que prend le matériau quand on l'étire jusqu'au bout</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__2" value="la charge à partir de laquelle l&#x27;éprouvette casse"><label for="a0q2__2">la charge à partir de laquelle l'éprouvette casse</label></div>
   <div class="qcm-option"><input type="radio" name="a0q2" id="a0q2__4" value="le poids de l&#x27;éprouvette, pesée avant et après l&#x27;essai" data-pourquoi="Le banc ne pèse pas l'éprouvette : il note la charge qu'elle supporte. Cherche ce que lit le banc, la masse de la pièce ou la charge."><label for="a0q2__4">le poids de l'éprouvette, pesée avant et après l'essai</label></div>
@@ -2815,8 +2818,9 @@ body.ms details.epingle{display:none!important}
   <h2>🧪 Activité 2 — Mettre en œuvre : les cinq relevés ⏱ ~25 min</h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> appliquer le protocole aux cinq matériaux et relever. <b>Compétence :</b>
   5e_C8.2. <b>Production attendue :</b> 5 charges de rupture relevées au banc.</p></details>
-  <p>Remonte au banc de l'activité 0. Pour chaque matériau : éprouvette neuve (↺), charge par
+  <p>Ouvre le banc juste ici. Pour chaque matériau : éprouvette neuve (↺), charge par
   paliers, et note la valeur <b>au moment de la rupture</b>.</p>
+  <div class="ressource-patere" data-emplacement-ressource="rp-act1" data-cas="dans-la-question"><button type="button" class="btn" aria-controls="banc-patere-unique" data-placer-ressource>Afficher le banc ici</button></div>
 
   <table class="releve">
     <tr><th>Matériau</th><th>Charge de rupture relevée (kg)</th></tr>
@@ -3897,5 +3901,75 @@ document.querySelectorAll("[data-reprise-verif]").forEach(function(btn){ btn.add
 })();
 </script>
 <!-- hors-ligne v1 : fin -->
+
+<style>
+.ressource-patere { min-width:0; margin:.6rem 0; }
+.ressource-patere > button { min-height:44px; margin:.3rem 0; white-space:normal; }
+.ressource-patere > button[hidden] { display:none !important; }
+.ressource-patere > .simu-carte, .ressource-patere > .banc { max-width:100%; min-width:0; }
+.ressource-patere > .simu-carte.ms-cache, .ressource-patere > .banc.ms-cache { display:block !important; }
+.ressource-patere > .banc.ms-cache { display:grid !important; }
+@media print { .ressource-patere { display:none !important; } }
+</style>
+<script>
+(() => {
+  // Un seul outil : déplacer le nœud conserve ses contrôles, ses événements et ses essais.
+  const outil = document.getElementById("banc-patere-unique");
+  const emplacements = [...document.querySelectorAll('[data-emplacement-ressource]')];
+  if (!outil || !emplacements.length) return;
+  const origine = document.getElementById('retour-banc-patere');
+  const actif = e => Boolean(e && e.getClientRects().length);
+  let choix = "", enMission = false;
+  function dans(slot, focus = false) {
+    if (slot) {
+      if (outil.parentNode !== slot) slot.append(outil);
+    } else {
+      if (origine.nextElementSibling !== outil) origine.after(outil);
+    }
+    emplacements.forEach(e => {
+      const bouton = e.querySelector('[data-placer-ressource]');
+      if (bouton.hidden !== (e === slot)) bouton.hidden = e === slot;
+    });
+    if (focus) outil.querySelector('select, button')?.focus({preventScroll:true});
+  }
+  function cibleLien() {
+    try {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id === 'rel0' || id === 'rel1' || id === 'rel2' || id === 'rel3' || id === 'rel4') return 'rp-act1';
+      return id;
+    } catch (_) { return ''; }
+  }
+  function synchroniser() {
+    const mission = document.body.classList.contains('ms');
+    if (mission) {
+      const slot = emplacements.find(actif);
+      if (slot) dans(slot);
+      else if (emplacements.includes(outil.parentNode)) dans(null);
+    } else {
+      const slot = emplacements.find(e => e.dataset.emplacementRessource === choix && actif(e));
+      if (slot) dans(slot);
+      else if (enMission || emplacements.includes(outil.parentNode)) dans(null);
+    }
+    enMission = mission;
+  }
+  document.addEventListener('click', e => {
+    const bouton = e.target.closest?.('[data-placer-ressource]');
+    if (!bouton) return;
+    const slot = bouton.closest('[data-emplacement-ressource]');
+    choix = slot.dataset.emplacementRessource;
+    dans(slot, true);
+  });
+  const lien = () => {
+    const id = cibleLien();
+    if (emplacements.some(e => e.dataset.emplacementRessource === id)) choix = id;
+    requestAnimationFrame(synchroniser);
+  };
+  window.addEventListener('hashchange', lien);
+  const suivre = new MutationObserver(synchroniser);
+  suivre.observe(document.body, {attributes:true, attributeFilter:['class']});
+  document.querySelectorAll('.seance-panel').forEach(p => suivre.observe(p, {attributes:true, subtree:true, attributeFilter:['class']}));
+  lien();
+})();
+</script>
 </body>
 </html>

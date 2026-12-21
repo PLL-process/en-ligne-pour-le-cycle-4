@@ -192,6 +192,13 @@ a.lien-outil,a.lien-outil:visited{color:var(--hl)}   /* règle d'or n°303 : un 
    dans la séance ouverte, juste sous son en-tête. Hors d'une carte, il garde la largeur des cartes et leur filet mobile. */
 .outil-commun{max-width:940px;margin:0 auto 18px}
 @media(max-width:680px){.outil-commun table{display:block;overflow-x:auto;max-width:100%}}
+.outil-pied-seance{margin:12px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px}
+.outil-pied{margin:4px 0}
+.outil-pied summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--hl)}
+.outil-pied .outil-commun{margin-bottom:0}
+.outil-pied-releve{margin:0;color:var(--sub);font-size:.92em;overflow-wrap:anywhere}
+@media print{.outil-pied-releve,.outil-pied>summary{display:none!important}}
+
 /* iPhone, iPad : un champ écrit en moins de 16 px fait zoomer la page dès qu'on le touche, et elle ne dézoome pas
    (06/11/2026). Sur un écran tactile, chaque champ passe donc à 16 px ; à la souris, rien ne change. */
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
@@ -3017,8 +3024,7 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
 <p style="font-size:.92em;color:var(--sub)">Au programme&nbsp;: <br>① quatre fonctions, pas cinq (activité 0, environ 15 min)&nbsp;; <br>② monter le prototype sur l'établi (activité 1, environ 25 min). <br>Avec l'ouverture, la séance tient dans 55 min.</p>
 </section>
 
-<!-- Un outil n'est pas du décor (n°311) : l'établi sert aux deux séances (activités 1 et 2, le Bonus). Un seul nœud :
-     le script le range dans la séance ouverte, juste sous son en-tête. -->
+<!-- Un seul nœud d’expérimentation : le script le replace à la question utile sans recréer son état. -->
 <section class="outil-commun" id="outilEtabli" aria-label="L'établi Grove">
 <div id="etabli">
   <div class="etabli">
@@ -3137,7 +3143,7 @@ SINON
 
 <section class="card" id="act1">
   <h2>🔧 Activité 1 — Monter le prototype ⏱ ~25 min</h2>
-  <p>L'établi est plus haut, en tête de la séance (<a class="lien-outil" href="#etabli">↑ remonte à l'établi</a>). <br>Choisis un port pour chacun des cinq constituants, puis
+  <p>Utilise l’établi Grove placé ici. <br>Choisis un port pour chacun des cinq constituants, puis
   clique sur <b>⚡ Tester le prototype</b>. <br>Lis le programme sous le tableau : il te dit
   exactement où il va chercher la mesure et où il envoie l'ordre.</p>
   <p style="color:var(--sub);font-size:.92em">Si l'établi refuse, il te dit pourquoi. Ce n'est
@@ -3215,7 +3221,7 @@ SINON
   « — non monté — », re-teste, lis ce que l'établi répond, puis remonte-le et recommence avec
   le suivant.</p>
   <p style="color:var(--sub);font-size:.92em">Ce n'est pas du gâchis : on ne comprend à quoi
-  sert une fonction qu'en regardant ce qui se passe quand elle manque.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'établi</a> : c'est le même, et il a gardé ton montage.</p>
+  sert une fonction qu'en regardant ce qui se passe quand elle manque.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a class="lien-outil" data-outil-ici href="#etabli">Retrouve l’établi dans cette activité</a> : il conserve ton montage.</p>
 
   <div class="exo">
 
@@ -3438,6 +3444,7 @@ SINON
 <section class="card bonus">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Le défi du Bonus : la panne qui ne se voit pas — ouvre-le quand tu as fini</summary>
+  <p><a class="lien-outil" data-outil-ici href="#etabli">Ouvre ici l’établi Grove</a>.</p>
   <p>Sur l'établi, monte <b>volontairement</b> le capteur sur A1 au lieu de A0, tout le reste
   étant juste, et teste. Puis note la phrase exacte que l'établi te répond.</p>
   <p>Cette panne-là est la plus traître de toutes : rien ne chauffe, rien ne fume, aucune
@@ -3735,14 +3742,79 @@ document.addEventListener("input", () => {
   const h = $("hyp"), r = $("rappelHyp");
   if(h && r) r.textContent = h.value.trim() || "—";
 });
-/* Un outil n'est pas du décor (n°311) : l'établi sert à plusieurs séances. Un seul nœud dans la page, rangé dans la
-   séance ouverte, juste sous son en-tête (question directrice et programme) ; sans JavaScript, il reste à sa place de la séance 1. */
+/* Ressource au pied de la question : le même outil suit les activités qui l'emploient.
+   On déplace le nœud, jamais les commandes ni leur état : le verrou relit toujours le vrai essai. */
 const OUTIL = $("outilEtabli"), SEANCES_OUTIL = ["s1", "s2"];
-function placerOutil(id){
-  if(!OUTIL || !SEANCES_OUTIL.includes(id)) return;
-  const tete = $(id) && $(id).querySelector(".seance-tete");
-  if(tete && tete.nextElementSibling !== OUTIL) tete.insertAdjacentElement("afterend", OUTIL);
+const PIED_OUTIL = document.createElement("div");
+PIED_OUTIL.className = "outil-pied-seance";
+const VOLET_OUTIL = document.createElement("details");
+VOLET_OUTIL.className = "outil-pied";
+VOLET_OUTIL.open = true;
+const TITRE_OUTIL = document.createElement("summary");
+TITRE_OUTIL.textContent = "Établi Grove — afficher ou masquer l’outil d’essai";
+const RELEVE_OUTIL = document.createElement("p");
+RELEVE_OUTIL.className = "outil-pied-releve";
+RELEVE_OUTIL.setAttribute("role", "status");
+OUTIL.after(PIED_OUTIL);
+VOLET_OUTIL.append(TITRE_OUTIL, OUTIL);
+PIED_OUTIL.append(RELEVE_OUTIL, VOLET_OUTIL);
+const ZONES_OUTIL = "#act1, #act2, .bonus-replie";
+function releverEssaiOutil(){
+  const v = $("verdict");
+  const t = v && v.lastElementChild ? v.lastElementChild.textContent.trim() : "";
+  const msg = t ? "Dernier état de l’essai : " + t : "Aucun résultat d’essai à relire.";
+  if(RELEVE_OUTIL.textContent !== msg) RELEVE_OUTIL.textContent = msg;
 }
+function monterOutil(zone, mission){
+  const question = mission && [...zone.querySelectorAll(".exo fieldset.qcm-groupe")]
+    .find(q => q.getClientRects().length);
+  if(question){
+    if(question.nextElementSibling !== PIED_OUTIL) question.after(PIED_OUTIL);
+  } else {
+    const repere = zone.querySelector(".exo") || zone.querySelector("textarea");
+    if(repere && repere.previousElementSibling !== PIED_OUTIL) repere.before(PIED_OUTIL);
+    else if(!repere && zone.lastElementChild !== PIED_OUTIL) zone.append(PIED_OUTIL);
+  }
+  PIED_OUTIL.hidden = false;
+  PIED_OUTIL.classList.remove("ms-cache");
+}
+function placerOutil(id){
+  if(!SEANCES_OUTIL.includes(id)) return;
+  monterOutil($(id === "s1" ? "act1" : "act2"), false);
+}
+function suivreOutilMission(){
+  const panneau = document.querySelector(".seance-panel.active");
+  if(!panneau) return;
+  if(!document.body.classList.contains("ms")){
+    if(PIED_OUTIL.hidden || !panneau.contains(PIED_OUTIL)) placerOutil(panneau.id);
+    return;
+  }
+  const zone = [...panneau.querySelectorAll(ZONES_OUTIL)].find(z => z.getClientRects().length);
+  if(zone) monterOutil(zone, true);
+  else PIED_OUTIL.hidden = true;
+}
+function brancherSuiviOutil(){
+  const suivi = new MutationObserver(suivreOutilMission);
+  suivi.observe(document.body, {attributes:true, attributeFilter:["class"]});
+  document.querySelectorAll(".seance-panel, " + ZONES_OUTIL).forEach(n => suivi.observe(n, {attributes:true, attributeFilter:["class","hidden"]}));
+  const titreMission = $("msOu");
+  if(titreMission) suivi.observe(titreMission, {childList:true, characterData:true, subtree:true});
+  new MutationObserver(releverEssaiOutil).observe($("verdict"), {childList:true, subtree:true, characterData:true});
+  document.querySelectorAll("[data-outil-ici]").forEach(a => a.addEventListener("click", ev => {
+    const zone = a.closest(ZONES_OUTIL);
+    if(!zone) return;
+    ev.preventDefault(); ev.stopPropagation();
+    monterOutil(zone, document.body.classList.contains("ms"));
+    VOLET_OUTIL.open = true;
+    TITRE_OUTIL.focus();
+    PIED_OUTIL.scrollIntoView({block:"start"});
+  }));
+  releverEssaiOutil();
+  suivreOutilMission();
+}
+placerOutil(document.querySelector(".seance-panel.active")?.id || "s1");
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancherSuiviOutil);
+else brancherSuiviOutil();
 /* ══ Séances à onglets (squelette n°306) — vague du 04/11/2026, sur le modèle du pilote 4e_C8.1 ══
    L'onglet en cours est mémorisé avec le travail (o.onglet), à part des verrous (__exp). */
 function montrerSeance(id, memoriser){
