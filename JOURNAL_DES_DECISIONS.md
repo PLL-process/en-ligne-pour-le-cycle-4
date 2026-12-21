@@ -46861,6 +46861,88 @@ Reste sur cette page : D1 (54 commandes au premier écran en mission : les jeton
 
 **Touché (n°302)** : `3e_C9.1/tp_mbot2_python.html` ; ce journal.
 
+## 2026-12-21 (soir) — Design, chantier D5 au thème 2 : Book Train et le TP algorigrammes (Fable, branche `fable/theme-2/design-d5-titres`)
+
+**Demande** : Pascal, le 21/12, après l'avant / après du design : « Oui continue » — la suite de l'audit
+`docs/audits/AUDIT_DESIGN_2026-12-21.md` (restaient D3, D5, la chaîne à compléter).
+
+**Constat mesuré** (`audit_design.mjs --detail`, 390 et 1280 px) : l'inversion de titres n'était pas un `h3` plus gros qu'un
+`h2`, mais un **`h2` plus gros que le `h1` sur téléphone** — Book Train : `h1` 24 px, `h2` 24,5 px ; TP algorigrammes : `h1`
+16 px (`clamp(1rem, …)`), `h2` 24 px. Book Train : le pied de page (thème, licence) courait sur toute la largeur, 223
+caractères par ligne au poste. TP algorigrammes : les boutons en Arial dans une page en Verdana.
+
+**Fait** (un bloc `<style id="design-d5">` par page, posé avant le bloc des voix ; aucun texte, aucune question ne change) :
+1. `sequence_4e_C4.1-C4.2-C4.4_book-train.html` : sous 480 px, `h2` à 1,3 rem (21 px) et `h3` à 1,12 rem ; le pied de page
+   tient dans 75 caractères, centré. **H2 levé ; pire ligne 223 → 139** (la note « ordinateur partagé », bloc commun).
+2. `tp_algorigrammes_domotique.html` : `h1` à `clamp(1.4rem, …)` (22 px au téléphone), sous 480 px `h2` à 1,25 rem et `h3` à
+   1,1 rem ; `button{font-family:inherit}`. **H2 levé.**
+
+**Exécuté** : `audit_design.mjs` sur les deux pages avant et après (H2 2 → 0) ; ouverture à 390 px en vue élève, 0 erreur
+JS, capture relue ; `controle_mode_mission.py` ✅ ; `controle_debordement.py` ✅ ; `controle_tactile.py` ✅ ;
+`controle_impression_papier.py` ✅ ; `controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ;
+`voix_consignes/poser.py --verifier` : ces pages à jour (**54 pages en retard sur `main`, pas de ce lot** — à reprendre).
+
+**Non exécuté** : un vrai téléphone ; les bancs de mission ; `controle_axe.mjs`. La page `sequence_C1.3-C1.4_SI_gestion_donnees`
+(thème 1, même défaut) reste réservée par Codex : non touchée.
+
+**Touché (n°302)** : les deux pages ci-dessus ; ce journal.
+
+## 2026-12-21 (soir) — Design : les cases de la chaîne à compléter se touchent sur 44 px (Fable, branche `fable/design-chaine-44`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » — le reste de `docs/audits/AUDIT_DESIGN_2026-12-21.md` (famille F5 : les
+cases `cac-fonction` de 99 × 30 et `cac-et` de 24 px, laissées de côté par #1426 « à redessiner »).
+
+**Décidé** : ne pas redessiner. Le schéma garde ses proportions (n°376 : une chaîne se lit pareil partout) ; c'est la **zone
+de toucher** qui grandit, comme pour les repères des films (n°392) et les étiquettes de compétence (#1426).
+
+**Fait** : `_outils/chaine_a_completer/chaine.css` — sous `@media screen and (pointer:coarse)`, `.cac-case::after`
+transparent, qui déborde la case de ce qui lui manque pour 44 px (hauteur et largeur) ; les cases posées dans un bloc ou
+sous un bloc passent en `position:relative`. Rien à la souris, rien à l'impression. Bloc reposé par `poser.py` dans les
+**8 séquences** qui le portent (3e_C4.1, 3e_C4.3, 4e_C4.1, 5e_C4.1, 4e_C7.5, 5e_C7.4, 5e_C7.5, 4e_C9.1) : 7 lignes par page.
+
+**Mesuré** (`audit_design.mjs`, téléphone tactile de 390 px, ces 8 pages) : cibles sous 44 px **114 → 50** ; plus aucune
+case de chaîne dans le reste (restent : cases à cocher, deux `select`, étiquettes de 42 px, onglets de séance de 40 px).
+Essai au navigateur sur 7 pages, 50 cases : le centre de chaque case répond pour elle (50/50) ; 4 px au-dessus et
+au-dessous d'une case basse, la zone répond 97 fois sur 100 (3 points tombent sur le bloc voisin, comme avant) ; le bord
+visible de chaque case reste à elle (100/100) ; deux paires de zones se recouvrent de 17 et 26 px **hors** des cadres
+visibles. Essayé et écarté : `z-index:-1` sur la zone (le bloc voisin reprend alors la moitié des touchers).
+
+**Erreur de ma part, réparée avant tout commit** : `audit_design.mjs --json` attend un nom de fichier ; lancé sans, il a
+écrit ses mesures dans la première page de la liste (`sequence_3e_C4.1-C4.2_energie_station.html`). Vu au contrôle du mode
+mission (263 pages au lieu de 264), page rétablie depuis `main`, bloc reposé, contrôles rejoués. À corriger dans l'outil :
+refuser un `--json` suivi d'une page `.html` (fait dans ce lot).
+
+**Exécuté** : `controle_chaine_a_completer.py` ✅ ; `controle_mode_mission.py` ✅ (264) ; `controle_impression_papier.py` ✅ ;
+`controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ; `tests_audit_design.mjs` 18/18 ;
+`audit_design.mjs` avant (worktree propre) et après ; capture à 390 px, zones teintées, relue.
+
+**Non exécuté** : un vrai téléphone ; `mode_mission/banc_generique.mjs` (il joue les chaînes à la souris : la règle ne
+s'applique qu'au doigt) ; `controle_axe.mjs`.
+
+**Touché (n°302)** : `_outils/chaine_a_completer/chaine.css`, `README.md` ; `_outils/audit_design.mjs`,
+`_outils/tests_audit_design.mjs` ; le bloc reposé dans les 8 séquences ; ce journal.
+
+## 2026-12-21 (soir) — Design, chantier D3 : l'échelle des tailles et des espaces entre dans le skill (Fable, branche `fable/design-d3-echelle`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » (suite de `docs/audits/AUDIT_DESIGN_2026-12-21.md`).
+
+**Décidé** (carte blanche) : l'échelle vaut **pour toute page neuve** et pour un gabarit ou un générateur quand un lot le
+reprend ; **aucune page existante ne bouge pour cela seul**. Mesure du jour : 57 pages sur 69 portent plus de 8 tailles
+(médiane 11) ; 63 ont des espaces hors d'une échelle de 4 px, presque toujours 6, 10 et 14 px (le gabarit). Les aligner
+coûterait 63 relectures d'écran pour un gain que personne n'a mesuré en classe. Pas de règle d'or : un § du skill, la
+mesure existe déjà (`audit_design.mjs` : T4, T5, H2, E1, T2).
+
+**Fait** : `.claude/skills/identite-visuelle-commune/SKILL.md` § 5 — cinq tailles (0,85 · 1 · 1,15 · 1,35 · 1,6 rem) avec
+leur rôle, l'ordre `h1` ≥ `h2` ≥ `h3` à toutes les largeurs, deux familles au plus et `font-family: inherit` sur les
+commandes, six espaces (4 · 8 · 12 · 16 · 24 · 32 px), 75 caractères par ligne, 44 px au doigt par une zone transparente ;
+description du skill et ligne de `SKILLS_AUDIT.md` mises à jour ; `AUDIT_DESIGN_2026-12-21.md` : D3 et D5 cochés, tableau
+de la suite du soir.
+
+**Exécuté** : relecture du skill ; les chiffres cités viennent de `docs/audits/design-2026-12-21/mesures_apres.json`.
+**Non exécuté** : aucune page n'est écrite avec l'échelle dans ce lot — elle se jugera à la première page neuve.
+
+**Touché (n°302)** : le skill, `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md`, ce journal.
+
 ## 2026-12-21 (soir) — Voix des consignes : le poseur met son bloc à jour sur place (Fable, branche `fable/voix-poser-sur-place`)
 
 **Constat** (pendant la suite du design) : sur `main`, `voix_consignes/poser.py --verifier` disait **54 pages « pas à
