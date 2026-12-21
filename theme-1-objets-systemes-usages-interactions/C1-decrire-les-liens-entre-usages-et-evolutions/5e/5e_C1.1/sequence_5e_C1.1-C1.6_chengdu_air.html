@@ -4050,6 +4050,10 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__4" value="les laisser dans le calcul, avec une note"><label for="a2_5__4">les laisser dans le calcul, avec une note</label></div>
 </fieldset>
 
+  <details class="aide"><summary>💡 Écarter une valeur ou demander une vérification ?</summary>
+    <p>Dans ce fichier simulé, l’erreur de virgule a été introduite exprès. Dans un vrai relevé, une valeur négative n’est pas une concentration possible ; un pic très élevé peut être réel. Les valeurs voisines donnent un indice, pas une preuve.</p>
+    <p><b>Trace dans ton tableau</b> : pour le dimanche à 16 h, note l’indice disponible et une vérification qui manquerait si le relevé était réel (autre capteur, fichier d’origine, note d’entretien). Garde la ligne et note le motif de ta décision ; sans confirmation, marque « à vérifier » et compare les deux moyennes.</p>
+  </details>
   <h4 aria-level="3">b) Deux chemins vers le même travail</h4>
   <p>Ce qui est évalué ici, c'est ta capacité à <b>reconnaître ce qui n'est pas une mesure</b> et à
   dire ce que cela coûte au résultat. <br>Le tableur est un <b>outil</b>&nbsp;: il fait le calcul, il ne
@@ -5340,7 +5344,7 @@ const CHECKS = {
     const complet = lignes(t) >= 4 && trouvees === 4 && avec && sans;
     let manque = "";
     if(trouvees < 4)
-      manque = " Tu as repéré "+trouvees+" anomalie(s) sur 4. Trie la colonne des mesures du plus petit au plus grand : les valeurs impossibles se rangent aux deux bouts, et le capteur bloqué se voit à ses valeurs toutes identiques.";
+      manque = " Tu as repéré "+trouvees+" anomalie(s) sur 4. Trie la colonne des mesures du plus petit au plus grand : les valeurs à vérifier se repèrent aux deux bouts, sans être toutes impossibles, et le capteur bloqué se voit à ses valeurs toutes identiques.";
     else if(!avec || !sans)
       manque = " Il manque LES DEUX moyennes : celle qui inclut les valeurs fausses, et celle qui les écarte. C'est l'écart entre les deux qui dit combien une donnée sale coûte.";
     else if(lignes(t) < 4)
