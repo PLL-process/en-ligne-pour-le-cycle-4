@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 07 h 34) | Correctifs ressources au pied des questions, audit #1393 | dot/theme-1/ressource-dans-question ; dot/theme-2/ressource-dans-question ; dot/theme-3/ressource-dans-question | T1 : borne et flottes 4e Hangzhou, numérique 3e. T2 : salle techno 5e, Book Train 4e, pont et alerte 3e. T3 : banc, préau, patères 5e et mât 3e. Aucun fichier commun hors journal. | en cours |
+| Sentinelle du Continuum (21/12 07 h 34) | Correctifs ressources au pied des questions, audit #1393 | dot/theme-1/ressource-dans-question ; dot/theme-2/ressource-dans-question ; dot/theme-3/ressource-dans-question | T1 : borne et flottes 4e Hangzhou, numérique 3e. T2 : salle techno 5e, Book Train 4e, pont et alerte 3e. T3 : banc, préau, patères 5e et mât 3e. Aucun fichier commun hors journal. | fini (#1395, #1396, #1397 fusionnées) |
 | Sentinelle du Continuum (21/12 06 h 57) | Station cyclonique : lecture au pied de la question et rappel intégral | dot/theme-3/station-rappel-algorigramme | Réservation levée | fini (#1393 fusionnée) |
 | Audit premium (05/12 15 h 39) | n°378 à 381 : socle, palette, voix câblée, replis mécaniques ; n°383 automatisée | #1116, #1117, #1120, #1123, #1124 ✔ | plus rien (les 60 séquences sont libres pour les vagues : `docs/chantiers/VAGUES_CLE_378.md`) | fini (05/12 16 h 50) |
 | Leçons du 05/12 (autre session) | n°382 (outil Windows), conflits des fichiers communs, skill `labo-simulab` | `fable/lecons-du-5-12` (#1115 ✔ fusionnée) | n°382 | fini (#1115) |
