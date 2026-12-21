@@ -47134,3 +47134,9 @@ porte du code ni plus de 400 caractères ; aucun titre du catalogue au-delà de 
 
 **Touché (n°302)** : `_outils/make_index.py`, `tests_index.py`, `verif_regles_audit.py` ; `index.html`,
 `catalogue_ressources.json`, `_ressources-communes/recherche/`, `competences.html` (engendrés) ; ce journal.
+
+## 2026-12-21 (16 h 55) — Pont numérique : du résultat à la preuve (Sentinelle du Continuum)
+
+- Micro-défi facultatif C4.7–C4.8 : deux relevés fictifs au même endroit, avec le même saut silencieux, mais une réponse du serveur dans un seul. L’élève cite d’abord la ligne observée et distingue « pas de réponse avant la fin du test » de « panne identifiée ». Indice et correction séparés ; tableau, réponses et commandes locales sans dépendance. Le dispositif complète le film et le .pkt, ne les remplace pas.
+- Activité 4 : `tracert` renseigne sur les étapes qui répondent ; répéter un essai ne suffit pas à diagnostiquer la cause. Bonus troisième quartier : le calcul n × (n − 1) compte les routes manuelles de ce modèle (une route par réseau distant, ni défaut ni regroupement), non celles d’Internet. Référence : [Microsoft Learn, tracert](https://learn.microsoft.com/fr-fr/windows-server/administration/windows-commands/tracert).
+- Contrôles : 22 assertions Chromium hors réseau à 390 px tactile et 1280 px clavier ; scripts, styles, 153 champs de réponse et ressources multimédias inchangés. Aucun barème ni fichier Cisco modifié. Pour le prochain TP, ouverture/enregistrement/réouverture de **DÉPART SOS serre** sur un poste élève et lecture de la copie sur le poste prof si elle est remise ; test sur poste du collège encore à faire. Ne pas changer les captures 8.2 du film approuvé sur la seule foi d’une nouvelle version Cisco.

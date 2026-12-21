@@ -3559,7 +3559,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <b>CRCN 5.1 — Résoudre des problèmes techniques</b> · Niveau visé&nbsp;: 3<br>
     <span style="font-style:italic">Repère officiel&nbsp;: «&nbsp;Identifier des problèmes techniques liés à un environnement informatique.&nbsp;»
     Au niveau 3, l'élève élabore SA démarche&nbsp;: choisir l'outil de preuve adapté à la question (ping&nbsp;? tracert&nbsp;? simulation&nbsp;?) et interpréter seul les résultats inattendus.</span><br>
-    <b>Action observable&nbsp;:</b> expliquer les deux «&nbsp;Request timed out&nbsp;» initiaux SANS conclure à une panne, lire le TTL comme un compteur de frontières, choisir tracert pour prouver le chemin.
+    <b>Action observable&nbsp;:</b> expliquer les deux «&nbsp;Request timed out&nbsp;» initiaux SANS conclure à une panne, lire le TTL comme un compteur de frontières, choisir tracert pour identifier les sauts qui répondent.
     <b>Trace&nbsp;:</b> tes interprétations dans cette activité + les deux expériences du poste-frontière (act. 5).
     <b>Réussite&nbsp;:</b> vérificateurs des activités 4 et 5 au vert.
   </div>
@@ -3610,7 +3610,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__2" value="parce que tracert ne compte que les routeurs"><label for="e4_4__2">parce qu’un commutateur ne constitue pas un saut IP : il relie les appareils du réseau local</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_5" data-melange="1">
-  <legend>Quel outil choisir pour PROUVER par quel chemin passe le message (et pas seulement qu'il arrive)&nbsp;?</legend>
+  <legend>Quel outil permet d’observer les étapes du trajet, au lieu de vérifier seulement si la destination répond&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__1" value="le ping, qui suffit toujours"><label for="e4_5__1">le ping, qui suffit toujours</label></div>
   <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__3" value="le chronomètre du simulateur"><label for="e4_5__3">le chronomètre du simulateur</label></div>
   <div class="qcm-option"><input type="radio" name="e4_5" id="e4_5__4" value="redémarrer les routeurs et observer"><label for="e4_5__4">redémarrer les routeurs et observer</label></div>
@@ -3626,7 +3626,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
     <p><b>Les deux échecs initiaux&nbsp;:</b> au premier voyage, chaque maillon (PC, routeurs) doit d'abord découvrir
     l'adresse « physique » de son prochain saut — pendant ces résolutions, les premiers pings expirent. <br>Le second
-    essai, chemin connu&nbsp;: 4/4, 0% de perte, 0-6 ms. Un expert relance donc TOUJOURS avant de conclure à la panne.</p>
+    essai, chemin connu&nbsp;: 4/4, 0% de perte, 0-6 ms. Relancer permet de vérifier si le silence persiste, mais ne suffit pas à en identifier la cause.</p>
     <p><b>TTL=126&nbsp;:</b> parti de 128, moins 1 par routeur traversé (R-NY puis R-MQ au retour)&nbsp;: la preuve
     ARITHMÉTIQUE des deux frontières. <br><b>Tracert&nbsp;:</b> 192.168.10.1 (ma porte) → 10.0.0.2 (l'autre bout du pont)
     → 192.168.30.10 (destination)&nbsp;: trois sauts, et les commutateurs n'y figurent pas car ils ne franchissent
@@ -4042,19 +4042,35 @@ Trace complete.</pre>
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <details class="aide" id="preuve-saut-muet">
-    <summary>🌍 Micro-défi — Un saut se tait : le message est-il bloqué ?</summary>
-    <p>Trace fictive, sans connexion : <b>1 · la passerelle répond</b> ; <b>2 · * * *</b> ; <b>3 · le serveur répond</b>. Le serveur a-t-il été atteint ? Cite la ligne qui le prouve.</p>
-    <details class="correction"><summary>Vérifier mon raisonnement</summary><p>Le serveur répond à l’étape 3 : il a été atteint pendant ce test. Les étoiles indiquent seulement qu’on n’a pas reçu de réponse aux sondes du saut 2. Elles n’identifient ni l’équipement ni la cause.</p></details>
+    <summary>🌍 Micro-défi — Même silence, deux conclusions</summary>
+    <p><b>Mission · 2 min, sans connexion.</b> Deux relevés fictifs vont du même poste au même serveur.
+      Dans quel relevé peux-tu affirmer que le serveur a répondu ? Cite la ligne qui le prouve.
+      Dans l’autre, peux-tu affirmer qu’un routeur est en panne ?</p>
+    <table style="width:100%;table-layout:fixed">
+      <caption>Deux relevés <code>tracert</code> simplifiés (arrêt du test après le saut 3)</caption>
+      <thead><tr><th scope="col" style="width:20%">Saut</th><th scope="col">Relevé A</th><th scope="col">Relevé B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>La passerelle répond</td><td>La passerelle répond</td></tr>
+        <tr><th scope="row">2</th><td><code>* * *</code></td><td><code>* * *</code></td></tr>
+        <tr><th scope="row">3</th><td>Le serveur répond</td><td><code>* * *</code></td></tr>
+      </tbody>
+    </table>
+    <details class="aide"><summary>Indice : où regarder ?</summary><p>Compare la dernière ligne. Sépare ce qui est écrit de ce que tu imagines comme cause.</p></details>
+    <details class="correction"><summary>Vérifier mes deux conclusions</summary>
+      <p><b>Dans le relevé A</b>, le serveur a répondu à la ligne 3. Le silence du saut 2 n’a donc pas empêché ce test d’atteindre la destination.</p>
+      <p><b>Dans le relevé B</b>, aucune réponse du serveur n’apparaît avant la fin de ce test. On ne sait pas si les sondes lui sont parvenues. On ne peut ni désigner un routeur en panne ni identifier la cause.</p>
+      <p><b>À retenir :</b> une étoile signifie qu’aucune réponse n’est arrivée avant le délai prévu. Elle n’est pas à elle seule une preuve de panne.</p>
+    </details>
   </details>
   <p>🛃 <b>Défi troisième quartier&nbsp;:</b> dans TON fichier .pkt, ajouter un TROISIÈME réseau (192.168.40.0) avec son routeur&nbsp;:
   combien de lignes de table faut-il maintenant ÉCRIRE en tout&nbsp;? Et pour 10 réseaux&nbsp;? La courbe explose — c'est la
   démonstration chiffrée de l'activité 2.</p>
   <details class="correction"><summary>✅ Corrigé du défi troisième quartier</summary>
-    <p><b>La règle&nbsp;:</b> chaque routeur doit avoir une ligne pour chaque réseau qu'il ne touche pas.</p>
+    <p><b>Dans ce modèle&nbsp;:</b> on compte seulement les routes saisies à la main. Chaque routeur a un réseau local et une ligne distincte pour chaque autre réseau, sans route par défaut ni regroupement de destinations.</p>
     <p>· 2 réseaux&nbsp;: chaque routeur en ignore 1 → 2 × 1 = <b>2 lignes</b> (celles que tu as écrites)&nbsp;; <br>· 3 réseaux&nbsp;: chaque routeur en ignore 2 → 3 × 2 = <b>6 lignes</b>&nbsp;; <br>· 10 réseaux&nbsp;: chaque routeur en ignore 9 → 10 × 9 = <b>90 lignes</b>.</p>
-    <p><b>La formule&nbsp;:</b> n × (n − 1). <br>Pour 100 réseaux&nbsp;: 100 × 99 = 9 900 lignes. Et Internet en compte des centaines de milliers.</p>
+    <p><b>La formule&nbsp;:</b> n × (n − 1). <br>Pour 100 réseaux construits sur ce modèle&nbsp;: 100 × 99 = 9 900 lignes saisies à la main. Ce n’est pas une estimation du nombre de routes sur Internet.</p>
     <p><b>Dans ton fichier&nbsp;:</b> le troisième routeur a besoin, lui aussi, d'une liaison vers les autres (un nouveau «&nbsp;pont&nbsp;», avec ses propres adresses). <br>Il reçoit deux routes&nbsp;: vers 192.168.10.0 et vers 192.168.30.0. <br>R-MQ et R-NY reçoivent chacun une ligne de plus, vers 192.168.40.0.</p>
-    <p><b>Ce que cela démontre&nbsp;:</b> écrit à la main, le travail grandit beaucoup plus vite que le nombre de réseaux, et chaque panne oblige à tout réécrire. <br>D'où le protocole de routage&nbsp;: les routeurs remplissent leurs tables eux-mêmes.</p>
+    <p><b>Ce que cela démontre&nbsp;:</b> dans ce modèle, le nombre de saisies croît plus vite que le nombre de réseaux. Une panne peut obliger à corriger certaines routes. <br>Avec un protocole de routage dynamique, des routeurs configurés pour échanger des informations peuvent mettre à jour des routes automatiquement.</p>
   </details>
   <p>🎓 <b>Défi <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr>&nbsp;:</b> rédiger en 5 lignes la réponse modèle à «&nbsp;Justifier la nécessité d'un protocole de routage&nbsp;»
   en citant ta preuve expérimentale (la route effacée) — exactement le type de question de l'épreuve.</p>
