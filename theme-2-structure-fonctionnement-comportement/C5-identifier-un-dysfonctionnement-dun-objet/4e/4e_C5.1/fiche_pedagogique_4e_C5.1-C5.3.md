@@ -50,7 +50,7 @@ et comment le remettre en service par nous-mêmes, preuves à l'appui ?
 ## Matériel (version 🅰)
 
 Maquette jardin connecté des lots précédents (carte, capteur d'humidité, pompe 12 V, réservoir),
-un capteur de rechange, un pied à coulisse, un verre d'eau (test final). Mise en panne par
+un capteur de rechange, un pied à coulisse et deux bacs d’essai, sol sec et sol humide. L’enseignant prépare les essais en gardant la carte et les connexions au sec. Le test attendu en automatique est 31 % → pompe en marche, puis 65 % → pompe arrêtée, dans le scénario de simulation (démarrage sous 35 %, arrêt au-dessus de 45 %). Mise en panne par
 l'enseignant : sonde enrobée d'argile séchée ou glissée dans un doigt de gant plastique.
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 3, environ 5 minutes, seul et sans aide : le distributeur
