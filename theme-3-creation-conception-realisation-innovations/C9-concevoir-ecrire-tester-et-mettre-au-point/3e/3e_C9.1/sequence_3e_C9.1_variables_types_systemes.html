@@ -3361,10 +3361,10 @@ print("2 + 3 =", 2 + 3)
         </section>
         <section class="type-carte t-float" aria-label="Le type float">
           <p class="type-nom"><code>float</code></p>
-          <p class="type-sens">nombre À VIRGULE</p>
+          <p class="type-sens">nombre à virgule flottante</p>
           <p class="type-ex"><span>Exemples</span> <code>3.5</code> <code>20.8</code></p>
           <p class="type-op"><span>Essaie</span> <code>3 + 4.5</code> donne <code>7.5</code></p>
-          <p class="type-note">⚠ la virgule s'écrit avec un POINT : <code>3.5</code>, jamais <code>3,5</code></p>
+          <p class="type-note">⚠ la virgule s'écrit avec un POINT : <code>3.5</code>, jamais <code>3,5</code>. <code>25.0</code> est aussi un <code>float</code>.</p>
         </section>
         <section class="type-carte t-str" aria-label="Le type str">
           <p class="type-nom"><code>str</code></p>
@@ -3649,6 +3649,7 @@ print(message, minutes, "min |", temperature_c, "C")
       <p><b>Pourquoi le bug 2 ne se voit pas tout seul ?</b> Avec <code>1,8</code>, Python ne signale rien : il lit
       deux valeurs séparées par la virgule, <code>(77 − 32) / 1</code> et <code>8</code>, et la température devient
       <code>(45.0, 8)</code>. <br>Le panneau afficherait « (45.0, 8) C » : seul un test le révèle.</p>
+      <p><b>Isoler la preuve :</b> dans l’éditeur, teste la ligne 5 seule avec <code>temperature_f = 77</code>. Affiche le résultat puis son type avec <code>print(type(temperature_c))</code>. Ne change que la virgule en point et rejoue : même entrée, mais on passe de <code>(45.0, 8)</code> (un couple, <code>tuple</code>) à <code>25.0</code> (un <code>float</code>). Même si une autre ligne plante, tu peux prouver ce bug séparément.</p>
       <p><b>Une cause, deux symptômes.</b> Corriger SEULEMENT la ligne 3 fait aussi disparaître l'erreur de la ligne 7 : minutes est un nombre dès la ligne 3. <br>Les bugs n°1 et n°3 ont donc une seule cause, les guillemets, et deux symptômes : « 21 », puis l'erreur de type. <br>Pas « reste » : la ligne 7 elle-même est juste. <br>Pas « ligne 8 » : elle affiche, elle ne calcule rien d'impossible. <br>Pas « ligne 5 » : avec 1,8, Python ne s'arrête pas, c'est le bug silencieux. <br>La méthode : remonter de la conséquence (l'erreur) à la cause (la valeur et son type).</p>
       <p><b>Erreur classique :</b> corriger le bug 1 et s'arrêter là parce que « ça a l'air bon » — sans
       exécuter, le bug 2 attend tranquillement la ligne 5. On ne déclare jamais un programme réparé

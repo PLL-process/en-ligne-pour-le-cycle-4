@@ -46553,3 +46553,14 @@ dans l'en-tête de `_transfert/voix.py`. **Touché (n°302)** : thème 1 (`_tran
 **Vérifié.** 14 ouvertures Chromium hors réseau à 390/1280 px, 7/7 comparaisons des scripts, options, voix et liens (une phrase de rétroaction reformulée), 4 résultats de CO₂ recalculés en g/km, groupes 9/21 du CSV borne recalculés, critères de croquis reproduits par le générateur. Tactile : 65 pages à champs, trois gabarits, aucun écart. Mission 91/91, essentiel 14/14 sans titre seul, voix strictes 219/219 sur le périmètre. Aucun test sur appareils physiques ni nouveau barème.
 
 **Touché (n°302, 383, 384, 391).** Cinq séquences, deux TP/ateliers, une source de génération, un SVG, [bilan des preuves](./theme-1-objets-systemes-usages-interactions/_gouvernance/suite_audit_theme_1_2026-12-21.md), journal. La priorité restante avant de parler de note maximale est l’observation des productions d’élèves en salle, pas une multiplication de bonus.
+
+
+## 21/12/2026 — Thème 3 : de l’essai à la preuve (Sentinelle, `dot/theme-3/preuves-et-essais`)
+
+**Demande de Pascal (6 h 34).** Appliquer au thème 3 la démarche du thème 1, jusqu’à fusion, en conservant les acquis et en respectant les clés de voûte. Comparaison sur la base de l’audit du 20/12 et de l’état après #1391.
+
+**Fait.** 5e mini-projet : séparer installation, fiabilité et visibilité réelle à trois mètres. TP Socle : vérifier l’unité et les deux STL, puis régénérer. C8 patère et mât : kg/N, puis décision si la plage franchit 40 mm. C9 jardin et Python : preuve de l’état conservé et isolation d’une erreur de type. Station : distinguer A1 de la conversion, dégager et flécher tous les retours, corriger la conséquence d’un test de 63 en premier. Description et correction mises en cohérence, quatre pages courtes régénérées ; seule la première varie. Seuils, scripts, questions comptées, valeurs mémorisées, QCM et voix existants conservés.
+
+**Vérifié.** Station **173/173** ; géométrie : 14 trajets fléchés sans chevauchement de traitement. Chromium local : 16 ouvertures à 390 et 1280, aucun débordement ni appel HTTP(S) ; export de la page 1 ouvert hors réseau avec son SVG. Contrôles mission 112/112, voix 186/186 en strict, tactile 73 pages, guidage du TP 0 refus. Pas d’essai physique ni d’export Onshape réel.
+
+**Touché (n°302, 383, 384, 385, 391).** Thème 3 uniquement, [compte rendu des preuves](./theme-3-creation-conception-realisation-innovations/_gouvernance/suite_audit_theme_3_2026-12-21.md) et ce journal. Aucun fichier commun modifié.

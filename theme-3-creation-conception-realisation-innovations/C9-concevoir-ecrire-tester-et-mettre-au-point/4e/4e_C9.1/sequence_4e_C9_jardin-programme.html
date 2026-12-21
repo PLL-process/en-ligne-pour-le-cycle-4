@@ -5964,6 +5964,7 @@ pompe_allumee = <span class="kw">False</span>
         </tbody>
       </table>
       <p><b>La mesure n'a pas changé d'un point</b> entre les deux programmes : c'est la règle de décision qui a changé. <br>Sur la matinée, regarde ce que fait le bon programme une fois la pompe allumée : la mesure remonte <b>en tremblant</b> (35, 34, 38, 37, 41, 40…) et la pompe reste allumée ; <br>à 45 pile, trois fois de suite, elle reste allumée — <code>45 &gt; 45</code> est faux ; <br>elle s'éteint à 48.</p>
+      <p><b>Essai qui tranche :</b> compare deux parcours : <b>34 → 35 → 45 → 46</b> (la pompe s’allume, reste allumée deux mesures, puis s’éteint) et <b>46 → 45</b> (elle reste éteinte). À 45 %, la mesure est identique, mais l’état précédent n’est pas le même. Les seuils 35 et 45 appartiennent à la bande de conservation.</p>
       <p><b>Pourquoi chacun des programmes faux échoue :</b></p>
       <ul>
         <li><b>Un seul seuil</b> (le programme de départ) : chaque tremblement autour de 40 change la décision. 8 basculements sur le tremblement, 20 sur la matinée.</li>
