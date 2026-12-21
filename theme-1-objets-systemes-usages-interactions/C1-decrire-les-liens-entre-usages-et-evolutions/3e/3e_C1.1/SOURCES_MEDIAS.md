@@ -78,4 +78,4 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 
 | Fichier | Ce qu'il porte | Provenance | Droits |
 |---|---|---|---|
-| `Audio/herschel_etape1…7` (.ogg, .mp3) | La voix des sept étapes de « L'expérience de Herschel pas à pas » | Voix de synthèse Piper « fr_FR-siwis-medium » (jamais une voix humaine enregistrée), produite sur le poste de Pascal ; générateur : `_generation/voix_herschel/` | Voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **à écouter par Pascal** avant d'être dites validées. |
+| `Audio/herschel_etape1…7` (.ogg, .mp3) | La voix des sept étapes de « L'expérience de Herschel pas à pas » | Voix de synthèse Piper « fr_FR-siwis-medium » (jamais une voix humaine enregistrée), produite sur le poste de Pascal ; générateur : `_generation/voix_herschel/` | Voix entraînée sur la base SIWIS (Université d'Édimbourg), CC BY 4.0. Prises du 11/12/2026, **validées à l'oreille par Pascal le 21/12/2026** (« Les voix sont bonnes »). |
