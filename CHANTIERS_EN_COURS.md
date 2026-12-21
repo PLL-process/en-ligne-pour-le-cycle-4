@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 17 h 02) | Indicateur du hall : énergie et sécurité | `dot/theme-3/hall-energie-prudence` | 5e C7.4, seule séquence, et journal. | en cours |
 | Sentinelle du Continuum (21/12 16 h 55) | Pont numérique : du résultat à la preuve | `dot/theme-2/pont-diagnostic-preuves` | 3e C4.8, bonus saut muet et précisions didactiques ciblées ; journal uniquement. | fini (#1446 fusionnée ; contrôle local sur poste du collège non effectué) |
 | Sentinelle du Continuum (21/12 16 h 17) | Deuxième passe réseau : preuves et horodatages | `dot/theme-2/reseaux-preuves-validees` ; `dot/theme-3/reseaux-horodatage-bancs` | T2 : six séquences Packet Tracer, seuls passages vérifiés de l’audit ; deux prises SOS serre. T3 : les deux bancs C7.8. Journal. | fini (#1443, #1444 fusionnées, nouvelle narration et preuves locales vérifiées) |
 | Sentinelle du Continuum (21/12 15 h 50) | Narration du film quatre gestes Packet Tracer | `dot/theme-2/voix-film-gestes-pt` | Film seul 5e C4.7 et sous-titres des lecteurs de Salle techno, SOS serre, Pont numérique ; journal. | fini (#1441 fusionnée, test technique et nouvelle prise à écouter) |
