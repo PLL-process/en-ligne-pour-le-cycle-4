@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 17 h 57) | Programmer l’alerte : refuser les messages multiples | `dot/theme-2/alerte-un-message-par-mesure` | 3e C6.1–C6.3, contrat du banc local, fiche, test dédié et journal. Ni moteur BancPython commun, ni C9, ni station réelle. | en cours |
+| Sentinelle du Continuum (21/12 17 h 57) | Programmer l’alerte : refuser les messages multiples | `dot/theme-2/alerte-un-message-par-mesure` | 3e C6.1–C6.3, contrat du banc local, fiche, test dédié et journal. Ni moteur BancPython commun, ni C9, ni station réelle. | fini (#1454 fusionnée ; moteur commun, C9 et DNB inchangés) |
 | Sentinelle du Continuum (21/12 17 h 45) | Auto-test 3e : message préparé ≠ reçu | `dot/theme-2/auto-test-reception-radio` | 3e C6.2 auto-test seulement, ses supports et journal ; entraînement DNB et autres pages inchangés. | fini (#1453 fusionnée ; DNB et autres séquences inchangés) |
 | Sentinelle du Continuum (21/12 17 h 38) | Programme d’arrosage : bornes 8 h et 17 h | `dot/theme-2/jardin-frontieres-horaires` | 4e C6.1–C6.3, config locale du banc, énoncés, QCM et fiche ; journal. Aucune modification du moteur partagé ni du C9. | fini (#1452 fusionnée, moteur partagé et C9 inchangés) |
 | Sentinelle du Continuum (21/12 17 h 32) | SOS Station : réellement mesurer et retester | `dot/theme-2/station-retest-preuves` | 3e C5.1–C5.4 : clinique de la sirène, QCM, fiche et test propres ; journal. Pas de modification C7.4, C9, médias ni moteur partagé. | fini (#1451 fusionnée, C7/C9 et ressources communes non touchés) |
