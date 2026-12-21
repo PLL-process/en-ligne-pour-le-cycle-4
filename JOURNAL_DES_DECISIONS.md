@@ -47031,3 +47031,42 @@ annoncée ensuite (`fable/acces-rapide-decisions-t1`) n'a jamais été poussée,
 **Limites et preuves.** 108 vérifications Chromium de 11 séquences sur 390 et 1 280 px, et contrôle du générateur de latence. Pour la latence, aucune destination réellement interrogée : résultats synthétiques interceptés. Pour les captures avant/après, mêmes états du simulateur et dimensions ; aucune capture Cisco modifiée, aucun fichier binaire remplacé. Les barèmes, verrous et réponses attendues ont été conservés. Une ouverture sur le poste du collège reste à vérifier.
 
 **Captures au point d’usage.** Les 37 captures distinctes répondent et ont un texte de remplacement. Ajout de liens d’agrandissement explicites aux captures qui n’en avaient pas, et d’un accès replié à la capture de preuve dans six questions (salle techno, SOS serre, Pont numérique). Les versions authentiques Cisco et leurs crédits sont conservés.
+
+## 2026-12-21 (nuit) — Design D1 : la barre d'avancement des longs TP n'est plus faite de boutons ; un défilement de côté que j'avais introduit est réparé (Fable, branche `fable/design-premier-ecran-tp`)
+
+**Demande** : Pascal, le 21/12 au soir : « Règle ces problèmes avec ma carte blanche » (le premier écran des TP à jetons).
+
+**Constat** : les « 54 commandes » du TP mBot2 n'étaient pas des jetons. En vue élève, 48 d'entre elles sont les **pas de
+la barre d'avancement** du mode mission (un bouton par écran) ; les quatre TP de l'atelier CAO en ont 54 à 83. À 390 px,
+un pas fait 4 px de large : le doigt ne peut pas le viser, et le clavier traverse 83 boutons avant la consigne.
+
+**Décidé** : au-delà de **20 écrans**, la barre devient un dessin de l'avancement — des `<span>`, hors tabulation, le
+`<nav>` caché aux lecteurs d'écran (« écran 3 sur 83 » est écrit juste au-dessus) ; la souris peut encore cliquer un pas ;
+on avance par « Précédent » et « Suivant ». Jusqu'à 20 écrans (toutes les séances des séquences), rien ne change.
+
+**Fait** : `_outils/mode_mission/mission.js` et `mission.css` ; bloc reposé dans les 264 pages ; `banc_rail_long.mjs`
+(6 cas) ; `banc_ancre.mjs` vise `.ms-pas` et non plus `button.ms-pas`.
+**Mesuré** (`audit_design.mjs`, vue élève à 390 px) : commandes au premier écran **89, 71, 62, 54, 54 → 6 à 10** sur les
+cinq TP ; plus aucun des cinq au-dessus de 10.
+
+**Régression de mon lot #1426, trouvée ici et réparée** : `banc_generique.mjs` (que je n'avais pas joué pour #1426) refusait
+**28 écrans de 4 séquences** pour « défilement de côté à 390 px » — 0 avant #1426 (rejoué sur un worktree de 1cef8aea5),
+28 sur `main`. Cause : la règle « 16 px au moins sur téléphone » grossit un paragraphe qui porte un nom de fichier ou une
+adresse d'un seul tenant (`<code>` dans un lien), qui dépasse alors de 2 px. Réparé dans `_outils/lisibilite_ecran/poser.py`
+(**v9**) : sous 480 px, `overflow-wrap:anywhere` sur les `a` et `code` des textes ; 415 pages reposées. **28 → 0.**
+Leçon notée : un changement d'un bloc commun se livre avec `banc_generique.mjs` joué, pas seulement les contrôles statiques.
+
+**Exécuté** : `banc_generique.mjs` en entier (60 pages : **4 refus dans 3 pages, les mêmes qu'avant #1426** — 5e_C6.1,
+5e_C7.3, 5e_C8.2 : une vérification muette, une correction repliée, deux écrans montrés trop bas ; pas de ce lot) ;
+`banc_barre.mjs` (264 pages, B1 0, B3 0, **B2 3 déjà là avant** : trois ateliers du thème 1, rejoués sur l'ancien état) ;
+`banc_lecture.mjs` ✅ (133 documents, 0 refus) ; `banc_ancre.mjs` 12/12 ; `banc_rail_long.mjs` 6/6 ; `banc_defaut.mjs`
+(264 pages, les 2 refus connus de 5e_C7.3 et 5e_C7.5) ; `controle_mode_mission.py`, `controle_debordement.py`,
+`controle_tactile.py`, `controle_impression_papier.py`, `controle_sauvegarde_locale.py`, `controle_chaine_a_completer.py` ✅ ;
+`lisibilite_ecran/poser.py --verifier --site` (415 à jour) ; `voix_consignes/poser.py --verifier` (0) ;
+`hors_ligne/poser.py --tout` (429) ; `verif_chaine.py` des ateliers CAO et planification ✅.
+**Non exécuté** : un vrai téléphone ; un lecteur d'écran réel ; `banc_mission.mjs` (échoue sur `main`, connu) ;
+`controle_axe.mjs`.
+
+**Touché (n°302)** : `_outils/mode_mission/` (mission.js, mission.css, banc_rail_long.mjs, banc_ancre.mjs, README.md),
+`_outils/lisibilite_ecran/poser.py`, `controle-qualite-lot` (une ligne) ; les deux blocs reposés dans les pages élèves des
+trois thèmes et de `_ressources-communes/` (aucun texte, aucune question ne change) ; `fichiers.json` du hors-ligne ; ce journal.
