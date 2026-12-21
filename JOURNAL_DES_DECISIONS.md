@@ -46702,3 +46702,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Demande de Pascal.** Après les organes de la station cyclonique, condenser une autre série qui réutilise les mêmes choix. En activité 1 du lampadaire à programmer, les six données se classent dans un seul atelier à trois étiquettes réutilisables : « Entrée mesurée », « Paramètre réglable », « Sortie produite ». Les valeurs du formulaire d'origine, ses indices, la sauvegarde, le vérificateur, la lecture fine en lux et la suite de la séance restent inchangés. Le formulaire original reste visible sans JavaScript et à l'impression.
 
 **Passation et recette.** Périmètre strict : 5e C6.1, pas le Smart City Lab ni ses fichiers hors ligne. 124 assertions Chromium hors réseau (page complète et Mission, 390/768/1024/1280 px) : pose dans les deux sens, réemploi, remplacement, retrait, sauvegarde et impression. Pas de test sur tablette physique. Banc livré dans le même dossier.
+
+## 2026-12-21 — Deux indices progressifs dans les exercices guidés à étiquettes
+
+**Décision de Pascal : généraliser.** L’aide reste repliée sous la réserve. « Besoin d’un indice ? » donne une démarche ; « Un indice de plus » aide à tester son choix. Dans le CdC, le second niveau suit la colonne ; dans les nouveaux ateliers, il suit la donnée ou l’organe visé. Il ne consulte ni la correction ni la valeur attendue et ne présélectionne aucun choix. Les rappels explicitement de mémoire, les QCM évaluatifs et la production libre n’en reçoivent pas.
+
+**Périmètre et passation.** 67 occurrences dans 40 pages : T1 48/25 (CdC, besoins, usages, carte mentale, pieuvre, exigences), T2 3/3 (CdC et données du lampadaire), T3 16/12 (CdC, FAST et organes de la station). Une source aide_progressive reprise par le générateur, un bloc autonome par page et une sélection explicite d’exercices. Les formulaires, scores, sauvegardes et documents papier ne changent pas. Le guide « étiquettes au pied du diagramme » décrit les deux niveaux et leurs limites.
+
+**Recette.** Chromium hors réseau : 139 scénarios, 1 263 assertions à 390 px tactile émulé et à 1 280 px clavier, avec les cas Mission ciblés. Vérification du repli initial, de l’ouverture par paliers, d’un changement de case, de l’absence de réponse créée par l’aide et de son retrait à l’impression. Pas de test sur tablette physique.

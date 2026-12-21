@@ -27,6 +27,10 @@ Référence de geste : exercice 1 « Capter l’énergie du soleil… » en mode
 - **Bête à cornes** : cibler bénéficiaire, matière d’œuvre et but. Un but commence par un verbe ; ne pas fournir la solution technique. Parcours distinct pour le propre objet de l’élève.
 - **CdC** : poser dans la cellule originale, pas sous le tableau. Séparer les petites réserves par colonne ; conserver les déclarations, tolérances, unités et critères évalués. En correction, expliquer la distinction « ce qu’on mesure / résultat exigé / marge acceptée ». Ne pas proposer une banque de phrases pour une exigence que l’élève doit inventer.
 
+## Aide progressive
+
+Dans un exercice **guidé**, une aide facultative au pied de la réserve donne un repère de démarche, puis une question de vérification plus proche de la case. Les deux niveaux restent repliés au départ et n’inscrivent rien à la place de l’élève. Quand la case change, refermer le deuxième niveau. Pour le CdC, adapter le deuxième indice à la colonne ; pour l’association, partir du rôle de la donnée ou de l’organe. Ne jamais lire la correction pour produire un indice, ni en ajouter à un rappel de mémoire ou à une évaluation. L’impression conserve la version d’origine.
+
 ## Avant publication
 
 Conserver la source des réponses, les vérifications, clés de sauvegarde, barèmes et verrous. Modifier le générateur pour les pages générées et inspecter uniquement les sorties prévues. Tester deux placements (juste et faux), remplacement, doublons autorisés, clavier, tactile à 390 px, page complète et Mission, réseau coupé, impression vierge avec réserve lisible. Vérifier la non-divulgation en rappel et la cohérence de la consigne audio si elle change. Documenter l’ancre, l’effet sur l’apprentissage et les limites du test dans le journal ; ne pas confondre statique, émulation et appareil physique.
