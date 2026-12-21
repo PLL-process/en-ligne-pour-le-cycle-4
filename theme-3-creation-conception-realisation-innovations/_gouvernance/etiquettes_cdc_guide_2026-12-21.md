@@ -7,3 +7,7 @@
 ## Suite : bandeau ergonomique
 
 Treize occurrences de CdC en C7, C8 et dans les deux versions de C9 (dont la copie `ex_4e_e3`, validation du jardin) reçoivent le bandeau commun. Le rappel cyclonique à 17 étiquettes et son mini-labo ne sont pas retouchés. Voir la décision et la source commune dans le journal.
+
+## Lisibilité des libellés sur tablette
+
+La correction remontée sur Hangzhou s’applique aussi à ce thème : le bouton prend toute la largeur utile de la cellule, sans réserver l’ancien emplacement du chevron. Le journal global détaille la reproduction à 1 024 px et la vérification à quatre largeurs. Aucun contenu ni critère d’évaluation n’est modifié.
