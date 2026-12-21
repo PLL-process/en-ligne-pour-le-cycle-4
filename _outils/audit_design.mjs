@@ -30,8 +30,9 @@
  *   S1  une page qui porte un bouton « Vérifier / Valider / Tester / Envoyer » sans aucune zone `role="status"` ni
  *       `aria-live` : l'élève ne sait pas si son geste a marché.
  *   Densité et simplicité (Krug « ne me fais pas réfléchir », Jobs, Refactoring UI « trop dense »)
- *   D1  commandes au premier écran du téléphone : nombre de boutons, liens et champs visibles dans les 844 premiers
- *       pixels ; au-delà de 10, la première impression est une grille de commandes ;
+ *   D1  commandes au premier écran du téléphone, EN VUE ÉLÈVE (la page ouverte en mission, comme à sa première visite) :
+ *       nombre de boutons, liens et champs visibles sans défiler ; au-delà de 10, la première impression est une grille
+ *       de commandes ; la hauteur où commence la première carte est donnée (`eleve.carteA`) ;
  *   E1  espacements hors échelle : parmi les `padding` et `margin` verticaux des cartes et sections visibles, les
  *       valeurs qui ne sont ni 0 ni un multiple de 4 px (nombre de valeurs distinctes).
  * Ce qu'il ne voit pas : le flou, le gris, le « huh ? » — les neuf regards se lisent aussi à l'œil (skill) ; le
@@ -144,12 +145,27 @@ const MESURER = (largeur) => {
   const famillesPetites = {};
   const cle = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').filter(Boolean)[0] : '') || el.tagName.toLowerCase();
   let premierEcran = 0;
-  for (const el of commandes) {
+  // une zone de toucher agrandie par un pseudo-élément absolu (le dessin ne change pas, le doigt touche plus large :
+  // les étiquettes de compétence, lisibilite_ecran v8) compte pour sa vraie taille
+  const zone = (el) => {
     const r = el.getBoundingClientRect();
+    let w = r.width, h = r.height;
+    for (const ps of ['::before', '::after']) {
+      const a = getComputedStyle(el, ps);
+      if (a.position !== 'absolute' || a.content === 'none' || getComputedStyle(el).position === 'static') continue;
+      const t = px(a.top), b = px(a.bottom), l = px(a.left), ri = px(a.right);
+      if ([a.top, a.bottom, a.left, a.right].some(v => v === 'auto')) continue;
+      w = Math.max(w, r.width - l - ri); h = Math.max(h, r.height - t - b);
+    }
+    return { width: w, height: h };
+  };
+  for (const el of commandes) {
+    const r = zone(el);
     const enLigne = el.matches('a[href]') && el.closest('p, li, td, figcaption, dd') && !el.classList.contains('btn') && !el.classList.contains('button');
     const coche = el.matches('input[type=radio], input[type=checkbox]') && el.closest('label, .qcm-option, .option');
     if (!enLigne && !coche && (r.width < 44 || r.height < 44)) { petites++; const k = cle(el) + ' ' + Math.round(r.width) + '×' + Math.round(r.height); famillesPetites[k] = (famillesPetites[k] || 0) + 1; }
-    if (r.top + window.scrollY < 844 && r.bottom > 0) premierEcran++;
+    const rb = el.getBoundingClientRect();
+    if (rb.top + window.scrollY < 844 && rb.bottom > 0 && rb.left < innerWidth && rb.right > 0) premierEcran++;   // vu sans défiler, ni en bas ni de côté
     if (el.matches('button, a[href], [role=button]')) {
       const nom = (el.innerText || el.textContent || '').trim() || el.getAttribute('aria-label') || el.getAttribute('title') || el.querySelector('img[alt]:not([alt=""]), svg[aria-label], svg title') || el.getAttribute('aria-labelledby');
       if (!nom) sansNom.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '')));
@@ -191,7 +207,9 @@ for (const fichier of liste) {
   const rel = path.relative(RACINE, fichier);
   const r = { fichier: rel };
   for (const largeur of [390, 1280]) {
-    const ctx = await navigateur.newContext({ viewport: { width: largeur, height: largeur === 390 ? 844 : 900 }, reducedMotion: 'reduce' });
+    // 390 px = un téléphone : écran tactile (`pointer: coarse`), meta viewport honorée — c'est là que les cibles de 44 px comptent
+    const ctx = await navigateur.newContext({ viewport: { width: largeur, height: largeur === 390 ? 844 : 900 }, reducedMotion: 'reduce',
+                                              ...(largeur === 390 ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}) });
     const page = await ctx.newPage();
     try {
       await page.goto(pathToFileURL(fichier).href, { waitUntil: 'load', timeout: 30000 });
@@ -202,8 +220,31 @@ for (const fichier of liste) {
     }
     await ctx.close();
   }
+  // D1 se lit en VUE ÉLÈVE : la page s'ouvre en mission (un écran à la fois) quand le navigateur ne se dit pas robot ;
+  // la mesure du reste se fait sur la page complète (ce que les bancs mesurent), comme ci-dessus
   if (!r.erreur) {
+    const ctx = await navigateur.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await ctx.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(pathToFileURL(fichier).href, { waitUntil: 'load', timeout: 30000 });
+      await page.waitForTimeout(400);
+      r.eleve = await page.evaluate(() => {
+        const visible = (el) => { const b = el.getBoundingClientRect(); return b.width >= 2 && b.height >= 2 && (!el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true })); };
+        let n = 0;
+        for (const el of document.querySelectorAll('button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button]')) {
+          if (!visible(el)) continue;
+          const b = el.getBoundingClientRect();
+          if (b.top + window.scrollY < 844 && b.bottom > 0 && b.left < innerWidth && b.right > 0) n++;
+        }
+        const carte = document.querySelector('#trois-lignes, .trois-lignes, main .card, main section');
+        return { mission: document.body.classList.contains('ms'), premierEcran: n,
+                 carteA: carte ? Math.round(carte.getBoundingClientRect().top + window.scrollY) : null };   // à quelle hauteur commence la première carte
+      });
+    } catch (e) { r.eleve = { erreur: String(e.message || e).slice(0, 60) }; }
+    await ctx.close();
     const t = r[390], d = r[1280];
+    if (r.eleve && r.eleve.premierEcran !== undefined) t.premierEcran = r.eleve.premierEcran;
     r.constats = {
       T1: t.medianeCorps !== null && t.medianeCorps < 16,
       T2: d.lignesLongues,
@@ -247,7 +288,7 @@ if (!muet) {
     if (c.M1) lignes.push(`M1 ${c.M1} commande(s) sans nom : ${t.sansNom.join(', ')}`);
     if (c.L1) lignes.push(`L1 ${c.L1} lien(s) de la couleur du texte, sans souligné`);
     if (c.S1) lignes.push(`S1 ${t.boutonsVerif} bouton(s) « Vérifier… » sans zone role="status" ni aria-live`);
-    if (c.D1 > SEUILS.D1) lignes.push(`D1 ${c.D1} commandes au premier écran du téléphone`);
+    if (c.D1 > SEUILS.D1) lignes.push(`D1 ${c.D1} commandes au premier écran du téléphone${r.eleve && r.eleve.mission ? ' (en mission)' : ''}${r.eleve && r.eleve.carteA ? ', première carte à ' + r.eleve.carteA + ' px' : ''}`);
     if (c.E1) lignes.push(`E1 espacements hors échelle de 4 px : ${t.horsEchelle.join(', ')}`);
     if (lignes.length || detail) {
       console.log('— ' + r.fichier);

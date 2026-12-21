@@ -26,7 +26,7 @@ Code de sortie (n°299) : 0 fait ou à jour · 1 des pages ne sont pas à jour (
 import re, sys
 from pathlib import Path
 
-VERSION = "7"
+VERSION = "8"
 DEBUT = "<!-- lisibilite-ecran v%s : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->" % VERSION
 FIN = "<!-- lisibilite-ecran : fin -->"
 # !important : sur 27 pages, la note de sauvegarde est centrée par un style écrit dans la balise.
@@ -50,6 +50,30 @@ BARRE = "@media screen{nav#navharm{background:rgb(%s)}}"
 FOCUS_HAUT = "html{scroll-padding-top:64px}"
 FOCUS_BAS = "html:has(body.ms){scroll-padding-bottom:104px}"
 PLANCHER = 13  # px : en dessous, une légende ne se lit plus à l'écran (audit du 26/11/2026)
+# Audit du design du 21/12/2026 (neuf regards de designers, skill `audit-design-neuf-regards`), sur les pages élèves
+# (celles qui portent le mode mission) — trois règles, toutes sous @media screen, l'impression ne change pas :
+#  · TOUCHER (HIG : 44 × 44 pt ; mesuré : 1 669 cibles sous 44 px sur 6 325, dans six composants) : au doigt
+#    (`pointer:coarse`), les résumés de volets (25 px), les champs et menus (34 px), les liens de la barre du haut et
+#    les boutons `.btn` (32 px) passent à 44 px de haut ; les étiquettes de compétence (31 px, n°388) gardent leur
+#    taille à l'œil mais touchent 44 px par un pseudo-élément transparent (le dessin ne change pas) ;
+#  · LIRE (typographie : 16 px au moins sur téléphone ; mesuré : 17 pages dont la médiane des paragraphes est sous
+#    16 px, par leurs textes secondaires à 0,84–0,92 em) : sous 480 px, ce qui se lit (paragraphes, items, légendes,
+#    cellules, étiquettes de champ) ne descend plus sous 16 px — `max(16px, taille d'origine)`, jamais plus petit ;
+#  · TITRES (typographie : pas de mot orphelin sur sa ligne — « sans note ) » seul, vu sur 4e_C4.1) : `text-wrap:balance`.
+# `!important` : un plancher tactile ne se négocie pas page par page — `details.aide summary{min-height:32px}` et
+# `body.ms .toolbar .btn{min-height:40px}` l'emportaient sinon par leur spécificité (TP mBot2, 21/12/2026).
+TOUCHER = ("@media screen and (pointer:coarse){"
+           "summary{min-height:44px!important;align-content:center}"
+           "input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}"
+           "nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}"
+           ".btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}"
+           ".badges .badge[role=button],.badges .badge[data-comp]{position:relative}"
+           ".badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:\"\";position:absolute;inset:-7px;border-radius:inherit}"
+           "}")
+LIRE = ("@media screen and (max-width:480px){"
+        "main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}"
+        "}")
+TITRES = "@media screen{h1,h2,h3{text-wrap:balance}}"
 
 
 def hors_impression(css):
@@ -119,6 +143,8 @@ def regles(chemin, html):
         leg = legendes(html)
         if leg:
             r.append(leg)
+    if "<!-- mode-mission v" in html:                 # une page élève (audit du design du 21/12/2026)
+        r.extend([TOUCHER, LIRE, TITRES])
     return r
 
 

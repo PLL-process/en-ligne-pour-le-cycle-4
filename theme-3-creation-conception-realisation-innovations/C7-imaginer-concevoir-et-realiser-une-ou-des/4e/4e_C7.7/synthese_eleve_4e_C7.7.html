@@ -165,8 +165,15 @@
      lignes collées en haut d'un téléphone, et la barre de la mission passait dessous */
   body.ms #navharm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
   body.ms #navharm>*{flex:0 0 auto;white-space:nowrap}
-  body.ms .toolbar{gap:6px;margin:6px auto 10px}
-  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:40px}
+  /* audit du design du 21/12/2026 (neuf regards, chantier D1 « le premier écran d'une séquence, à l'image d'un TP ») :
+     en mission, la barre d'outils tient sur une ligne qui défile de côté (comme la navigation), et les étiquettes du
+     thème et du socle — l'affaire du professeur — s'effacent : l'élève voit le titre, le niveau, ses codes, la durée,
+     puis la carte « Avant de commencer » 250 px plus haut qu'avant. Page complète et impression : inchangées. */
+  body.ms .toolbar{gap:6px;margin:6px auto 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:44px;flex:0 0 auto;white-space:nowrap}
+  body.ms .badges{gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .badges>*{flex:0 0 auto;white-space:nowrap}
+  body.ms .badges .badge.theme,body.ms .badges .badge.socle{display:none}
   body.ms #seances{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:10px;padding-bottom:2px}
   body.ms #seances .seance-tab{flex:0 0 auto;min-width:0;padding:8px 12px;min-height:44px}
   body.ms #seances .seance-tab small{display:none}
@@ -1471,8 +1478,8 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- mode-mission v1 : fin -->
-<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}</style>
+<!-- lisibilite-ecran v8 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen{.objet figcaption{font-size:max(13px,.78em)}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
 <style id="ligne-comp-css">
 /* La ligne des compétences au premier écran, une étiquette par code, chacune avec sa bulle (règles d'or n°388 et

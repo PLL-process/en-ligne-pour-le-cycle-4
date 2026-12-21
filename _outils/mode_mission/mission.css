@@ -20,8 +20,15 @@
      lignes collées en haut d'un téléphone, et la barre de la mission passait dessous */
   body.ms #navharm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
   body.ms #navharm>*{flex:0 0 auto;white-space:nowrap}
-  body.ms .toolbar{gap:6px;margin:6px auto 10px}
-  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:40px}
+  /* audit du design du 21/12/2026 (neuf regards, chantier D1 « le premier écran d'une séquence, à l'image d'un TP ») :
+     en mission, la barre d'outils tient sur une ligne qui défile de côté (comme la navigation), et les étiquettes du
+     thème et du socle — l'affaire du professeur — s'effacent : l'élève voit le titre, le niveau, ses codes, la durée,
+     puis la carte « Avant de commencer » 250 px plus haut qu'avant. Page complète et impression : inchangées. */
+  body.ms .toolbar{gap:6px;margin:6px auto 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:44px;flex:0 0 auto;white-space:nowrap}
+  body.ms .badges{gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .badges>*{flex:0 0 auto;white-space:nowrap}
+  body.ms .badges .badge.theme,body.ms .badges .badge.socle{display:none}
   body.ms #seances{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:10px;padding-bottom:2px}
   body.ms #seances .seance-tab{flex:0 0 auto;min-width:0;padding:8px 12px;min-height:44px}
   body.ms #seances .seance-tab small{display:none}
