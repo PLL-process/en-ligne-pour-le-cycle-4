@@ -1,0 +1,10 @@
+# Thème 2 : des étiquettes dans les cahiers des charges guidés
+
+Suite à la décision de Pascal d’étendre le modèle du lampadaire aux trois thèmes. Uniquement les activités où les réponses sont déjà proposées :
+
+- 4e · Jardin connecté, `#pv_4e_e6` : 22 cases, réserves par colonne. Les unités, contraintes et retours restent ceux de l’activité.
+- 4e · Arrosage automatique, `#rc_arrosage_4e` : 5 cases dans le tableau déjà présent. La tâche de programmation et l’éditeur ne changent pas.
+
+Les autres usages comparables du périmètre (FAST, Domotique, Toulouse, auto-test) sont déjà équipés ou portent sur une construction libre. Le DNB, les verdicts à justifier et les réglages de simulateur ne sont pas convertis.
+
+Vérifié hors réseau avec Chromium : 40 contrôles en page complète et 40 en Mission, à 390 px en tactile émulé et à 1 280 px au clavier. Placement, remplacement, accès à la réserve et impression émulée ; champs et réponses de référence conservés. Appareils physiques non testés. Aucun changement partagé.
