@@ -28,7 +28,7 @@ const neuf = async () => {            // un élève : pas de robot de test, donc
 };
 const etat = p => p.evaluate(() => {
   const ou = document.querySelector('#msOu small'), vis = [...document.querySelectorAll('h2')].filter(h => h.offsetParent).map(h => h.textContent.trim());
-  const rail = [...document.querySelectorAll('#msRail button.ms-pas')].map(x => ({ fait: x.classList.contains('fait'), ici: x.classList.contains('ici'), dit: x.getAttribute('aria-label') || '' }));
+  const rail = [...document.querySelectorAll('#msRail .ms-pas')].map(x => ({ fait: x.classList.contains('fait'), ici: x.classList.contains('ici'), dit: x.getAttribute('aria-label') || '' }));
   return { ou: ou ? ou.textContent : '', h2: vis, rail };
 });
 
@@ -55,12 +55,12 @@ const etat = p => p.evaluate(() => {
 {
   const { ctx, p, err } = await neuf();
   await p.goto(pathToFileURL(BIS).href, { waitUntil: 'load' }); await p.waitForTimeout(500);
-  await p.click('#msRail button.ms-pas[data-k="5"]'); await p.waitForTimeout(300);
+  await p.click('#msRail .ms-pas[data-k="5"]'); await p.waitForTimeout(300);
   let e = await etat(p);
   ok('B1 · saut de l\'écran 1 à l\'écran 6 : les écrans 2 à 5 ne sont pas annoncés « vus »', e.rail.slice(1, 5).every(x => !x.fait && !/, vu$/.test(x.dit)), e.rail.slice(0, 6).map(x => x.fait ? 'vu' : '·').join(' '));
   ok('B2 · l\'écran 1, ouvert puis dépassé, est « vu »', e.rail[0].fait && /, vu$/.test(e.rail[0].dit), e.rail[0].dit);
-  await p.click('#msRail button.ms-pas[data-k="2"]'); await p.waitForTimeout(250);
-  await p.click('#msRail button.ms-pas[data-k="5"]'); await p.waitForTimeout(250);
+  await p.click('#msRail .ms-pas[data-k="2"]'); await p.waitForTimeout(250);
+  await p.click('#msRail .ms-pas[data-k="5"]'); await p.waitForTimeout(250);
   e = await etat(p);
   ok('B3 · l\'écran 3, ouvert ensuite, devient « vu » ; les écrans 2, 4 et 5 restent éteints', e.rail[2].fait && !e.rail[1].fait && !e.rail[3].fait && !e.rail[4].fait, e.rail.slice(0, 6).map(x => x.fait ? 'vu' : '·').join(' '));
   // en avançant écran par écran, rien ne change : chaque écran dépassé est « vu »
