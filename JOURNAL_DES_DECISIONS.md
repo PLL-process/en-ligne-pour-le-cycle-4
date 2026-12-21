@@ -46680,3 +46680,11 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Cause et correction.** Le bouton d’étiquette prenait l’ancienne petite colonne du chevron du menu ; un élément invisible continuait à réserver la première colonne. Sur écran, les cellules utilisant la réserve n’ont désormais qu’une colonne et leur bouton en occupe toute la largeur. Les retours se font entre les mots, ou aux coupures usuelles si un mot est long. Le style est limité aux CdC guidés : bandeau, sauvegarde, verdicts, validations, corrigés, voix et impression inchangés.
 
 **Périmètre et recette.** Même source de style pour les 30 tableaux guidés (22 pages). Vérification de la largeur réelle des boutons et des lignes du texte, cases vides et remplies, à 390, 768, 900, 1 024 et 1 280 px. Jusqu’à 980 px d’écran, chaque ligne devient une carte à rubriques pour éviter des colonnes trop étroites. La tablette physique de Pascal n’est pas reliée aux essais.
+
+## 2026-12-21 — Défi cyclonique : un poste de travail clair pour les 17 repères
+
+**Demande de Pascal.** Après la vérification des étiquettes sur tablette, améliorer la présentation sans changer ce qu'on apprend. Le rappel cyclonique montre une seule famille de cases à la fois, souligne le repère actif sur le dessin et compte les étiquettes posées, sans note ni indication de réussite. La forme entière est sensible au toucher ; les sorties gardent leurs propres zones. Le bouton « Revoir le plan » ramène au dessin sur téléphone ; sur grand écran, le plan reste en regard de la réserve. Le dessin interactif ne déclenche plus de loupe modale (la loupe des documents à lire est conservée).
+
+**Périmètre et passation.** La page intégrale et la page 1 générée reçoivent le même bloc ; les dérives de régénération sans rapport ont été écartées. Les 17 choix et leurs indices, la vérification, le travail de mémoire sur feuille, le modèle replié et le mini-labo sont inchangés. Le bandeau indique une progression de placement, jamais un score.
+
+**Recette.** Chromium hors réseau : 16 scénarios (390, 768, 1024 et 1280 px, Mission et page complète), 320 assertions sur le toucher, le clavier, la géométrie, l'impression, la validation et la remise à zéro ; pas de test sur tablette physique.

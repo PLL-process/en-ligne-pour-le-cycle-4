@@ -22,3 +22,35 @@
   #act2 .station-algo-question { display:none !important; }
   #rappel-algorigramme .station-rappel-form, #rappel-algorigramme .station-rappel-plan, #rappel-algorigramme .station-rappel-modele { display:none !important; }
 }
+
+/* Atelier de rappel : quatre groupes, un seul visible ; les réponses restent celles du formulaire. */
+@media screen {
+  .station-rappel-atelier .station-rappel-plan { margin-inline:auto; border:1px solid #53869d; border-radius:14px; scroll-margin-top:8.5rem; }
+  .station-rappel-atelier .station-rappel-plan:focus-visible { outline:3px solid #ffd283; outline-offset:3px; }
+  .station-rappel-atelier .re-reserve { min-width:0; margin:.1rem 0 0; padding:clamp(.65rem,2vw,1rem); border:1px solid #6abcc9; border-radius:14px; background:#0d2238; color:#f1f8ff; scroll-margin-top:8.25rem; }
+  .station-rappel-atelier .station-rappel-entete { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.3rem .6rem; }
+  .station-rappel-atelier .station-rappel-progress { grid-area:1/1; font-weight:750; font-variant-numeric:tabular-nums; color:#c6eff1; }
+  .station-rappel-atelier .station-rappel-entete progress { grid-area:2/1; width:100%; min-width:0; height:.65rem; accent-color:#74d7da; }
+  .station-rappel-atelier .station-rappel-entete button { grid-area:1/2/3/3; margin:0; background:#132f47; color:#e7f8ff; border:1px solid #7facc3; font-size:.86rem; }
+  .station-rappel-atelier #station-rappel-repere-actif { margin:.75rem 0 .45rem; padding:.45rem .65rem; border-inline-start:4px solid #ffd283; background:#223348; color:#fff1d2; font-weight:720; overflow-wrap:break-word; }
+  .station-rappel-atelier .re-guide,.station-rappel-atelier .re-annonce { color:#d2e7f7; font-size:.9rem; }
+  .station-rappel-atelier .re-groupes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; margin:.8rem 0 .55rem; }
+  .station-rappel-atelier .re-onglet { width:100%; padding:.35rem .45rem; overflow-wrap:break-word; font-size:.88rem; }
+  .station-rappel-atelier .re-onglet[aria-pressed="true"] { background:#c7f5f2; color:#123141; border:2px solid #77d7d4; }
+  .station-rappel-atelier .station-rappel-form { min-width:0; }
+  .station-rappel-atelier .station-rappel-form fieldset[hidden] { display:none !important; }
+  .station-rappel-atelier .station-rappel-form fieldset { margin:.3rem 0 .7rem; min-width:0; border:1px solid #7197b2; border-radius:12px; }
+  .station-rappel-atelier .station-rappel-emplacement { display:grid; gap:.15rem; margin:.4rem 0; min-width:0; }
+  .station-rappel-atelier .station-rappel-emplacement > span:first-child { font-size:.9rem; }
+  .station-rappel-atelier .station-rappel-emplacement .re-cible { margin:0; overflow-wrap:break-word; }
+  .station-rappel-atelier text.station-repere-actif { fill:#ffd283; text-decoration:underline; font-weight:850; paint-order:stroke; stroke:#081627; stroke-width:2px; }
+  .station-rappel-atelier .station-rappel-forme.station-repere-actif { stroke:#ffd283; stroke-width:3px; }
+  .station-rappel-atelier .station-rappel-zone-liaison.station-repere-actif { fill:#493b25; stroke:#ffd283; }
+  .station-rappel-atelier .station-rappel-forme,.station-rappel-atelier .station-rappel-zone-liaison { cursor:pointer; }
+}
+@media screen and (min-width:820px) and (min-height:820px) {
+  .station-rappel-atelier .station-rappel-plan { position:sticky; top:8rem; align-self:start; }
+}
+@media print {
+  .station-rappel-interactif { display:none !important; }
+}
