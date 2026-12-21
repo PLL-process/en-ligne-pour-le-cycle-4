@@ -17,7 +17,18 @@
     return v >= (a - b) / unite && v <= (a + b) / unite;
   }
   window.reponseNumeriqueDansMarge = reponseNumeriqueDansMarge;
+
+  // Le champ natif number peut supprimer la virgule selon le navigateur.
+  // Pour les réponses décimales opt-in : texte, clavier décimal, lecture entière.
+  function lireReponseDecimale(texte) {
+    const s = texte.trim();
+    if (!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)) return NaN;
+    const valeur = Number(s.replace(',', '.'));
+    return Number.isFinite(valeur) ? valeur : NaN;
+  }
+  window.lireReponseDecimale = lireReponseDecimale;
   function lireValeur(champ) {
+    if (champ.hasAttribute('data-nombre-decimal')) return lireReponseDecimale(champ.value);
     // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
     return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
   }
@@ -94,8 +105,11 @@
       bouton.addEventListener('click', () => {
         const v=lireValeur(champ);
         if (champ.value.trim() === '' || !Number.isFinite(v)) {
-          retour.dataset.verdict='vide';
-          retour.textContent='Saisis un nombre, puis vérifie.';
+          const format = champ.hasAttribute('data-nombre-decimal') && !!champ.value.trim();
+          retour.dataset.verdict = format ? 'format' : 'vide';
+          retour.textContent = format
+            ? 'Saisis un seul nombre, avec une virgule ou un point si besoin. L’unité est déjà indiquée.'
+            : 'Saisis un nombre, puis vérifie.';
         } else if (reponseNumeriqueDansMarge(v, attendu, marge)) {
           retour.dataset.verdict='juste';
           const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);

@@ -47013,3 +47013,11 @@ annoncée ensuite (`fable/acces-rapide-decisions-t1`) n'a jamais été poussée,
 **Non exécuté** : un vrai téléphone ; `controle_axe.mjs`.
 
 **Touché (n°302)** : la page ; ce journal.
+
+## 2026-12-21 (suite) — Saisir une décimale à la française, sans perdre la virgule (Sentinelle du Continuum)
+
+**Reproduit dans la séquence 3e C4.3–C4.6.** Sur Chromium, selon le traitement du champ numérique natif, taper ou insérer `0,16` pouvait produire `016` et donc un faux refus. Le point, lui, fonctionnait. Dans les 10 pages de la première vague de boutons numériques, seuls deux champs à réponse décimale et encore de type numérique ont été trouvés : précision du baromètre et calcul de hauteur de vague.
+
+**Fait.** Deux champs en mode clavier décimal ; virgule ou point acceptés. Une saisie non numérique est expliquée, sans accepter le début numérique d'un texte. Le bouton local et le vérificateur de l'activité lisent la même valeur. Les autres champs (notamment les entiers), les attendus, les marges, le barème et les consignes restent inchangés. Le choix technique est réutilisable dans le vérificateur source par le marqueur `data-nombre-decimal`.
+
+**Tests exécutés.** Banc `_outils/verification_numerique/banc_virgule.cjs` : 8 scénarios, 220 assertions, Chromium hors réseau à 390 px en mode Mission tactile émulé et à 1 280 px en page complète ; réglages navigateur fr-FR et en-US. Valeurs aux limites et juste hors marge ; saisie caractère par caractère, insertion de texte, état vide, formats invalides et score de l'activité. Pas de test sur tablette physique.
