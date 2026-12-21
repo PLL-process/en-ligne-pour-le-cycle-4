@@ -46994,3 +46994,22 @@ retard.
 **Périmètre et retour en classe.** Une séquence du thème 2 (station d'alerte, C4.3–C4.6) et six du thème 3 (boîtier, énergie de la station, production du boîtier, énergie du jardin, support du capteur, mât de la station). Vérification locale et vérification d'activité utilisent la même comparaison pour les champs concernés. Hors périmètre : questions ouvertes, évaluations, verrous des simulations, barèmes et composants de navigation.
 
 **Preuves pour la passation.** `_outils/verification_numerique/banc_bornes.cjs` : 15 champs à marge, limites basse et haute incluses, valeurs hors marge, bouton d'au moins 44 px, Chromium hors réseau à 390 et 1 280 px. Le banc exerce aussi le vérificateur d'activité de la station et du boîtier. Tablette physique non testée.
+
+## 2026-12-21 (nuit) — Design D5, la page du thème 1 : titres en ordre au téléphone (Fable, branche `fable/theme-1/design-d5-titres-5e-c13`)
+
+**Demande** : Pascal, le 21/12 au soir, sur les trois restes du design : « Règle ces problèmes avec ma carte blanche. »
+
+**Réservation** : le thème 1 portait la ligne de Codex du 20/12 (« en cours »). Son lot #1376 est fusionné, la branche
+annoncée ensuite (`fable/acces-rapide-decisions-t1`) n'a jamais été poussée, aucune branche Codex n'a bougé depuis 24 h
+(`qui_touche_quoi.py` : 0 lot en cours). Sur l'ordre exprès de Pascal, la page est prise ; c'est écrit sur `relais`.
+
+**Fait** : `5e_C1.3/sequence_C1.3-C1.4_SI_gestion_donnees.html` — un bloc `<style id="design-d5">` : sous 480 px, `h2` à
+1,3 rem (21 px) et `h3` à 1,12 rem ; le `h1` y fait 23 px, le `h2` en faisait 24. Aucun texte, aucune question ne change.
+
+**Mesuré** (`audit_design.mjs`) : niveau de titre inversé levé (H2) — **plus aucune des 69 pages ne l'a**.
+
+**Exécuté** : `tests_5e_C1.3-C1.4_sequence.mjs` 45/45 ; `tests_regle_311_5e_C1.3.mjs` 34/34 ; `controle_mode_mission.py` ✅ ;
+`controle_impression_papier.py` ✅ ; `voix_consignes/poser.py --verifier` (0) ; `hors_ligne/poser.py --tout` (429 à jour).
+**Non exécuté** : un vrai téléphone ; `controle_axe.mjs`.
+
+**Touché (n°302)** : la page ; ce journal.
