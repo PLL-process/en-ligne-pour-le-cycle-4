@@ -13,3 +13,16 @@
 .re-reserve button:focus-visible,.re-cible:focus-visible{outline:3px solid #1d7fe0;outline-offset:2px}
 .re-papier{display:none}
 @media print{.re-cible,.re-reserve{display:none!important}.re-papier{display:block;color:#111;font-size:10pt}}
+
+[data-reserve-rappel-station] .re-reserve,[data-reserve-rappel-station] .re-papier{grid-column:1/-1}
+[data-reserve-rappel-station] .re-cible[aria-invalid="true"]{border:3px double #b52434}
+[data-reserve-rappel-station] [data-repere]{cursor:pointer}
+@media print{[data-reserve-rappel-station] .station-rappel-emplacement::after{content:" __________________"}}
+@media (min-width:820px){
+  [data-reserve-rappel-station] .station-rappel-plan{grid-column:1;grid-row:1/3}
+  [data-reserve-rappel-station] .re-reserve{grid-column:2;grid-row:1}
+}
+
+[data-reserve-bac-menu] .ms-case.juste .re-cible{border:2px solid var(--ok,#087441)}
+[data-reserve-bac-menu] .ms-case.faux .re-cible{border:2px solid var(--err,#a00)}
+@media print{[data-reserve-rappel-station] .station-rappel-modele{display:none!important}}

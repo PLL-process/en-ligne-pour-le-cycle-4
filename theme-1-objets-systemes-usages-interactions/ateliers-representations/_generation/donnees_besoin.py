@@ -18,6 +18,7 @@ demande de dessiner le gabarit.
 import html
 
 import figures
+from cadres_etiquettes import ajouter_cadres_etiquettes
 
 SLUG = "besoin-bete-a-cornes"
 COURT = "bc"
@@ -57,6 +58,7 @@ BAC_LAMPE = bac(
     "à gauche, l'ellipse « À qui le produit rend-il service ? » ; en haut à droite, l'ellipse « Sur quoi "
     "agit-il ? » ; en bas, au bout de la flèche, le rectangle « Dans quel but ? ».",
     vivants=VIVANTS_LAMPE)
+BAC_LAMPE = ajouter_cadres_etiquettes(BAC_LAMPE, 'bc_5e_e2')
 
 BAC_LAMPE_C = bac(
     "bc-lampe-c", "les piétons", "la rue du parking", "Le lampadaire intelligent",
@@ -683,7 +685,7 @@ E2 = dict(
               "<i>pourquoi</i>.</p>"),
     critere="les deux cases portent les bons mots, et ton but commence par un verbe, dit où, quand et pour qui, sans nommer "
             "de solution.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + BAC_LAMPE +
+    widgets=[dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + BAC_LAMPE +
                   '<figcaption>La bête à cornes du lampadaire intelligent. Tes choix et ton but s\'écrivent sur les lignes '
                   'pointillées.</figcaption></figure>',
                   slots=[dict(name="qui", cible="bc-l-qui", legende="Case « À qui le produit rend-il service&nbsp;? » (l'utilisateur)",

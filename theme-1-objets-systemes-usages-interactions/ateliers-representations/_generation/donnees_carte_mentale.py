@@ -15,6 +15,7 @@ Le verbe change d'un niveau à l'autre, pas la notion :
   3e  ARGUMENTER à partir de la carte, et CHOISIR la carte mentale quand c'est elle qui convient.
 """
 import figures
+from cadres_etiquettes import ajouter_cadres_etiquettes
 
 SLUG = "carte-mentale"
 COURT = "cm"
@@ -57,6 +58,7 @@ CM_PROJET_A_REMPLIR = figures.carte_mentale(
     "de la séance 1 » ; Croquis, « le mât et son support, avec cotes ». La seconde feuille de chaque branche est vide, en "
     "pointillés : c'est là que s'écrivent tes choix.",
     vivants={(i, 1): "cm-p%d" % (i + 1) for i in range(5)})
+CM_PROJET_A_REMPLIR = ajouter_cadres_etiquettes(CM_PROJET_A_REMPLIR, 'cm_5e_e1')
 
 
 def _projet(ident, titre):
@@ -165,6 +167,7 @@ CM_ARROSAGE_A_COMPLETER = _arrosage(
     "à l'achat », puis trois feuilles vides en pointillés ; la dernière attend ta propre idée.",
     ["arrose même pendant les vacances", "", ""], ["coûte cher à l'achat", "", "", ""],
     vivants={(0, 1): "cm-a1", (0, 2): "cm-a2", (2, 1): "cm-i1", (2, 2): "cm-i2", (2, 3): "cm-ix"})
+CM_ARROSAGE_A_COMPLETER = ajouter_cadres_etiquettes(CM_ARROSAGE_A_COMPLETER, 'cm_4e_e3')
 
 CM_ARROSAGE_CORRIGE = _arrosage(
     "cm-arrosage-c", "Carte mentale de l'arrosage connecté du jardin, complétée",
@@ -373,7 +376,7 @@ E1 = dict(
                            "cr": "Oui : un compte rendu est un texte, enregistré dans un fichier.",
                            "croquis": "Oui : une fois scanné, le croquis devient un fichier image."},
                   indice="Pour chaque ligne, demande-toi : peut-on l'enregistrer dans un fichier, ou est-ce une chose que l'on touche ?"),
-             dict(type="slots", intro='<figure class="figure schema-vivant">' + CM_PROJET_A_REMPLIR +
+             dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + CM_PROJET_A_REMPLIR +
                   '<figcaption>La carte mentale du projet. Tes choix s\'écrivent dans les feuilles en pointillés.</figcaption></figure>',
                   slots=[dict(name="p%d" % (i + 1), cible="cm-p%d" % (i + 1),
                               legende="Branche « %s » — la feuille vide" % NOMS_BRANCHES[i],
@@ -548,7 +551,7 @@ E3 = dict(
               "② <b>Écris ta propre feuille</b>&nbsp;: un autre inconvénient, en quelques mots.</p>"),
     critere="deux avantages et deux inconvénients bien placés, la bonne raison pour le hors-sujet, et une feuille courte qui "
             "dit ce que le système coûte ou fait perdre.",
-    widgets=[dict(type="slots", intro='<figure class="figure schema-vivant">' + CM_ARROSAGE_A_COMPLETER +
+    widgets=[dict(type="slots", sac=True, intro='<figure class="figure schema-vivant">' + CM_ARROSAGE_A_COMPLETER +
                   '<figcaption>La carte mentale du club jardin. Tes choix s\'écrivent dans les feuilles en pointillés.</figcaption></figure>',
                   slots=[dict(name="a1", cible="cm-a1", legende="Branche « Avantages » — première feuille vide",
                               options=OPTIONS_E3, bonnes=OPTIONS_E3[0:2], groupe="av",

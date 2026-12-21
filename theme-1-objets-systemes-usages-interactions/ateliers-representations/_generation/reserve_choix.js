@@ -3,16 +3,16 @@
    Les options sont dérivées des contrôles, jamais d'un corrigé. */
 (() => {
   'use strict';
-  function activer(racine, controle, avant, titre, colonne) {
-    const champs = [...racine.querySelectorAll(controle)].filter(s => s.id && s.closest('.menu-case'));
+  function activer(racine, controle, avant, titre, colonne, legende, cadreSelecteur = '.menu-case') {
+    const champs = [...racine.querySelectorAll(controle)].filter(s => (s.id || (legende && s.dataset.reserveCle)) && s.closest(cadreSelecteur));
     if (!champs.length || !avant || racine.querySelector('.re-reserve')) return;
     const bouton = (texte, classe) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = classe; b.textContent = texte; return b;
     };
     const lire = s => [...s.options].filter(o => o.value && !o.disabled);
-    const nom = s => s.getAttribute('aria-label') || s.id;
-    const groupe = s => colonne ? s.closest('td').cellIndex : 0;
+    const nom = s => s.getAttribute('aria-label') || s.labels?.[0]?.textContent?.trim() || s.id || s.dataset.reserveCle;
+    const groupe = s => legende ? s.closest('fieldset').querySelector('legend').textContent.trim() : colonne ? s.closest('td').cellIndex : 0;
     const reserve = document.createElement('div');
     reserve.className = 're-reserve'; reserve.setAttribute('role','group'); reserve.setAttribute('aria-label',titre);
     const indication = document.createElement('p');
@@ -34,8 +34,8 @@
       if (!options.has(g)) options.set(g,new Set());
       lire(s).forEach(o => options.get(g).add(texte(o)));
       const b = bouton('', 're-cible');
-      const cadre = s.closest('.menu-case');
-      b.dataset.reserveCible = s.id;
+      const cadre = s.closest(cadreSelecteur);
+      b.dataset.reserveCible = s.id || s.dataset.reserveCle;
       const desc = s.getAttribute('aria-describedby');
       if (desc) b.setAttribute('aria-describedby',desc);
       cadre.insertBefore(b,s);
@@ -54,9 +54,9 @@
       });
     }
     for (const [g, textes] of options) {
-      if (colonne) {
+      if (colonne || legende) {
         const s = champs.find(s => groupe(s) === g);
-        const b = bouton(s.closest('td').dataset.col || 'Colonne '+(g+1), 're-onglet');
+        const b = bouton(legende ? g : s.closest('td').dataset.col || 'Colonne '+(g+1), 're-onglet');
         groupes.append(b); onglets.set(g,b);
         b.addEventListener('click', () => { famille=g; cible=null; pris=null; peindre(); });
       }
@@ -78,7 +78,7 @@
       }
       boutons.set(g,{bloc,liste});
     }
-    if (colonne) {
+    if (colonne || legende) {
       const papier=document.createElement('p');
       papier.className='re-papier';
       papier.textContent=[...options].map(([g,ts]) => onglets.get(g).textContent+' : '+[...ts].join(' · ')).join('  |  ');
@@ -90,6 +90,7 @@
         b.textContent = t;
         b.setAttribute('aria-label',nom(s) + ' — ' + t);
         b.setAttribute('aria-pressed',String(s===cible));
+        if (legende) b.setAttribute('aria-invalid',s.getAttribute('aria-invalid') || 'false');
       }
     }
     function peindre(){
@@ -107,8 +108,8 @@
     }
     function poser(s,v) {
       s.value=v;
-      s.dispatchEvent(new Event('input',{bubbles:true}));
-      s.dispatchEvent(new Event('change',{bubbles:true}));
+      if (!legende) s.dispatchEvent(new Event('input',{bubbles:true}));
+      s.dispatchEvent(new Event('change',{bubbles:!legende}));
       cible=null; pris=null; peindre();
       const b=cases.get(s); b.focus({preventScroll:true});
       message.textContent = b.getAttribute('aria-label');
@@ -123,6 +124,17 @@
     for (const id of ['bac_a','bac_c']) {
       const r=document.getElementById(id);
       if (r?.classList.contains('bac')) activer(r,'.bac-ctrl select',r.querySelector('.bac-dessin'),'Étiquettes de la bête à cornes',false);
+    }
+    for (const r of document.querySelectorAll('[data-reserve-rappel-station]')) {
+      activer(r,'select[data-emplacement]',r.querySelector('.station-rappel-plan'),'Étiquettes du schéma de rappel',false,true);
+      r.querySelector('.station-rappel-plan')?.addEventListener('click', e => {
+        const repere = e.target.closest('[data-repere]');
+        const cible = repere && r.querySelector('[data-reserve-cible="station-rappel-case-' + repere.dataset.repere + '"]');
+        if (cible) { cible.click(); cible.focus({preventScroll:true}); }
+      });
+    }
+    for (const r of document.querySelectorAll('[data-reserve-bac-menu]')) {
+      activer(r,'.menus-schema .ms-menu select',r.querySelector('.menus-schema > .ms-dessin'),'Étiquettes de la bête à cornes',false,false,'.ms-menu');
     }
     for (const r of document.querySelectorAll('[data-reserve-cdc]')) {
       activer(r,'table.cdcf .case-menu select',r.querySelector('.tableau-menus > .defile'),'Étiquettes du cahier des charges',true);
