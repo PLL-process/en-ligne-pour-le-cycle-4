@@ -67,3 +67,7 @@ et les mots anglais sont écrits pour la voix comme ils se disent.
 | `Audio/gestes_pt_1` à `gestes_pt_5` (`.ogg`, `.mp3`) | La voix du film, une phrase par scène, mot pour mot celle des sous-titres. | **Voix de synthèse** Piper « fr_FR-siwis-medium », `_outils/animation_scenes/voix.py` sur `_generation/film_gestes_pt/voix.json` — demandée par Pascal : « Fais-le avec une autre voix que la mienne ». | Base SIWIS (Université d'Édimbourg), **CC BY 4.0** ; crédit sous le film. | le film |
 
 Prises du 20/12/2026, **écoutées et validées par Pascal le 20/12/2026** (`voix.json`, « prises »).
+
+### Révision de la narration (21/12/2026)
+
+Les mêmes captures ont été remontées avec une narration française, à l’aide du modèle Piper SIWIS déjà crédité ci-dessus. Les commandes anglaises restent écrites à l’écran ; leurs équivalents français sont parlés. Le nom du logiciel est prononcé avec des phonèmes explicités dans `_generation/film_gestes_pt/nouvelle_narration.py`. Transcription française synchronisée dans les trois lecteurs.

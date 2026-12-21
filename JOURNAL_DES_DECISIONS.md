@@ -47084,3 +47084,9 @@ de bord et les exports qu'il engendre rattrapent aussi les lots fusionnés aujou
 (415 à jour) ; `controle_mode_mission.py` ✅. **Non exécuté** : rien d'autre (aucune page élève écrite à la main).
 
 **Touché (n°302)** : `_outils/index_complements.json` ; les fichiers engendrés par `make_index.py` ; ce journal.
+
+## 21/12/2026 — Film des quatre gestes de Packet Tracer : une narration française plus nette (Sentinelle du Continuum)
+
+Pascal demande une meilleure voix et une meilleure prononciation depuis SOS serre, séance 2. Il s’agit du même film intégré à SOS serre 4e, Salle techno 5e et Pont numérique 3e. On reprend ce seul film commun, sans toucher aux autres voix, consignes, activités ou captures. Nouvelle piste Piper avec le même modèle SIWIS medium vérifié par empreinte. Prononciation du nom du logiciel guidée en phonèmes au lieu de « trassé », commandes expliquées en français pendant que File → New et File → Save As restent à l’écran. Pause entre les phrases, tenue des écrans après la voix, et sous-titres français resynchronisés dans les trois lecteurs.
+
+**Preuves.** Deux formats d'origine MP4/AAC et WebM/Opus décodés, cinq étapes et cinq sous-titres, environ 33 s, niveau harmonisé. Comparaison des cinq cadrages Cisco, puis lecture et sous-titres vérifiés dans les lecteurs. L'appréciation de la nouvelle prise par Pascal reste à faire : une vérification technique n'est pas une validation à l'oreille. Source de reproduction : `_generation/film_gestes_pt/construire.py --modele …`. Chemins de médias conservés : aucun nouveau fichier à inclure dans la copie hors ligne.

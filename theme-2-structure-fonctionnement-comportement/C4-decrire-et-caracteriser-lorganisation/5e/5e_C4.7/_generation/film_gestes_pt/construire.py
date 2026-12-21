@@ -7,7 +7,7 @@ clé de voûte n°389. Rien n'est redessiné ; on encadre en jaune ce que l'él�
 du dossier de Pascal est retiré de la barre de titre (scène 5) : seul le nom du fichier reste.
 La voix : Piper SIWIS medium, écrite par `_outils/animation_scenes/voix.py` dans ../../Audio/gestes_pt_N (.ogg).
 
-    python3 construire.py            # écrit ../../Films/gestes_packet_tracer.{mp4,webm,fr.vtt,jpg}
+    python3 construire.py --modele <fr_FR-siwis-medium.onnx>  # rend la narration et les deux formats publiés
 """
 import json, pathlib, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -119,4 +119,8 @@ def main():
                                        for f in sorted(SORTIE.glob("gestes_packet_tracer.*")))))
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    from nouvelle_narration import main as rendre_nouvelle_narration
+    arguments = argparse.ArgumentParser(description="Assembler la narration française du film des quatre gestes.")
+    arguments.add_argument("--modele", type=pathlib.Path, required=True, help="fichier ONNX Piper fr_FR-siwis-medium")
+    rendre_nouvelle_narration(arguments.parse_args().modele.resolve(), ICI, SORTIE)
