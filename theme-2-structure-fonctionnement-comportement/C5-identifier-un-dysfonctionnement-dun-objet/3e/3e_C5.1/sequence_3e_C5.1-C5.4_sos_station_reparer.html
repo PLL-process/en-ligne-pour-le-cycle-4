@@ -3250,7 +3250,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 2 pannes résolues au simulateur + 2 questions.</div>
       <div><b>Ressources :</b> simulateur ci-dessous — les valeurs attendues sont : T1 ≈ 12 V (volts) · T2 ≈ 12 V · T3 = signal présent · T4 ≈ 12 V pendant le test.</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc6b2cb2034" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la panne n°1 est active.<br>a) Mesure les points T1 → T4 <b>dans l'ordre</b>.<br>b) Désigne l'élément défectueux.<br>c) Remplace-le.<br>&emsp;Relance ensuite le test complet.<br>d) Résous la panne n°2.<br>Le compteur de mesures t'indique ton efficacité : un bon dépanneur ne mesure pas au hasard !</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc6b2cb2034" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> la panne n°1 est active.<br>a) Mesure les points T1 → T4 <b>dans l'ordre</b>.<br>b) Désigne l'élément défectueux.<br>c) Remplace-le, puis clique sur « Retester après remplacement ». La panne suivante ne s’ouvre qu’après ce contrôle.<br>d) Pour la panne n°2, recommence par constater le symptôme.<br>Le compteur de mesures t'indique ton efficacité : un bon dépanneur ne mesure pas au hasard !</div>
     <div class="exo">
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
         <span style="font-size:.9em">Panne active : <b id="simPanneNum" style="color:var(--warn)">n°1</b></span>
@@ -3258,7 +3258,8 @@ body.ms details.epingle{display:none!important}
         <button class="btn small ghost" id="btnTestSirene" type="button">🔔 Lancer le test sirène</button>
       </div>
       <div id="simEtatSirene" role="status" aria-live="polite" style="text-align:center;font-weight:700;padding:10px;border-radius:10px;background:rgba(255,123,136,.12);color:#ffb0b8;margin-bottom:10px">— lance le test pour constater le symptôme —</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px" id="zoneMesures">
+      <p class="note" id="repere-tension-sirene"><b>Repères dans ce modèle :</b> T1 et T2 ≈ 12 V. T3 vérifie la commande, pas une tension de 12 V. T4 ≈ 12 V à l’entrée de la sirène pendant le test. On s’arrête au premier écart.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px" id="zoneMesures" aria-describedby="repere-tension-sirene">
         <button class="btn small" data-mesure="T1" type="button">📏 Mesurer T1<br><small>batterie</small></button>
         <button class="btn small" data-mesure="T2" type="button">📏 Mesurer T2<br><small>après fusible</small></button>
         <button class="btn small" data-mesure="T3" type="button">📏 Mesurer T3<br><small>sortie µC</small></button>
@@ -3273,7 +3274,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="simDiag" id="simDiag__4" value="le câble"><label for="simDiag__4">le câble</label></div>
   <div class="qcm-option"><input type="radio" name="simDiag" id="simDiag__2" value="le fusible"><label for="simDiag__2">le fusible</label></div>
 </fieldset>
-      <button class="btn small" id="btnRemplacer" type="button">🔧 Remplacer cet élément puis retester</button>
+      <button class="btn small" id="btnRemplacer" type="button">🔧 Remplacer cet élément</button>
       <div id="simVerdict" role="status" aria-live="polite" style="margin-top:8px;font-weight:600;min-height:1.4em"></div>
       <h4 style="margin-top:14px">Questions</h4>
       <div class="assoc"><label for="c4_q1">Pour la panne n°1, combien de mesures étaient STRICTEMENT nécessaires pour localiser la panne (en mesurant dans l'ordre) ?</label><input type="number" id="c4_q1" data-nombre-attendu="4" data-nombre-indice="Ne compte que les mesures réellement nécessaires après le premier constat, dans l’ordre du diagnostic." min="1" max="8"></div>
@@ -3292,7 +3293,7 @@ body.ms details.epingle{display:none!important}
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Panne n°1 : T1, T2, T3 corrects puis T4 = 0 V → l'élément entre T3 et T4 est le câble. <br>Panne n°2 : T1 = 12 V mais T2 = 0 V → l'élément entre T1 et T2 est le fusible. <br>Dans les deux cas, 2 à 4 mesures suffisent.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>Panne n°1 :</b> relevés T1 12 V · T2 12 V · T3 signal OK · T4 0 V → panne entre T3 et T4 = <b>câble</b> (arraché par le cyclone, cohérent avec l'inspection). 4 mesures nécessaires (on doit aller jusqu'à T4 pour voir l'anomalie).</p>
-      <p><b>Panne n°2 :</b> T1 12 V · T2 0 V → panne entre T1 et T2 = <b>fusible</b> (2 mesures suffisent !). Un fusible grillé après un cyclone signale souvent une surtension : le noter dans le rapport.</p>
+      <p><b>Panne n°2 :</b> T1 12 V · T2 0 V → panne entre T1 et T2 = <b>fusible</b> (2 mesures suffisent !). Un fusible ouvert peut signaler une surintensité. Ces deux mesures ne révèlent pas sa cause : le noter dans le rapport.</p>
       <p><b>Question 2 :</b> le retest complet vérifie que le symptôme initial a disparu ET qu'aucun nouveau problème n'est apparu (un remplacement peut déranger un connecteur voisin). C'est la signature d'une réparation professionnelle.</p>
       <p><b>Transfert version 🅰 :</b> au labo, ces mesures se font au multimètre (MATÉRIEL À CONFIRMER) sur des maquettes très basse tension, sous contrôle du professeur.</p>
     </details>
@@ -3512,7 +3513,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
-  <p>Un objet nouveau&nbsp;: <b>le portail motorisé du parking du collège</b>. Depuis l'orage, il ne s'ouvre plus quand on appuie sur la télécommande.
+  <p>Un objet nouveau&nbsp;: <b>le portail motorisé du parking du collège</b>. Depuis l'orage, il ne s'ouvre plus quand on appuie sur la télécommande. <b>Étude sur papier seulement :</b> l’élève ne touche pas à la cellule, au portail ou à son alimentation.
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
   <p>Les faits&nbsp;: le voyant de la télécommande s'allume quand on appuie&nbsp;; la lampe orange du portail ne clignote pas&nbsp;; le gardien entend un léger clic dans le coffret&nbsp;; le support de la cellule de sécurité, au pied du portail, est fendu et la cellule penche.</p>
   <p><label for="bs_3e_C5_1_1"><b>1.</b> Donne deux hypothèses de cause, chacune appuyée sur un fait. Puis écris un protocole de trois tests, dans l'ordre, qui permet de les départager.</label></p>
@@ -3536,11 +3537,11 @@ body.ms details.epingle{display:none!important}
     <summary>📖 Correction complète — ouvre-la après avoir écrit tes deux réponses</summary>
     <div>
     <p><b>1. Une réponse possible.</b>
-    <br>«&nbsp;Hypothèse A&nbsp;: la cellule de sécurité, désalignée, bloque l'ouverture, parce que son support est fendu et qu'elle penche.
+    <br>«&nbsp;Hypothèse A&nbsp;: le désalignement de la cellule pourrait inhiber ce portail si sa configuration le prévoit ; son support est fendu et elle penche.
     <br>Hypothèse B&nbsp;: le moteur ou sa commande est en panne, parce que la lampe orange ne clignote pas.
-    <br>Test 1&nbsp;: observer, sans rien toucher, et noter les faits. Test 2&nbsp;: couper l'alimentation, puis remettre la cellule dans l'axe en la tenant. Test 3&nbsp;: rétablir l'alimentation et appuyer sur la télécommande&nbsp;: si le portail s'ouvre, l'hypothèse A est confirmée.&nbsp;»
-    <br><b>Critère</b>&nbsp;: chaque hypothèse s'appuie sur un fait du relevé, et les tests vont du plus simple au plus engageant, l'alimentation coupée avant de toucher.</p>
-    <p>✘ «&nbsp;La télécommande est en panne&nbsp;»&nbsp;: son voyant s'allume et le coffret clique&nbsp;: elle envoie bien l'ordre.
+    <br>Test 1&nbsp;: observer à distance et noter les faits. Test 2&nbsp;: dans le scénario, le technicien consulte la notice et le voyant de diagnostic pour vérifier si l’alignement peut empêcher l’ouverture. Test 3&nbsp;: après remise en état et fixation de la cellule par le technicien, il vérifie l’ouverture et le bon fonctionnement de la sécurité. Si le défaut disparaît, l’hypothèse A est étayée. La cellule n’est jamais contournée.&nbsp;»
+    <br><b>Critère</b>&nbsp;: chaque hypothèse s'appuie sur un fait du relevé, et les tests vont du plus simple au plus engageant, sans manipulation du portail par l’élève.</p>
+    <p>✘ «&nbsp;La télécommande est en panne&nbsp;»&nbsp;: son voyant et le clic donnent des indices : une commande semble reçue, mais ils ne suffisent pas à vérifier toute la chaîne.
     <br>✘ «&nbsp;Test 1&nbsp;: démonter le moteur&nbsp;»&nbsp;: on commence par les tests rapides, et jamais sous tension.</p>
     <p><b>2. Une réponse possible.</b>
     <br>«&nbsp;Je dessine un trou de 4,2 mm, parce qu'un trou de 4 mm pile ne laisserait pas passer la vis&nbsp;: il faut un petit jeu.
@@ -3711,50 +3712,100 @@ const PANNES = [
   {nom:"n°2", coupable:"le fusible", mesures:{T1:"12,2 V ✔",T2:"0 V ✘ ANORMAL",T3:"signal présent ✔",T4:"0 V ✘ ANORMAL"}}
 ];
 window.__sim = window.__sim || {};
-function simEtat(){ if(window.__sim.panne===undefined){ window.__sim.panne=0; window.__sim.nb=0; window.__sim.releves={}; window.__sim.resolues=[]; } return window.__sim; }
+const SIM_PROTOCOL = [["T1","T2","T3","T4"],["T1","T2"]];
+function simEtat(){
+  const s=window.__sim;
+  if(s.panne===undefined){ s.panne=0; s.nb=0; s.releves={}; s.resolues=[]; }
+  // Les pannes et notes déjà validées avant l’évolution restent acquises.
+  if(!s.phase) s.phase=s.panne>=PANNES.length ? "fini" : "constat";
+  return s;
+}
+function afficheSirene(message,ton){
+  const el=$("simEtatSirene");
+  const couleurs={attente:["rgba(255,214,102,.12)","#ffd66b"],silence:["rgba(255,123,136,.12)","#ffb0b8"],succes:["rgba(129,251,161,.14)","#81fba1"]};
+  el.textContent=message;
+  [el.style.background,el.style.color]=couleurs[ton];
+}
+function afficheVerdict(message,couleur="#ffd66b"){
+  $("simVerdict").textContent=message;
+  $("simVerdict").style.color=couleur;
+}
 function majSim(){
   const s=simEtat();
-  $("simPanneNum").textContent = s.panne<PANNES.length ? PANNES[s.panne].nom : "— toutes résolues ! —";
-  $("simNbMesures").textContent = s.nb;
-  const rel = Object.entries(s.releves||{}).map(([k,v])=>k+" = "+v).join("  ·  ");
-  $("simReleves").textContent = "Relevés : " + (rel || "(aucune mesure)");
+  $("simPanneNum").textContent=s.phase==="fini"?"— toutes résolues ! —":PANNES[s.panne].nom;
+  $("simNbMesures").textContent=s.nb;
+  const rel=Object.entries(s.releves||{}).map(([k,v])=>k+" = "+v).join("  ·  ");
+  $("simReleves").textContent="Relevés : "+(rel||"(aucune mesure)");
+  $("btnTestSirene").textContent=s.phase==="retest" ? "🔔 Retester après remplacement" : "🔔 Lancer le test sirène";
+  $("btnRemplacer").disabled=s.phase==="retest"||s.phase==="fini";
+  document.querySelectorAll("[data-mesure]").forEach(b=>b.disabled=s.phase==="retest"||s.phase==="fini");
+  if(s.phase==="fini") afficheSirene("🔔 Les deux dépannages sont validés dans le simulateur.","succes");
+  else if(s.phase==="retest") afficheSirene("Contrôle après remplacement : lance le test pour vérifier que la sirène sonne.","attente");
+  else if(s.phase==="constat") afficheSirene("— lance le test pour constater le symptôme —","attente");
+  else afficheSirene("🔇 Test lancé… silence : la sirène ne sonne pas (panne "+PANNES[s.panne].nom+" active).","silence");
 }
 $("btnTestSirene").addEventListener("click", ()=>{
   const s=simEtat();
-  if(s.panne>=PANNES.length){ $("simEtatSirene").textContent="🔔 SIRÈNE OPÉRATIONNELLE — test hebdomadaire validé !"; $("simEtatSirene").style.background="rgba(129,251,161,.14)"; $("simEtatSirene").style.color="#81fba1"; return; }
-  $("simEtatSirene").textContent="🔇 Test lancé… silence : la sirène ne sonne pas (panne "+PANNES[s.panne].nom+" active).";
-  $("simEtatSirene").style.background="rgba(255,123,136,.12)"; $("simEtatSirene").style.color="#ffb0b8";
+  if(s.phase==="fini"){
+    afficheSirene("🔔 SIRÈNE OPÉRATIONNELLE — les deux retests sont validés dans le simulateur !","succes");
+    return;
+  }
+  if(s.phase==="retest"){
+    const panne=PANNES[s.panne].nom;
+    s.resolues.push(s.panne);
+    s.panne++; s.releves={}; $("simDiag").value="";
+    s.phase=s.panne>=PANNES.length?"fini":"constat";
+    majSim();
+    afficheSirene("🔔 Retest de la panne "+panne+" : la sirène sonne dans la simulation.","succes");
+    afficheVerdict(s.phase==="fini"
+      ?"🎉 Les 2 pannes sont résolues et retestées."
+      :"✔ Panne "+panne+" vérifiée. Lance un nouveau test pour observer la panne "+PANNES[s.panne].nom+".","#81fba1");
+  } else {
+    s.phase="mesures";
+    majSim();
+    afficheVerdict("Relève les mesures dans l’ordre et arrête-toi à la première anomalie.");
+  }
+  save(false);
 });
 document.querySelectorAll("[data-mesure]").forEach(b=>{
   b.addEventListener("click", ()=>{
-    const s=simEtat();
-    if(s.panne>=PANNES.length) return;
-    s.nb++; s.releves[b.dataset.mesure]=PANNES[s.panne].mesures[b.dataset.mesure];
-    majSim(); save(false);
+    const s=simEtat(), point=b.dataset.mesure;
+    if(s.phase!=="mesures"){
+      if(s.phase==="constat") afficheVerdict("Lance d’abord le test sirène pour constater le symptôme.");
+      return;
+    }
+    const suivant=SIM_PROTOCOL[s.panne].find(t=>!Object.prototype.hasOwnProperty.call(s.releves,t));
+    if(suivant && point!==suivant && !Object.prototype.hasOwnProperty.call(s.releves,point)){
+      afficheVerdict("Commence par la prochaine mesure du protocole : "+suivant+".");
+      return;
+    }
+    s.nb++; s.releves[point]=PANNES[s.panne].mesures[point];
+    majSim();
+    if(SIM_PROTOCOL[s.panne].every(t=>Object.prototype.hasOwnProperty.call(s.releves,t))){
+      afficheVerdict("Tu as atteint le premier point anormal. Relis tes relevés et désigne l’élément à remplacer.");
+    } else {
+      afficheVerdict("Mesure relevée. Poursuis dans l’ordre.");
+    }
+    save(false);
   });
 });
 $("btnRemplacer").addEventListener("click", ()=>{
   const s=simEtat();
-  if(s.panne>=PANNES.length){ $("simVerdict").textContent="Tout est déjà réparé !"; return; }
+  if(s.phase==="constat"){ afficheVerdict("Lance d’abord le test sirène pour constater le symptôme."); return; }
+  if(s.phase!=="mesures") return;
+  const suivant=SIM_PROTOCOL[s.panne].find(t=>!Object.prototype.hasOwnProperty.call(s.releves,t));
+  if(suivant){ afficheVerdict("Pas de remplacement sans mesure : il manque "+suivant+"."); return; }
   const choix=$("simDiag").value;
-  if(!choix){ $("simVerdict").textContent="Choisis d'abord un élément à remplacer."; $("simVerdict").style.color="#ffd66b"; return; }
-  if(choix===PANNES[s.panne].coupable){
-    s.resolues.push(s.panne); s.panne++; s.releves={}; $("simDiag").value="";
-    if(s.panne<PANNES.length){
-      $("simVerdict").textContent="✔ Bonne pièce remplacée, la sirène refonctionne… mais une NOUVELLE panne ("+PANNES[s.panne].nom+") vient d'être activée pour t'entraîner : recommence la démarche !";
-      $("simVerdict").style.color="#81fba1";
-      $("simEtatSirene").textContent="— nouvelle panne active : lance le test —";
-      $("simEtatSirene").style.background="rgba(255,214,102,.12)"; $("simEtatSirene").style.color="#ffd66b";
-    } else {
-      $("simVerdict").textContent="🎉 Les 2 pannes sont résolues avec la bonne pièce à chaque fois — lance le test sirène pour la vérification finale !";
-      $("simVerdict").style.color="#81fba1";
-    }
-  } else {
-    $("simVerdict").textContent="✘ Tu as remplacé « "+choix+" »… et la sirène reste muette : cet élément était sain. Relis tes relevés (la panne est entre le dernier point correct et le premier anormal) et réessaie.";
-    $("simVerdict").style.color="#ffb0b8";
-    s.nb++; // une réparation inutile coûte cher !
+  if(!choix){ afficheVerdict("Choisis un élément à partir de tes relevés."); return; }
+  if(choix!==PANNES[s.panne].coupable){
+    afficheVerdict("✘ La sirène resterait muette : cet élément était sain dans ce scénario. Relis le premier écart de tes relevés.","#ffb0b8");
+    return;
   }
-  majSim(); save(false);
+  s.phase="retest";
+  majSim();
+  afficheVerdict("✔ Pièce remplacée. La réparation n’est pas encore validée : reteste la sirène.");
+  $("btnTestSirene").focus();
+  save(false);
 });
 
 /* ══════ Vérifications ══════ */
@@ -3796,7 +3847,7 @@ const CHECKS = {
     if(num("c4_q1")===Number(document.getElementById("c4_q1").dataset.nombreAttendu)) ok++;
     if($("c4_q2").value.startsWith("pour vérifier")) ok++;
     const simOk = (s.resolues||[]).length>=2;
-    return {score:ok,total:2,extra:simOk?"":" Résous d'abord les DEUX pannes au simulateur (bonne pièce remplacée à chaque fois).",valide:ok===2&&simOk};
+    return {score:ok,total:2,extra:simOk?"":" Résous et reteste les DEUX pannes au simulateur : un remplacement seul ne valide pas.",valide:ok===2&&simOk};
   },
   5: function(){
     let ok=0;
