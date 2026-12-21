@@ -46984,3 +46984,13 @@ retard.
 **Exécuté** : `verif_chaine.py` rouge avant (code 1, sur `main`), vert après (code 0). **Non exécuté** : rien d'autre.
 
 **Touché (n°302)** : `atelier-cao/manifest_cao.json` ; ce journal.
+
+## 2026-12-21 (après-midi) — Les valeurs exactement à la limite sont acceptées (Sentinelle du Continuum)
+
+**Contrôle après la refonte mobile.** Les 38 pages distinctes des lots de vérification étaient identiques à leur version publiée au commit `d41c033ed`. Les bancs des saisies numériques, des menus, des cases et des deux intrus ont été rejoués.
+
+**Cause.** À quelques limites décimales, une soustraction binaire produit un écart infime. Exemple : 0,16 était refusé pour 0,15 ± 0,01. Le même phénomène touchait des relevés des activités de la station et du jardin. Le nouveau comparateur construit les bornes par entiers décimaux puis compare aux deux bornes incluses. Aucun attendu ni marge n'a changé ; les valeurs immédiatement au-delà sont encore refusées.
+
+**Périmètre et retour en classe.** Une séquence du thème 2 (station d'alerte, C4.3–C4.6) et six du thème 3 (boîtier, énergie de la station, production du boîtier, énergie du jardin, support du capteur, mât de la station). Vérification locale et vérification d'activité utilisent la même comparaison pour les champs concernés. Hors périmètre : questions ouvertes, évaluations, verrous des simulations, barèmes et composants de navigation.
+
+**Preuves pour la passation.** `_outils/verification_numerique/banc_bornes.cjs` : 15 champs à marge, limites basse et haute incluses, valeurs hors marge, bouton d'au moins 44 px, Chromium hors réseau à 390 et 1 280 px. Le banc exerce aussi le vérificateur d'activité de la station et du boîtier. Tablette physique non testée.
