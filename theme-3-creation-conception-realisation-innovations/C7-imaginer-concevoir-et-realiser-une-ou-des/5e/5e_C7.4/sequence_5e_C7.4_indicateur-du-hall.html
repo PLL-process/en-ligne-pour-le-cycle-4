@@ -3120,18 +3120,18 @@ body.ms details.epingle{display:none!important}
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="securite-alimentation">
   <h2>⚠️ Sécurité — à lire avant de brancher quoi que ce soit</h2>
   <div class="declencheur">
     <ul>
       <li>Tout le montage fonctionne en <b>très basse tension</b> : 5 V (volts). C'est la tension d'un
-        port USB, et elle est sans danger.</li>
+        port USB. Même à 5 V, un court-circuit peut échauffer des composants ou des fils.</li>
       <li>Le « secteur » de la liste, <b>c'est l'adaptateur USB fermé</b>, jamais la prise
         elle-même. <br>On ne l'ouvre pas, on ne le modifie pas, on ne coupe pas son câble.
         <br><b>Côté élève, il n'y a que du 5 V.</b></li>
       <li>Une pile ou un accu ne se met jamais en court-circuit, ne se perce pas, ne se chauffe
-        pas. <br>Un accu qui gonfle ou qui chauffe se pose au sol, loin de tout, et on prévient.</li>
-      <li>Piles et accus usagés vont au <b>bac de collecte</b>, jamais à la poubelle.</li>
+        pas. <br><b>Si un accu gonfle, fuit ou chauffe anormalement :</b> arrête l’activité, prends du recul et préviens immédiatement l’enseignant. Ne le touche pas, ne le déplace pas et ne le recharge pas.</li>
+      <li>Confie les piles et accus usagés à l’enseignant pour la collecte. Un accu endommagé ne va ni dans la poubelle ni dans le bac ordinaire de collecte.</li>
     </ul>
   </div>
 </section>
@@ -3308,7 +3308,7 @@ body.ms details.epingle{display:none!important}
     <p class="verdict" id="verdict">—</p>
     <p class="detail-src" id="sDetail"></p>
     <details class="detail-src approfondissement"><summary>🔎 D'où viennent les chiffres du banc</summary>
-      <p>Courants moyens sous 5 V, valeurs constructeur usuelles. <br>Le rendement d'un régulateur linéaire vaut Vsortie ÷ Ventrée — ce n'est pas un réglage, c'est de la physique : il dissipe la différence en chaleur. <br>Ensoleillement retenu pour la Martinique : 5,3 heures équivalent plein soleil par jour, avec 30 % de pertes de chaîne.</p>
+      <p>Courants moyens sous 5 V, valeurs constructeur usuelles. <br>Le rendement d'un régulateur linéaire vaut Vsortie ÷ Ventrée — ce n'est pas un réglage, c'est de la physique : il dissipe la différence en chaleur. <br>Hypothèse moyenne du banc pour la Martinique : 5,3 heures d’équivalent plein soleil par jour et 30 % de pertes de chaîne. Ce chiffre n’est ni la durée du jour, ni une prévision pour une date ou un lieu précis.</p>
     </details>
   </div>
 </section>
@@ -3628,7 +3628,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Accu Li-ion 18650 rechargeable</b> — Il faut quelqu'un pour le recharger, et un chargeur qui ne se perde pas.</p>
       <p><b>Secteur — adaptateur USB scellé</b> — Il faut une prise à portée — et le hall en a une, la cour non.</p>
       <p><b>Panneau solaire 1 W crête + accu</b> — Il lui faut du soleil, donc un dehors, une orientation et un nettoyage.</p>
-      <p>La réponse en trop : « Il faut le refroidir : il chauffe trop pour rester dans un boîtier fermé. » <br>Aucune des quatre sources ne chauffe autant : l'indicateur ne consomme que 2,78 Wh (wattheures) par jour.</p>
+      <p>La réponse en trop : « Il faut le refroidir : il chauffe trop pour rester dans un boîtier fermé. » <br>Le banc ne mesure pas la température. Les 2,78 Wh consommés par jour ne permettent pas, à eux seuls, de conclure à l’absence ou à la présence de surchauffe.</p>
       <p class="retenir">📌 <b>À retenir :</b> le banc répond à une seule question — combien de
       temps ça tient. Le prix, le déchet, la sécurité et le lieu ne sont pas dedans, et ce sont
       pourtant eux qui ont tranché.</p>
@@ -3671,7 +3671,7 @@ body.ms details.epingle{display:none!important}
       le panneau ne stockent rien et donnent. <br>On ne les compare pas de la même façon.</li>
     <li><b>Énergie utile</b> — ce qui arrive vraiment au bout. Une pile 9 V (volts) stocke 4,95 Wh et
       n'en délivre que 2,8 : le régulateur jette le reste en chaleur.</li>
-    <li><b>Watt-heure (Wh)</b> — l'unité de l'énergie stockée. Un courant seul ne dit rien :
+    <li><b>Watt-heure (Wh)</b> — une unité d’énergie (fournie, consommée ou stockée). Un courant seul ne suffit pas pour calculer l’énergie :
       il faut aussi une tension et une durée.</li>
     <li><b>Autonomie</b> — l'énergie utile divisée par la consommation d'une journée.</li>
     <li><b>Le lieu décide</b> — le même objet ne prend pas la même source dans un hall et sur
@@ -3711,7 +3711,7 @@ body.ms details.epingle{display:none!important}
     <div>
     <p><b>1. Une réponse possible.</b>
     <br>«&nbsp;Les piles tiennent 12,5 ÷ 3, soit environ 4 jours&nbsp;: il faudrait les changer plus de quarante fois dans l'année scolaire.
-    <br>Le panneau récolte 3,7 Wh par jour pour 3 Wh consommés&nbsp;: il suffit, et l'afficheur est en plein soleil.
+    <br>Dans le scénario donné, le panneau récolte 3,7 Wh pour 3 Wh consommés sur la journée de référence. Le bilan est positif, mais ne garantit pas le fonctionnement après plusieurs jours peu ensoleillés.
     <br>Je choisis le panneau et son accumulateur.&nbsp;»
     <br><b>Critère</b>&nbsp;: l'autonomie des piles calculée (énergie utile ÷ consommation d'un jour), la récolte du panneau comparée à la consommation, et le lieu pris en compte.</p>
     <p>✘ «&nbsp;Les piles, parce qu'elles stockent plus&nbsp;»&nbsp;: 12,5 Wh, c'est quatre jours, puis plus rien.
@@ -3732,9 +3732,24 @@ body.ms details.epingle{display:none!important}
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p><b>🔋 Défi pile :</b> une pile 9 V (volts) coûte 3,50 € et tient une journée de classe (une dizaine d'heures). <br>Combien coûterait une année
   scolaire d'indicateur alimenté ainsi&nbsp;? Compare au prix de l'adaptateur, une fois pour toutes.</p>
-  <p><b>☀ Défi Martinique :</b> le banc compte 5,3 heures d'équivalent plein soleil par jour, en
-  moyenne annuelle. <br>Cherche ce que devient ce chiffre en saison des pluies, et dis ce que ça
-  change pour le panneau du portail.</p>
+  <details class="aide" id="defi-solaire-journees">
+    <summary>☀ Défi Martinique — Et si le soleil manque ?</summary>
+    <p>L’indicateur de l’abri à vélos consomme <b>2,78 Wh par jour d’ouverture</b> dans ce scénario. Compare deux journées fictives, à consommation identique.</p>
+    <table class="releve" style="width:100%;table-layout:fixed">
+      <caption>Énergie utile récoltée par le panneau</caption>
+      <thead><tr><th scope="col">Journée</th><th scope="col">Récolte</th></tr></thead>
+      <tbody><tr><th scope="row">A · Jour de référence du banc</th><td>3,70 Wh</td></tr>
+      <tr><th scope="row">B · Journée très nuageuse (exemple)</th><td>2,00 Wh</td></tr></tbody>
+    </table>
+    <p><b>Ta mission :</b> calcule ce qui reste ou ce qui manque chaque jour. Explique le rôle de l’accu si plusieurs journées B se suivent.</p>
+    <details class="aide"><summary>Indice : que faut-il comparer ?</summary><p>Soustrais la consommation à la récolte. Si le résultat est négatif, le panneau ne fournit pas toute l’énergie consommée.</p></details>
+    <details class="correction"><summary>Vérifier mes deux bilans</summary>
+      <p><b>Jour A :</b> 3,70 − 2,78 = <b>0,92 Wh de surplus</b>. L’accu peut en stocker s’il lui reste de la place.</p>
+      <p><b>Jour B :</b> 2,78 − 2,00 = <b>0,78 Wh manquant</b>. Un accu déjà chargé peut compléter. S’il ne se recharge pas assez les jours suivants, sa réserve finit par s’épuiser.</p>
+      <p><b>À retenir :</b> l’accu décale l’utilisation de l’énergie, mais il ne crée pas d’énergie. Un bilan sur une journée de référence ne garantit pas la disponibilité tous les jours.</p>
+    </details>
+    <p><b>Pour aller plus loin (avec Internet) :</b> cherche des données mensuelles d’irradiation pour la Martinique. Note la source, le mois et les conditions du panneau. Ne confonds pas heures de jour et heures d’équivalent plein soleil.</p>
+  </details>
   <p><b>🔦 Défi dynamo :</b> une sixième source existe et n'était pas dans la liste : la dynamo,
   qui transforme un mouvement en électricité. <br>Où faudrait-il installer l'indicateur pour qu'elle
   soit un bon choix&nbsp;?</p>
@@ -3754,22 +3769,7 @@ body.ms details.epingle{display:none!important}
     <p><b>Erreurs typiques :</b> compter une seule pile pour l'année ; <br>comparer le prix d'une pile à celui de l'adaptateur sans
     multiplier par le nombre de jours ; <br>compter 365 jours, alors que l'indicateur ne sert que les jours d'ouverture.</p>
   </div></details>
-  <details class="correction"><summary>✅ Corrigé du défi Martinique</summary><div>
-    <p><b>Le chiffre se cherche, il ne s'invente pas</b> : dans un relevé d'ensoleillement de la Martinique, mois par mois,
-    on lit les heures d'équivalent plein soleil de la saison des pluies, l'hivernage. Note la source et le mois.</p>
-    <p><b>Ce qu'on peut calculer sans lui.</b><br>La récolte du panneau suit les heures d'équivalent plein soleil : à 5,3 heures,
-    il récolte 3,7 Wh (wattheures) par jour, et l'indicateur en consomme 2,78. <br>Le panneau suffit donc tant qu'il reste au
-    moins 5,3 × 2,78 ÷ 3,7 ≈ <b>4 heures</b> d'équivalent plein soleil par jour. <br>En dessous, il manque de l'énergie chaque
-    jour, et l'accu se vide.</p>
-    <p><b>Ce que ça change pour le portail :</b> le banc compte une moyenne sur l'année, et une semaine de pluie fait des
-    journées bien plus sombres que la moyenne. <br>Le panneau qui suffit avec un tiers de marge peut ne plus suffire en
-    hivernage : il faut alors un panneau plus grand, ou un accu qui tient plusieurs jours sans soleil.</p>
-    <p><b>Attendus :</b> une valeur trouvée, avec sa source ; <br>la comparaison avec le seuil d'environ 4 heures ; <br>une
-    conséquence pour le portail (la marge, l'accu, le panneau).</p>
-    <p><b>Erreurs typiques :</b> confondre les heures de jour (environ 12 h aux Antilles, toute l'année) et les heures
-    d'équivalent plein soleil ; <br>croire qu'une moyenne sur l'année vaut pour chaque jour ; <br>oublier la nuit, pendant laquelle
-    l'accu seul alimente l'indicateur.</p>
-  </div></details>
+
   <details class="correction"><summary>✅ Corrigé du défi dynamo</summary><div>
     <p><b>Là où quelque chose bouge, au moment où l'indicateur doit marcher.</b> Une dynamo transforme une énergie cinétique
     (un mouvement) en énergie électrique : la chaîne devient cinétique → électrique → lumineuse.</p>
@@ -3912,8 +3912,8 @@ function majBanc(tracer){
     $("sUtile").textContent = fmt(s.jour, 1) + " Wh PAR JOUR";
     if(tot === 0){ v.textContent = "Rien n'est allumé : il n'y a rien à alimenter."; v.className = "verdict"; }
     else if(s.jour >= tot){
-      v.textContent = "☀ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
-        + " consommés : il suffit, avec " + fmt((s.jour / tot - 1) * 100, 0) + " % de marge.";
+      v.textContent = "☀ Dans le jour de référence, il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
+        + " consommés : il suffit ce jour-là, avec " + fmt((s.jour / tot - 1) * 100, 0) + " % de marge.";
       v.className = "verdict ok";
     } else {
       v.textContent = "☁ Il récolte " + fmt(s.jour, 1) + " Wh par jour pour " + fmt(tot, 2)
