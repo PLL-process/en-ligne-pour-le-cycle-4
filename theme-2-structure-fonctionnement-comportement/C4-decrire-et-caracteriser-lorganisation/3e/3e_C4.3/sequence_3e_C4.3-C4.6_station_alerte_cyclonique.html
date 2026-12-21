@@ -3022,6 +3022,23 @@ body.ms details.epingle{display:none!important}
 <script>
 (() => {
   'use strict';
+  // Construire les bornes en décimal avant de comparer. 0,16 est bien
+  // dans 0,15 ± 0,01, même si sa soustraction binaire dépasse 0,01.
+  function reponseNumeriqueDansMarge(v, attendu, marge) {
+    if (!Number.isFinite(v) || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0) return false;
+    if (marge === 0) return v === attendu;
+    const chiffres = n => {
+      const [m, e = '0'] = String(n).split('e');
+      return Math.max(0, (m.split('.')[1] || '').length - Number(e));
+    };
+    const unite = 10 ** Math.max(chiffres(attendu), chiffres(marge));
+    const a = Math.round(attendu * unite), b = Math.round(marge * unite);
+    if (!Number.isSafeInteger(a - b) || !Number.isSafeInteger(a + b)) {
+      return Math.abs(v - attendu) <= marge;
+    }
+    return v >= (a - b) / unite && v <= (a + b) / unite;
+  }
+  window.reponseNumeriqueDansMarge = reponseNumeriqueDansMarge;
   function installer() {
     document.querySelectorAll('[data-nombre-groupe]').forEach(groupe => {
       const champs = [...groupe.querySelectorAll('input[type="number"][data-nombre-attendu]')];
@@ -3042,7 +3059,7 @@ body.ms details.epingle{display:none!important}
       zone.append(bouton,retour); groupe.append(zone);
       bouton.addEventListener('click', () => {
         const vides = champs.filter(c => !Number.isFinite(c.valueAsNumber));
-        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && Math.abs(c.valueAsNumber - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        const faux = champs.filter(c => Number.isFinite(c.valueAsNumber) && !reponseNumeriqueDansMarge(c.valueAsNumber, Number(c.dataset.nombreAttendu), Number(c.dataset.nombreMarge || 0)));
         if (vides.length) {
           retour.dataset.verdict='vide';
           retour.textContent='Il reste '+vides.length+' seuil'+(vides.length>1?'s':'')+' à renseigner.';
@@ -3081,7 +3098,7 @@ body.ms details.epingle{display:none!important}
         if (champ.value.trim() === '' || !Number.isFinite(champ.valueAsNumber)) {
           retour.dataset.verdict='vide';
           retour.textContent='Saisis un nombre, puis vérifie.';
-        } else if (Math.abs(champ.valueAsNumber - attendu) <= marge) {
+        } else if (reponseNumeriqueDansMarge(champ.valueAsNumber, attendu, marge)) {
           retour.dataset.verdict='juste';
           const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(champ.valueAsNumber);
           retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
@@ -4597,11 +4614,11 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    if(Math.abs(num("a3_l1")-Number(document.getElementById("a3_l1").dataset.nombreAttendu))<=Number(document.getElementById("a3_l1").dataset.nombreMarge)) ok++;
+    if(window.reponseNumeriqueDansMarge(num("a3_l1"),Number(document.getElementById("a3_l1").dataset.nombreAttendu),Number(document.getElementById("a3_l1").dataset.nombreMarge))) ok++;
     if(num("a3_l2")===Number(document.getElementById("a3_l2").dataset.nombreAttendu)) ok++;
     if(num("a3_c1")===Number(document.getElementById("a3_c1").dataset.nombreAttendu)) ok++;
-    if(Math.abs(num("a3_c2")-Number(document.getElementById("a3_c2").dataset.nombreAttendu))<=Number(document.getElementById("a3_c2").dataset.nombreMarge)) ok++;
-    if(Math.abs(num("a3_c3")-Number(document.getElementById("a3_c3").dataset.nombreAttendu))<=Number(document.getElementById("a3_c3").dataset.nombreMarge)) ok++;   // 868 + 700 × 150 ÷ 1023 ≈ 970,6
+    if(window.reponseNumeriqueDansMarge(num("a3_c2"),Number(document.getElementById("a3_c2").dataset.nombreAttendu),Number(document.getElementById("a3_c2").dataset.nombreMarge))) ok++;
+    if(window.reponseNumeriqueDansMarge(num("a3_c3"),Number(document.getElementById("a3_c3").dataset.nombreAttendu),Number(document.getElementById("a3_c3").dataset.nombreMarge))) ok++;   // 868 + 700 × 150 ÷ 1023 ≈ 970,6
     const e=txt("a3_exp");
     const expOk = e.includes("palier") && e.includes("continu");
     return {score:ok,total:5,extra: expOk?"":" Ton explication doit utiliser les mots « paliers » et « continu ».",valide: ok===5 && expOk};
@@ -4639,7 +4656,7 @@ const CHECKS = {
     if($("a7_2").value==="le microcontrôleur") ok++;
     if($("a7_3").value==="l'émetteur satellite") ok++;
     if(num("a7_4")===Number(document.getElementById("a7_4").dataset.nombreAttendu)) ok++;
-    if(Math.abs(num("a7_5")-Number(document.getElementById("a7_5").dataset.nombreAttendu))<=Number(document.getElementById("a7_5").dataset.nombreMarge)) ok++;
+    if(window.reponseNumeriqueDansMarge(num("a7_5"),Number(document.getElementById("a7_5").dataset.nombreAttendu),Number(document.getElementById("a7_5").dataset.nombreMarge))) ok++;
     if($("a7_6").value==="nombre décimal") ok++;
     if($("a7_7").value===".csv") ok++;
     const jOk = txt("a7_just").length>=25;
