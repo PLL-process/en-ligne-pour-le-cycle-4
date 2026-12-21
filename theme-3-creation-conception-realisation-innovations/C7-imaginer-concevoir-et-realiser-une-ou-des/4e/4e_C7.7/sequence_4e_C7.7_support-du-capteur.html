@@ -2464,6 +2464,23 @@ body.ms details.epingle{display:none!important}
 <script>
 (() => {
   'use strict';
+  // Construire les bornes en décimal avant de comparer. 0,16 est bien
+  // dans 0,15 ± 0,01, même si sa soustraction binaire dépasse 0,01.
+  function reponseNumeriqueDansMarge(v, attendu, marge) {
+    if (!Number.isFinite(v) || !Number.isFinite(attendu) || !Number.isFinite(marge) || marge < 0) return false;
+    if (marge === 0) return v === attendu;
+    const chiffres = n => {
+      const [m, e = '0'] = String(n).split('e');
+      return Math.max(0, (m.split('.')[1] || '').length - Number(e));
+    };
+    const unite = 10 ** Math.max(chiffres(attendu), chiffres(marge));
+    const a = Math.round(attendu * unite), b = Math.round(marge * unite);
+    if (!Number.isSafeInteger(a - b) || !Number.isSafeInteger(a + b)) {
+      return Math.abs(v - attendu) <= marge;
+    }
+    return v >= (a - b) / unite && v <= (a + b) / unite;
+  }
+  window.reponseNumeriqueDansMarge = reponseNumeriqueDansMarge;
   function lireValeur(champ) {
     // Même lecture que nb() des séquences : virgule ou point, unité finale facultative.
     return champ.type === 'number' ? champ.valueAsNumber : parseFloat(champ.value.replace(',', '.'));
@@ -2503,7 +2520,7 @@ body.ms details.epingle{display:none!important}
       bouton.addEventListener('click', () => {
         const seuils=groupe.dataset.nombreGroupe==='seuils-cyclone';
         const vides = champs.filter(c => !Number.isFinite(lireValeur(c)));
-        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && Math.abs(lireValeur(c) - Number(c.dataset.nombreAttendu)) > Number(c.dataset.nombreMarge || 0));
+        const faux = champs.filter(c => Number.isFinite(lireValeur(c)) && !reponseNumeriqueDansMarge(lireValeur(c), Number(c.dataset.nombreAttendu), Number(c.dataset.nombreMarge || 0)));
         if (vides.length) {
           retour.dataset.verdict='vide';
           retour.textContent='Il reste '+vides.length+(seuils?' seuil':' valeur')+(vides.length>1?'s':'')+' à renseigner.';
@@ -2543,7 +2560,7 @@ body.ms details.epingle{display:none!important}
         if (champ.value.trim() === '' || !Number.isFinite(v)) {
           retour.dataset.verdict='vide';
           retour.textContent='Saisis un nombre, puis vérifie.';
-        } else if (Math.abs(v - attendu) <= marge) {
+        } else if (reponseNumeriqueDansMarge(v, attendu, marge)) {
           retour.dataset.verdict='juste';
           const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:12}).format(v);
           retour.textContent='✓ Correct : ' + n + (unite ? ' ' + unite : '') + '.';
@@ -3324,7 +3341,9 @@ function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (mi
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
-  const ok = !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
+  const ok = e.hasAttribute('data-nombre-attendu')
+      ? window.reponseNumeriqueDansMarge(v, attendu, tol || 0)
+      : !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 function lignes(id, n, mini){ const e = $(id);
