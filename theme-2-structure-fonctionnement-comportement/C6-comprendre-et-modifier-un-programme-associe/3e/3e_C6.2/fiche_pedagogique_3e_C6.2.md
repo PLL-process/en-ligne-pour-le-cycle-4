@@ -61,7 +61,7 @@ compteur, une boucle et une décision — exactement les notions du code.
 
 1. **Le compteur placé dans la boucle.** Il finit toujours à 0 ou 1. Ne pas prévenir : le banc
    d'essai le montre mieux qu'une explication.
-2. **Le message envoyé dans la boucle.** Le gardien en reçoit quatre. Question qui débloque :
+2. **L’envoi demandé dans la boucle.** Le programme peut préparer quatre messages ; le gardien peut en recevoir quatre si le canal fonctionne. Question qui débloque :
    « à quel moment sais-tu combien il y a de défauts ? ».
 3. **La panne qui arrête tout.** Sortir de la boucle au premier défaut, c'est ignorer les
    organes suivants — un auto-test partiel rassure à tort.
@@ -140,6 +140,6 @@ Cette séquence est un atelier : ses activités ne portent pas de numéro dans l
 - **✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence (~30 min)** — mon algorigramme contient un compteur bien placé, une boucle sur les organes, un test par organe et une décision finale. Aucune flèche ne mène nulle part.
 - **⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction (~30 min)** — mes huit instructions sont dans l'ordre, et j'ai écrit celle qui manquait.
 - **🧪 Activité 4 — Le banc d'essai : mon algorithme face à la panne (~22 min)** — j'ai lancé le banc au moins deux fois : une fois sans panne, une fois avec au moins deux pannes. Je sais lire le journal produit.
-- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, nommer la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.
+- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, distinguer défaut détecté, message préparé et réception simulée, puis rédiger un message qu’un non-technicien peut utiliser. Les deux essais du banc gardent deux défauts mais modifient l’état de la radio.
 
 <!-- report-lsu : fin -->
