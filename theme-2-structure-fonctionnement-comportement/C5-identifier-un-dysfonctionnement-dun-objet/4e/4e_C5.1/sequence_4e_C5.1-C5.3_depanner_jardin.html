@@ -2678,7 +2678,7 @@ body.ms details.epingle{display:none!important}
     </div></details>
     <figure class="figure">
       <object data="Images/jardin_symptomes.svg" type="image/svg+xml" aria-label="Le jardin connecté en panne : plants flétris, réservoir plein, écran affichant humidité 78 % et arrosage OK, pompe muette, capteur planté en terre" style="width:100%"></object>
-      <figcaption>Le carré potager mardi matin. Trois faits se contredisent : sol sec, réservoir plein, écran « tout va bien ». Observe AVANT de répondre.</figcaption>
+      <figcaption>Le carré potager mardi matin. Indices du scénario : sol sec près de la sonde, réservoir plein, écran à 78 % et pompe silencieuse. Observe AVANT de répondre.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c4b285eca07" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Observe l'image et retiens les faits.<br>b) Remets les 6 tests dans l'ordre du bon protocole (règle du dépanneur : du test le plus RAPIDE au plus long, la sécurité avant tout démontage).<br>c) Exécute TON protocole au poste de diagnostic (une erreur d'ordre remet à zéro) jusqu'à isoler la cause.<br>d) Réponds aux 2 questions de méthode.</div>
     <div class="exo">
@@ -2756,7 +2756,7 @@ body.ms details.epingle{display:none!important}
       </div>
       <h4>d) Les questions du dépanneur</h4>
       <fieldset class="qcm-groupe" id="q1_1" data-melange="1">
-  <legend>Quel test a DÉMASQUÉ le coupable (le test « discriminant ») ?</legend>
+  <legend>Quel test montre un écart entre la mesure affichée et l’état du sol ?</legend>
   <div class="qcm-option"><input type="radio" name="q1_1" id="q1_1__3" value="observer les plants flétris du bac A" data-pourquoi="Les plants flétris sont le symptôme : ils disent qu'il y a une panne, pas où elle est."><label for="q1_1__3">observer les plants flétris du bac A</label></div>
   <div class="qcm-option"><input type="radio" name="q1_1" id="q1_1__4" value="couper l&#x27;alimentation de la pompe" data-pourquoi="Couper l'alimentation est une précaution : cela ne compare rien, et ne désigne aucun coupable."><label for="q1_1__4">couper l'alimentation de la pompe</label></div>
   <div class="qcm-option"><input type="radio" name="q1_1" id="q1_1__2" value="vérifier le niveau d&#x27;eau du réservoir de la pompe" data-pourquoi="Le réservoir plein écarte une cause, sans désigner le coupable : quel test a montré une contradiction ?"><label for="q1_1__2">vérifier le niveau d'eau du réservoir de la pompe</label></div>
@@ -2771,7 +2771,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Le protocole du dépanneur commence toujours par ce qui ne coûte rien : REGARDER. Puis il teste du plus rapide au plus long. <br>On ne démonte jamais en premier — et on coupe l'alimentation AVANT d'approcher les mains d'un composant.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Trois faits se contredisent : le sol CRAQUE, le réservoir est PLEIN, l'écran dit « 78 % humide ». <br>Qui ment ? Celui qui MESURE. <br>Si la marche forcée fait couler l'eau, la pompe et le tuyau sont innocents. <br>Il ne reste qu'un suspect : le capteur d'humidité. <br>Il répète « humide » : le programme ne commande donc jamais l'arrosage.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Trois faits se contredisent : le sol CRAQUE, le réservoir est PLEIN, l'écran dit « 78 % humide ». <br>La mesure ne correspond pas à l’état du sol près de la sonde. <br>Si la marche forcée fait couler l’eau, la pompe et le circuit d’eau fonctionnent pendant cet essai. La piste de la mesure devient prioritaire ; il reste à examiner la sonde et à refaire le test après intervention.</p></details>
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -2779,12 +2779,11 @@ body.ms details.epingle{display:none!important}
       <br><b>1</b> Observer et relever les symptômes, sans rien toucher.
       <br><b>2</b> Vérifier le réservoir&nbsp;: 10 secondes, de ses yeux.
       <br><b>3</b> Comparer la mesure de l'écran à l'état réel du sol.
-      <br><b>4</b> Lancer la marche forcée&nbsp;: l'eau coule, la pompe et le tuyau sont innocentés.
+      <br><b>4</b> Lancer la marche forcée&nbsp;: l’eau coule : la pompe et le tuyau fonctionnent pendant cet essai, sans vérifier le mode automatique.
       <br><b>5</b> Couper l'alimentation, puis examiner le capteur de près.
       <br><b>6</b> Conclure&nbsp;: capteur d'humidité défectueux, à remplacer.</p>
       <p><b>Le test discriminant</b>, c'est le test 3.
-      <br>L'écran dit «&nbsp;78 % humide&nbsp;» sur un sol qui craque&nbsp;: le capteur MENT.
-      <br>L'examen de près le confirme&nbsp;: ses électrodes sont prises dans une <b>croûte de terre et de calcaire</b> qui bloque la mesure.</p>
+      <br>L'écran dit «&nbsp;78 % humide&nbsp;» sur un sol qui craque&nbsp;: la mesure est incohérente. <br>L’examen révèle une <b>croûte de terre et de calcaire</b> sur la sonde : dans ce scénario, c’est l’hypothèse prioritaire. Le contrôle sol sec / sol humide après remplacement teste ensuite le fonctionnement attendu.</p>
       <p><b>Pourquoi les tests rapides d'abord&nbsp;?</b>
       <br>Chacun peut éliminer une cause en quelques secondes, avant un test long ou un démontage.
       <br>La logique du protocole&nbsp;: chaque test <b>élimine</b> un suspect, du plus rapide au plus engageant (4e_C5.1).</p>
@@ -2864,7 +2863,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="r2_e" id="r2_e__6" value="6"><label for="r2_e__6">6</label></div>
 </fieldset>
       <fieldset class="qcm-groupe qcm-rangee" id="r2_f" data-indice="Un test final a besoin de courant : il vient tout à la fin.">
-  <legend>« TEST FINAL : verser de l'eau au pied du plant témoin, la mesure doit chuter et la pompe s'amorcer » : quel numéro de geste ?</legend>
+  <legend>« TEST FINAL : comparer sol sec et sol humide, en mode automatique » : quel numéro de geste ?</legend>
   <div class="qcm-option"><input type="radio" name="r2_f" id="r2_f__1" value="1"><label for="r2_f__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="r2_f" id="r2_f__2" value="2"><label for="r2_f__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="r2_f" id="r2_f__3" value="3"><label for="r2_f__3">3</label></div>
@@ -2906,7 +2905,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Sans protocole, la MÉTHODE te protège : la sécurité OUVRE toujours (couper l'alimentation), la preuve FERME toujours (le test final). <br>Entre les deux : retirer l'ancien, vérifier le neuf, monter, réalimenter — et la photo est ta mémoire.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre complet : couper + photo → extraire → comparer → monter selon la photo → réalimenter → tester. <br>Pourquoi comparer en 3e position et pas après le montage ? Parce qu'une pièce incompatible découverte APRÈS montage oblige à tout refaire. <br>Et pourquoi un test final À L'EAU ? Parce que seule une VRAIE variation d'humidité prouve que la chaîne capteur → carte → pompe fonctionne de bout en bout.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre complet : couper + photo → extraire → comparer → monter selon la photo → réalimenter → tester. <br>Pourquoi comparer en 3e position et pas après le montage ? Parce qu'une pièce incompatible découverte APRÈS montage oblige à tout refaire. <br>Pourquoi deux états du sol ? Pour vérifier la mesure et les deux réponses de la chaîne capteur → carte → pompe. Sur matériel, l’enseignant prépare les essais loin de l’électronique.</p></details>
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -2916,8 +2915,7 @@ body.ms details.epingle{display:none!important}
       <br><b>3</b> Comparer le capteur neuf et l'ancien AVANT le montage.
       <br><b>4</b> Installer le neuf et rebrancher à l'identique, grâce à la photo.
       <br><b>5</b> Remettre l'alimentation.
-      <br><b>6</b> Test final&nbsp;: de l'eau au pied du plant témoin.
-      <br>La mesure chute de 78 % à environ 35 %, la pompe s'amorce, le goutte-à-goutte coule.</p>
+      <br><b>6</b> Test final en automatique : sol sec à 31 %, la pompe démarre et l’eau coule ; sol humidifié à 65 %, la mesure augmente et la pompe s’arrête. Dans ce scénario, les seuils sont &lt; 35 % pour démarrer et &gt; 45 % pour arrêter.</p>
       <p><b>Pourquoi la photo&nbsp;?</b> Elle remplace le protocole absent&nbsp;: elle garantit un remontage à l'identique.
       <br><b>Pourquoi comparer avant de monter&nbsp;?</b> Vérifier les broches et les dimensions évite un démontage de plus.</p>
       <p>La réparation n'est pas «&nbsp;finie quand c'est remonté&nbsp;». <br>Elle est finie quand c'est <b>PROUVÉ</b> (4e_C5.2).</p>
@@ -3064,11 +3062,11 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="r4_1" id="r4_1__4" value="acheter une lampe neuve au magasin" data-pourquoi="Acheter n'est pas diagnostiquer : la panne vient peut-être d'ailleurs que de la lampe."><label for="r4_1__4">acheter une lampe neuve au magasin</label></div>
   <div class="qcm-option"><input type="radio" name="r4_1" id="r4_1__2" value="démonter entièrement la lampe pour tout voir" data-pourquoi="Démonter d'abord, c'est long et risqué : commence par ce qui ne demande ni outil ni démontage."><label for="r4_1__2">démonter entièrement la lampe pour tout voir</label></div>
   <div class="qcm-option"><input type="radio" name="r4_1" id="r4_1__3" value="changer l&#x27;ampoule immédiatement sans tester" data-pourquoi="Sans test, tu ne sais pas si l'ampoule est en cause : tu risques de la changer pour rien."><label for="r4_1__3">changer l'ampoule immédiatement sans tester</label></div>
-  <div class="qcm-option"><input type="radio" name="r4_1" id="r4_1__1" value="observer sans toucher, puis tester la prise"><label for="r4_1__1">observer sans toucher, puis tester la prise</label></div>
+  <div class="qcm-option"><input type="radio" name="r4_1" id="r4_1__1" value="observer sans toucher, puis tester la prise"><label for="r4_1__1">observer sans toucher ; un adulte vérifie l’alimentation</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="r4_2" data-melange="1">
-  <legend>Pour remplacer l'ampoule fournie SANS protocole, quel est ton premier geste ?</legend>
-  <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__1" value="débrancher la lampe et appeler un adulte"><label for="r4_2__1">débrancher la lampe et appeler un adulte</label></div>
+  <legend>La lampe est reliée au secteur. Quel est ton premier réflexe ?</legend>
+  <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__1" value="débrancher la lampe et appeler un adulte"><label for="r4_2__1">prévenir un adulte, qui mettra la lampe hors tension</label></div>
   <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__3" value="tester l&#x27;ampoule au multimètre, lampe branchée" data-pourquoi="Lampe branchée, on touche du 230 volts : on ne mesure rien sur le secteur. Pense d'abord à couper."><label for="r4_2__3">tester l'ampoule au multimètre, lampe branchée</label></div>
   <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__2" value="dévisser l&#x27;ampoule lampe branchée, c&#x27;est plus rapide" data-pourquoi="Lampe branchée, la douille est sous 230 volts : le danger est mortel. La vitesse ne compte pas."><label for="r4_2__2">dévisser l'ampoule lampe branchée, c'est plus rapide</label></div>
   <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__4" value="attendre que l&#x27;ampoule refroidisse, puis dévisser" data-pourquoi="Refroidie ou non, la douille reste sous 230 volts tant que la lampe est branchée : il faut d'abord débrancher."><label for="r4_2__4">attendre que l'ampoule refroidisse, puis dévisser</label></div>
@@ -3088,12 +3086,12 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="r4_4" id="r4_4__3" value="ignoré : un bouton fendu fonctionne très bien" data-pourquoi="Une fente s'agrandit à chaque appui : le bouton finira par casser, peut-être sous ton doigt."><label for="r4_4__3">ignoré : un bouton fendu fonctionne très bien</label></div>
 </fieldset>
     </div>
-    <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Même démarche, autre objet : tests rapides d'abord, sécurité avant tout geste, preuve à la fin, refabrication sur mesure quand le commerce ne suit plus. <br>ATTENTION : la lampe du CDI est branchée sur le SECTEUR — ce n'est plus de la très basse tension : on débranche, et un adulte intervient.</p></details>
+    <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Même démarche, autre objet : tests rapides d'abord, sécurité avant tout geste, preuve à la fin, refabrication sur mesure quand le commerce ne suit plus. <br>ATTENTION : la lampe du CDI est branchée sur le SECTEUR — ce n'est plus de la très basse tension : l’élève ne manipule pas ; il prévient un adulte qui prend en charge la mise hors tension.</p></details>
     <button class="btn small" data-check="4" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
-      <p>Le protocole commence par <b>observer sans toucher</b>, puis tester la prise avec un autre appareil&nbsp;: les tests rapides d'abord.
-      <br>Le premier geste du remplacement&nbsp;: <b>débrancher la lampe ET appeler un adulte</b>.
+      <p>Le protocole commence par <b>observer sans toucher</b>, puis laisser l’adulte vérifier l’alimentation. Cet exemple est étudié sur papier, pas en atelier.
+      <br>Le premier geste du remplacement&nbsp;: <b>prévenir un adulte qui met la lampe hors tension</b>.
       <br>Le 230 V (volts) du secteur est un danger mortel&nbsp;: notre terrain est la très basse tension uniquement.
       <br>La preuve que c'est réparé&nbsp;: <b>le test final réussit</b>. La lampe s'allume et s'éteint au bouton.
       <br>Le bouton-poussoir fendu se <b>mesure au pied à coulisse</b>, puis se réimprime en 3D.</p>
@@ -3156,10 +3154,10 @@ body.ms details.epingle{display:none!important}
     <p><b>1. Une réponse possible.</b>
     <br>«&nbsp;Test 1&nbsp;: observer et relever les symptômes, sans rien toucher. Test 2&nbsp;: vérifier de mes yeux le réservoir.
     <br>Test 3&nbsp;: appuyer sur le bouton de purge. Test 4&nbsp;: retirer les piles, puis examiner le détecteur de près.
-    <br>Si la purge fait sortir le gel, alors la pompe est innocentée, et le suspect devient le détecteur.&nbsp;»
+    <br>Si la purge fait sortir le gel, la pompe et la sortie fonctionnent pendant cet essai. En automatique, le détecteur ou sa commande reste à tester.&nbsp;»
     <br><b>Critère</b>&nbsp;: les tests vont du plus rapide au plus engageant, les piles sont retirées avant tout démontage, et la purge est lue comme un test qui élimine un suspect.</p>
     <p>✘ «&nbsp;Test 1&nbsp;: démonter le détecteur&nbsp;»&nbsp;: on démonte en dernier, après les tests rapides, et jamais sous tension.
-    <br>✘ «&nbsp;La purge prouve que tout marche&nbsp;»&nbsp;: elle prouve seulement que la pompe marche&nbsp;; c'est le détecteur qui reste suspect.</p>
+    <br>✘ «&nbsp;La purge prouve que tout marche&nbsp;»&nbsp;: elle montre que la pompe fonctionne lors de l’essai, pas que le détecteur envoie un ordre ni que la carte le traite.</p>
     <p><b>2. Une réponse possible.</b>
     <br>«&nbsp;Je choisis la découpe laser dans une plaque transparente, parce que la pièce est plate et qu'il en faut trente identiques.
     <br>Premier geste&nbsp;: retirer les piles. Deuxième geste&nbsp;: photographier le montage avant de démonter.&nbsp;»
@@ -3173,7 +3171,23 @@ body.ms details.epingle{display:none!important}
 <section class="card">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
-  <p>🕵 <b>Défi protocole :</b> choisis un objet en panne chez toi et rédige le protocole de diagnostic en 5 tests, du plus rapide au plus long — SANS le réaliser. <br>Un adulte le validerait-il ?</p>
+  <details class="aide" id="defi-pompe-auto-forcee">
+    <summary>🧪 Défi du jardin : « la pompe tourne » suffit-il ?</summary>
+    <p>Les deux équipes ont réparé une maquette identique. Pour ce test, le réglage demande un démarrage sous <b>35 %</b> et un arrêt au-dessus de <b>45 %</b>. Les deux bacs d’essai, sec et humide, sont préparés par l’enseignant ; carte et connexions restent au sec.</p>
+    <table style="width:100%;table-layout:fixed">
+      <caption>Deux relevés fictifs au banc</caption>
+      <thead><tr><th scope="col">Essai</th><th scope="col">Relevé A</th><th scope="col">Relevé B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Marche forcée</th><td>L’eau coule</td><td>L’eau coule</td></tr>
+        <tr><th scope="row">Auto · sec · 31 %</th><td>Pompe arrêtée</td><td>Pompe démarre</td></tr>
+        <tr><th scope="row">Auto · humide · 65 %</th><td>Pompe arrêtée</td><td>Pompe s’arrête</td></tr>
+      </tbody>
+    </table>
+    <p><b>Ta mission :</b> quel relevé confirme les deux réactions attendues en automatique ? Dans l’autre, que sait-on tout de même grâce à la marche forcée ?</p>
+    <details class="aide"><summary>Indice : quel mode a été testé ?</summary><p>La marche forcée contourne la décision d’arrosage. Regarde ensuite les deux lignes du mode automatique, pas seulement la première ligne.</p></details>
+    <details class="correction"><summary>Vérifier mes conclusions</summary><p><b>Le relevé B confirme</b> le démarrage sur sol sec et l’arrêt sur sol humide. Dans A, la pompe peut faire circuler l’eau en marche forcée, mais l’automatisme ne démarre pas à 31 %. La commande automatique reste à examiner : à elle seule, cette observation ne permet pas de trancher entre un problème de réglage, de programme ou de liaison.</p><p>Un test décrit un résultat dans certaines conditions : avec A, on ne peut pas identifier une pièce défectueuse sans un contrôle supplémentaire.</p></details>
+  </details>
+  <p>🕵 <b>Variante du défi protocole :</b> choisis un objet en panne chez toi et rédige le protocole de diagnostic en 5 tests, du plus rapide au plus long — SANS le réaliser. <br>Un adulte le validerait-il ?</p>
   <details class="correction"><summary>✅ Corrigé du défi protocole</summary>
     <p><b>Un exemple&nbsp;:</b> une lampe torche à piles qui ne s'allume plus.</p>
     <p>① <b>Regarder</b> (10 secondes)&nbsp;: l'interrupteur est-il bien enclenché&nbsp;? Y a-t-il une trace de choc, de rouille&nbsp;? <br>② <b>Vérifier le sens des piles</b> (30 secondes)&nbsp;: le + et le − sont-ils du bon côté&nbsp;? <br>③ <b>Essayer des piles neuves</b> (1 minute)&nbsp;: si la lampe s'allume, les piles étaient vides. <br>④ <b>Nettoyer les contacts</b> (3 minutes)&nbsp;: un ressort ou une lamelle oxydés coupent le circuit. <br>⑤ <b>Essayer l'ampoule sur une autre lampe</b> (5 minutes ou plus)&nbsp;: si elle reste éteinte, c'est elle.</p>
@@ -3339,10 +3353,10 @@ window.__exp = window.__exp || {};
 const DIAG_TXT = {
   1:"Relevé des symptômes : plants flétris, sol qui craque, pompe silencieuse, écran « Humidité 78 % — ARROSAGE OK », voyant de la carte VERT. Trois faits se contredisent déjà…",
   2:"Réservoir vérifié DE TES YEUX : il est plein aux trois quarts. Cause « réservoir vide » ÉLIMINÉE en dix secondes.",
-  3:"Test discriminant : l'écran affiche 78 % d'humidité… mais la terre CRAQUE sous les doigts et se soulève en poussière. La mesure MENT → le capteur d'humidité devient le suspect n°1.",
-  4:"Marche forcée (très basse tension) : la pompe RONRONNE, l'eau coule au goutte-à-goutte. Pompe et tuyau sont INNOCENTÉS — le problème est bien en amont, dans la mesure.",
-  5:"Alimentation coupée, capteur extrait du sol : les électrodes sont prises dans une CROÛTE de terre séchée et de calcaire. Voilà pourquoi il répète « humide » depuis des jours !",
-  6:"CONCLUSION prouvée : le capteur d'humidité encroûté renvoie une fausse mesure → la carte croit le sol humide → elle ne commande jamais la pompe. Pièce à remplacer : LE CAPTEUR."
+  3:"Test discriminant : l'écran affiche 78 % d'humidité… mais la terre CRAQUE sous les doigts et se soulève en poussière. La lecture ne correspond pas à l’état du sol près du capteur : on examine la mesure en priorité.",
+  4:"Marche forcée (très basse tension) : la pompe RONRONNE, l'eau coule au goutte-à-goutte. La pompe et le tuyau fonctionnent pendant cet essai. Le mode automatique n’a pas encore été vérifié.",
+  5:"Alimentation coupée, capteur extrait du sol : les électrodes sont prises dans une CROÛTE de terre séchée et de calcaire. C’est un indice visible à rapprocher de la mesure incohérente.",
+  6:"Dans ce scénario, l’hypothèse prioritaire est le capteur encroûté : la carte reçoit une valeur d’humidité trop élevée et ne lance pas l’arrosage. Après remplacement, il faudra tester la réponse au sec et à l’humide."
 };
 function diagInit(){
   window.__diagEtape = 0;
@@ -3381,7 +3395,7 @@ const REMP_TXT = {
   3:"Comparaison neuf/ancien : mêmes 3 broches, même longueur, même repère de sens. La pièce fournie est COMPATIBLE — le montage peut commencer.",
   4:"Capteur neuf installé, connecteur rebranché À L'IDENTIQUE grâce à la photo. Sans elle, tu aurais hésité sur le sens…",
   5:"Alimentation remise : la carte redémarre, l'écran affiche maintenant « Humidité : 31 % » — une valeur enfin crédible pour un sol sec.",
-  6:"TEST FINAL : un verre d'eau au pied du plant témoin… la mesure grimpe, repasse le seuil, la pompe S'AMORCE, le goutte-à-goutte coule. Réparation PROUVÉE !"
+  6:"TEST FINAL EN AUTOMATIQUE — Sol sec à 31 % : la pompe démarre et l’eau coule. Puis sol humide à 65 % : la pompe s’arrête. Les deux réactions attendues sont vérifiées dans la simulation."
 };
 function rempInit(){
   window.__rempEtape = 0;
