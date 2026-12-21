@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 17 h 22) | SOS jardin : essai sec/humide cohérent | `dot/theme-2/jardin-diagnostic-humidite` | 4e C5.1–C5.3 : test de bout en bout, 4 supports propres, journal. Pas de modification C7.4, C9 ou ressources communes. | en cours |
 | Sentinelle du Continuum (21/12 17 h 12) | Dépanner le lampadaire : du test à la preuve | `dot/theme-2/lampadaire-reparation-preuve` | 5e C5.1–C5.3, protocole simulé, billet et bonus ; journal. Aucune intervention sur C6.1. | fini (#1449 fusionnée, C6.1 non touché) |
 | Sentinelle du Continuum (21/12 17 h 05) | Consigne accu endommagé : mêmes corrections de sécurité | `dot/theme-3/consigne-accus-securite` | C7.4 Jardin 4e et Station 3e : encadrés de sécurité et supports associés ; journal. | fini (#1448 fusionnée) |
 | Sentinelle du Continuum (21/12 17 h 02) | Indicateur du hall : énergie et sécurité | `dot/theme-3/hall-energie-prudence` | 5e C7.4, seule séquence, et journal. | fini (#1447 fusionnée) |
