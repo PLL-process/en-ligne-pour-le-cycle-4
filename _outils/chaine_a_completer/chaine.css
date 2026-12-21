@@ -67,6 +67,13 @@
 .cac-case .cac-marque{font-weight:800} .cac-case.juste .cac-marque{color:var(--cac-ok)} .cac-case.faux .cac-marque{color:var(--cac-faux)}
 .cac-bloc .cac-case.pleine .cac-v{color:var(--cac-coul,#e4eaf5);letter-spacing:.03em}
 .cac-trou{border:1.5px dashed var(--cac-attente);opacity:.45}
+/* au doigt (audit design du 21/12/2026) : la case garde son dessin, mais se touche sur 44 px au moins — une zone transparente
+   la déborde, en hauteur et en largeur, de ce qui lui manque ; rien à la souris, rien à l'impression */
+@media screen and (pointer:coarse){
+  .cac-bloc>.cac-case,.cac-sous>.cac-case{position:relative}
+  .cac-case::after{content:"";position:absolute;top:min(0px,calc((100% - 44px)/2));bottom:min(0px,calc((100% - 44px)/2));
+    left:min(0px,calc((100% - 44px)/2));right:min(0px,calc((100% - 44px)/2))}
+}
 .cac-bloc>.cac-trou{border:0}
 .cac-acquis{font-style:italic}
 .cac-fonction.cac-acquis{letter-spacing:.01em;overflow-wrap:anywhere}
