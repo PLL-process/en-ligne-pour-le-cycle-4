@@ -19,6 +19,15 @@ Mesure : `python3 _outils/controle_voix_consignes.py` (banc `tests_controle_voix
 **0 consigne sur 559 s'écoute** ; 9 pages ont une voix naturelle (films et animations) ; 1 page ne parle qu'avec la
 synthèse du navigateur (`3e_C1.1`, Tsinghua) — c'est elle qui passe la première à Piper.
 
+**Au 20/12/2026 : 576 consignes sur 576 s'écoutent**, toutes validées par Pascal (« Les voix sont bonnes », 21/12, 6 h 06).
+Le « dit » de chaque prise nouvelle s'écrit avec `_outils/voix_consignes/dire.py` (LED dit « lède » ; Packet Tracer dit
+tel quel ; unités en toutes lettres ; sigles épelés).
+
+**Toute voix est une voix Piper (Pascal, 21/12/2026 : « Oui pour les prochains également »).** Un lecteur neuf — un
+bouton « Écouter » d'exercice, un widget, un film — lit des fichiers produits par Piper ; `speechSynthesis` ne sert plus
+qu'en secours, derrière un fichier. Une page qui ne parle qu'avec la synthèse du navigateur est un **refus N** du
+contrôle (`--strict` sort 1).
+
 ## Le bouton attendu (convention du 05/12/2026, celle que lit le contrôle)
 
 ```html
@@ -29,7 +38,7 @@ Posé **dans** l'élément de la consigne (`.consigne`, `.consigne-grille`, `.ve
 c'est une liste ou un tableau ; fichiers `voix/<id>.ogg` (Opus) et `voix/<id>.mp3` à côté de la page ; `<id>` = « c » +
 10 caractères du SHA-1 du texte lu : une consigne qui change de texte change d'identifiant, sa voix ancienne ne peut
 plus être jouée par erreur. Outillage : `_outils/voix_consignes/` (`extraire.py`, `generer.py`, `poser.py`). Le contrôle relève
-V ✘ un bouton sans fichier, A ✘ un `<audio autoplay>`, N ⚠ une page qui ne parle qu'avec le navigateur.
+V ✘ un bouton sans fichier, A ✘ un `<audio autoplay>`, N ✘ une page qui ne parle qu'avec le navigateur.
 
 ## En une commande, sur le poste de Pascal (05/12/2026)
 

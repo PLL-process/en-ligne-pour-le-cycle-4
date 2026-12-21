@@ -46489,3 +46489,19 @@ touchera le composant).
 
 **Touché (n°302)** : `_ressources-communes/etiquettes/demo-etiquettes.html`, `_ressources-communes/etiquettes/etiquettes.css` ;
 ce journal.
+
+## 2026-12-21 — Toute voix est une voix Piper : la synthèse seule devient un refus (Claude, branche `fable/voix-piper-theme1`)
+
+Pascal, 6 h 06 : « Les voix sont bonnes » ; puis, à « donner une vraie voix Piper aux deux pages du thème 1 qui ne parlent
+qu'avec la voix du navigateur » : « Oui pour les prochains également ». Décision écrite comme une règle de fabrique : **un
+lecteur de page lit des fichiers Piper ; `speechSynthesis` n'est qu'un secours derrière un fichier.**
+- `controle_voix_consignes.py` : N passe de ⚠ à ✘ (`--strict` sort 1), et repère aussi le lecteur qui ne parle qu'avec
+  le navigateur dans une page qui a d'autres fichiers audio (un `<script>` qui fabrique une `SpeechSynthesisUtterance`
+  sans jamais jouer un fichier). Banc : un cas neuf (« widget »), vert.
+- Skill `voix-consignes` : la décision, et le bilan du 20/12 (576/576, validées).
+- **Mesure : 37 pages refusées, toutes au thème 1** — le lecteur « Écouter » des exercices « À toi de décider » (#1376,
+  session Codex du 20/12). Les pages des thèmes 2 et 3 qui appellent la synthèse la gardent en secours derrière leurs
+  fichiers : non refusées. **En attente** : la ligne de la session Codex (« Audit thème 1 ») est encore « en cours » sur
+  `relais` ; ces 37 lecteurs passeront à Piper après sa fin (n°383), par la session qui la trouvera « fini ».
+**Vérifié** : `tests_controle_voix_consignes.py` (vert), `controle_voix_consignes.py` (576/576 consignes ; 37 N).
+**Touché (n°302)** : `_outils/controle_voix_consignes.py`, son banc, `.claude/skills/voix-consignes/SKILL.md`, ce journal.
