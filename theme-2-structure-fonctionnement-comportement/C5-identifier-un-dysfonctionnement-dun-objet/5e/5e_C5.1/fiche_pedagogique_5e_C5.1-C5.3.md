@@ -58,8 +58,9 @@ connecteur capteur débranché.
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 4 (séance 3 jusqu'au 05/12/2026) : la lampe torche rechargeable du kit cyclone, un objet
 neuf. Question 1 (5e_C5.1) : classer cinq observations et désigner la pièce — on regarde que le câble est désigné, et
-que le voyant éteint est relié à la charge. Question 2 (5e_C5.2, 5e_C5.3) : trois étapes sûres, la prise débranchée
-d'abord, et l'imprimante 3D pour le clip. Le réinvestissement passe de 15 à 10 minutes : la séance tient en 55.
+que le voyant éteint est relié à la charge sans confondre indice et cause confirmée. Question 2 (5e_C5.2, 5e_C5.3) : signaler le câble USB visiblement endommagé, attendre la mise hors tension par l’enseignant, remplacer le câble puis refaire le même essai sous sa conduite. L’imprimante 3D reste le procédé attendu pour le clip.
+
+**Défi facultatif :** comparer deux relevés jour–obscurité–retour du jour. Une réaction correcte à l’obscurité ne prouve ni le retour à l’état éteint ni la détection d’un passant. Le réinvestissement passe de 15 à 10 minutes : la séance tient en 55.
 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
