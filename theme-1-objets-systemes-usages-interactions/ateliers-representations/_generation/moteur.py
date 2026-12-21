@@ -257,6 +257,8 @@ class Rendu:
             conf = {"auto": "miroir", "nom": "Les cases en pointillés du schéma, à compléter avec les étiquettes"}
             if w.get("lecture"):
                 conf["lecture"] = w["lecture"]
+            if w.get("sac_propres"):
+                conf["propres"] = True
             h.append("<div class=\"sac\" data-sac='%s'>" % json.dumps(conf, ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;"))
         if w.get("intro"):
             h.append("<div>%s</div>" % w["intro"])
