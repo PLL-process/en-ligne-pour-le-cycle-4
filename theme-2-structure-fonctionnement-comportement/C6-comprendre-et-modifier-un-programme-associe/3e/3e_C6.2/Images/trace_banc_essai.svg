@@ -5,9 +5,8 @@
   tour, anémomètre : le test répond vrai, defauts reste à 0. Deuxième tour, gyrophare : le test répond
   FAUX, defauts passe à 1. Troisième tour, sirène : le test répond vrai, defauts reste à 1 — le
   compteur ne redescend jamais. Quatrième tour, liaison radio : le test répond FAUX, defauts passe
-  à 2. Après la boucle, la décision defauts égale zéro est fausse, donc un seul message part :
-  « défaut sur 2 organes : gyrophare, liaison radio ». Une note signale le cas limite : la radio étant
-  en panne, ce message ne peut pas partir — c'est la défaillance silencieuse.</desc>
+  à 2. Après la boucle, la décision defauts égale zéro est fausse, donc un seul message est préparé :
+  « défaut sur 2 organes : gyrophare, liaison radio ». Une note signale le cas limite : la radio étant en panne, aucun message n’est reçu dans la simulation.</desc>
   <rect width="760" height="400" fill="#050f24"/>
   <style>
     text{font-family:Poppins, Segoe UI, sans-serif}
@@ -54,11 +53,11 @@
   <text x="330" y="231" class="ko">FAUX</text><text x="500" y="231">defauts = 2</text>
 
   <rect x="26" y="258" width="708" height="42" fill="#122a52" stroke="#3f6bb5"/>
-  <text x="42" y="276" class="h">après la boucle — une seule décision, un seul message</text>
+  <text x="42" y="276" class="h">après la boucle — une seule décision, un message préparé</text>
   <text x="42" y="294" font-size="13">defauts = 0 ? → non → « défaut sur 2 organes : gyrophare, liaison radio »</text>
 
   <rect x="26" y="316" width="708" height="72" fill="#2b1a1a" stroke="#c46a6a" rx="8"/>
   <text x="42" y="338" font-size="13.5" fill="#ffc9c9" font-weight="600">⚠ Le cas limite : la défaillance silencieuse</text>
   <text x="42" y="359" font-size="13">La liaison radio est justement l'un des deux organes en panne.</text>
-  <text x="42" y="378" font-size="13">Le message est correct, il est calculé — et il ne partira jamais.</text>
+  <text x="42" y="378" font-size="13">Un message est préparé. Aucun n’est reçu : la radio est en panne.</text>
 </svg>

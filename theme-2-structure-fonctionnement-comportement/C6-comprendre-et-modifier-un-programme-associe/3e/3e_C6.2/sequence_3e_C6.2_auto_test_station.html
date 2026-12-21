@@ -2625,8 +2625,8 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <br>on câble un mini-banc <b>totalement indépendant</b> de tout autre réseau ou installation.
       <br>On y fait tourner l'auto-test pour de vrai. <br><b>Très basse tension uniquement</b>&nbsp;: jamais le secteur.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Le banc d'essai de la page (cœur de l'atelier)</h4>
-      <p>Un banc d'essai est intégré à cette page&nbsp;: tu mets toi-même des organes en panne, tu lances ton
-      auto-test, et tu lis le journal qu'il produit. <br>Hors ligne, aucune donnée envoyée.</p></div>
+      <p>Un banc d'essai est intégré à cette page&nbsp;: tu mets toi-même des organes en panne, tu lances le
+      programme de référence et tu lis le journal qu’il produit. <br>Hors ligne, aucune donnée envoyée.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans ordinateur</h4>
       <p>L'algorigramme se dessine sur papier et l'exécution se suit à la main dans le
       <b>tableau de suivi des variables</b> de l'activité 5 — le geste évalué est identique.</p></div>
@@ -3125,7 +3125,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 </section>
 
 <section class="card" id="banc-essai">
-  <h2>🧪 Activité 4 — Le banc d'essai&nbsp;: mon algorithme face à la panne <span style="font-size:.7em;color:var(--sub)">(~22 min)</span></h2>
+  <h2>🧪 Activité 4 — Le banc d'essai&nbsp;: l’auto-test face à la panne <span style="font-size:.7em;color:var(--sub)">(~22 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> éprouver l'algorithme sur des pannes qu'on provoque soi-même.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C6.2 — l'algorithme n'est validé que s'il se comporte correctement.</div>
@@ -3148,7 +3148,19 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     </div>
     <p style="font-size:.88em;color:var(--sub);margin:4px 0">Case cochée = l'organe répond. Case décochée = il est en panne.</p>
     <button class="btn" id="btnBanc">▶ Lancer l'auto-test</button>
+    <p style="font-size:.92em;margin:.9rem 0 .35rem"><b>Dernier essai :</b> ce que le programme détecte, ce qu’il prépare, ce que le gardien reçoit dans la simulation.</p>
+    <dl id="auto-test-bilan" aria-label="Résultat du dernier essai" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.5rem;margin:.5rem 0">
+      <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Défauts détectés</dt><dd id="autoNbDefauts" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
+      <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message préparé</dt><dd id="autoNbPrepares" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
+      <div style="padding:.65rem .75rem;border:1px solid currentColor;border-radius:.65rem"><dt>Message reçu (simulé)</dt><dd id="autoNbRecus" style="margin:0;font-size:1.45rem;font-weight:700">—</dd></div>
+    </dl>
     <div class="journal" id="journalBanc" role="status" aria-live="polite">Le journal de l'auto-test s'affichera ici.</div>
+    <details class="aide" id="auto-test-comparer-radio">
+      <summary>Comparer deux essais avec le même compteur</summary>
+      <p><b>Essai A :</b> mets la sirène et le gyrophare en panne. <b>Essai B :</b> rétablis le gyrophare et mets la radio en panne, sans changer l’état de la sirène.</p>
+      <p>Avant de lancer chaque essai, prévois les trois nombres. <b>Quelle valeur change</b> alors que la station détecte autant de défauts ?</p>
+      <details class="correction"><summary>Vérifier ma comparaison</summary><p>Deux défauts et un message préparé dans les deux cas. En A, la radio fonctionne : le modèle compte 1 message reçu. En B, la radio est en panne : 0 message reçu. Le silence du gardien ne dit donc pas que la station est en bon état.</p></details>
+    </details>
   </div>
 
   <div class="exo">
@@ -3160,7 +3172,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e4_1" id="e4_1__2" value="4, puisqu&#x27;il y a quatre organes testés"><label for="e4_1__2">4, puisqu'il y a quatre organes testés</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_2" data-melange="1">
-  <legend>Avec la sirène et la radio en panne, combien de messages sont envoyés&nbsp;?</legend>
+  <legend>Avec la sirène et la radio en panne, combien de messages le programme prépare-t-il avant la tentative d’envoi&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__1" value="un seul, qui cite les deux organes"><label for="e4_2__1">un seul, qui cite les deux organes</label></div>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__2" value="deux, un par organe en panne"><label for="e4_2__2">deux, un par organe en panne</label></div>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__3" value="quatre, un par organe testé"><label for="e4_2__3">quatre, un par organe testé</label></div>
@@ -3171,7 +3183,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__3" value="les organes suivants ne sont pas testés"><label for="e4_3__3">les organes suivants ne sont pas testés</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__4" value="le message part deux fois"><label for="e4_3__4">le message part deux fois</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__2" value="le compteur repart de zéro"><label for="e4_3__2">le compteur repart de zéro</label></div>
-  <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__1" value="rien : le comptage reste le même"><label for="e4_3__1">rien : le comptage reste le même</label></div>
+  <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__1" value="rien : le comptage reste le même"><label for="e4_3__1">le total des défauts reste le même</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_4" data-melange="1">
   <legend>Un organe en panne <b>n'interrompt pas</b> l'auto-test. Pourquoi est-ce important&nbsp;?</legend>
@@ -3185,7 +3197,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p>Fais l'essai plutôt que de deviner&nbsp;: décoche deux cases, lance, et lis le journal ligne à ligne.</p></details>
     <details class="aide"><summary>💡💡 Aide niveau 2</summary>
       <p>Le journal affiche le compteur après chaque organe. <br>Regarde à quel moment il change, et à quel moment
-      le message est produit&nbsp;: c'est toute la différence entre décider dans la boucle et décider après.</p></details>
+      le message est préparé, puis lis le résultat de la transmission simulée&nbsp;: c’est toute la différence entre décider dans la boucle et décider après.</p></details>
 
     <button class="btn check" data-check="4">Vérifier mes essais</button>
     <div class="feedback" id="fb4" aria-live="polite"></div>
@@ -3195,10 +3207,8 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       annonce la station opérationnelle. C'est le cas normal — il doit être testé lui aussi&nbsp;: un
       auto-test qui crierait au loup tous les matins serait pire qu'inutile.</p>
       <p><b>Deux pannes&nbsp;:</b> le compteur passe à 2, la liste retient les deux noms, et
-      <b>un seul message</b> part, citant les deux organes. La décision étant après la boucle, le nombre de
-      messages ne dépend pas du nombre de pannes.</p>
-      <p><b>L'ordre des organes ne change rien&nbsp;:</b> la boucle parcourt toute la liste avant qu'aucune
-      décision ne soit prise. C'est justement ce qui rend le résultat fiable.</p>
+      <b>un seul message</b> est préparé, citant les deux organes. La décision étant après la boucle, le nombre de messages préparés ne dépend pas du nombre de pannes. Si l’un des deux organes en panne est la radio, le gardien ne reçoit aucun message dans la simulation.</p>
+      <p><b>Changer l’ordre ne change pas le total :</b> chaque organe est testé une fois. En revanche, l’ordre des noms dans le message peut changer.</p>
     </details>
     <div class="retenir"><b>📌 À retenir&nbsp;:</b> un algorithme se juge sur son <b>comportement</b>, pas
     sur son allure. Deux essais minimum&nbsp;: le cas normal et le cas dégradé.</div>
@@ -3322,9 +3332,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p>Le compteur n'augmente <b>que</b> pour les organes en panne. Un organe en état ne change rien&nbsp;:
       sa valeur reste celle du tour précédent.</p></details>
     <details class="aide"><summary>💡💡 Aide niveau 2</summary>
-      <p>Pour le cas limite, demande-toi par quel organe passe le message. <br>Un système qui dépend d'un organe
-      pour signaler la panne de cet organe a un angle mort — les ingénieurs appellent ça une
-      <em>défaillance silencieuse</em>, et c'est la plus dangereuse.</p></details>
+      <p>Pour le cas limite, demande-toi par quel organe passe le message. <br>Un système qui dépend d’un organe pour signaler la panne de cet organe a un angle mort. Du point de vue du gardien, c’est une <em>défaillance silencieuse</em> : le message peut être préparé sans jamais être reçu.</p></details>
 
     <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
     <button class="btn check" data-check="5">Vérifier mon analyse</button>
@@ -3336,8 +3344,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p><b>Le cas limite&nbsp;:</b> si la radio est morte, l'auto-test <em>détecte</em> la panne mais ne peut
       pas la <em>signaler</em>. C'est une <b>défaillance silencieuse</b> — le pire cas pour un système
       d'alerte, parce que tout semble normal vu d'en bas.</p>
-      <p><b>Le remède&nbsp;:</b> un second canal, local et indépendant. <br>Faire clignoter le gyrophare selon un
-      motif convenu coûte zéro euro et se voit depuis la route. <br>Supprimer le test serait absurde&nbsp;;
+      <p><b>Le remède&nbsp;:</b> un second canal, local et indépendant. <br>Un motif distinct peut être affiché sur place si le gyrophare et son alimentation ont été vérifiés. Il ne prévient pas automatiquement un gardien qui est loin. <br>Supprimer le test serait absurde&nbsp;;
       arrêter la station reviendrait à se priver de la sirène parce que le SMS ne part pas.</p>
       <p><b>Le message&nbsp;:</b> «&nbsp;Station de Sainte-Luce, auto-test de 7 h&nbsp;: 2 défauts. <br>Organes
       concernés&nbsp;: anémomètre, sirène. <br>Conséquence&nbsp;: la station ne mesure plus le vent et ne peut plus
@@ -3577,9 +3584,13 @@ $("btnBanc").addEventListener("click", ()=>{
   lignes.push(defauts > 0
     ? "  envoyer(\"Station : " + defauts + " defaut(s) — " + pannes.join(", ") + "\")"
     : "  envoyer(\"Station operationnelle\")");
-  lignes.push(defauts > 0 && !$("org_radio").checked
-    ? "⚠ la liaison radio est en panne : ce message ne partira pas (défaillance silencieuse)"
-    : "message transmis au gardien.");
+  const recu = $("org_radio").checked ? 1 : 0;
+  lignes.push(recu
+    ? "Réception simulée : 1 message reçu par le gardien."
+    : "Réception simulée : 0 message reçu (liaison radio en panne).");
+  $("autoNbDefauts").textContent = String(defauts);
+  $("autoNbPrepares").textContent = "1";
+  $("autoNbRecus").textContent = String(recu);
   $("journalBanc").textContent = lignes.join("\n");
   window.__exp["banc_lance"] = 1;
   if(defauts === 0) window.__exp["banc_sans_panne"] = 1;
