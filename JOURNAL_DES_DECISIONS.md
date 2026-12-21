@@ -46542,3 +46542,14 @@ le bouton cliqué dans Chromium sur trois pages (5e_C1.2, atelier FAST 4e, Péki
 Pascal, 6 h 23 : « validées ». Les 81 prises du 21/12 (74 lectures des 37 exercices du thème 1, `_transfert/voix.py` ;
 7 retours vocaux de l'activité 1a de 4e_C1.4, `voix/retour_1a_<n>`) sont écoutées et validées ; la mention est écrite
 dans l'en-tête de `_transfert/voix.py`. **Touché (n°302)** : thème 1 (`_transfert/voix.py`), ce journal.
+
+
+## 21/12/2026 — Thème 1 : rendre la preuve vérifiable (Sentinelle, `dot/theme-1/controle-preuves-theme1`)
+
+**Demande de Pascal (6 h 20).** Appliquer l’audit du thème 1 dans les exercices et TP, respecter le journal et les clés de voûte, jusqu’à fusion. Après #1389 : conserver les 37 défis de #1376, les voix Piper, les questions et les clés de sauvegarde. Aucun changement de l’accès rapide ni d’une ressource commune.
+
+**Travail.** Chengdu distingue pic plausible et erreur du fichier simulé ; le TP freinage retrouve le garde-fou tactile et une reprise papier à partir du CSV, sans simuler la validation du CRCN. Borne de Hangzhou : deux barres par étape, séparation des témoignages et des retraits, moyenne distincte de la cause ; SVG et texte alignés. Croquis 4e : un camarade relit le dessin sans le récit ; source du générateur actualisée. Shanghai garde la preuve du seuil dans le classeur ; flotte de Hangzhou convertit kg vers g avant de comparer au km ; Shenzhen rend le protocole de refroidissement reproductible par un autre groupe.
+
+**Vérifié.** 14 ouvertures Chromium hors réseau à 390/1280 px, 7/7 comparaisons des scripts, options, voix et liens (une phrase de rétroaction reformulée), 4 résultats de CO₂ recalculés en g/km, groupes 9/21 du CSV borne recalculés, critères de croquis reproduits par le générateur. Tactile : 65 pages à champs, trois gabarits, aucun écart. Mission 91/91, essentiel 14/14 sans titre seul, voix strictes 219/219 sur le périmètre. Aucun test sur appareils physiques ni nouveau barème.
+
+**Touché (n°302, 383, 384, 391).** Cinq séquences, deux TP/ateliers, une source de génération, un SVG, [bilan des preuves](./theme-1-objets-systemes-usages-interactions/_gouvernance/suite_audit_theme_1_2026-12-21.md), journal. La priorité restante avant de parler de note maximale est l’observation des productions d’élèves en salle, pas une multiplication de bonus.

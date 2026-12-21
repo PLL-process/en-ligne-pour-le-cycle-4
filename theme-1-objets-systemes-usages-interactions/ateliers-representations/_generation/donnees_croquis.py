@@ -905,7 +905,7 @@ E2 = dict(
               "dessiner&nbsp;: un rond pour la tête, un rectangle pour le boîtier suffisent.<br>"
               "③ <b>Relis-le enfin avec la liste.</b></p>"),
     critere="tu coches les cinq éléments utiles et seulement eux&nbsp;; ton croquis montre la personne, le boîtier, le geste par "
-            "une flèche, au moins deux légendes, et ce que la gardienne voit ou ressent.",
+            "une flèche, au moins deux légendes, et ce que la gardienne voit ou ressent. Pour vérifier que le croquis se suffit à lui-même, un camarade qui n’a pas lu le témoignage doit pouvoir retrouver le bouton utilisé, le réglage visé et la gêne. Un élément ambigu se corrige avec une légende ou une flèche, pas en ajoutant du décor.",
     widgets=[dict(type="cases", name="montrer", legende="Dans le témoignage, qu'est-ce que ton croquis doit montrer&nbsp;?",
                   options=[("personne", "Mme Joseph, ou au moins sa main et sa tête"),
                            ("boitier", "le boîtier, avec son écran et ses boutons"),
