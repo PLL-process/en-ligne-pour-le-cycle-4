@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 17 h 38) | Programme d’arrosage : bornes 8 h et 17 h | `dot/theme-2/jardin-frontieres-horaires` | 4e C6.1–C6.3, config locale du banc, énoncés, QCM et fiche ; journal. Aucune modification du moteur partagé ni du C9. | en cours |
 | Sentinelle du Continuum (21/12 17 h 32) | SOS Station : réellement mesurer et retester | `dot/theme-2/station-retest-preuves` | 3e C5.1–C5.4 : clinique de la sirène, QCM, fiche et test propres ; journal. Pas de modification C7.4, C9, médias ni moteur partagé. | fini (#1451 fusionnée, C7/C9 et ressources communes non touchés) |
 | Sentinelle du Continuum (21/12 17 h 22) | SOS jardin : essai sec/humide cohérent | `dot/theme-2/jardin-diagnostic-humidite` | 4e C5.1–C5.3 : test de bout en bout, 4 supports propres, journal. Pas de modification C7.4, C9 ou ressources communes. | fini (#1450 fusionnée, C7/C9 et ressources communes non touchés) |
 | Sentinelle du Continuum (21/12 17 h 12) | Dépanner le lampadaire : du test à la preuve | `dot/theme-2/lampadaire-reparation-preuve` | 5e C5.1–C5.3, protocole simulé, billet et bonus ; journal. Aucune intervention sur C6.1. | fini (#1449 fusionnée, C6.1 non touché) |
