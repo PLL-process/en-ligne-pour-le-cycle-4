@@ -4274,7 +4274,7 @@ body.ms details.epingle{display:none!important}
       </ul>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> sur un réseau local, chaque appareil a une adresse IP UNIQUE. Objet à joindre = IP FIXE ; appareil qui appelle = DHCP. Trois pannes classiques : conflit, passerelle, portée. La passerelle sert à SORTIR du réseau local : deux voisins de la même rue s'en passent.</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> donner la même IP à deux appareils « pour simplifier » ; choisir une IP fixe DANS la plage DHCP (conflit garanti un jour) ; accuser le wifi quand c'est la passerelle ; croire qu'il faut la passerelle pour parler à son voisin de réseau (elle ne sert qu'à sortir).</div>
+    <div class="erreurs"><b>⚠ Pièges classiques :</b> donner la même IP à deux appareils « pour simplifier » ; choisir une IP fixe DANS la plage DHCP (risque de conflit si la box l’attribue à un autre appareil) ; accuser le wifi quand c'est la passerelle ; croire qu'il faut la passerelle pour parler à son voisin de réseau (elle ne sert qu'à sortir).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 pannes réparées au simulateur, la carte du bac 2 sur le réseau (ping 4 / 4) ET 4 / 4 réponses.</div>
   </div>
 
@@ -5084,29 +5084,30 @@ function lireIp(t){
   const o = m.slice(1).map(Number);
   return o.every(x => x <= 255) ? o : null;
 }
-function diagParam(){
+function diagParam(localSeulement = false){
   const ip = lireIp($("param_ip").value), ma = String($("param_masque").value).trim(), pa = String($("param_passerelle").value).trim();
   if(!ip) return "❌ Adresse IP illisible : quatre nombres de 0 à 255, séparés par des points.";
   if(ip[0] !== 192 || ip[1] !== 168 || ip[2] !== 1) return "❌ " + ip.join(".") + " n'est pas dans la rue 192.168.1 : la carte ne parlerait à aucun appareil du jardin.";
   const x = ip[3];
   if(x === 0 || x === 255) return "❌ 192.168.1." + x + " est réservée au réseau lui-même : aucun appareil ne peut la prendre.";
   if(PRISES[x]) return "❌ 192.168.1." + x + " est déjà prise par " + PRISES[x] + " : deux appareils à la même adresse, c'est le conflit de la panne 2.";
-  if(x >= 20 && x <= 49) return "❌ 192.168.1." + x + " est dans la plage DHCP (.20 à .49) : un jour, la box la donnera à un autre appareil.";
+  if(x >= 20 && x <= 49) return "❌ 192.168.1." + x + " est dans la plage DHCP (.20 à .49) : elle pourrait être attribuée à un autre appareil.";
   if(ma !== "255.255.255.0") return "❌ Masque à revoir : sur ce réseau, c'est celui de tous les appareils du plan.";
-  if(pa !== "192.168.1.1") return "❌ Passerelle à revoir : par quelle porte la carte sort-elle du réseau du collège, pour envoyer un message par internet ? Relis le plan, et la panne 3.";
+  if(!localSeulement && pa !== "192.168.1.1") return "❌ Passerelle à revoir : par quelle porte la carte sort-elle du réseau du collège, pour envoyer un message par internet ? Relis le plan, et la panne 3.";
   return null;
 }
 ["param_ip", "param_masque", "param_passerelle"].forEach(id => $(id).addEventListener("input", ()=>{
-  if(!window.__exp.paramOk && !window.__exp.param) return;
-  window.__exp.paramOk = false; window.__exp.param = false;
+  if(!window.__exp.paramOk && !window.__exp.param && !window.__exp.paramLocalOk) return;
+  window.__exp.paramOk = false; window.__exp.param = false; window.__exp.paramLocalOk = false;
   $("paramEtat").textContent = "carte du bac 2 : configuration modifiée — ajoute-la de nouveau";
 }));
 $("btnParam").addEventListener("click", ()=>{
   const err = diagParam();
+  window.__exp.paramLocalOk = !diagParam(true);
   window.__exp.paramOk = !err; window.__exp.param = false;
   if(err){
     $("paramTxt").textContent = err;
-    $("paramEtat").textContent = "carte du bac 2 : pas encore sur le réseau";
+    $("paramEtat").textContent = window.__exp.paramLocalOk ? "carte du bac 2 : joignable localement — passerelle à corriger" : "carte du bac 2 : pas encore sur le réseau";
   } else {
     $("paramTxt").textContent = "✅ Carte du bac 2 ajoutée au réseau : " + $("param_ip").value.trim() + " · masque 255.255.255.0 · passerelle 192.168.1.1.\nVérifie maintenant qu'elle communique : lance le ping.";
     $("paramEtat").textContent = "carte du bac 2 : sur le réseau — ping à faire";
@@ -5114,18 +5115,21 @@ $("btnParam").addEventListener("click", ()=>{
   save(false);
 });
 $("btnPing").addEventListener("click", ()=>{
-  if(!window.__exp.paramOk){
+  if(!(window.__exp.paramLocalOk ?? window.__exp.paramOk)){
     $("paramTxt").textContent = "Délai d'attente de la demande dépassé (× 4).\nLa carte n'est pas encore bien réglée : ajoute-la d'abord au réseau avec une configuration correcte.";
     return;
   }
-  $("paramTxt").textContent = "ping 192.168.1.10 depuis " + $("param_ip").value.trim() + "\nRéponse de 192.168.1.10 : octets = 32, temps = 4 ms (× 4)\nPaquets : envoyés = 4, reçus = 4, perdus = 0\n✅ La carte du bac 2 communique : la simulation est complétée, et validée.";
-  window.__exp.param = true;
-  $("paramEtat").textContent = "carte du bac 2 : sur le réseau ✅ (ping 4 / 4)";
+  $("paramTxt").textContent = "ping 192.168.1.10 depuis " + $("param_ip").value.trim() + "\nRéponse de 192.168.1.10 : octets = 32, temps = 4 ms (× 4)\nPaquets : envoyés = 4, reçus = 4, perdus = 0" + (window.__exp.paramOk
+    ? "\n✅ Configuration complète et serveur local joignable. Le ping ne teste pas l’accès à Internet."
+    : "\nLe serveur local répond, même avec la mauvaise passerelle. Corrige-la puis refais le test pour valider la configuration.");
+  window.__exp.param = !!window.__exp.paramOk;
+  $("paramEtat").textContent = window.__exp.param ? "carte du bac 2 : sur le réseau ✅ (ping 4 / 4)" : "carte du bac 2 : ping local 4 / 4 · passerelle à corriger";
   save(false);
 });
 function majParam(){
   if(window.__exp && window.__exp.param) $("paramEtat").textContent = "carte du bac 2 : sur le réseau ✅ (ping 4 / 4)";
   else if(window.__exp && window.__exp.paramOk) $("paramEtat").textContent = "carte du bac 2 : sur le réseau — ping à faire";
+  else if(window.__exp && window.__exp.paramLocalOk) $("paramEtat").textContent = "carte du bac 2 : joignable localement — passerelle à corriger";
 }
 
 /* ══════ Vérifications ══════ */
