@@ -47071,6 +47071,20 @@ Leçon notée : un changement d'un bloc commun se livre avec `banc_generique.mjs
 `_outils/lisibilite_ecran/poser.py`, `controle-qualite-lot` (une ligne) ; les deux blocs reposés dans les pages élèves des
 trois thèmes et de `_ressources-communes/` (aucun texte, aucune question ne change) ; `fichiers.json` du hors-ligne ; ce journal.
 
+## 2026-12-21 (nuit) — Accès rapide : les lots design du 21/12 (Fable, branche `fable/acces-rapide-design`)
+
+**Demande** : Pascal, le 21/12 : « Règle ces problèmes avec ma carte blanche » (la ligne d'accès rapide, restée en attente
+parce que `index_complements.json` figurait dans la réservation de Codex du 20/12 ; pris sur son ordre, écrit sur `relais`).
+
+**Fait** : une ligne au `_lisezmoi` de `_outils/index_complements.json` (ce qui change pour l'élève au téléphone, #1422 à
+#1440, et où voir l'avant / après) ; `make_index.py` rejoué — l'index, le catalogue, la recherche plein texte, le tableau
+de bord et les exports qu'il engendre rattrapent aussi les lots fusionnés aujourd'hui par les autres sessions.
+
+**Exécuté** : `make_index.py` ; `hors_ligne/poser.py --tout` (429 à jour) ; `lisibilite_ecran/poser.py --verifier --site`
+(415 à jour) ; `controle_mode_mission.py` ✅. **Non exécuté** : rien d'autre (aucune page élève écrite à la main).
+
+**Touché (n°302)** : `_outils/index_complements.json` ; les fichiers engendrés par `make_index.py` ; ce journal.
+
 ## 21/12/2026 — Film des quatre gestes de Packet Tracer : une narration française plus nette (Sentinelle du Continuum)
 
 Pascal demande une meilleure voix et une meilleure prononciation depuis SOS serre, séance 2. Il s’agit du même film intégré à SOS serre 4e, Salle techno 5e et Pont numérique 3e. On reprend ce seul film commun, sans toucher aux autres voix, consignes, activités ou captures. Nouvelle piste Piper avec le même modèle SIWIS medium vérifié par empreinte. Prononciation du nom du logiciel guidée en phonèmes au lieu de « trassé », commandes expliquées en français pendant que File → New et File → Save As restent à l’écran. Pause entre les phrases, tenue des écrans après la voix, et sous-titres français resynchronisés dans les trois lecteurs.
