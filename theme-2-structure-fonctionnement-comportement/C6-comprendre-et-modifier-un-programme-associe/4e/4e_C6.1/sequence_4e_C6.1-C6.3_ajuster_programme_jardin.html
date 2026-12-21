@@ -3518,8 +3518,8 @@ body.ms .sac-reserve{--sac-bas:84px}
     </style>
     <section id="jcross-algo" aria-labelledby="jc-title">
       <h4 id="jc-title">Mettre l’algorigramme à l’essai</h4>
-      <p>Complète les losanges <b>A</b> et <b>B</b> et le rectangle <b>C</b> dans le dessin&nbsp;: touche une case, puis son étiquette. <br>Mets ensuite ton algorigramme à l’essai&nbsp;: la pompe du jardin suit ton dessin, à 35 et 45&nbsp;%, le matin, à midi et le soir.</p>
-      <div class="sac" data-sac='{"cases": {"jc-a": "q-jc-a", "jc-b": "q-jc-b", "jc-c": "q-jc-c"}, "ecrire": {"jc-a": "jc-a-t", "jc-b": "jc-b-t", "jc-c": "jc-c-t"}, "propres": true, "nom": "Les cases A, B et C de l&#39;algorigramme du jardin, à compléter", "banc": {"titre": "La pompe du jardin, avec TON algorigramme", "debut": "n-debut", "noeuds": {"n-debut": {"suite": "n-lire", "dit": "Début"}, "n-lire": {"suite": "jc-a", "dit": "Lire H et l’heure", "tour": true}, "jc-a": {"case": "jc-a", "oui": "n-on", "non": "jc-b"}, "n-on": {"fait": {"pompe": "en marche"}, "suite": "n-lire", "dit": "Pompe ON"}, "jc-b": {"case": "jc-b", "oui": "n-off", "non": "jc-c"}, "n-off": {"fait": {"pompe": "à l’arrêt"}, "suite": "n-lire", "dit": "Pompe OFF"}, "jc-c": {"case": "jc-c", "suite": "n-lire"}}, "traits": {"n-lire>jc-a": "t-in", "jc-a>n-on": "t-oui1", "n-on>n-lire": "t-loop", "jc-a>jc-b": "t-non1", "jc-b>n-off": "t-oui2", "n-off>n-lire": "t-loop", "jc-b>jc-c": "t-non2", "jc-c>n-lire": "t-loop"}, "sens": {"H < 35 % et hors 8 h – 17 h": {"si": {"et": [["h", "<", 35], {"ou": [["t", "<", 8], ["t", ">", 17]]}]}}, "H ≤ 35 % et hors 8 h – 17 h": {"si": {"et": [["h", "<=", 35], {"ou": [["t", "<", 8], ["t", ">", 17]]}]}}, "H < 35 %, à toute heure": {"si": ["h", "<", 35]}, "H > 45 %": {"si": ["h", ">", 45]}, "H ≥ 45 %": {"si": ["h", ">=", 45]}, "H > 35 %": {"si": ["h", ">", 35]}, "Ne rien changer": {"rien": true}, "Commander l’arrêt": {"fait": {"pompe": "à l’arrêt"}}, "Commander la marche": {"fait": {"pompe": "en marche"}}}, "entrees": [{"nom": "h", "dit": "Humidité H", "unite": "%", "min": 0, "max": 100, "cas": [34, 35, 45, 46], "depart": 40}, {"nom": "t", "dit": "Heure", "unite": "h", "min": 0, "max": 23, "cas": [7, 12, 20], "depart": 7}], "etat": {"pompe": "à l’arrêt"}, "memoire": ["pompe"], "valeurs": {"pompe": ["à l’arrêt", "en marche"]}, "dire": {"pompe": "la pompe"}, "sorties": ["pompe"], "attendu": [{"si": {"h": 34, "t": 7}, "avant": {"pompe": "à l’arrêt"}, "alors": {"pompe": "en marche"}}, {"si": {"h": 35, "t": 7}, "avant": {"pompe": "à l’arrêt"}, "alors": {"pompe": "à l’arrêt"}}, {"si": {"h": 34, "t": 12}, "avant": {"pompe": "à l’arrêt"}, "alors": {"pompe": "à l’arrêt"}}, {"si": {"h": 34, "t": 20}, "avant": {"pompe": "à l’arrêt"}, "alors": {"pompe": "en marche"}}, {"si": {"h": 46, "t": 7}, "avant": {"pompe": "en marche"}, "alors": {"pompe": "à l’arrêt"}}, {"si": {"h": 45, "t": 7}, "avant": {"pompe": "en marche"}, "alors": {"pompe": "en marche"}}, {"si": {"h": 40, "t": 20}, "avant": {"pompe": "en marche"}, "alors": {"pompe": "en marche"}}, {"si": {"h": 40, "t": 20}, "avant": {"pompe": "à l’arrêt"}, "alors": {"pompe": "à l’arrêt"}}], "jumeau": "jumeau-jardin"}}'>
+      <p>Complète les losanges <b>A</b> et <b>B</b> et le rectangle <b>C</b> dans le dessin&nbsp;: touche une case, puis son étiquette. <br>Mets ensuite ton algorigramme à l’essai. <b>8 h et 17 h sont inclus</b> dans la période sans nouveau départ. À 34 %, prévois ce qui se passe à 7 h, 8 h, 17 h et 18 h si la pompe est arrêtée. À 8 h, compare ensuite une pompe déjà en marche à 34 % puis à 46 %. Enfin, lance « Essayer les cas limites ».</p>
+      <div class="sac" data-sac='{"cases":{"jc-a":"q-jc-a","jc-b":"q-jc-b","jc-c":"q-jc-c"},"ecrire":{"jc-a":"jc-a-t","jc-b":"jc-b-t","jc-c":"jc-c-t"},"propres":true,"nom":"Les cases A, B et C de l&#39;algorigramme du jardin, à compléter","banc":{"titre":"La pompe du jardin, avec TON algorigramme","debut":"n-debut","noeuds":{"n-debut":{"suite":"n-lire","dit":"Début"},"n-lire":{"suite":"jc-a","dit":"Lire H et l’heure","tour":true},"jc-a":{"case":"jc-a","oui":"n-on","non":"jc-b"},"n-on":{"fait":{"pompe":"en marche"},"suite":"n-lire","dit":"Pompe ON"},"jc-b":{"case":"jc-b","oui":"n-off","non":"jc-c"},"n-off":{"fait":{"pompe":"à l’arrêt"},"suite":"n-lire","dit":"Pompe OFF"},"jc-c":{"case":"jc-c","suite":"n-lire"}},"traits":{"n-lire>jc-a":"t-in","jc-a>n-on":"t-oui1","n-on>n-lire":"t-loop","jc-a>jc-b":"t-non1","jc-b>n-off":"t-oui2","n-off>n-lire":"t-loop","jc-b>jc-c":"t-non2","jc-c>n-lire":"t-loop"},"sens":{"H < 35 % et hors 8 h – 17 h":{"si":{"et":[["h","<",35],{"ou":[["t","<",8],["t",">",17]]}]}},"H ≤ 35 % et hors 8 h – 17 h":{"si":{"et":[["h","<=",35],{"ou":[["t","<",8],["t",">",17]]}]}},"H < 35 %, à toute heure":{"si":["h","<",35]},"H > 45 %":{"si":["h",">",45]},"H ≥ 45 %":{"si":["h",">=",45]},"H > 35 %":{"si":["h",">",35]},"Ne rien changer":{"rien":true},"Commander l’arrêt":{"fait":{"pompe":"à l’arrêt"}},"Commander la marche":{"fait":{"pompe":"en marche"}}},"entrees":[{"nom":"h","dit":"Humidité H","unite":"%","min":0,"max":100,"cas":[34,35,45,46],"depart":40},{"nom":"t","dit":"Heure","unite":"h","min":0,"max":23,"cas":[7,8,12,17,18,20],"depart":7}],"etat":{"pompe":"à l’arrêt"},"memoire":["pompe"],"valeurs":{"pompe":["à l’arrêt","en marche"]},"dire":{"pompe":"la pompe"},"sorties":["pompe"],"attendu":[{"si":{"h":34,"t":7},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"en marche"}},{"si":{"h":35,"t":7},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":34,"t":12},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":34,"t":20},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"en marche"}},{"si":{"h":46,"t":7},"avant":{"pompe":"en marche"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":45,"t":7},"avant":{"pompe":"en marche"},"alors":{"pompe":"en marche"}},{"si":{"h":40,"t":20},"avant":{"pompe":"en marche"},"alors":{"pompe":"en marche"}},{"si":{"h":40,"t":20},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":34,"t":8},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":34,"t":17},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"à l’arrêt"}},{"si":{"h":34,"t":18},"avant":{"pompe":"à l’arrêt"},"alors":{"pompe":"en marche"}},{"si":{"h":34,"t":8},"avant":{"pompe":"en marche"},"alors":{"pompe":"en marche"}},{"si":{"h":46,"t":8},"avant":{"pompe":"en marche"},"alors":{"pompe":"à l’arrêt"}}],"jumeau":"jumeau-jardin"}}'>
         <figure>
           <svg class="jc-diag" data-loupe="non" viewBox="0 0 480 562" role="group" aria-labelledby="jc-diag-title jc-diag-desc">
             <title id="jc-diag-title">Algorigramme du jardin à compléter</title>
@@ -3685,7 +3685,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>L'hystérésis, c'est deux portes : une porte d'ENTRÉE en arrosage (35 %) et une porte de SORTIE (45 %). <br>Tant qu'on est entre les deux, on ne change pas d'avis. <br>La plage horaire est un ET de plus dans la condition de démarrage — pas dans celle d'arrêt : un arrosage en cours peut toujours se terminer.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pourquoi 35 et 45 (et pas 39,9/40,1) ? Parce que l'ÉCART entre les seuils doit être plus grand que la vibration naturelle de la mesure (±1 à 2 %) : avec 10 points d'écart, le battement est impossible. <br>Et à 30 % à 13 h : la condition « heure » est fausse → pas de démarrage — le programme n'oublie pas la sécheresse, il la traite à 17 h.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pourquoi 35 et 45 (et pas 39,9/40,1) ? Parce que l'ÉCART entre les seuils doit être plus grand que la vibration naturelle de la mesure (±1 à 2 %) : avec 10 points d’écart, les petites oscillations observées autour de 40 % ne suffisent plus à inverser la commande. <br>Et à 30 % à 13 h : la condition « heure » est fausse → pas de démarrage — le programme relit la mesure à chaque tour et peut démarrer à la première mesure après 17 h si le sol est toujours sous 35 %.</p></details>
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -3695,8 +3695,8 @@ body.ms .sac-reserve{--sac-bas:84px}
       <br>Entre 35 % et 45 %, la pompe <b>garde son état</b>&nbsp;: c'est l'hystérésis.</p>
       <p><b>Les deux dernières questions</b>
       <br>La plage horaire retient l'arrosage aux heures chaudes&nbsp;: l'eau atteint les racines au lieu de s'évaporer.
-      <br>Un sol à 30 % à 13 h&nbsp;: le programme <b>attend 17 h</b>. La sécheresse est repérée, mais l'eau serait perdue en plein soleil.</p>
-      <p>L'écart 35/45 dépasse largement la vibration de la mesure&nbsp;: plus de battement.
+      <br>Un sol à 30 % à 13 h&nbsp;: <b>pas de nouveau départ de 8 h à 17 h inclus</b>. Après 17 h, l’arrosage peut démarrer à la première mesure si l’humidité est encore inférieure à 35 %.</p>
+      <p>L’écart 35/45 empêche les petites oscillations autour de 40 % observées ici de faire alterner marche et arrêt.
       <br>Chaque MODIFICATION répond à UNE anomalie des relevés — c'est toute la logique de 4e_C6.1.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> une modification de programme se SPÉCIFIE : hystérésis = deux seuils écartés de plus que la vibration de la mesure (démarrer &lt; 35 %, arrêter &gt; 45 %) ; plage horaire = une condition ET sur le démarrage. Une anomalie → une modification précise.</div>
@@ -3792,7 +3792,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <br>Scénario 1 (33 % à 6 h, pompe éteinte)&nbsp;: elle <b>DÉMARRE</b>. 33 &lt; 35, et 6 h est hors des heures chaudes.
       <br>Scénario 2 (38 % à 6 h 30, pompe allumée)&nbsp;: elle <b>RESTE ALLUMÉE</b>. 38 est entre 35 et 45&nbsp;: l'hystérésis garde l'état.
       <br>Scénario 3 (46 % à 7 h, pompe allumée)&nbsp;: elle <b>S'ARRÊTE</b>. 46 dépasse le seuil d'arrêt de 45 %.
-      <br>Scénario 4 (33 % à 13 h, pompe éteinte)&nbsp;: elle <b>RESTE ÉTEINTE</b>. La plage horaire retient l'arrosage jusqu'à 17 h.</p>
+      <br>Scénario 4 (33 % à 13 h, pompe éteinte)&nbsp;: elle <b>RESTE ÉTEINTE</b>. La plage bloque un nouveau départ à 13 h et à 17 h pile. Après 17 h, il faut encore vérifier l’humidité.</p>
       <p><b>c) La méthode</b>
       <br>On sauvegarde le programme d'origine pour pouvoir <b>revenir en arrière</b> si la modification échoue.
       <br>La <b>non-régression</b>&nbsp;: tout ce qui marchait avant marche encore. Ici, l'arrosage normal des scénarios 1 et 3.
@@ -4081,9 +4081,9 @@ document.querySelectorAll(".seance-tab").forEach(tab=>{
 window.__exp = window.__exp || {};
 const SCEN_TXT = {
   1:"Scénario 1 — 33 % à 6 h, pompe éteinte : humidité SOUS 35 % ET heure hors des heures chaudes → les deux conditions de démarrage sont vraies. La pompe DÉMARRE. ✔ Règle testée : le démarrage.",
-  2:"Scénario 2 — 38 % à 6 h 30, pompe DÉJÀ allumée : 38 % est ENTRE les deux seuils (35-45). L'hystérésis garde l'état : la pompe RESTE ALLUMÉE, sans un seul à-coup. ✔ Règle testée : l'hystérésis — le battement a disparu.",
+  2:"Scénario 2 — 38 % à 6 h 30, pompe DÉJÀ allumée : 38 % est entre les deux seuils (35-45). L’hystérésis garde l’état : la pompe reste allumée lors de cette lecture. ✔ Règle testée : la conservation de l’état.",
   3:"Scénario 3 — 46 % à 7 h, pompe allumée : 46 % dépasse le seuil d'arrêt de 45 %. La pompe S'ARRÊTE : le sol a assez bu. ✔ Règle testée : l'arrêt.",
-  4:"Scénario 4 — 33 % à 13 h, pompe éteinte : la sécheresse est bien repérée… mais 13 h est dans les heures chaudes. La pompe RESTE ÉTEINTE — rendez-vous à 17 h. ✔ Règle testée : la plage horaire."
+  4:"Scénario 4 — 33 % à 13 h, pompe éteinte : la sécheresse est bien repérée… mais 13 h est dans les heures chaudes. La pompe RESTE ÉTEINTE. Pas de nouveau départ à 17 h pile ; il redevient possible après 17 h si le sol reste sous 35 %. ✔ Règle testée : la plage horaire."
 };
 function majBanc(){
   const s = window.__exp.scens || {};
@@ -4091,7 +4091,7 @@ function majBanc(){
   $("scenEtat").textContent = "scénarios joués : " + n + " / 4";
   if(n===4){
     window.__exp.scen = true;
-    $("scenEtat").textContent = "4 / 4 — programme corrigé VALIDÉ en simulation ✅";
+    $("scenEtat").textContent = "4 / 4 — ces quatre cas sont conformes ✅";
     $("scenIcone").textContent = "✅";
   }
 }
@@ -4225,7 +4225,7 @@ function majEssentiel(){
 restore();
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
 majEssentiel();
-if(window.__exp && window.__exp.scen){ $("scenEtat").textContent="4 / 4 — programme corrigé VALIDÉ en simulation ✅ (déjà fait)"; $("scenIcone").textContent="✅"; }
+if(window.__exp && window.__exp.scen){ $("scenEtat").textContent="4 / 4 — ces quatre cas sont conformes ✅ (déjà fait)"; $("scenIcone").textContent="✅"; }
 else { majBanc(); }
 majProgress(); majHyp();
 
