@@ -99,8 +99,9 @@ page : le premier dit « chaque valeur se justifie » (T4, E1), le second est po
 
 Les captures « avant » des six témoins (premier écran et un écran d'activité, 390 px, en mission) sont dans
 `docs/audits/design-2026-12-21/avant/`, et les mesures complètes dans `mesures_avant.json`. Après les chantiers, les mêmes
-captures et la même mesure sont refaites dans `apres/` et `mesures_apres.json`, et le document `AVANT_APRES.md` du même
-dossier met chaque paire côte à côte avec l'écart chiffré (T1, T4, C1, D1, E1 par page).
+captures et la même mesure sont refaites dans `apres/` et `mesures_apres.json`, et la page `AVANT_APRES.html` du même
+dossier met chaque paire côte à côte, avec l'écart chiffré sur les 69 pages et par témoin (chantiers D1, D2, D4 et D6
+menés le 21/12 dans les composants communs : PR `fable/design-2026-12-21-premier-ecran`).
 
 ## Ce qui a tourné, ce qui n'a pas tourné (règle n°299)
 

@@ -46772,3 +46772,57 @@ mission (webdriver masqué) ; `python3 -m py_compile _outils/rapport_audit.py` ;
 **Touché (n°302)** : `.claude/skills/audit-design-neuf-regards/SKILL.md` (neuf), `_outils/audit_design.mjs` et
 `_outils/tests_audit_design.mjs` (neufs), `_outils/rapport_audit.py` (une ligne), `.claude/skills/controle-qualite-lot/SKILL.md`,
 `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md` et `docs/audits/design-2026-12-21/` (captures, mesures) ; ce journal.
+
+## 21/12/2026 (audit du design, chantiers D1, D2, D4, D6) — Le premier écran d'une séquence en mission, 44 px au doigt, 16 px au moins sur téléphone, titres équilibrés : trois composants communs, 415 pages reposées (transversal, Fable, branche `fable/design-2026-12-21-premier-ecran`)
+
+**Demande de Pascal** (21/12) : après l'audit du design (#1422), « j'aimerais savoir ce qu'il y avait avant et après.
+Constater les changements — visuellement de préférence » ; et « fais attention que Grok ou ChatGPT ne travaillent pas
+sur le même chantier » — vérifié avant de commencer : aucune branche ni ligne du relais d'une autre session (Sentinelle
+du Continuum, Codex) ne touche le design, les composants communs ou le premier écran ; leurs lots du jour sont des pages
+de thème (vérification au pied de la question, étiquettes, libellés des CdC). Les composants modifiés ici sont dans
+`_outils/`, les pages ne reçoivent que leurs blocs reposés.
+
+**Décisions** (carte blanche du 05/12/2026), source commune d'abord :
+1. **D1 — le premier écran en mission** (`_outils/mode_mission/mission.css`, bloc reposé sur 264 pages) : la barre d'outils
+   tient sur une ligne qui défile de côté (comme la navigation et les onglets de séance), les étiquettes aussi, et les
+   étiquettes du thème et du socle — l'affaire du professeur — s'effacent en mission (page complète et impression :
+   inchangées ; la ligne des compétences, n°390, reste au premier écran). Mesuré en vue élève : **la première carte
+   commence à 288 px en médiane, contre 417** (Chengdu : 390 → 250, le jardin : 540 → 242).
+2. **D2 — 44 px au doigt** (`_outils/lisibilite_ecran/poser.py`, v8, bloc reposé sur 415 pages) : sous `pointer:coarse`,
+   résumés de volets (25 → 44 px), champs et menus (34 → 44), liens de la barre du haut et boutons `.btn` (32 → 44),
+   avec `!important` — un plancher tactile ne se négocie pas page par page (`details.aide summary{min-height:32px}`
+   l'emportait sinon) ; les étiquettes de compétence gardent leur dessin de 31 px et touchent 45 px par un pseudo-élément
+   transparent ; les repères des films et objets 3D (`_outils/film_reperes/reperes.css`, n°392 ; 7 % d'une affiche de
+   230 px = 16 px) passent à 28 px au moins et 44 px au doigt, transparents comme avant. **1 669 cibles sous 44 px → 465**
+   (le TP mBot2 : 169 → 17 ; le jardin : 64 → 31). Ce qui reste : les cases de la chaîne à compléter (un dessin à
+   l'échelle, à reprendre dans son composant), les cases à cocher hors étiquette, les onglets de séance à 40 px.
+3. **D4 — 16 px au moins sur téléphone** (même bloc v8) : sous 480 px, paragraphes, items, légendes, cellules, étiquettes de
+   champ et résumés à `max(16px, taille d'origine)` — jamais plus petit, rien au poste. **17 pages sous 16 px de médiane → 2**
+   (5e_C4.7 et le TP mBot2 : des textes hors de `main`).
+4. **D6 — titres équilibrés** (même bloc) : `text-wrap: balance` sur `h1`, `h2`, `h3` à l'écran.
+5. L'outil `audit_design.mjs` apprend à mesurer ce qu'il faut pour constater : la page s'ouvre aussi **en vue élève**
+   (`navigator.webdriver` masqué : mission) pour D1 et la hauteur de la première carte ; à 390 px, un téléphone tactile
+   (`pointer:coarse`, 2×) ; une zone de toucher agrandie par un pseudo-élément compte pour sa vraie taille ; D1 ne compte
+   que ce qui se voit sans défiler, ni en bas ni de côté. Banc 17/17.
+
+**Avant / après, visuellement** : `docs/audits/design-2026-12-21/AVANT_APRES.html` — six témoins (premier écran et un écran
+d'activité, 390 px, en mission), captures `avant/` et `apres/`, mesures `mesures_avant.json` (main à #1422, même outil)
+et `mesures_apres.json`, le tableau des écarts sur les 69 pages et par témoin.
+
+**Exécuté** : `mode_mission/poser.py` sur 264 pages, `lisibilite_ecran/poser.py --site` (415 posées, `--verifier` : 415 à
+jour), `film_reperes/poser.py` (14 pages, `--verifier` ✅), `hors_ligne/poser.py --tout` (428 à jour) ; `controle_mode_mission.py`
+✅ ; `controle_debordement.py` ✅ ; `controle_tactile.py` ✅ ; `controle_impression_papier.py` ✅ ; `controle_zoom_espacement.mjs`
+(0 défilent de côté, 5 coupent — les mêmes `cac-dessin`) ; `audit_design.mjs` sur les 69 pages, avant (worktree de `main`)
+et après, même outil ; `tests_audit_design.mjs` 17/17 ; `mode_mission/banc_defaut.mjs` : 264 pages s'ouvrent en mission,
+**2 refus déjà présents sur `main`** (5e_C7.3 et 5e_C7.5 : « imprimée en mission, la fiche diffère de la page complète »,
+rejoués sur le worktree de `main` : mêmes refus — pas de ce lot) ; `mode_mission/banc_mission.mjs` échoue sur `main` comme
+ici (connu, journal du 19/12) ; six témoins capturés avant et après ; `qui_touche_quoi.py` et `chantiers_en_cours.py
+--verifier` à 0.
+
+**Non exécuté** : un vrai téléphone ; `banc_generique.mjs`, `banc_lecture.mjs`, `banc_ancre.mjs` ; `controle_axe.mjs` en
+entier ; les chantiers D3 (l'échelle, dans `identite-visuelle-commune`) et D5 (trois pages) ; la chaîne à compléter.
+
+**Touché (n°302)** : `_outils/mode_mission/mission.css`, `_outils/lisibilite_ecran/poser.py`, `_outils/film_reperes/reperes.css`,
+`_outils/audit_design.mjs` ; les blocs reposés dans 415 pages élèves des trois thèmes et de `_ressources-communes/` (aucun
+texte, aucune question, aucune adresse ne change) ; `_ressources-communes/hors-ligne/fichiers.json` ;
+`docs/audits/design-2026-12-21/` (captures, mesures, `AVANT_APRES.html`), `docs/audits/AUDIT_DESIGN_2026-12-21.md` ; ce journal.

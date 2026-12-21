@@ -677,8 +677,15 @@ section.trois-lignes{max-width:960px;margin-left:auto;margin-right:auto;box-sizi
      lignes collées en haut d'un téléphone, et la barre de la mission passait dessous */
   body.ms #navharm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
   body.ms #navharm>*{flex:0 0 auto;white-space:nowrap}
-  body.ms .toolbar{gap:6px;margin:6px auto 10px}
-  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:40px}
+  /* audit du design du 21/12/2026 (neuf regards, chantier D1 « le premier écran d'une séquence, à l'image d'un TP ») :
+     en mission, la barre d'outils tient sur une ligne qui défile de côté (comme la navigation), et les étiquettes du
+     thème et du socle — l'affaire du professeur — s'effacent : l'élève voit le titre, le niveau, ses codes, la durée,
+     puis la carte « Avant de commencer » 250 px plus haut qu'avant. Page complète et impression : inchangées. */
+  body.ms .toolbar{gap:6px;margin:6px auto 10px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .toolbar .btn{padding:6px 10px;font-size:.78rem;min-height:44px;flex:0 0 auto;white-space:nowrap}
+  body.ms .badges{gap:6px;margin-bottom:8px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding-bottom:2px}
+  body.ms .badges>*{flex:0 0 auto;white-space:nowrap}
+  body.ms .badges .badge.theme,body.ms .badges .badge.socle{display:none}
   body.ms #seances{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:10px;padding-bottom:2px}
   body.ms #seances .seance-tab{flex:0 0 auto;min-width:0;padding:8px 12px;min-height:44px}
   body.ms #seances .seance-tab small{display:none}
@@ -2484,8 +2491,8 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 @media (max-width:600px){.codebox,.prog{white-space:pre-wrap;overflow-wrap:anywhere}}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
-<!-- lisibilite-ecran v7 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}</style>
+<!-- lisibilite-ecran v8 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
+<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen and (max-width:700px){.subtitle{text-align:start;width:fit-content;max-width:100%;margin-inline:auto}}@media screen{nav#navharm{background:rgb(5,15,36)}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
 <style>
 /* n°369 (en essai) : la reprise en tête des séances n°2 et suivantes — de mémoire, avant tout rappel */
