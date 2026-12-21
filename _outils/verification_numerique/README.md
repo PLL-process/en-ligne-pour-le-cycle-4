@@ -1,0 +1,7 @@
+# Vérifier sur l’écran où l’on répond
+Réservé aux exercices formatifs dont la réponse numérique est déjà déterminée par le cours et son vérificateur.
+Sur le champ numérique, indiquer data-nombre-attendu, avec unité, indice et marge si nécessaire.
+Utiliser le même attendu dans le vérificateur global. Ce contrôle local ne valide ni une activité entière, ni une expérience, ni un score.
+L’indice d’une réponse fausse invite à chercher sans afficher la bonne réponse. Une réponse ouverte ou un résultat dépendant d’un choix de simulateur nécessite une autre forme de retour.
+
+Intégration autonome : python _outils/verification_numerique/poser.py suivi des chemins HTML des pages opt-in. La pose est idempotente et ne fait aucun appel réseau. Les boutons et verdicts ne s’impriment pas.
