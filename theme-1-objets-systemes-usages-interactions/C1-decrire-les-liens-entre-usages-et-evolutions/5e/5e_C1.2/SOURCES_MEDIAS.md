@@ -197,3 +197,17 @@ levier) ; mêmes numéros pour les trois freins : ① le levier, ② ce qui tran
 ## 05/12/2026 — mêmes numéros partout, arrêt au premier contact
 
 L'audit ChatGPT du 04/12/2026 (relu point par point) a vu juste : la figure « Trois freins, la même roue » numérotait la jante 3 et les patins 8, le film les numérotait 5 et 4. La figure prend les numéros du film, les mêmes pour les trois freins : ① le levier, ② ce qui transmet, ③ ce qui pousse, ④ ce qui frotte sans tourner, ⑤ ce qui tourne et frotte, puis ⑥ le pneu, ⑦ le moyeu, ⑧ la fourche, ⑨ la jante quand ce n'est pas elle qui frotte. Régénérée par `_generation/freins_iso/build.mjs` (kit Anatomy au commit audité `1482e84`), planche fixe comprise. Le film reçoit un bouton « ⏸ Arrêt au premier contact » : il s'arrête à l'image 36 sur 108 (1,46 s), celle où les pièces se touchent (`T_CONTACT` de `_generation/films_trois_freins/generer.py`). Aucun fichier vidéo n'est changé.
+
+## La voix des consignes de l'activité CRCN (règle d'or n°379) — 21/12/2026
+
+Les 5 boutons « 🔊 Écouter » de `activite_crcn_donnees_freinage_5e_C1.2.html` (les deux listes d'étapes, le contrôle de
+cohérence, la consigne de rédaction et son critère) lisent 5 fichiers : `voix/<id>.ogg` (Opus mono) et `voix/<id>.mp3`
+(MP3 mono, secours). L'identifiant est l'empreinte du texte affiché. Texte affiché, texte dit (les noms de colonnes
+`distance_arret_pluie_m`, `priorite_usage`, `comparatif_freinage_groupeXX`, les formats `.ods` et `.xlsx`, « PDF » et
+« 4/5 » mis en toutes lettres) et état de chaque prise : `voix/consignes.json`. Produites le 21/12/2026 par Fable en
+session cloud (demande de Pascal : « il leur faut une production Piper, fais-le »), par `_outils/voix_consignes/generer.py`.
+- **Moteur** : Piper (GPL-3, outil seulement : ni Piper ni le modèle ne sont dans le dépôt).
+- **Modèle** : `fr_FR-siwis-medium` (empreinte `b015076c…`, vérifiée par le script), redistribué par k2-fsa/sherpa-onnx.
+- **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
+  d'Édimbourg), CC BY 4.0. »
+- **État** : prises du 21/12/2026, **à écouter par Pascal** avant d'être dites validées (`voix/consignes.json`, « prise »).

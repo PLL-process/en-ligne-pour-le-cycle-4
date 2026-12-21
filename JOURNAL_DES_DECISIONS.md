@@ -46573,3 +46573,37 @@ dans l'en-tête de `_transfert/voix.py`. **Touché (n°302)** : thème 1 (`_tran
 **Rappel actif facultatif, sans effet sur la progression.** Replacer 17 étiquettes : les dix blocs, les six sorties Oui/Non et la destination du retour. Le modèle n’est révélé qu’en ouvrant le volet de comparaison. Le contrôle donne d’abord un indice, pas la solution. Au prochain cours, refaire le dessin sans étiquettes, puis comparer 177 et 178 km/h. Aucun écran ajouté aux autres séquences. Le fil X de synthèse n’est pas exploitable ici ; on applique le rappel actif et la séparation entre lecture assistée et restitution.
 
 **Vérifications.** Chromium réseau coupé (390 px tactile émulé et 1280 px) : 112 contrôles en page complète, 152 en Mission, 76 sur le fichier autonome empaqueté ; dix questions chargées dans leur bloc, choix au clavier, boucle erronée rejetée, 17/17 accepté et remise à zéro. Aucune tablette physique testée. Les pages 2 à 4 restent identiques après régénération. Règles n°331, 369, 385 et 391. Les changements sont limités à 3e C9.2 et au journal.
+
+## 21/12/2026 — Thème 1 · les deux activités qui ne parlaient qu'avec le navigateur ont leur voix Piper (Fable, branche `fable/theme-1/voix-activites-5e-c12-4e-c14`)
+
+**Demande de Pascal** (21/12, après le compte rendu de l'audit) : « deux pages du thème 1, il leur faut une production
+Piper, fais-le ». Le thème 1 est réservé par Codex (`CHANTIERS_EN_COURS.md`, en cours) : la demande de Pascal passe
+devant la réservation ; le lot ne touche que ces deux pages, leurs `voix/` et leurs `SOURCES_MEDIAS.md` (la ligne du
+relais le dit).
+
+**Constat** : `controle_voix_consignes.py` relevait deux pages « qui ne parlent qu'avec la synthèse du navigateur » —
+`5e_C1.2/activite_crcn_donnees_freinage_5e_C1.2.html` et `4e_C1.4/activite-bonus-cyber-immersive-2fa.html`. Leurs 37
+exercices « À toi de décider » parlent déjà avec Piper (Codex, #1376 et suites), mais aucune de leurs consignes ne
+portait la classe `consigne` : l'extracteur n'en voyait aucune, aucun bouton 🔊 n'était posé.
+
+**Décision** (carte blanche du 05/12/2026) : marquer ce qui est une consigne — 5e_C1.2 : les deux listes d'étapes
+(récupérer et préparer ; trier, filtrer), le contrôle de cohérence, la consigne de rédaction et son critère ; 4e_C1.4 :
+la consigne du 1.a (« Survole chaque étiquette… ») et l'objectif du 3.a (les autres consignes de cette page sont
+dessinées par le mode mission). Le « dit » met en toutes lettres les noms de colonnes (`distance_arret_pluie_m` →
+« distance arrêt pluie, en mètres », `priorite_usage`, `comparatif_freinage_groupeXX`), les formats `.ods`/`.xlsx`,
+« PDF » épelé, « 4/5 » dit « 4 sur 5 » (`relire_dit.py` : 0 reste). Sept prises produites en session cloud (Piper
+1.3, modèle SIWIS medium redistribué par k2-fsa/sherpa-onnx, empreinte `b015076c…` vérifiée), 916 Ko en tout,
+3,8 s à 29,3 s. **Les sept prises sont « à écouter »** : seule l'oreille de Pascal les valide.
+
+**Exécuté** : `extraire.py`, `relire_dit.py` (0 reste), `generer.py` (7 ✔), `poser.py --verifier` (à jour) ;
+`controle_voix_consignes.py` sur le site : **583 consignes sur 583, 0 page à synthèse seule** (2 avant) ;
+`tests_voix_consignes.py` 10 cas ; `controle_mode_mission.py` ✅ ; `hors_ligne --verifier` ✅ ; `controle_medias.py` ✅ ;
+`controle_licence.py` ✅ ; `controle_tactile.py` ✅ (le champ sans 16 px signalé par l'audit du 20/12 est réglé par Codex,
+`cdd77f5d1`) ; `tests_5e_C1.2_sainte_luce.py` 51/51 ; `tests_regle_311_5e_C1.2.mjs` 34/34 ; `tests_4e_C1.4_quiz.mjs`
+32/32 ; `tests_regle_311_4e_C1.4.mjs` 34/34 ; `_transfert/tests_parcours.py` 74/74 ; page ouverte à 390 px (5 boutons
+visibles, le premier avant sa liste) ; `qui_touche_quoi.py` et `chantiers_en_cours.py --verifier` à 0.
+
+**Non exécuté** : l'écoute (Pascal) ; `verif_regles_audit.py` (ces pages ne sont pas des séquences).
+
+**Touché (n°302)** : thème 1 — 5e_C1.2 (page de l'activité, `voix/` : fiche et 10 fichiers, `SOURCES_MEDIAS.md`), 4e_C1.4
+(page, `voix/` : fiche et 4 fichiers, `SOURCES_MEDIAS.md`) ; ce journal.

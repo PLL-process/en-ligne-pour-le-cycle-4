@@ -51,3 +51,16 @@ Points de cours relus sur whatismypublicip.com (pages « IP address checker » e
 Prises du 04/12/2026, **écoutées et validées par Pascal le 05/12/2026** (`voix.json`, « prises »). Avant la
 prise, la prononciation de chaque étape a été relue en phonèmes (`voix.py --phonemes`) : les adresses, « millisecondes »
 et les mots anglais sont écrits pour la voix comme ils se disent.
+
+## La voix des consignes de l'activité bonus 2FA (règle d'or n°379) — 21/12/2026
+
+Les 2 boutons « 🔊 Écouter » de `activite-bonus-cyber-immersive-2fa.html` (la consigne du 1.a et l'objectif du 3.a — les
+autres consignes de la page sont dessinées par le mode mission, et les 37 exercices « À toi de décider » ont déjà leur
+voix) lisent 2 fichiers : `voix/<id>.ogg` (Opus mono) et `voix/<id>.mp3` (MP3 mono, secours). L'identifiant est
+l'empreinte du texte affiché ; texte dit et état de chaque prise : `voix/consignes.json`. Produites le 21/12/2026 par
+Fable en session cloud (demande de Pascal), par `_outils/voix_consignes/generer.py`.
+- **Moteur** : Piper (GPL-3, outil seulement : ni Piper ni le modèle ne sont dans le dépôt).
+- **Modèle** : `fr_FR-siwis-medium` (empreinte `b015076c…`, vérifiée par le script), redistribué par k2-fsa/sherpa-onnx.
+- **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
+  d'Édimbourg), CC BY 4.0. »
+- **État** : prises du 21/12/2026, **à écouter par Pascal** avant d'être dites validées (`voix/consignes.json`, « prise »).
