@@ -46835,6 +46835,32 @@ entier ; les chantiers D3 (l'échelle, dans `identite-visuelle-commune`) et D5 (
 texte, aucune question, aucune adresse ne change) ; `_ressources-communes/hors-ligne/fichiers.json` ;
 `docs/audits/design-2026-12-21/` (captures, mesures, `AVANT_APRES.html`), `docs/audits/AUDIT_DESIGN_2026-12-21.md` ; ce journal.
 
+## 2026-12-21 (soir) — Design, chantier D5 au thème 3 : le TP mBot2 (Fable, branche `fable/theme-3/design-d5-mbot2`)
+
+**Demande** : Pascal, le 21/12 : « Oui continue » (suite de `docs/audits/AUDIT_DESIGN_2026-12-21.md`, chantier D5).
+
+**Constat mesuré** (`audit_design.mjs --detail`) : `tp_mbot2_python.html` restait l'une des deux pages sous 16 px au
+téléphone (T1 : 14,5 px) — les consignes `.consigne` et les `.savoir p` étaient fixées à **14,5 px**, et la règle commune
+`main p{font-size:max(16px,1em)}` est moins précise qu'une classe. Trois familles de police (T5) : Verdana, plus deux piles à
+chasse fixe qui ne commençaient pas par la même (`Consolas, ui-monospace…` dans la page, `ui-monospace…` dans l'éditeur
+Python) ; les boutons en Arial.
+
+**Fait** (aucun texte, aucune question, aucun programme ne change) :
+1. `.consigne` et `.savoir p` à `1rem` (16 px), au poste comme au téléphone : c'est ce que l'élève lit en premier (n°378).
+2. Une seule pile à chasse fixe, `ui-monospace, Consolas, Menlo, monospace` (8 occurrences retournées).
+3. `<style id="design-d5">` : boutons, champs et listes héritent de la police de la page.
+**T1 14,5 → 16 px ; T5 3 → 2 familles.**
+
+**Exécuté** : `audit_design.mjs` avant et après ; ouverture à 390 px en vue élève, 0 erreur JS, capture relue ;
+`controle_mode_mission.py` ✅ ; `controle_debordement.py` ✅ ; `controle_tactile.py` ✅ ; `controle_impression_papier.py` ✅ ;
+`controle_sauvegarde_locale.py` ✅ ; `hors_ligne/poser.py --tout` (429 à jour) ; `voix_consignes/poser.py --verifier` : la
+page à jour.
+
+**Non exécuté** : un vrai téléphone ; le banc d'essai des programmes de la page (aucun programme touché) ; `controle_axe.mjs`.
+Reste sur cette page : D1 (54 commandes au premier écran en mission : les jetons du premier exercice) et 15 cibles sous 44 px.
+
+**Touché (n°302)** : `3e_C9.1/tp_mbot2_python.html` ; ce journal.
+
 ## 2026-12-21 (soir) — Design, chantier D5 au thème 2 : Book Train et le TP algorigrammes (Fable, branche `fable/theme-2/design-d5-titres`)
 
 **Demande** : Pascal, le 21/12, après l'avant / après du design : « Oui continue » — la suite de l'audit
