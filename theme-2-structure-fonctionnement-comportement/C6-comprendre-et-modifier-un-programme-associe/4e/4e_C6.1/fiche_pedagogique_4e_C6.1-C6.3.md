@@ -24,7 +24,7 @@ l'eau — sans risquer de casser ce qui fonctionne ?
 
 | Séance | Question directrice | Activités | Production |
 |---|---|---|---|
-| 1 — Analyser et déduire (C6.1) | Que racontent les relevés — et comment les transformer en corrections ? | Act. 1 : lecture des relevés (battement 47 démarrages, arrosage 13 h, cas normal de contrôle) · Act. 2 : spécifier l'hystérésis (35/45) et la plage horaire, algorithme à compléter | 2 anomalies + causes au cahier · algorithme corrigé en 3 lignes SI/ALORS |
+| 1 — Analyser et déduire (C6.1) | Que racontent les relevés — et comment les transformer en corrections ? | Act. 1 : lecture des relevés (battement 47 démarrages, arrosage 13 h, cas normal de contrôle) · Act. 2 : spécifier l’hystérésis (35/45) et l’interdiction d’un nouveau départ de 8 h à 17 h inclus, compléter l’algorigramme. Les 13 cas du banc comprennent 8 h, 17 h et 18 h ; à 8 h on distingue départ, maintien et arrêt | 2 anomalies + causes au cahier · algorithme corrigé en 3 lignes SI/ALORS |
 | 2 — Tester et valider (C6.3) | Comment modifier sans casser ? | Act. 3 : méthode en 5 étapes, banc de test à 4 scénarios (verrou 4/4), sauvegarde, non-régression · Act. 4 : transfert (lampadaire qui clignote au crépuscule) | Tableau scénario→verdict · 4/4 au transfert |
 
 ## Différenciation
