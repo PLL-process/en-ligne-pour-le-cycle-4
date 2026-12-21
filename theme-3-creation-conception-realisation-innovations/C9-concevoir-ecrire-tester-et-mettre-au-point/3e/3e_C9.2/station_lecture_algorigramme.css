@@ -54,3 +54,37 @@
 @media print {
   .station-rappel-interactif { display:none !important; }
 }
+
+/* Une seule réserve pour l'association organes ↔ fonctions. L'original reste le support papier. */
+.station-association .station-assoc-reserve,.station-association .station-assoc-ligne { display:none; }
+@media screen {
+  .station-assoc-active { --station-assoc-fond:#0d2238; --station-assoc-texte:#eef8ff; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; margin:.75rem 0 1rem; }
+  .station-assoc-active > .assoc { min-width:0; display:block; margin:0; }
+  .station-assoc-active fieldset.qcm-groupe { margin:0; padding:0; border:0; min-width:0; height:100%; }
+  .station-assoc-active fieldset > legend,.station-assoc-active fieldset > .qcm-option { display:none !important; }
+  .station-assoc-active .station-assoc-reserve { display:block; grid-column:1/-1; padding:.8rem; border:1px solid #6abcc9; border-radius:14px; background:var(--station-assoc-fond); color:var(--station-assoc-texte); }
+  .station-assoc-entete { display:flex; flex-wrap:wrap; gap:.3rem .8rem; align-items:baseline; }
+  .station-assoc-entete .station-assoc-guide { flex:1 1 270px; margin:0; font-weight:700; }
+  .station-assoc-gestes,.station-assoc-annonce { margin:.25rem 0; color:#d5e9f8; font-size:.9rem; }
+  .station-assoc-annonce:empty { display:none; }
+  .station-assoc-compteur { color:#bfeced; font-variant-numeric:tabular-nums; font-weight:740; }
+  .station-assoc-choix { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+  .station-assoc-active button { min-height:44px; max-width:100%; border:1px solid #88b9d1; border-radius:9px; color:#14344d; background:#ecf6ff; font:inherit; padding:.45rem .68rem; cursor:pointer; }
+  .station-assoc-active button:focus-visible { outline:3px solid #ffd283; outline-offset:2px; }
+  .station-assoc-active button[aria-pressed="true"] { border:2px solid #ffd283; background:#273a50; color:#fff1d2; text-decoration:underline; }
+  .station-assoc-active .station-assoc-ligne { display:block; height:100%; }
+  .station-assoc-active .station-assoc-case { width:100%; height:100%; display:flex; flex-wrap:wrap; gap:.35rem .7rem; align-items:center; justify-content:space-between; text-align:left; background:#162f4b; color:#eef6ff; }
+  .station-assoc-organe { flex:1 1 11rem; overflow-wrap:break-word; }
+  .station-assoc-valeur { color:#d3ebff; border:1px dashed #85aac8; border-radius:7px; padding:.22rem .45rem; font-size:.9rem; }
+  .station-assoc-remplie .station-assoc-valeur { color:#173746; background:#c7f5f2; border-style:solid; font-weight:700; }
+  .station-assoc-active .station-assoc-effacer { margin-top:.45rem; }
+}
+@media screen and (max-width:680px) {
+  .station-assoc-active { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+}
+@media screen and (max-width:510px) {
+  .station-assoc-active { margin-inline:-.65rem; scroll-margin-top:9rem; }
+  .station-assoc-active .station-assoc-choix { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; }
+  .station-assoc-active .station-assoc-etiquette { padding-inline:.25rem; font-size:.9rem; overflow-wrap:break-word; }
+  .station-assoc-active .station-assoc-organe { flex-basis:7rem; }
+}

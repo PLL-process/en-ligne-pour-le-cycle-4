@@ -3548,6 +3548,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <div class="qcm-option"><input type="radio" name="a1_e3" id="a1_e3__1" value="le cahier des charges de la mairie"><label for="a1_e3__1">le cahier des charges de la mairie</label></div>
 </fieldset></div>
       <h4>b) Chaque organe à sa place</h4>
+      <div id="association-organes-station" class="station-association" aria-label="Associe les organes de la station à leurs fonctions">
       <div class="assoc"><fieldset class="qcm-groupe" id="a1_1" data-melange="1">
   <legend>À quelle fonction appartient le potentiomètre « anémomètre » (A1) ?</legend>
   <div class="qcm-option"><input type="radio" name="a1_1" id="a1_1__1" value="Acquérir"><label for="a1_1__1">Acquérir</label></div>
@@ -3590,6 +3591,101 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__4" value="Alimenter"><label for="a1_6__4">Alimenter</label></div>
   <div class="qcm-option"><input type="radio" name="a1_6" id="a1_6__3" value="Communiquer" data-pourquoi="Le câble ne s'adresse pas à l'habitant. Relis le rôle du câble d'alimentation dans le schéma, puis compare-le au verbe proposé."><label for="a1_6__3">Communiquer</label></div>
 </fieldset></div>
+      </div>
+<script>
+(() => {
+  const box = document.getElementById('association-organes-station');
+  if (!box) return;
+  const questions = [...box.querySelectorAll('fieldset.qcm-groupe')];
+  const titres = ['Potentiomètre « anémomètre » · A1', 'Bouton d’acquittement · D2', 'Microcontrôleur et programme',
+    'Écran LCD RGB · I2C', 'Voyants · D6, D7, D3, D4 et buzzer · D5', 'Câble USB · 5 V'];
+  const choix = ['Acquérir','Alimenter','Communiquer','Traiter'];
+  const radios = questions.map(f => [...f.querySelectorAll('input[type="radio"]')]);
+  if (questions.length !== titres.length || radios.some(r => r.length !== choix.length || choix.some(v => !r.some(o => o.value === v)))) return;
+  let cible = -1, etiquette = '';
+  const creer = (balise,classe,texte='') => {
+    const e = document.createElement(balise); e.className = classe; e.textContent = texte; return e;
+  };
+  const b = (classe,texte) => {const e = creer('button',classe,texte); e.type = 'button'; return e;};
+  const reserve = creer('div','station-assoc-reserve');
+  const entete = creer('div','station-assoc-entete');
+  const total = creer('span','station-assoc-compteur');
+  const guide = creer('p','station-assoc-guide','Associe chaque organe à une fonction. Les étiquettes peuvent servir plusieurs fois.');
+  const consigne = creer('p','station-assoc-gestes','Choisis une étiquette puis son organe, ou l’inverse.');
+  entete.append(guide,total);
+  const annonce = creer('p','station-assoc-annonce');
+  annonce.setAttribute('role','status');
+  const boutons = creer('div','station-assoc-choix');
+  boutons.setAttribute('role','group'); boutons.setAttribute('aria-label','Étiquettes des fonctions');
+  const effacer = b('station-assoc-effacer','Retirer l’étiquette');
+  const cases = questions.map((f,i) => {
+    const ligne = creer('div','station-assoc-ligne');
+    const t = creer('span','station-assoc-organe',titres[i]);
+    const v = creer('span','station-assoc-valeur');
+    const c = b('station-assoc-case','');
+    c.append(t,v); ligne.append(c); f.append(ligne);
+    c.addEventListener('click', e => {
+      if (etiquette) { placer(i,etiquette); return; }
+      cible = cible === i ? -1 : i; etiquette = ''; actualiser();
+      annonce.textContent = cible < 0 ? 'Organe désélectionné.' : titres[i] + ' : choisis une fonction.';
+      if (e.detail === 0 && cible >= 0) labels[0].focus();
+    });
+    c.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { cible=-1; etiquette=''; actualiser(); }
+    });
+    f.querySelectorAll('legend [tabindex]').forEach(x => { x.tabIndex=-1; });
+    return {c,v};
+  });
+  const labels = choix.map(valeur => {
+    const e = b('station-assoc-etiquette',valeur);
+    e.addEventListener('click', () => {
+      if (cible >= 0) { placer(cible,valeur); return; }
+      etiquette = etiquette === valeur ? '' : valeur;
+      actualiser();
+      annonce.textContent = etiquette ? etiquette + ' : choisis un organe.' : 'Étiquette désélectionnée.';
+    });
+    boutons.append(e); return e;
+  });
+  function selection(i) { return radios[i].find(o => o.checked); }
+  function actualiser() {
+    cases.forEach(({c,v},i) => {
+      const rep = selection(i)?.value || '';
+      v.textContent = rep || 'À compléter';
+      c.setAttribute('aria-label', titres[i] + ' : ' + v.textContent);
+      c.setAttribute('aria-pressed',String(cible===i));
+      c.classList.toggle('station-assoc-remplie',Boolean(rep));
+    });
+    labels.forEach((l,i) => l.setAttribute('aria-pressed',String(etiquette===choix[i])));
+    total.textContent = cases.filter((_,i) => selection(i)).length + ' / ' + cases.length + ' posées';
+    effacer.hidden = cible < 0 || !selection(cible);
+  }
+  function placer(i,valeur) {
+    const r = radios[i].find(o => o.value === valeur);
+    if (!r) return;
+    r.click(); // Le formulaire d'origine conserve ses valeurs, événements, stockage et retours.
+    cible = -1; etiquette = ''; actualiser();
+    cases[i].c.focus({preventScroll:true});
+    annonce.textContent = titres[i] + ' : ' + valeur + '.';
+  }
+  effacer.addEventListener('click', () => {
+    const i = cible, r = i >= 0 && selection(i);
+    if (!r) return;
+    r.checked = false;
+    r.dispatchEvent(new Event('input',{bubbles:true}));
+    r.dispatchEvent(new Event('change',{bubbles:true}));
+    cible = -1; etiquette = ''; actualiser();
+    cases[i].c.focus({preventScroll:true}); annonce.textContent = titres[i] + ' : étiquette retirée.';
+  });
+  reserve.append(entete,consigne,boutons,effacer,annonce);
+  box.prepend(reserve);
+  box.classList.add('station-assoc-active');
+  box.addEventListener('change',actualiser);
+  box.addEventListener('focusin',actualiser);
+  window.addEventListener('load',actualiser,{once:true});
+  window.addEventListener('pageshow',actualiser);
+  actualiser();
+})();
+</script>
       <h4>c) La nouveauté</h4>
       <label for="a1_just" style="display:block"><b>Justifie :</b> le bouton d'acquittement fait entrer une information dans la station. Laquelle, et qui la produit ? En quoi est-ce différent de l'anémomètre ?</label>
       <textarea id="a1_just" placeholder="Le bouton fait entrer…"></textarea>
