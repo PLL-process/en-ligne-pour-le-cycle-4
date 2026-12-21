@@ -46772,3 +46772,11 @@ mission (webdriver masqué) ; `python3 -m py_compile _outils/rapport_audit.py` ;
 **Touché (n°302)** : `.claude/skills/audit-design-neuf-regards/SKILL.md` (neuf), `_outils/audit_design.mjs` et
 `_outils/tests_audit_design.mjs` (neufs), `_outils/rapport_audit.py` (une ligne), `.claude/skills/controle-qualite-lot/SKILL.md`,
 `SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md` et `docs/audits/design-2026-12-21/` (captures, mesures) ; ce journal.
+
+## 2026-12-21 — Mission : les réponses à choix et les relevés ont aussi leur retour
+
+**Suite demandée après publication du lot numérique.** Parcours de 129 pages en mode Mission, 2 263 observations d’écrans de réponse et 149 signaux à trier. Un signal n’est pas un défaut : la prévision puis l’expérience, le simulateur qui permet de retester, la justification et le croquis libre conservent leurs gestes.
+
+**Remise en ordre en trois lots.** 68 choix dont la clé existait rendent le bouton Mission disponible. Vingt groupes de cases à cocher se vérifient au même écran en comparant la sélection au corrigé initial. Trente-huit valeurs saisies en texte réutilisent le même attendu et sa marge ; un tableau de relevés a un seul bouton en pied. Les deux intrus de la chaîne d’énergie se vérifient ensemble, dans les deux ordres. Au total : 127 questions, groupes ou champs sur 29 pages. Les productions, le barème global et les verrous restent inchangés.
+
+**Passation et preuve.** Audit dans _outils/verification_numerique/AUDIT_MISSION_CHOIX_2026-12-21.md. Sources Gantt et console de jardinière mises à jour, et générateur des ateliers de représentations gardant l’aide de vérification des cases. Quatre bancs Chromium hors réseau : 60 + 224 + 54 + 1 140 assertions ; tablette physique non testée.
