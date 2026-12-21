@@ -19,7 +19,8 @@ Une consigne est un élément dont un jeton de classe est `consigne`, commence p
 CE QUI EST RELEVÉ
   V  ✘ un bouton `voix-consigne` sans `data-voix`, ou dont aucun fichier (.ogg, .opus, .mp3) n'existe à côté de la page ;
   A  ✘ un `<audio autoplay>` : jamais de lecture au chargement ;
-  N  ⚠ une page qui ne parle qu'avec la synthèse du navigateur (`speechSynthesis` sans aucun fichier audio ; un
+  N  ✘ une page qui ne parle qu'avec la synthèse du navigateur (refus depuis le 21/12/2026, Pascal : « Oui pour les
+       prochains également » — toute voix d'une page est une voix Piper ; la synthèse n'est qu'un secours) (`speechSynthesis` sans aucun fichier audio ; un
        lecteur qui écrit le début du nom, « Audio/velo-cargo_scene », compte quand un fichier de ce dossier commence
        ainsi) ;
   et, en mesure : consignes, consignes qui s'écoutent (un bouton dont le fichier existe), pages qui ont une voix
@@ -131,6 +132,10 @@ def lire(chemin):
     manquants = [v or "(data-voix absent)" for v in lecteur.boutons if not existe(v)]
     audios = sorted(set(AUDIO.findall(source)) | voix_par_prefixe(source, dossier))
     navigateur = "speechSynthesis" in source or "SpeechSynthesisUtterance" in source
+    # un lecteur qui ne parle qu'avec le navigateur, même dans une page qui a d'autres fichiers audio : un <script> qui
+    # fabrique une SpeechSynthesisUtterance sans jamais jouer un fichier (21/12/2026 : « Oui pour les prochains également »)
+    lecteur_seul = any("SpeechSynthesisUtterance" in b and not re.search(r"new Audio\(|\.play\(\)|<audio", b)
+                       for b in re.findall(r"<script\b[^>]*>(.*?)</script>", source, re.S | re.I))
     return {
         "fichier": os.path.relpath(chemin, RACINE) if chemin.startswith(RACINE) else chemin,
         "renvoi": lecteur.renvoi,
@@ -140,7 +145,7 @@ def lire(chemin):
         "V": manquants,
         "A": lecteur.autoplay,
         "voix_naturelle": bool(audios),
-        "N": navigateur and not audios,
+        "N": (navigateur and not audios) or lecteur_seul,
         "navigateur": navigateur,
     }
 
@@ -159,7 +164,7 @@ def main():
     ap = argparse.ArgumentParser(description="n°379 (en essai) : une consigne s'écoute.")
     ap.add_argument("pages", nargs="*")
     ap.add_argument("--detail", action="store_true", help="une ligne par page")
-    ap.add_argument("--strict", action="store_true", help="sortie 1 s'il reste un V ou un A")
+    ap.add_argument("--strict", action="store_true", help="sortie 1 s'il reste un V, un A ou un N")
     ap.add_argument("--json", metavar="FICHIER", help="écrit aussi le relevé en JSON")
     a = ap.parse_args()
 
@@ -186,7 +191,7 @@ def main():
         if r["A"]:
             print("✘ A %s : %d audio en lecture automatique" % (r["fichier"], r["A"]))
         if r["N"]:
-            print("⚠ N %s : la seule voix est la synthèse du navigateur" % r["fichier"])
+            print("✘ N %s : la seule voix est la synthèse du navigateur — à donner à Piper (voix_consignes/)" % r["fichier"])
         if a.detail:
             print("  %s : %d consigne(s), %d avec 🔊 ; voix naturelle : %s"
                   % (r["fichier"], r["consignes"], r["consignes_avec_voix"], "oui" if r["voix_naturelle"] else "non"))
@@ -207,7 +212,7 @@ def main():
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump(releves, f, ensure_ascii=False, indent=1)
-    return 1 if (a.strict and (n_v or n_a)) else 0
+    return 1 if (a.strict and (n_v or n_a or nav)) else 0
 
 
 if __name__ == "__main__":

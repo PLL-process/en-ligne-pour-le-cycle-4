@@ -27,6 +27,9 @@ AUTO = """<html><body><p class="consigne">Écoute.</p><audio src="voix/c1.opus" 
 NAVIGATEUR = """<html><body><p class="consigne">Lis.</p><script>speechSynthesis.speak(new SpeechSynthesisUtterance("x"))</script></body></html>"""
 # Un lecteur pas à pas qui écrit le début du nom : la voix est naturelle, le navigateur n'est qu'un secours.
 PREFIXE = """<html><body><script>var o = {voix: "Audio/film_scene"}; if (!o) speechSynthesis.cancel();</script></body></html>"""
+# 21/12/2026 : une page qui a des fichiers audio, mais dont un lecteur d'exercice ne parle qu'avec le navigateur.
+WIDGET = """<html><body><p class="consigne">Consigne <button class="voix-consigne" data-voix="voix/c1">🔊</button></p>
+<script>b.onclick=()=>speechSynthesis.speak(new SpeechSynthesisUtterance(t));</script></body></html>"""
 RENVOI = """<html><head><meta http-equiv="refresh" content="0; url=autre.html"></head><body><p class="consigne">x</p></body></html>"""
 
 
@@ -47,7 +50,7 @@ def main():
         open(os.path.join(d, "Audio", "film_scene1.mp3"), "wb").write(b"ID3")
         chemins = {}
         for nom, contenu in (("page", PAGE), ("auto", AUTO), ("navigateur", NAVIGATEUR), ("prefixe", PREFIXE),
-                             ("renvoi", RENVOI)):
+                             ("renvoi", RENVOI), ("widget", WIDGET)):
             chemins[nom] = os.path.join(d, nom + ".html")
             open(chemins[nom], "w", encoding="utf-8").write(contenu)
         sortie = os.path.join(d, "releve.json")
@@ -78,9 +81,12 @@ def main():
         code, _, _ = lancer(chemins["page"], "--strict")
         if code != 1:
             echecs.append("--strict laisse passer un bouton sans fichier (code %d)" % code)
+        code, _, _ = lancer(chemins["widget"], "--strict")
+        if code != 1:
+            echecs.append("--strict laisse passer un lecteur qui ne parle qu'avec le navigateur dans une page à fichiers audio (code %d)" % code)
         code, _, _ = lancer(chemins["navigateur"], "--strict")
-        if code != 0:
-            echecs.append("--strict refuse la seule synthèse du navigateur, qui n'est qu'un ⚠ (code %d)" % code)
+        if code != 1:   # depuis le 21/12/2026 (Pascal) : la seule synthèse du navigateur est un refus
+            echecs.append("--strict laisse passer une page qui ne parle qu'avec la synthèse du navigateur (code %d)" % code)
         code, _, _ = lancer(os.path.join(d, "absente.html"))
         if code != 2:
             echecs.append("aucune page lue ne rend pas le code 2 (code %d)" % code)
