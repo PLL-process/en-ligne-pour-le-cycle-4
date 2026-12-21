@@ -68,6 +68,12 @@ def bloc():
     svg.append('<rect class="asc-barre vert" x="8" y="%d" width="18" height="12" rx="3"/><text class="asc-sm asc-vert" x="34" y="%d">mesuré depuis ton ordinateur</text>' % (yl + 40, yl + 51))
     svg.append('</svg>')
 
+    cellules = ['<tr><th scope="row">%s</th><td>%d</td><td>%d</td><td id="ml-t-%s">Non mesuré</td></tr>' %
+                (html.escape(r["ville"]), r["min_calcule_ms"], r["min_ms"], html.escape(r["region"], quote=True)) for r in R]
+    tableau = ('<details><summary>Lire les valeurs en tableau</summary><div style="overflow-x:auto">'
+               '<table><caption>Aller-retour en millisecondes</caption><thead><tr><th scope="col">Région</th>'
+               '<th scope="col">Modèle</th><th scope="col">Fort-de-France</th><th scope="col">Mesure actuelle</th></tr></thead>'
+               '<tbody>' + ''.join(cellules) + '</tbody></table></div></details>')
     regions = [{"r": r["region"], "v": r["ville"]} for r in R]
     js = """<script>
 (function(){
@@ -95,12 +101,19 @@ def bloc():
     var w = Math.max(2, Math.min(ms, MAXI) * K);
     b.setAttribute("width", w.toFixed(1)); b.style.opacity = "";
     v.textContent = String(ms); v.style.opacity = "";
+    document.getElementById("ml-t-" + region).textContent = String(ms);
     if (X0 + w + 6 > 352) { v.setAttribute("x", (X0 + w - 6).toFixed(1)); v.setAttribute("text-anchor", "end"); v.style.fill = "#05220f"; }
     else { v.setAttribute("x", (X0 + w + 6).toFixed(1)); v.removeAttribute("text-anchor"); v.style.fill = ""; }
   }
   bouton.addEventListener("click", function(){
     var i = 0, reussies = 0;
     bouton.disabled = true;
+    R.forEach(function(r){
+      document.getElementById("ml-b-" + r.r).style.opacity = "0";
+      var v = document.getElementById("ml-v-" + r.r);
+      v.style.opacity = "0"; v.textContent = "";
+      document.getElementById("ml-t-" + r.r).textContent = "Non mesuré";
+    });
     function suivante(){
       if (i === R.length) {
         bouton.disabled = false; bouton.textContent = "↺ Mesurer de nouveau";
@@ -119,10 +132,10 @@ def bloc():
 </script>""" % (json.dumps(regions, ensure_ascii=False), X0, ECHELLE, MAXI)
 
     corr = """<details class="correction"><summary>✅ Correction complète (à ouvrir après tes réponses)</summary>
-    <p><b>1. La mesure est toujours plus grande que le minimum calculé.</b> <br>À Fort-de-France, de 1,7 à 4 fois plus&nbsp;: Virginie 107 contre 32, Paris 151 contre 69, Sydney 276 contre 161. <br>Le minimum suppose une fibre tendue en ligne droite. <br>En vrai, le câble fait des détours, chaque routeur traversé fait attendre un peu, et le serveur met un peu de temps à répondre. <br>Aucune mesure ne descend sous le minimum calculé&nbsp;: la lumière ne va pas plus vite.</p>
-    <p><b>2. São Paulo est plus près que Paris, mais il a répondu moins vite</b> (181 contre 151). <br>Le message ne suit pas la ligne droite de la carte&nbsp;: il suit les câbles qui existent et les accords entre opérateurs. <br>Il peut, par exemple, monter jusqu'aux États-Unis avant de redescendre vers le Brésil&nbsp;: son vrai chemin est bien plus long que 4&nbsp;524 kilomètres. <br>C'est une hypothèse&nbsp;: le «&nbsp;Défi mesure&nbsp;» du Bonus (la commande <code>tracert</code>) montre les routeurs traversés et permet de la vérifier.</p>
-    <p><b>3. Sydney est plus loin que Tokyo, mais il a répondu plus vite</b> (276 contre 347). <br>Même leçon&nbsp;: ce qui compte, c'est la longueur du chemin réel et le nombre de routeurs, pas la distance sur la carte. <br>Ce jour-là, le chemin vers Tokyo faisait un plus grand détour.</p>
-    <p><b>Et tes mesures&nbsp;?</b> <br>Elles changent d'un jour à l'autre, d'un réseau à l'autre&nbsp;: c'est normal. <br>Mais elles restent toujours au-dessus des barres grises.</p>
+    <p><b>1. La mesure est toujours plus grande que le minimum calculé.</b> <br>À Fort-de-France, de 1,7 à 4 fois plus&nbsp;: Virginie 107 contre 32, Paris 151 contre 69, Sydney 276 contre 161. <br>Le minimum suppose une fibre tendue en ligne droite. <br>En vrai, le câble fait des détours, chaque routeur traversé fait attendre un peu, et le serveur met un peu de temps à répondre. <br>Les six mesures de référence dépassent le modèle. La comparaison ne révèle pas le chemin réel.</p>
+    <p><b>2. São Paulo est plus près que Paris, mais il a répondu moins vite</b> (181 contre 151). <br>Le message ne suit pas la ligne droite de la carte&nbsp;: il suit les câbles qui existent et les accords entre opérateurs. <br>Un détour est une hypothèse, pas une preuve : le trajet, l’accès et le traitement peuvent expliquer les écarts.</p>
+    <p><b>3. Sydney est plus loin que Tokyo, mais il a répondu plus vite</b> (276 contre 347). <br>Même leçon&nbsp;: ce qui compte, c'est la longueur du chemin réel et le nombre de routeurs, pas la distance sur la carte. <br>Ces mesures ne suffisent pas à dire quel trajet a été pris.</p>
+    <p><b>Et tes mesures&nbsp;?</b> <br>Elles changent d'un jour à l'autre, d'un réseau à l'autre&nbsp;: c'est normal. <br>Une valeur manquante signifie « non mesuré », pas zéro.</p>
   </details>"""
 
     lignes = [DEBUT,
@@ -130,10 +143,11 @@ def bloc():
               '  <style>#ml-graphe text{font-size:16.5px}#ml-graphe .asc-sm{font-size:15px}#ml-go{min-height:44px}</style>',
               "  <h3>🧪 À toi de mesurer&nbsp;: combien de temps pour un aller-retour&nbsp;?</h3>",
               '  <p class="activite-en-ligne">🌐 Cette activité demande une connexion Internet. <br>Sans connexion, travaille avec les mesures de Fort-de-France (barres jaunes).</p>',
-              "  <p>🏠 En salle C1 ou à la maison (10&nbsp;minutes). <br>Clique sur «&nbsp;Mesurer&nbsp;»&nbsp;: ton ordinateur chronomètre un aller-retour vers six serveurs, sur quatre continents.</p>",
+              "  <p>🏠 En salle C1 ou à la maison (10&nbsp;minutes). <br>Clique sur «&nbsp;Mesurer&nbsp;»&nbsp;: ton navigateur chronomètre des requêtes HTTPS vers six régions : une requête de préparation, puis le plus court de quatre essais. Ce n’est pas un ping ICMP.</p>",
               '  <p><button type="button" class="btn" id="ml-go">▶ Mesurer depuis mon ordinateur</button></p>',
               '  <p class="asc-source" id="ml-etat" aria-live="polite">Les serveurs contactés sont ceux d\'Amazon&nbsp;: ils voient l\'adresse publique de ton réseau, comme n\'importe quel site.</p>',
               "  " + "\n  ".join(svg),
+              "  " + tableau,
               '  <div class="exo">',
               '    <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la barre jaune (mesurée) à la barre grise (minimum calculé). Que remarques-tu&nbsp;? Explique.</label>',
               '    <textarea id="ml_q1" placeholder="La barre jaune est…"></textarea>',

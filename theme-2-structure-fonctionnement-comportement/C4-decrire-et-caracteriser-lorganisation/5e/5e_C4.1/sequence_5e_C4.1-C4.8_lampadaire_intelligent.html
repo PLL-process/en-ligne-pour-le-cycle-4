@@ -5762,7 +5762,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 <g fill="currentColor" font-family="system-ui,sans-serif" font-size="21">
 <text x="4" y="72">Poste</text><text x="112" y="66">Commutateur</text><text x="284" y="74">Point Wi-Fi</text><text x="368" y="42">L1</text><text x="368" y="118">L2</text><text x="368" y="162">L3</text>
 </g></svg>
-<p><small>Trait plein : câble. Tirets : Wi-Fi. Ce schéma sert au banc ; le même réseau, tel que Packet Tracer le montre, est dans l’activité de la séance.</small></p>
+<p><small>Trait plein : câble. Tirets : Wi-Fi. Ici, tu testes le réseau du parking. Dans les activités 5 et 6 bis, Packet Tracer montre le réseau du collège : les appareils diffèrent, mais tu peux comparer le rôle du commutateur et du point d’accès Wi-Fi.</small></p>
 <p>Adresse du poste de la mairie : <code>192.168.10.1</code>.<br>Ici, toutes les adresses commencent par <code>192.168.10</code>.</p>
 <div data-sc="config"></div>
 <div class="sc-fields"><label>Adresse à tester <input data-sc="target" maxlength="15" value="192.168.10.13" spellcheck="false"></label><button type="button" class="btn small" data-sc="ping">▶ Envoyer un message de test</button><button type="button" class="btn small ghost" data-sc="step" disabled>Étape suivante ›</button><button type="button" class="btn small ghost" data-sc="reset">↺ Tout remettre comme au début</button></div>
@@ -5918,7 +5918,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <div class="qcm-option"><input type="radio" name="e6_3" id="e6_3__1" value="TABLETTE-07"><label for="e6_3__1">TABLETTE-07</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="e6_4" data-melange="1">
-  <legend>4. Catastrophe : DEUX tablettes s'appellent toutes les deux « TABLETTE-07 ». Que se passe-t-il ?</legend>
+  <legend>4. Dans le jeu, deux tablettes portent l’étiquette « TABLETTE-07 ». Que se passe-t-il si le courrier ne donne que cette étiquette ?</legend>
   <div class="qcm-option"><input type="radio" name="e6_4" id="e6_4__1" value="le réseau ne sait plus à qui livrer"><label for="e6_4__1">le réseau ne sait plus à qui livrer</label></div>
   <div class="qcm-option"><input type="radio" name="e6_4" id="e6_4__3" value="les tablettes fusionnent" data-pourquoi="Deux appareils restent deux appareils : un nom en double ne les colle pas ensemble."><label for="e6_4__3">les tablettes fusionnent</label></div>
   <div class="qcm-option"><input type="radio" name="e6_4" id="e6_4__4" value="le Wi-Fi devient plus rapide" data-pourquoi="La vitesse ne dépend pas des noms : pense au facteur devant deux boîtes aux lettres au même nom."><label for="e6_4__4">le Wi-Fi devient plus rapide</label></div>
@@ -5931,7 +5931,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <div class="qcm-option"><input type="radio" name="e6_5" id="e6_5__4" value="se transforme en imprimé" data-pourquoi="Un message ne change pas de nature tout seul : il lui manque une adresse."><label for="e6_5__4">se transforme en imprimé</label></div>
   <div class="qcm-option"><input type="radio" name="e6_5" id="e6_5__2" value="arrive partout" data-pourquoi="Le réseau livre à une adresse précise : sans adresse, il ne sait pas où aller."><label for="e6_5__2">arrive partout</label></div>
 </fieldset>
-      <label for="e6_just" style="display:block;margin-top:8px"><b>Justifie</b> en une phrase : pourquoi chaque terminal doit-il avoir un nom (une identification) UNIQUE sur le réseau ?</label>
+      <label for="e6_just" style="display:block;margin-top:8px"><b>Justifie</b> en une phrase : pourquoi la destination doit-elle être identifiable sans ambiguïté pour livrer le message ?</label>
       <textarea id="e6_just" placeholder="Si deux appareils ont le même nom…"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
@@ -5953,17 +5953,17 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
       <br><b>3.</b> «&nbsp;OUVRE l'exercice n°3&nbsp;» se livre à <b>TABLETTE-07</b>&nbsp;: c'est l'élève qui doit l'ouvrir.
       <br><b>4.</b> Deux tablettes du même nom&nbsp;: <b>conflit</b>. Le réseau ne sait plus à qui livrer.
       <br><b>5.</b> Un message sans destinataire <b>ne peut pas être livré</b>, comme une lettre sans adresse.</p>
-      <p><b>Justification attendue :</b> pour livrer un message au BON appareil, le réseau doit pouvoir le désigner sans ambiguïté — donc chaque terminal a un nom/une adresse UNIQUE. Deux identiques = le réseau ne peut plus choisir.</p>
-      <p><b>En vrai :</b> cette identification unique existe : c'est l'adresse (tu la verras de près en 4e et en 3e). Ton jeu d'enveloppes reproduit exactement le travail du commutateur.</p>
+      <p><b>Justification attendue :</b> pour livrer un message au BON appareil, le réseau doit pouvoir le désigner sans ambiguïté — dans le jeu, une étiquette permet au facteur de choisir ; dans le réseau local de la séance, chaque appareil a sa propre adresse IP.</p>
+      <p><b>En vrai :</b> cette identification unique existe : c'est l'adresse (tu la verras de près en 4e et en 3e). Le jeu montre pourquoi il faut identifier la destination. Un vrai commutateur regarde une adresse de liaison, pas l’étiquette de l’appareil ni le contenu du message.</p>
       <p><b>Le voici dans Packet Tracer</b>, en mode Simulation&nbsp;: PC-TECHNO-01 envoie un message à IMPRIMANTE-CDI.</p>
       <div class="captures-pt-duo">
-        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_1_commutateur.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer, mode Simulation, sur le plan du collège : l'enveloppe du message est posée sur le COMMUTATEUR, dans le couloir ; aucun autre appareil n'a d'enveloppe."><figcaption><b>①</b> L'enveloppe arrive au <b>COMMUTATEUR</b>. Il lit l'adresse du destinataire.</figcaption></figure>
-        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_2_imprimante.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer, mode Simulation, sur le plan du collège : l'enveloppe est maintenant sur IMPRIMANTE-CDI, au CDI ; ni le serveur, ni l'autre PC, ni les tablettes de la cour n'en ont reçu."><figcaption><b>②</b> Il la livre à <b>IMPRIMANTE-CDI</b>, et à elle seule.</figcaption></figure>
+        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_1_commutateur.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer, mode Simulation, sur le plan du collège : l'enveloppe du message est posée sur le COMMUTATEUR, dans le couloir ; aucun autre appareil n'a d'enveloppe."><figcaption><b>①</b> L'enveloppe arrive au <b>COMMUTATEUR</b>. Il lit l'adresse du destinataire.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/reseau_5e_simulation_1_commutateur.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
+        <figure><img class="capture-pt" src="Images/reseau_5e_simulation_2_imprimante.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer, mode Simulation, sur le plan du collège : l'enveloppe est maintenant sur IMPRIMANTE-CDI, au CDI ; ni le serveur, ni l'autre PC, ni les tablettes de la cour n'en ont reçu."><figcaption><b>②</b> Il la livre à <b>IMPRIMANTE-CDI</b>, et à elle seule.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/reseau_5e_simulation_2_imprimante.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
       </div>
       <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan du collège : illustration générée avec Canva</p>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> livrer « OUVRE l'exercice » au serveur (c'est l'élève qui doit l'ouvrir !) ; croire qu'un doublon de nom « marche quand même » ; oublier qu'une imprimante est identifiée comme les autres.</div></details>
-    <div class="retenir"><b>📌 À retenir :</b> sur un réseau, chaque terminal a une <b>identification unique</b> (nom, adresse). Sans elle : impossible de livrer les messages — comme un courrier sans adresse. Deux identiques = <b>conflit</b>.</div>
+    <div class="retenir"><b>📌 À retenir :</b> une étiquette sert aux personnes. Deux étiquettes identiques prêtent à confusion ; deux adresses IP identiques sur le même réseau créent un <b>conflit d’adresses</b>.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 5 réponses justes + une justification claire sur l'unicité.</div>
   </div>
   <div class="activite cote-a-cote" id="act6b">
@@ -6049,7 +6049,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
       <br><b>6.</b> Quatre lignes <b>« Reply from 192.168.1.20 »</b> : l'imprimante a reçu le message et répond. <br>La réponse porte l'adresse de l'appareil appelé, pas son nom. <br>« Request timed out » s'afficherait si l'imprimante était débranchée ou si l'adresse tapée n'existait pas.</p>
     </details>
     <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — les pièges de cette activité</summary><div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre le nom et l'adresse ; lire .2 au lieu de .12 ou .112 ; écrire un nombre plus grand que 255 ; changer le début de l'adresse (on sort du réseau du collège) ; donner une adresse déjà prise.</div></details>
-    <div class="retenir"><b>📌 À retenir :</b> dans un réseau, chaque appareil a une <b>adresse IP unique</b> : quatre nombres de 0 à 255 séparés par des points. <br>Dans un même réseau local, le début est le même ; seul le dernier nombre change. <br>La commande <b>ping</b> vérifie qu'un appareil répond à son adresse.</div>
+    <div class="retenir"><b>📌 À retenir :</b> dans un réseau, chaque appareil a une <b>adresse IP unique</b> : quatre nombres de 0 à 255 séparés par des points. <br>Avec le masque 255.255.255.0 utilisé ici, les trois premiers nombres indiquent le réseau et le dernier distingue les appareils. <br>La commande <b>ping</b> vérifie qu'un appareil répond à son adresse.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
 </section>

@@ -3435,7 +3435,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__4" value="192.168.20.256" data-pourquoi="Chaque nombre d&#x27;une adresse va de 0 à 255 : 256 n&#x27;existe pas."><label for="b7_5__4">192.168.20.256</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b7_6" data-melange="1">
-  <legend>6. 🅰 Prédis, puis vérifie dans Packet Tracer : sur PC-Techno, tu tapes ping 192.168.20.40. Que s'affiche-t-il ?</legend>
+  <legend>6. 🅰 Prédis, puis vérifie dans Filius (ou Packet Tracer si disponible). Depuis PC-Techno, quel résultat donnes-tu pour le test vers 192.168.20.40 ?</legend>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__1" value="Reply from 192.168.20.40 : le commutateur suffit, sans routeur"><label for="b7_6__1">Reply from 192.168.20.40 : le commutateur suffit, sans routeur</label></div>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__2" value="Request timed out : sans routeur configuré, rien ne passe" data-pourquoi="PC-Techno et la station sont dans la même rue : le routeur ne sert qu&#x27;à sortir du collège."><label for="b7_6__2">Request timed out : sans routeur configuré, rien ne passe</label></div>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__3" value="Reply from 192.168.20.1 : le routeur répond à leur place" data-pourquoi="Le routeur ne répond pas pour les autres : la réponse vient de l&#x27;appareil appelé."><label for="b7_6__3">Reply from 192.168.20.1 : le routeur répond à leur place</label></div>
@@ -3708,7 +3708,7 @@ body.ms details.epingle{display:none!important}
   <style>#ml-graphe text{font-size:16.5px}#ml-graphe .asc-sm{font-size:15px}#ml-go{min-height:44px}</style>
   <h3>🧪 À toi de mesurer&nbsp;: combien de temps pour un aller-retour&nbsp;?</h3>
   <p class="activite-en-ligne">🌐 Cette activité demande une connexion Internet. <br>Sans connexion, travaille avec les mesures de Fort-de-France (barres jaunes).</p>
-  <p>🏠 En salle C1 ou à la maison (10&nbsp;minutes). <br>Clique sur «&nbsp;Mesurer&nbsp;»&nbsp;: ton ordinateur chronomètre un aller-retour vers six serveurs, sur quatre continents.</p>
+  <p>🏠 En salle C1 ou à la maison (10&nbsp;minutes). <br>Clique sur «&nbsp;Mesurer&nbsp;»&nbsp;: ton navigateur chronomètre des requêtes HTTPS vers six régions : une requête de préparation, puis le plus court de quatre essais. Ce n’est pas un ping ICMP.</p>
   <p><button type="button" class="btn" id="ml-go">▶ Mesurer depuis mon ordinateur</button></p>
   <p class="asc-source" id="ml-etat" aria-live="polite">Les serveurs contactés sont ceux d'Amazon&nbsp;: ils voient l'adresse publique de ton réseau, comme n'importe quel site.</p>
   <svg class="asc-dessin" id="ml-graphe" viewBox="0 0 400 514" role="img" data-loupe="non" aria-label="Temps d&#x27;aller-retour, en millisecondes, depuis la Martinique. Virginie (États-Unis) : 3156 kilomètres, minimum calculé 32, mesuré à Fort-de-France 107. Montréal (Canada) : 3630 kilomètres, minimum calculé 36, mesuré à Fort-de-France 105. São Paulo (Brésil) : 4524 kilomètres, minimum calculé 45, mesuré à Fort-de-France 181. Paris (France) : 6856 kilomètres, minimum calculé 69, mesuré à Fort-de-France 151. Tokyo (Japon) : 14014 kilomètres, minimum calculé 140, mesuré à Fort-de-France 347. Sydney (Australie) : 16130 kilomètres, minimum calculé 161, mesuré à Fort-de-France 276." font-family="Segoe UI, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif">
@@ -3770,6 +3770,7 @@ body.ms details.epingle{display:none!important}
   <rect class="asc-barre ici" x="8" y="476" width="18" height="12" rx="3"/><text class="asc-sm asc-jaune" x="34" y="487">mesuré à Fort-de-France, le 5 décembre 2026</text>
   <rect class="asc-barre vert" x="8" y="496" width="18" height="12" rx="3"/><text class="asc-sm asc-vert" x="34" y="507">mesuré depuis ton ordinateur</text>
   </svg>
+  <details><summary>Lire les valeurs en tableau</summary><div style="overflow-x:auto"><table><caption>Aller-retour en millisecondes</caption><thead><tr><th scope="col">Région</th><th scope="col">Modèle</th><th scope="col">Fort-de-France</th><th scope="col">Mesure actuelle</th></tr></thead><tbody><tr><th scope="row">Virginie</th><td>32</td><td>107</td><td id="ml-t-us-east-1">Non mesuré</td></tr><tr><th scope="row">Montréal</th><td>36</td><td>105</td><td id="ml-t-ca-central-1">Non mesuré</td></tr><tr><th scope="row">São Paulo</th><td>45</td><td>181</td><td id="ml-t-sa-east-1">Non mesuré</td></tr><tr><th scope="row">Paris</th><td>69</td><td>151</td><td id="ml-t-eu-west-3">Non mesuré</td></tr><tr><th scope="row">Tokyo</th><td>140</td><td>347</td><td id="ml-t-ap-northeast-1">Non mesuré</td></tr><tr><th scope="row">Sydney</th><td>161</td><td>276</td><td id="ml-t-ap-southeast-2">Non mesuré</td></tr></tbody></table></div></details>
   <div class="exo">
     <label for="ml_q1" style="display:block"><b>1.</b> Compare, pour chaque ville, la barre jaune (mesurée) à la barre grise (minimum calculé). Que remarques-tu&nbsp;? Explique.</label>
     <textarea id="ml_q1" placeholder="La barre jaune est…"></textarea>
@@ -3778,10 +3779,10 @@ body.ms details.epingle{display:none!important}
     <label for="ml_q3" style="display:block;margin-top:10px"><b>3.</b> Sydney est plus loin que Tokyo, mais il a répondu plus vite. Que montre ce résultat&nbsp;?</label>
     <textarea id="ml_q3" placeholder="Ce qui compte, c'est…"></textarea>
   <details class="correction"><summary>✅ Correction complète (à ouvrir après tes réponses)</summary>
-    <p><b>1. La mesure est toujours plus grande que le minimum calculé.</b> <br>À Fort-de-France, de 1,7 à 4 fois plus&nbsp;: Virginie 107 contre 32, Paris 151 contre 69, Sydney 276 contre 161. <br>Le minimum suppose une fibre tendue en ligne droite. <br>En vrai, le câble fait des détours, chaque routeur traversé fait attendre un peu, et le serveur met un peu de temps à répondre. <br>Aucune mesure ne descend sous le minimum calculé&nbsp;: la lumière ne va pas plus vite.</p>
-    <p><b>2. São Paulo est plus près que Paris, mais il a répondu moins vite</b> (181 contre 151). <br>Le message ne suit pas la ligne droite de la carte&nbsp;: il suit les câbles qui existent et les accords entre opérateurs. <br>Il peut, par exemple, monter jusqu'aux États-Unis avant de redescendre vers le Brésil&nbsp;: son vrai chemin est bien plus long que 4&nbsp;524 kilomètres. <br>C'est une hypothèse&nbsp;: le «&nbsp;Défi mesure&nbsp;» du Bonus (la commande <code>tracert</code>) montre les routeurs traversés et permet de la vérifier.</p>
-    <p><b>3. Sydney est plus loin que Tokyo, mais il a répondu plus vite</b> (276 contre 347). <br>Même leçon&nbsp;: ce qui compte, c'est la longueur du chemin réel et le nombre de routeurs, pas la distance sur la carte. <br>Ce jour-là, le chemin vers Tokyo faisait un plus grand détour.</p>
-    <p><b>Et tes mesures&nbsp;?</b> <br>Elles changent d'un jour à l'autre, d'un réseau à l'autre&nbsp;: c'est normal. <br>Mais elles restent toujours au-dessus des barres grises.</p>
+    <p><b>1. La mesure est toujours plus grande que le minimum calculé.</b> <br>À Fort-de-France, de 1,7 à 4 fois plus&nbsp;: Virginie 107 contre 32, Paris 151 contre 69, Sydney 276 contre 161. <br>Le minimum suppose une fibre tendue en ligne droite. <br>En vrai, le câble fait des détours, chaque routeur traversé fait attendre un peu, et le serveur met un peu de temps à répondre. <br>Les six mesures de référence dépassent le modèle. La comparaison ne révèle pas le chemin réel.</p>
+    <p><b>2. São Paulo est plus près que Paris, mais il a répondu moins vite</b> (181 contre 151). <br>Le message ne suit pas la ligne droite de la carte&nbsp;: il suit les câbles qui existent et les accords entre opérateurs. <br>Un détour est une hypothèse, pas une preuve : le trajet, l’accès et le traitement peuvent expliquer les écarts.</p>
+    <p><b>3. Sydney est plus loin que Tokyo, mais il a répondu plus vite</b> (276 contre 347). <br>Même leçon&nbsp;: ce qui compte, c'est la longueur du chemin réel et le nombre de routeurs, pas la distance sur la carte. <br>Ces mesures ne suffisent pas à dire quel trajet a été pris.</p>
+    <p><b>Et tes mesures&nbsp;?</b> <br>Elles changent d'un jour à l'autre, d'un réseau à l'autre&nbsp;: c'est normal. <br>Une valeur manquante signifie « non mesuré », pas zéro.</p>
   </details>
   </div>
 </section>
@@ -3811,12 +3812,19 @@ body.ms details.epingle{display:none!important}
     var w = Math.max(2, Math.min(ms, MAXI) * K);
     b.setAttribute("width", w.toFixed(1)); b.style.opacity = "";
     v.textContent = String(ms); v.style.opacity = "";
+    document.getElementById("ml-t-" + region).textContent = String(ms);
     if (X0 + w + 6 > 352) { v.setAttribute("x", (X0 + w - 6).toFixed(1)); v.setAttribute("text-anchor", "end"); v.style.fill = "#05220f"; }
     else { v.setAttribute("x", (X0 + w + 6).toFixed(1)); v.removeAttribute("text-anchor"); v.style.fill = ""; }
   }
   bouton.addEventListener("click", function(){
     var i = 0, reussies = 0;
     bouton.disabled = true;
+    R.forEach(function(r){
+      document.getElementById("ml-b-" + r.r).style.opacity = "0";
+      var v = document.getElementById("ml-v-" + r.r);
+      v.style.opacity = "0"; v.textContent = "";
+      document.getElementById("ml-t-" + r.r).textContent = "Non mesuré";
+    });
     function suivante(){
       if (i === R.length) {
         bouton.disabled = false; bouton.textContent = "↺ Mesurer de nouveau";
@@ -3870,7 +3878,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b3_q1" id="b3_q1__4" value="à choisir le Wi-Fi" data-pourquoi="Le Wi-Fi relie ton appareil au réseau local : le numéro, lui, voyage avec le paquet jusqu'au bout."><label for="b3_q1__4">à choisir le Wi-Fi</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b3_q2" data-melange="1">
-  <legend>Le paquet n°2 s'est perdu en route. Que fait le destinataire ?</legend>
+  <legend>Dans ce jeu, le paquet n°2 s’est perdu. Selon la règle du jeu, que fait le destinataire ?</legend>
   <div class="qcm-option"><input type="radio" name="b3_q2" id="b3_q2__4" value="il lit le message sans le n°2" data-pourquoi="Sans le n°2, il manque un morceau de l'alerte : le message serait faux ou incompréhensible."><label for="b3_q2__4">il lit le message sans le n°2</label></div>
   <div class="qcm-option"><input type="radio" name="b3_q2" id="b3_q2__1" value="il redemande SEULEMENT le paquet n°2"><label for="b3_q2__1">il redemande SEULEMENT le paquet n°2</label></div>
   <div class="qcm-option"><input type="radio" name="b3_q2" id="b3_q2__3" value="il abandonne la communication" data-pourquoi="Abandonner pour un seul paquet perdu : aucune alerte n'arriverait jamais. Les numéros servent à mieux."><label for="b3_q2__3">il abandonne la communication</label></div>
@@ -3890,12 +3898,12 @@ body.ms details.epingle{display:none!important}
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Les numéros servent au réassemblage ET à détecter une perte : s'il manque le n°2 sur 3, on ne redemande que lui — c'est bien plus efficace que tout renvoyer. <br>Et de petits paquets peuvent emprunter des routes différentes en parallèle : personne ne bloque le réseau.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>a)</b> Ton message a été découpé (ici en 3 paquets), mélangé pendant le transport, puis reconstitué grâce aux numéros d'ordre — exactement comme sur le schéma.</p>
-      <p><b>b)</b> numéro → remise en ordre · paquet perdu → on redemande <b>seulement</b> le n°2 · découpage → plusieurs routes possibles + partage équitable du réseau (personne ne monopolise la ligne).</p>
+      <p><b>b)</b> numéro → remise en ordre · paquet perdu → on redemande <b>seulement</b> le n°2 · découpage → chemins parfois différents et liens partagés entre plusieurs échanges.</p>
       <p><b>Exemple concret :</b> pendant une vidéo en streaming, des milliers de paquets arrivent chaque seconde, parfois dans le désordre, et ta tablette reconstruit tout sans que tu t'en aperçoives.</p>
       <p><b>Limite :</b> pour certains usages en direct (visio, jeux), redemander un paquet perdu prendrait trop de temps : on préfère parfois l'ignorer (petite coupure d'image) plutôt qu'attendre.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que les paquets suivent tous LE MÊME chemin ; croire qu'une perte oblige à tout renvoyer ; oublier que l'en-tête contient l'adresse de destination lue par CHAQUE routeur.</div>
-    <div class="retenir"><b>📌 À retenir :</b> sur Internet, tout message est <b>découpé en paquets numérotés</b> portant les <b>adresses IP</b> source et destination. Les paquets voyagent indépendamment, parfois par des routes différentes, et sont <b>réassemblés</b> à l'arrivée ; un paquet perdu est redemandé individuellement.</div>
+    <div class="retenir"><b>📌 À retenir :</b> les paquets IP portent des adresses source et destination. Notre jeu ajoute des numéros pour remettre les morceaux en ordre et demander celui qui manque. Un transfert fiable peut retransmettre des données manquantes ; IP seul ne le garantit pas.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> message réassemblé au simulateur + 3 bonnes réponses.</div>
   </div>
 
@@ -3965,13 +3973,13 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__2" value="R3"><label for="b4_p4__2">R3</label></div>
   <div class="qcm-option"><input type="radio" name="b4_p4" id="b4_p4__3" value="R4"><label for="b4_p4__3">R4</label></div>
 </fieldset>
-      <label for="b4_just" style="display:block;margin-top:10px"><b>Justifie :</b> les routeurs du monde entier sont fabriqués par des entreprises différentes. Pourquoi ont-ils absolument besoin d'un <b>protocole de routage commun</b> (mêmes règles pour tous) ?</label>
+      <label for="b4_just" style="display:block;margin-top:10px"><b>Justifie :</b> les routeurs du monde entier sont fabriqués par des entreprises différentes. Pourquoi les routeurs qui s’échangent des annonces de routes doivent-ils utiliser des règles compatibles ?</label>
       <textarea id="b4_just" placeholder="Sans règles communes…"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>Un protocole de routage commun est nécessaire parce que les routeurs doivent ____.</li>
+    <li>Des routeurs qui s’échangent des annonces doivent pouvoir ____ pour mettre à jour leurs tables.</li>
     <li>Sans règles identiques pour tous, un routeur fabriqué par une entreprise ne pourrait pas ____.</li>
     <li>C&#x27;est comparable à ____ : si chacun utilisait ses propres règles, ____.</li>
   </ul>
@@ -3988,11 +3996,11 @@ body.ms details.epingle{display:none!important}
       B : vers R1. <br>
       C : vers R3 — aucune règle précise ne correspond, c'est la règle par défaut. <br>
       D : vers R3 — la liaison R4 est coupée, route de secours ; les tables se mettent à jour.</p>
-      <p><b>Justification attendue :</b> un paquet traverse des dizaines de routeurs de marques et de pays différents. <br>S'ils ne partageaient pas les mêmes règles (format des adresses, façon d'annoncer les routes, réaction aux pannes), chaque frontière serait un mur : le paquet serait perdu ou incompris. <br>Le protocole commun garantit que <em>n'importe quel</em> routeur comprend <em>n'importe quel</em> paquet et sait annoncer ses routes aux voisins — c'est ce qui fait d'Internet UN réseau mondial au lieu d'îlots isolés.</p>
+      <p><b>Justification attendue :</b> IP donne un format aux paquets et aux adresses. Deux voisins qui échangent des annonces de routes utilisent des règles compatibles pour actualiser leurs tables. Tous les routeurs du monde n’utilisent pas un même protocole de routage.</p>
       <p><b>Exemple :</b> c'est comme le code de la route : peu importe la marque de la voiture ou le pays du conducteur, tout le monde comprend « priorité à droite » — sinon, carambolage.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> envoyer C vers R4 « parce qu'il reste de la place » (la règle par défaut existe pour ça) ; oublier que D doit être re-routé ; justifier seulement par « c'est plus pratique » sans expliquer l'interopérabilité.</div>
-    <div class="retenir"><b>📌 À retenir :</b> chaque routeur consulte sa <b>table de routage</b> pour choisir la sortie de chaque paquet. Les tables se <b>mettent à jour automatiquement</b> (routes coupées, nouvelles routes) grâce à un <b>protocole de routage commun</b> — indispensable pour que des milliers de réseaux différents communiquent.</div>
+    <div class="retenir"><b>📌 À retenir :</b> la table de routage indique la sortie à prendre. Elle peut être configurée ou mise à jour par un protocole de routage. IP permet de lire la destination dans le paquet ; il ne remplace pas la table.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes.</div>
     <details class="prof"><summary>🅰 Version Filius (au labo, avec le professeur)</summary>
       <p><b>Protocole :</b><br>1. construire deux réseaux locaux (2 PC + switch chacun) ;<br>2. les relier par deux routeurs ;<br>3. configurer les adresses IP (ex. 192.168.1.x et 192.168.2.x) ;<br>4. passer en mode simulation ;<br>5. envoyer un <i>ping</i> d'un réseau à l'autre et observer le trajet des paquets ;<br>6. couper une liaison et observer l'échec puis le re-routage après reconfiguration.</p>
@@ -4100,12 +4108,12 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Fais vraiment les expériences ! Envoie, coupe la liaison utilisée (elle devient rouge), renvoie. Observe le NOUVEAU chemin affiché.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le maillage offre plusieurs chemins possibles ; le protocole de routage détecte la coupure et met à jour les tables : le trafic contourne. <br>Mais si R5 est totalement isolé (plus aucune liaison), aucune règle ne peut l'atteindre : la résilience a une limite physique.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
-      <p><b>a)</b> Chemin initial : R1→R3→R5 (le plus court : 2 sauts seulement).<br><b>b)</b> Après coupure d'une liaison du chemin (ex. R3-R5) : re-routage automatique par un chemin plus long, R1, R3, R4, R5 ou R1, R2, R4, R5. <br>Plus lent, mais l'alerte arrive.<br><b>c)</b> R5 isolé (R3-R5 ET R4-R5 coupées) : « livraison impossible ». <br>Le protocole ne crée pas de câbles, il exploite ceux qui existent.</p>
-      <p><b>Explication attendue :</b> Internet est <b>maillé</b> (plusieurs chemins possibles entre deux points) et les routeurs <b>s'informent mutuellement</b> des routes disponibles grâce au protocole de routage. <br>Une panne locale est contournée automatiquement, sans intervention humaine — conception héritée des besoins de résilience des premiers réseaux. <br>C'est vital en zone cyclonique !</p>
+      <p><b>a)</b> Chemin initial : R1→R3→R5 (le plus court en nombre de sauts dans le simulateur : 2).<br><b>b)</b> Après coupure d'une liaison du chemin (ex. R3-R5) : re-routage automatique par un chemin plus long, R1, R3, R4, R5 ou R1, R2, R4, R5. <br>Plus lent, mais l'alerte arrive.<br><b>c)</b> R5 isolé (R3-R5 ET R4-R5 coupées) : « livraison impossible ». <br>Le protocole ne crée pas de câbles, il exploite ceux qui existent.</p>
+      <p><b>Explication attendue :</b> Internet est <b>maillé</b> (plusieurs chemins possibles entre deux points) et les routeurs <b>s'informent mutuellement</b> des routes disponibles grâce au protocole de routage. <br>Dans le simulateur, une nouvelle route est choisie si une liaison de secours existe. Dans un réseau réel, le rétablissement dépend des routes et de leur mise à jour. <br>C'est vital en zone cyclonique !</p>
       <p><b>Exemple réel :</b> quand un câble sous-marin est endommagé aux Antilles, le trafic est re-routé par les câbles voisins ; la connexion devient plus lente, mais elle survit.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> croire que le re-routage nécessite un technicien ; croire que le protocole peut « traverser » une coupure totale ; confondre lenteur (route de secours plus longue) et panne.</div>
-    <div class="retenir"><b>📌 À retenir :</b> le <b>maillage</b> + le <b>protocole de routage</b> (tables mises à jour automatiquement) rendent Internet <b>résilient</b> : une route coupée est contournée. Limite : un réseau physiquement isolé reste injoignable.</div>
+    <div class="retenir"><b>📌 À retenir :</b> le <b>maillage</b> + le <b>protocole de routage</b> (tables mises à jour automatiquement) rendent Internet <b>résilient</b> : une route coupée peut être contournée si une autre route est disponible et retenue. Limite : un réseau physiquement isolé reste injoignable.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 2 expériences réellement menées, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables.</div>
   </div>
 
@@ -4117,7 +4125,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 6 réponses + 1 justification, sans rouvrir les corrections précédentes.</div>
       <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c827e9b1319" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Les paquets transportent 1 500 octets de données chacun. Réponds sans recopier les activités précédentes.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c827e9b1319" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Dans cet exercice, chaque paquet transporte 1 500 octets de données utiles (en-têtes et encodage ignorés). Réponds sans recopier les activités précédentes.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b6_1" data-melange="1">
   <legend>Par quel équipement le mail SORT-il du réseau du lycée ?</legend>
@@ -4217,9 +4225,9 @@ body.ms details.epingle{display:none!important}
   <h4 aria-level="3">1. Du réseau local à Internet (activités 1-2)</h4>
   <p>Un réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (porte vers les autres réseaux). <br>Chaque équipement a une <b>adresse IP</b>. <br><b>Internet est un réseau de réseaux</b> : une information traverse une succession de réseaux (local, opérateur, câbles sous-marins, opérateur du destinataire). <br>On sait représenter ce trajet par un schéma fléché. ~99 % du trafic intercontinental passe par les <b>câbles sous-marins</b>.</p>
   <h4 aria-level="3">2. Les paquets (activité 3)</h4>
-  <p>Tout message est <b>découpé en paquets numérotés</b> portant les adresses IP source et destination. <br>Ils voyagent indépendamment (routes parfois différentes), sont <b>réassemblés grâce aux numéros</b>, et un paquet perdu est redemandé individuellement.</p>
+  <p>IP transporte des paquets portant les adresses source et destination. Dans notre modèle, des numéros permettent de reconstituer le message et de demander le morceau manquant. En pratique, un transport fiable peut retransmettre les données ; IP seul ne le garantit pas.</p>
   <h4 aria-level="3">3. Le routage et sa nécessité (activités 4-5)</h4>
-  <p>Chaque routeur aiguille les paquets grâce à sa <b>table de routage</b>, mise à jour automatiquement. <br>Le <b>protocole de routage commun</b> est indispensable : sans règles partagées par tous les réseaux, pas de communication possible entre eux. <br>Le <b>maillage</b> + les mises à jour rendent Internet <b>résilient</b> aux pannes — dans la limite du physique : un réseau isolé reste injoignable.</p>
+  <p>Chaque routeur consulte sa table, configurée ou tenue à jour par des échanges de routes. IP rend les adresses lisibles. Si une route est coupée, il faut une autre route disponible et retenue pour livrer le paquet.</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
   <p class="tag-zone"><span class="tag">réseau = network</span><span class="tag">routeur = router</span><span class="tag">commutateur = switch</span><span class="tag">paquet = packet</span><span class="tag">table de routage = routing table</span><span class="tag">câble sous-marin = submarine cable</span><span class="tag">protocole = protocol</span><span class="tag">pare-feu = firewall</span></p>
 </section>
@@ -4278,12 +4286,10 @@ body.ms details.epingle{display:none!important}
     <p><b>Pourquoi c'est important&nbsp;:</b> si un câble est coupé, les messages passent par un autre. <br>C'est le maillage, et le re-routage que tu as étudié&nbsp;: la connexion ralentit, mais elle survit.</p>
     <p><b>Ce corrigé ne donne pas la liste des câbles&nbsp;:</b> elle change dès qu'un câble est posé ou retiré. <br>C'est la carte, tenue à jour, qui fait foi.</p>
   </details>
-  <p>⏱ <b>Défi mesure :</b> avec le professeur, lance <code>tracert</code> (Windows) vers un site français puis japonais : compte les routeurs traversés et compare.</p>
-  <details class="correction"><summary>✅ Corrigé du défi mesure</summary>
-    <p><b>Lire tracert&nbsp;:</b> chaque ligne numérotée est un routeur traversé (un «&nbsp;saut&nbsp;»). <br>Les trois temps, en millisecondes (ms), sont trois mesures de l'aller-retour jusqu'à ce routeur.</p>
-    <p><b>Ce que tu dois observer</b> (les nombres changent d'un jour à l'autre)&nbsp;: <br>· vers le site français&nbsp;: une dizaine à une vingtaine de sauts&nbsp;; <br>· vers le site japonais&nbsp;: souvent davantage de sauts, et des temps plus longs.</p>
-    <p><b>Où regarder&nbsp;:</b> la ligne où le temps bondit d'un coup, par exemple de 20 ms à plus de 100 ms. <br>Entre ces deux routeurs, le message a traversé un océan par un câble sous-marin.</p>
-    <p><b>Trois pièges&nbsp;:</b> <br>· une ligne «&nbsp;* * *&nbsp;» n'est pas une panne&nbsp;: ce routeur ne répond pas aux mesures, mais il transmet le message&nbsp;; <br>· plus de sauts ne veut pas toujours dire plus lent&nbsp;: c'est la longueur des liaisons qui compte&nbsp;; <br>· un site «&nbsp;japonais&nbsp;» peut répondre très vite s'il est servi par une copie installée près de nous.</p>
+  <details class="aide1" id="preuve-latence">
+    <summary>⏱ Défi de lecture — Un temps plus long prouve-t-il le passage sous la mer ?</summary>
+    <p>Deux lignes d’une trace fictive indiquent 20 ms et 100 ms pour l’aller-retour. Que peux-tu affirmer sur le temps mesuré ? Peux-tu en déduire le support utilisé ?</p>
+    <details class="correction"><summary>Vérifier mon raisonnement</summary><p>L’aller-retour du second test est plus long. Cela peut tenir au trajet, à l’accès ou au traitement, mais la trace ne désigne ni un câble ni un trajet géographique. Une étoile indique une sonde restée sans réponse.</p></details>
   </details>
   <p>🔧 <b>Défi Filius :</b> ajoute un 3e réseau à ton montage Filius et fais communiquer les trois — combien de routes possibles maintenant ?</p>
   <details class="correction"><summary>✅ Corrigé du défi Filius</summary>
