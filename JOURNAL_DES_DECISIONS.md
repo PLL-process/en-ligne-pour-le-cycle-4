@@ -46995,6 +46995,43 @@ retard.
 
 **Preuves pour la passation.** `_outils/verification_numerique/banc_bornes.cjs` : 15 champs à marge, limites basse et haute incluses, valeurs hors marge, bouton d'au moins 44 px, Chromium hors réseau à 390 et 1 280 px. Le banc exerce aussi le vérificateur d'activité de la station et du boîtier. Tablette physique non testée.
 
+## 2026-12-21 (nuit) — Design D5, la page du thème 1 : titres en ordre au téléphone (Fable, branche `fable/theme-1/design-d5-titres-5e-c13`)
+
+**Demande** : Pascal, le 21/12 au soir, sur les trois restes du design : « Règle ces problèmes avec ma carte blanche. »
+
+**Réservation** : le thème 1 portait la ligne de Codex du 20/12 (« en cours »). Son lot #1376 est fusionné, la branche
+annoncée ensuite (`fable/acces-rapide-decisions-t1`) n'a jamais été poussée, aucune branche Codex n'a bougé depuis 24 h
+(`qui_touche_quoi.py` : 0 lot en cours). Sur l'ordre exprès de Pascal, la page est prise ; c'est écrit sur `relais`.
+
+**Fait** : `5e_C1.3/sequence_C1.3-C1.4_SI_gestion_donnees.html` — un bloc `<style id="design-d5">` : sous 480 px, `h2` à
+1,3 rem (21 px) et `h3` à 1,12 rem ; le `h1` y fait 23 px, le `h2` en faisait 24. Aucun texte, aucune question ne change.
+
+**Mesuré** (`audit_design.mjs`) : niveau de titre inversé levé (H2) — **plus aucune des 69 pages ne l'a**.
+
+**Exécuté** : `tests_5e_C1.3-C1.4_sequence.mjs` 45/45 ; `tests_regle_311_5e_C1.3.mjs` 34/34 ; `controle_mode_mission.py` ✅ ;
+`controle_impression_papier.py` ✅ ; `voix_consignes/poser.py --verifier` (0) ; `hors_ligne/poser.py --tout` (429 à jour).
+**Non exécuté** : un vrai téléphone ; `controle_axe.mjs`.
+
+**Touché (n°302)** : la page ; ce journal.
+
+## 2026-12-21 (suite) — Saisir une décimale à la française, sans perdre la virgule (Sentinelle du Continuum)
+
+**Reproduit dans la séquence 3e C4.3–C4.6.** Sur Chromium, selon le traitement du champ numérique natif, taper ou insérer `0,16` pouvait produire `016` et donc un faux refus. Le point, lui, fonctionnait. Dans les 10 pages de la première vague de boutons numériques, seuls deux champs à réponse décimale et encore de type numérique ont été trouvés : précision du baromètre et calcul de hauteur de vague.
+
+**Fait.** Deux champs en mode clavier décimal ; virgule ou point acceptés. Une saisie non numérique est expliquée, sans accepter le début numérique d'un texte. Le bouton local et le vérificateur de l'activité lisent la même valeur. Les autres champs (notamment les entiers), les attendus, les marges, le barème et les consignes restent inchangés. Le choix technique est réutilisable dans le vérificateur source par le marqueur `data-nombre-decimal`.
+
+**Tests exécutés.** Banc `_outils/verification_numerique/banc_virgule.cjs` : 8 scénarios, 220 assertions, Chromium hors réseau à 390 px en mode Mission tactile émulé et à 1 280 px en page complète ; réglages navigateur fr-FR et en-US. Valeurs aux limites et juste hors marge ; saisie caractère par caractère, insertion de texte, état vide, formats invalides et score de l'activité. Pas de test sur tablette physique.
+
+## 21/12/2026 — Réseaux et Packet Tracer : une activité doit distinguer l’hypothèse, l’essai et la preuve (Sentinelle du Continuum)
+
+**Audit demandé par Pascal.** Criblage de 124 pages séquence/TP/atelier sur les trois thèmes et 6 974 entrées Git au commit de départ `6cca27aa`. Six séquences référencent des fichiers Packet Tracer, toutes du thème 2 ; 10 .pkt joignables (HTTP 200, tailles contrôlées), aucun .pka ni fichier Filius repéré. Pas d’ouverture des .pkt dans le logiciel. L’audit repère aussi des apprentissages réseau sans Packet Tracer en C7.8, dans le transfert de la station et dans les activités numériques du thème 1. Les simples prérequis Wi-Fi/Internet ne sont pas assimilés à une compétence réseau.
+
+**Thème 2.** Salle techno : deux traces d’envoi comparables avec et sans doublon et verdict lisible hors du SVG ; séparer navigateur et jeu papier. SOS serre : fichier DEPART directement téléchargeable, distingué du montage terminé, et options navigateur/papier explicites. Jardin connecté : la mauvaise passerelle ne bloque plus le ping local ; le verrou du TP exige toujours configuration complète et nouvel essai. Lampadaire : deux réseaux à comparer, plutôt qu’un seul prétendument identique. Sainte-Luce : modèle des paquets et du routage explicité, données de latence en tableau, ancien résultat effacé lors d’une nouvelle mesure, source régénérée. Pont : TTL propre au scénario, distinction aller/retour, trace sans réponse ≠ cause prouvée, court défi hors réseau. Correctifs concordants dans les QCM, synthèses et lexiques concernés ; trace de la station nuancée.
+
+**Limites et preuves.** 108 vérifications Chromium de 11 séquences sur 390 et 1 280 px, et contrôle du générateur de latence. Pour la latence, aucune destination réellement interrogée : résultats synthétiques interceptés. Pour les captures avant/après, mêmes états du simulateur et dimensions ; aucune capture Cisco modifiée, aucun fichier binaire remplacé. Les barèmes, verrous et réponses attendues ont été conservés. Une ouverture sur le poste du collège reste à vérifier.
+
+**Captures au point d’usage.** Les 37 captures distinctes répondent et ont un texte de remplacement. Ajout de liens d’agrandissement explicites aux captures qui n’en avaient pas, et d’un accès replié à la capture de preuve dans six questions (salle techno, SOS serre, Pont numérique). Les versions authentiques Cisco et leurs crédits sont conservés.
+
 ## 2026-12-21 (nuit) — Design D1 : la barre d'avancement des longs TP n'est plus faite de boutons ; un défilement de côté que j'avais introduit est réparé (Fable, branche `fable/design-premier-ecran-tp`)
 
 **Demande** : Pascal, le 21/12 au soir : « Règle ces problèmes avec ma carte blanche » (le premier écran des TP à jetons).

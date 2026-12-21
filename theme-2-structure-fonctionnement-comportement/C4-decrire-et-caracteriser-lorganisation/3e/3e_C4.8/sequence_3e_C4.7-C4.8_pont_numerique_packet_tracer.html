@@ -2987,14 +2987,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <section class="card">
   <h2>🧰 Trois façons de vivre l'atelier</h2>
   <div class="versions">
-    <div class="version va"><h4 aria-level="3">🅰 Observation réelle</h4><p>Avec un adulte, à la maison&nbsp;: lancer <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">tracert</span> vers un site lointain et compter les sauts réels — chaque ligne est un routeur traversé. <br><b>Observation seulement&nbsp;:</b> on ne touche JAMAIS au réseau pédagogique — d'où l'entraînement en simulation.</p>
+    <div class="version va"><h4 aria-level="3">🅰 Observation réelle</h4><p>Avec le professeur, observe une trace fournie ou celle de Packet Tracer : distingue les étapes intermédiaires, le serveur final et les lignes sans réponse. Aucun test sur le réseau du collège n’est nécessaire.</p>
     <p style="font-size:.92em"><b>Variante matériel, si l'établissement le permet&nbsp;:</b> un TP sur
     <b>réseau ISOLÉ</b> — deux commutateurs dédiés <em>non reliés au réseau pédagogique</em>, deux groupes
     d'adresses (192.168.50.x et 192.168.60.x), et la constatation que <em>sans routeur, les deux moitiés ne se
     voient pas</em>. <br>C'est la preuve par le manque&nbsp;: le pont se comprend d'autant mieux qu'on a vécu son
     absence.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire les DEUX réseaux et leur pont dans <b>Cisco Packet Tracer 8.2</b>, configurer les routeurs, prouver le voyage par ping/tracert/Simulation. <br>Toutes les captures de cette page viennent du vrai logiciel, valeurs mesurées comprises.</p></div>
-    <div class="version vc"><h4 aria-level="3">🅲 Sans ordinateur</h4><p>Jouer le poste-frontière en classe (act. 2, tables de routage imprimées), lire les schémas de la page, et utiliser le mini-simulateur du poste-frontière intégré à l'activité 5.</p></div>
+    <div class="version vc"><h4 aria-level="3">🅲 Sans Packet Tracer</h4><p><b>Sans écran :</b> joue le poste-frontière en classe avec les tables de l’activité 2 imprimées. <b>Sur navigateur :</b> utilise le mini-simulateur du poste-frontière (activité 5).</p></div>
   </div>
 </section>
 </details>
@@ -3448,17 +3448,17 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, interface GigabitEthernet0/0 sélectionnée dans la liste de gauche : IPv4 Address 192.168.10.1, Subnet Mask 255.255.255.0.">
-    <figcaption>① Notre configuration réelle de R-MQ&nbsp;: <b>Config</b> → <b>GigabitEthernet0/0</b> → l'adresse 192.168.10.1. La case <b>On</b> de Port Status est tout à droite de la fenêtre.</figcaption>
+    <figcaption>① Notre configuration réelle de R-MQ&nbsp;: <b>Config</b> → <b>GigabitEthernet0/0</b> → l'adresse 192.168.10.1. La case <b>On</b> de Port Status est tout à droite de la fenêtre.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_config_gig00_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
   </figure>
   <figure class="capture-pt-figure">
     <img class="capture-pt ligne" src="Images/pt_config_gig00_commandes_packet_tracer.png" width="820" height="76" loading="lazy" alt="Le journal Equivalent IOS Commands, sous la fenêtre : R-MQ(config)#interface GigabitEthernet0/0, puis R-MQ(config-if)#ip address 192.168.10.1 255.255.255.0.">
     <img class="capture-pt ligne" src="Images/pt_no_shutdown_rmq_packet_tracer.png" width="1190" height="133" loading="lazy" alt="Le même journal après le clic sur On : no shutdown, puis Interface GigabitEthernet0/0, changed state to up, et Line protocol on Interface GigabitEthernet0/0, changed state to up." style="margin-top:.4rem">
-    <figcaption>② Le journal, sous la fenêtre&nbsp;: chaque clic devient une commande de professionnel — <code>ip address …</code>, puis, au clic sur <b>On</b>, <code>no shutdown</code> et «&nbsp;changed state to up&nbsp;».</figcaption>
+    <figcaption>② Le journal, sous la fenêtre&nbsp;: chaque clic devient une commande de professionnel — <code>ip address …</code>, puis, au clic sur <b>On</b>, <code>no shutdown</code> et «&nbsp;changed state to up&nbsp;».</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_no_shutdown_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p><p class="agrandir capture-zoom-reseau"><a href="Images/pt_config_gig00_commandes_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
   </figure>
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, page Static (Routing) : Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2 ; dans la liste Network Address, la ligne 192.168.30.0/24 via 10.0.0.2.">
     <img class="capture-pt ligne" src="Images/pt_route_statique_commande_packet_tracer.png" width="820" height="59" loading="lazy" alt="Le journal après le bouton Add : R-MQ(config)#ip route 192.168.30.0 255.255.255.0 10.0.0.2." style="margin-top:.4rem">
-    <figcaption>③ Notre route statique réelle — la ligne de table que tu as jouée à la main en activité 2 — et la commande que la fenêtre a écrite&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</figcaption>
+    <figcaption>③ Notre route statique réelle — la ligne de table que tu as jouée à la main en activité 2 — et la commande que la fenêtre a écrite&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_route_statique_commande_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p><p class="agrandir capture-zoom-reseau"><a href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
   </figure>
   <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
@@ -3567,7 +3567,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <p>Voici la transcription <b>intégrale et réelle</b> de notre session — trois commandes tapées à la suite sur PC-MQ&nbsp;:</p>
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" alt="Le terminal de PC-MQ dans Packet Tracer. Premier ping 192.168.30.10 : deux Request timed out, puis deux Reply from 192.168.30.10 avec TTL=126 ; 4 envoyés, 2 reçus, 50 % de perte. Second ping : quatre Reply, TTL=126, 0 % de perte, de 0 à 6 ms. Puis tracert 192.168.30.10 : trois sauts, 192.168.10.1, 10.0.0.2, 192.168.30.10, Trace complete.">
-    <figcaption>Nos mesures réelles, dans l'ordre où nous les avons tapées&nbsp;: ping, ping, tracert — les échecs du début font partie de la leçon.</figcaption>
+    <figcaption>Nos mesures réelles, dans l'ordre où nous les avons tapées&nbsp;: ping, ping, tracert — les échecs du début font partie de la leçon.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
     <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
   </figure>
 
@@ -3579,14 +3579,24 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e4_1" id="e4_1__1" value="le réseau était en panne puis s&#x27;est réparé seul"><label for="e4_1__1">le réseau était en panne puis s'est réparé seul</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_2" data-melange="1">
-  <legend>Les Reply affichent <b>TTL=126</b>. Sur un seul réseau, sans routeur, on lirait TTL=128. Que raconte cette différence de 2&nbsp;?</legend>
+  <legend>Les Reply affichent <b>TTL=126</b>. Dans cette maquette, la réponse a été émise avec un TTL de 128. Que raconte cette différence de 2&nbsp;?</legend><details class="capture-pres-question" data-capture-question="e4_2" style="margin:.45rem 0 .65rem">
+     <summary style="min-height:44px">Revoir le terminal du Pont numérique</summary>
+     <p style="margin:.2rem 0 .45rem">Dans les réponses de cette trace, le TTL affiché est 126. Sa valeur de départ est donnée par l’énoncé.</p>
+     <figure class="capture-pt-figure" style="margin:.45rem 0;max-width:100%">
+      <img style="display:block;width:100%;max-width:100%;height:auto" class="capture-pt" src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" alt="Le terminal de PC-MQ dans Packet Tracer. Premier ping 192.168.30.10 : deux Request timed out, puis deux Reply from 192.168.30.10 avec TTL=126 ; 4 envoyés, 2 reçus, 50 % de perte. Second ping : quatre Reply, TTL=126, 0 % de perte, de 0 à 6 ms. Puis tracert 192.168.30.10 : trois sauts, 192.168.10.1, 10.0.0.2, 192.168.30.10, Trace complete."><figcaption><a href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener">Ouvrir en grand</a> · Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</figcaption></figure>
+   </details>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__2" value="que la réponse a traversé deux routeurs"><label for="e4_2__2">que la réponse a traversé deux routeurs</label></div>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__1" value="rien : le TTL change au hasard à chaque ping"><label for="e4_2__1">rien : le TTL change au hasard à chaque ping</label></div>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__4" value="que deux octets ont été perdus en chemin"><label for="e4_2__4">que deux octets ont été perdus en chemin</label></div>
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__3" value="que le message a mis 126 millisecondes"><label for="e4_2__3">que le message a mis 126 millisecondes</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_3" data-melange="1">
-  <legend>Le tracert liste exactement : <b>192.168.10.1</b> → <b>10.0.0.2</b> → <b>192.168.30.10</b>. Que veulent dire ces trois sauts ?</legend>
+  <legend>Le tracert liste exactement : <b>192.168.10.1</b> → <b>10.0.0.2</b> → <b>192.168.30.10</b>. Que veulent dire ces trois sauts ?</legend><details class="capture-pres-question" data-capture-question="e4_3" style="margin:.45rem 0 .65rem">
+     <summary style="min-height:44px">Lire les lignes du tracert</summary>
+     <p style="margin:.2rem 0 .45rem">La capture rassemble les deux essais de ping puis la liste des sauts.</p>
+     <figure class="capture-pt-figure" style="margin:.45rem 0;max-width:100%">
+      <img style="display:block;width:100%;max-width:100%;height:auto" class="capture-pt" src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" alt="Le terminal de PC-MQ dans Packet Tracer. Premier ping 192.168.30.10 : deux Request timed out, puis deux Reply from 192.168.30.10 avec TTL=126 ; 4 envoyés, 2 reçus, 50 % de perte. Second ping : quatre Reply, TTL=126, 0 % de perte, de 0 à 6 ms. Puis tracert 192.168.30.10 : trois sauts, 192.168.10.1, 10.0.0.2, 192.168.30.10, Trace complete."><figcaption><a href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener">Ouvrir en grand</a> · Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</figcaption></figure>
+   </details>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__2" value="trois serveurs différents, tous à New York"><label for="e4_3__2">trois serveurs différents, tous à New York</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__1" value="ma passerelle, puis R-NY, puis le serveur"><label for="e4_3__1">ma passerelle, puis R-NY, puis le serveur</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__3" value="trois copies du même message"><label for="e4_3__3">trois copies du même message</label></div>
@@ -3608,7 +3618,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 </fieldset></div>
 
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>Lis la transcription bloc par bloc&nbsp;: le 1er ping raconte le «&nbsp;réveil&nbsp;» du chemin (2 échecs puis 2 réussites)&nbsp;; <br>le TTL est écrit sur chaque ligne Reply&nbsp;; <br>le tracert numérote les sauts 1, 2, 3&nbsp;; <br>le 2e ping confirme 0% de perte. Compare TTL 128 (serre, 0 routeur) et 126 (ici, 2 routeurs).</p></details>
-  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Le TTL (Time To Live) est un compteur de sécurité embarqué dans chaque paquet. <br>Il part de 128, et chaque routeur traversé retire 1. <br>S'il atteint 0, le paquet est détruit&nbsp;: cela évite les paquets qui tourneraient en rond pour toujours. <br>C'est aussi un magnifique indice de terrain&nbsp;: TTL lu = 126 → 128−126 = 2 frontières franchies. <br>Le tracert, lui, interroge chaque frontière une à une&nbsp;: c'est la liste des tampons sur le passeport du message.</p></details>
+  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Le TTL (Time To Live) est un compteur de sécurité embarqué dans chaque paquet. <br>Ici, la réponse part à 128, et chaque routeur traversé lui retire 1. Le TTL de départ dépend de l’équipement. <br>S'il atteint 0, le paquet est détruit&nbsp;: cela évite les paquets qui tourneraient en rond pour toujours. <br>C'est aussi un magnifique indice de terrain&nbsp;: TTL lu = 126 → 128−126 = 2 frontières franchies. <br>Le tracert, lui, interroge chaque frontière une à une&nbsp;: c'est la liste des tampons sur le passeport du message.</p></details>
 
   <button class="btn" data-check="4">✅ Vérifier mes interprétations</button>
   <div class="feedback" id="fb4" role="status"></div>
@@ -3629,8 +3639,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   d'abord&nbsp;!)&nbsp;; lire le TTL comme un temps en millisecondes&nbsp;; chercher les commutateurs dans le tracert&nbsp;;
   utiliser le ping pour prouver un CHEMIN.</div></details>
   <div class="retenir"><b>📌 À retenir&nbsp;:</b> premier voyage = échecs normaux possibles (relancer)&nbsp;;
-  <b>TTL</b> = compteur de frontières (128 − routeurs traversés)&nbsp;; <b>tracert</b> = la liste des sauts, routeur par
-  routeur&nbsp;; le bon expert choisit l'outil selon la QUESTION posée.</div>
+  <b>TTL</b> = compteur diminué à chaque routeur (ici, 128 au départ de la réponse)&nbsp;; <b>tracert</b> = les étapes à l’aller, dont certaines peuvent ne pas répondre&nbsp;; le bon expert choisit l'outil selon la QUESTION posée.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 5 bonnes interprétations — et, en version 🅱, tes trois commandes rejouées dans TON fichier.</div>
 </section>
 
@@ -3649,8 +3658,8 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   scénario de test inclus), passe en mode <b>Simulation</b> et lance <b>Play</b>&nbsp;: l'enveloppe s'anime de saut en
   saut. <br>Voici ce que notre session a réellement enregistré&nbsp;:</p>
   <div class="captures-pt-duo">
-    <figure><img class="capture-pt" src="Images/pt_simulation_rmq_packet_tracer.png" width="1440" height="812" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan des lieux : PC-MQ envoie un message à Serveur-NY. Au deuxième pas, l'enveloppe est posée sur le routeur R-MQ, au bord de l'océan, juste avant la rue-pont 10.0.0.0 ; aucun appareil de New York n'a encore d'enveloppe."><figcaption>① L'enveloppe sur <b>R-MQ</b>, au bord de l'océan&nbsp;: le poste-frontière lit sa table.</figcaption></figure>
-    <figure><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="La liste d'événements (Event List) à la fin du voyage, filtre ICMP : 0.005 de Switch-NY à Serveur-NY ; 0.006 de Serveur-NY à Switch-NY ; 0.007 de Switch-NY à R-NY ; 0.008 de R-NY à R-MQ ; 0.009 de R-MQ à Switch-MQ ; 0.010 de Switch-MQ à PC-MQ."><figcaption>② L'Event List à la fin&nbsp;: le <b>RETOUR</b>, de 0.005 à 0.010. L'aller, c'est à toi de le remettre dans l'ordre (question 1).</figcaption></figure>
+    <figure><img class="capture-pt" src="Images/pt_simulation_rmq_packet_tracer.png" width="1440" height="812" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan des lieux : PC-MQ envoie un message à Serveur-NY. Au deuxième pas, l'enveloppe est posée sur le routeur R-MQ, au bord de l'océan, juste avant la rue-pont 10.0.0.0 ; aucun appareil de New York n'a encore d'enveloppe."><figcaption>① L'enveloppe sur <b>R-MQ</b>, au bord de l'océan&nbsp;: le poste-frontière lit sa table.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_simulation_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
+    <figure><img class="capture-pt" src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="La liste d'événements (Event List) à la fin du voyage, filtre ICMP : 0.005 de Switch-NY à Serveur-NY ; 0.006 de Serveur-NY à Switch-NY ; 0.007 de Switch-NY à R-NY ; 0.008 de R-NY à R-MQ ; 0.009 de R-MQ à Switch-MQ ; 0.010 de Switch-MQ à PC-MQ."><figcaption>② L'Event List à la fin&nbsp;: le <b>RETOUR</b>, de 0.005 à 0.010. L'aller, c'est à toi de le remettre dans l'ordre (question 1).</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
   </div>
   <p class="capture-pt-credit">Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
 
@@ -3891,7 +3900,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <h2>✍️ Explique comme au brevet — sans propositions (~10 min)</h2>
   <p class="pastille-maison" style="display:inline-block;margin:.2rem 0 .5rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
   <div class="ecrit-brevet" id="ecritPont">
-  <p>Document imaginé pour l'exercice&nbsp;: depuis le CDI du collège (le centre de documentation et d'information), un poste interroge le serveur de la médiathèque (172.16.4.20). Réponds en phrases complètes, ici ou sur une feuille de brouillon.<br>Personne ne corrige ces réponses à ta place&nbsp;: tu les compares à la correction, puis tu coches ta grille.</p>
+  <p>Document imaginé pour l’exercice (la réponse part ici avec un TTL de 128 et emprunte le même trajet au retour)&nbsp;: depuis le CDI du collège (le centre de documentation et d'information), un poste interroge le serveur de la médiathèque (172.16.4.20). Réponds en phrases complètes, ici ou sur une feuille de brouillon.<br>Personne ne corrige ces réponses à ta place&nbsp;: tu les compares à la correction, puis tu coches ta grille.</p>
   <pre class="transcription" aria-label="Transcription imaginée : un ping puis un tracert vers le serveur 172.16.4.20">C:\&gt; ping 172.16.4.20
 Request timed out.
 Reply from 172.16.4.20: TTL=125
@@ -3924,7 +3933,7 @@ Trace complete.</pre>
     <summary>🪜 Version étayée — des phrases à compléter</summary>
     <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence.</p>
     <ul>
-      <li>Après un seul échec, le serveur a donné ____ réponses&nbsp;: le chemin ____.</li>
+      <li>Après les échecs du premier essai, le serveur a donné ____ réponses&nbsp;: le chemin ____.</li>
       <li>Au premier voyage, chaque maillon doit d'abord ____.</li>
       <li>Avant de conclure à une panne, un technicien ____.</li>
     </ul>
@@ -3939,27 +3948,27 @@ Trace complete.</pre>
     <ul>
       <li>Les lignes 1 et 2 répondent encore&nbsp;: 192.168.1.1 et ____.</li>
       <li>À partir de la ligne ____, le tracert n'affiche plus que ____.</li>
-      <li>La panne est donc après ____&nbsp;: sur ____ ou sur le câble qui y mène.</li>
+      <li>Le dernier saut qui répond est ____. Dans le scénario, la panne annoncée touche ____.</li>
     </ul>
   </details>
   </div>
-  <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Le TTL (<i>Time To Live</i>) est un compteur, pas un temps&nbsp;: il part de 128 et chaque routeur lui retire 1.<br>Le tracert numérote les routeurs dans l'ordre du voyage, et sa dernière ligne est la destination.</p></details>
+  <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>Le TTL (<i>Time To Live</i>) est un compteur, pas un temps&nbsp;: ici la réponse part de 128 et chaque routeur lui retire 1.<br>Le tracert numérote les routeurs dans l'ordre du voyage, et sa dernière ligne est la destination.</p></details>
   <details class="aide"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule 128 − 125, puis compte les lignes du tracert sans la dernière.<br>2. Rappelle-toi l'activité 4&nbsp;: que font les premiers pings d'un tout premier voyage&nbsp;?<br>3. Refais le tracert ligne par ligne&nbsp;: quel est le dernier routeur qui peut encore répondre&nbsp;?</p></details>
   <details class="correction"><summary>✅ Correction des 3 explications</summary>
     <p><b>1.</b> La réponse a traversé <b>3 routeurs</b>&nbsp;: le TTL part de 128, et 128 − 125 = 3.<br>Le tracert le confirme&nbsp;: trois routeurs (192.168.1.1, 10.0.5.1, 10.0.7.2), puis le serveur 172.16.4.20 sur la quatrième ligne.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le TTL est passé de 128 à 125&nbsp;: la réponse a franchi 3 routeurs, comme le montrent les trois premières lignes du tracert.&nbsp;»<br>⚠ «&nbsp;125 millisecondes&nbsp;»&nbsp;: le TTL n'est pas un temps.<br>⚠ «&nbsp;4 routeurs&nbsp;»&nbsp;: la dernière ligne du tracert est le serveur lui-même.</p>
-    <p><b>2.</b> Ce n'est pas une panne. Au premier voyage, chaque maillon doit d'abord découvrir l'adresse physique du suivant&nbsp;: le premier ping expire pendant ce temps.<br>Les trois réponses suivantes prouvent que le chemin fonctionne. Avant de conclure à une panne, on relance le ping.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le premier échec vient de la découverte du chemin&nbsp;; les trois réponses suivantes montrent que le serveur répond.&nbsp;»<br>⚠ Conclure «&nbsp;panne&nbsp;» sur un seul échec, sans relancer.</p>
+    <p><b>2.</b> Le premier essai donne deux réponses sur quatre ; le deuxième, quatre sur quatre. Le chemin fonctionne lors du deuxième essai. La découverte des adresses de liaison est une explication possible à vérifier en simulation ; un délai d’attente seul ne prouve pas une panne.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le premier échec vient de la découverte du chemin&nbsp;; les trois réponses suivantes montrent que le serveur répond.&nbsp;»<br>⚠ Conclure «&nbsp;panne&nbsp;» sur un seul échec, sans relancer.</p>
     <p><b>3.</b> Le tracert afficherait&nbsp;:</p>
     <pre class="transcription">  1   1 ms   192.168.1.1
   2   3 ms   10.0.5.1
   3   *   Request timed out.
   4   *   Request timed out.
   …</pre>
-    <p>Les deux premiers routeurs répondent encore&nbsp;; à partir de la ligne 3, plus rien ne revient.<br>La panne est donc après 10.0.5.1&nbsp;: sur le routeur 10.0.7.2, ou sur le câble qui y mène.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le tracert s'arrête après 10.0.5.1&nbsp;: la panne se trouve au-delà, sur le routeur 10.0.7.2 ou sur le lien qui y mène.&nbsp;»<br>⚠ «&nbsp;Le ping suffit&nbsp;»&nbsp;: il dirait seulement que le serveur ne répond plus, pas où le chemin est coupé.</p>
+    <p>Les deux premiers routeurs répondent encore&nbsp;; à partir de la ligne 3, plus rien ne revient.<br>La panne de 10.0.7.2 est donnée par l’énoncé. Sans cette information, la trace invite à chercher après le dernier saut qui répond, mais ne permet pas de désigner l’appareil ou le câble défaillant.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le tracert s'arrête après 10.0.5.1&nbsp;: la panne se trouve au-delà, sur le routeur 10.0.7.2 ou sur le lien qui y mène.&nbsp;»<br>⚠ «&nbsp;Le ping suffit&nbsp;»&nbsp;: il dirait seulement que le serveur ne répond plus, pas où le chemin est coupé.</p>
   </details>
   <fieldset class="grille-ecrit">
     <legend>Ma grille, après avoir lu la correction</legend>
     <label><input type="checkbox" id="ecritPontg1"> Je lis le TTL comme un compteur de routeurs, pas comme un temps.</label>
-    <label><input type="checkbox" id="ecritPontg2"> Je relie deux preuves&nbsp;: le TTL et le tracert racontent le même chemin.</label>
+    <label><input type="checkbox" id="ecritPontg2"> Je relie deux preuves&nbsp;: le TTL de Reply renseigne sur le retour ; le tracert, sur l’aller. Dans notre modèle, les deux chemins coïncident.</label>
     <label><input type="checkbox" id="ecritPontg3"> Je localise une panne avec l'outil qui montre le chemin.</label>
   </fieldset>
   <p class="etat-ecrit" role="status"></p>
@@ -4033,14 +4042,10 @@ Trace complete.</pre>
 <section class="card">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
-  <p>🌍 <b>Défi tracert réel&nbsp;:</b> avec l'accord d'un adulte, lancer <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">tracert</span>
-  vers un site d'un autre continent&nbsp;: compter les sauts réels, repérer le moment où les temps « sautent » (souvent le câble
-  sous-marin&nbsp;!) — comparer avec nos 3 sauts.</p>
-  <details class="correction"><summary>✅ Corrigé du défi tracert réel</summary>
-    <p><b>Ce que tu dois trouver&nbsp;:</b> bien plus de 3 sauts, souvent entre 10 et 25. <br>Notre maquette n'a que deux routeurs&nbsp;; Internet en enchaîne des dizaines.</p>
-    <p><b>Le moment où les temps sautent&nbsp;:</b> d'une ligne à la suivante, le temps passe d'un coup de quelques dizaines de millisecondes à plus de cent. <br>Entre ces deux routeurs, il y a un océan&nbsp;: le message a pris un câble sous-marin.</p>
-    <p><b>Ce qui ne change pas&nbsp;:</b> chaque ligne est un routeur. <br>Il lit l'adresse de destination, consulte sa table de routage et passe le message au suivant. <br>C'est exactement ce que font R-MQ et R-NY.</p>
-    <p><b>Le piège&nbsp;:</b> une ligne «&nbsp;* * *&nbsp;» ne veut pas dire «&nbsp;en panne&nbsp;». <br>Ce routeur ne répond pas aux mesures, mais il transmet le message.</p>
+  <details class="aide" id="preuve-saut-muet">
+    <summary>🌍 Micro-défi — Un saut se tait : le message est-il bloqué ?</summary>
+    <p>Trace fictive, sans connexion : <b>1 · la passerelle répond</b> ; <b>2 · * * *</b> ; <b>3 · le serveur répond</b>. Le serveur a-t-il été atteint ? Cite la ligne qui le prouve.</p>
+    <details class="correction"><summary>Vérifier mon raisonnement</summary><p>Le serveur répond à l’étape 3 : il a été atteint pendant ce test. Les étoiles indiquent seulement qu’on n’a pas reçu de réponse aux sondes du saut 2. Elles n’identifient ni l’équipement ni la cause.</p></details>
   </details>
   <p>🛃 <b>Défi troisième quartier&nbsp;:</b> dans TON fichier .pkt, ajouter un TROISIÈME réseau (192.168.40.0) avec son routeur&nbsp;:
   combien de lignes de table faut-il maintenant ÉCRIRE en tout&nbsp;? Et pour 10 réseaux&nbsp;? La courbe explose — c'est la

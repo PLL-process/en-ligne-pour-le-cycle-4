@@ -1538,7 +1538,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr></dt>
   <dd>Adresse IP = identifiant unique d&#x27;un équipement sur le réseau, indispensable à la livraison des paquets.</dd>
   <dt>Contenu de l&#x27;en-tête</dt>
-  <dd>En-tête d&#x27;un paquet = IP destination + IP source + numéro d&#x27;ordre (l&#x27;enveloppe du paquet).</dd>
+  <dd>L’en-tête IP contient notamment les adresses source et destination ; le numéro d’ordre appartient à notre modèle pédagogique.</dd>
   <dt>Découpage en paquets</dt>
   <dd>Sur Internet, tout message est découpé en paquets numérotés qui voyagent indépendamment.</dd>
   <dt>Définition d&#x27;Internet</dt>
@@ -1546,7 +1546,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <dt>Ordre de grandeur du temps</dt>
   <dd>Transit d&#x27;un paquet transatlantique : quelques dizaines de millisecondes (vitesse de la lumière dans la fibre). Le temps d&#x27;un aller-retour s&#x27;appelle la latence.</dd>
   <dt>Perte d&#x27;un paquet</dt>
-  <dd>Un paquet perdu est détecté par son numéro et redemandé individuellement.</dd>
+  <dd>Un transfert fiable peut détecter les données manquantes et les faire retransmettre ; IP seul ne les redemande pas.</dd>
   <dt>Pourquoi des routes différentes</dt>
   <dd>Les routeurs choisissent la meilleure route paquet par paquet, selon l&#x27;état du réseau.</dd>
   <dt>Réassemblage</dt>

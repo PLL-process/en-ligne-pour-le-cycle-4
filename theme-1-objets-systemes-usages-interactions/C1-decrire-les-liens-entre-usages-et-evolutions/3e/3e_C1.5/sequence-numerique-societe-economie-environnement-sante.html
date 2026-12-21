@@ -5120,14 +5120,14 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
     <button type="button" id="copy-code" class="copy-btn">Copier le code</button>
     <div class="code-block" aria-label="Exemple de code Python">
       <code id="code-python">
-<span class="tok-cmt"># Vérifie si l’URL est sécurisée</span>
+<span class="tok-cmt"># Repère le préfixe écrit ; le programme ne se connecte pas.</span>
 <span class="tok-id">url</span> <span class="tok-op">=</span> <span class="tok-str">"http://example.com"</span>  <span class="tok-cmt"># modifie cette variable pour tester</span>
 
 <span class="tok-cmt"># À FAIRE : teste si l’URL commence par "https://"</span>
 <span class="tok-kw">if</span> <span class="tok-id">url</span>.<span class="tok-fn">startswith</span>(<span class="tok-str">"https://"</span>)<span class="tok-pun">:</span>
     <span class="tok-fn">print</span>(<span class="tok-str">"Échange chiffré (le contenu est protégé, pas le destinataire)"</span>)
 <span class="tok-kw">else</span><span class="tok-pun">:</span>
-    <span class="tok-fn">print</span>(<span class="tok-str">"Connexion non sécurisée : attention !"</span>)
+    <span class="tok-fn">print</span>(<span class="tok-str">"Préfixe HTTPS non détecté"</span>)
       </code>
     </div>
 
@@ -5173,7 +5173,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
 <textarea aria-labelledby="q_auto_44" id="auto_44" placeholder="Que s’affiche-t-il ? Explique."></textarea>
 <button class="bouton-correction" onclick="toggleAnswer('corr_d2')">Voir la correction</button>
 <div class="answer" id="corr_d2">
-  Avec <code>https://…</code> → « Connexion sécurisée ». Avec <code>http://…</code> → « Connexion non sécurisée : attention ! ». 
+  Avec <code>https://…</code> → « Préfixe HTTPS détecté ». Avec <code>http://…</code> → « Préfixe HTTPS non détecté ». 
   <code>startswith("https://")</code> renvoie <code>True</code> ou <code>False</code>.
 </div>
 
@@ -5191,7 +5191,7 @@ Crée une variable appelée <code>domaine</code> qui contient les <strong>10 pre
 Utilise la technique du <strong>slice</strong> (tranchage) pour cela, puis affiche le contenu de <code>domaine</code>.</p>
 
 📦 <strong>Exemple concret 1 :</strong><br>
-Si <code>url = "https://www.google.com"</code>, alors<br>
+Si <code>url = "https://www.college.example"</code>, alors<br>
 <code>domaine = url.slice(0, 10)</code> donnera <code>"https://ww"</code><br><br>
 
 📦 <strong>Exemple concret 2 :</strong><br>
@@ -5204,7 +5204,7 @@ Si <code>url = "https://openclassrooms.com"</code>, alors<br>
 <p id="exemple2"></p>
 
 <script>
-  const url1 = "https://www.google.com";
+  const url1 = "https://www.college.example";
   const domaine1 = url1.slice(0, 10);
   document.getElementById("exemple1").innerText = `Exemple 1 → Domaine extrait : ${domaine1}`;
 
@@ -5228,8 +5228,8 @@ Si <code>url = "https://openclassrooms.com"</code>, alors<br>
   Cela donne les 10 premiers caractères.<br><br>
 
   📦 <strong>Exemple concret :</strong><br>
-  Si <code>url = "https://www.google.com"</code>, alors<br>
-  <code>domaine = url[:10]</code> donnera <code>"https://www"</code><br><br>
+  Si <code>url = "https://www.college.example"</code>, alors<br>
+  <code>domaine = url[:10]</code> donnera <code>"https://ww"</code><br><br>
 
   🧠 <strong>Astuce pour retenir :</strong><br>
   Imagine que la chaîne est une boîte de lettres. Le slice te permet de dire : "Je veux les 10 premières lettres de la boîte."<br>
@@ -5312,7 +5312,7 @@ Dans cet exercice, tu dois écrire une fonction appelée <code>est_securisee(u)<
   ✅ <strong>Correction complète avec affichage :</strong><br><br>
 
   <pre style="background-color:#1e1e1e; color:#d4d4d4; padding:15px; border-radius:8px; font-family:'Courier New', monospace;" data-code-colore="python">
-# Vérifie si l'URL est sécurisée
+# Repère le préfixe écrit ; le programme ne se connecte pas.
 url = "http://example.com"  # modifie cette variable pour tester
 
 # Définition de la fonction
@@ -5321,15 +5321,15 @@ def est_securisee(u):
 
 # Appel de la fonction
 if est_securisee(url):
-    print("Connexion sécurisée")
+    print("Préfixe HTTPS détecté")
 else:
-    print("Connexion non sécurisée : attention !")
+    print("Préfixe HTTPS non détecté")
   </pre>
 
   🔍 <strong>Explication :</strong><br>
   - La fonction <code>est_securisee(u)</code> utilise <code>startswith("https://")</code> pour vérifier si l’URL commence par le protocole sécurisé.<br>
   - Elle renvoie <code>True</code> ou <code>False</code> selon le cas.<br>
-  - Le test <code>if est_securisee(url)</code> permet d’afficher un message adapté selon que l’URL est sécurisée ou non.<br>
+  - Le test <code>if est_securisee(url)</code> permet d’afficher un message adapté selon que la chaîne commence ou non par https://. Aucune connexion n’est ouverte.<br>
   - Ce programme est utile pour sensibiliser à la sécurité sur le web.
   
 <h4>D9-bis — Vérification HTTPS insensible à la casse</h4>
@@ -5345,9 +5345,9 @@ else:
 
 <span class="tok-cmt"># Test du préfixe sécurisé</span>
 <span class="tok-kw">if</span> <span class="tok-id">url_min</span>.<span class="tok-fn">startswith</span>(<span class="tok-str">"https://"</span>)<span class="tok-pun">:</span>      <span class="tok-cmt"># True si l'URL commence par https://</span>
-    <span class="tok-fn">print</span>(<span class="tok-str">"✅ L'URL est sécurisée."</span>)     <span class="tok-cmt"># message positif</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">"Préfixe HTTPS détecté"</span>)     <span class="tok-cmt"># message positif</span>
 <span class="tok-kw">else</span><span class="tok-pun">:</span>                                       <span class="tok-cmt"># sinon</span>
-    <span class="tok-fn">print</span>(<span class="tok-str">"⚠️ L'URL n'est pas sécurisée. Utilisez HTTPS."</span>)  <span class="tok-cmt"># message d'alerte</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">"Préfixe HTTPS non détecté"</span>)  <span class="tok-cmt"># message d'alerte</span>
 </code></div>
 
 <button class="bouton-correction" onclick="toggleAnswer('corr_d9b')">Voir la correction</button>
@@ -5368,7 +5368,7 @@ else:
 <ul>
   <li>Créer une liste d’URL</li>
   <li>Parcourir cette liste avec une boucle <code>for</code></li>
-  <li>Afficher pour chaque URL : <code>"OK"</code> si elle est sécurisée, ou <code>"Non sécurisée"</code> sinon</li>
+  <li>Indiquer pour chaque chaîne « Préfixe HTTPS détecté » ou « Préfixe HTTPS non détecté »</li>
 </ul>
 
 🧠 <strong>Rappel :</strong>
@@ -5392,19 +5392,19 @@ def est_securisee(u):
 
 # Liste d'URLs à tester
 urls = [
-    "https://www.google.com",
-    "http://www.exemple.com",
-    "https://monsite.org",
-    "ftp://serveur.local",
-    "http://insecure.net"
+    "https://www.college.example",
+    "http://bulletin.example",
+    "https://message.example",
+    "ftp://archives.example",
+    "http://journal.example"
 ]
 
 # Boucle de test
 for u in urls:
     if est_securisee(u):
-        print(u, "➡️ OK ✅")
+        print(u, "Préfixe HTTPS détecté")
     else:
-        print(u, "➡️ Non sécurisée ⚠️")
+        print(u, "Préfixe HTTPS non détecté")
   </pre>
 
   🔍 <strong>Explication détaillée :</strong><br>
@@ -5412,8 +5412,8 @@ for u in urls:
     <li><code>urls</code> est une liste contenant plusieurs adresses web.</li>
     <li>La boucle <code>for u in urls</code> permet de parcourir chaque URL une par une.</li>
     <li>Pour chaque <code>u</code>, on appelle la fonction <code>est_securisee(u)</code> qui renvoie <code>True</code> ou <code>False</code>.</li>
-    <li>Si l’URL commence par <code>https://</code>, on affiche « OK » avec un ✅ ; sinon, on affiche « Non sécurisée » avec un ⚠️.</li>
-    <li>Ce programme est utile pour filtrer ou alerter sur les connexions non sécurisées dans une liste de sites.</li>
+    <li>Si l’URL commence par <code>https://</code>, on affiche « Préfixe HTTPS détecté » ; sinon, « Préfixe HTTPS non détecté ».</li>
+    <li>Ce programme classe des chaînes. Il ne vérifie ni la connexion ni la fiabilité du site.</li>
   </ul>
 
   💡 <strong>Astuce pédagogique :</strong>  
@@ -5452,7 +5452,7 @@ def verifie(u):
     if u.startswith("https://"):
         print(u, "➡️ Connexion sécurisée ✅")
     elif u.startswith("http://"):
-        print(u, "➡️ Connexion non sécurisée ⚠️")
+        print(u, "Préfixe HTTP détecté")
     else:
         print(u, "➡️ Format d’URL inattendu ❓")
 
@@ -5464,9 +5464,9 @@ print("\n🔁 Test avec une liste d’URLs :\n")
 
 # Liste d'exemples
 urls = [
-    "https://www.google.com",
+    "https://www.college.example",
     "http://site-insecure.net",
-    "ftp://serveur.local",
+    "ftp://archives.example",
     "https://monblog.fr",
     "file://localhost"
 ]
@@ -5495,7 +5495,7 @@ for u in urls:
 <span class="tok-id">u</span> <span class="tok-op">=</span> <span class="tok-id">url</span>.<span class="tok-fn">lower</span>()                                 <span class="tok-cmt"># normalisation casse</span>
 
 <span class="tok-kw">if</span> <span class="tok-id">u</span>.<span class="tok-fn">startswith</span>(<span class="tok-str">"https://"</span>)<span class="tok-pun">:</span>                 <span class="tok-cmt"># schéma sécurisé</span>
-    <span class="tok-fn">print</span>(<span class="tok-str">"✅ L'URL est sécurisée."</span>)            <span class="tok-cmt"># OK</span>
+    <span class="tok-fn">print</span>(<span class="tok-str">"Préfixe HTTPS détecté"</span>)            <span class="tok-cmt"># OK</span>
 <span class="tok-kw">elif</span> <span class="tok-id">u</span>.<span class="tok-fn">startswith</span>(<span class="tok-str">"http://"</span>)<span class="tok-pun">:</span>               <span class="tok-cmt"># schéma non sécurisé</span>
     <span class="tok-fn">print</span>(<span class="tok-str">"⚠️ L'URL n'est pas sécurisée. Passez en HTTPS."</span>)  <span class="tok-cmt"># alerte</span>
 <span class="tok-kw">else</span><span class="tok-pun">:</span>                                              <span class="tok-cmt"># aucun schéma fourni</span>

@@ -2502,7 +2502,7 @@ body.ms details.epingle{display:none!important}
     <br>Repérer un message perdu grâce à son numéro.
     <br>Proposer un protocole de test.</li>
     <li><b>✅ Comment réussir</b>
-    <br>Le réseau ne prévient pas quand un message se perd&nbsp;: numérote-les.
+    <br>Le réseau ne signale pas toujours une perte&nbsp;: numéroter les messages aide à repérer un trou lorsqu’un numéro ultérieur arrive.
     <br>«&nbsp;Ne rien faire&nbsp;» n'est pas prudent&nbsp;: une panne qui éteint l'alarme est dangereuse.
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
@@ -2835,6 +2835,19 @@ body.ms details.epingle{display:none!important}
       c'est un comportement subi.</p>
     </div></details>
   </div>
+<style>
+.preuve-reseau{margin:.75rem 0;border:1px solid #6e9ebd;border-radius:.8rem;background:#112940;color:#f1f8ff;padding:.75rem;line-height:1.55}
+.preuve-reseau summary{min-height:44px;font-weight:750;cursor:pointer}
+.preuve-reseau ol{padding-inline-start:1.4rem}
+.preuve-reseau li{padding:.32rem 0}
+@media print{.preuve-reseau{background:white;color:black;border-color:#444}}
+</style>
+  <details class="preuve-reseau" id="messages-pas-a-pas">
+    <summary>🧪 Micro-défi hors ligne : Trois messages reçus, combien de mesures ?</summary>
+    <p>Prédis ce que la station réceptrice doit enregistrer. Lis ensuite la file d’arrivée puis explique le trou et le doublon.</p>
+    <ol><li>La station reçoit le message <b>417</b>.</li><li>Elle reçoit une deuxième copie du <b>417</b>.</li><li>Elle reçoit <b>419</b>. Pour cet exemple, les numéros se suivent normalement.</li></ol>
+    <details class="correction"><summary>Comparer mon raisonnement</summary><p>Le journal conserve 417 une seule fois et 419. Le numéro 418 n’a pas encore été reçu ; il peut être perdu ou en retard. Sans nouveau message, un délai de surveillance aide à signaler le silence, pas à identifier sa cause.</p></details>
+  </details>
 </section>
 
 <section class="card" id="rp-act1">
