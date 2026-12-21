@@ -100,7 +100,7 @@ input[type=text],input[type=number],textarea{
 .table tr:nth-child(even){background:rgba(255,255,255,.03)}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-pre,code{font-family:Consolas,ui-monospace,Menlo,monospace}
+pre,code{font-family:ui-monospace,Consolas,Menlo,monospace}
 pre.code, pre.code-correction{background:#0c1224;border:1px solid var(--outline); border-radius:12px; padding:12px; overflow:auto}
 .kw{color:#7dd3fc;font-weight:700}.fn{color:#60a5fa}.num{color:#fda4af}.str{color:#fbbf24}.com{color:#86efac}
 .qnum{display:inline-block;min-width:28px;padding:2px 8px;border-radius:999px;background:#0b2842;color:#9ad3ff;font-weight:900;margin-right:6px}
@@ -1593,9 +1593,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .seance-fin a{color:#8de4ff}
 .seance-titre{scroll-margin-top:12px}
 .seance-note{margin:0 0 6px;padding:0 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
-.consigne{margin:.35rem 0 .7rem;line-height:1.75;font-size:14.5px;color:var(--ink)}
+.consigne{margin:.35rem 0 .7rem;line-height:1.75;font-size:1rem;color:var(--ink)}
 .attendu{margin:.5rem 0;padding:.55rem .8rem;border-radius:10px;background:#0c1224;border:1px dashed rgba(255,255,255,.3);line-height:1.6;font-size:14px}
-.ecran-robot{display:inline-block;min-width:110px;margin:.3rem 0 0;padding:8px 12px;border-radius:8px;background:#04140c;border:2px solid #2f6b4a;color:#9dffc4;font-family:Consolas,ui-monospace,Menlo,monospace;line-height:1.5;white-space:pre}
+.ecran-robot{display:inline-block;min-width:110px;margin:.3rem 0 0;padding:8px 12px;border-radius:8px;background:#04140c;border:2px solid #2f6b4a;color:#9dffc4;font-family:ui-monospace,Consolas,Menlo,monospace;line-height:1.5;white-space:pre}
 .cdc{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:13.5px}
 .cdc th,.cdc td{border:1px solid var(--outline);padding:7px 9px;text-align:left;vertical-align:top}
 .cdc th{background:#0d2238;color:#8de4ff}
@@ -1606,7 +1606,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 .gestes-outil .pourquoi{margin:.2rem 0 .8rem;color:var(--muted);font-size:13.5px}
 .securite{margin:.8rem 0 0;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--orange);background:rgba(245,158,11,.08);line-height:1.7}
 /* les étiquettes : un bouton, donc le clavier et le lecteur d'écran ; au doigt, on la fait glisser */
-button.token{font:inherit;font-family:Consolas,ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--ink);text-align:left;min-height:44px;touch-action:none;-webkit-user-select:none;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+button.token{font:inherit;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px;color:var(--ink);text-align:left;min-height:44px;touch-action:none;-webkit-user-select:none;max-width:100%;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .bank{min-height:64px}
 button.token:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button.token.pris{outline:3px solid var(--gold);background:#27325c}
@@ -1620,7 +1620,7 @@ button.token.en-vol{opacity:.35}
 .program:not(:empty) + .zone-vide,.program .token ~ .zone-vide{display:none}
 .geste-etiquettes{margin:.2rem 0 .6rem;font-size:13px;color:var(--muted);line-height:1.6}
 /* A7 : le programme et ses dix trous */
-.a7-code{margin:0;padding:10px;border-radius:12px;background:#0c1224;border:1px solid var(--outline);font-family:Consolas,ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.a7-code{margin:0;padding:10px;border-radius:12px;background:#0c1224;border:1px solid var(--outline);font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .a7-ligne{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:30px;white-space:pre-wrap;padding-left:calc(var(--retrait,0) * 4ch)}
 @media (max-width:760px){.a7-ligne{padding-left:calc(var(--retrait,0) * 2.5ch)}.trou{min-width:120px}}
 .a7-ligne .com{color:#8aa6d8;font-style:italic;font-family:Verdana,Segoe UI,sans-serif;font-size:12px;white-space:normal}
@@ -1660,7 +1660,7 @@ details.correction pre,details.aide pre{background:#0a1020;border:1px solid var(
 .sim h4{margin:0 0 .3rem;color:#9dffc4}
 .sim-journal{margin:.3rem 0;padding:0;list-style:none;font-size:13.5px;line-height:1.7}
 .sim-journal li{display:flex;gap:8px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.06);padding:2px 0}
-.sim-journal .t{flex:0 0 58px;color:#8fb8a4;font-family:Consolas,ui-monospace,Menlo,monospace;font-size:12px;text-align:right}
+.sim-journal .t{flex:0 0 58px;color:#8fb8a4;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;text-align:right}
 .sim-pastille{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.55);vertical-align:-2px;margin-left:6px}
 .sim-bilan{margin:.4rem 0 0;line-height:1.7;font-size:13.5px}
 .sim-erreur{margin:.3rem 0;padding:.5rem .7rem;border-radius:8px;border:1px solid rgba(239,68,68,.7);background:rgba(239,68,68,.08);line-height:1.6}
@@ -1677,12 +1677,12 @@ details.autre-chemin ol{margin:.4rem 0;padding-left:1.4rem;line-height:1.75}
 #vsBonus{margin:.7rem 0}
 /* B1 à B20 : ce qu'il faut savoir, le programme à une ligne manquante, ce qu'il doit afficher */
 .savoir{margin:.5rem 0;padding:.5rem .8rem;border-left:4px solid var(--violet);border-radius:0 10px 10px 0;background:rgba(167,139,250,.08)}
-.savoir p{margin:.2rem 0;line-height:1.75;font-size:14.5px}
+.savoir p{margin:.2rem 0;line-height:1.75;font-size:1rem}
 .savoir-dit{color:var(--muted)}
 .ligne-doc{margin:.6rem 0;padding:.55rem .8rem;border:1px solid var(--outline);border-radius:12px;background:rgba(255,255,255,.03)}
 .savoir pre.code,.ligne-doc pre.code{margin:.35rem 0 .5rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .ligne-titre{margin:.25rem 0;font-weight:700;color:#bfe6ff;font-size:13.5px;line-height:1.6}
-.console-lue{margin:.3rem 0;padding:8px 12px;border-radius:8px;background:#04140c;border:1px solid #2f6b4a;color:#9dffc4;font-family:Consolas,ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.console-lue{margin:.3rem 0;padding:8px 12px;border-radius:8px;background:#04140c;border:1px solid #2f6b4a;color:#9dffc4;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .ligne-essais{margin:.3rem 0;padding-left:1.4rem;line-height:1.75;font-size:14px}
 .ligne-faut-robot{margin:.3rem 0;line-height:1.75;font-size:14px}
 .ligne-note{margin:.4rem 0 .1rem;line-height:1.7;font-size:13.5px;color:var(--muted)}
@@ -1691,10 +1691,10 @@ details.autre-chemin ol{margin:.4rem 0;padding-left:1.4rem;line-height:1.75}
 .retour .sim{margin:.4rem 0}
 .retour .console-lue,.ligne-doc .console-lue{max-width:560px}
 /* les 20 lignes à écrire et les exercices */
-.q-ligne{font-family:Consolas,ui-monospace,Menlo,monospace}
+.q-ligne{font-family:ui-monospace,Consolas,Menlo,monospace}
 fieldset.choix{border:1px solid var(--outline);border-radius:12px;margin:.5rem 0;padding:.5rem .8rem}
 fieldset.choix legend{padding:0 6px;color:var(--ink);font-weight:700;line-height:1.6}
-fieldset.choix label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;color:var(--ink);font-family:Consolas,ui-monospace,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
+fieldset.choix label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;color:var(--ink);font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px;overflow-wrap:anywhere}
 fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 .exo-champs{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
 .exo-champs > div{flex:1 1 150px;max-width:220px}
@@ -2216,6 +2216,9 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
 </script>
 <!-- infobulle-competences v1 : fin -->
 
+<style id="design-d5">/* audit design du 21/12/2026, chantier D5 — consignes à 14,5 px passées à 16 px ; une seule famille à chasse fixe (ui-monospace en tête partout) ; les boutons héritent de la police de la page */
+@media screen{button,input,select,textarea{font-family:inherit}}
+</style>
 <!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
 <style>
 /* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
