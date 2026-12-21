@@ -47110,3 +47110,5 @@ Recoupement des six séquences Packet Tracer après #1439, avec les deux bancs C
 - **C7.8 jardin et deux stations** : l’heure du message émis est celle de la mesure simulée. La date de l’exemple de structure reste fixe ; au rétablissement du lien, les états liés au même événement ont la même heure. Vider le journal n’efface pas l’horloge, la file ni la validation du banc.
 
 Preuves : 84 contrôles sur sept pages et 22 sur les deux nouvelles prises de SOS serre à 390/1280 px dans Chromium, y compris refus d’un faux détour et de deux essais vers des destinations différentes, restauration, confirmations au clavier et tactile émulé. Générateur de latence vérifié. L’animation de SOS serre a été produite à partir de sa fiche et de son dessin ; seules les prises 7 et 8 sont refaites. Pas de simulation sur le réseau du collège.
+
+- **Station 3e, transfert bouée** : alignement du deuxième exemple sur la limite déjà indiquée dans la correction principale. On récupère les mesures déjà enregistrées si le support fonctionne ; aucune promesse de perte nulle. Contrôles HTML inchangés.
