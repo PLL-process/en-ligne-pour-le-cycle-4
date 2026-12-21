@@ -1490,7 +1490,75 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- infobulle-competences v1 : fin -->
 <style>@media (pointer:coarse){input,textarea,select{font-size:16px!important}}</style>
-</head>
+
+<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
+<style>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
+.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
+  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
+  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
+.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
+.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
+.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
+.voix-lent{background:transparent;font-size:.85em}
+.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
+.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media print{.voix-consigne,.voix-lent{display:none!important}}
+</style>
+<script>
+/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
+   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
+   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
+(function () {
+  "use strict";
+  var D = document, courant = null, lent = false, annonce = null;
+  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
+  function dire(t) {
+    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
+    annonce.textContent = t;
+  }
+  function etat(b, joue) {
+    b.setAttribute("aria-pressed", joue ? "true" : "false");
+    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
+  }
+  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
+  function jouer(b) {
+    if (courant && courant.b === b) {
+      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
+      else { courant.a.pause(); etat(b, false); dire("Pause"); }
+      return;
+    }
+    arreter();
+    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
+    var repli = !opus;
+    a.src = base + (opus ? ".ogg" : ".mp3");
+    a.playbackRate = lent ? 0.85 : 1;
+    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
+    a.addEventListener("error", function () {
+      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
+      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
+    });
+    courant = { a: a, b: b };
+    etat(b, true); dire("Lecture de la consigne");
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function majLent() {
+    var t = D.querySelectorAll(".voix-lent");
+    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
+    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
+  }
+  D.addEventListener("click", function (e) {
+    var c = e.target && e.target.closest ? e.target : null;
+    if (!c) return;
+    var b = c.closest(".voix-consigne");
+    if (b) { e.preventDefault(); jouer(b); return; }
+    var l = c.closest(".voix-lent");
+    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
+  });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
+})();
+</script>
+<!-- voix-consignes : fin --></head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
   <a href="../../../../index.html">&#8962; Accueil</a>
@@ -1504,9 +1572,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 5e</span> <span title="Programme 2024 — 5e_C1.2 : Comparer des principes techniques pour une même fonction technique." class="badge code">5e_C1.2</span></div>
 <section class="card"><h2>Contexte</h2><p>À Shenzhen 深圳 — <em>Shēnzhèn</em>, une équipe pédagogique fictive étudie trois solutions de freinage pour une flotte de vélos partagés. Les valeurs ci-dessous sont <strong>entièrement simulées</strong> pour l’apprentissage. Elles ne décrivent aucune flotte réelle.</p><p>Après l’analyse, tu vérifieras ce qui devrait être conservé ou modifié pour des vélos utilisés à Sainte-Luce, notamment sous la pluie et dans un air salin.</p></section>
 <section class="card crcn"><details><summary>📌 Pour le professeur&nbsp;: la compétence numérique travaillée (CRCN 1.3 Traiter des données, niveau 2)</summary><ul><li><strong>Compétence exacte :</strong> CRCN 1.3 — Traiter des données.</li><li><strong>Niveau visé :</strong> niveau 2.</li><li><strong>Repère pour enseigner, repris verbatim :</strong> « Insérer, saisir et trier des données dans un tableur pour les exploiter. »</li><li><strong>Action observable :</strong> ouvrir le CSV, l’enregistrer au format tableur, insérer une colonne, saisir des priorités, trier puis filtrer les données.</li><li><strong>Trace produite :</strong> fichier <code>comparatif_freinage_groupeXX.ods</code> ou <code>.xlsx</code>, accompagné d’un export PDF d’une page contenant le tableau final et la recommandation.</li></ul><p><strong>Attention :</strong> utiliser un ordinateur n’est pas une compétence. La compétence est démontrée par les transformations visibles apportées au jeu de données et par le fichier final conservé.</p></details></section>
-<section class="card"><h2>1. Récupérer et préparer les données</h2><p><a class="button" href="donnees_simulees_freinage_5e_C1.2.csv" download>Télécharger le CSV original</a></p><ol><li>Ouvre le fichier dans LibreOffice Calc ou Excel en choisissant le séparateur « point-virgule ».</li><li>Enregistre immédiatement une copie au format <code>.ods</code> ou <code>.xlsx</code>, sous le nom <code>comparatif_freinage_groupeXX</code> (XX&nbsp;: le numéro de ton groupe).</li><li>Insère après la dernière colonne une colonne intitulée <code>priorite_usage</code>.</li><li>Saisis pour chaque solution une priorité : <code>forte</code>, <code>moyenne</code> ou <code>faible</code>. Justifie ton classement dans une note ou une cellule voisine.</li></ol>
+<section class="card"><h2>1. Récupérer et préparer les données</h2><p><a class="button" href="donnees_simulees_freinage_5e_C1.2.csv" download>Télécharger le CSV original</a></p><button type="button" class="voix-consigne" data-voix="voix/c453d73569f" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button><ol class="consigne"><li>Ouvre le fichier dans LibreOffice Calc ou Excel en choisissant le séparateur « point-virgule ».</li><li>Enregistre immédiatement une copie au format <code>.ods</code> ou <code>.xlsx</code>, sous le nom <code>comparatif_freinage_groupeXX</code> (XX&nbsp;: le numéro de ton groupe).</li><li>Insère après la dernière colonne une colonne intitulée <code>priorite_usage</code>.</li><li>Saisis pour chaque solution une priorité : <code>forte</code>, <code>moyenne</code> ou <code>faible</code>. Justifie ton classement dans une note ou une cellule voisine.</li></ol>
 <details class="aide"><summary>💡 Aide</summary><p>Le fichier a 8 colonnes, de A à H. <br>La «&nbsp;colonne après la dernière&nbsp;» est donc la colonne I&nbsp;: écris <code>priorite_usage</code> dans la case I1, puis une priorité sur chaque ligne en dessous.</p><p>Pour choisir une priorité, demande-toi&nbsp;: à Sainte-Luce, sous la pluie et dans l'air salin, cette solution est-elle un bon choix&nbsp;?</p></details></section>
-<section class="card"><h2>2. Trier, filtrer et interpréter</h2><ol><li>Trie d’abord la colonne <code>distance_arret_pluie_m</code> du plus petit au plus grand.</li><li>En cas d’hésitation, compare ensuite <code>reparabilite_sur_5</code> et <code>resistance_corrosion_sur_5</code>.</li><li>Filtre le tableau pour ne garder que les solutions dont la résistance à la corrosion est au moins égale à 4.</li><li>Réalise une capture ou un export PDF du tableau filtré.</li></ol>
+<section class="card"><h2>2. Trier, filtrer et interpréter</h2><button type="button" class="voix-consigne" data-voix="voix/c554bfb5323" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><ol class="consigne"><li>Trie d’abord la colonne <code>distance_arret_pluie_m</code> du plus petit au plus grand.</li><li>En cas d’hésitation, compare ensuite <code>reparabilite_sur_5</code> et <code>resistance_corrosion_sur_5</code>.</li><li>Filtre le tableau pour ne garder que les solutions dont la résistance à la corrosion est au moins égale à 4.</li><li>Réalise une capture ou un export PDF du tableau filtré.</li></ol>
 <details class="aide"><summary>💡 Aide de niveau 1 — le piège du tri</summary><p>On trie les <b>lignes entières</b>, pas une colonne seule. <br>Si tu tries seulement la colonne des distances, chaque distance se retrouve en face d'un autre frein&nbsp;: le tableau devient faux.</p></details>
 <details class="aide"><summary>💡💡 Aide de niveau 2 — où cliquer</summary><p><b>Trier</b>&nbsp;: clique dans une case du tableau, puis <b>Données → Trier…</b> (Excel&nbsp;: <b>Données → Trier</b>). <br>Choisis la colonne <code>distance_arret_pluie_m</code> et l'ordre <b>croissant</b>.</p><p><b>Filtrer</b>&nbsp;: <b>Données → Plus de filtres → Filtre standard…</b> (Excel&nbsp;: <b>Données → Filtrer</b>, puis la flèche de la colonne). <br>Choisis la colonne <code>resistance_corrosion_sur_5</code>, la condition <b>&gt;=</b> et la valeur <b>4</b>.</p></details><div class="scroll"><table><thead><tr><th>Critère</th><th>Question d’interprétation</th><th>Unité ou échelle</th></tr></thead><tbody><tr><td>Distance sous la pluie</td><td>Quelle solution arrête le vélo sur la plus courte distance&nbsp;?</td><td>mètre&nbsp;; plus petit = meilleur</td></tr><tr><td>Réparabilité</td><td>Quelle solution paraît la plus facile à entretenir et réparer&nbsp;?</td><td>note sur 5&nbsp;; plus grand = meilleur</td></tr><tr><td>Corrosion</td><td>Quelle solution résiste le mieux à un environnement salin&nbsp;?</td><td>note sur 5&nbsp;; plus grand = meilleur</td></tr><tr><td>Coût d’entretien</td><td>Quel compromis est acceptable pour la collectivité&nbsp;?</td><td>euro par an&nbsp;; plus petit = moins coûteux</td></tr></tbody></table></div></section>
 <section class="card"><h2>Contrôler le résultat avant de recommander</h2>
@@ -1517,9 +1585,9 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <tr><th scope="row">Disque mécanique</th><td>6,4</td><td>4</td><td>34</td></tr>
 <tr><th scope="row">Tambour</th><td>6,9</td><td>5</td><td>27</td></tr>
 </tbody></table></div></details>
-<p><b>Contrôle de cohérence :</b> le disque (4/5) reste juste au seuil ; si tu gardes plutôt le tambour, ce n’est pas parce qu’il s’arrête plus court. Explique quel autre critère fait pencher ta décision. Les chiffres sont simulés : ils justifient un choix dans ce dossier, pas l’achat d’un modèle réel.</p>
+<p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cbd68f1d737" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Contrôle de cohérence :</b> le disque (4/5) reste juste au seuil ; si tu gardes plutôt le tambour, ce n’est pas parce qu’il s’arrête plus court. Explique quel autre critère fait pencher ta décision. Les chiffres sont simulés : ils justifient un choix dans ce dossier, pas l’achat d’un modèle réel.</p>
 </section>
-<section class="card"><h2>3. Produire une recommandation</h2><p>Rédige six à huit lignes en utilisant cette structure :</p><ol><li><strong>Je recommande…</strong></li><li><strong>Les données qui justifient ce choix sont…</strong></li><li><strong>La limite de cette solution est…</strong></li><li><strong>Pour passer de Shenzhen à Sainte-Luce, il faudrait…</strong></li></ol><p>Ta recommandation doit citer au moins trois valeurs du tableau et expliquer pourquoi le « meilleur » choix dépend du contexte.</p></section>
+<section class="card"><h2>3. Produire une recommandation</h2><p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c426dedb7cf" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Rédige six à huit lignes en utilisant cette structure :</p><ol><li><strong>Je recommande…</strong></li><li><strong>Les données qui justifient ce choix sont…</strong></li><li><strong>La limite de cette solution est…</strong></li><li><strong>Pour passer de Shenzhen à Sainte-Luce, il faudrait…</strong></li></ol><p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c915be9499b" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Ta recommandation doit citer au moins trois valeurs du tableau et expliquer pourquoi le « meilleur » choix dépend du contexte.</p></section>
 <section class="card correction"><h2>Correction et critères de réussite</h2><details><summary>Afficher la correction indicative</summary><p><b>Le classement.</b> Après le tri sur la distance d’arrêt sous la pluie, l’ordre attendu est : frein à disque mécanique (6,4 m), frein à tambour (6,9 m), frein à patins (8,9 m).</p><p>Après le filtre « résistance à la corrosion ≥ 4 », il reste le frein à disque mécanique et le frein à tambour.</p><p><b>La recommandation.</b> Une recommandation raisonnable peut retenir le frein à disque mécanique pour son équilibre entre freinage sous la pluie, masse, réparabilité et corrosion. Le frein à tambour reste défendable si la protection contre la corrosion devient prioritaire. Le frein à patins est léger, économique et réparable, mais les données simulées le rendent moins adapté à la pluie et au milieu salin.</p></details><ul><li>Le fichier est enregistré dans un format tableur.</li><li>La nouvelle colonne est présente et renseignée.</li><li>Le tri et le filtre sont visibles.</li><li>La recommandation cite au moins trois données.</li><li>Le transfert entre les deux territoires est argumenté.</li></ul></section>
 <section class="card"><h2>🎁 Bonus facultatif</h2><!-- transfert t1 v1 début --><div id="nouvelle-donnee" style="scroll-margin-top:12rem"><!-- Un exercice indépendant des scores de la page. -->
 <details style="margin:.8rem 0;border:1px solid #678697;border-radius:12px;padding:.65rem"><!-- Facultatif, sans alourdir la lecture. -->
