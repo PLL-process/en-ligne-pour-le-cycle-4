@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 16 h 55) | Pont numérique : du résultat à la preuve | `dot/theme-2/pont-diagnostic-preuves` | 3e C4.8, bonus saut muet et précisions didactiques ciblées ; journal uniquement. | en cours |
 | Sentinelle du Continuum (21/12 16 h 17) | Deuxième passe réseau : preuves et horodatages | `dot/theme-2/reseaux-preuves-validees` ; `dot/theme-3/reseaux-horodatage-bancs` | T2 : six séquences Packet Tracer, seuls passages vérifiés de l’audit ; deux prises SOS serre. T3 : les deux bancs C7.8. Journal. | fini (#1443, #1444 fusionnées, nouvelle narration et preuves locales vérifiées) |
 | Sentinelle du Continuum (21/12 15 h 50) | Narration du film quatre gestes Packet Tracer | `dot/theme-2/voix-film-gestes-pt` | Film seul 5e C4.7 et sous-titres des lecteurs de Salle techno, SOS serre, Pont numérique ; journal. | fini (#1441 fusionnée, test technique et nouvelle prise à écouter) |
 | Sentinelle du Continuum (21/12 15 h 31) | Audit des réseaux et améliorations Packet Tracer | `dot/theme-2/audit-reseaux-parcours` ; lots T1/T3 si défaut avéré | T2 : 5e C4.7, 4e C4.7/4.1, 5e C4.1, 3e C4.7/4.8 (passages réseau, journal et audit) ; aucun fichier Packet Tracer ni ressource commune modifié. | fini (#1437, #1438 et #1439 fusionnées ; 37 captures et 10 .pkt vérifiés, pas d’ouverture dans Cisco) |
