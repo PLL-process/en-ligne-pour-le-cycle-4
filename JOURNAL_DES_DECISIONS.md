@@ -46718,3 +46718,49 @@ Pascal valide l’extension aux trois thèmes et demande les liens directs. **Ce
 **Correctif de séance 1.** « Vérifier ma réponse » agit au pied du champ. Vide, incorrect et exact sont distingués ; un nouvel essai efface le verdict périmé. Le verdict faux donne une piste sans révéler la réponse. Le correcteur global lit le même attendu. Ni barème, ni étoiles, ni conditions du simulateur, ni séance 2, ni impression modifiés. Le modèle opt-in est dans les outils de vérification numérique.
 
 **Recette.** Chromium hors réseau : 96 contrôles sur 8 scénarios (390, 768, 1024, 1280 px, Mission et page complète), dont champ vide, 29/30/31, retour local et progression inchangée. Pas de tablette physique testée.
+
+## 21/12/2026 — Neuf regards de designers sur les pages élèves : skill `audit-design-neuf-regards`, outil `audit_design.mjs`, premier audit du design des 69 séquences et TP (transversal, Fable, branche `fable/design-neuf-regards`)
+
+**Demande de Pascal** (21/12) : « Installe tout cela [le plugin `ux-design` de `wondelai/skills`, neuf skills : refactoring-ui,
+web-typography, ux-heuristics, design-everyday-things, ios-hig-design, microinteractions, top-design, lean-ux,
+steve-jobs-design-review] et après fais un audit du design et autres pour les trois thèmes pour toutes les séquences et TP »,
+puis « Après j'aimerais savoir ce qu'il y avait avant et après. Constater les changements — visuellement de préférence ».
+
+**Inspection** : dépôt cloné en lecture seule (MIT, commit `a060189`) ; onze skills de texte seul, aucun script, aucun
+crochet, aucun appel réseau ; les neuf demandés lus en entier (chacun résume un livre ou une doctrine et finit par un
+diagnostic de 6 à 12 questions oui/non).
+
+**Décision** (carte blanche du 05/12/2026, règle de l'installation du 05/12) : rien n'est copié — les neuf regards sont
+**réécrits pour une page élève** (fond marine, un écran à la fois, 390 px, élève qui lit mal) dans le skill
+`audit-design-neuf-regards`, qui dit pour chacun ce qu'il demande, ce qu'un outil du dépôt mesure déjà, ce qui se lit à
+l'œil, et ce qu'on écarte avec sa raison (le défilement personnalisé, les curseurs et les animations chorégraphiées du
+« top design » : contre la n°331 et le M1 du mouvement ; les gestes natifs et SF Symbols de la HIG : une page web n'est
+pas une app ; le Lean UX ramené à « la règle en essai » n°147). Ce qu'une machine tranche entre dans
+`_outils/audit_design.mjs` (13 mesures sur les styles calculés, à 390 et 1280 px : T1 corps < 16 px, T2 lignes > 90
+caractères, T3 interligne, T4 > 8 tailles, T5 > 2 familles, H1/H2 titres, C1 cibles < 44 px hors liens dans une phrase
+et cases dans leur étiquette, M1 commande sans nom, L1 lien invisible, S1 « Vérifier » sans état, D1 commandes au premier
+écran, E1 espacements hors échelle de 4 px ; mesure, sortie 0, `--strict` refuse T1/H1/M1), banc 17 cas, inscrit dans
+`rapport_audit.py` et `controle-qualite-lot`. `hooked-ux` et `improve-retention` laissés de côté (rétention d'un produit).
+
+**Audit** (`docs/audits/AUDIT_DESIGN_2026-12-21.md`, 69 pages, main à #1394) : **1 669 cibles sous 44 px sur 6 325 (26 %)
+dans six composants communs** (champs de 34 px, résumés de volets de 25 px, liens de navigation de 32 px, étiquettes de
+compétence de 31 px, repères de 16 px des films et objets 3D, chaîne à compléter) ; **l'en-tête des séquences** — jusqu'à
+4 boutons d'outils et 12 étiquettes avant la première carte (D1 médiane 8, 21 pages au-delà de 10 ; les TP forcés : 5) ;
+**11 tailles de police en médiane** (57 pages au-delà de 8) et des espacements de 14 / 10 / 6 px (63 pages) ; 17 pages
+dont la médiane des paragraphes est sous 16 px (textes secondaires à 0,84–0,92 em) ; 3 pages à `h3` plus gros que `h2` ;
+0 titre manquant, 0 commande sans nom, 0 lien invisible, 0 « Vérifier » sans état, 0 interligne serré. Six témoins lus en
+mission à 390 px : les écrans d'activité sont bons (une question, un bouton, un retour) ; le premier écran et les textes
+secondaires pèsent. Six chantiers proposés, source commune d'abord (D1 premier écran, D2 44 px dans six composants,
+D3 échelle, D4 16 px sur téléphone, D5 trois pages, D6 détails) ; les captures « avant » et les mesures sont gardées dans
+`docs/audits/design-2026-12-21/` pour l'avant / après demandé.
+
+**Exécuté** : `tests_audit_design.mjs` 17/17 ; `audit_design.mjs` sur les 69 pages (4 min) ; six témoins capturés en
+mission (webdriver masqué) ; `python3 -m py_compile _outils/rapport_audit.py` ; `qui_touche_quoi.py` et
+`chantiers_en_cours.py --verifier` à 0 ; réservation posée sur `relais`.
+
+**Non exécuté** : aucun script du plugin ; aucune page élève touchée par cette PR ; les corrections (chantiers D1 à D6,
+à suivre dans leurs PR).
+
+**Touché (n°302)** : `.claude/skills/audit-design-neuf-regards/SKILL.md` (neuf), `_outils/audit_design.mjs` et
+`_outils/tests_audit_design.mjs` (neufs), `_outils/rapport_audit.py` (une ligne), `.claude/skills/controle-qualite-lot/SKILL.md`,
+`SKILLS_AUDIT.md`, `docs/audits/AUDIT_DESIGN_2026-12-21.md` et `docs/audits/design-2026-12-21/` (captures, mesures) ; ce journal.

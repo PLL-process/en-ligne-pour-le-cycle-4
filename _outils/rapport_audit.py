@@ -97,7 +97,9 @@ CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_
                  "controle_verrous.mjs", "controle_contraste_liens.mjs", "controle_code_colore.mjs",
                  "controle_indices_qcm.mjs", "controle_axe.mjs",
                  # 18/12/2026 — veille : la forme du texte ne gêne pas l'élève dyslexique (mesure en essai, sortie 0)
-                 "controle_lisibilite_dys.mjs"]
+                 "controle_lisibilite_dys.mjs",
+                 # 21/12/2026 — neuf regards de designers : corps, lignes, tailles, cibles de 44 px, premier écran (mesure, sortie 0)
+                 "audit_design.mjs"]
 #: un rouge ici empêche d'utiliser la page : P1
 BLOQUANTS = {"controle_liens.py", "controle_regles_visibles.py", "controle_tactile.py",
              "controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_medias.py"}
