@@ -1,0 +1,58 @@
+#mini-labo-algorigramme { scroll-margin-block-start:5rem; min-inline-size:0; }
+#mini-labo-algorigramme summary { min-block-size:44px; cursor:pointer; padding-block:.45rem; }
+#mini-labo-algorigramme .lab-intro { border-inline-start:.26rem solid var(--hl,#61dafb); padding:.55rem .8rem; }
+#mini-labo-algorigramme fieldset { min-inline-size:0; border:1px solid var(--border,#376184); padding:.7rem; margin:.6rem 0; border-radius:.65rem; }
+#mini-labo-algorigramme legend { font-weight:700; padding-inline:.35rem; }
+#mini-labo-algorigramme .lab-order-choices, #mini-labo-algorigramme .lab-predict-choices {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr)); gap:.55rem;
+}
+#mini-labo-algorigramme label { display:grid; gap:.3rem; }
+#mini-labo-algorigramme select, #mini-labo-algorigramme input { inline-size:100%; min-inline-size:0; min-block-size:44px; font-size:1rem; box-sizing:border-box; }
+#mini-labo-algorigramme button { min-block-size:44px; font-size:1rem; white-space:normal; }
+#mini-labo-algorigramme button:disabled { opacity:.62; cursor:not-allowed; }
+#mini-labo-algorigramme .lab-actions, #mini-labo-algorigramme .lab-presets { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.55rem; }
+#mini-labo-algorigramme .lab-work {
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; gap:1rem; margin-block:1rem;
+}
+#mini-labo-algorigramme .lab-live {
+  min-block-size:4em; border-inline-start:3px solid var(--hl,#61dafb); padding:.55rem .8rem; margin-block:.6rem;
+}
+#mini-labo-algorigramme .lab-figure {
+  margin:0; min-inline-size:0; inline-size:min(100%,25rem); color:var(--text); align-self:start;
+}
+#mini-labo-algorigramme svg { display:block; inline-size:100%; block-size:auto; }
+#mini-labo-algorigramme .lab-links .is-followed { stroke:#71dafa; stroke-width:3; }
+#mini-labo-algorigramme .lab-links .is-current { stroke:#fff3b8; stroke-width:4; }
+#mini-labo-algorigramme .lab-shapes .is-current { fill:#234d6e; stroke:#fff3b8; stroke-width:2.5; }
+#mini-labo-algorigramme figcaption, #mini-labo-algorigramme .lab-caption { font-size:.9rem; margin-block:.45rem; }
+#mini-labo-algorigramme .lab-device {
+  --etat:#91abd0; color:#f0f8ff; background:#0b1c34;
+  border:1px solid var(--etat); border-radius:.8rem; padding:.75rem; min-inline-size:0;
+}
+#mini-labo-algorigramme [data-level="veille"] { --etat:#91f5bb; }
+#mini-labo-algorigramme [data-level="tempete"] { --etat:#ffe299; }
+#mini-labo-algorigramme [data-level="ouragan"] { --etat:#ffc288; }
+#mini-labo-algorigramme [data-level="majeur"] { --etat:#ffacb3; }
+#mini-labo-algorigramme .lab-device-top { display:flex; align-items:center; justify-content:space-between; gap:.4rem; font-size:.88rem; letter-spacing:.025em; }
+#mini-labo-algorigramme .lab-device-led { inline-size:1rem; block-size:1rem; border-radius:50%; flex:none; background:var(--etat); }
+#mini-labo-algorigramme [data-lab-level] { font-size:clamp(1.2rem,4vw,1.7rem); font-weight:750; color:var(--etat); margin-block:.35rem; }
+#mini-labo-algorigramme [data-lab-outputs] { margin:0; }
+#mini-labo-algorigramme [data-pulse] .lab-device-led { animation:station-mini-pulse 1.65s ease-in-out infinite alternate; }
+@keyframes station-mini-pulse { to { opacity:.52; } }
+#mini-labo-algorigramme [data-lab-history]:not(:has(li)) { display:none; }
+#mini-labo-algorigramme .lab-debrief { border-block-start:1px solid var(--border,#376184); padding-block-start:.7rem; }
+@media (max-width:680px) { #mini-labo-algorigramme .lab-work { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { #mini-labo-algorigramme [data-pulse] .lab-device-led { animation:none; } }
+@media print { #mini-labo-algorigramme { display:none !important; } }
+#mini-labo-algorigramme .lab-console h4 { margin:0 0 .45rem; }
+#mini-labo-algorigramme .lab-live { min-block-size:0; }
+@media (max-width:680px) {
+  #mini-labo-algorigramme .lab-actions {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem;
+  }
+  #mini-labo-algorigramme .lab-actions button {
+    min-inline-size:0; font-size:.94rem; line-height:1.15; padding:.35rem .45rem;
+  }
+  #mini-labo-algorigramme .lab-device { padding:.6rem; }
+  #mini-labo-algorigramme .lab-work { gap:.7rem; }
+}
