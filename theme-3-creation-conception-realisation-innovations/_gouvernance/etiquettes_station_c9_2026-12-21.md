@@ -1,0 +1,5 @@
+# Station cyclonique : rappel guidé et cahier des charges
+
+Demande de Pascal : généraliser la réserve d’étiquettes aux exercices d’attribution fermée. Sur l’intégrale et sur la page 1, le rappel guidé reste à 17 cases, Début compris. Les étiquettes sont regroupées par étape, s’inscrivent dans les champs d’origine et sont choisissables via les repères du SVG. Oui et Non peuvent être réutilisés ; le corrigé est replié à l’écran et ne s’imprime pas. À part, le rappel sur feuille sans aide reste inchangé. Le cahier des charges existant utilise ses réserves par colonne.
+
+Le mini-labo garde ses comportements ; essai réalisé à 200 km/h avec le seuil 63 en premier : « Tempête tropicale », comme avant. Les clés de progression et les questions/attendus du rappel n’ont pas changé. Les trois autres pages engendrées sont restées identiques. Chromium hors ligne, à 390 px en tactile émulé et à 1 280 px au clavier : choix, remplacement, accès par ancre en Mission, absence de révélation et impression contrôlés. Pas d’appareil physique testé.

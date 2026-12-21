@@ -87,6 +87,12 @@ INFOBULLE = _iu_lis.module_from_spec(_spec_ib); _spec_ib.loader.exec_module(INFO
 # infobulle ; posé ici, une régénération ne l'efface pas (n°283)
 sys.path.append(str(_racine / "_outils"))
 from expliquer_sigles import infobuller  # noqa: E402
+# Poser la réserve autonome uniquement sur la page qui contient un exercice éligible.
+_generation_representations = _racine / "theme-1-objets-systemes-usages-interactions" / "ateliers-representations" / "_generation"
+_spec_reserve = importlib.util.spec_from_file_location("reserve_choix", _generation_representations / "reserve_choix.py")
+RESERVE = importlib.util.module_from_spec(_spec_reserve)
+_spec_reserve.loader.exec_module(RESERVE)
+
 SRC = LOT / "sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html"
 L = io.open(SRC, encoding="utf-8").read().split("\n")
 
@@ -456,6 +462,21 @@ for p in PAGES:
         "</main>", FOOTER, js, LOUPE,
     ])
     page = FICHE_PAPIER.poser(page)     # la fiche papier, source unique (_outils/impression_papier/)
+    if 'data-reserve-rappel-station' not in page:
+        page = re.sub(r"  // ancre-rappel : début\n.*?  // ancre-rappel : fin\n", "", page, flags=re.S)
+    else:
+        # Le gabarit court n’a pas d’onglets. Ouvrir la séance de l’ancre avant l’initialisation
+        # de Mission, qui sélectionne ensuite l’écran précis sans modifier les réponses.
+        amorce = """<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (location.hash !== "#rappel-algorigramme") return;
+  const rappel = document.getElementById("rappel-algorigramme");
+  const seance = rappel.closest(".seance-bloc");
+  if (seance) seance.classList.add("ms-ici");
+});
+</script>
+"""
+        page = page.replace("<body>", amorce + "<body>", 1)
     page = MODE_MISSION.poser(page)     # le mode mission, source unique (_outils/mode_mission/)
     page = LISIBILITE.poser_page(page, LOT / p["fichier"])   # la lisibilité à l'écran, en dernier (n°283)
     page = poser_n364(page)         # n°364, ce qui défile est caché (22/11/2026)
@@ -463,5 +484,6 @@ for p in PAGES:
     page = EPINGLE.poser(page)      # n°375, le contexte épinglé pendant les questions (28/11/2026)
     page = INFOBULLE.poser(page)    # n°388, chaque étiquette de compétence ouvre sa bulle (11/12/2026)
     page, _ = VOIX.poser(page, str(LOT / p["fichier"]))   # n°379, chaque consigne s'écoute (20/12/2026)
+    page = RESERVE.poser(page)
     io.open(LOT / p["fichier"], "w", encoding="utf-8").write(page)
     print("écrit :", p["fichier"], len(page) // 1024, "Ko")
