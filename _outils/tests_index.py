@@ -141,5 +141,15 @@ with sync_playwright() as p:
           pg.evaluate("id=>{const e=document.getElementById(id);return !!e&&e.getClientRects().length>0}", cible), cible)
     b.close()
 
+# 21/12/2026 (vu par Pascal sur le site) : aucun lien de l'index ni titre du catalogue ne porte du code — un titre lu dans
+# un commentaire de script affichait 12 000 caractères de JavaScript au pied de l'index.
+import json as _json, re as _re
+_liens = _re.findall(r"<a\b[^>]*>(.*?)</a>", (RACINE / "index.html").read_text(encoding="utf-8"), _re.S)
+_longs = [x[:50] for x in _liens if len(x) > 400 or "function" in x and "var " in x]
+t("aucun lien de l'index ne porte du code ni plus de 400 caractères", not _longs, f"{len(_liens)} lien(s)" + (f", fautifs : {_longs[:2]}" if _longs else ""))
+_titres = [r.get("titre", "") for r in _json.loads((RACINE / "catalogue_ressources.json").read_text(encoding="utf-8"))["ressources"]]
+_trop = [x[:50] for x in _titres if len(x) > 300]
+t("aucun titre du catalogue ne dépasse 300 caractères", not _trop, f"{len(_titres)} titre(s)" + (f", fautifs : {_trop[:2]}" if _trop else ""))
+
 print(f"\n{sum(1 for _, o in res if o)} / {len(res)} contrôles passés")
 sys.exit(0 if all(o for _, o in res) else 1)
