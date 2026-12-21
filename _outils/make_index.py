@@ -243,6 +243,16 @@ def titre_pedagogique(nom, libelle):
 # donc ce titre-là, et on lui adjoint le niveau tiré du chemin. Le lecteur voit
 # alors la série entière, et sa chronologie.
 TITRE_H1 = re.compile(r"<h1[^>]*>(.*?)</h1>", re.S | re.I)
+# 21/12/2026 (vu par Pascal sur le site : le pied de l'index affichait 12 000 caractères de script) : un commentaire du
+# mode mission dit « sous son <h1>, l'élève ne lisait jamais… » ; dans une page dont le vrai titre porte un attribut ou
+# vient plus bas, la recherche partait de ce « <h1> » de commentaire et courait jusqu'au premier « </h1> ». On ne cherche
+# donc le titre que dans ce que la page MONTRE : sans scripts, sans styles, sans commentaires.
+_HORS_TEXTE = re.compile(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", re.S | re.I)
+
+
+def h1_de(src):
+    """Le premier <h1> du texte de la page (jamais celui d'un script, d'un style ou d'un commentaire), ou None."""
+    return TITRE_H1.search(_HORS_TEXTE.sub("", src))
 RANG_TP = re.compile(r"TP\s*n[°º]\s*(\d+)\s*[—-]\s*(.+)$")
 
 
@@ -255,7 +265,7 @@ def titre_depuis_h1(chemin_relatif, nom, racine):
             src = f.read()   # toute la page : le bloc du mode mission (60 Ko, avant </head>) repoussait le titre au-delà des 20 000 premiers caractères (26/11/2026)
     except OSError:
         return None
-    m = TITRE_H1.search(src)
+    m = h1_de(src)
     if not m:
         return None
     brut = html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))
@@ -465,7 +475,7 @@ def reperes(racine):
             titre = fn
             try:
                 src = open(os.path.join(dossier, fn), encoding="utf-8").read()   # toute la page (le bloc du mode mission, 26/11/2026)
-                m = TITRE_H1.search(src)
+                m = h1_de(src)
                 if m:
                     titre = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
                     titre = re.sub(r"^[^\w]+", "", titre.replace("\u00a0", " ")).strip()

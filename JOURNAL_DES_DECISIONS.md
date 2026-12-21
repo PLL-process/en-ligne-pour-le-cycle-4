@@ -47112,3 +47112,25 @@ Recoupement des six séquences Packet Tracer après #1439, avec les deux bancs C
 Preuves : 84 contrôles sur sept pages et 22 sur les deux nouvelles prises de SOS serre à 390/1280 px dans Chromium, y compris refus d’un faux détour et de deux essais vers des destinations différentes, restauration, confirmations au clavier et tactile émulé. Générateur de latence vérifié. L’animation de SOS serre a été produite à partir de sa fiche et de son dessin ; seules les prises 7 et 8 sont refaites. Pas de simulation sur le réseau du collège.
 
 - **Station 3e, transfert bouée** : alignement du deuxième exemple sur la limite déjà indiquée dans la correction principale. On récupère les mesures déjà enregistrées si le support fonctionne ; aucune promesse de perte nulle. Contrôles HTML inchangés.
+
+## 2026-12-21 (nuit) — Index : le pied de page affichait le script du mode mission à la place d'un titre (Fable, branche `fable/index-titre-sans-script`)
+
+**Signalé par Pascal** (capture du site, 21/12) : sous « Repères pour l'enseignant », un lien de 12 000 caractères de
+JavaScript. « À quoi sert d'afficher tout cela ? » — à rien : c'est un défaut.
+
+**Cause** : `make_index.py` lit le titre d'une page par le premier `<h1…>…</h1>` de son source. Depuis #1373 (20/12), un
+commentaire de `mission.js` dit « sous son `<h1>`, l'élève ne lisait jamais le nom de sa séquence ». Dans
+`_reperes/carte_des_representations.html`, la recherche partait de ce `<h1>` de commentaire et courait jusqu'au vrai
+`</h1>`. L'index régénéré le 20/12 au soir (#1386, par moi) l'a publié ; le catalogue et la recherche portaient le même
+« titre ». Le même piège que le générateur de 3e_C9.2 corrigé dans #1381 — je ne l'avais pas cherché ailleurs.
+
+**Fait** : `make_index.py` — `h1_de()` ne cherche le titre que dans ce que la page montre (scripts, styles et
+commentaires retirés), aux deux endroits ; même garde dans `verif_regles_audit.py`. Index, catalogue et recherche
+régénérés : le lien dit « La carte des représentations ». `tests_index.py` : deux cas de plus (aucun lien de l'index ne
+porte du code ni plus de 400 caractères ; aucun titre du catalogue au-delà de 300).
+
+**Exécuté** : `make_index.py` ; `tests_index.py` 33/33 ; `verif_regles_audit.py` (code 0, comme sur `main`) ;
+`hors_ligne/poser.py --tout`. **Non exécuté** : le site publié lui-même (il se met à jour à la fusion).
+
+**Touché (n°302)** : `_outils/make_index.py`, `tests_index.py`, `verif_regles_audit.py` ; `index.html`,
+`catalogue_ressources.json`, `_ressources-communes/recherche/`, `competences.html` (engendrés) ; ce journal.

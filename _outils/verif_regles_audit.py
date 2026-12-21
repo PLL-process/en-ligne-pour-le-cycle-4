@@ -552,7 +552,8 @@ def regle_51(src: str, chemin: pathlib.Path | None = None) -> tuple[str, str]:
     Packet Tracer — dont celui qui s'appelle « SOS serre ». Une liste de mots
     ne distingue pas un reste de gabarit d'un sujet réel. On compare donc le
     titre au niveau et aux codes du fichier lui-même."""
-    m = re.search(r"<h1[^>]*>(.*?)</h1>", src, re.S | re.I)
+    # sans scripts, styles ni commentaires : un « <h1> » cité dans un commentaire de script n'est pas le titre (21/12/2026)
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", re.sub(r"<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->", "", src, flags=re.S | re.I), re.S | re.I)
     if not m:
         return "ECHEC", "aucun <h1> : la page ne dit pas ce qu'elle est"
     if chemin is None:
