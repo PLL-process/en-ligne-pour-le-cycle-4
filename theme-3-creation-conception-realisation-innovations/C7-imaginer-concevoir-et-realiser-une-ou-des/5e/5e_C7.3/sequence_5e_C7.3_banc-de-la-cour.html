@@ -3040,6 +3040,7 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <p>Sur le banc, chaque exigence a une case à cocher. <br><b>Décoche-la</b> : elle cesse
   de compter, et le tri recommence. Fais les deux essais du tableau, dans l'ordre, en remettant
   tout entre chaque (le bouton ↺ le fait).</p>
+  <p>Pour chacun des deux essais, clique sur <b>Évaluer les candidats</b> après avoir réglé le banc. Garde les seuils habituels pour ne changer que l’effet des exigences décochées.</p>
   <p>Relève <b>deux chiffres à chaque fois</b> : le nombre de matériaux retenus, et la jauge
   <b>« le moins cher des retenus »</b>. <br>Ce sont deux questions différentes, et elles ne répondent
   pas ensemble.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a class="lien-outil" data-outil-ici href="#etabli">Retrouve le banc dans cette activité</a> : il conserve tes exigences.</p>
@@ -3071,9 +3072,9 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__3" value="oui, à condition de repeindre les bancs chaque année avec une lasure contre le soleil" data-pourquoi="Repeindre chaque année coûte plus que 21 €, et le sel attaque quand même. Calcule le coût de la peinture chaque année et compare-le à 21 €."><label for="a2q2__3">oui, à condition de repeindre les bancs chaque année avec une lasure contre le soleil</label></div>
   <div class="qcm-option"><input type="radio" name="a2q2" id="a2q2__4" value="non, mais seulement parce que le pin nu se recycle moins bien que le teck en fin de vie" data-pourquoi="Le recyclage n'est pas une exigence : c'est sa durée de vie qui le perd. Relis les exigences et cherche celle que le pin nu rate."><label for="a2q2__4">non, mais seulement parce que le pin nu se recycle moins bien que le teck en fin de vie</label></div>
 </fieldset>
-    <p style="font-size:.9em;color:var(--warn)">🔒 Décoche d'abord au moins une exigence sur le banc et ré-évalue : c'est ce geste-là que l'activité te demande de commenter.</p>
+    <p class="note" id="banc-preuves-cdc" role="status" aria-live="polite">Essais du tableau : 0/2.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
-    <div class="feedback" id="fb2"></div>
+    <div class="feedback" id="fb2" role="status" aria-live="polite"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
 
       <table class="refs" tabindex="0">
@@ -3490,6 +3491,36 @@ if(document.getElementById("duree"))
    (règle d'or n°221). Le squelette restaure d'abord, puis met à jour. */
 
 
+/* Preuves propres à cette activité : ne pas confondre un changement de réglage
+   avec un essai du tableau explicitement évalué par l'élève. */
+const ESSAIS_CDC = [
+  {cle:"temperature", sans:"chaud", consigne:"désactive seulement la température au soleil"},
+  {cle:"soleilSel", sans:"sel,uv", consigne:"désactive la tenue au soleil et la tenue au sel"}
+];
+function preuvesCdc(){ return window.__exp.essaisCdcCour || {}; }
+function essaisManquantsCdc(){ return ESSAIS_CDC.filter(e => !preuvesCdc()[e.cle]); }
+function affichePreuvesCdc(){
+  const reste = essaisManquantsCdc();
+  const suivi = $("banc-preuves-cdc");
+  suivi.textContent = "Essais du tableau : " + (ESSAIS_CDC.length - reste.length) + "/2. " +
+    (reste.length ? "Prochain essai : " + reste[0].consigne + ", puis évalue." : "Tu peux vérifier ton relevé.");
+}
+$("evaluer").addEventListener("click", () => {
+  const sans = EXIG.filter(e => !actif(e.cle)).map(e => e.cle).sort().join(",");
+  const essai = ESSAIS_CDC.find(e => e.sans === sans);
+  const defauts = EXIG.every(e => {
+    if(!actif(e.cle)) return true;
+    const valeur = $("sv_" + e.cle).value.trim().replace(",", ".");
+    return /^\d+(?:\.\d+)?$/.test(valeur) && Number(valeur) === e.defaut;
+  });
+  if(essai && defauts && !annees()){
+    window.__exp.essaisCdcCour = preuvesCdc();
+    window.__exp.essaisCdcCour[essai.cle] = true;
+    save();
+  }
+  affichePreuvesCdc();
+});
+
 const CHECKS = {
   0(){ let s = 0;
        s += sv("a0r0", "combien pèsera la pièce, une fois sa taille connue"); s += sv("a0r1", "quelle charge la pièce supporte sans casser"); s += sv("a0r2", "combien de temps la pièce reste utilisable dehors"); s += sv("a0r3", "si l'air marin attaque la pièce ou la laisse tranquille"); s += sv("a0r4", "rien, tant qu'on ne sait pas combien de kilos il en faut");
@@ -3500,15 +3531,20 @@ const CHECKS = {
                expMsg: "Clique d'abord sur « ⚖ Évaluer les candidats » : on ne commente pas un tri qu'on n'a pas fait."}; },
   2(){ let s = 0;
        s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += nb("rel2", Number($("rel2").dataset.nombreAttendu), Number($("rel2").dataset.nombreMarge)); s += nb("rel3", Number($("rel3").dataset.nombreAttendu), Number($("rel3").dataset.nombreMarge)); s += nb("rel4", Number($("rel4").dataset.nombreAttendu), Number($("rel4").dataset.nombreMarge)); s += sv("a2q1","le PVC entre, mais il coûte plus cher que le pin traité déjà retenu"); s += sv("a2q2","non : le pin nu grisera en un an et sera pourri en trois, tout serait à refaire");
-       return {score: s, total: 7, exp: !!window.__exp.retireCritere,
-               expMsg: "Décoche d'abord au moins une exigence sur le banc et ré-évalue : c'est ce geste-là que l'activité te demande de commenter."}; },
+       return {score: s, total: 7, exp: true}; },
   3(){ let s = 0;
        s += sv("a3q1","sur un critère qu'on ajoute, et qu'on écrit : prix, durée, provenance"); s += sv("a3q2","le pin traité : deux assises à 46,82 €, soit 93,64 €"); s += pres("a3j", 60);
        return {score: s, total: 3, exp: true}; },
   4(){ return {score: pres("reinv", 130), total: 1, exp: true, libre: true}; }
 };
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
-  const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
+  const n = btn.dataset.check, fb = $("fb"+n);
+  if(n === "2" && essaisManquantsCdc().length){
+    fb.textContent = "🔒 Pour vérifier ton relevé, " + essaisManquantsCdc()[0].consigne +
+      " (sans modifier les seuils restants), puis clique sur « Évaluer les candidats ».";
+    fb.className = "feedback show warn"; save(); return;
+  }
+  const r = CHECKS[n](), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau(); save(); return; }
   if(ratio === 1){ fb.textContent = "🎉 Activité validée — " + r.score + "/" + r.total + ". Ouvre la correction pour comparer."; fb.className = "feedback show ok"; }
@@ -3543,6 +3579,7 @@ function restore(){
     "Je sais confronter des caractéristiques à des exigences, et dire pourquoi un matériau est écarté": 3 };
   if(ps && vp && !ps.value && ANCIENNE[vp]) ps.selectedIndex = ANCIENNE[vp];
   window.__exp = o.exp || {};
+  affichePreuvesCdc();
   const h = $("hyp"), r = $("rappelHyp");
   if(h && r && h.value.trim()) r.textContent = h.value;
   // l'onglet en cours : un lien direct vers une ancre l'emporte sur lui
