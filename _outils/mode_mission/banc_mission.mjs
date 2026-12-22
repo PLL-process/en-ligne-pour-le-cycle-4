@@ -34,6 +34,13 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   const jusqua = async debut => { for (let i = 0; i < 40; i++) { const e = await etat(); if (e.ou.startsWith(debut)) return e; await p.click('#msSuiv'); await p.waitForTimeout(160); } throw new Error('écran introuvable : ' + debut); };
 
   await jusqua('a) Fonctions');
+  const reserve = p.locator('.ms-etq:visible .ms-reserve-l');
+  ok(T('2c · propositions repliées avant de choisir une case'), !(await reserve.isVisible()), 'réserve au pied');
+  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click();
+  ok(T('2d · ouvrir les propositions au toucher de la case'), await reserve.isVisible(), 'propositions visibles');
+  await p.locator('.ms-etq:visible .ms-cible[data-i="0"]').click(); // désélection, rien n'est posé
+  await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // replier
+  await p.locator('.ms-etq:visible [data-ms-voir-propositions]').click(); // ouverture manuelle : garder disponible
   const vu = await p.evaluate(() => ({ etq: [...document.querySelectorAll('.ms-etq')].filter(e => e.offsetParent).length, grilles: [...document.querySelectorAll('#e1_1,#e1_2,.qcm-cles')].filter(e => e.offsetParent).length,
     labs: [...document.querySelectorAll('.ms-lab')].filter(e => e.offsetParent).map(e => e.textContent), large: document.documentElement.scrollWidth > innerWidth,
     cases: [...document.querySelectorAll('.ms-cible')].filter(e => e.offsetParent).length, titre: document.querySelector('.ms-reserve-t').textContent }));
@@ -43,6 +50,15 @@ for (const [nom, vp] of [['390 px', { width: 390, height: 844 }], ['1 180 px', {
   ok(T('4 · étiquettes, cases et boutons de navigation : 44 px de haut au moins'), cibles >= 44, Math.round(cibles) + ' px');
 
   const poser = async (i, t) => { await p.locator(`.ms-etq:visible .ms-lab:has-text("${t}")`).click(); await p.locator(`.ms-etq:visible .ms-cible[data-i="${i}"]`).click(); };
+  // Deux gestes équivalents, comme dans la réserve des diagrammes : case d'abord ou étiquette d'abord.
+  const premiere = p.locator('.ms-etq:visible .ms-cible[data-i="0"]');
+  await premiere.focus(); await p.keyboard.press('Enter');
+  ok(T('4a · choisir la case avant l’étiquette, au clavier : état perceptible et aucun radio changé'),
+    await premiere.getAttribute('aria-pressed') === 'true' && !(await p.evaluate(() => document.getElementById('e1_1').value)), 'case active');
+  await p.locator('.ms-etq:visible .ms-lab:has-text("le panneau solaire")').click();
+  await premiere.click(); await p.locator('.ms-etq:visible .ms-vider').click();
+  ok(T('4b · vider explicitement la case remet l’étiquette en réserve'),
+    !(await p.evaluate(() => document.getElementById('e1_1').value)) && await p.locator('.ms-etq:visible .ms-lab:has-text("le panneau solaire")').count() === 1, 'retour');
   await poser(0, 'le panneau solaire'); await poser(1, 'le bloc de LED'); await poser(2, 'la batterie');
   // la quatrième au clavier : Entrée sur l'étiquette, Entrée sur la case
   await p.locator('.ms-etq:visible .ms-lab:has-text("la carte électronique")').focus(); await p.keyboard.press('Enter'); await p.locator('.ms-etq:visible .ms-cible[data-i="3"]').focus(); await p.keyboard.press('Enter');
