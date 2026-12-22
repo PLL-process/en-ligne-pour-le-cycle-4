@@ -2580,6 +2580,49 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -2760,14 +2803,17 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
   <ol class="corr-billet">
     <li><b>Quand écrit-on les critères qui servent à comparer des sources d'énergie ?</b>
     <br>✅ <b>avant de regarder les candidats</b>
+    <br>Pourquoi&nbsp;: Écrits après, on les choisit pour faire gagner son préféré. Écrits avant, ils sont les mêmes pour tous.
     <br>✘ «&nbsp;après avoir choisi sa source préférée&nbsp;»&nbsp;: Écrits après coup, les critères servent à justifier un choix déjà fait : ils ne comparent plus rien.
     <br>✘ «&nbsp;seulement si deux sources se valent&nbsp;»&nbsp;: Sans critères écrits, on ne sait même pas dire si deux sources se valent.</li>
     <li><b>Au banc, la carte consomme 5,4 wattheures (Wh) par jour, et la pompe 0,025 Wh. Qu'est-ce qui pèse le plus ?</b>
     <br>✅ <b>la carte, parce qu'elle tourne 24 heures sur 24</b>
+    <br>Pourquoi&nbsp;: Une énergie, c'est une puissance pendant un temps. La pompe est puissante mais tourne quelques secondes&nbsp;; la carte ne s'arrête jamais. 5,4 ÷ 0,025 = 216 fois plus.
     <br>✘ «&nbsp;la pompe, parce qu'elle tire le plus de courant&nbsp;»&nbsp;: Elle tire beaucoup, mais quelques secondes par jour : l'énergie, c'est le courant multiplié par la durée.
     <br>✘ «&nbsp;les deux à égalité, puisque tout est branché&nbsp;»&nbsp;: Être branché ne dit rien : compare les deux nombres de wattheures.</li>
     <li><b>Laquelle de ces phrases est une <b>caractéristique</b> utilisable ?</b>
     <br>✅ <b>« une autonomie d'au moins 3 jours »</b>
+    <br>Pourquoi&nbsp;: Elle a un nombre, une unité et un sens («&nbsp;au moins&nbsp;»)&nbsp;: un essai peut répondre par oui ou par non.
     <br>✘ «&nbsp;« une autonomie la plus longue possible »&nbsp;»&nbsp;: « Le plus possible » ne se vérifie pas : il manque un nombre et son unité.
     <br>✘ «&nbsp;« une batterie de très bonne qualité »&nbsp;»&nbsp;: « Très bonne » ne se mesure pas : une caractéristique utilisable donne une valeur à atteindre.</li>
   </ol>
@@ -2928,7 +2974,15 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     <p style="font-size:.9em;color:var(--warn)">🔒 Passe d'abord les cinq sources au banc — on ne dimensionne pas de mémoire.</p>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Entre un jour calme et un jour d'alerte, comment change la consommation&nbsp;?</p><p>✅ <b>change peu&nbsp;: 5,64 contre 6,04 wattheures</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6,04 − 5,64 = 0,40 Wh. L'alerte ajoute le buzzer et le voyant, mais ils ne marchent que quelques minutes.</p></li>
+<li><p>2. Pour dimensionner la réserve d'énergie, quel jour prend-on&nbsp;?</p><p>✅ <b>le jour d'alerte&nbsp;: c'est le pire, et c'est celui qui compte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un parapluie se choisit pour les jours de pluie. La réserve sert le jour où tout va mal&nbsp;: c'est ce jour-là qu'on calcule.</p></li>
+<li><p>3. Là encore, qu'est-ce qui pèse le plus lourd dans la journée&nbsp;?</p><p>✅ <b>la carte, allumée 24 h sur 24</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie = puissance × durée. La carte demande peu, mais pendant 24 heures. Le voyant demande plus, mais pendant un instant.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>1 — 5,64 contre 6,04 Wh</b>, soit 7 % d'écart. Le buzzer fait un bruit énorme et
       consomme 0,30 Wh : c'est 5 % de la journée.</p>
@@ -2974,7 +3028,14 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 </fieldset>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q4 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q4" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>4. Que dis-tu de cette marge&nbsp;?</p><p>✅ <b>elle est trop faible&nbsp;: un accu vieilli ou un froid inhabituel la mange</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 18,8 − 18,12 = 0,68 Wh, soit moins de 4 %. En vieillissant, un accu perd bien plus que cela.</p></li>
+<li><p>5. Avec trois accus (28,2 Wh), combien de temps la station tiendrait-elle&nbsp;?</p><p>✅ <b>112 heures, soit 4,7 jours</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La station consomme 6,04 Wh par jour&nbsp;: 28,2 ÷ 6,04 = 4,67 jours. Fois 24, cela fait 112 heures.</p></li>
+</ul></section>
+<!-- questions-394 « a1q4 » : fin --><div>
 
       <p><b>1 — 18,12 Wh.</b> 6,04 Wh par jour × 3 jours. 72 heures, c'est trois jours pleins.</p>
       <p><b>2 — 18,8 Wh.</b> 9,4 × 2.</p>
@@ -3072,7 +3133,15 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Une source recharge la réserve quand …, tandis qu'une réserve tient quand … »</li><li>« La source, c'est … ; la réserve, c'est … ; sans réserve, pendant le cyclone, la station … »</li></ul></details>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Sous un cyclone, le ciel est couvert d'une couche épaisse et il pleut en continu. Que récolte un panneau&nbsp;?</p><p>✅ <b>moins d'un dixième de sa récolte normale</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le panneau transforme la lumière. Sous un ciel noir, il en arrive très peu&nbsp;: il produit donc très peu.</p></li>
+<li><p>2. Il y a une seconde raison, purement mécanique, pour ne pas compter sur le panneau pendant l'événement. Laquelle&nbsp;?</p><p>✅ <b>une plaque plate exposée à 180 km/h peut être arrachée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une plaque à plat au vent, c'est une voile. Plus le vent souffle, plus il pousse dessus, et les fixations lâchent.</p></li>
+<li><p>3. Quel est donc le rôle du panneau dans cette station&nbsp;?</p><p>✅ <b>recharger la réserve entre deux événements, et soulager le secteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pendant le cyclone, il ne donne presque rien. Tous les autres jours, il fournit gratuitement de l'énergie.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <p><b>1 — moins d'un dixième.</b><br>Sous une couche nuageuse épaisse, l'éclairement tombe à
       quelques pour cent de sa valeur en plein soleil. <br>Le panneau de 1 W, qui récolte 3,7 Wh un
@@ -3238,7 +3307,15 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Source normale : … ; elle alimente la station tant que …. »</li><li>« Réserve : … accus, soit … Wh, pour … Wh nécessaires pendant … heures. »</li><li>« Le panneau sert à … ; il ne remplace pas …. »</li><li>« Ce choix coûte … (achat, remplacement tous les … ans, …). »</li></ul></details>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <div class="feedback" id="fb4"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a4q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 1. Quelle est la source normale de la station, les 360 jours par an où il ne se passe rien&nbsp;?</p><p>✅ <b>le secteur, complété par le panneau qui le soulage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le secteur est là 360 jours sur 365, sans pile à changer. Le panneau en remplace une partie.</p></li>
+<li><p>Question 2. Et le rôle des trois accus&nbsp;?</p><p>✅ <b>tenir 112 h quand le réseau tombe, et se recharger le reste du temps</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La réserve attend, pleine. Quand le courant est coupé, elle prend le relais pendant 112 h&nbsp;: c'est plus que les 72 h demandées.</p></li>
+<li><p>Question 3. Ce choix a un coût, qu'il faut annoncer. Lequel est réel&nbsp;?</p><p>✅ <b>les accus vieillissent&nbsp;: il faut les remplacer tous les trois à quatre ans</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque charge, un accu s'use un peu. Au bout de quelques années, il ne tiendrait plus les 112 h.</p></li>
+</ul></section>
+<!-- questions-394 « a4q1 » : fin --><div>
 
       <p><b>La réponse attendue n'est pas UNE source : c'est une architecture.</b></p>
       <table class="refs">

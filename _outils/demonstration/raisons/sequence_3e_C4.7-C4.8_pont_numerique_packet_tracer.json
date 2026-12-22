@@ -1,0 +1,143 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html",
+ "questions": [
+  {
+   "id": "e1c_1",
+   "question": "Pourquoi le PC martiniquais ne peut-il pas joindre directement le serveur new-yorkais, même avec un très long câble vers son commutateur ?",
+   "reponse": "parce que les deux machines sont dans deux rues différentes",
+   "pourquoi": "Un commutateur livre dans une seule rue. L'adresse de New York commence par 192.168.30 et la nôtre par 192.168.10 : il faut un routeur, pas un câble plus long."
+  },
+  {
+   "id": "e1c_2",
+   "question": "Quelle est LA différence entre un commutateur et un routeur ?",
+   "reponse": "le routeur passe d'un réseau à l'autre",
+   "pourquoi": "Le commutateur est le facteur du quartier. Le routeur est le poste-frontière : il a un pied dans chaque réseau et fait passer de l'un à l'autre."
+  },
+  {
+   "id": "e1c_3",
+   "question": "Combien d'adresses porte chaque routeur, et pourquoi ?",
+   "reponse": "deux : une dans son quartier, une sur la rue-pont",
+   "pourquoi": "Une adresse par réseau touché. Son pied côté quartier sert de passerelle aux PC ; son pied côté pont parle à l'autre routeur."
+  },
+  {
+   "id": "e1c_4",
+   "question": "Dans ton schéma, où placer le commutateur de chaque quartier ?",
+   "reponse": "entre les terminaux du quartier et son routeur",
+   "pourquoi": "Les PC du quartier se branchent tous sur lui. Lui, il se branche sur le routeur, la seule sortie du quartier."
+  },
+  {
+   "id": "e1_1",
+   "question": "Quelle est l'adresse du serveur de New York, et sa passerelle ?",
+   "reponse": "192.168.30.10, passerelle 192.168.30.1",
+   "pourquoi": "Le serveur habite la rue 192.168.30. Sa passerelle est forcément dans la même rue : c'est le pied de R-NY côté New York, le n°1."
+  },
+  {
+   "id": "e1_2",
+   "question": "Combien de RÉSEAUX différents ton schéma contient-il en tout ?",
+   "reponse": "trois : deux quartiers et la rue-pont",
+   "pourquoi": "On compte les débuts d'adresse différents : 192.168.10, 192.168.30 et 10.0.0. Le lien entre les deux routeurs est un réseau à lui seul."
+  },
+  {
+   "id": "e1_3",
+   "question": "Que devient la passerelle « abstraite » qu'on note dans Default Gateway ?",
+   "reponse": "le pied « quartier » d'un vrai routeur",
+   "pourquoi": "Le PC ne connaît que ce numéro. En vrai, c'est une prise du routeur : celle qui est branchée dans son quartier."
+  },
+  {
+   "id": "e2_1",
+   "question": "Enveloppe n°1 → destination 192.168.30.10 (le serveur de New York). Décision de R-MQ ?",
+   "reponse": "je l'envoie sur la rue-pont, vers R-NY",
+   "pourquoi": "On lit l'adresse : 192.168.30. La table dit « 192.168.30.0 via 10.0.0.2 ». 10.0.0.2, c'est R-NY : on lui passe l'enveloppe."
+  },
+  {
+   "id": "e2_2",
+   "question": "Enveloppe n°2, arrivée de New York → destination 192.168.10.20 (un poste du quartier martiniquais). Décision ?",
+   "reponse": "je la rends à mon quartier",
+   "pourquoi": "192.168.10 est la rue du quartier : R-MQ y a un pied. Il remet l'enveloppe au commutateur, qui la livre."
+  },
+  {
+   "id": "e2_3",
+   "question": "Enveloppe n°3 → destination 192.168.50.7 (une rue inconnue). Décision ?",
+   "reponse": "je la détruis à la frontière",
+   "pourquoi": "Aucune ligne de la table ne parle de 192.168.50. Un routeur ne devine pas : sans instruction, il jette le message."
+  },
+  {
+   "id": "e2_4",
+   "question": "Maintenant efface la ligne « 192.168.30.0 via 10.0.0.2 » de la table. Que devient l'enveloppe n°1 (vers New York) ?",
+   "reponse": "elle est détruite à la frontière",
+   "pourquoi": "Le câble est toujours là, mais R-MQ ne sait plus à quoi il mène. Pour lui, New York est devenu une rue inconnue."
+  },
+  {
+   "id": "e2_5",
+   "question": "Notre pont ne relie que 2 quartiers, avec des tables écrites à la main. Sur Internet — des CENTAINES de milliers de réseaux — qui remplit les tables ?",
+   "reponse": "les routeurs eux-mêmes, par un protocole de routage",
+   "pourquoi": "Personne ne pourrait écrire autant de lignes à la main, ni les corriger à chaque panne. Les routeurs se racontent donc entre eux les routes qu'ils connaissent."
+  },
+  {
+   "id": "e3_1",
+   "question": "Quel câble relie les deux routeurs, et comment le reconnaît-on dans la palette ?",
+   "reponse": "le Copper Cross-Over, en pointillés",
+   "pourquoi": "Deux appareils du même genre se relient par un câble croisé. Dans la palette, il est dessiné en pointillés ; le câble droit est plein."
+  },
+  {
+   "id": "e3_2",
+   "question": "Après avoir saisi l'adresse de G0/0 SANS cocher « On », le triangle reste rouge. Pourquoi ?",
+   "reponse": "parce qu'une prise de routeur naît éteinte",
+   "pourquoi": "Donner une adresse, c'est écrire un nom sur la porte. Cocher « On », c'est l'ouvrir. Il faut les deux."
+  },
+  {
+   "id": "e3_4",
+   "question": "Pourquoi UNE seule route statique par routeur suffit-elle dans notre montage ?",
+   "reponse": "parce qu'il n'y a qu'une rue étrangère à connaître",
+   "pourquoi": "Chaque routeur connaît déjà les deux rues où il a un pied. Il n'en reste qu'une à lui apprendre : celle d'en face."
+  },
+  {
+   "id": "e4_1",
+   "question": "Premier ping : 2 « Request timed out » PUIS 2 « Reply ». Le second ping : 4/4 immédiatement. Interprétation d'expert ?",
+   "reponse": "un démarrage normal, pas une panne",
+   "pourquoi": "Au premier message, chacun cherche encore qui porte l'adresse demandée. Une fois trouvé, c'est retenu : le second ping réussit tout de suite."
+  },
+  {
+   "id": "e4_2",
+   "question": "Les Reply affichent TTL=126. Dans cette maquette, la réponse a été émise avec un TTL de 128. Que raconte cette différence de 2 ?",
+   "reponse": "que la réponse a traversé deux routeurs",
+   "pourquoi": "Chaque routeur enlève 1 au TTL. 128 − 126 = 2 : deux routeurs sur le chemin, R-NY et R-MQ."
+  },
+  {
+   "id": "e4_3",
+   "question": "Le tracert liste exactement : 192.168.10.1 → 10.0.0.2 → 192.168.30.10. Que veulent dire ces trois sauts ?",
+   "reponse": "ma passerelle, puis R-NY, puis le serveur",
+   "pourquoi": "On lit les adresses dans l'ordre : le n°1 de ma rue, le pied de R-NY sur le pont, puis le serveur. Chaque ligne est une étape."
+  },
+  {
+   "id": "e4_4",
+   "question": "Pourquoi les commutateurs (Switch-MQ, Switch-NY) n'apparaissent-ils PAS dans le tracert ?",
+   "reponse": "parce qu'ils ne font pas changer de réseau",
+   "pourquoi": "Le tracert ne compte que les passages d'un réseau à l'autre. Le commutateur travaille à l'intérieur d'une rue : il ne fait rien franchir."
+  },
+  {
+   "id": "e4_5",
+   "question": "Quel outil permet d’observer les étapes du trajet, au lieu de vérifier seulement si la destination répond ?",
+   "reponse": "le tracert, ou la simulation",
+   "pourquoi": "Le ping dit « arrivé » ou « pas arrivé ». Le tracert nomme chaque étape ; la simulation montre l'enveloppe qui avance."
+  },
+  {
+   "id": "e5_2",
+   "question": "Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ ?",
+   "reponse": "il a lu sa table et transmis sur la rue-pont",
+   "pourquoi": "L'enveloppe arrive, R-MQ lit la destination, trouve la ligne de New York et la dépose sur la rue-pont. C'est exactement le geste que tu as fait à la main."
+  },
+  {
+   "id": "e5_3",
+   "question": "Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour ?",
+   "reponse": "que cet aller-retour met 10 ms dans cette simulation",
+   "pourquoi": "On soustrait : 0,010 − 0,000 = 0,010 s, soit 10 ms. C'est le temps du logiciel : dans la réalité, le trajet serait plus long."
+  },
+  {
+   "id": "e5_4",
+   "question": "Sans sa route, R-MQ détruit le message. Quel lien fais-tu avec le libellé de la compétence (« justifier la NÉCESSITÉ… ») ?",
+   "reponse": "sans table, aucune communication entre réseaux",
+   "pourquoi": "On enlève une seule chose, la route, et plus rien ne passe. C'est donc elle qui rendait l'échange possible : la voilà, la nécessité."
+  }
+ ]
+}

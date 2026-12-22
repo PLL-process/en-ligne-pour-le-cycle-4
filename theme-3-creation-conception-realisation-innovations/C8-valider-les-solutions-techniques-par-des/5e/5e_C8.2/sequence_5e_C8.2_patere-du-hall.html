@@ -2430,7 +2430,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C8.2.html">📖 Lexique</a></nav>
@@ -2591,14 +2634,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Une fiche de réparation dit : <br>1. couper l'alimentation <br>2. dévisser <br>3. remplacer <br>Par quoi commences-tu ?</b>
     <br>✅ <b>couper l'alimentation, l'étape n°1</b>
+    <br>Pourquoi&nbsp;: Les étapes sont numérotées pour être suivies dans l'ordre. La première protège ta main&nbsp;: plus de courant pendant que tu dévisses.
     <br>✘ «&nbsp;l'étape qui te semble la plus rapide&nbsp;»&nbsp;: Une fiche se suit dans l'ordre : l'étape n°1 protège celui qui répare.
     <br>✘ «&nbsp;remplacer la pièce, puisque c'est le but&nbsp;»&nbsp;: Remplacer est le but, mais pas le premier geste : sous tension, c'est dangereux.</li>
     <li><b>Pour comparer le freinage de deux vélos, que garde-t-on identique ?</b>
     <br>✅ <b>la charge, le sol et la vitesse : seul le vélo change</b>
+    <br>Pourquoi&nbsp;: Si une seule chose change, c'est elle qui explique l'écart. Si tout change, on ne peut rien conclure.
     <br>✘ «&nbsp;seulement le cycliste, le reste peut changer&nbsp;»&nbsp;: Si le sol ou la vitesse changent, la distance de freinage change aussi. Seul le vélo doit changer.
     <br>✘ «&nbsp;rien : on essaie chaque vélo là où on se trouve&nbsp;»&nbsp;: Un sol mouillé ou une pente changent tout. Pour comparer deux vélos, tout le reste doit rester identique.</li>
     <li><b>Quelle mesure est bien notée ?</b>
     <br>✅ <b>« 41 kilogrammes »</b>
+    <br>Pourquoi&nbsp;: Un nombre dit combien, l'unité dit de quoi. Il manque l'un des deux, et la mesure ne sert plus.
     <br>✘ «&nbsp;« environ 41 »&nbsp;»&nbsp;: « Environ » rend la mesure floue, et il manque l'unité : 41 quoi ?
     <br>✘ «&nbsp;« assez lourd »&nbsp;»&nbsp;: « Assez lourd » n'est pas une mesure : il faut un nombre et une unité.</li>
   </ol>
@@ -2811,7 +2857,15 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ce protocole permet de mesurer … (la charge à partir de laquelle l'éprouvette casse). »</li><li>« Et de comparer … , parce que les éprouvettes ont toutes … »</li></ul></details>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction détaillée</summary><div>
+    <details class="correction"><summary>📖 Correction détaillée</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 1. Pourquoi les éprouvettes doivent-elles toutes avoir la même section&nbsp;?</p><p>✅ <b>pour que la comparaison porte sur le matériau, et pas sur la taille</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une grosse corde tient mieux qu'une fine, même si elle est moins bonne. Même taille pour toutes&nbsp;: la différence vient alors de la matière.</p></li>
+<li><p>Question 2. À quel moment précis note-t-on la valeur&nbsp;?</p><p>✅ <b>au moment exact où l'éprouvette casse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Rupture&nbsp;» veut dire cassure. Juste avant, elle tient encore&nbsp;; juste après, il n'y a plus rien à mesurer.</p></li>
+<li><p>Question 3. Le protocole dit «&nbsp;une éprouvette NEUVE&nbsp;». Pourquoi pas réutiliser la précédente&nbsp;?</p><p>✅ <b>parce qu'une éprouvette déjà tirée est abîmée, même si ça ne se voit pas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tirer dessus a déjà fatigué la matière. Elle casserait plus tôt la deuxième fois, et on accuserait le matériau.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
       <p><b>1 — même section.</b> Une grosse pièce tient plus qu'une petite, quel que soit le
       matériau. Si les éprouvettes n'ont pas la même section, on compare des tailles, pas des
       matières. C'est la première chose qu'un protocole verrouille : <em>ce qui ne doit pas varier</em>.</p>
@@ -2946,7 +3000,13 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je recommande … (le matériau). »</li><li>« Parce que mon relevé donne … kg, pour … kg exigés. »</li><li>« Et parce que … (un critère que l'essai ne voit pas). »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction détaillée</summary><div>
+    <details class="correction"><summary>📖 Correction détaillée</summary>
+<!-- questions-394 « a3q3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 3. Le bois casse à 41 kg pour 40 kg exigés. Que dis-tu au gestionnaire&nbsp;?</p><p>✅ <b>ça passe tout juste&nbsp;: une pièce un peu moins bonne que l'éprouvette ne passe plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 1 kg d'avance sur 40, c'est 2,5 %. Un petit nœud dans le bois suffit à perdre cette avance.</p></li>
+</ul></section>
+<!-- questions-394 « a3q3 » : fin --><div>
       <p><b>1 — 40 kg.</b> 8 × 5. Le coefficient de sécurité n'est pas une précaution de peureux :
       c'est la reconnaissance qu'on ne connaît ni la vraie charge, ni la vraie pièce.</p>
       <p><b>2 — les cinq</b> passent la barre des 40 kg : 41, 51, 53, 194 et 408. <br>C'est justement

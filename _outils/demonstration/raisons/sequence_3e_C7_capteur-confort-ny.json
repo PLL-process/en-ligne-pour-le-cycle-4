@@ -1,0 +1,59 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C7-imaginer-concevoir-et-realiser-une-ou-des/3e/3e_C7.1/sequence_3e_C7_capteur-confort-ny.html",
+ "questions": [
+  {
+   "id": "a0q2",
+   "question": "Q2 — Quand tu REDESCENDS sous cette température, que fait la LED ?",
+   "reponse": "s'éteint aussitôt",
+   "pourquoi": "À chaque tour, le programme repose la question « plus de 28 ? ». Dès que la réponse est non, il éteint. Il ne se souvient pas du tour d'avant."
+  },
+  {
+   "id": "a2p1",
+   "question": "Salle fraîche — Essai « salle fraîche » — ma prédiction",
+   "reponse": "Alerte OFF",
+   "pourquoi": "On remplace : 22 > 28 ? C'est faux, donc pas d'alerte."
+  },
+  {
+   "id": "a2o1",
+   "question": "Salle fraîche — Essai « salle fraîche » — observé",
+   "reponse": "LED éteinte",
+   "pourquoi": "Le simulateur applique la même règle que toi. Ta prédiction et l'essai vont ensemble : l'essai est réussi."
+  },
+  {
+   "id": "a2p2",
+   "question": "Seuil exact — Essai 2 — ma prédiction",
+   "reponse": "Alerte OFF",
+   "pourquoi": "28 > 28 ? C'est faux : 28 est égal à 28. La règle dit « strictement au-dessus »."
+  },
+  {
+   "id": "a2o2",
+   "question": "Seuil exact — Essai 2 — observé",
+   "reponse": "LED éteinte",
+   "pourquoi": "C'est l'essai le plus utile : avec « au moins 28 », la LED se serait allumée. Il prouve que le bon signe est écrit."
+  },
+  {
+   "id": "a2p3",
+   "question": "Surchauffe — Essai 3 — ma prédiction",
+   "reponse": "Alerte ON",
+   "pourquoi": "32 > 28 ? C'est vrai. L'alerte se déclenche."
+  },
+  {
+   "id": "a2o3",
+   "question": "Surchauffe — Essai 3 — observé",
+   "reponse": "LED allumée",
+   "pourquoi": "La LED suit la règle : elle s'allume dès que la température dépasse 28."
+  },
+  {
+   "id": "a2p4",
+   "question": "Retour au frais — Essai 4 — ma prédiction",
+   "reponse": "Alerte OFF",
+   "pourquoi": "24 > 28 ? C'est faux. Peu importe qu'il ait fait chaud juste avant : seule la mesure du moment compte."
+  },
+  {
+   "id": "a2o4",
+   "question": "Retour au frais — Essai 4 — observé",
+   "reponse": "LED éteinte",
+   "pourquoi": "L'essai prouve que l'alerte s'arrête toute seule. Sans lui, on ne saurait pas si elle reste coincée."
+  }
+ ]
+}

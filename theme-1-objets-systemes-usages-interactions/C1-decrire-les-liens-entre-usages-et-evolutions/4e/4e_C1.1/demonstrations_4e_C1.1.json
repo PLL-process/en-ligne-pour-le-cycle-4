@@ -1,0 +1,75 @@
+{
+ "page": "sequence_4e_C1.1-C1.3_tsinghua_feux.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [
+  {
+   "id": "demo-estimation",
+   "correction": "2",
+   "titre": "L'estimation, étape par étape",
+   "cherche": "combien de CO₂ les 50 000 ha brûlés en France ont pu émettre.",
+   "sait": [
+    "En Europe, en 2023 : 504 002 ha brûlés et environ 20 Mt de CO₂.",
+    "1 Mt (mégatonne) = 1 000 000 t."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit 20 Mt en tonnes.",
+     "pourquoi": "On veut un résultat en tonnes par hectare : il faut donc partir de tonnes.",
+     "calcul": "20 × 1 000 000 = 20 000 000 t"
+    },
+    {
+     "fait": "On cherche le CO₂ d'un seul hectare.",
+     "pourquoi": "On partage le total entre tous les hectares, comme on partage un gâteau en parts égales.",
+     "calcul": "20 000 000 ÷ 504 002 ≈ 39,68 t par hectare"
+    },
+    {
+     "fait": "On passe à 50 000 hectares.",
+     "pourquoi": "Chaque hectare compte pour 39,68 t : on multiplie par leur nombre.",
+     "calcul": "50 000 × 39,68 = 1 984 000 t"
+    },
+    {
+     "fait": "On arrondit.",
+     "pourquoi": "Les données sont approchées (« environ 20 Mt », « plus de 50 000 ha »). Garder tous les chiffres ferait croire à une précision qu'on n'a pas.",
+     "calcul": "1 984 000 ≈ 1 980 000 t, soit 1,98 Mt"
+    }
+   ],
+   "resultat": "environ 1,98 million de tonnes de CO₂.",
+   "verifie": "50 000 ha, c'est environ dix fois moins que 504 002 ha. Dix fois moins que 20 Mt, cela fait 2 Mt : on est tout près."
+  },
+  {
+   "id": "demo-equivalences",
+   "correction": "3",
+   "titre": "Traduire des tonnes en choses connues",
+   "cherche": "à combien de kilomètres, ou de repas, correspondent 1,98 Mt de CO₂.",
+   "sait": [
+    "1 t = 1 000 kg.",
+    "Les facteurs de l'ADEME : voiture 0,142 kg par km ; TGV 0,00293 kg par passager-km ; avion 0,167 kg par passager-km ; repas avec du bœuf 4,97 kg."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit 1,98 Mt en kilogrammes.",
+     "pourquoi": "Les facteurs sont en kilogrammes : on se met dans la même unité.",
+     "calcul": "1 980 000 t × 1 000 = 1 980 000 000 kg"
+    },
+    {
+     "fait": "Voiture : on divise par 0,142.",
+     "pourquoi": "Un kilomètre compte pour 0,142 kg. On cherche combien de kilomètres il faut pour faire le total.",
+     "calcul": "1 980 000 000 ÷ 0,142 ≈ 13,9 milliards de km"
+    },
+    {
+     "fait": "TGV : on divise par 0,00293.",
+     "pourquoi": "Le facteur est très petit, donc le nombre de kilomètres est très grand. L'unité est le passager-km : une personne sur un kilomètre.",
+     "calcul": "1 980 000 000 ÷ 0,00293 ≈ 676 milliards de passager-km"
+    },
+    {
+     "fait": "Avion et repas : le même geste.",
+     "pourquoi": "Seul le facteur change. On recopie son unité dans la réponse.",
+     "calcul": "÷ 0,167 ≈ 11,9 milliards de passager-km · ÷ 4,97 ≈ 398 millions de repas"
+    }
+   ],
+   "resultat": "13,9 milliards de km en voiture, 676 milliards de passager-km en TGV, 11,9 milliards en avion, ou 398 millions de repas.",
+   "verifie": "on refait le chemin à l'envers : 13,9 milliards × 0,142 ≈ 1,97 milliard de kg. On retrouve presque 1,98 : l'écart vient de l'arrondi."
+  }
+ ],
+ "methodes": []
+}

@@ -2556,7 +2556,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2691,14 +2734,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>1. Dans un programme, que veut dire <code>score = 10</code> ?</b>
     <br>✅ <b>range le nombre 10 dans une boîte nommée score</b>
+    <br>Pourquoi&nbsp;: Ici, = ne veut pas dire «&nbsp;égale&nbsp;» comme en maths. Il se lit de droite à gauche&nbsp;: prends 10, range-le dans score.
     <br>✘ «&nbsp;affiche le nombre 10 à l'écran de la console&nbsp;»&nbsp;: Rien ne s'affiche : pour afficher, il faudrait une instruction d'affichage. Ici, on range une valeur.
     <br>✘ «&nbsp;score est égal à 10, comme en mathématiques&nbsp;»&nbsp;: En programmation, le signe = range une valeur, il n'affirme pas une égalité : score peut changer plus tard.</li>
     <li><b>2. Que peut faire un programme qui affiche un résultat FAUX ?</b>
     <br>✅ <b>peut très bien tourner sans aucun message</b>
+    <br>Pourquoi&nbsp;: La machine vérifie que les mots sont bien écrits, pas que le résultat est juste. C'est à toi de le vérifier.
     <br>✘ «&nbsp;ne démarre jamais, l'ordinateur le refuse&nbsp;»&nbsp;: L'ordinateur exécute ce qu'on lui écrit, même si c'est faux.
     <br>✘ «&nbsp;s'arrête forcément avec un message d'erreur rouge&nbsp;»&nbsp;: Un message d'erreur arrive quand le programme est mal écrit. S'il est bien écrit mais se trompe, il tourne sans rien dire.</li>
     <li><b>3. Que faut-il faire pour savoir si un programme fait ce qu'on lui demande ?</b>
     <br>✅ <b>écrire ce qu'on ATTEND, puis exécuter et comparer</b>
+    <br>Pourquoi&nbsp;: Sans attente écrite, le résultat affiché semble toujours bon. Avec elle, tu vois tout de suite s'il y a un écart.
     <br>✘ «&nbsp;relire le programme attentivement, sans l'exécuter&nbsp;»&nbsp;: Relire aide, mais ne prouve rien : il faut l'exécuter et comparer à ce qu'on attend.
     <br>✘ «&nbsp;le lancer une fois et regarder si ça a l'air bon&nbsp;»&nbsp;: Sans résultat attendu écrit avant, « ça a l'air bon » ne prouve rien.</li>
   </ol>
@@ -2863,6 +2909,13 @@ body.ms details.epingle{display:none!important}
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « a1q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Où est passé le 24 qui était dans la boîte&nbsp;?</p><p>✅ <b>il a été remplacé par 21&nbsp;: il n'existe plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une boîte ne garde qu'une valeur. En y rangeant 21, le programme efface le 24.</p></li>
+<li><p>3. En Python, que veut dire le signe =&nbsp;?</p><p>✅ <b>«&nbsp;RANGE cette valeur dans la boîte&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Lis de droite à gauche&nbsp;: prends la valeur, mets-la dans la boîte dont le nom est à gauche.</p></li>
+</ul></section>
+<!-- questions-394 « a1q2 » : fin -->
       <p>1. <b>21</b> (24 − 3).<br>2. Le 24 est <b>remplacé</b> : une boîte ne contient jamais qu'une seule
       valeur.<br>3. <code>=</code> signifie <b>« range dans la boîte »</b> — c'est LE point qui différencie
       Python des maths, et la clé de tout l'atelier.</p>
@@ -2923,6 +2976,12 @@ places = places + descendus</pre>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Que fait la ligne 5&nbsp;?</p><p>✅ <b>elle AJOUTE les 2 places libérées au total</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À droite du =, il y a places + 2. Le programme prend l'ancien nombre, ajoute 2, et range le résultat au même endroit.</p></li>
+</ul></section>
+<!-- questions-394 « a2q2 » : fin -->
       <p>1. <b>19</b>.<br>2. La ligne 5 <b>ajoute</b> les places libérées — des visiteurs descendent, des sièges
       se libèrent.<br>3. <b>21</b>.<br>4. <b>3 fois</b> (24 → 19 → 21). Tu viens de lire un vrai petit programme
       de gestion — avec la seule méthode qui ne trompe jamais : la table de suivi.</p>
@@ -3083,6 +3142,13 @@ print("20" + "4")
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a3r3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3r3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Conclusion — entre guillemets, que sont «&nbsp;20&nbsp;» et «&nbsp;4&nbsp;»&nbsp;?</p><p>✅ <b>du TEXTE que le + COLLE bout à bout</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les guillemets disent «&nbsp;ceci est un mot&nbsp;». Python colle deux mots&nbsp;: «&nbsp;20&nbsp;» et «&nbsp;4&nbsp;» donnent «&nbsp;204&nbsp;».</p></li>
+<li><p>Et voilà le premier indice du compteur fou&nbsp;: il affiche «&nbsp;87&nbsp;» en collant «&nbsp;8&nbsp;» et «&nbsp;7&nbsp;». Qu'a donc mis quelqu'un&nbsp;?</p><p>✅ <b>des guillemets autour des nombres</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 8 + 7 donne 15. Pour obtenir 87, il faut coller&nbsp;: c'est que 8 et 7 étaient écrits comme des mots.</p></li>
+</ul></section>
+<!-- questions-394 « a3r3 » : fin -->
       <p>A : <b>24</b> (addition de nombres). <br>B : <b>204</b> — pas deux-cent-quatre : le TEXTE « 20 » collé
       au TEXTE « 4 ». <br>Entre guillemets = texte, et le + COLLE les textes. Un compteur qui « colle » au lieu
       de calculer : voilà comment on affiche n'importe quoi.</p>
@@ -3146,6 +3212,14 @@ print("Places libres :", places)</pre>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a4q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Que montre le test T3 sur le programme&nbsp;?</p><p>✅ <b>enlève les descendus au lieu de les ajouter</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On attendait plus de places, on en a obtenu moins. Le programme a donc soustrait au lieu d'ajouter.</p></li>
+<li><p>2. Quand quelqu'un DESCEND du manège, que devrait-il se passer&nbsp;?</p><p>✅ <b>libérer une place&nbsp;: places + descendus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quelqu'un descend&nbsp;: son siège est vide. Il y a donc une place de plus.</p></li>
+<li><p>3. Quel est ton verdict de technicien&nbsp;?</p><p>✅ <b>il ne répond pas au besoin&nbsp;: la ligne 5 est fausse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un seul essai raté suffit&nbsp;: le programme se trompera un jour, dans le vrai manège. On sait même où&nbsp;: ligne 5.</p></li>
+</ul></section>
+<!-- questions-394 « a4q1 » : fin -->
       <p>T1 → 24 ✔, T2 → 21 ✔, T3 → <b>19 au lieu de 23</b> ✘ : la ligne 5 SOUSTRAIT les descendus alors
       qu'ils LIBÈRENT des places. <br>Verdict : le programme <b>ne répond pas au besoin</b> ; la ligne 5 doit
       devenir <code>places = places + descendus</code>. <br>Un seul test qui échoue suffit à conclure.</p>
@@ -3303,6 +3377,15 @@ else:
     <button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
     <p class="feedback" id="fb5" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a5q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Pour le nouveau train de 32 places, que faut-il modifier&nbsp;?</p><p>✅ <b>la ligne 1&nbsp;: places = 32</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le nombre de sièges de départ est rangé à la ligne 1. Le reste du programme s'en sert, sans le réécrire.</p></li>
+<li><p>3. Pourquoi ne change-t-on QUE cette ligne-là&nbsp;?</p><p>✅ <b>parce que le nombre de sièges n'est écrit qu'une fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les autres lignes disent «&nbsp;places&nbsp;», pas «&nbsp;24&nbsp;». Elles prendront 32 toutes seules.</p></li>
+<li><p>4. À places = 0, que vaut la condition places &gt; 0&nbsp;?</p><p>✅ <b>fausse&nbsp;: la barrière se ferme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0 &gt; 0&nbsp;? C'est faux&nbsp;: 0 n'est pas plus grand que lui-même. Le train est plein, la barrière se ferme.</p></li>
+<li><p>5. Pourquoi le test B3 est-il LE plus important&nbsp;?</p><p>✅ <b>c'est le cas frontière, pile à la limite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À 5 places ou à 10, tout programme répond juste. C'est à 0, quand il ne reste rien, qu'un mauvais signe laisserait monter quelqu'un.</p></li>
+</ul></section>
+<!-- questions-394 « a5q2 » : fin -->
       <p>① Ligne 5 → <code>places = places + descendus</code>. <br>Nouveau train → <b>ligne 1</b> : <code>places = 32</code>, et seulement elle. <br>Pourquoi : le nombre de sièges n'est écrit qu'à UN endroit (c'est la force des variables !).</p>
       <p>② B1 OUVERTE ✔, B2 OUVERTE ✔. <br>B3 : 0 &gt; 0 est FAUX → <b>FERMÉE</b> ✔. <br>Le cas frontière protège le manège du visiteur de trop.</p>
       <p>③ Un programme de barrière qui marche (il y en a d'autres) :</p>

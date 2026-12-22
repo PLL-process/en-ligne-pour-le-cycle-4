@@ -4217,6 +4217,49 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -4434,16 +4477,19 @@ body.ms .sac-reserve{--sac-bas:84px}
   <ol class="corr-billet">
     <li><b>Qu'est-ce qu'un <b>objet technique</b> ?</b>
     <br>✅ <b>un objet fabriqué pour répondre à un besoin</b>
+    <br>Pourquoi&nbsp;: Deux mots comptent&nbsp;: «&nbsp;fabriqué&nbsp;» (un caillou ne l'est pas) et «&nbsp;besoin&nbsp;» (quelqu'un devait résoudre un problème).
     <br>✘ «&nbsp;un objet qui contient de l'électronique, ou un moteur&nbsp;»&nbsp;: Une chaise ou un stylo sont des objets techniques, sans électronique ni moteur.
     <br>✘ «&nbsp;un objet vendu dans un magasin&nbsp;»&nbsp;: Être vendu ne dit pas pourquoi l'objet a été fabriqué.
     <br>✘ «&nbsp;tout objet que l'on peut toucher&nbsp;»&nbsp;: Une pierre se touche, mais personne ne l'a fabriquée.</li>
     <li><b>À quoi reconnaît-on une <b>fonction technique</b> ?</b>
     <br>✅ <b>un verbe à l'infinitif : ce que l'objet doit FAIRE, pas par quel moyen</b>
+    <br>Pourquoi&nbsp;: «&nbsp;Éclairer&nbsp;» dit l'action attendue. «&nbsp;Avec une ampoule&nbsp;» dirait le moyen&nbsp;: ce serait une solution.
     <br>✘ «&nbsp;le nom de la marque de l'objet&nbsp;»&nbsp;: Une marque dit qui vend l'objet, pas ce qu'il doit faire.
     <br>✘ «&nbsp;un verbe à l'infinitif : elle dit à quoi l'objet SERT pour son usager&nbsp;»&nbsp;: Dire à quoi l'objet sert pour l'usager, c'est la fonction d'usage.
     <br>✘ «&nbsp;le nom du composant qui la réalise&nbsp;»&nbsp;: Un composant est une solution technique : il dit par quel moyen.</li>
     <li><b>Qu'est-ce que l'<b>environnement</b> d'un objet technique ?</b>
     <br>✅ <b>tout ce qui l'entoure et agit sur lui ou subit son action</b>
+    <br>Pourquoi&nbsp;: L'environnement, c'est ce qui est autour&nbsp;: la pluie mouille l'objet, le sol le porte, l'usager s'en sert.
     <br>✘ «&nbsp;son emballage d'origine&nbsp;»&nbsp;: L'emballage disparaît après l'achat : il n'agit pas sur l'objet pendant son usage.
     <br>✘ «&nbsp;la nature seulement : les arbres, les animaux, l'eau, l'air&nbsp;»&nbsp;: Les personnes et les autres objets autour de lui comptent aussi.
     <br>✘ «&nbsp;la pièce dans laquelle il est rangé&nbsp;»&nbsp;: Le lieu compte, mais ce qui agit sur l'objet va bien au-delà.</li>
@@ -5319,6 +5365,15 @@ body.ms .sac-reserve{--sac-bas:84px}
     <br>2. Peut-on le toucher, comme le téléphone&nbsp;? Ou se lit-il seulement&nbsp;?
     <br>3. Range-le dans une des quatre familles : usagers, données, autres objets, environnement.</p></details>
     <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Parmi ces propositions, laquelle n'est pas un interacteur de la station&nbsp;?</p><p>✅ <b>la couleur du cadre des vélos</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La couleur est une propriété du vélo&nbsp;: elle ne fait rien à la station. Rouge ou bleu, la borne le verrouille pareil.</p></li>
+<li><p>Pourquoi la pluie est-elle un interacteur&nbsp;?</p><p>✅ <b>elle agit sur la station&nbsp;: elle mouille les bornes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'eau coule sur l'écran et peut entrer dans le boîtier. Il se passe donc quelque chose entre la pluie et la station.</p></li>
+<li><p>Le trottoir est-il un interacteur&nbsp;?</p><p>✅ <b>oui&nbsp;: la station y est fixée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le trottoir porte la station&nbsp;: sans lui, elle ne tient pas debout. Il est dehors et il agit sur elle.</p></li>
+<li><p>Le réseau informatique auquel la borne est reliée&nbsp;: est-ce un interacteur&nbsp;?</p><p>✅ <b>est un interacteur&nbsp;: la borne échange des données avec lui</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La borne envoie «&nbsp;qui est cet abonné&nbsp;?&nbsp;» et reçoit une réponse. Un échange ne se voit pas toujours, mais il existe.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
       <p>Dans le second essai, il manque <b>l'identifiant de Léa</b> : l'information qui dit au serveur qui demande le vélo.</p>
       <p>Sans elle, le serveur refuse, et la borne ne déverrouille rien. Le téléphone, lui, est bien là.</p>
       <p>L'identifiant se range dans la famille des <b>données</b> : on le lit, on ne le touche pas.
@@ -5510,6 +5565,14 @@ body.ms .sac-reserve{--sac-bas:84px}
   <p class="feedback" id="fb2" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a1_5 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_5" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Une liste complète comporte des interacteurs de quatre familles. Lesquelles&nbsp;?</p><p>✅ <b>usagers, données, autres objets, environnement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ces quatre mots servent de liste de contrôle&nbsp;: une personne, une information, une chose, un élément naturel. Si une famille est vide, tu as oublié quelqu'un.</p></li>
+<li><p>Quel réflexe fait manquer la moitié de la liste&nbsp;?</p><p>✅ <b>ne citer que ce qu'on voit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On voit les gens et les vélos. On ne voit ni le réseau, ni le paiement, ni la chaleur&nbsp;: ce sont eux qu'on oublie.</p></li>
+<li><p>L'obligation d'accessibilité imposée par la ville&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une exigence, qui s'impose au concepteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une règle n'entre pas en contact avec la borne. Elle dit au concepteur ce qu'il doit réussir&nbsp;: c'est une exigence.</p></li>
+</ul></section>
+<!-- questions-394 « a1_5 » : fin -->
     <p>La <b>couleur du cadre</b> n'est pas un interacteur&nbsp;: c'est une caractéristique du vélo.
     <br>L'interacteur, c'est le vélo. Sa couleur ne change rien à sa relation avec la station.</p>
     <p>La <b>pluie</b>, le <b>trottoir</b> et le <b>réseau</b> en sont, même si aucun n'est une
@@ -5812,6 +5875,17 @@ body.ms .sac-reserve{--sac-bas:84px}
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le point d'ancrage du vélo est à 90 cm du sol. De quoi ce choix relève-t-il&nbsp;?</p><p>✅ <b>l'ergonomie&nbsp;: on pousse sans se baisser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 90 cm, c'est à peu près la hauteur des mains, bras un peu pliés. Le dos reste droit&nbsp;: le geste est adapté au corps.</p></li>
+<li><p>Les arêtes de la station sont arrondies. De quoi ce choix relève-t-il surtout&nbsp;?</p><p>✅ <b>la sécurité&nbsp;: on se blesse moins</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On se cogne moins fort sur un bord rond que sur un angle vif. Le but est d'éviter une blessure.</p></li>
+<li><p>Le boîtier se démonte avec une vis unique. À quoi ce choix répond-il&nbsp;?</p><p>✅ <b>l'agent de maintenance&nbsp;: il intervient vite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une seule vis à retirer, un seul outil&nbsp;: l'agent ouvre en un instant. Avec dix vis, chaque panne durerait plus longtemps.</p></li>
+<li><p>Que concerne l'ergonomie&nbsp;?</p><p>✅ <b>l'adaptation de l'objet au corps de l'usager</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Hauteur, forme, effort&nbsp;: l'ergonomie part du corps humain, puis dessine l'objet autour.</p></li>
+<li><p>Un même choix peut-il servir deux domaines à la fois&nbsp;?</p><p>✅ <b>oui&nbsp;: une poignée large se saisit bien et blesse moins</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La poignée large remplit la main (ergonomie) et n'a pas de bord coupant (sécurité). Un choix, deux services.</p></li>
+<li><p>Pour un objet technique, qu'est-ce qu'un choix «&nbsp;en lien avec le développement durable&nbsp;»&nbsp;?</p><p>✅ <b>un choix qui pèse sur la matière, l'énergie ou la durée de vie de l'objet</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Moins de matière à extraire, moins de courant, un objet gardé plus longtemps&nbsp;: ce sont ces trois points qui pèsent sur la planète.</p></li>
+</ul></section>
+<!-- questions-394 « a2_2 » : fin -->
   <figure class="fig">
     <img src="Images/lire_un_choix_de_conception.svg"
          alt="Derrière chaque forme, une décision. Tableau à quatre colonnes : ce que j'observe, pourquoi pas autrement, l'interacteur, le domaine. Cinq exemples, un par ligne. Un : la borne est inclinée vers le bas ; plate, l'eau stagnerait sur le lecteur ; la pluie ; sécurité de fonctionnement. Deux : l'ancrage du vélo est à 90 cm du sol ; au sol, il faudrait se baisser pour pousser ; l'usager ; ergonomie. Trois : les arêtes sont arrondies ; vives, on se blesserait en les heurtant ; l'usager et le riverain ; sécurité. Quatre : le boîtier s'ouvre avec une vis unique ; soudé, il faudrait découper pour réparer ; l'agent de maintenance ; ergonomie du travail de maintenance. Cinq : les pièces se remplacent une par une ; en bloc unique, une panne condamnerait la borne ; le budget de la ville et la matière ; développement durable. Un encadré, ce qu'un choix coûte ailleurs : un choix technique n'est jamais gratuit, il déplace le problème ailleurs ; un boîtier soudé résiste mieux au vandalisme, et rend la maintenance beaucoup plus lourde.">
@@ -6243,6 +6317,14 @@ body.ms .sac-reserve{--sac-bas:84px}
   <p class="feedback" id="fb4" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a3_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Deux solutions différentes pour le même interacteur&nbsp;: que montre ce fait&nbsp;?</p><p>✅ <b>un même problème admet plusieurs solutions</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Contre la pluie, l'une incline l'écran, l'autre ajoute un toit. Les deux protègent&nbsp;: il reste à voir ce que chacune coûte.</p></li>
+<li><p>L'ancrage au sol plutôt qu'à 90 cm&nbsp;: qu'est-ce que cela change&nbsp;?</p><p>✅ <b>gagne de la place, mais oblige l'usager à se baisser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Rien ne dépasse, donc on peut serrer les vélos. Mais il faut se pencher à chaque fois. On gagne d'un côté, on perd de l'autre.</p></li>
+<li><p>Le boîtier soudé plutôt que vissé&nbsp;: qu'est-ce que cela change&nbsp;?</p><p>✅ <b>résiste au vandalisme, mais se répare mal</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne peut l'ouvrir avec un tournevis, ni le voleur, ni l'agent qui vient réparer.</p></li>
+</ul></section>
+<!-- questions-394 « a3_2 » : fin -->
     <p>Auvent et borne inclinée répondent au <b>même interacteur</b>&nbsp;: la pluie. Deux réponses
     techniques différentes au même problème — c'est normal, et chacune a ses conséquences.</p>
     <p>L'ancrage au sol gagne de la place et le paie en <b>ergonomie</b>. Le boîtier soudé résiste

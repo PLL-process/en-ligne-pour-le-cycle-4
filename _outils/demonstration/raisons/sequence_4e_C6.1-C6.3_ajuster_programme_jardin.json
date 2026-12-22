@@ -1,0 +1,101 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.1/sequence_4e_C6.1-C6.3_ajuster_programme_jardin.html",
+ "questions": [
+  {
+   "id": "c1_1",
+   "question": "Mardi, 6 h-9 h : la pompe démarre et s'arrête 47 fois, par à-coups d'une minute. Qu'est-ce que c'est ?",
+   "reponse": "une anomalie : la pompe « bat » autour du seuil",
+   "pourquoi": "47 démarrages en 3 heures, c'est un toutes les 4 minutes. Un arrosage normal démarre une fois et dure."
+  },
+  {
+   "id": "c1_2",
+   "question": "Mercredi, 13 h : un arrosage part en plein soleil. Qu'est-ce que c'est ?",
+   "reponse": "une anomalie : l'eau s'évapore avant d'agir",
+   "pourquoi": "À 13 h, le soleil chauffe la terre : une bonne part de l'eau part dans l'air avant d'atteindre les racines."
+  },
+  {
+   "id": "c1_3",
+   "question": "Jeudi, 22 h : l'humidité passe sous 40 %, la pompe démarre une seule fois, puis s'arrête après l'arrosage. Qu'est-ce que c'est ?",
+   "reponse": "un fonctionnement normal",
+   "pourquoi": "Le sol était sec, il faisait frais, la pompe a démarré une fois puis s'est arrêtée. C'est exactement ce qu'on attend."
+  },
+  {
+   "id": "c1_4",
+   "question": "Pourquoi la pompe « bat »-elle autour de 40 % ? Parce que le programme…",
+   "reponse": "utilise un seul seuil pour démarrer et arrêter",
+   "pourquoi": "À 39 %, elle démarre ; quelques gouttes, 41 %, elle s'arrête ; la terre boit, 39 %, elle repart. Avec un seul seuil, elle ne peut pas rester tranquille."
+  },
+  {
+   "id": "c1_5",
+   "question": "Pourquoi l'arrosage part-il à 13 h ? Parce que le programme…",
+   "reponse": "ne tient compte que de l'humidité",
+   "pourquoi": "La condition dit seulement « humidité sous 40 % ». Le programme ne connaît pas l'heure : il ne peut pas en tenir compte."
+  },
+  {
+   "id": "a2_1",
+   "question": "LIGNE 1 — quand la pompe DÉMARRE-t-elle ?",
+   "reponse": "humidité sous 35 % ET heure hors des heures chaudes",
+   "pourquoi": "On démarre plus bas que l'ancien 40 %, pour laisser de l'écart. Et le mot ET ajoute la seconde condition : ne pas arroser en plein soleil."
+  },
+  {
+   "id": "a2_2",
+   "question": "LIGNE 2 — quand la pompe S'ARRÊTE-t-elle ?",
+   "reponse": "humidité supérieure à 45 %",
+   "pourquoi": "On arrête plus haut qu'on n'a démarré : 35 % puis 45 %. Entre les deux, la pompe garde son état et ne bat plus."
+  },
+  {
+   "id": "a2_4",
+   "question": "À quoi sert la plage horaire (avant 8 h ou après 17 h) ?",
+   "reponse": "retenir l'arrosage aux heures chaudes",
+   "pourquoi": "Tôt le matin ou le soir, l'eau a le temps d'entrer dans la terre. C'est ce que la plage autorise."
+  },
+  {
+   "id": "a2_5",
+   "question": "Un sol à 30 % à 13 h : que fait le programme corrigé ?",
+   "reponse": "il ne démarre pas avant 17 h passées",
+   "pourquoi": "30 < 35 : vrai. 13 h hors des heures chaudes : faux. Avec ET, une seule condition fausse suffit à bloquer. Il attend."
+  },
+  {
+   "id": "s3_3",
+   "question": "Scénario 3 (46 % à 7 h, pompe allumée) : que fait la pompe ?",
+   "reponse": "s'arrête tout de suite",
+   "pourquoi": "46 > 45 : la règle d'arrêt est vraie. Elle ne parle pas de l'heure, donc on n'attend pas."
+  },
+  {
+   "id": "q3_1",
+   "question": "Pourquoi SAUVEGARDER le programme d'origine AVANT de modifier ?",
+   "reponse": "pour revenir en arrière si la modification échoue",
+   "pourquoi": "Une fois le nouveau programme dans la carte, l'ancien n'y est plus. Sans copie, impossible de revenir au jardin d'hier."
+  },
+  {
+   "id": "q3_2",
+   "question": "Après la validation en réel, on vérifie la « NON-RÉGRESSION ». Qu'est-ce que c'est ?",
+   "reponse": "que tout ce qui marchait avant marche encore",
+   "pourquoi": "En réparant une chose, on peut en casser une autre. On refait donc aussi les anciens essais."
+  },
+  {
+   "id": "r4_1",
+   "question": "Quelle est la cause du clignotement au crépuscule ?",
+   "reponse": "le seuil unique, qui fait basculer la commande",
+   "pourquoi": "Au crépuscule, la lumière est à 29, puis 31, puis 29. Elle passe et repasse le seuil : la lampe suit."
+  },
+  {
+   "id": "r4_2",
+   "question": "Quelle modification faut-il déduire des relevés ?",
+   "reponse": "deux seuils : allumer sous 20 lux, éteindre au-dessus de 40 lux",
+   "pourquoi": "Entre 20 et 40, la lampe ne change plus d'avis. Il faut une vraie différence de lumière pour la faire basculer."
+  },
+  {
+   "id": "r4_3",
+   "question": "Que fait-on avant de charger la modification dans le lampadaire ?",
+   "reponse": "sauvegarde l'original, puis teste en simulation",
+   "pourquoi": "La copie permet de revenir en arrière. La simulation montre l'erreur sans priver la rue de lumière."
+  },
+  {
+   "id": "r4_4",
+   "question": "En quoi consiste la validation finale du lampadaire ?",
+   "reponse": "un vrai crépuscule, sans clignotement",
+   "pourquoi": "Le défaut n'arrivait qu'au crépuscule. Il faut donc regarder à ce moment-là, en vrai."
+  }
+ ]
+}

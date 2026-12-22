@@ -1,0 +1,173 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/3e/3e_C9.2/sequence_3e_C9.2-C8.3_station_alerte_cyclonique.html",
+ "questions": [
+  {
+   "id": "a1_e1",
+   "question": "« Réagir en moins d'une seconde » : de quel type d'exigence s'agit-il ?",
+   "reponse": "performance (à quelle vitesse / avec quelle qualité)",
+   "pourquoi": "« En moins d'une seconde » donne une durée. On la vérifie avec un chronomètre : c'est une performance."
+  },
+  {
+   "id": "a1_e2",
+   "question": "« L'agent peut acquitter l'alarme d'un appui » : de quel type d'exigence s'agit-il ?",
+   "reponse": "comportement (ce que fait la station)",
+   "pourquoi": "La phrase dit ce qui se passe quand quelqu'un appuie. C'est une action de la station : un comportement."
+  },
+  {
+   "id": "a2_q2",
+   "question": "Pourquoi teste-t-on 178 AVANT 118, et 118 avant 63 ?",
+   "reponse": "parce qu'un vent à 200 km/h doit finir en « ouragan majeur », pas en « ouragan »",
+   "pourquoi": "200 dépasse aussi 118 et 63. Le premier test vrai gagne : il faut donc commencer par le plus grand."
+  },
+  {
+   "id": "a2_q3",
+   "question": "Que représente la flèche qui remonte vers « Lire l’entrée A1 » ?",
+   "reponse": "la boucle : la station recommence sans fin",
+   "pourquoi": "Le vent change sans arrêt. La flèche ramène à la mesure, et tout recommence."
+  },
+  {
+   "id": "a2_q4",
+   "question": "Dans un algorigramme, que représente le losange ?",
+   "reponse": "une décision, avec deux sorties OUI / NON",
+   "pourquoi": "Il contient une question. Deux flèches en partent, une par réponse."
+  },
+  {
+   "id": "a2_q5",
+   "question": "Le vent souffle à 178 km/h PILE. Où l'algorigramme t'emmène-t-il ?",
+   "reponse": "ouragan majeur : « ≥ 178 » veut dire 178 COMPRIS",
+   "pourquoi": "178 ≥ 178 ? Vrai : le signe ≥ veut dire « plus grand ou égal »."
+  },
+  {
+   "id": "a2_q6",
+   "question": "Combien cet algorigramme compte-t-il de rectangles de traitement ?",
+   "reponse": "1 : la conversion de la mesure en km/h",
+   "pourquoi": "Un rectangle, c'est la carte qui travaille seule. Ici, elle calcule une fois : elle transforme la mesure en km/h. Le reste entre, sort ou décide."
+  },
+  {
+   "id": "a2_q7",
+   "question": "La bulle violette en pointillés « Commentaire », reliée à la boucle : qu’est-ce que c’est ?",
+   "reponse": "un commentaire de lecture : il explique le dessin sans faire partie de l'algorigramme",
+   "pourquoi": "Aucune flèche n'y passe : la station ne la lit jamais. Elle est là pour toi."
+  },
+  {
+   "id": "a2_q8",
+   "question": "On efface la flèche qui remonte. Que devient la station ?",
+   "reponse": "elle mesure le vent UNE SEULE FOIS, affiche un niveau, puis ne bouge plus",
+   "pourquoi": "Après l'affichage, plus rien n'indique où aller. Le programme s'arrête, et le niveau reste figé même si le vent monte."
+  },
+  {
+   "id": "a2_q9",
+   "question": "Combien de chemins différents peut suivre une mesure, entre la lecture du vent et le retour de boucle ?",
+   "reponse": "4 — un par niveau : ouragan majeur, ouragan, tempête tropicale, veille",
+   "pourquoi": "Trois questions, et chacune peut faire sortir du chemin : cela fait trois sorties OUI, plus celle où tout est NON. 3 + 1 = 4."
+  },
+  {
+   "id": "a2_q10",
+   "question": "Que ne dit PAS un algorigramme ?",
+   "reponse": "dans quel langage on programmera : blocs, C++, Python… le raisonnement, lui, reste le même",
+   "pourquoi": "Le dessin dit quoi faire et dans quel ordre. On peut ensuite l'écrire dans n'importe quelle langue de programmation."
+  },
+  {
+   "id": "a3_p1b",
+   "question": "À cette vitesse, dans quel niveau la station se trouve-t-elle ?",
+   "reponse": "ouragan : ta vitesse dépasse 118, sans atteindre 178",
+   "pourquoi": "On compare dans l'ordre : ≥ 178 ? Non. ≥ 118 ? Oui. On s'arrête là : ouragan."
+  },
+  {
+   "id": "a3_p2",
+   "question": "Ton camarade a mis le test « ≥ seuilJaune » EN PREMIER. À 200 km/h, qu'annonce son programme ?",
+   "reponse": "tempête tropicale — c'est le bug, et il coûte DEUX niveaux !",
+   "pourquoi": "200 ≥ 63 ? Vrai, dès la première question. Le programme s'arrête là et ne regarde jamais les seuils plus hauts."
+  },
+  {
+   "id": "a3_p2b",
+   "question": "Une camarade a utilisé « > seuilRouge » au lieu de « ≥ ». Sur quelle valeur exactement son programme se trompe-t-il ?",
+   "reponse": "sur 178 pile, et sur elle seule : elle affiche « ouragan » au lieu d'« ouragan majeur »",
+   "pourquoi": "177 : non dans les deux cas. 179 : oui dans les deux cas. Seul 178 les sépare : 178 > 178 est faux, 178 ≥ 178 est vrai."
+  },
+  {
+   "id": "a3_p3",
+   "question": "Le vent souffle à 130 km/h. Quel est l'état correct de la station ?",
+   "reponse": "orange seul allumé et pulsant, les trois autres voyants éteints, buzzer muet, écran « OURAGAN »",
+   "pourquoi": "130 ≥ 178 ? Non. 130 ≥ 118 ? Oui : ouragan. Le cahier des charges donne à ce niveau l'orange, sans le buzzer."
+  },
+  {
+   "id": "a3_p3b",
+   "question": "En simulant, tu vois l'orange ET le rouge allumés en même temps. Quelle est la cause la plus probable ?",
+   "reponse": "un sous-programme allume sa sortie sans éteindre les autres",
+   "pourquoi": "Une sortie allumée le reste tant qu'on ne l'éteint pas. L'orange du niveau d'avant n'a jamais reçu l'ordre de s'éteindre."
+  },
+  {
+   "id": "a4_q1",
+   "question": "À t3, l'agent appuie sur le bouton. Que se passe-t-il ?",
+   "reponse": "le buzzer se tait, mais l'écran et le voyant restent en alerte",
+   "pourquoi": "Le bouton veut dire « j'ai entendu ». Le bruit s'arrête, mais le vent est toujours là : l'alerte reste affichée."
+  },
+  {
+   "id": "a4_q3",
+   "question": "Pourquoi le voyant ne s'acquitte-t-il PAS ?",
+   "reponse": "le cahier des charges l'exige : l'information visuelle doit rester tant que dure l'alerte",
+   "pourquoi": "Quelqu'un qui arrive après l'appui n'a pas entendu le buzzer. Le voyant doit encore lui dire que le danger est là."
+  },
+  {
+   "id": "a5_q1",
+   "question": "Pourquoi les seuils sont-ils déclarés const (constantes) ?",
+   "reponse": "ils ne changent jamais pendant l'exécution : le programme interdit de les modifier par accident",
+   "pourquoi": "Un seuil changé par erreur fausserait toute l'alerte. Avec const, le programme refuse la modification et prévient."
+  },
+  {
+   "id": "a5_q2",
+   "question": "La fonction map(…) fait, en une ligne, le travail de quel bloc du palier 1 ?",
+   "reponse": "le calcul de conversion de l'échelle du capteur vers l'échelle lisible",
+   "pourquoi": "Le capteur donne un nombre de 0 à 1 023. map() fait la règle de trois pour obtenir des km/h."
+  },
+  {
+   "id": "a5_q3",
+   "question": "Que traduit exactement le else if ?",
+   "reponse": "le SINON SI de notre algorithme : testé seulement si le premier SI a répondu non",
+   "pourquoi": "Si le premier test est vrai, on ne pose pas la question suivante. C'est exactement ce que dit « sinon, si »."
+  },
+  {
+   "id": "a5_q4",
+   "question": "Quel est l'intérêt de ranger l'affichage dans le sous-programme afficherEtat() ?",
+   "reponse": "la boucle reste lisible, et l'affichage se teste et se corrige à UN seul endroit",
+   "pourquoi": "Le même affichage sert à tous les niveaux. S'il y a une faute, on la corrige une fois, et elle disparaît partout."
+  },
+  {
+   "id": "a5_q5",
+   "question": "À 71, 95 et 112 km/h, leur station affiche encore « niveau=0 » — alors qu'elle devrait annoncer une tempête tropicale dès 63. Quelle est l'hypothèse de panne la PLUS probable ?",
+   "reponse": "leur seuil de tempête tropicale est mal réglé (par exemple 118 au lieu de 63) ou le SINON SI a disparu",
+   "pourquoi": "95 devrait dépasser 63. Si le programme dit 0, c'est qu'il compare à autre chose, ou qu'il ne pose plus la question."
+  },
+  {
+   "id": "a6_v1",
+   "question": "Pour vérifier le comportement « veille », quelle est une bonne valeur nominale ?",
+   "reponse": "40 km/h (franchement dans la zone)",
+   "pourquoi": "Une valeur nominale est loin des bords. 40 est bien au milieu de la zone de 0 à 62 : si elle échoue, ce n'est pas une question de limite."
+  },
+  {
+   "id": "a6_v2",
+   "question": "Autour du seuil de 118 km/h, que doit tester le protocole ?",
+   "reponse": "117 ET 118 : juste sous la frontière, et pile dessus",
+   "pourquoi": "117 doit donner l'ancien niveau, 118 le nouveau. Si les deux sont justes, la frontière est exactement à sa place."
+  },
+  {
+   "id": "a6_v3",
+   "question": "À 178 km/h PILE, qu'impose le cahier des charges ?",
+   "reponse": "OURAGAN MAJEUR : « à partir de 178 » veut dire 178 compris (≥)",
+   "pourquoi": "« À partir de » comprend le nombre lui-même. « À partir de 18 ans » : à 18 ans, tu y as droit."
+  },
+  {
+   "id": "a6_v4",
+   "question": "Pour vérifier la PERFORMANCE, que doit faire l'essai ?",
+   "reponse": "chronométrer le délai entre le franchissement du seuil et le changement d'affichage, exigence : moins de 1 s",
+   "pourquoi": "L'exigence parle d'un temps. On mesure donc un temps, du moment où le seuil est franchi à celui où l'écran change."
+  },
+  {
+   "id": "a6_v5",
+   "question": "Pour l'acquittement, pourquoi faut-il DEUX essais ?",
+   "reponse": "il faut prouver que le son se coupe À l'appui ET qu'il repart à l'événement suivant",
+   "pourquoi": "Le premier essai montre qu'on peut couper le son. Le second montre qu'on ne l'a pas coupé pour toujours."
+  }
+ ]
+}

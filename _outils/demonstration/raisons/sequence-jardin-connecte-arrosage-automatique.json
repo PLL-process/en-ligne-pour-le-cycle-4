@@ -1,0 +1,41 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/4e/4e_C6.2/sequence-jardin-connecte-arrosage-automatique.html",
+ "questions": [
+  {
+   "id": "a6q1",
+   "question": "Pourquoi le test T3 (30 pile) est-il LE test le plus important ?",
+   "reponse": "parce qu'il sépare < et <=",
+   "pourquoi": "10 et 80 donnent le même résultat avec < et avec <=. Seul 30 les sépare : 30 < 30 est faux, 30 <= 30 est vrai."
+  },
+  {
+   "id": "a7_cdcf_1",
+   "question": "Détecter un sol sec — Ligne 1, détecter un sol sec — ton verdict et sa preuve",
+   "reponse": "Respecté — l'activité 3 affiche l'humidité mesurée, en pourcentage",
+   "pourquoi": "On lit le pourcentage sur l'écran, et il baisse quand la terre sèche. La preuve se montre."
+  },
+  {
+   "id": "a7_cdcf_2",
+   "question": "Arroser uniquement si nécessaire — Ligne 2, arroser uniquement si nécessaire — ton verdict et sa preuve",
+   "reponse": "Respecté — T1 démarre la pompe, T2 la laisse à l'arrêt (act. 6)",
+   "pourquoi": "« Uniquement si » demande deux preuves : la pompe part quand c'est sec, et elle ne part pas quand c'est humide."
+  },
+  {
+   "id": "a7_cdcf_3",
+   "question": "Économiser l'eau — Ligne 3, économiser l'eau — ton verdict et sa preuve",
+   "reponse": "Respecté — T3, à 30 pile, la pompe reste à l'arrêt (act. 6)",
+   "pourquoi": "À la limite exacte, la pompe ne démarre pas : aucune goutte de trop. C'est le test le plus sévère."
+  },
+  {
+   "id": "a7_cdcf_4",
+   "question": "Fonctionner en sécurité — Ligne 4, fonctionner en sécurité — ton verdict et sa preuve",
+   "reponse": "Respecté — pile ou USB : très basse tension, jamais le secteur",
+   "pourquoi": "Une pile ou une prise USB donne quelques volts. À cette tension, toucher un fil ne blesse pas."
+  },
+  {
+   "id": "a8q1",
+   "question": "Par rapport à un arrosage à heure fixe, que fait ce système ?",
+   "reponse": "arrose seulement si le sol est sec",
+   "pourquoi": "L'horloge arrose même après la pluie. Le capteur, lui, regarde la terre d'abord : si elle est humide, l'eau reste dans la cuve."
+  }
+ ]
+}

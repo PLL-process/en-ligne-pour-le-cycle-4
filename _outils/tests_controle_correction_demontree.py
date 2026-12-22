@@ -68,4 +68,17 @@ with tempfile.TemporaryDirectory() as d:
     try: code = P.main([str(f)])
     except (SystemExit, Exception) as e: code = 1 if not isinstance(e, SystemExit) else (e.code or 0)
     cas("poser : une étape sans « pourquoi » est refusée", code != 0, code)
+import corriger_billet as CB, questions as Q  # noqa: E402
+QP = PAGE.replace('<button data-check', '<fieldset id="q1"><legend>Quoi ?</legend></fieldset><button data-check')
+J = {"page": "x", "questions": [{"id": "q1", "question": "Quoi ?", "reponse": "la rue", "pourquoi": "Les nombres 1 980 000 vont ensemble."}]}
+t = Q.poser(QP, J); cas("questions : le bloc est dans la correction", t.index("<details") < t.index('id="reponses-q1"') < t.index("</details>"))
+cas("questions : reposer ne change rien", Q.poser(t, J) == t)
+cas("questions : un grand nombre ne se coupe pas", "1&nbsp;980&nbsp;000" in t)
+try: Q.poser(QP, {"page": "x", "questions": [{**J["questions"][0], "pourquoi": " "}]}); vu = "accepté"
+except SystemExit: vu = "refusé"
+cas("questions : une réponse sans raison est refusée", vu == "refusé", vu)
+CB._raisons = {"Quoi ? → la rue": "Parce que."}
+with tempfile.TemporaryDirectory() as d:
+    p = pathlib.Path(d) / "sequence_x.html"; p.write_text('<ol class="corr-billet"><li><b>1. Quoi&nbsp;?</b>\n    <br>✅ <b>la rue</b>\n    <br>✘ «&nbsp;non&nbsp;»&nbsp;: non.</li></ol>', encoding="utf-8")
+    cas("billet : la raison est à poser, puis en place", CB.poser_raisons(str(p), True)[:2] == (0, 1) and CB.poser_raisons(str(p), True)[:2] == (1, 0), p.read_text(encoding="utf-8"))
 print("\n%d / %d" % (ok, ok + ko)); sys.exit(1 if ko else 0)

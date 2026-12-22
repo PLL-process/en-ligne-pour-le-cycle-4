@@ -2728,7 +2728,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2892,14 +2935,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>1. Qu'est-ce qu'une variable ?</b>
     <br>✅ <b>un nom, et une valeur qu'on peut remplacer</b>
+    <br>Pourquoi&nbsp;: Le nom ne bouge pas, la valeur si&nbsp;: «&nbsp;température&nbsp;» peut valoir 24, puis 26. Le programme demande toujours le même nom.
     <br>✘ «&nbsp;un nombre qui change tout seul, au hasard&nbsp;»&nbsp;: Une variable ne change que si le programme lui donne une nouvelle valeur.
     <br>✘ «&nbsp;une ligne écrite dans le programme&nbsp;»&nbsp;: Une ligne est une instruction. La variable est une boîte, avec un nom et une valeur.</li>
     <li><b>2. En 4e, au jardin connecté, une pompe arrose la terre quand elle est trop sèche. Son premier programme la mettait en marche et l'arrêtait sans cesse. Que peut faire un programme qui donne un mauvais résultat ?</b>
     <br>✅ <b>peut tourner sans planter, et se tromper</b>
+    <br>Pourquoi&nbsp;: La machine exécute ce qui est écrit, juste ou faux. Elle ne sait pas que la pompe devait se reposer.
     <br>✘ «&nbsp;s'arrête toujours avec un message d'erreur&nbsp;»&nbsp;: Un message d'erreur arrive quand le programme est mal écrit. S'il est bien écrit mais pense mal, il tourne, et se trompe sans rien dire.
     <br>✘ «&nbsp;ne démarre jamais : l'ordinateur le refuse&nbsp;»&nbsp;: L'ordinateur exécute ce qu'on lui écrit, même si c'est faux. Le programme de la pompe tournait bien.</li>
     <li><b>3. Que faut-il faire pour prouver qu'un programme marche ?</b>
     <br>✅ <b>écrire les résultats attendus AVANT de l'exécuter</b>
+    <br>Pourquoi&nbsp;: Tu compares alors deux choses&nbsp;: ce que tu avais prévu et ce que tu vois. Écrit après, tu ne prouverais plus rien.
     <br>✘ «&nbsp;le lancer une fois et regarder si ça a l'air bon&nbsp;»&nbsp;: Sans résultat attendu écrit avant, « ça a l'air bon » ne prouve rien.
     <br>✘ «&nbsp;compter ses lignes et vérifier leur nombre&nbsp;»&nbsp;: Le nombre de lignes ne dit pas si le programme fait ce qu'on veut. Il faut comparer à un résultat attendu.</li>
   </ol>
@@ -3151,6 +3197,13 @@ body.ms details.epingle{display:none!important}
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « a1q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Où est passé l'ancien contenu (le 4)&nbsp;?</p><p>✅ <b>il est perdu&nbsp;: il a été remplacé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une boîte ne contient qu'une valeur. Quand le programme y range 3, le 4 n'est plus nulle part.</p></li>
+<li><p>4. Dans quel sens se lit minutes = minutes - 1&nbsp;?</p><p>✅ <b>de droite à gauche&nbsp;: je calcule, puis je range</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Python lit la valeur de minutes, enlève 1, puis range le résultat dans minutes. Le calcul vient d'abord, le rangement après.</p></li>
+</ul></section>
+<!-- questions-394 « a1q2 » : fin -->
       <p>1. <b>3</b> — le calcul 4 − 1 est rangé dans la boîte.<br>2. <b>Il est perdu</b> : affecter,
       c'est remplacer le contenu ; l'ordinateur n'a pas de corbeille pour les anciennes valeurs.<br>3. <b>« Mets cette valeur dans la boîte »</b> — c'est le sens le plus important de tout l'atelier :
       en Python, <code>=</code> n'est PAS le égal des maths (le égal de comparaison s'écrit <code>==</code>).<br>4. <b>De droite à gauche</b> — calcule d'abord, range ensuite.</p>
@@ -3248,6 +3301,12 @@ body.ms details.epingle{display:none!important}
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2q5 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q5" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quelle phrase décrit le rôle de ce programme&nbsp;?</p><p>✅ <b>il additionne les passages dans une variable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque ligne «&nbsp;passages = passages + …&nbsp;», l'ancien total sert à faire le nouveau. C'est ainsi qu'on compte.</p></li>
+</ul></section>
+<!-- questions-394 « a2q5 » : fin -->
       <table class="table-suivi">
         <caption>La table de suivi complète : la valeur de chaque boîte APRÈS chaque ligne</caption>
         <thead><tr><th scope="col">Ligne</th><th scope="col"><code>passages</code></th><th scope="col"><code>groupe</code></th></tr></thead>
@@ -3501,6 +3560,12 @@ print(type(3 + 4.5), 3 + 4.5 > 7)
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a3r4 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3r4" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Conclusion — que fait + entre deux textes (str)&nbsp;?</p><p>✅ <b>il les COLLE bout à bout (concaténation)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> "3" + "4" donne "34". Entre guillemets, ce ne sont plus des nombres, ce sont des lettres&nbsp;: Python les met l'une après l'autre.</p></li>
+</ul></section>
+<!-- questions-394 « a3r4 » : fin -->
       <figure class="correction-outil">
         <img src="Images/correction_editeur_act3.png" width="844" height="676" alt="L&#x27;éditeur Python de l&#x27;activité 3 après ▶ Exécuter : les quatre expériences, et la console qui affiche 7, puis 34, puis « Train Q 3 min », puis « &lt;class &#x27;float&#x27;&gt; True »." loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px">
         <figcaption>L'éditeur, après ▶ Exécuter : la console affiche une ligne par expérience, A, B, C, D.</figcaption>
@@ -3647,6 +3712,13 @@ print(message, minutes, "min |", temperature_c, "C")
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a4b2c » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4b2c" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quelle correction répare le bug n°2&nbsp;?</p><p>✅ <b>écrire 1.8, avec un point</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Python est écrit à l'anglaise&nbsp;: la virgule sépare deux choses, le point marque les décimales.</p></li>
+<li><p>Si tu corriges SEULEMENT la ligne 3 (minutes = 2 + 1), que devient l'erreur de la ligne 7&nbsp;?</p><p>✅ <b>disparaît aussi&nbsp;: minutes est devenu un nombre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne 7 échouait parce que minutes était un texte. Une fois la ligne 3 corrigée, minutes est un nombre, et le calcul marche.</p></li>
+</ul></section>
+<!-- questions-394 « a4b2c » : fin -->
       <figure class="correction-outil">
         <img src="Images/correction_editeur_act4.png" width="844" height="747" alt="L&#x27;éditeur Python de l&#x27;activité 4 avec le programme corrigé : ligne 3, minutes = 2 + 1 ; ligne 5, temperature_c = (temperature_f - 32) / 1.8 ; le reste inchangé. Après ▶ Exécuter, la console affiche « Q - 96 St 2 min | 25.0 C », puis « Terminé »." loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px">
         <figcaption>Le programme corrigé, dans l'éditeur de la page, exécuté : deux lignes changent (3 et 5), et la console donne le bon panneau.</figcaption>
@@ -3931,6 +4003,13 @@ print(vitesse_ventilation(100, False))  # T4 : le cas limite, attendu 3
     <button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
     <p class="feedback" id="fb5" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a5t4 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5t4" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi une FONCTION plutôt que du code en vrac&nbsp;?</p><p>✅ <b>on peut la rejouer et la tester à volonté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Sans fonction, il faudrait tout recopier pour chaque essai. Avec elle, on change seulement la valeur, et on relance.</p></li>
+<li><p>Après cette correction, que DOIT-on faire&nbsp;?</p><p>✅ <b>rejouer tous les tests du banc</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une correction peut réparer un cas et en casser un autre. On vérifie donc aussi ce qui marchait.</p></li>
+</ul></section>
+<!-- questions-394 « a5t4 » : fin -->
       <figure class="correction-outil">
         <img src="Images/correction_editeur_act5.png" width="844" height="856" alt="L&#x27;éditeur Python de l&#x27;activité 5 avec la fonction corrigée : si air &gt;= 100, elle renvoie 3 ; sinon, si train_arrive, elle renvoie 2 ; sinon, elle renvoie 1. Puis les quatre appels T1 à T4. Après ▶ Exécuter, la console affiche 3, 2, 1, 3." loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px">
         <figcaption>Ta fonction corrigée, dans l'éditeur, exécutée : les quatre appels donnent 3, 2, 1, 3 — le cas limite T4 compris.</figcaption>

@@ -2570,6 +2570,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -2738,14 +2781,17 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
   <ol class="corr-billet">
     <li><b>Un aimant attire une cuillère. En quoi est-elle ?</b>
     <br>✅ <b>métal</b>
+    <br>Pourquoi&nbsp;: Un aimant attire le fer et l'acier, qui sont des métaux. Il n'attire ni le bois, ni le plastique, ni le verre.
     <br>✘ «&nbsp;bois&nbsp;»&nbsp;: Un aimant n'attire pas le bois. Il n'attire que certains matériaux, comme le fer.
     <br>✘ «&nbsp;plastique&nbsp;»&nbsp;: Un aimant n'attire pas le plastique. Pense à ce qui colle sur la porte du réfrigérateur.</li>
     <li><b>Que dit-on quand on décrit un objet technique ?</b>
     <br>✅ <b>ses matériaux, son énergie et ses informations</b>
+    <br>Pourquoi&nbsp;: Avec ces trois points, quelqu'un qui n'a jamais vu l'objet comprend de quoi il est fait et comment il marche.
     <br>✘ «&nbsp;sa couleur, sa forme et sa taille&nbsp;»&nbsp;: Ce sont des caractéristiques de son aspect. Pour le décrire en technologie, on regarde ce qui circule dans l'objet.
     <br>✘ «&nbsp;combien il coûte et dans quel magasin l'acheter&nbsp;»&nbsp;: Le prix et le magasin parlent de la vente, pas de l'objet. On décrit ce qui le compose et ce qui y circule.</li>
     <li><b>Avant de comparer plusieurs objets pour en choisir un, qu'écrit-on ?</b>
     <br>✅ <b>le cahier des charges : des exigences vérifiables</b>
+    <br>Pourquoi&nbsp;: Il dit ce que l'objet doit réussir. Sans lui, on choisirait au goût, et chacun aurait une réponse différente.
     <br>✘ «&nbsp;la liste des prix, du moins cher au plus cher&nbsp;»&nbsp;: Le prix n'est qu'une exigence parmi d'autres. Avant de comparer, on écrit tout ce que l'objet doit respecter.
     <br>✘ «&nbsp;son choix, puis les raisons qui le justifient&nbsp;»&nbsp;: Choisir d'abord, puis chercher des raisons, c'est justifier après coup. Les exigences s'écrivent AVANT de comparer.</li>
   </ol>
@@ -2982,7 +3028,13 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     <p style="font-size:.9em;color:var(--warn)">🔒 Clique d'abord sur « ⚖ Évaluer les candidats » : on ne commente pas un tri qu'on n'a pas fait.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Et une question&nbsp;: l'acier galvanisé est de très loin le plus résistant des six (235 MPa (mégapascals) contre 38 pour le pin traité). Pourquoi est-il recalé&nbsp;?</p><p>✅ <b>parce qu'être excellent sur un critère ne rattrape pas d'échouer sur un autre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut réussir toutes les exigences, comme pour franchir plusieurs portes. L'acier passe celle de la résistance en courant, mais il reste bloqué à une autre.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <p><b>Le pin non traité</b> — il ne tient ni le soleil ni le sel</p>
       <p><b>Le PVC rigide</b> — il monte trop haut en température au soleil</p>
@@ -3076,7 +3128,14 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
     <p class="note" id="banc-preuves-cdc" role="status" aria-live="polite">Essais du tableau : 0/2.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2" role="status" aria-live="polite"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Le premier retrait fait entrer le PVC, à 109,76 €. Pourtant la jauge «&nbsp;le moins cher des retenus&nbsp;» ne bouge pas&nbsp;: elle affiche 47 € avant et 47 € après. Pourquoi&nbsp;?</p><p>✅ <b>le PVC entre, mais il coûte plus cher que le pin traité déjà retenu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La jauge montre le moins cher. 109,76 est plus grand que 46,82&nbsp;: le pin traité reste en tête.</p></li>
+<li><p>2. Le second retrait, lui, fait tomber le moins cher de 47 € à 26 €. Vingt et un euros par banc, sur quatre bancs. Faut-il le faire&nbsp;?</p><p>✅ <b>non&nbsp;: le pin nu grisera en un an et sera pourri en trois, tout serait à refaire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On gagne 21 € par banc aujourd'hui, et on rachète un banc dans trois ans. L'économie coûte plus cher qu'elle ne rapporte.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>Ce que tu règles sur le banc — et ce que tu lis</th><th>Ta valeur</th></tr>
@@ -3135,7 +3194,14 @@ vie collégienne (les élèves élus qui portent les idées de tous) en a demand
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je retiens … (le pin traité / le teck). »</li><li>« Le critère qui m'a fait trancher : … (le prix sur 15 ans / la durée de vie / la provenance). »</li><li>« Avec ce critère, l'autre matériau perd parce que … »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Entre deux matériaux qui tiennent tous les deux le cahier des charges, sur quoi tranche-t-on&nbsp;?</p><p>✅ <b>sur un critère qu'on ajoute, et qu'on écrit&nbsp;: prix, durée, provenance</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les deux passent toutes les portes. Il faut une raison de plus pour choisir, et l'écrire permet d'en discuter.</p></li>
+<li><p>2. Le teck tient 15 ans, le pin traité 8 ans. Sur 15 ans, lequel coûte le moins cher&nbsp;?</p><p>✅ <b>le pin traité&nbsp;: deux assises à 46,82 €, soit 93,64 €</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le pin tient 8 ans, il en faut deux pour 15 ans&nbsp;: 2 × 46,82 = 93,64 €. Le teck coûte 203,84 €. Le pin gagne.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>1.</b> Quand plusieurs candidats passent, on <b>ajoute un critère et on l'écrit</b>. <br>Ce peut être le prix, la durée, la provenance, la facilité de réparation. <br>Ce qui compte
       est que le critère soit <em>dit</em> : un choix qui ne s'explique pas ne se défend pas. <br>Faire une moyenne n'a pas de sens — on ne fait pas la moyenne d'une durée et d'un prix.</p>

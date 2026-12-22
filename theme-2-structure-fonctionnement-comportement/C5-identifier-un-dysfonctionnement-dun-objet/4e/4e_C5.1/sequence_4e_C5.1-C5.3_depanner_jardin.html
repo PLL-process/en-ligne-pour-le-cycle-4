@@ -2374,7 +2374,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -2586,14 +2629,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Que veut dire « repérer visuellement une pièce défectueuse » ?</b>
     <br>✅ <b>l'examiner zone par zone, sans rien démonter</b>
+    <br>Pourquoi&nbsp;: Procéder par zones évite d'oublier un coin. Et sans démonter, tu ne crées pas une deuxième panne.
     <br>✘ «&nbsp;démonter l'objet entier pour voir l'intérieur&nbsp;»&nbsp;: « Visuellement » veut dire en regardant, sans rien ouvrir. Démonter vient bien plus tard, et seulement si c'est nécessaire.
     <br>✘ «&nbsp;remplacer les pièces une à une jusqu'à trouver&nbsp;»&nbsp;: Remplacer au hasard coûte cher et ne montre rien. Repérer, c'est d'abord regarder, zone par zone.</li>
     <li><b>Dans un protocole de réparation, quelle est toujours l'étape n°1 ?</b>
     <br>✅ <b>couper l'alimentation</b>
+    <br>Pourquoi&nbsp;: Un fil sous tension peut blesser, et un court-circuit peut détruire la carte. On coupe donc avant de toucher.
     <br>✘ «&nbsp;tester l'objet en marche&nbsp;»&nbsp;: Le test vient à la fin, pour prouver que la réparation a marché. Avant de toucher l'objet, on se protège.
     <br>✘ «&nbsp;retirer la pièce abîmée&nbsp;»&nbsp;: On ne retire rien d'un objet encore alimenté. Une étape doit protéger celui qui répare avant tout geste.</li>
     <li><b>Quand une réparation est-elle terminée ?</b>
     <br>✅ <b>un test prouve que l'objet remarche</b>
+    <br>Pourquoi&nbsp;: La pièce peut être changée et mal branchée. Seul l'essai montre que l'objet rend de nouveau son service.
     <br>✘ «&nbsp;la pièce neuve est bien en place&nbsp;»&nbsp;: Une pièce bien placée peut être mal branchée ou défectueuse. Seul un essai prouve que l'objet remarche.
     <br>✘ «&nbsp;l'objet est refermé et revissé&nbsp;»&nbsp;: Refermer ne prouve rien : l'objet pourrait toujours être en panne. Il manque une preuve.</li>
   </ol>
@@ -2776,6 +2822,13 @@ body.ms details.epingle{display:none!important}
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « q1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-q1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quel test montre un écart entre la mesure affichée et l’état du sol&nbsp;?</p><p>✅ <b>comparer la mesure de l'écran au sol réel</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran dit une valeur, ta main dans la terre en dit une autre. Si elles ne vont pas ensemble, l'erreur est entre les deux&nbsp;: au capteur.</p></li>
+<li><p>Pourquoi placer les tests RAPIDES en premier dans le protocole&nbsp;?</p><p>✅ <b>chacun peut écarter une cause en quelques secondes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un test de dix secondes peut éliminer une cause. S'il suffit, on n'a jamais besoin du test d'une heure.</p></li>
+</ul></section>
+<!-- questions-394 « q1_1 » : fin -->
       <p><b>L'ordre du protocole</b>
       <br><b>1</b> Observer et relever les symptômes, sans rien toucher.
       <br><b>2</b> Vérifier le réservoir&nbsp;: 10 secondes, de ses yeux.
@@ -2935,6 +2988,13 @@ body.ms details.epingle{display:none!important}
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « q2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-q2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi photographier le branchement AVANT de débrancher&nbsp;?</p><p>✅ <b>pour pouvoir tout rebrancher à l'identique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois fils de couleurs, trois broches. Une inversion peut détruire le capteur neuf, et la mémoire se trompe.</p></li>
+<li><p>Pourquoi comparer le capteur neuf et l'ancien AVANT de monter le neuf&nbsp;?</p><p>✅ <b>pour vérifier les broches et les dimensions</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux capteurs qui se ressemblent peuvent avoir leurs broches dans un ordre différent. On le voit en les posant côte à côte.</p></li>
+</ul></section>
+<!-- questions-394 « q2_1 » : fin -->
       <p><b>L'ordre du remplacement</b>
       <br><b>1</b> Couper l'alimentation et photographier le branchement&nbsp;: la sécurité, puis la mémoire.
       <br><b>2</b> Débrancher le connecteur et extraire l'ancien capteur.
@@ -3055,6 +3115,16 @@ body.ms details.epingle{display:none!important}
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « a3_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi la découpe-pliage de plaque est-elle écartée pour CE clip&nbsp;?</p><p>✅ <b>le clip a des ergots en volume, pas une forme pliée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Plier une plaque donne une forme en L ou en U. Les ergots, eux, dépassent en épaisseur&nbsp;: une plaque pliée n'en a pas.</p></li>
+<li><p>Le clip vivra au jardin (soleil, arrosage). Pourquoi imprime-t-on en PETG plutôt qu'en PLA&nbsp;?</p><p>✅ <b>le PETG supporte mieux la chaleur, l'eau et les UV</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au soleil, le PLA ramollit dès 60 °C environ. Le PETG tient plus chaud et craint moins l'eau.</p></li>
+<li><p>Quelle est la mini-gamme complète, dans l'ordre&nbsp;?</p><p>✅ <b>mesurer → modéliser → imprimer → ébavurer → monter et tester</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On ne peut pas imprimer sans modèle, ni modéliser sans mesures. Chaque étape a besoin de la précédente.</p></li>
+<li><p>Le capteur a un diamètre de 10,0 mm. À quel diamètre dessine-t-on le trou du clip&nbsp;?</p><p>✅ <b>environ 10,2 mm</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut un peu de place, appelée le jeu, pour que le capteur entre. 0,2 mm suffisent&nbsp;: assez pour glisser, trop peu pour flotter.</p></li>
+<li><p>Avant d'utiliser une machine de l'atelier, quelle est la règle&nbsp;?</p><p>✅ <b>lunettes, cheveux attachés et un adulte présent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un éclat vise les yeux, une mèche peut s'enrouler, et un adulte sait couper la machine tout de suite.</p></li>
+</ul></section>
+<!-- questions-394 « a3_2 » : fin -->
       <p><b>a) Le choix du procédé</b>
       <br>Une forme en volume, avec des ergots élastiques&nbsp;: <b>l'impression 3D</b>. Elle construit le volume couche par couche, en une seule pièce.
       <br>La découpe-pliage est écartée&nbsp;: elle donne des pièces issues d'une plaque pliée, pas un volume à ergots.
@@ -3116,6 +3186,14 @@ body.ms details.epingle{display:none!important}
     <button class="btn small" data-check="4" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « r4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-r4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Par quoi commence ton protocole&nbsp;?</p><p>✅ <b>observer sans toucher&nbsp;; un adulte vérifie l’alimentation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Observer ne présente aucun danger et donne déjà des indices. Et la lampe est sur le secteur&nbsp;: c'est l'adulte qui s'en approche.</p></li>
+<li><p>La lampe est reliée au secteur. Quel est ton premier réflexe&nbsp;?</p><p>✅ <b>prévenir un adulte, qui mettra la lampe hors tension</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le secteur, c'est 230 V&nbsp;: il peut tuer. Personne ne touche rien tant qu'un adulte n'a pas coupé.</p></li>
+<li><p>La pince qui fixe la lampe à la table est fendue, et introuvable en magasin. Que vas-tu en faire&nbsp;?</p><p>✅ <b>la mesurer, puis la réimprimer en 3D à l'atelier</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La pièce cassée donne encore ses mesures. On la redessine et on l'imprime&nbsp;: c'est moins cher et moins gaspilleur qu'une lampe neuve.</p></li>
+</ul></section>
+<!-- questions-394 « r4_1 » : fin -->
       <ul>
         <li>Le protocole commence par <b>observer sans toucher</b>, puis laisser l’adulte vérifier l’alimentation. Cet exemple est étudié sur papier, pas en atelier.</li>
         <li>Le premier geste du remplacement&nbsp;: <b>prévenir un adulte qui met la lampe hors tension</b>.</li>

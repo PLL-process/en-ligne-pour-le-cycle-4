@@ -2663,6 +2663,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -2975,14 +3018,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Les relevés montrent un comportement différent de celui qu'on attendait, et on a vérifié que le capteur mesure juste. Que cherche-t-on alors ?</b>
     <br>✅ <b>la règle du programme qui autorise ce comportement</b>
+    <br>Pourquoi&nbsp;: La carte fait exactement ce qui est écrit. Si la mesure est bonne et le résultat surprenant, c'est la règle écrite qu'il faut relire.
     <br>✘ «&nbsp;un capteur défaillant, qu'il faudra remplacer&nbsp;»&nbsp;: on a vérifié que le capteur mesure juste, le remplacer ne changera rien. Le programme fait exactement ce qu'on lui a écrit : cherche quelle règle le permet.
     <br>✘ «&nbsp;à réécrire le programme entier, depuis le début&nbsp;»&nbsp;: Tout réécrire, c'est risquer de nouvelles erreurs sans comprendre la première. On cherche d'abord la règle en cause.</li>
     <li><b>« SI vent > 90 ALORS sirène SINON pas de sirène », le vent en kilomètres par heure. Avec un vent de 60 kilomètres par heure, que fait le programme ?</b>
     <br>✅ <b>ne déclenche pas la sirène : le SINON s'applique</b>
+    <br>Pourquoi&nbsp;: On remplace&nbsp;: 60 &gt; 90&nbsp;? C'est faux. Quand la condition est fausse, le programme fait ce qui suit SINON.
     <br>✘ «&nbsp;s'arrête : aucune des deux branches ne convient&nbsp;»&nbsp;: Un SI … SINON couvre tous les cas : quand la condition est fausse, c'est le SINON qui s'applique.
     <br>✘ «&nbsp;déclenche la sirène : le vent souffle déjà fort&nbsp;»&nbsp;: Le programme ne juge pas « fort » : il compare 60 à 90. Est-ce que 60 &gt; 90 ?</li>
     <li><b>Avant de modifier un programme qui marche, que fait-on ?</b>
     <br>✅ <b>sauvegarde l'original pour pouvoir y revenir</b>
+    <br>Pourquoi&nbsp;: Si ta modification casse quelque chose, tu peux revenir en arrière. Sans copie, il faudrait tout retrouver de mémoire.
     <br>✘ «&nbsp;le teste directement sur l'objet réel&nbsp;»&nbsp;: Tester sur l'objet réel sans copie de l'original, c'est risquer de ne plus pouvoir revenir en arrière.
     <br>✘ «&nbsp;efface l'ancien pour ne pas se tromper&nbsp;»&nbsp;: Si la modification échoue, tu n'aurais plus le programme qui marchait. On le garde de côté.</li>
   </ol>
@@ -3130,6 +3176,18 @@ body.ms details.epingle{display:none!important}
     <br>Cherche si une ligne compare <code>pression_hpa</code> à quelque chose.
     <br>Le message est fabriqué ligne 21, à partir de <code>vigilance</code>.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « d1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>vent_kmh&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>utilisée — une mesure lue sur un capteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne 6 dit lire_capteur&nbsp;: la valeur vient du dehors. Le programme la reçoit, il ne la fabrique pas.</p></li>
+<li><p>SEUIL_OURAGAN&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>utilisée — un paramètre choisi par le concepteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quelqu'un a tapé 118 à la ligne 4. Cette valeur ne bouge pas pendant que le programme tourne&nbsp;: c'est un réglage.</p></li>
+<li><p>vigilance&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>produite — calculée par le programme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au départ, elle n'a pas sa vraie valeur. Ce sont les tests des lignes 12 à 19 qui écrivent «&nbsp;orange&nbsp;» ou «&nbsp;rouge&nbsp;».</p></li>
+<li><p>sirene_active&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>produite — calculée par le programme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme la passe à True quand le vent est assez fort. C'est lui qui décide, après avoir comparé.</p></li>
+<li><p>pression_hpa&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>utilisée — une mesure lue sur un capteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Comme pour le vent&nbsp;: lire_capteur, à la ligne 7. Elle arrive du baromètre.</p></li>
+<li><p>message&nbsp;: d'où vient sa valeur&nbsp;?</p><p>✅ <b>produite — calculée par le programme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le signe + colle deux textes&nbsp;: «&nbsp;Vigilance&nbsp;» et le niveau. Le résultat n'existait nulle part avant.</p></li>
+<li><p>vigilance est produite par les tests (lignes 9 à 19). Que fait ensuite, avec elle, la ligne message = "Vigilance " + vigilance&nbsp;?</p><p>✅ <b>elle la relit pour fabriquer le message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À droite du signe =, on lit vigilance&nbsp;: le programme va chercher sa valeur. À gauche, message la reçoit. La même donnée est donc produite, puis utilisée.</p></li>
+</ul></section>
+<!-- questions-394 « d1_1 » : fin -->
       <p><b>Le schéma complet</b>&nbsp;: compare-le avec tes réponses.</p>
       <object class="figure" data="Images/programme_entrees_sorties.svg" type="image/svg+xml" aria-label="Schéma : à gauche les données utilisées, deux mesures (vent_kmh lue sur l'anémomètre, pression_hpa lue sur le baromètre mais jamais testée) et un paramètre (SEUIL_OURAGAN choisi par le concepteur) ; à droite les données produites : l'état vigilance, la décision sirene_active et le message envoyé">Données utilisées et produites par le programme (SVG)</object>
 
@@ -3312,6 +3370,13 @@ elif vent_kmh &gt; 50:
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Avec SEUIL_ORANGE = 60&nbsp;: 55 &gt; 60 est faux → aucune branche ne se déclenche → «&nbsp;Vigilance verte&nbsp;», sirène arrêtée.
     <br>Un seuil dans une constante se change en UN endroit&nbsp;; «&nbsp;en dur&nbsp;», il faudrait le chercher partout — et en oublier un = bug garanti.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « d3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Après ta modification, que fait la version 1 recalibrée avec un vent de 55 km/h&nbsp;?</p><p>✅ <b>«&nbsp;Vigilance verte&nbsp;» est envoyé, la sirène reste arrêtée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On remplace&nbsp;: 55 &gt; 60&nbsp;? Faux, donc pas orange. Aucun seuil n'est dépassé&nbsp;: il reste vert, et la sirène ne reçoit pas d'ordre.</p></li>
+<li><p>Quel est l'intérêt d'avoir écrit les seuils dans des CONSTANTES en tête de programme (lignes 2-4) plutôt que «&nbsp;en dur&nbsp;» dans les tests&nbsp;?</p><p>✅ <b>une seule ligne à modifier, aucun risque d'oublier une occurrence</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si 60 était écrit à cinq endroits, il faudrait changer les cinq. En oublier un ferait un programme qui se contredit.</p></li>
+</ul></section>
+<!-- questions-394 « d3_1 » : fin -->
       <p>Ligne 2&nbsp;: <code>SEUIL_ORANGE = 60</code>.
       <br>À 55&nbsp;km/h, 55 &gt; 60 est faux&nbsp;: aucune branche ne s'exécute.
       <br>Le message «&nbsp;Vigilance verte&nbsp;» part, la sirène reste arrêtée.
@@ -3515,7 +3580,18 @@ message = "Vigilance " + vigilance</pre>
 </fieldset>
       <h4>b) Les essais de ma version, sur le banc</h4>
       <div class="banc" id="banc5" aria-label="Le banc d'essai : il exécute ton programme sur des vents inventés"></div>
-      <details class="aide" id="alerte-un-message"><summary>🧪 Quel test repère une alerte en double ?</summary><p>Imagine que ton programme affiche le bon niveau et active les bons organes, mais appelle <code>envoyer</code> une deuxième fois. Où chercherais-tu la preuve du problème dans le banc&nbsp;?</p><details class="correction"><summary>Vérifier mon raisonnement</summary><p>Regarde le nombre de messages dans « Obtenu avec ta version », puis suis les instructions avec « Voir le chemin ». Un dernier message correct ne rend pas les précédents conformes : il n’en faut qu’un par mesure.</p></details></details>
+      <details class="aide" id="alerte-un-message"><summary>🧪 Quel test repère une alerte en double ?</summary><p>Imagine que ton programme affiche le bon niveau et active les bons organes, mais appelle <code>envoyer</code> une deuxième fois. Où chercherais-tu la preuve du problème dans le banc&nbsp;?</p><details class="correction"><summary>Vérifier mon raisonnement</summary>
+<!-- questions-394 « d5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>vent = 55 km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>verte · sirène arrêtée · gyrophare arrêté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 55 est sous 60. La dernière ligne dit «&nbsp;60 ou moins&nbsp;»&nbsp;: verte, et rien ne se déclenche.</p></li>
+<li><p>vent = 60 exactement km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>verte · sirène arrêtée · gyrophare arrêté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 60 &gt; 60&nbsp;? Faux&nbsp;: 60 est égal à 60. On tombe dans «&nbsp;60 ou moins&nbsp;».</p></li>
+<li><p>vent = 61 km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>orange · gyrophare seul</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 61 &gt; 60&nbsp;? Vrai. 61 &gt; 90&nbsp;? Faux. On est entre les deux&nbsp;: orange, avec le gyrophare seul.</p></li>
+<li><p>vent = 90 exactement km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>orange · gyrophare seul</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 90 &gt; 90&nbsp;? Faux. Et la ligne orange dit «&nbsp;jusqu'à 90 inclus&nbsp;»&nbsp;: 90 est encore orange.</p></li>
+<li><p>vent = 118 exactement km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>rouge · sirène seule</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 118 &gt; 118&nbsp;? Faux&nbsp;: ce n'est pas encore violet. 118 &gt; 90&nbsp;? Vrai&nbsp;: c'est rouge, avec la sirène seule.</p></li>
+<li><p>vent = 119 km/h&nbsp;: d'après le cahier des charges, quelles sorties attends-tu&nbsp;?</p><p>✅ <b>violette · sirène et gyrophare</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 119 &gt; 118&nbsp;? Vrai, dès la première ligne. Le programme s'arrête là&nbsp;: violette, tout se déclenche.</p></li>
+</ul></section>
+<!-- questions-394 « d5_1 » : fin --><p>Regarde le nombre de messages dans « Obtenu avec ta version », puis suis les instructions avec « Voir le chemin ». Un dernier message correct ne rend pas les précédents conformes : il n’en faut qu’un par mesure.</p></details></details>
       <h4>c) Le bug de la copie B</h4>
       <fieldset class="qcm-groupe" id="d5_6" data-melange="1">
   <legend>Sur le schéma, la copie B obtient «&nbsp;violette&nbsp;» à 118 au lieu de «&nbsp;rouge&nbsp;» (test n°5). Quelle est la cause la plus probable dans son code&nbsp;?</legend>
@@ -3548,6 +3624,13 @@ message = "Vigilance " + vigilance</pre>
     <br>118&nbsp;: rouge, sirène seule. 119&nbsp;: violette, les deux.
     <br>La copie B obtient violette à 118&nbsp;: seul un <code>&gt;=</code> l'explique.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « d5_6 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d5_6" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Sur le schéma, la copie B obtient «&nbsp;violette&nbsp;» à 118 au lieu de «&nbsp;rouge&nbsp;» (test n°5). Quelle est la cause la plus probable dans son code&nbsp;?</p><p>✅ <b>quelqu'un a écrit &gt;= 118 au lieu de &gt; 118</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les deux signes ne diffèrent que pour 118 exactement. 118 &gt; 118 est faux, 118 &gt;= 118 est vrai&nbsp;: voilà pourquoi seule cette valeur se trompe.</p></li>
+<li><p>Pourquoi le plan de tests vise-t-il 49/50/51 et 117/118/119 plutôt que 30, 75, 200&nbsp;?</p><p>✅ <b>les erreurs se cachent aux frontières&nbsp;: c'est là que &gt; et &gt;= diffèrent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À 200, un programme juste et un programme faux donnent la même réponse. À 118, ils se séparent.</p></li>
+</ul></section>
+<!-- questions-394 « d5_6 » : fin -->
       <p><b>Le schéma complet</b>&nbsp;: compare-le avec tes réponses.</p>
       <object class="figure" data="Images/plan_de_tests_jeux_essai.svg" type="image/svg+xml" aria-label="Plan de tests de la version 1 d'origine essayé sur la copie B : les essais encadrent deux seuils, 49, 50, 51 et 117, 118, 119 ; seul l'essai à 118 sépare un test écrit avec plus grand que d'un test écrit avec plus grand ou égal : la copie B a écrit plus grand ou égal à 118.">Le plan de tests de la version 1 et la copie B (SVG)</object>
       <p><b>a) Les prévisions (cahier des charges de la version 2)&nbsp;:</b>
@@ -3629,6 +3712,15 @@ message = "Vigilance " + vigilance</pre>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Applique la check-list dans l'ordre : entrées/sorties → trace (attention à la frontière !) → paramètre → plan de tests → structure.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>4.0 &gt; 4 est faux → vert. <br>Le seuil est ligne 1. <br>Les jeux d'essai encadrent le NOUVEAU seuil (3) : 2,9/3,0/3,1. Pour l'orange : un elif, en testant du plus fort au plus faible (comme l'alerte graduée !).</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « d6_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d6_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>hauteur_m&nbsp;: est-ce une donnée utilisée ou produite&nbsp;?</p><p>✅ <b>utilisée (entrée)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne 2 va la chercher avec lire_capteur. Elle entre dans le programme.</p></li>
+<li><p>drapeau&nbsp;: est-ce une donnée utilisée ou produite&nbsp;?</p><p>✅ <b>produite (sortie)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme compare la hauteur, puis choisit la couleur. Le drapeau sort de ce choix.</p></li>
+<li><p>La hauteur se mesure au dixième de mètre (2,9 m&nbsp;; 3,0 m…). Avec le seuil passé à 3 m, quel TRIO de jeux d'essai est le plus pertinent&nbsp;?</p><p>✅ <b>2,9 · 3,0 · 3,1</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une valeur juste avant le seuil, une dessus, une juste après. Si le signe est mauvais, l'une des trois le montrera.</p></li>
+<li><p>La mairie veut maintenant trois drapeaux&nbsp;: vert jusqu'à 2 m inclus, orange au-dessus de 2 m et jusqu'à 3 m inclus, rouge au-dessus de 3 m. Quelle structure faut-il introduire&nbsp;?</p><p>✅ <b>un elif intermédiaire, testé APRÈS le cas le plus fort</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme s'arrête au premier test vrai. Si on demandait d'abord «&nbsp;plus de 2 m&nbsp;?&nbsp;», une vague de 4 m serait orange, et jamais rouge.</p></li>
+</ul></section>
+<!-- questions-394 « d6_1 » : fin -->
       <p><code>hauteur_m</code>&nbsp;: utilisée — une mesure, lue sur le houlographe ligne 2, en mètres.
       <br><code>drapeau</code>&nbsp;: produite — un état calculé. Ce que la bouée transmet, c'est le message «&nbsp;Baignade&nbsp;: vert&nbsp;» (ligne 6)&nbsp;; aucun drapeau en tissu n'est commandé par ce programme.
       <br>Pour 4,0&nbsp;m&nbsp;: <b>"vert"</b> — 4.0 et 4 sont le même nombre pour Python, et 4.0 &gt; 4 est faux&nbsp;: c'est la frontière.

@@ -32,7 +32,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 ETAT = RACINE / "_outils/demonstration/etat.json"
 RAISON = re.compile(r"pourquoi|parce qu|\bcar\b|puisqu|\bdonc\b|en effet|\bsinon\b|c'est ce qui|cela (vient|montre|prouve|permet|veut)|sert à"
                     r"|pour (que|ne pas|éviter|savoir)|[0-9]\s*[×÷*/+−-]\s*[0-9]|[0-9]\s*=\s*[0-9]|=\s*[0-9]|\bsi\b .{3,70}[,:]|grâce|à cause|empêche|évite"
-                    r"|on (vérifie|cherche|sait|compare)|: (il|elle|on|c'est|cela|ce)\b|comme (un|une|le|la) ", re.I)
+                    r"|on (vérifie|cherche|sait|compare)|: (il|elle|on|c'est|cela|ce|ton|ta|tes)\b|comme (un|une|le|la) |\bpas « [^»]+» ?:|✘ « [^»]+» ?:|ne suffit|il manque|il faut|\bmais\b.{12,}|— (il|elle|on|c'est|cela|parce)\b", re.I)
 OUTILS = {"Packet Tracer": r"packet ?tracer", "Filius": r"\bfilius\b", "Vittascience": r"vittascience", "Tinkercad": r"tinkercad", "mBlock": r"mblock",
           "Onshape": r"onshape", "FreeCAD": r"freecad", "Scratch": r"\bscratch\b", "draw.io": r"draw\.io|diagrams\.net", "GanttProject": r"ganttproject",
           "Tableur": r"\btableur\b|libreoffice calc|\bexcel\b", "EdPy": r"\bedpy\b"}
@@ -59,7 +59,7 @@ def juger(p):
     s = re.sub(r"<!--(?! demonstration-394).*?-->|<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", p.read_text(encoding="utf-8"), flags=re.S)
     D2, D3, D4, D5 = [], [], [], []
     for c in re.findall(r'<details class="[^"]*\bcorrection\b[^"]*"[^>]*>(.*?)</details>', s, re.S):
-        if 'class="demo"' in c: continue                    # la correction porte une démonstration
+        if 'class="demo' in c: continue                    # la correction porte une démonstration
         b = [x for x in (texte(y) for y in re.findall(r"<(?:p|li|tr)\b[^>]*>(.*?)</(?:p|li|tr)>", c, re.S)) if len(x) > 12]
         if b and sum(not RAISON.search(x) for x in b) / len(b) > .6: D2.append(" ".join(b)[:110])
     for m in re.finditer(r"<p>((?:(?!</p>).)*?→ <b>(?:(?!</p>).)*?)<br>\s*Pourquoi\s*:\s*((?:(?!</p>).)*?)</p>", s, re.S):
@@ -68,7 +68,8 @@ def juger(p):
     t = texte(re.sub(r'<details class="[^"]*\bcorrection\b.*?</details>', "", s, flags=re.S))
     faits = {html.unescape(x) for x in re.findall(r'data-logiciel="([^"]+)"', s)}
     if p.name in GUIDENT: faits.add(GUIDENT[p.name])
-    if re.search(r'<img[^>]+src="[^"]*geste_', s): faits.add("Vittascience")
+    for motif, nom in (("geste_vitta", "Vittascience"), ("geste_tableur|geste_activite", "Tableur")):          # la suite d'images de la n°32
+        if re.search(r'<img[^>]+src="[^"]*(?:%s)' % motif, s): faits.add(nom)
     for nom, pat in OUTILS.items():
         k = list(re.finditer(pat, t, re.I))
         if len(k) >= 4 and nom not in faits and sum(bool(GESTE.search(t[max(0, i.start() - 160):i.end() + 160])) for i in k) >= 2: D4.append(nom)

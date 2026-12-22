@@ -2421,7 +2421,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:7px 12px;
@@ -2639,16 +2682,19 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <ol class="corr-billet">
     <li><b>Qu'est-ce qu'une <b>fonction technique</b> ?</b>
     <br>✅ <b>ce que l'objet doit faire, sans dire par quel moyen</b>
+    <br>Pourquoi&nbsp;: On garde ainsi le choix ouvert&nbsp;: «&nbsp;freiner&nbsp;» peut se faire avec des patins, un disque ou un tambour.
     <br>✘ «&nbsp;ce à quoi l'objet sert pour celui qui l'utilise chaque jour&nbsp;»&nbsp;: Dire à quoi l'objet sert pour son usager, c'est la fonction d'usage.
     <br>✘ «&nbsp;la marque de l'objet&nbsp;»&nbsp;: Une marque dit qui vend l'objet, pas ce qu'il doit faire.
     <br>✘ «&nbsp;le nom du composant qui la réalise&nbsp;»&nbsp;: Un composant est une solution : il dit par quel moyen.</li>
     <li><b>Que fait le <b>frottement</b> entre deux surfaces qui glissent l'une sur l'autre ?</b>
     <br>✅ <b>freine le mouvement et produit de la chaleur</b>
+    <br>Pourquoi&nbsp;: Frotte tes mains&nbsp;: elles se gênent, et elles chauffent. L'énergie du mouvement devient de la chaleur.
     <br>✘ «&nbsp;ne produit rien tant qu'il n'y a pas d'électricité&nbsp;»&nbsp;: Le frottement chauffe sans aucune électricité : frotte tes mains.
     <br>✘ «&nbsp;accélère le mouvement&nbsp;»&nbsp;: Le frottement s'oppose au mouvement.
     <br>✘ «&nbsp;n'existe que sur les surfaces rugueuses&nbsp;»&nbsp;: Même deux surfaces lisses frottent un peu.</li>
     <li><b>Que faut-il d'abord pour comparer deux solutions ?</b>
     <br>✅ <b>les juger sur les mêmes critères</b>
+    <br>Pourquoi&nbsp;: Avec des critères différents, chaque solution peut gagner. Avec les mêmes, on voit laquelle répond le mieux.
     <br>✘ «&nbsp;demander laquelle on préfère&nbsp;»&nbsp;: Préférer est un avis : comparer demande des critères.
     <br>✘ «&nbsp;choisir la moins chère&nbsp;»&nbsp;: Le prix n'est qu'un critère parmi d'autres.
     <br>✘ «&nbsp;compter le nombre de pièces de chacune&nbsp;»&nbsp;: Le nombre de pièces ne dit pas lequel répond le mieux.</li>
@@ -3033,6 +3079,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <b>fonction</b>. <br>Si elle n'est vraie que pour un type, c'est un <b>principe</b>. <br>Si elle désigne
     un article de catalogue, c'est une <b>solution</b>.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Arrêter un vélo en mouvement&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une fonction technique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est un verbe, et aucun frein n'est nommé. On sait quoi obtenir, pas encore comment.</p></li>
+<li><p>«&nbsp;Serrer la jante entre deux patins par frottement&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un principe technique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le mot clé est «&nbsp;par frottement&nbsp;»&nbsp;: c'est le phénomène employé. La phrase dit comment on freine.</p></li>
+<li><p>«&nbsp;Le frein à patins du fournisseur B, référence 2140&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une solution technique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On pourrait le commander tout de suite&nbsp;: il a une marque et une référence. C'est un objet précis.</p></li>
+<li><p>Qu'emploient les trois freins de la séquence&nbsp;?</p><p>✅ <b>le frottement, à des endroits différents</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les trois serrent deux surfaces l'une contre l'autre. Seul l'endroit change&nbsp;: la jante, le disque, ou l'intérieur du moyeu.</p></li>
+<li><p>Pourquoi une fonction bien écrite ne nomme-t-elle aucun moyen&nbsp;?</p><p>✅ <b>pour laisser ouverts tous les principes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si tu écris «&nbsp;avec des patins&nbsp;», tu as déjà choisi. Sans moyen, tu peux encore comparer les trois freins.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
     <object class="fig" data="Images/corrige_trois_principes_de_freinage.svg" type="image/svg+xml"
       aria-label="Les trois principes de freinage : patins sur la jante, plaquettes sur un disque au moyeu, mâchoires dans un tambour fermé — avec la distinction fonction, principe, solution">Corrigé des trois principes</object>
     <p><b>Le relevé attendu</b>&nbsp;: le câble se tend et fait pivoter deux bras&nbsp;; <br>les deux
@@ -3305,6 +3361,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     phrase doit expliquer&nbsp;: le tableau donne les faits, il ne donne pas <b>l'importance</b> de
     chaque fait.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Sur le parking, le frein à patins a donné 5,7 puis 5,9 m sur sol sec. La fiche du fournisseur annonce 5,8 m. Pour les essais du parking, que représente ce 5,8&nbsp;?</p><p>✅ <b>la moyenne des essais</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> (5,7 + 5,9) ÷ 2 = 11,6 ÷ 2 = 5,8. Le fournisseur annonce donc la moyenne de deux essais.</p></li>
+<li><p>Sous la pluie, l'écart avec le sol sec vaut +3,1 m pour les patins et +1,0 m pour le disque. Que dit cet écart&nbsp;?</p><p>✅ <b>combien chaque principe perd sur sol mouillé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On fait la même mesure deux fois, et seule l'eau change. L'écart vient donc de l'eau&nbsp;: 3,1 m de plus pour les patins, 1,0 m pour le disque.</p></li>
+<li><p>Pourquoi le tambour perd-il le moins sous la pluie&nbsp;?</p><p>✅ <b>parce que la surface qui frotte est enfermée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'eau du pneu n'entre pas dans le tambour. Les surfaces qui frottent restent sèches, donc elles accrochent toujours.</p></li>
+<li><p>Les essais 5, 10 et 15 sont faits dans la descente à 8 %. Toutes les distances y augmentent. Qu'est-ce que cela signifie&nbsp;?</p><p>✅ <b>que la pente change le résultat</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ces trois essais ont une chose en commun&nbsp;: la descente. Elle pousse le vélo pendant qu'on freine, il faut donc plus de distance.</p></li>
+<li><p>Un critère noté «&nbsp;réparabilité 5/5&nbsp;»&nbsp;: que vaut-il&nbsp;?</p><p>✅ <b>une appréciation chiffrée, qui résume un jugement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aucun appareil ne mesure la réparabilité. Une personne a jugé, puis donné une note&nbsp;: cela aide à comparer, mais il faut savoir qui a noté.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
     <object class="fig" data="Images/corrige_le_critere_qui_tranche.svg" type="image/svg+xml"
       aria-label="Le tableau comparatif renseigné avec le meilleur et le moins bon de chaque colonne, et l'explication du critère qui tranche à Sainte-Luce">Corrigé du tableau comparatif</object>
     <p><b>Arrêt sec</b>&nbsp;: disque (5,4) / tambour (6,1). <b>Arrêt pluie</b>&nbsp;: disque (6,4) /
@@ -3418,6 +3484,29 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     qui est évalué n'est pas <b>lequel</b> tu choisis, mais <b>ce que tu sais dire</b> de ton choix
     — et ce que tu reconnais y perdre.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le collège est à quelques centaines de mètres de la mer. Quel critère cela rend-il décisif&nbsp;?</p><p>✅ <b>la résistance à la corrosion</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'air de la mer est salé, et le sel fait rouiller le métal. Un frein rouillé freine mal&nbsp;: au bord de la mer, ce critère passe devant.</p></li>
+<li><p>Le frein à patins gagne sur trois critères&nbsp;: masse, entretien, réparabilité. Le choisir pour cette raison&nbsp;: serait-ce juste&nbsp;?</p><p>✅ <b>une erreur&nbsp;: tous les critères n'ont pas le même poids</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois petites victoires ne valent pas une grosse défaite. S'arrêter sous la pluie protège l'élève&nbsp;; gagner 190 g, non.</p></li>
+<li><p>Dans un collège de plaine, au climat sec, où l'on répare soi-même, que deviendrait le classement&nbsp;?</p><p>✅ <b>le frein à patins deviendrait le meilleur choix</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Sans pluie ni sel, ses deux défauts disparaissent. Il lui reste ses trois qualités&nbsp;: léger, peu coûteux, facile à réparer.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
+<!-- demonstration-394 « demo-lire-tableau » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-lire-tableau" aria-label="La réponse démontrée : Lire le tableau, colonne par colonne">
+<p class="demo-titre">🧭 Lire le tableau, colonne par colonne</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> quel frein est premier, et lequel est dernier, dans chaque colonne.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Arrêt sous la pluie&nbsp;: patins 8,9 m · disque 6,4 m · tambour 6,9 m.</li><li>Réparabilité&nbsp;: patins 5/5 · disque 4/5 · tambour 3/5.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On lit le titre de la colonne, et on se demande&nbsp;: vaut-il mieux beaucoup ou peu&nbsp;?</p><p class="demo-calcul">distance, masse, prix&nbsp;: le plus petit gagne · notes sur 5&nbsp;: la plus grande gagne</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le piège du tableau. Une distance d'arrêt doit être petite, une note doit être grande.</p></div></li>
+<li><div><p>Colonne «&nbsp;arrêt pluie&nbsp;»&nbsp;: on cherche le plus petit nombre.</p><p class="demo-calcul">6,4 < 6,9 < 8,9 → premier&nbsp;: disque, dernier&nbsp;: patins</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> S'arrêter en moins de mètres, c'est éviter l'accident.</p></div></li>
+<li><div><p>Colonne «&nbsp;réparabilité&nbsp;»&nbsp;: on cherche la plus grande note.</p><p class="demo-calcul">5 > 4 > 3 → premier&nbsp;: patins, dernier&nbsp;: tambour</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5 sur 5 veut dire «&nbsp;très facile à réparer&nbsp;».</p></div></li>
+<li><div><p>On fait de même pour les autres colonnes.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La méthode ne change pas&nbsp;: le sens d'abord, les nombres ensuite.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> aucun frein n'est premier partout. Chacun gagne quelque part et perd ailleurs.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> si tu as trouvé le même premier dans toutes les colonnes, tu as oublié de regarder le sens de l'une d'elles.</p>
+</section>
+<!-- demonstration-394 « demo-lire-tableau » : fin -->
     <p><b>Deux réponses sont justes</b>, à condition d'être défendues.</p>
     <p><b>Le frein à disque</b>&nbsp;: il s'arrête en 6,4 m sous la pluie, contre 8,9 m pour les
     patins — deux mètres et demi de moins, c'est plus long qu'un vélo. <br>Sa résistance à la
@@ -3603,6 +3692,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </details>
   </details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À la même vitesse, dans la même descente, l'énergie que les freins de Léa doivent transformer en chaleur, comparée à celle d'un élève sur un vélo du collège&nbsp;: comment est-elle&nbsp;?</p><p>✅ <b>environ 2,5 fois plus grande</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À la même vitesse, l'énergie dépend de la masse&nbsp;: 150 ÷ 60 = 2,5. Deux fois et demie plus lourd, deux fois et demie plus d'énergie à absorber.</p></li>
+<li><p>Dans la grande descente, Léa freine presque sans arrêt. Où part l'énergie de son vélo-cargo&nbsp;?</p><p>✅ <b>chauffe les surfaces qui frottent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Freiner, c'est transformer le mouvement en chaleur. Plus on freine longtemps, plus les surfaces chauffent.</p></li>
+<li><p>Le frein à tambour pèse 440 g de plus que le frein à patins. Pour le vélo-cargo de Léa, que vaut ce critère&nbsp;?</p><p>✅ <b>compte très peu&nbsp;: 440 g sur 150 kg, c'est moins de 1 % de ce qu'elle transporte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 440 g = 0,44 kg. 0,44 ÷ 150 = 0,003, soit 0,3 %. Léa ne sentira pas la différence.</p></li>
+<li><p>En bas de la grande descente, freins chauds, le frein à tambour a besoin de 10,4 m au lieu de 7,9 m. Quelle est la raison la plus probable&nbsp;?</p><p>✅ <b>la chaleur reste enfermée dans le tambour</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le tambour est fermé&nbsp;: l'air ne vient pas le refroidir. Or des surfaces trop chaudes frottent moins bien, et il faut 2,5 m de plus.</p></li>
+<li><p>Pour Léa, deux critères sont décisifs&nbsp;: la pluie et la grande descente, chargée. Sur ces deux colonnes, quel est le meilleur frein&nbsp;?</p><p>✅ <b>le frein à disque, le plus court les deux fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit les deux colonnes et on garde le plus petit nombre&nbsp;: 8,3 m sous la pluie, 7,5 m freins chauds. Les deux fois, c'est le disque.</p></li>
+</ul></section>
+<!-- questions-394 « a5_1 » : fin -->
     <p><b>a) Ce que la charge change.</b><br>L'énergie à transformer en chaleur est <b>2,5 fois plus
     grande</b>&nbsp;: elle augmente comme la masse (150 ÷ 60 = 2,5). <br>Elle ne disparaît pas&nbsp;: elle
     passe dans <b>les deux surfaces qui frottent</b>, qui chauffent d'autant plus que la descente est

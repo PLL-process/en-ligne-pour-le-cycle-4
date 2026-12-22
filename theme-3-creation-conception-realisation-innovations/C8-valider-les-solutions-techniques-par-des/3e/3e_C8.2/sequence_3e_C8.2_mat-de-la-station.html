@@ -3015,6 +3015,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -3204,14 +3247,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Dans un protocole de test, quand écrit-on le résultat attendu ?</b>
     <br>✅ <b>avant l'essai, avant toute mesure</b>
+    <br>Pourquoi&nbsp;: Une fois la mesure connue, on est tenté de dire «&nbsp;c'est ce que je voulais&nbsp;». Écrit avant, le résultat attendu ne bouge plus.
     <br>✘ «&nbsp;après l'essai, d'après ce qu'on a vu&nbsp;»&nbsp;: Écrit après, l'attendu épouse le résultat : il ne juge plus rien.
     <br>✘ «&nbsp;seulement si l'essai rate, pour comprendre&nbsp;»&nbsp;: Sans attendu écrit avant, on ne sait même pas dire si l'essai a raté.</li>
     <li><b>Pour comparer deux matériaux en traction, qu'utilise-t-on ?</b>
     <br>✅ <b>des éprouvettes identiques, sur le même banc</b>
+    <br>Pourquoi&nbsp;: Si la forme ou le banc changent, l'écart peut venir d'eux. Quand tout est identique sauf la matière, l'écart vient de la matière.
     <br>✘ «&nbsp;deux pièces différentes, chacune sur son banc&nbsp;»&nbsp;: Deux pièces et deux bancs : on ne sait plus ce qui fait la différence.
     <br>✘ «&nbsp;les morceaux de matériau qu'on a sous la main&nbsp;»&nbsp;: Des morceaux de formes différentes : on comparerait les formes, pas les matériaux.</li>
     <li><b>Un sac de 8 kilogrammes (kg), avec un coefficient de sécurité de 5 : quelle charge faut-il tenir ?</b>
     <br>✅ <b>40 kg</b>
+    <br>Pourquoi&nbsp;: On multiplie&nbsp;: 8 × 5 = 40. Le coefficient ajoute une réserve pour les surprises&nbsp;: un élève qui s'y accroche, un choc, une vis usée.
     <br>✘ «&nbsp;8 kg&nbsp;»&nbsp;: 8 kg, c'est le sac seul : le coefficient de sécurité demande une marge.
     <br>✘ «&nbsp;13 kg&nbsp;»&nbsp;: Le coefficient multiplie la charge, il ne s'y ajoute pas.</li>
   </ol>
@@ -3394,7 +3440,14 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. En flexion, où le mât casse-t-il&nbsp;?</p><p>✅ <b>au ras du socle, là où il est encastré</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent pousse en haut, le socle retient en bas. Plus on est loin de la poussée, plus elle fait levier&nbsp;: c'est au pied que l'effort est le plus grand.</p></li>
+<li><p>2. Bascule le banc en traction et reprends le même profilé. Comment sont les deux charges de rupture&nbsp;?</p><p>✅ <b>très différentes&nbsp;: il cède des centaines de fois plus tôt en flexion</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une paille résiste bien quand on tire dessus. Elle plie dès qu'on pousse de côté. La façon de charger change tout.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
       <p><b>1 — au ras du socle.</b><br>Plus on descend le long du mât, plus le bras de levier de
       la poussée est long, donc plus l'effort de pliage est grand. <br>Le maximum est à
       l'encastrement : c'est là que ça casse, et c'est là qu'il faudra soigner la fixation.</p>
@@ -3468,7 +3521,14 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Le protocole de traction mesure …, mais le mât, lui, travaille en …, et cela dépend de … autant que de la matière. »</li><li>« Il mesure … mais ne dit rien de …, qui est pourtant ce qui compte ici. »</li></ul></details>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction — deux classements, cinq mêmes candidats</summary><div>
+    <details class="correction"><summary>📖 Correction — deux classements, cinq mêmes candidats</summary>
+<!-- questions-394 « a1q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 2. Repasse le banc en ⟂ flexion et refais le classement. Le mât désigné est-il le même&nbsp;?</p><p>✅ <b>non&nbsp;: celui qui gagne en traction n'est que quatrième en flexion</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On refait le classement dans l'autre essai&nbsp;: la première passe quatrième. Les deux essais sont justes, mais ils ne posent pas la même question.</p></li>
+<li><p>Question 3. Pourquoi la barre pleine en acier, la plus résistante de toutes en traction, s'effondre-t-elle en flexion&nbsp;?</p><p>✅ <b>parce qu'en flexion, ce qui compte est autant la forme que la matière</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour résister à la flexion, il faut de la matière loin du centre. La barre pleine a tout au milieu&nbsp;; le tube, tout au bord.</p></li>
+</ul></section>
+<!-- questions-394 « a1q2 » : fin --><div>
       <table class="refs" tabindex="0">
         <tr><th>Candidat</th><th>Traction (en kilonewtons)</th><th>Rang</th><th>Flexion (en newtons)</th><th>Rang</th><th>Masse</th></tr>
         <tr><td>Tube aluminium Ø50 × 3</td><td>84,2 kN</td><td>3<sup>e</sup></td><td>467 N</td><td>1<sup>er</sup></td><td>2,39 kg</td></tr>
@@ -3653,7 +3713,16 @@ impératif :
       <li><b>6.</b> La règle de décision est écrite <em>avant</em> les mesures.</li>
       <li><b>7.</b> Un autre groupe pourrait l'exécuter sans te poser de question.</li>
     </ul>
-    <details class="correction"><summary>📖 Correction — le protocole attendu</summary><div>
+    <details class="correction"><summary>📖 Correction — le protocole attendu</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Décision 1 — la sollicitation. Qu'est-ce que le banc doit faire subir au mât&nbsp;?</p><p>✅ <b>le pousser en tête, perpendiculairement, comme le vent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un essai utile imite la vraie vie. Le vent pousse de côté, donc le banc doit pousser de côté.</p></li>
+<li><p>Décision 2 — la grandeur mesurée. Une seule mesure ne suffit pas ici. Laquelle manque au «&nbsp;il casse à tant de newtons&nbsp;»&nbsp;?</p><p>✅ <b>la flèche en tête sous une charge d'essai commune</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un mât peut tenir et trop pencher. L'anémomètre mesurerait alors de travers. Il faut donc aussi mesurer de combien le haut se déplace.</p></li>
+<li><p>Décision 3 — ce qui ne doit pas varier. D'un candidat à l'autre, que garde-t-on identique&nbsp;?</p><p>✅ <b>la hauteur, la fixation au pied et le point d'application de la charge</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un mât plus court plie moins, même s'il est moins bon. On garde tout pareil&nbsp;: seul le mât change, donc seul le mât explique l'écart.</p></li>
+<li><p>Décision 6 — la règle de décision, écrite AVANT de mesurer&nbsp;: laquelle choisis-tu&nbsp;?</p><p>✅ <b>je retiens un mât seulement s'il tient les DEUX critères</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le mât a deux missions&nbsp;: ne pas casser, et ne pas trop pencher. En rater une suffit à le rendre inutile.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
       <div class="codebox">PROTOCOLE - tenue en flexion d'un mat de station
 
 1. <br>Fixer le candidat par encastrement au pied, hauteur libre 2 000 mm,
@@ -3914,7 +3983,13 @@ impératif :
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je recommande le mât … : sa rupture relevée est de … N pour … N exigés, et sa flèche de … mm pour … mm admis. »</li><li>« Ce que mon essai n'a pas vérifié : … (la durée, le sel, les rafales, …). »</li></ul></details>
     <button class="btn check" data-check="5" type="button">✅ Vérifier l'activité 5</button>
     <div class="feedback" id="fb5"></div>
-    <details class="correction"><summary>📖 Correction détaillée</summary><div>
+    <details class="correction"><summary>📖 Correction détaillée</summary>
+<!-- questions-394 « a5q3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 3. Le Tube acier galvanisé Ø33,7 × 2,6 casse à 367 N pour 300 exigés, mais sa flèche vaut 41,1 mm pour 40 admis. Que dis-tu à la mairie&nbsp;?</p><p>✅ <b>on le refuse en l'état, et mon protocole aurait dû annoncer son incertitude</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41,1 est au-dessus de 40&nbsp;: la règle dit non. Mais l'écart est petit, et une mesure se trompe toujours un peu. Il aurait fallu dire de combien, avant l'essai.</p></li>
+</ul></section>
+<!-- questions-394 « a5q3 » : fin --><div>
       <p><b>1 — deux.</b> Tube aluminium Ø50 × 3 (467 N) et Tube acier galvanisé Ø33,7 × 2,6 (367 N) dépassent
       les 300 N.</p>
       <p><b>2 — un seul.</b> Le Tube acier galvanisé Ø33,7 × 2,6 est éliminé par la flèche : 41,1 mm contre

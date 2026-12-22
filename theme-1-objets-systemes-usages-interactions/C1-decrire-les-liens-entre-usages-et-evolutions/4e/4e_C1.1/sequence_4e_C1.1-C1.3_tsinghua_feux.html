@@ -3278,6 +3278,49 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -3518,16 +3561,19 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <ol class="corr-billet">
     <li><b>Quand deux valeurs peuvent-elles être additionnées ?</b>
     <br>✅ <b>seulement si elles ont la même unité</b>
+    <br>Pourquoi&nbsp;: Une somme garde l'unité de départ&nbsp;: 3 m + 2 m = 5 m. Mais 3 hectares + 2 tonnes ne donnent ni des hectares, ni des tonnes.
     <br>✘ «&nbsp;toujours, si ce sont des nombres&nbsp;»&nbsp;: Des hectares et des tonnes sont des nombres, mais ils ne s'ajoutent pas.
     <br>✘ «&nbsp;dès que le tableur l'accepte&nbsp;»&nbsp;: Le tableur additionne tout ce qu'on lui donne : il ne vérifie pas le sens.
     <br>✘ «&nbsp;dès qu'elles sont dans la même colonne&nbsp;»&nbsp;: Une colonne peut mélanger des grandeurs différentes : vérifie l'unité.</li>
     <li><b>Un <b>pourcentage</b> comme « 50 % des départs de feu » : qu'est-ce que c'est ?</b>
     <br>✅ <b>une proportion, la part d'un ensemble</b>
+    <br>Pourquoi&nbsp;: «&nbsp;50 %&nbsp;» veut dire 50 sur 100. Il faut toujours dire 50 % de quoi&nbsp;: ici, la moitié des départs de feu.
     <br>✘ «&nbsp;un nombre de feux&nbsp;»&nbsp;: Un pourcentage n'est pas un nombre de feux : c'est une part.
     <br>✘ «&nbsp;une surface&nbsp;»&nbsp;: Un pourcentage n'a pas d'unité de surface.
     <br>✘ «&nbsp;une valeur qu'on peut ajouter aux autres&nbsp;»&nbsp;: Une part ne s'ajoute pas à des feux ou des hectares.</li>
     <li><b>Une <b>estimation</b> et une <b>mesure</b> : se valent-elles ?</b>
     <br>✅ <b>ne se valent pas : une estimation annonce ses limites</b>
+    <br>Pourquoi&nbsp;: Une mesure vient d'un appareil. Une estimation vient d'un calcul, avec des hypothèses&nbsp;: il faut les dire pour savoir jusqu'où la croire.
     <br>✘ «&nbsp;une mesure est toujours exacte&nbsp;»&nbsp;: Une mesure a aussi sa marge d'erreur.
     <br>✘ «&nbsp;c'est la même chose&nbsp;»&nbsp;: L'une se mesure, l'autre se calcule : elles ne se valent pas.
     <br>✘ «&nbsp;une estimation est toujours fausse, puisqu'elle n'est pas mesurée&nbsp;»&nbsp;: Une estimation peut être juste en ordre de grandeur.</li>
@@ -3760,6 +3806,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     n'a de sens qu'avec son ensemble de référence. <b>Trois natures différentes&nbsp;: aucune
     addition possible.</b></p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi «&nbsp;50&nbsp;000 ha&nbsp;», «&nbsp;32 feux&nbsp;» et «&nbsp;50 %&nbsp;» ne s'additionnent-ils pas&nbsp;?</p><p>✅ <b>ce sont trois grandeurs différentes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Des hectares, un nombre de feux, un pourcentage&nbsp;: ajouter les trois donnerait un nombre sans unité, donc sans sens.</p></li>
+<li><p>«&nbsp;50&nbsp;000 ha depuis le 1er janvier&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un cumul, et un minimum annoncé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Depuis le 1er janvier&nbsp;» veut dire qu'on ajoute jour après jour&nbsp;: c'est un cumul. «&nbsp;Plus de&nbsp;» veut dire que le vrai total est au moins celui-là.</p></li>
+<li><p>«&nbsp;32 feux en cours&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un état instantané, à un moment donné</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme une photo&nbsp;: elle montre le nombre de feux à cet instant. Demain, certains seront éteints et d'autres auront démarré.</p></li>
+<li><p>La colonne statut porte «&nbsp;minimum_annonce&nbsp;», «&nbsp;instantane&nbsp;», «&nbsp;estimation_modelee&nbsp;». À quoi sert-elle&nbsp;?</p><p>✅ <b>dire de quelle NATURE est chaque chiffre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un minimum, une photo et un calcul ne se lisent pas pareil. Le statut prévient avant qu'on les mélange.</p></li>
+<li><p>Pourquoi la colonne source est-elle indispensable&nbsp;?</p><p>✅ <b>parce qu'un chiffre sans source ne se vérifie pas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec la source, tu peux retourner voir l'original. Sans elle, tu dois croire sur parole.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
     <p><b>50 000 ha</b>&nbsp;: une <b>surface cumulée</b> depuis le 1<sup>er</sup> janvier, annoncée
     comme un <b>minimum</b> — la surface réelle est au moins celle-là. Unité&nbsp;: l'hectare.</p>
     <p><b>32 feux</b>&nbsp;: un <b>état instantané</b>, le nombre de feux en cours au moment de
@@ -3898,6 +3954,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     territoire, quelle année)&nbsp;? <b>Qu'est-ce qu'il ignore</b>&nbsp;? <b>Comment ne faut-il pas
     présenter</b> le résultat&nbsp;?</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le ratio 20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 t/ha&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un proxy, emprunté à un autre contexte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le ratio vient d'Europe, en 2023. On s'en sert pour la France, en 2026, parce qu'on n'a pas mieux&nbsp;: c'est un emprunt, à annoncer.</p></li>
+<li><p>Que cette estimation ne prend-elle PAS en compte&nbsp;?</p><p>✅ <b>ce qui brûle vraiment&nbsp;: végétation, humidité, sévérité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un champ d'herbe et une forêt épaisse n'ont pas la même quantité de bois à brûler. Le ratio donne pourtant la même valeur aux deux.</p></li>
+<li><p>Présenter ce résultat comme «&nbsp;les émissions des feux français de 2026&nbsp;»&nbsp;: serait-ce juste&nbsp;?</p><p>✅ <b>malhonnête&nbsp;: ce n'est pas une mesure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne n'est allé mesurer le CO₂ des feux français. On a fait une multiplication. Le dire autrement, c'est tromper le lecteur.</p></li>
+<li><p>À quoi sert alors une estimation dont on connaît les limites&nbsp;?</p><p>✅ <b>à donner un ordre de grandeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On sait qu'on parle de millions de tonnes, et pas de milliers. C'est assez pour comprendre l'importance du phénomène.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
+<!-- demonstration-394 « demo-estimation » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-estimation" aria-label="La réponse démontrée : L&#x27;estimation, étape par étape">
+<p class="demo-titre">🧭 L'estimation, étape par étape</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés en France ont pu émettre.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On écrit 20 Mt en tonnes.</p><p class="demo-calcul">20 × 1&nbsp;000&nbsp;000 = 20&nbsp;000&nbsp;000 t</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On veut un résultat en tonnes par hectare&nbsp;: il faut donc partir de tonnes.</p></div></li>
+<li><div><p>On cherche le CO₂ d'un seul hectare.</p><p class="demo-calcul">20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 t par hectare</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On partage le total entre tous les hectares, comme on partage un gâteau en parts égales.</p></div></li>
+<li><div><p>On passe à 50&nbsp;000 hectares.</p><p class="demo-calcul">50&nbsp;000 × 39,68 = 1&nbsp;984&nbsp;000 t</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque hectare compte pour 39,68 t&nbsp;: on multiplie par leur nombre.</p></div></li>
+<li><div><p>On arrondit.</p><p class="demo-calcul">1&nbsp;984&nbsp;000 ≈ 1&nbsp;980&nbsp;000 t, soit 1,98 Mt</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les données sont approchées («&nbsp;environ 20 Mt&nbsp;», «&nbsp;plus de 50&nbsp;000 ha&nbsp;»). Garder tous les chiffres ferait croire à une précision qu'on n'a pas.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> environ 1,98 million de tonnes de CO₂.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 50&nbsp;000 ha, c'est environ dix fois moins que 504&nbsp;002 ha. Dix fois moins que 20 Mt, cela fait 2 Mt&nbsp;: on est tout près.</p>
+</section>
+<!-- demonstration-394 « demo-estimation » : fin -->
     <p><b>Ratio</b>&nbsp;: 20 000 000 ÷ 504 002 ≈ <b>39,68 tCO₂/ha</b>.</p>
     <p><b>Estimation</b>&nbsp;: 50 000 × 39,68 ≈ <b>1,98 million de tonnes de CO₂</b>.</p>
     <p><b>Avertissement</b>&nbsp;: «&nbsp;Estimation par proxy européen 2023, <b>non officielle</b>
@@ -4027,6 +4107,31 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p>1,98 Mt = 1 980 000 t = 1 980 000 000 kg. <br>Divise par 0,142 pour la voiture. Et n'oublie pas
     que deux des quatre facteurs sont en <b>passager</b>-km&nbsp;: ton résultat l'est aussi.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Comparer directement le facteur «&nbsp;voiture, par km&nbsp;» au facteur «&nbsp;TGV, par passager-km&nbsp;»&nbsp;: est-ce possible&nbsp;?</p><p>✅ <b>est un piège&nbsp;: les périmètres diffèrent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La voiture est comptée en entier, le train pour une seule personne. C'est comme comparer le prix d'un gâteau et celui d'une part.</p></li>
+<li><p>Tu prépares une affiche&nbsp;: 1,98 MtCO₂ traduits en voiture, en TGV, en avion et en repas. Quel mot son titre doit-il contenir&nbsp;?</p><p>✅ <b>«&nbsp;équivalences&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Équivalences&nbsp;» dit&nbsp;: même quantité de CO₂, traduite en choses connues. Cela ne dit pas que ces choses se ressemblent.</p></li>
+<li><p>Que signifie «&nbsp;les feux ont émis autant que 14 milliards de km en voiture&nbsp;»&nbsp;?</p><p>✅ <b>que les quantités de CO₂ sont du même ordre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare un seul nombre&nbsp;: la masse de CO₂. Le reste (la fumée, les arbres, les animaux) n'est pas dans ce nombre.</p></li>
+<li><p>Quel est l'intérêt d'une équivalence&nbsp;?</p><p>✅ <b>de rendre une quantité lisible</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne se représente 1,98 million de tonnes. «&nbsp;Des millions de repas&nbsp;», on se l'imagine.</p></li>
+<li><p>Qu'apporte une évolution technologique — ici, la détection automatisée&nbsp;?</p><p>✅ <b>des avantages ET des inconvénients</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La caméra gagne du temps, c'est un avantage. Elle coûte cher, consomme et peut filmer des passants&nbsp;: ce sont des inconvénients. Toute évolution a les deux.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
+<!-- demonstration-394 « demo-equivalences » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-equivalences" aria-label="La réponse démontrée : Traduire des tonnes en choses connues">
+<p class="demo-titre">🧭 Traduire des tonnes en choses connues</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> à combien de kilomètres, ou de repas, correspondent 1,98 Mt de CO₂.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On écrit 1,98 Mt en kilogrammes.</p><p class="demo-calcul">1&nbsp;980&nbsp;000 t × 1&nbsp;000 = 1&nbsp;980&nbsp;000&nbsp;000 kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les facteurs sont en kilogrammes&nbsp;: on se met dans la même unité.</p></div></li>
+<li><div><p>Voiture&nbsp;: on divise par 0,142.</p><p class="demo-calcul">1&nbsp;980&nbsp;000&nbsp;000 ÷ 0,142 ≈ 13,9 milliards de km</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un kilomètre compte pour 0,142 kg. On cherche combien de kilomètres il faut pour faire le total.</p></div></li>
+<li><div><p>TGV&nbsp;: on divise par 0,00293.</p><p class="demo-calcul">1&nbsp;980&nbsp;000&nbsp;000 ÷ 0,00293 ≈ 676 milliards de passager-km</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le facteur est très petit, donc le nombre de kilomètres est très grand. L'unité est le passager-km&nbsp;: une personne sur un kilomètre.</p></div></li>
+<li><div><p>Avion et repas&nbsp;: le même geste.</p><p class="demo-calcul">÷ 0,167 ≈ 11,9 milliards de passager-km · ÷ 4,97 ≈ 398 millions de repas</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Seul le facteur change. On recopie son unité dans la réponse.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 13,9 milliards de km en voiture, 676 milliards de passager-km en TGV, 11,9 milliards en avion, ou 398 millions de repas.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on refait le chemin à l'envers&nbsp;: 13,9 milliards × 0,142 ≈ 1,97 milliard de kg. On retrouve presque 1,98&nbsp;: l'écart vient de l'arrondi.</p>
+</section>
+<!-- demonstration-394 « demo-equivalences » : fin -->
     <object class="fig" data="Images/corrige_equivalences_et_perimetres.svg" type="image/svg+xml"
       aria-label="Les quatre équivalences avec leur résultat, leur unité exacte et leur question critique, et l'avertissement sur le mot équivalence">Corrigé des équivalences</object>
     <p>À partir de 1,98 MtCO₂&nbsp;: environ <b>13,9 milliards de km</b> en voiture thermique,
@@ -4204,6 +4309,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     Si tu ne sais pas répondre, l'exigence n'est pas vérifiable. <br>Et si ta phrase contient le nom
     d'un composant — caméra, capteur, LoRa —, tu as écrit une solution.</p></details>
   <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Ta mesure de la cour — plus de 10 °C d'écart entre l'ombre et le soleil&nbsp;: que justifie-t-elle&nbsp;?</p><p>✅ <b>de croiser plusieurs indices</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au soleil, la cour dépasse 40 °C sans aucun feu&nbsp;: la chaleur seule trompe. Avec la fumée en plus, le doute disparaît.</p></li>
+<li><p>À quoi reconnaît-on une exigence vérifiable&nbsp;?</p><p>✅ <b>peut être contrôlée par un test, oui ou non</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;En moins de 10 minutes&nbsp;» se vérifie avec un chronomètre&nbsp;: c'est réussi, ou c'est raté.</p></li>
+<li><p>«&nbsp;Installer une caméra thermique&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une solution, pas une exigence</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La phrase nomme un objet à acheter. L'exigence dirait le résultat&nbsp;: «&nbsp;signaler un départ de feu, même la nuit&nbsp;». D'autres objets pourraient alors convenir.</p></li>
+<li><p>Pourquoi le système ne doit-il pas décider seul de l'alerte&nbsp;?</p><p>✅ <b>parce qu'un opérateur doit vérifier l'alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le système peut se tromper. Un humain regarde l'image quelques secondes, et évite d'envoyer des secours pour rien.</p></li>
+<li><p>«&nbsp;L'absence de donnée prouve qu'il n'y a pas de feu&nbsp;»&nbsp;: vrai ou faux&nbsp;?</p><p>✅ <b>faux&nbsp;: un capteur en panne ne transmet rien non plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pas de donnée peut vouloir dire «&nbsp;tout va bien&nbsp;», ou «&nbsp;le capteur est cassé&nbsp;». Le silence ne permet pas de choisir&nbsp;: il faut vérifier.</p></li>
+</ul></section>
+<!-- questions-394 « a4_1 » : fin -->
     <object class="fig" data="Images/corrige_du_nombre_a_l_exigence.svg" type="image/svg+xml"
       aria-label="La chaîne du raisonnement, de la donnée publique à l'exigence vérifiable, avec l'incertitude qui s'ajoute à chaque étape">Corrigé de la chaîne du raisonnement</object>
     <p><b>Cinq exigences possibles</b> — d'autres formulations conviennent, pourvu qu'elles soient

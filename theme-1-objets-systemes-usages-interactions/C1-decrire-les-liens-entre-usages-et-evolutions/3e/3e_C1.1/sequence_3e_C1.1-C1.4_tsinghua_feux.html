@@ -2628,7 +2628,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:7px 12px;
@@ -2856,16 +2899,19 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <ol class="corr-billet">
     <li><b>Qu'est-ce qu'une <b>innovation de rupture</b> ?</b>
     <br>✅ <b>rend possible ce qui ne l'était pas du tout</b>
+    <br>Pourquoi&nbsp;: Une rupture ouvre une possibilité neuve&nbsp;: avant elle, même les meilleurs n'y arrivaient pas. Faire mieux la même chose, c'est une amélioration.
     <br>✘ «&nbsp;coûte bien moins cher que la version précédente&nbsp;»&nbsp;: Un prix plus bas peut venir d'une simple amélioration : regarde ce qui devient possible.
     <br>✘ «&nbsp;fait mieux la même chose qu'avant&nbsp;»&nbsp;: Faire mieux la même chose, c'est améliorer, pas rompre. Relis la définition de l'innovation de rupture.
     <br>✘ «&nbsp;est le plus récent sur le marché&nbsp;»&nbsp;: Le plus récent n'est pas forcément nouveau dans ce qu'il permet. Relis la définition de l'innovation de rupture.</li>
     <li><b>À quelle condition peut-on comparer directement deux grandeurs ?</b>
     <br>✅ <b>elles ont la même unité, la même période et le même périmètre</b>
+    <br>Pourquoi&nbsp;: Si l'un des trois change, l'écart peut venir de là, et non des grandeurs elles-mêmes. On ne saurait plus ce qu'on compare.
     <br>✘ «&nbsp;elles viennent de la même source, publiée la même année&nbsp;»&nbsp;: Une même source peut publier des grandeurs différentes : regarde l'unité.
     <br>✘ «&nbsp;elles figurent dans le même tableau, rangées sur la même ligne&nbsp;»&nbsp;: Être rangées côte à côte ne rend pas deux grandeurs comparables. Compare les unités des deux grandeurs.
     <br>✘ «&nbsp;elles sont du même ordre de grandeur, à un zéro près&nbsp;»&nbsp;: Deux nombres proches peuvent mesurer des choses différentes. Compare les unités des deux grandeurs.</li>
     <li><b>À quoi reconnaît-on un <b>argumentaire court</b> ?</b>
     <br>✅ <b>appuie chaque affirmation sur un fait vérifiable, et nomme ce qu'il laisse de côté</b>
+    <br>Pourquoi&nbsp;: Un fait se vérifie&nbsp;: le lecteur peut donc te croire. Dire ce que tu laisses de côté montre que tu n'as pas caché le reste.
     <br>✘ «&nbsp;donne un avis personnel sincère, et l'assume du début à la fin du texte&nbsp;»&nbsp;: Un avis sincère ne prouve rien : il faut des faits. Cherche le fait vérifiable derrière chaque phrase.
     <br>✘ «&nbsp;énumère le plus d'arguments possible, pour ne rien laisser à l'adversaire&nbsp;»&nbsp;: Le nombre d'arguments ne fait pas la solidité. Cherche le fait vérifiable derrière chaque phrase.
     <br>✘ «&nbsp;conclut par une phrase forte, qui reste en tête de celui qui l'a lu jusqu'au bout&nbsp;»&nbsp;: Une phrase forte se retient, mais elle ne prouve rien. Cherche le fait vérifiable derrière chaque phrase.</li>
@@ -3150,6 +3196,15 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p id="fb1" class="feedback" role="status"></p>
 
     <details class="correction"><summary>✅ Correction — les trois régimes, les deux ruptures, et les trois métiers</summary>
+<!-- questions-394 « a1_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quel est le signe le plus sûr d'une rupture&nbsp;?</p><p>✅ <b>le métier change&nbsp;: le savoir-faire d'avant ne suffit plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour lire une image du drone, il faut d'autres gestes que ceux du guetteur&nbsp;: le métier est à réapprendre. Une simple amélioration garde le même savoir-faire, en plus rapide.</p></li>
+<li><p>Une rupture fait-elle disparaître ce qui la précède&nbsp;?</p><p>✅ <b>pas toujours&nbsp;: les deux coexistent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Des tours de guet servent encore&nbsp;: un œil humain vérifie ce qu'un capteur ne sait pas trancher. La nouvelle technique s'ajoute, elle n'efface pas tout.</p></li>
+<li><p>Que cherchait Herschel&nbsp;?</p><p>✅ <b>quelle couleur du spectre chauffe le plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il a déplacé un thermomètre dans les couleurs d'un prisme. Le plus chaud était juste après le rouge, là où l'on ne voit rien&nbsp;: l'infrarouge.</p></li>
+<li><p>Plus d'un siècle avant les premières caméras thermiques, puis les satellites, puis le drone&nbsp;: que montre ce délai&nbsp;?</p><p>✅ <b>une découverte devient une technique quand une capacité de fabrication et un besoin la rencontrent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En 1800, personne ne savait fabriquer un capteur d'infrarouge, et personne n'en demandait. Il a fallu les deux, savoir le faire et en avoir besoin, pour que l'idée devienne un objet.</p></li>
+</ul></section>
+<!-- questions-394 « a1_3 » : fin -->
       <figure class="fig">
         <img src="Images/corrige_trois_regimes_de_surveillance.svg" alt="Les trois régimes de surveillance des feux — vigie humaine, satellite, détection multi-indices — avec pour chacun ce qu'il permet, ce qu'il ne permet pas et le métier qu'il suppose, et l'explication de ce qui distingue une rupture d'une amélioration.">
         <figcaption>Trois régimes, deux ruptures — et un savoir-faire qui change à chaque fois.</figcaption>
@@ -3421,6 +3476,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p id="fb2" class="feedback" role="status"></p>
 
     <details class="correction"><summary>✅ Correction — la matrice attendue</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Une surface en hectares et une émission en MtCO₂&nbsp;: peut-on les comparer&nbsp;?</p><p>✅ <b>ne sont pas comparables directement&nbsp;: ni la même unité, ni la même grandeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'hectare mesure une surface, la mégatonne de CO₂ une masse de gaz. C'est comme demander si un terrain est plus lourd qu'un camion&nbsp;: la question n'a pas de sens.</p></li>
+<li><p>Quand un facteur en kgCO₂e/km peut-il servir à calculer une équivalence&nbsp;?</p><p>✅ <b>seulement après avoir converti une quantité totale en kgCO₂e</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le facteur dit combien de CO₂ correspond à 1 km. On divise donc une quantité de CO₂ par ce facteur. Il faut d'abord que la quantité soit dans la même unité, le kgCO₂e.</p></li>
+<li><p>À quoi sert la colonne comparable_directement_en_CO2e&nbsp;?</p><p>✅ <b>décider ligne par ligne ce qu'on a le droit de calculer, avant de calculer</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le tableur calcule tout ce qu'on lui demande. Cette colonne sert de feu rouge&nbsp;: on la lit avant de cliquer.</p></li>
+<li><p>Une donnée du PNUE sur les débris et un facteur de l'ADEME sur un repas&nbsp;: peut-on les comparer&nbsp;?</p><p>✅ <b>décrivent des dimensions différentes&nbsp;: les convertir l'une dans l'autre serait injustifié</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Des tonnes de gravats et un repas ne pèsent pas sur la même chose. Aucun facteur ne dit combien de repas vaut une tonne de débris.</p></li>
+<li><p>Que veut dire écrire «&nbsp;à vérifier&nbsp;» dans la matrice&nbsp;?</p><p>✅ <b>une réponse honnête, qui vaut mieux qu'un oui ou un non inventé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il manque une donnée, par exemple le nombre de kilomètres. Le dire permet d'aller la chercher&nbsp;; inventer un «&nbsp;oui&nbsp;» cacherait ce trou.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
       <p>Une <b>surface en hectares</b> n'est pas comparable directement à une <b>émission en
       MtCO₂</b>, ni à une <b>masse de débris</b>, ni à un <b>pourcentage de végétation perdue</b>&nbsp;:
       l'unité diffère à chaque fois, et la grandeur mesurée aussi.</p>
@@ -3546,6 +3611,32 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p id="fb3" class="feedback" role="status"></p>
 
     <details class="correction"><summary>✅ Correction — le proxy, et ce qu'il faut en dire</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le ratio 20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 tCO₂/ha&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un proxy&nbsp;: une valeur empruntée à un autre territoire et une autre année, faute de mieux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il n'existe pas encore de chiffre pour la France en 2026. On emprunte donc celui de l'Union européenne en 2023&nbsp;: c'est la meilleure valeur disponible, pas la vraie.</p></li>
+<li><p>Appliqué à 50&nbsp;000 ha, que donne-t-il&nbsp;?</p><p>✅ <b>environ 1,98 million de tonnes de CO₂</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un hectare correspond à 39,68 t. Pour 50&nbsp;000 hectares&nbsp;: 50&nbsp;000 × 39,68 = 1&nbsp;984&nbsp;000 t, soit 1,98 million de tonnes.</p></li>
+<li><p>Qu'est-ce que ce ratio moyen écrase&nbsp;?</p><p>✅ <b>le type de végétation, l'humidité, la sévérité du feu et la biomasse réellement consumée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une moyenne mélange tous les feux d'Europe. Une herbe sèche et une vieille forêt n'émettent pas autant, mais le ratio leur donne la même valeur.</p></li>
+<li><p>Écrire «&nbsp;les feux français ont émis 1,98 MtCO₂ en 2026&nbsp;»&nbsp;: serait-ce juste&nbsp;?</p><p>✅ <b>malhonnête&nbsp;: la phrase affirme là où le calcul estime, avec un ratio venu d'ailleurs</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Ont émis&nbsp;» annonce un fait mesuré. Or personne n'a mesuré&nbsp;: on a multiplié par un ratio emprunté. Il faut écrire «&nbsp;auraient émis, d'après une estimation&nbsp;».</p></li>
+<li><p>Comparer 0,142 kgCO₂e/km (voiture) et 0,00293 kgCO₂e (kilogrammes équivalent CO₂)/passager-km (TGV)&nbsp;: est-ce possible&nbsp;?</p><p>✅ <b>est un piège&nbsp;: l'un compte un véhicule, l'autre une personne — les périmètres diffèrent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une voiture transporte 1 à 5 personnes&nbsp;: son facteur compte la voiture entière. Celui du train compte une seule personne. Pour comparer, il faut d'abord diviser par le nombre de passagers.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
+<!-- demonstration-394 « demo-proxy » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-proxy" aria-label="La réponse démontrée : Du nombre d&#x27;hectares aux kilomètres en voiture">
+<p class="demo-titre">🧭 Du nombre d'hectares aux kilomètres en voiture</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de CO₂ les 50&nbsp;000 ha brûlés ont pu émettre, et à combien de kilomètres en voiture cela correspond.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>En Europe, en 2023&nbsp;: 504&nbsp;002 ha brûlés et environ 20 Mt de CO₂.</li><li>1 Mt (mégatonne) = 1&nbsp;000&nbsp;000 t, et 1 t = 1&nbsp;000 kg.</li><li>Les facteurs de l'ADEME&nbsp;: voiture 0,142 kg par km&nbsp;; TGV 0,00293 kg par passager-km&nbsp;; avion 0,167 kg par passager-km&nbsp;; repas avec du bœuf 4,97 kg.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On cherche le CO₂ d'un seul hectare.</p><p class="demo-calcul">20&nbsp;000&nbsp;000 ÷ 504&nbsp;002 ≈ 39,68 t par hectare</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On partage le total entre tous les hectares. C'est comme trouver le prix d'un croissant quand on connaît celui du sac.</p></div></li>
+<li><div><p>On passe à 50&nbsp;000 hectares.</p><p class="demo-calcul">50&nbsp;000 × 39,68 = 1&nbsp;984&nbsp;000 t ≈ 1,984 Mt</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque hectare compte pour 39,68 t&nbsp;: on multiplie par leur nombre.</p></div></li>
+<li><div><p>On écrit ce résultat en kilogrammes.</p><p class="demo-calcul">1&nbsp;984&nbsp;000 × 1&nbsp;000 = 1&nbsp;984&nbsp;000&nbsp;000 kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les facteurs sont en kilogrammes. Pour diviser, il faut la même unité des deux côtés.</p></div></li>
+<li><div><p>On traduit en kilomètres de voiture.</p><p class="demo-calcul">1&nbsp;984&nbsp;000&nbsp;000 ÷ 0,142 ≈ 14&nbsp;000&nbsp;000&nbsp;000 km, soit 14,0 milliards</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un kilomètre compte pour 0,142 kg. On cherche combien de fois 0,142 tient dans le total.</p></div></li>
+<li><div><p>On fait le même geste avec les trois autres facteurs.</p><p class="demo-calcul">÷ 0,00293 ≈ 677 milliards de passager-km · ÷ 0,167 ≈ 11,9 milliards · ÷ 4,97 ≈ 399 millions de repas</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La méthode ne change pas, seulement le nombre par lequel on divise. Et le résultat prend l'unité du facteur.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> environ 1,984 Mt de CO₂, soit à peu près 14,0 milliards de km en voiture. C'est une estimation, à annoncer comme telle.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 50&nbsp;000 ha, c'est environ dix fois moins que 504&nbsp;002 ha. Le CO₂ doit donc être environ dix fois plus petit que 20 Mt&nbsp;: 2 Mt. Le résultat est cohérent.</p>
+</section>
+<!-- demonstration-394 « demo-proxy » : fin -->
       <p><b>Ratio</b>&nbsp;: 20 000 000 ÷ 504 002 ≈ <b>39,68 tCO₂/ha</b>.
       <b>Estimation</b>&nbsp;: 50 000 × 39,68 ≈ <b>1,984 MtCO₂</b>.</p>
       <p><b>Équivalences</b> — environ 14,0 milliards de km en voiture thermique&nbsp;; <br>677 milliards de passager-km en TGV&nbsp;; <br>11,9 milliards de passager-km en avion
@@ -3668,6 +3759,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p id="fb4" class="feedback" role="status"></p>
 
     <details class="correction"><summary>✅ Correction — trois zones, et une frontière</summary>
+<!-- questions-394 « a4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Les débris passent de 39 à 61 millions de tonnes. De combien est l'augmentation&nbsp;?</p><p>✅ <b>22 millions de tonnes, soit environ 56,4 %</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On calcule l'écart&nbsp;: 61 − 39 = 22. Puis on le rapporte au départ&nbsp;: 22 ÷ 39 = 0,564, soit 56,4 %. On divise par 39, la valeur d'avant, et non par 61.</p></li>
+<li><p>Que représentent 78 % d'une base estimée à 250&nbsp;000 bâtiments&nbsp;?</p><p>✅ <b>environ 195&nbsp;000 bâtiments</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 78 % veut dire 78 sur 100&nbsp;: 250&nbsp;000 × 0,78 = 195&nbsp;000. Vérification rapide&nbsp;: 80 % feraient 200&nbsp;000, on est juste en dessous.</p></li>
+<li><p>Que vaut le ratio de 313 tonnes de débris par bâtiment touché&nbsp;?</p><p>✅ <b>calculable et fragile&nbsp;: les bâtiments n'ont ni la même taille ni le même niveau de dommage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On peut toujours diviser la masse par le nombre de bâtiments. Mais une maison et un immeuble comptent chacun pour un&nbsp;: la moyenne ne ressemble à aucun des deux.</p></li>
+<li><p>Que faut-il savoir en plus de ce ratio, pour juger du danger de ces débris&nbsp;?</p><p>✅ <b>la toxicité, l'amiante, les munitions non explosées, la contamination de l'eau</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le ratio donne un poids. Une tonne de béton et une tonne d'amiante pèsent pareil, mais seule la seconde rend malade quand on la respire.</p></li>
+<li><p>Remplacer débris, cultures perdues et eau contaminée par un seul chiffre carbone&nbsp;: serait-ce justifié&nbsp;?</p><p>✅ <b>injustifié&nbsp;: ces grandeurs n'ont ni la même unité ni la même nature, aucune formule ne les ramène l'une à l'autre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un champ détruit se compte en hectares, une eau polluée en quantité de polluant. Les fondre en CO₂ ferait disparaître ce qui compte&nbsp;: la faim, la soif, la santé.</p></li>
+</ul></section>
+<!-- questions-394 « a4_1 » : fin -->
       <figure class="fig">
         <img src="Images/corrige_ce_qui_ne_se_convertit_pas.svg" alt="Trois zones : ce qui se convertit grâce à une unité commune, ce qui ne se convertit pas faute d'unité et de nature communes, et ce qui ne se compare jamais — la valeur des vies, la gravité des souffrances, la légitimité des victimes.">
         <figcaption>Ce qui se convertit, ce qui ne se convertit pas, et ce qui ne se compare jamais.</figcaption>
@@ -3864,6 +3965,15 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p id="fb5" class="feedback" role="status"></p>
 
     <details class="correction"><summary>✅ Correction — deux sens, deux argumentaires</summary>
+<!-- questions-394 « a5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quand un argumentaire court est-il solide&nbsp;?</p><p>✅ <b>chaque affirmation s'appuie sur un fait vérifiable, et il dit ce qu'il laisse de côté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le lecteur peut aller vérifier chaque fait. Et une limite dite d'avance inspire confiance&nbsp;: tu ne caches rien.</p></li>
+<li><p>«&nbsp;Le drone réduit l'exposition des pompiers&nbsp;»&nbsp;: de quelle incidence s'agit-il&nbsp;?</p><p>✅ <b>de l'objet technique sur la société&nbsp;: c'est l'objet qui change quelque chose pour des gens</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Cherche qui agit&nbsp;: le drone. Cherche qui en profite&nbsp;: les pompiers. L'objet change la vie de personnes.</p></li>
+<li><p>«&nbsp;La réglementation de l'espace aérien limite le vol des drones&nbsp;»&nbsp;: de quelle incidence s'agit-il&nbsp;?</p><p>✅ <b>de la société sur l'objet technique&nbsp;: une règle collective contraint sa conception et son usage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Cette fois, c'est la règle qui agit, et le drone qui subit&nbsp;: il doit voler plus bas, ou pas du tout. Le sens est inversé.</p></li>
+<li><p>Que ferait un système qui déciderait seul d'envoyer les secours&nbsp;?</p><p>✅ <b>poserait un problème de responsabilité&nbsp;: engager des moyens et des vies reste une décision humaine</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une fausse alerte envoie des pompiers pour rien, une alerte manquée met des vies en danger. Quelqu'un doit pouvoir en répondre, et une machine ne le peut pas.</p></li>
+</ul></section>
+<!-- questions-394 « a5_1 » : fin -->
       <p><b>L'objet sur la société (C1.3).</b><br>Un drone thermique et un réseau de capteurs réduisent
       l'exposition des pompiers, puisqu'une zone dangereuse est reconnue avant qu'on y entre. <br>Ils
       réduisent aussi le délai entre le départ de feu et l'alerte — et l'on a vu en séance 3 l'ordre

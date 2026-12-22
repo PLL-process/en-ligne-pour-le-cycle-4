@@ -2451,7 +2451,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_4e_C7.8.html">📖 Lexique</a></nav>
@@ -2630,14 +2673,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Dans un réseau local, que fait le <b>commutateur</b> ?</b>
     <br>✅ <b>redistribue chaque message vers le bon appareil</b>
+    <br>Pourquoi&nbsp;: Il sait quel appareil est branché sur chaque prise. Il lit l'adresse du message et l'envoie sur la bonne prise seulement.
     <br>✘ «&nbsp;alimente en électricité les ordinateurs reliés&nbsp;»&nbsp;: Le commutateur ne fournit pas d'énergie aux ordinateurs : chacun a son alimentation. Lui s'occupe des messages.
     <br>✘ «&nbsp;affiche les messages qui circulent sur le réseau&nbsp;»&nbsp;: Le commutateur n'a pas d'écran pour lire les messages : il les fait passer, vers le bon appareil.</li>
     <li><b>Deux appareils d'un même réseau ont la même adresse IP. Que se passe-t-il ?</b>
     <br>✅ <b>le réseau ne sait plus à qui envoyer</b>
+    <br>Pourquoi&nbsp;: C'est comme deux maisons avec le même numéro dans la même rue&nbsp;: le facteur hésite, et le courrier se perd.
     <br>✘ «&nbsp;le réseau va plus vite, il a moins à gérer&nbsp;»&nbsp;: Une adresse sert à trouver un appareil. Si deux appareils ont la même, à qui le message doit-il aller ?
     <br>✘ «&nbsp;rien : ils se partagent la même adresse&nbsp;»&nbsp;: Une adresse ne se partage pas : c'est elle qui permet de trouver UN appareil. Deux appareils, une adresse : le message se perd.</li>
     <li><b>Le capteur de la cour écrit 26,4. Que faut-il pour que ce nombre devienne une information ?</b>
     <br>✅ <b>dire ce qu'il mesure et à quoi on le compare</b>
+    <br>Pourquoi&nbsp;: 26,4 quoi&nbsp;? Des degrés, des centimètres&nbsp;? Et est-ce trop&nbsp;? L'unité et le seuil répondent aux deux questions.
     <br>✘ «&nbsp;rien : un nombre est déjà une information&nbsp;»&nbsp;: 26,4 seul ne dit rien : des degrés ? un taux d'humidité ? trop, ou pas assez ? Il manque ce qu'il mesure, et à quoi le comparer.
     <br>✘ «&nbsp;l'afficher en plus gros sur l'écran du jardin&nbsp;»&nbsp;: Plus gros, le nombre reste muet : on ne sait toujours pas ce qu'il mesure, ni s'il est trop haut ou trop bas.</li>
   </ol>
@@ -2788,7 +2834,15 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Coche d'abord quelques champs dans le banc et regarde ce que le récepteur peut en faire — l'essai d'abord.</p>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Le message ne contient que {"h":38}. Que fait le récepteur&nbsp;?</p><p>✅ <b>affiche un nombre, et ne sait rien en faire d'autre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 38 quoi&nbsp;? De qui&nbsp;? De quand&nbsp;? Le message n'en dit rien&nbsp;: le récepteur peut seulement recopier le nombre.</p></li>
+<li><p>2. Sans l'identifiant de l'objet, quel est le problème&nbsp;?</p><p>✅ <b>plusieurs objets envoient sur le même réseau, et on ne sait plus qui parle</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme une carte postale sans signature. On lit la nouvelle, mais on ne sait pas de qui elle vient.</p></li>
+<li><p>3. Sans l'unité, que devient la valeur 38&nbsp;?</p><p>✅ <b>ne veut rien dire&nbsp;: 38 %, 38 °C ou 38 mL&nbsp;?</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 38 % d'humidité, la terre va bien. 38 °C, les plantes souffrent. Le même nombre, deux situations opposées.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>1 — il affiche un nombre.</b> C'est tout ce qu'il peut faire, et c'est très peu :
       il ne peut ni le ranger, ni le comparer, ni savoir s'il est récent.</p>
@@ -2870,7 +2924,16 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Compose d'abord, dans le banc, un message qui coche les cinq champs utiles et aucun des deux champs de trop.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Pourquoi faut-il l'heure de la mesure, alors que le récepteur sait bien quand il l'a reçue&nbsp;?</p><p>✅ <b>parce qu'une mesure gardée en file arrive plus tard qu'elle n'a été prise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si le réseau est coupé une heure, la mesure attend, puis part. Reçue à 11 h, elle a été prise à 10 h&nbsp;: sans son heure, on se trompe.</p></li>
+<li><p>2. Pourquoi l'identifiant devient-il indispensable l'an prochain&nbsp;?</p><p>✅ <b>parce qu'il y aura trois jardins qui enverront la même sorte de message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois jardins enverront «&nbsp;38 %&nbsp;». Pour savoir lequel arroser, il faut un nom dans chaque message.</p></li>
+<li><p>3. Les 127 variables internes de la carte&nbsp;: pourquoi ne pas tout envoyer, au cas où&nbsp;?</p><p>✅ <b>ça coûte de l'énergie et de la place, et personne n'en a l'usage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque envoi vide un peu la batterie. On n'envoie que ce que quelqu'un va lire.</p></li>
+<li><p>4. Et le prénom de l'élève qui a programmé la carte&nbsp;?</p><p>✅ <b>c'est une donnée personnelle&nbsp;: elle n'a rien à faire dans une mesure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un prénom désigne une personne, et il ne dit rien de l'humidité. Ce qui ne sert pas ne se collecte pas.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <p>Le message attendu tient en cinq champs :</p>
       <div class="codebox">{"id":"jardin-cour","h":38,"u":"%","t":"14:07","pompe":false}</div>
@@ -2962,7 +3025,15 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Si le serveur demande, que se passe-t-il la nuit, quand personne n'ouvre la page&nbsp;?</p><p>✅ <b>aucune mesure n'est enregistrée&nbsp;: l'historique a un trou</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne demande, donc personne ne répond. Entre minuit et 7 h, la courbe est vide.</p></li>
+<li><p>2. Si l'objet pousse toutes les cinq minutes, que se passe-t-il quand l'humidité ne bouge pas de la journée&nbsp;?</p><p>✅ <b>on envoie 288 fois la même valeur, pour rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une heure contient 12 fois cinq minutes&nbsp;: 12 × 24 = 288 messages. S'ils disent tous 40 %, un seul suffisait.</p></li>
+<li><p>3. Le gestionnaire veut un historique complet et peu de messages. Quelle est donc la bonne règle&nbsp;?</p><p>✅ <b>envoyer si la valeur a changé, et au moins une fois par heure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand rien ne bouge, on se tait&nbsp;: peu de messages. Et une fois par heure, l'objet dit «&nbsp;je suis toujours là&nbsp;»&nbsp;: pas de trou.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <p><b>1 — un trou dans l'historique.</b> Un système où le récepteur commande ne mesure que
       lorsqu'on le regarde. C'est parfois exactement ce qu'on veut — et ici, non : le
@@ -3023,7 +3094,15 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Coupe le lien au banc, envoie quelques mesures, essaie les trois comportements, puis rétablis — c'est l'essai qui répond.</p>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Avec «&nbsp;perd la mesure&nbsp;», que reste-t-il de la coupure&nbsp;?</p><p>✅ <b>rien&nbsp;: les mesures de la coupure n'existent plus nulle part</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une mesure non envoyée et non gardée disparaît. On ne pourra jamais savoir ce qu'il s'est passé.</p></li>
+<li><p>2. Avec «&nbsp;garde en file&nbsp;», que se passe-t-il au rétablissement&nbsp;?</p><p>✅ <b>toutes les mesures en attente partent d'un coup, avec leur heure d'origine</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La file garde les mesures dans l'ordre, chacune avec son heure. Au retour du réseau, elle se vide&nbsp;: l'historique est complet.</p></li>
+<li><p>3. Et «&nbsp;cesse d'arroser&nbsp;»&nbsp;?</p><p>✅ <b>c'est un défaut grave&nbsp;: le réseau n'a rien à voir avec l'arrosage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte a tout ce qu'il faut&nbsp;: le capteur et la pompe. Le réseau sert à informer, pas à arroser. Les plantes n'ont pas à souffrir d'une panne de wifi.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>1 — il ne reste rien.</b> Une coupure d'une heure fait un trou d'une heure. Pour une
       humidité de terre, c'est peut-être acceptable ; pour une alarme, non. <b>C'est au concepteur

@@ -2392,7 +2392,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 
 <nav id="navharm"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_5e_C8.1.html">📖 Lexique</a></nav>
@@ -2577,14 +2620,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Pour savoir lequel de deux bois est le plus solide, comment les essaie-t-on ?</b>
     <br>✅ <b>avec des morceaux identiques, de la même façon</b>
+    <br>Pourquoi&nbsp;: Un gros morceau tient mieux qu'un petit, quel que soit le bois. En gardant tout pareil, seule la matière fait la différence.
     <br>✘ «&nbsp;en tapant dessus jusqu'à ce que l'un casse&nbsp;»&nbsp;: Taper au hasard, ce n'est jamais la même force deux fois. Pour comparer, on essaie de la même façon.
     <br>✘ «&nbsp;avec les morceaux qu'on trouve dans l'atelier&nbsp;»&nbsp;: Un morceau plus épais ou plus long résisterait mieux, quel que soit le bois. Les morceaux doivent être identiques.</li>
     <li><b>Qu'est-ce que la <b>charge de rupture</b> d'un crochet ?</b>
     <br>✅ <b>la charge à partir de laquelle il casse</b>
+    <br>Pourquoi&nbsp;: «&nbsp;Rupture&nbsp;» veut dire cassure. En dessous, le crochet tient&nbsp;; à partir de cette charge, il cède.
     <br>✘ «&nbsp;son propre poids, sans rien accrocher&nbsp;»&nbsp;: Le poids du crochet ne dit pas jusqu'où il tient. Cherche le moment où il cède.
     <br>✘ «&nbsp;la charge qu'il porte d'habitude&nbsp;»&nbsp;: Ce qu'il porte d'habitude ne dit pas jusqu'où il peut aller. Cherche la charge où il casse.</li>
     <li><b>Pourquoi fait-on tenir à une patère bien plus que le sac qu'elle portera ?</b>
     <br>✅ <b>on ne connaît ni la vraie charge ni la vraie pièce</b>
+    <br>Pourquoi&nbsp;: Quelqu'un peut tirer dessus ou accrocher deux sacs, et une pièce peut avoir un défaut caché. La marge couvre ce qu'on ignore.
     <br>✘ «&nbsp;le sac pèsera toujours exactement la même chose&nbsp;»&nbsp;: Justement, non : un sac plus chargé, un élève qui tire dessus. On ne connaît pas la vraie charge.
     <br>✘ «&nbsp;une patère plus solide est aussi plus jolie&nbsp;»&nbsp;: La solidité n'a rien à voir avec l'aspect. On prend une marge parce qu'on ne connaît pas exactement la charge.</li>
   </ol>
@@ -2783,7 +2829,15 @@ body.ms details.epingle{display:none!important}
       module de la forme. <br>Cherche où le <i>nom du matériau</i> apparaît dans cette formule.</p>
       <p>Il n'y apparaît pas. Ce qui change d'un matériau à l'autre, c'est la <b>limite</b> à
       laquelle on compare — pas la contrainte elle-même.</p></details>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Quelle contrainte le simulateur affiche-t-il pour l'aluminium sous 12 kg&nbsp;?</p><p>✅ <b>11,8 MPa (mégapascals)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il suffit de lire la ligne «&nbsp;contrainte&nbsp;», avec sa virgule. Elle dit combien la matière est sollicitée à l'intérieur.</p></li>
+<li><p>2. En passant à l'acier doux, que fait la contrainte affichée&nbsp;?</p><p>✅ <b>ne change pas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit la même ligne avant et après&nbsp;: le nombre est le même. Seul le matériau a changé.</p></li>
+<li><p>3. Pourquoi&nbsp;?</p><p>✅ <b>la contrainte ne dépend que de la charge et de la forme du bras</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le sac tire pareil, le bras a la même forme&nbsp;: la matière subit donc la même chose. Ce qui change, c'est ce qu'elle peut supporter.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
       <p>Le bras du crochet mesure 60 mm, sa section 25 × 12 mm,
       donc son module de flexion vaut 600 mm³. Sous 12 kg :</p>
       <p style="font-family:monospace">σ = 12 × 9.81 × 60 ÷ 600
@@ -2922,7 +2976,15 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <button class="btn" data-check="3">Vérifier l'activité 3</button>
     <p class="feedback" id="fb3"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. D'après le banc, le bois aurait-il été retenu&nbsp;?</p><p>✅ <b>oui, son coefficient sur la rupture vaut 3,4</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41 ÷ 12 = 3,4. Le bois porte plus de trois fois le sac avant de casser&nbsp;: le banc l'accepte.</p></li>
+<li><p>2. Pourquoi les deux instruments ne concluent-ils pas pareil sur le bois&nbsp;?</p><p>✅ <b>ils ne mesurent pas la même chose&nbsp;: le banc mesure la rupture, la simulation la déformation permanente</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'un demande «&nbsp;quand est-ce que ça casse&nbsp;?&nbsp;», l'autre «&nbsp;quand est-ce que ça reste tordu&nbsp;?&nbsp;». Une pièce se tord souvent avant de casser.</p></li>
+<li><p>3. Au banc, le PVC (53 kg) a battu le PLA (51 kg). Que dit la simulation de ces deux-là&nbsp;?</p><p>✅ <b>leur limite élastique est la même (45 mégapascals)&nbsp;: le classement du banc ne prouve rien entre eux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 53 et 51 kg, c'est presque pareil. Et leur limite élastique est la même&nbsp;: l'écart du banc peut venir du hasard de l'essai.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
       <p>Les deux instruments sont justes. Ils répondent à deux questions différentes :</p>
       <ul>
         <li>le <b>banc</b> répond à « <i>quand est-ce que ça casse ?</i> » ;</li>
@@ -2990,7 +3052,14 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <button class="btn" data-check="4">Vérifier l'activité 4</button>
     <p class="feedback" id="fb4"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « a4q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Combien d'heures d'atelier demanderait-il pour les 40 patères&nbsp;?</p><p>✅ <b>30,0 h</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit sa ligne dans le tableau, à la colonne des heures&nbsp;: 30,0. Le 24, c'est son prix.</p></li>
+<li><p>4. Quelle réserve écris-tu dans l'avis&nbsp;?</p><p>✅ <b>le PVC devient cassant sous les UV&nbsp;: cette patère ne conviendrait pas en extérieur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le soleil abîme peu à peu ce plastique. Dans le hall, il est à l'abri. Dehors, il finirait par casser.</p></li>
+</ul></section>
+<!-- questions-394 « a4q2 » : fin --><div>
       <p>Le <b>PLA imprimé en 3D</b> est le moins cher (24 € pour les 40), et
       c'est justement lui qui est impossible : 30 heures d'impression pour
       8 heures disponibles. <br>Un prix qui ne tient pas dans le temps disponible n'est
@@ -3031,7 +3100,13 @@ body.ms details.epingle{display:none!important}
 </fieldset>
     <button class="btn" data-check="5">Vérifier le réinvestissement</button>
     <p class="feedback" id="fb5"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « a5q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Sans calculer, que sera la contrainte dans le bras&nbsp;?</p><p>✅ <b>beaucoup plus grande&nbsp;: le bras est plus long ET la charge plus lourde</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tu portes un sac plus lourd, et le bras tendu&nbsp;: deux raisons d'avoir plus mal. La pièce subit les deux à la fois.</p></li>
+</ul></section>
+<!-- questions-394 « a5q1 » : fin --><div>
       <p>σ = charge × g × longueur ÷ module. <br>La charge passe de 12 à 25 kg
       (elle double environ) et le bras de 60 à 200 mm (il triple environ) : la contrainte
       est multipliée par plus de six, à section égale. <br>C'est pour cela qu'une étagère se fixe

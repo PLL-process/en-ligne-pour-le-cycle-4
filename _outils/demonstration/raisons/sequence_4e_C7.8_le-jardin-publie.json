@@ -1,0 +1,83 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C7-imaginer-concevoir-et-realiser-une-ou-des/4e/4e_C7.8/sequence_4e_C7.8_le-jardin-publie.html",
+ "questions": [
+  {
+   "id": "a0q1",
+   "question": "1. Le message ne contient que {\"h\":38}. Que fait le récepteur ?",
+   "reponse": "affiche un nombre, et ne sait rien en faire d'autre",
+   "pourquoi": "38 quoi ? De qui ? De quand ? Le message n'en dit rien : le récepteur peut seulement recopier le nombre."
+  },
+  {
+   "id": "a0q2",
+   "question": "2. Sans l'identifiant de l'objet, quel est le problème ?",
+   "reponse": "plusieurs objets envoient sur le même réseau, et on ne sait plus qui parle",
+   "pourquoi": "C'est comme une carte postale sans signature. On lit la nouvelle, mais on ne sait pas de qui elle vient."
+  },
+  {
+   "id": "a0q3",
+   "question": "3. Sans l'unité, que devient la valeur 38 ?",
+   "reponse": "ne veut rien dire : 38 %, 38 °C ou 38 mL ?",
+   "pourquoi": "38 % d'humidité, la terre va bien. 38 °C, les plantes souffrent. Le même nombre, deux situations opposées."
+  },
+  {
+   "id": "a1q1",
+   "question": "1. Pourquoi faut-il l'heure de la mesure, alors que le récepteur sait bien quand il l'a reçue ?",
+   "reponse": "parce qu'une mesure gardée en file arrive plus tard qu'elle n'a été prise",
+   "pourquoi": "Si le réseau est coupé une heure, la mesure attend, puis part. Reçue à 11 h, elle a été prise à 10 h : sans son heure, on se trompe."
+  },
+  {
+   "id": "a1q2",
+   "question": "2. Pourquoi l'identifiant devient-il indispensable l'an prochain ?",
+   "reponse": "parce qu'il y aura trois jardins qui enverront la même sorte de message",
+   "pourquoi": "Trois jardins enverront « 38 % ». Pour savoir lequel arroser, il faut un nom dans chaque message."
+  },
+  {
+   "id": "a1q3",
+   "question": "3. Les 127 variables internes de la carte : pourquoi ne pas tout envoyer, au cas où ?",
+   "reponse": "ça coûte de l'énergie et de la place, et personne n'en a l'usage",
+   "pourquoi": "Chaque envoi vide un peu la batterie. On n'envoie que ce que quelqu'un va lire."
+  },
+  {
+   "id": "a1q4",
+   "question": "4. Et le prénom de l'élève qui a programmé la carte ?",
+   "reponse": "c'est une donnée personnelle : elle n'a rien à faire dans une mesure",
+   "pourquoi": "Un prénom désigne une personne, et il ne dit rien de l'humidité. Ce qui ne sert pas ne se collecte pas."
+  },
+  {
+   "id": "a2q1",
+   "question": "1. Si le serveur demande, que se passe-t-il la nuit, quand personne n'ouvre la page ?",
+   "reponse": "aucune mesure n'est enregistrée : l'historique a un trou",
+   "pourquoi": "Personne ne demande, donc personne ne répond. Entre minuit et 7 h, la courbe est vide."
+  },
+  {
+   "id": "a2q2",
+   "question": "2. Si l'objet pousse toutes les cinq minutes, que se passe-t-il quand l'humidité ne bouge pas de la journée ?",
+   "reponse": "on envoie 288 fois la même valeur, pour rien",
+   "pourquoi": "Une heure contient 12 fois cinq minutes : 12 × 24 = 288 messages. S'ils disent tous 40 %, un seul suffisait."
+  },
+  {
+   "id": "a2q3",
+   "question": "3. Le gestionnaire veut un historique complet et peu de messages. Quelle est donc la bonne règle ?",
+   "reponse": "envoyer si la valeur a changé, et au moins une fois par heure",
+   "pourquoi": "Quand rien ne bouge, on se tait : peu de messages. Et une fois par heure, l'objet dit « je suis toujours là » : pas de trou."
+  },
+  {
+   "id": "a3q1",
+   "question": "1. Avec « perd la mesure », que reste-t-il de la coupure ?",
+   "reponse": "rien : les mesures de la coupure n'existent plus nulle part",
+   "pourquoi": "Une mesure non envoyée et non gardée disparaît. On ne pourra jamais savoir ce qu'il s'est passé."
+  },
+  {
+   "id": "a3q2",
+   "question": "2. Avec « garde en file », que se passe-t-il au rétablissement ?",
+   "reponse": "toutes les mesures en attente partent d'un coup, avec leur heure d'origine",
+   "pourquoi": "La file garde les mesures dans l'ordre, chacune avec son heure. Au retour du réseau, elle se vide : l'historique est complet."
+  },
+  {
+   "id": "a3q3",
+   "question": "3. Et « cesse d'arroser » ?",
+   "reponse": "c'est un défaut grave : le réseau n'a rien à voir avec l'arrosage",
+   "pourquoi": "La carte a tout ce qu'il faut : le capteur et la pompe. Le réseau sert à informer, pas à arroser. Les plantes n'ont pas à souffrir d'une panne de wifi."
+  }
+ ]
+}

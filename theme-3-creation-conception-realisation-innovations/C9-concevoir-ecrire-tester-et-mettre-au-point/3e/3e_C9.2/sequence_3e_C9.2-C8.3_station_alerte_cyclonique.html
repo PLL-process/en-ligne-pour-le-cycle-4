@@ -3103,6 +3103,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3979,6 +4022,13 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Comportement = « QUE fait la station ? » ; performance = « à quelle VITESSE, avec quelle précision ? ». <br>Pour b) : cet organe capte-t-il, décide-t-il, diffuse-t-il, ou fournit-il seulement de l'énergie ?</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le bouton est du côté « Acquérir » : il fait ENTRER une information (l'appui) exactement comme l'anémomètre fait entrer le vent. <br>La différence est la SOURCE : l'anémomètre capte le monde physique, le bouton capte une décision humaine. <br>Le LCD, les voyants et le buzzer font SORTIR l'information : « Communiquer ».</p></details>
     <details class="correction"><summary>✅ Correction complète (à ouvrir après vérification)</summary>
+<!-- questions-394 « a1_e1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_e1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Réagir en moins d'une seconde&nbsp;»&nbsp;: de quel type d'exigence s'agit-il&nbsp;?</p><p>✅ <b>performance (à quelle vitesse / avec quelle qualité)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;En moins d'une seconde&nbsp;» donne une durée. On la vérifie avec un chronomètre&nbsp;: c'est une performance.</p></li>
+<li><p>«&nbsp;L'agent peut acquitter l'alarme d'un appui&nbsp;»&nbsp;: de quel type d'exigence s'agit-il&nbsp;?</p><p>✅ <b>comportement (ce que fait la station)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La phrase dit ce qui se passe quand quelqu'un appuie. C'est une action de la station&nbsp;: un comportement.</p></li>
+</ul></section>
+<!-- questions-394 « a1_e1 » : fin -->
       <p><b>a)</b> « moins d'une seconde » → <b>performance</b>. <br>« acquitter d'un appui » → <b>comportement</b>. <br>63, 118 et 178 km/h → <b>le cahier des charges de la mairie</b>. <br>Ni le hasard, ni un choix fait pour l'exercice&nbsp;: ce sont les seuils d'une échelle réelle des cyclones. <br>En séance 8, la recette vérifiera CES valeurs-là.</p>
       <p><b>b)</b><br>potentiomètre&nbsp;: Acquérir&nbsp;;<br>bouton&nbsp;: <b>Acquérir</b>&nbsp;;<br>microcontrôleur&nbsp;: Traiter&nbsp;;<br>LCD&nbsp;: Communiquer&nbsp;;<br>les 4 voyants + buzzer&nbsp;: Communiquer&nbsp;;<br>USB&nbsp;: Alimenter.</p>
       <p><b>c) Justification attendue :</b> le bouton fait entrer l'information « l'agent a pris connaissance de l'alarme », produite par un <b>humain</b>. <br>L'anémomètre capte une grandeur <b>physique</b> (le vent) sans intervention humaine ; le bouton capte une <b>décision humaine</b>. <br>Ce dialogue — la machine alerte, l'humain répond, la machine en tient compte — est l'<b>interaction humain-machine</b> exigée par le programme (3e_C9.2).</p>
@@ -4189,6 +4239,20 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>130 ≥ 178 ? NON → on descend au losange suivant. <br>130 ≥ 118 ? OUI → ouragan. <br>Maintenant imagine 200 km/h avec les losanges INVERSÉS (63 testé d'abord) : 200 ≥ 63 ? OUI → « tempête tropicale »… et les tests 118 et 178 ne sont jamais atteints. <br>Voilà pourquoi l'ordre compte.</p>
       <p><b>Pour c) :</b> le symbole « ≥ » se lit « supérieur <b>ou égal</b> » — la valeur du seuil est donc DEDANS. Un rectangle a des angles droits : c'est ce que la carte fait en elle-même (calculer, attendre). Un parallélogramme a deux côtés penchés : c'est ce qui entre ou ce qui sort (lire A1, allumer, afficher). <br>Une forme <b>en pointillés</b> n'est jamais un symbole d'algorigramme : c'est une note posée à côté du dessin, comme une bulle dans une BD. Et pour compter les chemins : chaque OUI qui sort d'un losange ouvre un chemin, le dernier NON en ouvre un aussi.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a2_q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi teste-t-on 178 AVANT 118, et 118 avant 63&nbsp;?</p><p>✅ <b>parce qu'un vent à 200 km/h doit finir en «&nbsp;ouragan majeur&nbsp;», pas en «&nbsp;ouragan&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 200 dépasse aussi 118 et 63. Le premier test vrai gagne&nbsp;: il faut donc commencer par le plus grand.</p></li>
+<li><p>Que représente la flèche qui remonte vers «&nbsp;Lire l’entrée A1&nbsp;»&nbsp;?</p><p>✅ <b>la boucle&nbsp;: la station recommence sans fin</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent change sans arrêt. La flèche ramène à la mesure, et tout recommence.</p></li>
+<li><p>Dans un algorigramme, que représente le losange&nbsp;?</p><p>✅ <b>une décision, avec deux sorties OUI / NON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il contient une question. Deux flèches en partent, une par réponse.</p></li>
+<li><p>Le vent souffle à 178 km/h PILE. Où l'algorigramme t'emmène-t-il&nbsp;?</p><p>✅ <b>ouragan majeur&nbsp;: «&nbsp;≥ 178&nbsp;» veut dire 178 COMPRIS</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 178 ≥ 178&nbsp;? Vrai&nbsp;: le signe ≥ veut dire «&nbsp;plus grand ou égal&nbsp;».</p></li>
+<li><p>Combien cet algorigramme compte-t-il de rectangles de traitement&nbsp;?</p><p>✅ <b>1&nbsp;: la conversion de la mesure en km/h</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un rectangle, c'est la carte qui travaille seule. Ici, elle calcule une fois&nbsp;: elle transforme la mesure en km/h. Le reste entre, sort ou décide.</p></li>
+<li><p>La bulle violette en pointillés «&nbsp;Commentaire&nbsp;», reliée à la boucle&nbsp;: qu’est-ce que c’est&nbsp;?</p><p>✅ <b>un commentaire de lecture&nbsp;: il explique le dessin sans faire partie de l'algorigramme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aucune flèche n'y passe&nbsp;: la station ne la lit jamais. Elle est là pour toi.</p></li>
+<li><p>On efface la flèche qui remonte. Que devient la station&nbsp;?</p><p>✅ <b>elle mesure le vent UNE SEULE FOIS, affiche un niveau, puis ne bouge plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Après l'affichage, plus rien n'indique où aller. Le programme s'arrête, et le niveau reste figé même si le vent monte.</p></li>
+<li><p>Combien de chemins différents peut suivre une mesure, entre la lecture du vent et le retour de boucle&nbsp;?</p><p>✅ <b>4 — un par niveau&nbsp;: ouragan majeur, ouragan, tempête tropicale, veille</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois questions, et chacune peut faire sortir du chemin&nbsp;: cela fait trois sorties OUI, plus celle où tout est NON. 3 + 1 = 4.</p></li>
+<li><p>Que ne dit PAS un algorigramme&nbsp;?</p><p>✅ <b>dans quel langage on programmera&nbsp;: blocs, C++, Python… le raisonnement, lui, reste le même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le dessin dit quoi faire et dans quel ordre. On peut ensuite l'écrire dans n'importe quelle langue de programmation.</p></li>
+</ul></section>
+<!-- questions-394 « a2_q2 » : fin -->
       <p><b>a)</b> SI vitesse ≥ <b>178</b> → ouragan majeur ; <br>SINON SI vitesse ≥ <b>118</b> → ouragan ; <br>SINON SI vitesse ≥ <b>63</b> → tempête tropicale ; <br>SINON → <b>veille</b>.</p>
       <p><b>b)</b> 130 km/h → losange 178 : NON → losange 118 : OUI → <b>ouragan</b>. <br>On teste 178 d'abord car <b>un vent à 200 km/h doit finir en ouragan majeur</b>.<br>Si on testait 63 d'abord, 200 ≥ 63 serait vrai et le programme s'arrêterait à « tempête tropicale » — un bug dangereux, et deux fois ici, puisqu'il y a trois seuils. <br>La flèche qui remonte est <b>la boucle</b> : une station de surveillance ne s'arrête jamais. <br>Le losange est <b>une décision à deux sorties OUI/NON</b>.</p>
       <p><b>c) Lecture fine — les six réponses.</b></p>
@@ -5075,6 +5139,16 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Palier 1 : 512 est à peu près la <b>moitié</b> de 1023, et l'échelle va de 0 à 250 km/h. <br>Pour la deuxième question, situe le résultat parmi les trois seuils. <br>Palier 2 : rejoue le scénario de l'activité 2 avec 200 km/h ; et relis ce que « ≥ » veut dire exactement. <br>Palier 3 : 130 est entre 118 et 178 — et pense à l'état de <b>toutes</b> les sorties, pas d'une seule.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p><b>Palier 1</b> : 512 × 250 ÷ 1023 ≈ <b>125 km/h</b> (accepté : 123 à 127) — et 125 est au-dessus de 118 sans atteindre 178, donc <b>ouragan</b>.</p><p><b>Palier 2</b> : 200 ≥ 63 est vrai → son programme s'arrête à « tempête tropicale » sans jamais tester les deux seuils supérieurs : le bug coûte <b>deux</b> niveaux. <br>Et « &gt; 178 » exclut 178 lui-même : à 178 pile, son programme dit « ouragan » alors que le cahier des charges dit « ouragan majeur ».</p><p><b>Palier 3</b> : entre 118 et 178 → orange SEUL, les trois autres voyants éteints, buzzer muet ; deux voyants allumés en même temps = un mode qui a oublié d'éteindre les autres.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a3_p1b » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_p1b" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À cette vitesse, dans quel niveau la station se trouve-t-elle&nbsp;?</p><p>✅ <b>ouragan&nbsp;: ta vitesse dépasse 118, sans atteindre 178</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare dans l'ordre&nbsp;: ≥ 178&nbsp;? Non. ≥ 118&nbsp;? Oui. On s'arrête là&nbsp;: ouragan.</p></li>
+<li><p>Ton camarade a mis le test «&nbsp;≥ seuilJaune&nbsp;» EN PREMIER. À 200 km/h, qu'annonce son programme&nbsp;?</p><p>✅ <b>tempête tropicale — c'est le bug, et il coûte DEUX niveaux&nbsp;!</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 200 ≥ 63&nbsp;? Vrai, dès la première question. Le programme s'arrête là et ne regarde jamais les seuils plus hauts.</p></li>
+<li><p>Une camarade a utilisé «&nbsp;&gt; seuilRouge&nbsp;» au lieu de «&nbsp;≥&nbsp;». Sur quelle valeur exactement son programme se trompe-t-il&nbsp;?</p><p>✅ <b>sur 178 pile, et sur elle seule&nbsp;: elle affiche «&nbsp;ouragan&nbsp;» au lieu d'«&nbsp;ouragan majeur&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 177&nbsp;: non dans les deux cas. 179&nbsp;: oui dans les deux cas. Seul 178 les sépare&nbsp;: 178 &gt; 178 est faux, 178 ≥ 178 est vrai.</p></li>
+<li><p>Le vent souffle à 130 km/h. Quel est l'état correct de la station&nbsp;?</p><p>✅ <b>orange seul allumé et pulsant, les trois autres voyants éteints, buzzer muet, écran «&nbsp;OURAGAN&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 130 ≥ 178&nbsp;? Non. 130 ≥ 118&nbsp;? Oui&nbsp;: ouragan. Le cahier des charges donne à ce niveau l'orange, sans le buzzer.</p></li>
+<li><p>En simulant, tu vois l'orange ET le rouge allumés en même temps. Quelle est la cause la plus probable&nbsp;?</p><p>✅ <b>un sous-programme allume sa sortie sans éteindre les autres</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une sortie allumée le reste tant qu'on ne l'éteint pas. L'orange du niveau d'avant n'a jamais reçu l'ordre de s'éteindre.</p></li>
+</ul></section>
+<!-- questions-394 « a3_p1b » : fin -->
       <p><b>P1 :</b> <code>vitesseVent</code> ≈ <b>125 km/h</b> (512 × 250 ÷ 1023). <br>La conversion est une <b>proportionnalité</b> : on transporte une mesure d'une échelle (0-1023, ce que sait lire la carte) vers une autre (0-250 km/h, ce que comprend l'humain). <br>Et 125 km/h, c'est déjà un <b>ouragan</b> : au-dessus de 118, en dessous de 178.</p>
       <p><b>P2 :</b> <b>tempête tropicale</b> — c'est le bug ! L'ordre des SI est un choix d'<b>algorithme</b>, pas de dessin : le seuil le plus haut se teste en premier. <br><b>Et le piège du « &gt; » :</b> il se trompe sur <b>178 pile, et sur 178 seulement</b>. <br>Un programme faux sur UNE valeur sur deux cent cinquante reste faux : c'est précisément pour attraper ces erreurs-là qu'on teste les <b>six frontières</b> (62/63, 117/118, 177/178) et pas seulement « une petite valeur, une moyenne, une grande ».</p>
       <p><b>P3 :</b> <b>orange seul</b>, vert, jaune et rouge éteints, buzzer muet — le buzzer attend l'alerte, et l'acquittement viendra en séance 5. <br>Si tu vois deux voyants ensemble, cherche le sous-programme qui <b>allume sans éteindre</b> : chaque mode doit imposer l'état des SEPT sorties, sinon la station garde l'affichage du niveau précédent.</p>
@@ -5192,6 +5266,13 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Refais les deux expériences au banc en regardant le chronogramme en même temps : chaque ligne du dessin correspond à ce que tu viens de voir. <br>Le voyant et le buzzer n'obéissent pas à la même règle — c'est voulu.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p><code>alarmeAcquittee</code> est un booléen : vrai = « l'agent a répondu ». <br>Le buzzer sonne seulement si (niveau = 3, ouragan majeur) ET (alarmeAcquittee = faux). <br>Et quand <code>niveauAlerte ≠ niveauPrecedent</code>, le programme remet alarmeAcquittee à faux : nouvel événement, nouvel avertissement sonore.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a4_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À t3, l'agent appuie sur le bouton. Que se passe-t-il&nbsp;?</p><p>✅ <b>le buzzer se tait, mais l'écran et le voyant restent en alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le bouton veut dire «&nbsp;j'ai entendu&nbsp;». Le bruit s'arrête, mais le vent est toujours là&nbsp;: l'alerte reste affichée.</p></li>
+<li><p>Pourquoi le voyant ne s'acquitte-t-il PAS&nbsp;?</p><p>✅ <b>le cahier des charges l'exige&nbsp;: l'information visuelle doit rester tant que dure l'alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quelqu'un qui arrive après l'appui n'a pas entendu le buzzer. Le voyant doit encore lui dire que le danger est là.</p></li>
+</ul></section>
+<!-- questions-394 « a4_q1 » : fin -->
       <p><b>Q1 :</b> le buzzer se tait, l'écran et le voyant restent en alerte — acquitter, c'est répondre, pas éteindre. <br><b>Q2 :</b> le changement de niveau est un <b>nouvel événement</b> : le programme efface l'acquittement pour re-prévenir. <br><b>Q3 :</b> le cahier des charges l'exige (« sans jamais éteindre l'affichage ni le signal lumineux ») : le son dérange, on peut le couper ; l'information doit rester. <br><b>Q4 :</b> <code>niveauPrecedent</code>.</p>
       <p><b>Explication attendue :</b> <code>alarmeAcquittee</code> retient que l'agent a pris connaissance de l'alarme ; tant qu'elle vaut vrai, le buzzer reste muet même en alerte. Elle repasse à faux quand le niveau CHANGE (<code>niveauAlerte ≠ niveauPrecedent</code>) : un nouvel événement mérite un nouvel avertissement.</p>
       <p><b>Méthode :</b> détecter un événement = comparer l'état actuel à l'état mémorisé du tour précédent. Ce motif (état + mémoire + comparaison) est partout : notifications de téléphone, détecteurs de fumée, alarmes de voiture.</p>
@@ -5338,6 +5419,16 @@ vent(km/h)=186  niveau=3</pre>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relie chaque extrait au palier qui l'a construit : extrait 2 = paliers 1 et 2. <br>Pour d) : la colonne « vent » monte normalement — quelle colonne se comporte mal, et quel morceau du programme la fabrique ?</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>La vitesse affichée (58 → 186) prouve que capteur + <abbr class="sigle" title="convertisseur analogique-numérique : il transforme une tension en nombre" tabindex="0">CAN</abbr> + conversion marchent. <br>Le niveau reste à 0 sur TOUTE la plage 63-117, là où il devrait valoir 1 : c'est la DÉCISION qui rate. <br>Et comme 131 donne bien niveau 2 et 186 niveau 3, les tests « ≥ 118 » et « ≥ 178 » existent et fonctionnent : le défaut est isolé sur le test « ≥ 63 » — faux, ou absent. <br><b>Trois lignes de trace ont suffi à innocenter tout le reste de la chaîne.</b></p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a5_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi les seuils sont-ils déclarés const (constantes)&nbsp;?</p><p>✅ <b>ils ne changent jamais pendant l'exécution&nbsp;: le programme interdit de les modifier par accident</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un seuil changé par erreur fausserait toute l'alerte. Avec const, le programme refuse la modification et prévient.</p></li>
+<li><p>La fonction map(…) fait, en une ligne, le travail de quel bloc du palier 1&nbsp;?</p><p>✅ <b>le calcul de conversion de l'échelle du capteur vers l'échelle lisible</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le capteur donne un nombre de 0 à 1&nbsp;023. map() fait la règle de trois pour obtenir des km/h.</p></li>
+<li><p>Que traduit exactement le else if&nbsp;?</p><p>✅ <b>le SINON SI de notre algorithme&nbsp;: testé seulement si le premier SI a répondu non</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si le premier test est vrai, on ne pose pas la question suivante. C'est exactement ce que dit «&nbsp;sinon, si&nbsp;».</p></li>
+<li><p>Quel est l'intérêt de ranger l'affichage dans le sous-programme afficherEtat()&nbsp;?</p><p>✅ <b>la boucle reste lisible, et l'affichage se teste et se corrige à UN seul endroit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le même affichage sert à tous les niveaux. S'il y a une faute, on la corrige une fois, et elle disparaît partout.</p></li>
+<li><p>À 71, 95 et 112 km/h, leur station affiche encore «&nbsp;niveau=0&nbsp;» — alors qu'elle devrait annoncer une tempête tropicale dès 63. Quelle est l'hypothèse de panne la PLUS probable&nbsp;?</p><p>✅ <b>leur seuil de tempête tropicale est mal réglé (par exemple 118 au lieu de 63) ou le SINON SI a disparu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 95 devrait dépasser 63. Si le programme dit 0, c'est qu'il compare à autre chose, ou qu'il ne pose plus la question.</p></li>
+</ul></section>
+<!-- questions-394 « a5_q1 » : fin -->
       <p><b>Q1 :</b> <code>const</code> = valeur que le programme s'interdit de modifier : les seuils viennent du cahier des charges, pas de l'exécution. <br><b>Q2 :</b> le calcul de conversion du palier 1 — <code>× 250 ÷ 1023</code> dans les blocs Vittascience, <code>map()</code> côté C++, « réétalonner » dans ArduBlock : trois écritures, une seule idée, la proportionnalité. <br><b>Q3 :</b> le SINON SI — testé seulement si le premier SI a dit non. <br><b>Q4 :</b> lisibilité + un seul endroit à tester et corriger : c'est la <b>structuration en sous-programmes</b> exigée en 3e. <br><b>Q5 :</b> <code>seuilJaune</code> mal réglé (par exemple 118 au lieu de 63) ou son SINON SI absent.</p>
       <p><b>Justification attendue :</b><br>la trace prouve que la vitesse monte correctement (58, 71, 95, 112, 131, puis 186)&nbsp;: capteur, CAN et conversion fonctionnent. <br>La panne apparaît entre la vitesse et le NIVEAU : c'est la décision. <br>Et puisque 131 déclenche le niveau 2 et 186 le niveau 3, les tests ≥ 118 et ≥ 178 marchent.<br>Le défaut est donc dans le test ≥ 63 — le plus probable étant que <code>seuilJaune</code> ait été réglé à 118 par recopie, ou que sa branche SINON SI ait été supprimée.</p>
       <p><b>La réparation, dans le code.</b> <br>Dans tes blocs, c'est la variable <code>seuilJaune</code>&nbsp;; dans le C++, la constante <code>SEUIL_JAUNE</code>. <br>Si le seuil a été recopié de travers&nbsp;:</p>
@@ -5466,6 +5557,16 @@ vent(km/h)=186  niveau=3</pre>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relis le courrier de la mairie exigence par exigence : chaque phrase du courrier doit avoir AU MOINS un essai dans ton protocole. <br>Les frontières sont les valeurs où le comportement DOIT changer.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Un protocole complet ici : <b>4</b> nominaux (ex. 40, 90, 150, 200) + <b>6</b> frontières (62 et 63 ; <br>117 et 118 ; <br>177 et 178) + 1 performance (chrono &lt; <br>1 s) + 2 interaction (acquitter ; <br>re-déclencher) = <b>13 essais</b>. <br>Compte les frontières : <b>trois seuils × deux essais chacun</b> (juste dessous, pile dessus). <br>« À partir de 178 » = 178 compris : c'est le cahier des charges qui tranche le ≥, pas le programmeur.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a6_v1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a6_v1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pour vérifier le comportement «&nbsp;veille&nbsp;», quelle est une bonne valeur nominale&nbsp;?</p><p>✅ <b>40 km/h (franchement dans la zone)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une valeur nominale est loin des bords. 40 est bien au milieu de la zone de 0 à 62&nbsp;: si elle échoue, ce n'est pas une question de limite.</p></li>
+<li><p>Autour du seuil de 118 km/h, que doit tester le protocole&nbsp;?</p><p>✅ <b>117 ET 118&nbsp;: juste sous la frontière, et pile dessus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 117 doit donner l'ancien niveau, 118 le nouveau. Si les deux sont justes, la frontière est exactement à sa place.</p></li>
+<li><p>À 178 km/h PILE, qu'impose le cahier des charges&nbsp;?</p><p>✅ <b>OURAGAN MAJEUR&nbsp;: «&nbsp;à partir de 178&nbsp;» veut dire 178 compris (≥)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;À partir de&nbsp;» comprend le nombre lui-même. «&nbsp;À partir de 18 ans&nbsp;»&nbsp;: à 18 ans, tu y as droit.</p></li>
+<li><p>Pour vérifier la PERFORMANCE, que doit faire l'essai&nbsp;?</p><p>✅ <b>chronométrer le délai entre le franchissement du seuil et le changement d'affichage, exigence&nbsp;: moins de 1 s</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'exigence parle d'un temps. On mesure donc un temps, du moment où le seuil est franchi à celui où l'écran change.</p></li>
+<li><p>Pour l'acquittement, pourquoi faut-il DEUX essais&nbsp;?</p><p>✅ <b>il faut prouver que le son se coupe À l'appui ET qu'il repart à l'événement suivant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le premier essai montre qu'on peut couper le son. Le second montre qu'on ne l'a pas coupé pour toujours.</p></li>
+</ul></section>
+<!-- questions-394 « a6_v1 » : fin -->
       <p><b>a)</b><br>40 km/h (nominal franc)&nbsp;;<br>117 ET 118&nbsp;;<br>OURAGAN MAJEUR à 178 pile (« à partir de » = compris, d'où le ≥ du programme)&nbsp;;<br>chronométrer le délai entre le seuil et l'affichage (exigence &lt; 1 s)&nbsp;;<br>deux essais d'acquittement (couper À l'appui, repartir à l'événement suivant).</p>
       <p><b>b) Protocole attendu (exemple) :</b> essais 1-4 nominaux : 40 → veille (écran vert, vert fixe, tout le reste éteint) ; <br>90 → tempête tropicale (jaune qui pulse, buzzer muet) ; <br>150 → ouragan (orange qui pulse, buzzer muet) ; <br>200 → ouragan majeur (rouge qui pulse + buzzer). <br>Essais 5-10 frontières : 62 → veille et 63 → tempête ; <br>117 → tempête et 118 → ouragan ; <br>177 → ouragan et 178 → ouragan majeur.</p><p>Essai 11 performance : franchissement de 178, chrono &lt; <br>1 s. Essais 12-13 interaction : appui sur le bouton pendant l'alarme → le son se coupe, l'écran et le voyant restent ; <br>redescente puis remontée au-dessus de 178 → le buzzer repart. <b>Règle de décision :</b> recette prononcée si 13/13 réussis ; <br>un seul échec = réserve, correction, puis on REJOUE TOUT le protocole (non-régression).</p>
       <p><b>Méthode :</b> chaque exigence du cahier des charges → au moins un essai ; <br>chaque seuil → deux essais (dessous / dessus), donc trois seuils font six essais ; <br>chaque exigence chiffrée → une mesure, pas une impression.</p>

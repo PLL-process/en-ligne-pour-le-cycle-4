@@ -3010,6 +3010,10 @@ body.ms details.epingle{display:none!important}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
 .dm-fig{margin:8px 0 2px;max-width:100%}
 .dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
 .dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
@@ -3266,14 +3270,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Dans un réseau qui utilise le masque 255.255.255.0, que peut-on dire des machines 192.168.20.12 et 192.168.20.40 ?</b>
     <br>✅ <b>sont dans la même « rue » : seule la fin change</b>
+    <br>Pourquoi&nbsp;: 255.255.255 couvre les trois premiers nombres. Des deux côtés, on lit 192.168.20&nbsp;: c'est la même rue. 12 et 40 sont deux maisons.
     <br>✘ «&nbsp;sont sur deux réseaux, car leur fin diffère&nbsp;»&nbsp;: Avec ce masque, seule la dernière partie de l'adresse désigne la machine. Les trois premières parties sont la « rue » : compare-les.
     <br>✘ «&nbsp;ont la même adresse, car le début est le même&nbsp;»&nbsp;: Deux machines n'ont jamais la même adresse dans un réseau : la fin les distingue.</li>
     <li><b>Pourquoi donne-t-on une adresse IP <b>fixe</b> à la station d'alerte ?</b>
     <br>✅ <b>on doit la trouver toujours à la même adresse</b>
+    <br>Pourquoi&nbsp;: Celui qui la cherche écrit son adresse. Si elle changeait, il écrirait à une adresse vide, comme une lettre après un déménagement.
     <br>✘ «&nbsp;une adresse fixe rend la connexion plus rapide&nbsp;»&nbsp;: L'adresse ne change pas la vitesse de la connexion. Pense à ceux qui doivent retrouver la station chaque fois.
     <br>✘ «&nbsp;une adresse fixe la protège contre les pirates&nbsp;»&nbsp;: Une adresse fixe ne protège de rien : elle permet surtout de la retrouver. Pense au serveur qui lui envoie ses demandes.</li>
     <li><b>Devant un réseau en panne, quelle est la première étape de la méthode ?</b>
     <br>✅ <b>décrire le symptôme : ce qui marche ou pas</b>
+    <br>Pourquoi&nbsp;: Si tu remplaces au hasard, tu ne sauras pas ce qui était en panne. Décrire réduit la recherche&nbsp;: ce qui marche encore n'est pas en cause.
     <br>✘ «&nbsp;changer le câble, souvent le coupable&nbsp;»&nbsp;: Changer une pièce avant de savoir ce qui ne marche pas, c'est deviner. La méthode commence par observer.
     <br>✘ «&nbsp;redémarrer toutes les machines pour voir&nbsp;»&nbsp;: Redémarrer efface ce qu'on aurait pu observer. On commence par décrire ce qui marche et ce qui ne marche pas.</li>
   </ol>
@@ -3511,6 +3518,15 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Relis l'encadré : avec 255.255.255.0, la rue, ce sont les <b>trois premiers nombres</b>. <br>Au collège, la rue est <b>192.168.20</b>.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour savoir si deux machines sont dans le même réseau, compare les trois premiers nombres, <b>pas la fin</b>. <br>La passerelle ne sert qu'à <b>sortir</b> du réseau. <br>« Reply from » = « réponse de » ; « Request timed out » = « personne n'a répondu à temps ».</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « b7_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b7_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Quelle machine est dans le même réseau que la Station-Alerte (192.168.20.40)&nbsp;?</p><p>✅ <b>PC-CDI, en 192.168.20.13</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le masque 255.255.255.0 compare les trois premiers nombres. 192.168.20 des deux côtés&nbsp;: même rue. Seul le dernier change, 13 et 40.</p></li>
+<li><p>3. PC-Techno envoie un message à la Mairie (192.168.30.10). Vers quelle adresse son paquet part-il d'abord&nbsp;?</p><p>✅ <b>192.168.20.1&nbsp;: la passerelle, le routeur du collège</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 20 et 30&nbsp;: ce n'est pas la même rue. PC-Techno ne sait pas y aller lui-même. Il donne le message à sa porte de sortie, la passerelle.</p></li>
+<li><p>4. Par erreur, la passerelle de la Station-Alerte est réglée sur 192.168.21.1. Que se passe-t-il&nbsp;?</p><p>✅ <b>elle joint les PC du collège, mais ne sort plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans sa rue, la station n'a pas besoin de la porte&nbsp;: elle joint les PC. Pour sortir, elle cherche une porte dans la rue 21, où elle n'est pas&nbsp;: elle reste bloquée.</p></li>
+<li><p>6. Prédis, puis vérifie dans Filius (🅰) ou dans Packet Tracer (🅱). Depuis PC-Techno, quel résultat donnes-tu pour le test vers 192.168.20.40&nbsp;?</p><p>✅ <b>Reply from 192.168.20.40&nbsp;: le commutateur suffit, sans routeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les deux machines commencent par 192.168.20&nbsp;: même rue. Le commutateur porte le message de l'une à l'autre, et la réponse revient.</p></li>
+</ul></section>
+<!-- questions-394 « b7_2 » : fin -->
 <!-- demonstration-394 « demo-vers-la-mairie » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-vers-la-mairie" aria-label="La réponse démontrée : Vers la Mairie : à qui PC-Techno donne-t-il son message ?">
 <p class="demo-titre">🧭 Vers la Mairie&nbsp;: à qui PC-Techno donne-t-il son message&nbsp;?</p>
@@ -3989,6 +4005,14 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Regarde l'en-tête de chaque paquet dans le simulateur : numéro, <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> source, IP destination — comme une enveloppe postale numérotée.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Les numéros servent au réassemblage ET à détecter une perte : s'il manque le n°2 sur 3, on ne redemande que lui — c'est bien plus efficace que tout renvoyer. <br>Et de petits paquets peuvent emprunter des routes différentes en parallèle : personne ne bloque le réseau.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « b3_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b3_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À quoi sert le numéro écrit sur chaque paquet&nbsp;?</p><p>✅ <b>à remettre les paquets dans l'ordre à l'arrivée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les paquets ne prennent pas tous la même route&nbsp;: le n°3 peut arriver avant le n°2. Avec les numéros, on reconstruit le message.</p></li>
+<li><p>Dans ce jeu, le paquet n°2 s’est perdu. Selon la règle du jeu, que fait le destinataire&nbsp;?</p><p>✅ <b>il redemande SEULEMENT le paquet n°2</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il voit 1, puis 3&nbsp;: il sait ce qui manque. Redemander un seul paquet va plus vite que tout renvoyer.</p></li>
+<li><p>Pourquoi découper en paquets plutôt qu'envoyer le message d'un seul bloc&nbsp;?</p><p>✅ <b>les paquets se faufilent par plusieurs routes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si une route est encombrée ou coupée, les autres paquets passent ailleurs. Un gros bloc, lui, serait bloqué en entier.</p></li>
+</ul></section>
+<!-- questions-394 « b3_q1 » : fin -->
       <object class="figure" data="Images/decoupage_en_paquets.svg" type="image/svg+xml" aria-label="Schéma : le message d'alerte est découpé en trois paquets numérotés portant les adresses IP source et destination ; ils suivent des chemins différents, arrivent dans le désordre et sont réassemblés grâce à leurs numéros">Découpage du message en paquets et réassemblage (SVG)</object>
       <p><b>a)</b> Ton message a été découpé (ici en 3 paquets), mélangé pendant le transport, puis reconstitué grâce aux numéros d'ordre — exactement comme sur le schéma.</p>
       <p><b>b)</b> numéro → remise en ordre · paquet perdu → on redemande <b>seulement</b> le n°2 · découpage → chemins parfois différents et liens partagés entre plusieurs échanges.</p>
@@ -4216,6 +4240,13 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Fais vraiment les expériences ! Envoie, coupe la liaison utilisée (elle devient rouge), renvoie. Observe le NOUVEAU chemin affiché.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le maillage offre plusieurs chemins possibles ; le protocole de routage détecte la coupure et met à jour les tables : le trafic contourne. <br>Mais si R5 est totalement isolé (plus aucune liaison), aucune règle ne peut l'atteindre : la résilience a une limite physique.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « b5_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b5_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Tu as coupé une liaison du chemin utilisé. Qu'a fait le réseau&nbsp;?</p><p>✅ <b>il a trouvé automatiquement un autre chemin</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne n'est intervenu. Chaque routeur connaît plusieurs directions&nbsp;: si l'une ne répond plus, il en prend une autre.</p></li>
+<li><p>Quand TOUTES les routes vers R5 sont coupées, que constate-t-on&nbsp;?</p><p>✅ <b>l'alerte ne peut plus être livrée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trouver un détour demande qu'il en existe un. Si toutes les routes sont coupées, il n'y en a plus aucun.</p></li>
+</ul></section>
+<!-- questions-394 « b5_q1 » : fin -->
       <p><b>a)</b> Chemin initial : R1→R3→R5 (le plus court en nombre de sauts dans le simulateur : 2).<br><b>b)</b> Après coupure d'une liaison du chemin (ex. R3-R5) : re-routage automatique par un chemin plus long, R1, R3, R4, R5 ou R1, R2, R4, R5. <br>Plus lent, mais l'alerte arrive.<br><b>c)</b> R5 isolé (R3-R5 ET R4-R5 coupées) : « livraison impossible ». <br>Le protocole ne crée pas de câbles, il exploite ceux qui existent.</p>
       <p><b>Explication attendue :</b> Internet est <b>maillé</b> (plusieurs chemins possibles entre deux points) et les routeurs <b>s'informent mutuellement</b> des routes disponibles grâce au protocole de routage. <br>Dans le simulateur, une nouvelle route est choisie si une liaison de secours existe. Dans un réseau réel, le rétablissement dépend des routes et de leur mise à jour. <br>C'est vital en zone cyclonique !</p>
       <p><b>Exemple réel :</b> quand un câble sous-marin est endommagé aux Antilles, le trafic est re-routé par les câbles voisins ; la connexion devient plus lente, mais elle survit.</p>
@@ -4287,6 +4318,12 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Reprends la logique de la séquence : sortie du réseau local → succession de réseaux → paquets numérotés → routage résilient. Le calcul est une simple division.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>3 000 000 ÷ 1 500 = 2 000 paquets. <br>Pour la justification : adresses comprises partout + règles de transport identiques + annonces de routes — sans cela, chaque frontière de réseau serait un mur.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « b6_6 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b6_6" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Un séisme endommage un câble dans le Pacifique pendant l'envoi. Que se passe-t-il le plus probablement&nbsp;?</p><p>✅ <b>les routeurs re-routent le trafic par d'autres câbles, éventuellement plus lentement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est la même chose que ta coupure dans le simulateur, à l'échelle de la planète. Le détour est plus long, donc le message met un peu plus de temps.</p></li>
+</ul></section>
+<!-- questions-394 « b6_6 » : fin -->
       <p><b>Réponses :</b> <br>
       1. L'équipement qui aiguille : le <b>routeur</b>. <br>
       2. <b>2 000</b> paquets. <br>

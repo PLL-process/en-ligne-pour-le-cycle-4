@@ -1,0 +1,95 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C7-imaginer-concevoir-et-realiser-une-ou-des/3e/3e_C7.8/sequence_3e_C7.8_deux-stations.html",
+ "questions": [
+  {
+   "id": "a0q1",
+   "question": "1. Le Robert envoie {\"v\":124,\"u\":\"km/h\"}. Que peut faire Sainte-Anne ?",
+   "reponse": "lire une vitesse, sans savoir qui l'a mesurée ni quand",
+   "pourquoi": "On lit 124 et km/h : c'est tout. Ni nom, ni heure. Cette vitesse peut dater d'hier, et venir de n'importe où."
+  },
+  {
+   "id": "a0q2",
+   "question": "2. Quel champ permet à Sainte-Anne de repérer un message perdu ?",
+   "reponse": "le numéro d'ordre du message",
+   "pourquoi": "Si tu reçois 41, 42, puis 44, tu vois tout de suite qu'il manque le 43."
+  },
+  {
+   "id": "a0q3",
+   "question": "3. Coupe le lien, puis envoie. Sans comportement choisi, que dit le banc ?",
+   "reponse": "que l'objet ne sait pas quoi faire",
+   "pourquoi": "Une machine n'a pas de bon sens. Si personne n'a écrit quoi faire quand le lien est coupé, elle ne fait rien d'utile."
+  },
+  {
+   "id": "a1q1",
+   "question": "1. Pourquoi envoyer le niveau d'alerte calculé (niv) et pas seulement la vitesse mesurée ?",
+   "reponse": "sinon chaque station doit refaire les seuils de l'autre, et un réglage différent passe inaperçu",
+   "pourquoi": "Si Sainte-Anne met « danger » à 100 et Le Robert à 120, elles ne diront pas pareil pour 110. Avec le niveau dans le message, le désaccord se voit."
+  },
+  {
+   "id": "a1q2",
+   "question": "2. Alors pourquoi envoyer aussi la vitesse ?",
+   "reponse": "pour pouvoir vérifier que le niveau annoncé correspond à la mesure",
+   "pourquoi": "Le niveau est une conclusion, la vitesse est la preuve. Avec les deux, l'autre station peut refaire le raisonnement."
+  },
+  {
+   "id": "a1q3",
+   "question": "3. À quoi sert le numéro d'ordre (seq) ?",
+   "reponse": "à repérer un message perdu ou reçu deux fois",
+   "pourquoi": "Les numéros se suivent. Un trou : un message perdu. Deux fois le même : un message en double."
+  },
+  {
+   "id": "a1q4",
+   "question": "4. Les 2 000 dernières mesures jointes à chaque message ?",
+   "reponse": "inutile et coûteux : l'autre décide sur la mesure du moment",
+   "pourquoi": "L'autre station doit décider maintenant. Les mesures d'hier ne l'aident pas, et elles ralentissent l'envoi."
+  },
+  {
+   "id": "a1q5",
+   "question": "5. Et la clé du réseau, « pour que l'autre puisse se connecter » ?",
+   "reponse": "jamais : un secret ne circule pas dans un message",
+   "pourquoi": "Un message peut être lu en chemin. Mettre la clé dedans, c'est coller la clé sur la porte."
+  },
+  {
+   "id": "a2q1",
+   "question": "1. Le Robert annonce niv:2, Sainte-Anne niv:2. Elles sont d'accord. Mais le message du Robert date de trois heures. Que faut-il en faire ?",
+   "reponse": "l'ignorer : un accord sur une information périmée n'est pas un accord",
+   "pourquoi": "En trois heures, un grain est passé, ou arrivé. Le message dit ce qui était vrai, pas ce qui l'est."
+  },
+  {
+   "id": "a2q2",
+   "question": "2. Le Robert annonce niv:2 et Sainte-Anne niv:1, toutes deux à l'instant. Le vent est-il dangereux ?",
+   "reponse": "peut-être : trente kilomètres séparent les deux, le vent n'y est pas le même",
+   "pourquoi": "Le vent peut souffler fort à un endroit et moins à trente kilomètres. Les deux stations peuvent donc avoir raison."
+  },
+  {
+   "id": "a2q3",
+   "question": "3. Quelle règle d'accord retiens-tu ?",
+   "reponse": "alerte si les deux annoncent au moins le niveau 2, sur des messages de moins de 15 minutes",
+   "pourquoi": "Deux mesures évitent la fausse alerte d'un capteur en panne. Les 15 minutes garantissent qu'on parle bien du même moment."
+  },
+  {
+   "id": "a3q1",
+   "question": "1. « Ne déclenche jamais sans l'accord de l'autre » — que se passe-t-il si Sainte-Anne est détruite par le grain qui arrive sur Le Robert ?",
+   "reponse": "aucune alerte, alors que le danger est mesuré : c'est le pire des trois",
+   "pourquoi": "La station détruite ne répondra jamais. L'autre attend un accord impossible, et les habitants ne sont pas prévenus."
+  },
+  {
+   "id": "a3q2",
+   "question": "2. « Déclenche seule, sans rien signaler » — quel défaut cela réintroduit-il ?",
+   "reponse": "les fausses alertes reviennent, et personne ne sait que l'alerte n'était pas corroborée",
+   "pourquoi": "L'alerte part, mais rien ne dit qu'une seule station l'a vue. Les gens lui font confiance comme si les deux étaient d'accord."
+  },
+  {
+   "id": "a3q3",
+   "question": "3. Quel comportement retiens-tu ?",
+   "reponse": "déclencher seule, et signaler que l'alerte n'est pas corroborée",
+   "pourquoi": "On prévient, car le danger est mesuré. Et on dit ce qu'on ne sait pas : chacun peut juger."
+  },
+  {
+   "id": "a3q4",
+   "question": "4. À partir de combien de temps sans nouvelles considère-t-on l'autre muette ? La station envoie un message toutes les 5 minutes.",
+   "reponse": "après 15 minutes, soit trois messages manqués",
+   "pourquoi": "Un message perdu, cela arrive. Trois de suite, c'est 3 × 5 = 15 minutes de silence : ce n'est plus un hasard."
+  }
+ ]
+}

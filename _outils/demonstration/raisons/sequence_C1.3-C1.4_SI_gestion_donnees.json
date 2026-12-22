@@ -1,0 +1,35 @@
+{
+ "page": "theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.3/sequence_C1.3-C1.4_SI_gestion_donnees.html",
+ "questions": [
+  {
+   "id": "a2_vide",
+   "question": "Dans l'extraction du 2 mars, la station ST-05 n'a pas de nombre de vélos. Qu'est-ce que cela veut dire ?",
+   "reponse": "le capteur n'a rien envoyé : ce n'est pas un zéro",
+   "pourquoi": "La colonne « etat » de ST-05 dit « capteur muet ». On ne sait donc pas combien il y a de vélos. Écrire 0 voudrait dire « aucun vélo » : ce serait faux."
+  },
+  {
+   "id": "a2_garde",
+   "question": "Pourquoi garder l'extraction du 24 février dans 99_archive, au lieu de l'effacer ?",
+   "reponse": "pour pouvoir la comparer avec celle du 2 mars",
+   "pourquoi": "En comparant les deux dates, on voit ce qui a changé. Si on efface la première, on ne pourra plus jamais le savoir."
+  },
+  {
+   "id": "a3_v108",
+   "question": "V-108 a 3 incidents et 52 % d'autonomie. Est-il prioritaire ?",
+   "reponse": "prioritaire : 3 incidents, c'est « supérieur ou égal à 3 »",
+   "pourquoi": "Le signe ≥ veut dire « plus grand ou égal ». 3 est égal à 3 : la condition est vraie."
+  },
+  {
+   "id": "a3_v105",
+   "question": "V-105 n'a aucun incident, et 31 % d'autonomie. Est-il prioritaire ?",
+   "reponse": "prioritaire : 31 % est sous 35 %, et une seule condition suffit",
+   "pourquoi": "On teste les deux conditions. 0 incident : faux. 31 < 35 : vrai. Avec OU, une seule vraie suffit."
+  },
+  {
+   "id": "a3_limite",
+   "question": "Un nouveau vélo arrive : 1 incident, et exactement 35 % d'autonomie. Est-il prioritaire ?",
+   "reponse": "non prioritaire : 35 n'est pas inférieur à 35",
+   "pourquoi": "On teste les deux conditions. 1 ≥ 3 : faux. 35 < 35 : faux aussi, car 35 est égal à 35. Aucune n'est vraie."
+  }
+ ]
+}

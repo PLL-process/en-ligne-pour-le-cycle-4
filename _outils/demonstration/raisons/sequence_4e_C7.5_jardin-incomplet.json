@@ -1,0 +1,35 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C7-imaginer-concevoir-et-realiser-une-ou-des/4e/4e_C7.5/sequence_4e_C7.5_jardin-incomplet.html",
+ "questions": [
+  {
+   "id": "a0q1",
+   "question": "Et une question qui compte : le relais distribue l'énergie, la pompe la convertit. Pourquoi le prototype a-t-il besoin des deux ?",
+   "reponse": "la carte commande de très faibles intensités, la pompe en demande beaucoup",
+   "pourquoi": "La sortie de la carte donne juste de quoi actionner un interrupteur. Le relais est cet interrupteur : il laisse passer le gros courant de la pompe."
+  },
+  {
+   "id": "a1q1",
+   "question": "1. D'après le symptôme seul, avant même de tester : quelles fonctions sont sûrement tenues ?",
+   "reponse": "acquérir, traiter et alimenter : la mesure s'affiche, donc elle circule",
+   "pourquoi": "Pour voir un nombre à l'écran, il a fallu le mesurer, le traiter et avoir du courant. Ces trois-là marchent donc. On cherche plus loin."
+  },
+  {
+   "id": "a2q2",
+   "question": "2. Pourquoi la carte redémarre-t-elle exactement au démarrage de la pompe ?",
+   "reponse": "la demande dépasse ce que l'USB peut fournir : la tension s'effondre",
+   "pourquoi": "La pompe demande plus que ce que la prise USB donne. La tension baisse d'un coup, la carte n'en a plus assez, et elle s'éteint puis redémarre."
+  },
+  {
+   "id": "a3q1",
+   "question": "1. Quel capteur est monté sur A0 dans ce cas ?",
+   "reponse": "le capteur de température de l'air",
+   "pourquoi": "La valeur affichée suit la chaleur de l'air, pas l'eau de la terre. C'est un thermomètre."
+  },
+  {
+   "id": "a3q2",
+   "question": "2. La fonction « acquérir » est pourtant bien tenue. Alors où est le problème ?",
+   "reponse": "on mesure une grandeur, mais pas celle sur laquelle le programme décide",
+   "pourquoi": "Le capteur mesure bien, mais la température. Le programme croit lire l'humidité : pour lui, la terre est toujours sèche."
+  }
+ ]
+}

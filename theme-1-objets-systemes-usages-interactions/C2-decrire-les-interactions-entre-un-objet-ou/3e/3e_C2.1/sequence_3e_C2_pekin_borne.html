@@ -2356,7 +2356,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:7px 12px;
@@ -2605,16 +2648,19 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <ol class="corr-billet">
     <li><b>Que dit une <b>moyenne</b> calculée sur un groupe très varié ?</b>
     <br>✅ <b>peut ne décrire personne : elle mélange tout le monde</b>
+    <br>Pourquoi&nbsp;: Une moyenne additionne des gens très différents, puis partage. Si l'un met 10 s et l'autre 90 s, la moyenne est 50 s&nbsp;: aucun des deux ne met 50 s.
     <br>✘ «&nbsp;est forcément fausse dès que le groupe est un peu varié&nbsp;»&nbsp;: Une moyenne n'est ni vraie ni fausse : elle est bien calculée, mais elle peut ne ressembler à personne.
     <br>✘ «&nbsp;décrit exactement ce que vit chaque membre du groupe&nbsp;»&nbsp;: C'est l'inverse : dans un groupe varié, chacun s'écarte de la moyenne, parfois beaucoup.
     <br>✘ «&nbsp;remplace avantageusement le détail par profil&nbsp;»&nbsp;: La moyenne efface le détail : elle ne remplace pas ce que vit chaque profil, elle le cache.</li>
     <li><b>Dans un <b>algorigramme</b>, quelle phrase est juste pour un test ?</b>
     <br>✅ <b>a deux sorties, et le « non » mène quelque part</b>
+    <br>Pourquoi&nbsp;: Un test pose une question fermée&nbsp;: la réponse est oui ou non. Si le «&nbsp;non&nbsp;» ne mène nulle part, l'objet reste bloqué.
     <br>✘ «&nbsp;se dessine avec un rectangle&nbsp;»&nbsp;: Le rectangle est la forme d'un calcul ou d'une attente. Un test se dessine avec un losange.
     <br>✘ «&nbsp;peut n'avoir qu'une sortie si le cas « non » est rare&nbsp;»&nbsp;: Un test a toujours deux sorties : un cas rare arrive quand même, et la machine doit savoir quoi faire.
     <br>✘ «&nbsp;sert seulement à décorer le schéma&nbsp;»&nbsp;: Le test est le cœur de l'algorigramme : c'est lui qui décide du chemin.</li>
     <li><b>À quoi reconnaît-on une <b>exigence</b> bien écrite ?</b>
     <br>✅ <b>dit quoi obtenir, se vérifie et répond à une attente</b>
+    <br>Pourquoi&nbsp;: «&nbsp;Se vérifie&nbsp;» veut dire qu'un essai répond par oui ou par non. Sans cela, personne ne peut dire si l'objet est réussi.
     <br>✘ «&nbsp;reste volontairement vague&nbsp;»&nbsp;: Une exigence vague ne se vérifie pas : personne ne peut dire si elle est tenue.
     <br>✘ «&nbsp;décrit en détail la solution technique qu'il faudra installer&nbsp;»&nbsp;: La solution vient après : l'exigence dit ce qu'il faut obtenir, pas comment le faire.
     <br>✘ «&nbsp;cite une famille du programme, et cela suffit&nbsp;»&nbsp;: Citer une famille ne suffit pas : il faut dire quoi obtenir et comment le vérifier.</li>
@@ -2702,6 +2748,30 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb1" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Un usager sur cinq abandonne&nbsp;»&nbsp;: que vaut ce chiffre&nbsp;?</p><p>✅ <b>exact, mais insuffisant pour décider</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 8 abandons sur 40, cela fait bien 1 sur 5. Mais le chiffre ne dit ni qui abandonne, ni à quelle étape&nbsp;: on ne sait pas quoi réparer.</p></li>
+<li><p>La durée moyenne de tous les usagers est de 77 s. Or les habitués mettent 41 s en moyenne, et les personnes âgées 123 s. Qu'est-ce que cela signifie&nbsp;?</p><p>✅ <b>la moyenne cache des profils très différents</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41 s et 123 s&nbsp;: l'un met trois fois plus de temps que l'autre. 77 s tombe entre les deux et ne décrit aucun des deux.</p></li>
+<li><p>Aucun des 14 habitués n'a abandonné. Que montre ce résultat&nbsp;?</p><p>✅ <b>montre qu'elle est utilisable, quand on la connaît déjà</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0 abandon sur 14&nbsp;: la borne sait donc rendre le service. Les autres échouent parce qu'ils la découvrent, pas parce qu'elle est cassée.</p></li>
+<li><p>Le service technique répond&nbsp;: «&nbsp;nos bornes fonctionnent, aucune n'est en panne&nbsp;». Que vaut cette réponse&nbsp;?</p><p>✅ <b>est vraie, mais hors sujet&nbsp;: on parle d'usages, pas de pannes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une porte qui s'ouvre bien, mais dont personne ne trouve la poignée, n'est pas en panne. Elle est mal conçue pour ses usagers.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
+<!-- demonstration-394 « demo-taux » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-taux" aria-label="La réponse démontrée : Calculer un taux d&#x27;abandon">
+<p class="demo-titre">🧭 Calculer un taux d'abandon</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> quelle part des touristes abandonne, et pourquoi le total de 20 % cache cette part.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Touristes observés&nbsp;: 7, dont 3 abandonnent.</li><li>Toutes les personnes observées&nbsp;: 40, dont 8 abandonnent.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On écrit la part sous forme de division.</p><p class="demo-calcul">3 ÷ 7 ≈ 0,43</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un taux compare une partie à son groupe&nbsp;: ceux qui abandonnent, sur tous les touristes, et non sur les 40 personnes.</p></div></li>
+<li><div><p>On l'écrit en pourcentage.</p><p class="demo-calcul">0,43 × 100 = 43 %</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Pour cent&nbsp;» veut dire «&nbsp;sur 100&nbsp;»&nbsp;: on multiplie par 100.</p></div></li>
+<li><div><p>On calcule le taux de tout le monde.</p><p class="demo-calcul">8 ÷ 40 = 0,20, soit 20 %</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le même geste, avec le grand groupe.</p></div></li>
+<li><div><p>On compare les groupes entre eux.</p><p class="demo-calcul">habitués 0 % · touristes 43 % · ensemble 20 %</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le total mélange 14 habitués qui réussissent toujours et 7 touristes qui échouent souvent. Il tombe entre les deux.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 43 % des touristes abandonnent, deux fois plus que la moyenne de 20 %.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on additionne les abandons de chaque groupe&nbsp;: 0 + 1 + 1 + 3 + 3 = 8. On retrouve bien les 8 abandons du total.</p>
+</section>
+<!-- demonstration-394 « demo-taux » : fin -->
     <p><b>Les cinq taux</b>&nbsp;: <br>habitués <b>0&nbsp;%</b> (0 sur 14)&nbsp;; <br>occasionnels
     <b>11&nbsp;%</b> (1 sur 9)&nbsp;; <br>avec poussette <b>25&nbsp;%</b> (1 sur 4)&nbsp;; <br>touristes
     <b>43&nbsp;%</b> (3 sur 7)&nbsp;; <br>personnes âgées <b>50&nbsp;%</b> (3 sur 6).</p>
@@ -2931,6 +3001,23 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb2" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2_v1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_v1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Une suite de quelques images, comme une bande dessinée sans texte, qui montre ce qui se passe étape par étape&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>un storyboard</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Images&nbsp;», «&nbsp;étape par étape&nbsp;»&nbsp;: on raconte une action comme dans une bande dessinée. Le mot anglais veut dire «&nbsp;tableau de l'histoire&nbsp;».</p></li>
+<li><p>Une feuille divisée en quatre cases — ce que la personne dit, fait, voit, ressent&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>une carte d'empathie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les quatre cases parlent d'une personne&nbsp;: ce qu'elle dit, fait, voit et ressent. L'empathie, c'est se mettre à sa place.</p></li>
+<li><p>Un schéma fait d'ovales, de rectangles et de losanges reliés par des flèches, qui dit dans quel ordre les choses se passent&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>un algorigramme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'ovale ouvre ou ferme, le losange pose une question, la flèche donne l'ordre. Seul l'algorigramme utilise ces formes.</p></li>
+<li><p>La suite des étapes traversées par la personne, nommées les unes après les autres (approcher, choisir, payer, récupérer)&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>un parcours utilisateur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit une personne du début à la fin, étape après étape. Un parcours, c'est un chemin.</p></li>
+<li><p>Une grille qui croise des solutions et des critères, une case par croisement&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>un tableau comparatif</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les solutions d'un côté, les critères de l'autre&nbsp;: chaque case répond à «&nbsp;que vaut celle-ci, sur ce point&nbsp;?&nbsp;».</p></li>
+<li><p>Des barres ou des points qui permettent de comparer des quantités d'un coup d'œil&nbsp;: quel mode de représentation est-ce&nbsp;?</p><p>✅ <b>un graphique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La hauteur d'une barre se compare d'un coup d'œil. C'est le mode des quantités.</p></li>
+<li><p>Pour l'usager debout dans la station, que vaut le tableau comparatif&nbsp;?</p><p>✅ <b>à écarter&nbsp;: il se lit trop lentement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il est debout, son train arrive&nbsp;: il a trois secondes. Un tableau demande de croiser des lignes et des colonnes.</p></li>
+<li><p>Pour l'élue, que vaut l'algorigramme&nbsp;?</p><p>✅ <b>à écarter&nbsp;: ses formes ne lui disent rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elle n'a pas appris qu'un losange est une question. Elle passerait son temps à déchiffrer le dessin, pas à décider.</p></li>
+<li><p>Pour le technicien, que vaut la carte d'empathie&nbsp;?</p><p>✅ <b>insuffisante seule&nbsp;: il lui faut la logique exacte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elle dit que l'usager s'énerve, mais pas quelle étape du programme est mal placée. Le technicien répare une logique, pas une émotion.</p></li>
+<li><p>Un même mode peut-il convenir à deux destinataires&nbsp;?</p><p>✅ <b>oui, en l'adaptant pour l'un des deux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le même graphique peut servir au technicien avec tous les détails, et à l'élue avec un seul chiffre mis en avant.</p></li>
+<li><p>Que veut dire «&nbsp;justifier le choix d'un mode&nbsp;»&nbsp;?</p><p>✅ <b>montrer que son angle mort ne gêne pas ce destinataire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque mode cache quelque chose. La bonne question est&nbsp;: ce qu'il cache manque-t-il à cette personne-là&nbsp;?</p></li>
+<li><p>«&nbsp;J'ai choisi le graphique parce que c'est plus visuel&nbsp;»&nbsp;: que vaut cette justification&nbsp;?</p><p>✅ <b>faible&nbsp;: elle vaudrait pour n'importe quel destinataire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Remplace «&nbsp;l'élue&nbsp;» par «&nbsp;le technicien&nbsp;»&nbsp;: la phrase marche encore. Elle ne parle donc de personne.</p></li>
+</ul></section>
+<!-- questions-394 « a2_v1 » : fin -->
     <p><b>Un appariement possible</b> — d'autres se défendent&nbsp;:</p>
     <ul>
       <li><b>Technicien → algorigramme.</b> Point fort&nbsp;: il rend les cas d'échec visibles, donc
@@ -3047,6 +3134,15 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète — avec l'algorigramme attendu</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi l'algorigramme est-il ici le mode qui convient le mieux&nbsp;?</p><p>✅ <b>parce que le défaut est dans l'ordre suivi par la borne</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La borne encaisse, puis vérifie le papier. C'est une question d'ordre, et l'algorigramme montre justement l'ordre, flèche après flèche.</p></li>
+<li><p>En quoi consiste la correction&nbsp;?</p><p>✅ <b>tester le papier AVANT d'encaisser, sinon refuser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le test existait déjà, mais après le paiement. On le déplace avant&nbsp;: s'il n'y a plus de papier, l'usager garde son argent.</p></li>
+<li><p>Que doit faire la borne quand le papier manque&nbsp;?</p><p>✅ <b>se déclarer indisponible et alerter la maintenance</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'usager sait tout de suite qu'il doit aller ailleurs, et quelqu'un vient remettre du papier. Sans cela, le suivant échoue aussi.</p></li>
+<li><p>L'incident I3 — le monnayeur refuse les pièces usées&nbsp;: que provoque-t-il chez l'usager&nbsp;?</p><p>✅ <b>l'idée d'une erreur&nbsp;: il recommence</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La machine rend la pièce sans rien dire. L'usager pense qu'il s'y est mal pris, et il remet la même.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
     <figure class="fig">
       <img src="Images/corrige_trois_representations.svg"
            alt="Corrigé : le même constat rendu de trois façons. Pour le technicien, un algorigramme où le test du papier précède l'encaissement, avec une fin en réussite et une fin en échec qui alerte la maintenance. Pour l'élue, un graphique du taux d'abandon par profil, de 0 % chez les habitués à 50 % chez les personnes âgées, avec une phrase unique. Pour l'usager, un storyboard de trois vignettes presque sans texte.">
@@ -3180,6 +3276,15 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb4" role="status"></p>
 
   <details class="correction"><summary>📖 Corrigé — les six modes traités</summary>
+<!-- questions-394 « a4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À quoi verras-tu que ta représentation est réussie&nbsp;?</p><p>✅ <b>ton destinataire peut agir, dans le temps qu'il a</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On ne juge pas le dessin, mais ce qu'il permet de faire. Montre-le à quelqu'un&nbsp;: agit-il sans te poser de question&nbsp;?</p></li>
+<li><p>Si tu produis pour l'élue, que doit faire surtout ta représentation&nbsp;?</p><p>✅ <b>tenir en une page, sans jargon, avec un ordre de grandeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elle décide pour toute une ville et lit vite. «&nbsp;Une borne sur cinq pose problème&nbsp;» l'aide plus que quarante lignes.</p></li>
+<li><p>Si tu produis pour l'usager, que doit faire surtout ta représentation&nbsp;?</p><p>✅ <b>être compris en trois secondes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois secondes, c'est le temps qu'il prend pour lire en marchant. S'il lui en faut dix, il est déjà parti.</p></li>
+<li><p>Que doit dire ta défense&nbsp;?</p><p>✅ <b>le destinataire, le mode, et ce que tu as laissé de côté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dire pour qui, avec quoi et ce qu'on a retiré montre que le choix était voulu, et pas dû au hasard.</p></li>
+</ul></section>
+<!-- questions-394 « a4_1 » : fin -->
     <p>Quel que soit le mode que tu as choisi, tu trouveras ci-dessous un modèle <b>dans la forme
     que tu as produite</b>. Compare la <b>structure</b>, pas les mots&nbsp;: ta version peut être
     très différente et tout aussi juste.</p>

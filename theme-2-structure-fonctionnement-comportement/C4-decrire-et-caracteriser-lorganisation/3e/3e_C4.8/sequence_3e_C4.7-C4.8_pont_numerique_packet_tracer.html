@@ -2807,6 +2807,10 @@ body.ms details.epingle{display:none!important}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
 .dm-fig{margin:8px 0 2px;max-width:100%}
 .dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
 .dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
@@ -3088,16 +3092,19 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <ol class="corr-billet">
     <li><b>À quoi sert le <b>masque</b> d'une machine ?</b>
     <br>✅ <b>séparer la « rue » de la « maison » dans l'adresse</b>
+    <br>Pourquoi&nbsp;: Il dit quels nombres de l'adresse désignent le réseau. Là où il vaut 255, c'est la rue&nbsp;; là où il vaut 0, c'est la maison.
     <br>✘ «&nbsp;choisir entre le câble et le WiFi pour sortir&nbsp;»&nbsp;: Le masque ne choisit pas le support de la connexion. Il découpe l'adresse en deux parties.
     <br>✘ «&nbsp;protéger l'ordinateur des virus du réseau&nbsp;»&nbsp;: Le masque n'a rien d'un antivirus. Il dit quelle partie de l'adresse désigne le réseau.
     <br>✘ «&nbsp;cacher l'adresse de la machine aux autres ordinateurs&nbsp;»&nbsp;: Le masque ne cache rien. Il dit quelle partie de l'adresse désigne le réseau, et quelle partie la machine.</li>
     <li><b>Qu'est-ce que la <b>passerelle</b> (default gateway) d'une machine ?</b>
     <br>✅ <b>l'adresse par où sortir du réseau</b>
+    <br>Pourquoi&nbsp;: Un appareil ne parle directement qu'à sa rue. Pour une autre rue, il confie le message à la passerelle, qui le fait sortir.
     <br>✘ «&nbsp;l'adresse de l'imprimante partagée&nbsp;»&nbsp;: L'imprimante est une machine du réseau comme une autre. La passerelle sert à sortir du réseau.
     <br>✘ «&nbsp;l'adresse de la machine la plus puissante&nbsp;»&nbsp;: La puissance ne compte pas. La passerelle est la porte de sortie du réseau, souvent le routeur.
     <br>✘ «&nbsp;un mot de passe du réseau&nbsp;»&nbsp;: La passerelle est une adresse, pas un mot de passe : c'est par elle qu'on sort du réseau.</li>
     <li><b>Un ping répond « Reply from » avec 0 % de perte. Que prouve-t-il ?</b>
     <br>✅ <b>l'aller et le retour ont fonctionné</b>
+    <br>Pourquoi&nbsp;: Un ping envoie un message et attend la réponse. 0 % de perte veut dire que toutes les réponses sont revenues&nbsp;: le chemin est bon dans les deux sens.
     <br>✘ «&nbsp;Internet fonctionne partout dans le collège&nbsp;»&nbsp;: Le ping ne teste que le chemin entre deux machines. Il ne dit rien des autres.
     <br>✘ «&nbsp;la machine visée est allumée, rien de plus&nbsp;»&nbsp;: Il prouve davantage : la demande est arrivée ET la réponse est revenue.
     <br>✘ «&nbsp;le câble est neuf et bien branché&nbsp;»&nbsp;: Un ping ne dit rien de l'âge du câble, seulement que le message a fait l'aller et le retour.</li>
@@ -3272,6 +3279,18 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb1" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « e1c_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e1c_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi le PC martiniquais ne peut-il pas joindre directement le serveur new-yorkais, même avec un très long câble vers son commutateur&nbsp;?</p><p>✅ <b>parce que les deux machines sont dans deux rues différentes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un commutateur livre dans une seule rue. L'adresse de New York commence par 192.168.30 et la nôtre par 192.168.10&nbsp;: il faut un routeur, pas un câble plus long.</p></li>
+<li><p>Quelle est LA différence entre un commutateur et un routeur&nbsp;?</p><p>✅ <b>le routeur passe d'un réseau à l'autre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le commutateur est le facteur du quartier. Le routeur est le poste-frontière&nbsp;: il a un pied dans chaque réseau et fait passer de l'un à l'autre.</p></li>
+<li><p>Combien d'adresses porte chaque routeur, et pourquoi&nbsp;?</p><p>✅ <b>deux&nbsp;: une dans son quartier, une sur la rue-pont</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une adresse par réseau touché. Son pied côté quartier sert de passerelle aux PC&nbsp;; son pied côté pont parle à l'autre routeur.</p></li>
+<li><p>Dans ton schéma, où placer le commutateur de chaque quartier&nbsp;?</p><p>✅ <b>entre les terminaux du quartier et son routeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les PC du quartier se branchent tous sur lui. Lui, il se branche sur le routeur, la seule sortie du quartier.</p></li>
+<li><p>Quelle est l'adresse du serveur de New York, et sa passerelle&nbsp;?</p><p>✅ <b>192.168.30.10, passerelle 192.168.30.1</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le serveur habite la rue 192.168.30. Sa passerelle est forcément dans la même rue&nbsp;: c'est le pied de R-NY côté New York, le n°1.</p></li>
+<li><p>Combien de RÉSEAUX différents ton schéma contient-il en tout&nbsp;?</p><p>✅ <b>trois&nbsp;: deux quartiers et la rue-pont</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compte les débuts d'adresse différents&nbsp;: 192.168.10, 192.168.30 et 10.0.0. Le lien entre les deux routeurs est un réseau à lui seul.</p></li>
+<li><p>Que devient la passerelle «&nbsp;abstraite&nbsp;» qu'on note dans Default Gateway&nbsp;?</p><p>✅ <b>le pied «&nbsp;quartier&nbsp;» d'un vrai routeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le PC ne connaît que ce numéro. En vrai, c'est une prise du routeur&nbsp;: celle qui est branchée dans son quartier.</p></li>
+</ul></section>
+<!-- questions-394 « e1c_1 » : fin -->
 <!-- demonstration-394 « demo-meme-rue » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-meme-rue" aria-label="La réponse démontrée : PC-MQ et le serveur de New York : même réseau ou pas ?">
 <p class="demo-titre">🧭 PC-MQ et le serveur de New York&nbsp;: même réseau ou pas&nbsp;?</p>
@@ -3400,6 +3419,16 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb2" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « e2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Enveloppe n°1 → destination 192.168.30.10 (le serveur de New York). Décision de R-MQ&nbsp;?</p><p>✅ <b>je l'envoie sur la rue-pont, vers R-NY</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit l'adresse&nbsp;: 192.168.30. La table dit «&nbsp;192.168.30.0 via 10.0.0.2&nbsp;». 10.0.0.2, c'est R-NY&nbsp;: on lui passe l'enveloppe.</p></li>
+<li><p>Enveloppe n°2, arrivée de New York → destination 192.168.10.20 (un poste du quartier martiniquais). Décision&nbsp;?</p><p>✅ <b>je la rends à mon quartier</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 192.168.10 est la rue du quartier&nbsp;: R-MQ y a un pied. Il remet l'enveloppe au commutateur, qui la livre.</p></li>
+<li><p>Enveloppe n°3 → destination 192.168.50.7 (une rue inconnue). Décision&nbsp;?</p><p>✅ <b>je la détruis à la frontière</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aucune ligne de la table ne parle de 192.168.50. Un routeur ne devine pas&nbsp;: sans instruction, il jette le message.</p></li>
+<li><p>Maintenant efface la ligne «&nbsp;192.168.30.0 via 10.0.0.2&nbsp;» de la table. Que devient l'enveloppe n°1 (vers New York)&nbsp;?</p><p>✅ <b>elle est détruite à la frontière</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le câble est toujours là, mais R-MQ ne sait plus à quoi il mène. Pour lui, New York est devenu une rue inconnue.</p></li>
+<li><p>Notre pont ne relie que 2 quartiers, avec des tables écrites à la main. Sur Internet — des CENTAINES de milliers de réseaux — qui remplit les tables&nbsp;?</p><p>✅ <b>les routeurs eux-mêmes, par un protocole de routage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne pourrait écrire autant de lignes à la main, ni les corriger à chaque panne. Les routeurs se racontent donc entre eux les routes qu'ils connaissent.</p></li>
+</ul></section>
+<!-- questions-394 « e2_1 » : fin -->
 <!-- demonstration-394 « demo-lire-table » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-lire-table" aria-label="La réponse démontrée : Décider comme un routeur, avec une seule méthode">
 <p class="demo-titre">🧭 Décider comme un routeur, avec une seule méthode</p>
@@ -3422,7 +3451,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <ol class="demo-etapes">
 <li><div><p>Avec 2 réseaux, chaque routeur doit connaître 1 autre réseau.</p><p class="demo-calcul">2 × 1 = 2 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est notre pont&nbsp;: une ligne sur R-MQ, une ligne sur R-NY.</p></div></li>
 <li><div><p>Avec 10 réseaux, chaque routeur doit en connaître 9.</p><p class="demo-calcul">10 × 9 = 90 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a 5 fois plus de réseaux, mais 45 fois plus de lignes. Le travail grandit bien plus vite que le réseau.</p></div></li>
-<li><div><p>Avec 100 réseaux&nbsp;: 99 lignes par routeur.</p><p class="demo-calcul">100 × 99 = 9 900 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes.</p></div></li>
+<li><div><p>Avec 100 réseaux&nbsp;: 99 lignes par routeur.</p><p class="demo-calcul">100 × 99 = 9&nbsp;900 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes.</p></div></li>
 <li><div><p>On conclut&nbsp;: il faut que les routeurs s'échangent leurs lignes tout seuls. Cet échange suit des règles communes&nbsp;: c'est le <b>protocole de routage</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Nécessaire veut dire «&nbsp;impossible sans&nbsp;». Ce n'est pas une question de confort.</p></div></li>
 </ol>
 <p class="demo-res">✅ <b>Résultat&nbsp;:</b> à la main, c'est possible pour 2 réseaux, impossible pour Internet. Le protocole de routage est donc nécessaire.</p>
@@ -3620,6 +3649,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb3" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « e3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quel câble relie les deux routeurs, et comment le reconnaît-on dans la palette&nbsp;?</p><p>✅ <b>le Copper Cross-Over, en pointillés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux appareils du même genre se relient par un câble croisé. Dans la palette, il est dessiné en pointillés&nbsp;; le câble droit est plein.</p></li>
+<li><p>Après avoir saisi l'adresse de G0/0 SANS cocher «&nbsp;On&nbsp;», le triangle reste rouge. Pourquoi&nbsp;?</p><p>✅ <b>parce qu'une prise de routeur naît éteinte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Donner une adresse, c'est écrire un nom sur la porte. Cocher «&nbsp;On&nbsp;», c'est l'ouvrir. Il faut les deux.</p></li>
+<li><p>Pourquoi UNE seule route statique par routeur suffit-elle dans notre montage&nbsp;?</p><p>✅ <b>parce qu'il n'y a qu'une rue étrangère à connaître</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque routeur connaît déjà les deux rues où il a un pied. Il n'en reste qu'une à lui apprendre&nbsp;: celle d'en face.</p></li>
+</ul></section>
+<!-- questions-394 « e3_1 » : fin -->
 <!-- demonstration-394 « demo-une-ligne » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-une-ligne" aria-label="La réponse démontrée : Pourquoi une seule route suffit à R-MQ">
 <p class="demo-titre">🧭 Pourquoi une seule route suffit à R-MQ</p>
@@ -3629,7 +3666,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 <li><div><p>On barre les rues où R-MQ a déjà une prise&nbsp;: 192.168.10 et 10.0.0.</p><p class="demo-calcul">3 − 2 = 1</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand on allume une prise avec une adresse, le routeur apprend cette rue tout seul.</p></div></li>
 <li class="avec-image"><div><p>Il reste 192.168.30. On écrit&nbsp;: pour cette rue, passer par 10.0.0.2.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 10.0.0.2 est le seul voisin de R-MQ de l'autre côté du pont.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La table de R-MQ. Un cadre jaune entoure la ligne 192.168.30.0/24 via 10.0.0.2."><span class="dm-vise" aria-hidden="true" style="left:36%;top:67.3%;width:39%;height:7.5%"></span></a><figcaption>La seule ligne à écrire.</figcaption></figure></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> une seule ligne&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</p>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> une seule ligne&nbsp;: <code>ip route 192.168.30.0&nbsp;255.255.255.0 10.0.0.2</code>.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on lit la commande mot à mot&nbsp;: route IP · vers la rue 192.168.30.0 · avec ce masque · en passant par 10.0.0.2.</p>
 <p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
 </section>
@@ -3783,6 +3820,16 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb4" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « e4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Premier ping&nbsp;: 2 «&nbsp;Request timed out&nbsp;» PUIS 2 «&nbsp;Reply&nbsp;». Le second ping&nbsp;: 4/4 immédiatement. Interprétation d'expert&nbsp;?</p><p>✅ <b>un démarrage normal, pas une panne</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au premier message, chacun cherche encore qui porte l'adresse demandée. Une fois trouvé, c'est retenu&nbsp;: le second ping réussit tout de suite.</p></li>
+<li><p>Les Reply affichent TTL=126. Dans cette maquette, la réponse a été émise avec un TTL de 128. Que raconte cette différence de 2&nbsp;?</p><p>✅ <b>que la réponse a traversé deux routeurs</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque routeur enlève 1 au TTL. 128 − 126 = 2&nbsp;: deux routeurs sur le chemin, R-NY et R-MQ.</p></li>
+<li><p>Le tracert liste exactement&nbsp;: 192.168.10.1 → 10.0.0.2 → 192.168.30.10. Que veulent dire ces trois sauts&nbsp;?</p><p>✅ <b>ma passerelle, puis R-NY, puis le serveur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit les adresses dans l'ordre&nbsp;: le n°1 de ma rue, le pied de R-NY sur le pont, puis le serveur. Chaque ligne est une étape.</p></li>
+<li><p>Pourquoi les commutateurs (Switch-MQ, Switch-NY) n'apparaissent-ils PAS dans le tracert&nbsp;?</p><p>✅ <b>parce qu'ils ne font pas changer de réseau</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le tracert ne compte que les passages d'un réseau à l'autre. Le commutateur travaille à l'intérieur d'une rue&nbsp;: il ne fait rien franchir.</p></li>
+<li><p>Quel outil permet d’observer les étapes du trajet, au lieu de vérifier seulement si la destination répond&nbsp;?</p><p>✅ <b>le tracert, ou la simulation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le ping dit «&nbsp;arrivé&nbsp;» ou «&nbsp;pas arrivé&nbsp;». Le tracert nomme chaque étape&nbsp;; la simulation montre l'enveloppe qui avance.</p></li>
+</ul></section>
+<!-- questions-394 « e4_1 » : fin -->
 <!-- demonstration-394 « demo-ttl » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-ttl" aria-label="La réponse démontrée : TTL = 126 : compter les routeurs sans les voir">
 <p class="demo-titre">🧭 TTL = 126&nbsp;: compter les routeurs sans les voir</p>
@@ -3937,6 +3984,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb5" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- questions-394 « e5_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e5_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Entre 0.002 (R-MQ) et 0.003 (R-NY), que s'est-il passé EXACTEMENT dans R-MQ&nbsp;?</p><p>✅ <b>il a lu sa table et transmis sur la rue-pont</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'enveloppe arrive, R-MQ lit la destination, trouve la ligne de New York et la dépose sur la rue-pont. C'est exactement le geste que tu as fait à la main.</p></li>
+<li><p>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</p><p>✅ <b>que cet aller-retour met 10 ms dans cette simulation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On soustrait&nbsp;: 0,010 − 0,000 = 0,010 s, soit 10 ms. C'est le temps du logiciel&nbsp;: dans la réalité, le trajet serait plus long.</p></li>
+<li><p>Sans sa route, R-MQ détruit le message. Quel lien fais-tu avec le libellé de la compétence («&nbsp;justifier la NÉCESSITÉ…&nbsp;»)&nbsp;?</p><p>✅ <b>sans table, aucune communication entre réseaux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On enlève une seule chose, la route, et plus rien ne passe. C'est donc elle qui rendait l'échange possible&nbsp;: la voilà, la nécessité.</p></li>
+</ul></section>
+<!-- questions-394 « e5_2 » : fin -->
 <!-- demonstration-394 « demo-ordre-voyage » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-ordre-voyage" aria-label="La réponse démontrée : Retrouver l&#x27;aller en lisant le retour">
 <p class="demo-titre">🧭 Retrouver l'aller en lisant le retour</p>

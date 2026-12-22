@@ -1,0 +1,95 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.2/sequence_3e_C6.2_auto_test_station.html",
+ "questions": [
+  {
+   "id": "e1_1",
+   "question": "La réponse de tester(sirène) : quelle sorte de donnée est-ce ?",
+   "reponse": "une donnée d'entrée",
+   "pourquoi": "Le programme pose la question et reçoit la réponse de l'organe. Elle entre."
+  },
+  {
+   "id": "e1_2",
+   "question": "Le nombre de défauts trouvés : quelle sorte de donnée est-ce ?",
+   "reponse": "une donnée de sortie",
+   "pourquoi": "Il n'existe pas au départ : c'est le programme qui compte. Il sort."
+  },
+  {
+   "id": "e1_3",
+   "question": "L'heure qu'il est : quelle sorte de donnée est-ce ?",
+   "reponse": "une donnée d'entrée : elle déclenche l'auto-test à 7 h",
+   "pourquoi": "Le programme ne fabrique pas l'heure, il la lit. Et c'est elle qui lui dit de commencer."
+  },
+  {
+   "id": "e1_4",
+   "question": "Le message envoyé au gardien : quelle sorte de donnée est-ce ?",
+   "reponse": "une donnée de sortie",
+   "pourquoi": "Il part du programme vers une personne. C'est le résultat de tout le travail."
+  },
+  {
+   "id": "e1_5",
+   "question": "Combien d'organes l'auto-test doit-il tester ?",
+   "reponse": "4 : tous les organes de cette liste",
+   "pourquoi": "Compte les lignes de la liste. En oublier un, c'est laisser une panne invisible."
+  },
+  {
+   "id": "e2_2",
+   "question": "Que se passe-t-il si on remet defauts = 0 à chaque tour de boucle ?",
+   "reponse": "on efface le comptage à chaque tour",
+   "pourquoi": "Le premier organe est en panne : defauts passe à 1. Au tour suivant, on remet 0 : la panne est oubliée. On met à zéro une seule fois, avant la boucle."
+  },
+  {
+   "id": "e2_3",
+   "question": "Quel symbole pour « l'organe répond-il ? » ?",
+   "reponse": "un losange : c'est un test à deux issues",
+   "pourquoi": "Il y a un point d'interrogation et deux suites possibles : oui ou non."
+  },
+  {
+   "id": "e2_4",
+   "question": "Quel symbole pour « envoyer le message au gardien » ?",
+   "reponse": "un parallélogramme : c'est une sortie",
+   "pourquoi": "Le message quitte la station. Ce qui entre ou sort se dessine en parallélogramme."
+  },
+  {
+   "id": "e2_5",
+   "question": "Pourquoi une boucle plutôt que quatre tests écrits à la suite ?",
+   "reponse": "pour ne pas réécrire quatre fois la même chose",
+   "pourquoi": "Le geste est le même, seul l'organe change. Et si la station en a un cinquième, on l'ajoute à la liste sans toucher au reste."
+  },
+  {
+   "id": "e4_1",
+   "question": "Avec les quatre organes en état, que vaut defauts à la fin ?",
+   "reponse": "0, et la station est opérationnelle",
+   "pourquoi": "defauts commence à 0 et n'augmente que devant une panne. Aucune panne : il reste à 0."
+  },
+  {
+   "id": "e4_2",
+   "question": "Avec la sirène et la radio en panne, combien de messages le programme prépare-t-il avant la tentative d’envoi ?",
+   "reponse": "un seul, qui cite les deux organes",
+   "pourquoi": "Le message est préparé après la boucle, une fois tous les organes testés. Il contient donc toute la liste."
+  },
+  {
+   "id": "e4_3",
+   "question": "On teste la radio en dernier au lieu de la tester en premier. Quelle phrase est vraie ?",
+   "reponse": "le total des défauts reste le même",
+   "pourquoi": "1 + 1 ou 1 + 1 : l'ordre ne change pas une somme. Seul l'ordre des noms dans le message change."
+  },
+  {
+   "id": "e4_4",
+   "question": "Un organe en panne n'interrompt pas l'auto-test. Pourquoi est-ce important ?",
+   "reponse": "pour découvrir toutes les pannes en une fois",
+   "pourquoi": "S'il s'arrêtait à la première panne, on réparerait la sirène, puis on découvrirait la radio le lendemain. Le gardien se déplacerait deux fois."
+  },
+  {
+   "id": "e5_lim",
+   "question": "🚨 Le cas limite qui fait réfléchir : et si c'est la liaison radio qui est en panne ? Que se passe-t-il ?",
+   "reponse": "la panne est vue, mais le message ne part pas",
+   "pourquoi": "Tester et prévenir sont deux choses. Le test voit la panne, mais le message doit passer justement par ce qui est cassé."
+  },
+  {
+   "id": "e5_rem",
+   "question": "Quel remède raisonnable pour ce cas ?",
+   "reponse": "prévoir un second signal, visible sur place",
+   "pourquoi": "Le second signal ne doit pas dépendre de la radio. Une lampe rouge sur le boîtier se voit même sans réseau."
+  }
+ ]
+}

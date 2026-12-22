@@ -47,6 +47,14 @@ Le bloc est écrit entre deux repères : on ne le retouche jamais dans la page.
 - Une capture prise ailleurs (autre réseau, autre programme) le dit dans sa légende : « Exemple d'un autre appareil ».
 - Chaque image : une ligne dans `SOURCES_MEDIAS.md`, le crédit visible sous la méthode.
 
+## Les réponses, une par une
+
+Chaque question à choix a sa réponse et sa raison en tête de la correction de son activité. Donnée :
+`_outils/demonstration/raisons/<nom de la page>.json` (`id`, `question`, `reponse`, `pourquoi`), pose :
+`python3 _outils/demonstration/questions.py`, preuve : `node _outils/demonstration/banc_questions.mjs --liste <page>`
+(la bonne réponse est lue dans la page). Billet d'entrée : `raisons_billets.json` et `corriger_billet.py --raisons --ecrire`.
+Une bonne raison remplace les nombres (« 60 > 90 ? C'est faux »), montre l'endroit du document ou donne une image juste.
+
 ## D'où viennent les captures
 
 Une capture réelle, jamais un écran redessiné (n°32, n°308, n°389). Packet Tracer, Vittascience, mBlock, draw.io : le
