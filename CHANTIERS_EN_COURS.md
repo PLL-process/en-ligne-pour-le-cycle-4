@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (22/12 6 h 39) | V3 T2 : scénario station et synthèses réseau | `dot/theme-2/v3-station-et-reseau-syntheses` | C4.3 3e séquence/QCM/synthèses, C4.7 synthèses, journal | en cours |
 | Sentinelle du Continuum (22/12 6 h 37) | V3 T2 : preuves énergie et modèles C4 | `dot/theme-2/v3-modele-energie-et-preuves` | 3 séquences C4, 2 synthèses énergie, journal | fini (#1482 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (22/12 6 h 35) | V3 T2 : indices et preuves du dépannage | `dot/theme-2/v3-preuves-depannage` | 5 HTML C5 : SOS station, Jardin et Lampadaire, journal | fini (#1481 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (22/12 6 h 35) | V3 T2 : lecture du capteur et preuve de réglage | `dot/theme-2/v3-lampadaire-lecture-et-preuves` | C6.1 lampadaire 5e séquence, SVG, synthèse élève, journal | fini (#1480 fusionnée, Pages vérifiées) |
