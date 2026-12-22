@@ -3815,6 +3815,30 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Dans la station, l'anémomètre mesure la vitesse du vent.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>À quelle fonction de la chaîne d'information appartient-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="traiter"><label for="rp2_1__1">traiter</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="communiquer"><label for="rp2_1__2">communiquer</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="acquérir"><label for="rp2_1__3">acquérir</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="alimenter"><label for="rp2_1__4">alimenter</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Le vent souffle&nbsp;; l'anémomètre produit une tension&nbsp;; le microcontrôleur en fait un nombre&nbsp;; l'écran affiche «&nbsp;85&nbsp;km/h&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Dans quel ordre la nature du signal change-t-elle&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="grandeur physique → signal électrique → donnée numérique → message"><label for="rp2_2__1">grandeur physique → signal électrique → donnée numérique → message</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="signal électrique → grandeur physique → message → donnée numérique"><label for="rp2_2__2">signal électrique → grandeur physique → message → donnée numérique</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="elle ne change pas, du début à la fin"><label for="rp2_2__3">elle ne change pas, du début à la fin</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="donnée numérique → signal électrique → grandeur physique → message"><label for="rp2_2__4">donnée numérique → signal électrique → grandeur physique → message</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act2">
   <h2>⚡ Séance 2 — Du signal à la donnée : le CAN</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment une tension électrique « continue » devient-elle un nombre exact dans la mémoire de la station ?</p>
@@ -3898,35 +3922,35 @@ body.ms details.epingle{display:none!important}
     </details>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS2">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Dans la station, l'anémomètre mesure la vitesse du vent.</p>
-  <fieldset class="qcm-groupe" id="rp2_1">
-  <legend>À quelle fonction de la chaîne d'information appartient-il&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="traiter"><label for="rp2_1__1">traiter</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="communiquer"><label for="rp2_1__2">communiquer</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="acquérir"><label for="rp2_1__3">acquérir</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="alimenter"><label for="rp2_1__4">alimenter</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Le vent souffle&nbsp;; l'anémomètre produit une tension&nbsp;; le microcontrôleur en fait un nombre&nbsp;; l'écran affiche «&nbsp;85&nbsp;km/h&nbsp;».</p>
-  <fieldset class="qcm-groupe" id="rp2_2">
-  <legend>Dans quel ordre la nature du signal change-t-elle&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="grandeur physique → signal électrique → donnée numérique → message"><label for="rp2_2__1">grandeur physique → signal électrique → donnée numérique → message</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="signal électrique → grandeur physique → message → donnée numérique"><label for="rp2_2__2">signal électrique → grandeur physique → message → donnée numérique</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="elle ne change pas, du début à la fin"><label for="rp2_2__3">elle ne change pas, du début à la fin</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="donnée numérique → signal électrique → grandeur physique → message"><label for="rp2_2__4">donnée numérique → signal électrique → grandeur physique → message</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
-</section>
-
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Représenter en données ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un CAN (convertisseur analogique-numérique) code sur 3&nbsp;bits.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Combien de paliers peut-il donner&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="3"><label for="rp3_1__1">3</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="6"><label for="rp3_1__2">6</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="9"><label for="rp3_1__3">9</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="8"><label for="rp3_1__4">8</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans la station, une information arrive des capteurs.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Qui la traite&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le capteur de pression"><label for="rp3_2__1">le capteur de pression</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le microcontrôleur et son programme"><label for="rp3_2__2">le microcontrôleur et son programme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="la sirène"><label for="rp3_2__3">la sirène</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le panneau solaire"><label for="rp3_2__4">le panneau solaire</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act3">
   <h2>🗂 Séance 3 — Représenter les informations en données</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment décrire TOUT ce que « sait » la station (mesures, lieu, alerte, heure) avec des données bien organisées ?</p>
@@ -4037,35 +4061,35 @@ body.ms details.epingle{display:none!important}
     <p class="rattrapage">→ pas encore sûr·e du binaire, ou envie d'aller plus loin ? <a href="../3e_C4.5/entrainement_3e_C4.5_binaire_et_hexadecimal.html">entraîne-toi avec « Bit par bit » : à quoi sert le binaire, le laboratoire 8 bits et 25 exercices, chacun avec son bouton « Vérifier »</a></p>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS3">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Un CAN (convertisseur analogique-numérique) code sur 3&nbsp;bits.</p>
-  <fieldset class="qcm-groupe" id="rp3_1">
-  <legend>Combien de paliers peut-il donner&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="3"><label for="rp3_1__1">3</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="6"><label for="rp3_1__2">6</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="9"><label for="rp3_1__3">9</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="8"><label for="rp3_1__4">8</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Dans la station, une information arrive des capteurs.</p>
-  <fieldset class="qcm-groupe" id="rp3_2">
-  <legend>Qui la traite&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le capteur de pression"><label for="rp3_2__1">le capteur de pression</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le microcontrôleur et son programme"><label for="rp3_2__2">le microcontrôleur et son programme</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="la sirène"><label for="rp3_2__3">la sirène</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le panneau solaire"><label for="rp3_2__4">le panneau solaire</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
-</section>
-
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s4" type="button">Séance 4 — Fichiers &amp; enquête ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 4 ══════════════════ -->
 <div class="seance-panel" id="s4" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS4">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> L'information à représenter&nbsp;: «&nbsp;alarme déclenchée&nbsp;: oui ou non&nbsp;».</p>
+  <fieldset class="qcm-groupe" id="rp4_1">
+  <legend>Quel type de donnée la représente le mieux&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="un entier"><label for="rp4_1__1">un entier</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="un texte (string)"><label for="rp4_1__2">un texte (string)</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="un booléen (vrai ou faux)"><label for="rp4_1__3">un booléen (vrai ou faux)</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="une date"><label for="rp4_1__4">une date</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un CAN code sur 10&nbsp;bits.</p>
+  <fieldset class="qcm-groupe" id="rp4_2">
+  <legend>Combien de valeurs différentes peut-il donner&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="10"><label for="rp4_2__1">10</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="100"><label for="rp4_2__2">100</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="512"><label for="rp4_2__3">512</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="1 024"><label for="rp4_2__4">1 024</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act4">
   <h2>📦 Séance 4 — Fichiers : mise en forme, transmission, stockage</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : sous quelle forme les données voyagent-elles et où sont-elles conservées ?</p>
@@ -4215,36 +4239,36 @@ body.ms details.epingle{display:none!important}
   </div>
 
 </section>
-<section class="card reprise" data-reprise id="repriseS4">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> L'information à représenter&nbsp;: «&nbsp;alarme déclenchée&nbsp;: oui ou non&nbsp;».</p>
-  <fieldset class="qcm-groupe" id="rp4_1">
-  <legend>Quel type de donnée la représente le mieux&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="un entier"><label for="rp4_1__1">un entier</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="un texte (string)"><label for="rp4_1__2">un texte (string)</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="un booléen (vrai ou faux)"><label for="rp4_1__3">un booléen (vrai ou faux)</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="une date"><label for="rp4_1__4">une date</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Un CAN code sur 10&nbsp;bits.</p>
-  <fieldset class="qcm-groupe" id="rp4_2">
-  <legend>Combien de valeurs différentes peut-il donner&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__1" value="10"><label for="rp4_2__1">10</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__2" value="100"><label for="rp4_2__2">100</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__3" value="512"><label for="rp4_2__3">512</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_2" id="rp4_2__4" value="1 024"><label for="rp4_2__4">1 024</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S4">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS4" aria-live="polite"></div>
-</section>
-
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s5" type="button">Séance 5 — Réinvestir &amp; conclure ›</button></p>
 </div>
 
 <!-- 11/11/2026 — décision de Pascal : la séance 4 annonçait 85 min (20 + 35 + 30). Le réinvestissement et la clôture
      forment la séance 5 ; la séance 4 garde les activités 5 et 6 (55 min). -->
 <div class="seance-panel" id="s5" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS5">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Tu veux transmettre un tableau de mesures horodatées, pour le relire dans un tableur.</p>
+  <fieldset class="qcm-groupe" id="rp5_1">
+  <legend>Quel format choisis-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value=".mp3"><label for="rp5_1__1">.mp3</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value=".csv"><label for="rp5_1__2">.csv</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value=".png"><label for="rp5_1__3">.png</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value=".pdf"><label for="rp5_1__4">.pdf</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Une ligne d'un fichier&nbsp;: <code>14:02 ; 85 ; 1002 ; oui</code>.</p>
+  <fieldset class="qcm-groupe" id="rp5_2">
+  <legend>Comment appelle-t-on cette ligne, qui regroupe les données d'un même instant&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="un descripteur"><label for="rp5_2__1">un descripteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="un format"><label for="rp5_2__2">un format</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="un enregistrement"><label for="rp5_2__3">un enregistrement</label></div>
+  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="un bit"><label for="rp5_2__4">un bit</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>🌊 Séance 5 — Réinvestir sur un autre système, puis conclure</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : sais-tu refaire toute la démarche, seul, sur un système que tu n'as jamais vu ?</p>
@@ -4333,31 +4357,6 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 7 réponses justes sur 7 et une justification complète — sans avoir rouvert les corrections des activités 1 à 6.</div>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS5">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Tu veux transmettre un tableau de mesures horodatées, pour le relire dans un tableur.</p>
-  <fieldset class="qcm-groupe" id="rp5_1">
-  <legend>Quel format choisis-tu&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__1" value=".mp3"><label for="rp5_1__1">.mp3</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__2" value=".csv"><label for="rp5_1__2">.csv</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__3" value=".png"><label for="rp5_1__3">.png</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_1" id="rp5_1__4" value=".pdf"><label for="rp5_1__4">.pdf</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Une ligne d'un fichier&nbsp;: <code>14:02 ; 85 ; 1002 ; oui</code>.</p>
-  <fieldset class="qcm-groupe" id="rp5_2">
-  <legend>Comment appelle-t-on cette ligne, qui regroupe les données d'un même instant&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__1" value="un descripteur"><label for="rp5_2__1">un descripteur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__2" value="un format"><label for="rp5_2__2">un format</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__3" value="un enregistrement"><label for="rp5_2__3">un enregistrement</label></div>
-  <div class="qcm-option"><input type="radio" name="rp5_2" id="rp5_2__4" value="un bit"><label for="rp5_2__4">un bit</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S5">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS5" aria-live="polite"></div>
-</section>
-
-
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
   <details class="bonus-replie" id="synthese-page"><summary>📝 Les quatre parties de la synthèse et le vocabulaire — à relire avant le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></summary>
