@@ -88,10 +88,13 @@ def chronogramme():
 
 
 # ── l'algorigramme corrigé ──
-def boite(x, y, l, h, lignes, fond):
-    c = f'<rect x="{x}" y="{y}" width="{l}" height="{h}" rx="8" fill="{fond}" stroke="{ENCRE}" stroke-width="2"/>\n'
+def para(x, y, l, h, lignes, fond):
+    """Une entrée ou une sortie : parallélogramme (ISO 5807, règle d'or n°393). Les côtés passent, à mi-hauteur, par x et x + l."""
+    s = 14
+    c = (f'<path d="M {x + s} {y} H {x + l + s} L {x + l - s} {y + h} H {x - s} Z" fill="{fond}" stroke="{ENCRE}" stroke-width="2" '
+         'stroke-linejoin="round"/>\n')
     y0 = y + h / 2 - (len(lignes) - 1) * 13 + 8
-    return c + "".join(texte(x + l / 2, y0 + i * 26, s, 21, False, "middle") for i, s in enumerate(lignes))
+    return c + "".join(texte(x + l / 2, y0 + i * 26, s_, 21, False, "middle") for i, s_ in enumerate(lignes))
 
 
 def fleche(points):
@@ -103,14 +106,14 @@ def algorigramme():
     c = texte(30, 44, "Le programme corrigé de l’éclairage", 26, True)
     c += f'<ellipse cx="300" cy="100" rx="90" ry="30" fill="#e9f7ec" stroke="{ENCRE}" stroke-width="2"/>\n' + texte(300, 107, "Début", 21, False, "middle")
     c += fleche([(300, 130), (300, 166)])
-    c += boite(140, 168, 320, 70, ["Lire la luminosité", "et la présence"], "#e8f1fb")
+    c += para(140, 168, 320, 70, ["Lire la luminosité", "et la présence"], "#e8f1fb")
     c += fleche([(300, 238), (300, 296)])
     c += (f'<path d="M 300 298 L 490 388 L 300 478 L 110 388 Z" fill="#fff3d6" stroke="{ENCRE}" stroke-width="2"/>\n'
           + texte(300, 382, "Il fait nuit ET", 21, False, "middle") + texte(300, 408, "quelqu’un passe ?", 21, False, "middle"))
     c += fleche([(300, 478), (300, 536)]) + texte(312, 514, "OUI", 19, True)
-    c += boite(140, 538, 320, 70, ["Allumer la LED", "pendant 10 minutes"], "#e8f1fb")
+    c += para(140, 538, 320, 70, ["Allumer la LED", "pendant 10 minutes"], "#e8f1fb")
     c += fleche([(490, 388), (566, 388)]) + texte(528, 374, "NON", 19, True, "middle")
-    c += boite(568, 348, 240, 80, ["Laisser la LED", "éteinte"], "#e8f1fb")
+    c += para(568, 348, 240, 80, ["Laisser la LED", "éteinte"], "#e8f1fb")
     # les deux branches remontent AVANT « Lire » : le programme relit les capteurs, en boucle
     c += fleche([(688, 348), (688, 148), (314, 148)])
     c += fleche([(140, 573), (60, 573), (60, 148), (286, 148)])

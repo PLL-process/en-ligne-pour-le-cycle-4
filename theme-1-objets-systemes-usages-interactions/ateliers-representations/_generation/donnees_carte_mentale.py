@@ -282,6 +282,13 @@ def algorigramme_alerte(ident):
                  % (cx - l / 2, cy - h / 2, l, h, rx))
         c.append(figures.texte(cx, cy, txt, taille=14, gras=True, car=car, lignes_max=2))
 
+    def para(cx, cy, l, h, txt, car=26):
+        """Entrée ou sortie : parallélogramme (ISO 5807, n°393) ; ses côtés passent à mi-hauteur là où passaient ceux du rectangle."""
+        s = 11
+        c.append('<path d="M%.1f,%.1f H%.1f L%.1f,%.1f H%.1f z" fill="#eef4ff" stroke="#1f5fbf" stroke-width="2.4" stroke-linejoin="round"/>'
+                 % (cx - l / 2 + s, cy - h / 2, cx + l / 2 + s, cx + l / 2 - s, cy + h / 2, cx - l / 2 - s))
+        c.append(figures.texte(cx, cy, txt, taille=14, gras=True, car=car, lignes_max=2))
+
     def fl(d):
         c.append('<path d="%s" fill="none" stroke="%s" stroke-width="2.2" marker-end="%s"/>' % (d, E, pt))
 
@@ -289,14 +296,14 @@ def algorigramme_alerte(ident):
     c.append('<rect x="140" y="20" width="120" height="40" rx="20" fill="#ffffff" stroke="%s" stroke-width="2.4"/>' % E)
     c.append(figures.texte(200, 40, "Début", taille=14.5, gras=True, car=10))
     fl("M200,60 V96")
-    boite(200, 120, 230, 48, "Lire la vitesse du vent")
+    para(200, 120, 230, 48, "Lire la vitesse du vent")
     fl("M200,144 V168")
     # Le test (losange)
     c.append('<path d="M200,170 L312,225 L200,280 L88,225 z" fill="#fff8e6" stroke="#a06a00" stroke-width="2.4"/>')
     c.append(figures.texte(200, 225, "Vent plus fort que 90 km/h ?", taille=13.5, gras=True, car=16, lignes_max=2))
     fl("M200,280 V310")
     c.append(figures.texte(222, 296, "Oui", taille=13, gras=True, couleur="#16753a", car=4))
-    boite(200, 340, 250, 56, "Déclencher la sirène et envoyer le message", car=24)
+    para(200, 340, 250, 56, "Déclencher la sirène et envoyer le message", car=24)
     fl("M312,225 H348")
     c.append(figures.texte(330, 210, "Non", taille=13, gras=True, couleur="#b3261e", car=4))
     boite(430, 225, 160, 48, "Attendre 1 minute", car=18)
@@ -834,7 +841,7 @@ E6 = dict(
                "un choix.",
     mots=[("représentation", "un schéma, un tableau ou un texte qui montre une idée d'une certaine façon."),
           ("algorithme", "la suite des opérations d'un programme, écrite en lignes, avec ses tests (si… alors… sinon…)."),
-          ("algorigramme", "le même algorithme dessiné&nbsp;: des rectangles pour les actions, un losange pour chaque test, des "
+          ("algorigramme", "le même algorithme dessiné&nbsp;: des parallélogrammes pour ce qui entre ou sort, des rectangles pour les calculs et les attentes, un losange pour chaque test, des "
            "flèches pour l'ordre."),
           ("seuil", "la valeur à partir de laquelle on déclenche quelque chose (ici, 90 km/h de vent)."),
           ("chaîne d'énergie", "le schéma qui montre le chemin de l'énergie dans un objet, et ses transformations."),

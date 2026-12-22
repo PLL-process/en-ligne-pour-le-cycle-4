@@ -13,8 +13,7 @@ page, le mode mission et l'impression les lisent toujours.
 
 ## Ce que voit l'élève
 
-- **Le dessin est la question.** Les cases sont les formes en pointillés du diagramme (un losange de test, un rectangle
-  d'action, la case d'une solution technique). L'élève touche une étiquette puis sa case, ou la case puis son
+- **Le dessin est la question.** Les cases sont les formes en pointillés du diagramme (un losange de test, un parallélogramme de commande, la case d'une solution technique). L'élève touche une étiquette puis sa case, ou la case puis son
   étiquette, ou glisse l'étiquette ; au clavier, Entrée sur la case, Entrée sur l'étiquette. L'étiquette s'écrit dans
   la forme, qui passe en trait plein.
 - **Après la vérification de la page**, chaque case marque ✓ ou ✗ et le pourquoi d'une erreur s'écrit sous le dessin,
@@ -25,7 +24,7 @@ page, le mode mission et l'impression les lisent toujours.
   l'objet, dont la page anime l'état) : un curseur, les cas limites en boutons, « Jouer un tour », « Pas à pas »,
   « Essayer les cas limites ». Le chemin suivi s'allume dans le dessin ; le banc dit ce que fait l'algorigramme de
   l'élève et le compare au cahier des charges, cas par cas. Une case vide arrête l'essai ; une action posée dans un
-  losange (ou une question dans un rectangle) est nommée comme telle. Le banc ne compte pas dans le score.
+  losange (ou une question dans une case d'étape) est nommée comme telle. Le banc ne compte pas dans le score.
 - **Gain de place** : sur un grand écran, le dessin et le banc sont côte à côte ; au téléphone, l'un sous l'autre, et le
   dessin garde son plus petit texte à 12 px dans un cadre qui défile de côté.
 - **Sur le papier** : le dessin avec ce que l'élève a posé, les cases vides en pointillés, la liste des étiquettes.

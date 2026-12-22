@@ -37,7 +37,13 @@ ES = (r"(?:allumer|[ée]teindre|ouvrir|fermer|sonner|faire sonner|d[ée]clencher
       r"monter|descendre|d[ée]verrouiller|verrouiller|souffler|ventiler|arroser|avancer|reculer|tourner|veille|clignoter)\b")
 INT = r"(?:attendre|calculer|compter|incr[ée]menter|convertir|ajouter|remettre .{0,20}[àa] z[ée]ro|\w+ (?:=|←) )"
 #: (fin du chemin, début du texte) → raison. Un geste humain, une procédure sans programme.
-JUGES = {}
+JUGES = {
+    ("3e_C6.1/Images/algorigramme_alerte_graduee.svg", "sirène active"):
+        "des variables (sirene_active, gyrophare_actif) ; la commande est plus bas, dans le parallélogramme",
+    **{("5e_C6.1/sequence_5e_C6.1-C6.3_programmer_lampadaire.html", x):
+       "cadres « toutes formes effacées » du dessin à compléter : la forme est la question"
+       for x in ("Mesurer la luminosité", "Éteindre la lampe", "Veille à 30")},
+}
 T1 = re.compile(r"rectangles?\b[^.;<]{0,40}?\b(?:actions?|commandes?|commande)\b|\bactions?\b[^.;<]{0,30}\brectangles?\b", re.I)
 
 JS = r"""
@@ -74,7 +80,12 @@ for(const [cle,src] of svgs){ho.innerHTML=src;const s=ho.querySelector('svg');if
 
 def fichiers(args):
     if args:
-        return [os.path.relpath(os.path.abspath(a), RACINE) for a in args]
+        vus = []
+        for a in args:                                   # un fichier, ou un dossier entier
+            a = os.path.abspath(a)
+            vus += ([a] if os.path.isfile(a) else [os.path.join(d, n) for d, _s, ns in os.walk(a) for n in sorted(ns)
+                                                   if n.endswith((".html", ".svg", ".json", ".py", ".js"))])
+        return [f for f in (os.path.relpath(a, RACINE) for a in vus) if not any(h in f for h in HORS)]
     r = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "-co", "--exclude-standard", "*.html", "*.svg", "*.json", "*.py", "*.js"],
                        cwd=RACINE, capture_output=True, text=True)
     return [f for f in r.stdout.splitlines() if not any(h in f for h in HORS) and os.path.basename(f) != os.path.basename(__file__)
@@ -124,6 +135,8 @@ def main(argv):
         for (f, _i), texte, forme in res:
             d = ("D1" if forme == "rect" and re.match(r"[\W\d]*" + ES, texte, re.I) else
                  "D2" if forme == "para" and re.match(r"[\W\d]*" + INT, texte, re.I) else None)
+            if texte == "TRANSMETTRE":                    # le nom d'une fonction de la chaîne d'énergie, pas un ordre
+                continue
             if d and not juge(f, texte) and (f, texte, d) not in vus:
                 vus.add((f, texte, d))
                 ecarts.append((d, f, texte))

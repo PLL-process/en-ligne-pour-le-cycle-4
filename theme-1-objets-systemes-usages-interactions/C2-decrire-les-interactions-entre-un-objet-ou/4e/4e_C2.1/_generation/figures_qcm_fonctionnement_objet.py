@@ -101,10 +101,13 @@ def notice():
     return svg(1060, 640, "Extrait de la notice d’un climatiseur mobile", desc, c)
 
 
-def boite(x, y, l, h, lignes, fond):
-    c = f'<rect x="{x}" y="{y}" width="{l}" height="{h}" rx="8" fill="{fond}" stroke="{ENCRE}" stroke-width="2"/>\n'
+def para(x, y, l, h, lignes, fond):
+    """Une entrée ou une sortie : parallélogramme (ISO 5807, règle d'or n°393). Les côtés passent, à mi-hauteur, par x et x + l."""
+    s = 14
+    c = (f'<path d="M {x + s} {y} H {x + l + s} L {x + l - s} {y + h} H {x - s} Z" fill="{fond}" stroke="{ENCRE}" stroke-width="2" '
+         'stroke-linejoin="round"/>\n')
     y0 = y + h / 2 - (len(lignes) - 1) * 13 + 8
-    return c + "".join(texte(x + l / 2, y0 + i * 26, s, 21, False, "middle") for i, s in enumerate(lignes))
+    return c + "".join(texte(x + l / 2, y0 + i * 26, s_, 21, False, "middle") for i, s_ in enumerate(lignes))
 
 
 def fleche(points):
@@ -116,15 +119,15 @@ def algorigramme():
     c = texte(30, 44, "La minuterie du climatiseur", 26, True)
     c += f'<ellipse cx="250" cy="100" rx="90" ry="30" fill="#e9f7ec" stroke="{ENCRE}" stroke-width="2"/>\n' + texte(250, 107, "Début", 21, False, "middle")
     c += fleche([(250, 130), (250, 166)])
-    c += boite(110, 168, 280, 58, ["Régler la durée"], "#e8f1fb")
+    c += para(110, 168, 280, 58, ["Régler la durée"], "#e8f1fb")
     c += fleche([(250, 226), (250, 284)])
     c += (f'<path d="M 250 286 L 410 366 L 250 446 L 90 366 Z" fill="#fff3d6" stroke="{ENCRE}" stroke-width="2"/>\n'
           + texte(250, 360, "La durée est-elle", 21, False, "middle") + texte(250, 386, "écoulée ?", 21, False, "middle"))
     c += fleche([(410, 366), (488, 366)]) + texte(449, 352, "NON", 19, True, "middle")
-    c += boite(490, 326, 250, 80, ["Continuer à rafraîchir", "la pièce"], "#e8f1fb")
+    c += para(490, 326, 250, 80, ["Continuer à rafraîchir", "la pièce"], "#e8f1fb")
     c += fleche([(615, 326), (615, 256), (264, 256)])
     c += fleche([(250, 446), (250, 508)]) + texte(262, 484, "OUI", 19, True)
-    c += boite(110, 510, 280, 58, ["Arrêter le climatiseur"], "#e8f1fb")
+    c += para(110, 510, 280, 58, ["Arrêter le climatiseur"], "#e8f1fb")
     c += fleche([(250, 568), (250, 606)])
     c += f'<ellipse cx="250" cy="638" rx="90" ry="30" fill="#e9f7ec" stroke="{ENCRE}" stroke-width="2"/>\n' + texte(250, 645, "Fin", 21, False, "middle")
     desc = ("Algorigramme de la minuterie. Début ; régler la durée ; test : la durée est-elle écoulée ? Si NON : "

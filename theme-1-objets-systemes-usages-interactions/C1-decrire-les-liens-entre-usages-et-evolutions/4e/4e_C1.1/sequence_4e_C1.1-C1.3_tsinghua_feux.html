@@ -2902,7 +2902,7 @@ body.ms .sac-reserve{--sac-bas:84px}
         r.pas.forEach(function(p){ if (p.noeud) l.push("<li>" + esc(nomNoeud(p.noeud)) + (p.branche ? ' → <b class="sac-' + p.branche + '">' + (p.branche === "oui" ? "Oui" : "Non") + "</b>" : "") + "</li>"); });
         if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(court(r.c.f)) + " » est vide.</li>");
         if (r.arret === "forme") l.push('<li class="sac-stop">⛔ ' + (r.quoi === "test" ? "Un losange pose une question à laquelle on répond oui ou non&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » n'en est pas une."
-                                                                     : "Un rectangle fait une action&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
+                                                                     : "Cette case attend une étape du programme&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
         return l.join("");
       }
       function phrase(st){ return Object.keys(st).filter(function(k){ return !B.sorties || B.sorties.indexOf(k) >= 0; }).map(function(k){ return dit(k) + " " + st[k]; }).join(", "); }

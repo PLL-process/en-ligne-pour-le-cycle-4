@@ -566,7 +566,7 @@ body.ms .sac-reserve{--sac-bas:84px}
         r.pas.forEach(function(p){ if (p.noeud) l.push("<li>" + esc(nomNoeud(p.noeud)) + (p.branche ? ' → <b class="sac-' + p.branche + '">' + (p.branche === "oui" ? "Oui" : "Non") + "</b>" : "") + "</li>"); });
         if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(court(r.c.f)) + " » est vide.</li>");
         if (r.arret === "forme") l.push('<li class="sac-stop">⛔ ' + (r.quoi === "test" ? "Un losange pose une question à laquelle on répond oui ou non&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » n'en est pas une."
-                                                                     : "Un rectangle fait une action&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
+                                                                     : "Cette case attend une étape du programme&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
         return l.join("");
       }
       function phrase(st){ return Object.keys(st).filter(function(k){ return !B.sorties || B.sorties.indexOf(k) >= 0; }).map(function(k){ return dit(k) + " " + st[k]; }).join(", "); }
@@ -693,8 +693,8 @@ body.ms .sac-reserve{--sac-bas:84px}
         <polygon id="c-test" class="case" points="220,170 350,232 220,294 90,232"/><text class="lettre" x="220" y="196">A</text>
         <path id="t-oui" class="trait" d="M350 232H380V330"/><text class="petit" x="372" y="218">Oui</text>
         <path id="t-non" class="trait" d="M220 294V330"/><text class="petit" x="244" y="312">Non</text>
-        <rect id="c-oui" class="case" x="300" y="332" width="134" height="62" rx="6"/><text class="lettre" x="314" y="346">B</text>
-        <rect id="c-non" class="case" x="120" y="332" width="170" height="62" rx="6"/><text class="lettre" x="134" y="346">C</text>
+        <path id="c-oui" class="case" d="M308 332H442L426 394H292Z"/><text class="lettre" x="314" y="346">B</text>
+        <path id="c-non" class="case" d="M126 332H284L268 394H110Z"/><text class="lettre" x="134" y="346">C</text>
         <path id="t-oui2" class="trait" d="M367 394V440H220" style="marker-end:none"/>
         <path id="t-non2" class="trait" d="M205 394V440" style="marker-end:none"/>
         <path id="t-retour" class="trait" d="M205 440V490H40V111H108"/>

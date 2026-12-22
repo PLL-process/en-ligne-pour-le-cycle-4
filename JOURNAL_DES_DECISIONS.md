@@ -82,6 +82,7 @@
 | 390 | La ligne des compétences s'affiche au premier écran de chaque page, chaque étiquette avec sa bulle | Pascal (11/12/2026, sur 3e_C9.2 : « Partout elles doivent être impérativement à la première page comme sur la capture d'écran. Ici elles sont manquantes ») | ✅ En vigueur |
 | 391 | 🔑 Une question par écran : toute séquence et tout TP s'ouvrent en mode mission ; un TP l'est en mission forcée, une étape par écran (clé de voûte pédagogique 13) | Pascal (20/12/2026, sur `tp_5e_de_onshape` : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode mission forcé », puis « Toutes les séquences doivent aussi s'ouvrir en mode mission », « Clef de voûte ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/mode_mission/mission.js` (`<meta name="mode-mission" content="force">`, séquences), `controle_mode_mission.py` (M6), `banc_defaut.mjs` ; skill `cadrage-cles-de-voute` (clé 13) |
 | 392 | 🔑 Les numéros d'un film — et d'un objet 3D — se touchent : image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos » ; puis « Les numéros des objets en 3D aussi doivent être pareillement nomenclaturés », « Partout ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches de films et 18 affiches d'objets 3D (9 objets, image fixe et vue qu'on tourne), 14 pages |
+| 393 | Un algorigramme suit la norme ISO 5807, de la 5e à la 3e : ovale = début ou fin ; parallélogramme = ce qui entre (lire un capteur) ou ce qui sort (allumer, afficher, envoyer) ; rectangle = ce que la carte fait en elle-même (calculer, compter, attendre) ou le geste d'une personne ; losange = une question | Pascal (22/12/2026 : « on harmonise tout sur la norme ») — mise en œuvre Claude | ✅ En vigueur depuis le 22/12/2026 — contrôle `_outils/controle_symboles_algorigramme.py` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -47423,3 +47424,30 @@ Pascal : « Oui » à la même relecture que le thème 1. Audit complet : `docs/
 - **Voix** : 17 consignes et la phrase 3 des films du lampadaire refaites, « à écouter ». Les prises remplacées sont retirées.
 - **Tests** : 54 suites du thème 2 jouées ; deux rouges, déjà sur `main` (4e_C4.1 test 18 quater, Book Train test 9). Mode mission :
   19 pages sans refus ; 5e_C6.1 garde ses deux refus de la séance 2, réservée à une autre session.
+
+## 2026-12-22 — Règle d'or n°393 : tous les algorigrammes suivent la norme ISO 5807 (Claude, branche `fable/algorigrammes-iso-5807`)
+
+Pascal, en réponse à la question laissée ouverte par la lecture du thème 2 : « Adopter le parallélogramme dès la 5e pour « allumer la
+pompe » permet d'éviter de devoir désapprendre une habitude en 3e. […] Donc on harmonise tout sur la norme. »
+
+**La règle.** Ovale : début ou fin. **Parallélogramme : ce qui entre dans le programme ou ce qui en sort** — lire un capteur, recevoir une
+saisie, allumer, éteindre, ouvrir, sonner, afficher, envoyer. **Rectangle : ce que la carte fait en elle-même** — calculer, compter,
+donner une valeur à une variable, attendre. Losange : une question à deux sorties. Lien avec la chaîne d'information : acquérir = une
+entrée, communiquer = une sortie.
+
+**Deux cas tranchés à l'usage.** (1) Un geste humain n'est pas une sortie de programme : « chercher le livre », « remplacer le fusible »
+restent des rectangles, dits « un geste » (Book Train, arbre de diagnostic de la sirène). (2) Une variable n'est pas l'actionneur :
+« vigilance ← rouge » est un rectangle, « activer la sirène » un parallélogramme (3e_C6.1).
+
+**Ce qui change.** Une quinzaine de dessins (climatiseur et borne de Pékin au thème 1 ; éclairage du jardin, Book Train, TP de domotique,
+lampadaire de 5e ; station d'alerte et jardin programmé au thème 3, avec leurs versions à compléter et leur animation) et environ 120
+phrases qui enseignaient « rectangle = action ». **Clés changées** : 5e_C6.1 `ag3` ; 3e_C9.2 `a2_q6` (un rectangle au lieu de cinq) ;
+4e_C9.1 `a2_q3` et question 7 du QCM (trois parallélogrammes) ; TP de domotique, phase 0. Une ancienne réponse devenue fausse ne valide
+plus l'activité. En 5e_C6.1, seules les formes de la séance 2 ont changé ; le reste de cette activité est toujours réservé.
+
+**Contrôle.** `controle_symboles_algorigramme.py` dessine les 785 figures du site et cherche une entrée ou une sortie dans un rectangle,
+un traitement dans un parallélogramme, ou une phrase « rectangle = action » : 24 et 123 écarts au premier passage, 0 à la fin, 4 cas
+jugés justes. Il ne voit pas les dessins faits par un script (TP de domotique, atelier Toulouse) : leurs bancs les jouent.
+
+**Une réserve, dite à l'élève.** Tous les documents scolaires ne suivent pas la norme : un cours en ligne met encore « allumer la LED »
+dans un rectangle. L'entraînement au brevet le dit : « lis toujours ce qui est écrit dedans ». Aucun sujet officiel n'a été relu ici.
