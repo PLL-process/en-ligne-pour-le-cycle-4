@@ -3812,7 +3812,23 @@ impératif :
   valeurs. <br>Un chiffre recopié à peu près est refusé.</p>
   <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
   <div class="feedback" id="fb3"></div>
-  <details class="correction"><summary>📖 Correction — les dix relevés et les deux verdicts</summary><div>
+  <details class="correction"><summary>📖 Correction — les dix relevés et les deux verdicts</summary>
+<!-- demonstration-394 « demo-deux-criteres » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-deux-criteres" aria-label="La réponse démontrée : Deux portes à passer, pas une">
+<p class="demo-titre">🧭 Deux portes à passer, pas une</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> quels mâts respectent le cahier des charges.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Porte 1&nbsp;: la rupture doit dépasser 300&nbsp;N.</li><li>Porte 2&nbsp;: la flèche sous 100&nbsp;N doit rester à 40&nbsp;mm ou moins.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On passe la porte 1&nbsp;: la rupture.</p><p class="demo-calcul">467 ✔ · 157 ✘ · 128 ✘ · 213 ✘ · 367 ✔</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On veut un grand nombre. On barre tous ceux qui cassent avant 300&nbsp;N.</p></div></li>
+<li><div><p>On passe la porte 2, avec les deux qui restent.</p><p class="demo-calcul">aluminium&nbsp;: 31,0 ≤ 40 ✔ · acier galvanisé&nbsp;: 41,1 > 40 ✘</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ici, on veut un petit nombre. Attention&nbsp;: le sens change d'une porte à l'autre.</p></div></li>
+<li><div><p>On refuse l'acier, même pour 1,1&nbsp;mm.</p><p class="demo-calcul">41,1 − 40 =&nbsp;1,1&nbsp;mm de trop</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La limite était écrite avant l'essai. La déplacer après coup, ce serait choisir le gagnant à l'avance.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Un seul mât passe les deux portes&nbsp;: le tube aluminium Ø50 × 3.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> commence par l'autre porte&nbsp;: seule la flèche de l'aluminium est sous 40&nbsp;mm. L'ordre des portes ne change pas le gagnant.</p>
+</section>
+<!-- demonstration-394 « demo-deux-criteres » : fin --><div>
     <table class="refs" tabindex="0">
       <tr><th>Candidat</th><th>Flèche sous 100 N (newtons)</th><th>Rupture</th><th>Verdict</th></tr>
       <tr><td>Tube aluminium Ø50 × 3</td><td>31,0 mm</td><td>467 N</td><td class="verdict-ok">✅ retenu</td></tr>
@@ -3990,7 +4006,7 @@ impératif :
 <!-- questions-394 « a5q3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a5q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Question 3. Le Tube acier galvanisé Ø33,7 × 2,6 casse à 367 N pour 300 exigés, mais sa flèche vaut 41,1 mm pour 40 admis. Que dis-tu à la mairie&nbsp;?</p><p>✅ <b>on le refuse en l'état, et mon protocole aurait dû annoncer son incertitude</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41,1 est au-dessus de 40&nbsp;: la règle dit non. Mais l'écart est petit, et une mesure se trompe toujours un peu. Il aurait fallu dire de combien, avant l'essai.</p></li>
+<li><p>Question 3. Le Tube acier galvanisé Ø33,7 × 2,6 casse à 367&nbsp;N pour 300 exigés, mais sa flèche vaut 41,1&nbsp;mm pour 40 admis. Que dis-tu à la mairie&nbsp;?</p><p>✅ <b>on le refuse en l'état, et mon protocole aurait dû annoncer son incertitude</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41,1 est au-dessus de 40&nbsp;: la règle dit non. Mais l'écart est petit, et une mesure se trompe toujours un peu. Il aurait fallu dire de combien, avant l'essai.</p></li>
 </ul></section>
 <!-- questions-394 « a5q3 » : fin --><div>
       <p><b>1 — deux.</b> Tube aluminium Ø50 × 3 (467 N) et Tube acier galvanisé Ø33,7 × 2,6 (367 N) dépassent

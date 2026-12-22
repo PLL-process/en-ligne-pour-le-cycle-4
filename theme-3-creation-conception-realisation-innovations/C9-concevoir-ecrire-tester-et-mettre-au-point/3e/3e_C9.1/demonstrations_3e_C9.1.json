@@ -1,0 +1,45 @@
+{
+ "page": "sequence_3e_C9.1_variables_types_systemes.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-trois-bugs",
+   "titre": "Le programme, ligne par ligne, avant et après",
+   "cherche": "ce qu'affiche la ligne 8 quand les trois bugs sont corrigés.",
+   "sait": [
+    "Entre guillemets, c'est du texte. Sans guillemets, c'est un nombre.",
+    "En Python, la virgule sépare deux valeurs. Le point marque les décimales."
+   ],
+   "etapes": [
+    {
+     "fait": "Ligne 3, telle quelle.",
+     "pourquoi": "Deux textes ne s'additionnent pas : Python les colle, comme deux étiquettes bout à bout.",
+     "calcul": "\"2\" + \"1\" → \"21\", un texte"
+    },
+    {
+     "fait": "Ligne 7, telle quelle.",
+     "pourquoi": "On ne retire pas 1 d'un mot. Python s'arrête. La vraie cause est plus haut, à la ligne 3.",
+     "calcul": "\"21\" − 1 → erreur"
+    },
+    {
+     "fait": "On corrige la ligne 3, puis on relit la ligne 7.",
+     "pourquoi": "Sans guillemets, ce sont des nombres. La ligne 7 marche alors sans qu'on y touche.",
+     "calcul": "2 + 1 = 3, puis 3 − 1 = 2"
+    },
+    {
+     "fait": "On corrige la ligne 5.",
+     "pourquoi": "Avec 1,8, Python range deux valeurs, 45.0 et 8. Il ne dit rien : seul l'affichage le montre. Avec 1.8, il calcule.",
+     "calcul": "(77 − 32) ÷ 1,8 = 45 ÷ 1,8 = 25"
+    },
+    {
+     "fait": "On assemble la ligne 8.",
+     "pourquoi": "print écrit les morceaux dans l'ordre, avec une espace entre deux.",
+     "calcul": "message · 2 · min | · 25.0 · C"
+    }
+   ],
+   "resultat": "Q - 96 St 2 min | 25.0 C",
+   "verifie": "à l'envers : 25 × 1,8 + 32 = 77. On retrouve la température de départ, en degrés Fahrenheit.",
+   "correction": "4"
+  }
+ ]
+}

@@ -3701,8 +3701,8 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- questions-394 « b1_2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b1_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Le bloc au bout de la flèche double&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>la batterie 12 V (volts)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La flèche a deux pointes&nbsp;: l'énergie entre le jour et ressort la nuit. Un seul composant fait les deux, la batterie.</p></li>
-<li><p>Le dernier bloc, qui fournit la station en 5 V (volts)&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>le convertisseur 12 V (volts) → 5 V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La batterie donne 12 V, la station en veut 5. Il faut donc un bloc qui abaisse la tension juste avant elle.</p></li>
+<li><p>Le bloc au bout de la flèche double&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>la batterie 12&nbsp;V (volts)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La flèche a deux pointes&nbsp;: l'énergie entre le jour et ressort la nuit. Un seul composant fait les deux, la batterie.</p></li>
+<li><p>Le dernier bloc, qui fournit la station en 5&nbsp;V (volts)&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>le convertisseur 12&nbsp;V (volts) →&nbsp;5&nbsp;V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La batterie donne 12&nbsp;V, la station en veut 5. Il faut donc un bloc qui abaisse la tension juste avant elle.</p></li>
 <li><p>Sous quelle forme l'énergie entre-t-elle dans le panneau&nbsp;?</p><p>✅ <b>énergie lumineuse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le panneau reçoit la lumière du soleil. Couvre-le&nbsp;: il ne donne plus rien, même s'il fait chaud.</p></li>
 <li><p>Sous quelle forme la batterie garde-t-elle l'énergie&nbsp;?</p><p>✅ <b>énergie chimique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans une batterie, des produits réagissent entre eux. Ils se transforment pendant la charge, et reviennent en arrière quand on s'en sert.</p></li>
 </ul></section>
@@ -3988,9 +3988,27 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- questions-394 « d2_3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-d2_3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Quelle batterie retiens-tu&nbsp;?</p><p>✅ <b>40 Ah (ampères-heures) — la capacité minimale + une marge de sécurité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut 72 h. Avec 20 Ah&nbsp;: 20 × 12 ÷ 6 = 40 h, c'est trop court. Avec 40 Ah&nbsp;: 80 h. Les 8 h de plus couvrent une batterie qui vieillit.</p></li>
+<li><p>Quelle batterie retiens-tu&nbsp;?</p><p>✅ <b>40&nbsp;Ah (ampères-heures) — la capacité minimale + une marge de sécurité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut 72&nbsp;h. Avec 20&nbsp;Ah&nbsp;: 20 × 12 ÷ 6 =&nbsp;40&nbsp;h, c'est trop court. Avec 40&nbsp;Ah&nbsp;: 80&nbsp;h. Les 8&nbsp;h de plus couvrent une batterie qui vieillit.</p></li>
 </ul></section>
 <!-- questions-394 « d2_3 » : fin -->
+<!-- demonstration-394 « demo-batterie-72h » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-batterie-72h" aria-label="La réponse démontrée : Choisir la batterie qui tient 72 h">
+<p class="demo-titre">🧭 Choisir la batterie qui tient 72&nbsp;h</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la capacité de la batterie, en ampères-heures (Ah).</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>La station consomme 6&nbsp;W, tout le temps.</li><li>Elle doit tenir 72&nbsp;h. La batterie est en 12&nbsp;V.</li><li>Énergie (Wh) =&nbsp;puissance (W) × durée (h). Capacité (Ah) =&nbsp;énergie (Wh) ÷ tension (V).</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On calcule l'énergie à garder en réserve.</p><p class="demo-calcul">6 × 72 =&nbsp;432&nbsp;Wh</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6&nbsp;W, c'est 6&nbsp;Wh dépensés chaque heure. On répète cette dépense 72 fois.</p></div></li>
+<li><div><p>On traduit cette énergie en ampères-heures.</p><p class="demo-calcul">432 ÷ 12 =&nbsp;36&nbsp;Ah</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le catalogue vend des Ah, pas des Wh. On passe de l'un à l'autre en divisant par la tension.</p></div></li>
+<li><div><p>On essaie la batterie de 20&nbsp;Ah.</p><p class="demo-calcul">20 × 12 =&nbsp;240&nbsp;Wh, et 240 ÷ 6 =&nbsp;40&nbsp;h&nbsp;: trop court</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On fait le chemin à l'envers&nbsp;: son énergie d'abord, puis le nombre d'heures qu'elle peut payer.</p></div></li>
+<li><div><p>On essaie celle de 40&nbsp;Ah.</p><p class="demo-calcul">40 × 12 =&nbsp;480&nbsp;Wh, et 480 ÷ 6 =&nbsp;80&nbsp;h&nbsp;: elle tient</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le geste est le même. Elle dépasse les 36&nbsp;Ah demandés&nbsp;: il reste donc une avance.</p></div></li>
+<li><div><p>On juge l'avance.</p><p class="demo-calcul">80 − 72 =&nbsp;8&nbsp;h d'avance</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une batterie s'use avec le temps, et le cyclone peut durer. Avec 36&nbsp;Ah pile, il ne resterait rien.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">La batterie de 40&nbsp;Ah&nbsp;: elle tient 80&nbsp;h, pour 72&nbsp;h demandées.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> avec 36&nbsp;Ah, on doit retrouver 72&nbsp;h tout juste&nbsp;: 36 × 12 ÷ 6 =&nbsp;72. C'est bien le minimum.</p>
+</section>
+<!-- demonstration-394 « demo-batterie-72h » : fin -->
       <p>Énergie : <b>432 Wh</b>. <br>Capacité minimale : <b>36 Ah</b>. <br>Choix : <b>40 Ah</b> — le minimum PLUS une marge
       (vieillissement de la batterie, cyclone qui s'éternise), sans tomber dans le surdimensionnement (coût, poids,
       impact environnemental d'une 100 Ah inutile). <br>Au simulateur : 20 Ah → 20 × 12 ÷ 6 = 40 h ❌ ; 40 Ah → 80 h ✅.</p>
@@ -4179,7 +4197,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- questions-394 « c3_1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-c3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>💨 Vent cyclonique (230 km/h)&nbsp;: quelle exigence impose-t-il&nbsp;?</p><p>✅ <b>des fixations renforcées et un mât très résistant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 230 km/h, c'est plus vite qu'une voiture sur l'autoroute. Le vent pousse sur le mât&nbsp;: il faut qu'il ne plie pas, et que ses attaches tiennent.</p></li>
+<li><p>💨 Vent cyclonique (230&nbsp;km/h)&nbsp;: quelle exigence impose-t-il&nbsp;?</p><p>✅ <b>des fixations renforcées et un mât très résistant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 230&nbsp;km/h, c'est plus vite qu'une voiture sur l'autoroute. Le vent pousse sur le mât&nbsp;: il faut qu'il ne plie pas, et que ses attaches tiennent.</p></li>
 <li><p>🧂 Embruns salins&nbsp;: quelle exigence imposent-ils&nbsp;?</p><p>✅ <b>des métaux protégés contre la corrosion</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'eau de mer contient du sel, et le sel accélère la rouille. Une couche de protection, comme le zinc, sépare le métal de l'air salé.</p></li>
 <li><p>☀ UV intenses&nbsp;: quelle exigence imposent-ils&nbsp;?</p><p>✅ <b>des plastiques traités anti-UV</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les UV cassent peu à peu les plastiques&nbsp;: ils blanchissent, puis se fendent. Le traitement les bloque, comme une crème solaire.</p></li>
 <li><p>🌱 Contrainte environnementale&nbsp;: quelle exigence impose-t-elle&nbsp;?</p><p>✅ <b>des matériaux recyclables et des pièces réparables</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une pièce qu'on change évite de jeter toute la station. Et un matériau recyclable resservira.</p></li>
@@ -4226,9 +4244,26 @@ body.ms .cac-reserve{--cac-bas:84px}
 <!-- questions-394 « b6_3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b6_3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>c) Quel fusible choisir pour protéger la ligne (courant normal&nbsp;: celui du a)&nbsp;?</p><p>✅ <b>1 A&nbsp;: au-dessus du courant normal, il fond seulement en cas d'anomalie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En temps normal, il passe environ la moitié d'un ampère&nbsp;: le fusible de 1 A ne bouge pas. Si le courant monte trop, il fond et coupe avant que les fils chauffent.</p></li>
+<li><p>c) Quel fusible choisir pour protéger la ligne (courant normal&nbsp;: celui du a)&nbsp;?</p><p>✅ <b>1&nbsp;A&nbsp;: au-dessus du courant normal, il fond seulement en cas d'anomalie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En temps normal, il passe environ la moitié d'un ampère&nbsp;: le fusible de 1&nbsp;A ne bouge pas. Si le courant monte trop, il fond et coupe avant que les fils chauffent.</p></li>
 </ul></section>
 <!-- questions-394 « b6_3 » : fin -->
+<!-- demonstration-394 « demo-ohm-cable » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-ohm-cable" aria-label="La réponse démontrée : Le courant, puis la tension perdue dans le câble">
+<p class="demo-titre">🧭 Le courant, puis la tension perdue dans le câble</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le courant que prend la station, la tension perdue dans le câble, et le bon fusible.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>La station prend 6&nbsp;W sous 12&nbsp;V.</li><li>Le câble a une résistance de 0,4&nbsp;Ω.</li><li>Puissance =&nbsp;tension × courant (P =&nbsp;U × I). Loi d'Ohm&nbsp;: U =&nbsp;R × I.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On cherche le courant.</p><p class="demo-calcul">I =&nbsp;P ÷ U =&nbsp;6 ÷ 12 =&nbsp;0,5&nbsp;A</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On connaît P et U. On cherche donc le nombre qui, multiplié par 12, donne 6&nbsp;: c'est une division.</p></div></li>
+<li><div><p>On calcule la tension perdue dans le câble.</p><p class="demo-calcul">U =&nbsp;R × I =&nbsp;0,4 × 0,5 =&nbsp;0,2&nbsp;V</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le câble freine un peu le courant, comme un tuyau étroit freine l'eau. La loi d'Ohm dit combien on y perd.</p></div></li>
+<li><div><p>On compare cette perte aux 12&nbsp;V.</p><p class="demo-calcul">12 − 0,2 =&nbsp;11,8&nbsp;V arrivent à la station</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0,2&nbsp;V sur 12, c'est très peu. Un câble deux fois plus long perdrait deux fois plus.</p></div></li>
+<li><div><p>On choisit le fusible.</p><p class="demo-calcul">0,1&nbsp;A et 0,5&nbsp;A&nbsp;: trop justes · 10&nbsp;A&nbsp;: bien trop haut · 1&nbsp;A&nbsp;: bon</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il doit laisser passer le courant normal, et couper vite s'il monte. On prend donc un peu plus que le courant normal, sans exagérer.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">0,5&nbsp;A dans la ligne, 0,2&nbsp;V perdus, et un fusible de 1&nbsp;A.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on remet le courant dans la première formule&nbsp;: 12 × 0,5 =&nbsp;6&nbsp;W. On retrouve la puissance de la station.</p>
+</section>
+<!-- demonstration-394 « demo-ohm-cable » : fin -->
       <p>I = P ÷ U = 6 ÷ 12 = <b>0,5 A</b>. <br>Chute dans le câble : U = R × I = 0,4 × 0,5 = <b>0,2 V</b> — la loi d'Ohm
       n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> — au-dessus du courant normal (0,5 A) pour ne pas fondre sans raison, assez bas pour couper
       net un court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>

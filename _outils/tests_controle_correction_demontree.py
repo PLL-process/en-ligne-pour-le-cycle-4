@@ -78,6 +78,10 @@ J = {"page": "x", "questions": [{"id": "q1", "question": "Quoi ?", "reponse": "l
 t = Q.poser(QP, J); cas("questions : le bloc est dans la correction", t.index("<details") < t.index('id="reponses-q1"') < t.index("</details>"))
 cas("questions : reposer ne change rien", Q.poser(t, J) == t)
 cas("questions : un grand nombre ne se coupe pas", "1&nbsp;980&nbsp;000" in t)
+u = P.typo("700 × 150 ÷ 1023 ≈ 102,6 hPa et 247 N·m, 343 m/s, 2 min")
+cas("typo : un nombre garde son unité", all(x in u for x in ("102,6&nbsp;hPa", "247&nbsp;N·m", "343&nbsp;m/s", "2&nbsp;min")), u)
+cas("typo : une ligne ne finit pas sur « = » ou « ≈ »", "≈&nbsp;102,6" in u, u)
+cas("typo : « 3 mâts » et « 2 machines » restent libres", P.typo("3 mâts, 2 machines, 4 hommes") == "3 mâts, 2 machines, 4 hommes")
 try: Q.poser(QP, {"page": "x", "questions": [{**J["questions"][0], "pourquoi": " "}]}); vu = "accepté"
 except SystemExit: vu = "refusé"
 cas("questions : une réponse sans raison est refusée", vu == "refusé", vu)

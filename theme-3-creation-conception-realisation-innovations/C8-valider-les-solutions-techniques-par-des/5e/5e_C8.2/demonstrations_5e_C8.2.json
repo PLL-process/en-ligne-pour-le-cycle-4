@@ -1,0 +1,40 @@
+{
+ "page": "sequence_5e_C8.2_patere-du-hall.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-barre-40kg",
+   "titre": "La barre des 40 kg, et la marge du bois",
+   "cherche": "la charge que la patère doit tenir, et l'avance du bois sur cette charge.",
+   "sait": [
+    "Un sac trempé pèse 8 kg. Coefficient de sécurité : 5.",
+    "Ruptures relevées : 41, 51, 53, 194 et 408 kg. Le bois est à 41."
+   ],
+   "etapes": [
+    {
+     "fait": "On calcule la charge exigée.",
+     "pourquoi": "La patère doit tenir cinq fois la charge prévue, au cas où un élève s'y suspend.",
+     "calcul": "5 × 8 = 40 kg"
+    },
+    {
+     "fait": "On compare les cinq relevés à 40.",
+     "pourquoi": "Chaque matériau doit casser au-dessus de la barre.",
+     "calcul": "41 · 51 · 53 · 194 · 408 : tous au-dessus de 40"
+    },
+    {
+     "fait": "On mesure l'avance du bois.",
+     "pourquoi": "« Au-dessus » ne suffit pas : de combien ? C'est comme arriver au bus avec trois secondes d'avance.",
+     "calcul": "41 − 40 = 1 kg"
+    },
+    {
+     "fait": "On l'écrit en pourcentage.",
+     "pourquoi": "On compare cette avance à ce qui est demandé.",
+     "calcul": "1 ÷ 40 = 0,025, soit 2,5 %"
+    }
+   ],
+   "resultat": "40 kg exigés. Le bois passe, avec 2,5 % d'avance seulement.",
+   "verifie": "si la vraie patère est 5 % moins solide que l'éprouvette, elle casse à 41 × 0,95 ≈ 39 kg. Elle ne passe plus.",
+   "correction": "3"
+  }
+ ]
+}

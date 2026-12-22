@@ -3036,9 +3036,9 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Éteindre la pompe&nbsp;: que devient le total de 5,87 Wh (wattheures)&nbsp;?</p><p>✅ <b>5,85 Wh — presque rien ne change</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 5,85 = 0,02 Wh. La pompe consomme donc 0,02 Wh par jour, presque rien.</p></li>
-<li><p>2. Éteindre la carte&nbsp;: que devient le total de 5,87 Wh&nbsp;?</p><p>✅ <b>0,47 Wh — presque tout disparaît</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 0,47 = 5,40 Wh. La carte prend à elle seule plus de neuf dixièmes de l'énergie.</p></li>
-<li><p>3. Pourquoi la pompe, qui tire 300 mA (milliampères), pèse-t-elle si peu&nbsp;?</p><p>✅ <b>parce qu'elle ne tourne que 60 secondes par jour</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie = puissance × durée. 300 mA, c'est beaucoup, mais pendant une minute sur les 1&nbsp;440 de la journée.</p></li>
+<li><p>1. Éteindre la pompe&nbsp;: que devient le total de 5,87&nbsp;Wh (wattheures)&nbsp;?</p><p>✅ <b>5,85&nbsp;Wh — presque rien ne change</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 5,85 =&nbsp;0,02&nbsp;Wh. La pompe consomme donc 0,02&nbsp;Wh par jour, presque rien.</p></li>
+<li><p>2. Éteindre la carte&nbsp;: que devient le total de 5,87&nbsp;Wh&nbsp;?</p><p>✅ <b>0,47&nbsp;Wh — presque tout disparaît</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 0,47 =&nbsp;5,40&nbsp;Wh. La carte prend à elle seule plus de neuf dixièmes de l'énergie.</p></li>
+<li><p>3. Pourquoi la pompe, qui tire 300&nbsp;mA (milliampères), pèse-t-elle si peu&nbsp;?</p><p>✅ <b>parce qu'elle ne tourne que 60 secondes par jour</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie =&nbsp;puissance × durée. 300&nbsp;mA, c'est beaucoup, mais pendant une minute sur les 1&nbsp;440 de la journée.</p></li>
 </ul></section>
 <!-- questions-394 « a0q1 » : fin --><div>
 
@@ -3194,7 +3194,24 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Passe les cinq sources au banc : une grille se remplit avec des relevés, pas avec des souvenirs.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- demonstration-394 « demo-piles-ete » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-piles-ete" aria-label="La réponse démontrée : Combien de piles 9 V pour l&#x27;été">
+<p class="demo-titre">🧭 Combien de piles 9&nbsp;V pour l'été</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le nombre de piles 9&nbsp;V pour 60 jours, et leur prix.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Une pile 9&nbsp;V tient environ 11 heures.</li><li>L'été dure 60 jours. Une pile coûte 3,50&nbsp;€.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On écrit 60 jours en heures.</p><p class="demo-calcul">60 × 24 =&nbsp;1&nbsp;440&nbsp;h</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'autonomie de la pile est en heures. On ne divise que des durées écrites dans la même unité.</p></div></li>
+<li><div><p>On cherche combien de fois 11 heures tiennent dans l'été.</p><p class="demo-calcul">1&nbsp;440 ÷ 11 ≈&nbsp;130,9</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque pile couvre 11 heures, puis la suivante prend le relais.</p></div></li>
+<li><div><p>On arrondit au-dessus.</p><p class="demo-calcul">131 piles</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec 130 piles, le jardin s'arrêterait avant la fin. On n'achète pas 0,9 pile.</p></div></li>
+<li><div><p>On calcule le prix.</p><p class="demo-calcul">131 × 3,50 =&nbsp;458,50&nbsp;€</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque pile se paie 3,50&nbsp;€.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">131 piles, soit environ 459&nbsp;€.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 11&nbsp;h, c'est un peu moins d'une demi-journée&nbsp;: il faut donc un peu plus de 2 piles par jour. 2 × 60 =&nbsp;120&nbsp;: 131 est cohérent.</p>
+</section>
+<!-- demonstration-394 « demo-piles-ete » : fin --><div>
       <p><b>Pile 9 V alcaline</b> — moins d'un jour</p>
       <p><b>4 piles AA alcalines</b> — un peu plus de deux jours</p>
       <p><b>Accu Li-ion 18650 rechargeable</b> — un jour et demi, puis il faut le recharger</p>
@@ -3296,7 +3313,7 @@ body.ms details.epingle{display:none!important}
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Question 1. Sur le seul critère de l'autonomie, quelle source gagne&nbsp;?</p><p>✅ <b>le secteur&nbsp;: illimitée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une pile se vide, un accu aussi. Le secteur arrive en continu&nbsp;: il ne s'arrête jamais.</p></li>
-<li><p>Question 2. Et pourtant le secteur pose un problème que la grille fait apparaître. Lequel&nbsp;?</p><p>✅ <b>il n'y a pas de prise au fond de la cour, et l'amener coûte 400 €</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Gagner sur un critère ne suffit pas. Il faudrait creuser une tranchée et tirer un câble&nbsp;: 400 € pour une carte de quelques euros.</p></li>
+<li><p>Question 2. Et pourtant le secteur pose un problème que la grille fait apparaître. Lequel&nbsp;?</p><p>✅ <b>il n'y a pas de prise au fond de la cour, et l'amener coûte 400&nbsp;€</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Gagner sur un critère ne suffit pas. Il faudrait creuser une tranchée et tirer un câble&nbsp;: 400&nbsp;€ pour une carte de quelques euros.</p></li>
 </ul></section>
 <!-- questions-394 « a3q1 » : fin --><div>
 
@@ -3349,7 +3366,7 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a4q2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a4q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>2. Avec ce montage, le panneau solaire 1 W (watts) donne 3,2 Wh par jour. Suffit-il&nbsp;?</p><p>✅ <b>suffit largement&nbsp;: il récolte près du triple</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne reste plus allumée&nbsp;: elle dort entre deux mesures. Le besoin tombe à environ un tiers de ce que le panneau récolte.</p></li>
+<li><p>2. Avec ce montage, le panneau solaire 1&nbsp;W (watts) donne 3,2&nbsp;Wh par jour. Suffit-il&nbsp;?</p><p>✅ <b>suffit largement&nbsp;: il récolte près du triple</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne reste plus allumée&nbsp;: elle dort entre deux mesures. Le besoin tombe à environ un tiers de ce que le panneau récolte.</p></li>
 </ul></section>
 <!-- questions-394 « a4q2 » : fin --><div>
 

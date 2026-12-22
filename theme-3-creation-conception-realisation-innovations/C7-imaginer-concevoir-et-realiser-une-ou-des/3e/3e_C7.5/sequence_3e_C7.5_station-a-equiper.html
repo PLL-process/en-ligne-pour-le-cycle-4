@@ -3830,9 +3830,26 @@ SINON
 <!-- questions-394 « a4q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a4q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Et la conclusion&nbsp;: qu'est-ce que le budget de courant a imposé, dans cette conception&nbsp;?</p><p>✅ <b>une exigence d'usage a fini par décider de la source d'énergie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On voulait que l'alerte se voie depuis la cour. Il fallait donc le bandeau, qui demande 580 mA. L'USB en donne 500&nbsp;: il a fallu une autre source.</p></li>
+<li><p>Et la conclusion&nbsp;: qu'est-ce que le budget de courant a imposé, dans cette conception&nbsp;?</p><p>✅ <b>une exigence d'usage a fini par décider de la source d'énergie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On voulait que l'alerte se voie depuis la cour. Il fallait donc le bandeau, qui demande 580&nbsp;mA. L'USB en donne 500&nbsp;: il a fallu une autre source.</p></li>
 </ul></section>
-<!-- questions-394 « a4q1 » : fin --><div>
+<!-- questions-394 « a4q1 » : fin -->
+<!-- demonstration-394 « demo-budget-courant » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-budget-courant" aria-label="La réponse démontrée : Le budget de courant, comme un budget d&#x27;argent">
+<p class="demo-titre">🧭 Le budget de courant, comme un budget d'argent</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> si le câble USB suffit, avec l'écran puis avec le bandeau.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Carte&nbsp;: 45&nbsp;mA. Anémomètre&nbsp;: 15&nbsp;mA. Carte SD&nbsp;: 40&nbsp;mA.</li><li>Écran LCD&nbsp;: 20&nbsp;mA. Bandeau de DEL&nbsp;: 480&nbsp;mA.</li><li>Le câble USB fournit 500&nbsp;mA au plus. La batterie, 2&nbsp;000&nbsp;mA.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On additionne les courants, avec l'écran.</p><p class="demo-calcul">45 + 15 + 20 + 40 =&nbsp;120&nbsp;mA</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque constituant prend sa part en même temps que les autres. C'est comme plusieurs robinets ouverts sur le même tuyau.</p></div></li>
+<li><div><p>On compare à ce que donne l'USB.</p><p class="demo-calcul">120 < 500&nbsp;: l'USB suffit</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On ne peut pas dépenser plus que ce qu'on a.</p></div></li>
+<li><div><p>On remplace l'écran par le bandeau.</p><p class="demo-calcul">45 + 15 + 480 + 40 =&nbsp;580&nbsp;mA</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un seul nombre change dans l'addition, mais c'est de loin le plus gros.</p></div></li>
+<li><div><p>On compare de nouveau.</p><p class="demo-calcul">580 > 500&nbsp;: l'USB ne suffit plus · 580 < 2&nbsp;000&nbsp;: la batterie suffit</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il manque 80&nbsp;mA. La batterie, elle, en donne bien assez.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">580&nbsp;mA avec le bandeau&nbsp;: il faut la batterie.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le bandeau demande 480 − 20 =&nbsp;460&nbsp;mA de plus que l'écran, et 120 + 460 =&nbsp;580. On retrouve le total.</p>
+</section>
+<!-- demonstration-394 « demo-budget-courant » : fin --><div>
 
       <table class="refs">
       <tr><th>Configuration testée</th><th>Courant demandé, en milliampères (mA)</th></tr>

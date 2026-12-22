@@ -3007,9 +3007,26 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a3q3 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Question 3. Le bois casse à 41 kg pour 40 kg exigés. Que dis-tu au gestionnaire&nbsp;?</p><p>✅ <b>ça passe tout juste&nbsp;: une pièce un peu moins bonne que l'éprouvette ne passe plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 1 kg d'avance sur 40, c'est 2,5 %. Un petit nœud dans le bois suffit à perdre cette avance.</p></li>
+<li><p>Question 3. Le bois casse à 41&nbsp;kg pour 40&nbsp;kg exigés. Que dis-tu au gestionnaire&nbsp;?</p><p>✅ <b>ça passe tout juste&nbsp;: une pièce un peu moins bonne que l'éprouvette ne passe plus</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 1&nbsp;kg d'avance sur 40, c'est 2,5&nbsp;%. Un petit nœud dans le bois suffit à perdre cette avance.</p></li>
 </ul></section>
-<!-- questions-394 « a3q3 » : fin --><div>
+<!-- questions-394 « a3q3 » : fin -->
+<!-- demonstration-394 « demo-barre-40kg » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-barre-40kg" aria-label="La réponse démontrée : La barre des 40 kg, et la marge du bois">
+<p class="demo-titre">🧭 La barre des 40&nbsp;kg, et la marge du bois</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la charge que la patère doit tenir, et l'avance du bois sur cette charge.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Un sac trempé pèse 8&nbsp;kg. Coefficient de sécurité&nbsp;: 5.</li><li>Ruptures relevées&nbsp;: 41, 51, 53, 194 et 408&nbsp;kg. Le bois est à 41.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On calcule la charge exigée.</p><p class="demo-calcul">5 × 8 =&nbsp;40&nbsp;kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La patère doit tenir cinq fois la charge prévue, au cas où un élève s'y suspend.</p></div></li>
+<li><div><p>On compare les cinq relevés à 40.</p><p class="demo-calcul">41 · 51 · 53 · 194 · 408&nbsp;: tous au-dessus de 40</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque matériau doit casser au-dessus de la barre.</p></div></li>
+<li><div><p>On mesure l'avance du bois.</p><p class="demo-calcul">41 − 40 =&nbsp;1&nbsp;kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Au-dessus&nbsp;» ne suffit pas&nbsp;: de combien&nbsp;? C'est comme arriver au bus avec trois secondes d'avance.</p></div></li>
+<li><div><p>On l'écrit en pourcentage.</p><p class="demo-calcul">1 ÷ 40 =&nbsp;0,025, soit 2,5&nbsp;%</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare cette avance à ce qui est demandé.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">40&nbsp;kg exigés. Le bois passe, avec 2,5&nbsp;% d'avance seulement.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> si la vraie patère est 5&nbsp;% moins solide que l'éprouvette, elle casse à 41 × 0,95 ≈&nbsp;39&nbsp;kg. Elle ne passe plus.</p>
+</section>
+<!-- demonstration-394 « demo-barre-40kg » : fin --><div>
       <p><b>1 — 40 kg.</b> 8 × 5. Le coefficient de sécurité n'est pas une précaution de peureux :
       c'est la reconnaissance qu'on ne connaît ni la vraie charge, ni la vraie pièce.</p>
       <p><b>2 — les cinq</b> passent la barre des 40 kg : 41, 51, 53, 194 et 408. <br>C'est justement

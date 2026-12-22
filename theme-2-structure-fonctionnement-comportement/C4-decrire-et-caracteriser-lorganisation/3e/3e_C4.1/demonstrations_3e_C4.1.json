@@ -1,0 +1,81 @@
+{
+ "page": "sequence_3e_C4.1-C4.2_energie_station.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-batterie-72h",
+   "titre": "Choisir la batterie qui tient 72 h",
+   "cherche": "la capacité de la batterie, en ampères-heures (Ah).",
+   "sait": [
+    "La station consomme 6 W, tout le temps.",
+    "Elle doit tenir 72 h. La batterie est en 12 V.",
+    "Énergie (Wh) = puissance (W) × durée (h). Capacité (Ah) = énergie (Wh) ÷ tension (V)."
+   ],
+   "etapes": [
+    {
+     "fait": "On calcule l'énergie à garder en réserve.",
+     "pourquoi": "6 W, c'est 6 Wh dépensés chaque heure. On répète cette dépense 72 fois.",
+     "calcul": "6 × 72 = 432 Wh"
+    },
+    {
+     "fait": "On traduit cette énergie en ampères-heures.",
+     "pourquoi": "Le catalogue vend des Ah, pas des Wh. On passe de l'un à l'autre en divisant par la tension.",
+     "calcul": "432 ÷ 12 = 36 Ah"
+    },
+    {
+     "fait": "On essaie la batterie de 20 Ah.",
+     "pourquoi": "On fait le chemin à l'envers : son énergie d'abord, puis le nombre d'heures qu'elle peut payer.",
+     "calcul": "20 × 12 = 240 Wh, et 240 ÷ 6 = 40 h : trop court"
+    },
+    {
+     "fait": "On essaie celle de 40 Ah.",
+     "pourquoi": "Le geste est le même. Elle dépasse les 36 Ah demandés : il reste donc une avance.",
+     "calcul": "40 × 12 = 480 Wh, et 480 ÷ 6 = 80 h : elle tient"
+    },
+    {
+     "fait": "On juge l'avance.",
+     "pourquoi": "Une batterie s'use avec le temps, et le cyclone peut durer. Avec 36 Ah pile, il ne resterait rien.",
+     "calcul": "80 − 72 = 8 h d'avance"
+    }
+   ],
+   "resultat": "la batterie de 40 Ah : elle tient 80 h, pour 72 h demandées.",
+   "verifie": "avec 36 Ah, on doit retrouver 72 h tout juste : 36 × 12 ÷ 6 = 72. C'est bien le minimum.",
+   "correction": "2"
+  },
+  {
+   "id": "demo-ohm-cable",
+   "titre": "Le courant, puis la tension perdue dans le câble",
+   "cherche": "le courant que prend la station, la tension perdue dans le câble, et le bon fusible.",
+   "sait": [
+    "La station prend 6 W sous 12 V.",
+    "Le câble a une résistance de 0,4 Ω.",
+    "Puissance = tension × courant (P = U × I). Loi d'Ohm : U = R × I."
+   ],
+   "etapes": [
+    {
+     "fait": "On cherche le courant.",
+     "pourquoi": "On connaît P et U. On cherche donc le nombre qui, multiplié par 12, donne 6 : c'est une division.",
+     "calcul": "I = P ÷ U = 6 ÷ 12 = 0,5 A"
+    },
+    {
+     "fait": "On calcule la tension perdue dans le câble.",
+     "pourquoi": "Le câble freine un peu le courant, comme un tuyau étroit freine l'eau. La loi d'Ohm dit combien on y perd.",
+     "calcul": "U = R × I = 0,4 × 0,5 = 0,2 V"
+    },
+    {
+     "fait": "On compare cette perte aux 12 V.",
+     "pourquoi": "0,2 V sur 12, c'est très peu. Un câble deux fois plus long perdrait deux fois plus.",
+     "calcul": "12 − 0,2 = 11,8 V arrivent à la station"
+    },
+    {
+     "fait": "On choisit le fusible.",
+     "pourquoi": "Il doit laisser passer le courant normal, et couper vite s'il monte. On prend donc un peu plus que le courant normal, sans exagérer.",
+     "calcul": "0,1 A et 0,5 A : trop justes · 10 A : bien trop haut · 1 A : bon"
+    }
+   ],
+   "resultat": "0,5 A dans la ligne, 0,2 V perdus, et un fusible de 1 A.",
+   "verifie": "on remet le courant dans la première formule : 12 × 0,5 = 6 W. On retrouve la puissance de la station.",
+   "correction": "6"
+  }
+ ]
+}

@@ -3141,7 +3141,7 @@ cette pièce — et pas pour la raison qu'on croit. <br>Les deux qui restent la 
 <!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. La sonde fait 20 mm de long. Entre-t-elle dans la fente sortie de la fraiseuse&nbsp;?</p><p>✅ <b>non&nbsp;: les extrémités sont arrondies, il ne reste que 17 mm de fente droite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'outil est rond&nbsp;: il laisse un arrondi à chaque bout. Il reste 17 mm droits, et la sonde en demande 20.</p></li>
+<li><p>1. La sonde fait 20&nbsp;mm de long. Entre-t-elle dans la fente sortie de la fraiseuse&nbsp;?</p><p>✅ <b>non&nbsp;: les extrémités sont arrondies, il ne reste que 17&nbsp;mm de fente droite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'outil est rond&nbsp;: il laisse un arrondi à chaque bout. Il reste 17&nbsp;mm droits, et la sonde en demande 20.</p></li>
 <li><p>2. Est-ce un défaut de la fraiseuse&nbsp;?</p><p>✅ <b>non&nbsp;: un outil rond ne peut pas creuser un angle vif, c'est son domaine</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Essaie de dessiner un coin avec un gros feutre&nbsp;: la pointe ronde ne va pas au fond. La machine fait ce qu'elle peut faire.</p></li>
 <li><p>3. On veut garder la fraiseuse. Que faut-il ajouter au dessin pour que la sonde entre quand même&nbsp;?</p><p>✅ <b>deux dégagements d'angle aux extrémités, qui libèrent la longueur droite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On creuse un petit rond dans chaque coin. L'arrondi se retrouve à côté de la fente, et toute la longueur droite est libre.</p></li>
 </ul></section>
@@ -3203,10 +3203,27 @@ cette pièce — et pas pour la raison qu'on croit. <br>Les deux qui restent la 
 <!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Pour les 4 bacs du jardin, les deux moyens tiennent-ils dans les 3 h&nbsp;?</p><p>✅ <b>oui&nbsp;: 18 min à la découpe laser, 1 h 13 à la fraiseuse numérique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 3 h, c'est 180 minutes. 18 minutes et 73 minutes sont toutes les deux en dessous.</p></li>
-<li><p>2. Pour 30 supports, un par élève, que se passe-t-il&nbsp;?</p><p>✅ <b>la fraiseuse sort du délai&nbsp;: 6 h 25 contre 1 h 10 à la découpe laser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6 h 25 dépasse 3 h&nbsp;; 1 h 10 non. Pour quatre pièces, les deux allaient bien. C'est le nombre de pièces qui décide.</p></li>
+<li><p>1. Pour les 4 bacs du jardin, les deux moyens tiennent-ils dans les 3&nbsp;h&nbsp;?</p><p>✅ <b>oui&nbsp;: 18&nbsp;min à la découpe laser, 1&nbsp;h 13 à la fraiseuse numérique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 3&nbsp;h, c'est 180 minutes. 18 minutes et 73 minutes sont toutes les deux en dessous.</p></li>
+<li><p>2. Pour 30 supports, un par élève, que se passe-t-il&nbsp;?</p><p>✅ <b>la fraiseuse sort du délai&nbsp;: 6&nbsp;h 25 contre 1&nbsp;h 10 à la découpe laser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6&nbsp;h 25 dépasse 3&nbsp;h&nbsp;; 1&nbsp;h 10 non. Pour quatre pièces, les deux allaient bien. C'est le nombre de pièces qui décide.</p></li>
 </ul></section>
-<!-- questions-394 « a3q1 » : fin --><div>
+<!-- questions-394 « a3q1 » : fin -->
+<!-- demonstration-394 « demo-temps-machine » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-temps-machine" aria-label="La réponse démontrée : Le temps de machine, pour 4 pièces puis pour 30">
+<p class="demo-titre">🧭 Le temps de machine, pour 4 pièces puis pour 30</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> si chaque machine finit en moins de 3 heures.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Laser&nbsp;: 10&nbsp;min de préparation, puis 2&nbsp;min par pièce.</li><li>Fraiseuse&nbsp;: 25&nbsp;min de préparation, puis 12&nbsp;min par pièce.</li><li>Temps disponible&nbsp;: 3&nbsp;h.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On écrit 3 heures en minutes.</p><p class="demo-calcul">3 × 60 =&nbsp;180&nbsp;min</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les temps des machines sont en minutes&nbsp;: on compare dans la même unité.</p></div></li>
+<li><div><p>On calcule pour 4 pièces.</p><p class="demo-calcul">laser&nbsp;: 10 + 4 × 2 =&nbsp;18&nbsp;min · fraiseuse&nbsp;: 25 + 4 × 12 =&nbsp;73&nbsp;min</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La préparation se fait une seule fois, comme le four qu'on préchauffe. Le reste se répète pour chaque pièce.</p></div></li>
+<li><div><p>On calcule pour 30 pièces.</p><p class="demo-calcul">laser&nbsp;: 10 + 30 × 2 =&nbsp;70&nbsp;min · fraiseuse&nbsp;: 25 + 30 × 12 =&nbsp;385&nbsp;min</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On garde la même préparation, et on change seulement le nombre de pièces.</p></div></li>
+<li><div><p>On compare à 180 minutes.</p><p class="demo-calcul">70 < 180 : oui · 385 > 180&nbsp;: non</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 385 dépasse. Ce sont les 12 minutes par pièce qui pèsent, pas la préparation.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">4 pièces&nbsp;: les deux tiennent. 30 pièces&nbsp;: seul le laser tient.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on repasse en heures&nbsp;: 73 =&nbsp;60 + 13, soit 1&nbsp;h 13&nbsp;; 385 =&nbsp;6 × 60 + 25, soit 6&nbsp;h 25. Ce sont les temps affichés par l'atelier.</p>
+</section>
+<!-- demonstration-394 « demo-temps-machine » : fin --><div>
 
       <p><b>1.</b> Oui, largement : <b>18 min</b> au laser — soit 10 de préparation plus
       4 × 2 — et <b>1 h 13</b> à la fraiseuse, soit 25 plus 4 × 12. <br>Pour quatre pièces, la

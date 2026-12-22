@@ -1,0 +1,41 @@
+{
+ "page": "sequence_4e_C7.3_bac-du-jardin.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-cout-15-ans",
+   "titre": "Le prix de quinze ans de bac",
+   "cherche": "ce que coûte chaque matériau sur 15 ans, achats de remplacement compris.",
+   "sait": [
+    "PP recyclé : 90,44 €, dure 6 ans.",
+    "PVC : 166,60 €, dure 8 ans.",
+    "Teck : 309,40 €, dure 15 ans."
+   ],
+   "etapes": [
+    {
+     "fait": "On compte les achats du PP recyclé.",
+     "pourquoi": "Deux bacs couvrent 12 ans : ce n'est pas assez. On n'achète pas une moitié de bac, donc on passe à trois.",
+     "calcul": "15 ÷ 6 = 2,5 → 3 achats · 3 × 90,44 = 271,32 €"
+    },
+    {
+     "fait": "On compte ceux du PVC.",
+     "pourquoi": "Un bac s'arrête à 8 ans. Il en faut un deuxième pour aller jusqu'à 15.",
+     "calcul": "15 ÷ 8 ≈ 1,9 → 2 achats · 2 × 166,60 = 333,20 €"
+    },
+    {
+     "fait": "On compte ceux du teck.",
+     "pourquoi": "Il dure exactement les 15 ans demandés.",
+     "calcul": "15 ÷ 15 = 1 achat · 309,40 €"
+    },
+    {
+     "fait": "On range les trois coûts.",
+     "pourquoi": "À l'achat, le PVC était devant le teck. Il faut le payer deux fois : il passe derrière.",
+     "calcul": "271,32 < 309,40 < 333,20"
+    }
+   ],
+   "resultat": "PP recyclé 271 €, teck 309 €, PVC 333 €.",
+   "verifie": "on compte les années couvertes : 3 × 6 = 18, 2 × 8 = 16 et 1 × 15 = 15. Chaque choix va bien jusqu'à 15 ans.",
+   "correction": "2"
+  }
+ ]
+}

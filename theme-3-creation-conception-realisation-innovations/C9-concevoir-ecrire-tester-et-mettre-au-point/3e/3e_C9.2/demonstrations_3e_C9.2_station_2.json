@@ -1,0 +1,41 @@
+{
+ "page": "sequence_3e_C9.2-C8.3_station_2_programmer.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-conversion-vent",
+   "titre": "De la valeur lue à la vitesse du vent",
+   "cherche": "la vitesse, en km/h, quand la carte lit 512.",
+   "sait": [
+    "La carte lit un nombre de 0 à 1023.",
+    "L'échelle du vent va de 0 à 250 km/h.",
+    "Seuils : 63, 118 et 178 km/h."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit ce que vaut toute l'échelle.",
+     "pourquoi": "Les deux échelles commencent à 0. Quand l'une est au bout, l'autre aussi : 1023 correspond à 250.",
+     "calcul": "1023 → 250 km/h"
+    },
+    {
+     "fait": "On cherche la part de l'échelle déjà parcourue.",
+     "pourquoi": "C'est comme une jauge d'essence : on regarde d'abord à quelle fraction du plein on est.",
+     "calcul": "512 ÷ 1023 ≈ 0,5005, soit la moitié"
+    },
+    {
+     "fait": "On prend la même part de 250.",
+     "pourquoi": "C'est la proportionnalité : à mi-chemin sur une échelle, on est à mi-chemin sur l'autre. Dans le programme, on multiplie d'abord et on divise ensuite : le résultat est le même.",
+     "calcul": "512 × 250 ÷ 1023 ≈ 125,1 km/h"
+    },
+    {
+     "fait": "On compare aux seuils, du plus haut au plus bas.",
+     "pourquoi": "Le programme s'arrête au premier « oui ». Il faut donc commencer par le niveau le plus grave.",
+     "calcul": "125 ≥ 178 ? Non. 125 ≥ 118 ? Oui."
+    }
+   ],
+   "resultat": "125 km/h : niveau « ouragan ».",
+   "verifie": "512 est la moitié de 1023, et 125 est la moitié de 250. Si tu trouves plus de 250, tu as oublié de diviser.",
+   "correction": "3"
+  }
+ ]
+}

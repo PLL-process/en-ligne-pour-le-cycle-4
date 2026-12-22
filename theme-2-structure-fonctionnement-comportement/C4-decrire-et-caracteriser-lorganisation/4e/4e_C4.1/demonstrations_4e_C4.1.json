@@ -86,5 +86,36 @@
    ],
    "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
   }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-612-en-pourcent",
+   "titre": "Comment 612 devient 60 %",
+   "cherche": "le pourcentage qui correspond à la valeur brute 612.",
+   "sait": [
+    "Le capteur envoie un nombre de 0 à 1 023.",
+    "Un pourcentage va de 0 à 100."
+   ],
+   "etapes": [
+    {
+     "fait": "On compare 612 au plus grand nombre possible.",
+     "pourquoi": "612 tout seul ne dit rien. Est-ce beaucoup ? Il faut savoir que le maximum est 1 023.",
+     "calcul": "612 ÷ 1 023 ≈ 0,598"
+    },
+    {
+     "fait": "On ramène le résultat sur 100.",
+     "pourquoi": "« Pour cent » veut dire « sur 100 ». Une note de 12 sur 20 devient 60 sur 100 de la même façon.",
+     "calcul": "0,598 × 100 = 59,8 %"
+    },
+    {
+     "fait": "On arrondit.",
+     "pourquoi": "Le capteur n'est pas précis au dixième. 60 % se lit d'un coup d'œil.",
+     "calcul": "59,8 ≈ 60"
+    }
+   ],
+   "resultat": "environ 60 %.",
+   "verifie": "la moitié de 1 023 est à peu près 512, et la moitié de 100 est 50. 612 est un peu au-dessus de la moitié : 60 % aussi.",
+   "correction": "3"
+  }
  ]
 }

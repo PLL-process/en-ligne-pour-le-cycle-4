@@ -2295,7 +2295,53 @@ fieldset.choix input{width:20px;height:20px;flex:0 0 auto}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:#81fba1;--dm-w:#ffd66b;
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
   
 <!-- ===================== Fin SECTION 1 — HEAD + CSS ===================== -->
 
@@ -2942,7 +2988,24 @@ while True:
       <br>3. Écris la condition <code>elif d &lt; SEUIL:</code> avec 20 et 15, puis avec 20 et 25.
       <br>4. Range chaque rôle&nbsp;: mesurer, décider, agir.</p></details>
       <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
-        <p><b>1.</b> Le capteur envoie un son très aigu (des ultrasons) et chronomètre le temps jusqu'au retour de l'écho.
+        <!-- demonstration-394 « demo-echo » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-echo" aria-label="La réponse démontrée : Du temps de l&#x27;écho à la distance du mur">
+<p class="demo-titre">🧭 Du temps de l'écho à la distance du mur</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la distance entre le capteur et le mur, quand l'écho revient après 1&nbsp;166&nbsp;µs.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Le son va à 343&nbsp;m par seconde.</li><li>1&nbsp;µs (microseconde) =&nbsp;un millionième de seconde.</li><li>Le son fait l'aller et le retour.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On écrit le temps en secondes.</p><p class="demo-calcul">1&nbsp;166&nbsp;µs =&nbsp;0,001166&nbsp;s</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La vitesse est en mètres par seconde. Il faut donc un temps en secondes.</p></div></li>
+<li><div><p>On calcule le chemin fait par le son.</p><p class="demo-calcul">343 × 0,001166 ≈&nbsp;0,40&nbsp;m, soit 40&nbsp;cm</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Distance =&nbsp;vitesse × temps, comme pour une voiture.</p></div></li>
+<li><div><p>On divise par deux.</p><p class="demo-calcul">40 ÷ 2 =&nbsp;20&nbsp;cm</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le son est allé jusqu'au mur, puis il est revenu. Le robot, lui, veut savoir où est le mur&nbsp;: un seul trajet.</p></div></li>
+<li><div><p>On met 20 dans la condition.</p><p class="demo-calcul">20 < 15&nbsp;: faux, il avance · 20 < 25&nbsp;: vrai, il recule</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La mesure est la même dans les deux essais. C'est le seuil qui change, donc la décision change.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Le mur est à 20&nbsp;cm.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> l'aller et le retour font 20 + 20 =&nbsp;40&nbsp;cm. C'est bien le chemin trouvé à la deuxième étape.</p>
+</section>
+<!-- demonstration-394 « demo-echo » : fin -->
+<p><b>1.</b> Le capteur envoie un son très aigu (des ultrasons) et chronomètre le temps jusqu'au retour de l'écho.
         <br>Pendant ce temps, le son fait l'aller (20&nbsp;cm) <b>et</b> le retour (20&nbsp;cm)&nbsp;: 40&nbsp;cm.
         <br>Le capteur divise par 2 pour donner la distance jusqu'au mur&nbsp;: 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm. C'est ce nombre que reçoit <code>d</code>.</p>
         <p>Le calcul complet&nbsp;: 1&nbsp;166&nbsp;µs × 343&nbsp;m/s = 0,40&nbsp;m = 40&nbsp;cm (le son va à 343 mètres par seconde dans l'air à 20&nbsp;°C)&nbsp;; 40&nbsp;÷&nbsp;2&nbsp;=&nbsp;20&nbsp;cm.</p>

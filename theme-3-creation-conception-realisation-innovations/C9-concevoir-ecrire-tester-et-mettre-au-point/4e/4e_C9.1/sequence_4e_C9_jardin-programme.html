@@ -4916,7 +4916,7 @@ body.ms details.epingle{display:none!important}
 <section class="demo dm-questions" id="reponses-a1_r1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Pourquoi la pompe ne se branche-t-elle pas directement sur une broche de la carte&nbsp;?</p><p>✅ <b>parce qu'elle demande trop de courant pour une broche</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une broche donne un courant minuscule, assez pour un voyant. La pompe en demande des dizaines de fois plus&nbsp;: la broche brûlerait.</p></li>
-<li><p>Le relais fabrique-t-il l'énergie qui fait tourner la pompe&nbsp;?</p><p>✅ <b>non&nbsp;: il laisse passer celle de l'alimentation 12 V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme un robinet&nbsp;: il ne fabrique pas l'eau, il la laisse passer. L'énergie vient de l'alimentation 12 V.</p></li>
+<li><p>Le relais fabrique-t-il l'énergie qui fait tourner la pompe&nbsp;?</p><p>✅ <b>non&nbsp;: il laisse passer celle de l'alimentation 12&nbsp;V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme un robinet&nbsp;: il ne fabrique pas l'eau, il la laisse passer. L'énergie vient de l'alimentation 12&nbsp;V.</p></li>
 </ul></section>
 <!-- questions-394 « a1_r1 » : fin -->
       <p><b>a) Les six fonctions.</b><br>capteur d'humidité (et horloge de la carte) → <b>ACQUÉRIR</b>&nbsp;; <br>carte + programme → <b>TRAITER</b>&nbsp;; <br>affichage et voyant → <b>COMMUNIQUER</b>&nbsp;; <br>alimentation 12 V séparée → <b>ALIMENTER</b>&nbsp;; <br>relais → <b>DISTRIBUER</b>, en tant que <b>préactionneur</b>&nbsp;; <br>moteur de la pompe → <b>CONVERTIR</b>. <br>L'étiquette de trop est <b>TRANSMETTRE</b> : dans ce jardin, la fonction est <b>absente</b> — la pompe met elle-même l'eau en mouvement, sans mécanisme entre le moteur et la turbine.</p>
@@ -5077,8 +5077,8 @@ FIN SI</div>
 <ul class="dm-q">
 <li><p>Le losange contient un ET. Pourquoi n'a-t-on pas dessiné deux losanges à la suite&nbsp;?</p><p>✅ <b>parce que c'est UNE seule décision sur deux conditions</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On pose une seule question&nbsp;: «&nbsp;la terre est-elle sèche ET l'heure est-elle bonne&nbsp;?&nbsp;». Une question, un losange, deux sorties.</p></li>
 <li><p>Il n'y a aucun bloc FIN. Est-ce un oubli&nbsp;?</p><p>✅ <b>non&nbsp;: le programme boucle et ne doit pas s'arrêter</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le jardin a besoin d'eau tous les jours. Le programme revient donc toujours à la mesure.</p></li>
-<li><p>Combien de parallélogrammes (entrées et sorties) compte cet algorigramme&nbsp;?</p><p>✅ <b>3&nbsp;: mesurer, allumer, éteindre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Mesurer fait entrer une valeur. Allumer et éteindre font sortir un ordre. 1 + 2 = 3.</p></li>
-<li><p>À H = 25 % et heure = 23 h, quel chemin la mesure suit-elle&nbsp;?</p><p>✅ <b>la sortie NON&nbsp;: l'heure est hors de la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 23 h entre 6 h et 10 h&nbsp;: faux. Avec ET, il faut deux «&nbsp;vrai&nbsp;»&nbsp;: on sort par NON.</p></li>
+<li><p>Combien de parallélogrammes (entrées et sorties) compte cet algorigramme&nbsp;?</p><p>✅ <b>3&nbsp;: mesurer, allumer, éteindre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Mesurer fait entrer une valeur. Allumer et éteindre font sortir un ordre. 1 + 2 =&nbsp;3.</p></li>
+<li><p>À H =&nbsp;25&nbsp;% et heure =&nbsp;23&nbsp;h, quel chemin la mesure suit-elle&nbsp;?</p><p>✅ <b>la sortie NON&nbsp;: l'heure est hors de la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 23&nbsp;h entre 6&nbsp;h et 10&nbsp;h&nbsp;: faux. Avec ET, il faut deux «&nbsp;vrai&nbsp;»&nbsp;: on sort par NON.</p></li>
 <li><p>Pendant un tour de boucle, par lesquels des blocs 4 (allumer) et 5 (éteindre) le programme passe-t-il&nbsp;?</p><p>✅ <b>par un seul des deux&nbsp;: le 4 sur OUI, le 5 sur NON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une question n'a qu'une réponse à la fois. Le programme suit une flèche, et passe donc par un seul bloc.</p></li>
 </ul></section>
 <!-- questions-394 « a2_q1 » : fin -->
@@ -5312,10 +5312,10 @@ heure = <span class="num">8</span>
 <!-- questions-394 « a3_q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Pourquoi écrire SEUIL = 40 en haut, au lieu de mettre 40 directement dans le if&nbsp;?</p><p>✅ <b>pour changer le réglage à un seul endroit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le jour où il faut 45, tu changes une ligne. Si 40 était écrit partout, tu en oublierais un.</p></li>
+<li><p>Pourquoi écrire SEUIL =&nbsp;40 en haut, au lieu de mettre 40 directement dans le if&nbsp;?</p><p>✅ <b>pour changer le réglage à un seul endroit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le jour où il faut 45, tu changes une ligne. Si 40 était écrit partout, tu en oublierais un.</p></li>
 <li><p>La ligne if … correspond à quelle forme de l'algorigramme&nbsp;?</p><p>✅ <b>au losange de décision</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> if veut dire «&nbsp;si&nbsp;». Ce qui suit est une question, vraie ou fausse&nbsp;: c'est le losange.</p></li>
-<li><p>Que se passe-t-il si on remplace and par or&nbsp;?</p><p>✅ <b>la pompe s'allume dès qu'UNE condition est vraie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> or veut dire «&nbsp;ou&nbsp;». Une terre humide à 8 h suffirait à lancer la pompe&nbsp;: on arroserait pour rien.</p></li>
-<li><p>Dans le vrai jardin, quelles lignes seront remplacées par du matériel&nbsp;?</p><p>✅ <b>les lignes H = 25, heure = 8 et les print</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aujourd'hui, tu tapes la valeur&nbsp;; dans le jardin, le capteur la donnera. Et print deviendra un ordre au relais. La décision, elle, ne change pas.</p></li>
+<li><p>Que se passe-t-il si on remplace and par or&nbsp;?</p><p>✅ <b>la pompe s'allume dès qu'UNE condition est vraie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> or veut dire «&nbsp;ou&nbsp;». Une terre humide à 8&nbsp;h suffirait à lancer la pompe&nbsp;: on arroserait pour rien.</p></li>
+<li><p>Dans le vrai jardin, quelles lignes seront remplacées par du matériel&nbsp;?</p><p>✅ <b>les lignes H =&nbsp;25, heure =&nbsp;8 et les print</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aujourd'hui, tu tapes la valeur&nbsp;; dans le jardin, le capteur la donnera. Et print deviendra un ordre au relais. La décision, elle, ne change pas.</p></li>
 </ul></section>
 <!-- questions-394 « a3_q1 » : fin -->
       <figure class="correction-outil">
@@ -5454,18 +5454,18 @@ heure = <span class="num">8</span>
 <!-- questions-394 « a4_a1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a4_a1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Essai 1&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 8 h est entre 6 h et 10 h&nbsp;: vrai. Les deux sont vrais, la pompe part.</p></li>
+<li><p>Essai 1&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 8&nbsp;h est entre 6&nbsp;h et 10&nbsp;h&nbsp;: vrai. Les deux sont vrais, la pompe part.</p></li>
 <li><p>Essai 1&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran dit la même chose que ta prédiction&nbsp;: l'essai est réussi.</p></li>
 <li><p>Essai 2&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 55 &lt; 40&nbsp;: faux. Une seule condition fausse suffit à bloquer.</p></li>
 <li><p>Essai 2&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que le programme n'arrose pas une terre déjà humide.</p></li>
-<li><p>Essai 3&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai, mais 23 h est hors de la plage. Le ET bloque.</p></li>
+<li><p>Essai 3&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai, mais 23&nbsp;h est hors de la plage. Le ET bloque.</p></li>
 <li><p>Essai 3&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que l'heure compte vraiment&nbsp;: la terre est la même qu'à l'essai 1.</p></li>
-<li><p>Essai 4&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 39 &lt; 40&nbsp;: vrai, de justesse. 7 h est dans la plage. La pompe part.</p></li>
+<li><p>Essai 4&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 39 &lt; 40&nbsp;: vrai, de justesse. 7&nbsp;h est dans la plage. La pompe part.</p></li>
 <li><p>Essai 4&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai montre que le programme arrose jusqu'au bord du seuil.</p></li>
 <li><p>Essai 5&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 40 &lt; 40&nbsp;: faux, car 40 est égal à 40. Avec le signe &lt;, le seuil lui-même ne compte pas.</p></li>
 <li><p>Essai 5&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un point de plus qu'à l'essai 4, et tout change&nbsp;: la frontière est exactement à 40.</p></li>
 <li><p>Essai 6&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF, sans aucun message d'alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 250 &lt; 40&nbsp;: faux, donc la pompe reste arrêtée. Et rien, dans le programme, ne parle des valeurs impossibles.</p></li>
-<li><p>Essai 6&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF, sans aucune alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran confirme&nbsp;: aucune alerte. Une humidité de 250 % n'existe pas, et personne n'est prévenu que le capteur est en panne.</p></li>
+<li><p>Essai 6&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF, sans aucune alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran confirme&nbsp;: aucune alerte. Une humidité de 250&nbsp;% n'existe pas, et personne n'est prévenu que le capteur est en panne.</p></li>
 <li><p>Pourquoi l'essai n° 5 (40 pile) est-il indispensable, alors qu'on a déjà l'essai n° 4 (39)&nbsp;?</p><p>✅ <b>parce que lui seul distingue «&nbsp;H &lt; 40&nbsp;» de «&nbsp;H ≤ 40&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 39 est «&nbsp;oui&nbsp;» avec les deux signes. 40 est «&nbsp;non&nbsp;» avec &lt;, et «&nbsp;oui&nbsp;» avec ≤. C'est le seul essai qui voit la différence.</p></li>
 <li><p>À l'essai n° 6, la pompe reste éteinte&nbsp;: le programme se comporte-t-il bien&nbsp;?</p><p>✅ <b>non&nbsp;: il n'arrose pas, mais il ne signale rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La pompe fait ce qu'il faut, mais le capteur est sûrement cassé. Un bon programme devrait le dire.</p></li>
 </ul></section>
@@ -5631,7 +5631,7 @@ heure = <span class="num">8</span>
 <!-- questions-394 « e7_q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-e7_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>À 8 h, avec H = 30 %, POMPE ON est-il l'ordre que le programme devait donner&nbsp;?</p><p>✅ <b>oui&nbsp;: 30 est sous le seuil de 40, et 8 h est dans la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 30 &lt; 40&nbsp;: vrai. 8 h entre 6 h et 10 h&nbsp;: vrai. L'ordre est donc le bon&nbsp;: la panne est après.</p></li>
+<li><p>À 8&nbsp;h, avec H =&nbsp;30&nbsp;%, POMPE ON est-il l'ordre que le programme devait donner&nbsp;?</p><p>✅ <b>oui&nbsp;: 30 est sous le seuil de 40, et 8&nbsp;h est dans la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 30 &lt; 40&nbsp;: vrai. 8&nbsp;h entre 6&nbsp;h et 10&nbsp;h&nbsp;: vrai. L'ordre est donc le bon&nbsp;: la panne est après.</p></li>
 <li><p>Jardin D&nbsp;: quel maillon ne fait plus son travail&nbsp;?</p><p>✅ <b>aucun des quatre&nbsp;: c'est le circuit d'eau</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit la chaîne&nbsp;: la mesure est bonne, l'ordre est bon, le courant arrive. Si l'eau ne coule pas, c'est le tuyau ou la cuve.</p></li>
 </ul></section>
 <!-- questions-394 « e7_q1 » : fin -->
