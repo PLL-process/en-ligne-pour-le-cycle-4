@@ -2180,6 +2180,20 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 body.ms .cac-reserve{--cac-bas:84px}
 .cac-reserve-t{margin:0;font-size:.82em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9bbefc}
 .cac-reserve-l{display:flex;flex-wrap:wrap;gap:7px}
+.cac-reserve-l[hidden]{display:none!important}
+.cac-reserve-l{max-height:min(35vh,250px);overflow-y:auto;overscroll-behavior:contain}
+.cac-reserve-entete{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+.cac-voir,.cac-vider{min-height:44px;padding:.3rem .6rem;border:1px solid #4774ac;border-radius:8px;background:#10264d;color:#e4eaf5;font:inherit;cursor:pointer}
+.cac-voir:focus-visible,.cac-vider:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+.cac-reserve-statut{margin:0;font-size:.86em;line-height:1.35;overflow-wrap:anywhere;color:#e4eaf5}
+.cac-reserve-statut:empty{display:none}
+.cac-case.cac-cible-active{border-color:#61dafb;outline:2px solid currentColor;outline-offset:2px}
+.cac-case.pleine:not(.juste):not(.faux):not(.cac-cible-active){border-color:transparent;background:transparent;box-shadow:none}
+.cac-lab{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@keyframes cac-fondu-proposition{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.cac-fondu-reserve,.cac-fondu-pose>.cac-v{animation:cac-fondu-proposition .2s ease-out both}
+@media (prefers-reduced-motion:reduce){.cac-fondu-reserve,.cac-fondu-pose>.cac-v{animation:none!important}}
+
 .cac-lab{font:inherit;font-weight:700;color:#e4eaf5;background:#102a55;border:2px solid #3d64a8;border-radius:11px;padding:8px 12px;min-height:44px;
   cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .cac-lab:hover{border-color:#61dafb}
@@ -2195,8 +2209,8 @@ body.ms .cac-reserve{--cac-bas:84px}
 @media (max-width:640px){
   .cac-reserve{padding:7px 0 8px;gap:5px}
   .cac-reserve-t{padding-inline:10px;font-size:.74em}
-  .cac-reserve-l{flex-wrap:nowrap;overflow-x:auto;padding:2px 10px 4px;scrollbar-width:thin;overscroll-behavior-x:contain}
-  .cac-reserve .cac-lab{flex:none;white-space:nowrap;touch-action:pan-x}
+  .cac-reserve-l{flex-wrap:wrap;overflow-x:hidden;padding:2px 10px 4px;max-height:min(30vh,220px)}
+  .cac-reserve .cac-lab{flex:1 1 11rem;white-space:normal;touch-action:pan-y;text-align:left}
 }
 @media (prefers-reduced-motion: reduce){.cac-lab,.cac-case{transition:none}.cac-flux{display:none}}
 /* à l'impression : le dessin, en encre, avec ce que l'élève a posé ; les cases vides restent des cases à remplir au stylo */
@@ -2265,8 +2279,9 @@ body.ms .cac-reserve{--cac-bas:84px}
    LE MODE MISSION voit les groupes de la .cac comme un seul écran (une partie) et les vérifie comme d'habitude :
    les justes restent, les fausses (classe ms-origine) retournent dans la réserve. Le dessin suit leurs marques.
 
-   GESTES : toucher une étiquette, puis toucher sa case ; ou la faire glisser ; au clavier, Entrée sur l'étiquette
-   mène à la première case vide. Toucher une case pleine la vide (sauf une case déjà juste).
+   GESTES : toucher une case pour révéler les propositions en fondu, choisir la réponse ; ou ouvrir la réserve
+   manuellement puis choisir une étiquette et sa case ; glisser et clavier conservés. Une case pleine se modifie
+   ou se vide explicitement ; une case juste reste verrouillée.
 
    UNE SEULE DISPOSITION, EN LIGNE (règle d'or n°376, 03/12/2026 ; Pascal : « adopter une seule convention, la chaîne
    doit être horizontale »). Le schéma se lit de gauche à droite sur tous les écrans, comme au brevet. Au téléphone, il
@@ -2307,7 +2322,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   }
   function etat(f){ return f.classList.contains("ms-juste") ? "juste" : f.classList.contains("ms-faux") ? "faux" : ""; }
 
-  var choix = null, glisse = null, vientDeGlisser = false;          // l'étiquette choisie : {cac, v}
+  var choix = null, cibleApi = null, glisse = null, vientDeGlisser = false;          // l'étiquette choisie : {cac, v}
 
   function Chaine(racine){
     var conf = {};
@@ -2327,6 +2342,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     function tx(v){ return textes[v] || v; }
     var reutil = !!conf.reutilisables;
     var dispo = "", k = 1, zone, defile, svg, calque, reserve, msg, papier;
+    var cible = null, ouvert = false, manuel = false, fondu = false, poseAnimee = null, poseJusque = 0;
 
     racine.classList.add("cac-pret");
     zone = el("div", "cac-dessin"); zone.setAttribute("role", corrige ? "img" : "group");
@@ -2400,6 +2416,9 @@ body.ms .cac-reserve{--cac-bas:84px}
           var f = champs[e.id + "." + p], v = lireV(f), st = etat(f);
           c.type = "button"; c.setAttribute("data-cle", e.id + "." + p);
           if (v) c.classList.add("pleine"); if (st) c.classList.add(st);
+          if (cible === e.id + "." + p && st !== "juste") c.classList.add("cac-cible-active");
+          c.setAttribute("aria-pressed", String(cible === e.id + "." + p && st !== "juste"));
+          if (v && poseAnimee === e.id + "." + p && Date.now() < poseJusque) c.classList.add("cac-fondu-pose");
           if (st === "juste") c.disabled = true;
           c.innerHTML = v ? '<span class="cac-v">' + esc(tx(v)) + "</span>" + (st === "juste" ? '<span class="cac-marque" aria-hidden="true">✓</span>' : st === "faux" ? '<span class="cac-marque" aria-hidden="true">✗</span>' : "")
                           : '<span class="cac-q" aria-hidden="true">?</span>';
@@ -2456,16 +2475,24 @@ body.ms .cac-reserve{--cac-bas:84px}
       var pris = ordre.map(function(c){ return lireV(champs[c]); });
       var finies = ordre.every(function(c){ return etat(champs[c]) === "juste"; });
       reserve.hidden = finies;
-      if (finies) return;
+      if (finies) { cible = null; if(cibleApi===api)cibleApi=null; ouvert = false; manuel = false; return; }
+      if (cible && etat(champs[cible]) === "juste"){cible=null;if(cibleApi===api)cibleApi=null;}
+      if (ordre.some(function(c){return etat(champs[c]) === "faux";}) && !ouvert){ouvert = true; fondu = true;}
       var labs = etiquettes.map(function(v){
-        if (!reutil && pris.indexOf(v) >= 0) return "";
+        if ((!reutil && pris.indexOf(v) >= 0) || (cible && valeurs(champs[cible]).indexOf(v) < 0)) return "";
         var on = !!(choix && choix.cac === api && choix.v === v);
         return '<button type="button" class="cac-lab' + (on ? " choisie" : "") + '" data-v="' + esc(v) + '" aria-pressed="' + on + '">' + esc(tx(v)) + "</button>";
       }).join("");
       var plein = pris.every(Boolean);
       var trop = reutil ? 0 : etiquettes.length - ordre.length;
-      reserve.innerHTML = '<p class="cac-reserve-t">' + (plein ? "Toutes les cases sont remplies : vérifie." : "Étiquettes" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "")) + "</p>"
-        + '<div class="cac-reserve-l">' + (labs || '<span class="cac-geste">Toutes les étiquettes sont posées.</span>') + "</div>";
+      var avant = reserve.querySelector(".cac-reserve-l"), defilement = avant ? avant.scrollTop : 0;
+      reserve.innerHTML = '<div class="cac-reserve-entete"><p class="cac-reserve-t">' + (plein ? "Toutes les cases sont remplies : vérifie." : "Propositions" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — " + trop + " en trop" : "")) + " · " + pris.filter(Boolean).length + "/" + ordre.length + ' cases remplies</p>'
+        + '<button type="button" class="cac-voir" aria-expanded="' + ouvert + '" aria-controls="cac-propositions-' + uid + '">' + (ouvert ? "Masquer les propositions" : "Voir les propositions") + '</button></div>'
+        + '<p class="cac-reserve-statut" role="status">' + (cible ? "Case choisie : " + esc(legende(champs[cible])) : "") + '</p>'
+        + '<div id="cac-propositions-' + uid + '" class="cac-reserve-l' + (fondu ? " cac-fondu-reserve" : "") + '"' + (ouvert ? "" : " hidden") + '>' + (labs || '<span class="cac-geste">Aucune proposition disponible : vide une case pour la modifier.</span>') + "</div>"
+        + (cible && lireV(champs[cible]) ? '<button type="button" class="cac-vider">Vider la case choisie</button>' : "");
+      var apres = reserve.querySelector(".cac-reserve-l"); if (apres) apres.scrollTop=defilement;
+      fondu = false;
     }
     function dire(t){ msg.textContent = t || ""; }
     function premiereVide(){ var c = ordre.filter(function(x){ return !lireV(champs[x]); })[0]; return c ? zone.querySelector('[data-cle="' + c + '"]') : null; }
@@ -2474,16 +2501,26 @@ body.ms .cac-reserve{--cac-bas:84px}
       var f = champs[cle]; if (!f || etat(f) === "juste") return;
       if (!reutil && v) ordre.forEach(function(o){ if (o !== cle && lireV(champs[o]) === v && etat(champs[o]) !== "juste") { ecrire(champs[o], null); champs[o].classList.remove("ms-faux"); } });
       f.classList.remove("ms-faux");
+      if (v && lireV(f) !== v) {poseAnimee = cle; poseJusque = Date.now()+210;}
       ecrire(f, v);
       dire("");
     }
-    var api = {racine: racine, rendre: rendre, poser: poser, champs: champs, ordre: ordre, etiquettes: etiquettes, peindre: peindreReserve, dispo: function(){ return dispo; }};
+    var api = {racine: racine, rendre: rendre, poser: poser, champs: champs, ordre: ordre, etiquettes: etiquettes, peindre: peindreReserve, dispo: function(){ return dispo; }, annulerCible:function(){cible=null;if(cibleApi===api)cibleApi=null;if(!manuel)ouvert=false;}};
 
     racine.addEventListener("click", function(ev){
       if (vientDeGlisser) return;
+      if(ev.target.closest(".cac-case,.cac-lab,.cac-voir,.cac-vider") && cibleApi && cibleApi!==api){var autre=cibleApi;autre.annulerCible();autre.rendre();}
+      var voir = ev.target.closest(".cac-voir");
+      if (voir) {ouvert = !ouvert; manuel = ouvert; fondu = ouvert;
+        if (!ouvert) {cible = null;if(cibleApi===api)cibleApi=null; if (choix && choix.cac === api) choix = null; rendre();} else peindreReserve();
+        reserve.querySelector(".cac-voir")?.focus({preventScroll:true}); return;}
+      var vider = ev.target.closest(".cac-vider");
+      if (vider && cible) {var cv = cible; cible = null;if(cibleApi===api)cibleApi=null; poser(cv, null); rendre(); zone.querySelector('[data-cle="' + cv + '"]')?.focus({preventScroll:true}); return;}
       var lab = ev.target.closest(".cac-lab");
-      if (lab) {
+      if (lab && ouvert) {
         var v = lab.getAttribute("data-v");
+        if (cible) {var cc=cible; cible=null;if(cibleApi===api)cibleApi=null; if (!manuel) ouvert=false; choix=null; poser(cc,v); rendre();
+          var bc=zone.querySelector('[data-cle="' + cc + '"]'); if(bc)bc.focus({preventScroll:true}); return;}
         choix = (choix && choix.cac === api && choix.v === v) ? null : {cac: api, v: v};
         peindreReserve();
         if (choix) {
@@ -2497,11 +2534,12 @@ body.ms .cac-reserve{--cac-bas:84px}
       if (c && !c.disabled) {
         var cle = c.getAttribute("data-cle");
         if (choix && choix.cac === api) { poser(cle, choix.v); choix = null; rendre(); var s = premiereVide(); if (s && ev.detail === 0) s.focus({preventScroll: true}); montrerCase(s); }
-        else if (lireV(champs[cle])) { poser(cle, null); rendre(); }
-        else dire("Choisis d'abord une étiquette, en bas, puis touche cette case.");
+        else {cible = cible === cle ? null : cle; cibleApi=cible?api:null; choix = null;
+          if (cible && !ouvert) {ouvert=true;fondu=true;}
+          rendre(); var bc=zone.querySelector('[data-cle="' + cle + '"]'); if (bc) bc.focus({preventScroll:true});}
       }
     });
-    racine.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && choix) { choix = null; peindreReserve(); dire(""); } });
+    racine.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && (choix || cible)) { choix = null; cible = null;if(cibleApi===api)cibleApi=null; if(!manuel)ouvert=false; rendre(); dire(""); } });
     // la vérification (mode mission) marque les groupes ; une étiquette fausse est rendue : le dessin suit
     var obs = new MutationObserver(function(){ rendre(); });
     ordre.forEach(function(c){ obs.observe(champs[c], {attributes: true, attributeFilter: ["class"]}); });
@@ -2516,7 +2554,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   function caseSous(ev){ var x = D.elementFromPoint(ev.clientX, ev.clientY); return x && x.closest(".cac-case:not(:disabled)"); }
   D.addEventListener("pointerdown", function(ev){
     var src = ev.target.closest(".cac-lab, .cac-case.pleine"); if (!src || src.disabled) return;
-    if (ev.pointerType === "touch" && src.classList.contains("cac-case")) return;      // au doigt, une case pleine se vide en la touchant
+    if (ev.pointerType === "touch" && src.classList.contains("cac-case")) return;      // au doigt, une case pleine se sélectionne pour la modifier
     var r = src.closest(".cac"); if (!r || !r._cac) return;
     var de = src.getAttribute("data-cle");
     glisse = {id: ev.pointerId, x: ev.clientX, y: ev.clientY, src: src, api: r._cac, de: de, v: de ? lireV(r._cac.champs[de]) : src.getAttribute("data-v"), f: null};
@@ -2534,7 +2572,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     var c = annule ? null : caseSous(ev);
     if (c && c.closest(".cac") === g.api.racine) { var cle = c.getAttribute("data-cle"); if (g.de && g.de !== cle) g.api.poser(g.de, null); g.api.poser(cle, g.v); }
     else if (g.de && !annule) g.api.poser(g.de, null);
-    choix = null; g.api.rendre();
+    choix = null; g.api.annulerCible(); g.api.rendre();
   }
   window.addEventListener("pointerup", function(ev){ lache(ev, false); });
   window.addEventListener("pointercancel", function(ev){ lache(ev, true); });
