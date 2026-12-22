@@ -36,13 +36,17 @@ def att(t):
     return html.escape(re.sub(r"<[^>]+>", "", t), quote=True)
 
 
+UNITES = r"%|€|°C|k?Wh?|m?Ah?|[hkM]?Pa|N(?:·m)?|Ω|[kcm]?m[²³]?|km/h|m/s|kg/m³|[km]?g|Mt|[tVh]|ms|µ[sgm]|min|s"
+
+
 def typo(t):
-    """Espace insécable devant : ; ? ! » et après « (hors balises)."""
+    """Espace insécable devant : ; ? ! », après «, entre un nombre et son unité, après = ≈ → (hors balises)."""
     bouts = re.split(r"(<[^>]+>|&[a-z#0-9]+;)", t)
     for i, b in enumerate(bouts):
         if not b.startswith("<") and not b.startswith("&"):
             b = re.sub(r" ([:;?!»])", "\u00a0\\1", b); b = re.sub(r"« ", "«\u00a0", b)
-            b = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", b); bouts[i] = b          # « 1 980 000 » ne se coupe pas en fin de ligne
+            b = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", b)  # « 1 980 000 » ne se coupe pas en fin de ligne
+            b = re.sub(r"(?<=\d) (?=(?:%s)(?![\w/·]))" % UNITES, "\u00a0", b); bouts[i] = re.sub(r"(?<=[=≈→]) ", "\u00a0", b)
     return "".join(bouts).replace("\u00a0", "&nbsp;")
 
 

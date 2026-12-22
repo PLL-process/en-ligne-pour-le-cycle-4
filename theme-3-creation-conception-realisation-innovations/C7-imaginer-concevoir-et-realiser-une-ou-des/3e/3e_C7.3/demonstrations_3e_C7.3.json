@@ -1,0 +1,46 @@
+{
+ "page": "sequence_3e_C7.3_boitier-de-la-station.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-epaisseur-masse",
+   "titre": "L'épaisseur d'abord, la masse ensuite",
+   "cherche": "la masse du boîtier en aluminium, comparée à celle du boîtier en PVC.",
+   "sait": [
+    "Épaisseur : e = 3,00 × √(50 ÷ σ), en mm. Surface : 0,123 m².",
+    "Aluminium : σ = 160 MPa, ρ = 2 700 kg/m³.",
+    "PVC : σ = 45 MPa, ρ = 1 400 kg/m³."
+   ],
+   "etapes": [
+    {
+     "fait": "On calcule l'épaisseur en aluminium.",
+     "pourquoi": "On fait d'abord la division dans la parenthèse, puis la racine carrée, puis la multiplication. Plus la matière est résistante, plus la paroi peut être fine.",
+     "calcul": "50 ÷ 160 = 0,3125 · √0,3125 ≈ 0,559 · 3,00 × 0,559 ≈ 1,68 mm"
+    },
+    {
+     "fait": "On écrit cette épaisseur en mètres.",
+     "pourquoi": "La surface est en m² et la masse volumique en kg par m³. Garder des millimètres donnerait un résultat mille fois trop grand.",
+     "calcul": "1,68 mm = 0,00168 m"
+    },
+    {
+     "fait": "On calcule le volume, puis la masse.",
+     "pourquoi": "Une plaque, c'est une surface fois une épaisseur. Puis chaque mètre cube pèse 2 700 kg.",
+     "calcul": "0,123 × 0,00168 × 2 700 ≈ 0,56 kg"
+    },
+    {
+     "fait": "On refait le même chemin avec le PVC.",
+     "pourquoi": "Il est un peu moins résistant que le PLA de référence : il lui faut donc une paroi plus épaisse que 3 mm.",
+     "calcul": "3,00 × √(50 ÷ 45) ≈ 3,16 mm · puis, sans arrondir en route : ≈ 0,545 kg"
+    },
+    {
+     "fait": "On compare les deux masses.",
+     "pourquoi": "L'aluminium est plus lourd à volume égal, mais il en faut presque deux fois moins. Les deux effets se compensent.",
+     "calcul": "0,56 contre 0,545 kg"
+    }
+   ],
+   "resultat": "aluminium 0,56 kg, PVC 0,545 kg : presque la même masse.",
+   "verifie": "l'aluminium est 2 700 ÷ 1 400 ≈ 1,9 fois plus dense, et sa paroi 3,16 ÷ 1,68 ≈ 1,9 fois plus fine. Les deux rapports s'annulent.",
+   "correction": "0"
+  }
+ ]
+}

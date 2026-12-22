@@ -1,0 +1,41 @@
+{
+ "page": "sequence_3e_C7.5_station-a-equiper.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-budget-courant",
+   "titre": "Le budget de courant, comme un budget d'argent",
+   "cherche": "si le câble USB suffit, avec l'écran puis avec le bandeau.",
+   "sait": [
+    "Carte : 45 mA. Anémomètre : 15 mA. Carte SD : 40 mA.",
+    "Écran LCD : 20 mA. Bandeau de DEL : 480 mA.",
+    "Le câble USB fournit 500 mA au plus. La batterie, 2 000 mA."
+   ],
+   "etapes": [
+    {
+     "fait": "On additionne les courants, avec l'écran.",
+     "pourquoi": "Chaque constituant prend sa part en même temps que les autres. C'est comme plusieurs robinets ouverts sur le même tuyau.",
+     "calcul": "45 + 15 + 20 + 40 = 120 mA"
+    },
+    {
+     "fait": "On compare à ce que donne l'USB.",
+     "pourquoi": "On ne peut pas dépenser plus que ce qu'on a.",
+     "calcul": "120 < 500 : l'USB suffit"
+    },
+    {
+     "fait": "On remplace l'écran par le bandeau.",
+     "pourquoi": "Un seul nombre change dans l'addition, mais c'est de loin le plus gros.",
+     "calcul": "45 + 15 + 480 + 40 = 580 mA"
+    },
+    {
+     "fait": "On compare de nouveau.",
+     "pourquoi": "Il manque 80 mA. La batterie, elle, en donne bien assez.",
+     "calcul": "580 > 500 : l'USB ne suffit plus · 580 < 2 000 : la batterie suffit"
+    }
+   ],
+   "resultat": "580 mA avec le bandeau : il faut la batterie.",
+   "verifie": "le bandeau demande 480 − 20 = 460 mA de plus que l'écran, et 120 + 460 = 580. On retrouve le total.",
+   "correction": "4"
+  }
+ ]
+}

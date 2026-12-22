@@ -47595,3 +47595,22 @@ un cadre double, à droite, comme sur une copie de mathématiques. « On cherche
 **Un mot, deux sens.** En C5, une hypothèse est une cause supposée, à tester. Ici, ce sont les données de départ. Chaque titre porte donc son
 sous-titre « ce qu'on sait déjà ».
 
+## 2026-12-22 — N°394 : les calculs des thèmes 2 et 3 démontrés ; l'écriture manuscrite essayée, puis abandonnée (Claude, branche `fable/calculs-demontres`)
+
+**Vingt-sept calculs démontrés**, en trois temps, dans 23 pages : batterie et loi d'Ohm (3e C4.1), CAN et houle (3e C4.3), valeur brute en
+pourcentage (4e C4.1, 4e C6.2), Book Train, épaisseur et masse (3e C7.3), réserve et piles (3e C7.4), budget de courant (3e C7.5), coûts sur
+quinze ans (4e et 5e C7.3), piles de l'été (4e C7.4), jours de piles (5e C7.4), temps de machine (4e C7.7), vent sur le mât et 180 km/h
+(3e C8.1), deux critères (3e C8.2), charge et essai de la console (4e C8.1), contrainte (5e C8.1), marge du bois (5e C8.2), trois bugs
+(3e C9.1), écho du mBot2, vitesse du vent (3e C9.2, page complète et page « programmer »), table de suivi (5e C9.1).
+Tous les nombres viennent des pages et ont été recalculés. Aucune question, clé ni barème ne change.
+
+**Typographie.** Un nombre ne se sépare plus de son unité, et une ligne ne finit plus sur « = » ou « ≈ » : règle dans `typo()`
+(`_outils/demonstration/poser.py`), donc aussi dans « Les réponses, une par une ». Hors démonstrations, seules des espaces ont changé
+dans les 53 pages reposées (texte comparé avant et après, espaces retirées : identique).
+
+**Écriture manuscrite.** Pascal l'a proposée pour les corrections seulement, a choisi un modèle, puis a décidé : « Ok on tire le trait sur
+l'écriture manuscrite. » Rien n'avait été fusionné. La police de la page sert partout, corrections comprises : ne pas la reproposer.
+
+**Mesure (n°394).** 65 démonstrations (37 avant), 16 méthodes ; restent 91 corrections sans raison (94 avant), 4 logiciels non guidés.
+**Vérifié.** 135 suites des dossiers touchés vertes ; mode mission sans refus sur les 51 pages de séquence reposées ; tests du
+contrôle 30/30 ; 74 contrôles du dépôt au même résultat que `main` (`reseau_packet` non rejoué) ; contraste : aucune page sous 4,5 ; rendus regardés à 1 100 et 390 px. Pas vérifié : en classe, avec des élèves.

@@ -1,0 +1,35 @@
+{
+ "page": "sequence_5e_C7.4_indicateur-du-hall.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-jours-de-piles",
+   "titre": "Combien de jours tiennent les piles",
+   "cherche": "le nombre de jours avant de changer les piles.",
+   "sait": [
+    "Les 4 piles AA donnent 12,5 Wh.",
+    "L'indicateur consomme 2,78 Wh par jour."
+   ],
+   "etapes": [
+    {
+     "fait": "On imagine un paquet de biscuits.",
+     "pourquoi": "Si tu en manges toujours autant chaque jour, tu partages le paquet pour savoir combien de jours il dure. Ici, le paquet, c'est l'énergie des piles.",
+     "calcul": "réserve ÷ dépense d'un jour"
+    },
+    {
+     "fait": "On fait la division.",
+     "pourquoi": "On cherche combien de fois 2,78 tient dans 12,5.",
+     "calcul": "12,5 ÷ 2,78 ≈ 4,5 jours"
+    },
+    {
+     "fait": "On garde le nombre entier.",
+     "pourquoi": "Au cinquième jour, les piles seraient vides avant le soir. On les change donc avant.",
+     "calcul": "4 jours"
+    }
+   ],
+   "resultat": "environ 4 jours.",
+   "verifie": "4 × 2,78 = 11,12 : ça tient dans 12,5. Mais 5 × 2,78 = 13,9 : c'est trop.",
+   "correction": "3"
+  }
+ ]
+}

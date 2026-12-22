@@ -1,0 +1,83 @@
+{
+ "page": "sequence_3e_C8.1_mat-de-la-station.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-forme-vent",
+   "titre": "Pourquoi le poteau carré prend plus de vent",
+   "cherche": "le moment au pied du mât, pour le tube PVC rond et pour la poutre en bois carrée.",
+   "sait": [
+    "Pression du vent à 150 km/h : 1 063 Pa (pascals : des newtons par mètre carré). Mât de 2 m.",
+    "PVC : 50 mm de large, rond, coefficient 1,2. Bois : 40 mm, carré, coefficient 2.",
+    "moment = pression × coefficient × largeur × hauteur² ÷ 2, plus l'effet du boîtier : 76,5 N·m pour tous."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit les largeurs en mètres.",
+     "pourquoi": "La pression est en newtons par mètre carré : tout doit être en mètres.",
+     "calcul": "50 mm = 0,050 m · 40 mm = 0,040 m"
+    },
+    {
+     "fait": "On calcule pour le PVC.",
+     "pourquoi": "On suit la formule, un nombre après l'autre. La hauteur au carré vaut 2 × 2 = 4.",
+     "calcul": "1 063 × 1,2 × 0,050 × 4 ÷ 2 ≈ 127,6 N·m"
+    },
+    {
+     "fait": "On calcule pour le bois.",
+     "pourquoi": "Il est plus étroit, mais son coefficient est bien plus grand : le vent bute contre une face plate, il glisse autour d'un rond.",
+     "calcul": "1 063 × 2 × 0,040 × 4 ÷ 2 ≈ 170,1 N·m"
+    },
+    {
+     "fait": "On ajoute le boîtier.",
+     "pourquoi": "Il est le même en haut de chaque mât. Il ajoute donc la même chose des deux côtés.",
+     "calcul": "127,6 + 76,5 ≈ 204 · 170,1 + 76,5 ≈ 247"
+    }
+   ],
+   "resultat": "PVC 204 N·m, bois 247 N·m : la forme compte plus que la largeur.",
+   "verifie": "on compare coefficient × largeur : 1,2 × 50 = 60 pour le PVC, 2 × 40 = 80 pour le bois. Le bois en prend bien plus.",
+   "correction": "2"
+  },
+  {
+   "id": "demo-vitesse-au-carre",
+   "titre": "De 150 à 180 km/h : ce qui change",
+   "cherche": "si le tube aluminium respecte encore le cahier des charges à 180 km/h.",
+   "sait": [
+    "À 150 km/h : coefficient 3,4 et flèche 27 mm.",
+    "Exigé : coefficient 3 au moins, flèche 40 mm au plus.",
+    "La pression du vent dépend du carré de la vitesse."
+   ],
+   "etapes": [
+    {
+     "fait": "On cherche de combien la vitesse augmente.",
+     "pourquoi": "On compare en divisant : on veut savoir « combien de fois plus ».",
+     "calcul": "180 ÷ 150 = 1,2"
+    },
+    {
+     "fait": "On passe à la pression.",
+     "pourquoi": "« Au carré » veut dire : multiplié par lui-même. C'est comme un carreau dont on agrandit à la fois la longueur et la largeur.",
+     "calcul": "1,2 × 1,2 = 1,44"
+    },
+    {
+     "fait": "On calcule la nouvelle flèche.",
+     "pourquoi": "Le tube plie en proportion de ce qui le pousse.",
+     "calcul": "27 × 1,44 ≈ 39 mm"
+    },
+    {
+     "fait": "On calcule le nouveau coefficient.",
+     "pourquoi": "Le coefficient dit combien de marge il reste. Le tube est plus chargé : la marge baisse, donc on divise.",
+     "calcul": "3,4 ÷ 1,44 ≈ 2,4"
+    },
+    {
+     "fait": "On compare chaque nombre à sa limite.",
+     "pourquoi": "Il faut que les deux soient bons. Un seul refus suffit pour dire non.",
+     "calcul": "39 < 40 : oui · 2,4 < 3 : non"
+    }
+   ],
+   "resultat": "coefficient 2,4 au lieu de 3 : au port, ce tube ne convient plus.",
+   "verifie": "le vent est plus fort, donc la flèche doit monter et la marge doit baisser. 27 → 39 et 3,4 → 2,4 : c'est le bon sens.",
+   "place": {
+    "apres": "✅ Correction des 3 explications</summary>"
+   }
+  }
+ ]
+}

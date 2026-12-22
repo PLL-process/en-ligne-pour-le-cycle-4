@@ -1,0 +1,41 @@
+{
+ "page": "sequence_4e_C7.7_support-du-capteur.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-temps-machine",
+   "titre": "Le temps de machine, pour 4 pièces puis pour 30",
+   "cherche": "si chaque machine finit en moins de 3 heures.",
+   "sait": [
+    "Laser : 10 min de préparation, puis 2 min par pièce.",
+    "Fraiseuse : 25 min de préparation, puis 12 min par pièce.",
+    "Temps disponible : 3 h."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit 3 heures en minutes.",
+     "pourquoi": "Les temps des machines sont en minutes : on compare dans la même unité.",
+     "calcul": "3 × 60 = 180 min"
+    },
+    {
+     "fait": "On calcule pour 4 pièces.",
+     "pourquoi": "La préparation se fait une seule fois, comme le four qu'on préchauffe. Le reste se répète pour chaque pièce.",
+     "calcul": "laser : 10 + 4 × 2 = 18 min · fraiseuse : 25 + 4 × 12 = 73 min"
+    },
+    {
+     "fait": "On calcule pour 30 pièces.",
+     "pourquoi": "On garde la même préparation, et on change seulement le nombre de pièces.",
+     "calcul": "laser : 10 + 30 × 2 = 70 min · fraiseuse : 25 + 30 × 12 = 385 min"
+    },
+    {
+     "fait": "On compare à 180 minutes.",
+     "pourquoi": "385 dépasse. Ce sont les 12 minutes par pièce qui pèsent, pas la préparation.",
+     "calcul": "70 < 180 : oui · 385 > 180 : non"
+    }
+   ],
+   "resultat": "4 pièces : les deux tiennent. 30 pièces : seul le laser tient.",
+   "verifie": "on repasse en heures : 73 = 60 + 13, soit 1 h 13 ; 385 = 6 × 60 + 25, soit 6 h 25. Ce sont les temps affichés par l'atelier.",
+   "correction": "3"
+  }
+ ]
+}

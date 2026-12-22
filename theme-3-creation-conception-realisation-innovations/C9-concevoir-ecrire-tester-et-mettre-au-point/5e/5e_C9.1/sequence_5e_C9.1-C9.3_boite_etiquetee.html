@@ -2985,6 +2985,24 @@ places = places + descendus</pre>
 <li><p>2. Que fait la ligne 5&nbsp;?</p><p>✅ <b>elle AJOUTE les 2 places libérées au total</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À droite du =, il y a places + 2. Le programme prend l'ancien nombre, ajoute 2, et range le résultat au même endroit.</p></li>
 </ul></section>
 <!-- questions-394 « a2q2 » : fin -->
+<!-- demonstration-394 « demo-table-de-suivi » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-table-de-suivi" aria-label="La réponse démontrée : La table de suivi, ligne par ligne">
+<p class="demo-titre">🧭 La table de suivi, ligne par ligne</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> ce que contient la boîte places à la fin du programme.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Une boîte garde une seule valeur à la fois.</li><li>À droite du signe =, on calcule. À gauche, on range.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>Lignes 1 et 2&nbsp;: on remplit deux boîtes.</p><p class="demo-calcul">places =&nbsp;24 · montes =&nbsp;5</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Rien à calculer&nbsp;: on range les nombres donnés.</p></div></li>
+<li><div><p>Ligne 3&nbsp;: on calcule, puis on range.</p><p class="demo-calcul">24 − 5 =&nbsp;19 →&nbsp;places =&nbsp;19</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme lit 24 et 5, il calcule, et il remet le résultat dans places. Le 24 disparaît.</p></div></li>
+<li><div><p>Ligne 4&nbsp;: une nouvelle boîte.</p><p class="demo-calcul">descendus =&nbsp;2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux visiteurs descendent. La boîte places ne bouge pas.</p></div></li>
+<li><div><p>Ligne 5&nbsp;: on part de 19, pas de 24.</p><p class="demo-calcul">19 + 2 =&nbsp;21 →&nbsp;places =&nbsp;21</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le piège. Le 24 n'existe plus&nbsp;: la boîte contient 19 à ce moment-là.</p></div></li>
+<li><div><p>On compte les rangements dans places.</p><p class="demo-calcul">24, puis 19, puis 21&nbsp;: 3 fois</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit la colonne du doigt&nbsp;: chaque nouveau nombre est un rangement.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">La boîte «&nbsp;places&nbsp;» contient 21, après trois rangements.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 5 montent, 2 descendent&nbsp;: il y a 3 personnes de plus à bord. 24 − 3 =&nbsp;21 places libres. C'est pareil.</p>
+</section>
+<!-- demonstration-394 « demo-table-de-suivi » : fin -->
       <p>1. <b>19</b>.<br>2. La ligne 5 <b>ajoute</b> les places libérées — des visiteurs descendent, des sièges
       se libèrent.<br>3. <b>21</b>.<br>4. <b>3 fois</b> (24 → 19 → 21). Tu viens de lire un vrai petit programme
       de gestion — avec la seule méthode qui ne trompe jamais : la table de suivi.</p>
@@ -3383,9 +3401,9 @@ else:
 <!-- questions-394 « a5q2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a5q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>2. Pour le nouveau train de 32 places, que faut-il modifier&nbsp;?</p><p>✅ <b>la ligne 1&nbsp;: places = 32</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le nombre de sièges de départ est rangé à la ligne 1. Le reste du programme s'en sert, sans le réécrire.</p></li>
+<li><p>2. Pour le nouveau train de 32 places, que faut-il modifier&nbsp;?</p><p>✅ <b>la ligne 1&nbsp;: places =&nbsp;32</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le nombre de sièges de départ est rangé à la ligne 1. Le reste du programme s'en sert, sans le réécrire.</p></li>
 <li><p>3. Pourquoi ne change-t-on QUE cette ligne-là&nbsp;?</p><p>✅ <b>parce que le nombre de sièges n'est écrit qu'une fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les autres lignes disent «&nbsp;places&nbsp;», pas «&nbsp;24&nbsp;». Elles prendront 32 toutes seules.</p></li>
-<li><p>4. À places = 0, que vaut la condition places &gt; 0&nbsp;?</p><p>✅ <b>fausse&nbsp;: la barrière se ferme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0 &gt; 0&nbsp;? C'est faux&nbsp;: 0 n'est pas plus grand que lui-même. Le train est plein, la barrière se ferme.</p></li>
+<li><p>4. À places =&nbsp;0, que vaut la condition places &gt; 0&nbsp;?</p><p>✅ <b>fausse&nbsp;: la barrière se ferme</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 0 &gt; 0&nbsp;? C'est faux&nbsp;: 0 n'est pas plus grand que lui-même. Le train est plein, la barrière se ferme.</p></li>
 <li><p>5. Pourquoi le test B3 est-il LE plus important&nbsp;?</p><p>✅ <b>c'est le cas frontière, pile à la limite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À 5 places ou à 10, tout programme répond juste. C'est à 0, quand il ne reste rien, qu'un mauvais signe laisserait monter quelqu'un.</p></li>
 </ul></section>
 <!-- questions-394 « a5q2 » : fin -->

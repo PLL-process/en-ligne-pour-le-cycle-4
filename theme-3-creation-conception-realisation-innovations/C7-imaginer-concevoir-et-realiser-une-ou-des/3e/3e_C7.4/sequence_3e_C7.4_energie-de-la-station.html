@@ -2981,9 +2981,9 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Entre un jour calme et un jour d'alerte, comment change la consommation&nbsp;?</p><p>✅ <b>change peu&nbsp;: 5,64 contre 6,04 wattheures</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6,04 − 5,64 = 0,40 Wh. L'alerte ajoute le buzzer et le voyant, mais ils ne marchent que quelques minutes.</p></li>
+<li><p>1. Entre un jour calme et un jour d'alerte, comment change la consommation&nbsp;?</p><p>✅ <b>change peu&nbsp;: 5,64 contre 6,04 wattheures</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6,04 − 5,64 =&nbsp;0,40&nbsp;Wh. L'alerte ajoute le buzzer et le voyant, mais ils ne marchent que quelques minutes.</p></li>
 <li><p>2. Pour dimensionner la réserve d'énergie, quel jour prend-on&nbsp;?</p><p>✅ <b>le jour d'alerte&nbsp;: c'est le pire, et c'est celui qui compte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un parapluie se choisit pour les jours de pluie. La réserve sert le jour où tout va mal&nbsp;: c'est ce jour-là qu'on calcule.</p></li>
-<li><p>3. Là encore, qu'est-ce qui pèse le plus lourd dans la journée&nbsp;?</p><p>✅ <b>la carte, allumée 24 h sur 24</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie = puissance × durée. La carte demande peu, mais pendant 24 heures. Le voyant demande plus, mais pendant un instant.</p></li>
+<li><p>3. Là encore, qu'est-ce qui pèse le plus lourd dans la journée&nbsp;?</p><p>✅ <b>la carte, allumée 24&nbsp;h sur 24</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie =&nbsp;puissance × durée. La carte demande peu, mais pendant 24 heures. Le voyant demande plus, mais pendant un instant.</p></li>
 </ul></section>
 <!-- questions-394 « a0q1 » : fin --><div>
 
@@ -3035,10 +3035,28 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <!-- questions-394 « a1q4 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a1q4" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>4. Que dis-tu de cette marge&nbsp;?</p><p>✅ <b>elle est trop faible&nbsp;: un accu vieilli ou un froid inhabituel la mange</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 18,8 − 18,12 = 0,68 Wh, soit moins de 4 %. En vieillissant, un accu perd bien plus que cela.</p></li>
-<li><p>5. Avec trois accus (28,2 Wh), combien de temps la station tiendrait-elle&nbsp;?</p><p>✅ <b>112 heures, soit 4,7 jours</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La station consomme 6,04 Wh par jour&nbsp;: 28,2 ÷ 6,04 = 4,67 jours. Fois 24, cela fait 112 heures.</p></li>
+<li><p>4. Que dis-tu de cette marge&nbsp;?</p><p>✅ <b>elle est trop faible&nbsp;: un accu vieilli ou un froid inhabituel la mange</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 18,8 − 18,12 =&nbsp;0,68&nbsp;Wh, soit moins de 4&nbsp;%. En vieillissant, un accu perd bien plus que cela.</p></li>
+<li><p>5. Avec trois accus (28,2&nbsp;Wh), combien de temps la station tiendrait-elle&nbsp;?</p><p>✅ <b>112 heures, soit 4,7 jours</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La station consomme 6,04&nbsp;Wh par jour&nbsp;: 28,2 ÷ 6,04 =&nbsp;4,67 jours. Fois 24, cela fait 112 heures.</p></li>
 </ul></section>
-<!-- questions-394 « a1q4 » : fin --><div>
+<!-- questions-394 « a1q4 » : fin -->
+<!-- demonstration-394 « demo-reserve-72h » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-reserve-72h" aria-label="La réponse démontrée : Combien d&#x27;accus pour tenir 72 heures">
+<p class="demo-titre">🧭 Combien d'accus pour tenir 72 heures</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> l'énergie nécessaire pour 72 heures, et ce que donnent deux puis trois accus.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Un jour d'alerte consomme 6,04&nbsp;Wh.</li><li>Un accu donne 9,4&nbsp;Wh utiles.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On écrit 72 heures en jours.</p><p class="demo-calcul">72 ÷ 24 =&nbsp;3 jours</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La consommation est donnée par jour. Il faut donc compter en jours.</p></div></li>
+<li><div><p>On calcule le besoin.</p><p class="demo-calcul">3 × 6,04 =&nbsp;18,12&nbsp;Wh</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque jour demande 6,04&nbsp;Wh, et cela trois fois.</p></div></li>
+<li><div><p>On calcule ce que donnent deux accus, et l'avance qui reste.</p><p class="demo-calcul">2 × 9,4 =&nbsp;18,8 · 18,8 − 18,12 =&nbsp;0,68 · 0,68 ÷ 18,12 ≈&nbsp;3,8&nbsp;%</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'avance se compare au besoin&nbsp;: 0,68&nbsp;Wh, est-ce beaucoup&nbsp;? On la divise par 18,12 pour le savoir.</p></div></li>
+<li><div><p>On juge cette avance.</p><p class="demo-calcul">3,8&nbsp;% < 20&nbsp;%&nbsp;: trop faible</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un accu perd environ 20&nbsp;% après quelques centaines de charges. 3,8&nbsp;% d'avance disparaissent bien avant.</p></div></li>
+<li><div><p>On essaie trois accus.</p><p class="demo-calcul">3 × 9,4 =&nbsp;28,2 · 28,2 ÷ 6,04 ≈&nbsp;4,67 jours · 4,67 × 24 ≈&nbsp;112&nbsp;h</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche combien de jours de 6,04&nbsp;Wh tiennent dans la réserve, puis on repasse en heures.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Trois accus&nbsp;: 112&nbsp;h, pour 72&nbsp;h demandées.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> trois accus qui ont perdu 20&nbsp;% donnent encore 28,2 × 0,8 ≈&nbsp;22,6&nbsp;Wh. C'est plus que 18,12&nbsp;: la station tient toujours.</p>
+</section>
+<!-- demonstration-394 « demo-reserve-72h » : fin --><div>
 
       <p><b>1 — 18,12 Wh.</b> 6,04 Wh par jour × 3 jours. 72 heures, c'est trois jours pleins.</p>
       <p><b>2 — 18,8 Wh.</b> 9,4 × 2.</p>
@@ -3141,7 +3159,7 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>1. Sous un cyclone, le ciel est couvert d'une couche épaisse et il pleut en continu. Que récolte un panneau&nbsp;?</p><p>✅ <b>moins d'un dixième de sa récolte normale</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le panneau transforme la lumière. Sous un ciel noir, il en arrive très peu&nbsp;: il produit donc très peu.</p></li>
-<li><p>2. Il y a une seconde raison, purement mécanique, pour ne pas compter sur le panneau pendant l'événement. Laquelle&nbsp;?</p><p>✅ <b>une plaque plate exposée à 180 km/h peut être arrachée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une plaque à plat au vent, c'est une voile. Plus le vent souffle, plus il pousse dessus, et les fixations lâchent.</p></li>
+<li><p>2. Il y a une seconde raison, purement mécanique, pour ne pas compter sur le panneau pendant l'événement. Laquelle&nbsp;?</p><p>✅ <b>une plaque plate exposée à 180&nbsp;km/h peut être arrachée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une plaque à plat au vent, c'est une voile. Plus le vent souffle, plus il pousse dessus, et les fixations lâchent.</p></li>
 <li><p>3. Quel est donc le rôle du panneau dans cette station&nbsp;?</p><p>✅ <b>recharger la réserve entre deux événements, et soulager le secteur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pendant le cyclone, il ne donne presque rien. Tous les autres jours, il fournit gratuitement de l'énergie.</p></li>
 </ul></section>
 <!-- questions-394 « a2q1 » : fin --><div>
@@ -3219,7 +3237,22 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
     <input aria-labelledby="lib-a3piles" type="text" inputmode="numeric" id="a3piles" placeholder="… piles par an">
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- demonstration-394 « demo-piles-par-an » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-piles-par-an" aria-label="La réponse démontrée : Combien de piles 9 V par an">
+<p class="demo-titre">🧭 Combien de piles 9&nbsp;V par an</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le nombre de piles 9&nbsp;V qu'il faudrait en une année.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>La station consomme 6,04&nbsp;Wh par jour.</li><li>Une pile 9&nbsp;V donne 2,8&nbsp;Wh utiles.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On calcule l'énergie d'une année.</p><p class="demo-calcul">6,04 × 365 ≈&nbsp;2&nbsp;205&nbsp;Wh</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La même dépense revient 365 fois.</p></div></li>
+<li><div><p>On cherche combien de piles la contiennent.</p><p class="demo-calcul">2&nbsp;205 ÷ 2,8 ≈&nbsp;787</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme remplir une citerne avec un seau de 2,8&nbsp;: on compte les seaux, donc on divise.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 787 piles par an.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> par jour, il faut 6,04 ÷ 2,8 ≈&nbsp;2,2 piles. Deux piles par jour feraient déjà 730 par an&nbsp;: 787 est cohérent.</p>
+</section>
+<!-- demonstration-394 « demo-piles-par-an » : fin --><div>
       <p><b>Piles alcalines jetables</b> — Extraction de zinc et de manganèse pour un usage unique, et un déchet à collecter chaque semaine.</p>
       <p><b>Accus Li-ion rechargeables</b> — Fabrication lourde (lithium, cobalt), mais 500 cycles d'usage : le coût de fabrication se divise par 500.</p>
       <p><b>Panneau solaire</b> — Fabrication très énergivore, puis vingt ans de production sans rien consommer : c'est la durée qui décide.</p>
@@ -3315,8 +3348,8 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 <section class="demo dm-questions" id="reponses-a4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Question 1. Quelle est la source normale de la station, les 360 jours par an où il ne se passe rien&nbsp;?</p><p>✅ <b>le secteur, complété par le panneau qui le soulage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le secteur est là 360 jours sur 365, sans pile à changer. Le panneau en remplace une partie.</p></li>
-<li><p>Question 2. Et le rôle des trois accus&nbsp;?</p><p>✅ <b>tenir 112 h quand le réseau tombe, et se recharger le reste du temps</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La réserve attend, pleine. Quand le courant est coupé, elle prend le relais pendant 112 h&nbsp;: c'est plus que les 72 h demandées.</p></li>
-<li><p>Question 3. Ce choix a un coût, qu'il faut annoncer. Lequel est réel&nbsp;?</p><p>✅ <b>les accus vieillissent&nbsp;: il faut les remplacer tous les trois à quatre ans</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque charge, un accu s'use un peu. Au bout de quelques années, il ne tiendrait plus les 112 h.</p></li>
+<li><p>Question 2. Et le rôle des trois accus&nbsp;?</p><p>✅ <b>tenir 112&nbsp;h quand le réseau tombe, et se recharger le reste du temps</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La réserve attend, pleine. Quand le courant est coupé, elle prend le relais pendant 112&nbsp;h&nbsp;: c'est plus que les 72&nbsp;h demandées.</p></li>
+<li><p>Question 3. Ce choix a un coût, qu'il faut annoncer. Lequel est réel&nbsp;?</p><p>✅ <b>les accus vieillissent&nbsp;: il faut les remplacer tous les trois à quatre ans</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque charge, un accu s'use un peu. Au bout de quelques années, il ne tiendrait plus les 112&nbsp;h.</p></li>
 </ul></section>
 <!-- questions-394 « a4q1 » : fin --><div>
 

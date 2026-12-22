@@ -1,0 +1,43 @@
+{
+ "page": "tp_mbot2_python.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-echo",
+   "titre": "Du temps de l'écho à la distance du mur",
+   "cherche": "la distance entre le capteur et le mur, quand l'écho revient après 1 166 µs.",
+   "sait": [
+    "Le son va à 343 m par seconde.",
+    "1 µs (microseconde) = un millionième de seconde.",
+    "Le son fait l'aller et le retour."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit le temps en secondes.",
+     "pourquoi": "La vitesse est en mètres par seconde. Il faut donc un temps en secondes.",
+     "calcul": "1 166 µs = 0,001166 s"
+    },
+    {
+     "fait": "On calcule le chemin fait par le son.",
+     "pourquoi": "Distance = vitesse × temps, comme pour une voiture.",
+     "calcul": "343 × 0,001166 ≈ 0,40 m, soit 40 cm"
+    },
+    {
+     "fait": "On divise par deux.",
+     "pourquoi": "Le son est allé jusqu'au mur, puis il est revenu. Le robot, lui, veut savoir où est le mur : un seul trajet.",
+     "calcul": "40 ÷ 2 = 20 cm"
+    },
+    {
+     "fait": "On met 20 dans la condition.",
+     "pourquoi": "La mesure est la même dans les deux essais. C'est le seuil qui change, donc la décision change.",
+     "calcul": "20 < 15 : faux, il avance · 20 < 25 : vrai, il recule"
+    }
+   ],
+   "resultat": "le mur est à 20 cm.",
+   "verifie": "l'aller et le retour font 20 + 20 = 40 cm. C'est bien le chemin trouvé à la deuxième étape.",
+   "place": {
+    "avant": "<p><b>1.</b> Le capteur envoie un son très aigu (des ultrasons)"
+   }
+  }
+ ]
+}

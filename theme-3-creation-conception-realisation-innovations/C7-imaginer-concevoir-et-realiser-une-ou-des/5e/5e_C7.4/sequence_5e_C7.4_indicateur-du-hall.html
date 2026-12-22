@@ -3614,11 +3614,27 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Question 1. Le banc dit que le panneau solaire récolte 3,7 Wh (wattheures) par jour pour 2,78 consommés&nbsp;: il suffit. Pourquoi n'est-il pourtant pas le bon choix ici&nbsp;?</p><p>✅ <b>parce qu'il n'y a pas de soleil dans un hall</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le banc a calculé avec du soleil. Dans un hall, sous un toit, le panneau ne reçoit presque rien&nbsp;: le calcul ne vaut plus.</p></li>
-<li><p>Question 2. Et les piles&nbsp;? Avec la meilleure des trois, il faudrait intervenir…</p><p>✅ <b>tous les quatre jours environ</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On divise la réserve par ce qui est consommé chaque jour&nbsp;: 12,5 ÷ 2,78 = 4,5 jours. Au bout de quatre jours, il faut y penser.</p></li>
-<li><p>Question 3. Quelle source choisis-tu&nbsp;?</p><p>✅ <b>le secteur, par son adaptateur USB fermé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il y a une prise dans le hall, et l'énergie ne s'arrête pas. L'adaptateur fermé ne laisse sortir que 5 V&nbsp;: c'est sans danger.</p></li>
+<li><p>Question 1. Le banc dit que le panneau solaire récolte 3,7&nbsp;Wh (wattheures) par jour pour 2,78 consommés&nbsp;: il suffit. Pourquoi n'est-il pourtant pas le bon choix ici&nbsp;?</p><p>✅ <b>parce qu'il n'y a pas de soleil dans un hall</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le banc a calculé avec du soleil. Dans un hall, sous un toit, le panneau ne reçoit presque rien&nbsp;: le calcul ne vaut plus.</p></li>
+<li><p>Question 2. Et les piles&nbsp;? Avec la meilleure des trois, il faudrait intervenir…</p><p>✅ <b>tous les quatre jours environ</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On divise la réserve par ce qui est consommé chaque jour&nbsp;: 12,5 ÷ 2,78 =&nbsp;4,5 jours. Au bout de quatre jours, il faut y penser.</p></li>
+<li><p>Question 3. Quelle source choisis-tu&nbsp;?</p><p>✅ <b>le secteur, par son adaptateur USB fermé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il y a une prise dans le hall, et l'énergie ne s'arrête pas. L'adaptateur fermé ne laisse sortir que 5&nbsp;V&nbsp;: c'est sans danger.</p></li>
 </ul></section>
-<!-- questions-394 « a3q1 » : fin --><div>
+<!-- questions-394 « a3q1 » : fin -->
+<!-- demonstration-394 « demo-jours-de-piles » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-jours-de-piles" aria-label="La réponse démontrée : Combien de jours tiennent les piles">
+<p class="demo-titre">🧭 Combien de jours tiennent les piles</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le nombre de jours avant de changer les piles.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Les 4 piles AA donnent 12,5&nbsp;Wh.</li><li>L'indicateur consomme 2,78&nbsp;Wh par jour.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On imagine un paquet de biscuits.</p><p class="demo-calcul">réserve ÷ dépense d'un jour</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si tu en manges toujours autant chaque jour, tu partages le paquet pour savoir combien de jours il dure. Ici, le paquet, c'est l'énergie des piles.</p></div></li>
+<li><div><p>On fait la division.</p><p class="demo-calcul">12,5 ÷ 2,78 ≈&nbsp;4,5 jours</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche combien de fois 2,78 tient dans 12,5.</p></div></li>
+<li><div><p>On garde le nombre entier.</p><p class="demo-calcul">4 jours</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au cinquième jour, les piles seraient vides avant le soir. On les change donc avant.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 4 jours.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 4 × 2,78 =&nbsp;11,12&nbsp;: ça tient dans 12,5. Mais 5 × 2,78 =&nbsp;13,9&nbsp;: c'est trop.</p>
+</section>
+<!-- demonstration-394 « demo-jours-de-piles » : fin --><div>
 
       <p><b>1 — pas de soleil dans un hall.</b><br>Le calcul est juste et le résultat ne sert à
       rien : le banc compte l'ensoleillement de la Martinique <em>dehors</em>. <br>Sous un néon, un

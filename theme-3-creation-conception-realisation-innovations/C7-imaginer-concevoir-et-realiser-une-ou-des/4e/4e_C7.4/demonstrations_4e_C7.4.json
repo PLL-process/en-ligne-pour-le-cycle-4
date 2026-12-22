@@ -1,0 +1,40 @@
+{
+ "page": "sequence_4e_C7.4_energie-du-jardin.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-piles-ete",
+   "titre": "Combien de piles 9 V pour l'été",
+   "cherche": "le nombre de piles 9 V pour 60 jours, et leur prix.",
+   "sait": [
+    "Une pile 9 V tient environ 11 heures.",
+    "L'été dure 60 jours. Une pile coûte 3,50 €."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit 60 jours en heures.",
+     "pourquoi": "L'autonomie de la pile est en heures. On ne divise que des durées écrites dans la même unité.",
+     "calcul": "60 × 24 = 1 440 h"
+    },
+    {
+     "fait": "On cherche combien de fois 11 heures tiennent dans l'été.",
+     "pourquoi": "Chaque pile couvre 11 heures, puis la suivante prend le relais.",
+     "calcul": "1 440 ÷ 11 ≈ 130,9"
+    },
+    {
+     "fait": "On arrondit au-dessus.",
+     "pourquoi": "Avec 130 piles, le jardin s'arrêterait avant la fin. On n'achète pas 0,9 pile.",
+     "calcul": "131 piles"
+    },
+    {
+     "fait": "On calcule le prix.",
+     "pourquoi": "Chaque pile se paie 3,50 €.",
+     "calcul": "131 × 3,50 = 458,50 €"
+    }
+   ],
+   "resultat": "131 piles, soit environ 459 €.",
+   "verifie": "11 h, c'est un peu moins d'une demi-journée : il faut donc un peu plus de 2 piles par jour. 2 × 60 = 120 : 131 est cohérent.",
+   "correction": "2"
+  }
+ ]
+}

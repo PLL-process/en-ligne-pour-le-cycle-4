@@ -1,0 +1,35 @@
+{
+ "page": "sequence_3e_C8.2_mat-de-la-station.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-deux-criteres",
+   "titre": "Deux portes à passer, pas une",
+   "cherche": "quels mâts respectent le cahier des charges.",
+   "sait": [
+    "Porte 1 : la rupture doit dépasser 300 N.",
+    "Porte 2 : la flèche sous 100 N doit rester à 40 mm ou moins."
+   ],
+   "etapes": [
+    {
+     "fait": "On passe la porte 1 : la rupture.",
+     "pourquoi": "On veut un grand nombre. On barre tous ceux qui cassent avant 300 N.",
+     "calcul": "467 ✔ · 157 ✘ · 128 ✘ · 213 ✘ · 367 ✔"
+    },
+    {
+     "fait": "On passe la porte 2, avec les deux qui restent.",
+     "pourquoi": "Ici, on veut un petit nombre. Attention : le sens change d'une porte à l'autre.",
+     "calcul": "aluminium : 31,0 ≤ 40 ✔ · acier galvanisé : 41,1 > 40 ✘"
+    },
+    {
+     "fait": "On refuse l'acier, même pour 1,1 mm.",
+     "pourquoi": "La limite était écrite avant l'essai. La déplacer après coup, ce serait choisir le gagnant à l'avance.",
+     "calcul": "41,1 − 40 = 1,1 mm de trop"
+    }
+   ],
+   "resultat": "un seul mât passe les deux portes : le tube aluminium Ø50 × 3.",
+   "verifie": "commence par l'autre porte : seule la flèche de l'aluminium est sous 40 mm. L'ordre des portes ne change pas le gagnant.",
+   "correction": "3"
+  }
+ ]
+}

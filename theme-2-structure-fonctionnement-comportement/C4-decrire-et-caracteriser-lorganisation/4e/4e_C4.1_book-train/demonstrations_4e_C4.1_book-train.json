@@ -1,0 +1,37 @@
+{
+ "page": "sequence_4e_C4.1-C4.2-C4.4_book-train.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-cinq-minutes",
+   "titre": "Cinq minutes de trajet, en mètres",
+   "cherche": "la distance parcourue en 5 minutes, et la part du rail que cela représente.",
+   "sait": [
+    "Vitesse : 75 pieds par minute. Durée : environ 5 minutes.",
+    "1 pied = 0,3048 m. Longueur du rail : environ 290 m."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit la vitesse en mètres par minute.",
+     "pourquoi": "Le rail est donné en mètres. On ne compare que des nombres qui ont la même unité.",
+     "calcul": "75 × 0,3048 = 22,86 m par minute"
+    },
+    {
+     "fait": "On calcule la distance.",
+     "pourquoi": "Le wagonnet fait 22,86 m chaque minute, et cela cinq fois.",
+     "calcul": "22,86 × 5 ≈ 114 m"
+    },
+    {
+     "fait": "On compare au rail entier.",
+     "pourquoi": "Une part se calcule en divisant le morceau par le tout.",
+     "calcul": "114 ÷ 290 ≈ 0,39, soit 39 %"
+    }
+   ],
+   "resultat": "environ 114 m, soit 39 % du rail.",
+   "verifie": "en restant en pieds : 75 × 5 = 375 pieds, sur 950 en tout. 375 ÷ 950 ≈ 0,39 : on retrouve la même part.",
+   "place": {
+    "apres": "<p><strong>Défi 6.</strong></p>"
+   }
+  }
+ ]
+}

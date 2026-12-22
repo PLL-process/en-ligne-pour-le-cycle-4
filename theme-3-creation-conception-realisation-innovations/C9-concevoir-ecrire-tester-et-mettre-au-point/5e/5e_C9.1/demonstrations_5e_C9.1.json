@@ -1,0 +1,45 @@
+{
+ "page": "sequence_5e_C9.1-C9.3_boite_etiquetee.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-table-de-suivi",
+   "titre": "La table de suivi, ligne par ligne",
+   "cherche": "ce que contient la boîte places à la fin du programme.",
+   "sait": [
+    "Une boîte garde une seule valeur à la fois.",
+    "À droite du signe =, on calcule. À gauche, on range."
+   ],
+   "etapes": [
+    {
+     "fait": "Lignes 1 et 2 : on remplit deux boîtes.",
+     "pourquoi": "Rien à calculer : on range les nombres donnés.",
+     "calcul": "places = 24 · montes = 5"
+    },
+    {
+     "fait": "Ligne 3 : on calcule, puis on range.",
+     "pourquoi": "Le programme lit 24 et 5, il calcule, et il remet le résultat dans places. Le 24 disparaît.",
+     "calcul": "24 − 5 = 19 → places = 19"
+    },
+    {
+     "fait": "Ligne 4 : une nouvelle boîte.",
+     "pourquoi": "Deux visiteurs descendent. La boîte places ne bouge pas.",
+     "calcul": "descendus = 2"
+    },
+    {
+     "fait": "Ligne 5 : on part de 19, pas de 24.",
+     "pourquoi": "C'est le piège. Le 24 n'existe plus : la boîte contient 19 à ce moment-là.",
+     "calcul": "19 + 2 = 21 → places = 21"
+    },
+    {
+     "fait": "On compte les rangements dans places.",
+     "pourquoi": "On suit la colonne du doigt : chaque nouveau nombre est un rangement.",
+     "calcul": "24, puis 19, puis 21 : 3 fois"
+    }
+   ],
+   "resultat": "la boîte « places » contient 21, après trois rangements.",
+   "verifie": "5 montent, 2 descendent : il y a 3 personnes de plus à bord. 24 − 3 = 21 places libres. C'est pareil.",
+   "correction": "2"
+  }
+ ]
+}

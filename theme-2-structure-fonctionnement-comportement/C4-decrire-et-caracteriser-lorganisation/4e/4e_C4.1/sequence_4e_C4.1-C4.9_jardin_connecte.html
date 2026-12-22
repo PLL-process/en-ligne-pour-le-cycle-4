@@ -4184,14 +4184,30 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « d3_1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-d3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Grâce à quoi la valeur brute «&nbsp;612&nbsp;» devient-elle «&nbsp;60 %&nbsp;»&nbsp;?</p><p>✅ <b>un calcul fait par la carte programmable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le capteur envoie un nombre de 0 à 1&nbsp;023, que personne ne sait lire. La carte fait une règle de trois&nbsp;: 612 ÷ 1&nbsp;023 × 100 ≈ 60 %.</p></li>
+<li><p>Grâce à quoi la valeur brute «&nbsp;612&nbsp;» devient-elle «&nbsp;60&nbsp;%&nbsp;»&nbsp;?</p><p>✅ <b>un calcul fait par la carte programmable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le capteur envoie un nombre de 0 à 1&nbsp;023, que personne ne sait lire. La carte fait une règle de trois&nbsp;: 612 ÷ 1&nbsp;023 × 100 ≈&nbsp;60&nbsp;%.</p></li>
 <li><p>À quoi sert l'HORODATAGE ajouté à chaque mesure&nbsp;?</p><p>✅ <b>savoir QUAND la mesure a été prise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour tracer une courbe, il faut savoir quand chaque point a été pris. Sans l'heure, on aurait un sac de nombres en désordre.</p></li>
 <li><p>Dans la table, que représente UNE LIGNE&nbsp;?</p><p>✅ <b>une seule mesure, avec tout ce qui la décrit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Lis une ligne de gauche à droite&nbsp;: le jour, l'heure, le bac, la valeur. Tout parle du même instant.</p></li>
-<li><p>Que se passerait-il sans la colonne «&nbsp;capteur&nbsp;»&nbsp;?</p><p>✅ <b>impossible de savoir QUEL bac a mesuré</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;38 % à 12 h&nbsp;»&nbsp;: oui, mais quel bac faut-il arroser&nbsp;? C'est cette colonne qui répond.</p></li>
-<li><p>Pourquoi le bac_A a-t-il été arrosé à 12 h 00&nbsp;?</p><p>✅ <b>son humidité est descendue sous le seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare la ligne de 12 h au seuil&nbsp;: l'humidité est en dessous. C'est la condition écrite dans le programme, donc la pompe démarre.</p></li>
+<li><p>Que se passerait-il sans la colonne «&nbsp;capteur&nbsp;»&nbsp;?</p><p>✅ <b>impossible de savoir QUEL bac a mesuré</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;38&nbsp;% à 12&nbsp;h&nbsp;»&nbsp;: oui, mais quel bac faut-il arroser&nbsp;? C'est cette colonne qui répond.</p></li>
+<li><p>Pourquoi le bac_A a-t-il été arrosé à 12&nbsp;h 00&nbsp;?</p><p>✅ <b>son humidité est descendue sous le seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare la ligne de 12&nbsp;h au seuil&nbsp;: l'humidité est en dessous. C'est la condition écrite dans le programme, donc la pompe démarre.</p></li>
 <li><p>Que permet la STRUCTURE en colonnes&nbsp;?</p><p>✅ <b>de trier, filtrer et tracer des courbes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque colonne contient une seule sorte de valeur. Le tableur peut alors ranger, choisir et dessiner sans se tromper.</p></li>
 </ul></section>
 <!-- questions-394 « d3_1 » : fin -->
+<!-- demonstration-394 « demo-612-en-pourcent » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-612-en-pourcent" aria-label="La réponse démontrée : Comment 612 devient 60 %">
+<p class="demo-titre">🧭 Comment 612 devient 60&nbsp;%</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le pourcentage qui correspond à la valeur brute 612.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Le capteur envoie un nombre de 0 à 1&nbsp;023.</li><li>Un pourcentage va de 0 à 100.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On compare 612 au plus grand nombre possible.</p><p class="demo-calcul">612 ÷ 1&nbsp;023 ≈&nbsp;0,598</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 612 tout seul ne dit rien. Est-ce beaucoup&nbsp;? Il faut savoir que le maximum est 1&nbsp;023.</p></div></li>
+<li><div><p>On ramène le résultat sur 100.</p><p class="demo-calcul">0,598 × 100 =&nbsp;59,8&nbsp;%</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Pour cent&nbsp;» veut dire «&nbsp;sur 100&nbsp;». Une note de 12 sur 20 devient 60 sur 100 de la même façon.</p></div></li>
+<li><div><p>On arrondit.</p><p class="demo-calcul">59,8 ≈&nbsp;60</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le capteur n'est pas précis au dixième. 60&nbsp;% se lit d'un coup d'œil.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 60&nbsp;%.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> la moitié de 1&nbsp;023 est à peu près 512, et la moitié de 100 est 50. 612 est un peu au-dessus de la moitié&nbsp;: 60&nbsp;% aussi.</p>
+</section>
+<!-- demonstration-394 « demo-612-en-pourcent » : fin -->
       <ul class="correction-liste">
         <li>612 brut → 60 % par TRAITEMENT (612 ÷ 1023 ≈ 0,60, ramené sur 100) + horodatage = donnée utile et datée (C4.5).</li>
         <li>Ce « 60 % » est un <b>indice</b> d'humidité.</li>

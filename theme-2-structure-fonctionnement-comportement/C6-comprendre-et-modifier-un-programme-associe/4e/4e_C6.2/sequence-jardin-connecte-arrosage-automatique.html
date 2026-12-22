@@ -3351,7 +3351,23 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 4/4 : tu donnes le pourcentage d'humidité pour les trois valeurs du capteur, et tu dis que c'est le programme de la carte qui fait la conversion.</div>
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <p class="feedback" id="fb2" role="status"></p>
-    <details class="correction"><summary>📖 Correction complète</summary><div>
+    <details class="correction"><summary>📖 Correction complète</summary>
+<!-- demonstration-394 « demo-brut-en-pourcent » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-brut-en-pourcent" aria-label="La réponse démontrée : La règle de trois du capteur">
+<p class="demo-titre">🧭 La règle de trois du capteur</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> l'humidité affichée quand le capteur envoie 512.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Le capteur envoie de 0 à 1&nbsp;023.</li><li>humidité =&nbsp;valeur_brute × 100 ÷ 1&nbsp;023.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On regarde les deux bouts de l'échelle.</p><p class="demo-calcul">0 × 100 ÷ 1&nbsp;023 =&nbsp;0&nbsp;% · 1&nbsp;023 × 100 ÷ 1&nbsp;023 =&nbsp;100&nbsp;%</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tout en bas, le résultat doit être 0. Tout en haut, il doit être 100. Cela montre que la formule est bien réglée.</p></div></li>
+<li><div><p>On remplace valeur_brute par 512.</p><p class="demo-calcul">512 × 100 =&nbsp;51&nbsp;200</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une formule est une recette&nbsp;: on met le nombre du jour à la place du nom, sans rien changer d'autre.</p></div></li>
+<li><div><p>On divise par 1&nbsp;023.</p><p class="demo-calcul">51&nbsp;200 ÷ 1&nbsp;023 ≈&nbsp;50,05&nbsp;%</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a multiplié par 100 pour parler en «&nbsp;pour cent&nbsp;». On divise par le maximum pour dire à quelle part de l'échelle on est.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Environ 50&nbsp;%.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> 512 est à peu près la moitié de 1&nbsp;023, et 50 est la moitié de 100. Un résultat au-dessus de 100 serait forcément faux.</p>
+</section>
+<!-- demonstration-394 « demo-brut-en-pourcent » : fin --><div>
 <p><b>Les trois conversions</b> — la formule&nbsp;: humidité = valeur_brute × 100 ÷ 1&nbsp;023.
 <br>1&nbsp;023 → <b>100&nbsp;%</b>&nbsp;: 1&nbsp;023 × 100 ÷ 1&nbsp;023 = 100. C'est la valeur la plus haute du capteur.
 <br>0 → <b>0&nbsp;%</b>&nbsp;: 0 × 100 ÷ 1&nbsp;023 = 0. Le calcul est toujours possible.
@@ -3764,7 +3780,7 @@ while True:
 <!-- questions-394 « a6q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a6q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Pourquoi le test T3 (30 pile) est-il LE test le plus important&nbsp;?</p><p>✅ <b>parce qu'il sépare &lt; et &lt;=</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 10 et 80 donnent le même résultat avec &lt; et avec &lt;=. Seul 30 les sépare&nbsp;: 30 &lt; 30 est faux, 30 &lt;= 30 est vrai.</p></li>
+<li><p>Pourquoi le test T3 (30 pile) est-il LE test le plus important&nbsp;?</p><p>✅ <b>parce qu'il sépare &lt; et &lt;=</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 10 et 80 donnent le même résultat avec &lt; et avec &lt;=. Seul 30 les sépare&nbsp;: 30 &lt; 30 est faux, 30 &lt;=&nbsp;30 est vrai.</p></li>
 </ul></section>
 <!-- questions-394 « a6q1 » : fin --><div>
 <p><b>Avec les curseurs, à 45&nbsp;% d'humidité&nbsp;:</b>

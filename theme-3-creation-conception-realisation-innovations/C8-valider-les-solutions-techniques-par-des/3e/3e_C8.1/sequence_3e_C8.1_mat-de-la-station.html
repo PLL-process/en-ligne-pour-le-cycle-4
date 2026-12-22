@@ -3062,9 +3062,26 @@ qu'à la question que tu lui as posée.</p>
 <section class="demo dm-questions" id="reponses-b2q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>2. Pourquoi celui-là&nbsp;?</p><p>✅ <b>il est le plus étroit&nbsp;: il offre moins de surface au vent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent pousse sur ce qu'il rencontre. Un tube étroit en arrête moins, comme une main de profil par la fenêtre d'une voiture.</p></li>
-<li><p>3. La poutre bois est large de 40 mm, le tube PVC de 50 mm. Pourtant le bois reçoit 247 N·m (newtons-mètres) et le PVC 204 N·m. Pourquoi le plus étroit prend-il le plus&nbsp;?</p><p>✅ <b>sa section est carrée&nbsp;: un carré freine le vent presque deux fois plus qu'un tube rond de même largeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent contourne un rond, il bute contre un carré. Le coefficient passe de 1,2 à 2&nbsp;: cela compte plus que les 10 mm d'écart.</p></li>
+<li><p>3. La poutre bois est large de 40&nbsp;mm, le tube PVC de 50&nbsp;mm. Pourtant le bois reçoit 247&nbsp;N·m (newtons-mètres) et le PVC 204&nbsp;N·m. Pourquoi le plus étroit prend-il le plus&nbsp;?</p><p>✅ <b>sa section est carrée&nbsp;: un carré freine le vent presque deux fois plus qu'un tube rond de même largeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent contourne un rond, il bute contre un carré. Le coefficient passe de 1,2 à 2&nbsp;: cela compte plus que les 10&nbsp;mm d'écart.</p></li>
 </ul></section>
-<!-- questions-394 « b2q2 » : fin --><div>
+<!-- questions-394 « b2q2 » : fin -->
+<!-- demonstration-394 « demo-forme-vent » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-forme-vent" aria-label="La réponse démontrée : Pourquoi le poteau carré prend plus de vent">
+<p class="demo-titre">🧭 Pourquoi le poteau carré prend plus de vent</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le moment au pied du mât, pour le tube PVC rond et pour la poutre en bois carrée.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Pression du vent à 150&nbsp;km/h&nbsp;: 1&nbsp;063&nbsp;Pa (pascals&nbsp;: des newtons par mètre carré). Mât de 2&nbsp;m.</li><li>PVC&nbsp;: 50&nbsp;mm de large, rond, coefficient 1,2. Bois&nbsp;: 40&nbsp;mm, carré, coefficient 2.</li><li>moment =&nbsp;pression × coefficient × largeur × hauteur² ÷ 2, plus l'effet du boîtier&nbsp;: 76,5&nbsp;N·m pour tous.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On écrit les largeurs en mètres.</p><p class="demo-calcul">50&nbsp;mm =&nbsp;0,050&nbsp;m · 40&nbsp;mm =&nbsp;0,040&nbsp;m</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La pression est en newtons par mètre carré&nbsp;: tout doit être en mètres.</p></div></li>
+<li><div><p>On calcule pour le PVC.</p><p class="demo-calcul">1&nbsp;063 × 1,2 × 0,050 × 4 ÷ 2 ≈&nbsp;127,6&nbsp;N·m</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit la formule, un nombre après l'autre. La hauteur au carré vaut 2 × 2 =&nbsp;4.</p></div></li>
+<li><div><p>On calcule pour le bois.</p><p class="demo-calcul">1&nbsp;063 × 2 × 0,040 × 4 ÷ 2 ≈&nbsp;170,1&nbsp;N·m</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il est plus étroit, mais son coefficient est bien plus grand&nbsp;: le vent bute contre une face plate, il glisse autour d'un rond.</p></div></li>
+<li><div><p>On ajoute le boîtier.</p><p class="demo-calcul">127,6 + 76,5 ≈&nbsp;204 · 170,1 + 76,5 ≈&nbsp;247</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il est le même en haut de chaque mât. Il ajoute donc la même chose des deux côtés.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">PVC 204&nbsp;N·m, bois 247&nbsp;N·m&nbsp;: la forme compte plus que la largeur.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on compare coefficient × largeur&nbsp;: 1,2 × 50 =&nbsp;60 pour le PVC, 2 × 40 =&nbsp;80 pour le bois. Le bois en prend bien plus.</p>
+</section>
+<!-- demonstration-394 « demo-forme-vent » : fin --><div>
       <p>Le banc appliquait 100 N (newtons) à tout le monde, donc
       200 N·m pour chacun. Le vent, lui, agit sur la
       <b>surface offerte</b> : moment = pression × coefficient de forme × largeur × hauteur² ÷ 2,
@@ -3271,7 +3288,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <!-- questions-394 « b4q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Descendre le mât à 1&nbsp;500 mm ferait passer un profilé de plus. Peut-on le faire&nbsp;?</p><p>✅ <b>non&nbsp;: sous 2000 mm l'anémomètre lit les turbulences du toit, et la mesure ne vaut plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Près du toit, l'air tourbillonne. Le capteur mesurerait ces remous, pas le vent. La station serait solide, et inutile.</p></li>
+<li><p>1. Descendre le mât à 1&nbsp;500&nbsp;mm ferait passer un profilé de plus. Peut-on le faire&nbsp;?</p><p>✅ <b>non&nbsp;: sous 2000&nbsp;mm l'anémomètre lit les turbulences du toit, et la mesure ne vaut plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Près du toit, l'air tourbillonne. Le capteur mesurerait ces remous, pas le vent. La station serait solide, et inutile.</p></li>
 <li><p>3. Le banc de 3e_C8.2 retenait déjà celui-là. La simulation n'a donc servi à rien&nbsp;?</p><p>✅ <b>si&nbsp;: elle a montré que le bon verdict tenait pour les bonnes raisons, et que deux concurrents avaient été mal jugés par le banc</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un même résultat peut venir d'un bon ou d'un mauvais raisonnement. La simulation a refait le chemin autrement, et corrigé deux erreurs en route.</p></li>
 <li><p>4. Quel angle mort partagent le banc ET la simulation&nbsp;?</p><p>✅ <b>la fatigue&nbsp;: les deux chargent une seule fois, le vent fait vibrer le mât des milliers de fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Plie un trombone une fois&nbsp;: il tient. Plie-le vingt fois&nbsp;: il casse. Ni le banc, ni la simulation n'ont essayé les vingt fois.</p></li>
 </ul></section>
@@ -3378,7 +3395,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <!-- questions-394 « b5q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-b5q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Sans lancer la simulation&nbsp;: la pression du vent passe de 150 à 180 km/h. Par combien est-elle multipliée&nbsp;?</p><p>✅ <b>environ 1,4 — la pression dépend du CARRÉ de la vitesse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 180 ÷ 150 = 1,2. La pression suit le carré de la vitesse&nbsp;: 1,2 × 1,2 = 1,44, soit environ 1,4.</p></li>
+<li><p>1. Sans lancer la simulation&nbsp;: la pression du vent passe de 150 à 180&nbsp;km/h. Par combien est-elle multipliée&nbsp;?</p><p>✅ <b>environ 1,4 — la pression dépend du CARRÉ de la vitesse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 180 ÷ 150 =&nbsp;1,2. La pression suit le carré de la vitesse&nbsp;: 1,2 × 1,2 =&nbsp;1,44, soit environ 1,4.</p></li>
 <li><p>2. Quel réglage du simulateur des activités 1 à 4 faudrait-il changer pour le vérifier&nbsp;?</p><p>✅ <b>aucun des trois&nbsp;: la vitesse du vent n'est pas réglable ici, il faudrait la rendre réglable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On peut régler la charge, la hauteur et la limite. Aucun ne parle de la vitesse du vent&nbsp;: le simulateur ne sait pas répondre à cette question.</p></li>
 </ul></section>
 <!-- questions-394 « b5q1 » : fin --><div>
@@ -3448,6 +3465,24 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
   <details class="aide"><summary>💡 Aide de niveau 1 — un indice</summary><p>La pression dépend du carré de la vitesse.<br>Un coefficient de sécurité est la limite divisée par la contrainte&nbsp;: si la contrainte augmente, le coefficient diminue.</p></details>
   <details class="aide"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule 180 ÷ 150, puis élève ce nombre au carré.<br>2. Multiplie la flèche par ce nombre, et divise le coefficient de sécurité par ce nombre.<br>3. Compare chaque résultat à sa limite du cahier des charges, une ligne après l'autre.</p></details>
   <details class="correction"><summary>✅ Correction des 3 explications</summary>
+<!-- demonstration-394 « demo-vitesse-au-carre » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-vitesse-au-carre" aria-label="La réponse démontrée : De 150 à 180 km/h : ce qui change">
+<p class="demo-titre">🧭 De 150 à 180&nbsp;km/h&nbsp;: ce qui change</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> si le tube aluminium respecte encore le cahier des charges à 180&nbsp;km/h.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>À 150&nbsp;km/h&nbsp;: coefficient 3,4 et flèche 27&nbsp;mm.</li><li>Exigé&nbsp;: coefficient 3 au moins, flèche 40&nbsp;mm au plus.</li><li>La pression du vent dépend du carré de la vitesse.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On cherche de combien la vitesse augmente.</p><p class="demo-calcul">180 ÷ 150 =&nbsp;1,2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare en divisant&nbsp;: on veut savoir «&nbsp;combien de fois plus&nbsp;».</p></div></li>
+<li><div><p>On passe à la pression.</p><p class="demo-calcul">1,2 × 1,2 =&nbsp;1,44</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Au carré&nbsp;» veut dire&nbsp;: multiplié par lui-même. C'est comme un carreau dont on agrandit à la fois la longueur et la largeur.</p></div></li>
+<li><div><p>On calcule la nouvelle flèche.</p><p class="demo-calcul">27 × 1,44 ≈&nbsp;39&nbsp;mm</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le tube plie en proportion de ce qui le pousse.</p></div></li>
+<li><div><p>On calcule le nouveau coefficient.</p><p class="demo-calcul">3,4 ÷ 1,44 ≈&nbsp;2,4</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le coefficient dit combien de marge il reste. Le tube est plus chargé&nbsp;: la marge baisse, donc on divise.</p></div></li>
+<li><div><p>On compare chaque nombre à sa limite.</p><p class="demo-calcul">39 < 40&nbsp;: oui · 2,4 < 3&nbsp;: non</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut que les deux soient bons. Un seul refus suffit pour dire non.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Coefficient 2,4 au lieu de 3&nbsp;: au port, ce tube ne convient plus.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le vent est plus fort, donc la flèche doit monter et la marge doit baisser. 27 →&nbsp;39 et 3,4 →&nbsp;2,4&nbsp;: c'est le bon sens.</p>
+</section>
+<!-- demonstration-394 « demo-vitesse-au-carre » : fin -->
     <p><b>1.</b> 180 ÷ 150 = 1,2&nbsp;: la vitesse est multipliée par 1,2. La pression vaut ½ · ρ · V²&nbsp;: elle dépend du <b>carré</b> de la vitesse, donc elle est multipliée par 1,2 × 1,2 = <b>1,44</b>.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;La pression dépend du carré de la vitesse&nbsp;: 1,2² = 1,44, la pression augmente de 44&nbsp;%.&nbsp;»<br>⚠ «&nbsp;1,2&nbsp;»&nbsp;: ce serait vrai si la pression suivait la vitesse, pas son carré.</p>
     <p><b>2.</b> Les efforts sur le mât, la contrainte dans le tube et la flèche sont multipliés par 1,44.<br>Coefficient de sécurité&nbsp;: 3,4 ÷ 1,44 ≈ <b>2,4</b>, sous le 3 exigé&nbsp;: <b>ne respecte plus</b>.<br>Flèche&nbsp;: 27 × 1,44 ≈ <b>39 mm</b>, sous les 40 mm&nbsp;: respectée, de justesse.<br>Conclusion&nbsp;: au port, le tube aluminium <b>ne respecte plus le cahier des charges</b>, à cause de sa résistance.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;À 180 km/h, le coefficient de sécurité tombe à 2,4, sous les 3 demandés&nbsp;: le tube aluminium ne convient plus, même si sa flèche (39 mm) reste sous 40 mm.&nbsp;»<br>⚠ Multiplier le coefficient par 1,44&nbsp;: plus la contrainte grandit, plus la marge de sécurité diminue.<br>⚠ Conclure «&nbsp;il passe&nbsp;» sur la seule flèche&nbsp;: les deux exigences doivent être tenues.</p>
     <p><b>3.</b> Une réponse possible&nbsp;: «&nbsp;Le tube aluminium validé pour le toit ne convient pas au quai du port&nbsp;: à 180 km/h, son coefficient de sécurité tombe à 2,4, sous les 3 demandés.<br>Il faut un profilé plus résistant, vérifié avec un simulateur où la vitesse du vent est réglable.&nbsp;»<br>Vérification qui reste à faire&nbsp;: la <b>fatigue</b> — le vent fait vibrer le mât des milliers de fois, et ni le banc ni la simulation ne la voient.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le calcul à la main montre que le tube ne suffit plus&nbsp;; il faut un autre profilé, à valider par une simulation réglée à 180 km/h, puis étudier la fatigue.&nbsp;»<br>⚠ Proposer un profilé précis «&nbsp;qui passe&nbsp;» sans l'avoir vérifié à 180 km/h&nbsp;: le simulateur ne l'a jugé qu'à 150 km/h.</p>

@@ -2843,7 +2843,7 @@ body.ms details.epingle{display:none!important}
 <ul class="dm-q">
 <li><p>1. Le message ne contient que {"h":38}. Que fait le récepteur&nbsp;?</p><p>✅ <b>affiche un nombre, et ne sait rien en faire d'autre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 38 quoi&nbsp;? De qui&nbsp;? De quand&nbsp;? Le message n'en dit rien&nbsp;: le récepteur peut seulement recopier le nombre.</p></li>
 <li><p>2. Sans l'identifiant de l'objet, quel est le problème&nbsp;?</p><p>✅ <b>plusieurs objets envoient sur le même réseau, et on ne sait plus qui parle</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme une carte postale sans signature. On lit la nouvelle, mais on ne sait pas de qui elle vient.</p></li>
-<li><p>3. Sans l'unité, que devient la valeur 38&nbsp;?</p><p>✅ <b>ne veut rien dire&nbsp;: 38 %, 38 °C ou 38 mL&nbsp;?</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 38 % d'humidité, la terre va bien. 38 °C, les plantes souffrent. Le même nombre, deux situations opposées.</p></li>
+<li><p>3. Sans l'unité, que devient la valeur 38&nbsp;?</p><p>✅ <b>ne veut rien dire&nbsp;: 38&nbsp;%, 38&nbsp;°C ou 38 mL&nbsp;?</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 38&nbsp;% d'humidité, la terre va bien. 38&nbsp;°C, les plantes souffrent. Le même nombre, deux situations opposées.</p></li>
 </ul></section>
 <!-- questions-394 « a0q1 » : fin --><div>
 
@@ -2931,8 +2931,8 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Pourquoi faut-il l'heure de la mesure, alors que le récepteur sait bien quand il l'a reçue&nbsp;?</p><p>✅ <b>parce qu'une mesure gardée en file arrive plus tard qu'elle n'a été prise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si le réseau est coupé une heure, la mesure attend, puis part. Reçue à 11 h, elle a été prise à 10 h&nbsp;: sans son heure, on se trompe.</p></li>
-<li><p>2. Pourquoi l'identifiant devient-il indispensable l'an prochain&nbsp;?</p><p>✅ <b>parce qu'il y aura trois jardins qui enverront la même sorte de message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois jardins enverront «&nbsp;38 %&nbsp;». Pour savoir lequel arroser, il faut un nom dans chaque message.</p></li>
+<li><p>1. Pourquoi faut-il l'heure de la mesure, alors que le récepteur sait bien quand il l'a reçue&nbsp;?</p><p>✅ <b>parce qu'une mesure gardée en file arrive plus tard qu'elle n'a été prise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si le réseau est coupé une heure, la mesure attend, puis part. Reçue à 11&nbsp;h, elle a été prise à 10&nbsp;h&nbsp;: sans son heure, on se trompe.</p></li>
+<li><p>2. Pourquoi l'identifiant devient-il indispensable l'an prochain&nbsp;?</p><p>✅ <b>parce qu'il y aura trois jardins qui enverront la même sorte de message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Trois jardins enverront «&nbsp;38&nbsp;%&nbsp;». Pour savoir lequel arroser, il faut un nom dans chaque message.</p></li>
 <li><p>3. Les 127 variables internes de la carte&nbsp;: pourquoi ne pas tout envoyer, au cas où&nbsp;?</p><p>✅ <b>ça coûte de l'énergie et de la place, et personne n'en a l'usage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque envoi vide un peu la batterie. On n'envoie que ce que quelqu'un va lire.</p></li>
 <li><p>4. Et le prénom de l'élève qui a programmé la carte&nbsp;?</p><p>✅ <b>c'est une donnée personnelle&nbsp;: elle n'a rien à faire dans une mesure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un prénom désigne une personne, et il ne dit rien de l'humidité. Ce qui ne sert pas ne se collecte pas.</p></li>
 </ul></section>
@@ -3032,8 +3032,8 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Si le serveur demande, que se passe-t-il la nuit, quand personne n'ouvre la page&nbsp;?</p><p>✅ <b>aucune mesure n'est enregistrée&nbsp;: l'historique a un trou</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne demande, donc personne ne répond. Entre minuit et 7 h, la courbe est vide.</p></li>
-<li><p>2. Si l'objet pousse toutes les cinq minutes, que se passe-t-il quand l'humidité ne bouge pas de la journée&nbsp;?</p><p>✅ <b>on envoie 288 fois la même valeur, pour rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une heure contient 12 fois cinq minutes&nbsp;: 12 × 24 = 288 messages. S'ils disent tous 40 %, un seul suffisait.</p></li>
+<li><p>1. Si le serveur demande, que se passe-t-il la nuit, quand personne n'ouvre la page&nbsp;?</p><p>✅ <b>aucune mesure n'est enregistrée&nbsp;: l'historique a un trou</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne ne demande, donc personne ne répond. Entre minuit et 7&nbsp;h, la courbe est vide.</p></li>
+<li><p>2. Si l'objet pousse toutes les cinq minutes, que se passe-t-il quand l'humidité ne bouge pas de la journée&nbsp;?</p><p>✅ <b>on envoie 288 fois la même valeur, pour rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une heure contient 12 fois cinq minutes&nbsp;: 12 × 24 =&nbsp;288 messages. S'ils disent tous 40&nbsp;%, un seul suffisait.</p></li>
 <li><p>3. Le gestionnaire veut un historique complet et peu de messages. Quelle est donc la bonne règle&nbsp;?</p><p>✅ <b>envoyer si la valeur a changé, et au moins une fois par heure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand rien ne bouge, on se tait&nbsp;: peu de messages. Et une fois par heure, l'objet dit «&nbsp;je suis toujours là&nbsp;»&nbsp;: pas de trou.</p></li>
 </ul></section>
 <!-- questions-394 « a2q1 » : fin --><div>

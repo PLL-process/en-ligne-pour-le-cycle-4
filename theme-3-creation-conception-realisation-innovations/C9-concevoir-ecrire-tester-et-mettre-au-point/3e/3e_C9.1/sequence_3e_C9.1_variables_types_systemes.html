@@ -3204,7 +3204,7 @@ body.ms details.epingle{display:none!important}
 <section class="demo dm-questions" id="reponses-a1q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>2. Où est passé l'ancien contenu (le 4)&nbsp;?</p><p>✅ <b>il est perdu&nbsp;: il a été remplacé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une boîte ne contient qu'une valeur. Quand le programme y range 3, le 4 n'est plus nulle part.</p></li>
-<li><p>4. Dans quel sens se lit minutes = minutes - 1&nbsp;?</p><p>✅ <b>de droite à gauche&nbsp;: je calcule, puis je range</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Python lit la valeur de minutes, enlève 1, puis range le résultat dans minutes. Le calcul vient d'abord, le rangement après.</p></li>
+<li><p>4. Dans quel sens se lit minutes =&nbsp;minutes - 1&nbsp;?</p><p>✅ <b>de droite à gauche&nbsp;: je calcule, puis je range</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Python lit la valeur de minutes, enlève 1, puis range le résultat dans minutes. Le calcul vient d'abord, le rangement après.</p></li>
 </ul></section>
 <!-- questions-394 « a1q2 » : fin -->
       <p>1. <b>3</b> — le calcul 4 − 1 est rangé dans la boîte.<br>2. <b>Il est perdu</b> : affecter,
@@ -3307,7 +3307,7 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a2q5 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a2q5" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>Quelle phrase décrit le rôle de ce programme&nbsp;?</p><p>✅ <b>il additionne les passages dans une variable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque ligne «&nbsp;passages = passages + …&nbsp;», l'ancien total sert à faire le nouveau. C'est ainsi qu'on compte.</p></li>
+<li><p>Quelle phrase décrit le rôle de ce programme&nbsp;?</p><p>✅ <b>il additionne les passages dans une variable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque ligne «&nbsp;passages =&nbsp;passages + …&nbsp;», l'ancien total sert à faire le nouveau. C'est ainsi qu'on compte.</p></li>
 </ul></section>
 <!-- questions-394 « a2q5 » : fin -->
       <table class="table-suivi">
@@ -3719,9 +3719,27 @@ print(message, minutes, "min |", temperature_c, "C")
 <section class="demo dm-questions" id="reponses-a4b2c" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Quelle correction répare le bug n°2&nbsp;?</p><p>✅ <b>écrire 1.8, avec un point</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Python est écrit à l'anglaise&nbsp;: la virgule sépare deux choses, le point marque les décimales.</p></li>
-<li><p>Si tu corriges SEULEMENT la ligne 3 (minutes = 2 + 1), que devient l'erreur de la ligne 7&nbsp;?</p><p>✅ <b>disparaît aussi&nbsp;: minutes est devenu un nombre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne 7 échouait parce que minutes était un texte. Une fois la ligne 3 corrigée, minutes est un nombre, et le calcul marche.</p></li>
+<li><p>Si tu corriges SEULEMENT la ligne 3 (minutes =&nbsp;2 + 1), que devient l'erreur de la ligne 7&nbsp;?</p><p>✅ <b>disparaît aussi&nbsp;: minutes est devenu un nombre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne 7 échouait parce que minutes était un texte. Une fois la ligne 3 corrigée, minutes est un nombre, et le calcul marche.</p></li>
 </ul></section>
 <!-- questions-394 « a4b2c » : fin -->
+<!-- demonstration-394 « demo-trois-bugs » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-trois-bugs" aria-label="La réponse démontrée : Le programme, ligne par ligne, avant et après">
+<p class="demo-titre">🧭 Le programme, ligne par ligne, avant et après</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> ce qu'affiche la ligne 8 quand les trois bugs sont corrigés.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Entre guillemets, c'est du texte. Sans guillemets, c'est un nombre.</li><li>En Python, la virgule sépare deux valeurs. Le point marque les décimales.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>Ligne 3, telle quelle.</p><p class="demo-calcul">"2" + "1" →&nbsp;"21", un texte</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux textes ne s'additionnent pas&nbsp;: Python les colle, comme deux étiquettes bout à bout.</p></div></li>
+<li><div><p>Ligne 7, telle quelle.</p><p class="demo-calcul">"21" − 1 →&nbsp;erreur</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On ne retire pas 1 d'un mot. Python s'arrête. La vraie cause est plus haut, à la ligne 3.</p></div></li>
+<li><div><p>On corrige la ligne 3, puis on relit la ligne 7.</p><p class="demo-calcul">2 + 1 =&nbsp;3, puis 3 − 1 =&nbsp;2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Sans guillemets, ce sont des nombres. La ligne 7 marche alors sans qu'on y touche.</p></div></li>
+<li><div><p>On corrige la ligne 5.</p><p class="demo-calcul">(77 − 32) ÷ 1,8 =&nbsp;45 ÷ 1,8 =&nbsp;25</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec 1,8, Python range deux valeurs, 45.0 et 8. Il ne dit rien&nbsp;: seul l'affichage le montre. Avec 1.8, il calcule.</p></div></li>
+<li><div><p>On assemble la ligne 8.</p><p class="demo-calcul">message · 2 · min | · 25.0 · C</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> print écrit les morceaux dans l'ordre, avec une espace entre deux.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Q - 96 St 2&nbsp;min | 25.0 C</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> à l'envers&nbsp;: 25 × 1,8 + 32 =&nbsp;77. On retrouve la température de départ, en degrés Fahrenheit.</p>
+</section>
+<!-- demonstration-394 « demo-trois-bugs » : fin -->
       <figure class="correction-outil">
         <img src="Images/correction_editeur_act4.png" width="844" height="747" alt="L&#x27;éditeur Python de l&#x27;activité 4 avec le programme corrigé : ligne 3, minutes = 2 + 1 ; ligne 5, temperature_c = (temperature_f - 32) / 1.8 ; le reste inchangé. Après ▶ Exécuter, la console affiche « Q - 96 St 2 min | 25.0 C », puis « Terminé »." loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px">
         <figcaption>Le programme corrigé, dans l'éditeur de la page, exécuté : deux lignes changent (3 et 5), et la console donne le bon panneau.</figcaption>

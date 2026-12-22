@@ -1,0 +1,35 @@
+{
+ "page": "sequence-jardin-connecte-arrosage-automatique.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-brut-en-pourcent",
+   "titre": "La règle de trois du capteur",
+   "cherche": "l'humidité affichée quand le capteur envoie 512.",
+   "sait": [
+    "Le capteur envoie de 0 à 1 023.",
+    "humidité = valeur_brute × 100 ÷ 1 023."
+   ],
+   "etapes": [
+    {
+     "fait": "On regarde les deux bouts de l'échelle.",
+     "pourquoi": "Tout en bas, le résultat doit être 0. Tout en haut, il doit être 100. Cela montre que la formule est bien réglée.",
+     "calcul": "0 × 100 ÷ 1 023 = 0 % · 1 023 × 100 ÷ 1 023 = 100 %"
+    },
+    {
+     "fait": "On remplace valeur_brute par 512.",
+     "pourquoi": "Une formule est une recette : on met le nombre du jour à la place du nom, sans rien changer d'autre.",
+     "calcul": "512 × 100 = 51 200"
+    },
+    {
+     "fait": "On divise par 1 023.",
+     "pourquoi": "On a multiplié par 100 pour parler en « pour cent ». On divise par le maximum pour dire à quelle part de l'échelle on est.",
+     "calcul": "51 200 ÷ 1 023 ≈ 50,05 %"
+    }
+   ],
+   "resultat": "environ 50 %.",
+   "verifie": "512 est à peu près la moitié de 1 023, et 50 est la moitié de 100. Un résultat au-dessus de 100 serait forcément faux.",
+   "correction": "2"
+  }
+ ]
+}

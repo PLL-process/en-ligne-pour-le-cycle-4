@@ -1,0 +1,41 @@
+{
+ "page": "sequence_5e_C8.1_patere-du-hall.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-contrainte-bras",
+   "titre": "D'où viennent les 11,8 MPa",
+   "cherche": "la contrainte dans le bras du crochet, sous 12 kg.",
+   "sait": [
+    "σ = charge × g × longueur du bras ÷ module de la forme.",
+    "Charge : 12 kg. g = 9,81. Longueur du bras : 60 mm.",
+    "Le module vient de la forme du bras (25 × 12 mm) : 600 mm³."
+   ],
+   "etapes": [
+    {
+     "fait": "On transforme les kilogrammes en newtons.",
+     "pourquoi": "Le crochet ne sent pas une masse, il sent une force qui tire vers le bas. On la trouve en multipliant par g.",
+     "calcul": "12 × 9,81 = 117,72 N"
+    },
+    {
+     "fait": "On multiplie par la longueur du bras.",
+     "pourquoi": "Un bras long fatigue plus qu'un bras court, comme quand tu portes un sac le bras tendu.",
+     "calcul": "117,72 × 60 ≈ 7 063"
+    },
+    {
+     "fait": "On divise par le module.",
+     "pourquoi": "Une forme épaisse partage mieux l'effort. Plus le module est grand, plus la contrainte est petite.",
+     "calcul": "7 063 ÷ 600 ≈ 11,8 MPa"
+    },
+    {
+     "fait": "On cherche le matériau dans le calcul.",
+     "pourquoi": "Il n'y est nulle part. Voilà pourquoi l'aluminium et l'acier donnent le même nombre.",
+     "calcul": "12 · 9,81 · 60 · 600 : aucun ne parle du matériau"
+    }
+   ],
+   "resultat": "11,8 MPa, quel que soit le matériau.",
+   "verifie": "avec deux fois plus de charge, on doit trouver le double. Mets 24 kg dans le simulateur : il affiche environ 23,5 MPa.",
+   "correction": "1"
+  }
+ ]
+}

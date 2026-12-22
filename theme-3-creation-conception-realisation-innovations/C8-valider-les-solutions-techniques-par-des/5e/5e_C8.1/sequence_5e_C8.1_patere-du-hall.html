@@ -2836,11 +2836,28 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. Quelle contrainte le simulateur affiche-t-il pour l'aluminium sous 12 kg&nbsp;?</p><p>✅ <b>11,8 MPa (mégapascals)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il suffit de lire la ligne «&nbsp;contrainte&nbsp;», avec sa virgule. Elle dit combien la matière est sollicitée à l'intérieur.</p></li>
+<li><p>1. Quelle contrainte le simulateur affiche-t-il pour l'aluminium sous 12&nbsp;kg&nbsp;?</p><p>✅ <b>11,8&nbsp;MPa (mégapascals)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il suffit de lire la ligne «&nbsp;contrainte&nbsp;», avec sa virgule. Elle dit combien la matière est sollicitée à l'intérieur.</p></li>
 <li><p>2. En passant à l'acier doux, que fait la contrainte affichée&nbsp;?</p><p>✅ <b>ne change pas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit la même ligne avant et après&nbsp;: le nombre est le même. Seul le matériau a changé.</p></li>
 <li><p>3. Pourquoi&nbsp;?</p><p>✅ <b>la contrainte ne dépend que de la charge et de la forme du bras</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le sac tire pareil, le bras a la même forme&nbsp;: la matière subit donc la même chose. Ce qui change, c'est ce qu'elle peut supporter.</p></li>
 </ul></section>
-<!-- questions-394 « a1q1 » : fin --><div>
+<!-- questions-394 « a1q1 » : fin -->
+<!-- demonstration-394 « demo-contrainte-bras » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-contrainte-bras" aria-label="La réponse démontrée : D&#x27;où viennent les 11,8 MPa">
+<p class="demo-titre">🧭 D'où viennent les 11,8&nbsp;MPa</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la contrainte dans le bras du crochet, sous 12&nbsp;kg.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>σ =&nbsp;charge × g × longueur du bras ÷ module de la forme.</li><li>Charge&nbsp;: 12&nbsp;kg. g =&nbsp;9,81. Longueur du bras&nbsp;: 60&nbsp;mm.</li><li>Le module vient de la forme du bras (25 × 12&nbsp;mm)&nbsp;: 600&nbsp;mm³.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On transforme les kilogrammes en newtons.</p><p class="demo-calcul">12 × 9,81 =&nbsp;117,72&nbsp;N</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le crochet ne sent pas une masse, il sent une force qui tire vers le bas. On la trouve en multipliant par g.</p></div></li>
+<li><div><p>On multiplie par la longueur du bras.</p><p class="demo-calcul">117,72 × 60 ≈&nbsp;7&nbsp;063</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un bras long fatigue plus qu'un bras court, comme quand tu portes un sac le bras tendu.</p></div></li>
+<li><div><p>On divise par le module.</p><p class="demo-calcul">7&nbsp;063 ÷ 600 ≈&nbsp;11,8&nbsp;MPa</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une forme épaisse partage mieux l'effort. Plus le module est grand, plus la contrainte est petite.</p></div></li>
+<li><div><p>On cherche le matériau dans le calcul.</p><p class="demo-calcul">12 · 9,81 · 60 · 600&nbsp;: aucun ne parle du matériau</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il n'y est nulle part. Voilà pourquoi l'aluminium et l'acier donnent le même nombre.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">11,8&nbsp;MPa, quel que soit le matériau.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> avec deux fois plus de charge, on doit trouver le double. Mets 24&nbsp;kg dans le simulateur&nbsp;: il affiche environ 23,5&nbsp;MPa.</p>
+</section>
+<!-- demonstration-394 « demo-contrainte-bras » : fin --><div>
       <p>Le bras du crochet mesure 60 mm, sa section 25 × 12 mm,
       donc son module de flexion vaut 600 mm³. Sous 12 kg :</p>
       <p style="font-family:monospace">σ = 12 × 9.81 × 60 ÷ 600
@@ -2983,9 +3000,9 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>1. D'après le banc, le bois aurait-il été retenu&nbsp;?</p><p>✅ <b>oui, son coefficient sur la rupture vaut 3,4</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41 ÷ 12 = 3,4. Le bois porte plus de trois fois le sac avant de casser&nbsp;: le banc l'accepte.</p></li>
+<li><p>1. D'après le banc, le bois aurait-il été retenu&nbsp;?</p><p>✅ <b>oui, son coefficient sur la rupture vaut 3,4</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 41 ÷ 12 =&nbsp;3,4. Le bois porte plus de trois fois le sac avant de casser&nbsp;: le banc l'accepte.</p></li>
 <li><p>2. Pourquoi les deux instruments ne concluent-ils pas pareil sur le bois&nbsp;?</p><p>✅ <b>ils ne mesurent pas la même chose&nbsp;: le banc mesure la rupture, la simulation la déformation permanente</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'un demande «&nbsp;quand est-ce que ça casse&nbsp;?&nbsp;», l'autre «&nbsp;quand est-ce que ça reste tordu&nbsp;?&nbsp;». Une pièce se tord souvent avant de casser.</p></li>
-<li><p>3. Au banc, le PVC (53 kg) a battu le PLA (51 kg). Que dit la simulation de ces deux-là&nbsp;?</p><p>✅ <b>leur limite élastique est la même (45 mégapascals)&nbsp;: le classement du banc ne prouve rien entre eux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 53 et 51 kg, c'est presque pareil. Et leur limite élastique est la même&nbsp;: l'écart du banc peut venir du hasard de l'essai.</p></li>
+<li><p>3. Au banc, le PVC (53&nbsp;kg) a battu le PLA (51&nbsp;kg). Que dit la simulation de ces deux-là&nbsp;?</p><p>✅ <b>leur limite élastique est la même (45 mégapascals)&nbsp;: le classement du banc ne prouve rien entre eux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 53 et 51&nbsp;kg, c'est presque pareil. Et leur limite élastique est la même&nbsp;: l'écart du banc peut venir du hasard de l'essai.</p></li>
 </ul></section>
 <!-- questions-394 « a3q1 » : fin --><div>
       <p>Les deux instruments sont justes. Ils répondent à deux questions différentes :</p>
@@ -3059,7 +3076,7 @@ body.ms details.epingle{display:none!important}
 <!-- questions-394 « a4q2 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a4q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
-<li><p>2. Combien d'heures d'atelier demanderait-il pour les 40 patères&nbsp;?</p><p>✅ <b>30,0 h</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit sa ligne dans le tableau, à la colonne des heures&nbsp;: 30,0. Le 24, c'est son prix.</p></li>
+<li><p>2. Combien d'heures d'atelier demanderait-il pour les 40 patères&nbsp;?</p><p>✅ <b>30,0&nbsp;h</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit sa ligne dans le tableau, à la colonne des heures&nbsp;: 30,0. Le 24, c'est son prix.</p></li>
 <li><p>4. Quelle réserve écris-tu dans l'avis&nbsp;?</p><p>✅ <b>le PVC devient cassant sous les UV&nbsp;: cette patère ne conviendrait pas en extérieur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le soleil abîme peu à peu ce plastique. Dans le hall, il est à l'abri. Dehors, il finirait par casser.</p></li>
 </ul></section>
 <!-- questions-394 « a4q2 » : fin --><div>

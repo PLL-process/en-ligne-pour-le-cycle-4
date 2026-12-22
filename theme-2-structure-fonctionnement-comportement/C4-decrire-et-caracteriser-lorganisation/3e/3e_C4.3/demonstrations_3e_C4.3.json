@@ -1,7 +1,76 @@
 {
  "page": "sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html",
  "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
- "demonstrations": [],
+ "demonstrations": [
+  {
+   "id": "demo-can-pression",
+   "titre": "Du nombre N à la pression, sans arrondir trop tôt",
+   "cherche": "la pression, en hPa, quand le CAN affiche N = 700.",
+   "sait": [
+    "Le baromètre va de 868 à 1018 hPa.",
+    "Le CAN a 10 bits : N va de 0 à 1023."
+   ],
+   "etapes": [
+    {
+     "fait": "On compte les paliers.",
+     "pourquoi": "Un bit a deux valeurs, 0 ou 1. Chaque bit de plus double le nombre de possibilités.",
+     "calcul": "2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 2¹⁰ = 1024"
+    },
+    {
+     "fait": "On calcule l'étendue de la mesure.",
+     "pourquoi": "C'est la distance entre le plus bas et le plus haut. Le capteur ne sait mesurer que cela.",
+     "calcul": "1018 − 868 = 150 hPa"
+    },
+    {
+     "fait": "On calcule ce que vaut un palier.",
+     "pourquoi": "Avec 1024 piquets, une clôture a 1023 intervalles. On divise donc par 1023, pas par 1024.",
+     "calcul": "150 ÷ 1023 ≈ 0,15 hPa par palier"
+    },
+    {
+     "fait": "On calcule la hauteur atteinte par N = 700.",
+     "pourquoi": "700 paliers au-dessus du minimum. On fait le calcul en une seule fois : arrondir au milieu fausserait la fin.",
+     "calcul": "700 × 150 ÷ 1023 ≈ 102,6 hPa"
+    },
+    {
+     "fait": "On ajoute le minimum.",
+     "pourquoi": "À N = 0, la pression n'est pas 0 : elle vaut déjà 868. C'est l'oubli le plus fréquent.",
+     "calcul": "868 + 102,6 = 970,6 hPa"
+    }
+   ],
+   "resultat": "environ 971 hPa.",
+   "verifie": "avec N = 512, le même calcul donne 868 + 512 × 150 ÷ 1023 ≈ 943 hPa. C'est bien la valeur lue au simulateur dans la question a).",
+   "correction": "3"
+  },
+  {
+   "id": "demo-houle-bouee",
+   "titre": "La hauteur de la vague, à partir de N",
+   "cherche": "la hauteur de la vague quand le CAN de la bouée affiche N = 170.",
+   "sait": [
+    "La bouée mesure de 0 à 12 m.",
+    "Son CAN a 8 bits, et non 10 comme celui de la station."
+   ],
+   "etapes": [
+    {
+     "fait": "On compte les paliers de ce CAN-là.",
+     "pourquoi": "Moins de bits, donc moins de paliers. On ne recopie pas le 1024 de la station.",
+     "calcul": "2⁸ = 256 paliers, numérotés de 0 à 255"
+    },
+    {
+     "fait": "On cherche à quelle part de l'échelle on se trouve.",
+     "pourquoi": "255 est le bout de l'échelle. On compare 170 à ce bout.",
+     "calcul": "170 ÷ 255 ≈ 0,667, soit deux tiers"
+    },
+    {
+     "fait": "On prend la même part de 12 m.",
+     "pourquoi": "Les deux échelles avancent ensemble. Ici le minimum est 0 : il n'y a rien à ajouter.",
+     "calcul": "12 × 170 ÷ 255 = 8,0 m"
+    }
+   ],
+   "resultat": "8,0 m : une houle de cyclone.",
+   "verifie": "deux tiers de 12, c'est 8. Si tu trouves 2,0 m, tu as divisé par 1023 : c'était l'autre CAN.",
+   "correction": "7"
+  }
+ ],
  "methodes": [
   {
    "id": "methode-min-max",

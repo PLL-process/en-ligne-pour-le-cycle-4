@@ -3608,9 +3608,26 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a2q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>La question qui compte&nbsp;: à l'achat, le PVC est deuxième et le teck troisième. Sur 15 ans, ils ont échangé leurs places. Pourquoi&nbsp;?</p><p>✅ <b>le PVC dure 8 ans&nbsp;: il faut l'acheter deux fois là où un seul teck suffit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le PVC tient 8 ans&nbsp;: il en faut deux pour 15 ans, 2 × 166,60 = 333,20 €. Un teck tient les 15 ans&nbsp;: 309,40 €. Le moins cher à l'achat finit plus cher.</p></li>
+<li><p>La question qui compte&nbsp;: à l'achat, le PVC est deuxième et le teck troisième. Sur 15 ans, ils ont échangé leurs places. Pourquoi&nbsp;?</p><p>✅ <b>le PVC dure 8 ans&nbsp;: il faut l'acheter deux fois là où un seul teck suffit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le PVC tient 8 ans&nbsp;: il en faut deux pour 15 ans, 2 × 166,60 =&nbsp;333,20&nbsp;€. Un teck tient les 15 ans&nbsp;: 309,40&nbsp;€. Le moins cher à l'achat finit plus cher.</p></li>
 </ul></section>
-<!-- questions-394 « a2q1 » : fin --><div>
+<!-- questions-394 « a2q1 » : fin -->
+<!-- demonstration-394 « demo-cout-15-ans » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-cout-15-ans" aria-label="La réponse démontrée : Le prix de quinze ans de bac">
+<p class="demo-titre">🧭 Le prix de quinze ans de bac</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> ce que coûte chaque matériau sur 15 ans, achats de remplacement compris.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>PP recyclé&nbsp;: 90,44&nbsp;€, dure 6 ans.</li><li>PVC&nbsp;: 166,60&nbsp;€, dure 8 ans.</li><li>Teck&nbsp;: 309,40&nbsp;€, dure 15 ans.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On compte les achats du PP recyclé.</p><p class="demo-calcul">15 ÷ 6 =&nbsp;2,5 →&nbsp;3 achats · 3 × 90,44 =&nbsp;271,32&nbsp;€</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux bacs couvrent 12 ans&nbsp;: ce n'est pas assez. On n'achète pas une moitié de bac, donc on passe à trois.</p></div></li>
+<li><div><p>On compte ceux du PVC.</p><p class="demo-calcul">15 ÷ 8 ≈&nbsp;1,9 →&nbsp;2 achats · 2 × 166,60 =&nbsp;333,20&nbsp;€</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un bac s'arrête à 8 ans. Il en faut un deuxième pour aller jusqu'à 15.</p></div></li>
+<li><div><p>On compte ceux du teck.</p><p class="demo-calcul">15 ÷ 15 =&nbsp;1 achat · 309,40&nbsp;€</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il dure exactement les 15 ans demandés.</p></div></li>
+<li><div><p>On range les trois coûts.</p><p class="demo-calcul">271,32 < 309,40 < 333,20</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À l'achat, le PVC était devant le teck. Il faut le payer deux fois&nbsp;: il passe derrière.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">PP recyclé 271&nbsp;€, teck 309&nbsp;€, PVC 333&nbsp;€.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on compte les années couvertes&nbsp;: 3 × 6 =&nbsp;18, 2 × 8 =&nbsp;16 et 1 × 15 =&nbsp;15. Chaque choix va bien jusqu'à 15 ans.</p>
+</section>
+<!-- demonstration-394 « demo-cout-15-ans » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>Ce que tu lis dans la colonne « Coût »</th><th>En euros</th></tr>
@@ -3668,7 +3685,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>1. Passe la durée à 20 ans. Le teck, deuxième à 15 ans, redevient dernier. Pourquoi&nbsp;?</p><p>✅ <b>à 20 ans il faut un second teck, qui aura encore dix ans de vie inutilisés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le teck dure 15 ans. Pour aller à 20, il faut en racheter un entier, et on n'en utilise que 5 ans.</p></li>
-<li><p>2. Le PP recyclé est le moins cher sur toutes les durées, et le plus recyclable des six (95 %). Sur 15 ans, qu'est-ce que son prix ne dit pas&nbsp;?</p><p>✅ <b>qu'on aura fabriqué et transporté trois bacs au lieu d'un seul</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un prix ne compte que l'argent. Trois bacs, c'est trois fabrications et trois transports&nbsp;: la planète les paie aussi.</p></li>
+<li><p>2. Le PP recyclé est le moins cher sur toutes les durées, et le plus recyclable des six (95&nbsp;%). Sur 15 ans, qu'est-ce que son prix ne dit pas&nbsp;?</p><p>✅ <b>qu'on aura fabriqué et transporté trois bacs au lieu d'un seul</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un prix ne compte que l'argent. Trois bacs, c'est trois fabrications et trois transports&nbsp;: la planète les paie aussi.</p></li>
 </ul></section>
 <!-- questions-394 « a3q1 » : fin --><div>
 

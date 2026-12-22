@@ -3443,9 +3443,27 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
 <section class="demo dm-questions" id="reponses-a0q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
 <ul class="dm-q">
-<li><p>La question qui compte&nbsp;: l'aluminium (ρ = 2&nbsp;700 kg/m³) est 1,9 fois plus dense que le PVC (ρ = 1&nbsp;400 kg/m³). Le boîtier en aluminium pèse-t-il 1,9 fois plus que le boîtier en PVC&nbsp;?</p><p>✅ <b>non&nbsp;: plus résistant, il se contente d'une paroi bien plus fine, et les deux se tiennent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On calcule&nbsp;: 2&nbsp;700 × 0,123 × 0,00168 = 0,56 kg pour l'aluminium, et 1&nbsp;400 × 0,123 × 0,00316 = 0,545 kg pour le PVC. Il est plus dense, mais sa paroi est presque deux fois plus mince.</p></li>
+<li><p>La question qui compte&nbsp;: l'aluminium (ρ =&nbsp;2&nbsp;700&nbsp;kg/m³) est 1,9 fois plus dense que le PVC (ρ =&nbsp;1&nbsp;400&nbsp;kg/m³). Le boîtier en aluminium pèse-t-il 1,9 fois plus que le boîtier en PVC&nbsp;?</p><p>✅ <b>non&nbsp;: plus résistant, il se contente d'une paroi bien plus fine, et les deux se tiennent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On calcule&nbsp;: 2&nbsp;700 × 0,123 × 0,00168 =&nbsp;0,56&nbsp;kg pour l'aluminium, et 1&nbsp;400 × 0,123 × 0,00316 =&nbsp;0,545&nbsp;kg pour le PVC. Il est plus dense, mais sa paroi est presque deux fois plus mince.</p></li>
 </ul></section>
-<!-- questions-394 « a0q1 » : fin --><div>
+<!-- questions-394 « a0q1 » : fin -->
+<!-- demonstration-394 « demo-epaisseur-masse » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-epaisseur-masse" aria-label="La réponse démontrée : L&#x27;épaisseur d&#x27;abord, la masse ensuite">
+<p class="demo-titre">🧭 L'épaisseur d'abord, la masse ensuite</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> la masse du boîtier en aluminium, comparée à celle du boîtier en PVC.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Épaisseur&nbsp;: e =&nbsp;3,00 × √(50 ÷ σ), en mm. Surface&nbsp;: 0,123&nbsp;m².</li><li>Aluminium&nbsp;: σ =&nbsp;160&nbsp;MPa, ρ =&nbsp;2&nbsp;700&nbsp;kg/m³.</li><li>PVC&nbsp;: σ =&nbsp;45&nbsp;MPa, ρ =&nbsp;1&nbsp;400&nbsp;kg/m³.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On calcule l'épaisseur en aluminium.</p><p class="demo-calcul">50 ÷ 160 =&nbsp;0,3125 · √0,3125 ≈&nbsp;0,559 · 3,00 × 0,559 ≈&nbsp;1,68&nbsp;mm</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On fait d'abord la division dans la parenthèse, puis la racine carrée, puis la multiplication. Plus la matière est résistante, plus la paroi peut être fine.</p></div></li>
+<li><div><p>On écrit cette épaisseur en mètres.</p><p class="demo-calcul">1,68&nbsp;mm =&nbsp;0,00168&nbsp;m</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La surface est en m² et la masse volumique en kg par m³. Garder des millimètres donnerait un résultat mille fois trop grand.</p></div></li>
+<li><div><p>On calcule le volume, puis la masse.</p><p class="demo-calcul">0,123 × 0,00168 × 2&nbsp;700 ≈&nbsp;0,56&nbsp;kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une plaque, c'est une surface fois une épaisseur. Puis chaque mètre cube pèse 2&nbsp;700&nbsp;kg.</p></div></li>
+<li><div><p>On refait le même chemin avec le PVC.</p><p class="demo-calcul">3,00 × √(50 ÷ 45) ≈&nbsp;3,16&nbsp;mm · puis, sans arrondir en route&nbsp;: ≈&nbsp;0,545&nbsp;kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il est un peu moins résistant que le PLA de référence&nbsp;: il lui faut donc une paroi plus épaisse que 3&nbsp;mm.</p></div></li>
+<li><div><p>On compare les deux masses.</p><p class="demo-calcul">0,56 contre 0,545&nbsp;kg</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'aluminium est plus lourd à volume égal, mais il en faut presque deux fois moins. Les deux effets se compensent.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Aluminium 0,56&nbsp;kg, PVC 0,545&nbsp;kg&nbsp;: presque la même masse.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> l'aluminium est 2&nbsp;700 ÷ 1&nbsp;400 ≈&nbsp;1,9 fois plus dense, et sa paroi 3,16 ÷ 1,68 ≈&nbsp;1,9 fois plus fine. Les deux rapports s'annulent.</p>
+</section>
+<!-- demonstration-394 « demo-epaisseur-masse » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>À calculer — e = 3,00 × √(50 ÷ σ), puis m = ρ × surface × e</th><th>Ta valeur</th></tr>
@@ -3622,7 +3640,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>1. Aucun matériau ne tient le cahier des charges. Que fait un bureau d'études dans cette situation&nbsp;?</p><p>✅ <b>il rouvre le cahier des charges et dit quelle exigence il relâche, et pourquoi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les six ne peuvent pas passer&nbsp;: il faut donc changer une exigence. Le dire, avec son prix, laisse le commanditaire décider.</p></li>
-<li><p>2. Le PVC coûte 1,91 € et l'inox 8,58 €. Peut-on dire que le PVC est «&nbsp;le moins mauvais des six&nbsp;»&nbsp;?</p><p>✅ <b>non&nbsp;: un tri par seuils écarte, il ne classe pas&nbsp;; les recalés ne sont pas rangés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un tri répond par oui ou par non. Dire «&nbsp;le moins mauvais&nbsp;» demanderait un classement, avec des points&nbsp;: on n'en a pas fait.</p></li>
+<li><p>2. Le PVC coûte 1,91&nbsp;€ et l'inox 8,58&nbsp;€. Peut-on dire que le PVC est «&nbsp;le moins mauvais des six&nbsp;»&nbsp;?</p><p>✅ <b>non&nbsp;: un tri par seuils écarte, il ne classe pas&nbsp;; les recalés ne sont pas rangés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un tri répond par oui ou par non. Dire «&nbsp;le moins mauvais&nbsp;» demanderait un classement, avec des points&nbsp;: on n'en a pas fait.</p></li>
 </ul></section>
 <!-- questions-394 « a1q1 » : fin --><div>
 
@@ -3696,7 +3714,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <section class="demo dm-questions" id="reponses-qA" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
 <ul class="dm-q">
 <li><p>Sortie A — quel matériau entre&nbsp;?</p><p>✅ <b>l'aluminium anodisé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'aluminium n'échouait que sur le sel. On abaisse justement cette exigence&nbsp;: plus rien ne l'arrête.</p></li>
-<li><p>Sortie B — quel matériau entre&nbsp;?</p><p>✅ <b>l'acier inoxydable 316</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'inox n'échouait que sur la masse. On accepte 1,4 kg&nbsp;: il passe.</p></li>
+<li><p>Sortie B — quel matériau entre&nbsp;?</p><p>✅ <b>l'acier inoxydable 316</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'inox n'échouait que sur la masse. On accepte 1,4&nbsp;kg&nbsp;: il passe.</p></li>
 <li><p>La question qui compte&nbsp;: laquelle de ces trois sorties ne coûte rien à personne&nbsp;?</p><p>✅ <b>aucune&nbsp;: chacune déplace la contrainte ailleurs dans le système ou dans le temps</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Moins de sel exigé&nbsp;: il faudra refaire la protection. Plus de masse&nbsp;: le mât porte davantage. Moins d'années&nbsp;: on rachètera un boîtier. Quelqu'un paie toujours.</p></li>
 </ul></section>
 <!-- questions-394 « qA » : fin --><div>
