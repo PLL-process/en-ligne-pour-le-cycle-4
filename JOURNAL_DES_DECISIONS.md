@@ -47560,3 +47560,7 @@ maintenant ses propres couleurs ; contraste mesuré sur 83 pages, 8 689 textes :
 **Reste à guider, captures à faire sur le poste de Pascal** : draw.io (Book Train), mBlock et Vittascience (TP mBot2), Vittascience (station,
 page 3), Filius (3e_C4.7).
 
+
+## 2026-12-22 — Chengdu 5e C1.1 : l'erreur expliquée au moment de vérifier (Sentinelle du Continuum)
+
+Complément de la règle n°394, sans changer le volet de correction démontrée de Claude. Preuve avant : en mode Mission, séance 1 écran 8/16 (#a1_1), choisir « une solution technique » puis Vérifier donnait seulement « Pas encore. Relis la consigne, puis réessaie. » La ressource contextuelle et les deux aides étaient déjà disponibles. 21 retours adaptés aux trois mauvaises propositions de chacune des sept questions de l'activité 1 : distinguer fonction/principe/solution, délai/mesure, atténuation, encrassement, concentration. Ils s'affichent uniquement après vérification d'une erreur et orientent vers le raisonnement. Sept réponses justes, clés, voix, énoncés, barèmes, moteur Mission et volet 394 inchangés. Contrôle statique : retirer les 21 nouveaux attributs restitue exactement la version précédente ; exécution de la fonction `raison()` exacte sur DOM simulé : 21 retours sur 21, 7 bonnes réponses sans retour d'erreur. Le contrôle Chrome après publication reste à effectuer. Le lot est réservé séparément de Claude, qui poursuit les calculs des thèmes 2 et 3.
