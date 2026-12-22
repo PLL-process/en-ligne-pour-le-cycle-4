@@ -1117,13 +1117,10 @@ NIVEAUX = {
                                 ("conclusion", "Une fonction technique se décompose à son tour&nbsp;: le FAST a plusieurs niveaux, jusqu'à ce "
                                                "que chaque case reçoive une solution.")]),
                dict(titre="La batterie tiendra-t-elle&nbsp;?",
-                    consigne="<p>Une sirène 12 V (volts) consomme environ 2 ampères quand elle sonne. La batterie de la station peut fournir "
-                             "environ 20 ampères pendant une heure (on dit 20 ampères-heures). Combien d'heures de sirène, au plus&nbsp;? "
-                             "Pourquoi l'équipe prévoit-elle de n'en compter que la moitié&nbsp;?</p>",
-                    correction=["20 ampères-heures ÷ 2 ampères → <b>10 heures</b> de sirène, au plus",
-                                "La moitié → une batterie qu'on vide entièrement s'abîme, et la carte, l'anémomètre et le panneau "
-                                "lumineux consomment aussi → l'équipe compte <b>5 heures</b> environ",
-                                ("conclusion", "Arbitrer, c'est aussi vérifier que la solution choisie tient avec l'énergie disponible.")])],
+                    consigne="<p>La sirène fonctionne sous 12 V et demande environ 2 A quand elle sonne. La batterie est annoncée à 20 Ah (ampères-heures). Dans un modèle idéal, seule la sirène fonctionne, le courant est constant et toute la charge est utilisable. Combien d’heures pourrait-elle sonner&nbsp;? Et si l’équipe n’alloue à la sirène que 10 Ah&nbsp;?</p>",
+                    correction=["20 Ah ÷ 2 A = <b>10 h dans le modèle idéal</b>. Les Ah mesurent une quantité de charge électrique, pas un courant.",
+                                "Si l’équipe alloue 10 Ah à la sirène, 10 Ah ÷ 2 A = <b>5 h dans ce scénario</b>. Les 10 Ah restants représentent ici une réserve et la part des autres équipements. Cette répartition est une hypothèse, pas une règle universelle.",
+                                ("conclusion", "Vérifie l’autonomie réelle avec la notice et un essai encadré : elle dépend notamment du courant, de la température et de l’état de la batterie.")])],
         metacognition="Où as-tu hésité&nbsp;? Par exemple entre une erreur et une alternative permise, ou entre un critère qui élimine et "
                       "un critère qui départage. Qu'est-ce que tu dois encore revoir, et comment&nbsp;?",
     ),
