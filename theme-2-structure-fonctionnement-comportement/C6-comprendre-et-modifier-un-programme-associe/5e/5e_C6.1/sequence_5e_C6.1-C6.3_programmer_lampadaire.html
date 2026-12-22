@@ -3673,7 +3673,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <fieldset class="qcm-groupe" id="ag1" data-melange="1">
   <legend>Avec quoi dessine-t-on « Mesurer la luminosité ambiante » ?</legend>
   <div class="qcm-option"><input type="radio" name="ag1" id="ag1__2" value="◇ un losange (décision)" data-pourquoi="Un losange pose une question à deux sorties, OUI ou NON : mesurer n'est pas une question."><label for="ag1__2">◇ un losange (décision)</label></div>
-  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__1" value="▭ un rectangle (traitement)"><label for="ag1__1">▭ un rectangle (traitement)</label></div>
+  <div class="qcm-option"><input type="radio" name="ag1" id="ag1__1" value="▱ un parallélogramme (entrée)"><label for="ag1__1">▱ un parallélogramme (entrée)</label></div>
   <div class="qcm-option"><input type="radio" name="ag1" id="ag1__3" value="⬭ une ellipse (début/fin)" data-pourquoi="L'ellipse marque seulement le début ou la fin : mesurer est une étape du milieu."><label for="ag1__3">⬭ une ellipse (début/fin)</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="ag2" data-melange="1">
@@ -3705,7 +3705,7 @@ body.ms .sac-reserve{--sac-bas:84px}
           <figcaption style="font-size:.9em">Le lampadaire en algorigramme&nbsp;: une mesure, deux décisions, trois actions, et la boucle qui remonte.</figcaption>
           <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/algorigramme_lampadaire_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
         </figure>
-        <p><b>Mesurer</b> → ▭ rectangle&nbsp;: c'est l'ENTRÉE de l'information dans le programme. <br><b>SI luminosité &lt; 30 lux</b> → ◇ losange&nbsp;: une décision a toujours DEUX sorties (OUI/NON) — jamais une seule. <br><b>Allumer la veille</b> → ▭ rectangle&nbsp;: la SORTIE, l'ordre donné à l'actionneur. <br><b>Recommencer</b> → ↺ la flèche qui remonte&nbsp;: un lampadaire ne s'arrête jamais, son algorigramme n'a pas d'ellipse FIN — c'est la boucle qui surveille en continu. <br>Le programme par blocs de l'activité 1 et cet algorigramme disent LA MÊME CHOSE en deux langages.</p>
+        <p><b>Mesurer</b> → ▱ parallélogramme&nbsp;: c'est l'ENTRÉE de l'information dans le programme. <br><b>SI luminosité &lt; 30 lux</b> → ◇ losange&nbsp;: une décision a toujours DEUX sorties (OUI/NON) — jamais une seule. <br><b>Allumer la veille</b> → ▭ rectangle&nbsp;: la SORTIE, l'ordre donné à l'actionneur. <br><b>Recommencer</b> → ↺ la flèche qui remonte&nbsp;: un lampadaire ne s'arrête jamais, son algorigramme n'a pas d'ellipse FIN — c'est la boucle qui surveille en continu. <br>Le programme par blocs de l'activité 1 et cet algorigramme disent LA MÊME CHOSE en deux langages.</p>
       </details>
     </div>
     <div class="exo">
@@ -3900,7 +3900,7 @@ body.ms .sac-reserve{--sac-bas:84px}
           <input type="range" id="simLum" min="0" max="100" step="1" value="80">
           <p style="font-size:.85em;color:var(--sub);margin:2px 0 8px">Le curseur montre le crépuscule&nbsp;: 0 lux, nuit noire&nbsp;; 100 lux, début de journée.</p>
           <button class="btn small" id="btnPassage" type="button">🚶 Simuler un passage</button>
-          <p style="font-size:.85em;color:var(--sub)">Le passage dure le temps du paramètre DURÉE — observe le compte à rebours.</p>
+          <p style="font-size:.85em;color:var(--sub)">La commande de pleine puissance dure le temps réglé par DURÉE. Observe le changement d'état après ce délai.</p>
         </div>
         <div class="simu-ecran" aria-live="polite">
           <div class="etiquette">ÉTAT DU LAMPADAIRE</div>
@@ -4220,6 +4220,18 @@ function restore(){
   Object.entries(o.inputs||{}).forEach(([id,v])=>{ const el=$(id); if(el) el.value=v; });
   window.__valid = o.valid || {};
   window.__exp = o.exp || {};
+  // Une ancienne réponse « rectangle » ne doit pas valider la lecture du capteur.
+  if((o.inputs||{}).ag1 === "▭ un rectangle (traitement)") {
+    $("ag1").value = "";
+    delete window.__valid[5];
+  }
+  // Les anciennes preuves ne demandaient pas une comparaison au même éclairement.
+  if(!window.__exp["preuve45v2"]){
+    delete window.__exp["defaut"];
+    delete window.__exp["mission"];
+    delete window.__valid[3];
+    window.__exp["preuve45v2"] = true;
+  }
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -4242,6 +4254,7 @@ document.querySelectorAll(".seance-tab").forEach(tab=>{
 
 /* ══════ Simulateur paramétrable (activité 3) ══════ */
 window.__exp = window.__exp || {};
+window.__exp["preuve45v2"] = true;
 let passageTimer = null;
 window.__passage = false;
 /* `tracer` dit si l'appel vient d'un GESTE de l'élève. Au chargement, la page
@@ -4262,13 +4275,18 @@ function majSim(tracer){
   else { icone="🌗"; txtEtat="veille (30 %) — nuit pour ce réglage"; }
   $("simLed").textContent = icone;
   $("simLedTxt").textContent = txtEtat;
-  if(tracer && seuil===30){ window.__exp["defaut"] = true; }
-  if(tracer && seuil>45 && lum===45 && nuit){
+  if(tracer && seuil===30 && lum===45){ window.__exp["defaut"] = true; }
+  if(tracer && window.__exp["defaut"] && seuil>45 && lum===45 && nuit){
     window.__exp["mission"] = seuil;
-    $("simMission").textContent = "Mission mairie : ✅ vérifiée (seuil " + seuil + " lux, éclairé à 45 lux)";
+    $("simMission").textContent = "2/2 · Comparaison vérifiée : seuil 30 éteint → seuil " + seuil + " éclairé, à 45 lux";
     $("simMission").style.color = "#81fba1";
   } else if(!window.__exp["mission"]){
-    $("simMission").textContent = "Mission mairie : non vérifiée (seuil > 45 lux, puis luminosité à 45 lux)";
+    $("simMission").textContent = window.__exp["defaut"]
+      ? "1/2 · À 45 lux, le seuil 30 laisse la lampe éteinte. Augmente maintenant le seuil au-delà de 45."
+      : "0/2 · Essaie d’abord 45 lux avec le seuil 30.";
+  } else {
+    $("simMission").textContent = "2/2 · Comparaison vérifiée : seuil 30 éteint → seuil "+window.__exp["mission"]+" éclairé, à 45 lux.";
+    $("simMission").style.color = "#81fba1";
   }
   save(false);
 }
@@ -4308,7 +4326,7 @@ const CHECKS = {
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
     const e=window.__exp||{};
     const expOk = e["defaut"] && e["mission"];
-    return {score:ok,total:3,extra:expOk?"":" Fais VRAIMENT la mission au simulateur : teste le réglage d'origine (seuil 30 lux), puis règle le seuil au-dessus de 45 lux et vérifie avec la luminosité à 45 lux.",valide:ok===3&&expOk};
+    return {score:ok,total:3,extra:expOk?"":" Fais VRAIMENT la mission au simulateur : à luminosité constante de 45 lux, teste d'abord le seuil 30 puis un seuil supérieur à 45 lux.",valide:ok===3&&expOk};
   },
   4: function(){
     let ok=0;
@@ -4320,7 +4338,7 @@ const CHECKS = {
   },
   5: function(){
     let ok=0;
-    const att={ag1:"▭ un rectangle (traitement)",
+    const att={ag1:"▱ un parallélogramme (entrée)",
                ag2:"◇ un losange (décision)",
                ag3:"▭ un rectangle (action)",
                ag4:"↺ une flèche qui remonte vers la mesure"};

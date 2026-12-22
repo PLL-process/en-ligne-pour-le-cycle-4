@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 780" font-family="system-ui, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t d">
 <title id="t">L'algorigramme du lampadaire, corrigé : une mesure, deux décisions, trois actions, et la boucle</title>
-<desc id="d">Algorigramme à lire de haut en bas. Un ovale Début. Un rectangle « Mesurer la luminosité ambiante ». Un premier losange : « Luminosité inférieure à 30 lux ? (il fait nuit ?) ». Si non, à droite, le rectangle « Éteindre la lampe ». Si oui, on descend au deuxième losange : « Passage détecté ? ». Si oui, on descend au rectangle « Pleine puissance pendant 5 s ». Si non, à droite, le rectangle « Veille à 30 % ». Les trois actions rejoignent une ligne en bas ; de là, une flèche remonte le long du bord gauche jusqu'au rectangle de mesure : c'est la boucle, le lampadaire recommence sans fin, il n'a pas d'ovale Fin. En bas, une légende : ovale pour le début, rectangle pour un traitement ou une action, losange pour une décision à deux sorties OUI et NON, flèche qui remonte pour la boucle.</desc>
+<desc id="d">Algorigramme à lire de haut en bas. Un ovale Début. Un parallélogramme « Mesurer la luminosité ambiante ». Un premier losange : « Luminosité inférieure à 30 lux ? (il fait nuit ?) ». Si non, à droite, le rectangle « Éteindre la lampe ». Si oui, on descend au deuxième losange : « Passage détecté ? ». Si oui, on descend au rectangle « Pleine puissance pendant 5 s ». Si non, à droite, le rectangle « Veille à 30 % ». Les trois actions rejoignent une ligne en bas ; de là, une flèche remonte le long du bord gauche jusqu'au parallélogramme de mesure : c'est la boucle, le lampadaire recommence sans fin, il n'a pas d'ovale Fin. En bas, une légende : ovale pour le début, rectangle pour un traitement ou une action, parallélogramme pour une entrée, losange pour une décision à deux sorties OUI et NON, flèche qui remonte pour la boucle.</desc>
 <rect width="840" height="780" fill="#050f24"/>
 <defs>
   <marker id="fl" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#c9d6f2"/></marker>
@@ -14,7 +14,7 @@
 <line x1="350" y1="110" x2="350" y2="138" stroke="#c9d6f2" stroke-width="3" marker-end="url(#fl)"/>
 
 <!-- Mesurer -->
-<rect x="210" y="140" width="280" height="62" rx="6" fill="#0d1c3a" stroke="#81aaff" stroke-width="3"/>
+<polygon points="230,140 510,140 470,202 190,202" fill="#0d1c3a" stroke="#81aaff" stroke-width="3"/>
 <text x="350" y="167" text-anchor="middle" fill="#e4eaf5" font-size="18" font-weight="700">Mesurer la luminosité</text>
 <text x="350" y="190" text-anchor="middle" fill="#e4eaf5" font-size="18" font-weight="700">ambiante</text>
 <line x1="350" y1="202" x2="350" y2="226" stroke="#c9d6f2" stroke-width="3" marker-end="url(#fl)"/>
@@ -53,7 +53,7 @@
 <polyline points="778,288 812,288 812,660" fill="none" stroke="#c4a7ff" stroke-width="3"/>
 <line x1="673" y1="477" x2="673" y2="660" stroke="#c4a7ff" stroke-width="3"/>
 <line x1="350" y1="606" x2="350" y2="660" stroke="#c4a7ff" stroke-width="3"/>
-<polyline points="812,660 120,660 120,171 206,171" fill="none" stroke="#c4a7ff" stroke-width="3" marker-end="url(#fb)"/>
+<polyline points="812,660 120,660 120,171 208,171" fill="none" stroke="#c4a7ff" stroke-width="3" marker-end="url(#fb)"/>
 <text x="466" y="688" text-anchor="middle" fill="#c4a7ff" font-size="16" font-weight="700">↺ la boucle : retour à la mesure, sans fin — pas d'ovale FIN</text>
 
 <!-- légende -->
@@ -61,8 +61,9 @@
 <ellipse cx="66" cy="736" rx="22" ry="11" fill="none" stroke="#81fba1" stroke-width="2"/>
 <text x="96" y="741" fill="#c9d6f2" font-size="15">début</text>
 <rect x="160" y="726" width="40" height="20" rx="3" fill="none" stroke="#81aaff" stroke-width="2"/>
-<text x="210" y="741" fill="#c9d6f2" font-size="15">traitement ou action</text>
-<polygon points="392,724 412,736 392,748 372,736" fill="none" stroke="#ffd66b" stroke-width="2"/>
-<text x="422" y="741" fill="#c9d6f2" font-size="15">décision : deux sorties, OUI et NON</text>
+<text x="210" y="741" fill="#c9d6f2" font-size="15">action</text>
+<polygon points="285,726 325,726 315,746 275,746" fill="none" stroke="#81aaff" stroke-width="2"/><text x="333" y="741" fill="#c9d6f2" font-size="15">entrée</text>
+<polygon points="412,724 432,736 412,748 392,736" fill="none" stroke="#ffd66b" stroke-width="2"/>
+<text x="442" y="741" fill="#c9d6f2" font-size="15">décision : OUI / NON</text>
 <text x="712" y="741" fill="#c4a7ff" font-size="15" font-weight="700">↺ boucle</text>
 </svg>
