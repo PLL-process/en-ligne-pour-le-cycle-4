@@ -2787,7 +2787,46 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux séances</a>
 <style id="navharm-css">
@@ -3233,6 +3272,34 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb1" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- demonstration-394 « demo-meme-rue » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-meme-rue" aria-label="La réponse démontrée : PC-MQ et le serveur de New York : même réseau ou pas ?">
+<p class="demo-titre">🧭 PC-MQ et le serveur de New York&nbsp;: même réseau ou pas&nbsp;?</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> si PC-MQ (192.168.10.10) joint directement le serveur (192.168.30.10).</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Le masque est 255.255.255.0&nbsp;: la rue, ce sont les trois premiers nombres.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On écrit les deux rues.</p><p class="demo-calcul">192.168.10<br>192.168.30</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est exactement ce que fait l'ordinateur avant d'envoyer&nbsp;: il compare sa rue à celle du destinataire.</p></div></li>
+<li><div><p>On compare le troisième nombre.</p><p class="demo-calcul">10 ≠ 30</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un seul nombre différent suffit&nbsp;: ce sont deux réseaux.</p></div></li>
+<li><div><p>L'ordinateur donne donc le message à sa passerelle, 192.168.10.1.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il ne sait pas où est New York. Il sait seulement où est la porte.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> non. Il faut passer par un routeur. La distance n'y est pour rien.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> mets le serveur juste à côté, dans la même salle, avec la même adresse&nbsp;: il reste injoignable sans routeur. Ce n'est pas l'océan qui bloque, c'est la rue.</p>
+</section>
+<!-- demonstration-394 « demo-meme-rue » : fin -->
+<!-- demonstration-394 « demo-trois-reseaux » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-trois-reseaux" aria-label="La réponse démontrée : Compter les réseaux du schéma">
+<p class="demo-titre">🧭 Compter les réseaux du schéma</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de réseaux il y a de PC-MQ au serveur.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Un réseau = une rue.</li><li>Un routeur a une adresse dans chaque rue qu'il touche.</li></ul></div>
+<ol class="demo-etapes">
+<li class="avec-image"><div><p>On lit toutes les adresses, de gauche à droite.</p><p class="demo-calcul">192.168.10.10 · 192.168.10.1 | 10.0.0.1 · 10.0.0.2 | 192.168.30.1 · 192.168.30.10</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On ne compte pas les appareils&nbsp;: on compte les rues différentes.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pont_numerique_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pont_numerique_mq_ny_packet_tracer.png" width="1440" height="812" loading="lazy" alt="Le plan du réseau, de la salle de techno en Martinique jusqu&#x27;à la salle serveur de New York, avec toutes les adresses."></a><figcaption>Chaque routeur porte deux adresses.</figcaption></figure></li>
+<li><div><p>On regroupe&nbsp;: rue 192.168.10, rue 10.0.0, rue 192.168.30.</p><p class="demo-calcul">1 + 1 + 1 = 3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On oublie souvent le pont. Il a pourtant ses propres adresses&nbsp;: c'est un réseau, même avec deux habitants seulement.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 3 réseaux.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> chaque routeur sépare deux réseaux. Avec 2 routeurs à la suite, il y a 2 + 1 = 3 morceaux. C'est comme couper une ficelle&nbsp;: deux coups de ciseaux, trois bouts.</p>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « demo-trois-reseaux » : fin -->
     <p><b>Étape 1&nbsp;:</b> deux rues différentes = deux réseaux étanches par défaut&nbsp;: le commutateur ne
     connaît que sa rue — c'est pour cela qu'un « très long câble » ne résout rien.</p>
     <p><b>Étape 2&nbsp;:</b> le routeur est l'appareil-frontière&nbsp;: il fait passer les messages D'UN réseau À
@@ -3333,6 +3400,35 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb2" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- demonstration-394 « demo-lire-table » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-lire-table" aria-label="La réponse démontrée : Décider comme un routeur, avec une seule méthode">
+<p class="demo-titre">🧭 Décider comme un routeur, avec une seule méthode</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> ce que R-MQ fait de trois enveloppes&nbsp;: 192.168.30.10, 192.168.10.20 et 192.168.50.7.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Sa table&nbsp;: «&nbsp;192.168.30.0 via 10.0.0.2&nbsp;».</li><li>Ses deux prises&nbsp;: 192.168.10.1 et 10.0.0.1. Il connaît donc ces deux rues sans qu'on les écrive.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p><b>192.168.30.10</b> → rue 192.168.30. Elle est dans la table.</p><p class="demo-calcul">→ donner à 10.0.0.2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La ligne ne dit pas où est New York. Elle dit à quel voisin confier le message.</p></div></li>
+<li><div><p><b>192.168.10.20</b> → rue 192.168.10. C'est la rue d'une de ses prises.</p><p class="demo-calcul">→ livrer sur place</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le routeur a déjà un pied dans cette rue. Il n'a besoin de personne.</p></div></li>
+<li><div><p><b>192.168.50.7</b> → rue 192.168.50. Ni dans la table, ni sur une prise.</p><p class="demo-calcul">→ détruire</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'envoyer au hasard ferait tourner des messages sans fin. Mieux vaut un message perdu qu'un réseau bouché.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> transmettre, livrer, détruire&nbsp;: trois décisions, une seule question — «&nbsp;Est-ce que je connais cette rue&nbsp;?&nbsp;»</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> efface la ligne de la table&nbsp;: la première enveloppe tombe dans le troisième cas. C'est l'expérience de l'activité 5.</p>
+</section>
+<!-- demonstration-394 « demo-lire-table » : fin -->
+<!-- demonstration-394 « demo-necessite-protocole » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-necessite-protocole" aria-label="La réponse démontrée : Pourquoi un protocole devient nécessaire : on compte les lignes">
+<p class="demo-titre">🧭 Pourquoi un protocole devient nécessaire&nbsp;: on compte les lignes</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de lignes il faudrait écrire à la main quand le réseau grandit.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Dans notre modèle, chaque routeur a un réseau à lui et doit connaître tous les autres.</li><li>Une ligne par réseau à connaître.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>Avec 2 réseaux, chaque routeur doit connaître 1 autre réseau.</p><p class="demo-calcul">2 × 1 = 2 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est notre pont&nbsp;: une ligne sur R-MQ, une ligne sur R-NY.</p></div></li>
+<li><div><p>Avec 10 réseaux, chaque routeur doit en connaître 9.</p><p class="demo-calcul">10 × 9 = 90 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a 5 fois plus de réseaux, mais 45 fois plus de lignes. Le travail grandit bien plus vite que le réseau.</p></div></li>
+<li><div><p>Avec 100 réseaux&nbsp;: 99 lignes par routeur.</p><p class="demo-calcul">100 × 99 = 9 900 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes.</p></div></li>
+<li><div><p>On conclut&nbsp;: il faut que les routeurs s'échangent leurs lignes tout seuls. Cet échange suit des règles communes&nbsp;: c'est le <b>protocole de routage</b>.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Nécessaire veut dire «&nbsp;impossible sans&nbsp;». Ce n'est pas une question de confort.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> à la main, c'est possible pour 2 réseaux, impossible pour Internet. Le protocole de routage est donc nécessaire.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> relis ta justification. Dit-elle ce qui devient <b>impossible</b>&nbsp;? Si elle dit seulement «&nbsp;c'est plus pratique&nbsp;», il manque la raison.</p>
+</section>
+<!-- demonstration-394 « demo-necessite-protocole » : fin -->
     <p><b>Les trois cas du poste-frontière&nbsp;:</b><br>① rue dans la table → appliquer la ligne (n°1&nbsp;: via 10.0.0.2)&nbsp;; <br>② rue directement connectée → rendre au quartier (n°2)&nbsp;;<br>③ rue inconnue → DÉTRUIRE (n°3) — le routeur n'envoie
     jamais « au hasard ».</p>
     <p><b>La ligne effacée (n°4)&nbsp;:</b> l'enveloppe vers New York meurt à la frontière. La table n'est pas un
@@ -3444,6 +3540,20 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     passerelle <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.30.1</span>. <b>File → Save As</b>&nbsp;:
     <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">pont_3X_NOM_Prenom.pkt</span>.</p></details>
 
+<!-- demonstration-394 « methode-prise-routeur » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-prise-routeur" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Régler une prise de routeur : la méthode, avec R-MQ">
+<p class="methode-titre">🖱 Régler une prise de routeur&nbsp;: la méthode, avec R-MQ</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p>Clique sur <b>R-MQ</b>, puis sur l'onglet <b>Config</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> une liste à gauche&nbsp;: GLOBAL, ROUTING, SWITCHING, INTERFACE.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Un routeur n'a pas d'onglet Desktop&nbsp;: personne ne travaille dessus. On le règle dans Config.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_config_gig00_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ. Un cadre jaune entoure l&#x27;onglet Config."><span class="dm-vise" aria-hidden="true" style="left:8%;top:1.5%;width:7.2%;height:8.5%"></span></a><figcaption>① L'onglet Config.</figcaption></figure></li>
+<li class="avec-image"><div><p>Sous <b>INTERFACE</b>, clique sur <b>GigabitEthernet0/0</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> son nom s'écrit en haut, à droite.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Interface&nbsp;» veut dire prise. Celle-ci regarde vers la salle de techno. L'autre, 0/1, regarde vers l'océan. On les règle une par une.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_config_gig00_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ. Un cadre jaune entoure GigabitEthernet0/0, dans la liste de gauche."><span class="dm-vise" aria-hidden="true" style="left:0.8%;top:86%;width:18.4%;height:8.5%"></span></a><figcaption>② La prise du côté de la salle.</figcaption></figure></li>
+<li class="avec-image"><div><p>Dans <b>IPv4 Address</b>, tape <b>192.168.10.1</b>. Dans <b>Subnet Mask</b>, <b>255.255.255.0</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> en bas de la fenêtre, une ligne de commande s'écrit toute seule.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> C'est le <b>.1</b> de la salle&nbsp;: la passerelle que les ordinateurs connaissent. La prise habite donc dans la rue 192.168.10.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_config_gig00_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ. Un cadre jaune entoure les cases IPv4 Address, 192.168.10.1, et Subnet Mask, 255.255.255.0."><span class="dm-vise" aria-hidden="true" style="left:78.3%;top:61.5%;width:21%;height:15.5%"></span></a><figcaption>③ L'adresse et le masque.</figcaption></figure></li>
+<li class="avec-image"><div><p>Tout à droite de <b>Port Status</b>, coche <b>On</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> le journal du bas écrit «&nbsp;no shutdown&nbsp;», puis «&nbsp;changed state to up&nbsp;». Le triangle passe au vert quand l'autre bout est allumé aussi.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Une prise de routeur est éteinte au départ, par sécurité&nbsp;: personne n'entre tant qu'on ne l'a pas décidé. «&nbsp;Up&nbsp;» veut dire allumée.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_no_shutdown_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_no_shutdown_rmq_packet_tracer.png" width="1190" height="133" loading="lazy" alt="Le journal des commandes : no shutdown, puis Interface GigabitEthernet0/0, changed state to up."></a><figcaption>④ Le journal confirme&nbsp;: la prise est allumée.</figcaption></figure></li>
+<li><div><p>Recommence avec <b>GigabitEthernet0/1</b>&nbsp;: <b>10.0.0.1</b>, masque <b>255.255.255.252</b>, et <b>On</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> R-MQ a maintenant deux adresses.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Un pied dans la salle, un pied sur le pont&nbsp;: c'est ce qui lui permet de faire passer les messages.</p></div></li>
+</ol>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>Le triangle reste rouge</b>&nbsp;: On n'est pas coché, sur l'une des deux prises reliées.</li><li><b>«&nbsp;overlaps with…&nbsp;»</b> (se chevauche avec)&nbsp;: tu as mis la même rue sur les deux prises. Chaque prise a la sienne.</li></ul></div>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-prise-routeur » : fin -->
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_config_gig00_rmq_packet_tracer.png" width="1100" height="355" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, interface GigabitEthernet0/0 sélectionnée dans la liste de gauche : IPv4 Address 192.168.10.1, Subnet Mask 255.255.255.0.">
     <figcaption>① Notre configuration réelle de R-MQ&nbsp;: <b>Config</b> → <b>GigabitEthernet0/0</b> → l'adresse 192.168.10.1. La case <b>On</b> de Port Status est tout à droite de la fenêtre.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_config_gig00_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
@@ -3453,6 +3563,19 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <img class="capture-pt ligne" src="Images/pt_no_shutdown_rmq_packet_tracer.png" width="1190" height="133" loading="lazy" alt="Le même journal après le clic sur On : no shutdown, puis Interface GigabitEthernet0/0, changed state to up, et Line protocol on Interface GigabitEthernet0/0, changed state to up." style="margin-top:.4rem">
     <figcaption>② Le journal, sous la fenêtre&nbsp;: chaque clic devient une commande de professionnel — <code>ip address …</code>, puis, au clic sur <b>On</b>, <code>no shutdown</code> et «&nbsp;changed state to up&nbsp;».</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_no_shutdown_rmq_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p><p class="agrandir capture-zoom-reseau"><a href="Images/pt_config_gig00_commandes_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
   </figure>
+<!-- demonstration-394 « methode-route-statique » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-route-statique" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Écrire une route : la méthode, sur R-MQ">
+<p class="methode-titre">🖱 Écrire une route&nbsp;: la méthode, sur R-MQ</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p>Dans R-MQ → <b>Config</b>, sous <b>ROUTING</b>, clique sur <b>Static</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> trois cases&nbsp;: Network, Mask, Next Hop.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Static&nbsp;» veut dire que la route est écrite à la main et ne change pas toute seule.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ. Un cadre jaune entoure Static, sous ROUTING."><span class="dm-vise" aria-hidden="true" style="left:1%;top:43.8%;width:31.3%;height:8%"></span></a><figcaption>① La page des routes.</figcaption></figure></li>
+<li class="avec-image"><div><p><b>Network</b>&nbsp;: <b>192.168.30.0</b>. <b>Mask</b>&nbsp;: <b>255.255.255.0</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> les deux cases remplies.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> C'est la rue <b>d'arrivée</b>, celle de New York. Le 0 à la fin veut dire «&nbsp;toute la rue&nbsp;», pas une seule maison.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ. Un cadre jaune entoure Network, 192.168.30.0, et Mask, 255.255.255.0."><span class="dm-vise" aria-hidden="true" style="left:35.8%;top:21%;width:34%;height:15.5%"></span></a><figcaption>② Où veut-on aller&nbsp;?</figcaption></figure></li>
+<li class="avec-image"><div><p><b>Next Hop</b>&nbsp;: <b>10.0.0.2</b>. Puis clique sur <b>Add</b> (ajouter), à droite.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> une ligne apparaît dessous&nbsp;: «&nbsp;192.168.30.0/24 via 10.0.0.2&nbsp;».</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Next Hop&nbsp;» veut dire prochain saut&nbsp;: le premier voisin à qui donner le message. C'est R-NY, de l'autre côté du pont. «&nbsp;/24&nbsp;» est une autre façon d'écrire le masque 255.255.255.0.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ. Deux cadres jaunes : Next Hop, 10.0.0.2, et la ligne obtenue, 192.168.30.0/24 via 10.0.0.2."><span class="dm-vise" aria-hidden="true" style="left:35.8%;top:37.8%;width:26%;height:7.5%"></span><span class="dm-vise" aria-hidden="true" style="left:36%;top:67.3%;width:39%;height:7.5%"></span></a><figcaption>③ Par où passer, et la ligne obtenue.</figcaption></figure></li>
+<li><div><p>Sur <b>R-NY</b>, écris la route du retour&nbsp;: <b>192.168.10.0</b>, <b>255.255.255.0</b>, <b>10.0.0.1</b>, puis Add.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> une ligne dans la table de R-NY aussi.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Un ping, c'est un aller et un retour. Sans cette ligne, la réponse ne saurait pas revenir.</p></div></li>
+</ol>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>Add ne fait rien</b>&nbsp;: une case est vide, ou le Next Hop n'est pas dans une rue que ce routeur connaît.</li><li><b>J'ai inversé Network et Next Hop</b>&nbsp;: Network se termine par 0, Next Hop est l'adresse d'un voisin.</li></ul></div>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-route-statique » : fin -->
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La fenêtre de R-MQ, onglet Config, page Static (Routing) : Network 192.168.30.0, Mask 255.255.255.0, Next Hop 10.0.0.2 ; dans la liste Network Address, la ligne 192.168.30.0/24 via 10.0.0.2.">
     <img class="capture-pt ligne" src="Images/pt_route_statique_commande_packet_tracer.png" width="820" height="59" loading="lazy" alt="Le journal après le bouton Add : R-MQ(config)#ip route 192.168.30.0 255.255.255.0 10.0.0.2." style="margin-top:.4rem">
@@ -3497,6 +3620,33 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb3" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- demonstration-394 « demo-une-ligne » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-une-ligne" aria-label="La réponse démontrée : Pourquoi une seule route suffit à R-MQ">
+<p class="demo-titre">🧭 Pourquoi une seule route suffit à R-MQ</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de lignes écrire dans la table de R-MQ.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Il y a trois rues&nbsp;: 192.168.10, 10.0.0 et 192.168.30.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On barre les rues où R-MQ a déjà une prise&nbsp;: 192.168.10 et 10.0.0.</p><p class="demo-calcul">3 − 2 = 1</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand on allume une prise avec une adresse, le routeur apprend cette rue tout seul.</p></div></li>
+<li class="avec-image"><div><p>Il reste 192.168.30. On écrit&nbsp;: pour cette rue, passer par 10.0.0.2.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 10.0.0.2 est le seul voisin de R-MQ de l'autre côté du pont.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_route_statique_rmq_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_route_statique_rmq_packet_tracer.png" width="1100" height="617" loading="lazy" alt="La table de R-MQ. Un cadre jaune entoure la ligne 192.168.30.0/24 via 10.0.0.2."><span class="dm-vise" aria-hidden="true" style="left:36%;top:67.3%;width:39%;height:7.5%"></span></a><figcaption>La seule ligne à écrire.</figcaption></figure></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> une seule ligne&nbsp;: <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on lit la commande mot à mot&nbsp;: route IP · vers la rue 192.168.30.0 · avec ce masque · en passant par 10.0.0.2.</p>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « demo-une-ligne » : fin -->
+<!-- demonstration-394 « demo-masque-252 » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-masque-252" aria-label="La réponse démontrée : D&#x27;où vient ce drôle de masque, 255.255.255.252 ?">
+<p class="demo-titre">🧭 D'où vient ce drôle de masque, 255.255.255.252&nbsp;?</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> pourquoi le pont n'a de place que pour deux adresses.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Dans un nombre d'une adresse, on peut écrire de 0 à 255&nbsp;: cela fait 256 valeurs.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On soustrait le dernier nombre du masque.</p><p class="demo-calcul">256 − 252 = 4</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le résultat donne le nombre d'adresses de la rue. Avec 255.255.255.0, on trouve 256 − 0 = 256.</p></div></li>
+<li><div><p>On écrit ces 4 adresses&nbsp;: 10.0.0.0, 10.0.0.1, 10.0.0.2 et 10.0.0.3.</p><p class="demo-calcul">4 − 2 = 2 adresses libres</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La première (.0) est le nom de la rue. La dernière (.3) sert à parler à tout le monde à la fois. On ne les donne à personne.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> deux adresses utilisables, .1 et .2&nbsp;: une pour chaque routeur. Le pont est juste à la bonne taille.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> essaie de donner 10.0.0.3 à une prise&nbsp;: Packet Tracer refuse.</p>
+</section>
+<!-- demonstration-394 « demo-masque-252 » : fin -->
     <p><b>Câble croisé</b> (pointillés) entre routeurs — les câbles droits servent aux liaisons terminal↔commutateur et
     commutateur↔routeur. <br><b>Port Status On</b>&nbsp;: les prises d'un routeur naissent administrativement éteintes&nbsp;;
     « On » est le clic qui exécute le fameux <code style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">no shutdown</code> des
@@ -3563,6 +3713,17 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </div>
 
   <p>Voici la transcription <b>intégrale et réelle</b> de notre session — trois commandes tapées à la suite sur PC-MQ&nbsp;:</p>
+<!-- demonstration-394 « methode-ping-tracert » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-ping-tracert" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Taper ping et tracert, et savoir où regarder">
+<p class="methode-titre">🖱 Taper ping et tracert, et savoir où regarder</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p><b>PC-MQ</b> → <b>Desktop</b> → <b>Command Prompt</b>. Tape <code>ping 192.168.30.10</code>, puis Entrée.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> d'abord deux «&nbsp;Request timed out&nbsp;», puis deux «&nbsp;Reply&nbsp;».</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Request timed out&nbsp;» veut dire délai dépassé&nbsp;: aucune réponse à temps. Au premier voyage, chaque appareil cherche encore son voisin.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7728/3952"><img src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Le terminal de PC-MQ, premier ping. Un cadre jaune entoure les deux lignes Request timed out."><span class="dm-vise" aria-hidden="true" style="left:0.95%;top:37.3%;width:32.14%;height:14.32%"></span></a><figcaption>Premier essai&nbsp;: deux silences, puis deux réponses.</figcaption></figure></li>
+<li class="avec-image"><div><p>Tape le <b>même</b> ping une deuxième fois.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> quatre «&nbsp;Reply&nbsp;», 0 % de perte.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Le chemin est connu maintenant. Si les silences continuent, là, il y a une panne.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7728/3524"><img src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:-115.15%" loading="lazy" alt="Le terminal de PC-MQ, deuxième ping. Un cadre jaune entoure les quatre lignes Reply, avec TTL=126."><span class="dm-vise" aria-hidden="true" style="left:0.95%;top:29.7%;width:89.29%;height:30.3%"></span></a><figcaption>Deuxième essai. Regarde aussi le nombre après TTL.</figcaption></figure></li>
+<li class="avec-image"><div><p>Tape <code>tracert 192.168.30.10</code>, puis Entrée.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> trois lignes numérotées, puis «&nbsp;Trace complete&nbsp;».</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Tracert&nbsp;» vient de <i>trace route</i>&nbsp;: tracer la route. Chaque ligne est un arrêt où le message change de réseau.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7728/2777"><img src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:-276.92%" loading="lazy" alt="Le terminal de PC-MQ, commande tracert. Un cadre jaune entoure les trois sauts : 192.168.10.1, 10.0.0.2, 192.168.30.10."><span class="dm-vise" aria-hidden="true" style="left:2.38%;top:36.92%;width:84.52%;height:31.54%"></span></a><figcaption>Les trois arrêts du voyage.</figcaption></figure></li>
+</ol>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-ping-tracert » : fin -->
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" alt="Le terminal de PC-MQ dans Packet Tracer. Premier ping 192.168.30.10 : deux Request timed out, puis deux Reply from 192.168.30.10 avec TTL=126 ; 4 envoyés, 2 reçus, 50 % de perte. Second ping : quatre Reply, TTL=126, 0 % de perte, de 0 à 6 ms. Puis tracert 192.168.30.10 : trois sauts, 192.168.10.1, 10.0.0.2, 192.168.30.10, Trace complete.">
     <figcaption>Nos mesures réelles, dans l'ordre où nous les avons tapées&nbsp;: ping, ping, tracert — les échecs du début font partie de la leçon.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
@@ -3622,6 +3783,37 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb4" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- demonstration-394 « demo-ttl » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-ttl" aria-label="La réponse démontrée : TTL = 126 : compter les routeurs sans les voir">
+<p class="demo-titre">🧭 TTL = 126&nbsp;: compter les routeurs sans les voir</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> combien de routeurs la réponse a traversés.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Dans cette maquette, la réponse part avec un compteur à 128.</li><li>Chaque routeur traversé enlève 1.</li><li>Le terminal affiche TTL=126 à l'arrivée.</li></ul></div>
+<ol class="demo-etapes">
+<li class="avec-image"><div><p>On lit le compteur à l'arrivée.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> TTL veut dire <i>Time To Live</i>, durée de vie. C'est un <b>compteur</b>, pas un temps&nbsp;: il ne se lit pas en millisecondes.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7728/3524"><img src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:-115.15%" loading="lazy" alt="Le terminal de PC-MQ. Un cadre jaune entoure TTL=126, au bout des quatre lignes Reply."><span class="dm-vise" aria-hidden="true" style="left:77.98%;top:29.7%;width:11.31%;height:30.3%"></span></a><figcaption>TTL=126 à chaque ligne.</figcaption></figure></li>
+<li><div><p>On soustrait.</p><p class="demo-calcul">128 − 126 = 2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ce qui manque au compteur, ce sont les routeurs qui l'ont pris. Un par routeur.</p></div></li>
+<li><div><p>On les nomme, dans l'ordre du retour&nbsp;: R-NY, puis R-MQ.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les commutateurs ne touchent pas au compteur&nbsp;: avec eux, on ne change pas de réseau.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> 2 routeurs.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> le tracert donne la même réponse par un autre chemin&nbsp;: 192.168.10.1 et 10.0.0.2 sont deux routeurs, puis vient le serveur. Deux méthodes, un seul résultat.</p>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « demo-ttl » : fin -->
+<!-- demonstration-394 « demo-tracert » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-tracert" aria-label="La réponse démontrée : Lire un tracert : à qui est chaque adresse ?">
+<p class="demo-titre">🧭 Lire un tracert&nbsp;: à qui est chaque adresse&nbsp;?</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> quel appareil se cache derrière chaque ligne.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Trois lignes&nbsp;: 192.168.10.1, 10.0.0.2 et 192.168.30.10.</li><li>Le plan donne l'adresse de chaque prise.</li></ul></div>
+<ol class="demo-etapes">
+<li class="avec-image"><div><p>Ligne 1, <b>192.168.10.1</b>&nbsp;: c'est R-MQ, côté salle.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un message qui sort de sa rue passe toujours d'abord par sa passerelle.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_ping_tracert_mq_ny_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7728/2777"><img src="Images/pt_ping_tracert_mq_ny_packet_tracer.png" width="920" height="1068" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:-276.92%" loading="lazy" alt="Le terminal de PC-MQ, commande tracert. Un cadre jaune entoure les trois sauts."><span class="dm-vise" aria-hidden="true" style="left:2.38%;top:36.92%;width:84.52%;height:31.54%"></span></a><figcaption>Un arrêt par ligne.</figcaption></figure></li>
+<li><div><p>Ligne 2, <b>10.0.0.2</b>&nbsp;: c'est R-NY, côté pont.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le routeur répond avec la prise par laquelle le message est <b>entré</b>. Voilà pourquoi on lit 10.0.0.2, et pas 192.168.30.1.</p></div></li>
+<li><div><p>Ligne 3, <b>192.168.30.10</b>&nbsp;: c'est le serveur, l'adresse demandée.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La dernière ligne est toujours la destination, si elle répond.</p></div></li>
+<li><div><p>Et les commutateurs&nbsp;? Aucun.</p><p class="demo-calcul">5 appareils sur le chemin, 3 lignes</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un commutateur distribue dans la rue. Le tracert ne montre que les endroits où l'on change de rue, puis l'arrivée.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> ma passerelle R-MQ, puis R-NY, puis le serveur.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> si la ligne 3 disparaît, on sait où chercher&nbsp;: après R-NY, du côté de New York.</p>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « demo-tracert » : fin -->
     <p><b>Les deux échecs initiaux&nbsp;:</b> au premier voyage, chaque maillon (PC, routeurs) doit d'abord découvrir
     l'adresse « physique » de son prochain saut — pendant ces résolutions, les premiers pings expirent. <br>Le second
     essai, chemin connu&nbsp;: 4/4, 0% de perte, 0-6 ms. Relancer permet de vérifier si le silence persiste, mais ne suffit pas à en identifier la cause.</p>
@@ -3745,6 +3937,35 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="feedback" id="fb5" role="status"></div>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS vérification)</summary>
+<!-- demonstration-394 « demo-ordre-voyage » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-ordre-voyage" aria-label="La réponse démontrée : Retrouver l&#x27;aller en lisant le retour">
+<p class="demo-titre">🧭 Retrouver l'aller en lisant le retour</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> l'ordre des appareils à l'aller, de PC-MQ au serveur.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>La liste montre le retour, de 0.005 à 0.010.</li><li>Il n'y a qu'un seul chemin entre les deux bouts.</li></ul></div>
+<ol class="demo-etapes">
+<li class="avec-image"><div><p>On lit la colonne <b>At Device</b> (où est le message) de haut en bas.</p><p class="demo-calcul">Serveur-NY → Switch-NY → R-NY → R-MQ → Switch-MQ → PC-MQ</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque ligne est un appareil de plus. Le temps augmente&nbsp;: on lit donc dans le sens du voyage.</p></div><figure class="dm-fig"><a class="dm-cadre" href="Images/pt_event_list_retour_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="Images/pt_event_list_retour_packet_tracer.png" width="1086" height="512" loading="lazy" alt="La liste d&#x27;événements du retour. Un cadre jaune entoure les colonnes Last Device et At Device."><span class="dm-vise" aria-hidden="true" style="left:40.5%;top:12.5%;width:51%;height:86.5%"></span></a><figcaption>Le retour, ligne après ligne.</figcaption></figure></li>
+<li><div><p>On retourne la liste.</p><p class="demo-calcul">PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec un seul chemin, l'aller et le retour passent par les mêmes appareils, à l'envers. Sur Internet, ce n'est pas toujours vrai.</p></div></li>
+<li><div><p>On contrôle avec une règle simple&nbsp;: un routeur se trouve toujours entre un commutateur et le pont.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Cela élimine les propositions où R-NY passe avant R-MQ, ou un commutateur au milieu de l'océan.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> on suit le trait du doigt sur le plan, sans lever le doigt&nbsp;: les six appareils viennent dans cet ordre.</p>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux&nbsp;: illustration générée avec Canva. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « demo-ordre-voyage » : fin -->
+<!-- demonstration-394 « demo-sans-route » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-sans-route" aria-label="La réponse démontrée : Une ligne effacée, et le voyage s&#x27;arrête : ce que l&#x27;expérience prouve">
+<p class="demo-titre">🧭 Une ligne effacée, et le voyage s'arrête&nbsp;: ce que l'expérience prouve</p>
+<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> si la table de routage est vraiment nécessaire.</p>
+<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Essai 1&nbsp;: avec la ligne «&nbsp;192.168.30.0 via 10.0.0.2&nbsp;», le message arrive.</li><li>Essai 2&nbsp;: la ligne est effacée. Tout le reste est identique.</li></ul></div>
+<ol class="demo-etapes">
+<li><div><p>On vérifie qu'<b>une seule</b> chose a changé entre les deux essais.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est ce qui rend l'expérience juste. Si on change deux choses, on ne sait plus laquelle a agi.</p></div></li>
+<li><div><p>On compare les résultats&nbsp;: arrivé, puis détruit à R-MQ.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les câbles, les adresses et le serveur sont les mêmes. Il ne reste qu'une cause possible&nbsp;: la ligne.</p></div></li>
+<li><div><p>On conclut.</p><p class="demo-calcul">sans la ligne → pas de voyage</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a retiré la ligne et le voyage s'arrête. On la remet et il repart. Elle est donc nécessaire.</p></div></li>
+</ol>
+<p class="demo-res">✅ <b>Résultat&nbsp;:</b> sans route, deux réseaux ne communiquent pas, même parfaitement câblés.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> remets la ligne et rejoue l'essai 1&nbsp;: le message arrive de nouveau.</p>
+</section>
+<!-- demonstration-394 « demo-sans-route » : fin -->
     <p><b>Le voyage réel, saut par saut&nbsp;:</b> <br>
     0.000 — PC-MQ. <br>
     0.001 — Switch-MQ. <br>

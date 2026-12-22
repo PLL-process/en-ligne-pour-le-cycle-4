@@ -29,9 +29,11 @@ dit les gestes. Contrôle : `python3 _outils/controle_reseau_packet_tracer.py` ;
    du monde), une table (plan d'adressage, table de routage du jeu), un objet vu de près (prise RJ45).
 6. **Le droit et le crédit** : l'interface et les icônes appartiennent à Cisco. La capture est reproduite telle quelle
    — recadrage et réduction seulement ; aucun numéro, trait ou flèche posé dessus : les légendes vont à côté, dans la
-   page —, avec le crédit « Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. » visible sur la page, et une
+   page (le cadre jaune des méthodes de la n°394 est posé par la page, en CSS : le fichier reste intact) —, avec le crédit « Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. » visible sur la page, et une
    ligne « **Capture d'écran réelle** … © Cisco Systems, Inc. » dans `SOURCES_MEDIAS.md`. La n°389 amende la règle n°1
    (« jamais de capture propriétaire ») pour les réseaux, comme la capture de Sécurité Windows l'a fait le 21/11/2026.
+
+   **Guider le geste** (adresse, ping, ipconfig, Simulation) : une méthode illustrée, skill `correction-demontree` (n°394).
 
 7. **La situation se voit** (Pascal, 11/12/2026, 10 h 15 : « Il est impératif pour des raisons cognitives et
    pédagogiques que dans ces captures d'écran avec Packet Tracer il y ait un arrière-plan ultra premium avec Canva ou

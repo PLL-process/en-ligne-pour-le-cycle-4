@@ -1,0 +1,143 @@
+{
+ "page": "sequence_3e_C4.7-C4.8_internet_sainte_luce.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "methodes": [
+  {
+   "id": "methode-ping-station",
+   "logiciel": "Packet Tracer",
+   "titre": "Régler deux adresses, puis faire le ping",
+   "place": {
+    "apres": "<summary>🖥 Version 🅱 — la question 6 dans Packet Tracer, pas à pas</summary>"
+   },
+   "etapes": [
+    {
+     "fais": "Ouvre <a href=\"3e_internet_sainte_luce_TECHNO-C4.pkt\" download>📦 le fichier du réseau</a> dans Packet Tracer. Clique sur <b>PC-Techno</b>, puis sur l'onglet <b>Desktop</b>.",
+     "vois": "des icônes, comme sur le bureau d'un ordinateur.",
+     "pourquoi": "Le fichier ne contient pas encore d'adresses : c'est toi qui les règles.",
+     "image": {
+      "src": "../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png",
+      "alt": "Les onglets en haut de la fenêtre d'un appareil. Un cadre jaune entoure Desktop.",
+      "legende": "L'onglet Desktop.",
+      "vise": [
+       34,
+       12,
+       16.5,
+       66
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>IP Configuration</b>. Coche <b>Static</b>, puis tape dans <b>IPv4 Address</b> : <b>192.168.20.12</b>.",
+     "vois": "l'adresse de PC-Techno, comme dans le plan d'adressage.",
+     "pourquoi": "Static veut dire fixe : l'adresse ne changera pas toute seule.",
+     "image": {
+      "src": "../../4e/4e_C4.7/Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration d'un autre appareil. Un cadre jaune entoure la case IPv4 Address.",
+      "legende": "Exemple d'un autre appareil. Toi, écris 192.168.20.12.",
+      "vise": [
+       64.5,
+       56.5,
+       19.5,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "<b>Subnet Mask</b> : <b>255.255.255.0</b>. <b>Default Gateway</b> : <b>192.168.20.1</b>. Ferme avec la croix.",
+     "vois": "trois cases remplies : l'adresse, le masque, la passerelle.",
+     "pourquoi": "Le masque dit où finit la rue. La passerelle est la porte de sortie : ici, le routeur du collège.",
+     "image": {
+      "src": "../../4e/4e_C4.7/Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La même fenêtre. Un cadre jaune entoure les cases Subnet Mask et Default Gateway.",
+      "legende": "Le masque, puis la passerelle.",
+      "vise": [
+       64.5,
+       71.7,
+       19.5,
+       27.6
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Fais de même sur <b>Station-Alerte</b>, avec <b>192.168.20.40</b>.",
+     "vois": "les deux appareils ont le même début d'adresse.",
+     "pourquoi": "Un ping a besoin de deux adresses : celle qui appelle et celle qui répond."
+    },
+    {
+     "fais": "Retourne sur <b>PC-Techno</b> → <b>Desktop</b> → <b>Command Prompt</b>. Tape <code>ping 192.168.20.40</code>, puis <b>Entrée</b>.",
+     "vois": "« Reply from 192.168.20.40 ». La première ligne peut dire « Request timed out » : regarde les suivantes.",
+     "pourquoi": "Au premier message, PC-Techno cherche encore qui porte cette adresse.",
+     "image": {
+      "src": "../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from.",
+      "legende": "Un ping réussi, sur un autre appareil : quatre lignes Reply.",
+      "vise": [
+       0.5,
+       40,
+       77,
+       25
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Compare avec ta prédiction, puis coche ce que tu as vu.",
+     "vois": "si tu essaies la Mairie, personne ne répond.",
+     "pourquoi": "La Mairie est dans un autre réseau, et les routeurs ne sont pas encore réglés."
+    }
+   ],
+   "bloque": [
+    "<b>Quatre fois « Request timed out »</b> : relis les deux adresses. Le troisième nombre doit être 20 des deux côtés.",
+    "<b>Je ne peux pas écrire l'adresse</b> : DHCP est encore coché."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
+  }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-vers-la-mairie",
+   "correction": "7",
+   "titre": "Vers la Mairie : à qui PC-Techno donne-t-il son message ?",
+   "cherche": "la première adresse où part un message de PC-Techno (192.168.20.12) vers la Mairie (192.168.30.10).",
+   "sait": [
+    "Le masque est 255.255.255.0 : la rue, ce sont les trois premiers nombres.",
+    "La passerelle de PC-Techno est 192.168.20.1."
+   ],
+   "etapes": [
+    {
+     "fait": "PC-Techno compare les deux rues.",
+     "calcul": "192.168.20 et 192.168.30 : 20 ≠ 30",
+     "pourquoi": "C'est la première chose que fait un ordinateur : savoir si le destinataire habite sa rue."
+    },
+    {
+     "fait": "La rue est différente : il ne peut pas livrer lui-même. Il donne le message à sa passerelle.",
+     "calcul": "→ 192.168.20.1",
+     "pourquoi": "La passerelle est la seule adresse de sa rue qui mène dehors."
+    },
+    {
+     "fait": "Pourquoi pas 192.168.30.1, la passerelle de la Mairie ?",
+     "pourquoi": "Elle est dans l'autre rue. Pour la joindre, il faudrait déjà être sorti."
+    }
+   ],
+   "resultat": "à 192.168.20.1, le routeur du collège.",
+   "verifie": "refais le raisonnement avec PC-CDI, 192.168.20.13 : même rue, donc pas besoin de passerelle. Le commutateur suffit."
+  }
+ ]
+}

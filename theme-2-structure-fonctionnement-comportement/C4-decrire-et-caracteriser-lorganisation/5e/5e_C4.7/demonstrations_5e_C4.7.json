@@ -1,0 +1,600 @@
+{
+ "page": "sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Toutes les valeurs viennent des captures du 11/12/2026.",
+ "methodes": [
+  {
+   "id": "methode-adresse-ip",
+   "logiciel": "Packet Tracer",
+   "titre": "Donner une adresse IP à un appareil : la méthode, avec PC0",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\">\n    <img class=\"capture-pt\" src=\"Images/pt_ip_configuration_pc0_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Sur le plan, <b>clique une fois sur PC0</b> (l'image de l'ordinateur, pas son nom).",
+     "vois": "une fenêtre s'ouvre. Son titre est PC0.",
+     "pourquoi": "Chaque appareil a sa propre fenêtre de réglages. On règle donc un appareil à la fois.",
+     "image": {
+      "src": "Images/reseau_salle_techno_packet_tracer.png",
+      "alt": "Le plan du réseau dans Packet Tracer. Un cadre jaune entoure l'ordinateur PC0, à gauche, sur la première table.",
+      "legende": "① Clique ici, sur l'ordinateur.",
+      "vise": [
+       18,
+       30.5,
+       10,
+       12.5
+      ]
+     }
+    },
+    {
+     "fais": "En haut de cette fenêtre, clique sur l'onglet <b>Desktop</b> (le bureau de l'appareil).",
+     "vois": "des icônes, comme sur le bureau d'un vrai ordinateur.",
+     "pourquoi": "<b>Physical</b> montre le matériel, <b>Config</b> les réglages du simulateur. <b>Desktop</b> montre ce qu'un utilisateur aurait sous les yeux.",
+     "image": {
+      "src": "Images/pt_onglets_appareil_packet_tracer.png",
+      "alt": "Les onglets en haut de la fenêtre d'un appareil : Physical, Config, Desktop, Programming, Attributes. Un cadre jaune entoure Desktop.",
+      "legende": "② L'onglet Desktop.",
+      "vise": [
+       34,
+       12,
+       16.5,
+       66
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur l'icône <b>IP Configuration</b>. C'est la première.",
+     "vois": "un bandeau bleu « IP Configuration », puis des lignes à remplir. En haut, <b>Interface</b> dit quelle carte réseau tu règles : FastEthernet0 (le câble) pour PC0 et PC1, <b>Wireless0</b> (le WiFi) pour le portable, la tablette et le smartphone.",
+     "image": {
+      "src": "Images/pt_ip_configuration_pc0_packet_tracer.png",
+      "alt": "Le haut de la fenêtre IP Configuration de PC0 : le bandeau bleu, puis la ligne Interface, FastEthernet0, entourée d'un cadre jaune.",
+      "legende": "③ La fenêtre à remplir. Vérifie la ligne Interface.",
+      "vise": [
+       0,
+       11,
+       45,
+       12
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Coche <b>Static</b> (fixe).",
+     "vois": "le point bleu est à côté de Static, plus à côté de DHCP.",
+     "pourquoi": "<b>DHCP</b> veut dire « une machine choisit l'adresse à ma place ». Ici, personne ne distribue d'adresses : c'est toi qui la donnes.",
+     "image": {
+      "src": "Images/pt_ip_configuration_pc0_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration de PC0. Un cadre jaune entoure le choix Static, coché.",
+      "legende": "④ Static : l'adresse ne changera pas toute seule.",
+      "vise": [
+       63.5,
+       36,
+       11,
+       12
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Clique dans la case <b>IPv4 Address</b> et tape l'adresse de la table : <b>192.168.10.10</b>. Des points, pas de virgules, pas d'espaces.",
+     "vois": "ton adresse écrite dans la case.",
+     "pourquoi": "C'est l'adresse complète de PC0 : la rue (192.168.10), puis le numéro de la maison (10).",
+     "image": {
+      "src": "Images/pt_ip_configuration_pc0_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration de PC0. Un cadre jaune entoure la case IPv4 Address, remplie avec 192.168.10.10.",
+      "legende": "⑤ L'adresse de PC0.",
+      "vise": [
+       64.5,
+       48.5,
+       19,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Clique dans la case du dessous, <b>Subnet Mask</b> (le masque). Ne tape rien.",
+     "vois": "255.255.255.0 apparaît tout seul. Les autres cases restent à 0.0.0.0.",
+     "pourquoi": "Le masque dit où finit la rue et où commence le numéro. Tu l'étudieras en 4e.",
+     "image": {
+      "src": "Images/pt_ip_configuration_pc0_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration de PC0. Un cadre jaune entoure la case Subnet Mask, remplie avec 255.255.255.0.",
+      "legende": "⑥ Il se remplit seul.",
+      "vise": [
+       64.5,
+       61.5,
+       19,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Ferme la fenêtre avec la croix. Il n'y a pas de bouton « Valider ». Puis fais <b>Ctrl+S</b> et recommence avec l'appareil suivant de la table.",
+     "vois": "si tu rouvres PC0, l'adresse est toujours là.",
+     "pourquoi": "Le logiciel garde ce que tu tapes tout de suite. Ctrl+S enregistre le fichier entier."
+    }
+   ],
+   "bloque": [
+    "<b>« Invalid IP address »</b> : il y a une virgule, un espace, ou un nombre plus grand que 255.",
+    "<b>Je ne peux pas écrire</b> : DHCP est encore coché. Coche Static.",
+    "<b>Le portable, la tablette ou le smartphone</b> : regarde la ligne Interface. Choisis <b>Wireless0</b>."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-ping",
+   "logiciel": "Packet Tracer",
+   "titre": "Preuve ① — faire un ping et lire la réponse",
+   "place": {
+    "avant": "  <div class=\"captures-pt-duo\">\n    <figure><img class=\"capture-pt\" src=\"Images/pt_ping_pc0_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Clique sur <b>PC0</b>, puis sur l'onglet <b>Desktop</b>, puis sur l'icône <b>Command Prompt</b>.",
+     "vois": "une fenêtre noire, avec <code>C:\\&gt;</code> et un curseur qui attend.",
+     "pourquoi": "C'est le terminal : on y donne un ordre à l'ordinateur en l'écrivant."
+    },
+    {
+     "fais": "Tape <code>ping 192.168.10.20</code> puis appuie sur <b>Entrée</b>. Il y a <b>un espace</b> après ping.",
+     "vois": "une ligne « Pinging 192.168.10.20… », puis quatre réponses, une par une.",
+     "pourquoi": "Ping, c'est comme crier « Tu es là ? » à une adresse. L'appareil qui a cette adresse répond « Oui ! ». Il le fait quatre fois.",
+     "image": {
+      "src": "Images/pt_ping_pc1_cable_packet_tracer.png",
+      "alt": "Le terminal de PC0. Un cadre jaune entoure la commande ping 192.168.10.20.",
+      "legende": "L'ordre que tu tapes. 192.168.10.20, c'est PC1.",
+      "vise": [
+       0.3,
+       4.5,
+       35,
+       8.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Lis les <b>quatre lignes Reply</b> (réponse). Note le temps écrit après <b>time</b>.",
+     "vois": "quatre fois « Reply from 192.168.10.20 ». Au premier essai, une ou deux lignes peuvent dire « Request timed out » : recommence le même ping.",
+     "pourquoi": "« ms » veut dire milliseconde : un millième de seconde. « &lt;1ms » veut dire : moins d'un millième de seconde.",
+     "image": {
+      "src": "Images/pt_ping_pc1_cable_packet_tracer.png",
+      "alt": "Le terminal de PC0. Un cadre jaune entoure les quatre lignes Reply from 192.168.10.20 : 96 ms, puis trois fois moins de 1 ms.",
+      "legende": "Quatre réponses : 96 ms, puis moins de 1 ms.",
+      "vise": [
+       0.3,
+       31.5,
+       79,
+       29.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Recommence vers le smartphone : <code>ping 192.168.10.50</code>, puis Entrée.",
+     "vois": "quatre réponses encore, avec des temps plus longs.",
+     "pourquoi": "Le premier message va par le câble jusqu'au bout. Celui-ci finit son trajet par les ondes du WiFi.",
+     "image": {
+      "src": "Images/pt_ping_smartphone_wifi_packet_tracer.png",
+      "alt": "Le terminal de PC0. Un cadre jaune entoure les quatre réponses du smartphone, 192.168.10.50 : 133, 23, 23 et 5 millisecondes.",
+      "legende": "Le smartphone, en WiFi : 133, 23, 23 et 5 ms.",
+      "vise": [
+       0.3,
+       28,
+       80,
+       28
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    }
+   ],
+   "bloque": [
+    "<b>« Request timed out » quatre fois, deux fois de suite</b> : personne n'a cette adresse. Rouvre l'appareil et relis son adresse.",
+    "<b>« Invalid Command »</b> : il manque l'espace après ping, ou le mot est mal écrit."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-enveloppe",
+   "logiciel": "Packet Tracer",
+   "titre": "Preuve ② — suivre l'enveloppe, pas à pas",
+   "place": {
+    "apres": "<!-- demonstration-394 « methode-ping » : fin -->"
+   },
+   "etapes": [
+    {
+     "fais": "En bas à droite, clique sur <b>Simulation</b>.",
+     "vois": "un panneau « Event List » s'ouvre : la liste des étapes.",
+     "pourquoi": "En <b>Realtime</b>, le message va trop vite pour l'œil. Le mode Simulation arrête le temps : tu avances d'un pas à chaque clic.",
+     "image": {
+      "src": "Images/pt_boutons_realtime_simulation_packet_tracer.png",
+      "alt": "Les boutons en bas à droite de Packet Tracer : Event List, Realtime et Simulation. Un cadre jaune entoure Simulation.",
+      "legende": "Le bouton Simulation.",
+      "vise": [
+       61,
+       2,
+       38.5,
+       96
+      ]
+     }
+    },
+    {
+     "fais": "Dans le panneau, clique sur <b>Show All/None</b>, puis sur <b>Edit Filters</b>, et coche seulement <b>ICMP</b>.",
+     "vois": "« ICMP » est le seul nom affiché dans les filtres.",
+     "pourquoi": "Beaucoup de petits messages circulent dans un réseau. ICMP est le nom des messages du ping : on ne garde qu'eux."
+    },
+    {
+     "fais": "Dans la barre du haut, prends l'<b>enveloppe fermée</b> (Add Simple PDU). Clique sur <b>PC0</b> (celui qui envoie), puis sur <b>PC1</b> (celui qui reçoit).",
+     "vois": "une petite enveloppe apparaît sur PC0.",
+     "image": {
+      "src": "Images/pt_outils_enveloppe_packet_tracer.png",
+      "alt": "La barre d'outils de Packet Tracer. Un cadre jaune entoure l'enveloppe fermée, l'avant-dernier outil.",
+      "legende": "L'enveloppe fermée, avec un +.",
+      "vise": [
+       80.5,
+       4,
+       10,
+       94
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>⏭ Capture/Forward</b>, une fois. Regarde. Clique encore.",
+     "vois": "l'enveloppe saute sur le commutateur, puis sur PC1. Puis elle fait le chemin inverse.",
+     "pourquoi": "Un clic = un trajet d'un appareil au suivant. Au retour, PC1 répond « Oui, je suis là ».",
+     "image": {
+      "src": "Images/pt_simulation_salle_techno_packet_tracer.png",
+      "alt": "Le réseau en mode Simulation. Un cadre jaune entoure l'enveloppe verte, posée sur le commutateur Switch0, au centre de l'étoile.",
+      "legende": "L'enveloppe est arrivée sur le commutateur.",
+      "vise": [
+       41,
+       14.5,
+       13,
+       11.5
+      ]
+     }
+    },
+    {
+     "fais": "Quand tu as fini, reclique sur <b>Realtime</b>.",
+     "vois": "le bouton Realtime est allumé.",
+     "pourquoi": "Sinon le ping suivant reste bloqué : le temps est toujours arrêté."
+    }
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-compter-terminaux",
+   "correction": "2",
+   "titre": "Combien de terminaux ? On compte, et on justifie",
+   "cherche": "le nombre de terminaux sur le schéma.",
+   "sait": [
+    "Un <b>terminal</b> envoie ou reçoit des messages pour quelqu'un.",
+    "Le schéma montre 7 appareils : PC0, PC1, Laptop0, Tablet PC0, Smartphone0, Switch0 et Access Point0."
+   ],
+   "etapes": [
+    {
+     "fait": "On prend chaque appareil et on pose la même question : « Est-ce que quelqu'un s'en sert pour envoyer ou recevoir ? »",
+     "pourquoi": "C'est la définition du terminal. Si on ne compte pas avec une règle, on compte au hasard."
+    },
+    {
+     "fait": "<b>Oui</b> pour PC0, PC1, le portable, la tablette et le smartphone.",
+     "calcul": "5 appareils gardés",
+     "pourquoi": "Une personne écrit, lit ou imprime avec eux."
+    },
+    {
+     "fait": "<b>Non</b> pour Switch0 et Access Point0.",
+     "calcul": "7 − 2 = 5",
+     "pourquoi": "Ils font passer les messages des autres, comme un facteur. Personne n'écrit à un facteur : on lui confie la lettre.",
+     "image": {
+      "src": "Images/reseau_salle_techno_packet_tracer.png",
+      "alt": "Le plan du réseau. Deux cadres jaunes entourent les deux appareils qui ne sont pas des terminaux : le commutateur Switch0 et le point d'accès Access Point0.",
+      "legende": "Les deux appareils à ne pas compter.",
+      "vise": [
+       [
+        39.5,
+        15,
+        14,
+        9.5
+       ],
+       [
+        48,
+        30,
+        23,
+        8.5
+       ]
+      ]
+     }
+    }
+   ],
+   "resultat": "5 terminaux.",
+   "verifie": "5 terminaux + 1 commutateur + 1 point d'accès = 7. On retrouve bien les 7 appareils du schéma : aucun n'est oublié.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-prises",
+   "correction": "3",
+   "titre": "Relevé n°1 : pourquoi 24 prises, alors que le menu n'en montre que 21 ?",
+   "cherche": "le nombre total de prises FastEthernet de Switch0.",
+   "sait": [
+    "Le menu ne montre que les prises <b>libres</b>.",
+    "Trois câbles sont déjà branchés, sur 0/1, 0/2 et 0/3.",
+    "La dernière prise de la liste s'appelle FastEthernet0/24."
+   ],
+   "etapes": [
+    {
+     "fait": "On regarde comment les prises sont numérotées : 0/1, 0/2, 0/3… jusqu'à 0/24.",
+     "pourquoi": "Elles se suivent et commencent à 1, sans trou. Le dernier numéro donne donc le nombre de prises."
+    },
+    {
+     "fait": "On compte les prises libres, de 0/4 à 0/24.",
+     "calcul": "24 − 3 = 21 prises libres",
+     "pourquoi": "Les trois premières ont disparu du menu, car elles ont déjà un câble. Elles existent toujours.",
+     "image": {
+      "src": "Images/pt_cablage_menu_commutateur_packet_tracer.png",
+      "alt": "Le menu des prises de Switch0. Un cadre jaune entoure FastEthernet0/4, la première prise de la liste : 0/1, 0/2 et 0/3 n'y sont plus.",
+      "legende": "La liste commence à 0/4 : les trois premières sont prises.",
+      "vise": [
+       1,
+       11.8,
+       75,
+       9
+      ]
+     }
+    }
+   ],
+   "resultat": "24 prises en tout : 3 occupées et 21 libres.",
+   "verifie": "21 libres + 3 occupées = 24. Le nom complet du modèle le dit aussi : 2960-<b>24</b>TT.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-lire-adresse",
+   "correction": "4",
+   "titre": "Lire l'adresse 192.168.10.40, morceau par morceau",
+   "cherche": "ce que veut dire chaque partie de l'adresse de la tablette.",
+   "sait": [
+    "Les cinq adresses de la salle : 192.168.10.10, .20, .30, .40 et .50."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit les adresses les unes sous les autres et on cherche ce qui <b>ne change pas</b>.",
+     "calcul": "192.168.10 | 10<br>192.168.10 | 20<br>192.168.10 | 40",
+     "pourquoi": "Ce qui est pareil pour tous parle du groupe. Ce qui change parle de chacun."
+    },
+    {
+     "fait": "À gauche, <b>192.168.10</b> est partout le même : c'est la <b>rue</b>.",
+     "pourquoi": "Dans une vraie rue, toutes les maisons ont le même nom de rue sur leur adresse. Ici, la rue, c'est le réseau de la salle."
+    },
+    {
+     "fait": "À droite, le dernier nombre change à chaque fois : c'est le <b>numéro de la maison</b>.",
+     "pourquoi": "Le commutateur doit choisir un seul appareil. Il lui faut donc un numéro que personne d'autre n'a."
+    }
+   ],
+   "resultat": "192.168.10 = la rue de la salle. 40 = le numéro de la tablette, et d'elle seule.",
+   "verifie": "on cherche sur le plan : une seule étiquette finit par .40, et elle est sous Tablet PC0."
+  },
+  {
+   "id": "demo-choisir-adresse",
+   "correction": "4",
+   "titre": "Trouver une adresse pour le smartphone",
+   "cherche": "une adresse que le smartphone peut prendre.",
+   "sait": [
+    "Règle 1 : la même rue que les autres, donc 192.168.10.",
+    "Règle 2 : un numéro que personne n'a déjà."
+   ],
+   "etapes": [
+    {
+     "fait": "<b>192.168.10.20</b> : même rue, oui. Numéro libre ? <b>Non</b>, PC1 l'a déjà.",
+     "pourquoi": "Même éteint, PC1 garde son adresse. Quand il se rallume, ils sont deux à répondre au numéro 20."
+    },
+    {
+     "fait": "<b>10.0.0.50</b> : même rue ? <b>Non</b>. La rue s'appelle ici 10.0.0.",
+     "pourquoi": "Pour aller dans une autre rue, il faut un routeur : un appareil qui relie deux réseaux. La salle n'en a pas."
+    },
+    {
+     "fait": "<b>192.168.10.50</b> : même rue, <b>oui</b>. Numéro libre, <b>oui</b>.",
+     "calcul": "règle 1 ✔ et règle 2 ✔",
+     "pourquoi": "Il faut les deux en même temps. Une seule ne suffit pas."
+    }
+   ],
+   "resultat": "192.168.10.50.",
+   "verifie": "depuis PC0, on tape <code>ping 192.168.10.50</code>. Quatre réponses reviennent : l'adresse marche.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-justifier-unique",
+   "correction": "4",
+   "titre": "Écrire la phrase pour M. Firmin",
+   "cherche": "une phrase qui explique pourquoi deux appareils n'ont pas le même numéro.",
+   "sait": [
+    "Dans le jeu du facteur, deux « Maël » : le facteur ne savait plus où aller."
+   ],
+   "etapes": [
+    {
+     "fait": "On dit ce qui se passe : « Si deux appareils ont la même adresse… »",
+     "pourquoi": "Une justification part toujours d'un cas précis."
+    },
+    {
+     "fait": "On dit la conséquence : « … le réseau ne sait plus lequel des deux doit recevoir le message. »",
+     "pourquoi": "C'est la <b>raison</b>. Sans elle, la phrase donne un ordre mais n'explique rien."
+    },
+    {
+     "fait": "On conclut avec la règle : « Chaque appareil doit donc avoir une adresse unique. »",
+     "pourquoi": "Le mot « donc » relie la raison à la règle."
+    }
+   ],
+   "resultat": "« Si deux appareils ont la même adresse, le réseau ne sait plus lequel doit recevoir le message. Chaque appareil doit donc avoir une adresse unique. »",
+   "verifie": "relis ta phrase. Contient-elle une cause (« si », « parce que ») et une conséquence ? Sinon, il manque la raison."
+  },
+  {
+   "id": "demo-trajet",
+   "correction": "5",
+   "titre": "Par où passe l'enveloppe ? On le prouve avec la simulation",
+   "cherche": "le chemin d'un message de PC0 à PC1.",
+   "sait": [
+    "En mode Simulation, un clic = un saut d'un appareil au suivant."
+   ],
+   "etapes": [
+    {
+     "fait": "Un clic : l'enveloppe quitte PC0 et arrive sur <b>Switch0</b>.",
+     "pourquoi": "PC0 n'a qu'un seul câble, et ce câble va au commutateur. Il n'y a pas d'autre sortie.",
+     "image": {
+      "src": "Images/pt_simulation_salle_techno_packet_tracer.png",
+      "alt": "Le réseau en mode Simulation. Un cadre jaune entoure l'enveloppe, posée sur le commutateur Switch0.",
+      "legende": "L'enveloppe est au centre de l'étoile.",
+      "vise": [
+       41,
+       14.5,
+       13,
+       11.5
+      ]
+     }
+    },
+    {
+     "fait": "Le commutateur lit l'adresse d'arrivée et choisit <b>une seule</b> branche : celle de PC1.",
+     "pourquoi": "C'est son travail de facteur : lire l'enveloppe, puis la porter à la bonne maison."
+    },
+    {
+     "fait": "Au clic suivant, l'enveloppe est chez PC1. Puis la réponse refait le chemin à l'envers.",
+     "calcul": "PC0 → Switch0 → PC1, puis PC1 → Switch0 → PC0",
+     "pourquoi": "Le ping demande une réponse. Une ligne « Reply » prouve donc l'aller <b>et</b> le retour."
+    }
+   ],
+   "resultat": "le message passe toujours par le commutateur, à l'aller comme au retour.",
+   "verifie": "on regarde le plan : aucun trait ne relie directement PC0 et PC1.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-temps",
+   "correction": "5",
+   "titre": "Câble ou WiFi : lequel répond le plus vite ? On calcule",
+   "cherche": "la liaison la plus rapide, d'après nos mesures.",
+   "sait": [
+    "Câble (PC1) : 96 ms, puis trois fois moins de 1 ms.",
+    "WiFi (smartphone) : 133, 23, 23 et 5 ms.",
+    "1 ms = un millième de seconde."
+   ],
+   "etapes": [
+    {
+     "fait": "On calcule la moyenne du <b>câble</b>. « &lt;1ms » compte ici pour 0.",
+     "calcul": "(96 + 0 + 0 + 0) ÷ 4 = 24 ms",
+     "pourquoi": "La moyenne remplace quatre nombres par un seul : on peut alors comparer. Packet Tracer fait le même calcul, sur la ligne « Average ».",
+     "image": {
+      "src": "Images/pt_ping_pc1_cable_packet_tracer.png",
+      "alt": "Le terminal de PC0, ping vers PC1. Un cadre jaune entoure Average = 24ms.",
+      "legende": "Average = la moyenne : 24 ms.",
+      "vise": [
+       51.5,
+       86.5,
+       22.5,
+       9
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fait": "On calcule la moyenne du <b>WiFi</b>.",
+     "calcul": "(133 + 23 + 23 + 5) ÷ 4 = 184 ÷ 4 = 46 ms",
+     "pourquoi": "Même méthode, sinon la comparaison ne serait pas juste.",
+     "image": {
+      "src": "Images/pt_ping_smartphone_wifi_packet_tracer.png",
+      "alt": "Le terminal de PC0, ping vers le smartphone. Un cadre jaune entoure Average = 46ms.",
+      "legende": "Average = 46 ms.",
+      "vise": [
+       53,
+       79.5,
+       22.5,
+       8.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fait": "On compare : 24 est plus petit que 46.",
+     "calcul": "24 ms < 46 ms",
+     "pourquoi": "Un temps plus petit veut dire une réponse plus rapide."
+    },
+    {
+     "fait": "On met à part la toute première réponse de chaque série (96 ms et 133 ms).",
+     "calcul": "il reste : moins de 1 ms contre 5 à 23 ms",
+     "pourquoi": "Au premier message, PC0 cherche encore qui porte l'adresse. Ce retard n'arrive qu'une fois."
+    }
+   ],
+   "resultat": "dans ces mesures, le câble répond plus vite que le WiFi.",
+   "verifie": "refais les deux pings. Tes nombres seront différents, mais le câble doit rester devant. Une seule série ne prouve pas que ce sera toujours vrai.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan de la salle : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-doublon",
+   "correction": "5",
+   "titre": "Deux appareils en .20 : pourquoi le ping ne prouve plus rien",
+   "cherche": "ce que veut dire « Reply from 192.168.10.20 » quand deux appareils ont cette adresse.",
+   "sait": [
+    "PC1 a l'adresse 192.168.10.20.",
+    "On a donné la même à la tablette."
+   ],
+   "etapes": [
+    {
+     "fait": "On lance le ping vers .20. Une réponse arrive.",
+     "pourquoi": "Au moins un des deux appareils a reçu la question."
+    },
+    {
+     "fait": "On cherche <b>qui</b> a répondu. La ligne dit seulement « 192.168.10.20 ».",
+     "pourquoi": "C'est l'adresse des deux. Comme si une lettre revenait signée « Maël » dans une classe qui en a deux."
+    },
+    {
+     "fait": "On remet 192.168.10.40 à la tablette et on recommence.",
+     "calcul": "une adresse = un seul appareil",
+     "pourquoi": "On n'a changé qu'une chose. Si tout redevient clair, c'est bien le doublon qui posait problème."
+    }
+   ],
+   "resultat": "avec un doublon, un message peut arriver au mauvais appareil, même si le ping répond.",
+   "verifie": "le mini-simulateur de la page montre les deux cas côte à côte : avec, puis sans doublon."
+  }
+ ]
+}

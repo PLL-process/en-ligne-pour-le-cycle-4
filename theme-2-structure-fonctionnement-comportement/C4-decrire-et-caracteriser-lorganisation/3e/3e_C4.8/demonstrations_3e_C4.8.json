@@ -1,0 +1,577 @@
+{
+ "page": "sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Toutes les valeurs viennent des captures du 11/12/2026.",
+ "methodes": [
+  {
+   "id": "methode-prise-routeur",
+   "logiciel": "Packet Tracer",
+   "titre": "Régler une prise de routeur : la méthode, avec R-MQ",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\">\n    <img class=\"capture-pt\" src=\"Images/pt_config_gig00_rmq_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Clique sur <b>R-MQ</b>, puis sur l'onglet <b>Config</b>.",
+     "vois": "une liste à gauche : GLOBAL, ROUTING, SWITCHING, INTERFACE.",
+     "pourquoi": "Un routeur n'a pas d'onglet Desktop : personne ne travaille dessus. On le règle dans Config.",
+     "image": {
+      "src": "Images/pt_config_gig00_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Un cadre jaune entoure l'onglet Config.",
+      "legende": "① L'onglet Config.",
+      "vise": [
+       8,
+       1.5,
+       7.2,
+       8.5
+      ]
+     }
+    },
+    {
+     "fais": "Sous <b>INTERFACE</b>, clique sur <b>GigabitEthernet0/0</b>.",
+     "vois": "son nom s'écrit en haut, à droite.",
+     "pourquoi": "« Interface » veut dire prise. Celle-ci regarde vers la salle de techno. L'autre, 0/1, regarde vers l'océan. On les règle une par une.",
+     "image": {
+      "src": "Images/pt_config_gig00_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Un cadre jaune entoure GigabitEthernet0/0, dans la liste de gauche.",
+      "legende": "② La prise du côté de la salle.",
+      "vise": [
+       0.8,
+       86,
+       18.4,
+       8.5
+      ]
+     }
+    },
+    {
+     "fais": "Dans <b>IPv4 Address</b>, tape <b>192.168.10.1</b>. Dans <b>Subnet Mask</b>, <b>255.255.255.0</b>.",
+     "vois": "en bas de la fenêtre, une ligne de commande s'écrit toute seule.",
+     "pourquoi": "C'est le <b>.1</b> de la salle : la passerelle que les ordinateurs connaissent. La prise habite donc dans la rue 192.168.10.",
+     "image": {
+      "src": "Images/pt_config_gig00_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Un cadre jaune entoure les cases IPv4 Address, 192.168.10.1, et Subnet Mask, 255.255.255.0.",
+      "legende": "③ L'adresse et le masque.",
+      "vise": [
+       78.3,
+       61.5,
+       21,
+       15.5
+      ]
+     }
+    },
+    {
+     "fais": "Tout à droite de <b>Port Status</b>, coche <b>On</b>.",
+     "vois": "le journal du bas écrit « no shutdown », puis « changed state to up ». Le triangle passe au vert quand l'autre bout est allumé aussi.",
+     "pourquoi": "Une prise de routeur est éteinte au départ, par sécurité : personne n'entre tant qu'on ne l'a pas décidé. « Up » veut dire allumée.",
+     "image": {
+      "src": "Images/pt_no_shutdown_rmq_packet_tracer.png",
+      "alt": "Le journal des commandes : no shutdown, puis Interface GigabitEthernet0/0, changed state to up.",
+      "legende": "④ Le journal confirme : la prise est allumée."
+     }
+    },
+    {
+     "fais": "Recommence avec <b>GigabitEthernet0/1</b> : <b>10.0.0.1</b>, masque <b>255.255.255.252</b>, et <b>On</b>.",
+     "vois": "R-MQ a maintenant deux adresses.",
+     "pourquoi": "Un pied dans la salle, un pied sur le pont : c'est ce qui lui permet de faire passer les messages."
+    }
+   ],
+   "bloque": [
+    "<b>Le triangle reste rouge</b> : On n'est pas coché, sur l'une des deux prises reliées.",
+    "<b>« overlaps with… »</b> (se chevauche avec) : tu as mis la même rue sur les deux prises. Chaque prise a la sienne."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-route-statique",
+   "logiciel": "Packet Tracer",
+   "titre": "Écrire une route : la méthode, sur R-MQ",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\">\n    <img class=\"capture-pt\" src=\"Images/pt_route_statique_rmq_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Dans R-MQ → <b>Config</b>, sous <b>ROUTING</b>, clique sur <b>Static</b>.",
+     "vois": "trois cases : Network, Mask, Next Hop.",
+     "pourquoi": "« Static » veut dire que la route est écrite à la main et ne change pas toute seule.",
+     "image": {
+      "src": "Images/pt_route_statique_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Un cadre jaune entoure Static, sous ROUTING.",
+      "legende": "① La page des routes.",
+      "vise": [
+       1,
+       43.8,
+       31.3,
+       8
+      ]
+     }
+    },
+    {
+     "fais": "<b>Network</b> : <b>192.168.30.0</b>. <b>Mask</b> : <b>255.255.255.0</b>.",
+     "vois": "les deux cases remplies.",
+     "pourquoi": "C'est la rue <b>d'arrivée</b>, celle de New York. Le 0 à la fin veut dire « toute la rue », pas une seule maison.",
+     "image": {
+      "src": "Images/pt_route_statique_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Un cadre jaune entoure Network, 192.168.30.0, et Mask, 255.255.255.0.",
+      "legende": "② Où veut-on aller ?",
+      "vise": [
+       35.8,
+       21,
+       34,
+       15.5
+      ]
+     }
+    },
+    {
+     "fais": "<b>Next Hop</b> : <b>10.0.0.2</b>. Puis clique sur <b>Add</b> (ajouter), à droite.",
+     "vois": "une ligne apparaît dessous : « 192.168.30.0/24 via 10.0.0.2 ».",
+     "pourquoi": "« Next Hop » veut dire prochain saut : le premier voisin à qui donner le message. C'est R-NY, de l'autre côté du pont. « /24 » est une autre façon d'écrire le masque 255.255.255.0.",
+     "image": {
+      "src": "Images/pt_route_statique_rmq_packet_tracer.png",
+      "alt": "La fenêtre de R-MQ. Deux cadres jaunes : Next Hop, 10.0.0.2, et la ligne obtenue, 192.168.30.0/24 via 10.0.0.2.",
+      "legende": "③ Par où passer, et la ligne obtenue.",
+      "vise": [
+       [
+        35.8,
+        37.8,
+        26,
+        7.5
+       ],
+       [
+        36,
+        67.3,
+        39,
+        7.5
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Sur <b>R-NY</b>, écris la route du retour : <b>192.168.10.0</b>, <b>255.255.255.0</b>, <b>10.0.0.1</b>, puis Add.",
+     "vois": "une ligne dans la table de R-NY aussi.",
+     "pourquoi": "Un ping, c'est un aller et un retour. Sans cette ligne, la réponse ne saurait pas revenir."
+    }
+   ],
+   "bloque": [
+    "<b>Add ne fait rien</b> : une case est vide, ou le Next Hop n'est pas dans une rue que ce routeur connaît.",
+    "<b>J'ai inversé Network et Next Hop</b> : Network se termine par 0, Next Hop est l'adresse d'un voisin."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-ping-tracert",
+   "logiciel": "Packet Tracer",
+   "titre": "Taper ping et tracert, et savoir où regarder",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\">\n    <img class=\"capture-pt\" src=\"Images/pt_ping_tracert_mq_ny_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "<b>PC-MQ</b> → <b>Desktop</b> → <b>Command Prompt</b>. Tape <code>ping 192.168.30.10</code>, puis Entrée.",
+     "vois": "d'abord deux « Request timed out », puis deux « Reply ».",
+     "pourquoi": "« Request timed out » veut dire délai dépassé : aucune réponse à temps. Au premier voyage, chaque appareil cherche encore son voisin.",
+     "image": {
+      "src": "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "alt": "Le terminal de PC-MQ, premier ping. Un cadre jaune entoure les deux lignes Request timed out.",
+      "legende": "Premier essai : deux silences, puis deux réponses.",
+      "vise": [
+       0.8,
+       13.8,
+       27,
+       5.3
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       37
+      ]
+     }
+    },
+    {
+     "fais": "Tape le <b>même</b> ping une deuxième fois.",
+     "vois": "quatre « Reply », 0 % de perte.",
+     "pourquoi": "Le chemin est connu maintenant. Si les silences continuent, là, il y a une panne.",
+     "image": {
+      "src": "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "alt": "Le terminal de PC-MQ, deuxième ping. Un cadre jaune entoure les quatre lignes Reply, avec TTL=126.",
+      "legende": "Deuxième essai. Regarde aussi le nombre après TTL.",
+      "vise": [
+       0.8,
+       47.8,
+       75,
+       10
+      ],
+      "zoom": [
+       0,
+       38,
+       84,
+       33
+      ]
+     }
+    },
+    {
+     "fais": "Tape <code>tracert 192.168.30.10</code>, puis Entrée.",
+     "vois": "trois lignes numérotées, puis « Trace complete ».",
+     "pourquoi": "« Tracert » vient de <i>trace route</i> : tracer la route. Chaque ligne est un arrêt où le message change de réseau.",
+     "image": {
+      "src": "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "alt": "Le terminal de PC-MQ, commande tracert. Un cadre jaune entoure les trois sauts : 192.168.10.1, 10.0.0.2, 192.168.30.10.",
+      "legende": "Les trois arrêts du voyage.",
+      "vise": [
+       2,
+       81.6,
+       71,
+       8.2
+      ],
+      "zoom": [
+       0,
+       72,
+       84,
+       26
+      ]
+     }
+    }
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-meme-rue",
+   "correction": "1",
+   "titre": "PC-MQ et le serveur de New York : même réseau ou pas ?",
+   "cherche": "si PC-MQ (192.168.10.10) joint directement le serveur (192.168.30.10).",
+   "sait": [
+    "Le masque est 255.255.255.0 : la rue, ce sont les trois premiers nombres."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit les deux rues.",
+     "calcul": "192.168.10<br>192.168.30",
+     "pourquoi": "C'est exactement ce que fait l'ordinateur avant d'envoyer : il compare sa rue à celle du destinataire."
+    },
+    {
+     "fait": "On compare le troisième nombre.",
+     "calcul": "10 ≠ 30",
+     "pourquoi": "Un seul nombre différent suffit : ce sont deux réseaux."
+    },
+    {
+     "fait": "L'ordinateur donne donc le message à sa passerelle, 192.168.10.1.",
+     "pourquoi": "Il ne sait pas où est New York. Il sait seulement où est la porte."
+    }
+   ],
+   "resultat": "non. Il faut passer par un routeur. La distance n'y est pour rien.",
+   "verifie": "mets le serveur juste à côté, dans la même salle, avec la même adresse : il reste injoignable sans routeur. Ce n'est pas l'océan qui bloque, c'est la rue."
+  },
+  {
+   "id": "demo-trois-reseaux",
+   "correction": "1",
+   "titre": "Compter les réseaux du schéma",
+   "cherche": "combien de réseaux il y a de PC-MQ au serveur.",
+   "sait": [
+    "Un réseau = une rue.",
+    "Un routeur a une adresse dans chaque rue qu'il touche."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit toutes les adresses, de gauche à droite.",
+     "calcul": "192.168.10.10 · 192.168.10.1 | 10.0.0.1 · 10.0.0.2 | 192.168.30.1 · 192.168.30.10",
+     "pourquoi": "On ne compte pas les appareils : on compte les rues différentes.",
+     "image": {
+      "src": "Images/pont_numerique_mq_ny_packet_tracer.png",
+      "alt": "Le plan du réseau, de la salle de techno en Martinique jusqu'à la salle serveur de New York, avec toutes les adresses.",
+      "legende": "Chaque routeur porte deux adresses."
+     }
+    },
+    {
+     "fait": "On regroupe : rue 192.168.10, rue 10.0.0, rue 192.168.30.",
+     "calcul": "1 + 1 + 1 = 3",
+     "pourquoi": "On oublie souvent le pont. Il a pourtant ses propres adresses : c'est un réseau, même avec deux habitants seulement."
+    }
+   ],
+   "resultat": "3 réseaux.",
+   "verifie": "chaque routeur sépare deux réseaux. Avec 2 routeurs à la suite, il y a 2 + 1 = 3 morceaux. C'est comme couper une ficelle : deux coups de ciseaux, trois bouts.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-lire-table",
+   "correction": "2",
+   "titre": "Décider comme un routeur, avec une seule méthode",
+   "cherche": "ce que R-MQ fait de trois enveloppes : 192.168.30.10, 192.168.10.20 et 192.168.50.7.",
+   "sait": [
+    "Sa table : « 192.168.30.0 via 10.0.0.2 ».",
+    "Ses deux prises : 192.168.10.1 et 10.0.0.1. Il connaît donc ces deux rues sans qu'on les écrive."
+   ],
+   "etapes": [
+    {
+     "fait": "<b>192.168.30.10</b> → rue 192.168.30. Elle est dans la table.",
+     "calcul": "→ donner à 10.0.0.2",
+     "pourquoi": "La ligne ne dit pas où est New York. Elle dit à quel voisin confier le message."
+    },
+    {
+     "fait": "<b>192.168.10.20</b> → rue 192.168.10. C'est la rue d'une de ses prises.",
+     "calcul": "→ livrer sur place",
+     "pourquoi": "Le routeur a déjà un pied dans cette rue. Il n'a besoin de personne."
+    },
+    {
+     "fait": "<b>192.168.50.7</b> → rue 192.168.50. Ni dans la table, ni sur une prise.",
+     "calcul": "→ détruire",
+     "pourquoi": "L'envoyer au hasard ferait tourner des messages sans fin. Mieux vaut un message perdu qu'un réseau bouché."
+    }
+   ],
+   "resultat": "transmettre, livrer, détruire : trois décisions, une seule question — « Est-ce que je connais cette rue ? »",
+   "verifie": "efface la ligne de la table : la première enveloppe tombe dans le troisième cas. C'est l'expérience de l'activité 5."
+  },
+  {
+   "id": "demo-necessite-protocole",
+   "correction": "2",
+   "titre": "Pourquoi un protocole devient nécessaire : on compte les lignes",
+   "cherche": "combien de lignes il faudrait écrire à la main quand le réseau grandit.",
+   "sait": [
+    "Dans notre modèle, chaque routeur a un réseau à lui et doit connaître tous les autres.",
+    "Une ligne par réseau à connaître."
+   ],
+   "etapes": [
+    {
+     "fait": "Avec 2 réseaux, chaque routeur doit connaître 1 autre réseau.",
+     "calcul": "2 × 1 = 2 lignes",
+     "pourquoi": "C'est notre pont : une ligne sur R-MQ, une ligne sur R-NY."
+    },
+    {
+     "fait": "Avec 10 réseaux, chaque routeur doit en connaître 9.",
+     "calcul": "10 × 9 = 90 lignes",
+     "pourquoi": "On a 5 fois plus de réseaux, mais 45 fois plus de lignes. Le travail grandit bien plus vite que le réseau."
+    },
+    {
+     "fait": "Avec 100 réseaux : 99 lignes par routeur.",
+     "calcul": "100 × 99 = 9 900 lignes",
+     "pourquoi": "Et Internet compte des centaines de milliers de réseaux, avec des pannes tous les jours. Chaque panne oblige à corriger des lignes."
+    },
+    {
+     "fait": "On conclut : il faut que les routeurs s'échangent leurs lignes tout seuls. Cet échange suit des règles communes : c'est le <b>protocole de routage</b>.",
+     "pourquoi": "Nécessaire veut dire « impossible sans ». Ce n'est pas une question de confort."
+    }
+   ],
+   "resultat": "à la main, c'est possible pour 2 réseaux, impossible pour Internet. Le protocole de routage est donc nécessaire.",
+   "verifie": "relis ta justification. Dit-elle ce qui devient <b>impossible</b> ? Si elle dit seulement « c'est plus pratique », il manque la raison."
+  },
+  {
+   "id": "demo-une-ligne",
+   "correction": "3",
+   "titre": "Pourquoi une seule route suffit à R-MQ",
+   "cherche": "combien de lignes écrire dans la table de R-MQ.",
+   "sait": [
+    "Il y a trois rues : 192.168.10, 10.0.0 et 192.168.30."
+   ],
+   "etapes": [
+    {
+     "fait": "On barre les rues où R-MQ a déjà une prise : 192.168.10 et 10.0.0.",
+     "calcul": "3 − 2 = 1",
+     "pourquoi": "Quand on allume une prise avec une adresse, le routeur apprend cette rue tout seul."
+    },
+    {
+     "fait": "Il reste 192.168.30. On écrit : pour cette rue, passer par 10.0.0.2.",
+     "pourquoi": "10.0.0.2 est le seul voisin de R-MQ de l'autre côté du pont.",
+     "image": {
+      "src": "Images/pt_route_statique_rmq_packet_tracer.png",
+      "alt": "La table de R-MQ. Un cadre jaune entoure la ligne 192.168.30.0/24 via 10.0.0.2.",
+      "legende": "La seule ligne à écrire.",
+      "vise": [
+       36,
+       67.3,
+       39,
+       7.5
+      ]
+     }
+    }
+   ],
+   "resultat": "une seule ligne : <code>ip route 192.168.30.0 255.255.255.0 10.0.0.2</code>.",
+   "verifie": "on lit la commande mot à mot : route IP · vers la rue 192.168.30.0 · avec ce masque · en passant par 10.0.0.2.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-masque-252",
+   "correction": "3",
+   "titre": "D'où vient ce drôle de masque, 255.255.255.252 ?",
+   "cherche": "pourquoi le pont n'a de place que pour deux adresses.",
+   "sait": [
+    "Dans un nombre d'une adresse, on peut écrire de 0 à 255 : cela fait 256 valeurs."
+   ],
+   "etapes": [
+    {
+     "fait": "On soustrait le dernier nombre du masque.",
+     "calcul": "256 − 252 = 4",
+     "pourquoi": "Le résultat donne le nombre d'adresses de la rue. Avec 255.255.255.0, on trouve 256 − 0 = 256."
+    },
+    {
+     "fait": "On écrit ces 4 adresses : 10.0.0.0, 10.0.0.1, 10.0.0.2 et 10.0.0.3.",
+     "calcul": "4 − 2 = 2 adresses libres",
+     "pourquoi": "La première (.0) est le nom de la rue. La dernière (.3) sert à parler à tout le monde à la fois. On ne les donne à personne."
+    }
+   ],
+   "resultat": "deux adresses utilisables, .1 et .2 : une pour chaque routeur. Le pont est juste à la bonne taille.",
+   "verifie": "essaie de donner 10.0.0.3 à une prise : Packet Tracer refuse."
+  },
+  {
+   "id": "demo-ttl",
+   "correction": "4",
+   "titre": "TTL = 126 : compter les routeurs sans les voir",
+   "cherche": "combien de routeurs la réponse a traversés.",
+   "sait": [
+    "Dans cette maquette, la réponse part avec un compteur à 128.",
+    "Chaque routeur traversé enlève 1.",
+    "Le terminal affiche TTL=126 à l'arrivée."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit le compteur à l'arrivée.",
+     "pourquoi": "TTL veut dire <i>Time To Live</i>, durée de vie. C'est un <b>compteur</b>, pas un temps : il ne se lit pas en millisecondes.",
+     "image": {
+      "src": "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "alt": "Le terminal de PC-MQ. Un cadre jaune entoure TTL=126, au bout des quatre lignes Reply.",
+      "legende": "TTL=126 à chaque ligne.",
+      "vise": [
+       65.5,
+       47.8,
+       9.5,
+       10
+      ],
+      "zoom": [
+       0,
+       38,
+       84,
+       33
+      ]
+     }
+    },
+    {
+     "fait": "On soustrait.",
+     "calcul": "128 − 126 = 2",
+     "pourquoi": "Ce qui manque au compteur, ce sont les routeurs qui l'ont pris. Un par routeur."
+    },
+    {
+     "fait": "On les nomme, dans l'ordre du retour : R-NY, puis R-MQ.",
+     "pourquoi": "Les commutateurs ne touchent pas au compteur : avec eux, on ne change pas de réseau."
+    }
+   ],
+   "resultat": "2 routeurs.",
+   "verifie": "le tracert donne la même réponse par un autre chemin : 192.168.10.1 et 10.0.0.2 sont deux routeurs, puis vient le serveur. Deux méthodes, un seul résultat.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-tracert",
+   "correction": "4",
+   "titre": "Lire un tracert : à qui est chaque adresse ?",
+   "cherche": "quel appareil se cache derrière chaque ligne.",
+   "sait": [
+    "Trois lignes : 192.168.10.1, 10.0.0.2 et 192.168.30.10.",
+    "Le plan donne l'adresse de chaque prise."
+   ],
+   "etapes": [
+    {
+     "fait": "Ligne 1, <b>192.168.10.1</b> : c'est R-MQ, côté salle.",
+     "pourquoi": "Un message qui sort de sa rue passe toujours d'abord par sa passerelle.",
+     "image": {
+      "src": "Images/pt_ping_tracert_mq_ny_packet_tracer.png",
+      "alt": "Le terminal de PC-MQ, commande tracert. Un cadre jaune entoure les trois sauts.",
+      "legende": "Un arrêt par ligne.",
+      "vise": [
+       2,
+       81.6,
+       71,
+       8.2
+      ],
+      "zoom": [
+       0,
+       72,
+       84,
+       26
+      ]
+     }
+    },
+    {
+     "fait": "Ligne 2, <b>10.0.0.2</b> : c'est R-NY, côté pont.",
+     "pourquoi": "Le routeur répond avec la prise par laquelle le message est <b>entré</b>. Voilà pourquoi on lit 10.0.0.2, et pas 192.168.30.1."
+    },
+    {
+     "fait": "Ligne 3, <b>192.168.30.10</b> : c'est le serveur, l'adresse demandée.",
+     "pourquoi": "La dernière ligne est toujours la destination, si elle répond."
+    },
+    {
+     "fait": "Et les commutateurs ? Aucun.",
+     "calcul": "5 appareils sur le chemin, 3 lignes",
+     "pourquoi": "Un commutateur distribue dans la rue. Le tracert ne montre que les endroits où l'on change de rue, puis l'arrivée."
+    }
+   ],
+   "resultat": "ma passerelle R-MQ, puis R-NY, puis le serveur.",
+   "verifie": "si la ligne 3 disparaît, on sait où chercher : après R-NY, du côté de New York.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-ordre-voyage",
+   "correction": "5",
+   "titre": "Retrouver l'aller en lisant le retour",
+   "cherche": "l'ordre des appareils à l'aller, de PC-MQ au serveur.",
+   "sait": [
+    "La liste montre le retour, de 0.005 à 0.010.",
+    "Il n'y a qu'un seul chemin entre les deux bouts."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit la colonne <b>At Device</b> (où est le message) de haut en bas.",
+     "calcul": "Serveur-NY → Switch-NY → R-NY → R-MQ → Switch-MQ → PC-MQ",
+     "pourquoi": "Chaque ligne est un appareil de plus. Le temps augmente : on lit donc dans le sens du voyage.",
+     "image": {
+      "src": "Images/pt_event_list_retour_packet_tracer.png",
+      "alt": "La liste d'événements du retour. Un cadre jaune entoure les colonnes Last Device et At Device.",
+      "legende": "Le retour, ligne après ligne.",
+      "vise": [
+       40.5,
+       12.5,
+       51,
+       86.5
+      ]
+     }
+    },
+    {
+     "fait": "On retourne la liste.",
+     "calcul": "PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY",
+     "pourquoi": "Avec un seul chemin, l'aller et le retour passent par les mêmes appareils, à l'envers. Sur Internet, ce n'est pas toujours vrai."
+    },
+    {
+     "fait": "On contrôle avec une règle simple : un routeur se trouve toujours entre un commutateur et le pont.",
+     "pourquoi": "Cela élimine les propositions où R-NY passe avant R-MQ, ou un commutateur au milieu de l'océan."
+    }
+   ],
+   "resultat": "PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY.",
+   "verifie": "on suit le trait du doigt sur le plan, sans lever le doigt : les six appareils viennent dans cet ordre.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-sans-route",
+   "correction": "5",
+   "titre": "Une ligne effacée, et le voyage s'arrête : ce que l'expérience prouve",
+   "cherche": "si la table de routage est vraiment nécessaire.",
+   "sait": [
+    "Essai 1 : avec la ligne « 192.168.30.0 via 10.0.0.2 », le message arrive.",
+    "Essai 2 : la ligne est effacée. Tout le reste est identique."
+   ],
+   "etapes": [
+    {
+     "fait": "On vérifie qu'<b>une seule</b> chose a changé entre les deux essais.",
+     "pourquoi": "C'est ce qui rend l'expérience juste. Si on change deux choses, on ne sait plus laquelle a agi."
+    },
+    {
+     "fait": "On compare les résultats : arrivé, puis détruit à R-MQ.",
+     "pourquoi": "Les câbles, les adresses et le serveur sont les mêmes. Il ne reste qu'une cause possible : la ligne."
+    },
+    {
+     "fait": "On conclut.",
+     "calcul": "sans la ligne → pas de voyage",
+     "pourquoi": "On a retiré la ligne et le voyage s'arrête. On la remet et il repart. Elle est donc nécessaire."
+    }
+   ],
+   "resultat": "sans route, deux réseaux ne communiquent pas, même parfaitement câblés.",
+   "verifie": "remets la ligne et rejoue l'essai 1 : le message arrive de nouveau."
+  }
+ ]
+}

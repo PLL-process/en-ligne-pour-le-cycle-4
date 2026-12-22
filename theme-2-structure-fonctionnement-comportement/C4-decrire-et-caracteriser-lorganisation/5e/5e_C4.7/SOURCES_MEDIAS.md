@@ -71,3 +71,15 @@ Prises du 20/12/2026, **écoutées et validées par Pascal le 20/12/2026** (`voi
 ### Révision de la narration (21/12/2026)
 
 Les mêmes captures ont été remontées avec une narration française, à l’aide du modèle Piper SIWIS déjà crédité ci-dessus. Les commandes anglaises restent écrites à l’écran ; leurs équivalents français sont parlés. Le nom du logiciel est prononcé avec des phonèmes explicités dans `_generation/film_gestes_pt/nouvelle_narration.py`. Transcription française synchronisée dans les trois lecteurs.
+
+## Recadrages pour les méthodes et les démonstrations (22/12/2026, règle n°394)
+
+Le **cadre jaune** visible sur les captures n'est pas dans le fichier : c'est la page qui le pose. Aucune capture n'est retouchée.
+
+| Fichier | Type | Usage | Licence |
+|---|---|---|---|
+| `Images/pt_onglets_appareil_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : la barre d'onglets d'un appareil (Physical, Config, Desktop…) ; recadrage d'une capture déjà faite sur le poste de Pascal, sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode « Donner une adresse IP » : l'onglet Desktop | interface © Cisco Systems, Inc. |
+| `Images/pt_boutons_realtime_simulation_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les boutons Realtime et Simulation, en bas à droite ; recadrage d'une capture déjà faite sur le poste de Pascal, sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode du mode Simulation | interface © Cisco Systems, Inc. |
+| `Images/pt_outils_enveloppe_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les deux enveloppes de la barre d'outils (PDU) ; recadrage d'une capture déjà faite sur le poste de Pascal, sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode du mode Simulation | interface © Cisco Systems, Inc. |
+| `Images/pt_ping_pc1_cable_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : le `ping 192.168.10.20` de `pt_ping_pc0_packet_tracer.png`, seul ; recadrage d'une capture déjà faite sur le poste de Pascal, sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | le ping par câble (méthode, démonstrations ; repris en 5e_C4.1) | interface © Cisco Systems, Inc. |
+| `Images/pt_ping_smartphone_wifi_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : le `ping 192.168.10.50` de `pt_ping_pc0_packet_tracer.png`, seul ; recadrage d'une capture déjà faite sur le poste de Pascal, sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | le ping par WiFi | interface © Cisco Systems, Inc. |

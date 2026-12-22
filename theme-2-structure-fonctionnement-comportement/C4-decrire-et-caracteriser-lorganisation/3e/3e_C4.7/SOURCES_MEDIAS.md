@@ -78,3 +78,12 @@ et les mots anglais sont écrits pour la voix comme ils se disent.
 Graphe : dessin original du lot, engendré par `_generation/mesure_latence/generer.py`. La mesure de l'élève part au
 clic seulement (règle n°305) ; les serveurs contactés voient l'adresse publique de son réseau, et la page le dit.
 
+## Captures partagées (22/12/2026, règle n°394)
+
+La méthode Packet Tracer de la page reprend, par lien, des captures de 4e_C4.7 et 5e_C4.7 (dossiers `Images/` de ces séquences, © Cisco Systems, Inc.). La légende dit que les adresses sont celles d'un autre réseau. Le cadre jaune est posé par la page, pas dans le fichier.
+
+| Fichier | Type | Usage | Licence |
+|---|---|---|---|
+| `../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : les onglets d'un appareil ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
+| `../../4e/4e_C4.7/Images/pt_ip_configuration_capteur_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : la fenêtre IP Configuration d'un capteur ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |
+| `../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2 : un ping réussi vers 192.168.20.50 ; sans retouche ; sans arrière-plan : fenêtre de réglage du logiciel, pas le réseau dessiné (n°389, point 2) | méthode guidée de la page | interface © Cisco Systems, Inc. |

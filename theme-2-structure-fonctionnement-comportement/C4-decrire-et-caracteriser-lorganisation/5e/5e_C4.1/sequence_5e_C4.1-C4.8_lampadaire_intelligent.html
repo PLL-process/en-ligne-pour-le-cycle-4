@@ -4508,6 +4508,45 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -6035,13 +6074,19 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
   <div class="qcm-option"><input type="radio" name="e10_6" id="e10_6__4" value="Reply from 192.168.1.11 : ton propre PC se répond" data-pourquoi="192.168.1.11, c&#x27;est l&#x27;adresse de ton propre PC : la réponse vient de l&#x27;appareil que tu as appelé."><label for="e10_6__4">Reply from 192.168.1.11 : ton propre PC se répond</label></div>
 </fieldset>
       <details class="pt-pas-a-pas"><summary>🖥 Avec Packet Tracer — la question 6, pas à pas</summary>
-        <ol>
-          <li>Ouvre <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 le fichier du réseau</a> dans Packet Tracer.</li>
-          <li>Clique sur <b>PC-TECHNO-01</b>, onglet <b>Desktop</b>, puis <b>IP Configuration</b> : lis son adresse (IPv4 Address).</li>
-          <li>Ferme cette fenêtre. Ouvre <b>Command Prompt</b> (l'invite de commande).</li>
-          <li>Tape <code>ping 192.168.1.20</code>, puis appuie sur Entrée. Attends les quatre lignes de réponse.</li>
-          <li>Compare avec ta prédiction, puis coche ce que tu as vu.</li>
-        </ol>
+<!-- demonstration-394 « methode-ping-imprimante » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-ping-imprimante" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Demander à l&#x27;imprimante si elle répond">
+<p class="methode-titre">🖱 Demander à l'imprimante si elle répond</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p>Ouvre <a href="5e_reseau_local_college_lampadaire.pkt" download>📦 le fichier du réseau</a> dans Packet Tracer. Clique sur <b>PC-TECHNO-01</b>, puis sur l'onglet <b>Desktop</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> des icônes, comme sur le bureau d'un ordinateur.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png" width="1080" height="78" loading="lazy" alt="Les onglets en haut de la fenêtre d&#x27;un appareil. Un cadre jaune entoure Desktop."><span class="dm-vise" aria-hidden="true" style="left:34%;top:12%;width:16.5%;height:66%"></span></a><figcaption>L'onglet Desktop.</figcaption></figure></li>
+<li><div><p>Clique sur <b>IP Configuration</b>. Lis la ligne <b>IPv4 Address</b>, sans rien changer. Ferme cette fenêtre.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> l'adresse de ce PC. Elle commence par 192.168.1.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> C'est l'adresse de celui qui appelle. Elle est aussi écrite sous le PC, sur le plan.</p></div></li>
+<li class="avec-image"><div><p>Clique sur <b>Command Prompt</b>. Tape <code>ping 192.168.1.20</code>, avec un espace après ping, puis <b>Entrée</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> quatre lignes «&nbsp;Reply from 192.168.1.20&nbsp;».</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Reply from&nbsp;» veut dire «&nbsp;réponse de&nbsp;». Le message est arrivé, et la réponse est revenue.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7543/3780"><img src="../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png" width="898" height="378" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from."><span class="dm-vise" aria-hidden="true" style="left:0.36%;top:31.5%;width:94.05%;height:29.5%"></span></a><figcaption>Un ping réussi, dans un autre réseau. Toi, lis 192.168.1.20.</figcaption></figure></li>
+<li><div><p>Compare avec ta prédiction, puis coche ce que tu as <b>vu</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> la réponse porte l'adresse de l'imprimante, pas son nom.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Le réseau ne lit pas les noms&nbsp;: il livre à l'adresse.</p></div></li>
+</ol>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>«&nbsp;Request timed out&nbsp;» une fois, puis des réponses</b>&nbsp;: normal au premier essai.</li><li><b>«&nbsp;Request timed out&nbsp;» quatre fois</b>&nbsp;: relis l'adresse que tu as tapée.</li></ul></div>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe&nbsp;: les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-ping-imprimante » : fin -->
         <p>Sans Packet Tracer : fais le défi Filius du Bonus (mêmes adresses, même commande <code>ping</code>).</p>
       </details>
       <button class="btn small" data-check="10" style="margin-top:8px">✔ Vérifier mes réponses</button>

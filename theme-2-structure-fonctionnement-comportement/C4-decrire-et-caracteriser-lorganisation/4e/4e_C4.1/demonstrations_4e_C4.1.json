@@ -1,0 +1,90 @@
+{
+ "page": "sequence_4e_C4.1-C4.9_jardin_connecte.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "methodes": [
+  {
+   "id": "methode-ipconfig-ping",
+   "logiciel": "Packet Tracer",
+   "titre": "Lire sa fiche réseau, puis faire deux pings",
+   "place": {
+    "apres": "<summary>🖥 Version 🅰 — les questions 5 et 6 dans Packet Tracer, pas à pas</summary>"
+   },
+   "etapes": [
+    {
+     "fais": "Ouvre <a href=\"4e_jardin_TECHNO-C4.pkt\" download>📦 le fichier du réseau du jardin</a> dans Packet Tracer. Clique sur <b>Tablette-Classe</b>, puis sur l'onglet <b>Desktop</b>.",
+     "vois": "des icônes, comme sur le bureau d'un ordinateur.",
+     "image": {
+      "src": "../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png",
+      "alt": "Les onglets en haut de la fenêtre d'un appareil. Un cadre jaune entoure Desktop.",
+      "legende": "L'onglet Desktop.",
+      "vise": [
+       34,
+       12,
+       16.5,
+       66
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>Command Prompt</b> (l'invite de commande). Tape <code>ipconfig</code>, puis <b>Entrée</b>.",
+     "vois": "trois lignes utiles : IPv4 Address, Subnet Mask, Default Gateway.",
+     "pourquoi": "« ipconfig » demande à l'appareil sa fiche : son adresse, son masque, sa passerelle. Le dernier nombre peut être différent de .23 : la box distribue les adresses (DHCP)."
+    },
+    {
+     "fais": "Tape <code>ping 192.168.1.50</code>, puis <b>Entrée</b>. Attends les quatre lignes.",
+     "vois": "« Reply from 192.168.1.50 », quatre fois.",
+     "pourquoi": "C'est comme crier « Tu es là ? » à la carte du jardin. Elle répond.",
+     "image": {
+      "src": "../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from.",
+      "legende": "Un ping réussi, dans un autre réseau. Toi, lis 192.168.1.50.",
+      "vise": [
+       0.5,
+       40,
+       77,
+       25
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Tape <code>ping 192.168.1.77</code>, puis <b>Entrée</b>.",
+     "vois": "« Request timed out », quatre fois.",
+     "pourquoi": "Cela veut dire délai dépassé. Aucun appareil n'a le numéro 77 : personne ne peut répondre.",
+     "image": {
+      "src": "../../4e/4e_C4.7/Images/pt_panne_mauvaise_rue_packet_tracer.png",
+      "alt": "Un terminal après un ping sans réponse. Un cadre jaune entoure les quatre lignes Request timed out.",
+      "legende": "Un ping sans réponse, dans un autre réseau.",
+      "vise": [
+       0.5,
+       79.5,
+       28,
+       10
+      ],
+      "zoom": [
+       0,
+       66,
+       90,
+       34
+      ]
+     }
+    },
+    {
+     "fais": "Compare avec tes deux prédictions, puis coche ce que tu as <b>vu</b>.",
+     "vois": "tes prédictions confirmées, ou pas.",
+     "pourquoi": "Une prédiction fausse n'est pas une faute : c'est l'essai qui tranche."
+    }
+   ],
+   "bloque": [
+    "<b>« Invalid Command »</b> : il manque l'espace après ping, ou le mot est mal écrit.",
+    "<b>Le premier ping échoue une ou deux fois</b> : relance-le une deuxième fois avant de conclure."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
+  }
+ ]
+}

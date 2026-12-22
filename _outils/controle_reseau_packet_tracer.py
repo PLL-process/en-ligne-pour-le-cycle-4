@@ -72,6 +72,7 @@ GARDES = {
     "reseau_rj45_cable.svg": "objet : la prise RJ45 et son câble, dessinés de près",
     "reseau_switch_ports.svg": "objet : la face avant d'un commutateur, dessinée de près",
     "conception_deux_reseaux_recette.svg": "conception au cahier (n°22) : le schéma que l'élève dessine lui-même",
+    "doc_deux_reseaux_capteurs.svg": "document : deux fiches chiffrées (2024, 2026) à comparer, aucun réseau dessiné",
     "reseau_routeur_lan_internet.svg": "concept : la frontière réseau local / Internet d'une maison, pas un réseau de la classe",
     "reseau_local_schema.svg": "concept : la convention trait plein / pointillés sur un réseau domestique générique (QCM XXL)",
 }
