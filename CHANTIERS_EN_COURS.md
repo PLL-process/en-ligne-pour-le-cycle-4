@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 20 h 20) | Barrière 5e : dernière place et ordre exact | `dot/theme-3/barriere-derniere-place` | 5e C9.1–C9.3 seule, banc local et journal ; moteur commun inchangé. | en cours |
 | Sentinelle du Continuum (21/12 17 h 57) | Programmer l’alerte : refuser les messages multiples | `dot/theme-2/alerte-un-message-par-mesure` | 3e C6.1–C6.3, contrat du banc local, fiche, test dédié et journal. Ni moteur BancPython commun, ni C9, ni station réelle. | fini (#1454 fusionnée ; moteur commun, C9 et DNB inchangés) |
 | Sentinelle du Continuum (21/12 17 h 45) | Auto-test 3e : message préparé ≠ reçu | `dot/theme-2/auto-test-reception-radio` | 3e C6.2 auto-test seulement, ses supports et journal ; entraînement DNB et autres pages inchangés. | fini (#1453 fusionnée ; DNB et autres séquences inchangés) |
 | Sentinelle du Continuum (21/12 17 h 38) | Programme d’arrosage : bornes 8 h et 17 h | `dot/theme-2/jardin-frontieres-horaires` | 4e C6.1–C6.3, config locale du banc, énoncés, QCM et fiche ; journal. Aucune modification du moteur partagé ni du C9. | fini (#1452 fusionnée, moteur partagé et C9 inchangés) |
