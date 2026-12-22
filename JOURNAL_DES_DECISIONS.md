@@ -47375,3 +47375,9 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 - SolarLab lampadaire 5e : comparer chacun des huit paramètres, distinguer aucun, un ou plusieurs changements ; un manque non nul inférieur à l'arrondi doit être signalé. Dans le laboratoire de pollution lumineuse, critère numérique de démonstration distinct d’un éclairement mesuré en lux et de la sécurité réelle.
 - Jardin C4.1 : les plages de validité de l’atelier sont des domaines de travail, non des limites physiques. Donnée hors plage = à vérifier, pas impossible par principe.
 - 100 assertions JavaScript énergie et 222 SolarLab avec faux DOM, complétées par 20 cas navigateur Chromium 390/1280, dont sauvegarde ciblée, plus vérification documentaire. Captures comparatives même scénario LED 24 → 36 W. Aucun essai physique, modification de barème, voix ou outil commun.
+
+## 2026-12-22 (6 h 39) — Audit V3 thème 2, lot 4 : distinguer scénarios et normes scientifiques (Sentinelle du Continuum)
+
+- Station 3e C4.3–C4.6 : 118 km/h est le seuil du scénario de la maquette, pas le seuil d'une vigilance officielle. La classification cyclonique NOAA/NHC porte sur le vent soutenu ; une rafale isolée ne classe pas le cyclone. Séquence, QCM et les deux synthèses alignés. https://www.nhc.noaa.gov/aboutsshws.php et https://meteofrance.com/vigilance-et-securite/la-prevision-du-risque-cyclonique-en-outre-mer.
+- Internet Sainte-Luce C4.7–C4.8, synthèses élève/professeur : jeu de 3 000 000 octets / 1 500 octets utiles = 2 000 morceaux, hors en-têtes ; le protocole de transport (ex. TCP, RFC 9293 https://www.rfc-editor.org/rfc/rfc9293.html) assure selon son fonctionnement remise en ordre et retransmission, pas une numérotation universelle IP. Les réponses et le barème de l'exercice simplifié restent inchangés.
+- Contrôles documentaires et chargements Chromium réseau externe bloqué (390/1280). Les mesures physiques et exécution Packet Tracer ne sont pas revendiquées.
