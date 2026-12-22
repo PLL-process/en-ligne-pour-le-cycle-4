@@ -1,0 +1,637 @@
+{
+ "page": "sequence_4e_C4.7-C4.9_sos_serre_packet_tracer.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Toutes les valeurs viennent des captures du 11/12/2026.",
+ "methodes": [
+  {
+   "id": "methode-poser-cabler",
+   "logiciel": "Packet Tracer",
+   "titre": "Poser un appareil et le câbler : la méthode, avec le commutateur et PC-Prof",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\"><img class=\"capture-pt\" src=\"Images/pt_palette_switches_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "En bas à gauche, clique sur la première icône du haut : <b>Network Devices</b> (les appareils du réseau). Puis, dessous, sur <b>Switches</b> (les commutateurs).",
+     "vois": "à droite, la liste des modèles de commutateurs.",
+     "pourquoi": "La palette est rangée comme un magasin : d'abord le rayon, ensuite la famille, enfin le modèle.",
+     "image": {
+      "src": "Images/pt_palette_switches_packet_tracer.png",
+      "alt": "La palette de Packet Tracer. Deux cadres jaunes : la catégorie Network Devices, en haut à gauche, et la famille Switches, dessous.",
+      "legende": "① Le rayon, puis la famille.",
+      "vise": [
+       [
+        1,
+        9,
+        7,
+        32
+       ],
+       [
+        8,
+        59,
+        6.8,
+        33
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur le modèle <b>2960</b>, puis clique au milieu du plan.",
+     "vois": "le commutateur apparaît. Il s'appelle Switch0.",
+     "image": {
+      "src": "Images/pt_palette_switches_packet_tracer.png",
+      "alt": "La palette de Packet Tracer. Un cadre jaune entoure le modèle 2960, premier de la liste.",
+      "legende": "② Le modèle 2960.",
+      "vise": [
+       43.3,
+       4.5,
+       7.8,
+       38
+      ]
+     }
+    },
+    {
+     "fais": "Prends un <b>PC</b> dans <b>End Devices</b> (l'icône des ordinateurs), et pose-le de la même façon.",
+     "vois": "un ordinateur, nommé PC0.",
+     "pourquoi": "« End device » veut dire appareil de bout de ligne : un terminal."
+    },
+    {
+     "fais": "Clique sur l'<b>éclair</b> (Connections), puis sur le <b>trait noir plein</b> : Copper Straight-Through.",
+     "vois": "le nom du câble s'écrit sous la liste.",
+     "pourquoi": "Ce câble droit relie deux appareils <b>différents</b> : un ordinateur et un commutateur. Le trait en tirets est le câble croisé, pour deux appareils du même genre.",
+     "image": {
+      "src": "Images/pt_palette_cable_droit_packet_tracer.png",
+      "alt": "La palette des câbles. Trois cadres jaunes : l'éclair de la catégorie Connections, le trait noir plein, et son nom en bas, Copper Straight-Through.",
+      "legende": "④ L'éclair, le trait plein, et le nom à vérifier.",
+      "vise": [
+       [
+        24.5,
+        8,
+        7.6,
+        34
+       ],
+       [
+        66.5,
+        5,
+        8.6,
+        38
+       ],
+       [
+        48,
+        84,
+        46.5,
+        14
+       ]
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur le <b>PC</b>. Un petit menu s'ouvre : choisis <b>FastEthernet0</b>. Clique ensuite sur le <b>commutateur</b> et choisis <b>FastEthernet0/1</b>.",
+     "vois": "un trait relie les deux appareils, avec un triangle à chaque bout.",
+     "pourquoi": "FastEthernet0 est la prise réseau du PC, comme la prise au dos d'un vrai ordinateur. Sur le commutateur, une prise ne reçoit qu'un seul câble."
+    },
+    {
+     "fais": "Attends environ 30 secondes sans rien toucher.",
+     "vois": "les triangles passent de l'orange au vert.",
+     "pourquoi": "Le commutateur vérifie sa prise avant de s'en servir. L'orange n'est pas une panne."
+    }
+   ],
+   "bloque": [
+    "<b>Je me suis trompé de câble</b> : appuie sur la touche Échap, puis reprends l'éclair.",
+    "<b>Un triangle reste rouge</b> : la prise est éteinte, ou le câble n'est pas le bon."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-adresse-fixe",
+   "logiciel": "Packet Tracer",
+   "titre": "Donner une adresse fixe au capteur : la méthode, case par case",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\"><img class=\"capture-pt\" src=\"Images/pt_ip_configuration_capteur_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Clique sur <b>Capteur-Serre</b>, puis sur l'onglet <b>Desktop</b>, puis sur l'icône <b>IP Configuration</b>.",
+     "vois": "une fenêtre avec un bandeau bleu « IP Configuration ».",
+     "pourquoi": "Chaque appareil a sa propre fenêtre : on en règle un à la fois."
+    },
+    {
+     "fais": "Coche <b>Static</b> (fixe).",
+     "vois": "le point bleu est devant Static.",
+     "pourquoi": "Avec <b>DHCP</b>, une machine distribue des adresses qui peuvent changer. Le serveur doit retrouver le capteur tous les jours au même endroit.",
+     "image": {
+      "src": "Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration du capteur. Un cadre jaune entoure Static, coché.",
+      "legende": "② Static : l'adresse ne changera pas.",
+      "vise": [
+       64.3,
+       43,
+       9.5,
+       11
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Dans <b>IPv4 Address</b>, tape <b>192.168.20.50</b>.",
+     "vois": "l'adresse complète, avec trois points.",
+     "pourquoi": "192.168.20 est la rue de la serre. 50 est le numéro du capteur dans le plan.",
+     "image": {
+      "src": "Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration du capteur. Un cadre jaune entoure IPv4 Address : 192.168.20.50.",
+      "legende": "③ La rue, puis le numéro.",
+      "vise": [
+       64.5,
+       56.5,
+       19.5,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Clique dans <b>Subnet Mask</b>. Vérifie : <b>255.255.255.0</b>.",
+     "vois": "la case se remplit souvent toute seule.",
+     "pourquoi": "Chaque 255 dit « ce nombre fait partie de la rue ». Le 0 dit « ce nombre est le numéro de maison ».",
+     "image": {
+      "src": "Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration du capteur. Un cadre jaune entoure Subnet Mask : 255.255.255.0.",
+      "legende": "④ Le masque.",
+      "vise": [
+       64.5,
+       71.7,
+       19.5,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Dans <b>Default Gateway</b>, tape <b>192.168.20.1</b>.",
+     "vois": "la dernière ligne de ta fenêtre est comme celle de l'image.",
+     "pourquoi": "C'est la passerelle : la porte de sortie de la rue. Attention, c'est l'adresse de la <b>porte</b>, pas celle du capteur.",
+     "image": {
+      "src": "Images/pt_ip_configuration_capteur_packet_tracer.png",
+      "alt": "La fenêtre IP Configuration du capteur. Un cadre jaune entoure Default Gateway : 192.168.20.1.",
+      "legende": "⑤ La porte de sortie.",
+      "vise": [
+       64.5,
+       86.8,
+       19.5,
+       12.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Ferme avec la croix, puis <b>Ctrl+S</b>. Recommence pour PC-Prof (.10), Imprimante (.30) et Serveur-Serre (.100).",
+     "vois": "si tu rouvres un appareil, son adresse est toujours là.",
+     "pourquoi": "Il n'y a pas de bouton « Valider » : le logiciel garde ce que tu tapes."
+    }
+   ],
+   "bloque": [
+    "<b>L'adresse disparaît</b> : DHCP est resté coché.",
+    "<b>« Invalid IP address »</b> : une virgule, un espace, ou un nombre plus grand que 255.",
+    "<b>Le ping échoue ensuite</b> : relis le <b>troisième</b> nombre. 21 au lieu de 20, et l'appareil a changé de rue."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-ping-serre",
+   "logiciel": "Packet Tracer",
+   "titre": "Prouver que le capteur répond : le ping",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\"><img class=\"capture-pt\" src=\"Images/pt_ping_capteur_50_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Clique sur <b>PC-Prof</b> → <b>Desktop</b> → <b>Command Prompt</b>.",
+     "vois": "une fenêtre noire avec <code>C:\\&gt;</code>.",
+     "pourquoi": "C'est le terminal : on y écrit des ordres."
+    },
+    {
+     "fais": "Tape <code>ping 192.168.20.50</code>, avec un espace après ping, puis <b>Entrée</b>.",
+     "vois": "« Pinging 192.168.20.50… », puis quatre lignes.",
+     "pourquoi": "Le PC envoie quatre petits messages « Tu es là ? » à cette adresse et attend les réponses.",
+     "image": {
+      "src": "Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Le terminal de PC-Prof. Un cadre jaune entoure la commande ping 192.168.20.50.",
+      "legende": "L'ordre à taper.",
+      "vise": [
+       0.5,
+       11.5,
+       34,
+       7.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Lis la ligne du bilan : <b>Sent</b> (envoyés), <b>Received</b> (reçus), <b>Lost</b> (perdus).",
+     "vois": "Sent = 4, Received = 4, Lost = 0 (0% loss).",
+     "pourquoi": "C'est elle qui donne le résultat. Quatre envoyés, quatre revenus : rien ne s'est perdu.",
+     "image": {
+      "src": "Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Le terminal de PC-Prof. Un cadre jaune entoure la ligne Packets: Sent = 4, Received = 4, Lost = 0 (0% loss).",
+      "legende": "La ligne à recopier sur ta fiche.",
+      "vise": [
+       6.5,
+       79.2,
+       77,
+       7.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    }
+   ],
+   "bloque": [
+    "<b>Une ou deux lignes « Request timed out », puis des réponses</b> : normal au premier essai. Relance le même ping.",
+    "<b>Quatre fois « Request timed out », deux fois de suite</b> : là, il y a une panne. Relis les adresses des deux appareils."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "methode-rallumer-port",
+   "logiciel": "Packet Tracer",
+   "titre": "Triangle rouge : rallumer une prise",
+   "place": {
+    "avant": "  <figure class=\"capture-pt-figure\">\n    <img class=\"capture-pt ligne\" src=\"Images/pt_boutons_realtime_simulation_packet_tracer.png\""
+   },
+   "etapes": [
+    {
+     "fais": "Repère les triangles rouges, et l'appareil au bout de ce trait.",
+     "vois": "seule la liaison de l'imprimante est rouge.",
+     "pourquoi": "Rouge veut dire : rien ne passe dans ce câble. On cherche donc de ce côté-là, pas ailleurs.",
+     "image": {
+      "src": "Images/pt_panne_liaison_imprimante_packet_tracer.png",
+      "alt": "Le réseau de la serre. Un cadre jaune entoure la liaison de l'imprimante, la seule à porter des triangles rouges.",
+      "legende": "Le seul trait à triangles rouges.",
+      "vise": [
+       11,
+       22,
+       36,
+       26
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur l'<b>Imprimante</b> → onglet <b>Config</b> → <b>FastEthernet0</b>, à gauche.",
+     "vois": "une ligne <b>Port Status</b>, avec une case <b>On</b>, tout à droite.",
+     "pourquoi": "« Port » veut dire prise. Port Status dit si la prise est allumée."
+    },
+    {
+     "fais": "Coche <b>On</b>, puis attends.",
+     "vois": "les triangles deviennent orange, puis verts."
+    },
+    {
+     "fais": "Refais le ping vers l'imprimante : <code>ping 192.168.20.30</code>.",
+     "vois": "« Reply from 192.168.20.30 ».",
+     "pourquoi": "Le vert dit que le câble marche. Seul le ping prouve que l'imprimante répond."
+    }
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-masque",
+   "correction": "1",
+   "titre": "Lire le masque 255.255.255.0, colonne par colonne",
+   "cherche": "où finit la rue et où commence le numéro de maison, dans 192.168.20.50.",
+   "sait": [
+    "L'adresse a quatre nombres. Le masque aussi.",
+    "255 veut dire « rue ». 0 veut dire « maison »."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit le masque sous l'adresse, un nombre sous l'autre.",
+     "calcul": "192 · 168 · 20 · 50<br>255 · 255 · 255 · 0",
+     "pourquoi": "Chaque nombre du masque commente celui qui est juste au-dessus."
+    },
+    {
+     "fait": "Les trois premières colonnes ont un 255 : on garde <b>192.168.20</b>.",
+     "pourquoi": "255 = rue. Cette partie est la même pour tous les appareils de la serre."
+    },
+    {
+     "fait": "La dernière colonne a un 0 : il reste <b>50</b>.",
+     "pourquoi": "0 = maison. C'est la partie qui change d'un appareil à l'autre."
+    }
+   ],
+   "resultat": "rue = 192.168.20 ; numéro = 50.",
+   "verifie": "on fait pareil avec le serveur, 192.168.20.100. On trouve la même rue et un autre numéro : ils peuvent se parler."
+  },
+  {
+   "id": "demo-deux-rues",
+   "correction": "1",
+   "titre": "Serre et jardin : peuvent-ils se parler directement ?",
+   "cherche": "si un appareil de la serre (192.168.20.50) joint un appareil du jardin (192.168.1.50).",
+   "sait": [
+    "Le masque est 255.255.255.0 des deux côtés : la rue, ce sont les trois premiers nombres.",
+    "Un commutateur ne livre que dans sa rue."
+   ],
+   "etapes": [
+    {
+     "fait": "On écrit les deux rues.",
+     "calcul": "serre : 192.168.20<br>jardin : 192.168.1",
+     "pourquoi": "On compare les rues avant tout le reste. Les numéros de maison ne servent qu'une fois dans la bonne rue."
+    },
+    {
+     "fait": "On compare nombre par nombre : 192 = 192, 168 = 168, mais <b>20 ≠ 1</b>.",
+     "pourquoi": "Un seul nombre différent suffit : ce n'est plus la même rue. « Ça commence pareil » ne compte pas."
+    },
+    {
+     "fait": "On cherche une porte de sortie : la passerelle est prévue au plan, mais aucun appareil n'est installé.",
+     "pourquoi": "Pour passer d'une rue à l'autre, il faut un routeur. Il arrive en 3e."
+    }
+   ],
+   "resultat": "non : deux rues différentes, deux réseaux voisins.",
+   "verifie": "dans la clinique de l'activité 4, un capteur mis dans une autre rue ne répond plus au ping."
+  },
+  {
+   "id": "demo-vert-pas-adresse",
+   "correction": "2",
+   "titre": "Tout est vert : pourquoi personne ne répond encore",
+   "cherche": "si les appareils peuvent communiquer à la fin de l'activité 2.",
+   "sait": [
+    "Les quatre liaisons sont vertes.",
+    "Aucun appareil n'a encore d'adresse."
+   ],
+   "etapes": [
+    {
+     "fait": "On se demande ce que le vert prouve : le câble est branché et les deux prises sont allumées.",
+     "pourquoi": "C'est comme une route bien construite entre deux maisons."
+    },
+    {
+     "fait": "On se demande ce qu'il faut de plus pour livrer un message : une adresse d'arrivée.",
+     "pourquoi": "La route est là, mais aucune maison n'a de numéro. Le facteur ne sait pas où s'arrêter."
+    }
+   ],
+   "resultat": "non, pas encore. Il faut un câble <b>et</b> une adresse.",
+   "verifie": "tape <code>ping 192.168.20.50</code> avant l'activité 3 : aucune réponse, alors que tout est vert."
+  },
+  {
+   "id": "demo-bilan-ping",
+   "correction": "3",
+   "titre": "Lire le bilan d'un ping et refaire ses calculs",
+   "cherche": "la part de messages perdus et le temps moyen, pour le capteur.",
+   "sait": [
+    "Quatre messages envoyés, quatre reçus.",
+    "Les temps : moins de 1 ms, 17 ms, moins de 1 ms, moins de 1 ms."
+   ],
+   "etapes": [
+    {
+     "fait": "On compte les perdus.",
+     "calcul": "4 envoyés − 4 reçus = 0 perdu",
+     "pourquoi": "Un message perdu est parti, mais sa réponse n'est jamais revenue.",
+     "image": {
+      "src": "Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Le terminal de PC-Prof. Un cadre jaune entoure la ligne Packets: Sent = 4, Received = 4, Lost = 0 (0% loss).",
+      "legende": "Sent, Received, Lost.",
+      "vise": [
+       6.5,
+       79.2,
+       77,
+       7.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fait": "On calcule la part perdue.",
+     "calcul": "0 ÷ 4 = 0, soit 0 %",
+     "pourquoi": "« % loss » veut dire pourcentage de pertes. Deux perdus sur quatre auraient donné 50 %."
+    },
+    {
+     "fait": "On calcule le temps moyen. « &lt;1ms » compte pour 0.",
+     "calcul": "(0 + 17 + 0 + 0) ÷ 4 = 17 ÷ 4 = 4,25",
+     "pourquoi": "La moyenne résume quatre temps en un seul. Le logiciel garde le nombre entier : il affiche 4 ms.",
+     "image": {
+      "src": "Images/pt_ping_capteur_50_packet_tracer.png",
+      "alt": "Le terminal de PC-Prof. Un cadre jaune entoure Average = 4ms.",
+      "legende": "Average = la moyenne : 4 ms.",
+      "vise": [
+       51.5,
+       93,
+       20.5,
+       6.8
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fait": "On juge ce 17 ms, plus long que les autres.",
+     "pourquoi": "17 millièmes de seconde, l'œil ne les voit pas. Sur un réseau, les temps varient toujours un peu : ce n'est pas une panne. Une panne, c'est une réponse qui <b>manque</b>."
+    }
+   ],
+   "resultat": "0 % de perte, 4 ms en moyenne : la liaison avec le capteur est bonne.",
+   "verifie": "relance le ping. Les temps changent un peu, mais les pertes doivent rester à 0.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-fixe-ou-dhcp",
+   "correction": "3",
+   "titre": "Adresse fixe ou automatique ? On décide avec une question",
+   "cherche": "pour le capteur, le serveur et un téléphone de passage : Static ou DHCP ?",
+   "sait": [
+    "Static : l'adresse reste la même.",
+    "DHCP : une machine prête une adresse, qui peut changer."
+   ],
+   "etapes": [
+    {
+     "fait": "On pose toujours la même question : « Est-ce que quelqu'un doit <b>venir chercher</b> cet appareil ? »",
+     "pourquoi": "Si on vient le chercher, il ne doit pas déménager. S'il ne fait que demander, peu importe son numéro."
+    },
+    {
+     "fait": "Le capteur : <b>oui</b>. Le serveur vient y lire l'humidité. → Static.",
+     "pourquoi": "Si le capteur changeait d'adresse la nuit, le serveur frapperait à une porte vide au matin."
+    },
+    {
+     "fait": "Le téléphone : <b>non</b>. C'est lui qui appelle les autres. → DHCP.",
+     "pourquoi": "Il arrive et il repart. Lui réserver un numéro pour toujours en gaspillerait un."
+    }
+   ],
+   "resultat": "capteur, serveur et imprimante : adresse fixe. Appareils de passage : DHCP.",
+   "verifie": "pense à ta maison. Le téléphone qui change d'adresse ne gêne personne. L'imprimante, si."
+  },
+  {
+   "id": "demo-diagnostic",
+   "correction": "4",
+   "titre": "Trouver la panne par élimination",
+   "cherche": "pourquoi le capteur ne répond plus.",
+   "sait": [
+    "Trois pings lancés depuis PC-Prof : serveur, imprimante, capteur.",
+    "Le bilan du troisième : 4 envoyés, 0 reçu."
+   ],
+   "etapes": [
+    {
+     "fait": "On mesure la panne.",
+     "calcul": "4 − 0 = 4 perdus ; 4 ÷ 4 = 100 % de perte",
+     "pourquoi": "On décrit d'abord ce qu'on voit, avec des nombres. On n'accuse rien encore.",
+     "image": {
+      "src": "Images/pt_panne_mauvaise_rue_packet_tracer.png",
+      "alt": "Le terminal de PC-Prof. Un cadre jaune entoure le troisième ping : quatre Request timed out et 100 % de perte.",
+      "legende": "Le troisième ping : aucune réponse.",
+      "vise": [
+       0.5,
+       69,
+       86,
+       30.5
+      ],
+      "zoom": [
+       0,
+       66,
+       90,
+       34
+      ]
+     }
+    },
+    {
+     "fait": "Le serveur et l'imprimante répondent. On <b>élimine</b> PC-Prof et le commutateur.",
+     "pourquoi": "Ces deux appareils servent aux trois pings. S'ils étaient en panne, les trois échoueraient."
+    },
+    {
+     "fait": "Il reste le capteur : son câble ou son adresse. Son triangle est vert : on <b>élimine</b> le câble.",
+     "pourquoi": "Un câble coupé donne un triangle rouge."
+    },
+    {
+     "fait": "Il reste l'adresse. On ouvre IP Configuration et on lit : 192.168.<b>21</b>.50.",
+     "calcul": "21 ≠ 20 : ce n'est pas la rue de la serre",
+     "pourquoi": "Lire ne casse rien et prend dix secondes. On teste toujours le plus simple d'abord."
+    },
+    {
+     "fait": "On remet 192.168.20.50, puis on refait le ping.",
+     "pourquoi": "Tant que le ping n'est pas revenu, on <b>croit</b> avoir réparé. Après, on le <b>sait</b>."
+    }
+   ],
+   "resultat": "le capteur était dans la mauvaise rue : 21 au lieu de 20.",
+   "verifie": "« Reply from 192.168.20.50 », quatre fois, 0 % de perte.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-deux-familles",
+   "correction": "5",
+   "titre": "Câble ou adresse ? Un coup d'œil suffit pour trancher",
+   "cherche": "la famille de la panne de l'imprimante.",
+   "sait": [
+    "L'adresse de l'imprimante est celle du plan : 192.168.20.30.",
+    "Ses triangles sont rouges. Les autres sont verts."
+   ],
+   "etapes": [
+    {
+     "fait": "On regarde la couleur <b>avant</b> d'ouvrir une fenêtre.",
+     "pourquoi": "La couleur ne parle que du câble et des prises. Elle ne sait rien des adresses. Elle sépare donc les deux familles.",
+     "image": {
+      "src": "Images/pt_panne_liaison_imprimante_packet_tracer.png",
+      "alt": "Le réseau de la serre. Un cadre jaune entoure la liaison de l'imprimante, la seule à porter des triangles rouges.",
+      "legende": "Rouge : c'est la liaison.",
+      "vise": [
+       11,
+       22,
+       36,
+       26
+      ]
+     }
+    },
+    {
+     "fait": "Rouge → la <b>liaison</b> est coupée. On va dans Config → FastEthernet0.",
+     "pourquoi": "C'est là que se règle la prise. Changer l'adresse ne servirait à rien : aucun message ne passe."
+    },
+    {
+     "fait": "Vert, mais pas de réponse → l'<b>adresse</b> est fausse. On va dans Desktop → IP Configuration.",
+     "pourquoi": "C'était le cas de la « mauvaise rue », à l'activité 4."
+    }
+   ],
+   "resultat": "panne de liaison : la prise de l'imprimante était éteinte.",
+   "verifie": "on coche On, le vert revient, et <code>ping 192.168.20.30</code> répond.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  },
+  {
+   "id": "demo-successful",
+   "correction": "5",
+   "titre": "« Successful » : ce que ce mot prouve, et ce qu'il ne prouve pas",
+   "cherche": "ce qu'on peut affirmer quand la simulation affiche Successful.",
+   "sait": [
+    "L'enveloppe part de PC-Prof vers Serveur-Serre."
+   ],
+   "etapes": [
+    {
+     "fait": "On lit la liste des événements de haut en bas.",
+     "calcul": "PC-Prof → Switch0 → Serveur-Serre → Switch0 → PC-Prof",
+     "pourquoi": "Chaque ligne dit d'où vient l'enveloppe et où elle est. On suit donc l'aller, puis le retour.",
+     "image": {
+      "src": "Images/pt_event_list_serre_packet_tracer.png",
+      "alt": "La liste d'événements. Un cadre jaune entoure les colonnes Last Device (l'appareil précédent) et At Device (l'appareil actuel).",
+      "legende": "Last Device : d'où elle vient. At Device : où elle est.",
+      "vise": [
+       38,
+       12,
+       57,
+       87
+      ]
+     }
+    },
+    {
+     "fait": "La dernière ligne ramène l'enveloppe chez PC-Prof : le verdict est <b>Successful</b> (réussi).",
+     "pourquoi": "Le mot apparaît seulement si la réponse est revenue.",
+     "image": {
+      "src": "Images/pt_pdu_successful_packet_tracer.png",
+      "alt": "La ligne du scénario de test. Un cadre jaune entoure Successful.",
+      "legende": "Le verdict.",
+      "vise": [
+       8,
+       40,
+       19,
+       55
+      ]
+     }
+    },
+    {
+     "fait": "On note la limite : ce test ne parle que de PC-Prof et du serveur.",
+     "pourquoi": "L'imprimante et le capteur n'ont rien reçu. Pour eux, il faut un autre test."
+    }
+   ],
+   "resultat": "l'aller-retour entre PC-Prof et le serveur marche dans cette simulation.",
+   "verifie": "lance une deuxième enveloppe, vers le capteur : tu obtiens un deuxième verdict, pour lui.",
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva. Le cadre jaune est ajouté par la page."
+  }
+ ]
+}
