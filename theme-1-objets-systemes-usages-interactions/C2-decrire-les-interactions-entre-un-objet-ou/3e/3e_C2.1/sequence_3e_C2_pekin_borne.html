@@ -3032,7 +3032,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     le dire et prévenir, pas attendre le prochain client.</p></details>
 
   <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 3 réponses justes sur 4, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
-  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+  <details id="pekin-banc-papier" class="aide">
+    <summary>🧪 Tester le cas limite avant de relire ton algorigramme</summary>
+    <p>Prédis le premier résultat pour 7 %, 8 % et 9 % de papier restant. Puis joue les cas dans ce modèle du corrigé : aucun paiement réel n’est effectué.</p>
+    <p><label for="pekin-papier">Papier restant</label> <select id="pekin-papier"><option value="7">7 %</option><option value="8">8 %</option><option value="9">9 %</option></select>
+    <label for="pekin-paiement">Paiement simulé</label> <select id="pekin-paiement"><option value="ok">Réussi</option><option value="non">Refusé</option></select></p>
+    <button class="btn" type="button" id="pekin-jouer">Jouer ce cas</button>
+    <p role="status" aria-live="polite" id="pekin-trace"></p>
+    <p>Compare la trace à ton dessin : le test du papier est-il avant le paiement ? Le titre est-il imprimé dans la seule branche de réussite ? Ce banc illustre le modèle ; il ne lit pas ton dessin.</p>
+  </details>
+  <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ « Vérifier » corrige les quatre choix et vérifie que tu as déposé une proposition. Il ne valide pas l’ordre de ton algorigramme : compare-le au corrigé, puis fais-le relire.</p>
   <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
   <p class="feedback" id="fb3" role="status"></p>
 
@@ -3046,7 +3055,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <p><b>L'algorigramme attendu</b>&nbsp;:</p>
     <ol>
       <li><b>DÉBUT</b> — l'usager a choisi son titre.</li>
-      <li><b>TEST</b> — «&nbsp;reste-t-il plus de 8&nbsp;% de papier&nbsp;?&nbsp;» Si <b>non</b> →
+      <li><b>TEST</b> — «&nbsp;reste-t-il au moins 8&nbsp;% de papier&nbsp;?&nbsp;» Si <b>non</b> →
       afficher «&nbsp;borne indisponible&nbsp;», <b>alerter la maintenance</b>, <b>FIN (échec)</b>
       — sans avoir pris un centime.</li>
       <li><b>ACTION</b> — la borne encaisse.</li>
@@ -3056,8 +3065,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <li><b>FIN (réussite)</b> — l'usager prend son titre.</li>
     </ol>
     <p><b>Tout tient dans l'ordre.</b> Le test existait déjà dans la borne actuelle&nbsp;: il était
-    simplement <b>après</b> l'encaissement. Déplacer une case ne coûte rien en matériel et supprime
-    la pire panne du relevé — celle où l'usager paie et n'a rien.</p>
+    simplement <b>après</b> l'encaissement. Dans le modèle de cet incident, faire le test avant le paiement évite de payer lorsque le rouleau ne peut pas imprimer. Cela ne garantit pas qu’une borne réelle ne puisse jamais tomber en panne.</p>
     <p><b>La fin en échec n'est pas un détail.</b> Une borne qui se sait incapable de servir doit
     le <b>dire</b> et <b>prévenir</b>. Sans cette branche, elle attend le client suivant pour
     échouer à nouveau — trois fois en trente jours, c'est exactement ce qui s'est passé.</p>
@@ -3715,23 +3723,10 @@ const CHECKS = {
                a3_3:"se déclarer indisponible et alerter la maintenance",
                a3_4:"l'idée d'une erreur : il recommence"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const t = val("a3_algo"); const bas = t.toLowerCase();
-    const deuxTests = (bas.match(/test/g)||[]).length >= 2 || (bas.match(/\?/g)||[]).length >= 2;
-    const papier = /papier|rouleau|8\s*%/.test(bas);
-    const echec = /[ée]chec|indisponible|alerter|maintenance/.test(bas);
-    const reussite = /r[ée]ussite|imprimer|titre/.test(bas);
-    /* le test du papier doit précéder l'encaissement : on compare les positions */
-    const iPapier = Math.min(...["papier","rouleau"].map(m=>{const k=bas.indexOf(m);return k<0?1e9:k;}));
-    const iPaie = Math.min(...["encaisse","paiement","payer"].map(m=>{const k=bas.indexOf(m);return k<0?1e9:k;}));
-    const ordre = iPapier < iPaie;
-    const complet = deuxTests && papier && echec && reussite && ordre && t.trim().length >= 160;
-    let manque = "";
-    if(!complet){
-      manque = " Ton algorigramme doit contenir DEUX tests, le test du papier AVANT l'encaissement, une fin en RÉUSSITE et une fin en ÉCHEC qui alerte la maintenance.";
-      if(deuxTests && papier && echec && reussite && !ordre)
-        manque = " Tout y est, sauf l'essentiel : le test du papier doit venir AVANT l'encaissement. C'est l'ordre qui corrige la panne, pas les cases.";
-    }
-    return {score:ok,total:4,valide: ok>=3 && complet, extra: manque};
+    const depose = val("a3_algo").trim().length > 0;
+    const message = depose ? " Proposition enregistrée, non évaluée automatiquement. Compare l’ordre des actions au corrigé ; ton professeur peut relire le dessin." :
+      " Dépose ta proposition d’algorigramme pour pouvoir la comparer au corrigé. Seuls les choix sont évalués automatiquement.";
+    return {score:ok,total:4,valide:ok>=3 && depose,extra:message};
   },
   4: function(){
     const att={a4_1:"ton destinataire peut agir, dans le temps qu'il a",
@@ -3759,15 +3754,23 @@ const CHECKS = {
   }
 };
 
+$("pekin-jouer").addEventListener("click", () => {
+  const papier = Number($("pekin-papier").value), paiement = $("pekin-paiement").value;
+  const ligne = papier < 8 ? "Papier insuffisant → borne indisponible → alerte maintenance. Aucun paiement demandé, aucun titre imprimé." :
+    paiement === "ok" ? "Papier suffisant → paiement réussi → titre imprimé." :
+    "Papier suffisant → paiement refusé → retour au choix. Aucun titre imprimé.";
+  $("pekin-trace").textContent = papier + " % — " + ligne;
+});
 const ENC_OK=["Solide.","C'est net.","Très bien."];
 const ENC_MI=["Tu y es presque.","La moitié est là.","Bon début."];
 const ENC_KO=["Rien de grave.","On reprend calmement.","Ce n'est pas encore acquis."];
 document.querySelectorAll("[data-check]").forEach(btn=>{
   btn.addEventListener("click", ()=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
-    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
+    let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : n==="3" ? " réponses à choix justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
     if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
+    else if(n==="3"){ fb.className="feedback show" + (r.score>=3 ? " ok" : " mixte"); }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
