@@ -3088,16 +3088,19 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <ol class="corr-billet">
     <li><b>À quoi sert le <b>masque</b> d'une machine ?</b>
     <br>✅ <b>séparer la « rue » de la « maison » dans l'adresse</b>
+    <br>Pourquoi&nbsp;: Il dit quels nombres de l'adresse désignent le réseau. Là où il vaut 255, c'est la rue&nbsp;; là où il vaut 0, c'est la maison.
     <br>✘ «&nbsp;choisir entre le câble et le WiFi pour sortir&nbsp;»&nbsp;: Le masque ne choisit pas le support de la connexion. Il découpe l'adresse en deux parties.
     <br>✘ «&nbsp;protéger l'ordinateur des virus du réseau&nbsp;»&nbsp;: Le masque n'a rien d'un antivirus. Il dit quelle partie de l'adresse désigne le réseau.
     <br>✘ «&nbsp;cacher l'adresse de la machine aux autres ordinateurs&nbsp;»&nbsp;: Le masque ne cache rien. Il dit quelle partie de l'adresse désigne le réseau, et quelle partie la machine.</li>
     <li><b>Qu'est-ce que la <b>passerelle</b> (default gateway) d'une machine ?</b>
     <br>✅ <b>l'adresse par où sortir du réseau</b>
+    <br>Pourquoi&nbsp;: Un appareil ne parle directement qu'à sa rue. Pour une autre rue, il confie le message à la passerelle, qui le fait sortir.
     <br>✘ «&nbsp;l'adresse de l'imprimante partagée&nbsp;»&nbsp;: L'imprimante est une machine du réseau comme une autre. La passerelle sert à sortir du réseau.
     <br>✘ «&nbsp;l'adresse de la machine la plus puissante&nbsp;»&nbsp;: La puissance ne compte pas. La passerelle est la porte de sortie du réseau, souvent le routeur.
     <br>✘ «&nbsp;un mot de passe du réseau&nbsp;»&nbsp;: La passerelle est une adresse, pas un mot de passe : c'est par elle qu'on sort du réseau.</li>
     <li><b>Un ping répond « Reply from » avec 0 % de perte. Que prouve-t-il ?</b>
     <br>✅ <b>l'aller et le retour ont fonctionné</b>
+    <br>Pourquoi&nbsp;: Un ping envoie un message et attend la réponse. 0 % de perte veut dire que toutes les réponses sont revenues&nbsp;: le chemin est bon dans les deux sens.
     <br>✘ «&nbsp;Internet fonctionne partout dans le collège&nbsp;»&nbsp;: Le ping ne teste que le chemin entre deux machines. Il ne dit rien des autres.
     <br>✘ «&nbsp;la machine visée est allumée, rien de plus&nbsp;»&nbsp;: Il prouve davantage : la demande est arrivée ET la réponse est revenue.
     <br>✘ «&nbsp;le câble est neuf et bien branché&nbsp;»&nbsp;: Un ping ne dit rien de l'âge du câble, seulement que le message a fait l'aller et le retour.</li>

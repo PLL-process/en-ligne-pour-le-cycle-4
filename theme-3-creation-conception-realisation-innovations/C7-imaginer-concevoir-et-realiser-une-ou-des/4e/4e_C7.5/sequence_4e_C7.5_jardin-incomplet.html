@@ -3698,14 +3698,17 @@ façon.</p>
   <ol class="corr-billet">
     <li><b>Dans un prototype, quelle fonction remplit la carte ?</b>
     <br>✅ <b>TRAITER</b>
+    <br>Pourquoi&nbsp;: La carte reçoit la mesure, la compare au seuil et décide. C'est cela, traiter une information.
     <br>✘ «&nbsp;CONVERTIR&nbsp;»&nbsp;: Convertir, c'est le rôle d'un actionneur : une <abbr class="sigle" title="diode électroluminescente" tabindex="0">DEL</abbr>, une pompe. La carte décide à partir des mesures.
     <br>✘ «&nbsp;ACQUÉRIR&nbsp;»&nbsp;: Acquérir, c'est le rôle du capteur, qui mesure. La carte travaille sur les mesures qu'elle reçoit.</li>
     <li><b>Dans le prototype, qui <b>convertit</b> l'énergie en effet ?</b>
     <br>✅ <b>l'actionneur : la DEL, la pompe</b>
+    <br>Pourquoi&nbsp;: La carte n'envoie que du courant. L'actionneur en fait quelque chose qu'on voit ou qu'on sent&nbsp;: de la lumière, de l'eau qui monte.
     <br>✘ «&nbsp;la carte : c'est elle qui décide&nbsp;»&nbsp;: Décider n'est pas convertir : la carte envoie un ordre, et c'est un autre composant qui l'exécute.
     <br>✘ «&nbsp;le capteur : il réagit à la lumière&nbsp;»&nbsp;: Le capteur mesure : il renseigne la carte, il ne produit aucun effet sur le monde extérieur.</li>
     <li><b>Un capteur dont la valeur varie continûment : sur quoi se branche-t-il ?</b>
     <br>✅ <b>une entrée analogique (A0 à A3)</b>
+    <br>Pourquoi&nbsp;: Une entrée numérique ne connaît que 0 ou 1. Une entrée analogique lit toutes les valeurs entre les deux, comme un curseur.
     <br>✘ «&nbsp;une sortie numérique (D2 à D8)&nbsp;»&nbsp;: Un capteur envoie une mesure à la carte : il se branche sur une entrée. Et une valeur qui varie continûment n'est pas numérique.
     <br>✘ «&nbsp;n'importe quel port de la carte&nbsp;»&nbsp;: Chaque port a son rôle. Une valeur qui varie continûment demande une entrée analogique.</li>
   </ol>

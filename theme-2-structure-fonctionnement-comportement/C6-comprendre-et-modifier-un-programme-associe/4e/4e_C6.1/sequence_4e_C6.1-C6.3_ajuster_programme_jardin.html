@@ -3323,14 +3323,17 @@ body.ms .sac-reserve{--sac-bas:84px}
   <ol class="corr-billet">
     <li><b>Dans le programme du lampadaire, qu'est-ce que la <b>luminosité mesurée</b> ?</b>
     <br>✅ <b>une entrée : le programme l'utilise</b>
+    <br>Pourquoi&nbsp;: Elle entre dans le programme&nbsp;: le capteur la donne, le programme s'en sert pour décider.
     <br>✘ «&nbsp;une sortie : le programme la produit&nbsp;»&nbsp;: La luminosité vient du capteur : le programme la reçoit, il ne la fabrique pas.
     <br>✘ «&nbsp;une boucle : le programme la répète&nbsp;»&nbsp;: Une boucle est une structure du programme, pas une donnée. La luminosité est une valeur que le programme reçoit.</li>
     <li><b>« SI nuit ET passage ALORS pleine puissance » : quand la lampe passe-t-elle en pleine puissance ?</b>
     <br>✅ <b>il fait nuit et quelqu'un passe en même temps</b>
+    <br>Pourquoi&nbsp;: «&nbsp;ET&nbsp;» demande que les deux soient vrais à la fois. La nuit sans passage ne suffit pas, le passage en plein jour non plus.
     <br>✘ «&nbsp;il fait nuit, même si personne ne passe&nbsp;»&nbsp;: Avec ET, les deux conditions doivent être vraies en même temps. La nuit seule ne suffit pas.
     <br>✘ «&nbsp;quelqu'un passe, même s'il fait jour&nbsp;»&nbsp;: Avec ET, les deux conditions doivent être vraies en même temps. Un passage en plein jour ne suffit pas.</li>
     <li><b>On monte le seuil « nuit » de 30 à 45. Quand la lampe s'allumera-t-elle ?</b>
     <br>✅ <b>plus tôt le soir</b>
+    <br>Pourquoi&nbsp;: Le soir, la lumière baisse&nbsp;: 60, 50, 45, 40, 30… On passe sous 45 avant de passer sous 30. La lampe s'allume donc plus tôt.
     <br>✘ «&nbsp;à la même heure&nbsp;»&nbsp;: Changer le seuil change le moment où la condition « nuit » devient vraie. Compare 30 et 45 quand la lumière baisse le soir.
     <br>✘ «&nbsp;plus tard le soir&nbsp;»&nbsp;: Le soir, la luminosité baisse : elle passe sous 45 avant de passer sous 30. Lequel arrive en premier ?</li>
   </ol>

@@ -2975,14 +2975,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Les relevés montrent un comportement différent de celui qu'on attendait, et on a vérifié que le capteur mesure juste. Que cherche-t-on alors ?</b>
     <br>✅ <b>la règle du programme qui autorise ce comportement</b>
+    <br>Pourquoi&nbsp;: La carte fait exactement ce qui est écrit. Si la mesure est bonne et le résultat surprenant, c'est la règle écrite qu'il faut relire.
     <br>✘ «&nbsp;un capteur défaillant, qu'il faudra remplacer&nbsp;»&nbsp;: on a vérifié que le capteur mesure juste, le remplacer ne changera rien. Le programme fait exactement ce qu'on lui a écrit : cherche quelle règle le permet.
     <br>✘ «&nbsp;à réécrire le programme entier, depuis le début&nbsp;»&nbsp;: Tout réécrire, c'est risquer de nouvelles erreurs sans comprendre la première. On cherche d'abord la règle en cause.</li>
     <li><b>« SI vent > 90 ALORS sirène SINON pas de sirène », le vent en kilomètres par heure. Avec un vent de 60 kilomètres par heure, que fait le programme ?</b>
     <br>✅ <b>ne déclenche pas la sirène : le SINON s'applique</b>
+    <br>Pourquoi&nbsp;: On remplace&nbsp;: 60 &gt; 90&nbsp;? C'est faux. Quand la condition est fausse, le programme fait ce qui suit SINON.
     <br>✘ «&nbsp;s'arrête : aucune des deux branches ne convient&nbsp;»&nbsp;: Un SI … SINON couvre tous les cas : quand la condition est fausse, c'est le SINON qui s'applique.
     <br>✘ «&nbsp;déclenche la sirène : le vent souffle déjà fort&nbsp;»&nbsp;: Le programme ne juge pas « fort » : il compare 60 à 90. Est-ce que 60 &gt; 90 ?</li>
     <li><b>Avant de modifier un programme qui marche, que fait-on ?</b>
     <br>✅ <b>sauvegarde l'original pour pouvoir y revenir</b>
+    <br>Pourquoi&nbsp;: Si ta modification casse quelque chose, tu peux revenir en arrière. Sans copie, il faudrait tout retrouver de mémoire.
     <br>✘ «&nbsp;le teste directement sur l'objet réel&nbsp;»&nbsp;: Tester sur l'objet réel sans copie de l'original, c'est risquer de ne plus pouvoir revenir en arrière.
     <br>✘ «&nbsp;efface l'ancien pour ne pas se tromper&nbsp;»&nbsp;: Si la modification échoue, tu n'aurais plus le programme qui marchait. On le garde de côté.</li>
   </ol>

@@ -2964,14 +2964,17 @@ luminosité (il mesure s'il fait clair ou sombre), une DEL (une diode électrolu
   <ol class="corr-billet">
     <li><b>Que fait-on avant de brancher ou de débrancher un module sur la carte ?</b>
     <br>✅ <b>on coupe l'alimentation de la carte</b>
+    <br>Pourquoi&nbsp;: Un fil mal posé sous tension peut faire un court-circuit et abîmer la carte. Sans courant, l'erreur ne casse rien.
     <br>✘ «&nbsp;on laisse tout branché pour voir l'effet&nbsp;»&nbsp;: Brancher sous tension peut abîmer le module ou la carte. On coupe d'abord.
     <br>✘ «&nbsp;on secoue le câble pour vérifier le contact&nbsp;»&nbsp;: Secouer un câble sous tension peut créer un faux contact et abîmer la carte. Le premier geste est de couper l'alimentation.</li>
     <li><b>Dans le lampadaire, qui <b>mesure</b> la lumière ?</b>
     <br>✅ <b>le capteur</b>
+    <br>Pourquoi&nbsp;: «&nbsp;Capter&nbsp;», c'est prendre une information dehors. Le capteur donne un nombre&nbsp;; il ne décide pas et n'éclaire pas.
     <br>✘ «&nbsp;la carte électronique&nbsp;»&nbsp;: La carte reçoit la mesure et décide. Ce n'est pas elle qui mesure la lumière.
     <br>✘ «&nbsp;le bloc de DEL&nbsp;»&nbsp;: Les DEL produisent de la lumière, elles ne la mesurent pas.</li>
     <li><b>Le programme lit le capteur sur A0, mais tu l'as branché sur A1. Que se passe-t-il ?</b>
     <br>✅ <b>rien, et aucun message ne le signale</b>
+    <br>Pourquoi&nbsp;: La carte lit la prise A0, même vide&nbsp;: elle reçoit une valeur sans sens. Le programme est correct pour elle, donc elle ne signale rien.
     <br>✘ «&nbsp;un message d'erreur s'affiche à l'écran&nbsp;»&nbsp;: La carte ne sait pas qu'un capteur est mal branché : sur A0, elle lit une valeur quelconque, sans rien signaler.
     <br>✘ «&nbsp;la carte trouve le capteur toute seule&nbsp;»&nbsp;: La carte ne cherche rien : elle lit seulement la broche écrite dans le programme.</li>
   </ol>

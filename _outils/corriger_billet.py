@@ -21,15 +21,20 @@ même chose, sinon l'outil refuse. Il écrit, sous le message de vérification d
 Le mode mission l'ouvre de lui-même une fois le billet vérifié (n°336) ; en page complète, elle reste repliée sous
 le bouton. Rejouable : une correction déjà posée par l'outil est réécrite, jamais doublée.
 
+Règle d'or n°394 (22/12/2026) : la bonne réponse porte aussi sa raison (« Pourquoi : … »), lue dans
+`_outils/demonstration/raisons_billets.json` (clé « question → réponse »). Une raison absente est un refus.
+`--raisons` pose ou met à jour ces lignes dans toutes les corrections de billet, sans toucher au reste.
+
 Ce qu'il ne fait pas : une question ouverte (zone de texte) du billet n'a pas de réponse à extraire — l'outil la
 nomme (« à écrire à la main ») et ne pose rien pour elle.
 
-Usage : python3 _outils/corriger_billet.py [--ecrire] [--muet] <page.html | dossier> …   (sans chemin : le dépôt)
+Usage : python3 _outils/corriger_billet.py [--raisons] [--ecrire] [--muet] <page.html | dossier> …   (sans chemin : le dépôt)
 Sortie : 0 rien à poser ou tout posé · 1 un billet à corriger reste (sans --ecrire) ou un refus · 2 rien lu.
 """
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -39,7 +44,51 @@ from bs4 import BeautifulSoup
 DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TITRE = re.compile(r"billet d.entr[ée]e", re.I)
 MARQUE = "correction-billet"
+RAISONS = os.path.join(DEPOT, "_outils", "demonstration", "raisons_billets.json")
+_raisons = json.load(open(RAISONS, encoding="utf-8")) if os.path.exists(RAISONS) else {}
 NEUTRE = re.compile(r"^\s*je ne sais pas", re.I)
+
+
+def nu(x: str) -> str:
+    x = html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", "", x)).replace("\xa0", " ")
+    return re.sub(r"\s+", " ", x).strip()
+
+
+def cle(question: str, reponse: str) -> str:
+    return "%s → %s" % (re.sub(r"^\d+\.\s", "", nu(question)), nu(reponse))
+
+
+def ligne_raison(question: str, reponse: str):
+    """« Pourquoi : … », ou None si la raison n'est pas écrite."""
+    r = _raisons.get(cle(question, reponse))
+    return None if not r else "Pourquoi&nbsp;: " + html.escape(r, quote=False).replace(" :", "&nbsp;:").replace(" ;", "&nbsp;;").replace(" ?", "&nbsp;?").replace("« ", "«&nbsp;").replace(" »", "&nbsp;»")
+
+
+BILLET = re.compile(r'(<ol class="corr-billet">)(.*?)(</ol>)', re.S)
+ITEM = re.compile(r"(<li><b>)(.*?)(</b>\s*<br>✅ <b>)(.*?)(</b>)(\s*<br>Pourquoi&nbsp;: [^\n]*?(?=</li>|\n))?(?=\s*<br>✘|\s*</li>)", re.S)
+
+
+def poser_raisons(p: str, ecrire: bool):
+    """Renvoie (raisons en place, raisons à poser, clés sans raison)."""
+    t = open(p, encoding="utf-8").read(); n = [0, 0]; manque = []
+
+    def item(m):
+        r = ligne_raison(m[2], m[4])
+        if r is None:
+            manque.append(cle(m[2], m[4])); return m[0]
+        neuf = "\n    <br>" + r
+        n[0 if m[6] == neuf else 1] += 1
+        return m[1] + m[2] + m[3] + m[4] + m[5] + neuf
+
+    def billet(m):
+        dedans = ITEM.sub(item, m[2])
+        if len(ITEM.findall(m[2])) != m[2].count("✅"):
+            manque.append("%d réponse(s) que l'outil ne sait pas lire" % (m[2].count("✅") - len(ITEM.findall(m[2]))))
+        return m[1] + dedans + m[3]
+    neuf = BILLET.sub(billet, t)
+    if ecrire and neuf != t:
+        open(p, "w", encoding="utf-8").write(neuf)
+    return n[0], n[1], manque
 
 
 def pages(chemins):
@@ -98,6 +147,11 @@ def correction(section_html: str, script: dict, nom: str):
             lab = soupe.find("label", attrs={"for": r.get("id")}) if r.get("id") else None
             return interne(lab) if lab else html.escape(r.get("value", ""))
         lignes = ["<b>%s</b>" % q, "✅ <b>%s</b>" % libelle(b)]
+        pq = ligne_raison(q, libelle(b))
+        if pq is None:
+            refus.append("pas de raison écrite dans raisons_billets.json pour « %s » (n°394)" % cle(q, libelle(b)))
+        else:
+            lignes.append(pq)
         for r in radios:
             if r is b or r in neutres:
                 continue
@@ -175,6 +229,17 @@ def main(argv):
     ps = pages(chemins)
     if not ps:
         print("✘ aucune page avec un billet d'entrée : rien n'a été vérifié"); return 2
+    if "--raisons" in argv:
+        ok = faire = 0; manque = []
+        for p in ps:
+            a, b, c = poser_raisons(p, ecrire); ok += a; faire += b
+            manque += ["%s : %s" % (os.path.basename(p), x) for x in c]
+            if b and not ecrire:
+                print("✘ %s : %d raison(s) à poser (--raisons --ecrire)" % (os.path.basename(p), b))
+        for x in manque:
+            print("✘ sans raison — " + x)
+        print("%d raison(s) en place · %d %s · %d manquante(s)" % (ok, faire, "posée(s)" if ecrire else "à poser", len(manque)))
+        return 1 if (manque or (faire and not ecrire)) else 0
     tot_p = tot_r = tot_ref = 0
     for p in ps:
         a, b, c = traiter(p, ecrire, muet)

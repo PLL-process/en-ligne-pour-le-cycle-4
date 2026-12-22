@@ -32,7 +32,7 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 ETAT = RACINE / "_outils/demonstration/etat.json"
 RAISON = re.compile(r"pourquoi|parce qu|\bcar\b|puisqu|\bdonc\b|en effet|\bsinon\b|c'est ce qui|cela (vient|montre|prouve|permet|veut)|sert à"
                     r"|pour (que|ne pas|éviter|savoir)|[0-9]\s*[×÷*/+−-]\s*[0-9]|[0-9]\s*=\s*[0-9]|=\s*[0-9]|\bsi\b .{3,70}[,:]|grâce|à cause|empêche|évite"
-                    r"|on (vérifie|cherche|sait|compare)|: (il|elle|on|c'est|cela|ce)\b|comme (un|une|le|la) ", re.I)
+                    r"|on (vérifie|cherche|sait|compare)|: (il|elle|on|c'est|cela|ce|ton|ta|tes)\b|comme (un|une|le|la) |\bpas « [^»]+» ?:|✘ « [^»]+» ?:|ne suffit|il manque|il faut|\bmais\b.{12,}|— (il|elle|on|c'est|cela|parce)\b", re.I)
 OUTILS = {"Packet Tracer": r"packet ?tracer", "Filius": r"\bfilius\b", "Vittascience": r"vittascience", "Tinkercad": r"tinkercad", "mBlock": r"mblock",
           "Onshape": r"onshape", "FreeCAD": r"freecad", "Scratch": r"\bscratch\b", "draw.io": r"draw\.io|diagrams\.net", "GanttProject": r"ganttproject",
           "Tableur": r"\btableur\b|libreoffice calc|\bexcel\b", "EdPy": r"\bedpy\b"}

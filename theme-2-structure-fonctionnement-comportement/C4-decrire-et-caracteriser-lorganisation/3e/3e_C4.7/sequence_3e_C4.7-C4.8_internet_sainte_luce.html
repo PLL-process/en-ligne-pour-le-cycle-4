@@ -3266,14 +3266,17 @@ body.ms details.epingle{display:none!important}
   <ol class="corr-billet">
     <li><b>Dans un réseau qui utilise le masque 255.255.255.0, que peut-on dire des machines 192.168.20.12 et 192.168.20.40 ?</b>
     <br>✅ <b>sont dans la même « rue » : seule la fin change</b>
+    <br>Pourquoi&nbsp;: 255.255.255 couvre les trois premiers nombres. Des deux côtés, on lit 192.168.20&nbsp;: c'est la même rue. 12 et 40 sont deux maisons.
     <br>✘ «&nbsp;sont sur deux réseaux, car leur fin diffère&nbsp;»&nbsp;: Avec ce masque, seule la dernière partie de l'adresse désigne la machine. Les trois premières parties sont la « rue » : compare-les.
     <br>✘ «&nbsp;ont la même adresse, car le début est le même&nbsp;»&nbsp;: Deux machines n'ont jamais la même adresse dans un réseau : la fin les distingue.</li>
     <li><b>Pourquoi donne-t-on une adresse IP <b>fixe</b> à la station d'alerte ?</b>
     <br>✅ <b>on doit la trouver toujours à la même adresse</b>
+    <br>Pourquoi&nbsp;: Celui qui la cherche écrit son adresse. Si elle changeait, il écrirait à une adresse vide, comme une lettre après un déménagement.
     <br>✘ «&nbsp;une adresse fixe rend la connexion plus rapide&nbsp;»&nbsp;: L'adresse ne change pas la vitesse de la connexion. Pense à ceux qui doivent retrouver la station chaque fois.
     <br>✘ «&nbsp;une adresse fixe la protège contre les pirates&nbsp;»&nbsp;: Une adresse fixe ne protège de rien : elle permet surtout de la retrouver. Pense au serveur qui lui envoie ses demandes.</li>
     <li><b>Devant un réseau en panne, quelle est la première étape de la méthode ?</b>
     <br>✅ <b>décrire le symptôme : ce qui marche ou pas</b>
+    <br>Pourquoi&nbsp;: Si tu remplaces au hasard, tu ne sauras pas ce qui était en panne. Décrire réduit la recherche&nbsp;: ce qui marche encore n'est pas en cause.
     <br>✘ «&nbsp;changer le câble, souvent le coupable&nbsp;»&nbsp;: Changer une pièce avant de savoir ce qui ne marche pas, c'est deviner. La méthode commence par observer.
     <br>✘ «&nbsp;redémarrer toutes les machines pour voir&nbsp;»&nbsp;: Redémarrer efface ce qu'on aurait pu observer. On commence par décrire ce qui marche et ce qui ne marche pas.</li>
   </ol>
