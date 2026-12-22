@@ -3682,7 +3682,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   </div></details>
   <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c2f288be4a6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> ouvre ton fichier .pkt de la séance 2. <br>Observe d'abord l'image de la rue (sous la capture). <br>Puis, dans
   Packet Tracer, ouvre chaque terminal&nbsp;: onglet <b>Desktop</b> → <b>IP Configuration</b> → coche <b>Static</b> →
-  tape l'adresse de la table. Fais les cinq, puis réponds.</div>
+  tape l'adresse de la table. <br>Fais les cinq, puis réponds.</div>
   <figure class="capture-pt-figure">
     <img class="capture-pt" src="Images/pt_ip_configuration_pc0_packet_tracer.png" width="980" height="290" alt="La fenêtre IP Configuration de PC0 dans Packet Tracer : interface FastEthernet0 ; DHCP non coché, Static coché ; IPv4 Address 192.168.10.10 ; Subnet Mask 255.255.255.0 ; Default Gateway et DNS Server à 0.0.0.0.">
     <figcaption>La fenêtre exacte du logiciel, pour PC0&nbsp;: <b>Static</b> coché, <b>IPv4 Address</b> = 192.168.10.10. Le masque 255.255.255.0 se remplit tout seul&nbsp;: laisse-le tel quel (tu l'étudieras en 4e).</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ip_configuration_pc0_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p>
@@ -3904,15 +3904,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <b>Réussite&nbsp;:</b> vérificateur de l'activité 5 au vert.
   </div>
   </details>
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6aa2480d29" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
-  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvre PC0 → Desktop → <b>Command Prompt</b>. Tape
-  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lis la réponse. Recommence vers le smartphone&nbsp;:
-  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. Compare les temps.
-  <br>② <b>L'enveloppe.</b> Passe en mode <b>Simulation</b> (en bas à droite). Clique sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et coche seulement <b>ICMP</b> (les messages du ping). Prends l'outil enveloppe
-  «&nbsp;Add Simple PDU&nbsp;», clique sur PC0 puis sur PC1, et avance pas à pas avec ⏭ <b>Capture/Forward</b>. Observe où l'enveloppe s'arrête.
-  <br>③ <b>La panne interdite.</b> Reviens en mode <b>Realtime</b>. Donne à la tablette l'adresse de PC1 (192.168.10.20), puis refais le ping vers .20.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c05cc2a8f5e" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — trois preuves à rapporter&nbsp;:</b>
+  <br>① <b>Le ping.</b> Dans Packet Tracer, ouvre PC0 → Desktop → <b>Command Prompt</b>. <br>Tape
+  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.20</span> et lis la réponse. <br>Recommence vers le smartphone&nbsp;:
+  <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">ping 192.168.10.50</span>. <br>Compare les temps.
+  <br>② <b>L'enveloppe.</b> Passe en mode <b>Simulation</b> (en bas à droite). <br>Clique sur <b>Show All/None</b>, puis <b>Edit Filters</b>, et coche seulement <b>ICMP</b> (les messages du ping). <br>Prends l'outil enveloppe
+  «&nbsp;Add Simple PDU&nbsp;», clique sur PC0 puis sur PC1, et avance pas à pas avec ⏭ <b>Capture/Forward</b>. <br>Observe où l'enveloppe s'arrête.
+  <br>③ <b>La panne interdite.</b> Reviens en mode <b>Realtime</b>. <br>Donne à la tablette l'adresse de PC1 (192.168.10.20). <br>Puis refais le ping vers .20.
   <br>Attention&nbsp;: tu peux encore lire «&nbsp;Reply from 192.168.10.20&nbsp;». Mais qui a répondu, PC1 ou la tablette&nbsp;? L'adresse ne permet plus de le savoir.
-  <br>Remets ensuite 192.168.10.40 à la tablette. Utilise aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
+  <br>Remets ensuite 192.168.10.40 à la tablette. <br>Utilise aussi le mini-simulateur ci-dessous pour rejouer la panne sans risque.</div>
   <div class="captures-pt-duo">
     <figure><img class="capture-pt" src="Images/pt_ping_pc0_packet_tracer.png" width="920" height="775" loading="lazy" alt="Le terminal de PC0 (Command Prompt) dans Packet Tracer. La commande ping 192.168.10.20 reçoit quatre réponses Reply from 192.168.10.20 : 96 ms, puis moins d'une milliseconde trois fois ; 4 envoyés, 4 reçus, 0 % de perte. Puis ping 192.168.10.50, le smartphone en WiFi : quatre réponses en 133, 23, 23 et 5 ms ; 0 % de perte."><figcaption>① Le ping depuis PC0&nbsp;: vers PC1 (câble), puis vers le smartphone (WiFi).</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_ping_pc0_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
     <figure><img class="capture-pt" src="Images/pt_simulation_salle_techno_packet_tracer.png" width="1082" height="1077" loading="lazy" alt="Packet Tracer en mode Simulation, sur le plan de la salle : PC0 envoie un message à PC1. L'enveloppe verte est posée sur le commutateur Switch0, dans la baie réseau ; aucun autre appareil n'a d'enveloppe."><figcaption>② Le mode Simulation&nbsp;: l'enveloppe de PC0 vers PC1, au deuxième pas.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_simulation_salle_techno_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>

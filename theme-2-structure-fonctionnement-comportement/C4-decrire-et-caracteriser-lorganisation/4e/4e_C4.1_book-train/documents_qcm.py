@@ -52,7 +52,7 @@ assert any(e.endswith("?") for e in ETAPES)
 CONSTITUANTS = [
     "Le moteur électrique reçoit du courant et fait tourner le réducteur.",
     "Le terminal de commande reçoit la demande du lecteur.",
-    "Le convertisseur change le 480 V ~ en 24 V ⎓.",
+    "Le convertisseur change le 480 V (volts) ~ en 24 V ⎓.",
     "L'automate compare la position du wagonnet et la destination, puis envoie « ralentir » à l'armoire.",
     "Le réducteur et les galets font avancer le wagonnet sur le rail.",
     "Un capteur du rail voit passer le wagonnet et prévient l'automate.",
