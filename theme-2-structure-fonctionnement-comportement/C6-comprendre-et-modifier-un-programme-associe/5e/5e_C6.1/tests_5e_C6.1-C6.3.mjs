@@ -180,7 +180,7 @@ ok('7 · activité 2 validée 9 / 9 (six étapes remises dans l\'ordre + SI / ET
    /9 \/ 9/.test(await retour(2)), (await retour(2)).slice(0, 60));
 
 await remplir(5); await valider(5);
-ok('8 · les formes de l\'algorigramme reconnues 4 / 4 (parallélogramme, losange, rectangle, boucle)',
+ok('8 · les formes de l\'algorigramme reconnues 4 / 4 (entrée et sortie en parallélogramme, losange, boucle)',
    /4 \/ 4/.test(await retour(5)), (await retour(5)).slice(0, 60));
 
 { // n°385 et n°386 : l'algorigramme de travail est au pied de la consigne d), formes vierges, hors de la correction
@@ -190,7 +190,7 @@ ok('8 · les formes de l\'algorigramme reconnues 4 / 4 (parallélogramme, losang
     const cases = ['c-ag1','c-ag2','c-ag3','c-ag4'].map(i => sac.querySelector('#' + i)).filter(Boolean);
     const svg = sac.querySelector('svg')?.cloneNode(true); svg?.querySelectorAll('.sac-ecrit').forEach(t => t.remove()); const txt = svg ? svg.textContent : '';
     return { horsCorr: !corr, cases: cases.length, pret: sac.classList.contains('sac-pret'),
-             sansReponse: !/losange|rectangle|ellipse|boucle/i.test(txt.replace(/sa forme/g,'')) };
+             sansReponse: !/losange|rectangle|parallélogramme|ellipse|boucle/i.test(txt.replace(/sa forme/g,'')) };
   });
   ok('8b · l\'algorigramme de l\'exercice d) est au pied de la consigne : 4 cases vierges, hors du corrigé, sans nommer une forme',
      etat && etat.horsCorr && etat.cases === 4 && etat.pret && etat.sansReponse, JSON.stringify(etat));

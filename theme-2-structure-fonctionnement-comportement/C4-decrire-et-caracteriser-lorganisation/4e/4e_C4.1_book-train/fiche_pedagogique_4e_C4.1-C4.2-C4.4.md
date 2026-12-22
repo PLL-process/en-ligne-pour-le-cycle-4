@@ -56,7 +56,8 @@ complétée dans draw.io (act. 2.2), puis chaîne d'information complétée de s
 
 **Séance 3 — Traduire en algorigramme.** Chaque forme normalisée et son métier (act. 3.1), puis construction
 complète de l'algorigramme du trajet dans draw.io, avec ses deux tests et sa boucle d'attente (act. 3.2),
-guide pas à pas inclus.
+guide pas à pas inclus. Symboles de la norme ISO 5807 (règle d'or n°393) : la commande, « rouler », « repartir à vide » et la
+remise du livre entrent ou sortent (parallélogrammes) ; les gestes du magasinier sont des rectangles.
 
 **Séance 4 — Exporter et présenter.** Expérience du zoom (act. 4.1), tableau comparatif SVG / PNG et **justification
 écrite** du choix (act. 4.2), puis export et construction d'un diaporama de 6 diapositives sous Impress

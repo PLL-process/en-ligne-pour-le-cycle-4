@@ -56,10 +56,26 @@ const vider = async p => { await p.evaluate(() => Object.keys(localStorage).forE
   ok('notes d\'auteur retirées (« Précision pédagogique », « Phrase élève », « Pour un débutant »)',
      await p.evaluate(() => !/Précision pédagogique|Phrase élève|Pour un débutant/.test(document.body.innerText)));
 
+  // Norme ISO 5807 (règle d'or n°393, 22/12/2026) : les formes à compléter et celles que le script dessine
+  const iso = await p.evaluate(() => {
+    const type = e => e.tagName === 'rect' ? 'rect' : e.tagName === 'ellipse' ? 'ovale' : (() => { const q = [...e.points].slice(0, 4), ys = q.map(a => a.y).sort((a, b) => a - b);
+      if (Math.abs(ys[0] - ys[1]) > 1) return 'losange'; const g = h => Math.min(...q.filter(a => Math.abs(a.y - h) < 1).map(a => a.x)); return Math.abs(g(ys[0]) - g(ys[3])) < 1 ? 'rect' : 'para'; })();
+    const cases = [...document.querySelectorAll('.ag-atelier')].flatMap(a => { const c = JSON.parse(a.querySelector('script[type="application/json"]').textContent);
+      return Object.entries(c.noeuds).filter(([, n]) => n.forme !== 'oval' && n.forme !== 'diamond').map(([id, n]) => { const t = (c.etiquettes[n.texte] || [n.texte])[0];
+        return [t, type(a.querySelector('[data-noeud="' + id + '"] polygon')), n.forme]; }); });
+    const boite = document.createElement('div'); document.body.append(boite); const dessins = [];
+    for (const h of [svgLinear(), svgCondition(), svgSequenceTests(), svgCompactET(), svgArrosage(), blocCorrection(), document.querySelector('#bonusCorrection svg').outerHTML]) { boite.innerHTML = h;
+      const f = [...boite.querySelectorAll('svg > polygon, svg > rect')];
+      f.forEach(e => dessins.push([e.nextElementSibling.textContent, type(e)])); }
+    boite.remove(); return cases.map(([t, f, j]) => [t, f, j === (f === 'para' ? 'parallelogram' : 'box')]).concat(dessins.map(x => [...x, true])); });
+  const attendu = t => /\?\s*$/.test(t) ? 'losange' : /^Attendre/.test(t) ? 'rect' : 'para';
+  ok('norme ISO 5807 : entrées et sorties en parallélogramme, attente en rectangle, questions en losange (ateliers et corrections)',
+     iso.length > 25 && iso.every(([t, f, j]) => f === attendu(t) && j), JSON.stringify(iso.filter(([t, f, j]) => f !== attendu(t) || !j)));
+
   // Phase 0
   await p.click('button[onclick="checkPhase0()"]');
   ok('phase 0 : « Vérifier » sans choix ne compte pas d\'essai', await essais(p, 'p0') === 0);
-  for (const [n, v] of [['mEllipse', 'action'], ['mRectangle', 'action'], ['mLosange', 'condition'], ['mPara', 'es']]) await p.check(`input[name=${n}][value=${v}]`);
+  for (const [n, v] of [['mEllipse', 'interne'], ['mRectangle', 'interne'], ['mLosange', 'condition'], ['mPara', 'es']]) await p.check(`input[name=${n}][value=${v}]`);
   await p.click('button[onclick="checkPhase0()"]');
   const ferme1 = !(await corrOuverte(p, 'p0'));
   await p.click('button[onclick="checkPhase0()"]');

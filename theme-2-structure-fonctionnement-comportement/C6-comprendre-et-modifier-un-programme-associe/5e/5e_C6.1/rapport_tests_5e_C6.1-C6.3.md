@@ -50,7 +50,7 @@ décidées elle-même (règle d'or n°268).
 | 5 | Rappel d'hypothèse : caché tant que rien n'est écrit, puis affiché mot pour mot | ✅ |
 | 6 | Activité 1 validée **8 / 8** (entrées, sorties, paramètres, états) | ✅ |
 | 7 | Activité 2 validée **9 / 9** (six étapes + SI / ET / SINON) | ✅ |
-| 8 | Formes de l'algorigramme **4 / 4** (rectangle, losange, boucle) | ✅ |
+| 8 | Formes de l'algorigramme **4 / 4** (parallélogramme pour l'entrée et la sortie, losange, boucle) | ✅ |
 | 9 | **Activité 3 REFUSÉE malgré 3 réponses justes** — le verrou tient | ✅ |
 | 10 | Réglage de la mission lu dans la page : origine 30, seuil > 45, luminosité 45 ; curseur seuil borné à [10 ; 60] | ✅ |
 | 11 | Au réglage d'origine, la lampe passe de « éteint » (jour) à « veille » (nuit) | ✅ |

@@ -3962,21 +3962,21 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <p>On lit de haut en bas. Après l’<b>ovale</b> « DÉBUT », le <b>parallélogramme</b> lit une mesure brute sur A1 (de 0 à 1023). Le <b>rectangle</b> qui suit convertit cette mesure en vitesse, de 0 à 250 km/h.</p>
         <p>Vient ensuite une cascade de <b>trois losanges</b> de décision :</p>
         <ol>
-          <li>« vitesse ≥ <b>178</b> km/h ? » (seuil ouragan majeur) — si <b>OUI</b> : rectangle
+          <li>« vitesse ≥ <b>178</b> km/h ? » (seuil ouragan majeur) — si <b>OUI</b> : parallélogramme
             <b>OURAGAN MAJEUR</b>, écran rouge, voyant rouge D4 qui pulse, buzzer ;</li>
-          <li>sinon « vitesse ≥ <b>118</b> km/h ? » (seuil ouragan) — si <b>OUI</b> : rectangle
+          <li>sinon « vitesse ≥ <b>118</b> km/h ? » (seuil ouragan) — si <b>OUI</b> : parallélogramme
             <b>OURAGAN</b>, écran orange, voyant orange D3 qui pulse ;</li>
-          <li>sinon « vitesse ≥ <b>63</b> km/h ? » (seuil tempête tropicale) — si <b>OUI</b> : rectangle
+          <li>sinon « vitesse ≥ <b>63</b> km/h ? » (seuil tempête tropicale) — si <b>OUI</b> : parallélogramme
             <b>TEMPÊTE TROPICALE</b>, écran jaune, voyant jaune D7 qui pulse ;</li>
         </ol>
-        <p>si <b>NON</b> au dernier losange : rectangle <b>VEILLE</b>, écran vert, voyant vert D6 fixe, rien d'autre.</p>
+        <p>si <b>NON</b> au dernier losange : parallélogramme <b>VEILLE</b>, écran vert, voyant vert D6 fixe, rien d'autre.</p>
         <p>Les <b>quatre branches se rejoignent</b> en bas, puis une flèche remonte le long du bord gauche jusqu'au
         parallélogramme de lecture : c’est <b>la boucle</b>, la station reprend une mesure à chaque tour.</p>
         <p>Une <b>bulle à contour violet en pointillés</b>, rattachée à la flèche de retour,
         explique la boucle : c’est un commentaire, pas un symbole de
         l'algorigramme.</p>
         <p>Voici la <b>légende des symboles</b> attendus au <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr> : ovale = début / fin,
-        parallélogramme = entrée / sortie, rectangle = traitement (action), losange = décision à deux sorties OUI / NON, flèche = sens de lecture,
+        parallélogramme = entrée / sortie (lire, allumer, afficher), rectangle = traitement interne (calculer, attendre), losange = décision à deux sorties OUI / NON, flèche = sens de lecture,
         bulle pointillée = commentaire.</p>
       </details>
       <div class="assoc"><fieldset class="qcm-groupe" id="a2_q1" data-cas="dans-la-question" data-melange="1">
@@ -4014,7 +4014,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <figure class="station-algo-question">
     <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
   </figure>
-  <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__2" value="une action, que la station exécute à coup sûr" data-pourquoi="Une action se dessine dans un rectangle. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__2">une action, que la station exécute à coup sûr</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__2" value="une action, que la station exécute à coup sûr" data-pourquoi="Le losange ne fait rien : il demande. Allumer se dessine dans un parallélogramme, calculer dans un rectangle. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__2">une action, que la station exécute à coup sûr</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__3" value="le début du programme, d&#x27;où partent les flèches" data-pourquoi="Le début se dessine dans un ovale. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__3">le début du programme, d'où partent les flèches</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__1" value="une décision, avec deux sorties OUI / NON"><label for="a2_q4__1">une décision, avec deux sorties OUI / NON</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q4" id="a2_q4__4" value="un capteur, qui envoie sa mesure au programme" data-pourquoi="Un algorigramme ne dessine pas les composants : il dessine les étapes. Compare la forme du symbole à la liste des formes de l'algorigramme."><label for="a2_q4__4">un capteur, qui envoie sa mesure au programme</label></div>
@@ -4038,10 +4038,10 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   <figure class="station-algo-question">
     <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
   </figure>
-  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__1" value="5 : la lecture du vent, puis les quatre niveaux"><label for="a2_q6__1">5 : la conversion, puis les quatre commandes de niveau</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__4" value="1 : la boucle, qui contient tout le reste" data-pourquoi="La boucle est une flèche, pas un rectangle. Compte les rectangles de l'algorigramme, puis compare à la réponse."><label for="a2_q6__4">1 : la boucle, qui contient tout le reste</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__1" value="1 : la conversion de la mesure en km/h"><label for="a2_q6__1">1 : la conversion de la mesure en km/h</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__4" value="5 : la conversion et les quatre commandes" data-pourquoi="Allumer un voyant ou colorer l'écran, c'est une sortie. Regarde les côtés de ces quatre blocs : sont-ils droits ou penchés ?"><label for="a2_q6__4">5 : la conversion et les quatre commandes</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__2" value="3 : les trois losanges, qui sont des traitements" data-pourquoi="Les losanges sont des décisions, pas des traitements. Compte les rectangles de l'algorigramme, puis compare à la réponse."><label for="a2_q6__2">3 : les trois losanges, qui sont des traitements</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__3" value="4 : les quatre niveaux, la lecture n&#x27;en est pas un" data-pourquoi="Lire A1 est bien une entrée. Le rectangle oublié est celui qui convertit la mesure en km/h."><label for="a2_q6__3">4 : seulement les quatre commandes de niveau</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q6" id="a2_q6__3" value="4 : seulement les quatre commandes de niveau" data-pourquoi="Commander un écran ou un voyant, c'est une sortie : ces blocs ont des côtés penchés. Cherche le bloc où la carte fait un calcul."><label for="a2_q6__3">4 : seulement les quatre commandes de niveau</label></div>
 </fieldset></div>
       <div class="assoc"><fieldset class="qcm-groupe" id="a2_q7" data-cas="dans-la-question" data-melange="1">
   <legend>La bulle violette en pointillés « Commentaire », reliée à la boucle : qu’est-ce que c’est ?</legend>
@@ -4049,7 +4049,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     <img src="Images/algorigramme_alerte_lecture.svg" loading="lazy" decoding="async" width="360" height="564" alt="Schéma complet de la station cyclonique" aria-describedby="desc-algo">
   </figure>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__1" value="un commentaire de lecture : il explique le dessin sans faire partie de l&#x27;algorigramme"><label for="a2_q7__1">un commentaire de lecture : il explique le dessin sans faire partie de l'algorigramme</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__2" value="un rectangle de traitement : une action que la station exécute à chaque tour de boucle" data-pourquoi="La bulle est en pointillés et hors des flèches : la station ne l'exécute pas. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__2">un rectangle de traitement : une action que la station exécute à chaque tour de boucle</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__2" value="un rectangle de traitement : un calcul que la station refait à chaque tour de boucle" data-pourquoi="La bulle est en pointillés et hors des flèches : la station ne l'exécute pas. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__2">un rectangle de traitement : un calcul que la station refait à chaque tour de boucle</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__4" value="le symbole normalisé de la boucle, qu&#x27;on doit dessiner dans tout algorigramme" data-pourquoi="La boucle se dessine par la flèche qui remonte, pas par une bulle. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__4">le symbole normalisé de la boucle, qu'on doit dessiner dans tout algorigramme</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q7" id="a2_q7__3" value="un losange de décision déguisé, qui choisit de recommencer ou non" data-pourquoi="Un losange a deux sorties OUI / NON : la bulle n'en a aucune. Relis le dessin de la bulle : sa forme, ses pointillés et ses flèches."><label for="a2_q7__3">un losange de décision déguisé, qui choisit de recommencer ou non</label></div>
 </fieldset></div>
@@ -4080,7 +4080,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
   </figure>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__2" value="l&#x27;ordre dans lequel les tests se font : c&#x27;est au programmeur de le décider ensuite" data-pourquoi="L'ordre des tests se lit sur l'algorigramme, de haut en bas. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__2">l'ordre dans lequel les tests se font : c'est au programmeur de le décider ensuite</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__4" value="où se prennent les décisions : les losanges ne disent pas quelle question ils posent" data-pourquoi="Les décisions sont les losanges : l'algorigramme les montre. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__4">où se prennent les décisions : les losanges ne disent pas quelle question ils posent</label></div>
-  <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__3" value="ce que le système fait quand aucun seuil n&#x27;est atteint : ce cas-là n&#x27;a pas de rectangle à lui" data-pourquoi="Le dernier SINON y figure : c'est la veille. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__3">ce que le système fait quand aucun seuil n'est atteint : ce cas-là n'a pas de rectangle à lui</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__3" value="ce que le système fait quand aucun seuil n&#x27;est atteint : ce cas-là n&#x27;a pas de bloc à lui" data-pourquoi="Le dernier SINON y figure : c'est la veille. Relis ce que montre l'algorigramme et compare-le à la proposition."><label for="a2_q10__3">ce que le système fait quand aucun seuil n'est atteint : ce cas-là n'a pas de bloc à lui</label></div>
   <div class="qcm-option"><input type="radio" name="a2_q10" id="a2_q10__1" value="dans quel langage on programmera : blocs, C++, Python… le raisonnement, lui, reste le même"><label for="a2_q10__1">dans quel langage on programmera : blocs, C++, Python… le raisonnement, lui, reste le même</label></div>
 </fieldset></div>
 
@@ -4089,14 +4089,14 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Les trois seuils sont écrits noir sur blanc dans le courrier de la mairie. <br>Pour b) : suis le chemin avec le doigt, losange par losange, en répondant OUI ou NON à chaque question. <br>Pour c) : ne devine pas, <b>compte sur le dessin</b> — les rectangles, les chemins possibles — et relis la légende « 🎓 Les symboles » en haut à droite de l'image.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>130 ≥ 178 ? NON → on descend au losange suivant. <br>130 ≥ 118 ? OUI → ouragan. <br>Maintenant imagine 200 km/h avec les losanges INVERSÉS (63 testé d'abord) : 200 ≥ 63 ? OUI → « tempête tropicale »… et les tests 118 et 178 ne sont jamais atteints. <br>Voilà pourquoi l'ordre compte.</p>
-      <p><b>Pour c) :</b> le symbole « ≥ » se lit « supérieur <b>ou égal</b> » — la valeur du seuil est donc DEDANS. Les rectangles se repèrent à leurs angles droits : la conversion en km/h et les quatre commandes de niveau. La lecture A1 est dans un parallélogramme. <br>Une forme <b>en pointillés</b> n'est jamais un symbole d'algorigramme : c'est une note posée à côté du dessin, comme une bulle dans une BD. Et pour compter les chemins : chaque OUI qui sort d'un losange ouvre un chemin, le dernier NON en ouvre un aussi.</p></details>
+      <p><b>Pour c) :</b> le symbole « ≥ » se lit « supérieur <b>ou égal</b> » — la valeur du seuil est donc DEDANS. Un rectangle a des angles droits : c'est ce que la carte fait en elle-même (calculer, attendre). Un parallélogramme a deux côtés penchés : c'est ce qui entre ou ce qui sort (lire A1, allumer, afficher). <br>Une forme <b>en pointillés</b> n'est jamais un symbole d'algorigramme : c'est une note posée à côté du dessin, comme une bulle dans une BD. Et pour compter les chemins : chaque OUI qui sort d'un losange ouvre un chemin, le dernier NON en ouvre un aussi.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>a)</b> SI vitesse ≥ <b>178</b> → ouragan majeur ; <br>SINON SI vitesse ≥ <b>118</b> → ouragan ; <br>SINON SI vitesse ≥ <b>63</b> → tempête tropicale ; <br>SINON → <b>veille</b>.</p>
       <p><b>b)</b> 130 km/h → losange 178 : NON → losange 118 : OUI → <b>ouragan</b>. <br>On teste 178 d'abord car <b>un vent à 200 km/h doit finir en ouragan majeur</b>.<br>Si on testait 63 d'abord, 200 ≥ 63 serait vrai et le programme s'arrêterait à « tempête tropicale » — un bug dangereux, et deux fois ici, puisqu'il y a trois seuils. <br>La flèche qui remonte est <b>la boucle</b> : une station de surveillance ne s'arrête jamais. <br>Le losange est <b>une décision à deux sorties OUI/NON</b>.</p>
       <p><b>c) Lecture fine — les six réponses.</b></p>
       <p><b>178 km/h pile → ouragan majeur :</b> « ≥ » se lit « supérieur OU ÉGAL », la valeur du seuil appartient au niveau du dessus. <br>Avec trois seuils, cela fait <b>six frontières</b> à tester — 62/63, 117/118, 177/178 — et tu les retrouveras toutes aux séances 7 et 8.</p>
-      <p><b>5 rectangles :</b> convertir la mesure, puis commander OURAGAN MAJEUR, OURAGAN, TEMPÊTE TROPICALE ou VEILLE. Lire A1 est une acquisition, dans le parallélogramme. Les losanges posent les questions.</p>
-      <p><b>La bulle violette en pointillés est un commentaire :</b> elle explique le dessin, elle n'en fait pas partie. <br>Repère infaillible : elle est <b>en pointillés</b> et <b>hors du flux</b> des flèches. <br>Si tu recopies l'algorigramme au propre sur ta feuille de brouillon, tu peux garder la note… mais pas sous forme de rectangle, sinon tu inventes une action qui n'existe pas.</p>
+      <p><b>1 rectangle :</b> convertir la mesure en km/h. La carte fait ce calcul en elle-même. <br>Il y a aussi <b>5 parallélogrammes</b> : lire A1 (une entrée), puis les quatre commandes de niveau (des sorties). Les losanges posent les questions. <br>Pense à la chaîne d'information : Acquérir = une entrée. Communiquer = une sortie.</p>
+      <p><b>La bulle violette en pointillés est un commentaire :</b> elle explique le dessin, elle n'en fait pas partie. <br>Repère infaillible : elle est <b>en pointillés</b> et <b>hors du flux</b> des flèches. <br>Si tu recopies l'algorigramme au propre sur ta feuille de brouillon, tu peux garder la note… mais pas dans une forme de l'algorigramme, sinon tu inventes une étape qui n'existe pas.</p>
       <p><b>Sans la flèche de retour</b>, la station mesurerait le vent une seule fois, afficherait un niveau et resterait figée : une station de surveillance sans boucle ne surveille rien.</p>
       <p><b>4 chemins :</b> OUI du losange 178, OUI du losange 118, OUI du losange 63, NON du losange 63 ; ils se rejoignent avant la boucle. <br>Retiens la règle : <b>autant de chemins que de niveaux</b> — un losange de plus, c'est un niveau de plus.</p>
       <p><b>Ce que l'algorigramme ne dit pas :</b> le langage. Blocs Vittascience, C++ ou Python, le raisonnement dessiné reste identique — c'est justement pour cela qu'on le dessine AVANT de choisir l'outil.</p>
@@ -4104,7 +4104,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <p><b>Exemple pour s'en souvenir :</b> un videur vérifie d'abord la carte VIP, puis l'entrée normale : s'il vérifiait l'entrée normale d'abord, les VIP feraient la queue avec tout le monde.</p>
       <p><b>Limite :</b> notre algorithme relit le vent 5 fois par seconde — un vrai anémomètre lisse la mesure sur plusieurs secondes pour éviter qu'une rafale isolée fasse clignoter l'alerte.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> inverser l'ordre des seuils (tester 63 d'abord) — les niveaux « ouragan » et « ouragan majeur » deviennent inatteignables ; oublier les SINON et écrire trois SI indépendants — à 200 km/h les trois seraient vrais l'un après l'autre et l'affichage dépendrait du dernier exécuté ; croire que la boucle est une erreur de dessin ; lire « ≥ 178 » comme « au-dessus de 178 » et exclure 178 lui-même ; prendre la bulle de commentaire pour un symbole de l'algorigramme (et la recopier en rectangle sur sa feuille de brouillon) ; compter les losanges parmi les traitements.</div>
+    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> inverser l'ordre des seuils (tester 63 d'abord) — les niveaux « ouragan » et « ouragan majeur » deviennent inatteignables ; oublier les SINON et écrire trois SI indépendants — à 200 km/h les trois seraient vrais l'un après l'autre et l'affichage dépendrait du dernier exécuté ; croire que la boucle est une erreur de dessin ; lire « ≥ 178 » comme « au-dessus de 178 » et exclure 178 lui-même ; prendre la bulle de commentaire pour un symbole de l'algorigramme (et la recopier en rectangle sur sa feuille de brouillon) ; compter les losanges ou les commandes parmi les rectangles.</div>
     <div class="retenir"><b>📌 À retenir :</b> un <b>algorithme</b> s'élabore en français avant d'être traduit en blocs. Dans des SI/SINON en cascade, <b>on teste le seuil le plus haut d'abord</b>. L'<b>algorigramme</b> (🎓 attendu au DNB) le dessine : ovale = début/fin, parallélogramme = entrée/sortie, rectangle = traitement, losange = décision OUI/NON, flèche qui remonte = boucle. <b>Seules ces formes-là sont des symboles</b> : tout ce qui est en pointillés, hors du flux des flèches, n'est qu'un commentaire de lecture. Et « <b>≥</b> » veut dire <b>supérieur OU ÉGAL</b> : le seuil appartient au niveau du dessus.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> au moins 13 réponses justes sur les 14 questions. À l’oral, explique pourquoi 178 se teste avant 118 (et 118 avant 63), et pourquoi 178 km/h pile déclenche l’ouragan majeur.</div>
     <details class="prof approfondissement"><summary>🎓 Encart DNB — l'algorigramme est un grand classique de l'épreuve</summary>
@@ -4128,12 +4128,12 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <path d="M92 276V292" marker-end="url(#station-rappel-fleche)"/>
 <path d="M92 356V372" marker-end="url(#station-rappel-fleche)"/>
 <path d="M92 436V458" marker-end="url(#station-rappel-fleche)"/>
-<path d="M158 244H195" marker-end="url(#station-rappel-fleche)"/>
-<path d="M328 244H345" marker-end="url(#station-rappel-fleche)"/>
-<path d="M158 324H195" marker-end="url(#station-rappel-fleche)"/>
-<path d="M328 324H345" marker-end="url(#station-rappel-fleche)"/>
-<path d="M158 404H195" marker-end="url(#station-rappel-fleche)"/>
-<path d="M328 404H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 244H191" marker-end="url(#station-rappel-fleche)"/>
+<path d="M333 244H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 324H191" marker-end="url(#station-rappel-fleche)"/>
+<path d="M333 324H345" marker-end="url(#station-rappel-fleche)"/>
+<path d="M158 404H191" marker-end="url(#station-rappel-fleche)"/>
+<path d="M333 404H345" marker-end="url(#station-rappel-fleche)"/>
 <path d="M345 244V518H12" marker-end="url(#station-rappel-fleche)"/>
 <path d="M92 507V518" marker-end="url(#station-rappel-fleche)"/>
 <path d="M345 470V494" marker-end="url(#station-rappel-fleche)"/>
@@ -4148,15 +4148,15 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 </g>
 <g fill="#173359" stroke="#8accec" stroke-width="1.5">
 <ellipse cx="92" cy="31" rx="48" ry="17"/>
-<polygon points="36,72 164,72 148,115 20,115"/>
+<polygon points="30,72 164,72 154,115 20,115"/>
 <rect x="26" y="140" width="132" height="41"/>
 <polygon points="92,212 158,244 92,276 26,244" fill="#242743" stroke="#ffd679"/>
 <polygon points="92,292 158,324 92,356 26,324" fill="#242743" stroke="#ffd679"/>
 <polygon points="92,372 158,404 92,436 26,404" fill="#242743" stroke="#ffd679"/>
-<rect x="196" y="220" width="132" height="48" fill="#173359" stroke="#8accec"/>
-<rect x="196" y="300" width="132" height="48" fill="#173359" stroke="#8accec"/>
-<rect x="196" y="380" width="132" height="48" fill="#173359" stroke="#8accec"/>
-<rect x="26" y="458" width="132" height="49" fill="#173359" stroke="#8accec"/>
+<polygon points="197,220 338,220 328,268 187,268" fill="#173359" stroke="#8accec"/>
+<polygon points="197,300 338,300 328,348 187,348" fill="#173359" stroke="#8accec"/>
+<polygon points="197,380 338,380 328,428 187,428" fill="#173359" stroke="#8accec"/>
+<polygon points="30,458 164,458 154,507 20,507" fill="#173359" stroke="#8accec"/>
 </g>
 <g fill="#f3f8ff" font-weight="680" text-anchor="middle" font-size="14">
 <text x="92" y="36" data-repere="1">1</text>
@@ -4187,7 +4187,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
 <text x="110" y="368" font-size="11" data-repere="14">14</text>
 <text x="176" y="397" font-size="11" data-repere="15">15</text>
 <text x="110" y="448" font-size="11" data-repere="16">16</text>
-<text x="30" y="495" data-repere="17" font-size="11">17</text>
+<text x="30" y="529" data-repere="17" font-size="11">17</text>
 </g>
 </svg>
     <div class="station-rappel-form">
@@ -4432,7 +4432,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       <figure class="lab-figure">
         <svg viewBox="0 0 360 505" role="img" aria-labelledby="titre-mini-labo-svg desc-mini-labo-svg" font-family="system-ui,sans-serif">
           <title id="titre-mini-labo-svg">Algorigramme du mini-labo</title>
-          <desc id="desc-mini-labo-svg">Ovale de départ, lecture A1, conversion, trois décisions dans l’ordre choisi, quatre commandes et flèche de retour à la lecture. Le message sous les commandes donne le détail de chaque étape.</desc>
+          <desc id="desc-mini-labo-svg">Ovale de départ, lecture A1, conversion, trois décisions dans l’ordre choisi, quatre commandes (des sorties, en parallélogrammes) et flèche de retour à la lecture. Le message sous les commandes donne le détail de chaque étape.</desc>
           <defs><marker id="mini-labo-fleche" markerWidth="7" markerHeight="7" viewBox="0 0 7 7" refX="7" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke"/></marker></defs>
           <rect width="360" height="505" rx="14" fill="#081529"/>
           <g class="lab-links" fill="none" stroke="#7199bb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mini-labo-fleche)">
@@ -4443,12 +4443,12 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
             <path data-lab-edge="non-0" d="M98 227V245"/>
             <path data-lab-edge="non-1" d="M98 301V319"/>
             <path data-lab-edge="non-2" d="M98 375V404"/>
-            <path data-lab-edge="oui-0" d="M171 199H217"/>
-            <path data-lab-edge="oui-1" d="M171 273H217"/>
-            <path data-lab-edge="oui-2" d="M171 347H217"/>
-            <path data-lab-edge="sortie-0" d="M327 199H344"/>
-            <path data-lab-edge="sortie-1" d="M327 273H344"/>
-            <path data-lab-edge="sortie-2" d="M327 347H344"/>
+            <path data-lab-edge="oui-0" d="M171 199H212"/>
+            <path data-lab-edge="oui-1" d="M171 273H212"/>
+            <path data-lab-edge="oui-2" d="M171 347H212"/>
+            <path data-lab-edge="sortie-0" d="M332 199H344"/>
+            <path data-lab-edge="sortie-1" d="M332 273H344"/>
+            <path data-lab-edge="sortie-2" d="M332 347H344"/>
             <path data-lab-edge="sortie-veille" d="M98 442V464"/>
             <path data-lab-edge="retour" d="M344 199V464H13V48H98"/>
             <path data-lab-edge="sens-bas" d="M344 399V430"/>
@@ -4465,10 +4465,10 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
             <polygon data-lab-node="test-0" points="98,171 171,199 98,227 25,199"/>
             <polygon data-lab-node="test-1" points="98,245 171,273 98,301 25,273"/>
             <polygon data-lab-node="test-2" points="98,319 171,347 98,375 25,347"/>
-            <rect data-lab-node="cmd-0" x="218" y="180" width="109" height="38"/>
-            <rect data-lab-node="cmd-1" x="218" y="254" width="109" height="38"/>
-            <rect data-lab-node="cmd-2" x="218" y="328" width="109" height="38"/>
-            <rect data-lab-node="cmd-veille" x="30" y="404" width="136" height="38"/>
+            <polygon data-lab-node="cmd-0" points="218,180 337,180 327,218 208,218"/>
+            <polygon data-lab-node="cmd-1" points="218,254 337,254 327,292 208,292"/>
+            <polygon data-lab-node="cmd-2" points="218,328 337,328 327,366 208,366"/>
+            <polygon data-lab-node="cmd-veille" points="40,404 168,404 156,442 28,442"/>
           </g>
           <g fill="#eefaff" text-anchor="middle" font-size="14" font-weight="650">
             <text x="98" y="28">Début</text><text x="98" y="86">Lire sur A1</text><text x="98" y="141">Convertir en km/h</text>
@@ -4576,6 +4576,8 @@ function restore(){
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
+  // Norme ISO 5807 (règle n°393) : commander est une sortie. L'ancienne réponse « 5 rectangles » ne valide plus l'activité 2.
+  if(/^5 : la lecture du vent/.test((o.radios||{}).a2_q6 || "")) delete window.__valid[2];
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
 }
 let saveTimer=null;
@@ -4733,7 +4735,7 @@ const CHECKS = {
     if($("a2_q4").value.startsWith("une décision")) ok++;
     // Refonte v2 : six questions de lecture fine de l'algorigramme (c)
     if($("a2_q5").value.startsWith("ouragan majeur")) ok++;
-    if($("a2_q6").value.startsWith("5 :")) ok++;
+    if($("a2_q6").value.startsWith("1 : la conversion")) ok++;
     if($("a2_q7").value.startsWith("un commentaire de lecture")) ok++;
     if($("a2_q8").value.startsWith("elle mesure le vent UNE SEULE FOIS")) ok++;
     if($("a2_q9").value.startsWith("4 —")) ok++;

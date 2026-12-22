@@ -4,7 +4,7 @@
 
    LA PAGE DÉCLARE                                     LE MOTEUR
    · ses blocs : forme, place, texte, et soit un test   · dessine l'algorigramme (formes, flèches, OUI / NON)
-     (losange), soit un effet sur l'état (action)       · calcule, pour chaque valeur de la série, le chemin du
+     (losange), soit un effet sur l'état (sortie)       · calcule, pour chaque valeur de la série, le chemin du
    · ses flèches : de, a, sortie (oui / non), points      jeton et l'état qui en sort (une mémoire : l'état d'avant)
    · ses variantes : le même dessin, une autre règle    · fait tourner le jeton, tour de boucle après tour de boucle
    · la série de valeurs : t, v, horloge                · dessine le chronogramme : la courbe, les seuils, les bandes,
@@ -76,6 +76,9 @@
         if (b.forme === "decision") {
           cx = b.cx; cy = b.cy;
           el("path", {d: "M" + cx + " " + (cy - b.dh) + " L" + (cx + b.dl) + " " + cy + " L" + cx + " " + (cy + b.dh) + " L" + (cx - b.dl) + " " + cy + " Z", "class": "ma-forme"}, gb);
+        } else if (b.forme === "entree" || b.forme === "sortie") {   // norme ISO 5807 (règle n°393) : ce qui entre ou ce qui sort
+          cx = b.x + b.l / 2; cy = b.y + b.h / 2;              // x et x + l : les bords à mi-hauteur, là où les flèches touchent
+          el("path", {d: "M" + (b.x + 6) + " " + b.y + " H" + (b.x + b.l + 6) + " L" + (b.x + b.l - 6) + " " + (b.y + b.h) + " H" + (b.x - 6) + " Z", "class": "ma-forme"}, gb);
         } else {
           cx = b.x + b.l / 2; cy = b.y + b.h / 2;
           el("rect", {x: b.x, y: b.y, width: b.l, height: b.h, rx: b.forme === "terminal" ? b.h / 2 : 6, "class": "ma-forme"}, gb);

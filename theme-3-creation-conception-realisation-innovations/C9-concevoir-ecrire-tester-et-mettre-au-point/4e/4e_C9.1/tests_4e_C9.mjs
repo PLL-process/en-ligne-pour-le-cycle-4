@@ -154,7 +154,7 @@ const run = async () => {
     a1_r2: "non : il laisse passer celle de l'alimentation 12 V",
     a2_q1: "parce que c'est UNE seule décision sur deux conditions",
     a2_q2: "non : le programme boucle et ne doit pas s'arrêter",
-    a2_q3: "3 : mesurer, allumer et éteindre",
+    a2_q3: "3 : mesurer, allumer, éteindre",
     a2_q4: "la sortie NON : l'heure est hors de la plage",
     a2_q5: "par un seul des deux : le 4 sur OUI, le 5 sur NON",
     a3_q1: "pour changer le réglage à un seul endroit",

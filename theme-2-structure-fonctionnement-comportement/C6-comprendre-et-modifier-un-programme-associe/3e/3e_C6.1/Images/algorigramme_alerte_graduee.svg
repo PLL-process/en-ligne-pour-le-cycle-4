@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 596" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">Algorigramme de la version 2 : l'alerte graduée (seuils 118, 90 et 60 km/h)</title>
-  <desc id="d">Spécification de la version 2 du programme d'alerte. Début, lire vent_kmh et pression_hpa. Premier test : vent_kmh plus grand que 118 ? Si oui, vigilance violette : sirène active et gyrophare actif. Sinon, deuxième test : vent_kmh plus grand que 90 ? Si oui, vigilance rouge : sirène active, gyrophare arrêté. Sinon, troisième test : vent_kmh plus grand que 60 ? Si oui, vigilance orange : gyrophare actif, sirène arrêtée. Sinon, vigilance verte : aucun actionneur. Tous les chemins se rejoignent : envoyer le message, puis commander les actionneurs décidés, et fin. Le signe plus grand que est strict : 60 exactement donne verte. On teste du seuil le plus fort au plus faible.</desc>
+  <desc id="d">Spécification de la version 2 du programme d'alerte. Début, lire vent_kmh et pression_hpa. Premier test : vent_kmh plus grand que 118 ? Si oui, vigilance violette : sirène active et gyrophare actif. Sinon, deuxième test : vent_kmh plus grand que 90 ? Si oui, vigilance rouge : sirène active, gyrophare arrêté. Sinon, troisième test : vent_kmh plus grand que 60 ? Si oui, vigilance orange : gyrophare actif, sirène arrêtée. Sinon, vigilance verte : aucun actionneur. Dans ces rectangles, le programme retient sa décision dans ses variables ; il ne commande rien encore. Tous les chemins se rejoignent dans un parallélogramme : envoyer le message, puis commander la sirène et le gyrophare. Puis fin, dans un ovale. Le signe plus grand que est strict : 60 exactement donne verte. On teste du seuil le plus fort au plus faible.</desc>
   <defs>
     <marker id="gar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="17.5" markerHeight="17.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
       <path d="M0 0 L10 5 L0 10 z" fill="#61dafb"/>
     </marker>
   </defs>
-  <rect width="940" height="540" fill="#050f24"/>
+  <rect width="940" height="596" fill="#050f24"/>
   <text x="470" y="30" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">Version 2 : l'alerte graduée (algorigramme)</text>
 
   <rect x="410" y="46" width="120" height="34" rx="17" fill="#173666" stroke="#9bbefc" stroke-width="2"/>
@@ -59,11 +59,16 @@
   <line x1="914" y1="358" x2="927" y2="358" stroke="#61dafb" stroke-width="2.5"/>
   <line x1="927" y1="189" x2="927" y2="493" stroke="#61dafb" stroke-width="2.5"/>
   <line x1="470" y1="456" x2="470" y2="492" stroke="#61dafb" stroke-width="2.5"/>
-  <line x1="470" y1="492" x2="536" y2="492" stroke="#61dafb" stroke-width="2.5" marker-end="url(#gar)"/>
-  <line x1="927" y1="492" x2="744" y2="492" stroke="#61dafb" stroke-width="2.5" marker-end="url(#gar)"/>
-  <polygon points="552,468 750,468 738,518 540,518" fill="#0d2347" stroke="#61dafb" stroke-width="2"/>
-  <text x="640" y="488" fill="#e4eaf5" font-size="12.5" text-anchor="middle">Envoyer le message</text>
-  <text x="640" y="507" fill="#9bbefc" font-size="12" text-anchor="middle">puis commander · FIN</text>
+  <line x1="470" y1="492" x2="514" y2="492" stroke="#61dafb" stroke-width="2.5" marker-end="url(#gar)"/>
+  <line x1="927" y1="492" x2="792" y2="492" stroke="#61dafb" stroke-width="2.5" marker-end="url(#gar)"/>
+  <polygon points="524,468 794,468 782,518 512,518" fill="#0d2347" stroke="#61dafb" stroke-width="2"/>
+  <text x="653" y="488" fill="#e4eaf5" font-size="12.5" text-anchor="middle">Envoyer le message</text>
+  <text x="653" y="507" fill="#e4eaf5" font-size="12.5" text-anchor="middle">puis commander sirène et gyrophare</text>
+  <line x1="653" y1="518" x2="653" y2="542" stroke="#61dafb" stroke-width="2.5" marker-end="url(#gar)"/>
+  <rect x="593" y="544" width="120" height="34" rx="17" fill="#173666" stroke="#9bbefc" stroke-width="2"/>
+  <text x="653" y="566" fill="#9bbefc" font-size="13" text-anchor="middle">FIN</text>
+  <text x="20" y="548" fill="#9bbefc" font-size="12">Rectangle : le programme retient sa décision (ses variables).</text>
+  <text x="20" y="568" fill="#9bbefc" font-size="12">Parallélogramme : ce qui entre ou ce qui sort (lire, envoyer, commander).</text>
 
   <text x="180" y="474" fill="#9bbefc" font-size="12" text-anchor="middle" font-style="italic">⚠ L'ordre des tests compte :</text>
   <text x="180" y="493" fill="#9bbefc" font-size="12" text-anchor="middle" font-style="italic">du seuil le plus fort au plus faible.</text>

@@ -483,21 +483,21 @@ const QUESTIONS = [
 
 {c:"C9.1",n:"Lire un algorigramme",q:"Dans l'algorigramme de l'arrosage, quelle est la seule forme qui possède DEUX sorties ?",
   img:{src:"Images/algorigramme_arrosage.svg",alt:"Schéma de l’arrosage : départ, lecture de l’humidité et de l’heure, puis test à deux branches vers les deux commandes de la pompe. Les branches se rejoignent et une flèche revient à la lecture."},
- o:["Le rectangle de traitement","Le terminal DÉBUT","La flèche de retour","Le losange de décision"],r:3,
+ o:["Le parallélogramme d'entrée","Le terminal DÉBUT","La flèche de retour","Le losange de décision"],r:3,
  expl:"Le losange pose une question et oriente : une sortie OUI, une sortie NON. Toutes les autres formes n'ont qu'une suite possible.",
  ex:"« H &lt; 40 ET 6 ≤ heure ≤ 10 ? » → OUI vers « allumer », NON vers « éteindre ».",
  err:"Dessiner un losange avec trois sorties pour traiter trois cas. Il en faut alors deux, enchaînés.",
- d:["Un rectangle fait quelque chose, puis on continue : une seule suite.","Un terminal démarre : une seule suite.","Une flèche n'est pas un bloc.",""],
- ret:"Losange = une question, deux sorties. Rectangle = une action, une suite."},
+ d:["Un parallélogramme lit ou commande, puis on continue : une seule suite.","Un terminal démarre : une seule suite.","Une flèche n'est pas un bloc.",""],
+ ret:"Losange = une question, deux sorties. Les autres formes ont une seule suite."},
 
-{c:"C9.1",n:"Compter les traitements",q:"Cet algorigramme contient : DÉBUT, « mesurer H et lire l'heure », le losange, « allumer la pompe », « éteindre la pompe ». Combien compte-t-il de <b>rectangles de traitement</b> ?",
- img:{src:"Images/algorigramme_arrosage.svg",alt:"Algorigramme de l'arrosage : le terminal DÉBUT, un parallélogramme « mesurer l'humidité H et lire l'heure », un losange « H inférieur à 40 ET heure entre 6 et 10 ? », un rectangle « allumer la pompe » sur la sortie OUI, un rectangle « éteindre la pompe » sur la sortie NON, et une flèche qui remonte vers la mesure sans aucun bloc FIN"},
- o:["5 : tous les blocs","4 : lecture, deux commandes et décision","3 : mesurer, allumer, éteindre","2 : allumer et éteindre seulement"],r:3,
- expl:"Le terminal n'est pas un traitement, et le losange non plus : il ne FAIT rien, il DEMANDE. Le parallélogramme indique la lecture. Il reste deux rectangles : les deux commandes.",
- ex:"Mesurer H et lire l’heure revient ici à acquérir deux valeurs : on les représente par une entrée.",
- err:"Compter le losange parmi les traitements : c'est l'erreur la plus fréquente, parce qu'on a l'impression qu'il « fait » le test.",
- d:["Le terminal et le losange ne sont pas des traitements.","Le losange décide et le parallélogramme lit les données.","La lecture n’est pas une commande : elle utilise un parallélogramme.",""],
- ret:"Traitement = rectangle. Le losange demande, le terminal borne."},
+{c:"C9.1",n:"Compter les entrées et les sorties",q:"Cet algorigramme contient : DÉBUT, « mesurer H et lire l'heure », le losange, « allumer la pompe », « éteindre la pompe ». Combien compte-t-il de <b>parallélogrammes</b> (entrées et sorties) ?",
+ img:{src:"Images/algorigramme_arrosage.svg",alt:"Algorigramme de l'arrosage : le terminal DÉBUT, un parallélogramme « mesurer l'humidité H et lire l'heure », un losange « H inférieur à 40 ET heure entre 6 et 10 ? », un parallélogramme « allumer la pompe » sur la sortie OUI, un parallélogramme « éteindre la pompe » sur la sortie NON, et une flèche qui remonte vers la mesure sans aucun bloc FIN"},
+ o:["5 : tous les blocs du dessin","2 : allumer et éteindre seulement","1 : mesurer, la seule entrée","3 : mesurer, allumer, éteindre"],r:3,
+ expl:"Mesurer fait entrer deux valeurs ; allumer et éteindre font sortir un ordre vers la pompe. Le terminal commence, le losange DEMANDE : ils ont chacun leur forme.",
+ ex:"Un bloc « attendre 10 minutes » serait un rectangle : la carte le fait en elle-même. Ici, il n'y en a aucun.",
+ err:"Mettre « allumer la pompe » dans un rectangle : l'ordre sort de la carte, c'est donc une sortie.",
+ d:["Le terminal commence et le losange demande : ils ont une autre forme.","Mesurer fait entrer une valeur : c'est aussi un parallélogramme.","Allumer et éteindre font sortir un ordre : même forme que la mesure.",""],
+ ret:"Parallélogramme = ce qui entre ou ce qui sort. Rectangle = ce que la carte fait en elle-même. Le losange demande, le terminal borne."},
 
 {c:"C9.1",n:"L'absence de FIN",q:"L'algorigramme de l'arrosage n'a aucun bloc FIN. Est-ce un oubli ?",
   img:{src:"Images/algorigramme_arrosage.svg",alt:"Schéma de l’arrosage : départ, lecture de l’humidité et de l’heure, puis test à deux branches vers les deux commandes de la pompe. Les branches se rejoignent et une flèche revient à la lecture."},
@@ -548,7 +548,7 @@ const QUESTIONS = [
  expl:"Le losange pose la question ; le <code>if</code> pose exactement la même. Les deux ont deux issues : la branche du dessous et la branche <code>else</code>.",
  ex:"Le OUI du losange, c'est le bloc indenté sous le if ; le NON, c'est le bloc sous le else.",
  err:"Chercher la décision dans le <code>print</code> parce que c'est là que « ça se voit ». Le print est une conséquence, pas une décision.",
- d:["C'est un réglage, il correspond à rien de dessiné : il précède l'algorigramme.","C'est une entrée — le rectangle de mesure.","C'est l'action de la branche OUI.",""],
+ d:["C'est un réglage, il correspond à rien de dessiné : il précède l'algorigramme.","C'est une entrée — le parallélogramme de mesure.","C'est l'action de la branche OUI.",""],
  ret:"Losange ↔ if. Les deux branches du losange ↔ le bloc if et le bloc else."},
 
 {c:"C9.2",n:"L'indentation",q:"En Python, à quoi sert le décalage (l'indentation) des lignes sous un <code>if</code> ?",
@@ -745,7 +745,7 @@ const N=QUESTIONS.length;
 const PIEGES={
   modifier:"Modifier un algorithme : partir de ce qui marche, l'exigence dans la condition, tout retester",
   et_ou:"ET contre OU : « entre 6 et 10 », une seule condition vraie, suivre un chemin",
-  algorigramme:"Lire un algorigramme : une entrée sans capteur, le losange, les traitements, pas de FIN",
+  algorigramme:"Lire un algorigramme : une entrée sans capteur, le losange, les entrées et les sorties, pas de FIN",
   traduire:"Traduire l'algorithme en programme, puis en commande : ligne par ligne, blocs et texte, le matériel",
   python:"Les pièges du Python : la constante, l'indentation, = et ==, l'ordre des lignes, un nom qui se lit",
   essais:"Les essais : ce que prouve un essai, la valeur frontière, l'attendu avant, le cas absurde, la mise au point",
@@ -760,7 +760,7 @@ const PIEGE_DE_NOTION={
   "Suivre un chemin":"et_ou",
   "Une entrée sans capteur":"algorigramme",
   "Lire un algorigramme":"algorigramme",
-  "Compter les traitements":"algorigramme",
+  "Compter les entrées et les sorties":"algorigramme",
   "L'absence de FIN":"algorigramme",
   "Traduire, pas réinventer":"traduire",
   "Du dessin au code":"traduire",
@@ -793,7 +793,7 @@ let etat={
   mode:"complet",
   sousListe:null,                 // indices actifs selon le mode
   tempsMs:0, timerOn:false, sansMinuteur:false,
-  identite:{}
+  identite:{}, figuresJardinV4:true
 };
 let timerInterval=null, choixTemp=null;
 const corrVue={}, indice2={};   /* la correction complète, l'indice n°2 ouverts (non sauvegardés : l'indice revient) */
@@ -818,12 +818,12 @@ function restore(){
   const idt=etat.identite||{};
   $("id_nom").value=idt.nom||""; $("id_prenom").value=idt.prenom||""; $("id_classe").value=idt.classe||""; $("id_date").value=idt.date||"";
   $("tSans").checked=!!etat.sansMinuteur;
-  if(!o.figuresJardinV3){
-    const cible=QUESTIONS.findIndex(q=>q.n==="Compter les traitements");
+  if(!o.figuresJardinV4){
+    const cible=QUESTIONS.findIndex(q=>q.n==="Compter les entrées et les sorties");
     const aEu=etat.validees[cible]||etat.reponses[cible]!=null||etat.premiers?.[cible]!=null;
     if(aEu){etat.reponses[cible]=null;etat.validees[cible]=false;if(etat.premiers)etat.premiers[cible]=null;}
-    etat.figuresJardinV3=true;
-    if(aEu){save();$("savedNote").textContent="Schéma mis à jour : seule la question « Compter les traitements » est à refaire. Les autres réponses sont conservées.";return;}
+    etat.figuresJardinV4=true;
+    if(aEu){save();$("savedNote").textContent="Schéma mis à jour : seule la question « Compter les entrées et les sorties » est à refaire. Les autres réponses sont conservées.";return;}
   }
   if(etat.tempsMs>0){ $("savedNote").textContent="✔ Progression restaurée : tu peux reprendre où tu t'étais arrêté·e."; }
 }
