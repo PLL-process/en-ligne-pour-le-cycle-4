@@ -148,11 +148,12 @@
     [msg, retours, reserve, papier].forEach(function(n){ racine.insertBefore(n, q); });
 
     var visee = null;                                   // la case ouverte (toucher la case d'abord)
+    var ouvert = false, manuel = false, fondu = false;
     function vides(){ return cases.filter(function(c){ return !lireV(c.f); }); }
     function dire(t){ msg.textContent = t || ""; }
     function ecrireCase(c){
       var v = lireV(c.f), s = v ? tx(v) : "";
-      if (c.kit) { ecrireSvg(c.texte, s, "…"); return; }   // même écriture que le kit des ateliers (il réécrit après nous : identique)
+      if (c.kit) { ecrireSvg(c.texte, s, "…"); c.texte.classList.toggle("sac-fondu-texte", !!v && Date.now() < (c.animation || 0)); return; }   // même écriture que le kit des ateliers (il réécrit après nous : identique)
       var t = c.texte;
       if (!t) {                                         // pas de texte désigné : un texte à nous, centré dans la forme
         t = c.forme.parentNode.querySelector('text.sac-ecrit[data-pour="' + c.id + '"]');
@@ -168,7 +169,7 @@
           c.forme.parentNode.insertBefore(t, c.forme.nextSibling);
         }
       }
-      ecrireSvg(t, s);
+      ecrireSvg(t, s); t.classList.toggle("sac-fondu-texte", !!v && Date.now() < (c.animation || 0));
     }
     /* au téléphone (comme la chaîne, n°376) : le dessin garde son plus petit texte à 12 px, et son cadre défile de côté */
     var plusPetit = 0;
@@ -195,6 +196,7 @@
         b.style.left = ((r.left - R.left) / R.width * 100) + "%"; b.style.top = ((r.top - R.top) / R.height * 100) + "%";
         b.style.width = (r.width / R.width * 100) + "%"; b.style.height = (r.height / R.height * 100) + "%";
         if (st === "juste") b.disabled = true;
+        b.setAttribute("aria-pressed", String(visee === c && st !== "juste"));
         b.setAttribute("aria-label", legende(c.f) + " : " + (v ? tx(v) + (st === "juste" ? ", juste" : st === "faux" ? ", à revoir" : "") : "case vide"));
         b.innerHTML = st ? '<span class="sac-marque" aria-hidden="true">' + (st === "juste" ? "✓" : "✗") + "</span>" : "";
         calque.appendChild(b);
@@ -204,24 +206,31 @@
     }
     function peindreReserve(){
       var pris = cases.map(function(c){ return lireV(c.f); }), finies = cases.every(function(c){ return etat(c.f) === "juste"; });
-      reserve.hidden = finies; if (finies) return;
+      reserve.hidden = finies; if (finies) { visee = null; ouvert = false; manuel = false; return; }
+      if (visee && etat(visee.f) === "juste") visee = null;
+      if (cases.some(function(c){return etat(c.f) === "faux";}) && !ouvert){ouvert = true; fondu = true;}
       var offertes = visee && conf.propres ? valeurs(visee.f) : etiquettes;      // `propres` : une case ouverte n'offre que ses étiquettes
       var ordreL = visee ? offertes.filter(function(v){ return reutil || pris.indexOf(v) < 0; }).concat(offertes.filter(function(v){ return !reutil && pris.indexOf(v) >= 0; })) : etiquettes;
       var labs = ordreL.map(function(v){
         /* une étiquette posée quitte la réserve ; quand une case est ouverte, toutes s'offrent (une étiquette déjà posée
            ailleurs y est déplacée) */
         var posee = !reutil && pris.indexOf(v) >= 0;
-        if (posee && !visee) return "";
+        if (posee && (!visee || cases.some(function(c){ return c !== visee && lireV(c.f) === v && etat(c.f) === "juste"; }))) return "";
         var on = !!(choix && choix.api === api && choix.v === v);
         return '<button type="button" class="sac-lab' + (on ? " choisie" : "") + (posee ? " posee" : "") + '" data-v="' + esc(v) + '" aria-pressed="' + on + '"'
           + (posee ? ' title="déjà posée dans une autre case : elle y sera retirée"' : "") + ">" + esc(tx(v)) + "</button>";
       }).join("");
       var trop = reutil ? 0 : etiquettes.length - cases.length, plein = pris.every(Boolean);
-      var tete = visee ? "Pour la case « " + esc(court(visee.f)) + " »&nbsp;: choisis son étiquette"
+      var tete = visee ? "Pour la case « " + esc(court(visee.f)) + " »&nbsp;: choisis une proposition"
         : plein ? "Toutes les cases sont remplies&nbsp;: vérifie, ou mets ton schéma à l'essai."
-        : "Étiquettes" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
-      reserve.innerHTML = '<p class="sac-reserve-t">' + tete + "</p>" + '<div class="sac-reserve-l">' + (labs || '<span class="sac-geste">Toutes les étiquettes sont posées.</span>')
+        : "Propositions" + (reutil ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
+      var ancienne = reserve.querySelector(".sac-reserve-l"), defile = ancienne ? ancienne.scrollTop : 0;
+      reserve.innerHTML = '<div class="sac-reserve-entete"><p class="sac-reserve-t">' + tete + " · " + pris.filter(Boolean).length + "/" + cases.length + ' cases remplies</p>'
+        + '<button type="button" class="sac-voir" aria-expanded="' + ouvert + '" aria-controls="sac-propositions-' + uid + '">' + (ouvert ? "Masquer les propositions" : "Voir les propositions") + '</button></div>'
+        + '<div id="sac-propositions-' + uid + '" class="sac-reserve-l' + (fondu ? " sac-fondu-reserve" : "") + '"' + (ouvert ? "" : " hidden") + '>' + (labs || '<span class="sac-geste">Toutes les propositions sont posées.</span>')
         + (visee && lireV(visee.f) ? '<button type="button" class="sac-vider">↺ Vider cette case</button>' : "") + "</div>";
+      var nouvelle = reserve.querySelector(".sac-reserve-l"); if(nouvelle)nouvelle.scrollTop=defile;
+      fondu = false;
     }
     function peindreRetours(){
       var l = cases.filter(function(c){ return etat(c.f) === "faux"; }).map(function(c){
@@ -234,13 +243,13 @@
       var a = D.activeElement; if (!a || !racine.contains(a)) return null;
       if (a.classList.contains("sac-case")) return "c:" + a.getAttribute("data-case");
       if (a.classList.contains("sac-lab")) return "v:" + a.getAttribute("data-v");
-      return a.classList.contains("sac-vider") ? "x" : null;
+      return a.classList.contains("sac-vider") ? "x" : a.classList.contains("sac-voir") ? "t" : null;
     }
     function rendreFocus(k){
       if (!k) return;
-      var n = k === "x" ? reserve.querySelector(".sac-vider") : k[0] === "c" ? calque.querySelector('[data-case="' + CSS.escape(k.slice(2)) + '"]')
+      var n = k === "t" ? reserve.querySelector(".sac-voir") : k === "x" ? reserve.querySelector(".sac-vider") : k[0] === "c" ? calque.querySelector('[data-case="' + CSS.escape(k.slice(2)) + '"]')
                                                                            : reserve.querySelector('.sac-lab[data-v="' + CSS.escape(k.slice(2)) + '"]');
-      if (n && D.activeElement !== n) n.focus({preventScroll: true});
+      if (n && !n.closest("[hidden]") && D.activeElement !== n) n.focus({preventScroll: true});
     }
     function rendre(){
       var k = cleFocus();
@@ -251,21 +260,24 @@
     function poser(c, v){
       if (!c || etat(c.f) === "juste") return;
       if (v && valeurs(c.f).indexOf(v) < 0) { dire("« " + tx(v) + " » ne se pose pas dans cette case."); return false; }
+      if (!reutil && v && cases.some(function(o){return o !== c && lireV(o.f) === v && etat(o.f) === "juste";})) { dire("Cette proposition est déjà validée dans une autre case."); return false; }
       if (!reutil && v) cases.forEach(function(o){ if (o !== c && lireV(o.f) === v && etat(o.f) !== "juste") { ecrireRadio(o.f, null); o.f.classList.remove("ms-faux"); } });
+      if (v && lireV(c.f) !== v) c.animation = Date.now()+210;
       c.f.classList.remove("ms-faux"); ecrireRadio(c.f, v); dire("");
     }
     function caseBouton(c){ return c && calque.querySelector('[data-case="' + CSS.escape(c.id) + '"]'); }
     function suivante(){ var v = vides()[0]; return caseBouton(v); }
-    var api = {racine: racine, rendre: rendre, poser: poser, cases: cases, etiquettes: etiquettes, parId: parId, tx: tx};
+    var api = {racine: racine, rendre: rendre, poser: poser, cases: cases, etiquettes: etiquettes, parId: parId, tx: tx, annulerCible:function(){visee=null;if(!manuel)ouvert=false;}};
 
     racine.addEventListener("click", function(ev){
       if (vientDeGlisser) return;
       var clavier = ev.detail === 0;
+      if(ev.target.closest(".sac-voir")){ouvert=!ouvert;manuel=ouvert;fondu=ouvert;if(!ouvert){visee=null;if(choix&&choix.api===api)choix=null;} rendre();dire("");reserve.querySelector(".sac-voir")?.focus({preventScroll:true});return;}
       if (ev.target.closest(".sac-vider")) { poser(visee, null); var cv = visee; visee = null; rendre(); var bv = caseBouton(cv); if (bv) bv.focus(); return; }
       var lab = ev.target.closest(".sac-lab");
-      if (lab && racine.contains(lab)) {
+      if (lab && ouvert && racine.contains(lab)) {
         var v = lab.getAttribute("data-v");
-        if (visee) { var c0 = visee; poser(c0, v); visee = null; choix = null; rendre(); var s0 = clavier ? suivante() || caseBouton(c0) : null; if (s0) s0.focus(); return; }
+        if (visee) { var c0 = visee; if(poser(c0, v) === false)return; visee = null; choix = null; if(!manuel)ouvert=false; rendre(); var s0 = clavier ? suivante() || caseBouton(c0) : caseBouton(c0); if (s0) s0.focus({preventScroll:true}); return; }
         choix = (choix && choix.api === api && choix.v === v) ? null : {api: api, v: v};
         peindreReserve();
         if (choix) { dire("« " + tx(v) + " » est prise : touche sa case dans le schéma."); if (clavier) { var s1 = suivante(); if (s1) s1.focus(); } }
@@ -275,14 +287,15 @@
       var b = ev.target.closest(".sac-case");
       if (b && !b.disabled && calque.contains(b)) {
         var c = parId(b.getAttribute("data-case"));
-        if (choix && choix.api === api) { poser(c, choix.v); choix = null; visee = null; rendre(); var s2 = clavier ? suivante() : null; if (s2) s2.focus(); return; }
+        if (choix && choix.api === api) { if(poser(c, choix.v) === false)return; choix = null; visee = null; rendre(); var s2 = clavier ? suivante() : null; if (s2) s2.focus(); return; }
         visee = visee === c ? null : c;
+        if(visee && !ouvert){ouvert=true;fondu=true;} else if(!visee && !manuel)ouvert=false;
         rendre();
-        if (visee) { dire("Choisis l'étiquette de cette case, juste en dessous du schéma."); var l0 = reserve.querySelector(".sac-lab"); if (clavier && l0) l0.focus(); }
+        if (visee) { dire("Choisis la proposition de cette case, juste en dessous du schéma."); var l0 = reserve.querySelector(".sac-lab"); if (clavier && l0) l0.focus(); }
         else dire("");
       }
     });
-    racine.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && (choix || visee)) { choix = null; visee = null; rendre(); dire(""); } });
+    racine.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && (choix || visee)) { choix = null; visee = null; if(!manuel)ouvert=false; rendre(); dire(""); } });
     var obs = new MutationObserver(function(){ if (!api._peint) { api._peint = true; requestAnimationFrame(function(){ api._peint = false; rendre(); }); } });
     cases.forEach(function(c){ obs.observe(c.f, {attributes: true, attributeFilter: ["class"], subtree: true, childList: true}); });
     q.addEventListener("change", function(){ rendre(); });
@@ -504,7 +517,7 @@
     var b = annule ? null : caseSous(ev);
     if (b && g.api.racine.contains(b)) { var c = g.api.parId(b.getAttribute("data-case")); if (g.de && g.de !== c) g.api.poser(g.de, null); g.api.poser(c, g.v); }
     else if (g.de && !annule) g.api.poser(g.de, null);
-    choix = null; g.api.rendre();
+    choix = null; g.api.annulerCible(); g.api.rendre();
   }
   window.addEventListener("pointerup", function(ev){ lache(ev, false); });
   window.addEventListener("pointercancel", function(ev){ lache(ev, true); });

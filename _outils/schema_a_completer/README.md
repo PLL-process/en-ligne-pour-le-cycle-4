@@ -14,8 +14,7 @@ page, le mode mission et l'impression les lisent toujours.
 ## Ce que voit l'élève
 
 - **Le dessin est la question.** Les cases sont les formes en pointillés du diagramme (un losange de test, un parallélogramme de commande, la case d'une solution technique). L'élève touche une étiquette puis sa case, ou la case puis son
-  étiquette, ou glisse l'étiquette ; au clavier, Entrée sur la case, Entrée sur l'étiquette. L'étiquette s'écrit dans
-  la forme, qui passe en trait plein.
+  étiquette, ou glisse l'étiquette ; au clavier, Entrée sur la case, Entrée sur l'étiquette. Le texte s'écrit dans la forme, qui passe en trait plein. Case d'abord : la réserve repliée s'ouvre en fondu discret (200 ms), puis se replie après la pose ; ouverture manuelle possible pour garder le geste inverse. Les libellés complets reviennent à la ligne sur petit écran ; le mouvement réduit est respecté.
 - **Après la vérification de la page**, chaque case marque ✓ ou ✗ et le pourquoi d'une erreur s'écrit sous le dessin,
   sans donner la bonne étiquette.
 - **Un FAST se lit dans les deux sens** : « 📖 Lire mon FAST » écrit, branche par branche, ce que dit SON diagramme

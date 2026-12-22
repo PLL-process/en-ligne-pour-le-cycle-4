@@ -48,6 +48,16 @@
 body.ms .sac-reserve{--sac-bas:84px}
 .sac-reserve-t{margin:0;font-size:.85em;font-weight:700;color:var(--sac-doux)}
 .sac-reserve-l{display:flex;flex-wrap:wrap;gap:7px}
+.sac-reserve-l[hidden]{display:none!important}
+.sac-reserve-l{max-height:min(35vh,250px);overflow-y:auto;overscroll-behavior:contain}
+.sac-reserve-entete{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+.sac-voir{min-height:44px;padding:.3rem .6rem;border:1px solid #4774ac;border-radius:8px;background:var(--sac-fond2);color:var(--sac-texte);font:inherit;cursor:pointer}
+.sac-voir:focus-visible{outline:3px solid var(--sac-hl);outline-offset:2px}
+.sac-lab,.sac-vider{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@keyframes sac-fondu-proposition{from{opacity:0}to{opacity:1}}
+.sac-fondu-reserve,.sac-fondu-texte{animation:sac-fondu-proposition .2s ease-out both}
+@media (prefers-reduced-motion:reduce){.sac-fondu-reserve,.sac-fondu-texte{animation:none!important}}
+
 .sac-lab,.sac-vider{font:inherit;font-weight:700;color:var(--sac-texte);background:var(--sac-fond2);border:2px solid #3d64a8;border-radius:11px;
   padding:8px 12px;min-height:44px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left}
 .sac-vider{cursor:pointer;border-style:dashed;font-weight:600}
@@ -63,8 +73,8 @@ body.ms .sac-reserve{--sac-bas:84px}
 @media (max-width:640px){
   .sac-reserve{padding:7px 0 8px;gap:5px}
   .sac-reserve-t{padding-inline:10px;font-size:.8em}
-  .sac-reserve-l{flex-wrap:nowrap;overflow-x:auto;padding:2px 10px 4px;scrollbar-width:thin;overscroll-behavior-x:contain}
-  .sac-reserve .sac-lab,.sac-reserve .sac-vider{flex:none;white-space:nowrap;touch-action:pan-x}
+  .sac-reserve-l{flex-wrap:wrap;overflow-x:hidden;padding:2px 10px 4px;max-height:min(30vh,220px)}
+  .sac-reserve .sac-lab,.sac-reserve .sac-vider{flex:1 1 11rem;white-space:normal;touch-action:pan-y;text-align:left}
 }
 /* lire son FAST, et le banc d'essai */
 .sac-bouton{font:inherit;font-weight:700;color:var(--sac-texte);background:var(--sac-fond2);border:2px solid var(--sac-bord);border-radius:10px;padding:7px 12px;min-height:44px;cursor:pointer}
