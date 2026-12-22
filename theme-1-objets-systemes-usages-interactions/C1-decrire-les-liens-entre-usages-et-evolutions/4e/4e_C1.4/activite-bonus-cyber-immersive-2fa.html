@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Séquence 4e – Cybersécurité et protection des données – V5 (Cyber Immersive)</title>
+<title>4e – Bonus cybersécurité : la double authentification (2FA)</title>
 <style>
   :root{
     --bg:#050f24; --bg2:#091d34; --panel:#0d2347; --line:#1f3f77;
@@ -1440,7 +1440,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </script>
 <!-- mode-mission v1 : fin -->
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
-<style>@media screen and (max-width:700px){.saved-note{text-align:start!important}.problematique{text-align:start}}@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
+<style>@media screen{html{scroll-padding-top:64px}html:has(body.ms){scroll-padding-bottom:104px}}@media screen and (pointer:coarse){summary{min-height:44px!important;align-content:center}input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]),select,textarea{min-height:44px!important}nav#navharm a{min-height:44px!important;display:inline-flex;align-items:center}.btn,button.btn,a.btn,.toolbar .btn{min-height:44px!important}.badges .badge[role=button],.badges .badge[data-comp]{position:relative}.badges .badge[role=button]::after,.badges .badge[data-comp]::after{content:"";position:absolute;inset:-7px;border-radius:inherit}}@media screen and (max-width:480px){main p,main li,main dd,main dt,main figcaption,main td,main th,main label,main summary,main legend{font-size:max(16px,1em)}main p a,main li a,main dd a,main td a,main p code,main li code,main dd code,main td code,main label code{overflow-wrap:anywhere}}@media screen{h1,h2,h3{text-wrap:balance}}</style>
 <!-- lisibilite-ecran : fin -->
 <style id="ligne-comp-css">
 /* La ligne des compétences au premier écran, une étiquette par code, chacune avec sa bulle (règles d'or n°388 et
@@ -1570,75 +1570,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 })();
 </script>
 <!-- infobulle-competences v1 : fin -->
-
-<!-- voix-consignes v1 : début — source unique : _outils/voix_consignes/ (poser.py). Ne pas le modifier dans la page. -->
-<style>
-/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py). */
-.voix-consigne,.voix-lent{display:inline-flex;align-items:center;gap:.35em;min-height:44px;min-width:44px;margin:0 .5em .35em 0;
-  padding:.35em .9em;border-radius:999px;border:1px solid var(--border,#274a8a);background:var(--btn,#1d4e89);
-  color:var(--text,#e4eaf5);font:inherit;font-size:.95em;line-height:1.2;cursor:pointer;vertical-align:middle}
-.voix-consigne:hover,.voix-lent:hover{background:var(--btn-h,#2966b1)}
-.voix-consigne:focus-visible,.voix-lent:focus-visible{outline:3px solid var(--hl,#61dafb);outline-offset:2px}
-.voix-consigne[aria-pressed="true"]{background:var(--btn-h,#2966b1);border-color:var(--hl,#61dafb)}
-.voix-lent{background:transparent;font-size:.85em}
-.voix-lent[aria-pressed="true"]{border-color:var(--hl,#61dafb)}
-.vc-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media print{.voix-consigne,.voix-lent{display:none!important}}
-</style>
-<script>
-/* Voix des consignes — règle d'or n°379 (en essai, 05/12/2026). Source unique : _outils/voix_consignes/ (poser.py).
-   Un bouton « 🔊 Écouter » par consigne lit son fichier (voix/<id>.ogg, sinon .mp3) ; le texte reste affiché ; rien ne
-   se lit au chargement ; un fichier absent cache son bouton ; « 🐢 Plus lent » (×0,85) est gardé dans ce navigateur. */
-(function () {
-  "use strict";
-  var D = document, courant = null, lent = false, annonce = null;
-  try { lent = localStorage.getItem("voix-consignes-lent") === "1"; } catch (e) { lent = false; }
-  function dire(t) {
-    if (!annonce) { annonce = D.createElement("p"); annonce.className = "vc-annonce"; annonce.setAttribute("aria-live", "polite"); D.body.appendChild(annonce); }
-    annonce.textContent = t;
-  }
-  function etat(b, joue) {
-    b.setAttribute("aria-pressed", joue ? "true" : "false");
-    var t = b.querySelector(".vc-txt"); if (t) t.textContent = joue ? "Pause" : "Écouter";
-  }
-  function arreter() { if (courant) { courant.a.pause(); etat(courant.b, false); courant = null; } }
-  function jouer(b) {
-    if (courant && courant.b === b) {
-      if (courant.a.paused) { courant.a.play(); etat(b, true); dire("Lecture de la consigne"); }
-      else { courant.a.pause(); etat(b, false); dire("Pause"); }
-      return;
-    }
-    arreter();
-    var base = b.getAttribute("data-voix"), a = new Audio(), opus = a.canPlayType('audio/ogg; codecs="opus"');
-    var repli = !opus;
-    a.src = base + (opus ? ".ogg" : ".mp3");
-    a.playbackRate = lent ? 0.85 : 1;
-    a.addEventListener("ended", function () { arreter(); dire("Fin de la consigne"); });
-    a.addEventListener("error", function () {
-      if (!repli) { repli = true; a.src = base + ".mp3"; a.playbackRate = lent ? 0.85 : 1; a.play().catch(function () {}); }
-      else { b.hidden = true; if (courant && courant.b === b) courant = null; }
-    });
-    courant = { a: a, b: b };
-    etat(b, true); dire("Lecture de la consigne");
-    var p = a.play(); if (p && p.catch) p.catch(function () {});
-  }
-  function majLent() {
-    var t = D.querySelectorAll(".voix-lent");
-    for (var i = 0; i < t.length; i++) t[i].setAttribute("aria-pressed", lent ? "true" : "false");
-    if (courant) courant.a.playbackRate = lent ? 0.85 : 1;
-  }
-  D.addEventListener("click", function (e) {
-    var c = e.target && e.target.closest ? e.target : null;
-    if (!c) return;
-    var b = c.closest(".voix-consigne");
-    if (b) { e.preventDefault(); jouer(b); return; }
-    var l = c.closest(".voix-lent");
-    if (l) { e.preventDefault(); lent = !lent; try { localStorage.setItem("voix-consignes-lent", lent ? "1" : "0"); } catch (x) {} majLent(); dire(lent ? "Voix plus lente" : "Voix normale"); }
-  });
-  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
-})();
-</script>
-<!-- voix-consignes : fin --></head>
+</head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
   <a href="../../../../index.html">&#8962; Accueil</a>
@@ -1648,160 +1580,52 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <main>
 
 <div class="container">
-  <!-- INTRO + MUSIQUE -->
+  <!-- INTRO -->
   <section class="intro">
-    <h1 class="neon">💻 Bienvenue dans la cybersécurité — Séquence 4e 🔐</h1>
+    <h1 class="neon">🔐 Bonus — la double authentification</h1>
 <div class="badges ligne-comp"><span class="badge niveau">Niveau 4e</span> <span title="Programme 2024 — 4e_C1.4 : Identifier et appliquer les règles pour un usage raisonné des objets communicants et des environnements numériques (propriété intellectuelle, identité numérique, témoins de connexion, géolocalisation)." class="badge code">4e_C1.4</span></div>
-    <div class="terminal">Protéger ses données • Comprendre les risques • Devenir citoyen numérique éclairé</div>
-    <div class="toolbar audio-ctl">
-      <button class="btn" id="audioToggle">🔈 Son activé</button>
-    </div>
+    <div class="terminal">Un mot de passe volé suffit-il pour entrer dans ton compte&nbsp;?</div>
   </section>
 
-  <!-- CHATGPT -->
-  <div class="saved-note encadre-ia">
-<b>🧭 Approfondir une notion avec une <abbr class="sigle" title="intelligence artificielle" tabindex="0">IA</abbr> — ce qu'il faut savoir d'abord</b>
-<p>Les assistants conversationnels (ChatGPT et les autres) savent expliquer une notion comme
-« rançongiciel » ou « hameçonnage ». Trois conditions avant d'en ouvrir un&nbsp;:
-il faut un <b>compte</b>, un <b>âge minimum</b> (13 ans, et l'accord d'un adulte avant 18 ans),
-et l'<b>accord de ton établissement</b> — tout ce que tu écris à un assistant part sur les
-serveurs de l'entreprise qui le fait tourner. C'est exactement le sujet de cette séquence.</p>
-<p><b>Alors avant de demander à une machine&nbsp;:</b> la <b>synthèse</b> de la séquence répond déjà à la
-plupart des questions, et ton professeur répond aux autres. Et si tu utilises un assistant,
-garde le réflexe qu'on travaille ici&nbsp;: <b>vérifie</b> ce qu'il te dit ailleurs qu'auprès de
-lui-même.</p>
-</div>
-
-  <!-- GLOSSAIRE -->
-  <section class="panel">
-    <h2>📖 Glossaire des sigles (FR • EN)</h2>
-    <p class="tiny">Survole pour une définition courte.</p>
-    <div>
-      <span class="tag tooltip" data-tip="Virtual Private Network • Chiffre la connexion et masque l’IP.">VPN</span>
-      <span class="tag tooltip" data-tip="HyperText Transfer Protocol Secure • Version chiffrée du protocole HTTP.">HTTPS</span>
-      <span class="tag tooltip" data-tip="Distributed Denial of Service • Saturation pour rendre un service indisponible.">DDoS</span>
-      <span class="tag tooltip" data-tip="Man-In-The-Middle • Interception d’échanges entre deux parties.">MITM</span>
-    </div>
-  </section>
-
-  <!-- 1.a -->
-  <section class="panel" id="ex1a">
-    <h2>1.a – Identifier risques et bonnes pratiques</h2>
-    <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cc625408df8" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><button type="button" class="voix-lent" aria-pressed="false" aria-label="Plus lent : la voix lit moins vite">🐢 <span>Plus lent</span></button>Survole chaque étiquette pour une définition claire et un exemple.</p>
-    <div class="grid-2">
-      <div>
-        <h3>🛑 Risques / attaques</h3>
-        <div>
-          <span class="tag tooltip" data-tip="🎣 Phishing (hameçonnage) : message piégé qui imite un service (ex : faux impots.gouv).">Phishing</span>
-          <span class="tag tooltip" data-tip="🧨 Ransomware (rançongiciel) : chiffre vos fichiers & demande une rançon (ex : WannaCry, hôpitaux).">Ransomware</span>
-          <span class="tag tooltip" data-tip="🌐 MITM (homme du milieu) : intercepte/modifie les échanges sur un réseau.">MITM</span>
-          <span class="tag tooltip" data-tip="⚡ DDoS : inonde un serveur de requêtes pour le faire tomber.">DDoS</span>
-          <span class="tag tooltip" data-tip="🐛 Malware : logiciel malveillant (virus/spyware).">Malware</span>
-        </div>
-      </div>
-      <div>
-        <h3>🛡️ Bonnes pratiques</h3>
-        <div>
-          <span class="tag tooltip" data-tip="Mots de passe longs et uniques pour chaque site.">Mots de passe forts</span>
-          <span class="tag tooltip" data-tip="2FA : deux facteurs de catégories différentes, par exemple ce que je sais et ce que je possède.">2FA</span>
-          <span class="tag tooltip" data-tip="Mettre à jour système et applications pour corriger des failles.">Mises à jour</span>
-          <span class="tag tooltip" data-tip="Sauvegardes régulières (cloud + clé USB) pour restaurer après incident.">Sauvegardes</span>
-          <span class="tag tooltip" data-tip="Vérifier l’URL, ne pas cliquer sur des liens suspects.">Esprit critique</span>
-        </div>
-        <div class="panel" style="margin-top:8px;background:#0b274f;border-left:4px solid var(--accent)">
-          💡 Astuce : crée une <em>phrase de passe</em> + active la <strong>2FA</strong> quand c’est possible.<br/>
-          Exemple : <code>bouton-marmite-carotte-volcan-pinceau-valise-crocodile</code> — des mots tirés au hasard, dont aucun ne parle de toi : «&nbsp;Personne ne doit deviner votre mot de passe à partir du nom de votre chien&nbsp;» (CNIL, <a href="https://www.cnil.fr/fr/les-conseils-de-la-cnil-pour-un-bon-mot-de-passe">«&nbsp;Les conseils de la CNIL pour un bon mot de passe&nbsp;»</a>, consulté le 23/09/2026).
-          <div style="margin-top:8px">
-            <button class="btn btn-secondary" id="help2faBtn">ℹ️ Comprendre le 2FA</button>
-            <span id="chk2fa" class="badge">2FA</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2.a -->
-  <section class="panel" id="py">
-    <h2>2.a – Programme Python</h2>
-<p class="activite-en-ligne">🌐 <b>Cette activité demande une connexion Internet</b> — le code Python se teste dans un compilateur en ligne.</p>
-    <p><strong>Compilateur en ligne recommandé :</strong> 🌐 <a href="https://www.online-python.com/" target="_blank">Online Python</a></p>
-    <div class="panel" style="background:#0a2547">
-      🔍 <strong>Qu’est-ce qu’une <abbr class="sigle" title="adresse d&#x27;une page web" tabindex="0">URL</abbr> ?</strong> C’est l’<em>adresse</em> d’une ressource sur Internet (ex. <code>https://www.education.gouv.fr</code>).<br/>
-      🔒 <strong>HTTPS</strong> = chiffré et sécurisé.  ⚠️ <strong><abbr class="sigle" title="HyperText Transfer Protocol, le protocole du web" tabindex="0">HTTP</abbr></strong> = non chiffré, donc vulnérable.
-    </div>
-
-    <h3>🧠 Synthèse : Touche Tab &amp; Indentation en Python</h3>
-    <p>En Python, l’<strong>indentation</strong> (décalage vers la droite) est <u>obligatoire</u> pour délimiter les blocs (<code>if</code>, <code>for</code>, <code>def</code>...). La touche <span class="kbd">Tab</span> insère souvent <strong>4 espaces</strong>.</p>
-
-    <!-- Image de la touche TAB : place le fichier dans /images/tab_key.png de ton dépôt -->
-    <p class="tiny">📍 Sur un clavier standard, la touche <strong>Tab</strong> se situe <em>au-dessus</em> de <strong>Caps Lock</strong> et <em>à gauche</em> de la touche <strong>A</strong> (AZERTY).</p>
-    <p style="text-align:center"><img src="Images/touche_tab.svg" alt="La touche Tabulation du clavier, marquée Tab, avec ses deux flèches opposées." style="max-width:260px;border-radius:8px"/></p>
-
-    <pre data-code-colore="python"><code># Vérifie si l’URL est sécurisée
-url = "http://example.com"  # modifiez cette variable pour tester
-
-if url.startswith("https://"):
-    print("Connexion sécurisée ✅ (HTTPS)")
-else:
-    print("Connexion non sécurisée ⚠️ (HTTP)")
-</code></pre>
-
-    <div class="grid-2">
-      <div>
-        <h3>⚠️ Erreur fréquente : IndentationError</h3>
-        <p class="tiny">Python attend une indentation après <code>if</code>/<code>for</code>/etc. Sans cela → <em>IndentationError</em>.</p>
-        <!-- Tu peux insérer ici ta capture : <img src="images/indentation_error.png" style="max-width:100%;border-radius:10px" alt="IndentationError"> -->
-      </div>
-      <div>
-        <h3>✅ Exécution OK</h3>
-        <p class="tiny">Quand tout est correct, le compilateur affiche :</p>
-        <!-- Image générée en SVG (Return Code 0) -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" style="max-width:100%;border-radius:10px">
-          <rect width="600" height="200" fill="#0b1f3a"/>
-          <text x="300" y="105" text-anchor="middle" font-family="ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace" font-size="22" fill="#81fba1">** Process exited - Return Code: 0 **</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3.a -->
-  <section class="panel" id="data3a">
-    <h2>3.a – Classer les données</h2>
-    <div class="toolbar">
-      <button class="btn btn-secondary" id="helpId">🆘 Aide Identité</button>
-      <button class="btn btn-secondary" id="helpContact">🆘 Aide Contact</button>
-      <button class="btn btn-secondary" id="helpSens">🆘 Aide Données sensibles</button>
-    </div>
-    <p class="tiny consigne"><button type="button" class="voix-consigne" data-voix="voix/ceef0c26a12" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>Objectif : comprendre <em>quelle donnée va dans quelle catégorie</em> (exemples dans les aides).</p>
-  </section>
-
-  <!-- 3.b -->
-  <section class="panel" id="why3b">
-    <h2>3.b – Pourquoi sont-elles sensibles ?</h2>
-    <p>Quelques cas réels pour comprendre l’impact :</p>
+  <!-- COMPRENDRE LA 2FA -->
+  <section class="panel" id="comprendre-2fa">
+    <h2>🔐 Comprendre la <abbr class="sigle" title="authentification à deux facteurs (two-factor authentication)" tabindex="0">2FA</abbr></h2>
+    <p>La <b>2FA</b>, ou <b>double authentification</b>, demande <b>deux preuves</b> que c'est bien toi.</p>
     <ul>
-      <li>💳 <strong>Equifax (2017)</strong> : fuite massive d’identités (≈147M).</li>
-      <li>🏥 <strong>CHU de Brest (2023)</strong> : piratage et divulgation de données médicales.</li>
-      <li>📱 <strong>Facebook (2021)</strong> : 533M de n° de téléphone publiés.</li>
+      <li>La première est une chose que tu <b>sais</b>&nbsp;: ton mot de passe.</li>
+      <li>La seconde est une chose que tu <b>as</b>&nbsp;: ton téléphone, ou une clé de sécurité.</li>
     </ul>
+    <h3>À quoi ressemble la seconde preuve&nbsp;?</h3>
+    <ul>
+      <li>📱 un code reçu par SMS (message court)&nbsp;;</li>
+      <li>🔐 un code affiché par une application d'authentification&nbsp;;</li>
+      <li>🔔 une notification à accepter sur ton téléphone&nbsp;;</li>
+      <li>🔑 une petite clé de sécurité, à brancher ou à approcher.</li>
+    </ul>
+    <p>⚠️ Ce code ne se donne à <b>personne</b>&nbsp;: un faux message peut aussi te le demander.</p>
   </section>
 
-  <!-- Différence -->
-  <section class="panel" id="diff">
-    <h2>❓ Différence : ransomware vs phishing</h2>
-    <p>Besoin d’un rappel ? <button class="btn btn-secondary" id="btnRecall">ℹ️ Définitions du 1.a</button></p>
-  </section>
-
-  <!-- E-réputation -->
-  <section class="panel" id="erep">
-    <h2>6.b – E-réputation</h2>
-    <p>Des affaires récentes montrent que <strong>publier sans réfléchir</strong> peut détruire une réputation : diffusion d’images privées, deepfakes d’enseignants, anciens posts ressortis des années après…</p>
-    <div class="panel" style="background:#0a2547">⚠️ <strong>Pense avant de poster :</strong> ce que tu publies aujourd’hui peut réapparaître demain (études, emploi, amitiés).</div>
+  <!-- TEST -->
+  <section class="panel" id="test-2fa">
+    <h2>🧠 Test minute <span id="chk2fa"></span></h2>
+    <p>Coche ce qui est vrai. Il peut y avoir plusieurs bonnes réponses.</p>
+    <p><label><input type="checkbox" name="q2fa" value="r"> La 2FA remplace le mot de passe.</label></p>
+    <p><label><input type="checkbox" name="q2fa" value="v"> La 2FA demande deux preuves différentes.</label></p>
+    <p><label><input type="checkbox" name="q2fa" value="r2"> La 2FA ne sert qu'aux comptes bancaires.</label></p>
+    <div class="toolbar">
+      <button class="btn" id="chk2faBtn" type="button">Vérifier mes réponses</button>
+      <span id="res2fa" class="badge" role="status"></span>
+    </div>
+    <details><summary>✅ Correction — à ouvrir après avoir vérifié</summary>
+      <p><b>Vrai</b>&nbsp;: la 2FA demande deux preuves différentes, une que tu sais et une que tu as.</p>
+      <p>✘ «&nbsp;La 2FA remplace le mot de passe&nbsp;»&nbsp;: elle s'y ajoute. Il faut toujours un bon mot de passe.</p>
+      <p>✘ «&nbsp;La 2FA ne sert qu'aux comptes bancaires&nbsp;»&nbsp;: elle protège aussi ta messagerie, tes jeux, tes réseaux.</p>
+    </details>
   </section>
 
   <!-- Export -->
   <section class="panel">
-    <h2>Récapitulatif & Export</h2><!-- transfert t1 v1 début --><div id="nouvelle-donnee" style="scroll-margin-top:12rem"><!-- Un exercice indépendant des scores de la page. -->
+    <h2>🎁 Pour aller plus loin</h2><!-- transfert t1 v1 début --><div id="nouvelle-donnee" style="scroll-margin-top:12rem"><!-- Un exercice indépendant des scores de la page. -->
 <details style="margin:.8rem 0;border:1px solid #678697;border-radius:12px;padding:.65rem"><!-- Facultatif, sans alourdir la lecture. -->
 <summary style="cursor:pointer;min-height:44px;font-weight:700;line-height:1.55">À toi de décider · Le club · Deux preuves ? <small> · 4 min · facultatif</small></summary><!-- Point d’entrée. -->
 <div id="preuve-t1"></div><!-- Les champs restent séparés de ceux des exercices notés. -->
@@ -1937,113 +1761,14 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
 <style>@media print{html body.imprime-t1>:not(#trace-t1),html body #nouvelle-donnee{display:none!important}}</style><!-- Éviter la double impression. -->
 </div><!-- Fin du transfert. --><!-- transfert t1 v1 fin -->
     <div class="note-bar">
-      <span>Note automatique : <strong id="note20">0</strong>/20</span>
       <button class="btn" id="btnPrint">📄 Exporter en PDF</button>
     </div>
   </section>
 </div>
 
-<!-- MODALES -->
-<div class="modal" id="modal2fa" style="position:fixed;inset:0;background:rgba(0,10,20,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50">
-  <div class="box" style="background:#0c2346;border:1px solid #2a5796;border-radius:12px;max-width:760px;width:100%;padding:16px;box-shadow:var(--glow)">
-    <span class="close" data-close="#modal2fa" style="float:right;cursor:pointer;color:#cde6ff">✖ Fermer</span>
-    <h3>🔐 Comprendre le 2FA (Authentification à deux facteurs)</h3>
-    <p>Le <strong>2FA</strong> demande deux preuves de <u>catégories différentes</u> : par exemple un mot de passe (ce que je sais) et une clé de sécurité (ce que je possède). Deux mots de passe mémorisés restent un seul type de facteur.</p>
-    <ul>
-      <li>📱 Code reçu par SMS</li>
-      <li>🔐 Application d’authentification (Google/Microsoft Authenticator)</li>
-      <li>🔔 Notification “push” sur ton téléphone</li>
-      <li>🔑 Clé de sécurité physique (YubiKey…)</li>
-    </ul>
-    <div class="panel" style="background:#0a2547">
-      <strong>🧠 Test minute</strong> — coche la/les affirmation(s) vraie(s)<br/>
-      <label><input type="checkbox" name="q2fa" value="r" /> Le 2FA remplace le mot de passe.</label><br/>
-      <label><input type="checkbox" name="q2fa" value="v" /> Le 2FA demande deux preuves de catégories différentes.</label><br/>
-      <label><input type="checkbox" name="q2fa" value="r2" /> Le 2FA ne sert qu’aux comptes bancaires.</label><br/>
-      <div class="toolbar">
-        <button class="btn" id="chk2faBtn">Vérifier mes réponses</button>
-        <span id="res2fa" class="badge"></span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="modalRecall" style="position:fixed;inset:0;background:rgba(0,10,20,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50">
-  <div class="box" style="background:#0c2346;border:1px solid #2a5796;border-radius:12px;max-width:760px;width:100%;padding:16px;box-shadow:var(--glow)">
-    <span class="close" data-close="#modalRecall" style="float:right;cursor:pointer;color:#cde6ff">✖ Fermer</span>
-    <h3>ℹ️ Rappel – Définitions (extrait du 1.a)</h3>
-    <ul>
-      <li><strong>Ransomware</strong> : chiffre vos fichiers et demande une rançon.</li>
-      <li><strong>Phishing</strong> : se fait passer pour un service afin de voler des informations.</li>
-      <li><strong>MITM</strong> : intercepte les communications sur un réseau.</li>
-      <li><strong>DDoS</strong> : submerge un service de requêtes jusqu’à l’indisponibilité.</li>
-    </ul>
-  </div>
-</div>
-
 <script>
-  /* =========================
-     Musique d’ambiance (WebAudio)
-     — synthèse locale : 58 s env., fade-in/out
-     ========================= */
-  (function(){
-    const btn = document.getElementById('audioToggle');
-    let ctx, osc, gain, stopAt;  // WebAudio nodes
-    function startSound(){
-      if (ctx) { try { ctx.resume(); } catch(e){} return; }
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      osc = ctx.createOscillator();
-      gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 220; // A3
-      gain.gain.value = 0.0;
-      osc.connect(gain).connect(ctx.destination);
-      osc.start();
-
-      // Fade-in 3s
-      const now = ctx.currentTime;
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.linearRampToValueAtTime(0.28, now + 3.0);
-
-      // Légère modulation pour effet "pad"
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.type = 'sine'; lfo.frequency.value = 0.15; // très lent
-      lfoGain.gain.value = 6; // +/- 6 Hz
-      lfo.connect(lfoGain).connect(osc.frequency);
-      lfo.start();
-
-      // Arrêt automatique à ~58 s (fade-out 3s)
-      stopAt = now + 58;
-      gain.gain.setValueAtTime(0.28, stopAt - 3);
-      gain.gain.linearRampToValueAtTime(0.0, stopAt);
-      setTimeout(stopSound, 58000);
-    }
-    function stopSound(){
-      if (!ctx) return;
-      try { gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); } catch(e){}
-      try { osc.stop(ctx.currentTime + 0.6); } catch(e){}
-      try { ctx.close(); } catch(e){}
-      ctx = osc = gain = null;
-    }
-    // Auto-play au chargement (peut être bloqué par le navigateur ; le bouton sert de secours)
-    window.addEventListener('load', startSound, { once:true });
-    btn && btn.addEventListener('click', ()=>{
-      if (!ctx) { startSound(); btn.textContent = '🔈 Son activé'; }
-      else if (ctx.state === 'running') { ctx.suspend(); btn.textContent = '🔇 Son coupé'; }
-      else { ctx.resume(); btn.textContent = '🔈 Son activé'; }
-    });
-  })();
-
   // Export PDF
   document.getElementById('btnPrint')?.addEventListener('click',()=>window.print());
-
-  // Ouvrir / fermer modales
-  document.getElementById('help2faBtn')?.addEventListener('click',()=>document.getElementById('modal2fa').style.display='flex');
-  document.getElementById('btnRecall')?.addEventListener('click',()=>document.getElementById('modalRecall').style.display='flex');
-  document.querySelectorAll('[data-close]')?.forEach(x=>x.addEventListener('click',e=>{
-    const sel=e.currentTarget.getAttribute('data-close'); document.querySelector(sel).style.display='none';
-  }));
 
   // Mini-test 2FA + coche ✔ persistante
   const chkBtn = document.getElementById('chk2faBtn');
@@ -2058,12 +1783,9 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
   chkBtn?.addEventListener('click',()=>{
     const boxes = [...document.querySelectorAll('input[name="q2fa"]')];
     const ok = boxes.find(b=>b.value==='v' && b.checked) && !boxes.find(b=>b.value!=='v' && b.checked);
-    if(ok){ res2fa.textContent='🎉 Bravo !'; res2fa.className='badge'; setValidated(); }
-    else { res2fa.textContent='⚠️ Essaie encore'; res2fa.className='badge'; }
+    if(ok){ res2fa.textContent='🎉 Oui : deux preuves différentes.'; res2fa.className='badge'; setValidated(); }
+    else { res2fa.textContent='⚠️ Pas encore : relis « Comprendre la 2FA », puis réessaie.'; res2fa.className='badge'; }
   });
-
-  // Placeholder note globale (à brancher si tu ajoutes d’autres exercices notés)
-  document.getElementById('note20').textContent = '0';
 </script>
 
 <!-- loupe-images-v2 — agrandisseur d'images, règle d'or n°92. Aucune bibliothèque, aucun

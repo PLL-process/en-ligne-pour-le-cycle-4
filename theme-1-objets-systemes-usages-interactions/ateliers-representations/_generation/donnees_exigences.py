@@ -498,7 +498,7 @@ RETOURS_VERDICTS_E3 = {
             "f0": "L'étanchéité est en F1, pas en F0. Et sans aucun écart, il n'y a rien à refuser."},
     "1.2": {"atteint": "11,5\u00a0L, c'est plus que 10\u00a0L : le niveau « au plus 10\u00a0L » n'est pas atteint.",
             "marge": "La marge F2 s'arrête à 11\u00a0L. 11,5\u00a0L la dépasse de 0,5\u00a0L : même de peu, c'est hors de la marge.",
-            "f0": "La sobriété est en F2 (de 9 à 11\u00a0L acceptés), pas en F0 : non validée, oui, mais parce que l'écart dépasse "
+            "f0": "La sobriété est en F2 (jusqu'à 11\u00a0L acceptés), pas en F0 : non validée, oui, mais parce que l'écart dépasse "
                   "la marge."},
     "1.3": {"atteint": "4\u00a0min, c'est plus que 2\u00a0min : le niveau n'est pas atteint. Regarde si la marge accepte cet écart.",
             "hors": "La marge F3 va jusqu'à 5\u00a0min, sans outil : 4\u00a0min sans outil reste dans la marge.",
@@ -524,7 +524,7 @@ TABLEAU_E3 = dict(
             dict(menu="verdict", bonne="atteint", indice="Aucune goutte : c'est exactement ce qui était demandé. Y a-t-il un écart ?",
                  retours=RETOURS_VERDICTS_E3["1.1"])]),
         dict(nom="Exigence 1.2, sobriété", cases=[
-            "1.2 Sobriété", "au plus 10&nbsp;L d'eau par jour", "F2&nbsp;: de 9 à 11&nbsp;L acceptés",
+            "1.2 Sobriété", "au plus 10&nbsp;L d'eau par jour", "F2&nbsp;: jusqu'à 11&nbsp;L acceptés",
             dict(menu="test", bonne="t1", indice="On mesure un volume d'eau sur une journée. Quel test le fait ?",
                  retours=RETOURS_TESTS_E3["1.2"]),
             "11,5&nbsp;L en 24&nbsp;h",
@@ -571,7 +571,7 @@ E3 = dict(
           ("valider", "dire, preuve à l'appui, que le résultat du test respecte l'exigence."),
           ("flexibilité", "l'écart que le client accepte autour du niveau. Classe F0&nbsp;: aucun écart (impératif)&nbsp;; F1&nbsp;: "
            "un petit écart, peu négociable&nbsp;; F2&nbsp;: négociable&nbsp;; F3&nbsp;: très négociable. On peut aussi l'écrire "
-           "en chiffres&nbsp;: «&nbsp;de 9 à 11&nbsp;L&nbsp;».")],
+           "en chiffres&nbsp;: «&nbsp;jusqu'à 11&nbsp;L&nbsp;».")],
     intro="<p>Le club a fabriqué un prototype du système d'arrosage. Avant de l'installer, on <b>vérifie</b> chaque exigence "
           "par un test. Dans le diagramme des exigences, chaque test a son bloc «&nbsp;testCase&nbsp;», relié à l'exigence "
           "par une flèche en tirets «&nbsp;verify&nbsp;»&nbsp;: «&nbsp;ce test vérifie cette exigence&nbsp;».</p>"
@@ -803,7 +803,7 @@ E5 = dict(
     objectif="attribuer une classe de flexibilité (F0 à F3) à chaque exigence, d'après l'écart que le client accepte.",
     production="cinq classes de flexibilité, et la même marge écrite en chiffres.",
     mots=[("flexibilité", "l'écart que le client accepte autour du niveau, sans refuser l'objet."), MOT_CLASSES,
-          ("tolérance chiffrée", "l'autre façon d'écrire la flexibilité&nbsp;: avec des nombres («&nbsp;de 9 à 11&nbsp;L&nbsp;», "
+          ("tolérance chiffrée", "l'autre façon d'écrire la flexibilité&nbsp;: avec des nombres («&nbsp;jusqu'à 11&nbsp;L&nbsp;», "
            "«&nbsp;± 1&nbsp;L&nbsp;», «&nbsp;au moins&nbsp;», «&nbsp;au plus&nbsp;»)."),
           ("comité de quartier", "l'association des habitants qui commande la station&nbsp;: c'est le client.")],
     intro="<p>Le cahier des charges de la station porte, pour chaque exigence, une <b>flexibilité</b>&nbsp;: l'écart que le "
@@ -1033,7 +1033,7 @@ TABLE_FLEX = ('<div class="defile"><table><tr><th>Classe</th><th>Flexibilité</t
               "<tr><td>F1</td><td>faible&nbsp;: peu négociable</td><td>«&nbsp;À la rigueur, si…&nbsp;» (un écart, à une condition)</td>"
               "<td>IPX3 seulement sous l'abri, preuve à l'appui</td></tr>"
               "<tr><td>F2</td><td>moyenne&nbsp;: négociable</td><td>«&nbsp;Un peu plus, un peu moins, ça ira.&nbsp;»</td>"
-              "<td>de 9 à 11&nbsp;L par jour</td></tr>"
+              "<td>jusqu'à 11&nbsp;L au lieu de 10</td></tr>"
               "<tr><td>F3</td><td>forte&nbsp;: très négociable</td><td>«&nbsp;Même bien plus, ça m'ira.&nbsp;»</td>"
               "<td>réglage en 5&nbsp;min au lieu de 2</td></tr></table></div>")
 
@@ -1064,7 +1064,7 @@ COURS = {
           "<li><b>Écart</b> = résultat mesuré − niveau demandé.</li></ul>"
           "<h3>Valider avec la flexibilité</h3><ul>"
           "<li>Le cahier des charges donne à chaque exigence sa <b>flexibilité</b>&nbsp;: l'écart que le client accepte. Elle "
-          "s'écrit de deux façons&nbsp;: une <b>classe</b>, de F0 à F3, ou une <b>tolérance chiffrée</b> («&nbsp;de 9 à "
+          "s'écrit de deux façons&nbsp;: une <b>classe</b>, de F0 à F3, ou une <b>tolérance chiffrée</b> («&nbsp;jusqu'à "
           "11&nbsp;L&nbsp;», «&nbsp;± 1&nbsp;L&nbsp;»).</li></ul>" + TABLE_FLEX +
           "<ul><li>Écart dans la marge → exigence <b>validée</b>. Écart hors de la marge, même de peu → <b>non validée</b>. "
           "En <b>F0</b>, aucun écart n'est validé.</li>"

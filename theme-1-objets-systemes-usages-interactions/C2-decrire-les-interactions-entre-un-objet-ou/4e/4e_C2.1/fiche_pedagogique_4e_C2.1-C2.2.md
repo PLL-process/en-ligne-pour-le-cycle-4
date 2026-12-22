@@ -44,10 +44,10 @@ Ce désaccord n'est pas un décor : c'est l'énoncé du problème. Une réclamat
 
 Les chiffres sont construits pour qu'un fait contre-intuitif apparaisse **sans que vous l'annonciez** :
 
-- « **choisir** » est l'étape la plus longue en **moyenne** — 40 s — et **personne ne s'en plaint** ;
-  un usager la trouve même pratique ;
-- « **déverrouiller** » ne fait que 29 s de moyenne, mais monte à **83 s** parce que **9 retraits sur
-  30** ont demandé une reprise. **Trois verbatims sur douze** en parlent.
+- « **choisir** » est l'étape la plus longue en **moyenne** — 40 s — et **les avis sont partagés** : Wang la trouve trop longue ;
+  un autre usager, Ma, la trouve pratique ;
+- « **déverrouiller** » ne fait que 29 s de moyenne, mais monte à **83 s** ; **9 retraits sur
+  30** ont demandé une reprise (c'est un indice, pas une preuve de la cause). **Trois verbatims sur douze** en parlent.
 
 La phrase à faire écrire, si vous n'en gardez qu'une : **on ne se plaint pas de la moyenne, on se
 plaint de ce qu'on a vécu.**

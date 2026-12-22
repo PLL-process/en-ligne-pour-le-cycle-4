@@ -8,7 +8,7 @@ widget « tableau » (règle n°317 : le cahier des charges se complète dans le
 retour par option) ; `incrustations.py` le pose dans les séquences (lot `incrustations_lots/rappel_cahier_des_charges.py`)
 et `moteur.page_atelier` en tête des ateliers « Le diagramme des exigences » de 4e et de 3e.
 
-Les mots de référence sont ceux de la leçon de 4e (atelier « Le diagramme des interacteurs extérieurs », exercice 6, et
+Les mots de référence sont ceux de la leçon de 4e (atelier « Le diagramme des interacteurs extérieurs », exercice 2, et
 son cours « Le cahier des charges fonctionnel », « Critère, niveau, flexibilité ») : ils font foi.
 
 Un rappel : `id`, `niveau`, `sequence` (chemin depuis la racine du dépôt) et `avant` (la phrase repère, unique), ou
@@ -28,7 +28,7 @@ CODE = "4e_C2.2"
 
 #: (chemin depuis le dossier des ateliers, ancre, emoji, texte du lien)
 LECON = ("interacteurs-pieuvre/atelier_4e_interacteurs-pieuvre.html", "#pv_4e_e6", "🐙",
-         "l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 6, «&nbsp;Le cahier des charges&nbsp;: "
+         "l'atelier de 4e «&nbsp;Le diagramme des interacteurs extérieurs&nbsp;», exercice 2, «&nbsp;Le cahier des charges&nbsp;: "
          "critère, niveau, flexibilité&nbsp;», et son cours")
 
 #: Les mots de référence (leçon de 4e), dans l'ordre des colonnes du tableau.
@@ -219,7 +219,7 @@ def exercice(r):
                       colonnes=COLONNES, largeurs=[14, 27, 22, 19, 18], menus=MENUS,
                       lignes=[dict(nom=L["nom"], cases=L["cases"]) for L in lignes])],
         aides=["<p>Remplis le tableau <b>colonne par colonne</b>. Pour chaque case, relis la définition du mot, juste au-dessus, "
-               "dans «&nbsp;Les mots du cahier des charges&nbsp;».</p>",
+               "dans «&nbsp;Les mots de référence&nbsp;».</p>",
                "<ul><li><b>Fonction</b>&nbsp;: deux interacteurs reliés en passant par l'objet → FP&nbsp;; un seul → FC.</li>"
                "<li><b>Désignation</b>&nbsp;: le premier mot est un verbe à l'infinitif (permettre, résister, être…).</li>"
                "<li><b>Critère</b>&nbsp;: demande-toi «&nbsp;qu'est-ce que je mesurerais&nbsp;?&nbsp;». Une valeur avec «&nbsp;au "
@@ -568,7 +568,7 @@ RAPPELS = [
          pourquoi="Ta grille va peser les solutions d'après le <b>cahier des charges</b> du local. Avant, trois minutes pour "
                   "retrouver ce que dit chaque case d'une ligne, sur celle de la température.",
          lignes=[
-             ligne("Ligne 1, les serveurs", "La température du local", "fc", "les serveurs",
+             ligne("Ligne 1, la température", "La température du local", "fp", "les élèves et les professeurs → l'air du local",
                    dict(bon="Garder le local assez frais pour les serveurs",
                         nom=("Refroidissement du local des serveurs", "Refroidissement", "garder, refroidir"),
                         sujet=("Le local reste sous 32 °C l'après-midi", "le local"),

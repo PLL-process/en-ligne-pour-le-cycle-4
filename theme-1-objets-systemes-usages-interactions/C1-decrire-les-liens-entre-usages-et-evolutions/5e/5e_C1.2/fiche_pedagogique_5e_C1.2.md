@@ -21,7 +21,7 @@ d'une même fonction écrits dans deux cases reliées par « ou » ; le construi
 
 `5e_C1.2` — *Comparer des principes techniques pour une même fonction technique.*
 **Socle** : D1.3 (lire et exploiter un tableau de mesures) · D4 · D5.
-**CRCN 1.3** — traiter des données. **La trace est le classeur `comparatif_freinage_groupeXX`
+**CRCN 1.3** — traiter des données. **La trace est le classeur `comparatif_shenzhen_groupeXX`
 produit dans l'activité CRCN du lot** (`activite_crcn_donnees_freinage_5e_C1.2.html`, atteinte depuis
 l'index) : une colonne insérée, des priorités saisies, un tri, un filtre — des transformations
 visibles dans un fichier conservé (règle n°60). Le relevé écrit de l'activité 2 atteste la
@@ -46,7 +46,7 @@ contexte**, et assumer ce qu'on perd.
 |---|---|---|---|
 | Billet | Trois mots à ne pas confondre — **sans note** | 5 min | aiguillage seul |
 | 1 | **Une fonction, trois principes** | 40 min | un relevé d'observation en trois lignes + 5 appariements |
-| 2 | **Comparer avec des chiffres** | 50 min | six critères, meilleur et moins bon, **et ce que le tableau ne dit pas** |
+| 2 | **Comparer avec des chiffres** | 40 min + 10 min d’échauffement | six critères, meilleur et moins bon, **et ce que le tableau ne dit pas** |
 | 3 | **Choisir pour Sainte-Luce** | 40 min | un principe, **deux raisons chiffrées**, et **une perte assumée** |
 | 4 | **Conseiller** — act. 4 : le vélo-cargo de Léa, deux principes dans un FAST (exercice de l'atelier FAST 5e) | 15 min | cinq propriétés rangées, un choix, une phrase (vérifié par l'exercice, clé `rep_fast_5e_e3`) |
 | 4 | act. 5 : **Léa dans la grande descente** — conseiller avec des chiffres | 25 min | un frein, **deux chiffres**, **une perte**, et ce qui distingue Léa du collège |
@@ -75,7 +75,7 @@ au lieu d'être appris.
 | Fichier | Contenu | Ce qu'il apporte |
 |---|---|---|
 | `donnees_freinage_sainte_luce_simulees.csv` | 3 solutions × 6 critères | le tableau de comparaison |
-| `releves_essai_college_sainte_luce_simules.csv` | 15 freinages chronométrés | **la fiche en est la moyenne exacte** — donc vérifiable |
+| `releves_essai_college_sainte_luce_simules.csv` | 15 freinages mesurés | **les douze essais sur le plat redonnent exactement la fiche** — donc vérifiable |
 
 Toutes **simulées** et **déterministes** (règle n°48). L'écart sec/pluie vaut **+3,1 m** pour les
 patins, **+1,0 m** pour le disque, **+0,8 m** pour le tambour : c'est là que le choix se joue.
@@ -127,8 +127,8 @@ séquence ne l'efface pas.
 **Ne tranchez pas entre le disque et le tambour.** Les deux sont défendables. Si la classe attend
 « la » bonne réponse, l'objectif est manqué : ce qui s'évalue est la qualité de la défense.
 
-**Le Bonus 1 n'est pas un supplément** — c'est lui qui achève la leçon. Le même tableau, à
-Fort-de-France, désigne les patins. Si le temps manque, faites-le **à l'oral en deux minutes**
+**Le Bonus 1 n'est pas un supplément** — c'est lui qui achève la leçon. Le même tableau, dans
+une ville de plaine sèche, désigne les patins. Si le temps manque, faites-le **à l'oral en deux minutes**
 plutôt que de le sauter.
 
 ## Deux routes vers ce code

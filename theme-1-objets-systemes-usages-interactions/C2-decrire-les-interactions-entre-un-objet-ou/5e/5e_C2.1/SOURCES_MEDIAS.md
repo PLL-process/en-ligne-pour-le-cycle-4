@@ -21,7 +21,7 @@ directement ce qu'il faut trouver.
 | `Images/la_station_et_sa_limite.svg` | SVG original écrit à la main, station simulée | Claude (Opus 5), pour ce dépôt | CC0 1.0 | Activité 1, avant la figure des interacteurs : la station vue de côté — borne, écran-lecteur, boîtier, point d'ancrage, vélo accroché, trottoir, câble d'alimentation, sol — chaque élément nommé de la même façon ; consigne « Entoure uniquement ce qui appartient à la station. » Repris tel quel dans la carte de la synthèse élève, comme image de l'objet (n°316, 29/10/2026) : la séquence l'a déjà montré, il n'y donne aucune réponse de plus. |
 | `Images/cinq_choix_sur_la_station.svg` | SVG original écrit à la main, station simulée | Claude (Opus 5), pour ce dépôt | CC0 1.0 | Activité 2, après le tableau `lire_un_choix_de_conception.svg` : la position des cinq détails sur l'objet, numérotés, avec la formulation exacte de la page ; ni interacteur ni domaine |
 | `Images/station_A_station_B.svg` | SVG original écrit à la main, stations simulées | Claude (Opus 5), pour ce dépôt | CC0 1.0 | Activité 3, avant ses questions : les deux stations côte à côte avec les termes de la page, sans dire laquelle est la meilleure ni à quel interacteur chaque choix répond |
-| `Images/shenzhen_sainte_luce.svg` | SVG original écrit à la main | Claude (Opus 5), pour ce dépôt | CC0 1.0 | Correction complète de l'activité 3 : les trois interacteurs qui changent en Martinique, et le choix à revoir en face, dans les termes de la correction |
+| `Images/shenzhen_sainte_luce.svg` | SVG original écrit à la main | Claude (Opus 5), pour ce dépôt | CC0 1.0 | Correction complète de l'activité 5 : les trois interacteurs qui comptent davantage à Sainte-Luce, et le choix à revoir en face, dans les termes de la correction |
 
 Même facture que les deux figures précédentes : `viewBox`, `role="img"` et `aria-labelledby`,
 `<title>` et `<desc>` complets, `<style>` à sélecteurs simples (règle n°287), fond du dépôt, texte
@@ -73,7 +73,17 @@ Copie, octet pour octet, de `theme-1-objets-systemes-usages-interactions/C2-decr
 
 | Fichier | Nature | Auteur | Licence | Rôle pédagogique |
 |---|---|---|---|---|
-| `Images/bete_a_cornes_de_la_station.svg` | SVG original, tiré du gabarit de la bête à cornes de la page (le modèle de Pascal, cadre `50 150 960 570`) : les trois questions au-dessus de cases vides, « La station de vélos » dans l'ellipse du centre | Claude (Opus 5.5), pour ce dépôt | CC0 1.0 | QCM, question 2 (« dans quelle case va le vélo ? ») : le schéma sous les yeux, muet sur la réponse (n°331). Les questions 24 et 29 reprennent `cinq_choix_sur_la_station.svg` et `station_A_station_B.svg`, déjà décrits plus haut : le QCM passe de 5 à 8 questions illustrées. |
+| `Images/bete_a_cornes_de_la_station.svg` | SVG original, tiré du gabarit de la bête à cornes de la page (le modèle de Pascal, cadre `50 150 960 570`) : les trois questions au-dessus de cases vides, « La station de vélos » dans l'ellipse du centre | Claude (Opus 5.5), pour ce dépôt | CC0 1.0 | QCM, question 2 (« dans quelle case va le vélo ? ») : le schéma sous les yeux, muet sur la réponse (n°331). Les questions 24 et 29 reprennent `cinq_choix_sur_la_station.svg` et `station_A_station_B.svg`, déjà décrits plus haut : le QCM passe de 5 à 8 questions illustrées (7 depuis le 21/12/2026, voir la section suivante). |
+
+## Documents du QCM (21/12/2026, règle d'or n°345)
+
+La carte des interacteurs et le tableau « lire un choix » donnaient la réponse : ils sont retirés du QCM. Deux documents neutres
+les remplacent (redessiner : `python3 _outils/document_qcm.py documents_qcm_5e_C2.1.json`).
+
+| Fichier | Ce qu'il montre | Provenance | Droits | Où |
+|---|---|---|---|---|
+| `Images/doc_emprunt_messages.svg` | Quatre fiches : deux essais pour emprunter le vélo n° 12. Essai 1. Le téléphone envoie l'identifiant de l'abonnement : 4F7-208. Le serveur de la ville répond : autorisé. La borne déverrouille le vélo. Essai 2, même téléphone, même vélo. Le téléphone envoie la demande sans identifiant. Le serveur de la ville répond : refusé. Le vélo reste verrouillé. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_5e_C2.1.json` — Claude (Opus 5.6), pour ce dépôt, 21/12/2026. Données simulées. | CC0 1.0 | QCM, question « La famille invisible » |
+| `Images/doc_releve_devant_la_station.svg` | Quatre fiches, un relevé fait devant la station. L'agent de maintenance ouvre le boîtier et sort un vélo bloqué. La pluie mouille l'écran-lecteur de la borne. Le trottoir porte la station, qui y est vissée. Les vélos ont un cadre bleu ; la borne les verrouille et les libère. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_5e_C2.1.json` — Claude (Opus 5.6), pour ce dépôt, 21/12/2026. Données simulées. | CC0 1.0 | QCM, question « Ce qui n'en est pas un » |
 
 ## Essais prédits (05/12/2026)
 

@@ -23,8 +23,9 @@ ENTREES = [
          sequence=SEQ, avant=REPERE,
          balise="h3", balise_exo="h4",
          titre="a) Justifier une évolution&nbsp;: le jardin passe de l'arrosoir au système connecté",
-         intro="<b>Un autre objet, le même raisonnement.</b> En séance 4, le système de détection des feux a évolué parce "
-               "que le besoin avait changé. <br>Ici, <b>le jardin partagé d'un collège</b> passe de l'arrosoir à un "
+         intro="<b>Un autre objet, le même raisonnement.</b> En séance 4, la fonction d'usage du système de détection est "
+               "restée la même&nbsp;: prévenir d'un départ de feu. <br>Le besoin, lui, est devenu plus exigeant&nbsp;: prévenir "
+               "sans fausse alerte. <br>C'est pour cela que les fonctions techniques ont évolué. <br>Ici, <b>le jardin partagé d'un collège</b> passe de l'arrosoir à un "
                "système d'arrosage connecté&nbsp;: compare les deux <b>bêtes à cornes</b> pour justifier ce changement. "
                "<br>Environ douze minutes&nbsp;; l'exercice se vérifie tout seul et a sa correction complète.",
          suite="un exercice pour passer du besoin aux caractéristiques, et le QCM (questionnaire à choix multiples) de l'atelier"),
@@ -41,6 +42,7 @@ ENTREES = [
     # dépassait 2 900 mots. Le troisième exercice ouvre la séance 6, avant la clôture.
     dict(id="cm-4e-tsinghua-s6", module="carte_mentale", niveau="4e", exos=["e4"],
          sequence=SEQ, avant='  <button class="btn small" data-check="6" type="button">',
+         cours="4e-lisible",   # le cours entier est en séance 5 (21/12/2026)
          balise="h3", balise_exo="h4",
          titre="Une carte mentale qui se lit mal",
          intro="Environ un quart d'heure&nbsp;; l'exercice se vérifie tout seul et a sa correction complète.",

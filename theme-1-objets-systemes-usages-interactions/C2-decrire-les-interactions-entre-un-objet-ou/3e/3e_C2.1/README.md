@@ -7,7 +7,7 @@ du cycle.
 en une ligne : « un usager sur cinq abandonne devant la borne ». Le chiffre est exact — et il ne dit
 à **personne** ce qu'il faudrait faire, parce qu'il n'a été mis en forme **pour personne**.
 
-➡ **[QCM d'entraînement](qcm_3e_C2_pekin_borne.html)** — 30 questions, dont 7 illustrées, chaque
+➡ **[QCM d'entraînement](qcm_3e_C2_pekin_borne.html)** — 30 questions, dont 6 illustrées, chaque
 distracteur réfuté. Il s'ouvre sur un parcours court tant que la séquence n'est pas finie (n°45).
 
 ➡ Synthèses : [élève](Synthèses/synthese_eleve_3e_C2.1.html) ·
@@ -44,7 +44,7 @@ gardez la justification et la défense. Le geste difficile n'a jamais été de c
 | **0 %** | 11 % | 25 % | **43 %** | **50 %** |
 
 Ce ne sont pas 20 % des gens qui échouent au hasard : ce sont **toujours les mêmes**. Et la durée
-moyenne — 77 s — ne décrit personne : l'habitué met 41 s, la personne âgée 123 s.
+moyenne — 77 s — cache des écarts : 41 s chez les habitués, 123 s chez les personnes âgées.
 
 La phrase qui reste : **ceux qui décident sont presque toujours des habitués, et les habitués
 réussissent.**
@@ -75,9 +75,9 @@ professeur.
 ## Ce que l'élève doit savoir dire à la fin
 
 Qu'un **chiffre agrégé peut être exact et inutilisable**. Qu'une moyenne sur un groupe varié
-**décrit une personne qui n'existe pas**. Qu'un **mode n'est jamais bon en soi — il est bon pour
+**cache les écarts entre les profils**. Qu'un **mode n'est jamais bon en soi — il est bon pour
 quelqu'un**. Qu'on le justifie par son **angle mort**, pas par son point fort. Qu'un **défaut
-d'ordre** se voit sur l'algorigramme, le seul des trois modes qui montre l'ordre des opérations. Et que **représenter, c'est choisir ce qu'on montre,
+d'ordre** se voit sur l'algorigramme, qui montre l'ordre suivi par la machine et ses tests (le storyboard montre l'ordre vécu par l'usager). Et que **représenter, c'est choisir ce qu'on montre,
 donc aussi ce qu'on cache**.
 
 ## 🎓 Lien DNB

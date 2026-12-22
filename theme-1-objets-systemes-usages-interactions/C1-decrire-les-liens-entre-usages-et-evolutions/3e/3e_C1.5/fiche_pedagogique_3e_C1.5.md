@@ -3,7 +3,7 @@
 **Niveau** 3e · **Thème 1** · **Durée** 4 séances de 55 min (durées annoncées : 50, 49, 45 et 53 min), puis le QCM
 (questionnaire à choix multiples) à part
 **Matériel** un poste par élève ; la page publique de l'Arcep (Autorité de régulation des communications électroniques)
-pour l'activité 3 bis, ou le document papier qui la remplace ; un logiciel de traitement de texte pour l'écran
+pour l'activité 3 ; les deux documents de 3.a sont dans la page ; un logiciel de traitement de texte pour l'écran
 d'impression (3.b)
 
 **Pages du lot** :
@@ -22,7 +22,7 @@ en ligne : séances, activités, durées et questions relues une à une.*
 | Code | Formulation du référentiel (recopiée) | Où |
 |---|---|---|
 | **3e_C1.5** | Exprimer dans un argumentaire court le rôle du développement stratégique du numérique au sein de la société et des environnements professionnels (ou des métiers). | séance 2 · QCM 1 à 10 |
-| **3e_C1.3** | Exprimer dans un argumentaire court l'incidence d'un OST sur la société. | séances 1 et 3, **activité 5** · QCM 11 à 20 |
+| **3e_C1.3** | Exprimer dans un argumentaire court l'incidence d'un OST sur la société. | séances 1 et 3, **2.d** (séance 2), **activité 5** · QCM 11 à 20 |
 | **3e_C1.4** | Exprimer dans un argumentaire court l'incidence des contraintes sociétales sur les OST. | **activité 1 bis**, séance 3 · QCM 21 à 30 |
 
 OST est le sigle du programme pour « objet ou système technique » : la formulation est recopiée telle quelle.
@@ -59,11 +59,11 @@ L'élève répond à la problématique à l'ouverture, puis au bilan, et compare
 | Séance | Titre | Activités (durées annoncées) | Production évaluée |
 |---|---|---|---|
 | 1 | **Être observé** | billet d'entrée (~4 min), problématique (~3), situation déclenchante (~5) ; **1** Être observé sur Internet (~18) : 1.a trier bonnes et mauvaises pratiques, 1.b deux questions, « Je vérifie » (3 questions) ; **1 bis** Ce que la loi change à une application (~20) — l'application du club de handball | **argumentaire de 4 à 6 lignes** (3e_C1.4) |
-| 2 | **Métiers et économie** | **2** Activités professionnelles (~49) : 2.a avantages et inconvénients d'une activité en ligne, 2.b prérequis techniques et lois, 2.c les métiers d'hier et de demain (article « La révolution du numérique dans les entreprises »), **2.d** de la carte mentale à l'argumentaire court (la station d'alerte cyclonique, ~20 min) | carte triée + **argumentaire** (3e_C1.5) |
-| 3 | **Ce que ça coûte** | **3** Impact environnemental des technologies (~8) ; **3 bis** Lire un document et en tirer un chiffre défendable (~37) : 3.a questions sur la page de l'Arcep (pour chaque chiffre : qui le publie, de quelle année il date), 3.b imprimer de manière raisonnée | **chiffres sourcés** (qui, quand) |
+| 2 | **Métiers et économie** | **2** Activités professionnelles (~49) : 2.a avantages et inconvénients d'une activité en ligne, 2.b prérequis techniques et lois, 2.c les métiers d'hier et de demain (article « La révolution du numérique dans les entreprises »), **2.d** de la carte mentale à l'argumentaire court (la station d'alerte cyclonique, ~20 min) | réponses écrites sur les métiers (3e_C1.5), carte triée + **argumentaire** (3e_C1.3) |
+| 3 | **Ce que ça coûte** | **3** Impact environnemental des technologies (~8) ; **3 bis** Lire un document et en tirer un chiffre défendable (~37) : 3.a questions sur deux documents (pour chaque chiffre : qui l'a mesuré, de quelle année il date) — d'abord 2, 3, 4, 5 et 9 —, 3.b imprimer de manière raisonnée — d'abord 1, 2 et 3 ; les autres questions portent « Si tu as le temps » | **chiffres sourcés** (qui, quand) |
 | 4 | **L'argumentaire court** | **Activité 5** (~25) : 5.a trier ce que les séances ont produit (4 choix), 5.b écrire l'argumentaire ; puis la clôture : billet de sortie (~5), Bonus, Bilan (~10), synthèse et métacognition (~8), autoévaluation (~2), conclusion (~3), bouton du QCM | **argumentaire de 6 à 8 lignes** (3e_C1.3) + billet de sortie |
 
-Chaque séance tient dans 55 min avec 10 min de service : 50, 49, 45 et 53 min annoncées. La lecture du document de
+Chaque séance tient dans 55 min avec 10 min de service : 50, 49, 45 et 53 min annoncées. La lecture de la page de
 l'Arcep est comptée dans les 37 min de 3 bis.
 
 **Hors parcours** : le bloc « Données, sécurité et Python » (4.a, 4.b et ses 11 micro-défis) relève de C9, pas de C1.
@@ -93,8 +93,8 @@ médical. Le pharmacien hésite à changer l'écran de la borne tous les deux an
 
 ## Où ça résiste
 
-- **Le chiffre sans source.** « Le numérique représente environ 3 % de la consommation électrique mondiale » (séance 3) :
-  qui l'a mesuré, sur quel périmètre, en quelle année ? Le bilan le redemande : un chiffre ne vaut rien sans ces quatre
+- **Le chiffre sans source.** « Le numérique, c'est 4,4 % de la pollution » (5.a) : 4,4 % de quoi, mesuré par qui, en
+  quelle année ? Le bilan le redemande : un chiffre ne vaut rien sans ces quatre
   choses.
 - **L'argumentaire à sens unique.** L'élève accumule les raisons du même côté. Le connecteur d'opposition est exigé
   (ligne 3) : c'est lui qui transforme une liste en argumentaire.
@@ -136,6 +136,18 @@ l'enseigne.
 - ~~La problématique parle de « protéger sa vie numérique », pas du rôle du numérique dans la société et les métiers~~ —
   **réécrite le 25/11/2026** (décision de Pascal) : elle demande ce que demande le code principal.
 
+
+## Les documents de l'activité 3.a (21/12/2026)
+
+- La page de l'Arcep ne donne pas les chiffres demandés en 3.a : elle arrondit à « environ 4 % ». Les questions se font
+  donc avec deux documents affichés dans la page (l'empreinte du numérique en France ; les émissions d'un smartphone).
+- **Deux 80 % à ne pas confondre.** Pour UN smartphone, environ 80 % des émissions viennent de la fabrication (iPhone 16,
+  Apple, 2024). Pour TOUT le numérique en France en 2022, l'étude de l'ADEME et de l'Arcep donne 60 % pour la fabrication,
+  la distribution et la fin de vie, et 40 % pour l'usage.
+- L'activité s'appuyait à l'origine sur un PDF d'éditeur (*L'écologie du numérique*, Delagrave / Geek Junior), jamais joint
+  au dépôt pour une question de droits. Le professeur qui le possède peut continuer à le distribuer en classe.
+- Le tableau des polices (3.b, question 4) ne donne plus de pourcentage d'économie : aucun n'avait de source, et celui de
+  Garamond est contesté (à taille égale, ses lettres sont plus petites).
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 

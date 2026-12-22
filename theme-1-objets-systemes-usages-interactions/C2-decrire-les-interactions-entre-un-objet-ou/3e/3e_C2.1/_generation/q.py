@@ -13,22 +13,13 @@ Règle tenue pour chaque distracteur : la réfutation EXPLIQUE pourquoi la
 réponse est fausse.
 """
 
-IMG_MODES = {
-    "src": "Images/six_modes_de_representation.svg",
-    "alt": "Tableau des six modes de représentation — parcours utilisateur, algorigramme, "
-           "graphique, carte d'empathie, storyboard, tableau comparatif — avec pour chacun ce "
-           "qu'il montre et son angle mort.",
-}
 IMG_DEST = {
-    "src": "Images/trois_destinataires.svg",
-    "alt": "Les trois destinataires du même constat : le technicien, l'élue qui vote le budget, "
-           "et l'usager debout dans la station, avec pour chacun ce qu'il peut faire, le temps "
-           "dont il dispose et ce qu'il ne supporte pas.",
+    "src": "Images/doc_trois_personnes.svg",
+    "alt": "Trois fiches. Le technicien de maintenance peut réparer et régler la borne ; il a du temps, à l'atelier. L'élue qui vote le budget peut financer ou refuser ; elle a quelques minutes. L'usager debout dans la station peut changer sa façon de faire ; il a trois secondes.",
 }
 IMG_C3 = {
-    "src": "Images/corrige_trois_representations.svg",
-    "alt": "Le même constat rendu en algorigramme pour le technicien, en graphique du taux "
-           "d'abandon par profil pour l'élue, et en storyboard de trois vignettes pour l'usager.",
+    "src": "Images/algorigramme_borne_avant.svg",
+    "alt": "Extrait du parcours de l’usagère : la borne encaisse, puis vérifie si le rouleau peut imprimer. Oui mène au titre délivré ; non au titre non délivré.",
 }
 IMG_PROFILS = {
     "src": "Images/doc_abandons_par_profil.svg",
@@ -42,10 +33,8 @@ IMG_ETAPES = {
            "Choisir la langue : 1. Choisir le titre : 4. Payer : 2. Récupérer le titre : 1.",
 }
 IMG_C3B = {
-    "src": "Images/corrige_trois_autres_modes.svg",
-    "alt": "Le même constat rendu en parcours utilisateur avec les abandons par étape, en carte "
-           "d'empathie de Mme Liu, et en tableau comparatif de quatre pistes croisées avec le "
-           "coût, l'effet et le délai.",
+    "src": "Images/doc_quatre_idees.svg",
+    "alt": "Un tableau : quatre idées pour la borne, en lignes ; le coût, l'effet et le délai, en colonnes. Boutons fixes : coût faible, effet fort, délai court. Plan en images : coût moyen, effet fort, délai moyen. Test du papier : coût faible, effet nul, délai court. Bornes neuves : coût élevé, effet inconnu, délai long.",
 }
 
 Q = []
@@ -99,20 +88,20 @@ q(C, "Qui abandonne vraiment", "Un usager sur cinq abandonne devant la borne. D'
   "Parmi ces 40 usagers, aucun habitué n'abandonne : l'échec se concentre sur ceux qui découvrent la borne.",
   img=IMG_PROFILS)
 
-q(C, "La moyenne qui ne décrit personne", "La durée moyenne est de 77 s ; l'habitué met 41 s et la personne âgée 123 s. Cela montre que…",
-  ["une moyenne peut ne décrire personne",
+q(C, "La moyenne qui cache les écarts", "Devant une borne, la durée moyenne est de 77 s. Elle est de 41 s chez les habitués et de 123 s chez les personnes âgées. Cela montre que…",
+  ["une moyenne peut cacher de grands écarts",
    "l'un des deux relevés est manifestement erroné",
    "la moyenne a été mal calculée",
    "il faudrait arrondir la valeur à 80 s"],
-  "La moyenne est le milieu d'une série, pas le portrait d'une personne. Sur un groupe hétérogène, "
-  "elle tombe souvent dans un creux où personne ne se trouve.",
-  "Personne, dans les quarante observations, ne met exactement 77 secondes.",
+  "La moyenne résume tout le groupe en un seul nombre. Sur un groupe varié, "
+  "elle efface les écarts entre les profils.",
+  "77 s pour l'ensemble : presque le double des habitués, bien moins que les personnes âgées.",
   "Décrire un usage réel par une moyenne.",
   ["",
-   "Les deux relevés sont exacts : ils décrivent deux personnes réelles, très différentes l'une de l'autre.",
+   "Les deux relevés sont exacts : ils décrivent deux profils très différents l'un de l'autre.",
    "Le calcul est correct. C'est son interprétation comme portrait d'un usager typique qui est fautive.",
    "Arrondir aggraverait le défaut au lieu de le corriger : le problème n'est pas la précision du nombre mais ce qu'il prétend décrire."],
-  "Une moyenne décrit un milieu, pas une personne.")
+  "Une moyenne résume un groupe : elle cache les écarts entre les profils.")
 
 q(C, "Ce que répond le service technique", "« Nos bornes fonctionnent, aucune n'est en panne. » Cette réponse est…",
   ["vraie, et à côté de la question : on ne parle pas de pannes mais d'usages",
@@ -182,11 +171,11 @@ q(C, "L'angle mort des concepteurs", "Pourquoi un problème d'usage reste-t-il s
    "parce que les données sont difficiles à recueillir"],
   "L'expérience du concepteur est la moins représentative de toutes : il connaît l'objet par cœur. "
   "C'est structurel, pas une question de bonne volonté.",
-  "Zéro abandon chez les quatorze habitués — dont font partie les techniciens de la régie.",
+  "Zéro abandon chez les quatorze habitués. Un technicien de la régie connaît la borne aussi bien qu'eux.",
   "Tester un objet uniquement avec des gens qui le connaissent.",
   ["",
    "Le désintérêt n'est pas nécessaire pour expliquer l'aveuglement : quelqu'un de très attentif mais habitué ne rencontrera simplement jamais la difficulté.",
-   "Certains se plaignent — les huit verbatims en témoignent — mais ceux qui renoncent partent le plus souvent sans rien dire.",
+   "Certains se plaignent — leurs phrases, recopiées mot pour mot, le montrent — mais ceux qui renoncent partent le plus souvent sans rien dire.",
    "Ces données-ci ont été recueillies en observant quarante personnes : c'est long, mais ce n'est pas difficile."],
   "Les habitués réussissent — et ce sont eux qui décident.")
 
@@ -205,8 +194,7 @@ q(C, "Le storyboard", "Un storyboard, c'est…",
    "C'est la définition du tableau comparatif, qui sert à arbitrer et non à raconter.",
    "Ces formes sont celles de l'algorigramme, qui décrit une logique et non une suite d'images.",
    "Une liste de mesures relève du relevé ou du graphique ; le storyboard ne chiffre rien."],
-  "Storyboard : quelques images, une histoire, presque pas de mots.",
-  img=IMG_MODES)
+  "Storyboard : quelques images, une histoire, presque pas de mots.")
 
 q(C, "La carte d'empathie", "Une carte d'empathie se présente sous la forme…",
   ["de quatre cases : dit, fait, voit, ressent",
@@ -238,7 +226,7 @@ q(C, "Le parcours utilisateur", "Un parcours utilisateur montre…",
    "Le ressenti case par case est la carte d'empathie ; le parcours nomme des étapes, pas des émotions."],
   "Parcours utilisateur : les étapes, dans l'ordre où on les vit.")
 
-q(C, "Le tableau comparatif", "Un tableau comparatif est le seul des six modes qui permette…",
+q(C, "Le tableau comparatif", "Ce tableau comparatif porte sur une borne de tickets. À la différence d'un graphique ou d'un storyboard, il permet…",
   ["d'arbitrer entre plusieurs pistes, sur des critères",
    "de montrer un ressenti, étape par étape",
    "de représenter un ordre d'opérations précis",
@@ -331,9 +319,9 @@ q(C, "Remplir une carte d'empathie",
    "Elle n'a rien dit : aucune parole n'est rapportée. Cherche ce qu'on a vu d'elle."],
   "Dans une carte d'empathie, un acte observé va dans « fait » ; ce qu'on en déduit va dans « ressent ».")
 
-q(C, "Aucun n'est meilleur", "Parmi les six modes, lequel est le meilleur ?",
+q(C, "Aucun n'est meilleur", "Parcours utilisateur, algorigramme, graphique, carte d'empathie, storyboard, tableau comparatif : lequel de ces six modes est le meilleur ?",
   ["aucun : chacun a son angle mort",
-   "l'algorigramme : c'est le plus précis des trois",
+   "l'algorigramme : c'est le plus précis des six",
    "le graphique : c'est le plus rapide à lire",
    "le storyboard : tout le monde le comprend"],
   "C'est la thèse de la séquence : un mode n'est jamais bon en soi, il est bon pour quelqu'un.",
@@ -343,12 +331,11 @@ q(C, "Aucun n'est meilleur", "Parmi les six modes, lequel est le meilleur ?",
    "Sa précision est réelle, et elle ne sert à rien devant un lecteur qui n'en connaît pas les symboles.",
    "Il se lit vite, et il ne dit rien du vécu : devant un usager qui doit changer son geste, il est inutile.",
    "Il est compris de tous, et il ne tient presque aucune information : il ne permettrait aucune réparation."],
-  "Un mode n'est jamais bon en soi — il est bon pour quelqu'un.",
-  img=IMG_MODES)
+  "Un mode n'est jamais bon en soi — il est bon pour quelqu'un.")
 
 # ═══════════ Choisir, et justifier (7) ═══════════
 
-q(C, "Ce qui contraint le choix", "Ce qui décide du mode à employer, c'est…",
+q(C, "Ce qui contraint le choix", "Un usager sur cinq abandonne devant une borne de tickets. On veut l'expliquer à ces trois personnes. Qu'est-ce qui décide du mode de représentation à employer ?",
   ["le destinataire, et ce qu'on veut qu'il fasse",
    "le goût personnel de celui qui représente",
    "le temps dont on dispose pour le fabriquer",
@@ -471,8 +458,8 @@ q(C, "Le défaut d'ordre", "La borne encaisse le paiement, puis échoue à impri
   "On ne prend jamais l'argent d'un usager avant d'être sûr de pouvoir le servir.",
   img=IMG_C3)
 
-q(C, "Pourquoi l'algorigramme", "Parmi les trois modes, pourquoi seul l'algorigramme montre-t-il ce défaut ?",
-  ["parce qu'il porte sur l'ordre des opérations",
+q(C, "Pourquoi l'algorigramme", "La borne encaisse, puis vérifie si le rouleau peut imprimer. Pourquoi l’algorigramme aide-t-il à repérer ce défaut mieux qu’un graphique ou un storyboard ?",
+  ["parce qu'il montre l'ordre suivi par la borne",
    "parce que c'est le mode le plus précis des trois",
    "parce que le technicien préfère les schémas",
    "parce que c'est un exercice classique du DNB"],
@@ -484,7 +471,8 @@ q(C, "Pourquoi l'algorigramme", "Parmi les trois modes, pourquoi seul l'algorigr
    "La précision seule ne suffit pas : un tableau très précis ne montrerait toujours pas l'enchaînement des opérations.",
    "Les préférences du destinataire ne sont pas un critère ; ce qui compte est que le mode puisse montrer le défaut.",
    "C'est vrai, et sans rapport : l'algorigramme s'impose ici parce que le défaut est un défaut d'ordre."],
-  "Parmi les trois modes, seul l'algorigramme montre l'ordre des opérations — donc un défaut d'ordre.")
+  "L'algorigramme montre l'ordre suivi par la machine, avec ses tests ; le storyboard, l'ordre de ce que vit l'usager.",
+  img=IMG_C3)
 
 q(C, "La correction", "Comment corriger l'incident du papier ?",
   ["tester le papier AVANT d'encaisser",
@@ -531,4 +519,4 @@ q(C, "Une pièce refusée", "Le monnayeur refuse les pièces usées. Ce que vit 
   "Entre la cause et le vécu, il y a l'interprétation de l'usager.")
 
 assert len(Q) == 30, len(Q)
-assert sum(1 for x in Q if "img" in x) == 7
+assert sum(1 for x in Q if "img" in x) == 6

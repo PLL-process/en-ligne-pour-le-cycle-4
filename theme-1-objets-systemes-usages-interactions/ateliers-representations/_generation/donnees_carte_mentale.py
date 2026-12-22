@@ -143,7 +143,7 @@ ARBO_C = arborescence(
 OPTIONS_E3 = ["n'arrose que si la terre est sèche",
               "Mme Joseph suit tout sur son téléphone",
               "la pompe a besoin d'électricité",
-              "s'arrête si le réseau wifi est coupé",
+              "plus de messages si le wifi est coupé",
               "les plantes ont besoin d'eau pour pousser",
               "le jardin est derrière la cantine"]
 
@@ -172,7 +172,7 @@ CM_ARROSAGE_A_COMPLETER = ajouter_cadres_etiquettes(CM_ARROSAGE_A_COMPLETER, 'cm
 CM_ARROSAGE_CORRIGE = _arrosage(
     "cm-arrosage-c", "Carte mentale de l'arrosage connecté du jardin, complétée",
     "Avantages : « arrose même pendant les vacances », « n'arrose que si la terre est sèche », « Mme Joseph suit tout sur son "
-    "téléphone ». Inconvénients : « coûte cher à l'achat », « la pompe a besoin d'électricité », « s'arrête si le réseau "
+    "téléphone ». Inconvénients : « coûte cher à l'achat », « la pompe a besoin d'électricité », « plus de messages si le "
     "wifi est coupé », « les capteurs s'usent, à changer ».",
     ["arrose même pendant les vacances", OPTIONS_E3[0], OPTIONS_E3[1]],
     ["coûte cher à l'achat", OPTIONS_E3[2], OPTIONS_E3[3], "les capteurs s'usent, à changer"])
@@ -340,7 +340,7 @@ E1 = dict(
           ("idée centrale", "le sujet de la carte, écrit au milieu (ici, le projet lampadaire)."),
           ("branche", "un trait qui part du centre et porte un <b>mot</b> : il regroupe les idées d'une même famille."),
           ("feuille", "une idée ou une donnée, au bout d'une branche, écrite en quelques mots."),
-          ("donnée", "une information que l'on peut enregistrer dans un fichier : une image, des nombres, un texte, un programme…"),
+          ("donnée", "ce que l'on peut enregistrer dans un fichier : une image, des nombres, un texte, un programme, un dessin scanné."),
           ("recenser", "faire la liste complète de ce que l'on a, sans rien oublier."),
           ("lux", "l'unité de la luminosité : environ 100 000 lux en plein soleil, moins de 10 lux la nuit dans une rue sombre."),
           ("LED", "une petite lampe qui consomme peu d'électricité (de l'anglais <i lang=\"en\">light-emitting diode</i>, "
@@ -349,14 +349,14 @@ E1 = dict(
           "mesure la lumière, et la LED s'allume toute seule. <br>Après trois séances, l'équipe a beaucoup de choses sur sa table "
           "et sur sa tablette. <br>Pour ne rien perdre, elle les range dans une <b>carte mentale</b>&nbsp;: au centre, le projet&nbsp;; "
           "sur chaque branche, une famille de données.</p>",
-    consigne="<p>Une <b>donnée</b>, c'est une information que l'on peut enregistrer dans un fichier&nbsp;: une photo, des "
-             "nombres, un texte, un programme.</p><p>① <b>Recense les données</b>&nbsp;: coche ce qui en est une. <br>② <b>Range-les</b> "
+    consigne="<p>Une <b>donnée</b>, c'est ce que l'on peut enregistrer dans un fichier&nbsp;: une image, des "
+             "nombres, un texte, un programme, un dessin scanné.</p><p>① <b>Recense les données</b>&nbsp;: coche ce qui en est une. <br>② <b>Range-les</b> "
              "dans la carte mentale&nbsp;: chaque branche a déjà une feuille d'exemple et une feuille vide, en pointillés. <br>Choisis ce qui "
              "va dans chaque feuille vide&nbsp;; ton choix s'écrit dans la carte. <br>⚠ Une étiquette de la liste n'a sa place dans "
              "aucune branche.</p>",
     critere="tu coches les cinq données et seulement elles, et chaque feuille vide reçoit la donnée de sa famille.",
     widgets=[dict(type="cases", name="donnees",
-                  legende="Sur la table de l'équipe, qu'est-ce qui est une <b>donnée</b>, c'est-à-dire une information que l'on "
+                  legende="Sur la table de l'équipe, qu'est-ce qui est une <b>donnée</b>, c'est-à-dire ce que l'on "
                           "peut enregistrer dans un fichier&nbsp;?",
                   options=[("photo", "la photo du capteur de lumière, prise de près"),
                            ("carte", "la carte programmable du lampadaire"),
@@ -539,9 +539,9 @@ E3 = dict(
           ("hors sujet", "une phrase qui peut être vraie, mais qui ne répond pas à la question posée."),
           ("connecté", "relié à un réseau (ici le wifi du collège) pour envoyer ou recevoir des informations."),
           ("capteur d'humidité", "un composant planté dans la terre, qui mesure si elle est sèche ou mouillée.")],
-    intro="<p>Avant, au jardin partagé du collège, les élèves du club arrosaient à l'<b>arrosoir</b>. Depuis la rentrée, un "
+    intro="<p>Avant, au jardin partagé du collège, la gardienne, Mme Joseph, arrosait à l'<b>arrosoir</b>. Depuis la rentrée, un "
           "<b>système d'arrosage connecté</b> s'en charge&nbsp;: un capteur d'humidité mesure la terre, une pompe prend l'eau "
-          "de la cuve, et la gardienne, Mme Joseph, reçoit des nouvelles sur son téléphone. Le club prépare une carte mentale "
+          "de la cuve, et Mme Joseph reçoit des nouvelles sur son téléphone. Le club prépare une carte mentale "
           "pour en débattre.</p>",
     consigne=("<p>Un <b>avantage</b>, c'est ce que l'évolution apporte de mieux&nbsp;; un <b>inconvénient</b>, ce "
               "qu'elle coûte ou fait perdre.<br>"
@@ -599,7 +599,7 @@ E3 = dict(
            "<p>« n'arrose que si la terre est sèche » → moins d'eau perdue qu'à l'arrosoir → <b>avantage</b>.<br>"
            "« Mme Joseph suit tout sur son téléphone » → elle sait ce qui se passe sans venir → <b>avantage</b>.<br>"
            "« la pompe a besoin d'électricité » → l'arrosoir n'en avait pas besoin → <b>inconvénient</b>.<br>"
-           "« s'arrête si le réseau wifi est coupé » → le système devient fragile → <b>inconvénient</b>.<br>"
+           "« plus de messages si le wifi est coupé » → la gardienne n'est plus prévenue → <b>inconvénient</b>.<br>"
            "« les plantes ont besoin d'eau » → vrai avant comme après → <b>hors sujet</b>.</p>"],
     jumeau=dict(consigne="Le collège remplace les clés de la salle de technologie par un badge électronique. Donne un avantage, "
                          "un inconvénient, et une phrase vraie mais hors sujet.",
@@ -611,7 +611,7 @@ E3 = dict(
         "<b>« n'arrose que si la terre est sèche »</b> → moins d'eau gaspillée qu'à l'arrosoir → <b>Avantages</b>",
         "<b>« Mme Joseph suit tout sur son téléphone »</b> → elle sait sans se déplacer → <b>Avantages</b>",
         "<b>« la pompe a besoin d'électricité »</b> → une dépense d'énergie nouvelle → <b>Inconvénients</b>",
-        "<b>« s'arrête si le réseau wifi est coupé »</b> → le système dépend du réseau → <b>Inconvénients</b>",
+        "<b>« plus de messages si le wifi est coupé »</b> → la gardienne n'est plus prévenue → <b>Inconvénients</b>",
         "<b>« les plantes ont besoin d'eau pour pousser »</b> → vrai, mais vrai aussi à l'arrosoir → <b>hors sujet</b>",
         "<b>« le jardin est derrière la cantine »</b> → vrai, mais sans rapport avec l'évolution → <b>hors sujet</b>",
         "Les autres raisons ne tiennent pas&nbsp;: la phrase n'est pas fausse, elle tiendrait dans une feuille, et les plantes "
@@ -962,6 +962,17 @@ E6 = dict(
 # ─────────────────────────────────────────────────────────────────────────────
 # Le cours, niveau par niveau
 # ─────────────────────────────────────────────────────────────────────────────
+#: Le passage « Une carte lisible » du cours de 4e : dans le cours entier, et seul dans la séance qui corrige une carte
+#: (`cours="4e-lisible"` d'une incrustation), quand le cours entier est déjà dans la séance d'avant (21/12/2026).
+CARTE_LISIBLE = (
+          "<h3>Une carte lisible</h3>"
+          '<div class="defile"><table><tr><th>À faire</th><th>À éviter</th></tr>'
+          "<tr><td>le sujet au centre</td><td>un titre vague (la classe, la date)</td></tr>"
+          "<tr><td>un mot sur chaque branche, la couleur en plus</td><td>une branche reconnue à sa seule couleur</td></tr>"
+          "<tr><td>des mots-clés dans les feuilles</td><td>des phrases entières</td></tr>"
+          "<tr><td>une branche par famille</td><td>une branche « Divers » fourre-tout</td></tr>"
+          "<tr><td>chaque idée dans sa branche</td><td>un avantage rangé dans les inconvénients</td></tr></table></div>")
+
 COURS = {
     "5e": "<h3>Ce qu'est une carte mentale</h3><ul>"
           "<li>Un schéma qui part d'une <b>idée centrale</b>, écrite au milieu de la feuille&nbsp;: le sujet.</li>"
@@ -975,7 +986,7 @@ COURS = {
           "<li><b>Ranger</b> chaque idée sur sa branche, en mots-clés.</li>"
           "<li><b>Relire</b>&nbsp;: ce qui ne va sur aucune branche est hors sujet, on l'enlève — pas de branche « Divers ».</li></ul>"
           "<h3>Les données d'un projet</h3><ul>"
-          "<li>Une <b>donnée</b> est une information que l'on peut enregistrer dans un fichier&nbsp;: une image, des nombres, "
+          "<li>Une <b>donnée</b>, c'est ce que l'on peut enregistrer dans un fichier&nbsp;: une image, des nombres, "
           "un texte, un programme, un dessin scanné.</li>"
           "<li>Un <b>objet</b> (la LED, la tablette, la carte programmable) n'est pas une donnée&nbsp;: on enregistre sa photo, "
           "pas l'objet.</li></ul>"
@@ -1002,18 +1013,15 @@ COURS = {
           "<li><b>Inconvénient</b>&nbsp;: ce qu'elle coûte ou rend fragile (l'argent, l'énergie, les pannes, la dépendance au "
           "réseau, les déchets…).</li>"
           "<li><b>Hors sujet</b>&nbsp;: une phrase vraie avant comme après l'évolution. Elle reste dehors.</li></ul>"
-          "<h3>Une carte lisible</h3>"
-          '<div class="defile"><table><tr><th>À faire</th><th>À éviter</th></tr>'
-          "<tr><td>le sujet au centre</td><td>un titre vague (la classe, la date)</td></tr>"
-          "<tr><td>un mot sur chaque branche, la couleur en plus</td><td>une branche reconnue à sa seule couleur</td></tr>"
-          "<tr><td>des mots-clés dans les feuilles</td><td>des phrases entières</td></tr>"
-          "<tr><td>une branche par famille</td><td>une branche « Divers » fourre-tout</td></tr>"
-          "<tr><td>chaque idée dans sa branche</td><td>un avantage rangé dans les inconvénients</td></tr></table></div>"
+          + CARTE_LISIBLE +
           "<h3>Ce qu'elle ne montre pas</h3><ul>"
           "<li>Pas de flèches, pas d'ordre&nbsp;: ce n'est pas un défaut. Pour montrer ce qui circule ou dans quel ordre, on "
           "prend une chaîne d'énergie, une chaîne d'information ou un algorigramme.</li>"
           "<li>Elle ne fait pas partie du cahier des charges&nbsp;: elle aide à <b>préparer</b> et à <b>débattre</b>, elle "
           "n'exige rien de l'objet.</li></ul>",
+    "4e-lisible": CARTE_LISIBLE +
+          "<p>Le reste du cours (organiser des arguments, avantage, inconvénient ou hors sujet) est dans la séance d'avant, "
+          "avec la carte mentale à compléter.</p>",
     "3e":"<h3>De la carte à l'argumentaire</h3><ul>"
           "<li>La carte mentale <b>prépare</b> le texte&nbsp;: chaque branche est une idée possible.</li>"
           "<li>On choisit une branche <b>positive</b> et une branche <b>négative</b>, avec un exemple chacune.</li>"

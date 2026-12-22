@@ -1,5 +1,11 @@
 # Rapport de tests — lot 4e_C1.1 à C1.3 « Tsinghua »
 
+## 21/12/2026 — les équivalences recalculées, six documents neutres au QCM
+
+`python3 tests_4e_C1.1-C1.3_tsinghua.py` → **77 contrôles, 77 verts** (60 sur la séquence, 17 sur le QCM) ·
+`node tests_regle_311_4e_C1.1.mjs` → **34 / 34**. Cinq contrôles ajoutés : un calcul exact est accepté écrit en entier, arrondi
+au plus juste, sans le mot « milliards » ou en puissances de dix ; un résultat faux d'un facteur mille est refusé.
+
 ## 04/11/2026 (nuit) — la piqûre de rappel des mots de référence de la bête à cornes
 
 `python3 tests_4e_C1.1-C1.3_tsinghua.py` → **65 contrôles, 65 verts** (63 avant : un test adapté, deux ajoutés) ·

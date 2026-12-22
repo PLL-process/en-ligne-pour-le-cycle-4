@@ -284,6 +284,18 @@ def rappel_panneau(at, niv, code, d):
     return section, incrustations.bloc_moteur(), cle
 
 
+def surtout(exercices, code):
+    """« Pour cette compétence, fais surtout l'exercice 3. » : quand l'atelier du niveau sert plusieurs codes, le panneau
+    d'un code nomme les siens, avec les numéros affichés dans l'atelier ; rien si tous les exercices le servent."""
+    numerotes = [(ex, lib) for ex, lib in zip(exercices, moteur.libelles(exercices)) if not ex.get("etiquette")]
+    siens = [lib.split()[-1] for ex, lib in numerotes if ex["code"] == code]
+    if not siens or len(siens) == len(numerotes):
+        return ""
+    if len(siens) == 1:
+        return "Pour cette compétence, fais surtout l'<b>exercice %s</b>.<br>" % siens[0]
+    return "Pour cette compétence, fais surtout les <b>exercices %s et %s</b>.<br>" % (", ".join(siens[:-1]), siens[-1])
+
+
 def ecrire_panneaux(at):
     faits = []
     for niv, N in at.NIVEAUX.items():
@@ -312,9 +324,9 @@ def ecrire_panneaux(at):
                 LIGNE.ligne([code]).rstrip("\n"),   # la ligne des compétences, au premier écran (n°390)
                 '<div class="card"><p>%s</p>' % at.PANNEAU_TEXTE[niv],
                 '<p><a class="btn" href="%s">%s Ouvrir l\'atelier de %s</a></p>' % (moteur.rel(d, page_niveau(at, niv)), at.EMOJI, niv),
-                '<p class="note">%d exercices corrigés, environ %d minutes en tout. Ton travail s\'enregistre dans ce navigateur, '
+                '<p class="note">%s%d exercices corrigés, environ %d minutes en tout. Ton travail s\'enregistre dans ce navigateur, '
                 'et se retrouve aussi dans <a href="%s">ton cahier de %s</a>, qui rassemble les exercices de toutes les représentations.</p></div>'
-                % (len(N["exercices"]), sum(x["duree"] for x in N["exercices"]), moteur.rel(d, cahier(niv)), niv),
+                % (surtout(N["exercices"], code), len(N["exercices"]), sum(x["duree"] for x in N["exercices"]), moteur.rel(d, cahier(niv)), niv),
             ]
             rappel, kit, cle_rappel = rappel_panneau(at, niv, code, d)
             if rappel:
@@ -323,8 +335,8 @@ def ecrire_panneaux(at):
                 kit += "\n" + SCRIPT_EFFACER_PANNEAU % json.dumps(cle_rappel)
             if n:
                 corps.append('<div class="card"><p>Pour t\'entraîner ensuite&nbsp;: <a href="%s">&#129504; le QCM de l\'atelier</a> — '
-                             '%d questions, dont %d illustrées. Il va de la 5e à la 3e&nbsp;: tu peux ne garder que les questions de '
-                             'ton niveau.</p></div>' % (moteur.rel(d, qcm(at)) + "?codes=" + code, n[0], n[1]))
+                             '%d questions, dont %d illustrées. %s&nbsp;: tu peux ne garder que les questions de '
+                             'ton niveau.</p></div>' % (moteur.rel(d, qcm(at)) + "?codes=" + code, n[0], n[1], moteur.portee_qcm(at)))
             corps.append('<div class="card"><p>Les autres façons de représenter une idée technique&nbsp;: '
                          '<a href="%s">🧭 la carte des représentations</a>.</p></div>' % moteur.rel(d, CARTE))
             # Règle d'or n°321 : la mention de licence, posée par le générateur, là où injecter() la met — dans un pied.

@@ -18,6 +18,10 @@ disparaît de la séquence.
 | `Images/corrige_arborescence.svg` | **Corrigé** (règle n°43) : les quatorze entrées mal nommées à gauche, l'arborescence rangée à droite, et les quatre règles de nommage. | 1 384 car. |
 | `Images/corrige_systeme_information.svg` | **Corrigé** : les quatre étages du système d'information, et pour chacun qui a le droit d'y écrire. | 1 360 car. |
 | `Images/la_donnee_qui_designe.svg` | Les trois publications du même fait vrai — nommer l'agent, taire la cause, désigner l'organisation. C'est le document central de la séance 5. | 1 476 car. |
+| `Images/doc_trois_appareils.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Trois appareils au choix. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.1.json` | 21/12/2026 |
+| `Images/doc_chaine_du_capteur.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Du capteur de la cour à l'ENT. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.1.json` | 21/12/2026 |
+| `Images/doc_dossier_du_professeur.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Le dossier du professeur. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.1.json` | 21/12/2026 |
+| `Images/doc_trois_publications.svg` | Document de QCM, à lire pour répondre (neutre, sans le verdict) : Trois publications du même pic. Dessiné par `_outils/document_qcm.py`, source `documents_qcm_5e_C1.1.json` | 21/12/2026 |
 
 Auteur : **Fable**, agent de production du dépôt, pour ce lot. Licence **CC0 1.0**.
 Aucune police externe n'est appelée : les schémas utilisent la pile système

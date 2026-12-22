@@ -20,7 +20,7 @@ est à quelques centaines de mètres.
 | Séance | Titre | Durée |
 |---|---|---|
 | 1 | **Une fonction, trois principes** — avec un vélo dans les mains | 40 min |
-| 2 | **Comparer avec des chiffres** — six critères, et ce qu'ils ne disent pas | 50 min |
+| 2 | **Comparer avec des chiffres** — six critères, et ce qu'ils ne disent pas | 40 min + 10 min d’échauffement |
 | 3 | **Choisir pour Sainte-Luce** — un principe, deux chiffres, une perte assumée | 40 min |
 | 4 | **Conseiller** — le vélo-cargo de Léa : deux principes dans un diagramme FAST (exercice de l'atelier FAST 5e), puis la grande descente, chargée, à conseiller avec des chiffres ; Bonus, bilan et QCM | 15 + 25 + 10 min |
 
@@ -29,7 +29,7 @@ est à quelques centaines de mètres.
 demande du professeur ; la clôture y est passée.
 
 **Le piège qui porte tout le lot** : le frein à patins gagne sur **trois critères sur six** — masse,
-prix, réparabilité — et c'est pourtant le mauvais choix ici. Compter les colonnes gagnées revient à
+entretien, réparabilité — et c'est pourtant le mauvais choix ici. Compter les colonnes gagnées revient à
 décider en silence que la masse pèse autant que la distance d'arrêt sous la pluie, dans une
 descente, au bord de la mer. **Comparer n'est pas compter.**
 
@@ -65,7 +65,7 @@ vaut pour la cohérence d'ensemble du C1.
 ## Données
 
 Deux fichiers, **simulés** et **déterministes** (règle n°48) : la fiche des trois solutions sur six
-critères, et les **quinze relevés d'essai dont elle est la moyenne exacte**. L'élève peut donc
+critères, et les **quinze relevés d'essai, dont les douze faits sur le plat redonnent la fiche en moyenne**. L'élève peut donc
 retrouver la fiche à partir des mesures brutes — et découvrir qu'une fiche technique n'est rien
 d'autre qu'un résumé de mesures. Voir [`SOURCES_MEDIAS.md`](SOURCES_MEDIAS.md).
 

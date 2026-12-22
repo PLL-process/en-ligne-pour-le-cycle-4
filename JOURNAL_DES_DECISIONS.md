@@ -47254,3 +47254,34 @@ Vérifié : 16 contrôles Chromium hors réseau (390 tactile, 1280 clavier) sur 
 - Le seuil de la panne simulée est « moins de 8 % » : le corrigé et son SVG passent à « au moins 8 % ». À 7 %, pas de paiement demandé et une alerte ; à 8 % et 9 %, on peut passer à l’étape paiement, et le titre n’est imprimé que si celui-ci réussit. I1 désigne l’imprimante et non le lecteur. Le modèle ne promet pas qu’une borne réelle ne panne jamais.
 - Le retour sur le dessin ne déduit plus l’ordre du premier mot « papier » ou « paiement ». Le score /4 porte seulement sur les choix ; la proposition est enregistrée, explicitement non notée automatiquement, et reste à comparer au corrigé et à faire relire. Le dessin papier est conservé. Un micro-banc propose de prédire puis jouer 7/8/9 % et deux issues de paiement, sans transaction réelle.
 - 32 contrôles Chromium hors réseau à 390/1280, dont les six cas par largeur, la distinction note/relecture, rechargement et ouverture de l’aide en Mission. Identifiants et valeurs des réponses fermées conservés ; la seule donnée CSV ajustée est le nom de l’organe d’I1.
+
+## 2026-12-22 — Thème 1 lu en entier : 212 constats, corrections, liaisons séance / atelier, deux skills (Claude, branche `fable/theme1-lecture-et-fusion`)
+
+**Demande** : Pascal, le 21/12 : un « prompt maître » d'audit et de fusion, puis « Corrige tout ce qu'il y a jusqu'à la fusion »,
+puis « Dégage un ou des skills de tout cela ».
+
+**Décidé** (carte blanche) : la fusion garde les pages — l'atelier est une étape de la séance, reliée par une phrase, jamais un
+document unique ; un atelier inutile ne s'ajoute pas ; les banques de QCM se corrigent sans grossir ; une image de QCM qui
+donne le verdict est remplacée par un document neutre (n°345), pas seulement retirée. Aucun numéro de règle pris.
+
+**Fait** : 14 séquences, 22 QCM (671 questions), 2 activités et leurs données lus en entier ; 212 constats, 209 appliqués (3 en
+partie), 3 non appliqués avec leur raison ; 29 documents neutres ; 12 séquences reliées à leur atelier. Le détail, les restes et ce qui n'est pas vérifié :
+`docs/audits/AUDIT_THEME_1_LECTURE_2026-12-22.md`. Deux skills : `relecture-ligne-a-ligne`, `fusion-seance-atelier`. Deux outils :
+`extraire_texte_lecture.py`, `controle_image_qui_souffle.py` (banc commun, 12 cas), le second ajouté à `rapport_audit.py`.
+La page Bonus de 4e_C1.4 perd ses boutons sans effet, sa note toujours à 0 et sa musique automatique.
+
+**Réconcilié avec les lots V3 de la Sentinelle** (#1459 à #1465), fusionnés pendant ce travail sur les mêmes pages : 11 fichiers
+en conflit, résolus un par un en gardant les deux apports (droit d'auteur ET droit à l'image, IP65/IP67, deux facteurs).
+
+**Erreurs de l'orchestrateur, réparées avant livraison** : l'échauffement tableur de deux séquences déplacé contre la n°297,
+remis en place ; « 5e : 5 séquences » dans l'inventaire de la phase 0 (il y en a 6).
+
+**Exécuté** : tous les tests du thème 1, comparés à `main` (aucun rouge nouveau) ; `banc_generique.mjs` sur les 14 séquences :
+13 sans refus, 5e_C1.5 refusée comme sur `main` depuis #1461 (le banc ne sait pas faire les trois relevés exigés) ;
+`banc_lecture.mjs` (133 documents, 0 refus) ; contrôles statiques (mode mission, débordement, tactile, impression, sauvegarde,
+chaînes, gestes, voix, questions seules) ✅ ; `verif_regles_audit.py` ✅.
+**Non exécuté** : un vrai téléphone ; l'impression à l'œil ; l'écoute des voix ; le lien du ZIP sur le site publié.
+
+**Touché (n°302)** : thème 1 (séquences, QCM, activités, synthèses, lexiques, fiches, données, ateliers et leurs sources) ; douze
+rappels de cahier des charges et six pages d'accueil d'ateliers dans les thèmes 2 et 3 (« exercice 2 », « Les mots de
+référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/skills/` ; `SKILLS_AUDIT.md` ; fichiers engendrés ; ce journal.

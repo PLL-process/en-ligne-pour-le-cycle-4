@@ -8,7 +8,8 @@ libre, avec `<title>` et `<desc>` accessibles.
 | `Images/familles_de_solutions.svg` | SVG original écrit à la main | Fable, pour ce dépôt | CC0 1.0 | Les trois familles — passives, actives, organisationnelles — présentées comme également légitimes, avec la règle de la liste |
 
 Une seule figure, et c'est volontaire : cette séquence demande aux élèves de **produire** la liste,
-pas de la lire. Une planche de solutions illustrées aurait donné les réponses de l'activité 1.
+pas de la lire. Une planche de solutions illustrées aurait donné les réponses de l'activité 1 :
+celle-ci n'apparaît que dans la correction, depuis le 21/12/2026.
 
 ## Les données
 
@@ -21,8 +22,8 @@ Deux particularités assumées du tableau, toutes deux pédagogiques :
 - **S6 porte des valeurs négatives** (coût annuel −450 €, consommation −900 kWh). Ce n'est pas une
   erreur : réduire le nombre de machines fait baisser la facture et la chaleur produite. C'est la
   seule ligne qui agit sur la cause, et le tableau doit le montrer plutôt que le dire.
-- **S5 et S6 n'ont ni durée de vie ni indice de réparabilité.** Ces cases sont vides parce que la
-  question n'a pas d'objet — elles n'installent aucun matériel. Savoir distinguer une case sans
+- **S5 et S6 n'ont ni durée de vie ni indice de réparabilité.** Ces cases portent « non applicable »
+  parce que la question n'a pas d'objet — elles n'installent aucun matériel. Savoir distinguer une case sans
   objet d'une donnée manquante fait partie de ce que la séance 2 travaille.
 
 Le tableau **n'est pas distribué en séance 1** : il arriverait avant que les élèves aient établi
@@ -48,6 +49,7 @@ Pour les redessiner : `python3 _outils/document_qcm.py documents_qcm_3e_C3.1.jso
 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
+| `Images/doc_deux_listes.svg` | Deux listes pour refroidir le même local. Équipe A, quatre idées : un climatiseur de marque Alizé, un climatiseur de marque Banquise, un climatiseur de marque Congère, un climatiseur de marque Drava. Équipe B, trois idées : un extracteur d'air, un volet sur le mur ouest, moins de machines dans le local. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C3.1.json` — Claude, pour ce dépôt, 21/12/2026. Il remplace la planche des trois familles, qui soufflait la réponse. Marques inventées. | CC0 1.0 | QCM, question 2 |
 | `Images/doc_cout_deux_solutions.svg` | Deux fiches. Climatiseur : installation 2 400 euros, fonctionnement 340 euros par an, durée de vie 10 ans. Refroidissement par eau : installation 3 100 euros, fonctionnement 210 euros par an, durée de vie 15 ans. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C3.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question 11 |
 | `Images/doc_cases_vides.svg` | Deux fiches. Climatiseur : installation 2 400 euros, baisse de température 9 degrés, durée de vie 10 ans, réparabilité 5 sur 10. Réduire le nombre de machines : installation 0 euro, baisse de température 5 degrés, durée de vie : case vide, réparabilité : case vide. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C3.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question 12 |
 | `Images/doc_trois_solutions_actives.svg` | Trois fiches. Extracteur d'air : baisse de température 4 degrés, consommation 310 kilowattheures par an, durée de vie 12 ans, réparabilité 8 sur 10. Climatiseur : baisse 9 degrés, consommation 1 850 kilowattheures par an, durée de vie 10 ans, réparabilité 5 sur 10. Refroidissement par eau : baisse 7 degrés, consommation 540 kilowattheures par an, durée de vie 15 ans, réparabilité 6 sur 10. | SVG original, dessiné par `_outils/document_qcm.py` à partir de `documents_qcm_3e_C3.1.json` — Claude (Fable 5.2), pour ce dépôt, 21/11/2026. Les nombres sont ceux du fichier de données simulées du lot. | CC0 1.0 | QCM, question 15 |

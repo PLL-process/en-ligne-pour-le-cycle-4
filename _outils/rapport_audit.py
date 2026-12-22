@@ -90,7 +90,7 @@ CONTROLES_PY = ["controle_liens.py", "controle_regles_visibles.py", "controle_ta
                 # (lecture des pages ; `--navigateur` joue aussi les boutons des volets : skill `labo-a-hauteur-d-eleve`)
                 "controle_labos.py",
                 # 20/12/2026 — veille : deux propositions d'une même question ne disent pas la même chose (mesure en essai, sortie 0)
-                "controle_propositions_jumelles.py"]
+                "controle_propositions_jumelles.py", "controle_image_qui_souffle.py"]
 #: `controle_indices_qcm.mjs` et `controle_axe.mjs` inscrits le 15/11/2026 (audit #721). Le second dit « en panne »
 #: (sortie 2) tant qu'`axe-core` manque à la session : c'est la vérité (règle n°299), pas un rouge à cribler.
 CONTROLES_MJS = ["controle_squelette.mjs", "controle_hors_ligne.mjs", "controle_impression.mjs",

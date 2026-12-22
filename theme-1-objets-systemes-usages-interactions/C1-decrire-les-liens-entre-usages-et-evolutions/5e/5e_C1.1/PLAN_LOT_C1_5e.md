@@ -85,7 +85,7 @@ Toutes **simulées**, anomalies **posées** et non tirées au sort — leçon du
 - `releves_air_chengdu_simules.csv` — 90 relevés horaires sur 7 jours, avec **quatre anomalies
   délibérées** : une valeur négative, un capteur bloqué 6 h sur la même valeur, une heure manquante,
   une virgule décalée (251 au lieu de 25,1). Et le fait à découvrir : **pic à 7 h les mardis et
-  jeudis** (67-69 µg/m³ contre 26-28 les autres jours).
+  jeudis** (67-69 µg/m³ contre 26 à 32 les autres jours).
 - `principes_mesure_poussieres_simules.csv` — 3 principes comparés sur 7 critères réels.
 - `arborescence_actuelle_simulee.csv` — 14 fichiers mal nommés (`truc.csv`, `finalV2 (copie).csv`,
   `Nouveau dossier/`), à réorganiser.

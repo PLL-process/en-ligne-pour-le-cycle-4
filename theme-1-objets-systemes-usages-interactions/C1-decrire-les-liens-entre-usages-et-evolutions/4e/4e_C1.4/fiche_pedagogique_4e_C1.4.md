@@ -7,7 +7,7 @@
 
 - la séquence `sequence-cybersecurite-protection-donnees.html` ;
 - le QCM `qcm_cybersecurite_usage_raisonne.html` (30 questions) ;
-- l'atelier du Bonus `activite-bonus-cyber-immersive-2fa.html` (double authentification sur un compte fictif) ;
+- l'atelier du Bonus `activite-bonus-cyber-immersive-2fa.html` (comprendre la double authentification, un test, « À toi de décider ») ;
 - la synthèse élève `synthese_eleve_4e_C1.4.html` et la synthèse professeur `synthese_professeur_4e_C1.4.html` ;
 - le lexique `lexique_4e_C1.4.html`.
 
@@ -32,7 +32,7 @@ respecter les règles d'usage.
 
 **CRCN** (cadre de référence des compétences numériques) : **4.1 Sécuriser l'environnement numérique** et
 **4.2 Protéger les données personnelles et la vie privée**. La trace attendue est une action faite (un mot de passe
-remplacé, une double authentification activée sur le compte fictif, un réglage justifié), pas une définition récitée.
+remplacé, un réglage justifié), pas une définition récitée.
 
 ## La problématique
 
@@ -50,7 +50,7 @@ problématique.
 
 | Séance | Titre | Activités | Production évaluée |
 |---|---|---|---|
-| 1 | **Reconnaître** | mise en situation « Un incident au collège », notions clés, 1.a associer menace → définition, 1.c trier 8 étiquettes (risques / bonnes pratiques), 1.d débat non noté, 1.e micro-questions sur les mots de passe, 1.f quiz de 7 questions | associations, tri, quiz |
+| 1 | **Reconnaître** | mise en situation « Un incident au collège », notions clés, 1.a associer menace → définition, 1.b trier 8 étiquettes (risques / bonnes pratiques), 1.c débat non noté, 1.d micro-questions sur les mots de passe, 1.e quiz de 7 questions | associations, tri, quiz |
 | 2 | **Mes données** | 🔁 reprise de mémoire, 3.a classer 9 données (identité, contact, sensibles), 3.b et 3.c deux réponses écrites, 3.d quiz ; 4.a associer attaque → solution, 4.b différence rançongiciel / hameçonnage, 4.c quiz | classement, deux réponses écrites, deux quiz |
 | 3 | **Mes traces** | 🔁 reprise, mise en situation « Le suivi invisible », 5.a ce qui protège (vrai / faux), 5.b deux actions concrètes pour réduire ses traces, 5.c quiz | **deux actions écrites** (quoi, quand, comment) |
 | 4 | **Ma réputation** | 🔁 reprise, mise en situation « La photo virale », 6.a droit à l'image, 6.b propriété intellectuelle (6 cas), 6.c jeu des licences Creative Commons, 6.d quiz ; puis la clôture : billet de sortie (~5 min), Bonus, Bilan (~10 min), métacognition, bouton du QCM | **billet de sortie seul, sans aide** |
@@ -58,9 +58,17 @@ problématique.
 **Hors parcours** : le bloc « Python — touche Tab et indentation » relève de C9, pas de C1. Il reste dans la page parce que
 des classes l'utilisent ; ses points ne comptent pas dans le score de la séquence.
 
-**Les durées.** La page n'affiche pas de durée par activité (seuls le billet de sortie et le bilan portent la leur) : la
-règle n°23 (durées annoncées + 10 min de service ≤ temps disponible) n'est donc pas mesurable sur ce lot. Repère pour
-le professeur : chaque séance est prévue pour 55 min, la quatrième avec 15 min de clôture.
+**Les durées** (ajoutées le 21/12/2026). La page affiche une durée par activité, avec « ~ ». Ce sont des **estimations**,
+faites d'après la quantité de travail : elles n'ont pas été mesurées, elles sont **à confirmer en classe**.
+
+| Séance | Durées (min) | Total | Avec 10 min de service |
+|---|---|---|---|
+| 1 | billet d'entrée 3 · situation générale 2 · problématique 3 · vidéo 5 · situation 3 · 1.a 5 · 1.b 4 · 1.c 5 · 1.d 6 · 1.e 8 | 44 | 54 |
+| 2 | reprise 3 · situation 2 · 3.a 6 · 3.b 4 · 3.c 2 · 3.d 6 · situation 2 · 4.a 5 · 4.b 5 · 4.c 8 | 43 | 53 |
+| 3 | reprise 3 · situation 2 · animation 5 · 5.a 5 · 5.b 10 · 5.c 8 | 33 | 43 |
+| 4 | reprise 2 · situation 3 · 6.a 1 · 6.b 5 · 6.c 8 · 6.d 8 · billet de sortie 5 · bilan 10 · métacognition 2 | 44 | 54 |
+
+Le Bonus et le QCM restent hors de ces durées. La séance 3 garde de la place pour « À toi de décider ».
 
 ## Le billet de sortie — ce qui est acquis
 
@@ -105,7 +113,7 @@ n'est pas une autorisation, et pour un mineur, c'est l'accord des responsables l
 
 | Pièce | Ce qu'elle mesure | Correction |
 |---|---|---|
-| Activités 1 à 6 | un score par section, en haut de chaque section | « Correction pour la section N », sous chaque section |
+| Activités 1 à 6 | un score par section, en haut de chaque section (une question = un point ; les exercices à étiquettes et les réponses écrites sont hors score) | « Correction pour la section N », sous chaque section |
 | Billet de sortie | le transfert, seul | correction repliée sous le billet |
 | QCM (30 questions) | 10 questions par code : 1-10 rappel 5e_C1.5, 11-20 **4e_C1.4**, 21-30 rappel 5e_C1.6 | un pourquoi par mauvaise réponse, aides progressives |
 
@@ -118,4 +126,4 @@ l'enseigne.
   Pascal) : une ligne de cours « 📘 À savoir » dans la séance qui en parle. Séance 1 : le gestionnaire de mots de passe
   (Q9) ; séance 2 : le droit à l'effacement (Q29) ; séance 3 : les autorisations d'une application (Q10, avec l'exemple
   de la météo, pour que la question de la lampe de poche reste un transfert) ; séance 4 : si tu es témoin (Q24).
-- Les durées par activité ne sont pas affichées (règle n°23 non mesurable).
+- ~~Les durées par activité ne sont pas affichées~~ — **fait le 21/12/2026** ; elles sont estimées, à confirmer en classe.

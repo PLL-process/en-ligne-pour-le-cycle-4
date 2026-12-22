@@ -26,7 +26,7 @@ PARTIES = [
             "<div><b>Les feuilles&nbsp;: quelques mots</b>«&nbsp;le capteur de lumière, vu de près&nbsp;»</div>"
             '<div class="ko"><b>La LED ✘</b>Un objet, pas une donnée&nbsp;: on range sa photo.</div></div>'),
         retenir="la carte mentale part d'une <b>idée centrale</b>&nbsp;; chaque <b>branche</b> nomme une <b>famille</b>. "
-                "On y range des <b>données</b>&nbsp;: ce qui s'enregistre dans un <b>fichier</b>.",
+                "On y range des <b>données</b>&nbsp;: ce que l'on peut enregistrer dans un <b>fichier</b>.",
         piege="ouvrir une branche «&nbsp;Divers&nbsp;». Une idée sans place est une nouvelle famille, ou elle est hors "
               "sujet.",
     ),
@@ -57,7 +57,7 @@ PARTIES = [
             "<p>De l'arrosoir à l'arrosage connecté du jardin du collège, au centre de la carte&nbsp;:</p>"
             '<div class="chaine">'
             '<div class="ok"><b>Avantages</b>N\'arrose que si la terre est sèche. Arrose pendant les vacances.</div>'
-            '<div class="ok"><b>Inconvénients</b>La pompe consomme de l\'électricité. Tout s\'arrête sans wifi.</div>'
+            '<div class="ok"><b>Inconvénients</b>La pompe consomme de l\'électricité. Plus de messages sans wifi.</div>'
             '<div class="ok"><b>Pour qui&nbsp;?</b>Mme&nbsp;Joseph suit tout sur son téléphone.</div>'
             '<div class="ko"><b>Hors sujet ✘</b>«&nbsp;Les plantes ont besoin d\'eau.&nbsp;» Vrai avant comme après.</div>'
             "</div>"),
@@ -124,7 +124,7 @@ LEXIQUE = [
     ("feuille", "leaf", "le bout d'une branche&nbsp;: quelques mots."),
     ("mot-clé", "keyword", "quelques mots qui rappellent l'idée."),
     ("recenser", "to list", "faire la liste de tout, sans trier."),
-    ("donnée", "data", "ce qui s'enregistre dans un fichier."),
+    ("donnée", "data", "ce que l'on peut enregistrer dans un fichier."),
     ("fichier", "file", "ce que l'ordinateur garde sous un nom."),
     ("dossier", "folder", "ce qui range des fichiers."),
     ("arborescence", "file tree", "des dossiers dans des dossiers."),

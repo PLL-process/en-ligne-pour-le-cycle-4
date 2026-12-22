@@ -151,7 +151,7 @@ COURS = {
           "faire quoi&nbsp;?</b></li>"
           "<li>Il regarde le système <b>du dehors</b>&nbsp;: il ne dit ni comment le système marche à l'intérieur, ni dans "
           "quel ordre on agit.</li>"
-          "<li>Il vient du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le langage de modélisation des systèmes), "
+          "<li>Il fait partie du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le langage de modélisation des systèmes), "
           "que les ingénieurs utilisent pour décrire un système avec des schémas. Son nom anglais&nbsp;: <b>use case</b>.</li></ul>"
           "<h3>Les quatre éléments du dessin</h3>"
           '<div class="defile"><table><tr><th>On dessine…</th><th>Cela s\'appelle…</th><th>Cela veut dire…</th></tr>'
@@ -968,7 +968,7 @@ NIVEAUX = {
         situation_titre="Deux noms pour un même schéma",
         situation="<p>Pour décrire un système, on peut se demander <b>qui s'en sert, et pour faire quoi</b>. Le schéma qui "
                   "répond s'appelle le <b>diagramme de cas d'utilisation</b>. Les ingénieurs l'appellent souvent par son nom "
-                  "anglais, le <b>use case</b>&nbsp;: il vient du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le "
+                  "anglais, le <b>use case</b>&nbsp;: il fait partie du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le "
                   "langage de modélisation des systèmes), une façon commune de dessiner les systèmes.</p>"
                   "<p>Il ressemble un peu au diagramme pieuvre, mais il ne garde que les <b>acteurs</b>&nbsp;: ceux qui se "
                   "servent du système avec un but. Dans cet atelier, le système est une <b>station de vélos en "
@@ -1183,7 +1183,7 @@ NOTES_PROF = ("<ul><li>Plan demandé par Pascal (24/10/2026)&nbsp;: 5e_C2.1 (rec
               "de 3e (anémomètre, sirène, gyrophare, technicien qui teste chaque matin).</li></ul>")
 DEUX_NOMS = ("Son nom français est le <b>diagramme de cas d'utilisation</b>&nbsp;; le programme de technologie le range parmi "
              "les modes de représentation (la modélisation). Les ingénieurs l'appellent souvent par son nom anglais, <b>use "
-             "case</b>, et précisent qu'il vient du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le langage de "
+             "case</b>, et précisent qu'il fait partie du langage <b>SysML</b> (<i>Systems Modeling Language</i>, le langage de "
              "modélisation des systèmes)&nbsp;: on dit alors « le use case SysML ». Si tu rencontres l'un des deux noms, c'est "
              "le même schéma.")
 QCM_SOUS_TITRE = ("Reconnaître les acteurs d'un système (5e) ; passer des phrases des usagers au diagramme de cas "

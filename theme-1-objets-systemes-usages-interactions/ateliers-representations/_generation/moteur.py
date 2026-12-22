@@ -494,6 +494,13 @@ def libelles(exercices, premier=1):
     return out
 
 
+def portee_qcm(at):
+    """« Il va de la 5e à la 3e » : les niveaux que le QCM de l'atelier sert vraiment (la pieuvre s'arrête en 4e ; le
+    croquis et les exigences y commencent). Lu dans les niveaux de l'atelier, jamais recopié (21/12/2026)."""
+    niveaux = sorted(at.NIVEAUX, reverse=True)
+    return "Il va de la %s à la %s" % (niveaux[0], niveaux[-1])
+
+
 def niveau_aria(balise, niveau):
     """` aria-level="N"` quand le niveau du titre dans la page n'est pas celui de sa balise, sinon rien.
     Une incrustation se pose sous le titre qui la précède dans la séquence : son titre ne peut descendre que d'un
@@ -719,11 +726,12 @@ def avant_de_commencer(liste, cle):
     return "".join(h)
 
 
-def bloc_cours(at, niv, lien=None, ouvert=False, niveau=None):
+def bloc_cours(at, niv, lien=None, ouvert=False, niveau=None, cle=None):
     """L'encadré « 📘 Le cours » d'un niveau : COURS[niv] dans le module de données (facultatif).
     Ses intertitres sont des <h3> (style `.cours-corps h3`) ; `niveau` (facultatif) : le niveau qu'ils ont dans la
-    page, quand le cours est incrusté sous un titre plus bas qu'un h2 (`niveau_aria`)."""
-    cours = getattr(at, "COURS", {}).get(niv)
+    page, quand le cours est incrusté sous un titre plus bas qu'un h2 (`niveau_aria`) ; `cle` (facultatif) : une autre
+    entrée de COURS que le niveau (« 4e-lisible » : le seul passage utile, le cours entier étant déjà dans la séquence)."""
+    cours = getattr(at, "COURS", {}).get(cle or niv)
     if not cours:
         return ""
     if niveau_aria("h3", niveau):
@@ -948,8 +956,8 @@ def cloture(at, niv, chemins):
     # QCM
     if chemins.get("qcm"):
         h.append('<section class="card"><h2>🧠 Prêt·e à t\'entraîner&nbsp;?</h2><p>Le QCM (questionnaire à choix multiples) de cet atelier compte <b>%d questions</b>, '
-                 'dont <b>%d illustrées</b>, chacune avec sa correction complète. Il va de la 5e à la 3e&nbsp;: '
+                 'dont <b>%d illustrées</b>, chacune avec sa correction complète. %s&nbsp;: '
                  'tu peux choisir de ne travailler que les questions de ton niveau.</p>'
                  '<p><a class="btn qcm" href="%s">🧠 Ouvrir le QCM de l\'atelier</a></p></section>'
-                 % (chemins["qcm_nb"], chemins["qcm_illustrees"], chemins["qcm"] + chemins.get("qcm_ancre", "")))
+                 % (chemins["qcm_nb"], chemins["qcm_illustrees"], portee_qcm(at), chemins["qcm"] + chemins.get("qcm_ancre", "")))
     return "".join(h)

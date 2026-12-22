@@ -160,7 +160,7 @@ q("C1.1", "Pourquoi citer la source", "La colonne `source` est indispensable par
    "L'apparence n'entre pas en jeu : un fichier peut paraître très sérieux et ne contenir que des chiffres invérifiables.",
    "Le format CSV n'impose aucune colonne : c'est une convention de travail, pas une règle technique.",
    "Le tri se ferait tout aussi bien sur n'importe quelle autre colonne."],
-  "Un chiffre sans source ne se discute pas. Il se croit ou il se rejette."),
+  "Un chiffre sans source ne se vérifie pas : on ne peut que le croire ou le rejeter."),
 
 q("C1.1", "Ce qu'un seuil seul produit", "Un système qui déclencherait l'alerte au-dessus de 40 °C, dans une cour où l'écart ombre/soleil dépasse 10 °C…",
   ["se déclencherait tous les jours d'été, sans le moindre feu",
@@ -362,7 +362,7 @@ q("C1.2", "Ce qu'une équivalence dit", "« Autant que 14 milliards de km en voi
   "Une équivalence est un traducteur d'échelle. Elle sert à rendre une mégatonne imaginable par "
   "quelqu'un qui n'en a aucune représentation. Elle ne dit rien de la nature des phénomènes "
   "comparés.",
-  "On pourrait dire aussi bien « autant que 399 millions de repas avec du bœuf » : ni le repas ni "
+  "On pourrait dire aussi bien « autant que 398 millions de repas avec du bœuf » : ni le repas ni "
   "la voiture ne ressemblent à un feu de forêt.",
   "Passer de « même quantité de CO₂ » à « même chose », en une phrase.",
   ["",
@@ -371,7 +371,7 @@ q("C1.2", "Ce qu'une équivalence dit", "« Autant que 14 milliards de km en voi
    "L'équivalence ne minimise rien ; elle donne une échelle, et 14 milliards de kilomètres est un chiffre considérable."],
   "Une équivalence traduit une échelle. Elle ne rend pas les choses semblables."),
 
-q("C1.2", "L'équivalence retournée", "On peut décrire 1,98 MtCO₂ comme « 399 millions de repas » ou comme « environ 0,5 % des émissions annuelles françaises ». Ces deux phrases…",
+q("C1.2", "L'équivalence retournée", "On peut décrire 1,98 MtCO₂ comme « 398 millions de repas » ou comme « environ 0,5 % des émissions annuelles françaises ». Ces deux phrases…",
   ["sont exactes toutes les deux, et n'orientent pas du tout la même conclusion",
    "ne peuvent pas être exactes en même temps",
    "disent la même chose",

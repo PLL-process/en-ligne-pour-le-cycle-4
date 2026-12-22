@@ -117,7 +117,7 @@ q("C1.1", "Ce qu'une rupture ne fait pas", "Une innovation de rupture fait-elle 
   ["",
    "La disparition immédiate est rare : les moyens anciens continuent souvent de servir là où les nouveaux échouent.",
    "Le délai n'est pas la question : certains moyens anciens ne disparaissent jamais, parce qu'ils font quelque chose d'irremplaçable.",
-   "Certaines ruptures font bien disparaître ce qui précède — la photographie argentique en est un exemple. Ce n'est simplement pas une règle."],
+   "Certaines ruptures font bien disparaître ce qui précède — en France, le télégramme a disparu en 2018. Ce n'est simplement pas une règle."],
   "Une rupture ouvre. Elle ne referme pas forcément.",
   img=IMG_REGIMES),
 
@@ -177,20 +177,20 @@ q("C1.1", "Ce qui prouve une rupture", "Pour établir qu'un changement est une r
    "que les performances ont augmenté",
    "que l'objet a changé d'apparence"],
   "C'est une démonstration en deux temps, et les deux sont nécessaires. La possibilité nouvelle "
-  "évite de confondre avec un simple gain ; le savoir-faire caduc évite de qualifier de rupture "
+  "évite de confondre avec un simple gain ; le savoir-faire qui ne suffit plus évite de qualifier de rupture "
   "tout ce qui est spectaculaire.",
   "Voir la nuit sur un continent (possibilité nouvelle) + le guetteur ne sait pas lire une image "
-  "satellitaire (savoir-faire caduc) = rupture établie.",
+  "satellitaire (savoir-faire qui ne suffit plus) = rupture établie.",
   "S'arrêter au premier temps de la démonstration, et appeler rupture toute nouveauté frappante.",
   ["",
    "La nouveauté de la technologie ne dit rien de la nature du changement qu'elle produit.",
    "Une hausse de performance, même forte, reste une amélioration si l'usage et le métier demeurent.",
    "L'apparence ne prouve rien : deux objets très différents peuvent faire exactement la même chose."],
-  "Deux preuves à fournir : ce qui devient possible, et ce qui devient caduc."),
+  "Deux preuves à fournir : ce qui devient possible, et le savoir-faire qui ne suffit plus."),
 
 # ═══════════ C1.2 — De la découverte scientifique à ses effets (7) ═══════════
 
-q("C1.2", "Ce que Herschel cherchait", "En 1800, William Herschel place des thermomètres sous chaque couleur d'un spectre. Il cherchait…",
+q("C1.2", "Ce que Herschel cherchait", "En 1800, William Herschel mesure la température de chaque couleur d'un spectre. Il cherchait…",
   ["quelle couleur chauffe le plus — il ne cherchait pas l'infrarouge",
    "un moyen de détecter les incendies",
    "à fabriquer une caméra",
@@ -209,7 +209,7 @@ q("C1.2", "Ce que Herschel cherchait", "En 1800, William Herschel place des ther
   img=IMG_HERSCHEL),
 
 q("C1.2", "Le délai", "Plus d'un siècle sépare la découverte de l'infrarouge des premières caméras thermiques ; deux, du drone thermique. Ce délai montre que…",
-  ["une découverte devient une technique quand une capacité de fabrication ET un besoin la rencontrent",
+  ["une découverte devient une technique quand une capacité de fabrication et un besoin la rencontrent",
    "les scientifiques d'autrefois travaillaient lentement",
    "la découverte était inutile",
    "l'usage aurait pu venir tout de suite"],
@@ -319,7 +319,7 @@ q("C1.2", "Un effet non prévu", "Que le drone thermique serve aussi à repérer
 # ═══════════ C1.3 — L'incidence d'un OST sur la société (8) ═══════════
 
 q("C1.3", "Le sens de l'incidence", "« Le drone réduit l'exposition des pompiers » est une incidence…",
-  ["de l'objet technique SUR la société : l'objet change quelque chose pour des gens",
+  ["de l'objet technique sur la société : l'objet change quelque chose pour des gens",
    "de la société sur l'objet technique",
    "purement technique, sans effet social",
    "sans rapport avec le sujet"],
@@ -336,7 +336,7 @@ q("C1.3", "Le sens de l'incidence", "« Le drone réduit l'exposition des pompie
   "Demande-toi toujours : qui agit sur qui ? L'objet sur la société, ou l'inverse ?"),
 
 q("C1.3", "Un argumentaire solide", "Un argumentaire court est solide quand…",
-  ["chaque affirmation s'appuie sur un fait vérifiable, et qu'il dit ce qu'il laisse de côté",
+  ["chaque affirmation s'appuie sur un fait vérifiable, et il dit ce qu'il laisse de côté",
    "il contient beaucoup d'arguments",
    "il emploie un vocabulaire technique",
    "il se termine par une phrase forte"],
@@ -455,7 +455,7 @@ q("C1.3", "Ce que l'argumentaire doit relier", "Un argumentaire de 3e sur l'inci
 # ═══════════ C1.4 — L'incidence des contraintes sociétales sur les OST (7) ═══════════
 
 q("C1.4", "L'autre sens", "« La réglementation de l'espace aérien limite le vol des drones » est une incidence…",
-  ["de la société SUR l'objet technique : une règle collective contraint sa conception et son usage",
+  ["de la société sur l'objet technique : une règle collective contraint sa conception et son usage",
    "de l'objet technique sur la société",
    "d'ordre uniquement technique",
    "négligeable"],

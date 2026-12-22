@@ -1,7 +1,7 @@
 # Fiche pédagogique — 3e_C3.1 à C3.4 « Shenzhen : refroidir un local qui surchauffe »
 
-**Niveau** 3e · **Thème 1** · **Durée** 4 séances de 55 min (145 min annoncés pour 220)
-**Matériel** aucun — page autonome hors ligne, plus un tableur pour la séance 2
+**Niveau** 3e · **Thème 1** · **Durée** 4 séances de 55 min (202 min annoncées pour 220, reprises comprises)
+**Matériel** page autonome hors ligne, un tableur pour la séance 2, un thermomètre par groupe en séance 3 (facultatif)
 
 ## La troisième marche
 
@@ -24,12 +24,14 @@ Il n'y a rien à comparer. Il faut d'abord trouver ce qu'il est possible de fair
 
 ## Déroulé
 
-1. **Établir la liste** (3e_C3.1, ~30 min) — méthode de recensement à partir du trajet du problème,
+1. **Établir la liste** (3e_C3.1, ~45 min) — méthode de recensement à partir du trajet du problème,
    trois familles à couvrir, et l'interdiction de filtrer avant d'avoir les données.
-2. **Évaluer** (3e_C3.3, ~35 min) — grille construite et **pondérée** par l'élève, coût sur dix ans,
+2. **Évaluer** (3e_C3.3, ~43 min) — grille construite et **pondérée** par l'élève, coût sur dix ans,
    indice de réparabilité. Deux groupes peuvent aboutir à deux classements : c'est le sujet.
-3. **Définir le protocole** (3e_C3.4, ~30 min) — cinq étapes, exécutables par quelqu'un d'autre.
-   C'est la mesure qui fixera l'exigence : 41 − 32 = **9 °C à gagner**.
+3. **Définir le protocole** (3e_C3.4, ~50 min) — cinq étapes, exécutables par quelqu'un d'autre, puis essayées
+   dans la salle de classe (~20 min, depuis le 21/12/2026) : trois points, deux relevés. Sans thermomètre, la page donne le relevé
+   d'une autre classe (données simulées). Cette partie n'est pas exigée par le bouton de vérification.
+   L'exigence vient du constructeur (32 °C au plus) ; la mesure donne l'écart : 41 − 32 = **9 °C à gagner**.
 4. **Choisir** (3e_C3.2, ~25 + 20 min) — les trois piliers, le cycle de vie, la note au principal.
 
 ## Les trois obstacles
@@ -65,7 +67,7 @@ classeur dont les poids ne sont pas justifiés ne prouve pas la compétence.
 
 ## Différenciation
 
-Mode essentiel (n°29) · versions étayées pour les 9 productions écrites (n°31) — pour la liste,
+Mode essentiel (n°29) · versions étayées pour les 10 productions écrites (n°31) — pour la liste,
 l'étayage donne la structure des cinq lignes et le nom des familles, les idées restent à trouver ·
 bandeau de tâches (n°30) · billet sans note (n°26) · hors ligne intégral (n°40).
 
@@ -93,5 +95,5 @@ compléter) retire l'obstacle de la rédaction, pas l'exigence.
 - En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Les séances 2 à 4 comptent 43, 30 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change.
+- Les séances 2 à 4 comptent 43, 50 et 50 minutes d'activité : les 3 minutes de la reprise y tiennent, aucune durée ne change.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».

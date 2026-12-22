@@ -429,8 +429,8 @@ R_FEUX = exercice_mots(
      "Refusés&nbsp;: «&nbsp;comparer la température à un seuil…&nbsp;» → une fonction technique (c'est elle qui a changé en "
      "séance 4, pas la fonction d'usage)&nbsp;; <br>la caméra et le capteur → des solutions&nbsp;; <br>les pompiers → les "
      "utilisateurs.",
-     ("conclusion", "Le besoin du système n'a pas bougé&nbsp;; ce sont ses fonctions techniques qui ont évolué. Les quatre mots "
-                    "le disent vite.")],
+     ("conclusion", "La fonction d'usage reste la même&nbsp;: prévenir d'un départ de feu. Le besoin, lui, est devenu plus "
+                    "exigeant&nbsp;: prévenir sans fausse alerte. C'est pour cela que les fonctions techniques ont évolué.")],
     dict(consigne="Un détecteur de fumée dans une chambre&nbsp;: son utilisateur, sa matière d'œuvre, sa fonction&nbsp;?",
          correction="Utilisateur → <b>la famille qui dort</b>. Matière d'œuvre → <b>l'air de la chambre</b>, qu'il surveille. "
                     "Fonction → <b>prévenir la famille d'un début d'incendie</b> (pas «&nbsp;mesurer la fumée&nbsp;»&nbsp;: une "
@@ -488,34 +488,33 @@ R_LOCAL = exercice_mots(
     "le local des serveurs", "le local des serveurs de Shenzhen",
     CONSIGNE_RAPPEL % "le local des serveurs du collège de Shenzhen, qu'il faut refroidir",
     [choix_objet("mo", "Pour le local des serveurs de Shenzhen, quelle case est la <b>matière d'œuvre</b>&nbsp;?",
-                 [("air", "l'air du local des serveurs, trop chaud"), ("college", "le collège, qui a besoin de ses serveurs"),
+                 [("air", "l'air du local des serveurs, trop chaud"), ("college", "les élèves et les professeurs, qui se servent des serveurs"),
                   ("produit", "le système de refroidissement, encore à choisir"), ("refroidir", "refroidir le local des serveurs")],
                  "air",
                  {"air": "Oui : c'est l'air du local que le système refroidit ; c'est sur lui qu'il agit.",
-                  "college": "Le collège est l'utilisateur : c'est à lui que le système rendra service. La matière d'œuvre est ce sur quoi il agit.",
+                  "college": "Les élèves et les professeurs sont les utilisateurs : c'est à eux que le système rendra service. La matière d'œuvre est ce sur quoi il agit.",
                   "produit": "C'est le produit, au centre : encore un point d'interrogation, puisqu'on n'a pas choisi. La matière d'œuvre est en dehors du produit.",
                   "refroidir": "C'est la fonction, la fonction d'usage : un verbe à l'infinitif. La matière d'œuvre est une chose : l'air du local."}),
      choix_objet("fonc", "Laquelle de ces phrases peut aller dans la case <b>Fonction</b>, sans fermer la liste des possibles&nbsp;?",
                  [("usage", "Refroidir le local des serveurs, pour qu'aucune machine ne s'arrête"),
                   ("solution", "Installer un climatiseur dans le local des serveurs"),
                   ("tech", "Faire tourner un ventilateur dès que la sonde dépasse 30 degrés Celsius"),
-                  ("college", "Le collège de Shenzhen, qui a besoin de ses serveurs")],
+                  ("college", "Les élèves et les professeurs, qui se servent des serveurs")],
                  "usage",
                  {"usage": "Oui : un verbe, le service rendu, et aucune solution — la liste reste ouverte.",
                   "solution": "Le climatiseur est une solution : écrit dans la fonction, il ferme la liste avant de l'établir.",
                   "tech": "C'est une fonction technique, avec déjà une solution (le ventilateur) : ce que le système fait. La fonction d'usage dit le service rendu.",
-                  "college": "C'est l'utilisateur, la case en haut à gauche. La fonction commence par un verbe à l'infinitif."})],
-    ["<b>Le local de Shenzhen</b>&nbsp;: <br>utilisateur&nbsp;: le collège <br>matière d'œuvre&nbsp;: <b>l'air du local des serveurs</b> "
+                  "college": "Ce sont les utilisateurs, la case en haut à gauche. La fonction commence par un verbe à l'infinitif."})],
+    ["<b>Le local de Shenzhen</b>&nbsp;: <br>utilisateurs&nbsp;: les élèves et les professeurs, qui se servent des serveurs <br>matière d'œuvre&nbsp;: <b>l'air du local des serveurs</b> "
      "<br>produit&nbsp;: encore à choisir <br>fonction&nbsp;: <b>refroidir le local des serveurs, pour qu'aucune machine ne s'arrête</b>",
      "Refusés&nbsp;: «&nbsp;installer un climatiseur&nbsp;» → une solution, qui ferme la liste&nbsp;; «&nbsp;faire tourner un "
-     "ventilateur dès 30 degrés Celsius&nbsp;» → une fonction technique&nbsp;; le collège → l'utilisateur.",
-     ("conclusion", "Une fonction sans solution laisse la liste ouverte&nbsp;: climatiseur, ventilation, store, isolant, moins "
-                    "de chaleur produite… C'est la suite de l'activité.")],
+     "ventilateur dès 30 degrés Celsius&nbsp;» → une fonction technique&nbsp;; les élèves et les professeurs → les utilisateurs.",
+     ("conclusion", "Une fonction sans solution laisse la liste ouverte. C'est la suite de l'activité.")],
     dict(consigne="Une glacière pour le pique-nique&nbsp;: son utilisateur, sa matière d'œuvre, sa fonction&nbsp;?",
          correction="Utilisateur → <b>la famille</b>. Matière d'œuvre → <b>les boissons et le repas</b>, qu'elle garde. Fonction → "
                     "<b>garder le pique-nique au frais toute la journée</b> (pas «&nbsp;isoler avec du polystyrène&nbsp;»&nbsp;: "
                     "une solution)."),
-    "Le local → l'utilisateur, le collège&nbsp;; la matière d'œuvre, l'air du local&nbsp;; la fonction, refroidir — sans "
+    "Le local → les utilisateurs, les élèves et les professeurs&nbsp;; la matière d'œuvre, l'air du local&nbsp;; la fonction, refroidir — sans "
     "climatiseur ni ventilateur.",
     "<b>utilisateur</b>, <b>matière d'œuvre</b>, <b>produit</b>, <b>fonction</b>&nbsp;: les mêmes quatre mots partout. Une fonction "
     "sans solution garde la liste ouverte.",

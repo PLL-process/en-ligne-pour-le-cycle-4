@@ -20,15 +20,16 @@ régénère.
 """
 
 IMG_PRINCIPES = {
-    "src": "Images/corrige_trois_principes_de_freinage.svg",
-    "alt": "Les trois principes de freinage — patins serrant la jante, plaquettes serrant un "
-           "disque près du moyeu, mâchoires poussant contre un tambour fermé — avec la "
-           "distinction entre fonction, principe et solution.",
+    "src": "Images/doc_trois_freins.svg",
+    "alt": "Document : Trois fiches, données simulées. Frein à patins : deux patins de caoutchouc serrent la jante, le bord de la roue ; arrêt en 5,8 m sur sol sec, 8,9 m sous la pluie. Frein à disque : deux plaquettes serrent un disque fixé au moyeu, le centre de la roue ; 5,4 m et 6,4 m. Frein à tambour : deux mâchoires poussent contre l'intérieur d'un tambour fermé, dans le moyeu ; 6,1 m et 6,9 m.",
+}
+IMG_PATINS = {
+    "src": "Images/trois-freins_patins_3d.jpg",
+    "alt": "Le frein à patins en 3D : la roue entière dans sa fourche, et dans un rond le frein vu de près. Cinq pièces portent un numéro, de 1 à 5, sans leur nom.",
 }
 IMG_TABLEAU = {
-    "src": "Images/corrige_le_critere_qui_tranche.svg",
-    "alt": "Le tableau comparatif des trois solutions sur six critères, avec le meilleur et le "
-           "moins bon de chaque colonne, et l'explication du critère qui tranche à Sainte-Luce.",
+    "src": "Images/doc_tableau_freins.svg",
+    "alt": "Document : Tableau de trois freins sur six critères, données simulées. Patins : arrêt sec 5,8 m, arrêt pluie 8,9 m, masse 320 g, entretien 18 € par an, réparabilité 5 sur 5, corrosion 2 sur 5. Disque : 5,4 m, 6,4 m, 510 g, 34 €, 4 sur 5, 4 sur 5. Tambour : 6,1 m, 6,9 m, 760 g, 27 €, 3 sur 5, 5 sur 5.",
 }
 
 Q = []
@@ -165,7 +166,7 @@ q(C, "Le même phénomène, trois fois", "Les trois freins de la figure — à p
   "Croire que des objets d'aspect différent reposent forcément sur des phénomènes différents.",
   ["",
    "Le phénomène est identique dans les trois cas : c'est le frottement. Ce sont les surfaces et leur emplacement qui diffèrent.",
-   "Aucun des trois freins de la séquence ne comporte d'électronique : ils sont entièrement mécaniques, commandés par un câble.",
+   "Aucun des trois freins de la séquence ne comporte d'électronique : ils marchent avec la seule force de la main, transmise par un câble ou par un liquide.",
    "Le principe diffère bien d'un frein à l'autre par l'endroit du frottement, et la solution diffère aussi."],
   "Même phénomène, trois endroits — et l'endroit décide de tout le reste.",
   img=IMG_PRINCIPES),
@@ -205,7 +206,7 @@ q(C, "Ce qui se touche", "Sur un frein à patins, les deux pièces qui frottent 
    "Le câble et le levier transmettent l'effort de la main, mais ils ne frottent pas l'un contre l'autre : ils tirent.",
    "Le moyeu est au centre de la roue ; c'est là que frotte un frein à disque ou à tambour, pas un frein à patins."],
   "Un frottement se fait à deux : la pièce qui serre, et celle qui est serrée.",
-  img=IMG_PRINCIPES),
+  img=IMG_PATINS),
 
 q(C, "Où part l'énergie", "Après plusieurs freinages, la jante est tiède. Cela montre que…",
   ["l'énergie du mouvement s'est faite chaleur",
@@ -254,7 +255,7 @@ q(C, "Le disque au moyeu", "Sur un frein à disque, la surface qui frotte est pl
   "Croire que la différence de comportement sous la pluie vient de la qualité des pièces, alors "
   "qu'elle vient d'abord de leur emplacement.",
   ["",
-   "Un frein à disque freine au contraire plus fort à effort égal, parce que la force s'applique sur un plus petit rayon.",
+   "Un frein à disque ne freine pas plus doucement : sur sol sec, il arrête le vélo en 5,4 m, contre 5,8 m pour les patins. Près du moyeu, il doit serrer plus fort, et ses plaquettes sont faites pour cela.",
    "Il chauffe beaucoup, et parfois davantage : la surface est plus petite, donc l'énergie se concentre.",
    "Il alourdit le vélo : 510 g contre 320 g pour les patins, à cause du disque et de son support."],
   "L'endroit du frottement décide de son exposition — et donc de sa tenue sous la pluie.",
@@ -266,8 +267,7 @@ q(C, "Le tambour fermé", "Le frein à tambour résiste le mieux à la corrosion
    "il est plus lourd et donc plus stable",
    "il est peint contre la corrosion"],
   "Encore l'endroit. Les mâchoires poussent contre la paroi INTÉRIEURE d'un tambour clos. Ce qui "
-  "est enfermé est protégé — de l'eau, du sel, du sable. C'est un avantage décisif en bord de mer, "
-  "et il ne coûte rien de plus.",
+  "est enfermé est protégé — de l'eau, du sel, du sable. C'est un avantage décisif en bord de mer.",
   "À Sainte-Luce, à quelques centaines de mètres de la mer, cela vaut 5/5 en corrosion contre 2/5 "
   "pour les patins.",
   "Chercher l'explication dans le matériau alors qu'elle est dans la géométrie.",
@@ -306,14 +306,14 @@ q(C, "Ce que le schéma ne montrait pas", "Qu'apprend la manipulation sur un vra
   "que le tableau le retient sans le comprendre.",
   "Croire qu'un tableau bien fait rend l'objet inutile.",
   ["",
-   "Le prix figure au contraire dans le tableau, et l'objet ne le donne pas.",
+   "Regarder un vélo ne donne pas le prix du frein : il faut le demander au fournisseur.",
    "La distance d'arrêt est une mesure : elle vient des essais, pas de l'observation à l'arrêt.",
    "La durée de vie ne s'observe pas en une séance : elle demanderait un suivi sur plusieurs mois."],
   "Les chiffres disent ce qui se passe. L'objet dit pourquoi."),
 
 # ═══════════ Lire et comparer des données (8) ═══════════
 
-q(C, "D'où viennent les chiffres", "Sur le parking, les patins ont donné 5,7 puis 5,9 m sur sol sec. La fiche annonce 5,8 m. C'est…",
+q(C, "D'où viennent les chiffres", "Sur le parking, les patins ont donné 5,7 puis 5,9 m sur sol sec. La fiche du fournisseur annonce 5,8 m. Pour les essais, ce 5,8 est…",
   ["la moyenne des essais : un résumé de mesures",
    "une erreur commise par le fournisseur",
    "une valeur inventée pour arrondir",
@@ -321,12 +321,11 @@ q(C, "D'où viennent les chiffres", "Sur le parking, les patins ont donné 5,7 p
   "Une fiche technique n'est pas une parole d'autorité : c'est le résumé de mesures que quelqu'un "
   "a faites. Savoir cela change tout — on peut la vérifier, et on doit demander dans quelles "
   "conditions elle a été établie.",
-  "(5,7 + 5,9) ÷ 2 = 5,8. Les quinze essais du parking retombent exactement sur les valeurs de la "
-  "fiche.",
+  "(5,7 + 5,9) ÷ 2 = 5,8. Les douze essais faits sur le plat retombent exactement sur les valeurs de la fiche.",
   "Prendre une fiche technique pour une vérité qui n'a pas de source.",
   ["",
    "Il n'y a pas d'erreur : la valeur annoncée correspond exactement à la moyenne des mesures.",
-   "Elle n'est pas inventée mais calculée, et le calcul est refaisable à partir du fichier des essais.",
+   "Elle n'est pas inventée : les essais du parking donnent la même valeur en moyenne.",
    "La plus petite des deux serait 5,7 : ce n'est pas ce qu'annonce la fiche."],
   "Une fiche technique est un résumé de mesures. On peut donc la vérifier."),
 
@@ -411,7 +410,7 @@ q(C, "Ce que le tableau ne dit pas", "Ce qu'un tableau comparatif ne peut pas do
   "Le tableau est un état des lieux. Décider que la corrosion pèse plus que la masse est un choix "
   "humain, qui dépend du lieu, de l'usage et des moyens. Aucune colonne ne contient cette "
   "information — et c'est pour cela qu'un tableau ne décide jamais seul.",
-  "Le même tableau, à Sainte-Luce et à Fort-de-France, ne désigne pas la même solution. Pourtant "
+  "Le même tableau, à Sainte-Luce et dans une ville de plaine loin de la mer, ne désigne pas la même solution. Pourtant "
   "aucun chiffre n'a changé.",
   "Attendre du tableau qu'il tranche, puis choisir au hasard quand il ne tranche pas.",
   ["",
@@ -423,7 +422,7 @@ q(C, "Ce que le tableau ne dit pas", "Ce qu'un tableau comparatif ne peut pas do
 q(C, "La pente change tout", "Les essais faits dans la descente à 8 % donnent des distances plus longues pour les trois freins. Cela montre que…",
   ["le contexte de la mesure fait partie du résultat",
    "les freins étaient usés en fin de série d'essais",
-   "l'élève a mal chronométré ces trois essais-là",
+   "l'élève a mal mesuré ces trois essais-là",
    "il ne faut pas tenir compte de ces trois essais"],
   "Une mesure sans ses conditions ne veut rien dire. « 6,4 m » ne signifie quelque chose que si "
   "l'on précise : à quelle vitesse, sur quelle pente, sur quelle chaussée. C'est pourquoi le "
@@ -470,7 +469,7 @@ q(C, "Le sel de l'air", "Le collège est à quelques centaines de mètres de la 
   "Traiter tous les critères comme également importants, quel que soit le lieu.",
   ["",
    "La masse compte quand on porte le vélo dans des escaliers ; ici le trajet est extérieur et la question ne se pose pas de la même façon.",
-   "Le coût d'entretien importe, mais il ne dépend pas de la proximité de la mer : il est le même partout.",
+   "Le coût d'entretien importe, mais c'est un autre critère qui dit directement si le frein supporte le sel.",
    "La réparabilité est précieuse, et elle ne change pas non plus selon qu'on est ou non au bord de l'eau."],
   "Un critère devient décisif quand le lieu le met en jeu tous les jours."),
 
@@ -500,7 +499,7 @@ q(C, "Compter n'est pas comparer", "Le frein à patins gagne sur trois critères
   "C'est le piège central de tout comparatif. Compter les victoires, c'est décider en silence que "
   "la masse pèse autant que la distance d'arrêt sous la pluie — dans une descente, au bord de la "
   "mer. Ce n'est pas un raisonnement, c'est une abstention déguisée en calcul.",
-  "Trois victoires en masse, prix et réparabilité contre deux défaites en pluie et corrosion : le "
+  "Trois victoires en masse, entretien et réparabilité contre deux défaites en pluie et corrosion : le "
   "compte est favorable, le choix serait mauvais.",
   "Transformer une décision en addition, parce que l'addition est plus facile à défendre.",
   ["",
@@ -510,16 +509,14 @@ q(C, "Compter n'est pas comparer", "Le frein à patins gagne sur trois critères
   "Comparer n'est pas compter. Il faut hiérarchiser, et le dire.",
   img=IMG_TABLEAU),
 
-q(C, "Le même tableau, ailleurs", "Ce tableau a été fait pour Sainte-Luce, au bord de la mer. Dans un collège de montagne sèche, où l'on répare soi-même…",
+q(C, "Le même tableau, ailleurs", "Ce tableau a été fait pour Sainte-Luce, au bord de la mer. Dans un collège de plaine, au climat sec, où l'on répare soi-même…",
   ["le frein à patins deviendrait le meilleur choix",
    "le classement des trois freins resterait identique",
    "il faudrait refaire la totalité des essais",
    "aucun des trois freins ne conviendrait alors"],
   "C'est la leçon de toute la séquence. Sans embruns et sans pluie fréquente, la corrosion et "
-  "l'écart sous la pluie cessent d'être décisifs ; la masse, le prix et la réparabilité passent "
-  "devant. Les chiffres n'ont pas bougé d'un millimètre.",
-  "À Fort-de-France, en ville et à plat, le raisonnement donne également les patins — pour des "
-  "raisons différentes.",
+  "l'écart sous la pluie cessent d'être décisifs ; la masse, l'entretien et la réparabilité passent devant. Les chiffres n'ont pas bougé d'un millimètre.",
+  "Dans une ville sèche où l'on porte les vélos dans un escalier, les patins gagnent aussi : ils sont les plus légers.",
   "Croire qu'une bonne réponse en technologie est vraie partout et pour toujours.",
   ["",
    "Le classement change parce que la hiérarchie des critères change : c'est précisément ce que la séquence cherche à faire comprendre.",

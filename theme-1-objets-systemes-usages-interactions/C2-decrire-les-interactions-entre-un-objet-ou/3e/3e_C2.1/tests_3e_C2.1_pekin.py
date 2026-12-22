@@ -323,7 +323,7 @@ with sync_playwright() as p:
     t("QCM : 30 questions", info["n"] == 30, str(info["n"]))
     t("QCM : bonnes réponses réparties A/B/C/D",
       max(info["rep"]) - min(info["rep"]) <= 1, str(info["rep"]))
-    t("QCM : 7 questions illustrées", info["imgs"] == 7, str(info["imgs"]))
+    t("QCM : 6 questions illustrées", info["imgs"] == 6, str(info["imgs"]))
     t("QCM : chaque distracteur porte une réfutation qui explique",
       info["courtes"] == 0 and info["dvide"], f"{info['courtes']} trop courte(s)")
     t("QCM : explication, exemple, erreur classique et à-retenir partout", info["complets"])

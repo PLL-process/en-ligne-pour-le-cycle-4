@@ -33,7 +33,7 @@ FAMILLES = [
     ("📱 Les autres objets", "#9cc2ff", "#0c1f40", "#3f6bb5", X_G, Y_B,
      ["le vélo", "le smartphone", "le serveur de la ville"], "avec qui la station échange"),
     ("🌧️ L'environnement", "#8fe8b0", "#0b2a1b", "#3f9a68", X_D, Y_B,
-     ["la pluie, le soleil", "le sel marin, la température", "le trottoir, la circulation"],
+     ["la pluie, le soleil", "la température, le vent", "le trottoir, la circulation"],
      "ce qui agit sans qu'on l'appelle"),
 ]
 
@@ -48,12 +48,12 @@ a("""  <title id="ti">Les quatre familles d'interacteurs extérieurs autour de l
   l'agent de maintenance qui répare. Les données : l'identifiant de l'abonné, l'état « disponible » d'un vélo, le
   paiement, le numéro de la borne — rien de tout cela ne se voit, et sans elles la station ne débloque aucun vélo.
   Les autres objets : le vélo, le smartphone qui transmet l'identifiant, le serveur de la ville. Les éléments de
-  l'environnement : la pluie, le soleil, le sel de l'air marin qui attaque les métaux, la température, le trottoir
+  l'environnement : la pluie, le soleil, la température, le vent, le trottoir
   sur lequel la station est fixée, la circulation. Chaque famille est reliée à la station par une flèche à double
   sens : la relation va dans les deux sens. Une ligne, sous le titre, prévient que ce n'est pas encore un diagramme
   pieuvre : c'est la liste des interacteurs, rangée par familles, sans fonction écrite sur les traits. Sous le
-  schéma, à part et sans flèche, deux repères. Le premier : un interacteur est toujours extérieur à l'objet ; la
-  couleur du cadre n'en est pas un, c'est une caractéristique de l'objet. Le second : un interacteur n'est pas une
+  schéma, à part et sans flèche, deux repères. Le premier : un interacteur est toujours extérieur à l'objet ;
+  une pièce de la station n'en est pas un. Le second : un interacteur n'est pas une
   exigence ; une règle de la ville n'échange rien avec la station, elle impose une condition à celui qui la
   conçoit. Une bande de conclusion rappelle que la famille la plus souvent oubliée est celle des données, parce
   qu'elle ne se voit pas.</desc>""")
@@ -115,7 +115,7 @@ a(f'  <text class="lb" x="32" y="{NOTES_Y - 6}" font-size="12" letter-spacing="1
 NW = (W - 64 - 20) / 2
 REPERES = [
     ("Toujours EXTÉRIEUR à l'objet", "#ffd08a", "#ffb454",
-     ["La couleur du cadre n'en est pas un&#160;:", "c'est une caractéristique de l'objet."]),
+     ["Une pièce de la station n'en est pas un&#160;:", "elle est dedans, elle fait partie de l'objet."]),
     ("Interacteur ≠ exigence", "#ff9aa4", "#ff7b88",
      ["Une règle de la ville n'échange rien avec la station&#160;:", "elle impose une condition à celui qui la conçoit."]),
 ]
