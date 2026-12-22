@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 22 h 23) | V3 T3 : essais de coupure et file avec heures d’origine | `dot/theme-3/v3-preuves-coupure` | Deux stations 3e C7.8, Jardin publié 4e C7.8, titre QCM 3e et journal | en cours |
 | Sentinelle du Continuum (21/12 22 h 21) | V3 T3 : témoins contrôlés en météo et en énergie | `dot/theme-3/v3-jardin-temoins` | Jardin conception 4e C7.1, Énergie jardin 4e C7.4 et journal ; aucun commun | en cours |
 | Sentinelle du Continuum (21/12 22 h 18) | V3 T3 : bornes du simulateur de jardinière et matrice de ventilation | `dot/theme-3/v3-bancs-limites` | Jardin validation 4e C8.1, générateur de console, Ventilation 3e C9.1, journal | fini (#1471 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 15) | V3 T3 : comparaison 5e C8.1 patère à masse identique | `dot/theme-3/v3-patere-simulation-charge` | Séquence et QCM 5e C8.1, journal ; ni traction C8.2 ni commun | fini (#1470 fusionnée et Pages vérifiées) |
