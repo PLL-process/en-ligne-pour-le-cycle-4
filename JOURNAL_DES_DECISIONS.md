@@ -47613,4 +47613,4 @@ l'écriture manuscrite. » Rien n'avait été fusionné. La police de la page se
 
 **Mesure (n°394).** 65 démonstrations (37 avant), 16 méthodes ; restent 91 corrections sans raison (94 avant), 4 logiciels non guidés.
 **Vérifié.** 135 suites des dossiers touchés vertes ; mode mission sans refus sur les 51 pages de séquence reposées ; tests du
-contrôle 30/30 ; 74 contrôles du dépôt au même résultat que `main` ; contraste : aucune page sous 4,5 ; rendus regardés à 1 100 et 390 px. Pas vérifié : en classe, avec des élèves.
+contrôle 30/30 ; 74 contrôles du dépôt au même résultat que `main` (`reseau_packet` non rejoué) ; contraste : aucune page sous 4,5 ; rendus regardés à 1 100 et 390 px. Pas vérifié : en classe, avec des élèves.
