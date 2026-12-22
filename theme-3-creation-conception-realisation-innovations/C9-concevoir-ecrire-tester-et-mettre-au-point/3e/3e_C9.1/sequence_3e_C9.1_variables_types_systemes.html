@@ -3769,7 +3769,7 @@ print(message, minutes, "min |", temperature_c, "C")
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> élaborer un algorithme, le traduire en fonction Python, puis le mettre au point avec un banc de tests — cas limites compris.</div>
       <div><b>Compétence :</b> 3e_C9.1 en entier (élaborer → traduire → tester → mettre au point).</div>
-      <div><b>Production attendue :</b> la traduction, le cas limite tranché, et TA fonction qui réussit les 7 tests de la page.</div>
+      <div><b>Production attendue :</b> la traduction, le cas limite tranché, et TA fonction qui réussit les 10 tests de la page.</div>
       <div><b>Ressources :</b> le document 3 + le banc de tests intégré.</div>
     </div></details>
     <figure class="doc-html doc-chaine" id="doc3" aria-labelledby="doc3-titre">
@@ -3918,10 +3918,13 @@ print(vitesse_ventilation(100, False))  # T4 : le cas limite, attendu 3
       <tr><td>T5 — juste en dessous</td><td data-l="air">99</td><td data-l="train_arrive">False</td><td data-l="attendu" id="ba5">à prévoir</td><td class="res" id="be5" data-l="obtenu">—</td></tr>
       <tr><td>T6 — juste au-dessus</td><td data-l="air">101</td><td data-l="train_arrive">False</td><td data-l="attendu" id="ba6">à prévoir</td><td class="res" id="be6" data-l="obtenu">—</td></tr>
       <tr><td>T7 — deux conditions</td><td data-l="air">150</td><td data-l="train_arrive">True</td><td data-l="attendu" id="ba7">à prévoir</td><td class="res" id="be7" data-l="obtenu">—</td></tr>
+      <tr><td>T8 — seuil − 1 et train</td><td data-l="air">99</td><td data-l="train_arrive">True</td><td data-l="attendu" id="ba8">à prévoir</td><td class="res" id="be8" data-l="obtenu">—</td></tr>
+      <tr><td>T9 — seuil et train</td><td data-l="air">100</td><td data-l="train_arrive">True</td><td data-l="attendu" id="ba9">à prévoir</td><td class="res" id="be9" data-l="obtenu">—</td></tr>
+      <tr><td>T10 — seuil + 1 et train</td><td data-l="air">101</td><td data-l="train_arrive">True</td><td data-l="attendu" id="ba10">à prévoir</td><td class="res" id="be10" data-l="obtenu">—</td></tr>
     </table>
   </div>
   <p class="banc-eleve-etat" id="bancEleveEtat" role="status">Ce tableau se remplit quand tu exécutes ta fonction dans l'éditeur Python.</p>
-  <p class="pp-ecran"><button class="btn ghost" id="bancEleveRun" type="button">🧪 Tester ma fonction (7 appels)</button></p>
+  <p class="pp-ecran"><button class="btn ghost" id="bancEleveRun" type="button">🧪 Tester ma fonction (10 appels)</button></p>
 </div>
     <details class="aide"><summary>💡 Aide niveau 1 — un indice</summary><p>▢1 : « pollué » = l'indice DÉPASSE 100. ▢2 : « à fond », c'est la plus grande vitesse. <br>Pour le T4 : 100 &gt; 100, c'est vrai ou faux ?</p></details>
     <details class="aide"><summary>💡 Aide niveau 2 — la démarche</summary><p>Un banc de tests s'écrit AVANT de croire le programme fini : un test par cas du besoin + un test par FRONTIÈRE (ici, exactement 100). <br>Si le besoin dit « à partir de 100 », la condition est <code>&gt;=</code>. <br>Et après toute correction, on rejoue tout : une correction peut casser ailleurs (c'est la non-régression).</p></details>
@@ -3947,14 +3950,14 @@ print(vitesse_ventilation(100, False))  # T4 : le cas limite, attendu 3
         return 2
     else:
         return 1</pre>
-      <p><b>Les 7 appels</b> de la page : <br>T1 (150, False) donne 3. <br>T2 (60, True) donne 2. <br>T3 (40, False) donne 1. <br>T4 (100, False) donne 3. <br>T5 (99, False) donne 1 : juste sous la frontière, l'air n'est pas encore pollué. <br>T6 (101, False) donne 3 : juste au-dessus. <br>T7 (150, True) donne 3 : la pollution passe avant le train. <br>Un banc ne prouve que les cas qu'il essaie : on choisit donc les frontières (99, 100, 101) et le cas où deux conditions sont vraies.</p>
+      <p><b>Les 10 appels</b> de la page : <br>T1 (150, False) donne 3. <br>T2 (60, True) donne 2. <br>T3 (40, False) donne 1. <br>T4 (100, False) donne 3. <br>T5 (99, False) donne 1 : juste sous la frontière, l'air n'est pas encore pollué. <br>T6 (101, False) donne 3 : juste au-dessus. <br>T7 (150, True) donne 3 : la pollution passe avant le train. <br>T8 (99, True) donne 2. T9 (100, True) et T10 (101, True) donnent 3. La frontière et la priorité sont testées ensemble. <br>Un banc ne prouve que les cas qu'il essaie : on choisit donc les frontières (99, 100, 101) et le cas où deux conditions sont vraies.</p>
       <p><b>Le besoin a-t-il été mal traduit ?</b> Non. Avec « indice &gt; 100 », la première fonction suivait le besoin écrit. <br>C'est le test à la frontière qui a posé la question, et la MTA y a répondu : le besoin s'est précisé, la fonction a suivi.</p>
       <p><b>Erreur classique :</b> écrire <code>air = 100</code> dans la condition — un seul <code>=</code>
       AFFECTE (il remplirait la boîte !), c'est <code>==</code> qui compare. Python te sauvera par une
       erreur… mais pas dans tous les langages.</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> élaborer (algorithme en français) → traduire (fonction qui reçoit des variables et renvoie un résultat) → mettre au point (banc de tests écrit À L'AVANCE, cas limites compris, rejoué après CHAQUE correction).</div>
-    <p class="critere"><b>🎯 Critère de réussite :</b> ma fonction réussit les 7 tests de la page. <br>Je sais expliquer pourquoi on rejoue tout après une correction.</p>
+    <p class="critere"><b>🎯 Critère de réussite :</b> ma fonction réussit les 10 tests de la page. <br>Je sais expliquer pourquoi on rejoue tout après une correction.</p>
   </div>
 </section>
 
@@ -4165,7 +4168,7 @@ $("memPrev").addEventListener("click", () => { if(step >= 0){ step--; renderMem(
    Trois états distincts : l'outil ouvert, le programme exécuté, le résultat vérifié. Seul le troisième ouvre un verrou.
    · activité 3 : la console a montré le résultat des quatre expériences A, B, C et D (en une fois ou une par une) ;
    · activité 4 : le programme de l'éditeur, tel qu'il est écrit maintenant, s'exécute sans erreur et affiche ce que le panneau doit annoncer ;
-   · activité 5 : la fonction de l'élève, appelée 7 fois par la page, renvoie les valeurs attendues (plus bas).
+   · activité 5 : la fonction de l'élève, appelée 10 fois par la page, renvoie les valeurs attendues (plus bas).
    Ouvrir Vittascience ne prouve rien : le lien est seulement noté, pour que le message du verrou en tienne compte. */
 ["vs1","vs2","vs3","vs4"].forEach(id => { const d = $(id); const a = d && d.querySelector(".vs-lien"); if(a) a.addEventListener("click", () => { window.__exp["vitta_" + id] = true; save(); }); });
 const lignesDe = s => String(s || "").split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
@@ -4211,10 +4214,10 @@ document.querySelectorAll(".bench-run").forEach(b => b.addEventListener("click",
 }));
 
 /* ── le banc de la fonction de l'ÉLÈVE (activité 5, étape ④) ──
-   La page exécute le programme de l'éditeur, puis appelle vitesse_ventilation() sept fois et compare ce qu'elle RENVOIE.
+   La page exécute le programme de l'éditeur, puis appelle vitesse_ventilation() dix fois et compare ce qu'elle RENVOIE.
    Un print(3, 2, 1, 3) dans la console ne prouve pas une fonction juste : ici, c'est la valeur de retour qui est jugée.
    La preuve vaut pour le code testé : s'il change, il faut retester. */
-const BANC_ELEVE = [[150,false,3], [60,true,2], [40,false,1], [100,false,3], [99,false,1], [101,false,3], [150,true,3]];
+const BANC_ELEVE = [[150,false,3], [60,true,2], [40,false,1], [100,false,3], [99,false,1], [101,false,3], [150,true,3], [99,true,2], [100,true,3], [101,true,3]];
 const PISTES_BANC = [
   "relis ce que le besoin demande quand l'air est pollué.",
   "relis ce que le besoin demande quand un train arrive.",
@@ -4222,7 +4225,10 @@ const PISTES_BANC = [
   "compare le besoin précisé par la MTA et ta condition, à la frontière 100.",
   "99 est juste sous la frontière : l'air n'est pas encore pollué.",
   "101 est juste au-dessus de la frontière : l'air est pollué.",
-  "deux conditions sont vraies : laquelle le besoin fait-il passer en premier ?"
+  "deux conditions sont vraies : laquelle le besoin fait-il passer en premier ?",
+  "l’air est juste sous 100 : teste maintenant le rôle du train.",
+  "à 100 pile, la condition de pollution est vraie, en même temps que celle du train.",
+  "juste au-dessus de 100, vérifie la priorité prévue même avec un train."
 ];
 const pyBool = b => b ? "True" : "False";
 function codeDuBanc(code){
@@ -4235,9 +4241,10 @@ function etatProd(){
   const p = window.__exp.prod5, ta = $("py_a5"), actuel = ta ? ta.value : "";
   const inst = window.EditeurPython && window.EditeurPython.instance("py_a5");
   if(!p) return {ok: false, cls: "", court: "Pas encore testée : écris ta fonction, puis clique ▶ Exécuter.",
-    msg: "Il reste la preuve : écris ta fonction dans l'éditeur Python (étape ④), puis clique ▶ Exécuter — la page l'appellera 7 fois."};
+    msg: "Il reste la preuve : écris ta fonction dans l'éditeur Python (étape ④), puis clique ▶ Exécuter — la page l'appellera 10 fois."};
   if(!memeCode(p.code, actuel)) return {ok: false, cls: "ko", msg: "Ton code a changé depuis le dernier test. Relance ▶ Exécuter pour vérifier cette version."};
   if(p.etat === "erreur") return {ok: false, cls: "ko", msg: "Ton programme ne va pas encore jusqu'au bout : lis le message de la console, corrige, puis réexécute."};
+  if(p.ok && p.res?.length !== BANC_ELEVE.length) return {ok:false,cls:"ko",msg:"Le banc a été complété avec trois cas à la frontière. Ton code est conservé : relance les dix essais."};
   if(!p.ok){
     const i = (p.res || []).findIndex(x => !x[1]);
     if(i < 0 || !/def\s+vitesse_ventilation\s*\(/.test(p.code)) return {ok: false, cls: "ko", msg: "La page ne trouve pas de fonction nommée vitesse_ventilation, avec ses deux paramètres (air, train_arrive) : garde ce nom, puis réexécute."};
@@ -4245,11 +4252,11 @@ function etatProd(){
     if(inst && memeCode(actuel, inst.depart)) return {ok: false, cls: "ko", msg: "Ta fonction renvoie encore 0 : c'est le programme de départ. Écris la fonction corrigée, puis ▶ Exécuter."};
     return {ok: false, cls: "ko", msg: "Ta fonction s'exécute. Le test T" + (i + 1) + " — vitesse_ventilation(" + t[0] + ", " + pyBool(t[1]) + ") — attend " + t[2] + " et obtient " + obtenu + " : " + PISTES_BANC[i]};
   }
-  return {ok: true, cls: "ok", msg: "Ta fonction passe les 7 tests. Explique maintenant à ton binôme ton choix pour 100, et pour le cas où les deux conditions sont vraies."};
+  return {ok: true, cls: "ok", msg: "Ta fonction passe les 10 tests. Explique maintenant à ton binôme ton choix pour 100, et pour le cas où les deux conditions sont vraies."};
 }
 function renderBancEleve(){
   const etat = $("bancEleveEtat"); if(!etat) return;
-  const p = window.__exp.prod5, joue = !!(p && p.res && p.res.length);
+  const p = window.__exp.prod5, joue = !!(p && p.res && p.res.length === BANC_ELEVE.length);
   BANC_ELEVE.forEach((t, i) => {
     const c = $("be" + (i + 1)), a = $("ba" + (i + 1)), r = joue && p.res[i];
     if(a) a.textContent = (joue || i < 4) ? t[2] : "à prévoir";

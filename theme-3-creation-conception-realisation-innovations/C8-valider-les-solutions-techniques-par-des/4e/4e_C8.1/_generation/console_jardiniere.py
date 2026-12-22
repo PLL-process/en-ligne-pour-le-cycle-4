@@ -405,9 +405,15 @@ def fragment():
     "tient-insuffisant": "⚠ La console tient, mais k est plus petit que 3 : le cahier des charges n'est pas respecté.",
     "valide": "✔ Validée : k vaut 3 ou plus."
   };
+  function essaiAdmis(e,L,c){
+    return Number.isInteger(e) && e>=2 && e<=40 &&
+      Number.isInteger(L) && L>=50 && L<=400 && Number.isInteger(L/10) &&
+      Number.isInteger(c) && c>=1 && c<=60;
+  }
+  window.__essaisConsoleAdmis = function(essais){ return essais.filter(function(x){ return x && essaiAdmis(x.e,x.L,x.c); }); };
   function lignes(){
     var t = $("simReleve"); if(!t) return;
-    var essais = ((window.__exp || {}).simu) || [];
+    var essais = window.__essaisConsoleAdmis(((window.__exp || {}).simu) || []);
     t.tBodies[0].innerHTML = essais.slice().reverse().map(function(x){
       var r = simuConsole(x.m, x.e, x.L, x.c); if(!r) return "";
       var td = function(v, l, u){ return "<td" + (l ? " data-l=\\"" + l + "\\"" : "") + (u ? " data-u=\\"" + u + "\\"" : "") + ">" + v + "</td>"; };
@@ -418,8 +424,23 @@ def fragment():
   window.__lignesSimu = lignes;
   $("simLancer").addEventListener("click", function(){
     var coche = document.querySelector('input[name="simMat"]:checked');
-    var nom = coche ? coche.value : "", e = parseFloat($("simEp").value), L = parseFloat($("simLong").value), c = parseFloat($("simCharge").value);
-    var r = simuConsole(nom, e, L, c), out = $("simSortie");
+    var nom = coche ? coche.value : "", out = $("simSortie");
+    var ep = $("simEp"), lo = $("simLong"), ch = $("simCharge"), erreurs = [];
+    [[ep, "Épaisseur : de 2 à 40 mm, par millimètre."],
+     [lo, "Longueur : de 50 à 400 mm, par pas de 10 mm."],
+     [ch, "Masse : de 1 à 60 kg, par kilogramme."]].forEach(function(p){
+      if(!p[0].validity.valid || !Number.isFinite(p[0].valueAsNumber)){
+        p[0].setAttribute("aria-invalid","true"); erreurs.push(p);
+      }else p[0].removeAttribute("aria-invalid");
+    });
+    if(erreurs.length || !essaiAdmis(ep.valueAsNumber,lo.valueAsNumber,ch.valueAsNumber)){
+      out.className = "sortie-simu ko";
+      out.textContent = "Aucun essai ajouté. " + erreurs.map(function(p){return p[1];}).join(" ");
+      if(erreurs.length) erreurs[0][0].focus();
+      return;
+    }
+    var e=ep.valueAsNumber, L=lo.valueAsNumber, c=ch.valueAsNumber;
+    var r = simuConsole(nom, e, L, c);
     if(!r){ out.className = "sortie-simu ko"; out.textContent = "Il manque un réglage : choisis le matériau, et entre l'épaisseur, la longueur et la charge (des nombres plus grands que zéro)."; return; }
     var m = MAT.filter(function(x){ return x.nom === nom; })[0];
     out.className = "sortie-simu " + (r.etat === "valide" ? "ok" : "ko");
