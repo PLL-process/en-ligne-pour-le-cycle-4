@@ -311,6 +311,7 @@ def fragment():
 <div id="simSortie" class="sortie-simu" role="status" aria-live="polite"></div>
 <table class="releve" id="simReleve" aria-label="Le relevé de tes essais"><caption>Le relevé de tes essais (le dernier en haut)</caption>
 <thead><tr><th>Matériau</th><th>e (millimètres, mm)</th><th>L (millimètres, mm)</th><th>charge (kilogrammes, kg)</th><th>σ (mégapascals, MPa)</th><th>k</th><th>Résultat</th></tr></thead><tbody></tbody></table>
+<p class="petit"><b>Lire la limite :</b> le banc compare la valeur de k <b>avant de l’arrondir</b>. Deux essais qui s’affichent à 3,00 peuvent donc donner deux décisions différentes.</p>
 <p class="petit"><b>Ce que la simulation suppose</b>&nbsp;: une console neuve, fixée solidement dans le muret, le poids posé au milieu de la jardinière, à température ordinaire.
 <br>Elle ne dit rien du soleil, de l'eau ou du gel&nbsp;: ça, c'est à toi de le lire à côté.
 <br>σ (sigma) est la <b>contrainte</b>&nbsp;: l'effort que supporte chaque millimètre carré de la console, en MPa (mégapascals).
@@ -391,6 +392,11 @@ def fragment():
   window.simuConsole = simuConsole;
   var $ = function(id){ return document.getElementById(id); };
   var fr = function(x, d){ return x.toFixed(d).replace(".", ","); };
+  function montreK(r){
+    if(r.k !== COEF) return fr(r.k, 2);
+    // Le verdict utilise k non arrondi. On indique de quel côté du seuil se situe ce résultat.
+    return (r.etat === "valide" ? "k ≥ 3" : "k &lt; 3") + " (arrondi : " + fr(r.k, 2) + ")";
+  }
   var COURT = {"Bois (pin)": "Bois", "PLA imprimé en 3D": "PLA", "PVC rigide": "PVC", "Aluminium": "Alu", "Acier doux": "Acier"};
   var BREF = {"casse": "✘ casse", "plie": "✘ plie", "tient-insuffisant": "⚠ k < 3", "valide": "✔ validée"};
   var TEXTE = {
@@ -406,7 +412,7 @@ def fragment():
       var r = simuConsole(x.m, x.e, x.L, x.c); if(!r) return "";
       var td = function(v, l, u){ return "<td" + (l ? " data-l=\\"" + l + "\\"" : "") + (u ? " data-u=\\"" + u + "\\"" : "") + ">" + v + "</td>"; };
       return "<tr class=\\"" + (r.etat === "valide" ? "ok" : "ko") + "\\">" + td(COURT[x.m] || x.m) + td(x.e, "e = ", " mm") +
-             td(x.L, "L = ", " mm") + td(x.c, "", " kg") + td(fr(r.sigma, 1), "σ = ", " MPa") + td(fr(r.k, 2), "k = ") + td(BREF[r.etat]) + "</tr>";
+             td(x.L, "L = ", " mm") + td(x.c, "", " kg") + td(fr(r.sigma, 1), "σ = ", " MPa") + td(montreK(r), "k : ") + td(BREF[r.etat]) + "</tr>";
     }).join("");
   }
   window.__lignesSimu = lignes;
@@ -419,7 +425,7 @@ def fragment():
     out.className = "sortie-simu " + (r.etat === "valide" ? "ok" : "ko");
     out.innerHTML = "Contrainte dans la console : <b>σ = " + fr(r.sigma, 1) + " MPa</b> (mégapascals)" +
       "<br>Le " + nom + " plie pour toujours au-dessus de " + m.se + " MPa et casse au-dessus de " + m.sr + " MPa." +
-      "<br>Coefficient de sécurité : <b>k = " + m.se + " ÷ " + fr(r.sigma, 1) + " = " + fr(r.k, 2) + "</b>" +
+      "<br>Coefficient de sécurité (limite élastique ÷ contrainte) : <b>" + montreK(r) + "</b>" +
       "<br><b>" + TEXTE[r.etat] + "</b>";
     window.__exp = window.__exp || {};
     var essais = window.__exp.simu = window.__exp.simu || [];
