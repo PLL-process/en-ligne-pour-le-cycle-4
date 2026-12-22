@@ -2687,12 +2687,13 @@ body.ms details.epingle{display:none!important}
         <select id="mat" data-interface="commande"><option>Bois (pin)</option><option>PLA imprimé en 3D</option><option>PVC rigide</option><option>Aluminium</option><option>Acier doux</option></select>
       </div>
       <div class="cmd">
-        <label for="charge">Charge suspendue</label>
+        <label for="charge">Masse suspendue (kg)</label>
         <input type="number" id="charge" min="1" max="250" step="1" value="12"> kg
       </div>
       <div class="cmd">
         <button class="btn" id="calculer">▶ Calculer</button>
         <button class="btn" id="ajouter">＋ Reporter dans le tableau</button>
+        <p id="releveMessage" class="lecture" role="status" aria-live="polite"></p>
       </div>
       <p class="lecture">contrainte : <b id="lSigma">—</b> · limite élastique : <b id="lLim">—</b></p>
       <p class="lecture">coefficient de sécurité : <b id="lCoef">—</b> (exigé : 3)</p>
@@ -2701,12 +2702,16 @@ body.ms details.epingle{display:none!important}
     </div>
   </div>
 
-  <table class="releve" id="tab" tabindex="0">
-    <thead><tr><th>Matériau</th><th>σ sous 12 kg</th><th>limite élastique</th>
+  <div role="region" aria-label="Tableau des essais à 12 kg" tabindex="0" style="overflow-x:auto">
+  <table class="releve" id="tab">
+    <caption>Comparaison de l’activité : mêmes essais, à 12 kg</caption>
+    <thead><tr><th scope="col">Matériau</th><th>σ sous 12 kg</th><th>limite élastique</th>
       <th>coefficient</th><th>décision</th></tr></thead>
     <tbody><tr><td colspan="5" style="color:var(--sub)">Aucun essai reporté pour l'instant.</td></tr></tbody>
   </table>
-  <p class="lecture">essais reportés : <b id="nEssais">0</b> · retenus : <b id="nRetenus">0</b></p>
+  </div>
+  <p class="lecture">Essais à 12 kg : <b id="nEssais">0</b> / 5 · retenus à 12 kg : <b id="nRetenus">0</b></p>
+  <details id="relevesExploration" hidden><summary>Autres masses : derniers essais d’exploration</summary><ul id="listeExploration"></ul></details>
 </div>
 </section>
 
@@ -3193,6 +3198,28 @@ const GEO = {"L": 60.0, "module": 600.0, "g": 9.81, "coef": 3, "service": 12, "n
 const $ = i => document.getElementById(i);
 const fr = (x, d) => x.toFixed(d).replace(".", ",");
 const releves = {};
+const relevesService = {};
+function coefficient(k){
+  let d=1;
+  while(d<6 && +k.toFixed(d)===GEO.coef && k!==GEO.coef) d++;
+  return fr(k,d);
+}
+function masseSaisie(){
+  const champ = $("charge"), kg = champ.valueAsNumber;
+  if(Number.isFinite(kg) && Number.isInteger(kg) && kg>=1 && kg<=250){
+    champ.removeAttribute("aria-invalid"); return kg;
+  }
+  champ.setAttribute("aria-invalid","true");
+  $("releveMessage").textContent="Saisis une masse entière entre 1 et 250 kg. Aucun essai n’a été enregistré.";
+  champ.focus();
+  return null;
+}
+function preuvesService(){
+  const exp = window.__exp = window.__exp || {};
+  exp.tous = MAT.every(m => relevesService[m.nom]?.kg === GEO.service);
+  const bois = relevesService["Bois (pin)"];
+  exp.bois = !!bois && bois.kg === GEO.service && !bois.ok;
+}
 
 function courant(){ return MAT.filter(m => m.nom === $("mat").value)[0]; }
 
@@ -3207,7 +3234,7 @@ function peindre(m, kg){
   $("jSeuil").style.left = (100 / GEO.coef) + "%";
   $("lSigma").textContent = fr(s, 1) + " MPa";
   $("lLim").textContent = m.sigma_e + " MPa";
-  $("lCoef").textContent = fr(k, 1);
+  $("lCoef").textContent = coefficient(k);
   $("svgSigma").textContent = fr(s, 1) + " MPa";
   const ok = k >= GEO.coef;
   $("svgEtat").textContent = s > m.sigma_e
@@ -3215,31 +3242,40 @@ function peindre(m, kg){
     : (ok ? "élastique, avec la marge exigée" : "élastique, mais sans la marge exigée");
   $("svgEtat").setAttribute("fill", ok ? "#81fba1" : "#ff7b88");
   $("lVerdict").innerHTML = ok
-    ? '<span class="verdict-ok">✔ retenu — ' + fr(k, 1) + ' ≥ ' + GEO.coef + '</span>'
-    : '<span class="verdict-non">✘ écarté — ' + fr(k, 1) + ' &lt; ' + GEO.coef + '</span>';
+    ? '<span class="verdict-ok">✔ retenu — ' + coefficient(k) + ' ≥ ' + GEO.coef + '</span>'
+    : '<span class="verdict-non">✘ écarté — ' + coefficient(k) + ' &lt; ' + GEO.coef + '</span>';
 }
 
 function tableau(){
   const tb = $("tab").tBodies[0];
-  const noms = Object.keys(releves);
+  const noms = MAT.map(m => m.nom).filter(n => relevesService[n]);
   if(!noms.length){
     tb.innerHTML = '<tr><td colspan="5" style="color:var(--sub)">Aucun essai reporté pour l\'instant.</td></tr>';
   } else {
     tb.innerHTML = noms.map(n => {
-      const r = releves[n];
+      const r = relevesService[n];
       return '<tr class="' + (r.ok ? "ok" : "ko") + '"><td>' + n + '</td><td>' + fr(r.sigma, 1)
-        + ' MPa</td><td>' + r.lim + ' MPa</td><td>' + fr(r.k, 1) + '</td><td>'
+        + ' MPa</td><td>' + r.lim + ' MPa</td><td>' + coefficient(r.k) + '</td><td>'
         + (r.ok ? '<span class="verdict-ok">retenu</span>'
                 : '<span class="verdict-non">écarté</span>') + '</td></tr>';
     }).join("");
   }
   $("nEssais").textContent = noms.length;
-  $("nRetenus").textContent = noms.filter(n => releves[n].ok).length;
+  $("nRetenus").textContent = noms.filter(n => relevesService[n].ok).length;
+  const liste = $("listeExploration"); liste.replaceChildren();
+  MAT.forEach(m => {
+    const r = releves[m.nom]; if(!r || r.kg === GEO.service || !Number.isFinite(r.k)) return;
+    const item = document.createElement("li");
+    item.textContent = m.nom+" : "+r.kg+" kg, coefficient "+coefficient(r.k)+" ("+(r.ok?"retenu":"écarté")+").";
+    liste.appendChild(item);
+  });
+  $("relevesExploration").hidden = !liste.children.length;
 }
 
 $("calculer").addEventListener("click", () => {
-  const m = courant(), kg = Math.max(1, +$("charge").value || 1);
+  const m = courant(), kg = masseSaisie(); if(kg===null) return;
   peindre(m, kg);
+  $("releveMessage").textContent = "Calcul à "+kg+" kg. Pour garder la trace, clique sur Reporter.";
   /* Un verrou ne s'ouvre que par un geste — jamais au chargement (règle n°226). */
   window.__exp = window.__exp || {};
   window.__exp.simule = true;
@@ -3247,15 +3283,17 @@ $("calculer").addEventListener("click", () => {
 });
 
 $("ajouter").addEventListener("click", () => {
-  const m = courant(), kg = Math.max(1, +$("charge").value || 1);
+  const m = courant(), kg = masseSaisie(); if(kg===null) return;
   peindre(m, kg);
   const s = contrainte(kg), k = m.sigma_e / s;
-  releves[m.nom] = {sigma: s, lim: m.sigma_e, k: k, ok: k >= GEO.coef, kg: kg};
+  const r = {sigma: s, lim: m.sigma_e, k, ok: k >= GEO.coef, kg};
+  releves[m.nom] = r;
+  if(kg===GEO.service) relevesService[m.nom]=r;
+  $("releveMessage").textContent = kg===GEO.service ? m.nom+" ajouté à la comparaison à 12 kg." :
+    "Essai à "+kg+" kg conservé dans l’exploration ; il ne remplace pas un essai à 12 kg.";
   tableau();
-  window.__exp = window.__exp || {};
+  preuvesService();
   window.__exp.simule = true;
-  if(Object.keys(releves).length >= MAT.length) window.__exp.tous = true;
-  if(releves["Bois (pin)"] && !releves["Bois (pin)"].ok) window.__exp.bois = true;
   if(save) save();
 });
 
@@ -3278,8 +3316,8 @@ const ATTENDUS = {
 /* Un verrou EXIGÉ par une activité : le geste doit avoir eu lieu. */
 const VERROUS = {
   1: {cle: "simule", texte: "🔒 Lance d'abord un calcul avec le bouton ▶ Calculer."},
-  2: {cle: "tous", texte: "🔒 Reporte d'abord les cinq matériaux dans le tableau."},
-  3: {cle: "bois", texte: "🔒 Reporte d'abord le bois dans le tableau du simulateur : il faut l'avoir vu écarté."}
+  2: {cle: "tous", texte: "🔒 Reporte d’abord les cinq matériaux à 12 kg dans le tableau. Les autres masses restent dans l’exploration."},
+  3: {cle: "bois", texte: "🔒 Reporte d’abord le bois à 12 kg dans le tableau du simulateur : il faut l’avoir vu écarté."}
 };
 
 document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => {
@@ -3305,7 +3343,7 @@ document.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click
 
 /* ── sauvegarde locale ─────────────────────────────────────────────────── */
 function save(){
-  const o = {inputs: {}, exp: window.__exp || {}, releves: releves};
+  const o = {inputs: {}, exp: window.__exp || {}, releves: releves, relevesService};
   document.querySelectorAll("input, select, textarea, fieldset.qcm-groupe").forEach(e => { if(!e.id) return;
     if(e.type === "radio" && e.closest(".qcm-groupe")) return;   // n°300 : le groupe porte sa valeur, pas ses boutons
     o.inputs[e.id] = e.value; });
@@ -3332,7 +3370,15 @@ function restore(){
   const a1 = $("auto1"), v1 = (o.inputs || {}).auto1, ANCIENNE = ["je ne sais pas encore", "je sais le faire avec de l'aide", "je sais le faire seul·e"];
   if(a1 && v1 && !a1.value && ANCIENNE.includes(v1)) a1.selectedIndex = ANCIENNE.indexOf(v1) + 1;
   window.__exp = o.exp || {};
-  Object.entries(o.releves || {}).forEach(([k, v]) => { releves[k] = v; });
+  MAT.forEach(m => {
+    const k=m.nom, r=o.releves?.[k];
+    if(r && Number.isFinite(r.kg) && Number.isFinite(r.k)) releves[k]=r;
+    const serv=o.relevesService?.[k] || (r?.kg===GEO.service ? r : null);
+    if(serv?.kg===GEO.service && Number.isFinite(serv.k)) relevesService[k]=serv;
+  });
+  preuvesService();
+  if(window.__exp.valides && !window.__exp.tous) delete window.__exp.valides[2];
+  if(window.__exp.valides && !window.__exp.bois) delete window.__exp.valides[3];
   tableau();
   const h = document.getElementById("hyp"), r = document.getElementById("rappelHyp");
   if(h && r && h.value.trim()) r.textContent = h.value;
