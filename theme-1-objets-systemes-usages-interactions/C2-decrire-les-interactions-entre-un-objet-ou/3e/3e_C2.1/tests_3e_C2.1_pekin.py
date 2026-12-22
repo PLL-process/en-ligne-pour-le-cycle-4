@@ -85,10 +85,10 @@ APPAR = ("Pour le technicien, l'algorigramme : il rend les cas d'échec traitabl
          "peu de choses, ne le gêne pas, il a trois secondes.")
 ALGO_ORDRE_INVERSE = ("DÉBUT\nACTION : la borne encaisse le paiement\n"
                       "TEST : le paiement a-t-il abouti ? NON : restituer\n"
-                      "TEST : reste-t-il plus de 8 % de papier ? NON : indisponible, alerter la "
+                      "TEST : reste-t-il au moins 8 % de papier ? NON : indisponible, alerter la "
                       "maintenance, FIN échec\nACTION : imprimer le titre\nFIN réussite")
 ALGO = ("DÉBUT — l'usager a choisi son titre\n"
-        "TEST : reste-t-il plus de 8 % de papier ? NON : afficher indisponible, alerter la "
+        "TEST : reste-t-il au moins 8 % de papier ? NON : afficher indisponible, alerter la "
         "maintenance, FIN échec\nACTION : la borne encaisse le paiement\n"
         "TEST : le paiement a-t-il abouti ? NON : restituer\nACTION : imprimer le titre\n"
         "FIN réussite : l'usager prend son titre")
@@ -249,18 +249,38 @@ with sync_playwright() as p:
     t("activité 2 : validée une fois le vocabulaire et les appariements tenus",
       "12 / 12" in pg.inner_text("#fb2"))
 
-    # activité 3 — l'ordre, et le message qui le distingue
+    # activité 3 — le score des choix et le dépôt, sans jugement automatique du dessin (lot V3 #1465)
     pg.evaluate("['a3_1','a3_2','a3_3','a3_4'].forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
+    pg.fill("#a3_algo", "  ")
+    pg.click('[data-check="3"]')
+    pg.wait_for_timeout(120)
+    t("activité 3 : quatre choix justes mais proposition vide, activité non achevée",
+      "4 / 4 réponses à choix justes" in pg.inner_text("#fb3")
+      and "Dépose ta proposition" in pg.inner_text("#fb3")
+      and not pg.evaluate("Boolean(window.__valid[3])"))
     pg.fill("#a3_algo", ALGO_ORDRE_INVERSE)
     pg.click('[data-check="3"]')
     pg.wait_for_timeout(120)
-    t("activité 3 : quand SEUL l'ordre est faux, le message le dit précisément",
-      "sauf l'essentiel" in pg.inner_text("#fb3"), pg.inner_text("#fb3")[-60:])
+    t("activité 3 : ordre inverse, dépôt enregistré mais dessin non évalué automatiquement",
+      "4 / 4 réponses à choix justes" in pg.inner_text("#fb3")
+      and "non évaluée automatiquement" in pg.inner_text("#fb3")
+      and pg.evaluate("Boolean(window.__valid[3])"), pg.inner_text("#fb3")[-120:])
+    retour_inverse = pg.inner_text("#fb3")
     pg.fill("#a3_algo", ALGO)
     pg.click('[data-check="3"]')
     pg.wait_for_timeout(120)
-    t("activité 3 : validée quand le test du papier précède l'encaissement",
-      "4 / 4" in pg.inner_text("#fb3"))
+    t("activité 3 : ordre correct, même retour honnête sur le dessin libre",
+      retour_inverse == pg.inner_text("#fb3")
+      and pg.evaluate("Boolean(window.__valid[3])"))
+    pg.evaluate("document.querySelectorAll('#a3_1 input, #a3_2 input').forEach(r=>r.checked=false)")
+    pg.click('[data-check="3"]')
+    pg.wait_for_timeout(120)
+    t("activité 3 : proposition déposée, mais deux choix corrects ne suffisent pas",
+      "2 / 4 réponses à choix justes" in pg.inner_text("#fb3")
+      and not pg.evaluate("Boolean(window.__valid[3])"))
+    pg.evaluate("['a3_1','a3_2'].forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
+    pg.click('[data-check="3"]')
+    pg.wait_for_timeout(120)
 
     # activité 4 — la défense, et le troisième point
     pg.click("#tab-s3")

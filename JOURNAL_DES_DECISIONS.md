@@ -47451,3 +47451,7 @@ jugés justes. Il ne voit pas les dessins faits par un script (TP de domotique, 
 
 **Une réserve, dite à l'élève.** Tous les documents scolaires ne suivent pas la norme : un cours en ligne met encore « allumer la LED »
 dans un rectangle. L'entraînement au brevet le dit : « lis toujours ce qui est écrit dedans ». Aucun sujet officiel n'a été relu ici.
+
+## 22/12/2026 — Fiabilité Pékin : distinguer dépôt libre et score des choix (Sentinelle du Continuum)
+
+Le banc de l'activité 3 attendait encore « sauf l'essentiel » sur une proposition d'algorigramme inversée, alors que le lot #1465 dissocie volontairement le score des quatre choix du dépôt non évalué. Le banc vérifie désormais le vide, le dépôt inverse, le dépôt correct, les choix insuffisants et la reprise après erreur ; les exemples emploient « au moins 8 % ». Aucun HTML, algorigramme, QCM, barème ou correction élève modifié. Reproduction et cinq scénarios exécutés sur le gestionnaire JavaScript réel du HTML après #1488, via DOM minimal Node, compilation Python du banc réussie ; **le banc Playwright complet reste à rejouer avec Chromium installé**. Le contrôle de périmètre GitHub n'est pas un test fonctionnel.
