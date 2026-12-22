@@ -2722,7 +2722,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:7px 12px;
@@ -3168,6 +3211,16 @@ corrections et les compléments si la page te paraît chargée.</p>
   <p class="feedback" id="fb1" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS avoir vérifié)</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Les trois structures utilisent toutes de l'aluminium. Pourquoi ce choix, pour un véhicule&nbsp;?</p><p>✅ <b>il est léger et résistant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'aluminium est environ trois fois plus léger que l'acier. Un véhicule léger demande moins d'énergie pour démarrer.</p></li>
+<li><p>Le robot S3 ajoute des polymères que les deux autres n'ont pas. Quelle est l'explication la plus probable&nbsp;?</p><p>✅ <b>des carrosseries légères et isolantes autour des capteurs</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un polymère (un plastique) est léger et n'arrête pas les ondes des capteurs. Il fait une bonne coque pour un robot.</p></li>
+<li><p>S2 consomme 165 Wh/km contre 18 pour S1. Quelle différence indiquée dans le dossier peut contribuer à cet écart sans suffire à l’expliquer&nbsp;?</p><p>✅ <b>sa masse est environ 28 fois plus grande</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour faire avancer une masse plus grande, il faut plus d'énergie. Mais la forme et la vitesse jouent aussi&nbsp;: la masse n'explique pas tout.</p></li>
+<li><p>Classe les trois solutions de la moins à la plus traitante en information&nbsp;:</p><p>✅ <b>S1 → S2 → S3</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Regarde ce que chaque véhicule doit calculer. Le vélo laisse tout au conducteur&nbsp;; le robot, lui, doit voir, choisir sa route et s'arrêter seul.</p></li>
+<li><p>Le robot S3 exige une supervision humaine. Qu'est-ce que cela signifie&nbsp;?</p><p>✅ <b>une personne suit son trajet et peut reprendre la main</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le robot décide seul la plupart du temps. S'il se bloque, une personne qui le regarde à distance prend les commandes.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
     <p>L'<b>aluminium</b> est retenu pour son rapport résistance/masse&nbsp;: sur un véhicule, chaque
     kilo évité est de l'énergie économisée à chaque démarrage, pendant toute la durée d'usage.</p>
     <p>Les <b>polymères</b> du robot répondent à un autre besoin&nbsp;: mouler des formes complexes,
@@ -3306,6 +3359,16 @@ corrections et les compléments si la page te paraît chargée.</p>
   <p class="feedback" id="fb2" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;35 % de matière recyclée&nbsp;» (S1)&nbsp;: quelle étape concerne-t-il surtout&nbsp;?</p><p>✅ <b>l'extraction des matières premières</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Recycler, c'est reprendre un vieux métal. On creuse donc moins dans la mine&nbsp;: l'étape allégée est la première.</p></li>
+<li><p>«&nbsp;réparabilité 8 sur 10&nbsp;»&nbsp;: quelle étape concerne-t-elle surtout&nbsp;?</p><p>✅ <b>la fin de vie, qu'elle repousse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un objet qu'on répare ne part pas à la poubelle. Sa fin arrive plus tard.</p></li>
+<li><p>Une camionnette à essence roule 8 à 12 ans. Sur l'ensemble de sa vie, quelle étape consomme le plus d'énergie&nbsp;?</p><p>✅ <b>l'utilisation, parce qu'elle dure des années</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On la fabrique une fois. On fait le plein pendant dix ans. Ce qui se répète finit par peser le plus.</p></li>
+<li><p>Quelle conséquence directe pour notre choix&nbsp;?</p><p>✅ <b>un petit écart par km devient énorme en des années</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une petite différence multipliée par des milliers de kilomètres devient grande&nbsp;: 1 Wh de moins par km, sur 50 000 km, c'est 50 000 Wh.</p></li>
+<li><p>On lit parfois qu'un véhicule électrique est «&nbsp;zéro émission&nbsp;». Que vaut cette affirmation&nbsp;?</p><p>✅ <b>doit être précisée&nbsp;: pas d’émission à l’échappement en roulant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le véhicule ne rejette rien en roulant. Mais il a fallu le fabriquer, et produire son électricité quelque part.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
     <p>La <b>matière recyclée</b> agit en amont, à l'extraction&nbsp;: chaque kilo recyclé est un kilo
     qu'on n'extrait pas. <br>L'<b>énergie par kilomètre</b> agit pendant l'utilisation. <br>La <b>réparabilité</b> agit à la fin — et surtout, elle <b>repousse</b> cette fin&nbsp;: un objet
     réparable vit plus longtemps, donc s'amortit mieux.</p>
@@ -3474,6 +3537,17 @@ corrections et les compléments si la page te paraît chargée.</p>
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi le protocole impose-t-il la même charge pour les trois véhicules&nbsp;?</p><p>✅ <b>parce qu'on ne change qu'une chose à la fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si l'un porte 80 kg et l'autre rien, on ne saura pas si l'écart vient du véhicule ou du poids. On garde donc tout pareil, sauf le véhicule.</p></li>
+<li><p>Pourquoi fait-on trois essais et non un seul&nbsp;?</p><p>✅ <b>parce qu'une mesure seule peut être ratée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un pied qui glisse, un départ trop tôt&nbsp;: cela arrive. Avec trois essais, l'erreur se voit et la moyenne la réduit.</p></li>
+<li><p>Un groupe mesure S1 sur piste sèche et S3 sur piste mouillée. Que vaut sa comparaison&nbsp;?</p><p>✅ <b>rien&nbsp;: il compare deux conditions différentes, pas deux véhicules</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux choses changent à la fois&nbsp;: le véhicule et la piste. On ne peut pas dire laquelle explique l'écart.</p></li>
+<li><p>Quelle solution s'arrête sur la plus courte distance&nbsp;?</p><p>✅ <b>S3, le robot</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit la colonne «&nbsp;distance d'arrêt&nbsp;» et on garde le plus petit nombre&nbsp;: 1,6 m, celui du robot.</p></li>
+<li><p>S2 (1350 kg) freine sur 5,8 m contre 1,6 m pour S3 (95 kg), à la même vitesse. Que peut-on conclure&nbsp;?</p><p>✅ <b>que, de ces deux-là, le plus lourd freine le plus long</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compare deux couples&nbsp;: 95 kg et 1,6 m, 1 350 kg et 5,8 m. C'est vrai pour ces deux-là. Pour en faire une règle, il faudrait beaucoup d'autres essais.</p></li>
+<li><p>Dans une ruelle étroite, quelle mesure du tableau devient la plus décisive&nbsp;?</p><p>✅ <b>le rayon de braquage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le rayon de braquage dit la place qu'il faut pour tourner. Trop grand, le véhicule reste coincé au coin de la rue.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
     <p><b>Un protocole fixe les conditions</b> pour que la comparaison ait un sens. Charge identique,
     revêtement identique, vitesse identique&nbsp;: sans cela, on ne compare plus des véhicules, on
     compare des essais. C'est la faute la plus fréquente, et elle invalide tout le travail.</p>
@@ -3774,6 +3848,15 @@ corrections et les compléments si la page te paraît chargée.</p>
   <p class="feedback" id="fb4" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a4_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Sur quel critère S3 est-il écarté&nbsp;?</p><p>✅ <b>l'adaptation à la pluie, sous le seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut 3 sur 5 au moins, le robot a 2. Une seule exigence ratée suffit, même s'il est le meilleur ailleurs.</p></li>
+<li><p>Et S2&nbsp;?</p><p>✅ <b>l'adaptation aux ruelles, sous le seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La fourgonnette est large. Sa note de ruelles est sous le 4 demandé&nbsp;: elle ne passe pas.</p></li>
+<li><p>Pourquoi écrire une formule plutôt que taper les trois résultats&nbsp;?</p><p>✅ <b>parce que les résultats se recalculent seuls</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Change une note dans le tableau&nbsp;: la formule refait le calcul toute seule. Un nombre tapé, lui, resterait faux.</p></li>
+<li><p>Cet indicateur additionne trois notes sur 5 choisies par nous. Que faut-il en penser&nbsp;?</p><p>✅ <b>c'est une aide à la décision, utile mais discutable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le calcul est juste, mais c'est nous qui avons choisi les trois notes. Un autre groupe en choisirait d'autres, et aurait un autre classement.</p></li>
+</ul></section>
+<!-- questions-394 « a4_3 » : fin -->
     <p><b>Une seule</b> solution passe les quatre exigences&nbsp;: <b>S1</b>, le vélo-cargo. <br>S2 a la charge et l'autonomie pour elle, mais ne passe pas dans les ruelles (2 sur 5 pour un seuil de 4). <br>S3 est parfait en ruelle mais tient mal la pluie (2 sur 5 pour un seuil de 3).</p>
     <p>Remarque importante&nbsp;: aucune des trois n'est «&nbsp;mauvaise&nbsp;». Chacune est excellente
     sur quelque chose. C'est le <b>cahier des charges</b> qui tranche, pas la qualité en soi.</p>
@@ -3829,6 +3912,13 @@ corrections et les compléments si la page te paraît chargée.</p>
   <p class="feedback" id="fb5" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le centre change d'avis&nbsp;: il veut désormais livrer 400 kg par tournée sur 150 km, hors du centre-ville. Quelle solution devient la bonne&nbsp;?</p><p>✅ <b>S2, la fourgonnette</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 400 kg et 150 km&nbsp;: seul un gros véhicule y arrive. Et hors du centre, les ruelles ne gênent plus.</p></li>
+<li><p>Que montre ce changement&nbsp;?</p><p>✅ <b>qu'une solution n'est bonne que pour un besoin donné</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les véhicules sont restés les mêmes. Le besoin a changé, et la réponse avec lui.</p></li>
+</ul></section>
+<!-- questions-394 « a5_1 » : fin -->
     <p><b>Le verdict.</b> Avec 400 kg sur 150 km hors centre-ville, c'est <b>S2</b> qui l'emporte&nbsp;: elle seule a la
     charge utile et l'autonomie, et la contrainte des ruelles a disparu du besoin.</p>
     <p>Ce retournement est la leçon de la séquence. Notre première réponse n'était pas fausse&nbsp;:

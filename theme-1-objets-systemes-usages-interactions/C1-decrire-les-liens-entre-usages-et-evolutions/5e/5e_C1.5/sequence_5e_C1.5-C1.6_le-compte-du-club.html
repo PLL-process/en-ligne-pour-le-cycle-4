@@ -2546,6 +2546,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -2881,7 +2924,15 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
     <p style="font-size:.9em;color:var(--warn)">🔒 Charge d'abord la publication du club sur le banc. <br>Puis clique sur « 🔍 Regarder ce que ça révèle » : on ne commente pas ce qu'on n'a pas regardé.</p>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. La publication contient un élément que personne n'a écrit et que personne ne voit à l'écran. Lequel&nbsp;?</p><p>✅ <b>la géolocalisation enregistrée par le téléphone dans le fichier</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le téléphone note tout seul l'endroit où la photo est prise. Cette note voyage dans le fichier, sans s'afficher sur l'image.</p></li>
+<li><p>2. Qu'est-ce que le banc appelle «&nbsp;un indice&nbsp;»&nbsp;?</p><p>✅ <b>un élément qui aide à remonter à une personne réelle ou à l'endroit où elle est</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un nom, un visage, une plaque de rue&nbsp;: chacun rapproche un peu de la vraie personne. Plus il y en a, plus on la trouve vite.</p></li>
+<li><p>3. Le banc signale que la plaque de rue et l'heure, ensemble, donnent «&nbsp;un rendez-vous&nbsp;». Pourquoi ensemble&nbsp;?</p><p>✅ <b>un lieu seul ou une heure seule ne dit pas où sera quelqu'un</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Rue Victor Schœlcher&nbsp;»&nbsp;: on y passe parfois. «&nbsp;14 h 05&nbsp;»&nbsp;: on est quelque part. Les deux ensemble disent où l'attendre, et quand.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>1.</b> La <b>géolocalisation</b>. Le téléphone l'écrit dans le fichier de la photo,
       avec la date, le modèle de l'appareil et parfois davantage. Personne ne l'a tapée, personne
@@ -2930,7 +2981,14 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
     <p class="note" id="preuves-compte-club" role="status" aria-live="polite">Relevés du tableau : 0/3.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Et la question qui compte&nbsp;: pourquoi retirer le visage ne suffit-il pas à rendre Maël non identifiable&nbsp;?</p><p>✅ <b>son nom, sa classe et son collège le désignent toujours</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un visage retiré laisse encore «&nbsp;Maël Céleste, 5eB&nbsp;» et le nom du collège. Une seule personne au monde correspond.</p></li>
+<li><p>Et une deuxième&nbsp;: que fait l'accord écrit de Maël et de ses responsables légaux&nbsp;?</p><p>✅ <b>autorise à publier son visage, sans le rendre moins reconnaissable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'accord règle la question du droit. Il ne change pas la photo&nbsp;: on reconnaît Maël aussi bien qu'avant.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <table class="refs">
       <tr><th>État de la publication</th><th>Indices qui mènent encore à une personne</th></tr>
@@ -3046,7 +3104,13 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
 </fieldset>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Et pour finir&nbsp;: quelles règles s'appliquent à une image affichée par un moteur de recherche d'images&nbsp;?</p><p>✅ <b>soumise aux mêmes règles que sur le site d'où elle vient</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le moteur ne fait que montrer le chemin, comme une vitrine. L'image reste sur son site, avec son auteur et sa licence.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <p><b>Une image sans mention de licence, trouvée sur un site</b> — protégée par défaut : on ne la reprend pas sans demander</p>
       <p><b>Une image sous licence CC BY</b> — réutilisable, à condition de citer l'auteur</p>
@@ -3120,7 +3184,14 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
 </fieldset>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Et la question qui relie tout&nbsp;: pourquoi un compte partagé empêche-t-il de parler de responsabilité&nbsp;?</p><p>✅ <b>être responsable suppose qu'on puisse établir qui a agi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si six personnes ont le même compte, chacune peut dire «&nbsp;ce n'est pas moi&nbsp;». Et rien ne permet de vérifier.</p></li>
+<li><p>Et la réparation&nbsp;: le club veut pouvoir dire qui publie. Que fait-il&nbsp;?</p><p>✅ <b>un compte par membre, avec un rôle donné et retirable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec un compte chacun, le nom de l'auteur s'inscrit tout seul. Et quand un membre part, on retire son rôle sans gêner les autres.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>Six élèves connaissent le mot de passe</b> — le mot de passe n'est plus un secret : il n'en protège plus rien</p>
       <p><b>Un membre quitte le club en cours d'année</b> — il garde l'accès tant que personne ne change le mot de passe</p>
@@ -3244,7 +3315,14 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
 </fieldset>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <div class="feedback" id="fb4"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a4q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le premier geste. Maël voit le commentaire. Que fait-il en premier&nbsp;?</p><p>✅ <b>il en parle à un adulte de l'établissement, et garde une capture</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La capture garde la preuve, même si le commentaire est effacé. L'adulte peut agir, et Maël ne reste pas seul.</p></li>
+<li><p>Et l'usurpation. Le lendemain, une publication insultante paraît sur le compte du club. Aucun membre ne l'a écrite. Que peut prouver le club&nbsp;?</p><p>✅ <b>rien&nbsp;: avec un compte partagé, il ne peut même pas s'en dédouaner</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le site note seulement «&nbsp;compte du club&nbsp;». Il ne dit pas quelle personne tenait le clavier&nbsp;: le club ne peut ni accuser, ni se défendre.</p></li>
+</ul></section>
+<!-- questions-394 « a4q1 » : fin --><div>
 
       <p><b>Celui qui écrit le commentaire moqueur</b> — il est l'auteur : c'est lui qui engage sa responsabilité en premier</p>
       <p><b>Celui qui met un « j'aime » sous ce commentaire</b> — il le rend plus visible et le soutient publiquement : il y prend part</p>

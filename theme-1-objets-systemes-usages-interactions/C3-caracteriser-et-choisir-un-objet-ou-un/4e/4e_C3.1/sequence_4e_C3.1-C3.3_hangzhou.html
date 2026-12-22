@@ -2601,6 +2601,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <style id="navharm-css">
@@ -2919,6 +2962,16 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   <p class="feedback" id="fb1" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Qu'ils durent&nbsp;»&nbsp;: quelle caractéristique devient-elle&nbsp;?</p><p>✅ <b>la durée de vie, en années, avec un seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Durer&nbsp;», c'est du temps&nbsp;: on le compte en années. Le seuil dit à partir de combien c'est assez.</p></li>
+<li><p>«&nbsp;Qu'ils ne coûtent pas un bras&nbsp;»&nbsp;: par quoi se mesure-t-il le mieux&nbsp;?</p><p>✅ <b>le coût total, en euros par vélo et par an</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 890 € pour 6 ans, cela fait 148 € par an. 340 € pour 12 ans, cela fait 28 € par an. Le prix affiché ne dit pas tout.</p></li>
+<li><p>«&nbsp;Qu'on puisse les réparer&nbsp;» demande deux caractéristiques. Lesquelles&nbsp;?</p><p>✅ <b>les pièces disponibles, et le temps de réparation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut avoir la pièce, puis pouvoir la monter vite. Sans l'une ou l'autre, le vélo reste à l'atelier.</p></li>
+<li><p>Le maire n'a rien dit du confort. Faut-il l'ajouter au cahier des charges&nbsp;?</p><p>✅ <b>oui, à condition de justifier pourquoi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un vélo inconfortable reste au garage. La ville aurait alors payé pour rien&nbsp;: voilà une raison qui se défend.</p></li>
+<li><p>Que peut-on dire d'un cahier des charges de quinze exigences&nbsp;? Il…</p><p>✅ <b>risque de n'être satisfait par aucune solution</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque exigence est un filtre qui en élimine. Après quinze filtres, il ne reste souvent plus rien.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
     <p><b>Grandeur, unité, seuil.</b> Une caractéristique n'est utilisable que si elle porte <b>une grandeur, une unité et un
     seuil</b>, ou un <b>oui/non</b> que tout le monde peut contrôler. «&nbsp;Solide&nbsp;» n'est pas une caractéristique&nbsp;: c'est une impression.</p>
     <p><b>Le vrai coût.</b><br>«&nbsp;Pas un bras&nbsp;» ne se traduit pas par le prix d'achat. <br>Le coût qui compte est le
@@ -3063,6 +3116,17 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   <p class="feedback" id="fb2" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Classée sur le seul CO₂ de fabrication, quelle est la meilleure flotte&nbsp;?</p><p>✅ <b>F4, acier recyclé (58 kg éq.)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche le plus petit nombre de la colonne, car émettre moins est mieux&nbsp;: 58 est sous 96, et loin de 210.</p></li>
+<li><p>Pourquoi ce classement seul ne suffit-il pas&nbsp;?</p><p>✅ <b>parce qu'il ignore la durée de vie et les kilomètres</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un vélo qui dure 12 ans remplace deux vélos qui durent 6 ans. Le CO₂ de fabrication seul ne le voit pas.</p></li>
+<li><p>Quelle flotte obtient le meilleur résultat (le plus faible)&nbsp;?</p><p>✅ <b>F4, à environ 5,6 g/km</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> (58 + 6 × 10) = 118 kg de CO₂ sur sa vie. Il roule 10 × 2 100 = 21 000 km. 118 000 g ÷ 21 000 = 5,6 g par kilomètre&nbsp;: le plus petit des quatre.</p></li>
+<li><p>Et la moins bonne&nbsp;?</p><p>✅ <b>F3, le composite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 13,1 g pour chaque kilomètre&nbsp;: plus du double de F4. Ici, le plus grand nombre est le moins bon.</p></li>
+<li><p>F3 parcourt pourtant le plus de kilomètres par an (3600). Pourquoi termine-t-elle dernière&nbsp;?</p><p>✅ <b>parce qu'elle émet beaucoup et dure peu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Beaucoup de kilomètres par an, oui, mais seulement 6 ans. Son gros CO₂ de départ (210 kg) se partage sur trop peu d'années.</p></li>
+<li><p>«&nbsp;Cadre non réparable après un choc&nbsp;»&nbsp;: quelle sorte de donnée est-ce&nbsp;?</p><p>✅ <b>qualitative, mais décisive pour le choix</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Non réparable&nbsp;» ne se compte pas&nbsp;: c'est une qualité, pas une quantité. Pourtant, un seul choc met le vélo à la poubelle.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
     <p><b>Sur le seul CO₂ de fabrication</b>, F4 gagne largement (58 contre 210 pour F3). Mais ce chiffre
     seul ne dit rien&nbsp;: il ignore <b>combien de temps</b> le vélo servira et <b>combien de
     kilomètres</b> il fera.</p>
@@ -3197,6 +3261,17 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pour vérifier l'exigence «&nbsp;temps de réparation inférieur à 40 min&nbsp;», quel appareil faut-il&nbsp;?</p><p>✅ <b>un chronomètre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Des minutes, c'est du temps. L'appareil qui mesure le temps est le chronomètre.</p></li>
+<li><p>Pour mesurer l'effort qui fait céder un antivol, quel appareil faut-il&nbsp;?</p><p>✅ <b>un dynamomètre, en newtons</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tirer dessus, c'est exercer une force. Une force se mesure en newtons, avec un dynamomètre.</p></li>
+<li><p>Pour comparer la masse des quatre flottes, quel appareil faut-il&nbsp;?</p><p>✅ <b>une balance, en kilogrammes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La masse se lit en kilogrammes. On pose le vélo sur la balance, et on lit.</p></li>
+<li><p>Un élève propose de mesurer la solidité du cadre «&nbsp;avec un mètre ruban&nbsp;». Que lui répondre&nbsp;?</p><p>✅ <b>qu'un mètre mesure une longueur, pas une résistance</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un mètre dit «&nbsp;1,20 m&nbsp;». Il ne dit pas à partir de quelle force le cadre plie&nbsp;: ce n'est pas la même grandeur.</p></li>
+<li><p>Une balance au dixième de kilogramme suffit-elle pour départager 17,4 kg et 18,9 kg&nbsp;?</p><p>✅ <b>oui&nbsp;: l'écart de 1,5 kg dépasse la précision</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La balance se trompe d'environ 0,1 kg. L'écart est de 18,9 − 17,4 = 1,5 kg&nbsp;: quinze fois plus. On est sûr du plus lourd.</p></li>
+<li><p>Deux flottes annoncent 13,1 et 13,15 kg. Avec la même balance, que peut-on dire&nbsp;?</p><p>✅ <b>on ne peut pas les départager</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écart est de 0,05 kg, deux fois plus petit que ce que la balance sait lire. Elle peut afficher 13,1 pour les deux.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
     <p>Chronomètre pour une durée, dynamomètre pour une force, balance pour une masse&nbsp;: un
     appareil ne mesure que <b>les grandeurs pour lesquelles il est fait</b>. Se tromper d'appareil, c'est souvent s'être
     trompé de grandeur avant.</p>
@@ -3312,6 +3387,15 @@ n'est envoyé. Le <b>mode essentiel</b> masque les corrections et les complémen
   <p class="feedback" id="fb4" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a4_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Sur quelle exigence F3 tombe-t-elle&nbsp;?</p><p>✅ <b>les quatre exigences à la fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 6 ans pour 8 demandés, pas de pièces, 70 min pour 40 au plus, antivol 3 pour 4&nbsp;: chaque ligne est du mauvais côté.</p></li>
+<li><p>Et F2&nbsp;?</p><p>✅ <b>l'antivol, à 3 sur 5</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut 4 au moins, F2 a 3. Le reste passe. Mais une exigence ratée suffit à écarter.</p></li>
+<li><p>Il reste deux flottes. Comment les départager&nbsp;?</p><p>✅ <b>avec les critères souhaitables qu'on privilégie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le filtre dit seulement «&nbsp;assez bon&nbsp;». Les souhaits (confort, CO₂, prix) servent ensuite à choisir entre les deux qui restent.</p></li>
+<li><p>Entre F1 (confort 3, CO₂ 6,3 g/km) et F4 (confort 2, CO₂ 5,6 g/km), de quoi dépend le choix&nbsp;?</p><p>✅ <b>de ce que la ville choisit de privilégier</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> F1 gagne en confort, F4 en CO₂. Aucun calcul ne dit lequel compte le plus&nbsp;: c'est une décision, et elle s'explique.</p></li>
+</ul></section>
+<!-- questions-394 « a4_3 » : fin -->
     <p><b>F1 et F4</b> passent les quatre exigences. F2 tombe sur l'antivol (3 pour un seuil de 4)
     malgré d'excellents résultats ailleurs.
     <br>F3 tombe sur <b>les quatre</b>&nbsp;: 6 ans, pas de pièces, 70 min, et un antivol à 3 sur 5.</p>

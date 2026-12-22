@@ -3147,7 +3147,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;padding:7px 12px;
@@ -3845,6 +3888,18 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb1" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Mesurer la concentration de poussières&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une fonction technique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est un verbe, et il ne dit pas avec quoi on mesure. On pourrait peser les poussières, ou les éclairer.</p></li>
+<li><p>«&nbsp;Éclairer l'air et mesurer la lumière diffusée&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un principe technique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La phrase dit par quel phénomène on y arrive&nbsp;: la poussière renvoie la lumière. Elle ne nomme encore aucun appareil à acheter.</p></li>
+<li><p>Trois principes différents remplissent la même fonction. Que montre ce fait&nbsp;?</p><p>✅ <b>une fonction n'impose pas sa solution</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Peser, éclairer, faire traverser par un rayonnement&nbsp;: trois façons, un même but. Le but ne choisit donc pas le moyen.</p></li>
+<li><p>Les trois appareils doivent connaître le volume d'air qu'ils ont aspiré. Pourquoi&nbsp;?</p><p>✅ <b>pour rapporter la masse à une même quantité d'air</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 20 µg dans 2 m³ d'air, cela fait 10 µg/m³. Dans 10 m³, cela fait 2 µg/m³&nbsp;: cinq fois moins. Sans le volume, on ne sait pas si l'air est sale.</p></li>
+<li><p>La gravimétrie donne un résultat toutes les 24 h. Pour le collège, qu'est-ce que cela veut dire&nbsp;?</p><p>✅ <b>qu'aucune alerte n'est possible le matin même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut attendre un jour entier avant de peser le filtre. À 7 h, on ne connaît que l'air d'hier&nbsp;: trop tard pour prévenir.</p></li>
+<li><p>L'atténuation bêta est très précise. Quel est son défaut&nbsp;?</p><p>✅ <b>elle emploie une source radioactive</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une source radioactive demande des contrôles et des autorisations qu'un collège ne peut pas assurer. L'appareil est bon, mais pas pour ce lieu.</p></li>
+<li><p>La diffusion optique s'encrasse. Quelle est la conséquence la plus gênante&nbsp;?</p><p>✅ <b>la mesure dérive sans que rien ne le signale</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La valeur change un peu chaque semaine, et l'écran n'affiche aucune alerte. On croit donc un chiffre faux.</p></li>
+</ul></section>
+<!-- questions-394 « a1_1 » : fin -->
     <p><b>Le choix attendu&nbsp;: P1, la diffusion optique</b> — et il est <b>imparfait</b>, c'est
     tout l'intérêt.</p>
     <p><b>Deux raisons</b>&nbsp;: elle répond en <b>5 secondes</b>, donc elle permet une décision le
@@ -4160,6 +4215,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     <br>2. Regarde ce qui a bougé avec elle, et ce qui n'a pas bougé.
     <br>3. Dis quel choix de Calc garde la ligne ensemble.</p></details>
     <details class="correction"><summary>📖 Correction complète (à ouvrir après ta réponse)</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Une valeur de −4,2 µg/m³ (microgrammes par mètre cube)&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une valeur impossible</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une concentration compte des poussières. On ne peut pas en avoir moins que zéro, comme on ne peut pas avoir −3 billes.</p></li>
+<li><p>Le vendredi, six heures d'affilée donnent exactement 23,7. Que signale ce fait&nbsp;?</p><p>✅ <b>très probablement un capteur figé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'air bouge sans arrêt&nbsp;: une vraie mesure change toujours un peu. Six fois le même nombre, c'est un capteur bloqué qui répète.</p></li>
+<li><p>Le dimanche à 16 h, la valeur est 251,0 alors que les heures voisines sont vers 30. Qu'est-ce que c'est&nbsp;?</p><p>✅ <b>très probablement une virgule décalée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les voisines sont vers 30. En remettant la virgule à sa place, 251,0 devient 25,1&nbsp;: la valeur rejoint les autres.</p></li>
+<li><p>Le lundi, le relevé de 14 h manque. Que faire&nbsp;?</p><p>✅ <b>le signaler et calculer sans lui</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une valeur inventée fausserait la moyenne. On calcule avec celles qu'on a, et on écrit qu'il en manque une.</p></li>
+<li><p>Que faire des deux valeurs manifestement fausses (−4,2 et 251)&nbsp;?</p><p>✅ <b>les écarter du calcul et les garder avec une note</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les effacer ferait disparaître la preuve de la panne. On les sort du calcul, et la note explique pourquoi.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
       <p><b>Non</b>, le capteur n'a rien changé : 68 µg/m³ reste la vraie mesure.</p>
       <p>Mais le tri de la colonne C toute seule a <b>déplacé les valeurs sans leurs jours ni leurs heures</b>.
       <br>Le 68 s'est retrouvé sur la ligne du vendredi à 16 h : le tableau est rangé, mais il ment.</p>
@@ -4461,6 +4526,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb3" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète — avec l'arborescence attendue</summary>
+<!-- questions-394 « a3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi capteur mardi PIC ATTENTION.csv est-il un mauvais nom&nbsp;?</p><p>✅ <b>il donne un avis au lieu du contenu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;ATTENTION&nbsp;» dit ce que tu as pensé un jour. Dans six mois, tu chercheras ce qu'il y a dedans&nbsp;: quelle mesure, quelle semaine.</p></li>
+<li><p>Pourquoi dater en 2026-04-02 plutôt qu'en 02-04-2026&nbsp;?</p><p>✅ <b>pour que le tri par nom suive l'ordre des dates</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'ordinateur range les noms de gauche à droite. Avec l'année d'abord, puis le mois, puis le jour, le plus ancien passe toujours devant.</p></li>
+<li><p>Pourquoi éviter les espaces, les accents et les majuscules&nbsp;?</p><p>✅ <b>pour qu'un nom marche sur tous les ordinateurs</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Certains systèmes lisent mal «&nbsp;é&nbsp;» ou coupent le nom à l'espace. Un nom simple s'ouvre partout.</p></li>
+<li><p>Que faire de finalV2 (copie).csv, identique à finalV2.csv&nbsp;?</p><p>✅ <b>le supprimer du dossier</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le fichier est identique&nbsp;: tu ne perds rien. Et garder les deux ferait hésiter plus tard&nbsp;: lequel est le bon&nbsp;?</p></li>
+<li><p>Pourquoi un dossier nommé Nouveau dossier/ pose-t-il problème&nbsp;?</p><p>✅ <b>ne dit rien de ce qu'il contient</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut l'ouvrir pour savoir. Un bon nom évite justement d'ouvrir.</p></li>
+</ul></section>
+<!-- questions-394 « a3_1 » : fin -->
     <figure class="fig">
       <img src="Images/corrige_arborescence.svg"
            alt="À gauche l'arborescence de départ en désordre : truc.csv, finalV2 (copie).csv, Nouveau dossier, IMG_4471.jpg, capteur mardi PIC ATTENTION.csv. À droite l'arborescence rangée : un dossier station-air-chengdu contenant 1-releves, 2-analyses, 3-documents et 4-photos, avec des fichiers nommés releves-air-2026-s10.csv, graphique-pm25-s10.png, notice-capteur-en.pdf, photo-capteur-installe-2026-03-05.jpg. En bas, quatre règles de nommage.">
@@ -4590,6 +4665,16 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb4" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète — avec le schéma attendu</summary>
+<!-- questions-394 « a4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Qu'est-ce qu'un système d'information&nbsp;?</p><p>✅ <b>des personnes, des outils et des règles</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un ordinateur seul ne suffit pas&nbsp;: quelqu'un dépose le fichier, quelqu'un le lit, et une règle dit qui a le droit de le modifier.</p></li>
+<li><p>À quel étage la donnée devient-elle une information&nbsp;?</p><p>✅ <b>au traitement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;67&nbsp;» tout seul est une donnée. Comparé aux autres jours, il veut dire «&nbsp;deux fois trop&nbsp;»&nbsp;: on a compris quelque chose, c'est une information.</p></li>
+<li><p>Pourquoi la classe doit-elle travailler sur une copie du fichier&nbsp;?</p><p>✅ <b>pour que l'original reste intact</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une erreur sur la copie se répare&nbsp;: on reprend l'original. Une erreur sur l'original se répète pour tout le monde.</p></li>
+<li><p>Que devient une valeur fausse enregistrée à la source&nbsp;?</p><p>✅ <b>se propage à tous les étages</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le stockage la garde, le calcul s'en sert, l'affichage la montre. Aucun étage ne la corrige tout seul.</p></li>
+<li><p>À quoi sert d'écrire «&nbsp;qui a le droit de faire quoi&nbsp;» à chaque étage&nbsp;?</p><p>✅ <b>savoir où chercher quand quelque chose a changé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si une valeur a changé, on regarde qui pouvait écrire à cet étage. La recherche se limite à quelques personnes.</p></li>
+</ul></section>
+<!-- questions-394 « a4_1 » : fin -->
     <figure class="fig">
       <img src="Images/corrige_systeme_information.svg"
            alt="Schéma du système d'information en quatre étages : la source (le capteur produit une valeur par heure, personne n'y écrit), le stockage (un fichier déposé chaque soir, déposent le professeur et l'administrateur, lit toute la classe), le traitement (le tableur trie et calcule, la classe écrit dans une copie et jamais dans l'original) et la diffusion (le graphique publié sur l'ENT, publie le professeur seul, lisent tous y compris hors du collège).">
@@ -4774,6 +4859,17 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
   <p class="feedback" id="fb5" role="status"></p>
 
   <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le premier réflexe n'est pas d'accuser quelqu'un. Quel est-il&nbsp;?</p><p>✅ <b>regarder qui avait le droit d'écrire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche d'abord comment c'est arrivé, avec des faits. Accuser sans preuve peut blesser quelqu'un qui n'a rien fait.</p></li>
+<li><p>Le fichier était déposé en écriture pour tout le monde. Quelle règle manquait&nbsp;?</p><p>✅ <b>donner à chacun le droit minimal dont il a besoin</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un élève qui doit seulement lire n'a pas besoin d'écrire. Sans ce droit, il ne peut rien effacer, même par accident.</p></li>
+<li><p>Qu'aurait permis une sauvegarde de l'original&nbsp;?</p><p>✅ <b>de comparer et de revenir en arrière</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On met les deux fichiers côte à côte&nbsp;: ce qui est différent a été modifié. Puis on remet l'original.</p></li>
+<li><p>La notice du capteur, en anglais, a été trouvée sur le site du fabricant. Peut-on la republier sur l'ENT&nbsp;?</p><p>✅ <b>demande de vérifier sa licence et de la citer</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un texte trouvé en ligne a un auteur. La licence dit ce qu'il autorise&nbsp;; citer dit d'où vient le texte.</p></li>
+<li><p>Un mot de passe partagé entre tous les élèves de la classe&nbsp;: qu'en penses-tu&nbsp;?</p><p>✅ <b>empêche de savoir qui a fait quoi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand trente personnes ont la même clé, on ne peut pas savoir laquelle a ouvert la porte.</p></li>
+<li><p>Même sans nommer l'agent, écrire «&nbsp;la personne qui passe la balayeuse le mardi&nbsp;»&nbsp;: qu'est-ce que cela fait&nbsp;?</p><p>✅ <b>le désigne quand même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tout le collège sait qui passe la balayeuse le mardi. Un détail suffit donc à reconnaître la personne, même sans son nom.</p></li>
+</ul></section>
+<!-- questions-394 « a5_1 » : fin -->
     <p><b>Les trois mesures de sécurité</b> (d'autres sont recevables si elles disent ce qu'elles
     empêchent)&nbsp;:</p>
     <ol>

@@ -2993,6 +2993,49 @@ body.ms .sac-reserve{--sac-bas:84px}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site">
@@ -3268,6 +3311,13 @@ body.ms .sac-reserve{--sac-bas:84px}
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
 <p class="feedback" id="fb2" role="status"></p>
 <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS avoir vérifié)</summary>
+<!-- questions-394 « a2_vide » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_vide" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Dans l'extraction du 2 mars, la station ST-05 n'a pas de nombre de vélos. Qu'est-ce que cela veut dire&nbsp;?</p><p>✅ <b>le capteur n'a rien envoyé&nbsp;: ce n'est pas un zéro</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La colonne «&nbsp;etat&nbsp;» de ST-05 dit «&nbsp;capteur muet&nbsp;». On ne sait donc pas combien il y a de vélos. Écrire 0 voudrait dire «&nbsp;aucun vélo&nbsp;»&nbsp;: ce serait faux.</p></li>
+<li><p>Pourquoi garder l'extraction du 24 février dans 99_archive, au lieu de l'effacer&nbsp;?</p><p>✅ <b>pour pouvoir la comparer avec celle du 2 mars</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En comparant les deux dates, on voit ce qui a changé. Si on efface la première, on ne pourra plus jamais le savoir.</p></li>
+</ul></section>
+<!-- questions-394 « a2_vide » : fin -->
 <p><b>Les six fichiers :</b> <br>l'extraction du 2 mars → <code>01_donnees_brutes</code> : on la reçoit, on n'y touche pas. <br>l'analyse des stations → <code>02_analyses</code> : c'est un calcul fait à partir de l'extraction. <br>le rapport → <code>03_exports</code> : il est fait pour être diffusé. <br>le plan de la station 12 → <code>03_exports</code> : il accompagne le rapport. <br>l'extraction du 24 février → <code>99_archive</code> : une ancienne version, gardée pour comparer. <br>les notes de réunion → <code>99_archive</code> : elles ne servent plus, on les garde pour mémoire.</p>
 <p><b>Le nom :</b> <code>2026-03-02_donnees_stations-hangzhou_v2.csv</code>. <br>La date d'abord, au format AAAA-MM-JJ : les fichiers se rangent seuls dans l'ordre. <br>Pas « Données_Vélos_… » : accents, majuscules, et la date n'est pas en tête. <br>Pas « 2026-03-02 donnees stations… » : des espaces. <br>Pas « …_v2_2026-03-02.csv » : la date est à la fin, le tri par nom ne range plus par date.</p>
 <p><b>La case vide de ST-05 :</b> le capteur n'a rien envoyé, ce n'est pas un zéro. <br>Le fichier le dit : son état est « capteur muet ». <br>Écrire 0 inventerait une station vide. <br>La station existe toujours, et le fichier n'est pas abîmé : les autres lignes sont justes.</p>
@@ -3356,6 +3406,14 @@ body.ms .sac-reserve{--sac-bas:84px}
 <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
 <p class="feedback" id="fb3" role="status"></p>
 <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS avoir vérifié)</summary>
+<!-- questions-394 « a3_v108 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_v108" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>V-108 a 3 incidents et 52 % d'autonomie. Est-il prioritaire&nbsp;?</p><p>✅ <b>prioritaire&nbsp;: 3 incidents, c'est «&nbsp;supérieur ou égal à 3&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le signe ≥ veut dire «&nbsp;plus grand ou égal&nbsp;». 3 est égal à 3&nbsp;: la condition est vraie.</p></li>
+<li><p>V-105 n'a aucun incident, et 31 % d'autonomie. Est-il prioritaire&nbsp;?</p><p>✅ <b>prioritaire&nbsp;: 31 % est sous 35 %, et une seule condition suffit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On teste les deux conditions. 0 incident&nbsp;: faux. 31 &lt; 35&nbsp;: vrai. Avec OU, une seule vraie suffit.</p></li>
+<li><p>Un nouveau vélo arrive&nbsp;: 1 incident, et exactement 35 % d'autonomie. Est-il prioritaire&nbsp;?</p><p>✅ <b>non prioritaire&nbsp;: 35 n'est pas inférieur à 35</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On teste les deux conditions. 1 ≥ 3&nbsp;: faux. 35 &lt; 35&nbsp;: faux aussi, car 35 est égal à 35. Aucune n'est vraie.</p></li>
+</ul></section>
+<!-- questions-394 « a3_v108 » : fin -->
 <p><b>V-108 est prioritaire</b> : 3 incidents, et le critère dit « supérieur OU ÉGAL à 3 ». <br>Pas « 3 n'est pas supérieur à 3 » : le signe ≥ compte le 3. <br>Pas « à cause de son autonomie » : 52 % n'est pas sous 35 %. <br>Le PDF n'est pas nécessaire : le tableur suffit.</p>
 <p><b>V-105 est prioritaire</b> : 31 % est sous 35 %, et avec « OU », une seule condition suffit. <br>Pas « aucun incident, donc non » : c'est l'autonomie qui le rend prioritaire. <br>Pas « il faut les deux conditions » : ce serait « ET ». <br>Sa place dans le tri ne décide rien : il a 0 incident, il est en bas.</p>
 <p><b>Le nouveau vélo n'est pas prioritaire</b> : 35 n'est pas inférieur à 35, et 1 incident est sous 3. <br>C'est le cas limite : avec « ≤ 35 », il le serait. Le critère écrit « &lt; 35 ».</p>
