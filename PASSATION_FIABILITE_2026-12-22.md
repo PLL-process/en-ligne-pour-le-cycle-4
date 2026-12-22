@@ -180,3 +180,7 @@ Base main 4b9b1420312b1851c445489fcfbfdf2526341b39. **Propositions techniques lo
    let nEcrans = 0, nVerifies = 0, nEtq = 0, nEcrits = 0, nPage = 0, nCorOuvertes = 0, verifieDernier = false;
 
 ```
+
+## Vérifications live Sentinelle, 10 h 51
+- Club 5e : véritable Chrome GitHub Pages #act1 ; Page complète, clic Charger→Regarder 7, retirer visage→Regarder 6, retirer autres indices→Regarder 0, photo jardin cochée, saisir 7/6/0 : affichage 3/3 observations, non une simple valeur injectée. Banc générique automatisé non exécuté. Nouvel angle mort ergonomique : en mode Mission, l'écran 6/9 activité 1 demande de remonter au banc (lien #etabli), ce qui contrevient à l'esprit de clé 9 / n°385. Étudier présentation du même état/simulateur dans la question, sans dupliquer l'instrument/identifiants, garder les preuves. À traiter dans campagne qualité après fiabilité. 
+- Book Train ouverture #s3 : Mission écran 1/5, page complète garde Séance 3 active, retour en haut conserve onglet actif. Pas le test 39 automatique complet.
