@@ -2570,6 +2570,49 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -2922,7 +2965,13 @@ qu'à la question que tu lui as posée.</p>
       <p>Un instrument neuf se vérifie d'abord sur un cas dont on connaît déjà la réponse. <br>Si la
       simulation, réglée exactement comme le banc, ne retrouvait pas le verdict du banc, il
       faudrait s'arrêter là et chercher pourquoi.</p></details>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « b1q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b1q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Que peut-on en conclure sur la simulation&nbsp;?</p><p>✅ <b>réglée comme le banc numérique, elle retrouve son verdict&nbsp;: les deux calculs sont cohérents pour ce cas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux méthodes différentes donnent la même réponse. C'est rassurant, mais seulement pour le cas qu'on a essayé.</p></li>
+</ul></section>
+<!-- questions-394 « b1q2 » : fin --><div>
       <p>Réglée « poussée du banc + rupture », la simulation retient
       1 profilé — le Tube aluminium Ø50 × 3 — et écarte les quatre autres, comme le
       banc de 3e_C8.2. <br><b>C’est un contrôle de cohérence.</b> Les deux modèles utilisent les mêmes hypothèses de flexion et les mêmes données : leur accord ne valide ni un mât réel ni une situation de vent réelle. Pour cela, il faut une mesure indépendante comparée à une prédiction.</p>
@@ -3005,7 +3054,14 @@ qu'à la question que tu lui as posée.</p>
 </fieldset>
     <button class="btn" data-check="2">Vérifier l'activité 2</button>
     <p class="feedback" id="fb2"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « b2q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b2q2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Pourquoi celui-là&nbsp;?</p><p>✅ <b>il est le plus étroit&nbsp;: il offre moins de surface au vent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent pousse sur ce qu'il rencontre. Un tube étroit en arrête moins, comme une main de profil par la fenêtre d'une voiture.</p></li>
+<li><p>3. La poutre bois est large de 40 mm, le tube PVC de 50 mm. Pourtant le bois reçoit 247 N·m (newtons-mètres) et le PVC 204 N·m. Pourquoi le plus étroit prend-il le plus&nbsp;?</p><p>✅ <b>sa section est carrée&nbsp;: un carré freine le vent presque deux fois plus qu'un tube rond de même largeur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent contourne un rond, il bute contre un carré. Le coefficient passe de 1,2 à 2&nbsp;: cela compte plus que les 10 mm d'écart.</p></li>
+</ul></section>
+<!-- questions-394 « b2q2 » : fin --><div>
       <p>Le banc appliquait 100 N (newtons) à tout le monde, donc
       200 N·m pour chacun. Le vent, lui, agit sur la
       <b>surface offerte</b> : moment = pression × coefficient de forme × largeur × hauteur² ÷ 2,
@@ -3064,7 +3120,13 @@ qu'à la question que tu lui as posée.</p>
 </fieldset>
     <button class="btn" data-check="3">Vérifier l'activité 3</button>
     <p class="feedback" id="fb3"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « b3q3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b3q3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>3. Quel profilé disparaît, et pourquoi ce choix de limite compte-t-il ici&nbsp;?</p><p>✅ <b>le Tube acier galvanisé Ø33,7 × 2,6&nbsp;: à 2,7, il lui manque la marge exigée contre la déformation permanente — et un mât tordu ne mesure plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 2,7 est sous les 3 exigés. Le mât ne casserait pas, mais il resterait tordu&nbsp;: l'anémomètre ne serait plus droit.</p></li>
+</ul></section>
+<!-- questions-394 « b3q3 » : fin --><div>
       <p>Sur la <b>rupture</b>, 2 profilés passent : le Tube aluminium Ø50 × 3 et le
       Tube acier galvanisé Ø33,7 × 2,6. <br>Sur la <b>limite élastique</b>, il n'en reste
       1 : le Tube acier galvanisé Ø33,7 × 2,6 tombe à
@@ -3202,7 +3264,15 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 </fieldset>
     <button class="btn" data-check="4">Vérifier l'activité 4</button>
     <p class="feedback" id="fb4"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « b4q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b4q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Descendre le mât à 1 500 mm ferait passer un profilé de plus. Peut-on le faire&nbsp;?</p><p>✅ <b>non&nbsp;: sous 2000 mm l'anémomètre lit les turbulences du toit, et la mesure ne vaut plus rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Près du toit, l'air tourbillonne. Le capteur mesurerait ces remous, pas le vent. La station serait solide, et inutile.</p></li>
+<li><p>3. Le banc de 3e_C8.2 retenait déjà celui-là. La simulation n'a donc servi à rien&nbsp;?</p><p>✅ <b>si&nbsp;: elle a montré que le bon verdict tenait pour les bonnes raisons, et que deux concurrents avaient été mal jugés par le banc</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un même résultat peut venir d'un bon ou d'un mauvais raisonnement. La simulation a refait le chemin autrement, et corrigé deux erreurs en route.</p></li>
+<li><p>4. Quel angle mort partagent le banc ET la simulation&nbsp;?</p><p>✅ <b>la fatigue&nbsp;: les deux chargent une seule fois, le vent fait vibrer le mât des milliers de fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Plie un trombone une fois&nbsp;: il tient. Plie-le vingt fois&nbsp;: il casse. Ni le banc, ni la simulation n'ont essayé les vingt fois.</p></li>
+</ul></section>
+<!-- questions-394 « b4q1 » : fin --><div>
       <p><b>Le cahier des charges impose 2000 mm</b> : la hauteur n'est pas une variable
       d'ajustement, c'est une contrainte de <b>mesure</b>. Gagner un profilé en descendant le mât
       serait gagner sur la mécanique en perdant sur la fonction.</p>
@@ -3301,7 +3371,14 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 </fieldset>
     <button class="btn" data-check="5">Vérifier le réinvestissement</button>
     <p class="feedback" id="fb5"></p>
-    <details class="correction"><summary>Voir la correction complète</summary><div>
+    <details class="correction"><summary>Voir la correction complète</summary>
+<!-- questions-394 « b5q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b5q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Sans lancer la simulation&nbsp;: la pression du vent passe de 150 à 180 km/h. Par combien est-elle multipliée&nbsp;?</p><p>✅ <b>environ 1,4 — la pression dépend du CARRÉ de la vitesse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 180 ÷ 150 = 1,2. La pression suit le carré de la vitesse&nbsp;: 1,2 × 1,2 = 1,44, soit environ 1,4.</p></li>
+<li><p>2. Quel réglage du simulateur des activités 1 à 4 faudrait-il changer pour le vérifier&nbsp;?</p><p>✅ <b>aucun des trois&nbsp;: la vitesse du vent n'est pas réglable ici, il faudrait la rendre réglable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On peut régler la charge, la hauteur et la limite. Aucun ne parle de la vitesse du vent&nbsp;: le simulateur ne sait pas répondre à cette question.</p></li>
+</ul></section>
+<!-- questions-394 « b5q1 » : fin --><div>
       <p>q = ½ · ρ · V². En passant de 150 à 180 km/h, V est multipliée par 1,2 et la pression
       par 1,2² = <b>1,44</b>. Les moments augmentent d'autant.</p>
       <p>Et c'est la limite de ce simulateur : la vitesse du vent y est <b>fixée</b> à

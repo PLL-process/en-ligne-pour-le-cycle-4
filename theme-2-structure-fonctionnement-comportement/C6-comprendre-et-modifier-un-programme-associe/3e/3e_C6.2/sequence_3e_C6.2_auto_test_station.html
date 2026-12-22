@@ -2440,7 +2440,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body><a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2790,6 +2833,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="feedback" id="fb1" aria-live="polite"></div>
 
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>La réponse de tester(sirène)&nbsp;: quelle sorte de donnée est-ce&nbsp;?</p><p>✅ <b>une donnée d'entrée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme pose la question et reçoit la réponse de l'organe. Elle entre.</p></li>
+<li><p>Le nombre de défauts trouvés&nbsp;: quelle sorte de donnée est-ce&nbsp;?</p><p>✅ <b>une donnée de sortie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il n'existe pas au départ&nbsp;: c'est le programme qui compte. Il sort.</p></li>
+<li><p>L'heure qu'il est&nbsp;: quelle sorte de donnée est-ce&nbsp;?</p><p>✅ <b>une donnée d'entrée&nbsp;: elle déclenche l'auto-test à 7 h</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le programme ne fabrique pas l'heure, il la lit. Et c'est elle qui lui dit de commencer.</p></li>
+<li><p>Le message envoyé au gardien&nbsp;: quelle sorte de donnée est-ce&nbsp;?</p><p>✅ <b>une donnée de sortie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il part du programme vers une personne. C'est le résultat de tout le travail.</p></li>
+<li><p>Combien d'organes l'auto-test doit-il tester&nbsp;?</p><p>✅ <b>4&nbsp;: tous les organes de cette liste</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Compte les lignes de la liste. En oublier un, c'est laisser une panne invisible.</p></li>
+</ul></section>
+<!-- questions-394 « e1_1 » : fin -->
       <p><b>Entrées&nbsp;:</b> la réponse de chaque <code>tester(organe)</code> et l'heure. Ce sont les
       informations que l'algorithme <em>reçoit</em> du monde extérieur pour décider.</p>
       <p><b>Sorties&nbsp;:</b> le nombre de défauts et le message au gardien. Ce sont les informations que
@@ -2924,6 +2977,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="feedback" id="fb2" aria-live="polite"></div>
 
     <details class="correction"><summary>✅ Correction complète — l'algorigramme de référence</summary>
+<!-- questions-394 « e2_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e2_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Que se passe-t-il si on remet defauts = 0 à chaque tour de boucle&nbsp;?</p><p>✅ <b>on efface le comptage à chaque tour</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le premier organe est en panne&nbsp;: defauts passe à 1. Au tour suivant, on remet 0&nbsp;: la panne est oubliée. On met à zéro une seule fois, avant la boucle.</p></li>
+<li><p>Quel symbole pour «&nbsp;l'organe répond-il&nbsp;?&nbsp;»&nbsp;?</p><p>✅ <b>un losange&nbsp;: c'est un test à deux issues</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il y a un point d'interrogation et deux suites possibles&nbsp;: oui ou non.</p></li>
+<li><p>Quel symbole pour «&nbsp;envoyer le message au gardien&nbsp;»&nbsp;?</p><p>✅ <b>un parallélogramme&nbsp;: c'est une sortie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le message quitte la station. Ce qui entre ou sort se dessine en parallélogramme.</p></li>
+<li><p>Pourquoi une boucle plutôt que quatre tests écrits à la suite&nbsp;?</p><p>✅ <b>pour ne pas réécrire quatre fois la même chose</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le geste est le même, seul l'organe change. Et si la station en a un cinquième, on l'ajoute à la liste sans toucher au reste.</p></li>
+</ul></section>
+<!-- questions-394 « e2_2 » : fin -->
       <p><b>① DÉBUT</b> <em>(ovale)</em>.
       <br><b>②</b> <em>(rectangle)</em> <code>defauts = 0</code> et <code>pannes = liste vide</code>.
       <br><b>③</b> <em>(boucle)</em> POUR CHAQUE organe de [anémomètre, gyrophare, sirène, radio]&nbsp;:
@@ -3218,6 +3280,15 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="feedback" id="fb4" aria-live="polite"></div>
 
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Avec les quatre organes en état, que vaut defauts à la fin&nbsp;?</p><p>✅ <b>0, et la station est opérationnelle</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> defauts commence à 0 et n'augmente que devant une panne. Aucune panne&nbsp;: il reste à 0.</p></li>
+<li><p>Avec la sirène et la radio en panne, combien de messages le programme prépare-t-il avant la tentative d’envoi&nbsp;?</p><p>✅ <b>un seul, qui cite les deux organes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le message est préparé après la boucle, une fois tous les organes testés. Il contient donc toute la liste.</p></li>
+<li><p>On teste la radio en dernier au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</p><p>✅ <b>le total des défauts reste le même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 1 + 1 ou 1 + 1&nbsp;: l'ordre ne change pas une somme. Seul l'ordre des noms dans le message change.</p></li>
+<li><p>Un organe en panne n'interrompt pas l'auto-test. Pourquoi est-ce important&nbsp;?</p><p>✅ <b>pour découvrir toutes les pannes en une fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> S'il s'arrêtait à la première panne, on réparerait la sirène, puis on découvrirait la radio le lendemain. Le gardien se déplacerait deux fois.</p></li>
+</ul></section>
+<!-- questions-394 « e4_1 » : fin -->
       <p><b>Aucune panne&nbsp;:</b> le compteur reste à 0, la branche SINON s'exécute, un message unique
       annonce la station opérationnelle. C'est le cas normal — il doit être testé lui aussi&nbsp;: un
       auto-test qui crierait au loup tous les matins serait pire qu'inutile.</p>
@@ -3354,6 +3425,13 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="feedback" id="fb5" aria-live="polite"></div>
 
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e5_lim » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e5_lim" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>🚨 Le cas limite qui fait réfléchir&nbsp;: et si c'est la liaison radio qui est en panne&nbsp;? Que se passe-t-il&nbsp;?</p><p>✅ <b>la panne est vue, mais le message ne part pas</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tester et prévenir sont deux choses. Le test voit la panne, mais le message doit passer justement par ce qui est cassé.</p></li>
+<li><p>Quel remède raisonnable pour ce cas&nbsp;?</p><p>✅ <b>prévoir un second signal, visible sur place</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le second signal ne doit pas dépendre de la radio. Une lampe rouge sur le boîtier se voit même sans réseau.</p></li>
+</ul></section>
+<!-- questions-394 « e5_lim » : fin -->
       <p><b>Le tableau&nbsp;:</b> 1 après l'anémomètre, 1 après le gyrophare (il est en état, rien ne change),
       2 après la sirène, 2 après la radio. Le compteur ne redescend jamais&nbsp;: il n'a aucune raison de le faire.</p>
       <p><b>Le cas limite&nbsp;:</b> si la radio est morte, l'auto-test <em>détecte</em> la panne mais ne peut

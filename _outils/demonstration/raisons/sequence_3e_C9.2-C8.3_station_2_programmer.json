@@ -1,0 +1,35 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/3e/3e_C9.2/sequence_3e_C9.2-C8.3_station_2_programmer.html",
+ "questions": [
+  {
+   "id": "a3_p1b",
+   "question": "À cette vitesse, dans quel niveau la station se trouve-t-elle ?",
+   "reponse": "ouragan : ta vitesse dépasse 118, sans atteindre 178",
+   "pourquoi": "On compare dans l'ordre : ≥ 178 ? Non. ≥ 118 ? Oui. On s'arrête là : ouragan."
+  },
+  {
+   "id": "a3_p2",
+   "question": "Ton camarade a mis le test « ≥ seuilJaune » EN PREMIER. À 200 km/h, qu'annonce son programme ?",
+   "reponse": "tempête tropicale — c'est le bug, et il coûte DEUX niveaux !",
+   "pourquoi": "200 ≥ 63 ? Vrai, dès la première question. Le programme s'arrête là et ne regarde jamais les seuils plus hauts."
+  },
+  {
+   "id": "a3_p2b",
+   "question": "Une camarade a utilisé « > seuilRouge » au lieu de « ≥ ». Sur quelle valeur exactement son programme se trompe-t-il ?",
+   "reponse": "sur 178 pile, et sur elle seule : elle affiche « ouragan » au lieu d'« ouragan majeur »",
+   "pourquoi": "177 : non dans les deux cas. 179 : oui dans les deux cas. Seul 178 les sépare : 178 > 178 est faux, 178 ≥ 178 est vrai."
+  },
+  {
+   "id": "a3_p3",
+   "question": "Le vent souffle à 130 km/h. Quel est l'état correct de la station ?",
+   "reponse": "orange seul allumé et pulsant, les trois autres voyants éteints, buzzer muet, écran « OURAGAN »",
+   "pourquoi": "130 ≥ 178 ? Non. 130 ≥ 118 ? Oui : ouragan. Le cahier des charges donne à ce niveau l'orange, sans le buzzer."
+  },
+  {
+   "id": "a3_p3b",
+   "question": "En simulant, tu vois l'orange ET le rouge allumés en même temps. Quelle est la cause la plus probable ?",
+   "reponse": "un sous-programme allume sa sortie sans éteindre les autres",
+   "pourquoi": "Une sortie allumée le reste tant qu'on ne l'éteint pas. L'orange du niveau d'avant n'a jamais reçu l'ordre de s'éteindre."
+  }
+ ]
+}

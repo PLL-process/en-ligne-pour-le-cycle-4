@@ -4355,7 +4355,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#s1">Aller au contenu</a>
 <nav id="navharm" aria-label="Navigation du site">
@@ -4866,6 +4909,13 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Pour a) : demande-toi si le constituant <b>capte</b>, <b>décide</b>, <b>informe quelqu'un</b>, ou <b>manipule de l'énergie</b> (la fournir, la laisser passer, la transformer).<br>Pour b) : suis chaque flèche du doigt et demande-toi ce qui part du bloc de gauche — un renseignement, de quoi faire tourner un moteur, ou quelque chose qui coule ?<br>Pour c) : compare ce qu'une broche peut donner (quelques dizaines de milliampères) à ce qu'un moteur demande (souvent plus d'un ampère).<br>Pour d) : une entrée, c'est ce qui <b>entre</b> dans la décision — peu importe d'où ça vient.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le relais est un <b>interrupteur commandé</b> : d'un côté un petit signal, de l'autre un gros circuit, et aucun lien électrique direct entre les deux. <br>Il ne crée rien — il ouvre une porte. <br>Quant à l'heure : le programme la <b>compare</b> exactement comme il compare l'humidité (<code>heure &gt;= 6</code>), donc elle joue le même rôle dans la décision.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a1_r1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1_r1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi la pompe ne se branche-t-elle pas directement sur une broche de la carte&nbsp;?</p><p>✅ <b>parce qu'elle demande trop de courant pour une broche</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une broche donne un courant minuscule, assez pour un voyant. La pompe en demande des dizaines de fois plus&nbsp;: la broche brûlerait.</p></li>
+<li><p>Le relais fabrique-t-il l'énergie qui fait tourner la pompe&nbsp;?</p><p>✅ <b>non&nbsp;: il laisse passer celle de l'alimentation 12 V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme un robinet&nbsp;: il ne fabrique pas l'eau, il la laisse passer. L'énergie vient de l'alimentation 12 V.</p></li>
+</ul></section>
+<!-- questions-394 « a1_r1 » : fin -->
       <p><b>a) Les six fonctions.</b><br>capteur d'humidité (et horloge de la carte) → <b>ACQUÉRIR</b>&nbsp;; <br>carte + programme → <b>TRAITER</b>&nbsp;; <br>affichage et voyant → <b>COMMUNIQUER</b>&nbsp;; <br>alimentation 12 V séparée → <b>ALIMENTER</b>&nbsp;; <br>relais → <b>DISTRIBUER</b>, en tant que <b>préactionneur</b>&nbsp;; <br>moteur de la pompe → <b>CONVERTIR</b>. <br>L'étiquette de trop est <b>TRANSMETTRE</b> : dans ce jardin, la fonction est <b>absente</b> — la pompe met elle-même l'eau en mouvement, sans mécanisme entre le moteur et la turbine.</p>
       <p><b>b) Ce qui circule.</b><br>d'ACQUÉRIR à TRAITER → les <b>mesures</b> (une information)&nbsp;; <br>de TRAITER à COMMUNIQUER → le <b>message</b> « POMPE ON / OFF », pour le jardinier (une information)&nbsp;; <br>de TRAITER à DISTRIBUER, en pointillés → l'<b>ordre</b> (une information, elle aussi : elle commande, elle ne fait rien tourner)&nbsp;; <br>d'ALIMENTER à DISTRIBUER, puis de DISTRIBUER à CONVERTIR → de l'<b>énergie électrique</b>&nbsp;; <br>à la sortie de la pompe → de l'<b>énergie cinétique</b> : l'eau est mise en mouvement. <br>On dit aussi « mécanique » : c'est le mot qui couvre le mouvement (cinétique) et la hauteur (potentielle)&nbsp;; <br>dans le tuyau → de l'<b>eau</b> : de la <b>matière</b>, ni une information ni de l'énergie. <br>L'étiquette de trop est « énergie lumineuse » : ce jardin n'a ni panneau solaire ni lampe.</p>
       <p><b>Deux flèches partent de la carte, et elles ne disent pas la même chose :</b> l'<b>ordre</b> va au relais et fait agir&nbsp;; le <b>message</b> va à l'écran et fait savoir. <br>Un écran qui affiche « POMPE ON » dit ce que la carte a <b>décidé</b>, pas ce que la pompe a <b>fait</b>.</p>
@@ -5019,6 +5069,16 @@ FIN SI</div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Suis la figure du doigt, de haut en bas : par où entre-t-on ? que fait-on ensuite ? où pose-t-on la question ? Pour c) : tu n'as <b>rien à réécrire</b> — tu ajoutes deux conditions dans le SI existant, reliées par ET.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>« Entre 6 h et 10 h » se traduit par <b>deux</b> comparaisons : <code>heure &gt;= 6</code> ET <code>heure &lt;= 10</code>. <br>Un seul « entre » en français, deux comparaisons reliées par ET : cette écriture marche dans tous les langages. <br>Python accepte aussi <code>6 &lt;= heure &lt;= 10</code>, d'un seul trait — avec <code>&lt;=</code>, sinon 6 h et 10 h pile sont exclues. <br>Et les trois conditions tiennent dans <b>un seul SI</b> : <code>SI H &lt; SEUIL ET heure &gt;= 6 ET heure &lt;= 10</code>.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a2_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le losange contient un ET. Pourquoi n'a-t-on pas dessiné deux losanges à la suite&nbsp;?</p><p>✅ <b>parce que c'est UNE seule décision sur deux conditions</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On pose une seule question&nbsp;: «&nbsp;la terre est-elle sèche ET l'heure est-elle bonne&nbsp;?&nbsp;». Une question, un losange, deux sorties.</p></li>
+<li><p>Il n'y a aucun bloc FIN. Est-ce un oubli&nbsp;?</p><p>✅ <b>non&nbsp;: le programme boucle et ne doit pas s'arrêter</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le jardin a besoin d'eau tous les jours. Le programme revient donc toujours à la mesure.</p></li>
+<li><p>Combien de parallélogrammes (entrées et sorties) compte cet algorigramme&nbsp;?</p><p>✅ <b>3&nbsp;: mesurer, allumer, éteindre</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Mesurer fait entrer une valeur. Allumer et éteindre font sortir un ordre. 1 + 2 = 3.</p></li>
+<li><p>À H = 25 % et heure = 23 h, quel chemin la mesure suit-elle&nbsp;?</p><p>✅ <b>la sortie NON&nbsp;: l'heure est hors de la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 23 h entre 6 h et 10 h&nbsp;: faux. Avec ET, il faut deux «&nbsp;vrai&nbsp;»&nbsp;: on sort par NON.</p></li>
+<li><p>Pendant un tour de boucle, par lesquels des blocs 4 (allumer) et 5 (éteindre) le programme passe-t-il&nbsp;?</p><p>✅ <b>par un seul des deux&nbsp;: le 4 sur OUI, le 5 sur NON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une question n'a qu'une réponse à la fois. Le programme suit une flèche, et passe donc par un seul bloc.</p></li>
+</ul></section>
+<!-- questions-394 « a2_q1 » : fin -->
       <p><b>a)</b><br>1 DÉBUT&nbsp;; <br>2 mesurer H et lire l'heure&nbsp;; <br>3 le losange&nbsp;; <br>4 allumer (sur OUI)&nbsp;; <br>5 éteindre (sur NON).<br>Ces numéros repèrent les blocs sur le dessin. Ils ne veulent pas dire « 4, puis 5 » : après le losange, le programme prend <b>un seul</b> des deux chemins.</p>
       <p><b>b) Q1 :</b> c'est <b>une</b> décision sur deux conditions. <br>Deux losanges à la suite donneraient le même comportement, mais ils raconteraient une autre histoire : « d'abord je regarde l'humidité, ensuite l'heure ». <br>Or ici les deux comptent <b>ensemble</b>, et aucune ne passe avant l'autre. <br><b>Q2 :</b> l'absence de FIN est voulue — la flèche qui remonte est la <b>boucle</b>. <br>Un programme de surveillance qui s'arrête est un programme en panne. </p>
       <p></p>
@@ -5246,6 +5306,15 @@ heure = <span class="num">8</span>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Pour a) : relis le code ligne à ligne en te demandant, à chaque fois, « quel bloc de l'algorigramme est-ce ? ». <br>Pour b) : au banc d'essai, mets l'humidité à 25 puis fais glisser l'heure de 8 h à 23 h sans rien changer d'autre — et regarde.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Une <b>constante</b> écrite en haut (<code>SEUIL</code>) est un réglage ; un nombre écrit au milieu d'un test est un piège pour plus tard — le jour où le réglage change, il faudra le retrouver. <br>Et pour le <code>or</code> : demande-toi ce que devient <code>H &lt; 40 or heure &gt;= 6</code> quand H vaut 90 et qu'il est 8 h. <br>Le banc te le montrera en une seconde.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a3_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pourquoi écrire SEUIL = 40 en haut, au lieu de mettre 40 directement dans le if&nbsp;?</p><p>✅ <b>pour changer le réglage à un seul endroit</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le jour où il faut 45, tu changes une ligne. Si 40 était écrit partout, tu en oublierais un.</p></li>
+<li><p>La ligne if … correspond à quelle forme de l'algorigramme&nbsp;?</p><p>✅ <b>au losange de décision</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> if veut dire «&nbsp;si&nbsp;». Ce qui suit est une question, vraie ou fausse&nbsp;: c'est le losange.</p></li>
+<li><p>Que se passe-t-il si on remplace and par or&nbsp;?</p><p>✅ <b>la pompe s'allume dès qu'UNE condition est vraie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> or veut dire «&nbsp;ou&nbsp;». Une terre humide à 8 h suffirait à lancer la pompe&nbsp;: on arroserait pour rien.</p></li>
+<li><p>Dans le vrai jardin, quelles lignes seront remplacées par du matériel&nbsp;?</p><p>✅ <b>les lignes H = 25, heure = 8 et les print</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Aujourd'hui, tu tapes la valeur&nbsp;; dans le jardin, le capteur la donnera. Et print deviendra un ordre au relais. La décision, elle, ne change pas.</p></li>
+</ul></section>
+<!-- questions-394 « a3_q1 » : fin -->
       <figure class="correction-outil">
         <img src="Images/correction_editeur_act3.png" width="844" height="902" alt="L&#x27;éditeur Python de l&#x27;activité 3 avec la décision écrite : si H &lt; SEUIL et heure &gt;= HEURE_DEBUT et heure &lt;= HEURE_FIN, print(&quot;POMPE ON&quot;) ; sinon, print(&quot;POMPE OFF&quot;). Avec H = 25 et heure = 8, après ▶ Exécuter, la console affiche « POMPE ON », puis « Terminé »." loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px">
         <figcaption>Le programme complet, la décision écrite, dans l'éditeur de la page : avec H = 25 et heure = 8, la console affiche POMPE ON.</figcaption>
@@ -5379,6 +5448,25 @@ heure = <span class="num">8</span>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Pour remplir « attendu », ne lance rien : relis la règle et raisonne. <br>Pour l'essai 3, souviens-toi que le ET exige les <b>deux</b> conditions. Pour l'essai 6, demande-toi ce que fait le test <code>250 &lt; 40</code>.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Essais attendus : ON · OFF · OFF · ON · OFF · OFF. Le n° 5 est le plus instructif : <code>40 &lt; 40</code> est <b>faux</b>, donc la pompe reste éteinte à 40 pile. <br>Si le cahier des charges voulait « arroser dès 40 », il faudrait écrire <code>&lt;=</code>. <br>Un seul caractère sépare les deux comportements — et un seul essai les distingue.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a4_a1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4_a1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Essai 1&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai. 8 h est entre 6 h et 10 h&nbsp;: vrai. Les deux sont vrais, la pompe part.</p></li>
+<li><p>Essai 1&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran dit la même chose que ta prédiction&nbsp;: l'essai est réussi.</p></li>
+<li><p>Essai 2&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 55 &lt; 40&nbsp;: faux. Une seule condition fausse suffit à bloquer.</p></li>
+<li><p>Essai 2&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que le programme n'arrose pas une terre déjà humide.</p></li>
+<li><p>Essai 3&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 25 &lt; 40&nbsp;: vrai, mais 23 h est hors de la plage. Le ET bloque.</p></li>
+<li><p>Essai 3&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que l'heure compte vraiment&nbsp;: la terre est la même qu'à l'essai 1.</p></li>
+<li><p>Essai 4&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 39 &lt; 40&nbsp;: vrai, de justesse. 7 h est dans la plage. La pompe part.</p></li>
+<li><p>Essai 4&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai montre que le programme arrose jusqu'au bord du seuil.</p></li>
+<li><p>Essai 5&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 40 &lt; 40&nbsp;: faux, car 40 est égal à 40. Avec le signe &lt;, le seuil lui-même ne compte pas.</p></li>
+<li><p>Essai 5&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un point de plus qu'à l'essai 4, et tout change&nbsp;: la frontière est exactement à 40.</p></li>
+<li><p>Essai 6&nbsp;: quel résultat ATTENDS-tu, avant de lancer&nbsp;?</p><p>✅ <b>pompe OFF, sans aucun message d'alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 250 &lt; 40&nbsp;: faux, donc la pompe reste arrêtée. Et rien, dans le programme, ne parle des valeurs impossibles.</p></li>
+<li><p>Essai 6&nbsp;: qu'affiche l'écran du banc&nbsp;?</p><p>✅ <b>pompe OFF, sans aucune alerte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'écran confirme&nbsp;: aucune alerte. Une humidité de 250 % n'existe pas, et personne n'est prévenu que le capteur est en panne.</p></li>
+<li><p>Pourquoi l'essai n° 5 (40 pile) est-il indispensable, alors qu'on a déjà l'essai n° 4 (39)&nbsp;?</p><p>✅ <b>parce que lui seul distingue «&nbsp;H &lt; 40&nbsp;» de «&nbsp;H ≤ 40&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 39 est «&nbsp;oui&nbsp;» avec les deux signes. 40 est «&nbsp;non&nbsp;» avec &lt;, et «&nbsp;oui&nbsp;» avec ≤. C'est le seul essai qui voit la différence.</p></li>
+<li><p>À l'essai n° 6, la pompe reste éteinte&nbsp;: le programme se comporte-t-il bien&nbsp;?</p><p>✅ <b>non&nbsp;: il n'arrose pas, mais il ne signale rien</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La pompe fait ce qu'il faut, mais le capteur est sûrement cassé. Un bon programme devrait le dire.</p></li>
+</ul></section>
+<!-- questions-394 « a4_a1 » : fin -->
       <p><b>a) et b) Le tableau d'essais, rempli.</b></p>
       <table class="recette fiches" aria-label="Le tableau d'essais corrigé">
         <tr><th>N°</th><th>Entrées</th><th>ATTENDU</th><th>OBSERVÉ au banc</th><th>Pourquoi</th></tr>
@@ -5537,6 +5625,13 @@ heure = <span class="num">8</span>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Suis le schéma du doigt, du point ① au point ⑤. <br>Pour chaque jardin, lis son relevé dans le même ordre. <br>Arrête-toi au <b>premier</b> point qui n'est pas comme au jardin A.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le maillon en panne se trouve entre le <b>dernier point juste</b> et le <b>premier point faux</b>. <br>Jardin B : le point ① est juste, le point ② est faux. Quel bloc y a-t-il juste avant le point ② ? <br>Et si tous les points des deux chaînes sont justes, regarde ce qui n'est dans <b>aucune</b> des deux chaînes.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e7_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e7_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>À 8 h, avec H = 30 %, POMPE ON est-il l'ordre que le programme devait donner&nbsp;?</p><p>✅ <b>oui&nbsp;: 30 est sous le seuil de 40, et 8 h est dans la plage</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 30 &lt; 40&nbsp;: vrai. 8 h entre 6 h et 10 h&nbsp;: vrai. L'ordre est donc le bon&nbsp;: la panne est après.</p></li>
+<li><p>Jardin D&nbsp;: quel maillon ne fait plus son travail&nbsp;?</p><p>✅ <b>aucun des quatre&nbsp;: c'est le circuit d'eau</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit la chaîne&nbsp;: la mesure est bonne, l'ordre est bon, le courant arrive. Si l'eau ne coule pas, c'est le tuyau ou la cuve.</p></li>
+</ul></section>
+<!-- questions-394 « e7_q1 » : fin -->
       <p><b>a)</b> <b>Oui</b>, l'ordre est le bon : 30 &lt; 40, et 8 h est entre 6 h et 10 h. <br>Les deux conditions sont vraies, donc le programme doit allumer. <br>Dans les quatre jardins, le programme a pris la <b>bonne décision</b> : ce n'est pas lui qu'il faut corriger.</p>
       <p><b>b) La méthode :</b> on suit la chaîne, du point ① au point ⑤, et on cherche l'endroit où le relevé passe de « juste » à « faux ». <br>Le maillon en panne est <b>entre les deux</b>.</p>
       <table class="recette fiches" aria-label="Le diagnostic, jardin par jardin">
@@ -5955,6 +6050,15 @@ heure = <span class="num">8</span>
 <!-- relais-anime:fin -->
       <p><b>Dans l'atelier :</b> <code>SI H &lt; SEUIL_BAS ALORS allumer la pompe</code> ; <br>« + SINON SI » : <code>H &gt; SEUIL_HAUT ALORS éteindre la pompe</code> ; <br>et pour le reste, <code>ne rien changer</code> (ou pas de SINON du tout). <br>Ce « rien » n'est possible que si le programme <b>se souvient</b> de l'état de la pompe : regarde, dans le Python, la ligne <code>pompe_allumee = False</code> écrite avant la boucle. <br>Puis la vraie matinée : la pompe doit s'allumer une fois, rester allumée pendant que le sol remonte dans la bande grise, et s'éteindre une fois.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a5_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a5_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>En 70 secondes, combien de fois la pompe a-t-elle changé d'état&nbsp;?</p><p>✅ <b>6 fois, pour 2 points d'humidité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On compte les moments où la ligne passe de ON à OFF, ou l'inverse. Il y en a six, alors que la terre n'a presque pas changé.</p></li>
+<li><p>Le programme respecte-t-il la règle qu'on lui a donnée&nbsp;?</p><p>✅ <b>oui&nbsp;: c'est la règle elle-même qui est mal choisie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Prends chaque ligne&nbsp;: 39, ON&nbsp;; 41, OFF. La règle est suivie à la lettre. C'est la règle qui ne va pas.</p></li>
+<li><p>D'où vient le tremblement de la mesure entre 39 et 41&nbsp;?</p><p>✅ <b>d'un capteur réel&nbsp;: aucune mesure n'est stable</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Mesure deux fois la même terre&nbsp;: tu n'auras pas exactement le même nombre. Tout capteur hésite un peu.</p></li>
+<li><p>Que faut-il au programme pour «&nbsp;garder l'état précédent&nbsp;»&nbsp;?</p><p>✅ <b>une mémoire&nbsp;: une variable qui retient l'état</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Entre les deux seuils, la mesure ne suffit pas. Il faut savoir si la pompe tournait déjà&nbsp;: une variable le retient.</p></li>
+</ul></section>
+<!-- questions-394 « a5_q1 » : fin -->
       <p><b>a) Q1 :</b> <b>6 basculements</b> pour 2 points d'humidité. </p>
       <p><b>Q2 :</b> le programme est <b>parfaitement juste</b> — chaque ligne applique exactement la règle. C'est la <b>règle</b> qui est mal choisie. C'est le point le plus important de la séance : <i>un programme peut être juste et inutilisable</i>. </p>
       <p><b>Q3 :</b> le tremblement vient du <b>capteur réel</b> : aucune mesure physique n'est parfaitement stable, et près d'un seuil ce tremblement suffit à faire changer la décision.</p>
@@ -6350,6 +6454,12 @@ def eteindre_lampadaire():
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Reprends ton programme de la pompe et demande-toi, ligne par ligne : qu'est-ce qui change ? Regarde la grandeur mesurée, les valeurs des seuils, le nom de l'action. <br>Et le <b>sens</b> de la comparaison : change-t-il vraiment ?</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pour la pompe, « sec » = valeur <b>basse</b> = on allume. <br>Pour le lampadaire, « sombre » = valeur <b>basse</b> = on allume aussi. <br>Le sens ne s'inverse donc pas tant qu'on y réfléchit bien : dans les deux cas, on agit quand la mesure est basse. <br>Ce qui change, ce sont les <b>valeurs</b> : la nuit tombe vers L = 20, le jour se lève vers L = 60 — et ce large écart n'est pas un hasard, le crépuscule est long.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « a6_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a6_q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Par rapport au programme de la pompe, qu'est-ce qui change&nbsp;?</p><p>✅ <b>la grandeur mesurée, les seuils et l'action</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Même squelette, autres morceaux&nbsp;: la lumière au lieu de l'humidité, la lampe au lieu de la pompe, et d'autres nombres.</p></li>
+</ul></section>
+<!-- questions-394 « a6_q1 » : fin -->
       <p><b>Les deux chaînes du lampadaire.</b></p>
       <figure class="schema-sous-les-yeux" data-regle="schema-sous-les-yeux" style="margin:.4rem 0 .8rem">
         <div class="cac cac-corrige" data-cac='{"dessin": "lampadaire", "corrige": true}'></div>

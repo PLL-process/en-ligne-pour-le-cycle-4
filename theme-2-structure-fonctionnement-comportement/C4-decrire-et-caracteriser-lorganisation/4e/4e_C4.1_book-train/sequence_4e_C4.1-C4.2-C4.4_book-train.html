@@ -2673,7 +2673,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <style id="navharm-css">
 #navharm{position:sticky;top:0;z-index:1200;display:flex;gap:8px;align-items:center;
@@ -2954,7 +2997,14 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     </div>
     <button class="verif" data-exo="exo-video">Vérifier mes réponses</button>
     <p class="resultat" id="res-exo-video" aria-live="polite"></p>
-    <details class="correction"><summary>✅ Correction complète</summary><div class="contenu">
+    <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « vid_q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-vid_q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Comment roulent les wagonnets du Book Train&nbsp;?</p><p>✅ <b>chacun seul, l'un après l'autre, avec de l'espace entre eux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Regarde la vidéo&nbsp;: il y a du vide entre deux wagonnets, et rien ne les relie. Ce n'est donc pas un train attaché&nbsp;: chacun a son moteur.</p></li>
+<li><p>2. Quand le rail monte à la verticale, que fait la nacelle rouge qui porte les livres&nbsp;?</p><p>✅ <b>elle reste à l'horizontale&nbsp;: les livres restent à plat</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La nacelle est suspendue, comme une balançoire. Son poids la ramène toujours vers le bas, donc les livres restent à plat.</p></li>
+</ul></section>
+<!-- questions-394 « vid_q1 » : fin --><div class="contenu">
       <p><strong>1. Chacun seul.</strong><br>Le mot « train » est un surnom : chaque wagonnet voyage seul, et l'automate garde de l'espace entre deux wagonnets pour qu'ils ne se percutent jamais. <br>Tu retrouveras cette décision dans la chaîne d'information (séance 2) et dans les tests de l'algorigramme (séance 3).</p>
       <p><strong>2. Elle reste à l'horizontale.</strong><br>La nacelle est suspendue et pivote (suspension à cardan) : quand le rail se redresse, elle tourne sur son axe et garde les livres à plat. <br>C'est la <em>solution technique</em> de la fonction « maintenir les livres à plat » — tu la retrouveras dans l'activité 1.3.</p>
     </div></details>
@@ -3235,7 +3285,15 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <details class="aide2"><summary>✋ Aide niveau 2</summary><div class="contenu">Ordre logique : quelqu'un demande → quelqu'un cherche → on charge → ça voyage → on livre → le wagonnet redevient libre. Associe chaque phrase à l'un de ces six verbes.</div></details>
     <button class="verif" data-exo="exo11">Vérifier mes réponses</button>
     <p class="resultat" id="res-exo11" aria-live="polite"></p>
-    <details class="correction"><summary>✅ Correction complète (à ouvrir après vérification)</summary><div class="contenu">
+    <details class="correction"><summary>✅ Correction complète (à ouvrir après vérification)</summary>
+<!-- questions-394 « be1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-be1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Qu'est-ce qu'une fonction technique&nbsp;?</p><p>✅ <b>ce qu'une partie de l'objet doit FAIRE, exprimé par un verbe à l'infinitif</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Soutenir&nbsp;», «&nbsp;détecter&nbsp;»&nbsp;: un verbe dit une action attendue. Le nom d'une pièce dirait avec quoi on la fait.</p></li>
+<li><p>À quoi sert un capteur&nbsp;?</p><p>✅ <b>recueillir une information sur le système ou son environnement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne voit pas le wagonnet. Le capteur le détecte et l'en avertit.</p></li>
+<li><p>Dans un objet technique, que peut devenir l'énergie électrique&nbsp;?</p><p>✅ <b>du mouvement, de la lumière ou de la chaleur</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le moteur en fait du mouvement, la lampe de la lumière, et tous les deux chauffent un peu.</p></li>
+</ul></section>
+<!-- questions-394 « be1 » : fin --><div class="contenu">
       <p><strong>1. Commande</strong> — sans demande du lecteur, rien ne se déclenche : c'est l'<em>événement déclencheur</em> du système.</p>
       <p><strong>2. Recherche</strong> — le magasinier du sous-sol localise l'ouvrage : une étape <em>humaine</em>, le système est automatisé mais pas entièrement autonome.</p>
       <p><strong>3. Dépôt dans un wagonnet vacant</strong> — remarque le mot <em>vacant</em> : il faudra un <em>test</em> dans ton algorigramme (« un wagonnet libre est-il disponible ? »).</p>
@@ -3769,7 +3827,23 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <details class="aide2"><summary>✋ Aide niveau 2</summary><div class="contenu">Dans ALIMENTER, un <strong>convertisseur 480 V (volts) ~ → 24 V ⎓</strong> (à l'intérieur : transformateur, redresseur, lisseur) change l'alternatif du bâtiment en bus continu. DISTRIBUER, lui, ne transforme rien : ses contacteurs et son variateur <em>autorisent et modulent (MLI)</em> ce 24 V ⎓ sur ordre. Le moteur transforme l'<strong>énergie électrique</strong> en <strong>énergie cinétique</strong> (une rotation) ; réducteur et galets restent dans l'énergie cinétique : ils changent la rotation en <em>translation</em> (le wagonnet avance).</div></details>
     <button class="verif" data-exo="exo12b">Vérifier mes réponses</button>
     <p class="resultat" id="res-exo12b" aria-live="polite"></p>
-    <details class="correction"><summary>✅ Correction complète</summary><div class="contenu">
+    <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e12ta » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e12ta" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Solution technique pour la fonction&nbsp;: Fournir une énergie exploitable par le système</p><p>✅ <b>le convertisseur 480 V ~ / 24 V ⎓</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le réseau donne du 480 V, les wagonnets demandent du 24 V. Le convertisseur passe de l'un à l'autre.</p></li>
+<li><p>Solution technique pour la fonction&nbsp;: Soutenir et guider le wagonnet sur tout le parcours</p><p>✅ <b>le rail + galets porteurs</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le rail porte le wagonnet et lui montre le chemin&nbsp;; les galets sont ses petites roues.</p></li>
+<li><p>Solution technique pour la fonction&nbsp;: Mettre le wagonnet en mouvement</p><p>✅ <b>le moteur électrique 24 V ⎓</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il reçoit du courant et il tourne&nbsp;: c'est lui qui crée le mouvement.</p></li>
+<li><p>Solution technique pour la fonction&nbsp;: Adapter la vitesse et l'effort au rail</p><p>✅ <b>le réducteur + galets d'entraînement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le moteur tourne vite, mais avec peu de force. Le réducteur ralentit et donne plus de force, assez pour monter.</p></li>
+<li><p>Solution technique pour la fonction&nbsp;: Maintenir les livres à plat, même à la verticale</p><p>✅ <b>la nacelle à suspension pendulaire (cardan)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Elle est suspendue et pivote&nbsp;: quand le wagonnet se redresse, elle tourne et reste droite.</p></li>
+<li><p>Solution technique pour la fonction&nbsp;: Détecter la position du wagonnet</p><p>✅ <b>les capteurs le long du rail</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque capteur signale un passage. En sachant lequel a réagi, on sait où est le wagonnet.</p></li>
+<li><p>ALIMENTERconvertisseur 480 V (volts) / 24 V — ALIMENTER — énergie d'entrée</p><p>✅ <b>électrique alternative (AC)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La prise du bâtiment fournit un courant qui change de sens sans arrêt&nbsp;: c'est l'alternatif, noté AC.</p></li>
+<li><p>ALIMENTERconvertisseur 480 V (volts) / 24 V — ALIMENTER — énergie de sortie</p><p>✅ <b>électrique continue (DC)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le symbole ⎓ de «&nbsp;24 V ⎓&nbsp;» veut dire continu&nbsp;: le courant va toujours dans le même sens.</p></li>
+<li><p>DISTRIBUERarmoire&nbsp;: contacteurs, relais, variateur — DISTRIBUER — énergie d'entrée</p><p>✅ <b>électrique continue (DC)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ce qui sort d'un bloc entre dans le suivant. L'alimentation donne du continu&nbsp;: la distribution le reçoit.</p></li>
+<li><p>DISTRIBUERarmoire&nbsp;: contacteurs, relais, variateur — DISTRIBUER — énergie de sortie</p><p>✅ <b>électrique continue (DC)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un relais ouvre ou ferme le passage, comme un robinet. Il ne change pas la nature de ce qui passe.</p></li>
+<li><p>CONVERTIRmoteur électrique — CONVERTIR — énergie d'entrée</p><p>✅ <b>électrique continue (DC)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le moteur est marqué 24 V ⎓. Il reçoit donc du continu, celui que l'armoire laisse passer.</p></li>
+</ul></section>
+<!-- questions-394 « e12ta » : fin --><div class="contenu">
       <figure class="chaines-completes" data-chaines="complete" data-prefixe="c21c">
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="834" style="width:100%;height:auto" viewBox="0 0 1640 834" role="img" aria-labelledby="c21ct c21cd" font-family="Segoe UI, Arial, sans-serif" data-legende-unites="44"><style id="c21cflux-anime">.flux{fill:none;stroke:#ffffff;stroke-opacity:.9;stroke-linecap:round;stroke-dasharray:.1 42;animation:flux-avance 1.6s linear infinite;pointer-events:none}.flux.retour{animation-direction:reverse;animation-delay:-.8s}@keyframes flux-avance{from{stroke-dashoffset:42.1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.flux{display:none}}@media print{.flux{display:none}}</style>
 <title id="c21ct">Book Train : l’information (en haut) commande l’énergie (en bas)</title><desc id="c21cd">Convention de la technologie : l’information en haut, l’énergie en bas, l’ordre qui descend. En haut, de gauche à droite, la chaîne d’information : ACQUÉRIR (terminal de commande, capteurs du rail) reçoit la demande du lecteur et la position du wagonnet ; TRAITER (automate et serveur, destination programmée) décide ; COMMUNIQUER (ordres au variateur, écran du comptoir) transmet. L’ordre descend de COMMUNIQUER et arrive sur DISTRIBUER. En bas, de gauche à droite, la chaîne d’énergie : ALIMENTER (convertisseur 480 V ~ / 24 V ⎓, rail qui alimente), DISTRIBUER (armoire : contacteurs, relais, variateur), CONVERTIR (moteur électrique 24 V ⎓), TRANSMETTRE (réducteur et galets), pour déplacer le wagonnet. Les énergies sur les flèches : le réseau du bâtiment apporte de l’énergie électrique alternative (480 V ~) ; ALIMENTER en fait de l’énergie électrique continue (24 V ⎓) ; DISTRIBUER la module sur ordre ; CONVERTIR la change en énergie cinétique de rotation ; TRANSMETTRE la change en énergie cinétique de translation. Unités : V (volts).</desc>
@@ -4509,7 +4583,17 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     <details class="aide2"><summary>✋ Aide niveau 2</summary><div class="contenu">Question → losange. Ce qui entre (une saisie) ou ce qui sort (un ordre au moteur) → parallélogramme. Traitement interne, ou geste d'une personne → rectangle. Borne du programme → ovale.</div></details>
     <button class="verif" data-exo="exo21">Vérifier mes réponses</button>
     <p class="resultat" id="res-exo21" aria-live="polite"></p>
-    <details class="correction"><summary>✅ Correction complète</summary><div class="contenu">
+    <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e21a » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e21a" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>a «&nbsp;Le lecteur saisit sa commande au terminal&nbsp;»&nbsp;: quel symbole le représente&nbsp;?</p><p>✅ <b>Parallélogramme (Entrée/Sortie)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La commande vient du lecteur et entre dans le programme. Ce qui entre ou sort se dessine en parallélogramme.</p></li>
+<li><p>b «&nbsp;Un wagonnet vacant est-il disponible&nbsp;?&nbsp;»&nbsp;:</p><p>✅ <b>Losange (Test)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il y a un point d'interrogation, et deux réponses&nbsp;: oui ou non. Une question se dessine en losange.</p></li>
+<li><p>c «&nbsp;Déposer le livre dans le wagonnet&nbsp;»&nbsp;: quel symbole le représente&nbsp;?</p><p>✅ <b>Rectangle (Traitement ou geste)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une personne fait un geste. Ce n'est ni une question, ni une information qui entre&nbsp;: c'est un rectangle.</p></li>
+<li><p>d «&nbsp;FIN — le wagonnet est de nouveau disponible&nbsp;»&nbsp;: quel symbole le représente&nbsp;?</p><p>✅ <b>Ovale (Début/Fin)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Plus rien ne vient après. Le début et la fin se dessinent en ovale.</p></li>
+<li><p>e «&nbsp;Le wagonnet est-il arrivé à la station du 3ᵉ étage&nbsp;?&nbsp;»&nbsp;:</p><p>✅ <b>Losange (Test)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Encore une question à deux réponses&nbsp;: oui, il s'arrête&nbsp;; non, il continue. C'est un losange.</p></li>
+</ul></section>
+<!-- questions-394 « e21a » : fin --><div class="contenu">
       <p><strong>a → parallélogramme :</strong> la commande est une <em>donnée d'entrée</em> saisie par un humain. Erreur classique : la mettre en rectangle — mais « saisir une donnée » n'est pas un traitement interne.</p>
       <p><strong>b → losange :</strong> une question à deux réponses possibles. Si NON, on <em>attend</em> (boucle) ; si OUI, on continue.</p>
       <p><strong>c → rectangle :</strong> un geste, fait par une personne. Un calcul ou une attente de la carte prend aussi un rectangle. Un ordre au moteur, lui, sort du programme : c'est un parallélogramme.</p>
@@ -4947,7 +5031,17 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     </details>
     <button class="verif" data-exo="exo32" data-verrou="zoom" data-texte="justif">Vérifier mon verdict</button>
     <p class="resultat" id="res-exo32" aria-live="polite"></p>
-    <details class="correction"><summary>✅ Correction complète</summary><div class="contenu">
+    <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « e32a » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-e32a" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Qualité quand on zoome / vidéoprojette — SVG au zoom</p><p>✅ <b>Reste parfaitement net</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le SVG garde la recette du dessin&nbsp;: «&nbsp;un trait d'ici à là&nbsp;». L'ordinateur le redessine à chaque taille.</p></li>
+<li><p>Qualité quand on zoome / vidéoprojette — PNG au zoom</p><p>✅ <b>Se pixellise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le PNG est une mosaïque. Quand on s'approche, on voit les carreaux.</p></li>
+<li><p>Nature du fichier — Nature du SVG</p><p>✅ <b>Du texte (des formes décrites en XML)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ouvre-le avec un éditeur de texte&nbsp;: tu y lis des mots, qui décrivent chaque forme.</p></li>
+<li><p>Nature du fichier — Nature du PNG</p><p>✅ <b>Une grille de pixels colorés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'image est découpée en petits carrés, et le fichier note la couleur de chacun.</p></li>
+<li><p>Poids pour une même qualité d'algorigramme — Poids du PNG</p><p>✅ <b>Lourd</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut noter des centaines de milliers de carreaux. Le SVG, lui, ne note que quelques formes.</p></li>
+</ul></section>
+<!-- questions-394 « e32a » : fin --><div class="contenu">
       <p><strong>SVG = vectoriel :</strong> le fichier est du <em>texte</em> (du XML) qui décrit des formes ; l'ordinateur les redessine à chaque affichage, donc l'image reste <strong>nette à n'importe quel zoom</strong> — idéal pour un algorigramme vidéoprojeté ou intégré dans une page web. <br>Et pour un schéma composé de formes simples, il est <strong>beaucoup plus léger</strong> (≈ 14 Ko contre ≈ 420 Ko ici).</p>
       <p><strong>PNG = matriciel :</strong> une grille de pixels. <br>Une <em>photo</em> est matricielle elle aussi, mais on l'enregistre plutôt en JPEG, plus léger. <br>Le PNG est compris absolument partout — c'est pourquoi on garde un export PNG de secours pour les plateformes qui n'acceptent pas le SVG, comme certains dépôts Pronote.</p>
       <p><strong>Justification attendue (exemple) :</strong> « J'exporte en SVG parce que mon algorigramme est un dessin de formes : il restera net au vidéoprojecteur et le fichier est léger. <br>Je garde aussi un PNG parce que ce format est accepté partout, notamment si je dois déposer mon image sur Pronote. » <em>Adapter le format à la destination du document : c'est exactement la compétence CRCN 3.3 Adapter les documents à leur finalité.</em><br>Bonus observé en séance 2 : tes flèches animées de draw.io continuent de circuler dans l'export SVG ouvert dans un navigateur… et se figent dans le PNG.</p>

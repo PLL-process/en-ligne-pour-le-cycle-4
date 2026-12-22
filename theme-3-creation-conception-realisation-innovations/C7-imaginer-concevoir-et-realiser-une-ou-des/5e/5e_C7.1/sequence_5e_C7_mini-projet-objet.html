@@ -2307,7 +2307,50 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_5e_C7_mini-projet.html">🧠 <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr></a><a href="lexique_5e_C7.1.html">📖 Lexique</a></nav>
 
@@ -2546,7 +2589,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </fieldset>
 <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
 <p class="feedback" id="fb0" role="status"></p>
-<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary><div>
+<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary>
+<!-- questions-394 « a0q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Q2 — Qu'est-ce qui JOUE LE RÔLE du capteur dans ce simulateur&nbsp;?</p><p>✅ <b>Le bouton qu'on presse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Quand un vrai sac se pose, il appuie. Dans le simulateur, c'est ton doigt qui appuie à sa place.</p></li>
+</ul></section>
+<!-- questions-394 « a0q2 » : fin --><div>
 <p>Place occupée → LED <b>rouge</b>&nbsp;; place libre → LED <b>verte</b>. <br>Le <b>bouton</b> simule le signal qu’enverrait un capteur de présence. C’est toi qui changes l’état du modèle. <br>La LED est l'actionneur&nbsp;: elle AFFICHE la décision. Tu viens de faire fonctionner, à la main, la chaîne capteur → décision → affichage.</p></div></details>
 <div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b>capteur</b> détecte un état, une <b>règle SI</b> décide, un <b>actionneur</b> (LED) montre la décision. Tu l'as vécu avant de le nommer.</div>
 </div>
@@ -2602,7 +2651,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </details>
 <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
 <p class="feedback" id="fb1" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div><p><b>1a.</b> <b>Q1 — C et D.</b> Toutes deux n'attendent que B, finie à la séance 2&nbsp;: elles commencent ensemble, à la séance 3. <br><b>Q2 — La mise en service recule d'une séance.</b> F attend E, et G attend F&nbsp;: le retard de E passe à F, puis à G. <br><b>Q3 — D.</b> E attend C <b>et</b> D. C finit à la séance 4, D à la séance 3&nbsp;: D peut finir une séance plus tard sans que E commence plus tard. C'est sa <b>marge</b>. <br>Suivre un planning, c'est savoir à chaque séance ce qui est fini, ce qui est en retard, et <b>ce que ce retard décale</b>.</p><p><b>1b.</b> Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Pour comparer la facilité d’installation, je vérifie pour les deux solutions s’il faut percer la tablette ou seulement fixer le capteur. Je peux préférer celle qui évite de percer. Pour comparer ensuite leur fiabilité, j’essaie les mêmes sacs, léger puis lourd, au centre puis sur le côté. Je relève les détections réussies sur les quatre essais, sans inventer de résultat. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
+<details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a1p2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1p2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Q2 — À la fin de la séance 6, la tâche E (fabriquer le support) n'est pas finie&nbsp;: il faut une séance de plus. Que devient la mise en service G&nbsp;?</p><p>✅ <b>elle recule d'une séance</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> G attend F, et F attend E. Si E prend une séance de plus, tout ce qui suit se décale d'autant.</p></li>
+</ul></section>
+<!-- questions-394 « a1p2 » : fin --><div><p><b>1a.</b> <b>Q1 — C et D.</b> Toutes deux n'attendent que B, finie à la séance 2&nbsp;: elles commencent ensemble, à la séance 3. <br><b>Q2 — La mise en service recule d'une séance.</b> F attend E, et G attend F&nbsp;: le retard de E passe à F, puis à G. <br><b>Q3 — D.</b> E attend C <b>et</b> D. C finit à la séance 4, D à la séance 3&nbsp;: D peut finir une séance plus tard sans que E commence plus tard. C'est sa <b>marge</b>. <br>Suivre un planning, c'est savoir à chaque séance ce qui est fini, ce qui est en retard, et <b>ce que ce retard décale</b>.</p><p><b>1b.</b> Exemples&nbsp;: <b>A</b> — bouton-poussoir sous la tablette + LED&nbsp;; <b>B</b> — capteur de distance qui «&nbsp;voit&nbsp;» le sac. <br>Pour comparer la facilité d’installation, je vérifie pour les deux solutions s’il faut percer la tablette ou seulement fixer le capteur. Je peux préférer celle qui évite de percer. Pour comparer ensuite leur fiabilité, j’essaie les mêmes sacs, léger puis lourd, au centre puis sur le côté. Je relève les détections réussies sur les quatre essais, sans inventer de résultat. <br>Organiser → plusieurs idées → choix avec critères&nbsp;: une seule idée n'est pas une conception.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> organiser → plusieurs idées → choix avec critères.</div>
 </div>
 </section>
@@ -2710,7 +2765,14 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </table></div></div>
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
 <p class="feedback" id="fb2" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div>
+<details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2a1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2a1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Poser le sac — Ligne 1, poser le sac — résultat attendu</p><p>✅ <b>LED rouge</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le sac appuie sur le capteur&nbsp;: la place est prise. Rouge veut dire «&nbsp;occupé&nbsp;».</p></li>
+<li><p>Enlever le sac — Ligne 2, enlever le sac — résultat attendu</p><p>✅ <b>LED verte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Plus rien n'appuie&nbsp;: la place est libre. Vert veut dire «&nbsp;tu peux venir&nbsp;».</p></li>
+</ul></section>
+<!-- questions-394 « a2a1 » : fin --><div>
 <p><b>Les deux essais du modèle sont conformes :</b> avec sac, le voyant est rouge ; sans sac, il est vert. Le banc inscrit ce que tu as observé, pas ce que tu avais prédit.</p>
 <p><b>À trois mètres : non vérifiable ici.</b> Tu vois une LED sur l’écran, mais l’écran n’est pas le prototype. L’essai réel reste à faire : marque trois mètres au sol et garde l’éclairage du hall. Depuis le repère, un camarade observe le voyant tandis qu’un autre choisit quatre fois l’état rouge ou vert, deux fois chacun, dans un ordre non annoncé. Note l’état affiché et l’état reconnu pour chaque essai. Si le camarade hésite, note « non reconnu » sans lui souffler la réponse. Cette observation vaut pour ce montage et cet éclairage.</p>
 <p><b>Décision : validation incomplète.</b> « Non vérifiable » ne signifie pas « en panne ». Tu peux valider la logique du voyant dans le modèle, pas la visibilité du prototype.</p>

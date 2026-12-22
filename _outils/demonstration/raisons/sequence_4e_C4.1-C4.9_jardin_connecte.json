@@ -1,0 +1,131 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html",
+ "questions": [
+  {
+   "id": "e1_n1",
+   "question": "Sous quelle forme l'énergie entre-t-elle dans le panneau ?",
+   "reponse": "énergie lumineuse",
+   "pourquoi": "Le panneau est tourné vers le soleil : il reçoit de la lumière, et c'est elle qu'il transforme en courant."
+  },
+  {
+   "id": "e1_n6",
+   "question": "Sous quelle forme l'énergie sort-elle de la pompe ?",
+   "reponse": "énergie cinétique",
+   "pourquoi": "L'eau était immobile dans la cuve, la voilà qui coule. Une chose qui bouge possède de l'énergie cinétique."
+  },
+  {
+   "id": "e1_n8",
+   "question": "Sous quelle forme l'énergie sort-elle de l'électrovanne ?",
+   "reponse": "énergie cinétique",
+   "pourquoi": "Une petite pièce se déplace pour ouvrir le passage. Il y a un mouvement : c'est de l'énergie cinétique."
+  },
+  {
+   "id": "e1_8",
+   "question": "Que fait la BATTERIE de l'énergie qu'elle reçoit ?",
+   "reponse": "elle la stocke sous forme chimique, puis la rend",
+   "pourquoi": "Le jour, elle se remplit ; la nuit, elle rend. Entre les deux, l'énergie attend dans des produits chimiques, comme dans une pile."
+  },
+  {
+   "id": "e1_9",
+   "question": "Quel bloc fait le PONT entre la chaîne d'information et la chaîne d'énergie ?",
+   "reponse": "la carte programmable",
+   "pourquoi": "Elle reçoit la mesure d'un côté, et commande la pompe de l'autre. C'est le seul bloc qui touche les deux chaînes."
+  },
+  {
+   "id": "d3_1",
+   "question": "Grâce à quoi la valeur brute « 612 » devient-elle « 60 % » ?",
+   "reponse": "un calcul fait par la carte programmable",
+   "pourquoi": "Le capteur envoie un nombre de 0 à 1 023, que personne ne sait lire. La carte fait une règle de trois : 612 ÷ 1 023 × 100 ≈ 60 %."
+  },
+  {
+   "id": "d3_2",
+   "question": "À quoi sert l'HORODATAGE ajouté à chaque mesure ?",
+   "reponse": "savoir QUAND la mesure a été prise",
+   "pourquoi": "Pour tracer une courbe, il faut savoir quand chaque point a été pris. Sans l'heure, on aurait un sac de nombres en désordre."
+  },
+  {
+   "id": "d3_3",
+   "question": "Dans la table, que représente UNE LIGNE ?",
+   "reponse": "une seule mesure, avec tout ce qui la décrit",
+   "pourquoi": "Lis une ligne de gauche à droite : le jour, l'heure, le bac, la valeur. Tout parle du même instant."
+  },
+  {
+   "id": "d3_4",
+   "question": "Que se passerait-il sans la colonne « capteur » ?",
+   "reponse": "impossible de savoir QUEL bac a mesuré",
+   "pourquoi": "« 38 % à 12 h » : oui, mais quel bac faut-il arroser ? C'est cette colonne qui répond."
+  },
+  {
+   "id": "d3_5",
+   "question": "Pourquoi le bac_A a-t-il été arrosé à 12 h 00 ?",
+   "reponse": "son humidité est descendue sous le seuil",
+   "pourquoi": "On compare la ligne de 12 h au seuil : l'humidité est en dessous. C'est la condition écrite dans le programme, donc la pompe démarre."
+  },
+  {
+   "id": "d3_6",
+   "question": "Que permet la STRUCTURE en colonnes ?",
+   "reponse": "de trier, filtrer et tracer des courbes",
+   "pourquoi": "Chaque colonne contient une seule sorte de valeur. Le tableur peut alors ranger, choisir et dessiner sans se tromper."
+  },
+  {
+   "id": "r4_1",
+   "question": "Pourquoi la carte du jardin a-t-elle une IP FIXE (192.168.1.50) ?",
+   "reponse": "pour être toujours joignable à la même adresse",
+   "pourquoi": "La tablette cherche la carte à cette adresse. Si elle changeait chaque jour, il faudrait la retrouver à chaque fois."
+  },
+  {
+   "id": "r4_2",
+   "question": "Pourquoi la tablette, elle, est-elle en DHCP (adresse automatique) ?",
+   "reponse": "c'est elle qui contacte les autres",
+   "pourquoi": "Celui qui appelle n'a pas besoin d'un numéro connu : c'est lui qui fait le premier pas. Personne ne cherche la tablette."
+  },
+  {
+   "id": "r4_3",
+   "question": "Deux appareils ont la MÊME adresse IP sur le réseau : qu'est-ce que c'est ?",
+   "reponse": "un CONFLIT d'adresses IP",
+   "pourquoi": "Deux maisons portent le même numéro : le message part chez l'une ou chez l'autre, au hasard. On dit que les adresses se battent."
+  },
+  {
+   "id": "r4_4",
+   "question": "Que doit-on faire pour choisir une IP fixe SANS créer de conflit ?",
+   "reponse": "prendre une adresse LIBRE, hors plage du DHCP",
+   "pourquoi": "La box distribue les adresses de sa plage. Si tu en prends une dehors, et que personne ne l'utilise, elle ne la donnera à personne."
+  },
+  {
+   "id": "ip6_4",
+   "question": "4. Par erreur, on règle la carte du bac C en 192.168.2.60 (masque 255.255.255.0). Que se passe-t-il ?",
+   "reponse": "elle sort de la rue du jardin : la tablette ne la joint plus",
+   "pourquoi": "192.168.2 n'est pas 192.168.1 : le bac C est passé dans la rue d'à côté. La tablette le cherche dans sa rue et ne le trouve pas."
+  },
+  {
+   "id": "ip6_5",
+   "question": "5. 🅰 Prédis, puis vérifie : sur Tablette-Classe, tu tapes ping 192.168.1.50. Que s'affiche-t-il ?",
+   "reponse": "Reply from 192.168.1.50 : la carte du jardin répond",
+   "pourquoi": "192.168.1.23 et 192.168.1.50 : même rue. Le message va droit à la carte, et elle répond."
+  },
+  {
+   "id": "ip6_6",
+   "question": "6. 🅰 Prédis, puis vérifie : toujours sur la tablette, tu tapes ping 192.168.1.77. Aucun appareil n'a cette adresse. Que s'affiche-t-il ?",
+   "reponse": "Request timed out : aucun appareil n'a cette adresse",
+   "pourquoi": "Tu sonnes à une maison qui n'existe pas. Tu attends, puis tu abandonnes : « timed out » veut dire « temps écoulé »."
+  },
+  {
+   "id": "p5_2",
+   "question": "Boîtier de la carte : surface lisse, fines NERVURES intérieures, légère LIGNE DE JOINT tout autour, des milliers d'exemplaires identiques dans le commerce. Quel procédé l'a fabriqué ?",
+   "reponse": "injection plastique",
+   "pourquoi": "La ligne montre où les deux moitiés du moule se touchaient. Les nervures rendent mince et solide, et des milliers de copies paient le prix du moule."
+  },
+  {
+   "id": "p5_5",
+   "question": "Que prouve la LIGNE DE JOINT du boîtier ?",
+   "reponse": "la pièce sort d'un MOULE en deux parties",
+   "pourquoi": "Le plastique chaud remplit le moule, puis les deux moitiés s'ouvrent. Leur bord laisse une petite trace, la même sur chaque pièce."
+  },
+  {
+   "id": "p5_6",
+   "question": "Pourquoi le support de capteur est-il imprimé en 3D et PAS injecté ?",
+   "reponse": "il n'en faut que 3 exemplaires, sur mesure",
+   "pourquoi": "Un moule coûte des milliers d'euros. Pour trois supports, mieux vaut une machine qui n'en a pas besoin."
+  }
+ ]
+}

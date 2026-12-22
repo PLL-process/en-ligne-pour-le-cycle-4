@@ -3149,6 +3149,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_4e_C8_jardin-validation.html">🧠 QCM</a><a href="lexique_4e_C8.1.html">📖 Lexique</a></nav>
@@ -3567,7 +3610,14 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </fieldset></p>
 <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
 <p class="feedback" id="fb0" role="status"></p>
-<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary><div>
+<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS tes essais)</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Q1 — Quel test le prototype rate-t-il&nbsp;?</p><p>✅ <b>Nuit de gel</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit la colonne des résultats&nbsp;: seule la nuit de gel est notée en échec.</p></li>
+<li><p>Q2 — Sans résultat attendu écrit à l'avance, peut-on juger un test&nbsp;?</p><p>✅ <b>Non — sans attendu, impossible de juger</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour dire «&nbsp;réussi&nbsp;», on compare à ce qui était prévu. Si rien n'était prévu, on ne compare à rien.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 <p>Le prototype rate le test de <b>gel</b>&nbsp;: l'attache plastique devient cassante à -8&nbsp;°C. Et sans attendu écrit AVANT, «&nbsp;ça a l'air de marcher&nbsp;» n'est pas un jugement&nbsp;: c'est une impression. <br>Ce que tu viens de FAIRE (lancer, observer, comparer), l'activité 1 va le NOMMER&nbsp;: un <b>protocole</b>.</p></div></details>
 <div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un test ne juge que par rapport à un <b>résultat attendu</b> écrit à l'avance. Tu l'as constaté en manipulant.</div>
 </div>
@@ -4339,7 +4389,17 @@ sacs, à 10 centimètres : si la console casse, la charge tombe dedans.</desc>
 </div>
 <button class="btn check" data-check="7" type="button">✅ Vérifier l'activité 2 ter</button>
 <p class="feedback" id="fb7" role="status"></p>
-<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS avoir écrit ton protocole)</summary><div>
+<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS avoir écrit ton protocole)</summary>
+<!-- questions-394 « a7q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a7q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Q1 — Pourquoi faire quand même un essai réel après la simulation&nbsp;?</p><p>✅ <b>La simulation calcule une pièce pleine&nbsp;; une console imprimée a des couches et un remplissage.</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'ordinateur imagine un plastique d'un seul bloc. La vraie pièce est faite de couches collées, avec des vides&nbsp;: elle peut être moins solide.</p></li>
+<li><p>Q2 — Jusqu'à quelle charge l'essai va-t-il, pour une console&nbsp;?</p><p>✅ <b>33 kg&nbsp;: trois fois la charge la plus lourde, comme le cahier des charges</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La charge la plus lourde est de 11 kg par console, le jour de tempête. Avec un coefficient de 3&nbsp;: 3 × 11 = 33 kg.</p></li>
+<li><p>Q3 — Comment poser la charge&nbsp;?</p><p>✅ <b>par paliers, sur la même console&nbsp;: 11, 22 puis 33 kg, une mesure à chaque fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un sac posé d'un coup donne un choc. Par étapes, on voit la console plier peu à peu, et on peut s'arrêter à temps.</p></li>
+<li><p>Q4 — Qu'est-ce qu'on mesure à chaque palier, et avec quoi&nbsp;?</p><p>✅ <b>la flèche — de combien le bout descend — avec une règle graduée fixée debout</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La console ne change pas de poids, elle descend. De combien&nbsp;? Une règle fixée à côté le dit.</p></li>
+<li><p>Q7 — Combien de consoles faut-il essayer&nbsp;?</p><p>✅ <b>trois, imprimées de la même façon&nbsp;: une seule peut être bonne ou mauvaise par hasard</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une impression peut avoir un défaut caché. Si trois consoles tiennent, ce n'est plus de la chance.</p></li>
+</ul></section>
+<!-- questions-394 « a7q1 » : fin --><div>
 <p><b>Q1 — La simulation calcule une pièce pleine, faite d'une seule matière.</b>
 <br>Une console imprimée est faite de <b>couches</b> collées les unes sur les autres, et d'un <b>remplissage</b> (l'intérieur n'est pas plein)&nbsp;: elle peut être plus faible que le modèle.
 <br>La simulation connaît la neige (c'est elle qui fait 11&nbsp;kg par console)&nbsp;; elle ne se trompe pas «&nbsp;de moitié&nbsp;» — elle suppose une pièce idéale.

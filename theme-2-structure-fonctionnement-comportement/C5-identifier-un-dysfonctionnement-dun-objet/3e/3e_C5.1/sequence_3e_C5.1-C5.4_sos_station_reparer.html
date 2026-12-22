@@ -2527,6 +2527,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3017,6 +3060,15 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Un symptôme s'OBSERVE (on peut le montrer du doigt) ; une hypothèse s'IMAGINE (elle commence souvent par « peut-être que… »). Pour le classement : regarde les durées indiquées !</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le câble se vérifie d'un coup d'œil (n°1) ; <br>le fusible demande d'ouvrir le boîtier (n°2) ; <br>tester la sirène en la remplaçant est le plus long (n°3). Les constats 2 et 3 innocentent déjà la batterie ET le microcontrôleur : inutile de les suspecter en premier.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « c1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Constat 2 (LED allumée)&nbsp;: que vaut la panne «&nbsp;batterie complètement vide&nbsp;»&nbsp;?</p><p>✅ <b>peu probable&nbsp;: le boîtier est alimenté</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Pour allumer une LED, il faut du courant. Si la batterie était vide, elle serait éteinte.</p></li>
+<li><p>Constat 3 (mesures reçues)&nbsp;: comment sont le microcontrôleur et la transmission radio&nbsp;?</p><p>✅ <b>probablement en état de marche</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une mesure arrivée au serveur a été lue par le microcontrôleur, puis envoyée par la radio. Les deux ont donc travaillé.</p></li>
+<li><p>«&nbsp;La sirène est muette&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un symptôme (on le constate)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On l'entend, ou plutôt on n'entend rien&nbsp;: c'est un fait que tout le monde peut vérifier.</p></li>
+<li><p>«&nbsp;Le fusible de la sirène a grillé&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une hypothèse (on le suppose)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Personne n'a encore ouvert le boîtier. C'est une idée à tester, pas encore un fait.</p></li>
+</ul></section>
+<!-- questions-394 « c1_1 » : fin -->
       <p><b>a)</b> peu probable (boîtier alimenté) · probablement en état (les mesures partent encore) · symptôme · hypothèse.</p>
       <p><b>b)</b> câble = 1 · fusible = 2 · sirène = 3.</p>
       <p><b>Raisonnement :</b> avant d'ouvrir quoi que ce soit, les constats éliminent des suspects — c'est le propre d'un bon diagnostic. Puis on classe les hypothèses restantes par simplicité et probabilité (après un cyclone, un câble arraché est TRÈS probable).</p>
@@ -3078,6 +3130,12 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Suis les flèches avec le doigt : à chaque losange, prends la branche OUI ou NON selon la situation décrite.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>A : premier losange → NON → branche de gauche. <br>B : OUI, OUI, NON → action câble. <br>C : OUI, OUI, OUI, OUI → dernier rectangle. <br>Pour la justification : la LED est le test le plus rapide (1 seconde, sans outil). <br>Et si on change deux choses et que ça remarche, impossible de savoir laquelle était la panne.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « c2_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c2_2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Situation B&nbsp;: LED allumée, ordre visible dans le journal, câble arraché. Conclusion&nbsp;?</p><p>✅ <b>rebrancher ou remplacer le câble</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit l'arbre&nbsp;: l'alimentation est bonne, l'ordre est parti, et le câble est arraché. On a trouvé ce qui empêche l'ordre d'arriver.</p></li>
+</ul></section>
+<!-- questions-394 « c2_2 » : fin -->
       <p><b>A</b> → contrôler batterie et panneau solaire · <b>B</b> → rebrancher/remplacer le câble · <b>C</b> → remplacer la sirène.</p>
       <p><b>Justification :</b> l'arbre trie les tests du plus simple au plus coûteux : la LED se lit en 1 seconde sans démonter. <br>Et on ne modifie qu'UNE chose à la fois : sinon, même si la panne disparaît, on ignore laquelle des modifications l'a corrigée — le diagnostic n'apprend rien, et on a peut-être remplacé un élément sain.</p>
       <p><b>Lien avec la programmation :</b> cet arbre est un algorigramme (comme en 3e_C6.2) : losange = test, rectangle = geste du dépanneur. Diagnostiquer, c'est exécuter un algorithme !</p>
@@ -3321,6 +3379,12 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Applique la règle de la séance 2 : mesure T1, puis T2, puis T3, puis T4 — et arrête-toi dès la première valeur anormale : la panne est juste avant.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Panne n°1 : T1, T2, T3 corrects puis T4 = 0 V → l'élément entre T3 et T4 est le câble. <br>Panne n°2 : T1 = 12 V mais T2 = 0 V → l'élément entre T1 et T2 est le fusible. <br>Dans les deux cas, 2 à 4 mesures suffisent.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « c4_q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c4_q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Après remplacement, pourquoi faut-il relancer un test COMPLET plutôt que se contenter de «&nbsp;ça a l'air bon&nbsp;»&nbsp;?</p><p>✅ <b>pour vérifier que le symptôme initial a disparu ET qu'aucun autre n'est apparu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En ouvrant, tu as pu débrancher autre chose sans le voir. Un test complet répond à deux questions&nbsp;: est-ce réparé, et rien d'autre n'est cassé&nbsp;?</p></li>
+</ul></section>
+<!-- questions-394 « c4_q2 » : fin -->
       <p><b>Panne n°1 :</b> relevés T1 12 V · T2 12 V · T3 signal OK · T4 0 V → panne entre T3 et T4 = <b>câble</b> (arraché par le cyclone, cohérent avec l'inspection). 4 mesures nécessaires (on doit aller jusqu'à T4 pour voir l'anomalie).</p>
       <p><b>Panne n°2 :</b> T1 12 V · T2 0 V → panne entre T1 et T2 = <b>fusible</b> (2 mesures suffisent !). Un fusible ouvert peut signaler une surintensité. Ces deux mesures ne révèlent pas sa cause : le noter dans le rapport.</p>
       <p><b>Question 2 :</b> le retest complet vérifie que le symptôme initial a disparu ET qu'aucun nouveau problème n'est apparu (un remplacement peut déranger un connecteur voisin). C'est la signature d'une réparation professionnelle.</p>
@@ -3417,6 +3481,13 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Les cotes sont écrites en jaune sur le plan : cherche « 60 », « 40 (entraxe) », « Ø5 », « Ø6 ». <br>Pour les procédés, relis les ✔ et ✘ du comparatif.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Pièce unique + forme avec cylindre → impression 3D. Provisoire rapide → découpe. <br>Grande série → moulage (c'est d'ailleurs le procédé d'origine). Matériau : dehors en Martinique = UV violents + sel → il faut un plastique prévu pour l'extérieur.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « c5_p3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c5_p3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Pour le FABRICANT qui produit ce support par dizaines de milliers&nbsp;: quel procédé&nbsp;?</p><p>✅ <b>moulage par injection</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un moule coûte cher une seule fois. Partagé entre des dizaines de milliers de pièces, il ne pèse presque plus rien sur chacune.</p></li>
+<li><p>La pièce vit dehors, au soleil et aux embruns. Quel est le meilleur choix&nbsp;?</p><p>✅ <b>un plastique résistant aux UV (ASA ou ABS traité)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le soleil et la chaleur ramolliraient un plastique ordinaire, le sel rongerait l'acier. Celui-ci est fait pour l'extérieur.</p></li>
+</ul></section>
+<!-- questions-394 « c5_p3 » : fin -->
       <p><b>a)</b> longueur 60 mm · entraxe 40 mm · trous Ø5 mm · alésage Ø6 mm.</p>
       <p><b>b)</b> Notre pièce : <b>impression 3D</b> — unique, de forme complexe. <br>L'imprimante de la salle, une FlashForge Adventurer 5M Pro, la produit&nbsp;: 60&nbsp;mm de long tiennent largement dans ses 220&nbsp;×&nbsp;220&nbsp;×&nbsp;220&nbsp;mm. <br>La pièce provisoire : <b>découpe + assemblage</b>. <br>La grande série : <b>moulage</b>.</p>
       <p><b>c)</b> plastique résistant aux UV (ASA, ou ABS traité anti-UV) : l'acier nu rouille avec les embruns, le carton ne survivrait pas à la première pluie, le <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr> standard ramollit au soleil tropical (60 °C au soleil direct sur un toit !).</p>
@@ -3489,6 +3560,15 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Reprends la démarche : constats → hypothèses innocentées → hypothèse la plus probable → protocole qui commence sans outil.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Voyant allumé = indice d’alimentation → suspect moins probable, mais non éliminé. La tension en sortie sous charge reste à mesurer par l’enseignant sur une maquette adaptée. <br>Bourdonnement et rotation libre hors tension orientent vers le moteur ; ils ne prouvent ni une tension suffisante ni la pièce précise à remplacer. <br>La règle <abbr class="sigle" title="très basse tension" tabindex="0">TBT</abbr> : les mesures sont réservées à une maquette 12 V préparée par l’enseignant, sous sa surveillance ; on n’ouvre jamais le bloc secteur.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- questions-394 « c6_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c6_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>«&nbsp;Le voyant du bloc est allumé&nbsp;»&nbsp;: qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un symptôme/constat</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tu l'as vu de tes yeux, sans rien supposer.</p></li>
+<li><p>Quelle hypothèse ce constat rend-il PEU PROBABLE&nbsp;?</p><p>✅ <b>«&nbsp;le bloc d'alimentation ne fournit plus rien&nbsp;»</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le voyant est branché sur le bloc. S'il est allumé, du courant sort du bloc&nbsp;: on peut l'écarter.</p></li>
+<li><p>Le bourdonnement + les pales libres&nbsp;: vers quoi orientent-ils plutôt&nbsp;?</p><p>✅ <b>un composant du moteur défaillant (il «&nbsp;essaie&nbsp;» de tourner)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le bruit dit que le courant arrive. Les pales libres disent que rien ne les bloque. Il reste le moteur, qui n'arrive pas à démarrer.</p></li>
+<li><p>Quelle est la première étape du protocole&nbsp;?</p><p>✅ <b>rassembler les constats et inspecter visuellement sans démonter</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Regarder ne casse rien et ne coûte rien. Et une fois démonté, l'indice du départ peut avoir disparu.</p></li>
+</ul></section>
+<!-- questions-394 « c6_1 » : fin -->
       <p><b>Réponses :</b> <br>
       1. « Le voyant du bloc est allumé » est un <b>symptôme, un constat</b>. <br>
       2. Il rend l’hypothèse « le bloc ne fournit plus rien » moins probable dans ce scénario. Un voyant allumé seul ne confirme ni la tension de sortie ni sa tenue sous charge. <br>

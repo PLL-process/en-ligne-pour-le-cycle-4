@@ -3027,7 +3027,50 @@ body.ms .sac-reserve{--sac-bas:84px}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
 <style id="navharm-css">
@@ -3462,6 +3505,16 @@ body.ms .sac-reserve{--sac-bas:84px}
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « c1_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c1_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Mardi, 6 h-9 h&nbsp;: la pompe démarre et s'arrête 47 fois, par à-coups d'une minute. Qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une anomalie&nbsp;: la pompe «&nbsp;bat&nbsp;» autour du seuil</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 47 démarrages en 3 heures, c'est un toutes les 4 minutes. Un arrosage normal démarre une fois et dure.</p></li>
+<li><p>Mercredi, 13 h&nbsp;: un arrosage part en plein soleil. Qu'est-ce que c'est&nbsp;?</p><p>✅ <b>une anomalie&nbsp;: l'eau s'évapore avant d'agir</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À 13 h, le soleil chauffe la terre&nbsp;: une bonne part de l'eau part dans l'air avant d'atteindre les racines.</p></li>
+<li><p>Jeudi, 22 h&nbsp;: l'humidité passe sous 40 %, la pompe démarre une seule fois, puis s'arrête après l'arrosage. Qu'est-ce que c'est&nbsp;?</p><p>✅ <b>un fonctionnement normal</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le sol était sec, il faisait frais, la pompe a démarré une fois puis s'est arrêtée. C'est exactement ce qu'on attend.</p></li>
+<li><p>Pourquoi la pompe «&nbsp;bat&nbsp;»-elle autour de 40 %&nbsp;? Parce que le programme…</p><p>✅ <b>utilise un seul seuil pour démarrer et arrêter</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À 39 %, elle démarre&nbsp;; quelques gouttes, 41 %, elle s'arrête&nbsp;; la terre boit, 39 %, elle repart. Avec un seul seuil, elle ne peut pas rester tranquille.</p></li>
+<li><p>Pourquoi l'arrosage part-il à 13 h&nbsp;? Parce que le programme…</p><p>✅ <b>ne tient compte que de l'humidité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La condition dit seulement «&nbsp;humidité sous 40 %&nbsp;». Le programme ne connaît pas l'heure&nbsp;: il ne peut pas en tenir compte.</p></li>
+</ul></section>
+<!-- questions-394 « c1_1 » : fin -->
       <p><b>a) Les trois constats</b>
       <br>Mardi, 6 h-9 h, 47 démarrages&nbsp;: <b>une anomalie</b>. La pompe «&nbsp;bat&nbsp;» autour du seuil&nbsp;: usure et à-coups inutiles.
       <br>Mercredi, 13 h, arrosage en plein soleil&nbsp;: <b>une anomalie</b>. L'eau s'évapore avant d'agir.
@@ -3696,6 +3749,15 @@ body.ms .sac-reserve{--sac-bas:84px}
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « a2_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>LIGNE 1 — quand la pompe DÉMARRE-t-elle&nbsp;?</p><p>✅ <b>humidité sous 35 % ET heure hors des heures chaudes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On démarre plus bas que l'ancien 40 %, pour laisser de l'écart. Et le mot ET ajoute la seconde condition&nbsp;: ne pas arroser en plein soleil.</p></li>
+<li><p>LIGNE 2 — quand la pompe S'ARRÊTE-t-elle&nbsp;?</p><p>✅ <b>humidité supérieure à 45 %</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On arrête plus haut qu'on n'a démarré&nbsp;: 35 % puis 45 %. Entre les deux, la pompe garde son état et ne bat plus.</p></li>
+<li><p>À quoi sert la plage horaire (avant 8 h ou après 17 h)&nbsp;?</p><p>✅ <b>retenir l'arrosage aux heures chaudes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tôt le matin ou le soir, l'eau a le temps d'entrer dans la terre. C'est ce que la plage autorise.</p></li>
+<li><p>Un sol à 30 % à 13 h&nbsp;: que fait le programme corrigé&nbsp;?</p><p>✅ <b>il ne démarre pas avant 17 h passées</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 30 &lt; 35&nbsp;: vrai. 13 h hors des heures chaudes&nbsp;: faux. Avec ET, une seule condition fausse suffit à bloquer. Il attend.</p></li>
+</ul></section>
+<!-- questions-394 « a2_1 » : fin -->
       <p><b>L'algorithme corrigé, ligne par ligne</b>
       <br>LIGNE 1 — <b>SI</b> humidité &lt; 35 % <b>ET</b> (heure &lt; 8 h <b>OU</b> heure &gt; 17 h) <b>ALORS</b> pompe ON.
       <br>LIGNE 2 — <b>SI</b> humidité &gt; 45 % <b>ALORS</b> pompe OFF.
@@ -3819,6 +3881,14 @@ body.ms .sac-reserve{--sac-bas:84px}
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « s3_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-s3_3" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Scénario 3 (46 % à 7 h, pompe allumée)&nbsp;: que fait la pompe&nbsp;?</p><p>✅ <b>s'arrête tout de suite</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 46 &gt; 45&nbsp;: la règle d'arrêt est vraie. Elle ne parle pas de l'heure, donc on n'attend pas.</p></li>
+<li><p>Pourquoi SAUVEGARDER le programme d'origine AVANT de modifier&nbsp;?</p><p>✅ <b>pour revenir en arrière si la modification échoue</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une fois le nouveau programme dans la carte, l'ancien n'y est plus. Sans copie, impossible de revenir au jardin d'hier.</p></li>
+<li><p>Après la validation en réel, on vérifie la «&nbsp;NON-RÉGRESSION&nbsp;». Qu'est-ce que c'est&nbsp;?</p><p>✅ <b>que tout ce qui marchait avant marche encore</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En réparant une chose, on peut en casser une autre. On refait donc aussi les anciens essais.</p></li>
+</ul></section>
+<!-- questions-394 « s3_3 » : fin -->
       <p><b>a) et b) Le verdict de chaque scénario</b>
       <br>Scénario 1 (33 % à 6 h, pompe éteinte)&nbsp;: elle <b>DÉMARRE</b>. 33 &lt; 35, et 6 h est hors des heures chaudes.
       <br>Scénario 2 (38 % à 6 h 30, pompe allumée)&nbsp;: elle <b>RESTE ALLUMÉE</b>. 38 est entre 35 et 45&nbsp;: l'hystérésis garde l'état.
@@ -3886,6 +3956,15 @@ body.ms .sac-reserve{--sac-bas:84px}
     <button class="btn small" data-check="4" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « r4_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-r4_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quelle est la cause du clignotement au crépuscule&nbsp;?</p><p>✅ <b>le seuil unique, qui fait basculer la commande</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Au crépuscule, la lumière est à 29, puis 31, puis 29. Elle passe et repasse le seuil&nbsp;: la lampe suit.</p></li>
+<li><p>Quelle modification faut-il déduire des relevés&nbsp;?</p><p>✅ <b>deux seuils&nbsp;: allumer sous 20 lux, éteindre au-dessus de 40 lux</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Entre 20 et 40, la lampe ne change plus d'avis. Il faut une vraie différence de lumière pour la faire basculer.</p></li>
+<li><p>Que fait-on avant de charger la modification dans le lampadaire&nbsp;?</p><p>✅ <b>sauvegarde l'original, puis teste en simulation</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La copie permet de revenir en arrière. La simulation montre l'erreur sans priver la rue de lumière.</p></li>
+<li><p>En quoi consiste la validation finale du lampadaire&nbsp;?</p><p>✅ <b>un vrai crépuscule, sans clignotement</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le défaut n'arrivait qu'au crépuscule. Il faut donc regarder à ce moment-là, en vrai.</p></li>
+</ul></section>
+<!-- questions-394 « r4_1 » : fin -->
       <p><b>L'analyse des relevés</b>
       <br>La cause du clignotement&nbsp;: <b>le seuil unique</b>. La lumière décroît lentement, vibre autour de 30 lux et fait basculer la commande.
       <br>La modification&nbsp;: <b>une hystérésis</b>. Allumer sous 20 lux, éteindre au-dessus de 40 lux&nbsp;: l'écart absorbe la vibration.</p>

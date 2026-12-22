@@ -3023,6 +3023,49 @@ details.bonus-replie[open]>summary{margin-bottom:8px}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -3393,7 +3436,13 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 </fieldset>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>La question qui compte&nbsp;: l'aluminium (ρ = 2 700 kg/m³) est 1,9 fois plus dense que le PVC (ρ = 1 400 kg/m³). Le boîtier en aluminium pèse-t-il 1,9 fois plus que le boîtier en PVC&nbsp;?</p><p>✅ <b>non&nbsp;: plus résistant, il se contente d'une paroi bien plus fine, et les deux se tiennent</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On calcule&nbsp;: 2 700 × 0,123 × 0,00168 = 0,56 kg pour l'aluminium, et 1 400 × 0,123 × 0,00316 = 0,545 kg pour le PVC. Il est plus dense, mais sa paroi est presque deux fois plus mince.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>À calculer — e = 3,00 × √(50 ÷ σ), puis m = ρ × surface × e</th><th>Ta valeur</th></tr>
@@ -3565,7 +3614,14 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
     <p style="font-size:.9em;color:var(--warn)">🔒 Clique d'abord sur « ⚖ Évaluer les candidats » : le résultat de cette activité est justement ce que l'évaluation affiche.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Aucun matériau ne tient le cahier des charges. Que fait un bureau d'études dans cette situation&nbsp;?</p><p>✅ <b>il rouvre le cahier des charges et dit quelle exigence il relâche, et pourquoi</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les six ne peuvent pas passer&nbsp;: il faut donc changer une exigence. Le dire, avec son prix, laisse le commanditaire décider.</p></li>
+<li><p>2. Le PVC coûte 1,91 € et l'inox 8,58 €. Peut-on dire que le PVC est «&nbsp;le moins mauvais des six&nbsp;»&nbsp;?</p><p>✅ <b>non&nbsp;: un tri par seuils écarte, il ne classe pas&nbsp;; les recalés ne sont pas rangés</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un tri répond par oui ou par non. Dire «&nbsp;le moins mauvais&nbsp;» demanderait un classement, avec des points&nbsp;: on n'en a pas fait.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <p><b>Le <abbr class="sigle" title="acide polylactique, le plastique des imprimantes 3D" tabindex="0">PLA</abbr></b> — deux exigences lui manquent : un an de soleil au lieu de dix, et le sel</p>
       <p><b>Le <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr></b> — il tient le sel, la chaleur et l'effort — mais cinq ans de soleil, pas dix</p>
@@ -3632,7 +3688,15 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
     <p style="font-size:.9em;color:var(--warn)">🔒 Amène d'abord le banc à retenir EXACTEMENT UN matériau, en modifiant un seul seuil : c'est l'expérience que cette activité demande de relever.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « qA » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-qA" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Sortie A — quel matériau entre&nbsp;?</p><p>✅ <b>l'aluminium anodisé</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'aluminium n'échouait que sur le sel. On abaisse justement cette exigence&nbsp;: plus rien ne l'arrête.</p></li>
+<li><p>Sortie B — quel matériau entre&nbsp;?</p><p>✅ <b>l'acier inoxydable 316</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'inox n'échouait que sur la masse. On accepte 1,4 kg&nbsp;: il passe.</p></li>
+<li><p>La question qui compte&nbsp;: laquelle de ces trois sorties ne coûte rien à personne&nbsp;?</p><p>✅ <b>aucune&nbsp;: chacune déplace la contrainte ailleurs dans le système ou dans le temps</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Moins de sel exigé&nbsp;: il faudra refaire la protection. Plus de masse&nbsp;: le mât porte davantage. Moins d'années&nbsp;: on rachètera un boîtier. Quelqu'un paie toujours.</p></li>
+</ul></section>
+<!-- questions-394 « qA » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>Le seuil déplacé</th><th>Retenus</th><th>Qui entre</th></tr>
@@ -3743,7 +3807,13 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Nous relâchons l'exigence « … » : elle passe de … à …, ce qui fait entrer le matériau …. »</li><li>« Ce matériau est mis en forme par …, parce que ce procédé … »</li><li>« Le coût de ce relâchement est porté par … : concrètement, il devra … »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. La sortie C fait entrer trois matériaux&nbsp;: PETG, PVC rigide et PP recyclé. Le collège veut fabriquer le boîtier lui-même, à l'imprimante 3D. Lesquels restent&nbsp;?</p><p>✅ <b>le PETG et le PP recyclé&nbsp;: le PVC ne s'imprime pas et ne se découpe pas au laser</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chauffé, le PVC dégage un gaz dangereux&nbsp;: on ne l'imprime pas et on ne le découpe pas au laser. Les deux autres fondent sans ce gaz.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>Sortie A — abaisser la tenue au sel à 4 : l'aluminium entre</b> — il se plie et se perce à l'atelier, mais il ne s'imprime pas, et son anodisation devra être reprise avant dix ans</p>
       <p><b>Sortie B — porter la masse admise à 1,4 kg : l'inox entre</b> — plus rien ne s'use, mais la pose d'une main en haut d'une échelle n'est plus possible : c'est l'argument qui écarte une barre d'acier en tête de mât (3e_C8.2)</p>

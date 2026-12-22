@@ -2570,6 +2570,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -2986,7 +3029,15 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Éteins d'abord la pompe, puis la carte, et regarde le total à chaque fois — c'est l'essai qui répond, pas l'intuition.</p>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Éteindre la pompe&nbsp;: que devient le total de 5,87 Wh (wattheures)&nbsp;?</p><p>✅ <b>5,85 Wh — presque rien ne change</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 5,85 = 0,02 Wh. La pompe consomme donc 0,02 Wh par jour, presque rien.</p></li>
+<li><p>2. Éteindre la carte&nbsp;: que devient le total de 5,87 Wh&nbsp;?</p><p>✅ <b>0,47 Wh — presque tout disparaît</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5,87 − 0,47 = 5,40 Wh. La carte prend à elle seule plus de neuf dixièmes de l'énergie.</p></li>
+<li><p>3. Pourquoi la pompe, qui tire 300 mA (milliampères), pèse-t-elle si peu&nbsp;?</p><p>✅ <b>parce qu'elle ne tourne que 60 secondes par jour</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Énergie = puissance × durée. 300 mA, c'est beaucoup, mais pendant une minute sur les 1 440 de la journée.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>1 et 2 — la pompe ne pèse rien, la carte pèse tout.</b> La pompe tire 300 mA, six
       fois plus que la carte… pendant <b>60 secondes par jour</b>. La carte tire 45 mA pendant
@@ -3237,7 +3288,14 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Je recommande la source …, parce que …. »</li><li>« Deux chiffres de ma grille : … et …. »</li><li>« Ce que ce choix coûte : … »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Question 1. Sur le seul critère de l'autonomie, quelle source gagne&nbsp;?</p><p>✅ <b>le secteur&nbsp;: illimitée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une pile se vide, un accu aussi. Le secteur arrive en continu&nbsp;: il ne s'arrête jamais.</p></li>
+<li><p>Question 2. Et pourtant le secteur pose un problème que la grille fait apparaître. Lequel&nbsp;?</p><p>✅ <b>il n'y a pas de prise au fond de la cour, et l'amener coûte 400 €</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Gagner sur un critère ne suffit pas. Il faudrait creuser une tranchée et tirer un câble&nbsp;: 400 € pour une carte de quelques euros.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>1 — le secteur.</b> Sur ce seul critère, la question ne se pose même pas : illimitée
       bat n'importe quel nombre de jours.</p>
@@ -3284,7 +3342,13 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Ce qui a changé dans le problème, c'est …, et non … »</li></ul></details>
     <button class="btn check" data-check="4" type="button">✅ Vérifier l'activité 4</button>
     <div class="feedback" id="fb4"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a4q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a4q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>2. Avec ce montage, le panneau solaire 1 W (watts) donne 3,2 Wh par jour. Suffit-il&nbsp;?</p><p>✅ <b>suffit largement&nbsp;: il récolte près du triple</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La carte ne reste plus allumée&nbsp;: elle dort entre deux mesures. Le besoin tombe à environ un tiers de ce que le panneau récolte.</p></li>
+</ul></section>
+<!-- questions-394 « a4q2 » : fin --><div>
 
       <p><b>1 — 1,07 Wh par jour.</b> Sans la carte, le banc affiche 0,47 Wh ; la carte à faible
       consommation en ajoute 0,60. Total : <b>1,07 Wh</b>, contre 5,87 avant. On a divisé la

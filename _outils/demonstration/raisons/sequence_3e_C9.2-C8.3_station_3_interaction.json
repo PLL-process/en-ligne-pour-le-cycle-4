@@ -1,0 +1,47 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/3e/3e_C9.2/sequence_3e_C9.2-C8.3_station_3_interaction.html",
+ "questions": [
+  {
+   "id": "a4_q1",
+   "question": "À t3, l'agent appuie sur le bouton. Que se passe-t-il ?",
+   "reponse": "le buzzer se tait, mais l'écran et le voyant restent en alerte",
+   "pourquoi": "Le bouton veut dire « j'ai entendu ». Le bruit s'arrête, mais le vent est toujours là : l'alerte reste affichée."
+  },
+  {
+   "id": "a4_q3",
+   "question": "Pourquoi le voyant ne s'acquitte-t-il PAS ?",
+   "reponse": "le cahier des charges l'exige : l'information visuelle doit rester tant que dure l'alerte",
+   "pourquoi": "Quelqu'un qui arrive après l'appui n'a pas entendu le buzzer. Le voyant doit encore lui dire que le danger est là."
+  },
+  {
+   "id": "a5_q1",
+   "question": "Pourquoi les seuils sont-ils déclarés const (constantes) ?",
+   "reponse": "ils ne changent jamais pendant l'exécution : le programme interdit de les modifier par accident",
+   "pourquoi": "Un seuil changé par erreur fausserait toute l'alerte. Avec const, le programme refuse la modification et prévient."
+  },
+  {
+   "id": "a5_q2",
+   "question": "La fonction map(…) fait, en une ligne, le travail de quel bloc du palier 1 ?",
+   "reponse": "le calcul de conversion de l'échelle du capteur vers l'échelle lisible",
+   "pourquoi": "Le capteur donne un nombre de 0 à 1 023. map() fait la règle de trois pour obtenir des km/h."
+  },
+  {
+   "id": "a5_q3",
+   "question": "Que traduit exactement le else if ?",
+   "reponse": "le SINON SI de notre algorithme : testé seulement si le premier SI a répondu non",
+   "pourquoi": "Si le premier test est vrai, on ne pose pas la question suivante. C'est exactement ce que dit « sinon, si »."
+  },
+  {
+   "id": "a5_q4",
+   "question": "Quel est l'intérêt de ranger l'affichage dans le sous-programme afficherEtat() ?",
+   "reponse": "la boucle reste lisible, et l'affichage se teste et se corrige à UN seul endroit",
+   "pourquoi": "Le même affichage sert à tous les niveaux. S'il y a une faute, on la corrige une fois, et elle disparaît partout."
+  },
+  {
+   "id": "a5_q5",
+   "question": "À 71, 95 et 112 km/h, leur station affiche encore « niveau=0 » — alors qu'elle devrait annoncer une tempête tropicale dès 63. Quelle est l'hypothèse de panne la PLUS probable ?",
+   "reponse": "leur seuil de tempête tropicale est mal réglé (par exemple 118 au lieu de 63) ou le SINON SI a disparu",
+   "pourquoi": "95 devrait dépasser 63. Si le programme dit 0, c'est qu'il compare à autre chose, ou qu'il ne pose plus la question."
+  }
+ ]
+}

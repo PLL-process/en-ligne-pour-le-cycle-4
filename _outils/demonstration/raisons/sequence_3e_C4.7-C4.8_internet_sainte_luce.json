@@ -1,0 +1,65 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/3e/3e_C4.7/sequence_3e_C4.7-C4.8_internet_sainte_luce.html",
+ "questions": [
+  {
+   "id": "b7_2",
+   "question": "2. Quelle machine est dans le même réseau que la Station-Alerte (192.168.20.40) ?",
+   "reponse": "PC-CDI, en 192.168.20.13",
+   "pourquoi": "Le masque 255.255.255.0 compare les trois premiers nombres. 192.168.20 des deux côtés : même rue. Seul le dernier change, 13 et 40."
+  },
+  {
+   "id": "b7_3",
+   "question": "3. PC-Techno envoie un message à la Mairie (192.168.30.10). Vers quelle adresse son paquet part-il d'abord ?",
+   "reponse": "192.168.20.1 : la passerelle, le routeur du collège",
+   "pourquoi": "20 et 30 : ce n'est pas la même rue. PC-Techno ne sait pas y aller lui-même. Il donne le message à sa porte de sortie, la passerelle."
+  },
+  {
+   "id": "b7_4",
+   "question": "4. Par erreur, la passerelle de la Station-Alerte est réglée sur 192.168.21.1. Que se passe-t-il ?",
+   "reponse": "elle joint les PC du collège, mais ne sort plus",
+   "pourquoi": "Dans sa rue, la station n'a pas besoin de la porte : elle joint les PC. Pour sortir, elle cherche une porte dans la rue 21, où elle n'est pas : elle reste bloquée."
+  },
+  {
+   "id": "b7_6",
+   "question": "6. Prédis, puis vérifie dans Filius (🅰) ou dans Packet Tracer (🅱). Depuis PC-Techno, quel résultat donnes-tu pour le test vers 192.168.20.40 ?",
+   "reponse": "Reply from 192.168.20.40 : le commutateur suffit, sans routeur",
+   "pourquoi": "Les deux machines commencent par 192.168.20 : même rue. Le commutateur porte le message de l'une à l'autre, et la réponse revient."
+  },
+  {
+   "id": "b3_q1",
+   "question": "À quoi sert le numéro écrit sur chaque paquet ?",
+   "reponse": "à remettre les paquets dans l'ordre à l'arrivée",
+   "pourquoi": "Les paquets ne prennent pas tous la même route : le n°3 peut arriver avant le n°2. Avec les numéros, on reconstruit le message."
+  },
+  {
+   "id": "b3_q2",
+   "question": "Dans ce jeu, le paquet n°2 s’est perdu. Selon la règle du jeu, que fait le destinataire ?",
+   "reponse": "il redemande SEULEMENT le paquet n°2",
+   "pourquoi": "Il voit 1, puis 3 : il sait ce qui manque. Redemander un seul paquet va plus vite que tout renvoyer."
+  },
+  {
+   "id": "b3_q3",
+   "question": "Pourquoi découper en paquets plutôt qu'envoyer le message d'un seul bloc ?",
+   "reponse": "les paquets se faufilent par plusieurs routes",
+   "pourquoi": "Si une route est encombrée ou coupée, les autres paquets passent ailleurs. Un gros bloc, lui, serait bloqué en entier."
+  },
+  {
+   "id": "b5_q1",
+   "question": "Tu as coupé une liaison du chemin utilisé. Qu'a fait le réseau ?",
+   "reponse": "il a trouvé automatiquement un autre chemin",
+   "pourquoi": "Personne n'est intervenu. Chaque routeur connaît plusieurs directions : si l'une ne répond plus, il en prend une autre."
+  },
+  {
+   "id": "b5_q2",
+   "question": "Quand TOUTES les routes vers R5 sont coupées, que constate-t-on ?",
+   "reponse": "l'alerte ne peut plus être livrée",
+   "pourquoi": "Trouver un détour demande qu'il en existe un. Si toutes les routes sont coupées, il n'y en a plus aucun."
+  },
+  {
+   "id": "b6_6",
+   "question": "Un séisme endommage un câble dans le Pacifique pendant l'envoi. Que se passe-t-il le plus probablement ?",
+   "reponse": "les routeurs re-routent le trafic par d'autres câbles, éventuellement plus lentement",
+   "pourquoi": "C'est la même chose que ta coupure dans le simulateur, à l'échelle de la planète. Le détour est plus long, donc le message met un peu plus de temps."
+  }
+ ]
+}

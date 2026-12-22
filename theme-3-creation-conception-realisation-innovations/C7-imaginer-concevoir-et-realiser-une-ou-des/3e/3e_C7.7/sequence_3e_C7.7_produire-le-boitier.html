@@ -3378,6 +3378,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 
@@ -3602,7 +3645,13 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
 </fieldset>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Et une question. Le logiciel de découpe en couches avait affiché trois avertissements avant de lancer l'impression. Pourquoi la machine a-t-elle quand même imprimé&nbsp;?</p><p>✅ <b>parce qu'un avertissement signale un risque sans l'interdire&nbsp;: à nous de le lire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le logiciel dit «&nbsp;attention&nbsp;», il ne dit pas «&nbsp;interdit&nbsp;». La machine, elle, suit le fichier. Entre les deux, il faut quelqu'un qui lise.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>L'impression 3D</b> — un bourrelet à la base, et des stries sur toutes les faces inclinées</p>
       <p><b>La découpe laser</b> — un trait de coupe de 0,2 mm : toute ouverture sort plus large</p>
@@ -3774,7 +3823,15 @@ demandé</b>, avec les moyens qu'elle a. Le dessin, lui, avait été fait sans e
     <p style="font-size:.9em;color:var(--warn)">🔒 Lance d'abord l'atelier sur le dessin d'origine : le résultat de cette activité est justement ce que l'atelier affiche.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Deux cotes ne bloquent rien&nbsp;: la paroi de 2,9 mm et les angles internes vifs. Que faut-il en faire&nbsp;?</p><p>✅ <b>rien&nbsp;: elles passent déjà, et les modifier ne ferait qu'ajouter du risque</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On corrige ce qui bloque, et rien d'autre. Toucher à une cote juste peut casser ce qu'elle garantissait.</p></li>
+<li><p>2. D'où vient la paroi de 2,9 mm, et pourquoi ne la touche-t-on pas&nbsp;?</p><p>✅ <b>d'un calcul de 3e_C7.3&nbsp;: elle tient le vent, et l'impression la sait faire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'épaisseur n'a pas été choisie au goût&nbsp;: le calcul dit que c'est assez pour résister au vent. Et la machine sait la faire.</p></li>
+<li><p>3. À quoi sert de savoir tout cela avant d'imprimer&nbsp;?</p><p>✅ <b>à ne pas perdre vingt heures de machine pour découvrir ce qu'un tableau disait</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Lire un tableau prend dix minutes. L'impression ratée a pris vingt heures et près d'un demi-kilo de plastique.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <p><b>La casquette anti-pluie inclinée à 70° de la verticale</b> — au-delà de 45° (mesurés eux aussi depuis la verticale) la buse a besoin d'un support, et le support laisse une surface rugueuse</p>
       <p><b>La rainure de joint de 0,3 mm de profondeur</b> — une couche fait 0,2 mm : un détail de 0,3 mm, c'est une couche et demie</p>
@@ -3881,7 +3938,15 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
     <p style="font-size:.9em;color:var(--warn)">🔒 Amène d'abord l'atelier à retenir UN moyen, en corrigeant les cotes qui bloquent : c'est l'expérience que cette activité demande de relever.</p>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. La casquette passe de 70° à 45°. Écarte-t-elle encore l'eau du joint&nbsp;?</p><p>✅ <b>oui&nbsp;: c'est la pente qui écarte l'eau, et 45° est déjà une forte pente</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'eau glisse vers le bas dès que la pente est nette. À 45°, elle coule encore loin du joint.</p></li>
+<li><p>2. Qu'est-ce que ces trois corrections ont changé au cahier des charges&nbsp;?</p><p>✅ <b>rien&nbsp;: même matière, même encombrement, même étanchéité, même masse admise</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On a changé la façon de dessiner, pas ce que l'objet doit réussir. Relis les exigences une à une&nbsp;: elles sont toujours tenues.</p></li>
+<li><p>3. En quoi ce geste diffère-t-il de celui de 3e_C7.3, où l'on avait dû relâcher une exigence&nbsp;?</p><p>✅ <b>là on changeait ce que l'objet doit faire&nbsp;; ici on change comment on le dessine</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Relâcher une exigence, c'est promettre moins. Corriger un dessin, c'est tenir la même promesse autrement.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <table class="refs" tabindex="0">
       <tr><th>La cote corrigée — et rien d'autre que la cote</th><th>Ta valeur</th></tr>
@@ -4125,7 +4190,13 @@ millimètre</span></td></tr></tbody></table></div></div><p><button type="button"
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« Fichier joint : boîtier station, <abbr class="sigle" title="polyéthylène téréphtalate glycolisé : un plastique d&#x27;impression 3D, plus résistant à l&#x27;eau et à la chaleur que le PLA" tabindex="0">PETG</abbr>. Les trois cotes corrigées : … (de … à …, parce que …), … et …. »</li><li>« Ne pas modifier … ni … : elles passent déjà, et les « améliorer » ferait …. »</li><li>« Sur la première pièce sortie, vérifier … avant de lancer les onze autres. »</li></ul></details>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. La simulation de 3e_C8.1 dit que la pièce tient le vent. Que ne dit-elle pas&nbsp;?</p><p>✅ <b>que les couches imprimées se décollent plus facilement que la matière pleine</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La simulation imagine une matière d'un seul bloc. Une pièce imprimée est faite de couches collées, et c'est entre elles qu'elle casse.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>« Le couvercle ne ferme pas »</b> — on l'aurait vu au premier tirage — sans tirage d'essai, il faut dessiner le jeu</p>
       <p><b>« La casquette est velue »</b> — on l'aurait poncée — sans second tirage, il faut l'angle qui évite le support</p>

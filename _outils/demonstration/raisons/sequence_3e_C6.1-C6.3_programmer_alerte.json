@@ -1,0 +1,131 @@
+{
+ "page": "theme-2-structure-fonctionnement-comportement/C6-comprendre-et-modifier-un-programme-associe/3e/3e_C6.1/sequence_3e_C6.1-C6.3_programmer_alerte.html",
+ "questions": [
+  {
+   "id": "d1_1",
+   "question": "vent_kmh : d'où vient sa valeur ?",
+   "reponse": "utilisée — une mesure lue sur un capteur",
+   "pourquoi": "La ligne 6 dit lire_capteur : la valeur vient du dehors. Le programme la reçoit, il ne la fabrique pas."
+  },
+  {
+   "id": "d1_2",
+   "question": "SEUIL_OURAGAN : d'où vient sa valeur ?",
+   "reponse": "utilisée — un paramètre choisi par le concepteur",
+   "pourquoi": "Quelqu'un a tapé 118 à la ligne 4. Cette valeur ne bouge pas pendant que le programme tourne : c'est un réglage."
+  },
+  {
+   "id": "d1_3",
+   "question": "vigilance : d'où vient sa valeur ?",
+   "reponse": "produite — calculée par le programme",
+   "pourquoi": "Au départ, elle n'a pas sa vraie valeur. Ce sont les tests des lignes 12 à 19 qui écrivent « orange » ou « rouge »."
+  },
+  {
+   "id": "d1_4",
+   "question": "sirene_active : d'où vient sa valeur ?",
+   "reponse": "produite — calculée par le programme",
+   "pourquoi": "Le programme la passe à True quand le vent est assez fort. C'est lui qui décide, après avoir comparé."
+  },
+  {
+   "id": "d1_5",
+   "question": "pression_hpa : d'où vient sa valeur ?",
+   "reponse": "utilisée — une mesure lue sur un capteur",
+   "pourquoi": "Comme pour le vent : lire_capteur, à la ligne 7. Elle arrive du baromètre."
+  },
+  {
+   "id": "d1_6",
+   "question": "message : d'où vient sa valeur ?",
+   "reponse": "produite — calculée par le programme",
+   "pourquoi": "Le signe + colle deux textes : « Vigilance » et le niveau. Le résultat n'existait nulle part avant."
+  },
+  {
+   "id": "d1_8",
+   "question": "vigilance est produite par les tests (lignes 9 à 19). Que fait ensuite, avec elle, la ligne message = \"Vigilance \" + vigilance ?",
+   "reponse": "elle la relit pour fabriquer le message",
+   "pourquoi": "À droite du signe =, on lit vigilance : le programme va chercher sa valeur. À gauche, message la reçoit. La même donnée est donc produite, puis utilisée."
+  },
+  {
+   "id": "d3_1",
+   "question": "Après ta modification, que fait la version 1 recalibrée avec un vent de 55 km/h ?",
+   "reponse": "« Vigilance verte » est envoyé, la sirène reste arrêtée",
+   "pourquoi": "On remplace : 55 > 60 ? Faux, donc pas orange. Aucun seuil n'est dépassé : il reste vert, et la sirène ne reçoit pas d'ordre."
+  },
+  {
+   "id": "d3_2",
+   "question": "Quel est l'intérêt d'avoir écrit les seuils dans des CONSTANTES en tête de programme (lignes 2-4) plutôt que « en dur » dans les tests ?",
+   "reponse": "une seule ligne à modifier, aucun risque d'oublier une occurrence",
+   "pourquoi": "Si 60 était écrit à cinq endroits, il faudrait changer les cinq. En oublier un ferait un programme qui se contredit."
+  },
+  {
+   "id": "d5_1",
+   "question": "vent = 55 km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "verte · sirène arrêtée · gyrophare arrêté",
+   "pourquoi": "55 est sous 60. La dernière ligne dit « 60 ou moins » : verte, et rien ne se déclenche."
+  },
+  {
+   "id": "d5_2",
+   "question": "vent = 60 exactement km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "verte · sirène arrêtée · gyrophare arrêté",
+   "pourquoi": "60 > 60 ? Faux : 60 est égal à 60. On tombe dans « 60 ou moins »."
+  },
+  {
+   "id": "d5_3",
+   "question": "vent = 61 km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "orange · gyrophare seul",
+   "pourquoi": "61 > 60 ? Vrai. 61 > 90 ? Faux. On est entre les deux : orange, avec le gyrophare seul."
+  },
+  {
+   "id": "d5_8",
+   "question": "vent = 90 exactement km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "orange · gyrophare seul",
+   "pourquoi": "90 > 90 ? Faux. Et la ligne orange dit « jusqu'à 90 inclus » : 90 est encore orange."
+  },
+  {
+   "id": "d5_4",
+   "question": "vent = 118 exactement km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "rouge · sirène seule",
+   "pourquoi": "118 > 118 ? Faux : ce n'est pas encore violet. 118 > 90 ? Vrai : c'est rouge, avec la sirène seule."
+  },
+  {
+   "id": "d5_5",
+   "question": "vent = 119 km/h : d'après le cahier des charges, quelles sorties attends-tu ?",
+   "reponse": "violette · sirène et gyrophare",
+   "pourquoi": "119 > 118 ? Vrai, dès la première ligne. Le programme s'arrête là : violette, tout se déclenche."
+  },
+  {
+   "id": "d5_6",
+   "question": "Sur le schéma, la copie B obtient « violette » à 118 au lieu de « rouge » (test n°5). Quelle est la cause la plus probable dans son code ?",
+   "reponse": "quelqu'un a écrit >= 118 au lieu de > 118",
+   "pourquoi": "Les deux signes ne diffèrent que pour 118 exactement. 118 > 118 est faux, 118 >= 118 est vrai : voilà pourquoi seule cette valeur se trompe."
+  },
+  {
+   "id": "d5_7",
+   "question": "Pourquoi le plan de tests vise-t-il 49/50/51 et 117/118/119 plutôt que 30, 75, 200 ?",
+   "reponse": "les erreurs se cachent aux frontières : c'est là que > et >= diffèrent",
+   "pourquoi": "À 200, un programme juste et un programme faux donnent la même réponse. À 118, ils se séparent."
+  },
+  {
+   "id": "d6_1",
+   "question": "hauteur_m : est-ce une donnée utilisée ou produite ?",
+   "reponse": "utilisée (entrée)",
+   "pourquoi": "La ligne 2 va la chercher avec lire_capteur. Elle entre dans le programme."
+  },
+  {
+   "id": "d6_2",
+   "question": "drapeau : est-ce une donnée utilisée ou produite ?",
+   "reponse": "produite (sortie)",
+   "pourquoi": "Le programme compare la hauteur, puis choisit la couleur. Le drapeau sort de ce choix."
+  },
+  {
+   "id": "d6_5",
+   "question": "La hauteur se mesure au dixième de mètre (2,9 m ; 3,0 m…). Avec le seuil passé à 3 m, quel TRIO de jeux d'essai est le plus pertinent ?",
+   "reponse": "2,9 · 3,0 · 3,1",
+   "pourquoi": "Une valeur juste avant le seuil, une dessus, une juste après. Si le signe est mauvais, l'une des trois le montrera."
+  },
+  {
+   "id": "d6_6",
+   "question": "La mairie veut maintenant trois drapeaux : vert jusqu'à 2 m inclus, orange au-dessus de 2 m et jusqu'à 3 m inclus, rouge au-dessus de 3 m. Quelle structure faut-il introduire ?",
+   "reponse": "un elif intermédiaire, testé APRÈS le cas le plus fort",
+   "pourquoi": "Le programme s'arrête au premier test vrai. Si on demandait d'abord « plus de 2 m ? », une vague de 4 m serait orange, et jamais rouge."
+  }
+ ]
+}

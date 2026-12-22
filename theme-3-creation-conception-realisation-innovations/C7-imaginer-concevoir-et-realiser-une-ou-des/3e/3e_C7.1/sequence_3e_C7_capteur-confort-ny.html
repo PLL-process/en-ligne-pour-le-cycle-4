@@ -2971,6 +2971,49 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="qcm_3e_C7_capteur-confort-ny.html">🧠 QCM</a><a href="lexique_3e_C7.1.html">📖 Lexique</a></nav>
@@ -3244,7 +3287,13 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </fieldset>
 <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
 <p class="feedback" id="fb0" role="status"></p>
-<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS ton essai)</summary><div>
+<details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS ton essai)</summary>
+<!-- questions-394 « a0q2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q2" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Q2 — Quand tu REDESCENDS sous cette température, que fait la LED&nbsp;?</p><p>✅ <b>s'éteint aussitôt</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> À chaque tour, le programme repose la question «&nbsp;plus de 28&nbsp;?&nbsp;». Dès que la réponse est non, il éteint. Il ne se souvient pas du tour d'avant.</p></li>
+</ul></section>
+<!-- questions-394 « a0q2 » : fin --><div>
 <p>La LED s'allume dès que T dépasse <b>28&nbsp;°C</b> (le seuil de confort retenu) et s'éteint dès qu'on repasse dessous. Ce que tu viens de FAIRE à la main, c'est exactement ce que le programme fera tout seul&nbsp;: <b>comparer une mesure à un seuil</b>.</p></div></details>
 <div class="retenir"><strong>À retenir (COMPRENDRE)&nbsp;:</strong> un <b>seuil</b> est la valeur qui sépare deux comportements (alerte / pas d'alerte). Tu l'as trouvé en manipulant — c'est le «&nbsp;faire pour comprendre&nbsp;».</div>
 </div>
@@ -3357,7 +3406,20 @@ ce qui ne te concerne pas ; tout ce qui est évalué reste demandé à tout le m
 </fieldset>
 <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
 <p class="feedback" id="fb2" role="status"></p>
-<details class="correction"><summary>📖 Correction complète</summary><div>
+<details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « a2p1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2p1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Salle fraîche — Essai «&nbsp;salle fraîche&nbsp;» — ma prédiction</p><p>✅ <b>Alerte OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On remplace&nbsp;: 22 &gt; 28&nbsp;? C'est faux, donc pas d'alerte.</p></li>
+<li><p>Salle fraîche — Essai «&nbsp;salle fraîche&nbsp;» — observé</p><p>✅ <b>LED éteinte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le simulateur applique la même règle que toi. Ta prédiction et l'essai vont ensemble&nbsp;: l'essai est réussi.</p></li>
+<li><p>Seuil exact — Essai 2 — ma prédiction</p><p>✅ <b>Alerte OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 28 &gt; 28&nbsp;? C'est faux&nbsp;: 28 est égal à 28. La règle dit «&nbsp;strictement au-dessus&nbsp;».</p></li>
+<li><p>Seuil exact — Essai 2 — observé</p><p>✅ <b>LED éteinte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est l'essai le plus utile&nbsp;: avec «&nbsp;au moins 28&nbsp;», la LED se serait allumée. Il prouve que le bon signe est écrit.</p></li>
+<li><p>Surchauffe — Essai 3 — ma prédiction</p><p>✅ <b>Alerte ON</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 32 &gt; 28&nbsp;? C'est vrai. L'alerte se déclenche.</p></li>
+<li><p>Surchauffe — Essai 3 — observé</p><p>✅ <b>LED allumée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La LED suit la règle&nbsp;: elle s'allume dès que la température dépasse 28.</p></li>
+<li><p>Retour au frais — Essai 4 — ma prédiction</p><p>✅ <b>Alerte OFF</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 24 &gt; 28&nbsp;? C'est faux. Peu importe qu'il ait fait chaud juste avant&nbsp;: seule la mesure du moment compte.</p></li>
+<li><p>Retour au frais — Essai 4 — observé</p><p>✅ <b>LED éteinte</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'essai prouve que l'alerte s'arrête toute seule. Sans lui, on ne saurait pas si elle reste coincée.</p></li>
+</ul></section>
+<!-- questions-394 « a2p1 » : fin --><div>
 <p>22&nbsp;°C → OFF&nbsp;; <br>28&nbsp;°C → OFF&nbsp;: la règle est «&nbsp;strictement supérieur à 28&nbsp;», donc à 28 exactement, pas d'alerte — c'est le scénario FRONTIÈRE, le plus précieux du banc&nbsp;; <br>32&nbsp;°C → ON&nbsp;; <br>24&nbsp;°C → OFF. <br>Comportement conforme au besoin → décision <b>Validée</b>. <br>Tester = scénarios + attendu + observé, et TOUJOURS un cas frontière.</p></div></details>
 <div class="retenir"><strong>À retenir&nbsp;:</strong> sans résultat attendu écrit AVANT le test, on ne valide rien. Le cas frontière (T = seuil) est le plus important.</div>
 </div>

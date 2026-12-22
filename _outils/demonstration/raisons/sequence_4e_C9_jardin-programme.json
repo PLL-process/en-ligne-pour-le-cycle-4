@@ -1,0 +1,197 @@
+{
+ "page": "theme-3-creation-conception-realisation-innovations/C9-concevoir-ecrire-tester-et-mettre-au-point/4e/4e_C9.1/sequence_4e_C9_jardin-programme.html",
+ "questions": [
+  {
+   "id": "a1_r1",
+   "question": "Pourquoi la pompe ne se branche-t-elle pas directement sur une broche de la carte ?",
+   "reponse": "parce qu'elle demande trop de courant pour une broche",
+   "pourquoi": "Une broche donne un courant minuscule, assez pour un voyant. La pompe en demande des dizaines de fois plus : la broche brûlerait."
+  },
+  {
+   "id": "a1_r2",
+   "question": "Le relais fabrique-t-il l'énergie qui fait tourner la pompe ?",
+   "reponse": "non : il laisse passer celle de l'alimentation 12 V",
+   "pourquoi": "C'est comme un robinet : il ne fabrique pas l'eau, il la laisse passer. L'énergie vient de l'alimentation 12 V."
+  },
+  {
+   "id": "a2_q1",
+   "question": "Le losange contient un ET. Pourquoi n'a-t-on pas dessiné deux losanges à la suite ?",
+   "reponse": "parce que c'est UNE seule décision sur deux conditions",
+   "pourquoi": "On pose une seule question : « la terre est-elle sèche ET l'heure est-elle bonne ? ». Une question, un losange, deux sorties."
+  },
+  {
+   "id": "a2_q2",
+   "question": "Il n'y a aucun bloc FIN. Est-ce un oubli ?",
+   "reponse": "non : le programme boucle et ne doit pas s'arrêter",
+   "pourquoi": "Le jardin a besoin d'eau tous les jours. Le programme revient donc toujours à la mesure."
+  },
+  {
+   "id": "a2_q3",
+   "question": "Combien de parallélogrammes (entrées et sorties) compte cet algorigramme ?",
+   "reponse": "3 : mesurer, allumer, éteindre",
+   "pourquoi": "Mesurer fait entrer une valeur. Allumer et éteindre font sortir un ordre. 1 + 2 = 3."
+  },
+  {
+   "id": "a2_q4",
+   "question": "À H = 25 % et heure = 23 h, quel chemin la mesure suit-elle ?",
+   "reponse": "la sortie NON : l'heure est hors de la plage",
+   "pourquoi": "25 < 40 : vrai. 23 h entre 6 h et 10 h : faux. Avec ET, il faut deux « vrai » : on sort par NON."
+  },
+  {
+   "id": "a2_q5",
+   "question": "Pendant un tour de boucle, par lesquels des blocs 4 (allumer) et 5 (éteindre) le programme passe-t-il ?",
+   "reponse": "par un seul des deux : le 4 sur OUI, le 5 sur NON",
+   "pourquoi": "Une question n'a qu'une réponse à la fois. Le programme suit une flèche, et passe donc par un seul bloc."
+  },
+  {
+   "id": "a3_q1",
+   "question": "Pourquoi écrire SEUIL = 40 en haut, au lieu de mettre 40 directement dans le if ?",
+   "reponse": "pour changer le réglage à un seul endroit",
+   "pourquoi": "Le jour où il faut 45, tu changes une ligne. Si 40 était écrit partout, tu en oublierais un."
+  },
+  {
+   "id": "a3_q2",
+   "question": "La ligne if … correspond à quelle forme de l'algorigramme ?",
+   "reponse": "au losange de décision",
+   "pourquoi": "if veut dire « si ». Ce qui suit est une question, vraie ou fausse : c'est le losange."
+  },
+  {
+   "id": "a3_q3",
+   "question": "Que se passe-t-il si on remplace and par or ?",
+   "reponse": "la pompe s'allume dès qu'UNE condition est vraie",
+   "pourquoi": "or veut dire « ou ». Une terre humide à 8 h suffirait à lancer la pompe : on arroserait pour rien."
+  },
+  {
+   "id": "a3_q4",
+   "question": "Dans le vrai jardin, quelles lignes seront remplacées par du matériel ?",
+   "reponse": "les lignes H = 25, heure = 8 et les print",
+   "pourquoi": "Aujourd'hui, tu tapes la valeur ; dans le jardin, le capteur la donnera. Et print deviendra un ordre au relais. La décision, elle, ne change pas."
+  },
+  {
+   "id": "a4_a1",
+   "question": "Essai 1 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe ON",
+   "pourquoi": "25 < 40 : vrai. 8 h est entre 6 h et 10 h : vrai. Les deux sont vrais, la pompe part."
+  },
+  {
+   "id": "a4_o1",
+   "question": "Essai 1 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe ON",
+   "pourquoi": "L'écran dit la même chose que ta prédiction : l'essai est réussi."
+  },
+  {
+   "id": "a4_a2",
+   "question": "Essai 2 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "55 < 40 : faux. Une seule condition fausse suffit à bloquer."
+  },
+  {
+   "id": "a4_o2",
+   "question": "Essai 2 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "L'essai prouve que le programme n'arrose pas une terre déjà humide."
+  },
+  {
+   "id": "a4_a3",
+   "question": "Essai 3 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "25 < 40 : vrai, mais 23 h est hors de la plage. Le ET bloque."
+  },
+  {
+   "id": "a4_o3",
+   "question": "Essai 3 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "L'essai prouve que l'heure compte vraiment : la terre est la même qu'à l'essai 1."
+  },
+  {
+   "id": "a4_a4",
+   "question": "Essai 4 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe ON",
+   "pourquoi": "39 < 40 : vrai, de justesse. 7 h est dans la plage. La pompe part."
+  },
+  {
+   "id": "a4_o4",
+   "question": "Essai 4 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe ON",
+   "pourquoi": "L'essai montre que le programme arrose jusqu'au bord du seuil."
+  },
+  {
+   "id": "a4_a5",
+   "question": "Essai 5 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "40 < 40 : faux, car 40 est égal à 40. Avec le signe <, le seuil lui-même ne compte pas."
+  },
+  {
+   "id": "a4_o5",
+   "question": "Essai 5 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe OFF",
+   "pourquoi": "Un point de plus qu'à l'essai 4, et tout change : la frontière est exactement à 40."
+  },
+  {
+   "id": "a4_a6",
+   "question": "Essai 6 : quel résultat ATTENDS-tu, avant de lancer ?",
+   "reponse": "pompe OFF, sans aucun message d'alerte",
+   "pourquoi": "250 < 40 : faux, donc la pompe reste arrêtée. Et rien, dans le programme, ne parle des valeurs impossibles."
+  },
+  {
+   "id": "a4_o6",
+   "question": "Essai 6 : qu'affiche l'écran du banc ?",
+   "reponse": "pompe OFF, sans aucune alerte",
+   "pourquoi": "L'écran confirme : aucune alerte. Une humidité de 250 % n'existe pas, et personne n'est prévenu que le capteur est en panne."
+  },
+  {
+   "id": "a4_m1",
+   "question": "Pourquoi l'essai n° 5 (40 pile) est-il indispensable, alors qu'on a déjà l'essai n° 4 (39) ?",
+   "reponse": "parce que lui seul distingue « H < 40 » de « H ≤ 40 »",
+   "pourquoi": "39 est « oui » avec les deux signes. 40 est « non » avec <, et « oui » avec ≤. C'est le seul essai qui voit la différence."
+  },
+  {
+   "id": "a4_m2",
+   "question": "À l'essai n° 6, la pompe reste éteinte : le programme se comporte-t-il bien ?",
+   "reponse": "non : il n'arrose pas, mais il ne signale rien",
+   "pourquoi": "La pompe fait ce qu'il faut, mais le capteur est sûrement cassé. Un bon programme devrait le dire."
+  },
+  {
+   "id": "e7_q1",
+   "question": "À 8 h, avec H = 30 %, POMPE ON est-il l'ordre que le programme devait donner ?",
+   "reponse": "oui : 30 est sous le seuil de 40, et 8 h est dans la plage",
+   "pourquoi": "30 < 40 : vrai. 8 h entre 6 h et 10 h : vrai. L'ordre est donc le bon : la panne est après."
+  },
+  {
+   "id": "e7_q5",
+   "question": "Jardin D : quel maillon ne fait plus son travail ?",
+   "reponse": "aucun des quatre : c'est le circuit d'eau",
+   "pourquoi": "On suit la chaîne : la mesure est bonne, l'ordre est bon, le courant arrive. Si l'eau ne coule pas, c'est le tuyau ou la cuve."
+  },
+  {
+   "id": "a5_q1",
+   "question": "En 70 secondes, combien de fois la pompe a-t-elle changé d'état ?",
+   "reponse": "6 fois, pour 2 points d'humidité",
+   "pourquoi": "On compte les moments où la ligne passe de ON à OFF, ou l'inverse. Il y en a six, alors que la terre n'a presque pas changé."
+  },
+  {
+   "id": "a5_q2",
+   "question": "Le programme respecte-t-il la règle qu'on lui a donnée ?",
+   "reponse": "oui : c'est la règle elle-même qui est mal choisie",
+   "pourquoi": "Prends chaque ligne : 39, ON ; 41, OFF. La règle est suivie à la lettre. C'est la règle qui ne va pas."
+  },
+  {
+   "id": "a5_q3",
+   "question": "D'où vient le tremblement de la mesure entre 39 et 41 ?",
+   "reponse": "d'un capteur réel : aucune mesure n'est stable",
+   "pourquoi": "Mesure deux fois la même terre : tu n'auras pas exactement le même nombre. Tout capteur hésite un peu."
+  },
+  {
+   "id": "a5_q5",
+   "question": "Que faut-il au programme pour « garder l'état précédent » ?",
+   "reponse": "une mémoire : une variable qui retient l'état",
+   "pourquoi": "Entre les deux seuils, la mesure ne suffit pas. Il faut savoir si la pompe tournait déjà : une variable le retient."
+  },
+  {
+   "id": "a6_q1",
+   "question": "Par rapport au programme de la pompe, qu'est-ce qui change ?",
+   "reponse": "la grandeur mesurée, les seuils et l'action",
+   "pourquoi": "Même squelette, autres morceaux : la lumière au lieu de l'humidité, la lampe au lieu de la pompe, et d'autres nombres."
+  }
+ ]
+}

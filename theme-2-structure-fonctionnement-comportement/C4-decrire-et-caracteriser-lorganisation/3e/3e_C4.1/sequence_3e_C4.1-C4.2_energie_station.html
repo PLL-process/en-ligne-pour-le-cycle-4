@@ -3163,6 +3163,49 @@ body.ms .cac-reserve{--cac-bas:84px}
 })();
 </script>
 <!-- verification-numerique : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -3652,6 +3695,15 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
+<!-- questions-394 « b1_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b1_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Le bloc au bout de la flèche double&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>la batterie 12 V (volts)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La flèche a deux pointes&nbsp;: l'énergie entre le jour et ressort la nuit. Un seul composant fait les deux, la batterie.</p></li>
+<li><p>Le dernier bloc, qui fournit la station en 5 V (volts)&nbsp;: quel composant places-tu&nbsp;?</p><p>✅ <b>le convertisseur 12 V (volts) → 5 V</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La batterie donne 12 V, la station en veut 5. Il faut donc un bloc qui abaisse la tension juste avant elle.</p></li>
+<li><p>Sous quelle forme l'énergie entre-t-elle dans le panneau&nbsp;?</p><p>✅ <b>énergie lumineuse</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le panneau reçoit la lumière du soleil. Couvre-le&nbsp;: il ne donne plus rien, même s'il fait chaud.</p></li>
+<li><p>Sous quelle forme la batterie garde-t-elle l'énergie&nbsp;?</p><p>✅ <b>énergie chimique</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Dans une batterie, des produits réagissent entre eux. Ils se transforment pendant la charge, et reviennent en arrière quand on s'en sert.</p></li>
+</ul></section>
+<!-- questions-394 « b1_2 » : fin -->
       <figure class="figure"><img src="Images/chaine_energie_a_elaborer_corrige.svg" alt="La chaîne d'énergie de l'alimentation de la station, complète : composants, fonctions et énergies." loading="lazy" style="width:100%"><figcaption>Le schéma-bloc complet : chaque composant à sa place, la fonction de chaque bloc, l'énergie sur chaque flèche.</figcaption></figure>
       <p><b>a) Les composants</b>, dans l'ordre de la chaîne : <br>
       1 · au début, où entre l'énergie : le <b>panneau solaire</b> ; <br>
@@ -3930,6 +3982,12 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="2" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb2" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « d2_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-d2_3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quelle batterie retiens-tu&nbsp;?</p><p>✅ <b>40 Ah (ampères-heures) — la capacité minimale + une marge de sécurité</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Il faut 72 h. Avec 20 Ah&nbsp;: 20 × 12 ÷ 6 = 40 h, c'est trop court. Avec 40 Ah&nbsp;: 80 h. Les 8 h de plus couvrent une batterie qui vieillit.</p></li>
+</ul></section>
+<!-- questions-394 « d2_3 » : fin -->
       <p>Énergie : <b>432 Wh</b>. <br>Capacité minimale : <b>36 Ah</b>. <br>Choix : <b>40 Ah</b> — le minimum PLUS une marge
       (vieillissement de la batterie, cyclone qui s'éternise), sans tomber dans le surdimensionnement (coût, poids,
       impact environnemental d'une 100 Ah inutile). <br>Au simulateur : 20 Ah → 20 × 12 ÷ 6 = 40 h ❌ ; 40 Ah → 80 h ✅.</p>
@@ -4115,6 +4173,15 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « c3_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-c3_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>💨 Vent cyclonique (230 km/h)&nbsp;: quelle exigence impose-t-il&nbsp;?</p><p>✅ <b>des fixations renforcées et un mât très résistant</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 230 km/h, c'est plus vite qu'une voiture sur l'autoroute. Le vent pousse sur le mât&nbsp;: il faut qu'il ne plie pas, et que ses attaches tiennent.</p></li>
+<li><p>🧂 Embruns salins&nbsp;: quelle exigence imposent-ils&nbsp;?</p><p>✅ <b>des métaux protégés contre la corrosion</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'eau de mer contient du sel, et le sel accélère la rouille. Une couche de protection, comme le zinc, sépare le métal de l'air salé.</p></li>
+<li><p>☀ UV intenses&nbsp;: quelle exigence imposent-ils&nbsp;?</p><p>✅ <b>des plastiques traités anti-UV</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les UV cassent peu à peu les plastiques&nbsp;: ils blanchissent, puis se fendent. Le traitement les bloque, comme une crème solaire.</p></li>
+<li><p>🌱 Contrainte environnementale&nbsp;: quelle exigence impose-t-elle&nbsp;?</p><p>✅ <b>des matériaux recyclables et des pièces réparables</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une pièce qu'on change évite de jeter toute la station. Et un matériau recyclable resservira.</p></li>
+</ul></section>
+<!-- questions-394 « c3_1 » : fin -->
       <figure class="figure"><object data="Images/contraintes_site_cyclonique.svg" type="image/svg+xml" aria-label="Le site et ce qu'il impose : vent, fixations renforcées ; embruns, métaux protégés ; UV, traitement anti-UV ; chaleur et humidité, coffret étanche mais ventilé ; environnement, pièces recyclables et réparables" style="width:100%"></object><figcaption>Chaque contrainte, et ce qu'elle impose : compare avec tes réponses.</figcaption></figure>
       <p>Le vent : des fixations renforcées et un mât résistant. <br>
       Les embruns : des métaux protégés. <br>
@@ -4153,6 +4220,12 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="6" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb6" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « b6_3 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-b6_3" aria-label="La réponse, et pourquoi"><p class="demo-titre">🔎 La réponse, et pourquoi</p>
+<ul class="dm-q">
+<li><p>c) Quel fusible choisir pour protéger la ligne (courant normal&nbsp;: celui du a)&nbsp;?</p><p>✅ <b>1 A&nbsp;: au-dessus du courant normal, il fond seulement en cas d'anomalie</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En temps normal, il passe environ la moitié d'un ampère&nbsp;: le fusible de 1 A ne bouge pas. Si le courant monte trop, il fond et coupe avant que les fils chauffent.</p></li>
+</ul></section>
+<!-- questions-394 « b6_3 » : fin -->
       <p>I = P ÷ U = 6 ÷ 12 = <b>0,5 A</b>. <br>Chute dans le câble : U = R × I = 0,4 × 0,5 = <b>0,2 V</b> — la loi d'Ohm
       n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> — au-dessus du courant normal (0,5 A) pour ne pas fondre sans raison, assez bas pour couper
       net un court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>
@@ -4288,6 +4361,14 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="4" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « m4_2 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-m4_2" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>🧰 Coffret&nbsp;: quel matériau choisis-tu&nbsp;?</p><p>✅ <b>polycarbonate traité anti-UV</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le coffret vit au soleil et sous la pluie. Le polycarbonate résiste aux chocs, ne rouille pas et n'est pas conducteur&nbsp;; le traitement le protège des UV.</p></li>
+<li><p>🧰 Coffret&nbsp;: quel procédé choisis-tu&nbsp;?</p><p>✅ <b>moulage par injection</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On fabrique un moule une fois, puis chaque coffret sort en moins d'une minute. Plus la série est grande, plus c'est rapide et bon marché.</p></li>
+<li><p>🌀 Carénage de l'anémomètre (pièce unique)&nbsp;: quel matériau choisis-tu&nbsp;?</p><p>✅ <b>ABS + vernis anti-UV</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'ABS est léger et se met facilement en forme, ce qui convient à une pièce unique. Le vernis ajoute ce qui lui manque&nbsp;: la tenue au soleil.</p></li>
+</ul></section>
+<!-- questions-394 « m4_2 » : fin -->
       <figure class="figure"><object data="Images/materiaux_procedes_abaque.svg" type="image/svg+xml" aria-label="Le choix retenu pour chaque pièce de la station : matériau, procédé et contraintes croisées" style="width:100%"></object><figcaption>Pour chaque pièce : le matériau retenu, le procédé, et le POURQUOI.</figcaption></figure>
       <p>Mât : <b>acier galvanisé à chaud</b>, <b>laminage + soudure</b>. <br>Coffret : <b>polycarbonate anti-UV</b>,
       <b>injection</b> (forme complexe + série). <br>Support : <b>aluminium</b>, <b>extrusion</b> (profilé). <br>Carénage :
@@ -4350,6 +4431,15 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="5" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb5" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+<!-- questions-394 « r5_1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-r5_1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>Quel bloc est INDISPENSABLE entre le panneau et la lampe (la nuit, pas de soleil&nbsp;!)&nbsp;?</p><p>✅ <b>une batterie (avec son régulateur)</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La lampe sert la nuit, le panneau travaille le jour. Il faut garder l'énergie entre les deux&nbsp;: c'est le rôle de la batterie.</p></li>
+<li><p>Le poteau de la borne, en bord de mer&nbsp;: en quel matériau le fais-tu&nbsp;?</p><p>✅ <b>acier galvanisé à chaud</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'acier est solide, mais il rouille près de la mer. Trempé dans du zinc fondu, il est protégé partout, même dans les coins.</p></li>
+<li><p>Le capot plastique, à produire en 200 exemplaires&nbsp;: par quel procédé&nbsp;?</p><p>✅ <b>moulage par injection</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 200 pièces identiques&nbsp;: un seul moule les fait toutes. L'imprimante 3D serait trop lente, et l'usinage gaspillerait la matière.</p></li>
+<li><p>Quel est l'argument environnemental du dossier&nbsp;?</p><p>✅ <b>énergie solaire renouvelable + matériaux recyclables + pièces remplaçables</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les trois points parlent de la planète&nbsp;: une énergie qui revient chaque jour, moins de matière neuve, et un objet qu'on garde longtemps.</p></li>
+</ul></section>
+<!-- questions-394 « r5_1 » : fin -->
       <p>Le stockage : la batterie et son régulateur. <br>
       L'énergie stockée : chimique. <br>
       Le mât : l'acier galvanisé. <br>

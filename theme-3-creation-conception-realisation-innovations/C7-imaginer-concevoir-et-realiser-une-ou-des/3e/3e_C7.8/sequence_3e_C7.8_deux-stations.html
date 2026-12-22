@@ -2462,7 +2462,50 @@ body.ms details.epingle{display:none!important}
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", majLent); else majLent();
 })();
 </script>
-<!-- voix-consignes : fin --></head>
+<!-- voix-consignes : fin --><style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.demo ul.dm-q{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dm-q>li{margin:0;padding:0 0 12px;border-bottom:1px solid var(--dm-b)}
+.dm-q>li:last-child{border-bottom:0;padding-bottom:0}
+.dm-q p{margin:0 0 4px}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
+</head>
 <body>
 
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="lexique_3e_C7.8.html">📖 Lexique</a></nav>
@@ -2825,7 +2868,15 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Coche d'abord quelques champs dans le banc et regarde ce que la station d'en face peut en faire — l'essai d'abord.</p>
     <button class="btn check" data-check="0" type="button">✅ Vérifier l'activité 0</button>
     <div class="feedback" id="fb0"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a0q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a0q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Le Robert envoie {"v":124,"u":"km/h"}. Que peut faire Sainte-Anne&nbsp;?</p><p>✅ <b>lire une vitesse, sans savoir qui l'a mesurée ni quand</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On lit 124 et km/h&nbsp;: c'est tout. Ni nom, ni heure. Cette vitesse peut dater d'hier, et venir de n'importe où.</p></li>
+<li><p>2. Quel champ permet à Sainte-Anne de repérer un message perdu&nbsp;?</p><p>✅ <b>le numéro d'ordre du message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si tu reçois 41, 42, puis 44, tu vois tout de suite qu'il manque le 43.</p></li>
+<li><p>3. Coupe le lien, puis envoie. Sans comportement choisi, que dit le banc&nbsp;?</p><p>✅ <b>que l'objet ne sait pas quoi faire</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une machine n'a pas de bon sens. Si personne n'a écrit quoi faire quand le lien est coupé, elle ne fait rien d'utile.</p></li>
+</ul></section>
+<!-- questions-394 « a0q1 » : fin --><div>
 
       <p><b>1 — une vitesse, et rien de plus.</b><br>Sans identifiant, Sainte-Anne ne sait pas si
       le message vient du Robert ou d'une troisième station installée l'an prochain. <br>Sans heure,
@@ -2905,7 +2956,17 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Compose d'abord, dans le banc, un message qui coche les six champs utiles et aucun des deux champs de trop.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a1q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a1q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Pourquoi envoyer le niveau d'alerte calculé (niv) et pas seulement la vitesse mesurée&nbsp;?</p><p>✅ <b>sinon chaque station doit refaire les seuils de l'autre, et un réglage différent passe inaperçu</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Si Sainte-Anne met «&nbsp;danger&nbsp;» à 100 et Le Robert à 120, elles ne diront pas pareil pour 110. Avec le niveau dans le message, le désaccord se voit.</p></li>
+<li><p>2. Alors pourquoi envoyer aussi la vitesse&nbsp;?</p><p>✅ <b>pour pouvoir vérifier que le niveau annoncé correspond à la mesure</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le niveau est une conclusion, la vitesse est la preuve. Avec les deux, l'autre station peut refaire le raisonnement.</p></li>
+<li><p>3. À quoi sert le numéro d'ordre (seq)&nbsp;?</p><p>✅ <b>à repérer un message perdu ou reçu deux fois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Les numéros se suivent. Un trou&nbsp;: un message perdu. Deux fois le même&nbsp;: un message en double.</p></li>
+<li><p>4. Les 2 000 dernières mesures jointes à chaque message&nbsp;?</p><p>✅ <b>inutile et coûteux&nbsp;: l'autre décide sur la mesure du moment</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'autre station doit décider maintenant. Les mesures d'hier ne l'aident pas, et elles ralentissent l'envoi.</p></li>
+<li><p>5. Et la clé du réseau, «&nbsp;pour que l'autre puisse se connecter&nbsp;»&nbsp;?</p><p>✅ <b>jamais&nbsp;: un secret ne circule pas dans un message</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un message peut être lu en chemin. Mettre la clé dedans, c'est coller la clé sur la porte.</p></li>
+</ul></section>
+<!-- questions-394 « a1q1 » : fin --><div>
 
       <p>Le message attendu tient en six champs :</p>
       <div class="codebox">{"id":"robert","v":124,"u":"km/h","t":"14:07","niv":2,"seq":417}</div>
@@ -3016,7 +3077,15 @@ body.ms details.epingle{display:none!important}
 <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary><p>Le niveau attendu est <b>le même</b> : ces phrases donnent le départ, pas la réponse.</p><ul><li>« La sirène part si les deux stations annoncent …, à condition que leurs messages datent de moins de … minutes, et alors …. »</li><li>« L'accord porte sur … (le niveau / la vitesse / …) ; la fraîcheur exigée est … ; quand la règle est vérifiée, la station … »</li></ul></details>
     <button class="btn check" data-check="2" type="button">✅ Vérifier l'activité 2</button>
     <div class="feedback" id="fb2"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a2q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a2q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. Le Robert annonce niv:2, Sainte-Anne niv:2. Elles sont d'accord. Mais le message du Robert date de trois heures. Que faut-il en faire&nbsp;?</p><p>✅ <b>l'ignorer&nbsp;: un accord sur une information périmée n'est pas un accord</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> En trois heures, un grain est passé, ou arrivé. Le message dit ce qui était vrai, pas ce qui l'est.</p></li>
+<li><p>2. Le Robert annonce niv:2 et Sainte-Anne niv:1, toutes deux à l'instant. Le vent est-il dangereux&nbsp;?</p><p>✅ <b>peut-être&nbsp;: trente kilomètres séparent les deux, le vent n'y est pas le même</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le vent peut souffler fort à un endroit et moins à trente kilomètres. Les deux stations peuvent donc avoir raison.</p></li>
+<li><p>3. Quelle règle d'accord retiens-tu&nbsp;?</p><p>✅ <b>alerte si les deux annoncent au moins le niveau 2, sur des messages de moins de 15 minutes</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Deux mesures évitent la fausse alerte d'un capteur en panne. Les 15 minutes garantissent qu'on parle bien du même moment.</p></li>
+</ul></section>
+<!-- questions-394 « a2q1 » : fin --><div>
 
       <p><b>1 — un accord périmé n'est pas un accord.</b> C'est pour cela que le champ
       <code>t</code> existe, et c'est pour cela qu'une règle d'accord contient toujours un
@@ -3090,7 +3159,16 @@ body.ms details.epingle{display:none!important}
     <p style="font-size:.9em;color:var(--warn)">🔒 Coupe le lien au banc et essaie les trois comportements avant de répondre — c'est l'essai qui tranche, pas l'intuition.</p>
     <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
     <div class="feedback" id="fb3"></div>
-    <details class="correction"><summary>📖 Correction</summary><div>
+    <details class="correction"><summary>📖 Correction</summary>
+<!-- questions-394 « a3q1 » : début (questions.py, donnée raisons/) -->
+<section class="demo dm-questions" id="reponses-a3q1" aria-label="Les réponses, une par une, et pourquoi"><p class="demo-titre">🔎 Les réponses, une par une, et pourquoi</p>
+<ul class="dm-q">
+<li><p>1. «&nbsp;Ne déclenche jamais sans l'accord de l'autre&nbsp;» — que se passe-t-il si Sainte-Anne est détruite par le grain qui arrive sur Le Robert&nbsp;?</p><p>✅ <b>aucune alerte, alors que le danger est mesuré&nbsp;: c'est le pire des trois</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La station détruite ne répondra jamais. L'autre attend un accord impossible, et les habitants ne sont pas prévenus.</p></li>
+<li><p>2. «&nbsp;Déclenche seule, sans rien signaler&nbsp;» — quel défaut cela réintroduit-il&nbsp;?</p><p>✅ <b>les fausses alertes reviennent, et personne ne sait que l'alerte n'était pas corroborée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'alerte part, mais rien ne dit qu'une seule station l'a vue. Les gens lui font confiance comme si les deux étaient d'accord.</p></li>
+<li><p>3. Quel comportement retiens-tu&nbsp;?</p><p>✅ <b>déclencher seule, et signaler que l'alerte n'est pas corroborée</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On prévient, car le danger est mesuré. Et on dit ce qu'on ne sait pas&nbsp;: chacun peut juger.</p></li>
+<li><p>4. À partir de combien de temps sans nouvelles considère-t-on l'autre muette&nbsp;? La station envoie un message toutes les 5 minutes.</p><p>✅ <b>après 15 minutes, soit trois messages manqués</b></p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un message perdu, cela arrive. Trois de suite, c'est 3 × 5 = 15 minutes de silence&nbsp;: ce n'est plus un hasard.</p></li>
+</ul></section>
+<!-- questions-394 « a3q1 » : fin --><div>
 
       <p><b>1 — c'est le pire des trois, et de loin.</b> La règle qui devait supprimer les
       fausses alertes supprime aussi les vraies. Un système de sécurité dont une panne éteint
