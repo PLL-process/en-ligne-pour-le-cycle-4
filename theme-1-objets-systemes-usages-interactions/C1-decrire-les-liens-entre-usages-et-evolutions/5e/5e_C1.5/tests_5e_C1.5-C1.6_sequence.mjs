@@ -69,7 +69,7 @@ const pose = async o => {
 ok('le banc part vide', JSON.stringify(await cpt()) === '[0,0]', JSON.stringify(await cpt()));
 
 // ── on charge la publication du club, et on lit ce qu'elle révèle ────────
-await p.click('#charger'); await p.waitForTimeout(150);
+await p.click('#charger'); await p.click('#regarder'); await p.waitForTimeout(150);
 ok('la publication du club compte ' + E.charge[0] + ' indices',
    (await cpt())[0] === E.charge[0], JSON.stringify(await cpt()));
 ok('elle enfreint ' + E.charge[1] + ' règle(s)', (await cpt())[1] === E.charge[1],
@@ -83,7 +83,7 @@ ok('publier est refusé, et le banc dit pourquoi', (await dern()).includes(E.ref
 
 // ── chaque geste change UN compteur, et le banc le montre ────────────────
 for (const c of E.etapes) {
-  await pose(c.pose); await p.waitForTimeout(120);
+  await pose(c.pose); await p.click('#regarder'); await p.waitForTimeout(120);
   const v = await cpt();
   ok('« ' + c.titre + ' » → ' + c.attendu.join(' indice(s) / ') + ' règle(s)',
      JSON.stringify(v) === JSON.stringify(c.attendu), JSON.stringify(v));
