@@ -2806,6 +2806,8 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
       <h4>Le tableau de recette</h4>
+      <p class="saved-note" id="preuveRecetteV3">Essais observés : 0/13.</p>
+      <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle.</p>
       <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
       <table class="recette" aria-label="Tableau de recette à remplir">
         <tr><th>N°</th><th>Essai</th><th>Résultat attendu</th><th>Observé ?</th></tr>
@@ -3256,23 +3258,35 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
 
 /* ══════ Le banc d'essai de la station ══════
    Fidèle au programme de référence : boucle exécutée toutes les 200 ms,
-   seuils 63 / 118 / 178 (Saffir-Simpson), quatre niveaux, un seul voyant à la
+   seuils 63 / 118 / 178 de la maquette, quatre niveaux, un seul voyant à la
    fois, pulsation à partir du jaune, acquittement mémorisé, ré-armement au
    changement de niveau. */
 const SIM = {
   vent: 42, niveau: 0, niveauPrecedent: -1, acquittee: false,
   mouvements: 0, dernierVent: 42, niveauxVus: {}, chronoArme: false, chronoT0: 0
 };
-function simSetVent(v){
+const PAR_ESSAI_RECETTE = {40:[1,0],90:[2,1],150:[3,2],200:[4,3],62:[5,0],63:[6,1],117:[7,1],118:[8,2],177:[9,2],178:[10,3]};
+function majRecetteV3(){
+  const cible = $("preuveRecetteV3"); if(!cible) return;
+  const cas = (window.__exp||{}).recetteV3 || {};
+  const reste = Array.from({length:13},(_,i)=>i+1).filter(i=>typeof cas[i]!=="boolean");
+  cible.textContent = "Essais observés : "+(13-reste.length)+"/13."+(reste.length?" À jouer : "+reste.join(", ")+".":" Compare les observations au résultat attendu avant de signer le PV.");
+}
+function noterRecetteV3(n, conforme){
+  if(!$("preuveRecetteV3")) return;
+  const t = window.__exp.recetteV3 || (window.__exp.recetteV3 = {});
+  if(t[n]!==conforme){ t[n]=conforme; majRecetteV3(); save(false); }
+}
+function simSetVent(v, mesureEleve){
   if(!$("simVent")) return;   /* page sans banc d'essai */
   v = Math.max(0, Math.min(250, Math.round(v)));
   if(v !== SIM.vent){ SIM.mouvements++; }
-  SIM.vent = v;
+  SIM.vent = v; SIM.mesureEleve = !!mesureEleve;
   $("simVent").value = v; $("simVentNum").value = v;
   $("simBrut").textContent = Math.round(v/250*1023);
 }
-if($("simVent")) $("simVent").addEventListener("input", e=>simSetVent(parseInt(e.target.value,10)||0));
-if($("simVentNum")) $("simVentNum").addEventListener("input", e=>{ const v=parseInt(e.target.value,10); if(!isNaN(v)) simSetVent(v); });
+if($("simVent")) $("simVent").addEventListener("input", e=>simSetVent(parseInt(e.target.value,10)||0,true));
+if($("simVentNum")) $("simVentNum").addEventListener("input", e=>{ const v=parseInt(e.target.value,10); if(!isNaN(v)) simSetVent(v,true); });
 if($("btnAcquit")) $("btnAcquit").addEventListener("click", ()=>{
   if(SIM.niveau===3 && !SIM.acquittee){ window.__exp.acquitEnCours = true; }
   SIM.acquittee = true;
@@ -3304,23 +3318,30 @@ function simTick(){
   const buz = $("simBuz");
   buz.className = "buzzer-sim" + (sonne ? " on" : "");
   buz.textContent = sonne ? "🔊 buzzer : ALARME !" : "🔇 buzzer muet";
+  if(SIM.mesureEleve){
+    SIM.mesureEleve = false;
+    const t=PAR_ESSAI_RECETTE[v];
+    if(t) noterRecetteV3(t[0], SIM.niveau===t[1] && sonne===(t[1]===3));
+  }
   /* 4. tracer les expériences (verrous) */
   const e = window.__exp;
   if(SIM.vent !== SIM.dernierVent){ SIM.dernierVent = SIM.vent; }
   if(SIM.mouvements >= 6) e.lecture = true;
   SIM.niveauxVus[SIM.niveau] = true;
   if(SIM.niveauxVus[0] && SIM.niveauxVus[1] && SIM.niveauxVus[2] && SIM.niveauxVus[3]) e.niveaux = true;
-  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; }
-  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; }
+  if(e.acquitEnCours && SIM.acquittee && SIM.niveau===3){ e.acquit = true; e.acquitEnCours = false; noterRecetteV3(12,!sonne); }
+  if(e.apresAcquit && SIM.niveau===3 && sonne){ e.retrigger = true; e.apresAcquit = false; noterRecetteV3(13,true); }
   [62,63,117,118,177,178].forEach(b=>{ if(v===b) e["borne"+b] = true; });
   /* 5. chrono de performance */
   if(SIM.chronoArme && SIM.niveau===3){
     const dt = (performance.now() - SIM.chronoT0) / 1000;
     SIM.chronoArme = false;
     e.chrono = true;
-    $("chronoNote").textContent = "⏱ Temps de réponse mesuré : " + dt.toFixed(2).replace(".",",") +
-      " s (franchissement de 178 km/h → affichage « OURAGAN MAJEUR ») — exigence de la mairie : moins de 1 s → " +
-      (dt < 1 ? "CONFORME ✔" : "NON CONFORME ✘");
+    const plusVite = dt < 1;
+    noterRecetteV3(11,plusVite);
+    $("chronoNote").textContent = "⏱ Dans ce navigateur : " + dt.toFixed(3).replace(".",",") +
+      " s affichées (arrondi) entre le franchissement simulé et l’affichage. Avant arrondi : " +
+      (plusVite ? "moins de 1 s" : "1 s ou plus") + ". Ce n’est pas une mesure de la station réelle.";
     save(false);
   }
   SIM.niveauPrecedent = SIM.niveau;
@@ -3454,14 +3475,18 @@ const CHECKS = {
     Object.entries(ATTENDUS).forEach(([id,v])=>{ if($(id) && $(id).value===v) ok++; });
     const verdicts = Array.from({length:13}, (_,k)=>"a7_r"+(k+1));
     const remplis = verdicts.filter(id=>$(id).value!=="").length;
-    const pvOk = txt("a7_pv").length>=80 && (txt("a7_pv").includes("recette")||txt("a7_pv").includes("prononc")||txt("a7_pv").includes("ajourn"));
-    const e=window.__exp;
-    const bancOk = bornesOk() && !!e.chrono;
+    const pvOk = txt("a7_pv").length>0;
+    const cas = (window.__exp||{}).recetteV3 || {};
+    const manque = verdicts.filter((_,i)=>typeof cas[i+1]!=="boolean").length;
+    const ecarts = verdicts.map((id,i)=>typeof cas[i+1]==="boolean" && $(id).value && $(id).value!==(cas[i+1]?"conforme":"non conforme") ? i+1 : 0).filter(Boolean);
+    const bancOk = !manque && !ecarts.length;
     let extra="";
     if(remplis<13) extra += ` Remplis les 13 verdicts (${remplis}/13) — PENDANT les essais, pas de mémoire.`;
-    if(!bancOk) extra += " Exécute réellement les essais au banc : les 6 frontières (62, 63, 117, 118, 177, 178) et la mesure ⏱ doivent être cochées ✔.";
-    if(!pvOk) extra += " Rédige le PV avec une conclusion explicite (recette prononcée / ajournée).";
-    return {score:ok,total:6,extra,valide: ok===6 && remplis===13 && bancOk && pvOk};
+    if(manque) extra += " Il manque "+manque+" observation(s) au banc. Consulte le compteur des essais.";
+    if(ecarts.length) extra += " Verdicts à comparer à tes observations : "+ecarts.join(", ")+".";
+    if(!pvOk) extra += " Dépose ton PV : indique tes observations et justifie ta conclusion.";
+    else extra += " Le PV est déposé, pas corrigé automatiquement. Fais relire la conclusion et les preuves.";
+    return {score:ok,total:6,extra,relecture:true,valide: ok===6 && remplis===13 && bancOk && pvOk};
   }
 };
 const ENCOURAGE_OK=["Excellent travail : tout est validé !","Bravo, activité maîtrisée !","Très bien : tu peux passer à la suite en confiance."];
@@ -3474,7 +3499,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const fb=$("fb"+n);
     const ratio=r.score/r.total;
     let msg = `${r.score} / ${r.total} réponses correctes.`;
-    if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
+    if(r.relecture && r.valide){ fb.className="feedback show ok"; msg += " Les essais et leurs verdicts concordent dans le banc simulé."; }
+    else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENCOURAGE_OK[r.score%ENCOURAGE_OK.length] + " Tu peux maintenant comparer avec la correction complète."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENCOURAGE_MI[r.score%ENCOURAGE_MI.length]; }
     else { fb.className="feedback show err"; msg += " " + ENCOURAGE_KO[r.score%ENCOURAGE_KO.length]; }
     if(r.extra) msg += r.extra;
@@ -3577,7 +3603,7 @@ window.__valid = window.__valid || {};
 restore();
 if((window.__exp||{})["mode_essentiel"]) document.body.classList.add("essentiel");
 simSetVent(42); SIM.mouvements = 0;
-majEssentiel(); majParcours(); majProgress(); majHyp(); majVerrous(); simTick();
+majEssentiel(); majParcours(); majProgress(); majHyp(); majVerrous(); simTick(); majRecetteV3();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
