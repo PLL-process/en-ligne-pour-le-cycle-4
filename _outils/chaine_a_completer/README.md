@@ -13,8 +13,9 @@ chaînes, et qu'il y manipule.
   dessin, c'est-à-dire la bonne réponse, couleurs comprises. Rien à écrire dans la page : `"corrige": true` dans
   `data-cac` dessine ce corrigé, et le moteur le pose de lui-même (sauf si la correction porte déjà sa figure).
 - **Le schéma est la question.** Les cases sont à la place des mots : la fonction dans le bloc, le composant dessous,
-  la forme d'énergie sur la flèche, ce que porte la flèche d'ordre. L'élève touche une étiquette, puis sa case ; ou il
-  la fait glisser ; au clavier, Entrée sur l'étiquette mène à la première case vide.
+  la forme d'énergie sur la flèche, ce que porte la flèche d'ordre. L'élève touche la case vide puis choisit une proposition :
+  fondu discret, texte intégré à la forme, réserve repliée. Il peut aussi ouvrir les propositions manuellement et faire
+  le geste inverse, glisser l'étiquette, ou travailler au clavier. Une case remplie se modifie ou se vide explicitement ; une case juste reste verrouillée. Pas de signal de justesse avant Vérifier.
 - **Le schéma se bâtit.** Une étape montre en clair ce que l'élève a trouvé aux étapes d'avant (`acquis`), en
   pointillés ce qui viendra plus tard (`vides`, « tu la construiras en séance 3 »). Au lampadaire de 5e : les
   fonctions du bas, puis les formes d'énergie, puis la chaîne d'information au-dessus de la chaîne d'énergie déjà
