@@ -1,0 +1,182 @@
+# Passation fiabilité — 22/12/2026, 10 h 48 (Martinique)
+Demande Pascal : résoudre trois priorités, tests de fiabilité puis campagne des 3 thèmes avec preuves avant/après.
+Base main 4b9b1420312b1851c445489fcfbfdf2526341b39. **Propositions techniques locales, pas publiées, aucune validation navigateur complète prétendue.** Réserve ISO 5807 de Claude respectée. Merci Claude de signaler si tu touches les 4 bancs ci-dessous ; en cas de possibilité, rejouer les vrais tests Chromium sur ton poste et transmettre résultats ; sinon la Sentinelle reprendra après ta fusion. Ces patches ne concernent que le CdC imprimé et les bancs, jamais les algorigrammes de la page. Réappliquer sur main frais en vérifiant les écarts ; ne pas appliquer automatiquement les chemins de diff.
+
+## Diagnostic, preuve et limites
+- Jardin 4e : CSS du nouveau reserve masque .menu-vu à l'impression. Corriger le seul #pv_4e_e6 ; garder les 22 réponses et masquer la liste de choix. 22 select/options/spans, scripts, liens inchangés ; node --check du banc OK. Test 18 quater à rejouer en mode print réel. Page: theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1/sequence_4e_C4.1-C4.9_jardin_connecte.html, test tests_4e_C4.1-C4.9.mjs du même dossier.
+- DHCP : logiciel Packet Tracer absent du cloud, fichier .pkt intact. Dans le fichier 4e_jardin_TECHNO-C4.pkt de ce dossier, fixer la box à .20 (début), 30 adresses .20–.49 pour exclure adresse fixe .50, renouveler la tablette DHCP, vérifier ping .50 et .10 dans simulation et réouvrir sauvegarde. Pas d'édition binaire opaque. Le texte page avertit déjà du décalage. Ne pas déclarer la réparation effective.
+- Book Train test 9 : test obsolète (vidéo complément + deux observations locales et repli). DOM statique : ancien test faux, nouveau vrai, syntaxe JS OK. Test 39 : hypothèse de course au scrolling, changement proposé d'attente bornée 2,5 s sans changer assertion. Ouverture #s3 observée réellement dans Chrome (Mission et Page complète, sélecteur Séance 3), pas le banc 39. Ne pas prétendre avoir testé offline ou test 39 complet ; vérifier répétitions sur Chromium.
+- Pékin test : la politique #1465 scinde score des quatre choix et dépôt libre non évalué. Ancien test reproduit en faux via CHECKS[3] et vrai handler avec DOM minimal ; 5 scénarios corrects (blanc, inverse, correct, choix insuffisants, reprise). Compilation Python OK, vrai Playwright à faire.
+- Club : banc générique ignorait trois relevés. Patch +20 lignes, pas de moteur ni séquence modifiés ; vrai handler dans VM : avant 0/3 et garde bloqué ; après 7→6→0, 3/3, garde ouvert, CHECKS[1] 5/5, photo gardée, aucun clic sur autre page. Test Playwright entier à faire.
+- Chromium local : wrapper présent, exécutable absent. Browser cloud permet scénarios interactifs, pas cette suite Playwright locale ni Packet Tracer. Tests et limites honnêtes.
+
+## Patches candidats, non fusionnés
+```diff
+--- original/sequence_4e_C4.1-C4.9_jardin_connecte.html	2026-12-22 11:46:57.497582416 -0300
++++ sequence_4e_C4.1-C4.9_jardin_connecte.html	2026-12-22 11:46:57.516868257 -0300
+@@ -3463,7 +3463,13 @@
+      Sur le papier, le kit des ateliers imprime le choix en texte, ou une ligne quand la case est vide ; mais la fiche
+      papier ajoute sous chaque menu la liste de ses options (22 listes, qui débordent des cases). On la retire ici,
+      en attendant que le kit des ateliers la retire lui-même. */
+-  @media print{.atelier-incruste .tableau-menus .pp-choix{display:none!important}}
++  @media print{
++    .atelier-incruste .tableau-menus .pp-choix{display:none!important}
++    /* Les boutons de la reserve remplacent les menus a l'ecran seulement :
++       retrouver le texte du choix (ou le trait vide) dans le CdC imprime. */
++    #pv_4e_e6 .menu-case.re-active > .menu-vu{display:block!important}
++    #pv_4e_e6 .tableau-menus .re-papier{display:none!important}
++  }
+   /* À 390 px, l'exercice incrusté est au fond de quatre cadres (séance, activité, section, exercice) : il ne lui restait
+      que 170 px pour les cartes du tableau. On resserre les marges intérieures des deux derniers cadres. */
+   @media (max-width:480px){
+--- original/tests_4e_C4.1-C4.9.mjs	2026-12-22 11:46:57.498673830 -0300
++++ tests_4e_C4.1-C4.9.mjs	2026-12-22 11:46:57.518634479 -0300
+@@ -468,7 +468,7 @@
+   const papier = await p.evaluate(() => {
+     const vis = e => getComputedStyle(e).display !== 'none' && e.offsetHeight > 0;
+     const t = document.querySelector('#pv_4e_e6 .tableau-menus');
+-    return { listes: [...t.querySelectorAll('.pp-choix')].filter(vis).length,
++    return { listes: [...t.querySelectorAll('.pp-choix, .re-papier')].filter(vis).length,
+              menus: [...t.querySelectorAll('select')].filter(vis).length,
+              textes: [...t.querySelectorAll('.menu-vu')].filter(v => vis(v) && v.textContent.trim()).length };
+   });
+--- quality-book/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1_book-train/tests_4e_C4.1-C4.2-C4.4_book-train.mjs.before	2026-12-22 11:47:10.259899287 -0300
++++ quality-book/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/4e/4e_C4.1_book-train/tests_4e_C4.1-C4.2-C4.4_book-train.mjs	2026-12-22 11:47:10.281187520 -0300
+@@ -114,9 +114,20 @@
+ ok('8 · la vidéo s\'ouvre dans un nouvel onglet, depuis un lien',
+    (await lien.count()) === 1 && (await lien.getAttribute('target')) === '_blank'
+    && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(await lien.getAttribute('href')));
+-ok('9 · l\'activité dit qu\'elle demande Internet, et son repli (n°305)',
+-   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 1
+-   && (await p.locator('#video-book-train .ressource-repli').count()) === 1);
++// 22/12/2026 : la vidéo est devenue un complément ; les deux observations sont désormais au pied de la question.
++const repliVideo = await p.locator('#video-book-train .ressource-repli').innerText();
++const preuvesVideo = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => {
++  const d = f.querySelector('p.doc'); return d && d.textContent.trim();
++}));
++ok('9 · la vidéo est facultative : le repli et les deux observations sont disponibles hors ligne (n°305)',
++   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 0
++   && (await p.locator('#video-book-train .ressource-repli').count()) === 1
++   && /sans elle/.test(repliVideo)
++   && /vidéo YouTube et sa traduction sont des compléments/.test(await p.locator('#video-book-train > p').first().innerText())
++   && preuvesVideo.length === 2
++   && preuvesVideo.every(d => d && /Observation disponible sans vidéo/.test(d) && d.length > 100)
++   && /le suivant ne peut partir/i.test(preuvesVideo[0])
++   && /deux bords restent à la même hauteur/i.test(preuvesVideo[1]), JSON.stringify(preuvesVideo));
+ const groupes = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => ({
+   legende: !!f.querySelector('legend'), bonne: f.dataset.bonne,
+   valeurs: [...f.querySelectorAll('input[type=radio]')].map(i => i.value),
+@@ -423,7 +434,22 @@
+   const pg = await c.newPage(); const e = [];
+   pg.on('pageerror', x => e.push(x.message));
+   await pg.goto(pathToFileURL(PAGE).href + (ancre ? '#' + ancre : ''), { waitUntil: 'load' });
+-  await pg.waitForTimeout(500);
++  // Le défilement natif est fluide (scroll-behavior:smooth) et commence après le délai
++  // de l'ancre ; 500 ms ne garantissent pas sa fin. Attendre la visibilité finale,
++  // sans faire défiler la page soi-même, ni transformer un échec en succès.
++  if (ancre === 's3') {
++    try {
++      await pg.waitForFunction(() => {
++        const panneau = document.querySelector('.panneau.actif');
++        const gare = document.querySelector('[role="tab"][aria-selected="true"]');
++        if (!panneau || panneau.id !== 's3' || !gare || gare.id !== 'tab-s3') return false;
++        const r = gare.getBoundingClientRect();
++        return r.top >= 0 && r.bottom <= innerHeight;
++      }, null, { timeout: 2500 });
++    } catch { /* l'assertion 39 ci-dessous garde la mesure réelle en échec */ }
++  } else {
++    await pg.waitForTimeout(500);
++  }
+   const etat = await pg.evaluate(id => {
+     const actif = document.querySelector('.panneau.actif'), cible = id ? document.getElementById(id) : null;
+     const gare = document.querySelector('[role="tab"][aria-selected="true"]'), r = gare.getBoundingClientRect();
+--- ./theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1/tests_3e_C2.1_pekin.py.before	2026-12-22 11:47:38.012475151 -0300
++++ ./theme-1-objets-systemes-usages-interactions/C2-decrire-les-interactions-entre-un-objet-ou/3e/3e_C2.1/tests_3e_C2.1_pekin.py	2026-12-22 11:47:38.033716733 -0300
+@@ -85,10 +85,10 @@
+          "peu de choses, ne le gêne pas, il a trois secondes.")
+ ALGO_ORDRE_INVERSE = ("DÉBUT\nACTION : la borne encaisse le paiement\n"
+                       "TEST : le paiement a-t-il abouti ? NON : restituer\n"
+-                      "TEST : reste-t-il plus de 8 % de papier ? NON : indisponible, alerter la "
++                      "TEST : reste-t-il au moins 8 % de papier ? NON : indisponible, alerter la "
+                       "maintenance, FIN échec\nACTION : imprimer le titre\nFIN réussite")
+ ALGO = ("DÉBUT — l'usager a choisi son titre\n"
+-        "TEST : reste-t-il plus de 8 % de papier ? NON : afficher indisponible, alerter la "
++        "TEST : reste-t-il au moins 8 % de papier ? NON : afficher indisponible, alerter la "
+         "maintenance, FIN échec\nACTION : la borne encaisse le paiement\n"
+         "TEST : le paiement a-t-il abouti ? NON : restituer\nACTION : imprimer le titre\n"
+         "FIN réussite : l'usager prend son titre")
+@@ -249,18 +249,38 @@
+     t("activité 2 : validée une fois le vocabulaire et les appariements tenus",
+       "12 / 12" in pg.inner_text("#fb2"))
+ 
+-    # activité 3 — l'ordre, et le message qui le distingue
++    # activité 3 — le score des choix et le dépôt, sans jugement automatique du dessin (lot V3 #1465)
+     pg.evaluate("['a3_1','a3_2','a3_3','a3_4'].forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);if(!r)throw new Error('aucune proposition dans '+i);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
++    pg.fill("#a3_algo", "  ")
++    pg.click('[data-check="3"]')
++    pg.wait_for_timeout(120)
++    t("activité 3 : quatre choix justes mais proposition vide, activité non achevée",
++      "4 / 4 réponses à choix justes" in pg.inner_text("#fb3")
++      and "Dépose ta proposition" in pg.inner_text("#fb3")
++      and not pg.evaluate("Boolean(window.__valid[3])"))
+     pg.fill("#a3_algo", ALGO_ORDRE_INVERSE)
+     pg.click('[data-check="3"]')
+     pg.wait_for_timeout(120)
+-    t("activité 3 : quand SEUL l'ordre est faux, le message le dit précisément",
+-      "sauf l'essentiel" in pg.inner_text("#fb3"), pg.inner_text("#fb3")[-60:])
++    t("activité 3 : ordre inverse, dépôt enregistré mais dessin non évalué automatiquement",
++      "4 / 4 réponses à choix justes" in pg.inner_text("#fb3")
++      and "non évaluée automatiquement" in pg.inner_text("#fb3")
++      and pg.evaluate("Boolean(window.__valid[3])"), pg.inner_text("#fb3")[-120:])
++    retour_inverse = pg.inner_text("#fb3")
+     pg.fill("#a3_algo", ALGO)
+     pg.click('[data-check="3"]')
+     pg.wait_for_timeout(120)
+-    t("activité 3 : validée quand le test du papier précède l'encaissement",
+-      "4 / 4" in pg.inner_text("#fb3"))
++    t("activité 3 : ordre correct, même retour honnête sur le dessin libre",
++      retour_inverse == pg.inner_text("#fb3")
++      and pg.evaluate("Boolean(window.__valid[3])"))
++    pg.evaluate("document.querySelectorAll('#a3_1 input, #a3_2 input').forEach(r=>r.checked=false)")
++    pg.click('[data-check="3"]')
++    pg.wait_for_timeout(120)
++    t("activité 3 : proposition déposée, mais deux choix corrects ne suffisent pas",
++      "2 / 4 réponses à choix justes" in pg.inner_text("#fb3")
++      and not pg.evaluate("Boolean(window.__valid[3])"))
++    pg.evaluate("['a3_1','a3_2'].forEach(i=>{const g=document.getElementById(i);const m=[...document.scripts].map(x=>x.textContent).join('\\n').match(new RegExp(i+':\"([^\"]*)\"'));const r=m&&[...g.querySelectorAll('input[type=radio]')].find(x=>x.value===m[1]);r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));})")
++    pg.click('[data-check="3"]')
++    pg.wait_for_timeout(120)
+ 
+     # activité 4 — la défense, et le troisième point
+     pg.click("#tab-s3")
+--- _outils/mode_mission/banc_generique.mjs	2026-12-22 11:46:45.767147768 -0300
++++ _outils/mode_mission/banc_generique.proposed.mjs	2026-12-22 11:47:41.500589871 -0300
+@@ -54,6 +54,26 @@
+     onglets.forEach(t => { t.click(); const P = document.querySelector(ACTIF); o[P.id] = compte(P); });
+     premier.click(); return o; }, [GAB, ACTIF, CHECK]);
+   const avant = await caches();
++  // Le Compte du club exige de vrais relevés avant d'accepter les activités 0 et 1 (#1461).
++  // Le banc joue ses commandes publiques comme l'élève ; il n'écrit jamais dans __exp.
++  // Pas d'effet sur les autres séquences : signature du banc et du tableau de relevés.
++  const club = await p.evaluate(() => {
++    const $ = id => document.getElementById(id);
++    const ids = ['charger','regarder','el_jardin','el_visage','el_nom','el_plaque','el_heure','el_college','el_classe','el_geoloc','rel0','rel1','rel2','nInd'];
++    if (!$('preuves-compte-club') || !ids.every(id => $(id))) return null;
++    const relever = () => { $('regarder').click(); return Number($('nInd').textContent); };
++    $('charger').click();
++    const valeurs = [relever()];
++    $('el_visage').click(); valeurs.push(relever());
++    ['nom','plaque','heure','college','classe','geoloc'].forEach(id => $('el_'+id).click());
++    valeurs.push(relever());
++    // Reporter les mesures lues, non des valeurs injectées depuis le corrigé.
++    valeurs.forEach((v,i) => { const champ = $('rel'+i); champ.value = String(v);
++      champ.dispatchEvent(new Event('input',{bubbles:true})); champ.dispatchEvent(new Event('change',{bubbles:true})); });
++    return {valeurs, photo:$('el_jardin').checked, etat:$('preuves-compte-club').textContent};
++  });
++  if (club && (club.valeurs.join(',') !== '7,6,0' || !club.photo || !/3\/3/.test(club.etat)))
++    refus.push('Le Compte du club : trois relevés non démontrés — '+JSON.stringify(club));
+   await p.click('#btnMission'); await p.waitForTimeout(250);
+   const onglets = await p.evaluate(GAB => GAB.T ? [...document.querySelectorAll(GAB.T)].map(t => t.getAttribute(GAB.de)) : [...document.querySelectorAll(GAB.P)].map(P => P.id), GAB);
+   let nEcrans = 0, nVerifies = 0, nEtq = 0, nEcrits = 0, nPage = 0, nCorOuvertes = 0, verifieDernier = false;
+
+```
