@@ -5360,7 +5360,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 <details class="sc-lab"><summary>SolarLab · le lampadaire tient-il toute la nuit&nbsp;? <span class="sc-duree">facultatif · environ 12 min</span></summary>
 <section id="sc-solar" aria-labelledby="sc-solar-title">
 <h3 id="sc-solar-title">SolarLab · Le lampadaire tient-il toute la nuit&nbsp;?</h3>
-<p>1. Règle la météo sur «&nbsp;Très couvert&nbsp;» et la batterie à minuit sur «&nbsp;vide&nbsp;».<br>2. Prévois : le lampadaire éclaire-t-il toute la nuit&nbsp;?<br>3. Clique sur «&nbsp;Simuler 24&nbsp;h&nbsp;».<br>4. Change <strong>un seul réglage</strong> pour qu’il ne manque plus d’énergie, et recommence.</p>
+<p>1. Règle la météo sur «&nbsp;Très couvert&nbsp;» et la batterie à minuit sur «&nbsp;vide&nbsp;».<br>2. Prévois : le lampadaire éclaire-t-il toute la nuit&nbsp;?<br>3. Clique sur «&nbsp;Simuler 24&nbsp;h&nbsp;».<br>4. Mémorise le premier essai. Change <strong>un seul réglage</strong> pour qu’il ne manque plus d’énergie, puis relance et compare.</p>
 <div class="sc-grid">
 <label>Météo <select id="sc-weather" data-interface="reglage"><option value="1">Dégagé</option><option value=".45">Nuageux</option><option value=".2">Très couvert</option></select></label>
 <label>Puissance du panneau, en watts (W) <select id="sc-panel" data-interface="reglage"><option>40</option><option selected>80</option><option>120</option></select></label>
@@ -5376,7 +5376,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 </div></details>
 <p><button type="button" class="btn small" id="sc-run">▶ Simuler 24 h</button> <button type="button" class="btn small ghost" id="sc-pin" disabled>📌 Mémoriser cet essai</button></p>
 <output id="sc-summary" aria-live="polite">Aucun essai lancé.</output>
-<p id="sc-compare" aria-live="polite"></p>
+<p id="sc-compare" aria-live="polite" style="white-space:pre-line"></p>
 <svg id="sc-energyplot" viewBox="0 0 360 196" role="img" aria-label="Courbes sur 24 heures. Les valeurs sont dans le tableau ci-dessous."></svg>
 <p class="sc-legende"><span class="sc-l sc-c-pv">Panneau : énergie produite</span> <span class="sc-l sc-c-dem">LED : énergie demandée</span> <span class="sc-l sc-c-stock">Batterie : énergie en stock</span></p>
 <details><summary>Le tableau, heure par heure</summary>
@@ -6591,7 +6591,7 @@ div.sc-plus{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border)
 <text x="20" y="147" fill="#fff" font-size="20">Parking</text><text x="312" y="147" fill="#fff" font-size="20">Plage</text>
 </svg>
 <output id="sc-night-result" aria-live="polite"></output>
-<p><small>Ces nombres sont inventés pour comparer : ce ne sont pas de vraies mesures.</small></p>
+<p><small>Ces nombres sont inventés pour comparer : ce ne sont pas de vraies mesures. La puissance en watts ne permet pas, seule, de conclure à la sécurité d’un sentier ; il faudrait mesurer l’éclairement en lux et examiner sa répartition.</small></p>
 <details><summary>Pourquoi protéger la plage&nbsp;?</summary><p>Les tortues marines viennent pondre sur les plages de Martinique, la nuit.<br>La lumière des lampadaires fait partie de ce qui les menace.<br>Au Carbet, l’association Asso-Mer teste avec la commune une réduction de l’éclairage public pour les protéger. <a href="https://ofb.gouv.fr/sites/ofb-gouv-fr/files/2026-05/ofb_missionnature_a4_web_planches-1_0.pdf#page=16">Source : Office français de la biodiversité (en ligne)</a>.</p></details>
 <label>Ma décision · Quel réglage éclaire assez le sentier en consommant le moins&nbsp;? Donne deux résultats. <textarea id="sc-night-trace" rows="3"></textarea></label>
 </section>
@@ -9261,16 +9261,21 @@ draw();
     const val = k => Number($(k).value);
     const settings = () => Object.fromEntries(['panel','weather','cap','init','full','idle','traffic','eff'].map(k => [k,val(k)]));
     const meteo = c => c.weather>=1?'ciel dégagé':c.weather>=.4?'ciel nuageux':'ciel très couvert';
-    const name = c => [meteo(c),'panneau de '+c.panel+' watts','batterie de '+c.cap+' wattheures',c.init>=100?'pleine à minuit':c.init>0?'à moitié pleine à minuit':'vide à minuit'].join(', ');
+    const name = c => [meteo(c),'panneau de '+c.panel+' W','batterie de '+c.cap+' Wh',c.init+' % à minuit','LED : '+c.full+' W à fond / '+c.idle+' W en veille','passages : '+f(c.traffic*60)+' min/h','rendement à chaque transfert : '+f(c.eff*100)+' %'].join(' · ');
+    const labels = {panel:'panneau',weather:'météo',cap:'capacité',init:'charge initiale',full:'LED à fond',idle:'LED en veille',traffic:'fréquentation',eff:'rendement'};
+    const manque = n => n>1e-8 && n<.05 ? 'moins de 0,1' : f(n);
     const compare = () => {
-      $('compare').textContent = !previous || !current ? '' : 'Essai mémorisé (' + name(previous.c) + ') : il a manqué ' + f(previous.r.deficit) + ' wattheures. Cet essai (' + name(current.c) + ') : il a manqué ' + f(current.r.deficit) + ' wattheures.';
+      if(!previous || !current) {$('compare').textContent=''; return;}
+      const changements=Object.keys(labels).filter(k=>previous.c[k]!==current.c[k]);
+      $('compare').textContent = 'Essai mémorisé (' + name(previous.c) + ') : il a manqué ' + manque(previous.r.deficit) + ' Wh.\nCet essai (' + name(current.c) + ') : il a manqué ' + manque(current.r.deficit) + ' Wh.\n' +
+        (changements.length===1 ? 'Un seul réglage changé : '+labels[changements[0]]+'. Tu peux attribuer la différence à ce réglage dans ce modèle.' : changements.length===0 ? 'Aucun réglage changé.' : changements.length+' réglages changés : '+changements.map(k=>labels[k]).join(', ')+'. Reprends le témoin et ne change qu’un réglage pour isoler son effet.');
     };
     $('run').addEventListener('click', () => {
       const c = settings(), r = balance(c);
       current = {c,r};
       $('pin').disabled = false;
       const shortage = r.series.find(o => o.deficit > 1e-8);
-      $('summary').textContent = 'Énergie produite par le panneau : '+f(r.prod)+' wattheures (Wh).\nÉnergie demandée par la LED : '+f(r.demand)+' Wh.\nÉnergie qui a manqué : '+f(r.deficit)+' Wh'+(shortage?' (elle manque pour la première fois à '+shortage.h+' h).':' (il n’a jamais manqué d’énergie).')+'\nReste dans la batterie à minuit : '+f(r.stock)+' Wh.';
+      $('summary').textContent = 'Énergie produite par le panneau : '+f(r.prod)+' wattheures (Wh).\nÉnergie demandée par la LED : '+f(r.demand)+' Wh.\nÉnergie qui a manqué : '+manque(r.deficit)+' Wh'+(shortage?' (elle manque pour la première fois à '+shortage.h+' h).':' (il n’a jamais manqué d’énergie).')+'\nReste dans la batterie à minuit : '+f(r.stock)+' Wh.';
       $('hourly').replaceChildren(...r.series.map(o => {
         const tr = document.createElement('tr');
         for (const [i,v] of [o.h+' h',o.pv,o.demand,o.stock,o.deficit].entries()){
@@ -9299,7 +9304,7 @@ draw();
       $('sky').setAttribute('opacity',String(Math.min(.55,skyIndex/18)));
       $('stars').setAttribute('opacity',String(1-Math.min(.8,skyIndex/9)));
       const useful = w >= 24 && area >= 60;
-      $('night-result').textContent = 'Sentier assez éclairé : '+(useful?'oui':'non')+' (il faut au moins 60 mètres carrés éclairés et une lampe de 24 watts).\nSurface éclairée : '+area+' mètres carrés.\nLumière perdue vers le ciel : '+sky+' %. Vers la plage : '+shore+' %.\nÉnergie consommée en une nuit de 12 heures, dont 2 heures avec des passages : '+f(energy)+' wattheures (Wh).\nQuand personne ne passe : '+(mode===0?'la lampe est éteinte':mode<1?'la lampe est en veille':'la lampe reste à fond')+'.';
+      $('night-result').textContent = 'Critère du modèle satisfait : '+(useful?'oui':'non')+' (dans cet exercice : au moins 60 mètres carrés éclairés et une lampe de 24 watts ; cela ne mesure pas l’éclairement réel en lux).\nSurface éclairée : '+area+' mètres carrés.\nLumière perdue vers le ciel : '+sky+' %. Vers la plage : '+shore+' %.\nÉnergie consommée en une nuit de 12 heures, dont 2 heures avec des passages : '+f(energy)+' wattheures (Wh).\nQuand personne ne passe : '+(mode===0?'la lampe est éteinte':mode<1?'la lampe est en veille':'la lampe reste à fond')+'.';
     }
     for (const k of ['angle','watt','mode']) $(k).addEventListener('change',night);
     night();

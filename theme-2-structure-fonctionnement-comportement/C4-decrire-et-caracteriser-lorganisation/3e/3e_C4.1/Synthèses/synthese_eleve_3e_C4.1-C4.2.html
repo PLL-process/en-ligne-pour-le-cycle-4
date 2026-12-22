@@ -1813,11 +1813,11 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-3" style="margin-top:0">3. Quelle batterie faut-il pour tenir 72&nbsp;heures&nbsp;?</h2>
   <p>La station consomme 6&nbsp;W (watts) en continu&nbsp;: 6&nbsp;×&nbsp;72&nbsp;=&nbsp;432&nbsp;Wh (wattheures). Sous
-  12&nbsp;V (volts), il faut 432&nbsp;÷&nbsp;12&nbsp;=&nbsp;36&nbsp;Ah (ampères-heures) au minimum.</p>
+  12&nbsp;V (volts), il faut 432&nbsp;÷&nbsp;12&nbsp;=&nbsp;36&nbsp;Ah (ampères-heures) au minimum dans le modèle idéal, à 12 V constant, sans pertes ni limite de décharge.</p>
   <div class="chaine">
     <div class="ko"><b>20&nbsp;Ah ✘</b>20&nbsp;×&nbsp;12&nbsp;÷&nbsp;6&nbsp;=&nbsp;40&nbsp;heures&nbsp;: la station s'éteint trop tôt.</div>
-    <div class="ko"><b>36&nbsp;Ah ✘</b>Pile le calcul&nbsp;: trop juste, car la batterie vieillit.</div>
-    <div class="ok"><b>40&nbsp;Ah ✔</b>Le minimum plus une marge&nbsp;: 80&nbsp;heures au simulateur.</div>
+    <div class="ko"><b>36&nbsp;Ah ✘</b>72 heures dans le modèle idéal, sans aucune marge pour le scénario.</div>
+    <div class="ok"><b>40&nbsp;Ah ✔</b>Le minimum plus une marge du scénario&nbsp;: 80&nbsp;heures au simulateur. Ce calcul ne garantit pas 72 h sur une batterie réelle.</div>
     <div class="ko"><b>100&nbsp;Ah ✘</b>Elle tiendrait, mais coût, poids et impact explosent.</div>
   </div>
   <p class="retenir">🧠 <b>À retenir</b>&nbsp;: <b>énergie</b> (Wh) = puissance (W) × durée (h). <b>Capacité</b> (Ah) =

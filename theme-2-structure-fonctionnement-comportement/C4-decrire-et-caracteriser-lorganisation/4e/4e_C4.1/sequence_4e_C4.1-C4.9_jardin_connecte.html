@@ -6385,7 +6385,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
       if (r.v && isNaN(r.n)) r.mV = avecUnite(r.v) ? "✘ Écris le nombre seul : l'unité est déjà dans l'en-tête de la colonne."
                                                    : "✘ « " + court(r.v) + " » n'est pas un nombre : écris seulement des chiffres.";
       else if (r.v && U && (r.n < U.min || r.n > U.max))
-        r.mV = "✘ " + fmt(r.n) + " " + uv + " : impossible pour " + U.quoi + " (de " + fmt(U.min) + " à " + fmt(U.max) + " " + uv + ").";
+        r.mV = "✘ " + fmt(r.n) + " " + uv + " : hors de la plage de travail de cet atelier pour " + U.quoi + " (" + fmt(U.min) + " à " + fmt(U.max) + " " + uv + "). Vérifie la donnée ou le capteur ; cette plage n’est pas une limite physique universelle.";
       if (!r.vide && (vu[i] || verifie)) {
         if (!r.v) r.mV = "Il manque la valeur.";
         if (!r.d && !r.h) r.mD = "Il manque la date et l'heure.";
