@@ -18,6 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle du Continuum (21/12 22 h 32) | V3 T3 : lectures à 100 N et scénario sans écho du robot | `dot/theme-3/v3-mat-et-mbot-preuves` | 3e C8.1 séquence/QCM, 3e C8.2 séquence, 3e C9.1 TP mBot2 et journal | en cours |
 | Sentinelle du Continuum (21/12 22 h 29) | V3 T3 : 13 preuves de recette de la station simulée | `dot/theme-3/v3-station-recette-observee` | 3e C9.2 page complète + feuillet 4 et journal ; ni mini-labo, ni voix, ni moteur | en cours |
 | Sentinelle du Continuum (21/12 22 h 23) | V3 T3 : essais de coupure et file avec heures d’origine | `dot/theme-3/v3-preuves-coupure` | Deux stations 3e C7.8, Jardin publié 4e C7.8, titre QCM 3e et journal | fini (#1473 fusionnée et Pages vérifiées) |
 | Sentinelle du Continuum (21/12 22 h 21) | V3 T3 : témoins contrôlés en météo et en énergie | `dot/theme-3/v3-jardin-temoins` | Jardin conception 4e C7.1, Énergie jardin 4e C7.4 et journal ; aucun commun | fini (#1472 fusionnée, Pages vérifiées) |
