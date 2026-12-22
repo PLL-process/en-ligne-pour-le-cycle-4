@@ -2064,11 +2064,12 @@ function inputs(){
  const id='input-'+i,label=esc(f.label);
  if(f.type==='select')return '<label for="'+id+'">'+label+' <select id="'+id+'">'+f.options.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join('')+'</select></label>';
  if(f.type==='bool')return '<label for="'+id+'"><input id="'+id+'" type="checkbox"> '+label+'</label>';
- return '<label for="'+id+'">'+label+' <input id="'+id+'" type="number" min="'+esc(f.min??0)+'" max="'+esc(f.max??1e6)+'" step="'+esc(f.step??1)+'"></label>';
+ return '<label for="'+id+'">'+label+' <input id="'+id+'" type="number" required min="'+esc(f.min??0)+'" max="'+esc(f.max??1e6)+'" step="'+esc(f.step??1)+'"></label>';
  }).join('');
  current.fields.forEach((f,i)=>{const el=by('input-'+i);if(f.type==='bool')el.checked=!!env[f.key];else el.value=env[f.key];
+ if(f.type==='number')el.oninput=()=>{if(!el.checkValidity()||!Number.isFinite(el.valueAsNumber)){halt(true);setStatus('Corrige « '+f.label+' » avant d’exécuter le prochain pas.');}};
  el.onchange=()=>{
-  if(f.type==='number'&&!el.checkValidity()){setStatus('Corrige « '+f.label+' » avant d’exécuter le prochain pas.');return;}
+  if(f.type==='number'&&(!el.checkValidity()||!Number.isFinite(el.valueAsNumber))){halt(true);setStatus('Corrige « '+f.label+' » avant d’exécuter le prochain pas.');return;}
   env[f.key]=f.type==='bool'?el.checked:f.type==='number'?Number(el.value):el.value;scene();
  };});
  by('presets').innerHTML=current.presets.map((p,i)=>'<button type="button" data-preset="'+i+'">'+esc(p.name)+'</button>').join('');
@@ -2082,7 +2083,15 @@ function selectCase(){
  by('hint').textContent=current.trials||'Un cas qui ne traverse pas ton bloc n’en prouve pas le fonctionnement. Choisis des essais qui empruntent chaque branche.';
  env=defaults();inputs();updateLabels();reset();
 }
+function entreesValides(){
+ const i=current.fields.findIndex((f,i)=>f.type==='number'&&(!by('input-'+i).checkValidity()||!Number.isFinite(by('input-'+i).valueAsNumber)));
+ if(i<0)return true;
+ halt(true);
+ setStatus('Corrige « '+current.fields[i].label+' » : une valeur numérique valide est nécessaire avant de jouer.');
+ return false;
+}
 function stepNow(manual=false){
+ if(!entreesValides())return false;
  if(!sim||sim.done)sim=E.create(current,chosen(),env);
  if(!chosen()[sim.here]){halt();active=sim.here;redraw();setStatus('Pause au bloc '+code(sim.here)+' : complète cette case pour poursuivre ton essai.');return false;}
  last=sim.step(env);if(!last)return false;
@@ -2091,7 +2100,7 @@ function stepNow(manual=false){
  redraw();scene();setStatus(msg+(sim.done?' · '+sim.reason:''));if(sim.done){halt();return false;}return true;
 }
 function cycle(){
- if(!playing)return;
+ if(!playing||!entreesValides())return;
  if(!sim||sim.done)sim=E.create(current,chosen(),env);
  const op=sim.operation();
  if(chosen()[sim.here]&&op?.kind==='wait'&&op.seconds>0){

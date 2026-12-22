@@ -3255,9 +3255,7 @@ body.ms details.epingle{display:none!important}
 
   <div class="act">
     <header><span class="num">Activité 2</span><h3>Le capteur parle en nombres</h3><span class="duree">⏱ 15 min</span></header>
-    <div class="donnees"><b>Document 1 :</b> le capteur d'humidité est <b>analogique</b> : il renvoie à la carte un
-    nombre entre <b>0</b> (sol complètement sec) et <b>1023</b> (sol saturé d'eau). Le programme le convertit en
-    pourcentage : <code>humidite = valeur_brute × 100 / 1023</code>.</div>
+    <div class="donnees"><b>Document 1 :</b> le capteur d'humidité est <b>analogique</b> : il produit une tension continue. Le convertisseur analogique-numérique de la carte la représente ici par un entier entre <b>0</b> (sec dans le modèle) et <b>1023</b> (saturé dans le modèle). Le programme affiche un indice relatif en pourcentage de cette échelle. Pour un vrai capteur, il faut étalonner les bornes ; ce calcul n’est pas une mesure directe de la teneur en eau du sol : <code>humidite = valeur_brute × 100 / 1023</code>.</div>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c23f9f72d21" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① PRÉDIS les conversions.<br>② Vérifie-les à la calculatrice (ou dans l'éditeur de l'activité 3).</div>
     <fieldset class="qcm-groupe qcm-rangee" id="a2q1">
   <legend>Si valeur_brute = 1023, que vaut l'humidité ?</legend>

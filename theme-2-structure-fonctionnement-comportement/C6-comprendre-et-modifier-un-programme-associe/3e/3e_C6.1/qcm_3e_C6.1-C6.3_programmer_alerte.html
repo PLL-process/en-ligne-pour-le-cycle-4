@@ -607,7 +607,7 @@ const QUESTIONS = [
 {c:"C6.3",n:"Un seul échec",q:"Sur tes 5 jeux d'essai, 4 passent et 1 échoue. Verdict sur la version ?",
  o:["acceptée : quatre sur cinq, c'est bien","refusée : un seul échec suffit","acceptée, si l'on cache le test raté","on supprime du plan le test qui échoue"],r:1,
  expl:"Un test n'est pas un contrôle noté : un échec = un comportement faux qui frappera en situation réelle — précisément à 118 km/h, au pire moment. Et cinq succès sur cinq ne prouvent pas tout : ils montrent que ces cinq cas respectent le cahier des charges. C'est pour cela qu'on choisit les cas aux frontières.",
- ex:"Le bug >= : invisible 364 jours par an, catastrophique le jour de l'ouragan à 118.",
+ ex:"Une confusion entre > et >= peut rester invisible loin du seuil. À 118 km/h exactement, le scénario de la maquette révèle l’erreur.",
  err:"Raisonner en pourcentage : 80 % de tests OK = 100 % de programme refusé.",
  d:["Les 4/5 ne consolent pas les habitants mal alertés.","","Cacher un échec, c'est mentir au système ET aux gens.","Supprimer le test ne supprime pas le bug !"],
  ret:"Validation = TOUS les tests passent, et elle vaut pour les cas essayés. Un échec → corriger → tout rejouer."},
