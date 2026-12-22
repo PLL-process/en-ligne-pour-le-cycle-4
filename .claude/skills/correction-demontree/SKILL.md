@@ -1,0 +1,67 @@
+---
+name: correction-demontree
+description: "Clé de voûte n°394 (Pascal, 22/12/2026) du dépôt en-ligne-pour-le-cycle-4 : une correction démontre sa réponse comme un exercice de maths bien corrigé, toute manipulation d'un logiciel ou d'un site (Packet Tracer, Vittascience, tableur, Onshape, mBlock, draw.io…) est guidée geste par geste avec captures, et le tout est vulgarisé. À utiliser pour écrire ou relire toute correction, tout pas-à-pas de logiciel, et à chaque audit de page."
+---
+
+# La correction démontre, le logiciel est guidé, tout le monde comprend (n°394)
+
+Pascal, 22/12/2026 : « les corrections doivent justifier la réponse car bien souvent on a la correction sans savoir la
+raison […] démontrer un résultat comme pour un exercice de maths bien corrigé » ; « on demande d'entrer des IP, sans
+donner la méthode avec captures d'écrans à l'appui ou courte vidéo didactique » ; « c'est valable pour n'importe quel
+logiciel ou site comme Vittascience » ; « une vulgarisation scientifique afin d'être compris par tous facilement ».
+
+## Les trois points
+
+1. **La correction démontre.** Un élève qui n'a rien trouvé doit pouvoir refaire le chemin.
+   - Question à raisonnement (calcul, déduction, lecture d'un document) : une **démonstration** — ce qu'on cherche, ce
+     qu'on sait, les étapes avec leur « Pourquoi ? », le calcul écrit, le résultat, puis **on vérifie autrement**.
+   - Question simple (choix, association) : une ligne « Pourquoi : … » par réponse suffit. Elle dit la cause ou montre
+     l'endroit du document. Et, quand une erreur est fréquente, pourquoi l'autre réponse ne va pas.
+   - « Pourquoi : c'est la bonne définition » n'est pas une raison. Répéter la réponse non plus.
+2. **Le logiciel est guidé.** Chaque étape : ce que tu **fais** (un geste, le nom exact du bouton, sa traduction s'il
+   est en anglais), ce que tu **dois voir**, **pourquoi** on le fait, l'**image** avec un cadre jaune sur l'endroit.
+   À la fin, « Si ça bloque » : les deux ou trois erreurs que font vraiment les élèves. Un film court peut s'y ajouter.
+   Guider le geste ne donne pas la réponse : l'élève fait toujours sa prédiction avant l'essai.
+3. **Tout le monde comprend.** Des phrases courtes, une idée par phrase, un mot technique expliqué la première fois, une
+   image de la vie courante quand elle est **juste** (l'adresse et la rue, la passerelle et la porte de sortie). On garde
+   la même image dans toute la page. Une image fausse est pire que pas d'image.
+
+## Écrire
+
+Une donnée `demonstrations_<lot>.json` à côté de la page, posée par `python3 _outils/demonstration/poser.py <donnée>`.
+Le bloc est écrit entre deux repères : on ne le retouche jamais dans la page.
+
+```json
+{"page": "sequence_….html",
+ "demonstrations": [{"id": "demo-…", "correction": "7", "titre": "…", "cherche": "…", "sait": ["…"],
+   "etapes": [{"fait": "…", "calcul": "20 ≠ 30", "pourquoi": "…", "image": {"src": "…", "alt": "…", "vise": [x, y, l, h]}}],
+   "resultat": "…", "verifie": "…"}],
+ "methodes": [{"id": "methode-…", "logiciel": "Packet Tracer", "titre": "…", "place": {"apres": "extrait unique de la page"},
+   "etapes": [{"fais": "…", "vois": "…", "pourquoi": "…", "image": {…}}], "bloque": ["…"], "credit": "…"}]}
+```
+
+- `correction` : la valeur de `data-check` de l'activité (le bloc se range dans sa correction). Sinon `place`.
+- `vise` et `zoom` : en pour cent de l'image entière. Les lire sur l'image quadrillée, puis **regarder le rendu** : un
+  cadre jaune décalé est pire que rien. La capture n'est jamais retouchée : c'est la page qui pose le cadre.
+- `logiciel` : le nom exact de la liste `OUTILS` du contrôle.
+- Une capture prise ailleurs (autre réseau, autre programme) le dit dans sa légende : « Exemple d'un autre appareil ».
+- Chaque image : une ligne dans `SOURCES_MEDIAS.md`, le crédit visible sous la méthode.
+
+## D'où viennent les captures
+
+Une capture réelle, jamais un écran redessiné (n°32, n°308, n°389). Packet Tracer, Vittascience, mBlock, draw.io : le
+poste de Pascal (skill `reseau-packet-tracer` pour la façon de faire). Tableur : LibreOffice dans la session. Rien
+n'est déclaré « vu » sans avoir été fait (n°299) ; sans capture, l'étape s'écrit quand même, sans image.
+
+## Vérifier
+
+```bash
+python3 _outils/demonstration/poser.py --verifier-tout
+python3 _outils/controle_correction_demontree.py --liste <page>   # D1 à D5 ; sans page : tout le site
+python3 _outils/tests_controle_correction_demontree.py
+```
+
+Le registre `_outils/demonstration/etat.json` garde le nombre de corrections sans raison et de logiciels non guidés par
+page : il ne peut que baisser (`--ecrire` après correction). Le contrôle ne juge pas si la raison est **la bonne** :
+relire la page comme un élève, réponse cachée, et se demander « est-ce que je saurais le refaire ? ».
+Capture d'écran à 1 280 et 390 px, impression comprise. Modèles : `5e_C4.7`, `4e_C4.7`, `3e_C4.8`.

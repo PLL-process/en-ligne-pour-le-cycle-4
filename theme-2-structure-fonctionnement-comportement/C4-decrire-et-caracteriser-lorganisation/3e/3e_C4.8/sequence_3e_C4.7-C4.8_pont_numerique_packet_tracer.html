@@ -2790,7 +2790,7 @@ body.ms details.epingle{display:none!important}
 <!-- voix-consignes : fin --><style id="demonstration-394">
 /* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
 .demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
-  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left}
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
 .demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
 .demo-cherche,.demo-sait{margin:0 0 8px}
 .demo-sait ul{margin:4px 0 0;padding-left:1.3em}
@@ -2817,8 +2817,10 @@ body.ms details.epingle{display:none!important}
 .dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
 .methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
 .methode>details{margin:8px 0}
-@media(max-width:600px){.demo,.methode{padding:12px 12px}.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
-@media(min-width:820px){
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }

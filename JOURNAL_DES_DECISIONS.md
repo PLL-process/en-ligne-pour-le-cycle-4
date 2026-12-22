@@ -83,6 +83,7 @@
 | 391 | 🔑 Une question par écran : toute séquence et tout TP s'ouvrent en mode mission ; un TP l'est en mission forcée, une étape par écran (clé de voûte pédagogique 13) | Pascal (20/12/2026, sur `tp_5e_de_onshape` : « pour ce TP ainsi que les autres, il faudrait voir une question par page en mode mission forcé », puis « Toutes les séquences doivent aussi s'ouvrir en mode mission », « Clef de voûte ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/mode_mission/mission.js` (`<meta name="mode-mission" content="force">`, séquences), `controle_mode_mission.py` (M6), `banc_defaut.mjs` ; skill `cadrage-cles-de-voute` (clé 13) |
 | 392 | 🔑 Les numéros d'un film — et d'un objet 3D — se touchent : image numérotée, toucher un numéro affiche le nom de la pièce (clé de voûte pédagogique 14) | Pascal (20/12/2026 : « toucher les numéros du film et on a sa désignation », « créer ce skill et une clef de voûte », « rendre cela possible dans les anciennes vidéos » ; puis « Les numéros des objets en 3D aussi doivent être pareillement nomenclaturés », « Partout ») ; écrite par Claude | ✅ En vigueur — `_outils/film_reperes/` (moteur, positions, détecteur, poseur), `_outils/controle_film_reperes.py` (R1-R3) ; skill `film-reperes-touchables` ; 9 affiches de films et 18 affiches d'objets 3D (9 objets, image fixe et vue qu'on tourne), 14 pages |
 | 393 | Un algorigramme suit la norme ISO 5807, de la 5e à la 3e : ovale = début ou fin ; parallélogramme = ce qui entre (lire un capteur) ou ce qui sort (allumer, afficher, envoyer) ; rectangle = ce que la carte fait en elle-même (calculer, compter, attendre) ou le geste d'une personne ; losange = une question | Pascal (22/12/2026 : « on harmonise tout sur la norme ») — mise en œuvre Claude | ✅ En vigueur depuis le 22/12/2026 — contrôle `_outils/controle_symboles_algorigramme.py` |
+| 394 | 🔑 La correction démontre sa réponse comme un exercice de maths bien corrigé ; toute manipulation d'un logiciel ou d'un site est guidée geste par geste, captures à l'appui ; le tout est vulgarisé (clé de voûte pédagogique 15) | Pascal (22/12/2026 : « les corrections doivent justifier la réponse », « on demande d'entrer des IP, sans donner la méthode », « compris par tous facilement », « On doit établir pour ces trois points une clef de voûte », « valable pour n'importe quel logiciel ou site comme Vittascience ») ; écrite par Claude | ✅ En vigueur sur les trois thèmes — `_outils/demonstration/` (poseur, style, registre), `_outils/controle_correction_demontree.py` (D1 à D5, ne peut que baisser), skill `correction-demontree` ; amende la n°389, point 6 (cadre jaune posé par la page) ; pilotes `5e_C4.7`, `4e_C4.7`, `3e_C4.8` |
 
 Règle de réservation : tout nouveau numéro se prend ICI, dans ce tableau, par une PR dédiée ou en tête du lot qui l'introduit — jamais dans son coin.
 **Depuis le 15/11/2026 (#721)** : les n°22 à n°332 ont été numérotés dans leurs entrées, sans passer par ce tableau — d'où le doublon n°322/n°323. Leur liste complète est **engendrée** : `docs/REGISTRE_DES_REGLES_OR.md` (`python3 _outils/registre_regles.py --ecrire`). Avant de numéroter : `python3 _outils/registre_regles.py --prochain` donne le prochain numéro libre ; on le réserve ici. Sans option, le script refuse un numéro défini deux fois (il tourne dans l'audit hebdomadaire).
@@ -47496,3 +47497,30 @@ attendu « juste » : le banc vérifie que la page ne prétend pas l'avoir jugé
 
 **Données.** Six lexiques régénérés ; « seuil » quitte le vocabulaire de 5e_C7.4 (le mot n'est plus dans sa séance) ; la donnée de mission
 de 5e_C3.1 suit la page, qui était la plus juste ; l'inventaire des absolus de C7-C8 passe de 20 à 17.
+
+## 2026-12-22 — Règle d'or n°394 (clé de voûte 15) : la correction démontre, le logiciel est guidé, tout le monde comprend (Claude, branche `fable/corrections-qui-justifient`)
+
+Pascal : « les corrections doivent justifier la réponse car bien souvent on a la correction sans savoir la raison. on peut ajouter des
+captures d'écran si nécessaire, démontrer un résultat comme pour un exercice de maths bien corrigé ». Sur Packet Tracer : « on demande
+d'entrer des ip, sans donner la méthode avec captures d'écrans à l'appui ou courte vidéo didactique ». Puis : « On doit établir pour ces
+trois points une clef de voûte », « c'est valable pour n'importe quel logiciel ou site comme Vittascience ».
+
+**La règle, en trois points.**
+1. **La correction démontre.** Question à raisonnement : ce qu'on cherche, ce qu'on sait, les étapes avec leur « Pourquoi ? », le calcul
+   écrit, le résultat, puis on vérifie autrement. Question simple : une ligne qui dit la cause ou montre l'endroit du document. Répéter
+   la réponse n'est pas l'expliquer.
+2. **Tout logiciel, tout site est guidé.** Fais, tu dois voir, pourquoi, l'image avec un cadre jaune sur l'endroit, puis « si ça bloque ».
+   L'élève garde sa prédiction à faire avant l'essai : on guide le geste, pas la réponse.
+3. **Tout le monde comprend.** Phrases courtes, mot technique expliqué, une image de la vie courante si elle est juste.
+
+**Ce qui est amendé.** N°389, point 6 : la capture reste intacte ; le cadre jaune est posé par la page, par-dessus.
+
+**Premières pages.** Six séquences de réseau : 5e_C4.7, 4e_C4.7, 3e_C4.8 (26 démonstrations, 10 méthodes), puis 3e_C4.7, 4e_C4.1 et
+5e_C4.1 (une méthode chacune, une démonstration en 3e_C4.7). Vingt « Pourquoi » qui répétaient la réponse réécrits en 5e et en 4e. Des
+majuscules perdues corrigées (« pC1 », « hTTPS »).
+
+**Ce qui reste, mesuré.** 219 corrections sans raison et 11 logiciels non guidés, page par page dans `_outils/demonstration/etat.json`. Ce
+nombre ne peut que baisser. Le contrôle compte des mots de raison : il ne dit pas si la raison est la bonne, il faut lire.
+
+**Captures.** Celles des réseaux sont des recadrages de captures déjà faites sur le poste de Pascal. Restent à faire là-bas : l'onglet
+Desktop avec ses icônes, les filtres et le bouton d'avance du mode Simulation, et les écrans de Vittascience, mBlock et draw.io.

@@ -3415,6 +3415,45 @@ body.ms details.epingle{display:none!important}
 })();
 </script>
 <!-- aide-etiquettes : fin -->
+<style id="demonstration-394">
+/* Règle d'or n°394 — la correction démontre, la manipulation est guidée. Composant commun, ne pas retoucher dans la page. */
+.demo,.methode{--dm-b:var(--border,#274a8a);--dm-f:var(--panel2,#0a1b3d);--dm-t:var(--text,#e4eaf5);--dm-d:var(--sub,#9bbefc);--dm-h:var(--hl,#61dafb);--dm-o:var(--ok,#81fba1);--dm-w:var(--warn,#ffd66b);
+  margin:14px 0;padding:14px 16px;border:1px solid var(--dm-b);border-left:5px solid var(--dm-h);border-radius:14px;background:var(--dm-f);color:var(--dm-t);line-height:1.6;text-align:left;container:demonstration/inline-size}
+.demo-titre,.methode-titre{margin:0 0 8px;font-weight:700;font-size:1.08em;text-wrap:balance}
+.demo-cherche,.demo-sait{margin:0 0 8px}
+.demo-sait ul{margin:4px 0 0;padding-left:1.3em}
+.demo-sait li{margin:3px 0}
+.demo ol.demo-etapes,.methode ol.methode-etapes{list-style:none;margin:10px 0;padding:0;counter-reset:dm;display:grid;gap:12px}
+.demo-etapes>li,.methode-etapes>li{counter-increment:dm;position:relative;padding:2px 0 2px 44px;margin:0;min-height:34px}
+.demo-etapes>li::before,.methode-etapes>li::before{content:counter(dm);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dm-h);color:#062033}
+.demo-etapes p,.methode-etapes p{margin:0 0 4px}
+.demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
+.demo-pq,.methode-pq{color:var(--dm-d)}
+.demo-pq b,.methode-pq b{color:inherit}
+.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
+.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.methode-vois{color:var(--dm-o)}
+.methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
+.methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
+.dm-fig{margin:8px 0 2px;max-width:100%}
+.dm-fig .dm-cadre{position:relative;display:block;width:100%;border:1px solid var(--dm-b);border-radius:10px;overflow:hidden;background:#fff}
+.dm-fig img{display:block;width:100%;height:auto;margin:0;border:0;border-radius:0}
+.dm-fig .dm-vise{position:absolute;box-sizing:border-box;border-radius:6px;box-shadow:0 0 0 clamp(2px,.35vw,4px) #ffb300,0 0 0 clamp(3px,.45vw,6px) rgba(5,15,36,.8);pointer-events:none}   /* l'anneau est autour de la zone : il ne couvre pas le texte visé */
+.dm-fig a.dm-cadre{cursor:zoom-in}
+.dm-fig a.dm-cadre:focus-visible{outline:3px solid var(--dm-w);outline-offset:2px}
+.dm-fig figcaption{margin-top:4px;font-size:.92em;color:var(--dm-d);text-align:left}
+.dm-credit{margin:8px 0 0;font-size:.8em;color:var(--dm-d)}
+.methode video{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;margin:6px auto}
+.methode>details{margin:8px 0}
+@media(max-width:600px){.demo,.methode{padding:12px 12px}}
+@container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
+@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
+  .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  .avec-image>.dm-fig{margin-top:0}
+}
+@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#seances">Aller directement aux activités</a>
@@ -4378,13 +4417,20 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="ip6_6" id="ip6_6__4" value="Request timed out : aucun appareil n&#x27;a cette adresse"><label for="ip6_6__4">Request timed out : aucun appareil n&#x27;a cette adresse</label></div>
 </fieldset>
       <details class="pt-pas-a-pas"><summary>🖥 Version 🅰 — les questions 5 et 6 dans Packet Tracer, pas à pas</summary>
-        <ol>
-          <li>Ouvre <a href="4e_jardin_TECHNO-C4.pkt" download>📦 le fichier du réseau du jardin</a> dans Packet Tracer.</li>
-          <li>Clique sur <b>Tablette-Classe</b>, onglet <b>Desktop</b>, puis <b>Command Prompt</b> (l'invite de commande).</li>
-          <li>Tape <code>ipconfig</code>, puis Entrée : tu retrouves la fiche (IPv4 Address, Subnet Mask, Default Gateway). <br>Le dernier nombre de l'adresse peut être différent de .23 : la tablette reçoit son adresse de la box (<abbr class="sigle" title="Dynamic Host Configuration Protocol : la box distribue les adresses automatiquement" tabindex="0">DHCP</abbr>).</li>
-          <li>Tape <code>ping 192.168.1.50</code>, puis Entrée. Attends les quatre lignes.</li>
-          <li>Tape <code>ping 192.168.1.77</code>, puis Entrée. Compare avec tes prédictions, puis coche ce que tu as vu.</li>
-        </ol>
+<!-- demonstration-394 « methode-ipconfig-ping » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="methode" id="methode-ipconfig-ping" data-logiciel="Packet Tracer" aria-label="La méthode pas à pas : Lire sa fiche réseau, puis faire deux pings">
+<p class="methode-titre">🖱 Lire sa fiche réseau, puis faire deux pings</p>
+<ol class="methode-etapes">
+<li class="avec-image"><div><p>Ouvre <a href="4e_jardin_TECHNO-C4.pkt" download>📦 le fichier du réseau du jardin</a> dans Packet Tracer. Clique sur <b>Tablette-Classe</b>, puis sur l'onglet <b>Desktop</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> des icônes, comme sur le bureau d'un ordinateur.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png" width="1080" height="78" loading="lazy" alt="Les onglets en haut de la fenêtre d&#x27;un appareil. Un cadre jaune entoure Desktop."><span class="dm-vise" aria-hidden="true" style="left:34%;top:12%;width:16.5%;height:66%"></span></a><figcaption>L'onglet Desktop.</figcaption></figure></li>
+<li><div><p>Clique sur <b>Command Prompt</b> (l'invite de commande). Tape <code>ipconfig</code>, puis <b>Entrée</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> trois lignes utiles&nbsp;: IPv4 Address, Subnet Mask, Default Gateway.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;ipconfig&nbsp;» demande à l'appareil sa fiche&nbsp;: son adresse, son masque, sa passerelle. Le dernier nombre peut être différent de .23&nbsp;: la box distribue les adresses (DHCP).</p></div></li>
+<li class="avec-image"><div><p>Tape <code>ping 192.168.1.50</code>, puis <b>Entrée</b>. Attends les quatre lignes.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> «&nbsp;Reply from 192.168.1.50&nbsp;», quatre fois.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> C'est comme crier «&nbsp;Tu es là&nbsp;?&nbsp;» à la carte du jardin. Elle répond.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:7560/3830"><img src="../../4e/4e_C4.7/Images/pt_ping_capteur_50_packet_tracer.png" width="900" height="383" style="position:absolute;max-width:none;width:119.05%;left:0.00%;top:0.00%" loading="lazy" alt="Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from."><span class="dm-vise" aria-hidden="true" style="left:0.6%;top:40.0%;width:91.67%;height:25.0%"></span></a><figcaption>Un ping réussi, dans un autre réseau. Toi, lis 192.168.1.50.</figcaption></figure></li>
+<li class="avec-image"><div><p>Tape <code>ping 192.168.1.77</code>, puis <b>Entrée</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> «&nbsp;Request timed out&nbsp;», quatre fois.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Cela veut dire délai dépassé. Aucun appareil n'a le numéro 77&nbsp;: personne ne peut répondre.</p></div><figure class="dm-fig"><a class="dm-cadre" href="../../4e/4e_C4.7/Images/pt_panne_mauvaise_rue_packet_tracer.png" target="_blank" rel="noopener" title="Ouvrir l’image en grand" style="aspect-ratio:8100/3502"><img src="../../4e/4e_C4.7/Images/pt_panne_mauvaise_rue_packet_tracer.png" width="900" height="1030" style="position:absolute;max-width:none;width:111.11%;left:0.00%;top:-194.12%" loading="lazy" alt="Un terminal après un ping sans réponse. Un cadre jaune entoure les quatre lignes Request timed out."><span class="dm-vise" aria-hidden="true" style="left:0.56%;top:39.71%;width:31.11%;height:29.41%"></span></a><figcaption>Un ping sans réponse, dans un autre réseau.</figcaption></figure></li>
+<li><div><p>Compare avec tes deux prédictions, puis coche ce que tu as <b>vu</b>.</p><p class="methode-vois">👀 <b>Tu dois voir&nbsp;:</b> tes prédictions confirmées, ou pas.</p><p class="methode-pq"><b>Pourquoi&nbsp;?</b> Une prédiction fausse n'est pas une faute&nbsp;: c'est l'essai qui tranche.</p></div></li>
+</ol>
+<div class="methode-bloque"><b>🧯 Si ça bloque&nbsp;:</b><ul><li><b>«&nbsp;Invalid Command&nbsp;»</b>&nbsp;: il manque l'espace après ping, ou le mot est mal écrit.</li><li><b>Le premier ping échoue une ou deux fois</b>&nbsp;: relance-le une deuxième fois avant de conclure.</li></ul></div>
+<p class="dm-credit">Captures&nbsp;: Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe&nbsp;: les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page.</p>
+</section>
+<!-- demonstration-394 « methode-ipconfig-ping » : fin -->
         <p>Sans logiciel : note le résultat que tu prédis à partir de la fiche. En Packet Tracer : note le résultat effectivement observé, puis compare. Une prédiction sur papier n’est pas une mesure.</p>
       </details>
     </div>

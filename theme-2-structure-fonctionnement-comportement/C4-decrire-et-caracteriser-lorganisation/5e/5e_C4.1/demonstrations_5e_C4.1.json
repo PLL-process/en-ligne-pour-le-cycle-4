@@ -1,0 +1,68 @@
+{
+ "page": "sequence_5e_C4.1-C4.8_lampadaire_intelligent.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "methodes": [
+  {
+   "id": "methode-ping-imprimante",
+   "logiciel": "Packet Tracer",
+   "titre": "Demander à l'imprimante si elle répond",
+   "place": {
+    "apres": "<summary>🖥 Avec Packet Tracer — la question 6, pas à pas</summary>"
+   },
+   "etapes": [
+    {
+     "fais": "Ouvre <a href=\"5e_reseau_local_college_lampadaire.pkt\" download>📦 le fichier du réseau</a> dans Packet Tracer. Clique sur <b>PC-TECHNO-01</b>, puis sur l'onglet <b>Desktop</b>.",
+     "vois": "des icônes, comme sur le bureau d'un ordinateur.",
+     "image": {
+      "src": "../../5e/5e_C4.7/Images/pt_onglets_appareil_packet_tracer.png",
+      "alt": "Les onglets en haut de la fenêtre d'un appareil. Un cadre jaune entoure Desktop.",
+      "legende": "L'onglet Desktop.",
+      "vise": [
+       34,
+       12,
+       16.5,
+       66
+      ]
+     }
+    },
+    {
+     "fais": "Clique sur <b>IP Configuration</b>. Lis la ligne <b>IPv4 Address</b>, sans rien changer. Ferme cette fenêtre.",
+     "vois": "l'adresse de ce PC. Elle commence par 192.168.1.",
+     "pourquoi": "C'est l'adresse de celui qui appelle. Elle est aussi écrite sous le PC, sur le plan."
+    },
+    {
+     "fais": "Clique sur <b>Command Prompt</b>. Tape <code>ping 192.168.1.20</code>, avec un espace après ping, puis <b>Entrée</b>.",
+     "vois": "quatre lignes « Reply from 192.168.1.20 ».",
+     "pourquoi": "« Reply from » veut dire « réponse de ». Le message est arrivé, et la réponse est revenue.",
+     "image": {
+      "src": "../../5e/5e_C4.7/Images/pt_ping_pc1_cable_packet_tracer.png",
+      "alt": "Un terminal après un ping réussi. Un cadre jaune entoure les quatre lignes Reply from.",
+      "legende": "Un ping réussi, dans un autre réseau. Toi, lis 192.168.1.20.",
+      "vise": [
+       0.3,
+       31.5,
+       79,
+       29.5
+      ],
+      "zoom": [
+       0,
+       0,
+       84,
+       100
+      ]
+     }
+    },
+    {
+     "fais": "Compare avec ta prédiction, puis coche ce que tu as <b>vu</b>.",
+     "vois": "la réponse porte l'adresse de l'imprimante, pas son nom.",
+     "pourquoi": "Le réseau ne lit pas les noms : il livre à l'adresse."
+    }
+   ],
+   "bloque": [
+    "<b>« Request timed out » une fois, puis des réponses</b> : normal au premier essai.",
+    "<b>« Request timed out » quatre fois</b> : relis l'adresse que tu as tapée."
+   ],
+   "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
+  }
+ ]
+}

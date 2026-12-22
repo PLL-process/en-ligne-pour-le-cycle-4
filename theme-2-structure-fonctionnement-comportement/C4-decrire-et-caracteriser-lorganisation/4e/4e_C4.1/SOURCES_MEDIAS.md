@@ -111,3 +111,7 @@ Captures du navigateur de ce lot (Chromium), 04/12/2026, 256 couleurs, CC0. Aucu
 | Fichier | Ce qu'il montre | Origine | Licence | Où |
 |---|---|---|---|---|
 | `Images/abaque_procedes_jardin.svg` | L'abaque forme × nombre de pièces → découpe laser, impression 3D, injection ; puis les quatre indices dessinés (couches, ligne de joint et nervures, bords brunis, trou net). | Dessin original, SVG écrit à la main, palette du site. Suite de l'audit externe du Thème 2. | CC0 | Activité 5, aide de niveau 1 |
+
+## Captures partagées (22/12/2026, règle n°394)
+
+La méthode Packet Tracer de la page reprend, par lien, des captures de 4e_C4.7 et 5e_C4.7 (dossiers `Images/` de ces séquences, © Cisco Systems, Inc.). La légende dit que les adresses sont celles d'un autre réseau. Le cadre jaune est posé par la page, pas dans le fichier.
