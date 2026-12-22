@@ -59,6 +59,10 @@ with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d); (d / "sequence_x.html").write_text(PAGE, encoding="utf-8"); f = d / "demonstrations_x.json"; f.write_text(json.dumps(FICHE), encoding="utf-8")
     cas("poser : la donnée se pose", P.main([str(f)]) == 0); s = (d / "sequence_x.html").read_text(encoding="utf-8")
     cas("poser : la démonstration est dans la correction", s.index("<details") < s.index('id="demo-a"') < s.index("</details>"))
+    rang = [s.index(x, s.index('id="demo-a"')) for x in ("Hypothèses", "Démonstration", "Conclusion", 'class="demo-res"', "On vérifie")]
+    cas("poser : hypothèses, démonstration, conclusion, résultat, dans l'ordre", rang == sorted(rang), rang)
+    cas("poser : le résultat commence par une majuscule", 'class="demo-res">La passerelle' in s)
+    cas("poser : le résultat est à droite", "margin:10px 0 8px auto" in s)
     cas("poser : la méthode est au bon endroit", s.index("Ici le logiciel") < s.index('id="methode-a"'))
     P.main([str(f)]); cas("poser : reposer ne change rien", (d / "sequence_x.html").read_text(encoding="utf-8") == s)
     cas("poser : --verifier dit vrai quand tout est à jour", P.main(["--verifier", str(f)]) == 0)

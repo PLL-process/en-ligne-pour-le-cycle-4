@@ -47576,3 +47576,16 @@ Ce second lot ajoute 69 rétroactions post-erreur (23 groupes d'entraînement ra
 Défaut reproduit en vrai Chrome : séance 1 écran 6/9, le lien « Remonte au banc » renvoyait à l'activité 0 ; écran 7/9, tableau des relevés mais banc absent, alors que le n°385/clé de voûte sur la ressource au point d'usage demande de ne pas quitter la question. Un bouton « Ouvrir le banc et le tableau ici » ouvre un espace de travail local (dialog natif, titre, retour, clavier, défilement, compteur visible). Il déplace les deux NŒUDS réels — banc #etabli et tableau des trois relevés — sans copie, sans nouvel identifiant de champ, sans injecter de réponse ni modifier les preuves. Sur grande largeur, côte à côte ; sur petite largeur, l'un sous l'autre, compteur maintenu dans l'en-tête. À la fermeture, les deux nœuds retrouvent leur parent et état de visibilité exacts, avant la navigation ou l'impression, et la mise au point revient au lien. Le lien historique sert de repli sans prise en charge du dialogue. Le verrou de Mission ouvre ce même espace à la demande. Le moteur commun, les questions, clés, barèmes, narrations et les autres séances ne sont pas modifiés.
 
 Test local JSDOM avec dialog natif simulé et gestionnaires réels de la page : instance unique (6 IDs contrôlés), clic Charger/Regarder puis retraits, compteur 7→6→0 et 3/3 après expériences, photo jardin conservée, valeurs saisies enregistrées ; fermer/réouvrir restaure les mêmes nœuds/classes ; ESC, avant impression et changement de fragment restituent les nœuds. Une alerte de parsing CSS de JSDOM était déjà présente sur l'original, inchangée. Le navigateur réel après déploiement reste à tester (dialog, rendu et sauvegarde ; pas de test physique tactile ou impression déclaré). Lot dédié à la demande de Pascal du 22/12.
+
+## 2026-12-22 — N°394 précisée : une démonstration en trois temps, le résultat encadré à droite (Claude, branche `fable/demonstration-hypotheses-conclusion`)
+
+Pascal : « Je reviens aux démonstrations, généralement elles seront articulées ainsi : hypothèses, démonstrations, conclusion avec résultat
+encadré et déporté vers la droite. »
+
+**La règle.** Hypothèses (ce qu'on sait déjà) → Démonstration (étapes, calcul écrit, « Pourquoi ? ») → Conclusion : le résultat seul, dans
+un cadre double, à droite, comme sur une copie de mathématiques. « On cherche » ouvre, « On vérifie » ferme. Le modèle est commun
+(`_outils/demonstration/`) : les 37 démonstrations déjà posées ont changé ensemble, à l'écran et à l'impression.
+
+**Un mot, deux sens.** En C5, une hypothèse est une cause supposée, à tester. Ici, ce sont les données de départ. Chaque titre porte donc son
+sous-titre « ce qu'on sait déjà ».
+

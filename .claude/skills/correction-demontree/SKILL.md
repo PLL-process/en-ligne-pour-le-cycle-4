@@ -13,8 +13,13 @@ logiciel ou site comme Vittascience » ; « une vulgarisation scientifique afin 
 ## Les trois points
 
 1. **La correction démontre.** Un élève qui n'a rien trouvé doit pouvoir refaire le chemin.
-   - Question à raisonnement (calcul, déduction, lecture d'un document) : une **démonstration** — ce qu'on cherche, ce
-     qu'on sait, les étapes avec leur « Pourquoi ? », le calcul écrit, le résultat, puis **on vérifie autrement**.
+   - Question à raisonnement (calcul, déduction, lecture d'un document) : une **démonstration** en trois temps, demande de
+     Pascal du 22/12/2026 — **Hypothèses** (ce qu'on sait déjà : `sait`), **Démonstration** (les étapes, le calcul écrit,
+     le « Pourquoi ? » : `etapes`), **Conclusion** (le résultat, encadré et **déporté à droite** : `resultat`). Une ligne
+     « On cherche » ouvre, une ligne « On vérifie » ferme, sous le cadre. Le poseur écrit les titres : ne pas les répéter.
+   - Le résultat tient seul : court, avec son unité. L'explication va dans les étapes, pas dans le cadre.
+   - « Hypothèses » a ici le sens des mathématiques : les données de départ. Dans un diagnostic (C5), une hypothèse est une
+     idée à tester ; le sous-titre « ce qu'on sait déjà » évite la confusion.
    - Question simple (choix, association) : une ligne « Pourquoi : … » par réponse suffit. Elle dit la cause ou montre
      l'endroit du document. Et, quand une erreur est fréquente, pourquoi l'autre réponse ne va pas.
    - « Pourquoi : c'est la bonne définition » n'est pas une raison. Répéter la réponse non plus.

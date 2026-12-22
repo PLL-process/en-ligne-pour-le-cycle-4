@@ -2436,8 +2436,11 @@ body.ms details.epingle{display:none!important}
 .demo-calcul{display:inline-block;margin:2px 0 6px;padding:4px 10px;border-radius:8px;border:1px dashed var(--dm-b);font-weight:700;font-variant-numeric:tabular-nums}
 .demo-pq,.methode-pq{color:var(--dm-d)}
 .demo-pq b,.methode-pq b{color:inherit}
-.demo-res{margin:10px 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-o);font-weight:600}
-.demo-verif{margin:6px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-b)}
+.demo p.demo-temps{margin:14px 0 6px;padding:0 0 3px;border-bottom:1px solid var(--dm-b);font-weight:700;color:var(--dm-h)}
+.demo-temps span{font-weight:400;font-size:.9em;color:var(--dm-d);margin-left:.4em}
+.demo p.demo-res{width:fit-content;max-width:78%;margin:10px 0 8px auto;padding:10px 16px;border-radius:8px;border:3px double var(--dm-o);font-weight:700;text-align:left}   /* le résultat : encadré, à droite, comme sur une copie de maths */
+.demo-res code{overflow-wrap:break-word;word-break:normal}
+.demo-verif{margin:6px 0 0}
 .methode-vois{color:var(--dm-o)}
 .methode-bloque{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--dm-w)}
 .methode-bloque ul{margin:4px 0 0;padding-left:1.3em}
@@ -2457,12 +2460,12 @@ body.ms details.epingle{display:none!important}
 .methode>details{margin:8px 0}
 @media(max-width:600px){.demo,.methode{padding:12px 12px}}
 @container demonstration (max-width:430px){.dm-fig{margin-left:-44px;width:calc(100% + 44px);max-width:none}}
-@container demonstration (max-width:330px){.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
+@container demonstration (max-width:330px){.demo p.demo-res{max-width:92%}.demo-etapes>li,.methode-etapes>li{padding:36px 0 2px}.dm-fig{margin-left:0;width:100%}}   /* cadre très étroit : le numéro au-dessus, toute la largeur pour le texte et l'image */
 @container demonstration (min-width:620px){   /* la largeur du cadre, pas celle de l'écran : dans une colonne étroite, l'image passe dessous */
   .demo-etapes>li.avec-image,.methode-etapes>li.avec-image{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
   .avec-image>.dm-fig{margin-top:0}
 }
-@media print{.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
+@media print{.demo p.demo-temps{color:#111;border-color:#999}.demo-temps span{color:#333}.demo p.demo-res{border-color:#111;break-inside:avoid;margin:2mm 0 2mm auto!important}.demo-etapes>li::before,.methode-etapes>li::before{background:#fff;color:#111;border:1px solid #111}.demo,.methode{background:#fff;color:#111;border-color:#999;break-inside:auto}.demo-etapes>li,.methode-etapes>li{break-inside:avoid}.methode video,.methode>details{display:none}.demo-pq,.methode-pq,.methode-vois,.dm-fig figcaption,.dm-credit{color:#333}}
 </style>
 </head>
 <body>
@@ -3495,15 +3498,17 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
 <!-- demonstration-394 « demo-lire-tableau » : début (poser.py, donnée demonstrations_*.json) -->
 <section class="demo" id="demo-lire-tableau" aria-label="La réponse démontrée : Lire le tableau, colonne par colonne">
 <p class="demo-titre">🧭 Lire le tableau, colonne par colonne</p>
-<p class="demo-cherche"><b>Ce qu'on cherche&nbsp;:</b> quel frein est premier, et lequel est dernier, dans chaque colonne.</p>
-<div class="demo-sait"><b>Ce qu'on sait&nbsp;:</b><ul><li>Arrêt sous la pluie&nbsp;: patins 8,9 m · disque 6,4 m · tambour 6,9 m.</li><li>Réparabilité&nbsp;: patins 5/5 · disque 4/5 · tambour 3/5.</li></ul></div>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> quel frein est premier, et lequel est dernier, dans chaque colonne.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Arrêt sous la pluie&nbsp;: patins 8,9 m · disque 6,4 m · tambour 6,9 m.</li><li>Réparabilité&nbsp;: patins 5/5 · disque 4/5 · tambour 3/5.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
 <ol class="demo-etapes">
 <li><div><p>On lit le titre de la colonne, et on se demande&nbsp;: vaut-il mieux beaucoup ou peu&nbsp;?</p><p class="demo-calcul">distance, masse, prix&nbsp;: le plus petit gagne · notes sur 5&nbsp;: la plus grande gagne</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le piège du tableau. Une distance d'arrêt doit être petite, une note doit être grande.</p></div></li>
 <li><div><p>Colonne «&nbsp;arrêt pluie&nbsp;»&nbsp;: on cherche le plus petit nombre.</p><p class="demo-calcul">6,4 < 6,9 < 8,9 → premier&nbsp;: disque, dernier&nbsp;: patins</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> S'arrêter en moins de mètres, c'est éviter l'accident.</p></div></li>
 <li><div><p>Colonne «&nbsp;réparabilité&nbsp;»&nbsp;: on cherche la plus grande note.</p><p class="demo-calcul">5 > 4 > 3 → premier&nbsp;: patins, dernier&nbsp;: tambour</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 5 sur 5 veut dire «&nbsp;très facile à réparer&nbsp;».</p></div></li>
 <li><div><p>On fait de même pour les autres colonnes.</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La méthode ne change pas&nbsp;: le sens d'abord, les nombres ensuite.</p></div></li>
 </ol>
-<p class="demo-res">✅ <b>Résultat&nbsp;:</b> aucun frein n'est premier partout. Chacun gagne quelque part et perd ailleurs.</p>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Aucun frein n'est premier partout. Chacun gagne quelque part et perd ailleurs.</p>
 <p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> si tu as trouvé le même premier dans toutes les colonnes, tu as oublié de regarder le sens de l'une d'elles.</p>
 </section>
 <!-- demonstration-394 « demo-lire-tableau » : fin -->
