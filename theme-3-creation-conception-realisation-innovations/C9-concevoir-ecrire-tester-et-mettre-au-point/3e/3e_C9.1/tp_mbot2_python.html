@@ -3207,6 +3207,7 @@ while True:
     </details>
     <script type="text/x-python" id="robot-simule">
 _TOUCHE_ESSAI = None
+_ABSENCE_ECHO = ""
 def _installer():
     import sys
     import time as _temps
@@ -3307,6 +3308,10 @@ def _installer():
     class ultrasonic2:
         def get(self, index=1):
             _m.lectures = _m.lectures + 1
+            if _ABSENCE_ECHO:
+                _m.dire("echo", "📡 aucune distance mesurée (scénario simulé : " + _ABSENCE_ECHO + ")")
+                _m.finir_si_besoin()
+                return None if _ABSENCE_ECHO == "None" else 0
             d = round(_m.mur() - _m.x, 1)
             if d < 3:
                 d = 3.0
@@ -3411,6 +3416,14 @@ cyberpi.led.off()
 </textarea>
       <p class="editeur-py-sansjs">Pas de bouton ▶&nbsp;Exécuter sous la zone (JavaScript coupé, page imprimée)&nbsp;? Écris ton programme sur une feuille de brouillon, puis teste-le sur le vrai robot.</p>
     </div>
+    <fieldset id="testSansEcho">
+      <legend>Vérifier la branche « aucune mesure »</legend>
+      <p>Choisis un cas simulé et lance le code de l’éditeur ci-dessus. Cherche dans le journal ce que ton programme fait quand il ne dispose d’aucune distance. Le bouton ▶ Exécuter de l’éditeur conserve le scénario normal.</p>
+      <label for="scenarioSansEcho">Valeur renvoyée par le capteur simulé</label>
+      <select id="scenarioSansEcho"><option value="None">None : aucune valeur</option><option value="0">0 : valeur invalide dans cet exercice</option></select>
+      <button type="button" class="btn" id="lancerSansEcho">Tester ce scénario</button>
+      <div id="resultatSansEcho" role="status" aria-live="polite"></div>
+    </fieldset>
   </section>
 
   <section class="card" id="hexrgb" aria-labelledby="hexrgb-titre">
@@ -4385,7 +4398,7 @@ function verifierA7() {
   tenter("A7", bien === ts.length, bien + " trou" + (bien > 1 ? "s" : "") + " sur " + ts.length + " bien remplis (bord vert). Reprends ceux qui ont un bord rouge.");
 }
 /* une ligne de Python, comparée jeton par jeton */
-const MOTS_PYTHON = "and as break class continue def del elif else except False finally for from if import in is lambda None not or pass print range return True try while with".split(" ");
+const MOTS_PYTHON = "and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass print raise range return True try while with yield".split(" ");
 function jetons(s) {
   const out = [], re = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[A-Za-z_][A-Za-z0-9_]*|\d+\.\d+|\.\d+|\d+|==|!=|>=|<=|\+=|-=|\*=|\/=|\S/g; let m;
   s = String(s || "").replace(/[‘’]/g, "'").replace(/[“”«»]/g, '"');
@@ -4454,7 +4467,7 @@ function verifierLigne(cle) {
   const q = QUESTIONS[cle], v = $id(cle).value.trim(), fb = $id("fb-" + cle);
   if (!v) { fb.innerHTML = "<span class=\"warn\">Écris d’abord ta ligne.</span>"; return; }
   const lu = jetons(v), att = q.a.map(jetons);
-  if (att.some(function (r) { return memesJetons(r, lu); })) { tenter(cle, true, ""); return; }      /* la ligne du corrigé : inutile de l'exécuter */
+  const correspond = att.some(function (r) { return memesJetons(r, lu); });
   const presque = presqueDe(att, lu);
   if (!window.EditeurPython) {
     fb.innerHTML = "<span class=\"warn\">⚠ La page n’a pas pu exécuter le programme.</span> " + (presque || "Ta ligne ne s’écrit pas comme celle du corrigé&nbsp;: elle peut être juste quand même.") + " <br>Recharge la page pour la faire vérifier. Cet essai n’est pas compté.";
@@ -4470,13 +4483,33 @@ function verifierLigne(cle) {
   })(0).then(function (ecart) {
     q._enCours = false;
     if ($id(cle).value.trim() !== v) { fb.innerHTML = "<span class=\"warn\">↻ Tu as changé ta ligne pendant l’essai.</span> Clique sur «&nbsp;Vérifier&nbsp;» pour la faire compter."; return; }
-    if (!ecart) tenter(cle, true, "", "Ta ligne ne s’écrit pas comme celle du corrigé, mais le programme fait le même travail avec elle. <br>");
+    if (!ecart) tenter(cle, true, "", correspond ? "Le programme a été exécuté avec ta ligne : les essais concordent. <br>" : "Ta ligne est différente du corrigé, mais le programme fait le même travail dans les essais. <br>");
     else tenter(cle, false, rapportLigne(q, ecart.k, ecart.r, presque));
   }, function () {
     q._enCours = false;
     fb.innerHTML = "<span class=\"warn\">⚠ La page n’a pas pu exécuter le programme.</span> Recharge-la, puis vérifie de nouveau. Cet essai n’est pas compté.";
   });
 }
+$id("lancerSansEcho").addEventListener("click", async function(){
+  const out=$id("resultatSansEcho"), b=this;
+  if(!window.EditeurPython || typeof window.EditeurPython.executer!=="function"){
+    out.textContent="Le moteur Python n’a pas démarré. Aucun essai n’a été réalisé."; return;
+  }
+  const scenario=$id("scenarioSansEcho").value==="0"?"0":"None";
+  const code=$id("py_robot").value;
+  const simulation=$id("robot-simule").textContent.replace(/^\s*\n/,"")
+    .replace('_ABSENCE_ECHO = ""',"_ABSENCE_ECHO = "+JSON.stringify(scenario));
+  b.disabled=true; out.textContent="Exécution simulée en cours…";
+  try{
+    const r=await window.EditeurPython.executer(code,{simulation,limiteActive:4000,limiteTotale:12000});
+    out.innerHTML=journalHTML(r,code);
+    const lu=String(r.sortie||"").includes("aucune distance mesurée");
+    const note=document.createElement("p");
+    note.textContent=lu?"La lecture sans écho a été jouée. Relis le journal pour vérifier la réaction de ton programme.":"Le journal ne montre pas de lecture sans écho : relis le programme avant de conclure.";
+    out.appendChild(note);
+  }catch(e){out.textContent="Le moteur Python n’a pas pu réaliser l’essai. Aucun résultat n’est validé.";}
+  finally{b.disabled=false;}
+});
 function verifierHex(cle, bon) { let v = $id(cle).value.trim().toUpperCase(); if (!v) { $id("fb-" + cle).innerHTML = "<span class=\"warn\">Écris d’abord ton code.</span>"; return; } if (v[0] !== "#") v = "#" + v; tenter(cle, v === bon, /^#[0-9A-F]{6}$/.test(v) ? "" : "Un code s’écrit avec le signe #, puis six caractères (chiffres, ou lettres de A à F)."); }
 function verifierChoix(cle, bon) { const c = document.querySelector('input[name="' + cle + '"]:checked'); if (!c) { $id("fb-" + cle).innerHTML = "<span class=\"warn\">Choisis d’abord une proposition.</span>"; return; } tenter(cle, c.value === bon, ""); }
 function verifierCoches(cle, bons) { const v = $all('input[name="' + cle + '"]:checked').map(function (x) { return x.value; }).sort(); if (!v.length) { $id("fb-" + cle).innerHTML = "<span class=\"warn\">Coche au moins une commande.</span>"; return; } tenter(cle, v.join() === bons.slice().sort().join(), "Tu en as coché " + v.length + ". Vérifie chacune dans l’aide-mémoire."); }

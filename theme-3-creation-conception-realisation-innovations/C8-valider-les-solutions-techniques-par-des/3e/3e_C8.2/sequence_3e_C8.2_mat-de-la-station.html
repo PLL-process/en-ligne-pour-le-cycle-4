@@ -3329,7 +3329,8 @@ body.ms details.epingle{display:none!important}
       <p class="lecture"><span id="nomDep">Flèche en tête</span> :
          <b><span id="dep">0,0</span></b> mm</p>
       <div class="jauge"><span id="jauge"></span></div>
-      <p id="msg" style="min-height:2.8em;font-size:.92em;color:var(--sub);margin:8px 0 0">
+      <button type="button" class="btn" id="noterFleche100" disabled>Noter une lecture à 100 N</button>
+      <p id="msg" role="status" style="min-height:2.8em;font-size:.92em;color:var(--sub);margin:8px 0 0">
         Choisis un profilé, puis pousse jusqu'à la rupture.</p>
       <p style="font-size:.8em;color:var(--sub);margin:4px 0 0">Mât de 2 m encastré au pied. <br>Valeurs <b>simulées</b> : calculées avec les formules de la poutre encastrée et les
         résistances usuelles — les mêmes que celles du banc de traction. <br>Ces formules valent dans
@@ -3722,7 +3723,8 @@ impératif :
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> appliquer, sans en sauter une ligne, le protocole que tu viens
   d'écrire. <b>Compétences :</b> 3e_C8.2 et 3e_C3.4. <b>Production attendue :</b> 10 relevés.</p></details>
   <p>Remonte au banc, mode <b>⟂ flexion</b>. Pour chaque candidat : profilé neuf (↺), montée
-  par paliers, <b>flèche lue à 100 N (newtons) exactement</b>, puis rupture.</p>
+  par paliers. Arrête-toi à <b>100 N exactement</b>, clique sur « Noter une lecture à 100 N », reporte la flèche, puis poursuis jusqu’à la rupture. Ce sont des valeurs du modèle, pas des mesures sur un mât réel.</p>
+  <p id="suiviMats100" class="meta">Lectures à 100 N notées : 0/5.</p>
 
   <table class="releve">
     <tr><th>Candidat</th><th class="num">Flèche sous 100 N (newtons), en mm</th><th class="num">Rupture en flexion (N)</th></tr>
@@ -3733,7 +3735,7 @@ impératif :
     <tr><td>Tube acier galvanisé Ø33,7 × 2,6</td><td class="num"><input aria-label="Flèche sous 100 N (newtons), en mm — Tube acier galvanisé Ø33,7 × 2,6" type="text" inputmode="decimal" id="fle4" placeholder="… mm"></td><td class="num"><input aria-label="Rupture en flexion (N) — Tube acier galvanisé Ø33,7 × 2,6" type="text" inputmode="numeric" id="rup4" placeholder="… N"></td></tr>
   </table>
   <p style="font-size:.9em;color:var(--warn)">🔒 Le vérificateur attend que les cinq profilés
-  aient réellement été rompus en flexion au banc — et il compare tes dix relevés aux vraies
+  aient été lus à 100 N puis rompus dans le banc simulé — et il compare tes dix relevés aux
   valeurs. <br>Un chiffre recopié à peu près est refusé.</p>
   <button class="btn check" data-check="3" type="button">✅ Vérifier l'activité 3</button>
   <div class="feedback" id="fb3"></div>
@@ -4171,7 +4173,23 @@ function dessine(){
   $("etat").setAttribute("fill", casse ? "#ff7b88" : (r > .8 ? "#ffd66b" : "#81fba1"));
 }
 
-function neuf(txt){ charge = 0; casse = false; $("msg").textContent = txt; dessine(); save(); }
+function preuves100(){
+  const p = window.__exp || (window.__exp={});
+  return p.lecturesFlex100 || (p.lecturesFlex100={});
+}
+function majLecture100(){
+  $("noterFleche100").disabled = !(mode==="flex" && !casse && charge===CHARGE_ESSAI);
+  const c = Object.keys(preuves100()).length;
+  $("suiviMats100").textContent="Lectures à 100 N notées : "+c+"/5.";
+}
+$("noterFleche100").addEventListener("click",()=>{
+  if(mode!=="flex" || casse || charge!==CHARGE_ESSAI) return;
+  const profil=$("prof").value, p=preuves100();
+  p[profil]=true;
+  $("msg").textContent="Lecture à 100 N notée. Reporte la flèche en millimètres, puis poursuis vers la rupture.";
+  majLecture100(); save();
+});
+function neuf(txt){ charge = 0; casse = false; $("msg").textContent = txt; dessine(); majLecture100(); save(); }
 
 function ajoute(i){
   const c = cfg();
@@ -4196,10 +4214,10 @@ function ajoute(i){
       + (mode === "flex" ? ", au ras de l'encastrement." : ", en pleine longueur.") + "</span> " + suite;
   } else {
     $("msg").textContent = charge === CHARGE_ESSAI && mode === "flex"
-      ? "Charge d'essai atteinte : relève la flèche maintenant."
+      ? "Charge d’essai atteinte : note la lecture à 100 N avant de continuer."
       : "Il tient encore. Continue.";
   }
-  dessine(); save();
+  dessine(); majLecture100(); save();
 }
 $("pas1").addEventListener("click", () => ajoute(0));
 $("pas2").addEventListener("click", () => ajoute(1));
@@ -4235,7 +4253,12 @@ function sv(id, ok){ const e = $(id); if(!e) return 0;
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
+function nb(id, attendu, tol){ const e = $(id);
+  const unite = id.startsWith("fle") ? "mm" : id.startsWith("trac") ? "kN" : "N";
+  const brut = (e.value||"").trim();
+  const pattern = new RegExp("^([+-]?\\d+(?:[.,]\\d+)?)\\s*(?:"+unite+")?$");
+  const m = brut.match(pattern);
+  const v = m ? Number(m[1].replace(",",".")) : NaN;
   const ok = e.hasAttribute('data-nombre-attendu')
       ? window.reponseNumeriqueDansMarge(v, attendu, tol || 0)
       : !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
@@ -4266,9 +4289,11 @@ const CHECKS = {
              + sv("a2q6","je retiens un mât seulement s'il tient les DEUX critères")
              + lignes("a2proto", 5);
        return {score: s, total: 7, exp: true}; },
-  3(){ let s = 0; s += nb("fle0", 31.0, 0.05) + nb("rup0", 467, 0); s += nb("fle1", 161.7, 0.05) + nb("rup1", 157, 0); s += nb("fle2", 723.8, 0.05) + nb("rup2", 128, 0); s += nb("fle3", 113.6, 0.05) + nb("rup3", 213, 0); s += nb("fle4", 41.1, 0.05) + nb("rup4", 367, 0);
-       return {score: s, total: 10, exp: !!window.__exp.flex5,
-               expMsg: "Romps les CINQ profilés en flexion : le protocole que tu as écrit dit « pour chaque candidat »."}; },
+  3(){ const n=Object.keys(preuves100()).length;
+       if(n!==5 || !window.__exp.flex5) return {score:0,total:10,exp:false,
+         expMsg:"Note une lecture à 100 N pour chacun des cinq profilés ("+n+"/5), et joue les cinq ruptures ("+rompus.flex.size+"/5). Une rupture ne remplace pas la lecture à 100 N."};
+       let s = 0; s += nb("fle0", 31.0, 0.05) + nb("rup0", 467, 0); s += nb("fle1", 161.7, 0.05) + nb("rup1", 157, 0); s += nb("fle2", 723.8, 0.05) + nb("rup2", 128, 0); s += nb("fle3", 113.6, 0.05) + nb("rup3", 213, 0); s += nb("fle4", 41.1, 0.05) + nb("rup4", 367, 0);
+       return {score:s,total:10,exp:true}; },
   4(){ let s = 0; s += sv("a4q0", "Le banc pousse une fois. Le vent fait vibrer le mât des milliers de fois : c'est la fatigue, et elle casse plus bas que l'essai."); s += sv("a4q1", "Presque 5 kg à hisser sur un toit et à fixer en haut d'une échelle : le banc, lui, ne pèse rien."); s += sv("a4q2", "Sous le soleil des tropiques, le PVC vieillit et devient cassant : l'essai, lui, est fait sur un tube neuf."); s += sv("a4q3", "L'humidité : une poutre qui a pris l'eau ne casse plus à la même charge, et le banc essaie du bois sec."); s += sv("a4q4", "La galvanisation protège tant qu'on ne la perce pas : c'est le trou de fixation, non traité, qui rouille en premier.");
        return {score: s, total: 5, exp: true}; },
   5(){ return {score: sv("a5q1","deux") + sv("a5q2","un seul")
@@ -4389,7 +4414,7 @@ function majProto(){
 }
 if($("a2proto")) $("a2proto").addEventListener("input", majProto);
 
-restore(); bascule("flex");
+restore(); bascule("flex"); majLecture100();
 function afficherRelevesAvis(){
   const corps = document.querySelector("#releves-avis tbody");
   if(!corps) return;
