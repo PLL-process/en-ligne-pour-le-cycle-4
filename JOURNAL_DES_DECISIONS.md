@@ -47243,3 +47243,34 @@ Vérifié : 16 contrôles Chromium hors réseau (390 tactile, 1280 clavier) sur 
 - 165 contre 18 Wh/km décrit une consommation dans les données simulées, pas des émissions ni la part de chaque cause. La masse peut jouer, sans expliquer à elle seule une comparaison entre véhicules différents. Pour isoler son effet dans un essai, proposer le même véhicule et le même parcours avec deux charges.
 - « Zéro émission » devient « pas d’émission à l’échappement en roulant ». Distinguer particules hors échappement, production d’électricité, fabrication et fin de vie. [ADEME — abrasion des freins, pneus et chaussée](https://recherche.ademe.fr/thematiques/air/qualite-de-lair-transports-et-mobilites/emissions-de-particules-liees-labrasion-des-freins-des-pneus-et-de-la-chaussee). Le QCM distingue aussi une comparaison impossible à interpréter sur deux sols différents et l’indicateur effectivement constitué de trois notes sur 5.
 - Séquence, quatre items et données d’aide QCM seulement ; ordre, index de bonne réponse, barème, données, sauvegardes et voix inchangés. 30 contrôles ciblés hors réseau à 390/1280, dont les deux ancres et les quatre rétroactions du QCM. Scripts de la séquence identiques. Aucune mesure de véhicule réalisée.
+
+## 2026-12-22 — Thème 1 lu en entier : 212 constats, corrections, liaisons séance / atelier, deux skills (Claude, branche `fable/theme1-lecture-et-fusion`)
+
+**Demande** : Pascal, le 21/12 : un « prompt maître » d'audit et de fusion, puis « Corrige tout ce qu'il y a jusqu'à la fusion »,
+puis « Dégage un ou des skills de tout cela ».
+
+**Décidé** (carte blanche) : la fusion garde les pages — l'atelier est une étape de la séance, reliée par une phrase, jamais un
+document unique ; un atelier inutile ne s'ajoute pas ; les banques de QCM se corrigent sans grossir ; une image de QCM qui
+donne le verdict est remplacée par un document neutre (n°345), pas seulement retirée. Aucun numéro de règle pris.
+
+**Fait** : 14 séquences, 22 QCM (671 questions), 2 activités et leurs données lus en entier ; 212 constats, 205 appliqués, 7
+écartés avec leur raison ; 29 documents neutres ; 13 liaisons. Le détail, les restes et ce qui n'est pas vérifié :
+`docs/audits/AUDIT_THEME_1_LECTURE_2026-12-22.md`. Deux skills : `relecture-ligne-a-ligne`, `fusion-seance-atelier`. Deux outils :
+`extraire_texte_lecture.py`, `controle_image_qui_souffle.py` (banc commun, 12 cas), le second ajouté à `rapport_audit.py`.
+La page Bonus de 4e_C1.4 perd ses boutons sans effet, sa note toujours à 0 et sa musique automatique.
+
+**Réconcilié avec les lots V3 de la Sentinelle** (#1459 à #1465), fusionnés pendant ce travail sur les mêmes pages : 11 fichiers
+en conflit, résolus un par un en gardant les deux apports (droit d'auteur ET droit à l'image, IP65/IP67, deux facteurs).
+
+**Erreurs de l'orchestrateur, réparées avant livraison** : l'échauffement tableur de deux séquences déplacé contre la n°297,
+remis en place ; « 5e : 5 séquences » dans l'inventaire de la phase 0 (il y en a 6).
+
+**Exécuté** : tous les tests du thème 1, comparés à `main` (aucun rouge nouveau) ; `banc_generique.mjs` sur les 14 séquences :
+13 sans refus, 5e_C1.5 refusée comme sur `main` depuis #1461 (le banc ne sait pas faire les trois relevés exigés) ;
+`banc_lecture.mjs` (133 documents, 0 refus) ; contrôles statiques (mode mission, débordement, tactile, impression, sauvegarde,
+chaînes, gestes, voix, questions seules) ✅ ; `verif_regles_audit.py` ✅.
+**Non exécuté** : un vrai téléphone ; l'impression à l'œil ; l'écoute des voix ; le lien du ZIP sur le site publié.
+
+**Touché (n°302)** : thème 1 (séquences, QCM, activités, synthèses, lexiques, fiches, données, ateliers et leurs sources) ; douze
+rappels de cahier des charges et six pages d'accueil d'ateliers dans les thèmes 2 et 3 (« exercice 2 », « Les mots de
+référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/skills/` ; `SKILLS_AUDIT.md` ; fichiers engendrés ; ce journal.
