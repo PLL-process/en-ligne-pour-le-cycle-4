@@ -114,9 +114,20 @@ const lien = p.locator('#video-book-train a.ressource-lien');
 ok('8 · la vidéo s\'ouvre dans un nouvel onglet, depuis un lien',
    (await lien.count()) === 1 && (await lien.getAttribute('target')) === '_blank'
    && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(await lien.getAttribute('href')));
-ok('9 · l\'activité dit qu\'elle demande Internet, et son repli (n°305)',
-   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 1
-   && (await p.locator('#video-book-train .ressource-repli').count()) === 1);
+// 22/12/2026 : la vidéo est devenue un complément ; les deux observations sont désormais au pied de la question.
+const repliVideo = await p.locator('#video-book-train .ressource-repli').innerText();
+const preuvesVideo = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => {
+  const d = f.querySelector('p.doc'); return d && d.textContent.trim();
+}));
+ok('9 · la vidéo est facultative : le repli et les deux observations sont disponibles hors ligne (n°305)',
+   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 0
+   && (await p.locator('#video-book-train .ressource-repli').count()) === 1
+   && /sans elle/.test(repliVideo)
+   && /vidéo YouTube et sa traduction sont des compléments/.test(await p.locator('#video-book-train > p').first().innerText())
+   && preuvesVideo.length === 2
+   && preuvesVideo.every(d => d && /Observation disponible sans vidéo/.test(d) && d.length > 100)
+   && /le suivant ne peut partir/i.test(preuvesVideo[0])
+   && /deux bords restent à la même hauteur/i.test(preuvesVideo[1]), JSON.stringify(preuvesVideo));
 const groupes = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => ({
   legende: !!f.querySelector('legend'), bonne: f.dataset.bonne,
   valeurs: [...f.querySelectorAll('input[type=radio]')].map(i => i.value),
