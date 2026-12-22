@@ -47285,3 +47285,9 @@ chaînes, gestes, voix, questions seules) ✅ ; `verif_regles_audit.py` ✅.
 **Touché (n°302)** : thème 1 (séquences, QCM, activités, synthèses, lexiques, fiches, données, ateliers et leurs sources) ; douze
 rappels de cahier des charges et six pages d'accueil d'ateliers dans les thèmes 2 et 3 (« exercice 2 », « Les mots de
 référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/skills/` ; `SKILLS_AUDIT.md` ; fichiers engendrés ; ce journal.
+
+## 2026-12-21 (22 h 02) — Audit V3 thème 1 : des résultats vérifiés, des textes relus (Sentinelle du Continuum)
+
+- Sur la base de la fusion #1466. Chengdu : deux champs distincts avec et sans les deux valeurs écartées ; refuser les nombres inversés ou suivis de texte. Le relevé des anomalies est à relire, pas déclaré vrai à partir de mots-clés. Tsinghua 4e et 3e : ratio (t de CO₂/ha) et estimation (millions de t de CO₂) vérifiés séparément avec arrondis usuels. Les avis sur la source, les limites et l'équivalence restent à relire.
+- Numérique et société, activité 5 : la page vérifie les quatre choix et compte les lignes sans attribuer de points automatiques au sens d'une rédaction. Grille à sept critères de relecture et corrigé conservés. Une phrase contenant « rapport », une date et un pourcentage ne vaut pas une source fiable.
+- 156 contrôles Chromium ciblés sans réseau à 390 et 1280 px dans les deux modes, exemples inversés et mal formés, source fictive, sauvegarde puis rechargement. Fichiers hors de ce périmètre, identifiants historiques, choix et clés QCM, textes de consigne et voix conservés. Aucun changement de programme ni de dépôt hors thème 1.

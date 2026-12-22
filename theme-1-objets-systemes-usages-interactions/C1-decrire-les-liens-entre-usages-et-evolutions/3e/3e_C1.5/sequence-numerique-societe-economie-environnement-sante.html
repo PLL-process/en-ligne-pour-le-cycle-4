@@ -3433,12 +3433,6 @@ parce que des classes l'utilisent déjà.</p>
     el.className = "enc " + etat;
     el.textContent = sym + " " + (texte || {juste: "juste", faux: "à revoir", vide: "sans réponse"}[etat]);
   }
-  function lignesDe(brut){
-    var l = brut.split(/\n+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
-    if (l.length >= 3) return l;
-    var p = brut.replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*/g) || [];
-    return p.map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 1; });
-  }
   function verifierChoix(msgs){
     var justes = 0, vides = 0;
     Object.keys(QUESTIONS).forEach(function(nom){
@@ -4361,7 +4355,7 @@ parce que des classes l'utilisent déjà.</p>
       <li>Ce que mon argumentaire ne sait pas&nbsp;: ____ .</li>
     </ul>
   </details>
-  <div class="regard" id="a5_regard" hidden>Ce que je regarde dans ton argumentaire&nbsp;:
+  <div class="regard" id="a5_regard" hidden>Grille de relecture&nbsp;: la page compte les lignes. Le sens, la source du chiffre et l’argumentation se relisent avec le professeur.
     <ul>
       <li>six à huit lignes, une idée par ligne <span class="enc" data-pour="longueur"></span></li>
       <li>ton avis <span class="enc" data-pour="avis"></span></li>
@@ -4513,43 +4507,12 @@ parce que des classes l'utilisent déjà.</p>
   }
   function verifierTexte(msgs){
     var brut = (document.getElementById("a5_arg") || {}).value || "";
-    var cles = ["longueur", "avis", "incidence", "contraire", "chiffre", "conclusion", "angle"];
-    if (brut.trim().length < 120){
-      cles.forEach(function(k){ marquer(k, "vide"); });
-      msgs.push("Ton argumentaire est encore trop court : six à huit lignes, une idée par ligne.");
-      return 0;
-    }
-    var L = lignesDe(brut), n = norm(brut), dern = norm(L[L.length - 1]), justes = 0;
-    function noter(cle, ok, message, texte){ if (ok) justes++; else msgs.push(message); marquer(cle, ok ? "juste" : "faux", texte); }
-    noter("longueur", L.length >= 6 && L.length <= 8,
-      L.length < 6 ? "J'ai compté " + L.length + " ligne(s) : il en faut six au moins. Une idée par ligne : va à la ligne après chaque idée."
-                   : "J'ai compté " + L.length + " lignes : un argumentaire court tient en huit lignes au plus. Garde les idées les plus solides.",
-      L.length + " ligne" + (L.length > 1 ? "s" : ""));
-    noter("avis", AVIS.test(n), "Donne ton avis dès la première ligne : « Je pense que le smartphone est… pour la société, parce que… ».");
-    noter("incidence", THEMES.test(n), "Dis ce que le smartphone change pour des personnes, avec un exemple des séances 1 ou 2 : la vie privée, le travail, l'environnement…");
-    var opp = false, contraire = false;
-    for (var i = 0; i < L.length; i++){
-      var li = norm(L[i]);
-      if (!OPPOSITION.test(li)) continue;
-      opp = true;
-      if (THEMES.test(li) || (i + 1 < L.length && THEMES.test(norm(L[i + 1])))) { contraire = true; break; }
-    }
-    noter("contraire", contraire, opp
-      ? "Après ton connecteur d'opposition, dis ce que l'objet change en mal, et pour qui : la vie privée, l'environnement, un métier qui disparaît…"
-      : "Introduis l'incidence contraire par un connecteur d'opposition : mais, cependant, pourtant, en revanche, toutefois.");
-    var manque = [];
-    if (!NOMBRE.test(n)) manque.push("la valeur avec son unité (4,4 %…)");
-    if (!SOURCE.test(n)) manque.push("qui l'a mesuré (« Selon l'étude de… »)");
-    if (!ANNEE.test(n)) manque.push("l'année des données");
-    noter("chiffre", !manque.length, "Ton chiffre de la séance 3 n'est pas encore défendable : il manque " + manque.join(", ") + ".");
-    noter("conclusion", CONCLUSION.test(n), "Termine par une conclusion qui donne ton avis nuancé : « En conclusion… », « C'est pourquoi… ».");
-    var okAngle = ANGLE.test(dern) && !FAUX_ANGLE.test(dern);
-    var mAngle = FAUX_ANGLE.test(dern)
-      ? "« Complet », « ils se trompent » : ce n'est pas un angle mort. Dis ce que toi, tu ne sais pas : un lieu que ton chiffre ne couvre pas, une date, des personnes qu'on n'a pas entendues."
-      : (ANGLE.test(n) ? "Ce que ton argumentaire ne sait pas est bien écrit, mais pas à la fin : c'est sa dernière ligne."
-                       : "Ta dernière ligne doit dire ce que ton argumentaire ne sait pas. Commence-la par « Ce que mon argumentaire ne sait pas : … ».");
-    noter("angle", okAngle, mAngle);
-    return justes;
+    var lignes = brut.split(/\n/).filter(function(x){ return x.trim().length > 0; }).length;
+    var format = lignes >= 6 && lignes <= 8;
+    marquer("longueur", lignes ? (format ? "juste" : "faux") : "vide", lignes + " ligne(s) saisie(s)");
+    if (!format) msgs.push("Va à la ligne après chaque idée : le format attendu est de six à huit lignes.");
+    if (lignes) msgs.push("Ton texte n’est pas noté automatiquement. Compare-le point par point avec la grille, puis avec la correction. Reviens à la séance 3 pour vérifier la valeur, sa source et l’année des données.");
+    else msgs.push("Ton argumentaire n’est pas encore saisi.");
   }
   function memoriser(){
     if (typeof saveProgress4 === "function") saveProgress4();
@@ -4559,15 +4522,14 @@ parce que des classes l'utilisent déjà.</p>
                               : "⚠️ Impossible d'enregistrer ici : copie ton argumentaire avant de fermer la page.";
   }
   document.getElementById("a5_verifier").addEventListener("click", function(){
-    var msgs = [], total = 11;
+    var msgs = [], total = Object.keys(QUESTIONS).length;
     var regard = document.getElementById("a5_regard");
     if (regard) regard.hidden = false;
-    var justes = verifierChoix(msgs) + verifierTexte(msgs);
+    var justes = verifierChoix(msgs);
+    verifierTexte(msgs);
     var zone = document.getElementById("a5_retour");
     var classe = justes === total ? "ok" : (justes >= total / 2 ? "mixte" : "err");
-    var titre = justes === total ? "🎉 Tout est juste. Ouvre quand même la correction : elle dit pourquoi, et c'est ce qui se retient."
-      : (justes >= total / 2 ? "🟡 C'est bien parti : " + justes + " points sur " + total + ". Corrige les lignes marquées ✘, puis vérifie à nouveau."
-                             : "🔴 " + justes + " point" + (justes > 1 ? "s" : "") + " sur " + total + " pour l'instant. Relis la consigne, ouvre l'aide 1, puis vérifie à nouveau : on apprend en se corrigeant.");
+    var titre = justes + " / " + total + " réponses à choix justes. Le texte de 5.b est à relire séparément.";
     zone.className = "retour feedback " + classe;
     zone.textContent = "";
     var b = document.createElement("b"); b.textContent = titre; zone.appendChild(b);

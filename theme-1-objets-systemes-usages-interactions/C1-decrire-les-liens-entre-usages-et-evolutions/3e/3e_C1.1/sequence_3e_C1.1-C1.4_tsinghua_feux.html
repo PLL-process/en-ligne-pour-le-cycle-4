@@ -3524,6 +3524,11 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       obtenue pour 50 000 ha, <b>une équivalence</b> de ton choix, et enfin
       <b>l'avertissement méthodologique</b> qui doit accompagner ce chiffre partout où il ira.</label>
       <textarea id="a3_proxy" style="min-height:150px" aria-label="Le ratio, l'estimation, une équivalence et l'avertissement méthodologique"></textarea>
+    <div role="group" aria-label="Résultats numériques à vérifier" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;margin:.75rem 0">
+      <label for="a3_ratio_ha">Ratio (t de CO₂/ha)<input id="a3_ratio_ha" type="text" inputmode="decimal" data-releve-v3 style="display:block;width:100%;min-height:44px;box-sizing:border-box"></label>
+      <label for="a3_total_mt">Estimation (millions de t de CO₂)<input id="a3_total_mt" type="text" inputmode="decimal" data-releve-v3 style="display:block;width:100%;min-height:44px;box-sizing:border-box"></label>
+    </div>
+    <p class="note-relue"><b>À relire avec le professeur&nbsp;:</b> Vérifie que ton équivalence donne le facteur et l’unité. Indique d’où vient le ratio, ce qu’il ne mesure pas et ce que le lecteur ne doit pas conclure.</p>
     </div>
     <details class="etayage"><summary>🪜 Version étayée — des phrases à compléter</summary>
       <ul>
@@ -3536,8 +3541,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
       <p>Pour l'équivalence, divise l'estimation en <b>kg</b>CO₂e par le facteur choisi. Attention
       aux unités&nbsp;: 1,984 Mt = 1 984 000 000 kg.</p></details>
 
-    <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 4 réponses justes sur 5, et ce que le message de «&nbsp;Vérifier&nbsp;» te demande encore.</p>
-    <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
+    <p class="critere" style="font-size:.9em;color:var(--sub)">🎯 <b>Critère de réussite&nbsp;:</b> au moins 4 réponses justes sur 5, et les deux résultats numériques corrects. Pour le texte, utilise les critères de relecture.</p>
     <button type="button" data-check="3" class="btn check">✅ Vérifier l'activité 3</button>
     <p id="fb3" class="feedback" role="status"></p>
 
@@ -4253,7 +4257,7 @@ window.__exp = window.__exp || {};
 /* ══════ Sauvegarde locale ══════ */
 function collect(){
   const o={inputs:{}, valid:window.__valid, exp:window.__exp};
-  document.querySelectorAll("textarea,fieldset.qcm-groupe").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
+  document.querySelectorAll("textarea,fieldset.qcm-groupe,[data-releve-v3]").forEach(e=>{ if(e.id) o.inputs[e.id]=val(e.id); });
   // les cases « Avant de commencer » (règle n°304) : cochée ou non, rien d'autre
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(e=>{ if(e.id) o.inputs[e.id]=e.checked; });
   return o;
@@ -4423,21 +4427,19 @@ const CHECKS = {
                a3_4:"malhonnête : la phrase affirme là où le calcul estime, avec un ratio venu d'ailleurs",
                a3_5:"est un piège : l'un compte un véhicule, l'autre une personne — les périmètres diffèrent"};
     let ok=0; Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
-    const t = val("a3_proxy"), b = bas(t);
-    const ratio = nombre(b, "39", "68") || /39\s*,?\s*7|504\s?002/.test(b);
-    const estim = nombre(b, "1", "98") || /1\s?98[0-9]\s?000|1984000|1,984/.test(b);
-    const equiv = /km|passager|repas|voiture|tgv|avion/.test(b);
-    /* le point qui fait tout : l'avertissement */
-    const avert = /proxy|estimation|non officiel|pas une mesure|limite/.test(b) &&
-                  /2023|europ|autre (?:annee|territoire)/.test(b);
-    const complet = ratio && estim && equiv && avert && t.trim().length >= 180;
-    let manque = "";
-    if(!complet){
-      manque = " Il faut LES QUATRE : le ratio avec son calcul, l'estimation pour 50 000 ha, une équivalence, et l'avertissement méthodologique.";
-      if(ratio && estim && equiv && !avert)
-        manque = " Il manque le plus important : l'AVERTISSEMENT. Ce chiffre voyagera seul, détaché de ta page. Écris d'où vient le ratio — proxy européen 2023 — et qu'il n'est pas officiel pour la France 2026.";
-    }
-    return {score:ok,total:5,valide: ok>=4 && complet, extra: manque};
+    const compris = (id, min, max) => {
+      const t = val(id).trim();
+      if(!/^\d+(?:[,.]\d+)?$/.test(t)) return false;
+      const n = Number(t.replace(",","."));
+      return n >= min && n <= max;
+    };
+    const premier = compris("a3_ratio_ha",39.65,39.75), second = compris("a3_total_mt",1.975,1.995);
+    const saisie = !!val("a3_proxy").trim();
+    let extra = premier && second ? " Les deux résultats numériques sont corrects." : " Revois chaque champ numérique signalé.";
+    if(!premier) extra += " À revoir : Ratio (t de CO₂/ha).";
+    if(!second) extra += " À revoir : Estimation (millions de t de CO₂).";
+    extra += saisie ? " Texte saisi : son contenu n’est pas évalué automatiquement. Relis-le avec les critères et la correction." : " Il reste à rédiger la réponse.";
+    return {score:ok,total:5,valide:ok>=4 && premier && second && saisie,extra,relecture:true};
   },
 
   /* Activité 4 — ce qui ne se convertit pas (C1.4) */
@@ -4513,7 +4515,8 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
     const n=btn.dataset.check, r=CHECKS[n](), fb=$("fb"+n), ratio=r.score/r.total;
     let msg = r.score + " / " + r.total + (n==="0" ? " réponses justes." : " points validés.");
     // Le billet d'entrée n'est ni noté ni commenté comme une activité : il oriente (règle n°26).
-    if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
+    if(r.relecture){ fb.className="feedback show" + (r.score>=4 ? " ok" : " mixte"); msg=r.score+" / "+r.total+" réponses à choix justes."; }
+    else if(n==="0"){ fb.className="feedback show" + (r.valide ? " ok" : ""); }
     else if(r.valide){ fb.className="feedback show ok"; msg += " " + ENC_OK[r.score%3] + " Ouvre la correction : elle contient le corrigé complet, à comparer au tien."; }
     else if(ratio>=0.5){ fb.className="feedback show mixte"; msg += " " + ENC_MI[r.score%3]; }
     else { fb.className="feedback show err"; msg += " " + ENC_KO[r.score%3] + " Ouvre l'aide de niveau 2, puis reprends."; }
