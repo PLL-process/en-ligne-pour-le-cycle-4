@@ -71,17 +71,25 @@ for (const page of pages) {
     const c0 = info.cases[0], v0 = info.siennes[0], v1 = info.siennes[1] || v0;
     const lab = v => racine.locator(`.sac-lab[data-v="${v.replace(/"/g, '\\"')}"]`);
     const kase = c => racine.locator(`.sac-case[data-case="${c}"]`);
-    // geste 1 : l'étiquette, puis la case
-    await lab(v0).click(); await kase(c0).click();
+    // geste 1 : ouverture volontaire de la réserve, étiquette puis case
+    const voir = racine.locator(".sac-voir");
+    const reserve = racine.locator(".sac-reserve-l");
+    if (await reserve.isVisible()) await voir.click();
+    if (await reserve.isVisible()) faute(page, `schéma ${i + 1} : les propositions ne se replient pas`);
+    await voir.click(); await lab(v0).click(); await kase(c0).click();
     if (await coche(c0) !== v0) faute(page, `schéma ${i + 1} : étiquette puis case — le bouton n'est pas coché`);
-    // geste 2 : la case, puis l'étiquette
-    await kase(c0).click(); await lab(v1).first().click();
+    // geste 2 : depuis la réserve repliée, la case ouvre les propositions, puis la pose les replie
+    await voir.click(); await kase(c0).click();
+    if (!(await reserve.isVisible())) faute(page, `schéma ${i + 1} : case d'abord — les propositions restent cachées`);
+    await lab(v1).first().click();
+    if (await reserve.isVisible()) faute(page, `schéma ${i + 1} : après pose directe, la réserve ne se replie pas`);
     if (await coche(c0) !== v1) faute(page, `schéma ${i + 1} : case puis étiquette — le bouton n'est pas coché`);
     // geste 3 : le clavier
     await vider(); await kase(c0).focus(); await p.keyboard.press("Enter"); await p.keyboard.press("Enter");
     if (!(await coche(c0))) faute(page, `schéma ${i + 1} : au clavier, Entrée puis Entrée ne pose rien`);
-    // geste 4 : glisser
+    // geste 4 : glisser depuis une réserve ouverte manuellement
     await vider();
+    if (!(await reserve.isVisible())) await voir.click();
     const b1 = await lab(v0).boundingBox(), b2 = await kase(c0).boundingBox();
     if (b1 && b2) {
       await p.mouse.move(b1.x + b1.width / 2, b1.y + b1.height / 2); await p.mouse.down();
