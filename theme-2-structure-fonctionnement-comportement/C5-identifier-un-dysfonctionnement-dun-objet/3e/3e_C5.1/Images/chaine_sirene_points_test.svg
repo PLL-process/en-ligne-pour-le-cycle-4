@@ -1,61 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 344.2" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d" data-legende-unites="24.2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" font-family="Verdana, Arial, sans-serif" role="img" aria-labelledby="t d" data-legende-unites="26">
   <title id="t">La chaîne de la sirène et ses points de test</title>
-  <desc id="d">Schéma de la chaîne alimentant la sirène : batterie 12 volts, fusible, microcontrôleur avec sa sortie de commande, câble de liaison, sirène. Quatre points de test sont repérés : T1 tension aux bornes de la batterie, T2 tension après le fusible, T3 signal en sortie du microcontrôleur, T4 tension à l'entrée de la sirène. Rappel de sécurité : très basse tension uniquement. Unités : V (volts).</desc>
+  <desc id="d">Schéma de la chaîne qui alimente et commande la sirène : batterie 12 volts, fusible de la sirène, microcontrôleur, câble à deux fils, sirène. Une liaison en pointillés va de la batterie au microcontrôleur sans passer par le fusible : le microcontrôleur et la LED sont alimentés à part. Quatre points de test sont repérés : T1 tension de la batterie, T2 tension après le fusible, T3 signal de commande en sortie du microcontrôleur, qui n'est pas une tension de 12 volts, T4 tension à l'entrée de la sirène. Méthode : on mesure de point en point, dans l'ordre, et on compare à la valeur attendue. Rappel de sécurité : très basse tension uniquement. Unités : V (volts).</desc>
   <defs>
-    <marker id="car" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="24.5" markerHeight="24.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <marker id="car" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
       <path d="M0 0 L10 5 L0 10 z" fill="#61dafb"/>
     </marker>
+    <marker id="cap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c68ef2"/>
+    </marker>
   </defs>
-  <rect width="940" height="344.2" fill="#050f24" data-legende-unites-fond="320"/>
-  <text x="470" y="32" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">La chaîne de la sirène : où mesurer pour localiser la panne ?</text>
-
-  <!-- blocs -->
-  <g font-size="12" text-anchor="middle">
-    <rect x="40" y="120" width="130" height="70" rx="10" fill="#0d2347" stroke="#81fba1" stroke-width="2.5"/>
-    <text x="105" y="150" fill="#81fba1" font-weight="bold">🔋 Batterie</text>
-    <text x="105" y="170" fill="#9bbefc" font-size="10.5">12 V</text>
-
-    <rect x="230" y="128" width="90" height="54" rx="9" fill="#0d2347" stroke="#ffd66b" stroke-width="2.5"/>
-    <text x="275" y="152" fill="#ffd66b" font-weight="bold" font-size="11.5">Fusible</text>
-    <text x="275" y="169" fill="#9bbefc" font-size="10">protection</text>
-
-    <rect x="380" y="112" width="170" height="86" rx="10" fill="#0d2347" stroke="#c68ef2" stroke-width="2.5"/>
-    <text x="465" y="140" fill="#c68ef2" font-weight="bold" font-size="11.5">Microcontrôleur</text>
-    <text x="465" y="158" fill="#9bbefc" font-size="10">reçoit l'ordre « test »</text>
-    <text x="465" y="174" fill="#9bbefc" font-size="10">et commande la sortie</text>
-
-    <rect x="610" y="128" width="110" height="54" rx="9" fill="#0d2347" stroke="#61dafb" stroke-width="2.5"/>
-    <text x="665" y="152" fill="#61dafb" font-weight="bold" font-size="11.5">Câble</text>
-    <text x="665" y="169" fill="#9bbefc" font-size="10">liaison 2 fils</text>
-
-    <rect x="780" y="120" width="120" height="70" rx="10" fill="#0d2347" stroke="#ff7b88" stroke-width="2.5"/>
-    <text x="840" y="150" fill="#ff7b88" font-weight="bold">📢 Sirène</text>
-    <text x="840" y="170" fill="#9bbefc" font-size="10.5">12 V</text>
-  </g>
-
-  <!-- liaisons -->
-  <line x1="170" y1="155" x2="224" y2="155" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
-  <line x1="320" y1="155" x2="374" y2="155" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
-  <line x1="550" y1="155" x2="604" y2="155" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
-  <line x1="720" y1="155" x2="774" y2="155" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
-
-  <!-- points de test : posés au-dessus du fil, une pointe de touche pointillée descend sur le fil -->
-  <g font-size="11" text-anchor="middle" font-weight="bold">
-    <line x1="197" y1="132" x2="197" y2="151" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="197" cy="116" r="14" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="197" y="121" fill="#ffd66b">T1</text>
-    <line x1="347" y1="132" x2="347" y2="151" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="347" cy="116" r="14" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="347" y="121" fill="#ffd66b">T2</text>
-    <line x1="577" y1="132" x2="577" y2="151" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="577" cy="116" r="14" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="577" y="121" fill="#ffd66b">T3</text>
-    <line x1="747" y1="132" x2="747" y2="151" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="747" cy="116" r="14" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="747" y="121" fill="#ffd66b">T4</text>
-  </g>
-  <g font-size="10.5" fill="#9bbefc" text-anchor="middle">
-    <text x="197" y="216">T1 : tension batterie</text>
-    <text x="347" y="216">T2 : tension après fusible</text>
-    <text x="577" y="216">T3 : signal de commande</text>
-    <text x="747" y="216">T4 : tension entrée sirène</text>
-  </g>
-
-  <rect x="60" y="248" width="820" height="48" rx="10" fill="#173666" stroke="#274a8a"/>
-  <text x="470" y="268" fill="#e4eaf5" font-size="12" text-anchor="middle"><tspan fill="#61dafb" font-weight="bold">Méthode :</tspan> on mesure de point en point DANS L'ORDRE ; la panne se situe entre le dernier point correct et le premier point anormal.</text>
-  <text x="470" y="288" fill="#ffd66b" font-size="11" text-anchor="middle">⚠ Sécurité : très basse tension uniquement (12 V) — jamais d'intervention sur un circuit relié au secteur.</text>
+  <rect width="840" height="430" fill="#050f24" data-legende-unites-fond="404"/>
+  <text x="420" y="32" fill="#81aaff" font-size="19" font-weight="bold" text-anchor="middle">La chaîne de la sirène : où mesurer pour localiser la panne ?</text>
+  <polyline points="80,158 80,78 435,78 435,154" fill="none" stroke="#c68ef2" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#cap)"/>
+  <text x="257" y="68" fill="#c68ef2" font-size="15" text-anchor="middle">le microcontrôleur et la LED : alimentés à part</text>
+  <rect x="20" y="158" width="120" height="86" rx="10" fill="#0d2347" stroke="#81fba1" stroke-width="2.5"/>
+  <text x="80" y="194" fill="#81fba1" font-size="15" text-anchor="middle" font-weight="bold">Batterie</text>
+  <text x="80" y="218" fill="#9bbefc" font-size="15" text-anchor="middle">12 V</text>
+  <rect x="196" y="158" width="104" height="86" rx="10" fill="#0d2347" stroke="#ffd66b" stroke-width="2.5"/>
+  <text x="248" y="194" fill="#ffd66b" font-size="15" text-anchor="middle" font-weight="bold">Fusible</text>
+  <text x="248" y="218" fill="#9bbefc" font-size="15" text-anchor="middle">de la sirène</text>
+  <rect x="356" y="158" width="158" height="86" rx="10" fill="#0d2347" stroke="#c68ef2" stroke-width="2.5"/>
+  <text x="435" y="184" fill="#c68ef2" font-size="15" text-anchor="middle" font-weight="bold">Microcontrôleur</text>
+  <text x="435" y="206" fill="#9bbefc" font-size="15" text-anchor="middle">reçoit l'ordre</text>
+  <text x="435" y="226" fill="#9bbefc" font-size="15" text-anchor="middle">« test »</text>
+  <rect x="570" y="158" width="92" height="86" rx="10" fill="#0d2347" stroke="#61dafb" stroke-width="2.5"/>
+  <text x="616" y="194" fill="#61dafb" font-size="15" text-anchor="middle" font-weight="bold">Câble</text>
+  <text x="616" y="218" fill="#9bbefc" font-size="15" text-anchor="middle">2 fils</text>
+  <rect x="718" y="158" width="102" height="86" rx="10" fill="#0d2347" stroke="#ff7b88" stroke-width="2.5"/>
+  <text x="769" y="194" fill="#ff7b88" font-size="15" text-anchor="middle" font-weight="bold">Sirène</text>
+  <text x="769" y="218" fill="#9bbefc" font-size="15" text-anchor="middle">12 V</text>
+  <line x1="140" y1="201" x2="193" y2="201" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
+  <line x1="300" y1="201" x2="353" y2="201" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
+  <line x1="514" y1="201" x2="567" y2="201" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
+  <line x1="662" y1="201" x2="715" y2="201" stroke="#61dafb" stroke-width="3.5" marker-end="url(#car)"/>
+  <line x1="165" y1="142" x2="165" y2="197" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="165" cy="124" r="18" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="165" y="129.5" fill="#ffd66b" font-size="15" font-weight="bold" text-anchor="middle">T1</text>
+  <line x1="325" y1="142" x2="325" y2="197" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="325" cy="124" r="18" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="325" y="129.5" fill="#ffd66b" font-size="15" font-weight="bold" text-anchor="middle">T2</text>
+  <line x1="539" y1="142" x2="539" y2="197" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="539" cy="124" r="18" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="539" y="129.5" fill="#ffd66b" font-size="15" font-weight="bold" text-anchor="middle">T3</text>
+  <line x1="687" y1="142" x2="687" y2="197" stroke="#ffd66b" stroke-width="2" stroke-dasharray="3 2"/><circle cx="687" cy="124" r="18" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/><text x="687" y="129.5" fill="#ffd66b" font-size="15" font-weight="bold" text-anchor="middle">T4</text>
+  <text x="40" y="278" fill="#9bbefc" font-size="15" text-anchor="start">T1 : tension de la batterie</text>
+  <text x="40" y="304" fill="#9bbefc" font-size="15" text-anchor="start">T2 : tension après le fusible</text>
+  <text x="400" y="278" fill="#9bbefc" font-size="15" text-anchor="start">T3 : signal de commande (pas une tension de 12 V)</text>
+  <text x="400" y="304" fill="#9bbefc" font-size="15" text-anchor="start">T4 : tension à l'entrée de la sirène</text>
+  <rect x="20" y="326" width="800" height="66" rx="10" fill="#173666" stroke="#274a8a"/>
+  <text x="420" y="352" fill="#e4eaf5" font-size="15" text-anchor="middle"><tspan fill="#61dafb" font-weight="bold">Méthode :</tspan> on mesure de point en point, DANS L'ORDRE, et on compare à la valeur attendue.</text>
+  <text x="420" y="378" fill="#ffd66b" font-size="15" text-anchor="middle">⚠ Très basse tension uniquement (12 V) : jamais un circuit relié au secteur.</text>
 <style><![CDATA[
 /* — impression : fond blanc, couleurs conservées (décision de Pascal, 02/09/2026) —
    Un objet embarqué applique le media print de la page qui l'appelle : ce
@@ -82,4 +70,4 @@
   [stroke="#ffd66b"]{stroke:#996f00}
 }
 ]]></style>
-<text data-legende-unites="ligne" x="470" y="335" text-anchor="middle" font-size="11" fill="#9bbefc" font-family="Verdana, Arial, sans-serif">Unités : V (volts)</text></svg>
+<text data-legende-unites="ligne" x="420" y="417" text-anchor="middle" font-size="15" fill="#9bbefc" font-family="Verdana, Arial, sans-serif">Unités : V (volts)</text></svg>

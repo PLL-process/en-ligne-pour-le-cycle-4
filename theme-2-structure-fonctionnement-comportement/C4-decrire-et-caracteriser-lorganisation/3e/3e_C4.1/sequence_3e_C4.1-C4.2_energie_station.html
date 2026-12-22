@@ -3281,7 +3281,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="declencheur">
     <p><b>Souviens-toi de la panne…</b><br>Pendant l'exercice cyclone, la station d'alerte s'est tue. <br>L'équipe
     de « SOS station » a réparé le câble et le fusible (la petite pièce qui coupe le circuit quand le courant devient dangereux). <br>Mais le rapport de la mairie pointe un problème plus grave :
-    <b>la station est branchée sur le réseau EDF (le courant des prises, qui arrive par les lignes électriques)</b>. <br>Or, pendant un vrai cyclone, le réseau coupe presque toujours…
+    <b>la station a bien un petit panneau et une batterie, mais ils ne tiennent pas un cyclone entier : elle compte surtout sur le réseau EDF (le courant des prises, qui arrive par les lignes électriques)</b>. <br>Or, pendant un vrai cyclone, le réseau coupe presque toujours…
     au moment précis où l'on a le plus besoin d'être alerté !</p>
     <p>La mission de la 3e : <b>concevoir l'alimentation AUTONOME de la station</b>. <br>
     ① Élaborer sa chaîne d'énergie — ce n'est plus fourni : c'est toi le concepteur. <br>
@@ -3317,7 +3317,9 @@ body.ms .cac-reserve{--cac-bas:84px}
 <section class="card">
   <h2>🔀 Trois façons de vivre la séquence</h2>
   <div class="donnees">
-    <p>🅰 <b>Avec matériel</b> : petit panneau solaire, batterie et multimètre au labo (très basse tension uniquement) — mesures réelles de tension et de courant.</p>
+    <p>🅰 <b>Avec matériel</b> : petit panneau solaire, batterie et multimètre au labo (très basse tension uniquement) — mesures réelles de tension et de courant.
+    <br><b>Sécurité :</b> un fusible à la sortie de la batterie ; câblage vérifié par le professeur avant de brancher.
+    <br>La tension (V) se mesure aux bornes. Le courant (A) se mesure en série : <b>jamais</b> le multimètre réglé sur A aux bornes de la batterie.</p>
     <p>🅱 <b>En simulation</b> : le simulateur d'autonomie intégré à la page (aucun matériel).</p>
     <p>🅲 <b>Sans matériel</b> : fiches imprimables, schéma-bloc papier et calculs à la main — tout est faisable sur une feuille de brouillon.</p>
   </div>
@@ -3643,6 +3645,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Repère le trajet : panneau → régulateur → sélection de source → adaptation à 5 V. <br>La batterie est une branche de stockage reliée au régulateur : identifie la charge et la décharge. <br>Pour chaque fonction, compare ce qui entre dans le bloc et ce qui en sort.</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Le régulateur protège la batterie (ni surcharge, ni décharge totale). <br>Le basculement sélectionne une source disponible : alimentation secteur isolée si elle est présente, ou alimentation solaire/batterie selon le montage. <br>Une fonction se dit par un verbe : CONVERTIR change la forme de l'énergie, STOCKER la garde, DISTRIBUER choisit où elle va, ALIMENTER la fournit au bon niveau. <br>Les intrus sont des <b>actionneurs de sortie</b> : ils consomment de l'énergie, ils n'en fournissent pas à la station.</p></details>
+    <p>📝 Pour finir, recopie ton schéma-bloc sur une feuille, avec les fonctions et les natures d'énergie.</p>
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
@@ -3877,9 +3880,10 @@ body.ms .cac-reserve{--cac-bas:84px}
 <section class="card" id="rp-act2">
   <h2>🔋 Séance 2 — Dimensionner la batterie, lire le site (3e_C4.1 · 3e_C4.2)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : combien d'énergie stocker pour tenir 72 h sans soleil, et que va subir la station au bord de mer ?</p>
+  <p>Ta chaîne est construite. Reste à savoir quelle taille donner au bloc STOCKER.</p>
 
   <div class="activite" id="act2">
-    <header><span class="num">Activité 2</span><h3>Dimensionner pour tenir 72 h — au simulateur</h3><span class="duree">⏱ 30 min</span></header>
+    <header><span class="num">Activité 2</span><h3>Dimensionner pour tenir 72 h — au simulateur</h3><span class="duree">⏱ 25 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> calculer l'énergie nécessaire pour 72 h d'autonomie et choisir la batterie, puis VÉRIFIER au simulateur de coupure.</div>
       <div><b>Compétence :</b> 3e_C4.1 (dimensionner, c'est élaborer sérieusement).</div>
@@ -4061,16 +4065,16 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div><b>Production attendue :</b> 5 associations contrainte → exigence.</div>
       <div><b>Ressources :</b> le document du site ci-dessous.</div>
     </div></details>
-    <figure class="figure">
-      <object data="Images/contraintes_site_cyclonique.svg" type="image/svg+xml" aria-label="La station et les contraintes du site : vent, embruns, UV, chaleur, environnement" style="width:100%"></object>
-      <figcaption>Cinq contraintes pèsent sur chaque pièce de la station.</figcaption>
+    <figure class="figure" style="margin-inline:calc(-1 * clamp(0px, 700px - 100vw, 28px))">
+      <img src="Images/doc_contraintes_site.svg" alt="Ce que le lieu fait subir à la station, en bord de mer, à la Martinique. Vent : jusqu'à 230 km/h (kilomètres par heure) pendant un cyclone ; il pousse et secoue toutes les pièces. Embruns : le vent porte de l'eau de mer salée jusqu'à la station, toute l'année. Soleil : des rayons UV (ultraviolets) très forts, toute l'année. Chaleur et humidité : l'air est chaud et humide, les pluies sont fortes, et l'électronique chauffe aussi. Environnement : fabriquer, transporter et jeter une pièce pollue. Le document ne dit pas quel matériau choisir." loading="lazy" style="display:block;width:100%;max-width:400px;margin:0 auto">
+      <figcaption>Cinq contraintes pèsent sur chaque pièce de la station. Le document dit ce que la pièce subit : à toi de trouver ce qu'il faut.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb976966f64" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> pour chaque contrainte, choisis l'exigence qu'elle impose.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="c3_1" data-melange="1">
   <legend>💨 Vent cyclonique (230 km/h) : quelle exigence impose-t-il ?</legend>
-  <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__2" value="des couleurs vives" data-pourquoi="La couleur ne retient pas un mât : relis ce que le document demande face à 230 km/h."><label for="c3_1__2">des couleurs vives</label></div>
-  <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__4" value="rien de particulier" data-pourquoi="À 230 km/h, une station ordinaire s'envole : le document impose une exigence, retrouve-la."><label for="c3_1__4">rien de particulier</label></div>
+  <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__2" value="des couleurs vives" data-pourquoi="La couleur ne retient pas un mât : pense à ce que fait un vent de 230 km/h."><label for="c3_1__2">des couleurs vives</label></div>
+  <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__4" value="rien de particulier" data-pourquoi="À 230 km/h, une station ordinaire s'envole : il faut quelque chose qui la retienne."><label for="c3_1__4">rien de particulier</label></div>
   <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__3" value="un coffret plus grand" data-pourquoi="Plus grand, le coffret offre plus de prise au vent : c'est l'inverse de ce qu'il faut."><label for="c3_1__3">un coffret plus grand</label></div>
   <div class="qcm-option"><input type="radio" name="c3_1" id="c3_1__1" value="des fixations renforcées et un mât très résistant"><label for="c3_1__1">des fixations renforcées et un mât très résistant</label></div>
 </fieldset>
@@ -4079,7 +4083,7 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="qcm-option"><input type="radio" name="c3_2" id="c3_2__1" value="des métaux protégés contre la corrosion"><label for="c3_2__1">des métaux protégés contre la corrosion</label></div>
   <div class="qcm-option"><input type="radio" name="c3_2" id="c3_2__2" value="de l&#x27;acier brut, moins cher à remplacer" data-pourquoi="Le sel fait rouiller l'acier brut en quelques mois : le prix ne compte plus si la pièce casse."><label for="c3_2__2">de l'acier brut, moins cher à remplacer</label></div>
   <div class="qcm-option"><input type="radio" name="c3_2" id="c3_2__3" value="du bois vernis tous les deux ans" data-pourquoi="Le vernis s'écaille au soleil et à la pluie, puis le bois pourrit : relis l'encadré des embruns."><label for="c3_2__3">du bois vernis tous les deux ans</label></div>
-  <div class="qcm-option"><input type="radio" name="c3_2" id="c3_2__4" value="une peinture blanche plus épaisse" data-pourquoi="Une peinture se raye, et le sel passe dessous : le document demande de protéger le métal lui-même."><label for="c3_2__4">une peinture blanche plus épaisse</label></div>
+  <div class="qcm-option"><input type="radio" name="c3_2" id="c3_2__4" value="une peinture blanche plus épaisse" data-pourquoi="Une peinture se raye, et le sel passe dessous : c'est le métal lui-même qui doit résister."><label for="c3_2__4">une peinture blanche plus épaisse</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="c3_3" data-melange="1">
   <legend>☀ UV intenses : quelle exigence imposent-ils ?</legend>
@@ -4100,14 +4104,15 @@ body.ms .cac-reserve{--cac-bas:84px}
   <div class="qcm-option"><input type="radio" name="c3_5" id="c3_5__4" value="coller toutes les pièces entre elles" data-pourquoi="Des pièces collées ne se démontent plus : à la première panne, on jette tout."><label for="c3_5__4">coller toutes les pièces entre elles</label></div>
   <div class="qcm-option"><input type="radio" name="c3_5" id="c3_5__1" value="des matériaux recyclables et des pièces réparables"><label for="c3_5__1">des matériaux recyclables et des pièces réparables</label></div>
   <div class="qcm-option"><input type="radio" name="c3_5" id="c3_5__2" value="du tout-jetable, plus simple" data-pourquoi="Jeter la station à chaque panne multiplie les déchets : c'est le contraire de la contrainte."><label for="c3_5__2">du tout-jetable, plus simple</label></div>
-  <div class="qcm-option"><input type="radio" name="c3_5" id="c3_5__3" value="importer de très loin" data-pourquoi="Un long transport consomme du carburant : le document demande de le limiter."><label for="c3_5__3">importer de très loin</label></div>
+  <div class="qcm-option"><input type="radio" name="c3_5" id="c3_5__3" value="importer de très loin" data-pourquoi="Un long transport consomme du carburant : relis l'encadré de l'environnement."><label for="c3_5__3">importer de très loin</label></div>
 </fieldset>
     </div>
-    <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Relis les encadrés du document : chaque contrainte contient déjà sa conséquence. Le sel attaque quoi ? Les UV fragilisent quoi ?</p></details>
+    <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Lis dans chaque encadré ce que le lieu fait subir à la pièce. <br>Demande-toi ensuite : qu'est-ce que cela abîme, et qu'est-ce qui l'en protège ? <br>Le sel attaque quoi ? Les UV fragilisent quoi ?</p></details>
     <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Étanche ET ventilé n'est pas contradictoire : aérations en chicane, membranes… L'électronique chauffe : sans ventilation elle cuit ; sans étanchéité elle prend l'eau tropicale.</p></details>
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+      <figure class="figure"><object data="Images/contraintes_site_cyclonique.svg" type="image/svg+xml" aria-label="Le site et ce qu'il impose : vent, fixations renforcées ; embruns, métaux protégés ; UV, traitement anti-UV ; chaleur et humidité, coffret étanche mais ventilé ; environnement, pièces recyclables et réparables" style="width:100%"></object><figcaption>Chaque contrainte, et ce qu'elle impose : compare avec tes réponses.</figcaption></figure>
       <p>Le vent : des fixations renforcées et un mât résistant. <br>
       Les embruns : des métaux protégés. <br>
       Les UV : des plastiques traités. <br>
@@ -4134,23 +4139,23 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div class="assoc"><label for="b6_2">b) Chute de tension dans le câble : U = R × I = 0,4 Ω × (ton courant du a) = … V</label><input type="number" id="b6_2" min="0" max="5" step="0.1" inputmode="decimal"></div>
       <fieldset class="qcm-groupe" id="b6_3" data-melange="1">
   <legend>c) Quel fusible choisir pour protéger la ligne (courant normal : celui du a) ?</legend>
-  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__2" value="un calibre égal au courant normal, sans marge" data-pourquoi="Au courant normal pile, le fusible fondrait pendant le fonctionnement normal de la station."><label for="b6_3__2">un calibre égal au courant normal, sans marge</label></div>
-  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__3" value="10 A : très large, aucun risque de fondre" data-pourquoi="Un court-circuit de quelques ampères passerait sans le faire fondre : ce fusible ne protégerait plus rien."><label for="b6_3__3">10 A : très large, aucun risque de fondre</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__2" value="un calibre égal au courant normal, sans marge" data-pourquoi="Sans marge, le fusible fondrait au premier petit pic de courant."><label for="b6_3__2">un calibre égal au courant normal, sans marge</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__3" value="10 A : très large, aucun risque de fondre" data-pourquoi="Un courant de 5 A, dix fois trop fort, passerait sans le faire fondre."><label for="b6_3__3">10 A : très large, aucun risque de fondre</label></div>
   <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__1" value="1 A : au-dessus du courant normal, il fond seulement en cas d&#x27;anomalie"><label for="b6_3__1">1 A : au-dessus du courant normal, il fond seulement en cas d'anomalie</label></div>
   <div class="qcm-option"><input type="radio" name="b6_3" id="b6_3__4" value="0,1 A : le plus sensible possible" data-pourquoi="La station consomme 0,5 A : ce fusible fondrait dès la mise sous tension."><label for="b6_3__4">0,1 A : le plus sensible possible</label></div>
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Deux formules seulement : P = U × I (donc I = P ÷ U), et la loi d'Ohm U = R × I. <br>Remplace par les valeurs et pose l'opération.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>I = 6 ÷ 12 = 0,5 A. <br>Puis U = 0,4 × 0,5 = 0,2 V : le câble « vole » 0,2 V à la station. <br>Négligeable ici, mais c'est pour ça qu'on limite la longueur des câbles. <br>Le fusible : à 0,5 A pile, il fondrait en fonctionnement normal ; à 10 A, il laisserait passer un court-circuit destructeur. <br>Souviens-toi du fusible de « SOS station » !</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>I = 6 ÷ 12 = 0,5 A. <br>Puis U = 0,4 × 0,5 = 0,2 V : le câble « vole » 0,2 V à la station. <br>Négligeable ici, mais c'est pour ça qu'on limite la longueur des câbles. <br>Le fusible : à 0,5 A, il n'aurait aucune marge et fondrait au premier petit pic de courant ; à 10 A, il laisserait passer un courant de 5 A, dix fois trop fort pour la station. <br>Souviens-toi du fusible de la sirène, dans « SOS station » !</p></details>
     <button class="btn small" data-check="6" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb6" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
       <p>I = P ÷ U = 6 ÷ 12 = <b>0,5 A</b>. <br>Chute dans le câble : U = R × I = 0,4 × 0,5 = <b>0,2 V</b> — la loi d'Ohm
       n'est pas une formule abstraite : elle explique pourquoi un câble trop long ou trop fin « mange » la tension. <br>Fusible : <b>1 A</b> — au-dessus du courant normal (0,5 A) pour ne pas fondre sans raison, assez bas pour couper
-      net un court-circuit. <br>C'est exactement le fusible que l'équipe « SOS station » avait remplacé !</p>
+      net un court-circuit. <br>C'est le même genre de pièce que le fusible de la sirène, dans « SOS station ».</p>
     </details>
     <div class="retenir"><b>🧠 À retenir :</b> P = U × I et U = R × I suffisent pour dimensionner courant, câble et fusible. La physique et la technologie sont les deux faces du même objet.</div>
-    <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre P (watts) et I (ampères) ; choisir un fusible « exactement » au courant normal (il fond tout le temps) ou énorme (il ne protège plus rien).</div>
+    <div class="erreurs"><b>⚠ Pièges classiques :</b> confondre P (watts) et I (ampères) ; choisir un fusible « exactement » au courant normal (il fond au moindre pic) ou énorme (il laisse passer des courants dangereux).</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 3 / 3 — activité bonus : elle ne compte pas dans la barre de progression, mais elle compte pour ta culture de technicien !</div>
     </details>
   </div>
@@ -4195,9 +4200,13 @@ body.ms .cac-reserve{--cac-bas:84px}
       <div><b>Production attendue :</b> 8 choix + 1 justification rédigée.</div>
       <div><b>Ressources :</b> l'abaque matériaux &amp; procédés ci-dessous.</div>
     </div></details>
-    <figure class="figure">
-      <object data="Images/materiaux_procedes_abaque.svg" type="image/svg+xml" aria-label="Abaque des matériaux et procédés pour les pièces de la station" style="width:100%"></object>
-      <figcaption>L'abaque du bureau d'études : matériau, procédé, et le POURQUOI.</figcaption>
+    <figure class="figure" style="margin-inline:calc(-1 * clamp(0px, 700px - 100vw, 28px))">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-start">
+        <img src="Images/doc_pieces_station.svg" alt="Les quatre pièces à fabriquer. Mât : un long tube, il porte tout et prend le vent, fabriqué en série. Coffret : une forme complexe avec des aérations, il protège l'électronique, fabriqué en série. Support du panneau : une longue barre de même forme partout, en haut du mât, elle doit être légère, fabriquée en série. Carénage de l'anémomètre : une petite forme sur mesure, un seul exemplaire." loading="lazy" style="flex:1 1 300px;width:100%;max-width:400px">
+        <img src="Images/doc_materiaux_station.svg" alt="Les matériaux du bureau d'études. Acier brut : très solide et lourd, rouille avec le sel, se recycle. Acier galvanisé à chaud : très solide et lourd, une couche de zinc le couvre, se recycle. Aluminium : léger, ne rouille pas, se recycle. PVC ordinaire : plastique bon marché, casse au soleil. ABS : plastique pour l'impression 3D, à vernir contre les UV. Polycarbonate traité anti-UV : plastique résistant aux chocs, isolant." loading="lazy" style="flex:1 1 300px;width:100%;max-width:400px">
+        <img src="Images/doc_procedes_station.svg" alt="Les procédés de mise en forme. Laminage + soudure : des rouleaux étirent le métal, on obtient des tubes et des tôles. Extrusion : la matière sort par une ouverture, on obtient des barres de même forme partout. Moulage par injection : du plastique fondu remplit un moule, pour des formes complexes ; le moule coûte très cher, chaque pièce ensuite très peu. Impression 3D : du plastique déposé couche par couche, sans moule ; chaque pièce prend des heures." loading="lazy" style="flex:1 1 300px;width:100%;max-width:400px">
+      </div>
+      <figcaption>L'abaque du bureau d'études : les pièces, les matériaux, les procédés. À toi de les associer.</figcaption>
     </figure>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c0490f19ce6" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>a) Choisis matériau et procédé pour chaque pièce (l'abaque t'aide, mais des pièges rôdent).<br>b) Rédige la justification COMPLÈTE pour le mât : au moins deux contraintes croisées.
     <br>Le mât, le coffret et le support sont fabriqués <b>en série</b>, pour équiper les stations de toute l'île ; le carénage est une pièce unique.</div>
@@ -4276,6 +4285,7 @@ body.ms .cac-reserve{--cac-bas:84px}
     <button class="btn small" data-check="4" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb4" role="status"></p>
     <details class="correction"><summary>📖 Correction complète</summary>
+      <figure class="figure"><object data="Images/materiaux_procedes_abaque.svg" type="image/svg+xml" aria-label="Le choix retenu pour chaque pièce de la station : matériau, procédé et contraintes croisées" style="width:100%"></object><figcaption>Pour chaque pièce : le matériau retenu, le procédé, et le POURQUOI.</figcaption></figure>
       <p>Mât : <b>acier galvanisé à chaud</b>, <b>laminage + soudure</b>. <br>Coffret : <b>polycarbonate anti-UV</b>,
       <b>injection</b> (forme complexe + série). <br>Support : <b>aluminium</b>, <b>extrusion</b> (profilé). <br>Carénage :
       <b>ABS verni</b>, <b>impression 3D</b> (pièce unique : un moule d'injection coûterait des milliers d'euros pour
@@ -4391,7 +4401,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 <section class="card">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
 <details class="bonus-replie"><summary>🎁 Les 4 défis du Bonus — ouvre-les quand tu as fini</summary>
-  <p>♻ <b>Défi citoyen :</b> relève la puissance (W) de 3 appareils de la maison. <br>Estime l'énergie qu'ils consomment en une journée (Wh). <br>Lequel pèse le plus lourd sur la facture ?</p>
+  <p>♻ <b>Défi citoyen :</b> relève la puissance (W) de 3 appareils de la maison. <br>Estime l'énergie qu'ils consomment en une journée (Wh). <br>Lequel pèse le plus lourd sur la facture ? <br>Lis l'étiquette appareil débranché, sans rien ouvrir.</p>
   <details class="correction"><summary>✅ Corrigé du défi citoyen</summary>
     <p><b>La méthode&nbsp;:</b> énergie (Wh, wattheures) = puissance (W, watts) × durée d'utilisation (h, heures). <br>La puissance se lit sur l'étiquette de l'appareil. <br>La durée, c'est toi qui l'estimes.</p>
     <p><b>Un exemple</b> (tes valeurs seront les tiennes)&nbsp;: <br>· box Internet&nbsp;: 10 W × 24 h = 240 Wh&nbsp;; <br>· téléviseur&nbsp;: 100 W × 4 h = 400 Wh&nbsp;; <br>· bouilloire&nbsp;: 2 000 W × 0,1 h (6 minutes) = 200 Wh.</p>
@@ -4473,7 +4483,7 @@ body.ms .cac-reserve{--cac-bas:84px}
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
-  <p>30 questions — dont 3 avec schémas à lire — pour vérifier toute la démarche du concepteur d'énergie.</p>
+  <p>30 questions — dont 7 avec un document à lire — pour vérifier toute la démarche du concepteur d'énergie.</p>
   <a class="btn qcm" href="qcm_3e_C4.1-C4.2_energie_station.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
 

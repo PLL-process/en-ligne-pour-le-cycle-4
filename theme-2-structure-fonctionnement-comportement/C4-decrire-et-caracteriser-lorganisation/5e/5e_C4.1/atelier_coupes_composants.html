@@ -1503,13 +1503,13 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     data-o3d-options='{"direction":[0.12,0.42,1.8],"etiquettes":[{"piece":"del","numero":1},{"piece":"resistance","numero":2},{"piece":"ldr","numero":3},{"piece":"carte","numero":4}],"coupe":{"normale":[0,0,1],"aide":"La coupe retire l’avant. Avance par petites étapes : certaines couches sont minces."}}'>
     <picture>
       <source media="(max-width: 600px)" srcset="Images/composants_3d_affiche_etroite.png">
-      <img src="Images/composants_3d_affiche.png" width="800" height="600" alt="De gauche à droite : DEL, résistance, capteur de luminosité à photorésistance, carte électronique.">
+      <img src="Images/composants_3d_affiche.png" width="800" height="600" alt="De gauche à droite : LED, résistance, capteur de luminosité à photorésistance, carte électronique.">
     </picture>
   </figure>
   <button type="button" class="o3d-btn" aria-controls="vue-composants-3d" hidden>🔄 Tourner la planche en 3D</button>
   <p id="aide-3d" class="o3d-aide">Fais glisser pour tourner ; deux doigts ou la molette pour zoomer. Au clavier : flèches, +, − et 0 pour revenir au départ.</p>
   <ol>
-    <li><strong>DEL (diode électroluminescente).</strong> Le petit élément actif est la puce, reliée aux deux pattes. L’enveloppe protège la puce et laisse passer sa lumière ; elle est rendue opaque ici pour mieux lire la coupe.</li>
+    <li><strong>LED (diode électroluminescente, « DEL » en français).</strong> Le petit élément actif est la puce, reliée aux deux pattes. L’enveloppe protège la puce et laisse passer sa lumière ; elle est rendue opaque ici pour mieux lire la coupe.</li>
     <li><strong>Résistance à couche.</strong> Le courant passe par une fine couche résistive portée par un support isolant. La spirale dans le modèle représente la couche ajustée, pas un fil bobiné. Les anneaux visibles à l’extérieur indiquent la valeur.</li>
     <li><strong>Photorésistance.</strong> C’est un exemple de capteur de luminosité. Sur la face exposée à la lumière, la piste sensible change de résistance selon l’éclairement. Ce modèle ne représente pas tous les capteurs de luminosité.</li>
     <li><strong>Carte électronique.</strong> Les pistes conductrices relient les composants. Le support isolant les maintient sans les relier électriquement ; ce n’est pas une plaque entièrement métallique.</li>
@@ -1532,7 +1532,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 </section>
 <section class="cartouche" aria-labelledby="preuve">
   <h2 id="preuve">Vérifie ce que tu as compris</h2>
-  <p>Sur une feuille de brouillon, dessine une DEL de côté. Indique les deux pattes, la puce et l’enveloppe. Entoure ce que tu pourrais identifier sur le composant fermé.</p>
+  <p>Sur une feuille de brouillon, dessine une LED de côté. Indique les deux pattes, la puce et l’enveloppe. Entoure ce que tu pourrais identifier sur le composant fermé.</p>
   <details><summary>Comparer avec les critères de réussite</summary><p>Les deux pattes et l’enveloppe se voient sur le composant fermé. La puce est à l’intérieur, reliée aux deux pattes. Sur le croquis, elle ne doit pas être dessinée dans une patte ni confondue avec toute l’enveloppe.</p></details>
 </section>
 <p>Pour aller plus loin : <a data-hors-ligne="source" href="https://www.vishay.com/docs/20144/ffconst.pdf">fabrication d’une résistance à couche (Vishay)</a> et <a data-hors-ligne="source" href="https://learn.sparkfun.com/tutorials/photocell-hookup-guide/photocell-overview">comportement d’une photorésistance (SparkFun)</a>. Ces références ne sont pas nécessaires pour manipuler la planche.</p>

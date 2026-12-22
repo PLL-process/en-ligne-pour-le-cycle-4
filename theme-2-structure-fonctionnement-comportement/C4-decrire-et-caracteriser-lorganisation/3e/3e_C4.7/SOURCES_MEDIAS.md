@@ -9,9 +9,9 @@ de Google Images ou de site tiers ; aucun hotlinking ; aucune carte protégée r
 | `Images/reseau_college_internet_packet_tracer.png` | **Capture d'écran réelle**, Cisco Packet Tracer 8.2, poste de Pascal, 11/12/2026 (Claude, pilotage à distance) : le fichier `3e_internet_sainte_luce_TECHNO-C4.pkt` ouvert — PC-Techno, PC-CDI et Station-Alerte reliés à Switch-College, Switch-College à Routeur-College, Routeur-College à R1, R1-R2-R3 en triangle, R2 à la Mairie, R3 à la Maison ; interfaces des routeurs allumées (`no shutdown`), liaisons toutes vertes ; chaque appareil posé dans son lieu sur l'arrière-plan du plan des lieux (collège de Sainte-Luce ; Internet, un réseau de réseaux ; la mairie, une maison) ; capture de la fenêtre (PrintWindow), recadrée sur l'arrière-plan, réduite à 1 440 px, 192 couleurs, sans retouche | image-objet : le réseau local du collège et son chemin vers Internet (act. 1) ; remplace `reseau_college_vers_internet.svg` (archivé) | interface © Cisco Systems, Inc., reproduite telle quelle à des fins d'illustration pédagogique ; arrière-plan : illustration Canva (ligne ci-dessous) ; topologie : CC0 | ~280 Ko |
 | `_generation/reseau_packet_tracer/fond_internet_sainte_luce_3e.jpg` | Illustration **générée avec Canva** (IA, 11/12/2026, Claude ; média Canva MAHdd3UZR7k ; invite en anglais, non conservée mot pour mot : une île en coupe isométrique, style vectoriel pastel premium — à gauche un collège martiniquais à toit de tuiles avec une salle de techno et un CDI ouverts, au centre des collines et des routes, à droite une mairie à colonnes et une maison créole au bord d'une plage ; sans personnage, sans texte, sans appareil), éclaircie et nommée zone par zone par `_outils/reseau_packet_tracer/fond.py`, 1 280 px | l'**arrière-plan** posé dans Packet Tracer (*Set Background Image*) : les lieux de la séance, où chaque appareil est glissé (clé de voûte n°389, point 7 — Pascal, 11/12/2026) ; embarquée dans le `.pkt`, visible sur la capture | contenu Canva (licence de contenu Canva), employé à des fins pédagogiques | ~120 Ko |
 | `3e_internet_sainte_luce_TECHNO-C4.pkt` | Fichier Packet Tracer 8.2 (Claude, sur le poste de Pascal, 11/12/2026) | montage de l'activité 1 : 3 PC, 1 commutateur 2960, 4 routeurs 2911, 1 portable ; noms d'appareils en français ; arrière-plan embarqué — proposé dans la page, facultatif (le logiciel demande un compte) | CC0 (contenu du montage) ; arrière-plan : illustration Canva | ~230 Ko |
-| `Images/trajet_message_martinique_monde.svg` | SVG original | Création Fable | CC0 | Trajet stylisé Sainte-Luce → Paris via câble sous-marin | ~6 Ko |
-| `Images/decoupage_en_paquets.svg` | SVG original | Création Fable | CC0 | Découpage en paquets numérotés et réassemblage | ~7 Ko |
-| `Images/table_routage_jeu.svg` | SVG original | Création Fable | CC0 | Table de routage de R2 et choix de la route | ~6 Ko |
+| `Images/trajet_message_martinique_monde.svg` | SVG original | Création Fable | CC0 | Trajet stylisé Sainte-Luce → Paris via câble sous-marin (correction de l'activité 2) | ~6 Ko |
+| `Images/decoupage_en_paquets.svg` | SVG original | Création Fable | CC0 | Découpage en paquets numérotés et réassemblage (correction de l'activité 3) | ~7 Ko |
+| `Images/table_routage_jeu.svg` | SVG original | Création Fable | CC0 | Table de routage de R2 et choix de la route (correction de l'activité 4) | ~6 Ko |
 | Simulateur SVG intégré (activité 5) | SVG inline original | Création Fable | CC0 | Réseau de 5 routeurs aux liaisons cliquables | inline |
 | `Images/trajet_alerte_schema_fleche_corrige.svg` | SVG | création originale (Fable) | CC0 | « Schéma fléché du trajet de l'alerte » — corrigé du « grand voyage » (règle d'or n°336, 16/11/2026) | ~5 Ko |
 
@@ -38,8 +38,8 @@ Copie, octet pour octet, de `theme-2-structure-fonctionnement-comportement/C4-de
 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `Images/doc_table_routage_r2.svg` | Les trois règles de la table de routage de R2 — sans aucun paquet aiguillé. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C4.7.json`, lui-même LU dans la consigne de l'activité 4 par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q16, q17, q18, q26 |
-| `Images/doc_paquets_arrivee.svg` | Trois paquets d'un message d'alerte, dans leur ordre d'arrivée — sans le message reconstitué. | Même chaîne, lu dans `Images/decoupage_en_paquets.svg`. | CC0 | QCM, q8, q10 |
+| `Images/doc_table_routage_r2.svg` | Les trois règles de la table de routage de R2 — sans aucun paquet aiguillé. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C4.7.json`, lui-même LU dans la consigne de l'activité 4 par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q16, q17, q18, q26 ; séquence, activité 4 (22/12/2026) |
+| `Images/doc_paquets_arrivee.svg` | Trois paquets d'un message d'alerte, dans leur ordre d'arrivée — sans le message reconstitué. | Même chaîne, lu dans `Images/decoupage_en_paquets.svg`. | CC0 | QCM, q8, q10 ; séquence, activité 3 (22/12/2026) |
 
 ## Animation « Pourquoi ça lague ? L'aller-retour d'un message » (04/12/2026)
 
@@ -53,7 +53,7 @@ Dessin original du lot (Fable), tracé à la main dans `_generation/aller_retour
 | Repères « on ne sent rien / léger retard / en retard » | moins de 30 ms · de 30 à 150 ms · plus de 150 ms | ordres de grandeur d'usage courant, regroupés d'après les seuils de la page « Ping test » de whatismypublicip.com (lue le 03/12/2026) |
 
 Ce sont des **minimums calculés**, pas des mesures : le câble ne suit pas la ligne droite et chaque routeur ajoute
-un délai. L'animation le dit à l'étape 5, et le « Défi mesure » du Bonus fait la mesure réelle.
+un délai. L'animation le dit à l'étape 5, et l'activité « À toi de mesurer » fait la mesure réelle.
 
 Points de cours relus sur whatismypublicip.com (pages « IP address checker » et « Ping test », lues le 03/12/2026), reformulés et vérifiés : rien n'en est copié ni traduit (site en « tous droits réservés »). L'article de son blog « IP addresses: what they are for » est écarté (erreurs sur l'annuaire des noms et sur l'adresse fixe).
 

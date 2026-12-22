@@ -96,8 +96,8 @@ d'aujourd'hui rend cette vérification permanente : elle lit le chemin dans la p
 
 ## Contrôles restant manuels
 
-Appareils réels iOS/Android · séance Filius version 🅰 au labo · comptes Packet Tracer
-(version 🅱) **À CONFIRMER** · relecture orthotypographique humaine.
+Appareils réels iOS/Android · séance Filius version 🅰 au labo · séance Packet Tracer
+(version 🅱) en classe · relecture orthotypographique humaine.
 
 ## Limites connues
 
@@ -158,3 +158,10 @@ Branche `fable/mesure-latence-3e`, partie de `main` du 05/12/2026 (64c131b), ave
 
 Non exécuté : la mesure réelle depuis la salle C1 (le réseau du collège peut la bloquer : la page se replie sur les mesures de Fort-de-France).
 
+## Relecture ligne à ligne du 22/12/2026
+
+- `node tests_3e_C4.7-C4.8.mjs` : **42 / 42**. Avant cette relecture, la suite était à 38 / 41 : trois tests (13, 19, 20)
+  attendaient d'anciennes phrases ou ne lisaient pas le nombre attendu de l'activité 6 dans la page ; ils sont remis à jour.
+  Un test neuf (5 bis) vérifie que l'activité 1 bis est validée et comptée (progression sur 7).
+- `node tests_regle_311_3e_C4.7.mjs` : **34 / 34**. `banc_generique.mjs` : aucun refus.
+- Le `.pkt` a été lu (sans Packet Tracer) : topologie conforme à la capture, aucune adresse ni route enregistrée.

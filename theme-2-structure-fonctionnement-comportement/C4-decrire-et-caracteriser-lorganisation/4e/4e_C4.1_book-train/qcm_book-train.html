@@ -284,11 +284,11 @@
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a><a href="sequence_4e_C4.1-C4.2-C4.4_book-train.html">← Séquence</a></nav>
 <main id="principal">
 <h1>Thème 2 · Martinique — 4e · Atelier : <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> — Un Book Train pour la Schœlcher</h1>
-<p class="subtitle">Décrire l’organisation du Book Train (10 q) · suivre les flux d’énergie (10 q) · repérer la chaîne d’information (10 q) — d’après les schémas de la séquence</p>
+<p class="subtitle">Décrire l’organisation du Book Train (10 q) · suivre les flux d’énergie (10 q) · repérer la chaîne d’information (4 q) · lire un algorigramme (6 q) — d’après les schémas de la séquence</p>
 <div class="badges">
   <span class="badge niveau">4e</span>
   <span title="Programme 2024 — 4e_C4.1 : Identifier les constituants d’une chaîne d’énergie et les associer à leurs fonctions." class="badge code">4e_C4.1</span><span title="Programme 2024 — 4e_C4.2 : Repérer les transformations d’énergie et les flux d’énergie au sein de l’objet ou du système technique." class="badge code">4e_C4.2</span><span title="Programme 2024 — 4e_C4.4 : Identifier les constituants de la chaîne d’information d’un objet réel et les associer à leur fonction." class="badge code">4e_C4.4</span>
-  <span class="badge theme">30 questions · 7 illustrées par les schémas du vrai logiciel · corrections détaillées</span>
+  <span class="badge theme">30 questions · 7 sur document · corrections détaillées</span>
 </div>
 <p style="text-align:center"><a href="sequence_4e_C4.1-C4.2-C4.4_book-train.html">⬅ Revenir à la séquence</a></p>
 
@@ -351,11 +351,12 @@
     <button class="btn" data-mode="marquees">Marquées « à revoir »</button>
   </div>
   <div id="cibleChoix" style="display:none;margin-top:10px;text-align:center">
-    <label for="selComp" style="font-size:.85em;color:var(--sub)">Compétence à réviser (OST : objet ou système technique) :</label>
+    <label for="selComp" style="font-size:.85em;color:var(--sub)">Partie à réviser :</label>
     <select id="selComp" style="max-width:420px;display:inline-block">
-      <option value="C4.1">4e_C4.1 — Organisation d'un OST</option>
+      <option value="C4.1">4e_C4.1 — Constituants, fonctions et diagramme</option>
       <option value="C4.2">4e_C4.2 — Transformations et flux d'énergie</option>
       <option value="C4.4">4e_C4.4 — Constituants de la chaîne d'information</option>
+      <option value="Algorigramme">Lire un algorigramme</option>
     </select>
   </div>
 </section>
@@ -429,12 +430,12 @@
 
 <script>
 "use strict";
-/* Banque de questions — Book Train 4e : 30 questions (C4.1 : 10 · C4.2 : 10 · C4.4 : 10) */
+/* Banque de questions — Book Train 4e : 30 questions (C4.1 : 10 · C4.2 : 10 · C4.4 : 4 · Algorigramme : 6) */
 const QUESTIONS = [
 /* ═══ C4.1 ═══ */
 {c:"C4.1",n:"Le déclencheur",q:"Dans le Book Train, qu'est-ce qui déclenche tout le fonctionnement du système ?",
  o:["la commande du livre saisie par le lecteur","le départ automatique du wagonnet toutes les dix minutes","l'arrivée du magasinier à son poste le matin","l'ouverture des portes de la bibliothèque au public"],r:0,
- expl:"Un système automatisé part toujours d'un événement déclencheur. Ici c'est la demande du lecteur : sans elle, rien ne bouge. C'est la première case de l'algorigramme, et c'est aussi ce qui explique que le système reste au repos la plupart du temps.",
+ expl:"Un système automatisé part toujours d'un événement déclencheur. Ici c'est la demande du lecteur : sans elle, rien ne bouge. C'est la première étape après DÉBUT, et c'est aussi ce qui explique que le système reste au repos la plupart du temps.",
  ex:"Un ascenseur ne monte pas tout seul : il attend qu'on appuie sur le bouton. L'appui, c'est l'événement déclencheur.",
  err:"Confondre « ce qui met le système sous tension » (l'alimentation électrique) et « ce qui le déclenche » (la demande). Le courant rend le mouvement possible ; la commande le décide.",
  d:["","Le wagonnet ne part pas tout seul à intervalle régulier : il attend une demande. Un système qui tournerait à vide userait le matériel pour rien.","Le magasinier intervient APRÈS la demande, pour chercher l'ouvrage : il exécute, il ne déclenche pas.","L'ouverture rend le service possible, mais aucun livre ne circule tant que personne n'a rien demandé."],
@@ -467,7 +468,7 @@ const QUESTIONS = [
  err:"Croire que le retour est un mouvement « en trop ». C'est au contraire ce qui rend le système utilisable toute la journée.",
  d:["Aucun nettoyage automatique n'intervient ; le retour est fonctionnel, pas hygiénique.","Le wagonnet est alimenté en permanence par le rail : il n'a pas de batterie à recharger.","Le retour n'est pas une question d'encombrement mais de disponibilité : le système doit pouvoir répondre à la demande suivante.",""],
  ret:"Un système automatisé revient à son état de départ : il boucle, donc il est prêt pour la demande suivante."},
-{c:"C4.1",n:"Automatisé n'est pas autonome",q:"Le Book Train est un système automatisé. Que signifie la présence du magasinier au sous-sol ?",
+{c:"C4.1",n:"La présence du magasinier",q:"Le Book Train est un système automatisé. Que signifie la présence du magasinier au sous-sol ?",
  o:["que le système est en panne et fonctionne en mode dégradé","qu'il est automatisé, mais pas autonome","que le magasinier surveille les capteurs en permanence","que le système n'est pas vraiment automatisé"],r:1,
  expl:"Automatisé signifie qu'une partie du fonctionnement se fait sans intervention. Autonome signifierait que tout se fait sans personne. Le Book Train automatise le TRAJET ; la recherche du livre en rayonnage reste humaine.",
  ex:"Un lave-linge est automatisé : il enchaîne seul ses programmes. Mais c'est toi qui charges le linge et qui lances le cycle.",
@@ -479,7 +480,7 @@ const QUESTIONS = [
  expl:"Deux personnes différentes encadrent le voyage : le magasinier charge au sous-sol (entrée), le bibliothécaire réceptionne au 3ᵉ étage et prévient le lecteur (sortie utile). Repérer où sont les humains dans un système automatisé fait partie de son analyse.",
  ex:"Dans une chaîne de production, un opérateur alimente la machine et un autre contrôle la pièce en sortie : deux postes, deux moments.",
  err:"Ne voir qu'un seul intervenant humain. Le système a une entrée et une sortie : les deux méritent d'être identifiées.",
- d:["La destination est programmée au moment de la commande ; le bibliothécaire du comptoir n'a pas à s'en occuper.","C'est le rôle du magasinier, au sous-sol. Les deux personnes n'interviennent pas au même moment ni au même endroit.","","Le trajet est automatique et contrôlé par les capteurs : personne ne le surveille à vue."],
+ d:["La destination est programmée au sous-sol, quand le magasinier dépose le livre ; le bibliothécaire du comptoir n'a pas à s'en occuper.","C'est le rôle du magasinier, au sous-sol. Les deux personnes n'interviennent pas au même moment ni au même endroit.","","Le trajet est automatique et contrôlé par les capteurs : personne ne le surveille à vue."],
  ret:"Repérer les interventions humaines fait partie de l'analyse d'un système automatisé."},
 {c:"C4.1",n:"Ce que le bloc contient",q:"Dans un diagramme fonctionnel, que trouve-t-on à l'intérieur d'un bloc, et que trouve-t-on sur les flèches ?",
  o:["dans le bloc : les énergies ; sur les flèches : les fonctions","dans le bloc : fonction et solution ; sur les flèches : les flux","dans le bloc : le nom du fabricant du composant","dans le bloc : le prix de la solution retenue"],r:1,
@@ -538,8 +539,8 @@ const QUESTIONS = [
  err:"Mettre un moteur partout où quelque chose bouge.",
  d:["Un moteur fait du mouvement avec du courant. Ici, c'est l'air comprimé qui pousse.","La génératrice fait du courant avec un mouvement : c'est l'inverse de ce qu'on veut.","","Le radiateur fait de la chaleur, pas un mouvement."],
  ret:"Vérin : l'air ou l'huile sous pression → énergie mécanique (la tige pousse ou soulève)."},
-{c:"C4.2",n:"Les quatre fonctions de la chaîne d'énergie",q:"Quel est l'ordre des quatre grandes fonctions de la chaîne d'énergie ?",
- img:{"src":"Images/chaine_energie_book-train.svg","alt":"Chaîne d’énergie : ALIMENTER (alimentation électrique adaptée), DISTRIBUER (commande de puissance), CONVERTIR (moteur), TRANSMETTRE (réducteur et organes d’entraînement). Les flèches portent l’énergie électrique puis cinétique. L’ordre de l’automate pilote DISTRIBUER. Action : déplacer le wagonnet et sa nacelle."},
+{c:"C4.2",n:"Les quatre fonctions de la chaîne d'énergie",q:"Dans la chaîne d'énergie du Book Train, du réseau au wagonnet, quel est l'ordre des quatre fonctions ?",
+ img:{src:"Images/doc_constituants_book_train.svg",alt:"Neuf constituants du Book Train, dans le désordre, avec ce que fait chacun. Le moteur électrique reçoit du courant et fait tourner le réducteur. Le terminal de commande reçoit la demande du lecteur. Le convertisseur change le 480 V ~ en 24 V ⎓. L'automate compare la position du wagonnet et la destination, puis envoie « ralentir » à l'armoire. Le réducteur et les galets font avancer le wagonnet sur le rail. Un capteur du rail voit passer le wagonnet et prévient l'automate. L'armoire laisse passer, dose ou coupe le courant du moteur. L'écran du comptoir affiche « votre livre arrive ». Le réseau du bâtiment fournit du 480 V ~. Le document ne dit ni la fonction de chacun, ni sa place, ni sa chaîne."},
  o:["convertir, alimenter, transmettre, distribuer","alimenter, distribuer, convertir, transmettre","acquérir, traiter, communiquer, agir","produire, stocker, consommer, recycler"],r:1,
  expl:"L'énergie arrive (ALIMENTER), est aiguillée et dosée (DISTRIBUER), change de forme (CONVERTIR), puis est acheminée jusqu'à l'effet utile (TRANSMETTRE). Ce quatuor se retrouve dans tous les systèmes, du store automatique à l'ascenseur.",
  ex:"Book Train : convertisseur (alimenter) → variateur, sur ordre (distribuer) → moteur (convertir) → réducteur et galets (transmettre) → le wagonnet avance.",
@@ -553,13 +554,13 @@ const QUESTIONS = [
  err:"Le piège classique : « le rail transporte le wagonnet donc c'est de l'information ». Transporter n'est pas informer.",
  d:["Un même objet peut avoir plusieurs fonctions, mais ici les deux (porter, alimenter) relèvent de l'énergie.","Guider physiquement n'est pas informer : le rail ne transporte aucune donnée, il porte et alimente.","","Le rail amène l'électricité au wagonnet : c'est un rôle de la chaîne d'énergie, pas seulement de la structure."],
  ret:"Un objet peut avoir plusieurs fonctions. Le rail porte et alimente : chaîne d'énergie."},
-{c:"C4.2",n:"Suivre l'énergie de bout en bout",q:"Quelle suite décrit correctement le parcours de l'énergie dans le Book Train ?",
- img:{"src":"Images/chaine_energie_book-train.svg","alt":"Chaîne d’énergie : ALIMENTER (alimentation électrique adaptée), DISTRIBUER (commande de puissance), CONVERTIR (moteur), TRANSMETTRE (réducteur et organes d’entraînement). Les flèches portent l’énergie électrique puis cinétique. L’ordre de l’automate pilote DISTRIBUER. Action : déplacer le wagonnet et sa nacelle."},
- o:["moteur → alimentation → commande → wagonnet","réseau → alimentation adaptée → commande de puissance → moteur → transmission → déplacement","capteurs → moteur → réseau → rail","transmission → réseau → moteur → commande"],r:1,
+{c:"C4.2",n:"Suivre l'énergie de bout en bout",q:"D'après ce que fait chaque constituant, quelle suite décrit le parcours de l'énergie dans le Book Train ?",
+ img:{src:"Images/doc_constituants_book_train.svg",alt:"Neuf constituants du Book Train, dans le désordre, avec ce que fait chacun. Le moteur électrique reçoit du courant et fait tourner le réducteur. Le terminal de commande reçoit la demande du lecteur. Le convertisseur change le 480 V ~ en 24 V ⎓. L'automate compare la position du wagonnet et la destination, puis envoie « ralentir » à l'armoire. Le réducteur et les galets font avancer le wagonnet sur le rail. Un capteur du rail voit passer le wagonnet et prévient l'automate. L'armoire laisse passer, dose ou coupe le courant du moteur. L'écran du comptoir affiche « votre livre arrive ». Le réseau du bâtiment fournit du 480 V ~. Le document ne dit ni la fonction de chacun, ni sa place, ni sa chaîne."},
+ o:["moteur → réseau → armoire → convertisseur → galets","réseau → convertisseur → armoire → moteur → galets","capteurs → moteur → réseau → armoire → galets","galets → réseau → moteur → armoire → convertisseur"],r:1,
  expl:"Suivre l'énergie « de la prise à l'effet utile » est le geste de base de la compétence : on part de la source, on suit chaque bloc, et on note à chaque flèche ce qui circule.",
  ex:"Refais l'exercice sur un ventilateur : prise → interrupteur → moteur → hélice → air en mouvement.",
  err:"Commencer le trajet au milieu (par le moteur). On part toujours de la source d'énergie.",
- d:["Le moteur reçoit de l’énergie électrique : il ne précède pas son alimentation.","","Les capteurs fournissent des informations ; ils ne constituent pas le départ de cette chaîne d’énergie.","Le moteur ne peut pas être en tête : il lui faut d'abord recevoir de l'énergie électrique mise en forme."],
+ d:["Le moteur reçoit de l’énergie électrique : il ne précède pas son alimentation.","","Les capteurs fournissent des informations ; ils ne constituent pas le départ de cette chaîne d’énergie.","Les galets ne peuvent pas être en tête : ils reçoivent leur mouvement du moteur."],
  ret:"On suit l'énergie de la source à l'effet utile, bloc après bloc."},
 {c:"C4.2",n:"Ce qui coûte de l'énergie",q:"Dans le Book Train, quel élément consomme le plus d'énergie électrique en fonctionnement ?",
  o:["les capteurs le long du rail", "le moteur, qui met la charge en mouvement", "le terminal de commande de la salle de lecture", "la nacelle à cardan"],r:1,
@@ -568,16 +569,16 @@ const QUESTIONS = [
  err:"Croire que « il y a beaucoup de capteurs, donc ils consomment beaucoup ». Le nombre ne fait pas la consommation.",
  d:["Un capteur consomme très peu : il mesure, il ne déplace rien.","","Le terminal ne fait que transmettre une demande : sa consommation est sans commune mesure avec celle d'un moteur.","Le cardan est purement mécanique : il ne consomme aucune électricité."],
  ret:"Déplacer une masse coûte de l'énergie : la chaîne d'énergie consomme, la chaîne d'information très peu."},
-{c:"C4.2",n:"Quatre visages, deux formes d'énergie",q:"Électrique alternative, électrique continue, cinétique de rotation, cinétique de translation : combien de FORMES d'énergie cela représente-t-il ?",
+{c:"C4.2",n:"Compter les formes d'énergie",q:"Électrique alternative, électrique continue, cinétique de rotation, cinétique de translation : combien de FORMES d'énergie cela représente-t-il ?",
  o:["une seule forme, puisque tout vient de l'électricité","quatre formes différentes","deux formes : l'électrique et la cinétique","trois formes : électrique, cinétique et thermique"],r:2,
  expl:"Distinguer la FORME d'énergie (électrique, cinétique, thermique, lumineuse…) et ce qui varie à l'intérieur d'une même forme (le type de courant : alternatif ou continu ; le type de mouvement : rotation ou translation) évite bien des confusions au moment d'étiqueter les flèches.",
- ex:"Une perceuse : électrique continue en entrée, cinétique de rotation en sortie. Deux formes d'énergie, une seule conversion.",
+ ex:"Une perceuse sans fil : électrique continue en entrée, cinétique de rotation en sortie. Deux formes d'énergie, une seule conversion.",
  err:"Compter chaque étiquette comme une forme d'énergie différente. Alternatif et continu, c'est toujours de l'électricité.",
  d:["L'origine est commune, mais la rotation d'un arbre n'est plus de l'énergie électrique : elle a changé de forme.","Alternatif et continu sont deux types de courant d'une même forme d'énergie, l'électrique ; rotation et translation, deux types de mouvement de l'énergie cinétique.","","Le système ne cherche pas à produire de la chaleur ; les pertes thermiques existent mais ne figurent pas parmi les énergies utiles du schéma."],
  ret:"Forme d'énergie (électrique, cinétique…) et type de courant ou de mouvement (alternatif/continu, rotation/translation) sont deux choses différentes."},
 /* ═══ C4.4 ═══ */
-{c:"C4.4",n:"Les trois fonctions de l'information",q:"Quelles sont les trois grandes fonctions de la chaîne d'information ?",
- img:{"src":"Images/chaine_information_book-train.svg","alt":"Chaîne d'information du Book Train : ACQUÉRIR (terminal de commande et capteurs de station), TRAITER (destination programmée), COMMUNIQUER (ordre envoyé au moteur). La flèche d'ordre descend vers la chaîne d'énergie."},
+{c:"C4.4",n:"Les trois fonctions de l'information",q:"Le terminal et les capteurs, puis l'automate, puis l'ordre et l'écran : quelles sont, dans cet ordre, les trois fonctions de la chaîne d'information ?",
+ img:{src:"Images/doc_constituants_book_train.svg",alt:"Neuf constituants du Book Train, dans le désordre, avec ce que fait chacun. Le moteur électrique reçoit du courant et fait tourner le réducteur. Le terminal de commande reçoit la demande du lecteur. Le convertisseur change le 480 V ~ en 24 V ⎓. L'automate compare la position du wagonnet et la destination, puis envoie « ralentir » à l'armoire. Le réducteur et les galets font avancer le wagonnet sur le rail. Un capteur du rail voit passer le wagonnet et prévient l'automate. L'armoire laisse passer, dose ou coupe le courant du moteur. L'écran du comptoir affiche « votre livre arrive ». Le réseau du bâtiment fournit du 480 V ~. Le document ne dit ni la fonction de chacun, ni sa place, ni sa chaîne."},
  o:["commander, exécuter, vérifier","alimenter, distribuer, convertir","capter, stocker, imprimer","acquérir, traiter, communiquer"],r:3,
  expl:"ACQUÉRIR (recueillir l'information : capteurs, terminal), TRAITER (décider : la logique du système), COMMUNIQUER (transmettre le résultat : ordres, affichage). Ce trio se retrouve dans tous les systèmes automatisés.",
  ex:"Book Train : le terminal et les capteurs acquièrent, la destination programmée est traitée, l'ordre est communiqué au moteur.",
@@ -598,15 +599,16 @@ const QUESTIONS = [
  err:"Classer la destination dans la chaîne d'énergie parce qu'« elle sert à avancer ». Elle sert à DÉCIDER d'avancer.",
  d:["Elle ne fournit aucune puissance : c'est une donnée, et l'énergie du mouvement vient du moteur.","L'acquisition, c'est la saisie au terminal. Une fois enregistrée dans le wagonnet, la donnée est traitée et mémorisée.","Le lecteur n'a pas besoin de connaître la destination : elle sert au système, pas à l'usager.",""],
  ret:"Une donnée mémorisée qui sert à décider relève de la fonction TRAITER."},
-{c:"C4.4",n:"Qui commande qui",q:"Dans quel sens circule l'ordre entre la chaîne d'information et la chaîne d'énergie ?",
- img:{"src":"Images/chaine_information_book-train.svg","alt":"Chaîne d'information du Book Train : ACQUÉRIR (terminal de commande et capteurs de station), TRAITER (destination programmée), COMMUNIQUER (ordre envoyé au moteur). La flèche d'ordre descend vers la chaîne d'énergie."},
+{c:"C4.4",n:"Qui commande qui",q:"Quand l'automate envoie « ralentir » à l'armoire, dans quel sens circule l'ordre entre les deux chaînes ?",
+ img:{src:"Images/doc_constituants_book_train.svg",alt:"Neuf constituants du Book Train, dans le désordre, avec ce que fait chacun. Le moteur électrique reçoit du courant et fait tourner le réducteur. Le terminal de commande reçoit la demande du lecteur. Le convertisseur change le 480 V ~ en 24 V ⎓. L'automate compare la position du wagonnet et la destination, puis envoie « ralentir » à l'armoire. Le réducteur et les galets font avancer le wagonnet sur le rail. Un capteur du rail voit passer le wagonnet et prévient l'automate. L'armoire laisse passer, dose ou coupe le courant du moteur. L'écran du comptoir affiche « votre livre arrive ». Le réseau du bâtiment fournit du 480 V ~. Le document ne dit ni la fonction de chacun, ni sa place, ni sa chaîne."},
  o:["de l'information vers l'énergie : la décision commande l'exécution","de l'énergie vers l'information : le moteur prévient les capteurs","dans les deux sens, en permanence et à égalité","il n'y a pas d'ordre : les deux chaînes fonctionnent indépendamment"],r:0,
  expl:"L'information décide et commande ; l'énergie exécute. Le retour d'information des capteurs remonte bien vers la partie qui traite, mais ce n'est pas un ordre : c'est un compte rendu.",
  ex:"Dans le Book Train, la destination commande le moteur. Le capteur de station, lui, rend compte : « je suis arrivé ».",
  err:"Dessiner une flèche d'ordre qui remonte de l'énergie vers l'information. Ce qui remonte, ce sont des informations, pas des ordres.",
  d:["","Le moteur n'envoie aucun ordre : il obéit. Ce sont les capteurs qui informent, dans l'autre sens.","L'information reçoit des retours (les capteurs), mais l'ORDRE, lui, descend toujours de l'information vers l'énergie.","Sans ordre, le moteur ne démarrerait jamais. C'est précisément le lien entre les deux chaînes qui fait un système automatisé."],
  ret:"L'ORDRE descend de l'information vers l'énergie. L'INFORMATION des capteurs remonte."},
-{c:"C4.4",n:"Le losange de l'algorigramme",q:"Quand on dessine ce trajet en algorigramme, quel symbole prend l'étape 4, « Wagonnet vacant disponible ? » ?",
+/* ═══ Algorigramme : lire un algorigramme ═══ */
+{c:"Algorigramme",n:"Le symbole de l'étape 4",q:"Quand on dessine ce trajet en algorigramme, quel symbole prend l'étape 4, « Wagonnet vacant disponible ? » ?",
  img:{src:"Images/doc_trajet_book_train.svg",alt:"Les dix étapes du trajet du livre dans le Book Train, dans l'ordre : 1. Début. 2. Le lecteur commande un livre. 3. Chercher le livre au sous-sol (magasinier). 4. Wagonnet vacant disponible ? 5. Déposer le livre et programmer la destination. 6. Rouler : tunnel puis montée verticale. 7. Arrivé à la station du 3ᵉ étage ? 8. Le livre est remis au lecteur. 9. Repartir à vide au sous-sol. 10. Fin. Le document ne dit ni le symbole de chaque étape, ni où mène une réponse NON."},
  o:["un ovale, parce que c'est le début du programme","un rectangle, parce que c'est une action à réaliser","un losange, parce que c'est un test à deux issues","un parallélogramme, parce que c'est une donnée"],r:2,
  expl:"Une phrase qui se termine par un point d'interrogation et qui n'a que deux réponses possibles prend toujours un losange. Selon la réponse, le programme part dans une branche ou dans l'autre.",
@@ -614,7 +616,7 @@ const QUESTIONS = [
  err:"Mettre une question dans un rectangle. Le repère : un « ? » à la fin de la phrase impose le losange.",
  d:["L'ovale borne le programme : relis les étapes 1 et 10, Début et Fin.","Le rectangle porte un verbe d'action : relis l'étape 5. L'étape 4, elle, pose une question.","","Le parallélogramme sert aux entrées et sorties : relis les étapes 2 et 8."],
  ret:"Question à deux issues → losange. Verbe d'action → rectangle."},
-{c:"C4.4",n:"La saisie n'est pas un traitement",q:"Quand on dessine ce trajet en algorigramme, quel symbole prend l'étape 2, « Le lecteur commande un livre » ?",
+{c:"Algorigramme",n:"Le symbole de l'étape 2",q:"Quand on dessine ce trajet en algorigramme, quel symbole prend l'étape 2, « Le lecteur commande un livre » ?",
  img:{src:"Images/doc_trajet_book_train.svg",alt:"Les dix étapes du trajet du livre dans le Book Train, dans l'ordre : 1. Début. 2. Le lecteur commande un livre. 3. Chercher le livre au sous-sol (magasinier). 4. Wagonnet vacant disponible ? 5. Déposer le livre et programmer la destination. 6. Rouler : tunnel puis montée verticale. 7. Arrivé à la station du 3ᵉ étage ? 8. Le livre est remis au lecteur. 9. Repartir à vide au sous-sol. 10. Fin. Le document ne dit ni le symbole de chaque étape, ni où mène une réponse NON."},
  o:["un parallélogramme : c'est une donnée qui entre","un rectangle, car c'est une action du lecteur","un losange, car le système attend la commande","un ovale, car c'est le tout début du système"],r:0,
  expl:"Le parallélogramme représente les entrées et les sorties : ce qui franchit la frontière du système. Une saisie au clavier, un affichage à l'écran, une impression : tous les trois sont des parallélogrammes.",
@@ -622,7 +624,7 @@ const QUESTIONS = [
  err:"L'erreur classique : mettre la saisie en rectangle. « Saisir une donnée » n'est pas un traitement interne.",
  d:["","L'action est humaine, mais pour le système c'est une donnée qui ENTRE : le parallélogramme est fait pour cela.","Relis l'étape 2 : elle ne pose aucune question, elle fait entrer la commande.","L'ovale, c'est l'étape 1 : la commande est l'étape suivante."],
  ret:"Entrée ou sortie de donnée → parallélogramme. Traitement interne → rectangle."},
-{c:"C4.4",n:"La boucle d'attente",q:"Dans ce trajet, si la réponse à l'étape 7, « Arrivé à la station du 3ᵉ étage ? », est NON, que se passe-t-il ?",
+{c:"Algorigramme",n:"La réponse NON de l'étape 7",q:"Dans ce trajet, si la réponse à l'étape 7, « Arrivé à la station du 3ᵉ étage ? », est NON, que se passe-t-il ?",
  img:{src:"Images/doc_trajet_book_train.svg",alt:"Les dix étapes du trajet du livre dans le Book Train, dans l'ordre : 1. Début. 2. Le lecteur commande un livre. 3. Chercher le livre au sous-sol (magasinier). 4. Wagonnet vacant disponible ? 5. Déposer le livre et programmer la destination. 6. Rouler : tunnel puis montée verticale. 7. Arrivé à la station du 3ᵉ étage ? 8. Le livre est remis au lecteur. 9. Repartir à vide au sous-sol. 10. Fin. Le document ne dit ni le symbole de chaque étape, ni où mène une réponse NON."},
  o:["on passe directement à la remise du livre au lecteur","le programme s'arrête sur une erreur","on revient en arrière : le test est posé à nouveau","le wagonnet repart au sous-sol"],r:2,
  expl:"Une flèche qui revient en arrière crée une BOUCLE : tant que la condition n'est pas remplie, on refait le tour. C'est ce qui permet à un système d'attendre sans rien casser.",
@@ -630,21 +632,21 @@ const QUESTIONS = [
  err:"Oublier la flèche de retour et laisser la branche NON dans le vide. Un algorigramme dont une branche ne mène nulle part est faux.",
  d:["Ce serait livrer un livre qui n'est pas arrivé : l'étape 8 ne suit que la réponse OUI.","Un NON n'est pas une panne : c'est simplement « pas encore ». Le système continue.","","Le retour au sous-sol, c'est l'étape 9 : elle n'a lieu qu'après la livraison."],
  ret:"Une flèche qui revient en arrière = une boucle d'attente. Aucune branche ne reste dans le vide."},
-{c:"C4.4",n:"Les bornes du programme",q:"Pourquoi un algorigramme doit-il toujours comporter un Début et une Fin ?",
+{c:"Algorigramme",n:"Les bornes du programme",q:"Pourquoi un algorigramme doit-il toujours comporter un Début et une Fin ?",
  o:["sans bornes, on ne sait pas où le programme commence ni finit","parce que c'est plus joli et plus symétrique","parce que l'ordinateur refuse d'exécuter un programme sans ovale","parce que le losange l'exige"],r:0,
  expl:"L'algorigramme est une NORME de communication : Début et Fin en ovale, actions en rectangle, tests en losange, entrées-sorties en parallélogramme. Respecter la norme, c'est être compris par quelqu'un qu'on ne connaît pas.",
  ex:"Comme la ponctuation d'un texte : sans majuscule ni point, la phrase se lit mal, même si les mots sont justes.",
  err:"Terminer l'algorigramme sur la dernière action, sans ovale de Fin. Le lecteur ne sait alors pas si le schéma est complet.",
  d:["","Ce n'est pas une question d'esthétique mais de lisibilité : un lecteur doit pouvoir entrer et sortir du schéma.","L'algorigramme est un schéma pour les humains ; ce n'est pas lui qu'exécute la machine.","Le losange sert aux tests ; il n'a aucun rapport avec les bornes du programme."],
  ret:"Un algorigramme se lit d'un Début à une Fin, tous deux en ovale."},
-{c:"C4.4",n:"Norme et lisibilité",q:"Pourquoi utiliser des symboles NORMALISÉS dans un algorigramme plutôt que des formes de son choix ?",
+{c:"Algorigramme",n:"Norme et lisibilité",q:"Pourquoi utiliser des symboles NORMALISÉS dans un algorigramme plutôt que des formes de son choix ?",
  o:["parce que la couleur remplace la forme dans la norme", "parce que draw.io n'accepte que ces formes", "parce que les formes normalisées sont plus rapides à dessiner", "pour que n'importe qui puisse le lire seul"],r:3,
  expl:"Une norme est un langage commun. Un technicien de Fort-de-France doit pouvoir lire l'algorigramme d'un ingénieur de New York sans traduction. C'est exactement la raison d'être des symboles normalisés.",
  ex:"Les panneaux routiers : un triangle rouge veut dire « danger » dans toute l'Europe, quelle que soit la langue.",
  err:"Inventer ses propres symboles « parce qu'on se comprend entre nous ». Un schéma technique doit survivre à son auteur.",
  d:["La norme repose sur les FORMES, précisément pour rester lisible en noir et blanc ou pour un daltonien.","draw.io propose des centaines de formes : c'est bien un choix de norme, pas une contrainte du logiciel.","Le temps de tracé est le même ; ce qui change, c'est la compréhension du lecteur.",""],
  ret:"Les symboles normalisés font de l'algorigramme un langage lisible par tous."},
-{c:"C4.4",n:"Deux schémas, deux usages",q:"Quelle est la différence entre le diagramme fonctionnel et l'algorigramme du Book Train ?",
+{c:"Algorigramme",n:"Deux schémas, deux usages",q:"Quelle est la différence entre le diagramme fonctionnel et l'algorigramme du Book Train ?",
  o:["l'algorigramme décrit l'énergie, le diagramme fonctionnel décrit l'information","il n'y a aucune différence : ce sont deux noms pour le même schéma","le diagramme fonctionnel sert aux élèves, l'algorigramme aux ingénieurs","le diagramme montre l'organisation, l'algorigramme l'enchaînement dans le temps"],r:3,
  expl:"Le diagramme fonctionnel répond à « qui fait quoi, et qu'est-ce qui circule ? ». L'algorigramme répond à « dans quel ordre, et selon quelles conditions ? ». On a besoin des deux pour comprendre un système automatisé.",
  ex:"Pour une recette : la liste du matériel et son rôle, c'est l'organisation ; la suite des étapes avec « la pâte a-t-elle doublé ? », c'est l'algorigramme.",
@@ -698,9 +700,10 @@ function signale(msg){
     if(z.dataset.cree){ z.style.visibility="hidden"; } }, 6000);
 }
 const COMP_LABELS={
-  "C4.1":"4e_C4.1 — Décrire et caractériser l'organisation d'un OST",
+  "C4.1":"4e_C4.1 — Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions",
   "C4.2":"4e_C4.2 — Repérer les transformations et les flux d'énergie",
-  "C4.4":"4e_C4.4 — Identifier les constituants de la chaîne d'information" };
+  "C4.4":"4e_C4.4 — Identifier les constituants de la chaîne d'information et les associer à leur fonction",
+  "Algorigramme":"Lire un algorigramme — symboles, tests, boucles" };
 const N=QUESTIONS.length;
 
 /* état */

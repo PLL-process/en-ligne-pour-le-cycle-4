@@ -57,6 +57,10 @@ table .10→.50 (act. 4) ; preuves — ping filaire vs WiFi, enveloppe du mode S
 doublon d'adresse, mini-simulateur intégré à verrou expérientiel (act. 5) ; bilan, auto-positionnement par
 code, QCM 30 q.
 
+**Durées** (estimations, 22/12/2026) : S1, billet 4 min, activité 1 20 min, activité 2 25 min, situation et hypothèse
+6 min ; S2, reprise 3 min, échauffement 5 min, activité 3 45 min ; S3, reprise 3 min, activité 4 20 min, activité 5
+25 min, billet de sortie 5 min ; le bilan personnel et le QCM se font à la maison.
+
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 3, environ 5 minutes, seul et sans aide : le réseau du CDI,
 un réseau neuf. Question 1 (5e_C4.7) : terminaux et appareils qui relient, liaisons filaires et sans fil — on regarde
 l'imprimante rangée parmi les terminaux, et le câble de la borne. Question 2 (5e_C4.8) : un doublon d'adresse — on
@@ -81,8 +85,9 @@ obligatoire). Mini-simulateur d'enveloppe intégré à la page (hors ligne, aucu
 Versions : 🅰 **matériel réel sur réseau ISOLÉ** — observation des prises et de la borne de la salle
 (**observation seulement, on ne touche jamais au réseau pédagogique**), ou, si l'établissement dispose d'un
 commutateur dédié non relié au réseau pédagogique, un TP à 2 PC (192.168.50.10 / .20, ping puis doublon
-provoqué) ; 🅱 Packet Tracer (cœur de l'atelier) ; 🅲 sans matériel — jeu du
-facteur + schémas + mini-simulateur. Aucune manipulation électrique : tout est logiciel.
+provoqué : l'ordinateur signale un conflit d'adresse ; autoriser d'abord le ping dans le pare-feu) ; 🅱 Packet Tracer (cœur de l'atelier) ; 🅲 sans matériel — jeu du
+facteur + schémas + mini-simulateur. En 🅱 et 🅲, aucune manipulation
+électrique ; en 🅰, le professeur branche les alimentations au secteur.
 
 ## Différenciation, inclusion, accessibilité
 

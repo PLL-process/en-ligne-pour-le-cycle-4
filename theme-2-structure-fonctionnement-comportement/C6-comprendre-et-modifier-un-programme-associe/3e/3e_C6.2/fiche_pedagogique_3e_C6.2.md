@@ -139,7 +139,7 @@ Cette séquence est un atelier : ses activités ne portent pas de numéro dans l
 - **🔎 Activité 1 — De quoi l'auto-test a-t-il besoin ? (~20 min)** — je sais dire, pour chaque information, si mon algorithme la reçoit ou la produit.
 - **✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence (~30 min)** — mon algorigramme contient un compteur bien placé, une boucle sur les organes, un test par organe et une décision finale. Aucune flèche ne mène nulle part.
 - **⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction (~30 min)** — mes huit instructions sont dans l'ordre, et j'ai écrit celle qui manquait.
-- **🧪 Activité 4 — Le banc d'essai : mon algorithme face à la panne (~22 min)** — j'ai lancé le banc au moins deux fois : une fois sans panne, une fois avec au moins deux pannes. Je sais lire le journal produit.
-- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, distinguer défaut détecté, message préparé et réception simulée, puis rédiger un message qu’un non-technicien peut utiliser. Les deux essais du banc gardent deux défauts mais modifient l’état de la radio.
+- **🧪 Activité 4 — Le banc d'essai : l’auto-test face à la panne (~22 min)** — j'ai lancé le banc au moins deux fois : une fois sans panne, une fois avec au moins deux pannes. Je sais lire le journal produit.
+- **🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre (~35 min)** — je sais dérouler mon algorithme à la main, nommer la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.
 
 <!-- report-lsu : fin -->

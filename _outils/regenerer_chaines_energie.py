@@ -222,7 +222,7 @@ def _gabarit(muet=False, corrige=False):
     # la fonction de chaque bloc ; la version à imprimer de la séquence ne la lui donne pas. La version avec les
     # fonctions reste celle du QCM.
     d=Diagram('Station autonome : élaborer son alimentation électrique' + (' — corrigé' if corrige else ''),
-        ('La chaîne d’énergie complète de l’alimentation de la station. Le panneau solaire (CONVERTIR) reçoit l’énergie lumineuse et fournit de l’énergie électrique au régulateur de charge (ALIMENTER). Le régulateur charge et décharge la batterie 12 V (STOCKER), qui garde l’énergie sous forme chimique, et alimente le basculement secteur / batterie (DISTRIBUER), qui choisit la source ; l’alimentation secteur isolée en 12 V y arrive aussi. Le convertisseur 12 V → 5 V (ALIMENTER) fournit enfin la station en énergie électrique. L’ampoule et le haut-parleur, hors du périmètre, n’y figurent pas.') if corrige else ('En haut, le gabarit à compléter : cinq blocs vides reliés par des flèches, chacun avec sa fonction à écrire et son composant à placer. L’énergie entre par le premier bloc ; une flèche double (charge et décharge) relie deux blocs ; une alimentation secteur isolée de 12 volts arrive sur un autre bloc ; le dernier bloc fournit la station en 5 volts. En bas, la palette des composants : cinq à placer, deux hors du périmètre (l’ampoule et le haut-parleur).') if muet else (
+        ('La chaîne d’énergie complète de l’alimentation de la station. Le panneau solaire (CONVERTIR) reçoit l’énergie lumineuse et fournit de l’énergie électrique au régulateur de charge (ALIMENTER). Le régulateur charge et décharge la batterie 12 V (STOCKER), qui garde l’énergie sous forme chimique, et alimente le basculement secteur / batterie (DISTRIBUER), qui choisit la source ; l’alimentation secteur isolée en 12 V y arrive aussi. Le convertisseur 12 V → 5 V (ALIMENTER) fournit enfin la station en énergie électrique. L’ampoule et le haut-parleur, hors du périmètre, n’y figurent pas.') if corrige else ('En haut, le gabarit à compléter : cinq blocs vides reliés par des flèches, chacun avec sa fonction à écrire et son composant à placer. L’énergie entre par le premier bloc ; une flèche double (charge et décharge) relie deux blocs ; une alimentation secteur isolée de 12 volts arrive sur un autre bloc ; le dernier bloc fournit la station en 5 volts. En bas, la palette des sept composants : panneau solaire, ampoule, régulateur de charge, batterie 12 V — 40 Ah, haut-parleur, basculement des sources, convertisseur 12 V → 5 V. Deux composants ne vont dans aucun bloc : à toi de les trouver.') if muet else (
         'En haut, le gabarit à compléter ; en bas, la palette des composants. Gabarit : conversion solaire, régulation de charge, sélection de la source puis adaptation de tension vers les équipements de la station. La batterie est une branche de stockage reliée au régulateur, avec énergie chimique stockée et échanges électriques de charge et décharge. Une alimentation secteur isolée de 12 volts constitue une autre branche vers le sélecteur de source, utilisable quand le secteur est disponible. Cinq composants à placer : panneau (1), batterie (2), régulateur (3), convertisseur de tension (4) et basculement (5). L’ampoule et le haut-parleur sont hors du périmètre de cette alimentation ; ils seraient des récepteurs alimentés par elle.'),1080)
     d.text(800,88,'Corrigé : chaque composant à sa place, la fonction de chaque bloc, les énergies sur les flèches.' if corrige
            else 'À compléter : place les composants, écris la fonction de chaque bloc, puis nomme les énergies sur les flèches.' if muet
@@ -245,11 +245,16 @@ def _gabarit(muet=False, corrige=False):
     d.text(315,712,'Entrée secteur',BLUE,21)
     d.arrow([(440,704),(840,704)],CYAN,'Énergie électrique',635,744)
     d.section(820,'LES CINQ COMPOSANTS SONT PLACÉS — deux restent hors du périmètre' if corrige
+              else 'PALETTE DES COMPOSANTS — sept composants, cinq à placer' if muet
               else 'PALETTE DES COMPOSANTS — cinq à placer, deux hors du périmètre',VIOLET)
     labels=['Panneau solaire','Régulateur de charge','Batterie 12 V — 40 Ah','Basculement des sources','Convertisseur 12 V → 5 V']
-    if not corrige:
+    if muet:   # le gabarit muet montre les sept composants : trouver les deux intrus fait partie du travail
+        sept=['Panneau solaire','Ampoule','Régulateur de charge','Batterie 12 V — 40 Ah','Haut-parleur','Basculement des sources','Convertisseur 12 V → 5 V']
+        for i,txt in enumerate(sept): d.text(200+i*400 if i<4 else 400+(i-4)*400,862 if i<4 else 897,txt,WHITE,19,True)
+    elif not corrige:
         for i,txt in enumerate(labels): d.text(175+i*310,875,txt,WHITE,19,True)
-    d.text(800,935,'Hors du périmètre de l’alimentation : ampoule et haut-parleur, qui en seraient des récepteurs.',BLUE,20)
+    d.text(800,935,'Deux composants ne vont dans aucun bloc : à toi de les trouver.' if muet
+           else 'Hors du périmètre de l’alimentation : ampoule et haut-parleur, qui en seraient des récepteurs.',BLUE,20)
     d.text(800,987,('Les branchements : le régulateur' if corrige else 'Justifie les branchements : le régulateur')+' contrôle la charge ; le sélecteur choisit la source disponible.',WHITE,20)
     d.text(800,1035,'Pendant une coupure du secteur, la batterie peut alimenter la station ; l’autonomie de 72 h reste à vérifier.',BLUE,19)
     d.save(C4/('3e/3e_C4.1/Images/chaine_energie_a_elaborer%s.svg' % ('_corrige' if corrige else '_muet' if muet else '')))
@@ -301,7 +306,7 @@ def station():
 def ecall():
     # 4e_C4.4 (18/11/2026) : le QCM eCall passe au gabarit commun ; ses questions lisent cette chaîne (n°331)
     d=Diagram('eCall : la chaîne d’information d’une voiture qui appelle les secours',
-        'En haut, la chaîne d’information. ACQUÉRIR : l’accéléromètre détecte le choc, le récepteur de positionnement par satellites (GNSS : GPS, Galileo) donne la position, le bouton SOS permet un appel à la main. TRAITER : le calculateur embarqué et son programme décident d’appeler. COMMUNIQUER : le module de téléphonie mobile et son antenne envoient l’alerte et le jeu de données minimal au centre 112 ; le micro et le haut-parleur permettent de parler aux secours. En bas, la chaîne d’énergie : la batterie 12 V du véhicule et une batterie de secours alimentent tout le système, même après le choc.',860)
+        'En haut, la chaîne d’information. ACQUÉRIR : l’accéléromètre détecte le choc, le récepteur de positionnement par satellites (GNSS : GPS, Galileo) donne la position, le bouton SOS permet un appel à la main. TRAITER : le calculateur embarqué et son programme décident d’appeler. COMMUNIQUER : le module de téléphonie mobile et son antenne envoient l’alerte et le jeu de données minimal au centre 112 ; le micro et le haut-parleur permettent de parler aux secours. En bas, la chaîne d’énergie : la batterie 12 V du véhicule et une batterie de secours alimentent les capteurs, le calculateur et le module GSM.',860)
     d.section(100,"CHAÎNE D’INFORMATION — elle décide d’appeler",CYAN)
     d.block(130,130,'ACQUÉRIR','Accéléromètre : le choc\nRécepteur GNSS : la position\nBouton SOS : l’appel à la main',CYAN,w=320)
     d.block(660,130,'TRAITER','Calculateur embarqué\net son programme',VIOLET,w=300)
@@ -314,7 +319,7 @@ def ecall():
     d.text(1350,330,'Vers le centre d’urgence 112\npar le réseau mobile',WHITE,20,True)
     d.section(420,"CHAÎNE D’ÉNERGIE — elle alimente",ORANGE)
     d.block(610,500,'ALIMENTER','Batterie 12 V du véhicule\nBatterie de secours',YELLOW,w=330)
-    d.text(800,690,'Elle alimente les capteurs, le calculateur et le module GSM.\nLa batterie de secours prend le relais si le choc coupe la batterie principale.',BLUE,20)
+    d.text(800,690,'Elle alimente les capteurs, le calculateur et le module GSM.',BLUE,20)
     d.text(800,790,'L’information en haut, l’énergie en bas : la chaîne d’information ne marche que si elle est alimentée.',BLUE,20)
     d.save(C4/'4e/4e_C4.4/Images/chaine_information_ecall.svg')
 
@@ -384,24 +389,27 @@ def trois_cas():
 
 def book():
     d=Diagram('Book Train : chaîne d’énergie du déplacement',
-        CONVENTION + ' Modèle fonctionnel simplifié du Book Train. Le réseau électrique alimente une alimentation adaptée. La commande de puissance distribue l’énergie électrique au moteur sur ordre de l’automate. Le moteur convertit l’énergie électrique en énergie cinétique de rotation. Le réducteur et les organes d’entraînement transmettent le mouvement pour déplacer le wagonnet et sa nacelle. Les capteurs fournissent des comptes rendus à la chaîne d’information. Les détails de tensions, de stockage et d’entraînement doivent être établis à partir de la documentation technique.',765)
+        CONVENTION + ' Modèle fonctionnel simplifié du Book Train. Le réseau du bâtiment fournit de l’énergie électrique alternative (480 V ~) à un convertisseur 480 V ~ / 24 V ⎓, qui fournit de l’énergie électrique continue (24 V ⎓). L’armoire (contacteurs, relais, variateur) distribue cette énergie, modulée, au moteur, sur l’ordre qui part de COMMUNIQUER et descend. Le moteur électrique 24 V ⎓ convertit l’énergie électrique en énergie cinétique de rotation. Le réducteur et les galets transmettent le mouvement : énergie cinétique de translation, pour déplacer le wagonnet et sa nacelle. Les capteurs fournissent des comptes rendus à la chaîne d’information. Le 480 V est la tension habituelle des grands bâtiments américains, pas une valeur publiée par la bibliothèque.',765)
     d.section(100,"CHAÎNE D’INFORMATION — en haut (rappel)",CYAN)
-    d.block(600,130,'TRAITER','Automate et programme\nDonnées issues des capteurs',VIOLET,w=300)
-    d.arrow([(650,284),(650,325),(585,325),(585,430)],GREEN,'Ordres : démarrer, ralentir, arrêter — l’ordre descend',700,309,dashed=True,lanchor='start')
-    d.arrow([(1265,415),(1265,170),(910,170)],CYAN,'Comptes rendus des capteurs',1220,130,dashed=True)
-    d.section(385,"CHAÎNE D’ÉNERGIE — en bas",ORANGE)
-    d.block(135,450,'ALIMENTER','Alimentation électrique\nadaptée',YELLOW,w=200)
-    d.block(485,450,'DISTRIBUER','Commande de puissance',CYAN,w=200)
-    d.block(835,450,'CONVERTIR','Moteur électrique',VIOLET,w=200)
-    d.block(1185,450,'TRANSMETTRE','Réducteur et organes\nd’entraînement',GREEN,w=220)
+    # L'ordre part de COMMUNIQUER, comme la leçon de 2.3 l'exige (« jamais d'ACQUÉRIR ni de TRAITER »), et non de TRAITER (22/12/2026)
+    d.block(300,150,'TRAITER','Automate et programme',VIOLET,w=260)
+    d.block(720,150,'COMMUNIQUER','Ordres au variateur',GREEN,w=260)
+    d.arrow([(560,188),(710,188)],CYAN)
+    d.arrow([(850,275),(850,325),(585,325),(585,430)],GREEN,'Ordres : démarrer, ralentir, arrêter',870,312,dashed=True,lanchor='start')
+    d.arrow([(1265,415),(1265,112),(545,112),(545,142)],CYAN,'Comptes rendus des capteurs',1120,140,dashed=True)
+    d.section(376,"CHAÎNE D’ÉNERGIE — en bas",ORANGE)
+    d.block(135,450,'ALIMENTER','Convertisseur\n480 V ~ / 24 V ⎓',YELLOW,w=200)
+    d.block(485,450,'DISTRIBUER','Armoire : contacteurs,\nrelais, variateur',CYAN,w=200)
+    d.block(835,450,'CONVERTIR','Moteur électrique\n24 V ⎓',VIOLET,w=200)
+    d.block(1185,450,'TRANSMETTRE','Réducteur\net galets',GREEN,w=220)
     d.text(80,625,'Source : réseau électrique du bâtiment',BLUE,20,anchor='start')
-    d.arrow([(15,488),(125,488)],ORANGE,'Énergie\nélectrique',72,425)
-    d.arrow([(335,488),(475,488)],ORANGE,'Énergie\nélectrique',405,425)
-    d.arrow([(685,488),(825,488)],ORANGE,'Énergie\nélectrique',755,425)
-    d.arrow([(1035,488),(1175,488)],ORANGE,'Énergie cinétique\nde rotation',1105,425)
-    d.arrow([(1405,488),(1570,488)],ORANGE,'Énergie\ncinétique',1488,425)
+    d.arrow([(15,488),(125,488)],ORANGE,'Énergie électrique\nalternative (480 V ~)',15,412,lanchor='start')
+    d.arrow([(335,488),(475,488)],ORANGE,'Énergie électrique\ncontinue (24 V ⎓)',405,412)
+    d.arrow([(685,488),(825,488)],ORANGE,'Énergie électrique\ncontinue, modulée (24 V ⎓)',755,412)
+    d.arrow([(1035,488),(1175,488)],ORANGE,'Énergie cinétique\nde rotation',1105,412)
+    d.arrow([(1405,488),(1570,488)],ORANGE,'Énergie cinétique\nde translation',1488,412)
     d.text(1490,555,'Déplacer\nle wagonnet\net sa nacelle',WHITE,20,True)
-    d.text(800,675,'Modèle fonctionnel : tensions, éventuel secours et détails d’entraînement à préciser d’après la documentation technique.',BLUE,18)
+    d.text(800,675,'Modèle fonctionnel : le 24 V ⎓ est publié par la bibliothèque ; le 480 V ~ est la tension habituelle des grands bâtiments américains.',BLUE,18)
     d.text(800,722,'Schéma original CC0 — séquence « Book Train » · convention : information en haut, énergie en bas, la flèche d’ordre descend.',BLUE,17)
     d.save(C4/'4e/4e_C4.1_book-train/Images/chaine_energie_book-train.svg')
     # Même schéma disponible depuis le dossier des fichiers modifiables.
@@ -410,7 +418,7 @@ def book():
     lot=src.parent.parent
     complete=(lot/'fichiers_drawio/chaine_energie_book-train.drawio').read_text(encoding='utf-8')
     template=ET.fromstring(complete)
-    components={'Alimentation électrique\nadaptée','Commande de puissance','Moteur électrique','Réducteur et organes\nd’entraînement'}
+    components={'Convertisseur\n480 V ~ / 24 V ⎓','Armoire : contacteurs,\nrelais, variateur','Moteur électrique\n24 V ⎓','Réducteur\net galets'}
     for cell in template.iter('mxCell'):
         if cell.get('value') in components:
             cell.set('value','Composant : ………………………')
@@ -418,6 +426,8 @@ def book():
             cell.set('value','Fonction : ……………')
         elif cell.get('value','').startswith('Énergie'):
             cell.set('value','Énergie : ……………')
+        elif cell.get('value','').startswith('Modèle fonctionnel'):   # la tension est à trouver : la note du modèle ne la dit pas ici
+            cell.set('value','À toi : écris la fonction dans chaque bloc, le composant dessous, l’énergie sur chaque flèche.')
     blank=ET.tostring(template,encoding='unicode')+'\n'
     (lot/'fichiers_drawio/chaine_energie_a_completer.drawio').write_text(blank,encoding='utf-8')
     page=lot/'sequence_4e_C4.1-C4.2-C4.4_book-train.html'
@@ -442,14 +452,7 @@ def book():
     html,n=re.subn(r'var FICHIERS = (\{[^\n]*\});',downloads,html,count=1)
     if n!=1: raise RuntimeError('Fichiers incorporés du Book Train introuvables')
     page.write_text(html,encoding='utf-8')
-    quiz=lot/'qcm_book-train.html'
-    q=quiz.read_text(encoding='utf-8')
-    alternative='Chaîne d’énergie : ALIMENTER (alimentation électrique adaptée), DISTRIBUER (commande de puissance), CONVERTIR (moteur), TRANSMETTRE (réducteur et organes d’entraînement). Les flèches portent l’énergie électrique puis cinétique. L’ordre de l’automate pilote DISTRIBUER. Action : déplacer le wagonnet et sa nacelle.'
-    q=re.sub(r'img:\{"src":"Images/chaine_energie_book-train\.svg","alt":"[^"\n]*"\}',lambda _:'img:'+json.dumps({'src':'Images/chaine_energie_book-train.svg','alt':alternative},ensure_ascii=False,separators=(',',':')),q)
-    q=q.replace('"réseau continu 24 V → converti en alternatif 480 V → moteur → rail","réseau alternatif 480 V → continu 24 V → rail → moteur → wagonnet","batterie du wagonnet → moteur → rail → capteurs","moteur → convertisseur → rail → réducteur"','"moteur → alimentation → commande → wagonnet","réseau → alimentation adaptée → commande de puissance → moteur → transmission → déplacement","capteurs → moteur → réseau → rail","transmission → réseau → moteur → commande"')
-    q=q.replace('Le bâtiment est alimenté en alternatif : on part du 480 V ~, on ne le fabrique pas.','Le moteur reçoit de l’énergie électrique : il ne précède pas son alimentation.')
-    q=q.replace("Le wagonnet n'a pas de batterie : il est alimenté en continu par le rail.",'Les capteurs fournissent des informations ; ils ne constituent pas le départ de cette chaîne d’énergie.')
-    quiz.write_text(q,encoding='utf-8')
+    # Le QCM ne montre plus cette figure depuis le 22/12/2026 (elle portait le corrigé) : ses documents viennent de documents_qcm.py.
 
 
 def _book_deux_chaines(complete):

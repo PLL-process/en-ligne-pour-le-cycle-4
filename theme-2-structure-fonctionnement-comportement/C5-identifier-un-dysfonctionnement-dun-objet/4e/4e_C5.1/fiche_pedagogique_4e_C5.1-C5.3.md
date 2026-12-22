@@ -29,7 +29,7 @@ et comment le remettre en service par nous-mêmes, preuves à l'appui ?
 
 ## Différenciation
 
-- **Versions** : 🅰 maquette jardin réelle « mise en panne » (croûte d'argile séchée sur la sonde ; TBT uniquement, jamais le secteur) · 🅱 simulateurs intégrés · 🅲 documents imprimés.
+- **Versions** : 🅰 maquette jardin réelle « mise en panne » (argile gardée humide autour de la sonde, panne vérifiée avant la séance ; 5 V au plus, jamais le secteur) · 🅱 simulateurs intégrés · 🅲 documents imprimés.
 - **Aides à 2 niveaux** dans chaque activité ; corrections complètes après vérification.
 - **Élèves rapides** : défis bonus (protocole maison, dessin coté du clip avec jeu annoté, enquête famille) ; anticipation du LOT C6 (« et si la panne avait été dans le programme ? »).
 - **EBEP / DYS** : listes déroulantes exclusivement, simulateurs au clic, navigation clavier, reduced-motion.
@@ -43,15 +43,16 @@ et comment le remettre en service par nous-mêmes, preuves à l'appui ?
 
 ## Sécurité (transversale à la séquence)
 
-- Très basse tension uniquement (12 V) ; le secteur 230 V est explicitement désigné comme interdit (danger mortel, adulte qualifié) — y compris dans le réinvestissement (lampe du CDI : on débranche ET un adulte intervient).
+- Très basse tension uniquement (le jardin du scénario est en 12 V, la maquette de classe en 5 V au plus) ; le secteur 230 V est explicitement désigné comme interdit (danger mortel, adulte qualifié) — y compris dans le réinvestissement (lampe du CDI : un adulte met hors tension, l'élève ne touche pas ; la pièce refaite est la pince de fixation, qui ne touche à aucun fil).
 - Réflexe n°1 : couper l'alimentation avant tout geste proche des composants.
 - Atelier : lunettes, cheveux attachés, autorisation ET présence adulte — imprimante 3D comprise (buse et plateau chauds).
 
 ## Matériel (version 🅰)
 
-Maquette jardin connecté des lots précédents (carte, capteur d'humidité, pompe 12 V, réservoir),
-un capteur de rechange, un pied à coulisse et deux bacs d’essai, sol sec et sol humide. L’enseignant prépare les essais en gardant la carte et les connexions au sec. Le test attendu en automatique est 31 % → pompe en marche, puis 65 % → pompe arrêtée, dans le scénario de simulation (démarrage sous 35 %, arrêt au-dessus de 45 %). Mise en panne par
-l'enseignant : sonde enrobée d'argile séchée ou glissée dans un doigt de gant plastique.
+Maquette jardin connecté des lots précédents (carte, capteur d'humidité, pompe en 5 V au plus, réservoir),
+un capteur de rechange, un pied à coulisse et deux bacs d’essai, sol sec et sol humide. L’enseignant prépare les essais en gardant la carte et les connexions au sec. Le test attendu en automatique est 31 % → pompe en marche, puis 65 % → pompe arrêtée, dans le scénario de simulation (un seul seuil, 40 % : les deux seuils 35/45 se découvrent en 4e_C6.1). Mise en panne par
+l'enseignant : sonde enrobée d'argile mouillée, à garder humide ; vérifier avant la séance que l'écran affiche bien « humide » sur un sol sec
+(cela dépend de la sonde), sinon prendre le simulateur.
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 3, environ 5 minutes, seul et sans aide : le distributeur
 automatique de gel de l'entrée, un objet neuf. Question 1 (4e_C5.1) : un protocole de quatre tests, du plus rapide au

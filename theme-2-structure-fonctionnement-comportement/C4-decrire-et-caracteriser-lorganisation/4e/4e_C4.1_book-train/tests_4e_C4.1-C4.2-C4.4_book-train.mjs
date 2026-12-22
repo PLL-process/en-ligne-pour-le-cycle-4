@@ -398,16 +398,17 @@ await ctx.close();
 
 /* ── 11. QCM : 30 questions, aucun indice de bonne réponse déplacé ─────────── */
 const qsrc = fs.readFileSync(QCM, 'utf8');
-const indices = s => [...s.matchAll(/\{c:"(C4\.\d)"[\s\S]*?\br:(\d)/g)].map(m => m[1] + ':' + m[2]);
+const indices = s => [...s.matchAll(/\{c:"(C4\.\d|Algorigramme)"[\s\S]*?\br:(\d)/g)].map(m => m[1] + ':' + m[2]);
 const ici = indices(qsrc);
 let reference = null;
 try {
   const rel = path.relative(execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: ICI }).toString().trim(), QCM).split(path.sep).join('/');
   reference = indices(execFileSync('git', ['show', 'origin/main:' + rel], { cwd: ICI, maxBuffer: 1 << 26 }).toString());
 } catch { reference = null; }
-ok('24 · le QCM garde 30 questions, 10 par code', ici.length === 30 && ['C4.1', 'C4.2', 'C4.4'].every(c => ici.filter(x => x.startsWith(c)).length === 10), ici.length);
+// 22/12/2026 : les six questions d'algorigramme quittent 4e_C4.4 pour leur propre partie
+ok('24 · le QCM garde 30 questions : 10 en C4.1, 10 en C4.2, 4 en C4.4, 6 « lire un algorigramme »', ici.length === 30 && Object.entries({ 'C4.1': 10, 'C4.2': 10, 'C4.4': 4, Algorigramme: 6 }).every(([c, n]) => ici.filter(x => x.startsWith(c)).length === n), ici.length);
 ok('25 · aucun indice de bonne réponse n\'a bougé (comparé à origin/main)' + (reference ? '' : ' — RÉFÉRENCE ABSENTE, non mesuré'),
-   reference !== null && JSON.stringify(reference) === JSON.stringify(ici));
+   reference !== null && JSON.stringify(reference.map(x => x.split(':')[1])) === JSON.stringify(ici.map(x => x.split(':')[1])));
 ok('26 · le QCM ne parle plus de « domaine » d\'énergie ni d\'un rail qui DISTRIBUE', !/domaine|rail \(distribuer\)|rail DISTRIBUE|il distribue l'énergie/.test(qsrc));
 const q = await b.newPage(); const qerr = [];
 q.on('pageerror', e => qerr.push(e.message));
@@ -457,8 +458,8 @@ await b.close();
   const avec = Q.filter(q => q.img), docs = avec.filter(q => /\/doc_/.test(q.img.src));
   ok('QCM · au moins six questions sur document, chaque image présente', avec.length >= 6
      && avec.every(q => fs.existsSync(path.join(ICI, q.img.src))), String(avec.length));
-  ok('QCM · le document « doc_ » porte trois questions, chacune décrite en entier',
-     docs.length === 3 && docs.every(q => (q.img.alt || '').length > 120), docs.map(q => q.n).join(' · '));
+  ok('QCM · les deux documents neutres « doc_ » portent sept questions, chacune décrite en entier ; aucune figure corrigée',
+     docs.length === 7 && avec.length === 7 && docs.every(q => (q.img.alt || '').length > 120), docs.map(q => q.n).join(' · '));
   let aJour = true;
   try { (await import('node:child_process')).execSync('python3 documents_qcm.py --verifier', { cwd: ICI, stdio: 'pipe' }); } catch { aJour = false; }
   ok('QCM · documents_qcm_4e_C4.1_book-train.json est à jour de l\'algorigramme du lot', aJour);

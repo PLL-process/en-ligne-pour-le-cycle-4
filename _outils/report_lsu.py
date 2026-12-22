@@ -33,7 +33,10 @@ def criteres(page):
     """{numéro d'activité: [critères]} d'après la page de la séquence."""
     s = page.read_text(encoding="utf-8")
     s = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
-    reperes = [(m.start(), m.group(1)) for m in re.finditer(r">\s*Activit[ée]\s+(\d+[a-z]?)\b", s)]
+    # « Activité 6 bis » est sa propre activité ; l'échauffement et le réinvestissement ferment l'activité d'avant : leur
+    # critère ne lui appartient pas (5e_C4.1, 22/12/2026 : « les huit fonctions justes » tombait sous l'activité 6).
+    reperes = [(m.start(), re.sub(r"\s+", " ", m.group(1)) if m.group(1) else "hors activité")
+               for m in re.finditer(r">\s*(?:Activit[ée]\s+(\d+(?:\s+bis|[a-z])?)\b|(?:Échauffement|Réinvestissement)\s*<)", s)]
     out = {}
     for m in re.finditer(r'<(\w+)[^>]*class="critere"[^>]*>(.*?)</\1>', s, re.S):
         avant = [a for p, a in reperes if p < m.start()]
@@ -52,7 +55,7 @@ def criteres(page):
 
 
 def actes(chaine):
-    return re.findall(r"Act(?:ivité|\.)?\s*(\d+[a-z]?)\b", chaine)
+    return re.findall(r"Act(?:ivité|\.)?\s*(\d+(?:\s+bis|[a-z])?)\b", chaine)
 
 
 def tableau(lot):

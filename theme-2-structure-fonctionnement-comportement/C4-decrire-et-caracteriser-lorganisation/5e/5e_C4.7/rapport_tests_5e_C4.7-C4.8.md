@@ -74,7 +74,8 @@ Chargement sans erreur JS des deux synthèses ; le schéma embarqué (`<object>`
 - Non testé automatiquement : l'impression A4 (vérifiée visuellement), le rendu dans
   Packet Tracer lui-même (le fichier `5e_reseau_local_TECHNO-C4.pkt` a été construit et
   validé EN CONDITIONS RÉELLES dans Packet Tracer 8.2 : câblages verts, SSID TECHNO-C4,
-  5 terminaux adressés, ping filaire < 1 ms et WiFi 57-260 ms « Reply from » 4/4,
+  5 terminaux adressés, ping filaire < 1 ms et WiFi « Reply from » 4/4 (temps affichés dans la page : capture du
+  11/12/2026, 5 à 133 ms),
   enveloppe PDU suivie en mode Simulation — session de pilotage du 05/08/2026 sur le
   poste enseignant).
 - Script de test : suite Playwright du lot (30 vérifications v1) + suite dédiée du rétrofit audit
@@ -118,3 +119,11 @@ Branche `fable/animations-reseau-martinique`, partie de `main` du 04/12/2026 (05
 - chaque étape regardée à 390 px : `_generation/…/planche_390.webp`
 
 Non exécuté : la voix (les prises SIWIS ne sont pas faites : voix de l'appareil, ou lecture) ; un vrai téléphone, Firefox, Safari ; l'essai en classe.
+
+## Relecture ligne à ligne du 22/12/2026
+
+- `node tests_5e_C4.7_questions.mjs` : **25 / 25**. `node tests_regle_311_5e_C4.7.mjs` : **34 / 34**.
+  `banc_generique.mjs` : aucun refus. Activité 5 validée 5 / 5 après les deux essais du mini-simulateur.
+- Le `.pkt` a été lu (sans Packet Tracer) : adresses, masques, SSID et ports conformes à la page.
+- **Non vérifié dans Packet Tracer 8.2** : ce que répond exactement le ping pendant le doublon d'adresse, et la couleur
+  des triangles à chaque bout du câble.

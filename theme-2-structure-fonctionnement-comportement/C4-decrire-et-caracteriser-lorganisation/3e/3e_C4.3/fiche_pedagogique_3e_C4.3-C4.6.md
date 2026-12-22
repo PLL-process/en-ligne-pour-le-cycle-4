@@ -40,27 +40,29 @@
 ### Séance 1 — Qui fait quoi dans la station ? (C4.3)
 1. Accroche (10 min) : situation déclenchante, recueil des hypothèses (traces conservées dans la page).
 2. Activité 1 (25 min) : décoder la station — attribution des fonctions aux 8 constituants + justification énergie/information.
-3. Activité 2 (20 min, débordement possible en début de S2) : construction de la chaîne d'information, nature des signaux, seuil d'alerte.
+3. Activité 2 (20 min) : construction de la chaîne d'information, nature des signaux, seuil d'alerte.
 
 ### Séance 2 — Du signal à la donnée (C4.4)
-1. Rappel (5 min) : chaîne complète au tableau.
+1. Reprise de deux questions, dans la page (3 min), puis la chaîne complète au tableau.
 2. Activité 3 (40 min) : simulateur de CAN intégré (version C), calculs de paliers/précision/conversion. Atelier parallèle possible en version A (Arduino + Grove, lecture analogRead) ou B (VittaScience).
 3. Bilan intermédiaire (10 min) : formule de conversion verbalisée.
 
 ### Séance 3 — Représenter les informations en données (C4.5)
-1. Rappel express (5 min).
+1. Reprise de deux questions, dans la page (3 min).
 2. Activité 4 (40 min) : typage, descripteurs, enregistrement, codage binaire de la vigilance, dimensionnement 2ⁿ ≥ V.
 3. Synthèse partielle (10 min) : lecture commune du SVG « types et codage ».
 
 ### Séance 4 — Fichiers et enquête dans les données (C4.6)
-1. Activité 5 (20 min) : formats de fichiers, transmission = copie, redondance.
-2. Activité 6 (35 min) : enquête dans les 48 h de données (page ou LibreOffice Calc).
+1. Reprise de deux questions, dans la page (3 min).
+2. Activité 5 (15 min) : formats de fichiers, transmission = copie, redondance.
+3. Activité 6 (32 min) : enquête dans les 48 h de données (page ou LibreOffice Calc).
 
 ### Séance 5 — Réinvestir et conclure (bilan) — ajoutée le 11/11/2026
-1. Réinvestissement (30 min) : bouée houlographe — transfert intégral sans modèle.
-2. Synthèse de la séquence (10 min), Bonus pour les rapides.
-3. Bilan personnel (10 min). Le QCM d'entraînement se fait à la maison ou en AP (accompagnement personnalisé) : ses 5 minutes de lancement laissent la place au billet de sortie, et la séance tient en 55 minutes.
-4. Billet de sortie (5 min, seul et sans aide, 28/11/2026, n°330) : le thermomètre connecté de la cantine — sa chaîne d'information et le N de son CAN 8 bits à 25 °C ; le type de ses trois données et le format du fichier de la journée.
+1. Reprise de deux questions, dans la page (3 min).
+2. Réinvestissement (30 min) : bouée houlographe — transfert intégral sans modèle.
+3. Synthèse de la séquence (8 min), Bonus pour les rapides.
+4. Bilan personnel (8 min). Le QCM d'entraînement se fait à la maison ou en AP (accompagnement personnalisé) : ses 5 minutes de lancement laissent la place au billet de sortie, et la séance tient en 55 minutes.
+5. Billet de sortie (5 min, seul et sans aide, 28/11/2026, n°330) : le thermomètre connecté de la cantine — sa chaîne d'information et le N de son CAN 8 bits à 25 °C ; le type de ses trois données et le format du fichier de la journée.
 
 ## Rôle de l'enseignant et trace écrite, séance par séance
 
@@ -122,7 +124,8 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 - En tête des séances 2, 3, 4 et 5 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 4 : l'activité 6 passe de 35 à 32 minutes ; les autres séances (40, 40, 35 minutes) gardent la place des 3 minutes.
+- Séance 4 : reprise 3, activité 5 en 15 minutes (22/12/2026), activité 6 en 32 : 50 minutes. Les séances 2 et 3 comptent
+  3 + 40 minutes, et la séance 5, 3 + 30 : la reprise prend la place du rappel oral. Durées estimées, à ajuster en classe.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
 
 <!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
@@ -136,6 +139,6 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 | 3e_C4.3 | Act. 1 ; Act. 2 | Tableau des rôles + chaîne ordonnée ; Justification rédigée ; Sélections + schéma recopié | Act. 1 : au moins 7 attributions correctes sur 8 et une justification qui distingue information et énergie. Ton travail est sauvegardé automatiquement sur cet appareil. ; Act. 2 : les 3 fonctions dans l'ordre, les 3 natures de signaux exactes et le seuil correct (7/7). | q1, q2, q5, q6, q7, q8, q3, q4 |
 | 3e_C4.4 | Act. 3 | Explication rédigée (paliers/continu) ; Lectures au simulateur ; Calculs vérifiés | Act. 3 : 5 réponses numériques justes sur 5 et une explication utilisant correctement « continu » et « paliers ». | q13, q9, q10, q11, q12, q15, q14, q16 |
 | 3e_C4.5 | Act. 4 | 6 typages ; Choix justifié du descripteur ; Ligne d'enregistrement + lecture de table | Act. 4 : 6 typages justes, le bon descripteur, le code du rouge trouvé en comptant en binaire, et le nombre de bits pour 12 niveaux justifié par une puissance de 2. Au moins 8 réponses justes sur 9 suffisent à valider. | q17, q18, q24, q19, q20, q21, q22, q23 |
-| 3e_C4.6 | Act. 5 ; Act. 6 | 5 associations de formats ; Vrai/faux justifié ; Justification redondance | Act. 5 : 5 formats justes + les 2 vrai/faux corrects avec la bonne justification. ; Act. 6 : 4 réponses chiffrées exactes et une conclusion qui mentionne la variation en sens inverse ET l'intérêt du croisement des mesures. Au moins 3 réponses justes sur 4 suffisent à valider. ; Act. 6 : 7 réponses justes sur 7 et une justification complète — sans avoir rouvert les corrections des activités 1 à 6. | q25, q26, q30, q31, q32, q27, q28, q29 |
+| 3e_C4.6 | Act. 5 ; Act. 6 | 5 associations de formats ; Vrai/faux ; Justification redondance | Act. 5 : 5 formats justes + les 2 vrai/faux corrects. ; Act. 6 : 4 réponses chiffrées exactes et une conclusion qui mentionne la variation en sens inverse ET l'intérêt du croisement des mesures. Au moins 3 réponses justes sur 4 suffisent à valider. | q25, q26, q30, q31, q32, q27, q28, q29 |
 
 <!-- report-lsu : fin -->

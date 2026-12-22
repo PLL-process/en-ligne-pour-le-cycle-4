@@ -9,6 +9,9 @@
   refuse. Le débit du Bluetooth (de l'ordre de 2 Mbit/s) et du NFC (de l'ordre de 400 kbit/s) sont les valeurs des
   normes, en ordre de grandeur.
 
+Depuis le 22/12/2026, le plan sert aussi à la question 8 du QCM SOS serre, et les quatre liaisons à la question 24 du QCM
+« réseau local et matériels » : l'image d'avant donnait la réponse.
+
     python3 documents_qcm.py             écrit documents_qcm_4e_C4.7.json
     python3 documents_qcm.py --verifier  sortie 0 s'il est à jour, 1 sinon
     puis : python3 ../../../../_outils/document_qcm.py documents_qcm_4e_C4.7.json
@@ -51,7 +54,8 @@ LIAISONS = [  # liaison, portée, débit, énergie consommée
 
 def donnees():
     return {
-        "qcm": ["qcm_4e_C4.7_adressage_ip.html", "qcm_4e_C4.7_zigbee_domotique.html"],
+        "qcm": ["qcm_4e_C4.7_adressage_ip.html", "qcm_4e_C4.7_zigbee_domotique.html",
+                "qcm_4e_C4.7-C4.9_sos_serre.html", "qcm_xxl_40_reseaux_ip_nfc_rfid_zigbee.html"],
         "documents": {
             "doc_plan_adressage_serre": {
                 "titre": "Le plan d'adressage de la serre",

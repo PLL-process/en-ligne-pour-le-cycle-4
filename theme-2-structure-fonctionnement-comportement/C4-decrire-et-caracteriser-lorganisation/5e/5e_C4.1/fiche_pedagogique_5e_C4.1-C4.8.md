@@ -23,8 +23,8 @@
 | 5e_C4.4 | Identifier les principaux matériaux constitutifs d’un OST. | 1, R |
 | 5e_C4.5 | Identifier des constituants de la chaîne d’information d’un OST (l’organisation de la chaîne d’information étant fournie). | 3, R |
 | 5e_C4.6 | Déterminer des descripteurs permettant de décrire des objets sous forme de données en précisant leurs types et leurs formats. | 4 |
-| 5e_C4.7 | Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie. | 5, R |
-| 5e_C4.8 | Justifier la nécessité d’identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation). | 6 |
+| 5e_C4.7 | Identifier les composants qui constituent un réseau local (terminaux, commutateurs, liaisons filaires et sans fil (WiFi)) et sa topologie. | 5, 6 bis, R |
+| 5e_C4.8 | Justifier la nécessité d’identifier les terminaux pour communiquer sur un réseau local (activité débranchée et vérification par un outil de simulation). | 6, 6 bis |
 
 ## Prérequis
 
@@ -32,14 +32,16 @@ Cycle 3 : fonction d'usage, premiers objets techniques. Aucun prérequis de cycl
 
 ## Situation déclenchante et problématique
 
-- **Situation** : la mairie a installé des lampadaires solaires sur le parking du collège ; l'un d'eux reste allumé en plein jour, un autre ne s'allume plus. Le club techno est chargé d'expliquer comment ils fonctionnent et d'aider la mairie à les suivre.
-- **Problématique** : *Comment décrire complètement un objet technique — ses fonctions, ses chaînes d'énergie et d'information, ses matériaux, ses données — pour comprendre son comportement et le gérer à distance ?*
+- **Situation** : le parking du collège est sombre le soir ; la mairie propose d'y installer des lampadaires solaires intelligents. Avant de voter le projet, le conseil du collège demande à la classe de 5e d'expliquer comment ils marchent, comment ils résistent au climat et comment la mairie les surveillera à distance.
+- **Problématique** : *Comment le lampadaire capte, stocke et utilise-t-il son énergie, et comment « décide-t-il » tout seul de s'allumer au bon moment ?*
 
 ## Déroulé
 
-S1 : fonctions/solutions sur l'objet réel + matériaux et critères de choix (act. 1). S2 : chaîne d'énergie fournie à compléter + natures des énergies à chaque étape (act. 2). S3 : chaîne d'information + **simulateur interactif** du lampadaire — jour / nuit / nuit + passage, avec verrou expérientiel (act. 3). S4 : décrire les 6 lampadaires de la mairie par des données — descripteurs, types, formats, lecture pour agir (act. 4). S5 : le réseau local du collège (act. 5) + **jeu du courrier débranché** sur l'identification (act. 6) — 50 min. S6 : le diagramme FAST du lampadaire complété (act. 7, exercice 2 de l'atelier FAST : trois solutions, un intrus, une lecture « pourquoi ? » — il reprend le FAST lu en séance 1 avec ce que les séances 2 et 3 ont établi) + réinvestissement sonnette connectée (R) — 35 min — puis synthèse, Bonus, bilan et QCM.
+S1 : fonctions/solutions du lampadaire (un lampadaire de rue proche si possible, sinon les images) + matériaux et critères de choix (act. 1). S2 : chaîne d'énergie fournie à compléter + natures des énergies à chaque étape (act. 2). S3 : chaîne d'information + **simulateur interactif** du lampadaire — jour / nuit / nuit + passage / jour + passage, avec verrou expérientiel (act. 3). S4 : décrire les 6 lampadaires d'un autre parking de la commune, déjà équipé, par des données — descripteurs, types, formats, lecture pour agir (act. 4). S5 : le réseau local du collège (act. 5) + **jeu du courrier débranché** sur l'identification (act. 6) + l'adresse IP (act. 6 bis, question 6 facultative) — 50 min. S6 : le diagramme FAST du lampadaire complété (act. 7, exercice 2 de l'atelier FAST : trois solutions, un intrus, une lecture « pourquoi ? » — il reprend le FAST lu en séance 1 avec ce que les séances 2 et 3 ont établi) + réinvestissement sonnette connectée (R) — 40 min avec l'échauffement — puis synthèse, Bonus, bilan et QCM.
 
 > **24/10/2026 — six séances au lieu de cinq.** La séance 5 annonçait 25 + 25 + 25 = 75 min pour 55. Le réinvestissement et la clôture sont passés dans une séance 6, complétée par l'exercice 2 de l'atelier FAST (10 min). Minutes d'activités annoncées par séance : 50 · 40 · 40 · 40 · 50 · 35. L'exercice « Compléter la bête à cornes du lampadaire » (atelier besoin) a été écarté : son code, 5e_C3.3, n'est pas un code de la séquence. Une sauvegarde faite avec la version à cinq séances se relit (activités 1 à 7 gardent leur clé ; la progression passe à 7 / 8).
+
+> **22/12/2026 — durées et progression.** Minutes d'activités par séance : 45 · 45 · 40 · 40 · 50 · 40 (estimations, à vérifier en classe). L'activité 1 passe de 50 à 45 min : l'ouverture et les hypothèses tiennent dans la séance 1. L'activité 6 bis passe de 12 à 10 min et sa question 6 (ping dans Packet Tracer) devient facultative. L'activité 6 bis compte dans la progression : 10 activités.
 
 > **30/10/2026 — en séance 2, les deux chaînes s'animent.** À la place du schéma fixe, une animation pas à pas (9 étapes, voix de synthèse) déroule une journée du lampadaire : le jour, le panneau convertit et la batterie stocke ; le soir, le capteur de luminosité acquiert (de 80 lux à 10 lux) ; un passant, le détecteur acquiert ; **prédiction** « Que va faire la carte ? » (veille / pleine puissance / le détecteur allume) ; la carte traite (« si nuit et passage : allumer », la nuit sous 30 lux) ; l'ordre descend ; l'interrupteur distribue ; la LED convertit — elle obéit, elle n'est pas dans la chaîne d'information ; « À toi » renvoie à l'activité 2. Sa dernière étape est le schéma complet, à la même place ; le schéma fixe reste en dessous, replié (à agrandir), et c'est lui qui s'imprime. « Regarder » s'arrête à la prédiction tant que l'élève n'a pas choisi ; « Suivant » ne bloque pas. Usage conseillé : projetée en ouverture de séance 2, l'étape 4 votée à main levée.
 
@@ -51,11 +53,11 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 
 | Séance | Rôle de l'enseignant | Trace écrite attendue |
 |---|---|---|
-| S1 | Mener la sortie sur le parking (ou projeter les photos) ; recueillir fonctions et solutions ; animer la correction de l'act. 1. | Le tableau fonctions ↔ solutions ↔ matériaux du lampadaire. |
+| S1 | Mener une sortie vers un lampadaire solaire proche (ou projeter les images) ; recueillir fonctions et solutions ; animer la correction de l'act. 1. | Le tableau fonctions ↔ solutions ↔ matériaux du lampadaire. |
 | S2 | Projeter l'animation des deux chaînes et faire voter la prédiction de l'étape 4 à main levée ; circuler sur l'act. 2. | La chaîne d'énergie complétée, avec la nature de l'énergie à chaque étape. |
-| S3 | Faire la démonstration du simulateur puis exiger les trois situations réellement observées (jour / nuit / nuit + passage — le verrou le vérifie) ; circuler sur l'act. 3. | La chaîne d'information et la règle de décision (« si nuit ET passage : pleine puissance »). |
+| S3 | Faire la démonstration du simulateur puis exiger les quatre situations réellement observées (jour / nuit / nuit + passage / jour + passage — le verrou le vérifie) ; circuler sur l'act. 3. | La chaîne d'information et la règle de décision (« si nuit ET passage : pleine puissance »). |
 | S4 | Cadrer les descripteurs ; faire lire la table des 6 lampadaires POUR AGIR (lequel dépanner en premier, pourquoi). | Le tableau descripteurs / types / formats des lampadaires de la mairie. |
-| S5 | Animer le jeu du courrier débranché : distribuer les enveloppes, provoquer le doublon et l'enveloppe sans nom ; circuler sur l'act. 5 ; act. 6 bis (12 min) : lire, vérifier et choisir une adresse IP sur la capture, puis `ping` dans Packet Tracer (version 🅰) ou Filius (Bonus). | Le schéma du réseau local en étoile et la règle d'identification des terminaux. |
+| S5 | Animer le jeu du courrier débranché : distribuer les enveloppes, provoquer le doublon et l'enveloppe sans nom ; circuler sur l'act. 5 ; act. 6 bis (10 min) : lire, vérifier et choisir une adresse IP sur la capture ; si le temps le permet, `ping` dans Packet Tracer ou Filius (Bonus). | Le schéma du réseau local en étoile et la règle d'identification des terminaux. |
 | S6 | Accompagner le FAST (act. 7) ; laisser le réinvestissement sonnette SANS modèle et observer ; animer la synthèse, le bilan, lancer le QCM. | Le FAST complété et les deux chaînes de la sonnette connectée (transfert). |
 
 ## Outils, versions, sécurité
@@ -68,7 +70,7 @@ Aides ×2 par activité ; corrections exhaustives ; listes déroulantes (limite 
 
 ## Évaluation
 
-Formative : vérificateurs intégrés à chaque activité, verrou expérientiel au simulateur (les 3 situations doivent être réellement observées). QCM 36 q (4 par code, et 5 pour C4.1, C4.2, C4.3 et C4.6 — les quatre que nulle autre banque ne renforce ; 6 illustrées). Sommative à construire par l'enseignant, corrigé non publié.
+Formative : vérificateurs intégrés à chaque activité, verrou expérientiel au simulateur (les 4 situations doivent être réellement observées). QCM 36 q (4 par code, et 5 pour C4.1, C4.2, C4.3 et C4.6 — les quatre que nulle autre banque ne renforce ; 6 illustrées). Sommative à construire par l'enseignant, corrigé non publié.
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 6, environ 5 minutes, seul et sans aide : la fontaine à eau de la cour, un objet neuf. Question 1 : la chaîne d'information (détecteur, carte, voyant) — on regarde les trois fonctions dans l'ordre, et que c'est la carte qui décide. Question 2 : la chaîne d'énergie (prise et bloc, relais, pompe, tuyau) — on regarde les quatre fonctions, et les formes électrique puis cinétique. La séance 6 passe de 40 à 45 minutes d'activités.
 
@@ -106,9 +108,9 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 | 5e_C4.2 | Act. 2 | Ordre des 4 blocs ; Classement + nature ; Discussion | Act. 2 : les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5. | q6, q7, q8, q9, q10 |
 | 5e_C4.3 | Act. 2 | Liste des natures ; Chaîne fléchée recopiée ; Explication orale ou écrite du devenir des pertes | Act. 2 : les fonctions 5/5, les formes d'énergie 6/6, la chaîne recopiée sur une feuille de brouillon, et les cinq conversions 5/5. | q11, q12, q13, q14, q15 |
 | 5e_C4.4 | Act. 1 | 4 matériaux associés ; Justification rédigée (sel marin) ; Discussion | Act. 1 : six étiquettes bien rangées, et deux lectures justes : tu sais dire dans quel sens tu as lu. ; Act. 1 : l'exercice du diagramme FAST réussi, puis 9 réponses justes + une justification qui parle du sel/des embruns. Au moins 8 réponses justes sur 9 suffisent à valider. | q16, q17, q18, q19 |
-| 5e_C4.5 | Act. 3 | 3 blocs identifiés ; Tableau des comportements ; 3 situations observées | Act. 3 : les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète. | q20, q21, q22, q23 |
+| 5e_C4.5 | Act. 3 | 3 blocs identifiés ; Tableau des comportements ; 4 situations observées | Act. 3 : les 3 constituants et l'ordre + 4 expériences réellement faites + la règle complète. | q20, q21, q22, q23 |
 | 5e_C4.6 | Act. 4 | Choix batterie_pct + colonne ajoutée ; Lecture de la table des 6 lampadaires ; 3 réponses extraites | Act. 4 : 7 réponses justes sur 7. | q24, q25, q26, q27, q28 |
-| 5e_C4.7 | Act. 5 ; Act. 6 | Identification sur schéma ; 2 liaisons qualifiées ; 6 réponses dont une prédiction vérifiée | Act. 5 : 6 réponses justes sur 6. ; Act. 6 : 5 réponses justes + une justification claire sur l'unicité. ; Act. 6 : 6 réponses justes sur 6. | q29, q30, q31, q32 |
-| 5e_C4.8 | Act. 6 | Justification rédigée ; 6 réponses dont une prédiction vérifiée ; Analyse du conflit TABLETTE-07 | Act. 6 : 5 réponses justes + une justification claire sur l'unicité. ; Act. 6 : 6 réponses justes sur 6. ; Act. 6 : les huit fonctions justes, sans avoir rouvert les séances 2 et 3. | q33, q34, q35, q36 |
+| 5e_C4.7 | Act. 5 ; Act. 6 bis | Identification sur schéma ; 2 liaisons qualifiées ; 5 réponses, et une prédiction facultative (ping) | Act. 5 : 6 réponses justes sur 6. ; Act. 6 bis : questions 1 à 5 justes ; la question 6 est facultative. | q29, q30, q31, q32 |
+| 5e_C4.8 | Act. 6 ; Act. 6 bis | Justification rédigée ; 5 réponses, et une prédiction facultative (ping) ; Analyse du doublon (jeu du courrier, puis adresse IP) | Act. 6 : 5 réponses justes + une justification claire sur l'unicité. ; Act. 6 bis : questions 1 à 5 justes ; la question 6 est facultative. | q33, q34, q35, q36 |
 
 <!-- report-lsu : fin -->

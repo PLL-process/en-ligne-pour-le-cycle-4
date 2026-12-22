@@ -39,6 +39,7 @@ L["sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html"] = {
 L["sequence_3e_C4.7-C4.8_internet_sainte_luce.html"] = {
  "s1": ("Séance 1 — Du réseau local au grand voyage", [
    (1, "Identifier les appareils du réseau local du collège"),
+   (7, "Lire et choisir une adresse IP"),
    (2, "Retracer le trajet Sainte-Luce → Paris et le noter au cahier")]),
  "s2": ("Séance 2 — Paquets et routage", [
    (3, "Découper, expédier et réassembler un message en paquets"),
@@ -52,7 +53,7 @@ L["sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html"] = {
  "seance1": ("Séance 1 — Concevoir le pont", [
    (0, "Billet d'entrée : vérifier ses acquis de 4e (sans note)"),
    (1, "Comparer sa proposition au schéma de référence"),
-   (2, "Jouer le routeur R-MQ sur les quatre enveloppes")]),
+   (2, "Jouer le routeur R-MQ : trois enveloppes, puis une ligne effacée")]),
  "seance2": ("Séance 2 — Construire dans Packet Tracer", [
    (3, "Relever sur son écran les valeurs du réseau construit")]),
  "seance3": ("Séance 3 — Prouver le voyage", [

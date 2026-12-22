@@ -281,8 +281,8 @@ ok(`14 · les ${pannes.length} pannes réparées → « réseau réparé » et v
    && await p.evaluate(() => !!window.__exp.reseau), await p.textContent('#panneEtat'));
 
 await valider(4);
-ok('14 bis · activité 4 encore refusée : la carte du bac 2 n\'est pas sur le réseau',
-   /Ajoute la carte du bac 2/.test(await retour(4)) && !(await valide(4)), (await retour(4)).slice(0, 90));
+ok('14 bis · activité 4 encore refusée : la carte du bac B n\'est pas sur le réseau',
+   /Ajoute la carte du bac B/.test(await retour(4)) && !(await valide(4)), (await retour(4)).slice(0, 90));
 
 /* Le paramétrage de l'IP fixe (C4.7) et la simulation complétée (C4.9) */
 const regle = async (ip, masque, passerelle) => {
@@ -298,7 +298,7 @@ ok('14 quater · une IP déjà prise est refusée : c\'est le conflit de la pann
 await regle('192.168.1.60', '255.255.255.0', '192.168.9.1');
 ok('14 quinquies · une mauvaise passerelle est refusée', /Passerelle/.test(await p.textContent('#paramTxt')));
 await p.click('#btnPing'); await p.waitForTimeout(60);
-ok('14 sexies · le ping d\'une carte mal réglée échoue', /Délai d'attente/.test(await p.textContent('#paramTxt'))
+ok('14 sexies · passerelle fausse : le serveur local répond au ping, mais la configuration n\'est pas validée', /même avec la mauvaise passerelle/.test(await p.textContent('#paramTxt'))
    && !(await p.evaluate(() => !!window.__exp.param)));
 await regle('192.168.1.60', '255.255.255.0', '192.168.1.1');
 await p.click('#btnPing'); await p.waitForTimeout(60);
@@ -307,7 +307,7 @@ ok('14 septies · bien réglée, la carte répond au ping 4 / 4 → verrou __exp
    await p.textContent('#paramEtat'));
 
 await valider(4);
-ok('15 · activité 4 validée 4 / 4 une fois les pannes réparées et la carte du bac 2 sur le réseau',
+ok('15 · activité 4 validée 4 / 4 une fois les pannes réparées et la carte du bac B sur le réseau',
    /4 \/ 4/.test(await retour(4)) && !/Résous les 3 pannes|Ajoute la carte/.test(await retour(4))
    && await valide(4), (await retour(4)).slice(0, 60));
 
@@ -558,8 +558,8 @@ ok('27 bis · au moins six questions sur document (n°345, 28/11/2026)', illustr
   try { (await import('node:child_process')).execSync('python3 documents_qcm.py --verifier', { cwd: ICI, stdio: 'pipe' }); } catch { aJour = false; }
   ok('27 ter · documents_qcm_4e_C4.1.json est à jour du lot (table du jardin, seuil)', aJour);
   const doc = Q.filter(q => /\/doc_/.test(q.img || ''));
-  ok('27 quater · le document « doc_ » porte trois questions, chacune décrite en entier',
-     doc.length === 3 && doc.every(q => (q.alt || '').length > 120), doc.map(q => q.n).join(' · '));
+  ok('27 quater · les deux documents « doc_ » portent six questions, chacune décrite en entier',
+     doc.length === 6 && doc.every(q => (q.alt || '').length > 120), doc.map(q => q.n).join(' · '));
 }
 
 const incomplets = Q.filter(q => !(q.o.length === 4 && q.d.length === 4 && q.expl && q.ex
@@ -673,7 +673,7 @@ await p.fill('#ddV5', '140'); await p.waitForTimeout(80);
 const cent = await p.textContent('#ddVMsg5');
 ok('36 · une valeur impossible est signalée sous sa case, reliée au champ, sans bloquer le reste : « chaud » (pas un nombre), « 24 °C » (l\'unité est dans l\'en-tête), 140 % (impossible) ; la courbe garde ses cinq autres points',
    /✘/.test(chaud.msg) && /pas un nombre/.test(chaud.msg) && chaud.vu && chaud.inv === 'true' && chaud.lie === 'ddVMsg5'
-   && apresChaud.points === 5 && apresChaud.traces[0].length === 5 && /nombre seul/.test(avecU) && /impossible/.test(cent) && /100/.test(cent),
+   && apresChaud.points === 5 && apresChaud.traces[0].length === 5 && /nombre seul/.test(avecU) && /hors de la plage de travail/.test(cent) && /100/.test(cent),
    [chaud.msg, avecU, cent].join(' | ').slice(0, 200));
 await p.selectOption('#ddGrandeur', "Température de l'air"); await p.selectOption('#ddUnite', '%');
 await p.fill('#ddV5', '24'); await p.waitForTimeout(80);

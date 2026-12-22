@@ -23,7 +23,7 @@ allège la page pour les élèves qui en ont besoin.
 | [`4e_serre_PANNE_B.pkt`](4e_serre_PANNE_B.pkt) | panne **liaison** : Port Status de l'imprimante sur Off (triangle rouge) |
 | [`4e_serre_PANNE_C.pkt`](4e_serre_PANNE_C.pkt) | panne **adressage (masque)** : capteur en 255.255.255.240 (100% loss vérifié) |
 
-Les trois pannes sont documentées, avec leur remède, dans la **synthèse professeur** uniquement.
+Les trois remèdes sont écrits dans la **synthèse professeur**.
 
 ## 🌱 Le même code dans la séquence-îlot (version courte)
 

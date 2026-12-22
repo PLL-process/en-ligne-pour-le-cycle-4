@@ -122,6 +122,9 @@ const PLAN = await p.evaluate(() => {
       champs[m[1]] = { mode: 'prefixe', v: m[2] };
     for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===?\s*(-?\d+(?:\.\d+)?)/g))
       champs[m[1]] = { mode: 'nombre', v: m[2] };
+    // le nombre attendu vit dans la page (data-nombre-attendu), le CHECKS le lit là
+    for (const m of src.matchAll(/getElementById\("([\w.]+)"\)\.dataset\.nombreAttendu/g))
+      champs[m[1]] = { mode: 'nombre', v: document.getElementById(m[1]).dataset.nombreAttendu };
     const proses = [...new Set([...src.matchAll(/txt\("([\w.]+)"\)/g)].map(m => m[1]))];
     if (proses.length) {
       const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(m => m[1]);
@@ -182,6 +185,11 @@ await remplir(1); await valider(1);
 ok('5 · activité 1 validée 6 / 6 (terminaux, switch, routeur, adresse IP)',
    /6 \/ 6/.test(await retour(1)) && await valide(1), (await retour(1)).slice(0, 60));
 
+await remplir(7); await valider(7);
+ok('5 bis · activité 1 bis validée 6 / 6 (l\'adresse IP), et comptée dans la progression sur 7',
+   /6 \/ 6/.test(await retour(7)) && await valide(7) && /2 \/ 7/.test(await p.textContent('#progTxt')),
+   (await p.textContent('#progTxt')).slice(0, 60));
+
 await remplir(2); await valider(2);
 ok('6 · activité 2 validée 7 / 7 (le trajet en six étapes + les câbles sous-marins)',
    /7 \/ 7/.test(await retour(2)) && await valide(2), (await retour(2)).slice(0, 60));
@@ -230,7 +238,7 @@ ok('12 · activité 4 validée 4 / 4 (le jeu du routeur R2 : quatre paquets aigu
 /* ── LE RÉSEAU MAILLÉ : le graphe est lu, pas recopié ─────────────────────── */
 await remplir(5); await valider(5);
 ok('13 · activité 5 REFUSÉE : l\'expérience de re-routage n\'a pas été faite',
-   /Fais vraiment l'expérience/.test(await retour(5)) && !(await valide(5)),
+   /Pour vérifier tes essais, relève le trajet sans coupure/.test(await retour(5)) && !(await valide(5)),
    (await retour(5)).slice(0, 75));
 
 await ouvrirPour('btnEnvoyer');
@@ -285,7 +293,7 @@ ok(`17 · toutes les liaisons réparées → le réseau retrouve le chemin d'ori
 
 await valider(5);
 ok('18 · activité 5 validée 2 / 2 une fois l\'expérience de re-routage réellement faite',
-   /2 \/ 2/.test(await retour(5)) && !/Fais vraiment/.test(await retour(5))
+   /2 \/ 2/.test(await retour(5)) && !/Pour vérifier tes essais/.test(await retour(5))
    && await valide(5), (await retour(5)).slice(0, 60));
 
 await remplir(6); await valider(6);

@@ -88,7 +88,7 @@
     <dt>4e_C4.8</dt><dd>«&nbsp;Résoudre des problèmes pour assurer la communication entre les différents terminaux dans un réseau informatique (simulation ou réseau local déconnecté du réseau pédagogique).&nbsp;» — banc d'essai (act. 2) + démarche de diagnostic sur la panne «&nbsp;mauvaise rue&nbsp;» (act. 4). QCM&nbsp;: 10 q.</dd>
     <dt>4e_C4.9</dt><dd>«&nbsp;Compléter une simulation fournie pour valider le comportement d'un réseau informatique.&nbsp;» — le fichier <code>4e_serre_TECHNO-C4.pkt</code> est FOURNI, l'élève y ajoute le PDU de test et lit le verdict (act. 5). QCM&nbsp;: 10 q.</dd>
     <dt>Progressivité</dt><dd>5e a DÉCRIT le réseau (composants, topologie, adresse lue «&nbsp;rue + maison&nbsp;»)&nbsp;; la 4e PARAMÈTRE et DÉPANNE (masque lu, passerelle introduite)&nbsp;; la 3e fera le ROUTAGE entre réseaux (la passerelle prendra tout son sens). Vocabulaire introduit&nbsp;: adresse fixe/statique, DHCP (opposé), passerelle, masque (lecture), famille de panne, PDU/scénario. <b>Exclus (3e)&nbsp;:</b> routeur, table de routage, protocole de routage.</dd>
-    <dt>Socle · CRCN</dt><dd>D1 (langages : lire un plan d'adressage, rédiger un diagnostic) · D2 (coopération, outils numériques) · D4 (conception-réalisation, démarches scientifiques) — détail par activité dans la séquence. CRCN : <b>2.3 Collaborer</b> et <b>5.2 Développer des documents multimédia / résoudre en équipe</b> sont les compétences explicitement citées par le programme 2024 pour ces codes ; <b>5.1 Résoudre des problèmes techniques</b> est travaillée en complément (repère verbatim : «&nbsp;Identifier des problèmes techniques liés à un environnement informatique.&nbsp;»), niv. 2 consolidé, niv. 3 visé — l'élève ÉLABORE sa démarche (act. 4 et défi de la séance 4).</dd>
+    <dt>Socle · CRCN</dt><dd>D1 (langages : lire un plan d'adressage, rédiger un diagnostic) · D2 (coopération, outils numériques) · D4 (conception-réalisation, démarches scientifiques) — détail par activité dans la séquence. CRCN : <b>2.3 Collaborer</b> et <b>5.2 Évoluer dans un environnement numérique</b> sont les compétences explicitement citées par le programme 2024 pour ces codes ; <b>5.1 Résoudre des problèmes techniques</b> est travaillée en complément (repère verbatim : «&nbsp;Identifier des problèmes techniques liés à un environnement informatique.&nbsp;»), niv. 2 consolidé, niv. 3 visé — l'élève ÉLABORE sa démarche (act. 4 et défi de la séance 4).</dd>
   </dl>
 </div>
 
@@ -97,7 +97,7 @@
     <h2 style="margin-top:0">Déroulé et matériel</h2>
     <ul>
       <li><b>S1 — Le plan avant les câbles (55 min).</b> Passeport réseau (5 min, sans note, diagnostic des acquis de 5e + capsule de rattrapage) ; act. 1&nbsp;: conception guidée du plan d'adressage (recette 4 étapes), production écrite, revue croisée entre binômes, PUIS plan de référence en correction.</li>
-      <li><b>S2 — Construire et adresser (55 min).</b> Act. 2&nbsp;: recette A→G (montage express, révision de 5e — ou départ direct depuis <code>4e_serre_DEPART.pkt</code> si le temps manque)&nbsp;; act. 3&nbsp;: adressage des 4 terminaux avec passerelle, LA preuve = <code>ping 192.168.20.50</code> vers le capteur qu'on vient d'adresser.</li>
+      <li><b>S2 — Construire et adresser (55 min).</b> Reprise (3 min), échauffement (5 min)&nbsp;; act. 2 (25 min)&nbsp;: recette A→G (montage express, révision de 5e — ou départ direct depuis <code>4e_serre_DEPART.pkt</code> si le temps manque)&nbsp;; act. 3 (22 min)&nbsp;: adressage des 4 terminaux avec passerelle, LA preuve = <code>ping 192.168.20.50</code> vers le capteur qu'on vient d'adresser.</li>
       <li><b>S3 — La clinique du réseau (55 min).</b> Act. 4&nbsp;: panne «&nbsp;mauvaise rue&nbsp;» (démarche du dépanneur + mini-simulateur à verrou, phrases guidées «&nbsp;J'observe / Je pense / Le test montre&nbsp;»)&nbsp;; <b>intervention réelle</b>&nbsp;: les trois fichiers PANNE_A/B/C à diagnostiquer, fiche d'intervention en 6 lignes.</li>
       <li><b>S4 — Valider et évaluer (55 min).</b> Act. 5&nbsp;: panne «&nbsp;liaison coupée&nbsp;» + validation par simulation (Add Simple PDU, Event List)&nbsp;; <b>défi SANS tutoriel</b> (prouver la communication capteur↔serveur sans procédure)&nbsp;; bilan et auto-positionnement.</li>
       <li><b>Matériel&nbsp;:</b> 1 poste/binôme, Packet Tracer 8.2, compte Cisco de classe préparé AVANT&nbsp;; les fichiers <code>4e_serre_DEPART.pkt</code>, <code>4e_serre_TECHNO-C4.pkt</code> et <code>4e_serre_PANNE_A/B/C.pkt</code> distribués (clé <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr> ou réseau local de la salle).</li>
@@ -134,9 +134,9 @@
     <h2 style="margin-top:0">Différenciation et évaluation</h2>
     <ul>
       <li><b>Fragiles&nbsp;:</b> copilote d'abord&nbsp;; act. 2 avec le schéma sous les yeux&nbsp;; version 🅲 (clinique intégrée) suffit pour C4.8&nbsp;; QCM mode «&nbsp;10 questions&nbsp;».</li>
-      <li><b>Rapides&nbsp;:</b> Bonus «&nbsp;clinique XXL&nbsp;» (inventer une 3ᵉ panne pour le binôme voisin — doublon, masque, câble)&nbsp;; défi jardin (transfert rue 192.168.10).</li>
+      <li><b>Rapides&nbsp;:</b> Bonus «&nbsp;clinique XXL&nbsp;» (inventer une 3ᵉ panne pour le binôme voisin — masque, câble, port éteint)&nbsp;; défi jardin (transfert rue 192.168.1).</li>
       <li><b>Positionnement&nbsp;:</b> auto-positionnement par code (3 codes) + bilan par compétence du QCM (report <abbr class="sigle" title="livret scolaire unique" tabindex="0">LSU</abbr> direct C4.7/C4.8/C4.9).</li>
-      <li><b>Évaluation pratique proposée (10 min, séance 4)&nbsp;:</b> «&nbsp;Serre de Rivière-Salée — intervention n°47&nbsp;»&nbsp;: l'élève reçoit UN des trois fichiers PANNE, diagnostique, répare, et rend la fiche d'intervention en 6 lignes avec la preuve du re-test. Grille ci-dessous. <b>Aucun corrigé n'est publié dans le dépôt</b>&nbsp;: les trois pannes sont documentées dans la présente synthèse professeur, qui reste le document de l'enseignant.</li>
+      <li><b>Évaluation pratique proposée (10 min, séance 4)&nbsp;:</b> «&nbsp;Serre de Rivière-Salée — intervention n°47&nbsp;»&nbsp;: l'élève reçoit UN des trois fichiers PANNE, diagnostique, répare, et rend la fiche d'intervention en 6 lignes avec la preuve du re-test. Grille ci-dessous. Les trois pannes et leur remède sont écrits ici, dans le README et dans la fiche, tous publics&nbsp;: pour une évaluation notée, changer la panne avant de distribuer le fichier.</li>
       <li><b>Grille (3 niveaux)&nbsp;:</b> <i>fragile</i> — décrit le symptôme, propose un remède sans test&nbsp;; <i>satisfaisante</i> — hypothèse + test + remède + re-test, sur la bonne famille de panne&nbsp;; <i>très bonne</i> — idem + justifie POURQUOI ce test-là prouve la réparation, et nomme la famille de panne (attendu&nbsp;: A → adressage&nbsp;; B → liaison&nbsp;; C → adressage (masque)).</li>
       <li><b>Sommative écrite&nbsp;:</b> à construire par l'enseignant (objet transféré — ex. ajouter une caméra au réseau du <abbr class="sigle" title="centre de documentation et d&#x27;information" tabindex="0">CDI</abbr>)&nbsp;; AUCUN corrigé sommatif dans le dépôt public.</li>
     </ul>
@@ -154,7 +154,7 @@
   </dl>
   <p><b>Note d'honnêteté technique&nbsp;:</b> la panne «&nbsp;doublon d'adresse&nbsp;» n'a pas pu être fabriquée&nbsp;:
   l'interface de Packet Tracer refuse la saisie d'une IP déjà utilisée («&nbsp;This address is already used in
-  the network.&nbsp;»). Le doublon reste traité à l'oral et en bonus, pas en fichier.</p>
+  the network.&nbsp;»). Le doublon reste traité à l'oral, pas en fichier.</p>
 </div>
 
 <div class="bloc">

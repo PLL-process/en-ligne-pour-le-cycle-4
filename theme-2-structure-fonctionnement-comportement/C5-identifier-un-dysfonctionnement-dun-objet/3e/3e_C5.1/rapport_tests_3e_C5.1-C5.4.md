@@ -188,3 +188,17 @@ Lancé dans cette session, avec Chromium, le 03/12/2026.
 
 Non vérifié : que la comparaison aide l'élève à poser ses hypothèses (cela se regarde en classe) ; la lecture du film sur
 les postes du collège, sous Safari et sur tablette.
+
+## 22/12/2026 — Relecture ligne à ligne : l'arbre avec son fusible, deux vérificateurs qui refusaient des réponses justes
+
+Lancé dans cette session, avec Chromium, le 22/12/2026.
+
+- L'arbre de diagnostic pose une quatrième question (le fusible) : avant, il faisait remplacer une sirène saine dans la
+  panne n°2. Le schéma de la chaîne montre le microcontrôleur alimenté à part ; quatre figures ne donnent plus le verdict.
+- Justification de l'activité 2 et protocole de l'activité 3 : la version étayée, complétée, était refusée. Joué : six
+  réponses justes acceptées, cinq incomplètes refusées.
+- `node tests_3e_C5.1-C5.4.mjs` : 39 / 39 (34 / 39 avant : la suite ne lisait plus les nombres attendus, écrits sur les
+  champs, et cherchait un ancien message). `node tests_regle_311_3e_C5.1.mjs` : 34 / 34. `python3 tests_station_3d_sos.py` :
+  18 / 18, quatre pages à l'impression.
+
+Non vérifié : un vrai téléphone, l'essai en classe, l'écoute des voix.
