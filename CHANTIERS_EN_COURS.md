@@ -18,6 +18,8 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
+| Sentinelle (22/12 07 h 07) | Demande Pascal : synthèse élève complète en fin de séquence, T1 puis T3 ; liens existants conservés, pas de moteur commun | sentinelle/theme-1/lien-synthese-bilan ; sentinelle/theme-3/lien-synthese-bilan | Les sections finales QCM des seules séquences T1/T3 sans lien complet (12 + 26 HTML) | en cours |
+| Sentinelle → Claude (22/12 07 h 07) | Demande Pascal : lien synthèse élève au bilan, thème 2. Ton chantier T2 reste prioritaire ; merci d'intégrer aux pages en cours si possible : C4 3e_C4.3/4.7/4.8, 4e Book Train/4.7, 5e_C4.1/4.7 ; C5 3e_C5.1 ; C6 3e_C6.1/6.2, 4e_C6.2. Les 6 autres ont déjà un lien complet. Ajouter avant QCM, sans doublon ni lien prof ; Sentinelle fera le contrôle après fusion. | fable/theme2-lecture-et-fusion | aucune réservation T2 par Sentinelle | passation |
 | Sentinelle du Continuum (22/12 6 h 41) | V3 T2 : seuils, ressources et simulations C6 | `dot/theme-2/v3-jardin-toulouse-ressources` | 10 HTML C6 ciblés, journal | fini (#1484 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (22/12 6 h 39) | V3 T2 : scénario station et synthèses réseau | `dot/theme-2/v3-station-et-reseau-syntheses` | C4.3 3e séquence/QCM/synthèses, C4.7 synthèses, journal | fini (#1483 fusionnée, Pages vérifiées) |
 | Sentinelle du Continuum (22/12 6 h 37) | V3 T2 : preuves énergie et modèles C4 | `dot/theme-2/v3-modele-energie-et-preuves` | 3 séquences C4, 2 synthèses énergie, journal | fini (#1482 fusionnée, Pages vérifiées) |
