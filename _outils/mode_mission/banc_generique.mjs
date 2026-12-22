@@ -152,9 +152,10 @@ for (const PAGE of pages) {
           [...P.querySelectorAll('.ms-etq')].filter(vu).forEach(comp => { comp._sets.forEach((f, i) => { const but = cles[f.id]; if (but === undefined) return;
             const cible=comp.querySelector(`.ms-cible[data-i="${i}"]`); if (!cible || cible.disabled) return;
             cible.click(); const lab = [...comp.querySelectorAll('.ms-lab')].find(l => l.textContent === but && !l.closest('[hidden]')); if (!lab) return; lab.click(); }); });
-          // la chaîne à compléter (_outils/chaine_a_completer/) : l'étiquette touchée, puis sa case dans le schéma
+          // la chaîne à compléter : toucher la case, puis choisir la proposition réellement apparue
           [...P.querySelectorAll('.cac.cac-pret')].filter(vu).forEach(c => { const A = c._cac; if (!A) return; A.ordre.forEach(k => { const but = cles[A.champs[k].id]; if (but === undefined) return;
-            const lab = [...c.querySelectorAll('.cac-lab')].find(l => l.getAttribute('data-v') === but), cas = c.querySelector(`.cac-case[data-cle="${k}"]`); if (!lab || !cas) return; lab.click(); cas.click(); }); });
+            const cas = c.querySelector(`.cac-case[data-cle="${k}"]`); if (!cas || cas.disabled) return; cas.click();
+            const lab = [...c.querySelectorAll('.cac-lab')].find(l => l.getAttribute('data-v') === but && !l.closest('[hidden]')); if (!lab) return; lab.click(); }); });
           [...P.querySelectorAll('fieldset.qcm-groupe, select[id]:not([data-interface])')].filter(f => vu(f) && !f.classList.contains('ms-origine') && cles[f.id] !== undefined && !f.classList.contains('positionnement'))
             .forEach(f => { if (f.tagName === 'SELECT') { f.value = cles[f.id]; f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true })); return; }
               const r = [...f.querySelectorAll('input[type=radio]')].find(x => x.value === cles[f.id]); if (r) r.click(); });

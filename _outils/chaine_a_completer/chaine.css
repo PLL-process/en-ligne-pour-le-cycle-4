@@ -86,6 +86,20 @@
 body.ms .cac-reserve{--cac-bas:84px}
 .cac-reserve-t{margin:0;font-size:.82em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9bbefc}
 .cac-reserve-l{display:flex;flex-wrap:wrap;gap:7px}
+.cac-reserve-l[hidden]{display:none!important}
+.cac-reserve-l{max-height:min(35vh,250px);overflow-y:auto;overscroll-behavior:contain}
+.cac-reserve-entete{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+.cac-voir,.cac-vider{min-height:44px;padding:.3rem .6rem;border:1px solid #4774ac;border-radius:8px;background:#10264d;color:#e4eaf5;font:inherit;cursor:pointer}
+.cac-voir:focus-visible,.cac-vider:focus-visible{outline:3px solid #61dafb;outline-offset:2px}
+.cac-reserve-statut{margin:0;font-size:.86em;line-height:1.35;overflow-wrap:anywhere;color:#e4eaf5}
+.cac-reserve-statut:empty{display:none}
+.cac-case.cac-cible-active{border-color:#61dafb;outline:2px solid currentColor;outline-offset:2px}
+.cac-case.pleine:not(.juste):not(.faux):not(.cac-cible-active){border-color:transparent;background:transparent;box-shadow:none}
+.cac-lab{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@keyframes cac-fondu-proposition{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.cac-fondu-reserve,.cac-fondu-pose>.cac-v{animation:cac-fondu-proposition .2s ease-out both}
+@media (prefers-reduced-motion:reduce){.cac-fondu-reserve,.cac-fondu-pose>.cac-v{animation:none!important}}
+
 .cac-lab{font:inherit;font-weight:700;color:#e4eaf5;background:#102a55;border:2px solid #3d64a8;border-radius:11px;padding:8px 12px;min-height:44px;
   cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .cac-lab:hover{border-color:#61dafb}
@@ -101,8 +115,8 @@ body.ms .cac-reserve{--cac-bas:84px}
 @media (max-width:640px){
   .cac-reserve{padding:7px 0 8px;gap:5px}
   .cac-reserve-t{padding-inline:10px;font-size:.74em}
-  .cac-reserve-l{flex-wrap:nowrap;overflow-x:auto;padding:2px 10px 4px;scrollbar-width:thin;overscroll-behavior-x:contain}
-  .cac-reserve .cac-lab{flex:none;white-space:nowrap;touch-action:pan-x}
+  .cac-reserve-l{flex-wrap:wrap;overflow-x:hidden;padding:2px 10px 4px;max-height:min(30vh,220px)}
+  .cac-reserve .cac-lab{flex:1 1 11rem;white-space:normal;touch-action:pan-y;text-align:left}
 }
 @media (prefers-reduced-motion: reduce){.cac-lab,.cac-case{transition:none}.cac-flux{display:none}}
 /* à l'impression : le dessin, en encre, avec ce que l'élève a posé ; les cases vides restent des cases à remplir au stylo */
