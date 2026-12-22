@@ -575,6 +575,7 @@ function construire(P){
 
 /* ═══ Les étiquettes : une grille de boutons radio (mêmes réponses pour plusieurs questions) se joue en étiquettes
        à poser. Poser une étiquette coche le bouton radio de la page : rien d'autre ne change. ═══ */
+var numeroReserve = 0;
 function habiller(p){
   var j = 0;
   while (j < p.n.length){
@@ -582,7 +583,7 @@ function habiller(p){
     if (c.classList.contains("qcm-cles")){
       var sets = [], q = j + 1; while (q < p.n.length && p.n[q].matches("fieldset.qcm-grille")){ sets.push(p.n[q]); q++; }
       if (sets.length >= 2){
-        var comp = el("div", "ms-etq ms-seul"); comp._sets = sets;
+        var comp = el("div", "ms-etq ms-seul"); comp._sets = sets; comp._reserveId = "ms-propositions-" + (++numeroReserve);
         comp._libs = $$("input[type=radio]", sets[0]).map(function(r){ return r.value; });
         var att = sets.map(cle); comp._unique = att.every(function(a){ return a !== undefined; }) && att.filter(function(a, x){ return att.indexOf(a) === x; }).length === sets.length;   // chaque étiquette sert une fois au plus (il peut en rester : les leurres)
         c.parentNode.insertBefore(comp, c); c.classList.add("ms-origine"); sets.forEach(function(f){ f.classList.add("ms-origine"); });
@@ -594,25 +595,38 @@ function habiller(p){
 }
 function peindre(comp){
   var pris = comp._sets.map(lireV), fini = comp._sets.every(function(f){ return f.classList.contains("ms-juste"); });
-  var h = '<p class="ms-geste">Fais glisser chaque étiquette vers sa case. Tu peux aussi la toucher, puis toucher sa case.</p><div class="ms-lignes">'
+  var cible = sel && sel.comp === comp && sel.i !== undefined ? sel.i : null;
+  if (cible !== null && comp._sets[cible].classList.contains("ms-juste")){ sel = null; cible = null; }
+  var h = '<p class="ms-geste">Touche une case pour faire apparaître les propositions. Choisis ensuite la réponse, ou ouvre les propositions d’abord.</p><div class="ms-lignes">'
     + comp._sets.map(function(f, i){
-        var v = lireV(f), juste = f.classList.contains("ms-juste"), cl = "ms-cible" + (v ? " pleine" : "") + (juste ? " juste" : "") + (f.classList.contains("ms-faux") ? " faux" : "");
+        var v = lireV(f), juste = f.classList.contains("ms-juste"), cl = "ms-cible" + (cible === i ? " choisie" : "") + (v ? " pleine" : "") + (comp._fonduPose === i ? " fondu-pose" : "") + (juste ? " juste" : "") + (f.classList.contains("ms-faux") ? " faux" : "");
         return '<div class="ms-l"><div class="ms-nom">' + $("legend", f).innerHTML + '</div><button type="button" class="' + cl + '" data-i="' + i + '"' + (juste ? " disabled" : "")
-          + ' aria-label="' + esc(net($("legend", f).textContent) + " : " + (v || "case vide")) + '">' + (v ? "<span>" + esc(v) + "</span>" : '<span class="ms-vide">pose ici</span>') + (juste ? COCHE : "") + "</button></div>"; }).join("")
+          + ' aria-pressed="' + (cible === i) + '" aria-label="' + esc(net($("legend", f).textContent) + " : " + (v || "case vide")) + '">' + (v ? "<span>" + esc(v) + "</span>" : '<span class="ms-vide">' + (cible === i ? "choisis une proposition" : "touche pour compléter") + "</span>") + (juste ? COCHE : "") + "</button></div>"; }).join("")
     + "</div>";
   if (!fini){
     var labs = comp._libs.map(function(t, j){ return (comp._unique && pris.indexOf(t) >= 0) ? "" : '<button type="button" class="ms-lab' + (sel && sel.comp === comp && sel.j === j ? " choisie" : "") + '" data-j="' + j + '" aria-pressed="' + !!(sel && sel.comp === comp && sel.j === j) + '">' + esc(t) + "</button>"; }).join("");
     var trop = comp._unique ? comp._libs.length - comp._sets.length : 0, plein = pris.every(function(v){ return !!v; });
-    var titre = plein && labs ? "Toutes les cases sont remplies : appuie sur « Vérifier »" : "Étiquettes" + (!comp._unique ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
-    h += '<div class="ms-reserve"><p class="ms-reserve-t">' + titre + '</p><div class="ms-reserve-l">' + (labs || '<span class="ms-geste">Toutes les étiquettes sont posées. Appuie sur « Vérifier ».</span>') + "</div></div>";
+    var titre = plein ? "Toutes les cases sont remplies : appuie sur « Vérifier »" : "Propositions" + (!comp._unique ? " — chacune peut servir plusieurs fois" : trop > 0 ? " — attention, " + trop + " en trop" : "");
+    var nombre = pris.filter(Boolean).length;
+    var statut = cible !== null ? "Case choisie : " + net($("legend", comp._sets[cible]).textContent) :
+      sel && sel.comp === comp && sel.j !== undefined ? "Proposition choisie : " + comp._libs[sel.j] + " — touche sa case." : "";
+    var vider = cible !== null && pris[cible] ? '<button type="button" class="ms-vider" data-ms-vider>Vider la case choisie</button>' : "";
+    var ouvert = !!comp._propositions;
+    h += '<div class="ms-reserve"><div class="ms-reserve-en-tete"><p class="ms-reserve-t">' + esc(titre) + ' · ' + nombre + ' / ' + comp._sets.length + ' cases remplies</p>'
+      + '<button type="button" class="ms-voir-propositions" data-ms-voir-propositions aria-expanded="' + ouvert + '" aria-controls="' + comp._reserveId + '">' + (ouvert ? "Masquer les propositions" : "Voir les propositions") + '</button></div>'
+      + '<p class="ms-reserve-statut" role="status">' + esc(statut) + '</p><div id="' + comp._reserveId + '" class="ms-reserve-l' + (comp._fonduReserve ? " fondu-reserve" : "") + '"' + (ouvert ? "" : " hidden") + '>' + (labs || '<span class="ms-geste">Toutes les réponses sont placées. Appuie sur « Vérifier ».</span>') + "</div>" + vider + "</div>";
   }
   var act = D.activeElement, quoi = act && comp.contains(act) ? (act.dataset.i !== undefined ? '[data-i="' + act.dataset.i + '"]' : act.dataset.j !== undefined ? '[data-j="' + act.dataset.j + '"]' : null) : null;
+  var ancienneReserve = $(".ms-reserve-l", comp), defile = ancienneReserve ? ancienneReserve.scrollTop : 0;
   comp.innerHTML = h;
+  comp._fonduReserve = false; comp._fonduPose = null;
+  var nouvelleReserve = $(".ms-reserve-l", comp); if (nouvelleReserve) nouvelleReserve.scrollTop = defile;
   if (quoi){ var x = $(quoi, comp); if (x && !x.disabled) x.focus({ preventScroll:true }); }
 }
 function poser(comp, i, valeur){
   var f = comp._sets[i]; if (f.classList.contains("ms-juste")) return;
   if (comp._unique && valeur) comp._sets.forEach(function(o){ if (o !== f && lireV(o) === valeur && !o.classList.contains("ms-juste")){ ecrireV(o, null); saisie(o); } });
+  if (valeur && lireV(f) !== valeur) comp._fonduPose = i;
   ecrireV(f, valeur); f.classList.remove("ms-faux"); saisie(f);
 }
 
@@ -725,7 +739,12 @@ function parties(seul){ var t = []; Object.keys(parPanneau).forEach(function(id)
    Audit externe du 01/12/2026 (décision de Pascal du 03/12, « 1a ») : un saut de l'écran 1 à l'écran 6, par la barre,
    annonçait « vu » les écrans 2 à 5, jamais ouverts. « Dépassé » ne suffit donc plus : un écran sans question s'allume
    s'il a été OUVERT (M.vus, par séance) et dépassé. En avançant écran par écran, rien ne change. */
-function textes(e){ var q = "textarea,input[type=text],input[type=number],input:not([type])", o = []; e.n.forEach(function(n){ if (!n.matches) return; if (n.matches(q)) o.push(n); $$(q, n).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); return o; }
+function textes(e){ var q = "textarea,input[type=text],input[type=number],input:not([type])", o = []; e.n.forEach(function(n){ if (!n.matches) return; if (n.matches(q)) o.push(n); $$(q, n).forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); }); return o.filter(function(x){
+  /* Le transfert « exercice jumeau » est dans une aide facultative ; il ne conditionne pas
+     l'achèvement de la question principale. Ne pas écarter un écrit principal ou un jumeau
+     placé en activité propre. Le jumeau reste sauvegardé et corrigé par l'atelier. */
+  return !(x.matches("textarea[name$=__jumeau]") && x.closest("details.aide,details.aide1,details.aide2"));
+}); }
 function etatPas(e, j){
   var passe = j < (M.loin[panneau.id] || 0) && !!(M.vus[panneau.id] || {})[j];
   if (e.t !== "partie") return passe ? "fait" : "";
@@ -908,6 +927,7 @@ function suivant(){
   var apres = voisine(1); if (apres){ M.loin[panneau.id] = ecrans.length; M.k[apres] = 0; ouvrir(apres); }
 }
 function synchroniser(){
+  sel = null;
   panneau = panneauActif(); if (!panneau) return;
   ecrans = parPanneau[panneau.id] || (parPanneau[panneau.id] = construire(panneau));
   k = Math.min(Math.max(0, M.k[panneau.id] || 0), ecrans.length - 1);
@@ -953,6 +973,7 @@ function verifier(){
   var s = ecrans[k]; if (s.t !== "partie" || Date.now() < souffle) return;
   var avec = s.champs.filter(function(f){ return cle(f) !== undefined; }), vides = avec.filter(function(f){ return !lireV(f); }).length;
   if (vides){ dire(s, "", "Il reste " + vides + " question" + (vides > 1 ? "s" : "") + " sans réponse. Réponds à tout avant de vérifier."); return; }
+  sel = null;
   var gain = 0;
   if (avec.length){
     var fautes = avec.filter(function(f){ return lireV(f) !== cle(f); });
@@ -966,7 +987,10 @@ function verifier(){
       var suite = essais >= 2 ? coupDePouce(s, essais >= 4 ? 2 : 1).trim() : raisons.length ? "Corrige, puis vérifie de nouveau." : "Relis la consigne, puis réessaie.";
       if (seule && raisons.length) dire(s, "encore", debut + " " + raisons[0], 0, [], suite); else dire(s, "encore", debut, 0, raisons, suite);
       souffler();
-      $$(".ms-etq", panneau).forEach(peindre);
+      $$(".ms-etq", panneau).forEach(function(comp){
+        if (comp._sets.some(function(f){ return enEtq.indexOf(f) >= 0; }) && !comp._propositions){ comp._propositions = true; comp._fonduReserve = true; }
+        peindre(comp);
+      });
       setTimeout(function(){ enEtq.forEach(function(f){ if (f.classList.contains("ms-faux")){ ecrireV(f, null); f.classList.remove("ms-faux"); saisie(f); } }); if (actif) $$(".ms-etq", panneau).forEach(peindre); }, 950);
       return;
     }
@@ -1081,10 +1105,33 @@ D.addEventListener("click", function(ev){
   if (ev.target.closest(".page-suivante a[href], a.seance-tab[href]")){ try { sessionStorage.setItem("mission:suite", "1"); } catch (e) {} return; }
   var r = ev.target.closest("[data-ms=ress]"); if (r){ M.ress = !ressVue(); montrer(false); return; }
   if (glisse) return;
-  var lab = ev.target.closest(".ms-lab"); if (lab){ var comp = lab.closest(".ms-etq"), j = +lab.dataset.j; sel = (sel && sel.comp === comp && sel.j === j) ? null : { comp:comp, j:j }; peindre(comp); return; }
+  var voir = ev.target.closest("[data-ms-voir-propositions]");
+  if (voir){ var cp = voir.closest(".ms-etq");
+    cp._propositions = !cp._propositions; cp._reserveManuelle = cp._propositions; cp._fonduReserve = cp._propositions;
+    if (!cp._propositions && sel && sel.comp === cp) sel = null;
+    peindre(cp); $('[data-ms-voir-propositions]', cp).focus({preventScroll:true}); return;
+  }
+  var vider = ev.target.closest("[data-ms-vider]");
+  if (vider){ var cv = vider.closest(".ms-etq"), iv = sel && sel.comp === cv ? sel.i : undefined;
+    if (iv !== undefined){ poser(cv, iv, null); sel = null; peindre(cv); var bv = $('[data-i="' + iv + '"]', cv); if (bv) bv.focus({preventScroll:true}); }
+    return;
+  }
+  var lab = ev.target.closest(".ms-lab");
+  if (lab){ var comp = lab.closest(".ms-etq"), j = +lab.dataset.j;
+    if (!comp._propositions) return;
+    if (sel && sel.comp === comp && sel.i !== undefined){
+      var ic = sel.i; poser(comp, ic, comp._libs[j]); sel = null;
+      if (!comp._reserveManuelle) comp._propositions = false;
+      peindre(comp);
+      var bc = $('[data-i="' + ic + '"]', comp); if (bc) bc.focus({preventScroll:true});
+    } else { sel = (sel && sel.comp === comp && sel.j === j) ? null : { comp:comp, j:j }; peindre(comp); }
+    return;
+  }
   var c = ev.target.closest(".ms-cible"); if (c && !c.disabled){ var co = c.closest(".ms-etq"), i = +c.dataset.i;
-    if (sel && sel.comp === co){ poser(co, i, co._libs[sel.j]); sel = null; } else if (lireV(co._sets[i])) poser(co, i, null);
-    else { var s = ecrans[k]; if (s.retour) dire(s, "", "Choisis d'abord une étiquette dans la réserve, puis touche cette case."); }
+    if (sel && sel.comp === co && sel.j !== undefined){ poser(co, i, co._libs[sel.j]); sel = null; }
+    else { sel = sel && sel.comp === co && sel.i === i ? null : { comp:co, i:i };
+      if (sel && !co._propositions){ co._propositions = true; co._fonduReserve = true; }
+    }
     peindre(co); }
 });
 D.addEventListener("input", function(){ if (actif && ecrans[k] && ecrans[k].t === "partie") barre(); });
@@ -1093,7 +1140,7 @@ D.addEventListener("change", function(ev){      // une réponse changée à la m
   if (f && !f.classList.contains("ms-origine")) marquer(f, null); });
 D.addEventListener("pointerdown", function(ev){
   if (!actif) return; var src = ev.target.closest(".ms-lab, .ms-cible.pleine"); if (!src || src.disabled) return;
-  if (ev.pointerType === "touch" && src.classList.contains("ms-cible")) return;      // au doigt : toucher la case rend l'étiquette ; glisser fait défiler la page
+  if (ev.pointerType === "touch" && src.classList.contains("ms-cible")) return;      // au doigt : toucher la case la sélectionne ; glisser fait défiler la page
   var comp = src.closest(".ms-etq"), depuis = src.dataset.i !== undefined ? +src.dataset.i : null;
   g = { x:ev.clientX, y:ev.clientY, id:ev.pointerId, src:src, comp:comp, depuis:depuis, val: depuis !== null ? lireV(comp._sets[depuis]) : comp._libs[+src.dataset.j], f:null };
 });
