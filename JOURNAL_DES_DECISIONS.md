@@ -47355,3 +47355,9 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 
 - SVG arrosage 4e : déplacer le couloir vertical de retour à x=9. Le repère 4 et les autres entités ne sont pas traversés. L’écart mesuré au cercle du repère est de 12,5 unités hors trait, flèche de sens et destination inchangées. Vérifié hors réseau à 390 et 820 px et comparatif capturé. Aucun moteur ni question changé.
 - Mât C8.2 : la poutre est un modèle à petites déformations. Une sortie de plusieurs centaines de millimètres sur un mât de 2 m sert d’indication, pas de mesure précise. La consigne distingue ce point près du relevé. Les valeurs du logiciel et le seuil du cahier restent inchangés. 60 contrôles de non-régression navigateur, hors réseau à 390/1280, complet et Mission ; aucune mesure réelle.
+
+## 2026-12-22 (6 h 35) — Audit V3 thème 2, lot 1 : lire un capteur et prouver le réglage (Sentinelle du Continuum)
+
+- Programmer le lampadaire 5e C6.1 à C6.3 : la lecture de luminosité est une entrée (parallélogramme), non un traitement. La question ag1, sa correction, le SVG et la synthèse élève sont alignés. Seule la réponse ag1 ancienne est invalidée ; les autres restent disponibles.
+- À 45 lux, le témoin seuil 30 (éteint) doit être observé avant le réglage. À 45 exactement la règle stricte garde la lampe éteinte ; au seuil 46 la veille devient observable. Un geste sur le réglage de durée à 80 lux ne vaut plus preuve. Les anciennes preuves non vérifiables sont invalidées, les autres activités sauvegardées sont conservées.
+- 28 contrôles Chromium réseau bloqué, 390 tactile émulé et 1280 ; synthèse également comparée au DOM original aux deux tailles. Aucun essai physique, modification de barème global, voix ou outil commun.
