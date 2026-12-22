@@ -168,6 +168,9 @@ const PLAN = await p.evaluate(() => {
       champs[m[1]] = { mode: 'prefixe', v: m[2] };
     for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===?\s*(-?\d+(?:\.\d+)?)/g))
       champs[m[1]] = { mode: 'nombre', v: m[2] };
+    /* le nombre attendu est désormais écrit sur le champ (data-nombre-attendu) */
+    for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===?\s*Number\(/g))
+      champs[m[1]] = { mode: 'nombre', v: document.getElementById(m[1]).dataset.nombreAttendu };
     const proses = [...new Set([...src.matchAll(/txt\("([\w.]+)"\)/g)].map(m => m[1]))];
     if (proses.length) {
       const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(m => m[1]);
@@ -581,7 +584,8 @@ ok(`29 · parcours complet ${Q.length} / ${Q.length} joué → note ${note}, bil
   await q.goto(pathToFileURL(QCM).href, { waitUntil: 'load' }); await q.waitForTimeout(250);
   await q.click('[data-mode="dix"]'); await q.waitForTimeout(80);
   for (let i = 0; i < 10; i++) {
-    const r = await q.evaluate(() => QUESTIONS[Number(document.getElementById('qNum').textContent) - 1].r);
+    /* dans un parcours court, qNum compte les questions du parcours : listeActive() dit laquelle est affichée */
+    const r = await q.evaluate(() => QUESTIONS[listeActive()[Number(document.getElementById('qNum').textContent) - 1]].r);
     await (await q.$$('#qOptions .option'))[r].click(); await q.click('#btnValider'); await q.waitForTimeout(20);
     if (i < 9) { await q.click('#btnSuiv'); await q.waitForTimeout(20); }
   }

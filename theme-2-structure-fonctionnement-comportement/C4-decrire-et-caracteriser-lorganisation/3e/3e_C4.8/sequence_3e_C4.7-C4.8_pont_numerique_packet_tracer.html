@@ -2892,8 +2892,8 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html#partie-4">relis la partie 4 de la synthèse 4e_C4.7 à C4.9, « Comment trouver une panne sans tout débrancher ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> tu ne suis pas un chemin décrit : tu le <b>construis</b>. <br>Relier la Martinique à New York dans un simulateur, c'est découvrir qu'entre deux réseaux il faut quelqu'un qui traduit — et que ce quelqu'un est une machine qu'on configure.</p>
-  <p class="filet">Un mot à garder en tête : deux machines de réseaux différents ne se parlent que par un routeur, c'est-à-dire un traducteur d'adresses.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> tu ne suis pas un chemin décrit : tu le <b>construis</b>. <br>Relier la Martinique à New York dans un simulateur, c'est découvrir qu'entre deux réseaux il faut quelqu'un qui montre le chemin — et que ce quelqu'un est une machine qu'on configure.</p>
+  <p class="filet">Un mot à garder en tête : deux machines de réseaux différents ne se parlent que par un routeur, c'est-à-dire un aiguilleur&nbsp;: il lit l'adresse et choisit la direction.</p>
 </section>
 
 <style>
@@ -2989,10 +2989,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="versions">
     <div class="version va"><h4 aria-level="3">🅰 Observation réelle</h4><p>Avec le professeur, observe une trace fournie ou celle de Packet Tracer : distingue les étapes intermédiaires, le serveur final et les lignes sans réponse. Aucun test sur le réseau du collège n’est nécessaire.</p>
     <p style="font-size:.92em"><b>Variante matériel, si l'établissement le permet&nbsp;:</b> un TP sur
-    <b>réseau ISOLÉ</b> — deux commutateurs dédiés <em>non reliés au réseau pédagogique</em>, deux groupes
-    d'adresses (192.168.50.x et 192.168.60.x), et la constatation que <em>sans routeur, les deux moitiés ne se
-    voient pas</em>. <br>C'est la preuve par le manque&nbsp;: le pont se comprend d'autant mieux qu'on a vécu son
-    absence.</p></div>
+    <b>réseau ISOLÉ</b> — deux commutateurs dédiés, reliés entre eux par un câble mais <em>jamais au réseau pédagogique</em>, et deux groupes d'adresses (192.168.50.x et 192.168.60.x). <br>Le câble est là, et pourtant <em>les deux moitiés ne se parlent pas</em>&nbsp;: il manque un routeur.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Simulation (le cœur de l'atelier)</h4><p>Construire les DEUX réseaux et leur pont dans <b>Cisco Packet Tracer 8.2</b>, configurer les routeurs, prouver le voyage par ping/tracert/Simulation. <br>Toutes les captures de cette page viennent du vrai logiciel, valeurs mesurées comprises.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans Packet Tracer</h4><p><b>Sans écran :</b> joue le poste-frontière en classe avec les tables de l’activité 2 imprimées. <b>Sur navigateur :</b> utilise le mini-simulateur du poste-frontière (activité 5).</p></div>
   </div>
@@ -3089,9 +3086,9 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
   temps</strong>. Un rôle est un tour, pas une étiquette.</p>
   <ul>
-    <li><b>Le pilote</b> tient l'outil — le clavier, le capteur, le tableur. Il exécute&nbsp;;
+    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
       il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit chaque nombre et chaque unité avant qu'on les écrive.
+    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
       <em>Il a le droit d'arrêter le groupe.</em></li>
   </ul>
   <details>
@@ -3132,7 +3129,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </figure>
 
   <details class="recette recette-repliee"><summary><h4>Étape 1 — Dessiner les DEUX quartiers (deux rues différentes)</h4></summary>
-    <p>Le réseau de la Martinique garde sa rue <b>192.168.10</b> (celle de la serre et de la station). <br>Le réseau de New York a la sienne&nbsp;: <b>192.168.30</b>. Deux quartiers, deux rues. <br>Tu sais depuis
+    <p>Le réseau de la Martinique garde sa rue <b>192.168.10</b> (celle de la salle de techno, en 5e). <br>Le réseau de New York a la sienne&nbsp;: <b>192.168.30</b>. Deux quartiers, deux rues. <br>(Dans «&nbsp;Internet jusqu'à Sainte-Luce&nbsp;», 192.168.30 est la rue de la mairie. Ici, c'est celle de New York&nbsp;: deux réseaux locaux séparés peuvent porter le même numéro.) <br>Tu sais depuis
     la 4e que deux rues différentes = deux réseaux qui ne s'entendent PAS tout seuls.</p>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e1c_1" data-melange="1">
   <legend>Pourquoi le PC martiniquais ne peut-il pas joindre directement le serveur new-yorkais, même avec un très long câble vers son commutateur&nbsp;?</legend>
@@ -3260,7 +3257,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources, socle</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> jouer le routeur, table en main — et découvrir pourquoi, sans elle, aucun message ne franchit la frontière. Activité débranchée&nbsp;: aucune machine.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C4.8 — Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée) <em>(le libellé au pied de la lettre)</em>.</div>
-    <div><b>Production&nbsp;:</b> les décisions du poste-frontière (4 enveloppes triées) + la justification rédigée de la nécessité du routage.</div>
+    <div><b>Production&nbsp;:</b> les décisions du poste-frontière (trois enveloppes triées, puis une ligne effacée) + la justification rédigée de la nécessité du routage.</div>
     <div><b>Ressources&nbsp;:</b> les tables de routage RÉELLES de nos deux routeurs (données ci-dessous).</div>
     <div style="grid-column:1/-1"><b>Socle&nbsp;:</b> D2 «&nbsp;coopération&nbsp;» — jeu de rôles à trois (expéditeur, routeur, destinataire) · D4 «&nbsp;démarches scientifiques&nbsp;» — la règle se découvre en jouant, puis se formalise.</div>
   </div></details>
@@ -3275,7 +3272,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     <figcaption>Les tables DONNÉES — recopiées de nos vrais routeurs (fenêtre Static Routes de Packet Tracer).</figcaption>
   </figure>
 
-  <h3>🎲 À toi de jouer le routeur R-MQ — quatre enveloppes arrivent</h3>
+  <h3>🎲 À toi de jouer le routeur R-MQ — trois enveloppes, puis une ligne effacée</h3>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e2_1" data-melange="1">
   <legend>Enveloppe n°1 → destination <b>192.168.30.10</b> (le serveur de New York). Décision de R-MQ&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e2_1" id="e2_1__3" value="je la détruis : je ne connais pas cette rue"><label for="e2_1__3">je la détruis : je ne connais pas cette rue</label></div>
@@ -3284,7 +3281,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e2_1" id="e2_1__2" value="je la distribue moi-même dans mon quartier"><label for="e2_1__2">je la distribue moi-même dans mon quartier</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e2_2" data-melange="1">
-  <legend>Enveloppe n°2 → destination <b>192.168.10.20</b> (un voisin du quartier martiniquais). Décision&nbsp;?</legend>
+  <legend>Enveloppe n°2, arrivée de New York → destination <b>192.168.10.20</b> (un poste du quartier martiniquais). Décision&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e2_2" id="e2_2__1" value="je la rends à mon quartier"><label for="e2_2__1">je la rends à mon quartier</label></div>
   <div class="qcm-option"><input type="radio" name="e2_2" id="e2_2__4" value="je la garde en attente d&#x27;une route"><label for="e2_2__4">je la garde en attente d'une route</label></div>
   <div class="qcm-option"><input type="radio" name="e2_2" id="e2_2__3" value="je la détruis"><label for="e2_2__3">je la détruis</label></div>
@@ -3305,7 +3302,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e2_4" id="e2_4__3" value="elle attend qu&#x27;une ligne revienne"><label for="e2_4__3">elle attend qu'une ligne revienne</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e2_5" data-melange="1">
-  <legend>Notre pont ne relie que 2 réseaux, avec des tables écrites à la main. Sur Internet — des CENTAINES de milliers de réseaux — qui remplit les tables&nbsp;?</legend>
+  <legend>Notre pont ne relie que 2 quartiers, avec des tables écrites à la main. Sur Internet — des CENTAINES de milliers de réseaux — qui remplit les tables&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__4" value="chaque utilisateur remplit la sienne"><label for="e2_5__4">chaque utilisateur remplit la sienne</label></div>
   <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__3" value="personne : les tables naissent remplies"><label for="e2_5__3">personne : les tables naissent remplies</label></div>
   <div class="qcm-option"><input type="radio" name="e2_5" id="e2_5__2" value="les routeurs eux-mêmes, par un protocole de routage"><label for="e2_5__2">les routeurs eux-mêmes, par un protocole de routage</label></div>
@@ -3314,14 +3311,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 
   <div class="exo">
     <label for="e2_just"><b>🖊 Ta justification (le mot même du programme)&nbsp;:</b> explique pourquoi un
-    <b>protocole de routage</b> devient NÉCESSAIRE quand on passe de notre pont (2 réseaux) à Internet
+    <b>protocole de routage</b> devient NÉCESSAIRE quand on passe de notre pont (2 quartiers) à Internet
     (des centaines de milliers de réseaux qui changent en permanence).</label>
-    <textarea id="e2_just" placeholder="Avec deux réseaux, on peut écrire les tables à la main, mais sur Internet…"></textarea>
+    <textarea id="e2_just" placeholder="Avec deux quartiers, on peut écrire les tables à la main, mais sur Internet…"></textarea>
 <details class="etayage">
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>Avec deux réseaux seulement, on peut écrire les routes à la main parce que ____.</li>
+    <li>Avec deux quartiers seulement, on peut écrire les routes à la main parce que ____.</li>
     <li>Avec des centaines de milliers de réseaux, ce n&#x27;est plus possible car ____.</li>
     <li>Un protocole de routage devient donc nécessaire pour que les routeurs ____ sans intervention humaine.</li>
   </ul>
@@ -3329,7 +3326,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </div>
 
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>La procédure du routeur tient en trois cas&nbsp;: rue dans MA table → j'applique la ligne&nbsp;; <br>rue directement connectée → je distribue&nbsp;; <br>rue inconnue → je détruis. <br>Pour la question 5, imagine devoir écrire À LA MAIN une ligne pour chaque réseau du monde… et la corriger à chaque panne.</p></details>
-  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Deux réseaux = 1 ligne par table&nbsp;: gérable à la main (c'est notre « route statique »). <br>Des centaines de milliers de réseaux qui apparaissent, disparaissent, tombent en panne à chaque seconde = impossible à suivre humainement. <br>Le protocole de routage est la solution des routeurs&nbsp;: ils BAVARDENT entre eux («&nbsp;moi je sais joindre telle rue&nbsp;») et mettent à jour leurs tables automatiquement. <br>C'est exactement ce que le libellé te demande de justifier.</p></details>
+  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Deux quartiers = 1 ligne par table&nbsp;: gérable à la main (c'est notre « route statique »). <br>Des centaines de milliers de réseaux qui apparaissent, disparaissent, tombent en panne à chaque seconde = impossible à suivre humainement. <br>Le protocole de routage est la solution des routeurs&nbsp;: ils BAVARDENT entre eux («&nbsp;moi je sais joindre telle rue&nbsp;») et mettent à jour leurs tables automatiquement. <br>C'est exactement ce que le libellé te demande de justifier.</p></details>
 
   <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
   <button class="btn" data-check="2">✅ Vérifier mes décisions</button>
@@ -3383,14 +3380,14 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-packettracer">
-  <h2 id="gestes-packettracer">🧰 Avant l'activité 3 (échauffement) — les quatre gestes de Packet Tracer</h2>
+  <h2 id="gestes-packettracer">🧰 Avant l'activité 3 (échauffement, ~5 min) — les quatre gestes de Packet Tracer</h2>
   <p class="pourquoi">Quatre gestes à faire une fois, au début, et ta séance ne
   se perdra pas. <br>Tu les as peut-être déjà faits une autre année&nbsp;: refais-les,
   c'est court. <br>Et si tu ne les as jamais faits, tout est écrit ici — tu n'as
   besoin de rien d'autre.</p>
   <ol>
     <li><b>Ouvrir.</b> Ouvre <b>Packet Tracer</b> depuis le bureau, puis <b>File → New</b> (Fichier → Nouveau&nbsp;: les menus du logiciel sont en anglais).</li>
-    <li><b>Nommer.</b> <b>File → Save As…</b> (Enregistrer sous) dès le début, dans ton dossier personnel, sous le nom <code>NIVEAU-SUJET-TON&nbsp;NOM.pkt</code>.</li>
+    <li><b>Nommer.</b> <b>File → Save As…</b> (Enregistrer sous) dès le début, dans le dossier de la classe, sous le nom <code>pont_3X_NOM_Prenom.pkt</code> (3X&nbsp;: ta classe).</li>
     <li><b>Retrouver.</b> Packet Tracer n'enregistre <b>pas</b> tout seul&nbsp;: reprends <kbd>Ctrl</kbd>+<kbd>S</kbd> à chaque étape importante. Un réseau perdu se refait, mais il prend la séance entière.</li>
     <li><b>Sortir.</b> Le fichier <code>.pkt</code> est ton rendu. Ajoutes-y une capture d'écran de la topologie si le compte rendu la demande.</li>
   </ol>
@@ -3422,7 +3419,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   saisie (une erreur d'un chiffre suffit à tout couper&nbsp;!)&nbsp;; échange des rôles à l'étape E.</p>
 
   <details class="recette recette-repliee"><summary><h4 aria-level="3">La recette A→H (chaque lettre = un geste vérifiable)</h4></summary>
-    <p><b>A.</b> <b>File → New</b>. Poser les équipements du schéma de référence&nbsp;: 2 <b>PC/Server</b> (End Devices),
+    <p><b>A.</b> <b>File → New</b>. Poser les équipements du schéma de référence&nbsp;: 1 <b>PC</b> et 1 <b>Server</b> (End Devices),
     2 commutateurs <b>2960</b>, et 2 routeurs <b>1941</b> (catégorie Network Devices → Routers).<br>
     <b>B.</b> Câbles DROITS (Copper Straight-Through)&nbsp;: PC-MQ→Switch-MQ (Fa0/1), Switch-MQ→R-MQ (Fa0/2 → GigabitEthernet0/0),
     Serveur-NY→Switch-NY (Fa0/1), Switch-NY→R-NY (Fa0/2 → G0/0).<br>
@@ -3433,8 +3430,9 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
     IPv4 <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.10.1</span>, masque <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</span>,
     cocher <b>On</b> (Port Status)&nbsp;; puis <b>G0/1</b>&nbsp;: <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">10.0.0.1</span> /
     <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.252</span>, <b>On</b>. ⚠ Les prises d'un routeur naissent ÉTEINTES&nbsp;:
-    tant que « On » n'est pas coché, le triangle reste rouge — ce n'est pas une panne, c'est la règle.</p>
-    <p><b>F.</b> Configurer <b>R-NY</b> en miroir&nbsp;: G0/0 = <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.30.1</span> /24, On&nbsp;;
+    tant que « On » n'est pas coché, le triangle reste rouge — ce n'est pas une panne, c'est la règle.<br>
+    Le masque de G0/1 est fait pour un réseau minuscule&nbsp;: deux adresses seulement, une par routeur. Recopie-le tel quel.</p>
+    <p><b>F.</b> Configurer <b>R-NY</b> en miroir&nbsp;: G0/0 = <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.30.1</span>, masque <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</span>, On&nbsp;;
     G0/1 = <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">10.0.0.2</span> / <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.252</span>, On.</p>
     <p><b>G.</b> Les ROUTES STATIQUES (les lignes de table du jeu)&nbsp;: sur R-MQ, Config → ROUTING → <b>Static</b>&nbsp;:
     Network <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">192.168.30.0</span>, Mask <span style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace">255.255.255.0</span>,
@@ -3510,7 +3508,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   </details>
   <details class="erreurs-repliees"><summary>⚠ Erreurs fréquentes — à ouvrir avant de vérifier</summary><div class="erreurs"><b>⚠ Erreurs fréquentes&nbsp;:</b> câble droit entre les deux routeurs (liaison qui ne monte pas)&nbsp;;
   adresse saisie mais « On » oublié (triangle rouge — 100 % des binômes la font une fois)&nbsp;; inverser Next Hop et Network
-  dans la route&nbsp;; oublier la passerelle des terminaux (le ping mourra à la frontière du retour)&nbsp;; ne pas sauvegarder
+  dans la route&nbsp;; oublier la passerelle des terminaux (le message ne pourra pas sortir de sa rue)&nbsp;; ne pas sauvegarder
   avant la séance 3.</div></details>
   <div class="retenir"><b>📌 À retenir&nbsp;:</b> routeur à routeur = câble <b>croisé</b>&nbsp;; prises de routeur à
   <b>allumer</b> (On = no shutdown)&nbsp;; une <b>route statique</b> = une ligne de table «&nbsp;réseau étranger via
@@ -3607,7 +3605,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__3" value="parce qu&#x27;ils sont trop rapides pour être vus"><label for="e4_4__3">parce qu'ils sont trop rapides pour être vus</label></div>
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__4" value="parce qu&#x27;on a oublié de les brancher"><label for="e4_4__4">parce qu'on a oublié de les brancher</label></div>
   <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__1" value="parce qu&#x27;ils sont en panne depuis le début"><label for="e4_4__1">parce qu'ils sont en panne depuis le début</label></div>
-  <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__2" value="parce que tracert ne compte que les routeurs"><label for="e4_4__2">parce qu’un commutateur ne constitue pas un saut IP : il relie les appareils du réseau local</label></div>
+  <div class="qcm-option"><input type="radio" name="e4_4" id="e4_4__2" value="parce qu&#x27;ils ne font pas changer de réseau"><label for="e4_4__2">parce qu'ils ne font pas changer de réseau</label></div>
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_5" data-melange="1">
   <legend>Quel outil permet d’observer les étapes du trajet, au lieu de vérifier seulement si la destination répond&nbsp;?</legend>
@@ -3684,7 +3682,7 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
 </fieldset></div>
   <div class="ligne-exo"><fieldset class="qcm-groupe" id="e5_3" data-melange="1">
   <legend>Dans la liste d’événements de Packet Tracer, les horodatages vont de 0,000 à 0,010 s. Que peut-on affirmer pour cet aller-retour&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que chaque saut ne prend que des millisecondes"><label for="e5_3__2">que cet aller-retour met 10 ms dans cette simulation</label></div>
+  <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__2" value="que cet aller-retour met 10 ms dans cette simulation"><label for="e5_3__2">que cet aller-retour met 10 ms dans cette simulation</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__4" value="que le simulateur arrondit tous les temps à zéro"><label for="e5_3__4">que le simulateur arrondit tous les temps à zéro</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__1" value="que la simulation est truquée pour aller vite"><label for="e5_3__1">que la simulation est truquée pour aller vite</label></div>
   <div class="qcm-option"><input type="radio" name="e5_3" id="e5_3__3" value="que le message a raté son voyage aller-retour"><label for="e5_3__3">que le message a raté son voyage aller-retour</label></div>
@@ -3763,13 +3761,12 @@ corrections&nbsp;: il ne reste que les consignes et les exercices. À activer si
   la table&nbsp;; croire que le routeur retient le message «&nbsp;en attendant&nbsp;» une route&nbsp;; confondre le
   verdict Successful (aller-retour simulé) avec «&nbsp;fichier sauvegardé&nbsp;»&nbsp;; refaire tout le montage au lieu
   d'utiliser le fichier fourni.</div></details>
-  <div class="retenir"><b>📌 À retenir&nbsp;:</b> l'Event List est le passeport tamponné du message&nbsp;: 6 étapes à
-  l'aller et au retour dans ce relevé. Ces événements ne correspondent pas tous à des sauts IP. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
+  <div class="retenir"><b>📌 À retenir&nbsp;:</b> l'Event List est le passeport tamponné du message&nbsp;: 6 lignes à l'aller, 5 au retour dans ce relevé. Ces événements ne correspondent pas tous à des sauts IP. À chaque frontière, le routeur LIT SA TABLE. Sans table — sans routage — pas de
   communication entre réseaux&nbsp;: c'est la justification demandée par le programme, prouvée par l'expérience.</div>
   <div class="critere"><b>🎯 Critère de réussite&nbsp;:</b> 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.</div>
 <!-- ep:ep-pont-retour : début -->
 <div class="activite" id="act5-retour">
-  <header><span class="num">Essai</span><h3>La route du retour : le message est-il arrivé&nbsp;?</h3><span class="duree">⏱ 6 min</span></header>
+  <header><span class="num">Essai</span><h3>La route du retour : le message est-il arrivé&nbsp;?</h3><span class="duree">⏱ 6 min · 🏠 à la maison, ou en classe s'il reste du temps</span></header>
   <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8e49b44473" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>Cette fois, la table de R-MQ est complète.
   <br>Mais R-NY a perdu sa route vers le réseau du collège : la ligne « 192.168.10.0 via 10.0.0.1 » est effacée.
   <br>Avant chaque essai, prévois. Puis fais voyager le message, un saut à la fois.</p>
@@ -3932,7 +3929,7 @@ Trace complete.</pre>
     <summary>🪜 Version étayée — des phrases à compléter</summary>
     <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence.</p>
     <ul>
-      <li>Après les échecs du premier essai, le serveur a donné ____ réponses&nbsp;: le chemin ____.</li>
+      <li>Après l'échec du premier message, le serveur a donné ____ réponses&nbsp;: le chemin ____.</li>
       <li>Au premier voyage, chaque maillon doit d'abord ____.</li>
       <li>Avant de conclure à une panne, un technicien ____.</li>
     </ul>
@@ -3955,7 +3952,7 @@ Trace complete.</pre>
   <details class="aide"><summary>💡💡 Aide de niveau 2 — la démarche</summary><p>1. Calcule 128 − 125, puis compte les lignes du tracert sans la dernière.<br>2. Rappelle-toi l'activité 4&nbsp;: que font les premiers pings d'un tout premier voyage&nbsp;?<br>3. Refais le tracert ligne par ligne&nbsp;: quel est le dernier routeur qui peut encore répondre&nbsp;?</p></details>
   <details class="correction"><summary>✅ Correction des 3 explications</summary>
     <p><b>1.</b> La réponse a traversé <b>3 routeurs</b>&nbsp;: le TTL part de 128, et 128 − 125 = 3.<br>Le tracert le confirme&nbsp;: trois routeurs (192.168.1.1, 10.0.5.1, 10.0.7.2), puis le serveur 172.16.4.20 sur la quatrième ligne.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le TTL est passé de 128 à 125&nbsp;: la réponse a franchi 3 routeurs, comme le montrent les trois premières lignes du tracert.&nbsp;»<br>⚠ «&nbsp;125 millisecondes&nbsp;»&nbsp;: le TTL n'est pas un temps.<br>⚠ «&nbsp;4 routeurs&nbsp;»&nbsp;: la dernière ligne du tracert est le serveur lui-même.</p>
-    <p><b>2.</b> Le premier essai donne deux réponses sur quatre ; le deuxième, quatre sur quatre. Le chemin fonctionne lors du deuxième essai. La découverte des adresses de liaison est une explication possible à vérifier en simulation ; un délai d’attente seul ne prouve pas une panne.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le premier échec vient de la découverte du chemin&nbsp;; les trois réponses suivantes montrent que le serveur répond.&nbsp;»<br>⚠ Conclure «&nbsp;panne&nbsp;» sur un seul échec, sans relancer.</p>
+    <p><b>2.</b> Le ping donne un délai dépassé, puis trois réponses. Le serveur n'était donc pas en panne&nbsp;: il a répondu trois fois de suite. Le premier message a pu se perdre pendant que les appareils cherchaient leurs voisins&nbsp;; un délai dépassé seul ne prouve pas une panne.<br>✍️ Sur ta copie, on peut écrire&nbsp;: «&nbsp;Le premier message n'a pas eu de réponse, sans doute parce que les appareils cherchaient encore leurs voisins&nbsp;; les trois réponses suivantes montrent que le serveur répond.&nbsp;»<br>⚠ Conclure «&nbsp;panne&nbsp;» sur un seul échec, sans relancer.</p>
     <p><b>3.</b> Le tracert afficherait&nbsp;:</p>
     <pre class="transcription">  1   1 ms   192.168.1.1
   2   3 ms   10.0.5.1
@@ -4129,8 +4126,8 @@ Trace complete.</pre>
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>J&#x27;ai appris que un routeur se distingue d&#x27;un commutateur parce qu&#x27;il ____.</li>
-    <li>J&#x27;ai appris que une table de routage indique ____.</li>
+    <li>J&#x27;ai appris qu&#x27;un routeur se distingue d&#x27;un commutateur parce qu&#x27;il ____.</li>
+    <li>J&#x27;ai appris qu&#x27;une table de routage indique ____.</li>
     <li>J&#x27;ai appris que le TTL sert à ____.</li>
   </ul>
 </details></div>
@@ -4168,6 +4165,11 @@ Trace complete.</pre>
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner&nbsp;?</h2>
+  <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
+    <strong>📘 Réviser avec la synthèse élève</strong><br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    <a href="Synthèses/synthese_eleve_3e_C4.7-C4.8_atelier.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
+  </p>
   <p>30 questions — dont 6 illustrées par les schémas du vrai logiciel — pour vérifier tout ce que tu sais sur les routeurs, les tables et les preuves du voyage.</p>
   <a class="btn qcm" href="qcm_3e_C4.7-C4.8_pont_numerique.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le QCM d'entraînement</a>
 </section>
@@ -4323,7 +4325,7 @@ const CHECKS = {
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     const j=txt("e2_just");
     const jOk = j.length>=25 && (j.includes("main")||j.includes("automatiqu")||j.includes("protocole")||j.includes("milliers")||j.includes("nombre"));
-    return {score:ok,total:5,extra:jOk?"":" Ta justification doit opposer « tables à la main » (2 réseaux) et l'échelle d'Internet — c'est le mot même du programme.",valide:ok===5&&jOk};
+    return {score:ok,total:5,extra:jOk?"":" Ta justification doit opposer « tables à la main » (2 quartiers) et l'échelle d'Internet — c'est le mot même du programme.",valide:ok===5&&jOk};
   },
   3: function(){
     let ok=0;
@@ -4339,7 +4341,7 @@ const CHECKS = {
     const att={e4_1:"un démarrage normal, pas une panne",
                e4_2:"que la réponse a traversé deux routeurs",
                e4_3:"ma passerelle, puis R-NY, puis le serveur",
-               e4_4:"parce que tracert ne compte que les routeurs",
+               e4_4:"parce qu'ils ne font pas changer de réseau",
                e4_5:"le tracert, ou la simulation"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     return {score:ok,total:5,extra:"",valide:ok===5};
@@ -4348,7 +4350,7 @@ const CHECKS = {
     let ok=0;
     const att={e5_1:"PC-MQ → Switch-MQ → R-MQ → R-NY → Switch-NY → Serveur-NY",
                e5_2:"il a lu sa table et transmis sur la rue-pont",
-               e5_3:"que chaque saut ne prend que des millisecondes",
+               e5_3:"que cet aller-retour met 10 ms dans cette simulation",
                e5_4:"sans table, aucune communication entre réseaux"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     const e=window.__exp||{};
@@ -4413,7 +4415,7 @@ majEssentiel(); majProgress(); majHyp();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
-  "seance1": {titre:"Séance 1 — Concevoir le pont", taches:[{n:0, libelle:"Billet d'entrée : vérifier ses acquis de 4e (sans note)"}, {n:1, libelle:"Comparer sa proposition au schéma de référence"}, {n:2, libelle:"Jouer le routeur R-MQ sur les quatre enveloppes"}]},
+  "seance1": {titre:"Séance 1 — Concevoir le pont", taches:[{n:0, libelle:"Billet d'entrée : vérifier ses acquis de 4e (sans note)"}, {n:1, libelle:"Comparer sa proposition au schéma de référence"}, {n:2, libelle:"Jouer le routeur R-MQ : trois enveloppes, puis une ligne effacée"}]},
   "seance2": {titre:"Séance 2 — Construire dans Packet Tracer", taches:[{n:3, libelle:"Relever sur son écran les valeurs du réseau construit"}]},
   "seance3": {titre:"Séance 3 — Prouver le voyage", taches:[{n:4, libelle:"Rapporter les preuves : ping, TTL et tracert"}, {n:5, libelle:"Mener les deux expériences du poste-frontière"}]}
 };

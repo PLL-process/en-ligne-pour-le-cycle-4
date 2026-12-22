@@ -24,8 +24,8 @@ l'eau — sans risquer de casser ce qui fonctionne ?
 
 | Séance | Question directrice | Activités | Production |
 |---|---|---|---|
-| 1 — Analyser et déduire (C6.1) | Que racontent les relevés — et comment les transformer en corrections ? | Act. 1 : lecture des relevés (battement 47 démarrages, arrosage 13 h, cas normal de contrôle) · Act. 2 : spécifier l’hystérésis (35/45) et l’interdiction d’un nouveau départ de 8 h à 17 h inclus, compléter l’algorigramme. Les 13 cas du banc comprennent 8 h, 17 h et 18 h ; à 8 h on distingue départ, maintien et arrêt | 2 anomalies + causes au cahier · algorithme corrigé en 3 lignes SI/ALORS |
-| 2 — Tester et valider (C6.3) | Comment modifier sans casser ? | Act. 3 : méthode en 5 étapes, banc de test à 4 scénarios (verrou 4/4), sauvegarde, non-régression · Act. 4 : transfert (lampadaire qui clignote au crépuscule) | Tableau scénario→verdict · 4/4 au transfert |
+| 1 — Analyser et déduire (C6.1) | Que racontent les relevés — et comment les transformer en corrections ? | Act. 1 (20 min) : lecture de trois extraits de relevés simulés, sans verdict (battement 47 démarrages, arrosage 13 h, cas normal de contrôle) · Act. 2 (25 min) : spécifier l’hystérésis (35/45) et l’interdiction d’un nouveau départ de 8 h à 17 h inclus, compléter l’algorigramme (la remise en ordre des six blocs est repliée et facultative). Les 13 cas du banc comprennent 8 h, 17 h et 18 h ; à 8 h on distingue départ, maintien et arrêt | 2 anomalies + causes au cahier · algorithme corrigé en 3 lignes SI/ALORS |
+| 2 — Tester et valider (C6.3) | Comment modifier sans casser ? | Act. 3 : méthode en 5 étapes, 4 verdicts prédits, puis banc de test à 4 scénarios (verrou 4/4), sauvegarde, non-régression · Act. 4 : transfert (lampadaire qui clignote au crépuscule) | Tableau scénario→verdict · 4/4 au transfert |
 
 ## Différenciation
 
@@ -37,7 +37,7 @@ l'eau — sans risquer de casser ce qui fonctionne ?
 ## Évaluation
 
 - **Formative** : vérificateurs intégrés (verrou : 4 scénarios joués) + auto-positionnement par code.
-- **Entraînement** : QCM 30 questions (15 par code, 7 illustrées, dont quatre sur « Le programme corrigé du jardin », n°345, corrections exhaustives, réponses réparties 8/7/7/8).
+- **Entraînement** : QCM 30 questions (15 par code, 6 sur document, dont quatre sur « Le programme corrigé du jardin », n°345, corrections exhaustives, réponses réparties 8/7/7/8).
 - **Sommative** : à construire par l'enseignant (corrigé non publié dans le dépôt public). Items suggérés : relevés inédits à diagnostiquer (réfrigérateur qui bat) ; scénarios de test d'une hystérésis donnée.
 - **LSU** : saisie par code (C6.1 / C6.3) via les critères de réussite affichés.
 
@@ -49,12 +49,12 @@ réinvestissement (activité 4) passe de 15 à 10 minutes : la séance tient en 
 
 ## Sécurité (transversale à la séquence)
 
-- Très basse tension uniquement (12 V) pour la version 🅰 ; le secteur 230 V est explicitement désigné comme interdit.
+- Très basse tension uniquement (maquette de classe : 5 V au plus) pour la version 🅰, carte et alimentation au sec, alimentation coupée avant de toucher un fil ; le secteur 230 V est explicitement désigné comme interdit.
 - Règle logicielle de sécurité enseignée comme telle : sauvegarde AVANT modification, simulation AVANT réel, périmètre limité (plant témoin) AVANT généralisation.
 
 ## Matériel (version 🅰)
 
-Maquette jardin des lots précédents (carte, capteur d'humidité, pompe 12 V), ordinateur avec
+Maquette jardin des lots précédents (carte, capteur d'humidité, module horloge — ou une variable `heure` réglée à la main —, pompe 5 V), ordinateur avec
 Vittascience ou mBlock, le fichier programme d'origine À SAUVEGARDER avant toute modification,
 un verre d'eau et le plant témoin pour la validation réelle.
 

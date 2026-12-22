@@ -21,7 +21,8 @@
 | 4e_C4 (compétence-mère) | Décrire et caractériser l'organisation interne d'un objet ou système technique et ses échanges avec son environnement (énergies, données). | 1.1 (mise en route) | — |
 | 4e_C4.1 | Identifier les constituants d'une chaîne d'énergie et les associer à leurs fonctions. | 1.3, 2.2 | 10 q |
 | 4e_C4.2 | Repérer les transformations d'énergie et les flux d'énergie au sein de l'OST. | 2.1 | 10 q |
-| 4e_C4.4 | Identifier les constituants de la chaîne d'information d'un objet réel et les associer à leur fonction. | 1.2, 2.3, 3.1, 3.2 | 10 q |
+| 4e_C4.4 | Identifier les constituants de la chaîne d'information d'un objet réel et les associer à leur fonction. | 1.2, 2.3 | 4 q |
+| Algorigramme (CRCN 3.4) | Lire et construire un algorigramme normalisé : l'outil qui décrit le traitement ; il prépare 4e_C6. | 3.1, 3.2 | 6 q, partie « Lire un algorigramme » |
 
 ## Prérequis
 
@@ -59,14 +60,15 @@ guide pas à pas inclus.
 
 **Séance 4 — Exporter et présenter.** Expérience du zoom (act. 4.1), tableau comparatif SVG / PNG et **justification
 écrite** du choix (act. 4.2), puis export et construction d'un diaporama de 6 diapositives sous Impress
-(act. 4.3). Bilan, confrontation à l'hypothèse de départ, auto-positionnement par code, QCM 30 questions.
+(act. 4.3). Bilan, confrontation à l'hypothèse de départ, auto-positionnement par code. Le QCM de 30 questions se fait à la maison.
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 4, environ 5 minutes, seul et sans aide : le monte-plats de
 la cantine, un objet neuf. Question 1 (4e_C4.2) : sa chaîne d'énergie — on regarde le moteur qui convertit, et le
-treuil qui change la rotation en translation. Question 2 (4e_C4.4) : son algorigramme — on regarde les symboles, et
-chaque NON qui revient avant son test. L'activité 4.3 passe de 35 à 30 minutes : le total annoncé reste de 189 minutes.
-Au QCM, sept questions illustrées, dont trois (q25 à q27) sur « Le trajet du livre, dans l'ordre », lu dans
-l'algorigramme corrigé du lot par `documents_qcm.py` (n°345).
+treuil qui change la rotation en translation. Question 2 (CRCN 3.4) : son algorigramme — on regarde les symboles, et
+chaque NON qui revient avant son test. L'activité 4.3 passe de 35 à 30 minutes, et la 4.2 de 15 à 10 minutes (22/12/2026) : S1 46, S2 45, S3 48, S4 50, soit 189 minutes. Le QCM se fait à la maison.
+Au QCM, sept questions sur document (22/12/2026) : quatre sur « Les constituants du Book Train, dans le désordre », trois
+(q25 à q27) sur « Le trajet du livre, dans l'ordre », les deux documents écrits par `documents_qcm.py` (n°345). Les figures
+des chaînes, qui portaient le corrigé, n'y sont plus. L'activité 3.2 compte dans la progression (0 / 10).
 
 Chaque séance se termine par un bouton qui ouvre la suivante (règle d'or n°101).
 
@@ -110,8 +112,9 @@ pas à pas sans étape implicite ; impression A4.
 ## Évaluation
 
 Formatif : vérificateurs par activité, productions draw.io (chaîne d'information complétée, algorigramme
-normalisé), justification écrite du format d'export, QCM 30 questions avec bilan par compétence (report LSU
-direct sur les trois codes).
+normalisé), justification écrite du format d'export, QCM 30 questions avec bilan par partie : trois codes, et « Lire un algorigramme » à part (22/12/2026 : ces six
+questions étaient comptées en 4e_C4.4, à tort). Avec quatre questions, 4e_C4.4 ne se conclut pas sur le seul QCM : regarder
+les activités 1.2 et 2.3.
 
 **La compétence s'évalue sur les productions, pas sur le score du QCM** (règle d'or n°28) : l'algorigramme
 construit dans draw.io et la justification du format sont les traces qui prouvent le savoir-faire. Grille à
@@ -124,7 +127,8 @@ Sommative : à construire par l'enseignant sur un système transféré (par exem
 
 Le schéma d'ensemble en coupe a été **généré avec une IA à partir de sources documentaires, puis vérifié et
 corrigé par l'enseignant** : c'est écrit sous la figure, et la séquence en fait un objet d'apprentissage —
-trois points y restent volontairement à préciser, et ce sont les élèves qui les précisent. Les deux
+quatre points y restent volontairement à préciser (dont la place des capteurs, que le schéma cite dans COMMUNIQUER), et ce
+sont les élèves qui les précisent. Les deux
 diagrammes fonctionnels sont des **SVG originaux** produits pour ce lot avec draw.io, livrés avec leurs
 sources `.drawio` modifiables et une bibliothèque de formes réutilisable. Le Book Train de la New York Public
 Library est un système réel. Relu le 24/10/2026 contre le communiqué de la bibliothèque (21/09/2016) : 24 wagonnets de
@@ -154,6 +158,6 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 |---|---|---|---|---|
 | 4e_C4.1 | Act. 1 | 3 réponses + orientation automatique ; Remise en ordre des 6 étapes ; Les 6 étapes ordonnées | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. | q1, q5, q2, q8, q4, q3, q6, q7 |
 | 4e_C4.2 | Act. 1 ; Act. 2 | Tableau entrées/sorties complété ; Énergies d'entrée et de sortie ; Repérage argumenté | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. ; Act. 2 : je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme. | q6, q1, q2, q3, q4, q5, q7, q8 |
-| 4e_C4.4 | Act. 1 ; Act. 2 ; Act. 3 | Classement des 5 éléments ; Capteurs placés dans le schéma ; Classement argumenté | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. ; Act. 2 : je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme. | q1, q2, q3, q4, q5, q6, q7, q8 |
+| 4e_C4.4 | Act. 1 ; Act. 2 | Classement des 5 éléments ; Capteurs placés dans le schéma ; Classement argumenté | Act. 1 : de la séance 1 : je sais raconter le trajet complet d'un livre dans l'ordre ET dire, pour chaque élément du système, s'il appartient à la chaîne d'information ou d'énergie. ; Act. 1 : je sais associer chaque solution technique du Book Train à sa fonction — un geste de 5e, ici sur un système réel. ; Act. 2 : je sais étiqueter chaque flèche de la chaîne d'énergie avec l'énergie qu'elle transporte, et pointer le bloc où l'énergie change de forme. | q1, q2, q3, q4 |
 
 <!-- report-lsu : fin -->

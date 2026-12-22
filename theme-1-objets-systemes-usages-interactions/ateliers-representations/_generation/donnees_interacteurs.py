@@ -689,7 +689,7 @@ E6 = dict(
           ("critère", "ce que l'on mesure ou contrôle pour savoir si la contrainte est respectée."),
           ("niveau", "la valeur à atteindre pour ce critère (au moins…, au plus…), avec son unité."),
           ("tension d'alimentation", "la tension électrique qui fait fonctionner le système, en volts (V). 12&nbsp;V est une très "
-           "basse tension, sans danger au toucher."),
+           "basse tension, où le risque de choc électrique est très faible."),
           ("norme", "un texte officiel qui fixe la même règle pour tous les fabricants, dans tout un pays ou dans le monde."),
           ("indice de protection (IP)", "un code fixé par une norme internationale&nbsp;; le chiffre après IPX dit à quelle eau "
            "l'appareil résiste (IPX4&nbsp;: projections d'eau de tous côtés)."),

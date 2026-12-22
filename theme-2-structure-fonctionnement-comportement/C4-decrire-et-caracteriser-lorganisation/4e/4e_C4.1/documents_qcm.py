@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Le document du QCM de 4e_C4.1, lu dans le lot lui-même (règles d'or n°233 et n°345, 28/11/2026).
+"""Les documents du QCM de 4e_C4.1 (règles d'or n°233 et n°345, 28/11/2026 ; second document le 22/12/2026).
 
 Ce script LIT l'extrait de la table « mesures_jardin » dans le schéma de la séquence (`Images/table_donnees_jardin.svg`,
 celui de l'activité « du capteur à la table »), et la règle d'arrosage dans l'aide de la séquence (« 38 < seuil 40 »).
@@ -54,6 +54,21 @@ def donnees():
                 ],
                 "note": "humidité : en % (pour cent) · Le document ne dit pas pourquoi chaque arrosage s'est "
                         "déclenché : c'est la question.",
+            },
+            # 22/12/2026 : q1 et q5 montraient le schéma des deux chaînes, qui écrit la fonction de chaque bloc (le
+            # corrigé de l'activité 1). Ici, ce qu'on observe sur trois pièces ; la fonction, c'est la question.
+            "doc_pieces_energie_jardin": {
+                "titre": "Trois pièces du jardin",
+                "sous_titre": "Ce qu'on observe sur chacune.",
+                "desc": "Trois pièces de la chaîne d'énergie du jardin, et ce qu'on y observe. Panneau solaire : au soleil, il fournit 18 V (volts) ; dans le noir, 0 V. Batterie : le jour, elle reçoit du courant ; la nuit, elle en fournit. Pompe : elle reçoit 12 V ; l'eau sort du tuyau. Le document ne dit pas la fonction de chaque pièce.",
+                "blocs": [
+                    {"fiches": [
+                        {"titre": "Le panneau solaire", "lignes": ["Au soleil, il fournit 18 V (volts).", "Dans le noir : 0 V."]},
+                        {"titre": "La batterie", "lignes": ["Le jour, elle reçoit du courant.", "La nuit, elle en fournit."]},
+                        {"titre": "La pompe", "lignes": ["Elle reçoit 12 V.", "L'eau sort du tuyau."]},
+                    ]},
+                ],
+                "note": "V : volts · Le document ne dit pas la fonction de chaque pièce : c'est la question.",
             },
         },
     }

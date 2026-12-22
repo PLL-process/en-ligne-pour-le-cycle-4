@@ -3041,8 +3041,7 @@ body.ms details.epingle{display:none!important}
   <h2>🚨 La situation : le capteur de la serre n'a jamais donné signe de vie</h2>
   <div class="declencheur">
     <p><b>Jeudi, 7 h 30&nbsp;:</b> dans la serre du collège, à Sainte-Luce. <br>Le club jardin vient
-    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité) qui doit envoyer ses mesures
-    au serveur (l'ordinateur qui reçoit et garde les mesures) de la serre. <br>Sur le papier, tout est branché. En vrai&nbsp;: <b>aucune mesure n'arrive</b>, et
+    d'installer un <b>capteur d'ambiance</b> flambant neuf (température + humidité). <br>Le serveur de la serre (l'ordinateur qui garde les mesures) doit venir y lire les mesures. <br>Sur le papier, tout est branché. En vrai&nbsp;: <b>aucune mesure n'arrive</b>, et
     l'imprimante qui sort les étiquettes des semis est muette elle aussi. <br>M.</p>
   <p><b>Firmin, le gestionnaire du réseau</b>,
     dépose une boîte sur la table&nbsp;: <em>«&nbsp;Là-dedans, il y a le plan de la serre. <br>Je veux une équipe qui
@@ -3185,9 +3184,9 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
   temps</strong>. Un rôle est un tour, pas une étiquette.</p>
   <ul>
-    <li><b>Le pilote</b> tient l'outil — le clavier, le capteur, le tableur. Il exécute&nbsp;;
+    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
       il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit chaque nombre et chaque unité avant qu'on les écrive.
+    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
       <em>Il a le droit d'arrêter le groupe.</em></li>
   </ul>
   <details>
@@ -3247,7 +3246,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <h4>Étape 2 — Choisir le nom de la rue</h4>
     <p>Tous les habitants d'un même réseau local partagent le début de leur adresse&nbsp;: c'est la
     «&nbsp;rue&nbsp;». <br>Pour la serre, M. Firmin impose la rue <b>192.168.20</b> (le jardin utilise déjà
-    la rue 192.168.10 — deux quartiers différents, pour ne pas mélanger les courriers).</p>
+    la rue 192.168.1 — deux quartiers différents, pour ne pas mélanger les courriers).</p>
     <fieldset class="qcm-groupe" id="e1c_2" data-melange="1">
       <legend>Dans l'adresse 192.168.20.50, quelle partie est «&nbsp;la rue&nbsp;»&nbsp;?</legend>
       <div class="qcm-option"><input type="radio" name="e1c_2" id="e1c_2__1" value="50 — le dernier nombre de l&#x27;adresse" data-pourquoi="Le dernier nombre change d'un appareil à l'autre : c'est le numéro de la maison."><label for="e1c_2__1">50 — le dernier nombre de l&#x27;adresse</label></div>
@@ -3322,7 +3321,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <fieldset class="qcm-groupe" id="e1_1" data-melange="1">
     <legend>Dans ce plan, quelle adresse complète recevra le capteur d'ambiance&nbsp;?</legend>
     <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__1" value="192.168.20.1" data-pourquoi="Le .1 est réservé à la passerelle : aucun appareil ne le reçoit."><label for="e1_1__1">192.168.20.1</label></div>
-    <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__2" value="192.168.10.50" data-pourquoi="192.168.10, c'est la rue du jardin, pas celle de la serre."><label for="e1_1__2">192.168.10.50</label></div>
+    <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__2" value="192.168.1.50" data-pourquoi="192.168.1, c'est la rue du jardin, pas celle de la serre."><label for="e1_1__2">192.168.1.50</label></div>
     <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__3" value="192.168.20.50"><label for="e1_1__3">192.168.20.50</label></div>
     <div class="qcm-option"><input type="radio" name="e1_1" id="e1_1__4" value="255.255.255.0" data-pourquoi="C'est le masque, pas une adresse d'appareil."><label for="e1_1__4">255.255.255.0</label></div>
   </fieldset>
@@ -3341,8 +3340,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div class="qcm-option"><input type="radio" name="e1_3" id="e1_3__4" value="oui, le commutateur saura faire le tri" data-pourquoi="Avec deux fois la même adresse, un message pour le .50 n'a plus un seul destinataire."><label for="e1_3__4">oui, le commutateur saura faire le tri</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="e1_4" data-melange="1">
-    <legend>La serre (rue 192.168.20) et le jardin (rue 192.168.10) forment-ils le même réseau local&nbsp;?</legend>
-    <div class="qcm-option"><input type="radio" name="e1_4" id="e1_4__1" value="oui, puisque les deux adresses commencent par 192.168" data-pourquoi="La rue, ce sont les trois premiers nombres : 20 et 10 diffèrent, ce sont deux rues."><label for="e1_4__1">oui, puisque les deux adresses commencent par 192.168</label></div>
+    <legend>La serre (rue 192.168.20) et le jardin (rue 192.168.1) forment-ils le même réseau local&nbsp;?</legend>
+    <div class="qcm-option"><input type="radio" name="e1_4" id="e1_4__1" value="oui, puisque les deux adresses commencent par 192.168" data-pourquoi="La rue, ce sont les trois premiers nombres : 20 et 1 diffèrent, ce sont deux rues."><label for="e1_4__1">oui, puisque les deux adresses commencent par 192.168</label></div>
     <div class="qcm-option"><input type="radio" name="e1_4" id="e1_4__2" value="oui, s&#x27;ils sont branchés sur le même commutateur" data-pourquoi="Même câblées ensemble, deux rues différentes ne se parlent pas sans passerelle."><label for="e1_4__2">oui, s&#x27;ils sont branchés sur le même commutateur</label></div>
     <div class="qcm-option"><input type="radio" name="e1_4" id="e1_4__3" value="non, car un collège n&#x27;a droit qu&#x27;à un seul réseau" data-pourquoi="Rien n'interdit plusieurs réseaux : c'est la rue différente qui les sépare."><label for="e1_4__3">non, car un collège n&#x27;a droit qu&#x27;à un seul réseau</label></div>
     <div class="qcm-option"><input type="radio" name="e1_4" id="e1_4__4" value="non : deux rues différentes, deux réseaux voisins"><label for="e1_4__4">non : deux rues différentes, deux réseaux voisins</label></div>
@@ -3356,7 +3355,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </fieldset>
 
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>Relis chaque vignette de la recette&nbsp;: étape 1 = QUI numéroter&nbsp;; <br>étape 2 = la partie COMMUNE de l'adresse&nbsp;; <br>étape 3 = le numéro UNIQUE + le .1 réservé&nbsp;; <br>étape 4 = le panneau 255.255.255.0. <br>Dans le plan de référence, suis la rue de gauche à droite&nbsp;: passerelle .1 (réservée), PC-Prof .10, Imprimante .30, Capteur .50, Serveur .100.</p></details>
-  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Adresse = rue + maison. <br>Dans 192.168.20.50&nbsp;: rue = 192.168.20 (trois nombres), maison = 50. <br>Le masque 255.255.255.0 dit exactement cela&nbsp;: trois «&nbsp;255&nbsp;» pour la rue, un «&nbsp;0&nbsp;» pour la maison. <br>La passerelle est une PORTE, pas un habitant&nbsp;: personne ne s'assoit dans une porte, donc personne ne prend le .1. <br>Et deux rues différentes (…10 / …20) = deux réseaux différents, même si tout le reste se ressemble.</p></details>
+  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Adresse = rue + maison. <br>Dans 192.168.20.50&nbsp;: rue = 192.168.20 (trois nombres), maison = 50. <br>Le masque 255.255.255.0 dit exactement cela&nbsp;: trois «&nbsp;255&nbsp;» pour la rue, un «&nbsp;0&nbsp;» pour la maison. <br>La passerelle est une PORTE, pas un habitant&nbsp;: personne ne s'assoit dans une porte, donc personne ne prend le .1. <br>Et deux rues différentes (192.168.1 et 192.168.20) = deux réseaux différents, même si tout le reste se ressemble.</p></details>
 
   <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
   <button class="btn" data-check="1">✅ Vérifier mes réponses</button>
@@ -3383,13 +3382,13 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <p>Que dit exactement le masque 255.255.255.0&nbsp;? <br>→ <b>trois premiers nombres = la rue, le dernier = la maison</b>. <br>Pourquoi : chaque 255 marque un nombre de la rue, le 0 marque le numéro de maison.</p>
       <ul class="refus"><li>Pas «&nbsp;le réseau accepte au plus 255 appareils par jour&nbsp;» : le masque ne compte pas les appareils : il dit où finit la rue dans l&#x27;adresse.</li><li>Pas «&nbsp;l&#x27;adresse est secrète, masquée aux autres appareils&nbsp;» : « Masque » ne veut pas dire « caché » : il découpe l&#x27;adresse en rue et maison.</li><li>Pas «&nbsp;la vitesse maximale du réseau : 255 mégabits par seconde&nbsp;» : le masque ne parle pas de vitesse : il sépare la rue du numéro de maison.</li></ul>
     <p>Dans ce plan, quelle adresse complète recevra le capteur d'ambiance&nbsp;? <br>→ <b>192.168.20.50</b>. <br>Pourquoi : la rue de la serre (192.168.20) et le numéro du capteur dans le plan (50).</p>
-      <ul class="refus"><li>Pas «&nbsp;192.168.20.1&nbsp;» : le .1 est réservé à la passerelle : aucun appareil ne le reçoit.</li><li>Pas «&nbsp;192.168.10.50&nbsp;» : 192.168.10, c&#x27;est la rue du jardin, pas celle de la serre.</li><li>Pas «&nbsp;255.255.255.0&nbsp;» : c&#x27;est le masque, pas une adresse d&#x27;appareil.</li></ul>
+      <ul class="refus"><li>Pas «&nbsp;192.168.20.1&nbsp;» : le .1 est réservé à la passerelle : aucun appareil ne le reçoit.</li><li>Pas «&nbsp;192.168.1.50&nbsp;» : 192.168.1, c&#x27;est la rue du jardin, pas celle de la serre.</li><li>Pas «&nbsp;255.255.255.0&nbsp;» : c&#x27;est le masque, pas une adresse d&#x27;appareil.</li></ul>
     <p>Pourquoi le serveur peut-il prendre .100 alors que les autres ont des petits numéros&nbsp;? <br>→ <b>parce qu&#x27;un numéro unique dans la rue suffit</b>. <br>Pourquoi : le numéro n&#x27;a pas d&#x27;importance tant qu&#x27;il est unique et dans la bonne rue.</p>
       <ul class="refus"><li>Pas «&nbsp;parce qu&#x27;un serveur doit toujours dépasser .99&nbsp;» : aucune règle de ce genre : le gestionnaire choisit, tant que le numéro est unique.</li><li>Pas «&nbsp;parce que le .100 répond plus vite que le .10&nbsp;» : le numéro ne change pas la vitesse : c&#x27;est une étiquette, pas un réglage.</li><li>Pas «&nbsp;c&#x27;est une erreur dans le plan de M. Firmin&nbsp;» : ce n&#x27;est pas une erreur : .100 est unique, et dans la bonne rue.</li></ul>
     <p>Deux appareils de la serre pourraient-ils partager le .50&nbsp;? <br>→ <b>non : dans une rue, chaque numéro est unique</b>. <br>Pourquoi : deux fois le même numéro dans la même rue, et la livraison devient impossible.</p>
       <ul class="refus"><li>Pas «&nbsp;oui, s&#x27;ils sont allumés à tour de rôle&nbsp;» : un plan donne un numéro par appareil : le jour où les deux sont allumés, plus rien n&#x27;arrive.</li><li>Pas «&nbsp;oui, si ce sont deux capteurs exactement identiques&nbsp;» : deux capteurs identiques restent deux destinataires : chacun son numéro.</li><li>Pas «&nbsp;oui, le commutateur saura faire le tri&nbsp;» : avec deux fois la même adresse, un message pour le .50 n&#x27;a plus un seul destinataire.</li></ul>
-    <p>La serre (rue 192.168.20) et le jardin (rue 192.168.10) forment-ils le même réseau local&nbsp;? <br>→ <b>non : deux rues différentes, deux réseaux voisins</b>. <br>Pourquoi : 20 et 10 : la rue change, ce sont deux réseaux voisins. Pour passer de l&#x27;un à l&#x27;autre, il faudra la passerelle (en 3e, avec le routeur).</p>
-      <ul class="refus"><li>Pas «&nbsp;oui, puisque les deux adresses commencent par 192.168&nbsp;» : la rue, ce sont les trois premiers nombres : 20 et 10 diffèrent, ce sont deux rues.</li><li>Pas «&nbsp;oui, s&#x27;ils sont branchés sur le même commutateur&nbsp;» : même câblées ensemble, deux rues différentes ne se parlent pas sans passerelle.</li><li>Pas «&nbsp;non, car un collège n&#x27;a droit qu&#x27;à un seul réseau&nbsp;» : rien n&#x27;interdit plusieurs réseaux : c&#x27;est la rue différente qui les sépare.</li></ul>
+    <p>La serre (rue 192.168.20) et le jardin (rue 192.168.1) forment-ils le même réseau local&nbsp;? <br>→ <b>non : deux rues différentes, deux réseaux voisins</b>. <br>Pourquoi : 20 et 1 : la rue change, ce sont deux réseaux voisins. Pour passer de l&#x27;un à l&#x27;autre, il faudra la passerelle (en 3e, avec le routeur).</p>
+      <ul class="refus"><li>Pas «&nbsp;oui, puisque les deux adresses commencent par 192.168&nbsp;» : la rue, ce sont les trois premiers nombres : 20 et 1 diffèrent, ce sont deux rues.</li><li>Pas «&nbsp;oui, s&#x27;ils sont branchés sur le même commutateur&nbsp;» : même câblées ensemble, deux rues différentes ne se parlent pas sans passerelle.</li><li>Pas «&nbsp;non, car un collège n&#x27;a droit qu&#x27;à un seul réseau&nbsp;» : rien n&#x27;interdit plusieurs réseaux : c&#x27;est la rue différente qui les sépare.</li></ul>
     <p>Que note l'urbaniste dans la case «&nbsp;masque&nbsp;» du plan&nbsp;? <br>→ <b>255.255.255.0, le même pour toute la rue</b>. <br>Pourquoi : le masque décrit la rue, commune à tous les habitants : il est le même pour chacun.</p>
       <ul class="refus"><li>Pas «&nbsp;une valeur différente pour chaque appareil&nbsp;» : le masque décrit la rue, commune à tous : il est le même pour chaque habitant.</li><li>Pas «&nbsp;192.168.20.1, l&#x27;adresse de la passerelle&nbsp;» : c&#x27;est l&#x27;adresse de la passerelle ; le masque, lui, découpe l&#x27;adresse.</li><li>Pas «&nbsp;rien : la case masque est facultative&nbsp;» : sans masque, l&#x27;appareil ne sait pas où finit la rue : il fait partie du réglage.</li></ul>
   </details>
@@ -3432,14 +3431,14 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
 <!-- gestes-outil-v1 : règle d'or n°93 — les gestes d'outil, réenseignés à chaque niveau. -->
 <section class="card gestes-outil" aria-labelledby="gestes-packettracer">
-  <h2 id="gestes-packettracer">🧰 Avant l'activité 2 (échauffement) — les quatre gestes de Packet Tracer</h2>
+  <h2 id="gestes-packettracer">🧰 Avant l'activité 2 (échauffement, ~5 min) — les quatre gestes de Packet Tracer</h2>
   <p class="pourquoi">Quatre gestes à faire une fois, au début, et ta séance ne
   se perdra pas. <br>Tu les as peut-être déjà faits une autre année&nbsp;: refais-les,
   c'est court. <br>Et si tu ne les as jamais faits, tout est écrit ici — tu n'as
   besoin de rien d'autre.</p>
   <ol>
     <li><b>Ouvrir.</b> Ouvre <b>Packet Tracer</b> depuis le bureau, puis <b>File → New</b> (Fichier → Nouveau&nbsp;: les menus du logiciel sont en anglais).</li>
-    <li><b>Nommer.</b> <b>File → Save As…</b> (Enregistrer sous) dès le début, dans ton dossier personnel, sous le nom <code>NIVEAU-SUJET-TON&nbsp;NOM.pkt</code>.</li>
+    <li><b>Nommer.</b> <b>File → Save As…</b> (Enregistrer sous) dès le début, dans le dossier de la classe, sous le nom <code>serre_4X_NOM_Prenom.pkt</code> (4X&nbsp;: ta classe).</li>
     <li><b>Retrouver.</b> Packet Tracer n'enregistre <b>pas</b> tout seul&nbsp;: reprends <kbd>Ctrl</kbd>+<kbd>S</kbd> à chaque étape importante. Un réseau perdu se refait, mais il prend la séance entière.</li>
     <li><b>Sortir.</b> Le fichier <code>.pkt</code> est ton rendu. Ajoutes-y une capture d'écran de la topologie si le compte rendu la demande.</li>
   </ol>
@@ -3458,7 +3457,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </details>
 </section>
 <section class="card" id="rp-act4">
-  <h2>🧱 Activité 2 — Construire le réseau d'entraînement de la serre <span style="font-size:.7em;color:var(--sub)">(~30 min)</span></h2>
+  <h2>🧱 Activité 2 — Construire le réseau d'entraînement de la serre <span style="font-size:.7em;color:var(--sub)">(~25 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> monter dans Packet Tracer le réseau sur lequel toute la suite s'appuie — exactement comme le ferait un technicien sur un réseau d'entraînement «&nbsp;déconnecté du réseau pédagogique&nbsp;».</div>
     <div><b>Compétence&nbsp;:</b> 4e_C4.8 — Résoudre des problèmes… dans un réseau informatique (simulation ou réseau local déconnecté) <em>(ici&nbsp;: préparer le banc d'essai)</em>.</div>
@@ -3651,8 +3650,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div class="qcm-option"><input type="radio" name="e3_2" id="e3_2__4" value="0 sur 4"><label for="e3_2__4">0 sur 4</label></div>
   </fieldset>
   <fieldset class="qcm-groupe" id="e3_3" data-melange="1">
-    <legend>Nos temps de réponse vont de 0 à 17 ms selon l'appareil. Que peut en conclure un technicien&nbsp;?</legend>
-    <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__1" value="que le réseau est en panne : les temps devraient être égaux" data-pourquoi="Des variations sont possibles ; ces résultats montrent seulement que les réponses attendues sont revenues."><label for="e3_3__1">que le réseau est en panne : les temps devraient être égaux</label></div>
+    <legend>Nos temps de réponse vont de 0 à 17 ms d'un essai à l'autre. Que peut en conclure un technicien&nbsp;?</legend>
+    <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__1" value="que le réseau est en panne : les temps devraient être égaux" data-pourquoi="Quelques millisecondes d'écart sont normales : un réseau en panne ne répondrait pas du tout."><label for="e3_3__1">que le réseau est en panne : les temps devraient être égaux</label></div>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__2" value="que ces écarts sont normaux sur un réseau local sain"><label for="e3_3__2">que ces écarts sont normaux sur un réseau local sain</label></div>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__3" value="que l&#x27;imprimante est plus proche du commutateur" data-pourquoi="Ces écarts ne mesurent pas une distance : ils varient d'un essai à l'autre."><label for="e3_3__3">que l&#x27;imprimante est plus proche du commutateur</label></div>
     <div class="qcm-option"><input type="radio" name="e3_3" id="e3_3__4" value="que le ping est faux au-dessus de 10 ms" data-pourquoi="10 ms n'est pas une limite : la réponse est arrivée, le test est valable."><label for="e3_3__4">que le ping est faux au-dessus de 10 ms</label></div>
@@ -3672,7 +3671,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <div class="qcm-option"><input type="radio" name="e3_5" id="e3_5__4" value="parce que Packet Tracer ne sait pas faire de DHCP" data-pourquoi="Packet Tracer sait faire du DHCP : le choix vient du besoin, pas du logiciel."><label for="e3_5__4">parce que Packet Tracer ne sait pas faire de DHCP</label></div>
   </fieldset>
 
-  <details class="aide"><summary>💡 Aide niveau 1</summary><p>Lis la transcription ligne par ligne&nbsp;: «&nbsp;Reply from&nbsp;» = réponse revenue&nbsp;; <br>«&nbsp;Sent = 4, Received = 4, Lost = 0&nbsp;» = le bilan de livraison&nbsp;; <br>«&nbsp;time&lt;1ms … time=12ms&nbsp;» = la durée de l'aller-retour. La recette d'adressage, étape 5, te dit quoi mettre dans Default Gateway.</p></details>
+  <details class="aide"><summary>💡 Aide niveau 1</summary><p>Lis la transcription ligne par ligne&nbsp;: «&nbsp;Reply from&nbsp;» = réponse revenue&nbsp;; <br>«&nbsp;Sent = 4, Received = 4, Lost = 0&nbsp;» = le bilan de livraison&nbsp;; <br>«&nbsp;time&lt;1ms … time=17ms&nbsp;» = la durée de l'aller-retour. La recette d'adressage, étape 5, te dit quoi mettre dans Default Gateway.</p></details>
   <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Pense au recommandé de La Poste&nbsp;: le ping est un courrier AVEC accusé de réception — s'il revient signé («&nbsp;Reply&nbsp;»), c'est que l'adresse existe, que la route fonctionne dans les deux sens, et que le destinataire répond. <br>La passerelle, elle, n'est pas le destinataire&nbsp;: c'est la PORTE inscrite dans le carnet d'adresses de chaque habitant, «&nbsp;au cas où il faudrait sortir du quartier&nbsp;».</p></details>
 
   <button class="btn" data-check="3">✅ Vérifier mes réponses</button>
@@ -3695,7 +3694,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
       <ul class="refus"><li>Pas «&nbsp;que le message est parti, sans preuve d&#x27;arrivée&nbsp;» : « Reply » est une réponse : elle prouve aussi l&#x27;arrivée, et le retour.</li><li>Pas «&nbsp;que le serveur est allumé, mais injoignable&nbsp;» : s&#x27;il était injoignable, aucune réponse ne reviendrait : on lirait « Request timed out ».</li><li>Pas «&nbsp;que l&#x27;imprimante a bien imprimé la page&nbsp;» : le ping vise le serveur et n&#x27;imprime rien : il teste l&#x27;aller-retour d&#x27;un message.</li></ul>
     <p>Sur nos mesures, combien de paquets ont été perdus&nbsp;? <br>→ <b>0 sur 4</b>. <br>Pourquoi : on lit « Lost = 0 (0% loss) » sur les deux tests.</p>
       <ul class="refus"><li>Pas «&nbsp;4 sur 4&nbsp;» : tous perdus, on lirait « Request timed out » quatre fois.</li><li>Pas «&nbsp;2 sur 4&nbsp;» : relis la dernière ligne du ping : « Lost = 0 (0% loss) ».</li><li>Pas «&nbsp;1 sur 4&nbsp;» : relis la dernière ligne du ping : aucun paquet n&#x27;est perdu.</li></ul>
-    <p>Nos temps de réponse vont de 0 à 17 ms selon l'appareil. Que peut en conclure un technicien&nbsp;? <br>→ <b>que ces écarts sont normaux sur un réseau local sain</b>. <br>Pourquoi : quelques millisecondes d&#x27;écart d&#x27;un appareil à l&#x27;autre, c&#x27;est la vie normale d&#x27;un réseau local.</p>
+    <p>Nos temps de réponse vont de 0 à 17 ms d'un essai à l'autre. Que peut en conclure un technicien&nbsp;? <br>→ <b>que ces écarts sont normaux sur un réseau local sain</b>. <br>Pourquoi : quelques millisecondes d&#x27;écart d&#x27;un essai à l&#x27;autre, c&#x27;est la vie normale d&#x27;un réseau local.</p>
       <ul class="refus"><li>Pas «&nbsp;que le réseau est en panne : les temps devraient être égaux&nbsp;» : ces essais ont tous reçu une réponse ; des temps différents ne prouvent pas à eux seuls une panne.</li><li>Pas «&nbsp;que l&#x27;imprimante est plus proche du commutateur&nbsp;» : ces écarts ne mesurent pas une distance : ils varient d&#x27;un essai à l&#x27;autre.</li><li>Pas «&nbsp;que le ping est faux au-dessus de 10 ms&nbsp;» : 10 ms n&#x27;est pas une limite : la réponse est arrivée, le test est valable.</li></ul>
     <p>Dans la fenêtre IP Configuration du capteur, que met-on dans «&nbsp;Default Gateway&nbsp;»&nbsp;? <br>→ <b>192.168.20.1, l&#x27;adresse réservée à la passerelle</b>. <br>Pourquoi : « Default Gateway », c&#x27;est la passerelle : l&#x27;adresse réservée au plan, le .1.</p>
       <ul class="refus"><li>Pas «&nbsp;192.168.20.50, l&#x27;adresse du capteur lui-même&nbsp;» : la passerelle est la porte de sortie, pas le capteur : on y met l&#x27;adresse de la porte.</li><li>Pas «&nbsp;255.255.255.0, le masque commun à toute la rue&nbsp;» : le masque a sa propre case : « Default Gateway » attend l&#x27;adresse de la porte de sortie.</li><li>Pas «&nbsp;192.168.20.100, l&#x27;adresse du serveur de la serre&nbsp;» : le serveur est un habitant de la rue, pas la porte de sortie vers les autres réseaux.</li></ul>
@@ -3724,7 +3723,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <fieldset class="qcm-groupe" id="rp3_1">
   <legend>Comment vérifies-tu qu'elle marche&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="en regardant si le câble est vert"><label for="rp3_1__1">en regardant si le câble est vert</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche"><label for="rp3_1__2">par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="par un ping vers le capteur"><label for="rp3_1__2">par un ping vers le capteur</label></div>
   <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="en redémarrant le commutateur"><label for="rp3_1__3">en redémarrant le commutateur</label></div>
   <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="tu ne vérifies pas : l'adresse est écrite"><label for="rp3_1__4">tu ne vérifies pas : l'adresse est écrite</label></div>
   </fieldset>
@@ -3770,9 +3769,8 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <b>suppose</b> ensuite, <b>teste</b> son idée, et n'applique le <b>remède</b> qu'à la fin — puis re-teste pour
   prouver la réparation. <br>C'est la même démarche scientifique que ton hypothèse de début de séquence.</p>
 
-  <h3>Le cas réel n°1 — le capteur reparamétré en 192.168.<b>21</b>.50</h3>
-  <p>Dans notre session réelle, nous avons volontairement déplacé le capteur dans la rue 192.168.<b>21</b> —
-  une seule unité d'écart. Voici la transcription complète, trois tests à la suite&nbsp;:</p>
+  <h3>Le cas réel n°1 — le capteur muet</h3>
+  <p>Dans notre session réelle, nous avons changé un seul réglage du capteur. <br>Voici la transcription complète, trois tests à la suite&nbsp;:</p>
   <figure class="capture-pt-figure"><img class="capture-pt" src="Images/pt_panne_mauvaise_rue_packet_tracer.png" width="900" height="1030" loading="lazy" alt="Le terminal de PC-Prof, la panne en place : ping 192.168.20.100 réussi, ping 192.168.20.30 réussi, puis ping 192.168.21.50 : quatre Request timed out ; 4 envoyés, 0 reçu, 100 % de perte."><figcaption>Nos trois pings réels — deux réussites, puis la panne&nbsp;: 4 envoyés, 0 reçu, 100&nbsp;% de perte.</figcaption><p class="agrandir capture-zoom-reseau"><a href="Images/pt_panne_mauvaise_rue_packet_tracer.png" target="_blank" rel="noopener">Ouvrir cette capture en grand</a></p></figure>
   <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc.</p>
 
@@ -3939,15 +3937,10 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </div>
   <details class="aide"><summary>💡 Aide niveau 1</summary><p>Commence TOUJOURS par un ping vers chaque habitant depuis
   PC-Prof&nbsp;: qui répond, qui ne répond pas&nbsp;? Puis regarde les triangles&nbsp;: verts partout&nbsp;? Alors la
-  famille «&nbsp;adressage&nbsp;» est suspecte — ouvre les IP Configuration et relis ligne à ligne (adresse, MASQUE,
-  rue). <br>Un triangle rouge&nbsp;? Famille «&nbsp;liaison&nbsp;» — cherche le port coupé.</p></details>
-  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Les trois pannes possibles appartiennent aux deux familles
-  que tu connais&nbsp;: une histoire de RUE (adressage), une histoire de PORT (liaison)… et un cas d'adressage plus
+  famille «&nbsp;adressage&nbsp;» est suspecte — ouvre les IP Configuration, relis ligne à ligne (adresse, MASQUE, rue) et compare avec le plan de référence. <br>Un triangle rouge&nbsp;? C'est la liaison&nbsp;: clique sur l'appareil, onglet <b>Config</b>, <b>FastEthernet0</b>, et regarde si la case <b>On</b> (Port Status) est cochée.</p></details>
+  <details class="aide"><summary>💡💡 Aide niveau 2</summary><p>Les trois pannes appartiennent à deux familles&nbsp;: l'adressage, que tu connais, et la liaison, que tu reverras à la séance 4. <br>Une histoire de RUE, une histoire de PORT… et un cas d'adressage plus
   sournois, où l'adresse a l'air parfaite — pense à relire TOUTES les lignes de la fenêtre, pas seulement l'adresse&nbsp;:
   le masque fait partie du réglage d'adressage.</p></details>
-  <p style="font-size:.85em;color:var(--sub)">🎓 <b>Note pour l'enseignant&nbsp;:</b> ces fichiers servent aussi
-  d'évaluation pratique courte — en dix minutes, la fiche d'intervention faisant trace — voir la synthèse professeur. <br>Aucun
-  corrigé n'est publié ici.</p>
 </section>
 <section class="card" id="lire-l-adresse">
   <h3>🎬 Avant la séance 4&nbsp;: lire l'adresse d'abord</h3>
@@ -4077,7 +4070,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   <legend>Que suspectes-tu&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__1" value="le câble"><label for="rp4_1__1">le câble</label></div>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__2" value="le commutateur"><label for="rp4_1__2">le commutateur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'adresse du capteur, par exemple une erreur de rue"><label for="rp4_1__3">l'adresse du capteur, par exemple une erreur de rue</label></div>
+  <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__3" value="l'adresse du capteur"><label for="rp4_1__3">l'adresse du capteur</label></div>
   <div class="qcm-option"><input type="radio" name="rp4_1" id="rp4_1__4" value="l'écran de l'ordinateur"><label for="rp4_1__4">l'écran de l'ordinateur</label></div>
   </fieldset>
   <p class="reprise-num"><b>2.</b> Le réseau de la serre est câblé : toutes les liaisons sont vertes.</p>
@@ -4104,6 +4097,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
   </div></details>
 
   <h3>Le cas réel n°2 — l'imprimante au lien rouge</h3>
+  <p>À la séance 3, tu as cherché une panne dans un fichier. <br>Voici, pas à pas, la famille des liens rouges.</p>
   <p>Deuxième consultation à la clinique&nbsp;: cette fois, <b>l'adresse de l'imprimante est parfaite</b>… et pourtant
   plus rien ne passe. Regarde le montage&nbsp;:</p>
   <figure class="capture-pt-figure">
@@ -4153,7 +4147,7 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
     <h4>La recette de validation (mode Simulation)</h4>
     <p><b>1.</b> Ouvrir le fichier fourni dans Packet Tracer.<br>
     <b>2.</b> En bas à droite, passer de <b>Realtime</b> à <b>Simulation</b> — le temps est maintenant sous TON contrôle.<br>
-    <b>3.</b> Prendre l'outil <b>enveloppe fermée</b> (Add Simple PDU) dans la barre d'outils de droite.<br>
+    <b>3.</b> Prendre l'outil <b>enveloppe fermée</b> (Add Simple PDU) dans la 2ᵉ rangée d'outils, en haut.<br>
     <b>4.</b> Cliquer <b>PC-Prof</b> (expéditeur) puis <b>Serveur-Serre</b> (destinataire)&nbsp;: le scénario de test est ajouté au fichier.<br>
     <b>5.</b> Bouton <b>Play</b>&nbsp;: l'enveloppe s'anime — note chaque arrêt de son trajet.<br>
     <b>6.</b> Le verdict s'écrit dans la liste des scénarios&nbsp;: <b>Successful</b> = comportement validé. Sauvegarder&nbsp;: ton test fait maintenant partie du fichier.</p>
@@ -4326,17 +4320,15 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p>🏠 <b>Défi maison&nbsp;:</b> avec l'accord d'un adulte, retrouver l'adresse de la passerelle de TA box
   (Paramètres → WiFi → détails)&nbsp;: finit-elle en .1, comme dans notre plan&nbsp;?</p>
-  <p>🩺 <b>Défi clinique XXL&nbsp;:</b> dans TON fichier .pkt, inventer une TROISIÈME panne (au choix&nbsp;: doublon
-  d'adresse, mauvais masque, câble débranché), la faire diagnostiquer au binôme voisin avec la boucle du dépanneur —
+  <p>🩺 <b>Défi clinique XXL&nbsp;:</b> dans TON fichier .pkt, inventer une TROISIÈME panne (au choix&nbsp;: mauvais masque, câble débranché, port éteint), la faire diagnostiquer au binôme voisin avec la boucle du dépanneur —
   chronomètre en main.</p>
-  <p>🌡 <b>Défi jardin&nbsp;:</b> relier cet atelier à la séquence «&nbsp;jardin connecté&nbsp;»&nbsp;: si la serre accueillait
-  la carte micro:bit d'un jardin connecté, quelle adresse fixe lui donnerais-tu (rue 192.168.10)&nbsp;? Justifier en deux phrases dans le respect du plan.</p>
+  <p>🌡 <b>Défi jardin&nbsp;:</b> relier cet atelier à la séquence «&nbsp;jardin connecté&nbsp;»&nbsp;: le jardin a sa propre rue, 192.168.1. <br>On y ajoute un capteur connecté&nbsp;: quelle adresse fixe lui donnes-tu&nbsp;? Les numéros 1, 10 et 50 sont pris, et la box distribue elle-même les numéros 20 à 49. <br>Justifie en deux phrases.</p>
   <p><label for="bonusRep"><b>✍ Ma réponse au Bonus</b> (facultatif — enregistrée avec ton travail) :</label></p>
   <textarea id="bonusRep" data-save rows="4" placeholder="Le défi que j'ai choisi, et ce que j'ai trouvé…"></textarea>
   <details class="correction"><summary>📖 Ce qu'une bonne réponse contient (à ouvrir après avoir répondu)</summary>
     <p><b>🏠 Défi maison</b> : beaucoup de box sont en .1 (192.168.1.1 ou 192.168.0.1), mais pas toutes&nbsp;: certaines utilisent .254. <br>Les deux sont justes&nbsp;: c'est le choix du gestionnaire, comme M. Firmin pour la serre.</p>
-    <p><b>🩺 Défi clinique XXL</b> : une bonne panne inventée a un symptôme qu'on peut lire, et se répare en une étape. <br>Câble débranché&nbsp;: des triangles rouges. Doublon d'adresse&nbsp;: les messages pour ce numéro arrivent mal, ou pas du tout. Mauvais masque&nbsp;: l'appareil peut croire qu'une partie de ses voisins habite une autre rue. <br>Le binôme suit la boucle&nbsp;: symptôme, hypothèse, test, remède, re-test.</p>
-    <p><b>🌡 Défi jardin</b> : une adresse de la rue du jardin, avec un numéro libre et unique, jamais le .1 (réservé à la passerelle). Par exemple 192.168.10.60, masque 255.255.255.0. <br>La justification cite les deux lois&nbsp;: la même rue que les appareils du jardin, un numéro que personne d'autre n'a.</p>
+    <p><b>🩺 Défi clinique XXL</b> : une bonne panne inventée a un symptôme qu'on peut lire, et se répare en une étape. <br>Câble débranché&nbsp;: des triangles rouges. Port éteint&nbsp;: des triangles rouges aussi. (Un doublon d'adresse&nbsp;? Packet Tracer le refuse&nbsp;; sur un vrai réseau, il est possible.) Mauvais masque&nbsp;: l'appareil peut croire qu'une partie de ses voisins habite une autre rue. <br>Le binôme suit la boucle&nbsp;: symptôme, hypothèse, test, remède, re-test.</p>
+    <p><b>🌡 Défi jardin</b> : une adresse de la rue du jardin, avec un numéro libre et unique, jamais le .1 (réservé à la passerelle), ni un numéro de 20 à 49 (la box les distribue). Par exemple 192.168.1.60, masque 255.255.255.0. <br>La justification cite les deux lois&nbsp;: la même rue que les appareils du jardin, un numéro que personne d'autre n'a.</p>
   </details>
 </details>
 </section>
@@ -4399,6 +4391,11 @@ body.essentiel .referentiel-card, body.essentiel details.correction, body.essent
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner&nbsp;?</h2>
+  <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
+    <strong>📘 Réviser avec la synthèse élève</strong><br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    <a href="Synthèses/synthese_eleve_4e_C4.7-C4.9.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
+  </p>
   <p>30 questions — dont 7 illustrées par les schémas du vrai logiciel — pour vérifier tout ce que tu sais sur l'adresse fixe, le dépannage et la simulation.</p>
   <a class="btn qcm" href="qcm_4e_C4.7-C4.9_sos_serre.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
@@ -4498,7 +4495,7 @@ $("btnSimSend").addEventListener("click", ()=>{
   simPlace(SIM_POS.start[0]+50, SIM_POS.start[1]);
   setTimeout(()=>{
     simPlace(SIM_POS.sw[0], SIM_POS.sw[1]);
-    $("simMsg").textContent = "…elle arrive au commutateur, qui cherche « ." + dest + " » dans la rue 192.168.20…";
+    $("simMsg").textContent = "…elle arrive au commutateur, le carrefour de la serre…";
     setTimeout(step2, reduced?150:900);
   }, reduced?150:900);
 });
@@ -5302,7 +5299,7 @@ document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "192.168.20.15", "pourquoi": "même rue (192.168.20), numéro unique (15) ; le .1 est réservé à la passerelle.", "ancre": "rp-act1", "lien": "l'activité 1, le plan d'adressage"}, {"id": "rp2_2", "bon": "à la passerelle", "pourquoi": "le .1 est réservé à la passerelle, celle qui permet de sortir du réseau local.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "par un ping vers le capteur : « Reply from » veut dire que l'aller-retour marche", "pourquoi": "on vérifie toujours par un ping, d'abord vers l'objet ajouté : « Reply from » = l'aller-retour marche.", "ancre": "rp-act2", "lien": "l'activité 3"}, {"id": "rp3_2", "bon": "un conflit : le numéro doit être unique", "pourquoi": "dans un plan d'adressage, chaque appareil a un numéro unique : deux fois le même fait un conflit.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'adresse du capteur, par exemple une erreur de rue", "pourquoi": "timeout + câble vert + voisins joignables = suspecter l'adresse : une erreur d'une seule unité dans la rue suffit.", "ancre": "rp-act3", "lien": "l'activité 4, la clinique du réseau"}, {"id": "rp4_2", "bon": "pas encore : câblé n'est pas adressé", "pourquoi": "câblé ≠ adressé : sans adresses, les appareils ne savent pas à qui parler.", "ancre": "rp-act4", "lien": "l'activité 2"}]}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "192.168.20.15", "pourquoi": "même rue (192.168.20), numéro unique (15) ; le .1 est réservé à la passerelle.", "ancre": "rp-act1", "lien": "l'activité 1, le plan d'adressage"}, {"id": "rp2_2", "bon": "à la passerelle", "pourquoi": "le .1 est réservé à la passerelle, celle qui permet de sortir du réseau local.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "par un ping vers le capteur", "pourquoi": "on vérifie toujours par un ping, d'abord vers l'objet ajouté : « Reply from » = l'aller-retour marche.", "ancre": "rp-act2", "lien": "l'activité 3"}, {"id": "rp3_2", "bon": "un conflit : le numéro doit être unique", "pourquoi": "dans un plan d'adressage, chaque appareil a un numéro unique : deux fois le même fait un conflit.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S4": [{"id": "rp4_1", "bon": "l'adresse du capteur", "pourquoi": "timeout + câble vert + voisins joignables = suspecter l'adresse : une erreur d'une seule unité dans la rue suffit.", "ancre": "rp-act3", "lien": "l'activité 4, la clinique du réseau"}, {"id": "rp4_2", "bon": "pas encore : câblé n'est pas adressé", "pourquoi": "câblé ≠ adressé : sans adresses, les appareils ne savent pas à qui parler.", "ancre": "rp-act4", "lien": "l'activité 2"}]}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){

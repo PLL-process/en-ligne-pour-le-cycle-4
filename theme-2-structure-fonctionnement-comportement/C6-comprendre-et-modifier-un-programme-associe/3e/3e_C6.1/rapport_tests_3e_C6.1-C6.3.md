@@ -262,3 +262,16 @@ s'exécute, le signe qui inclut ou non l'égalité), puis la démarche en trois 
 
 Non exécuté : un vrai téléphone, Firefox, Safari, une impression réelle.
 
+
+## 22/12/2026 — Relecture ligne à ligne : l'algorigramme, le plan de tests, et l'activité 3 qui se perdait
+
+Lancé dans cette session, avec Chromium, le 22/12/2026.
+
+- Écrire la version 2 (activité 4) faisait perdre l'activité 3 : à 61 km/h, elle exigeait encore un gyrophare arrêté. Aucun
+  élève ne pouvait afficher 6 / 6. Le vérificateur accepte maintenant la version 1 recalibrée ou la version 2.
+- `node tests_3e_C6.1-C6.3.mjs` : 60 / 60 (55 / 60 avant). Les rouges venaient de ce défaut, et de la suite
+  elle-même : elle ne lisait plus un nombre attendu, écrit sur le champ, et visait la mauvaise question du parcours
+  « 10 questions ».
+- `node tests_alerte_message_unique_3e_C6.mjs` : 56 contrôles. `node tests_regle_311_3e_C6.1.mjs` : 34 / 34.
+
+Non vérifié : la maquette (version 🅰), un vrai téléphone, l'écoute des voix.

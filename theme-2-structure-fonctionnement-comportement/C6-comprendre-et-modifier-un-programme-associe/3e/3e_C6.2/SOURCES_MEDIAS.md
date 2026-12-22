@@ -50,15 +50,16 @@ tri des déchets, porte automatique, abri à vélos (épreuve). Mêmes conventio
 envoyer, afficher ou commander ; étiquette « oui » / « non » contre le segment qu'elle nomme. Chacun porte un `<title>`
 et un `<desc>` qui décrivent le contenu, et la page affiche la même description en étapes (« 📝 Le schéma, en texte »).
 
-Deux fichiers du lot ont changé avec lui, parce que le QCM s'en sert aussi :
+Deux fichiers du lot ont changé avec lui (depuis le 22/12/2026, le premier est montré dans la correction de l'activité 2 ;
+le QCM emploie `doc_algorigramme_auto_test.svg`, sans annotation) :
 - `Images/algorigramme_auto_test.svg` est **régénéré** par `dnb_schemas.py --fichiers` (le même dessin que l'exemple
   guidé de la correction) : les envois au gardien sont des parallélogrammes, le libellé « non » est contre la flèche
   qui descend, et la description ne dit plus que le message nomme les organes (un compteur ne retient qu'un nombre) ;
 - `Images/symboles_algorigramme.svg` : ses textes disent « cinq repères… il en existe d'autres », et les bornes
   « d'un traitement qui se termine ».
 
-`Images/trace_banc_essai.svg` n'est plus utilisé par l'entraînement ; le QCM le garde (son message cite les organes,
-comme l'algorithme de l'atelier, qui les mémorise dans une liste).
+`Images/trace_banc_essai.svg` n'est plus utilisé par l'entraînement ni, depuis le 22/12/2026, par le QCM (il y donnait la
+réponse) : la séquence le montre dans la correction de l'activité 5. `symboles_algorigramme.svg` n'est affiché nulle part.
 
 ## Image générée par IA (Canva) pour la synthèse élève
 
@@ -73,7 +74,8 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `Images/doc_programme_auto_test.svg` | Le programme de l'auto-test, indenté, sans dire ce qu'il produit dans un cas donné. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C6.2.json`, lui-même LU dans la correction de l'activité 3 (« 1. » à « 8. », et l'instruction manquante) par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q7, q17, q18, q19 |
+| `Images/doc_algorigramme_auto_test.svg` | L'algorigramme de l'auto-test, sans repère ni mot « boucle » : l'élève suit lui-même la flèche. | SVG original, dessiné par `_outils/dnb_schemas.py --fichiers` (variante « document ») | CC0, comme les images du dépôt | QCM, q11 |
+| `Images/doc_programme_auto_test.svg` | Le programme de l'auto-test, indenté, sans dire ce qu'il produit dans un cas donné. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_3e_C6.2.json`, lui-même LU dans la correction de l'activité 3 (« 1. » à « 8. », et l'instruction manquante) par `documents_qcm.py`. | CC0, comme les images du dépôt | QCM, q7, q17, q18, q19, q22 |
 
 ## Essais prédits (05/12/2026)
 

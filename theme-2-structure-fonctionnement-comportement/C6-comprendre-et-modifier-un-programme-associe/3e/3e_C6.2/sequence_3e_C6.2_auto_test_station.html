@@ -2503,7 +2503,7 @@ body.ms details.epingle{display:none!important}
     <br>Compter les défauts avec une variable, puis afficher le bon message.</li>
     <li><b>✅ Comment réussir</b>
     <br>Mets le compteur à 0 avant la boucle, jamais dedans.
-    <br>Une valeur calculée par le programme est une sortie.
+    <br>Une valeur calculée puis envoyée au gardien est une sortie.
     <br>Après chaque exercice, compare avec la correction.</li>
   </ul>
 </section>
@@ -2579,7 +2579,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   l'an dernier est toujours en haut du mât, face à la baie. <br>Elle n'a plus servi depuis huit mois.</p>
 
   <p><b>La question qui fâche.</b><br>À la réunion de préparation de la saison, M. Firmin pose la question qui fâche&nbsp;:
-  «&nbsp;Elle marchait en novembre. <br>Mais aujourd'hui&nbsp;? La batterie tient-elle encore&nbsp;? Le gyrophare
+  «&nbsp;Elle marchait en octobre. <br>Mais aujourd'hui&nbsp;? La batterie tient-elle encore&nbsp;? Le gyrophare
   s'allume-t-il&nbsp;? La liaison radio passe-t-elle&nbsp;? On le saura le jour où on en aura besoin —
   et ce jour-là, il sera trop tard.&nbsp;»</p>
 
@@ -2588,7 +2588,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
   <p class="retenir"><b>🎯 Ta mission&nbsp;:</b> écrire l'algorithme d'une <b>nouvelle fonctionnalité</b> —
   un <b>auto-test quotidien</b>. <br>Chaque matin à 7&nbsp;h, la station vérifie ses organes (les parties qui la font marcher) un par un, compte
-  les défauts, et prévient le gardien s'il y en a. <br>Ce programme n'existe pas encore&nbsp;: personne ne va te
+  les défauts, et envoie un message au gardien&nbsp;: les défauts trouvés, ou «&nbsp;Station opérationnelle&nbsp;». <br>Ce programme n'existe pas encore&nbsp;: personne ne va te
   le donner à modifier. <br><b>C'est toi qui vas l'écrire.</b></p>
   <figure class="situation-photo">
     <img src="Images/synthese_station_alerte.png" width="1536" height="1024" loading="lazy"
@@ -2623,7 +2623,8 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div class="version va"><h4 aria-level="3">🅰 Matériel réel, sur banc ISOLÉ</h4>
       <p>Si l'établissement dispose d'une carte et de deux ou trois composants (LED, buzzer, interrupteur)&nbsp;:
       <br>on câble un mini-banc <b>totalement indépendant</b> de tout autre réseau ou installation.
-      <br>On y fait tourner l'auto-test pour de vrai. <br><b>Très basse tension uniquement</b>&nbsp;: jamais le secteur.</p></div>
+      <br>On y fait tourner l'auto-test pour de vrai. <br><b>Très basse tension uniquement</b>&nbsp;: jamais le secteur.
+      <br>On câble la carte débranchée. Chaque LED a sa résistance. Le professeur vérifie avant de brancher.</p></div>
     <div class="version vb"><h4 aria-level="3">🅱 Le banc d'essai de la page (cœur de l'atelier)</h4>
       <p>Un banc d'essai est intégré à cette page&nbsp;: tu mets toi-même des organes en panne, tu lances le
       programme de référence et tu lis le journal qu’il produit. <br>Hors ligne, aucune donnée envoyée.</p></div>
@@ -2713,7 +2714,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 </section>
 
 <section class="card" id="rp-act1">
-  <h2>🔎 Activité 1 — De quoi l'auto-test a-t-il besoin&nbsp;? <span style="font-size:.7em;color:var(--sub)">(~20 min)</span></h2>
+  <h2>🔎 Activité 1 — De quoi l'auto-test a-t-il besoin&nbsp;? <span style="font-size:.7em;color:var(--sub)">(~15 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> identifier ce qui entre dans l'algorithme et ce qui doit en sortir, avant d'écrire la moindre ligne.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C6.2 — Programmer un algorithme lié à une nouvelle fonctionnalité (phase d'analyse).</div>
@@ -2730,6 +2731,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <li>la <b>sirène</b> — elle sonne en alerte&nbsp;; c'est l'organe le plus critique&nbsp;;</li>
       <li>la <b>liaison radio</b> — elle envoie les messages au gardien&nbsp;; sans elle, la station est muette.</li>
     </ul>
+    <p>La batterie n'est pas testée par ce premier programme. <br>Si elle est vide, la station n'envoie rien.</p>
     <p>Chaque organe sait répondre à une question simple posée par le programme&nbsp;:
     <code>tester(organe)</code> renvoie <b>vrai</b> s'il fonctionne, <b>faux</b> sinon.</p>
   </div>
@@ -2771,7 +2773,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e1_5" id="e1_5__2" value="1 : la sirène suffit, c&#x27;est le plus important"><label for="e1_5__2">1 : la sirène suffit, c'est le plus important</label></div>
   <div class="qcm-option"><input type="radio" name="e1_5" id="e1_5__4" value="autant qu&#x27;on veut, ça n&#x27;a pas d&#x27;importance"><label for="e1_5__4">autant qu'on veut, ça n'a pas d'importance</label></div>
   <div class="qcm-option"><input type="radio" name="e1_5" id="e1_5__3" value="2 : la sirène et le gyrophare"><label for="e1_5__3">2 : la sirène et le gyrophare</label></div>
-  <div class="qcm-option"><input type="radio" name="e1_5" id="e1_5__1" value="4 : tous les organes de la station"><label for="e1_5__1">4 : tous les organes de la station</label></div>
+  <div class="qcm-option"><input type="radio" name="e1_5" id="e1_5__1" value="4 : tous les organes de cette liste"><label for="e1_5__1">4 : tous les organes de cette liste</label></div>
 </fieldset></div>
 
     <details class="aide"><summary>💡 Aide niveau 1</summary>
@@ -2805,16 +2807,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 </section>
 
 <section class="card" id="rp-act2">
-  <h2>✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence <span style="font-size:.7em;color:var(--sub)">(~30 min)</span></h2>
+  <h2>✏️ Activité 2 — CONCEVOIR l'algorigramme, avant toute référence <span style="font-size:.7em;color:var(--sub)">(~28 min)</span></h2>
 <!-- roles: 3e_C6-2 -->
 <section class="roles" id="roles-3e_C6-2" aria-label="Répartition des rôles dans le groupe">
   <p class="roles-etiq">👥 Qui fait quoi — et quand on échange</p>
   <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
   temps</strong>. Un rôle est un tour, pas une étiquette.</p>
   <ul>
-    <li><b>Le pilote</b> tient l'outil — le clavier, le capteur, le tableur. Il exécute&nbsp;;
+    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
       il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit chaque nombre et chaque unité avant qu'on les écrive.
+    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
       <em>Il a le droit d'arrêter le groupe.</em></li>
   </ul>
   <details>
@@ -2845,16 +2847,16 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   </div></details>
 
   <details class="ressource rappel-replie">
-    <summary><b>📐 Rappel — les quatre symboles de l'algorigramme, et rien d'autre</b></summary>
+    <summary><b>📐 Rappel — les quatre symboles dont tu as besoin ici</b></summary>
     <p><b>Ovale</b> — Début et Fin. <br><b>Parallélogramme</b> — une entrée ou une sortie de donnée.
     <br><b>Rectangle</b> — une action. <br><b>Losange</b> — un test à deux issues.</p>
     <p>Une flèche qui revient en arrière crée une <b>boucle</b>. <br>Aucune branche ne reste dans le vide&nbsp;:
     un algorigramme dont une flèche ne mène nulle part est faux.</p>
   </details>
 
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9df8f061b1" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — tu conçois d'abord, la référence vient après&nbsp;:</b>
-  <br>① Écris dans le cadre, en toutes lettres, l'enchaînement de ton auto-test.
-  <br>② Ton texte contient au moins <b>un compteur</b>, <b>une boucle</b> sur les organes et <b>un test</b>.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c7f4a3e8a07" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne — tu conçois d'abord, la référence vient après&nbsp;:</b>
+  <br>① Dessine ton algorigramme sur une feuille, avec les quatre formes.
+  <br>② Recopie l'enchaînement dans le cadre&nbsp;: il contient <b>un compteur</b>, <b>une boucle</b> sur les organes et <b>un test</b>.
   <br>③ Échange ta feuille avec le binôme voisin&nbsp;: cherchez chez l'autre une branche qui ne mène nulle part.</div>
 
   <div class="exo">
@@ -2929,6 +2931,12 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <br>&nbsp;&nbsp;&nbsp;— si OUI, <em>(parallélogramme)</em> envoyer «&nbsp;Station&nbsp;: N défaut(s) — [liste]&nbsp;»&nbsp;;
       <br>&nbsp;&nbsp;&nbsp;— si NON, <em>(parallélogramme)</em> envoyer «&nbsp;Station opérationnelle&nbsp;».
       <br><b>⑥ FIN</b> <em>(ovale)</em>.</p>
+      <figure class="figure-correction" style="margin:14px 0">
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Algorigramme, à faire défiler sur un petit écran">
+        <img src="Images/algorigramme_auto_test.svg" width="440" height="974" loading="lazy" style="display:block;max-width:none;width:440px;height:auto;margin:0 auto"
+             alt="Algorigramme de l'auto-test : DÉBUT à 7 h ; rectangle defauts ← 0, une seule fois, avant la boucle ; organe suivant de la liste ; losange « l'organe répond-il correctement ? », non : defauts ← defauts + 1 ; losange « reste-t-il un organe ? », oui : retour à l'organe suivant ; non : losange « defauts = 0 ? », oui : envoyer « station opérationnelle », non : envoyer « défaut sur N organe(s) » ; FIN."></div>
+        <figcaption>Le même auto-test, dessiné. Ici, le dernier losange demande «&nbsp;defauts = 0&nbsp;?&nbsp;»&nbsp;: les deux branches sont échangées.</figcaption>
+      </figure>
       <p><b>Le compteur avant la boucle</b>&nbsp;: le remettre à zéro à chaque tour effacerait le comptage —
       à la fin, on ne saurait plus que l'état du dernier organe. <br>C'est l'erreur la plus fréquente, et elle ne
       se voit pas&nbsp;: le programme tourne, il ment.</p>
@@ -2940,6 +2948,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <p class="critere"><b>🎯 Critère de réussite&nbsp;:</b> mon algorigramme contient un compteur bien placé,
     une boucle sur les organes, un test par organe et une décision finale.
     <br>Aucune flèche ne mène nulle part.</p>
+    <p class="lien-facultatif">Facultatif — tu hésites sur les formes&nbsp;? Fais les <a href="entrainement_dnb_algorigrammes.html#m1">quatre exercices 🔑 de la manche 1</a> de l'entraînement DNB.</p>
   </div>
 </section>
 <p class="page-suivante"><button class="btn vers-seance" data-vers="seance2" type="button">Séance 2 — Écrire l'algorithme ›</button></p>
@@ -2973,7 +2982,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 
 <section class="card" id="rp-act3">
-  <h2>⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction <span style="font-size:.7em;color:var(--sub)">(~30 min)</span></h2>
+  <h2>⌨️ Activité 3 — Écrire l'algorithme, instruction par instruction <span style="font-size:.7em;color:var(--sub)">(~26 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> traduire son algorigramme en un programme complet et exécutable.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C6.2 — Programmer un algorithme lié à une nouvelle fonctionnalité.</div>
@@ -2981,9 +2990,10 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <div><b>Ressources&nbsp;:</b> ton algorigramme de l'activité 2.</div>
   </div></details>
 
-  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c36b7c1926c" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> voici les instructions de l'auto-test, dans le désordre.
+  <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cdb24664d70" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne&nbsp;:</b> voici les instructions de l'auto-test, dans le désordre.
   Donne à chacune son rang d'exécution, de 1 à 8. Attention&nbsp;: <b>l'indentation compte</b> — les lignes
-  décalées vers la droite sont à l'intérieur de la boucle ou du test.</div>
+  décalées vers la droite sont à l'intérieur de la boucle ou du test.
+  <br>Les deux premières lignes pourraient s'échanger. Ici, on écrit d'abord la liste des organes.</div>
 
   <div class="exo">
     <aside aria-labelledby="e3_source_titre" style="border:1px solid var(--border,#5e7289);border-radius:.5rem;padding:.7rem;margin:0 0 .85rem">
@@ -2991,7 +3001,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p id="e3_source_production" style="margin:.45rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere">Si tu as travaillé sur papier, garde ton propre dessin à côté de toi. Ta rédaction en ligne s’affiche ici quand elle est renseignée.</p>
     </aside>
     <fieldset class="qcm-groupe" id="e3_a">
-  <legend>Quel rang d'exécution, de 1 à 8, donnes-tu à cette ligne ?<br>&nbsp;&nbsp;&nbsp;&nbsp;<code>defauts = defauts + 1</code> <span style="color:var(--sub);font-size:.85em">(dans le SI, dans la boucle)</span></legend>
+  <legend>Quel rang d'exécution, de 1 à 8, donnes-tu à cette ligne ?<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>defauts = defauts + 1</code> <span style="color:var(--sub);font-size:.85em">(dans le SI, dans la boucle)</span></legend>
   <div class="qcm-option"><input type="radio" name="e3_a" id="e3_a__1" value="1"><label for="e3_a__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="e3_a" id="e3_a__2" value="2"><label for="e3_a__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="e3_a" id="e3_a__3" value="3"><label for="e3_a__3">3</label></div>
@@ -3002,7 +3012,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e3_a" id="e3_a__8" value="8"><label for="e3_a__8">8</label></div>
 </fieldset>
     <fieldset class="qcm-groupe" id="e3_b">
-  <legend>Quel rang d'exécution, de 1 à 8, donnes-tu à cette ligne ?<br><code>defauts = 0</code></legend>
+  <legend>Quel rang d'exécution, de 1 à 8, donnes-tu à cette ligne ?<br><code>defauts = 0</code> et <code>pannes = liste vide</code></legend>
   <div class="qcm-option"><input type="radio" name="e3_b" id="e3_b__1" value="1"><label for="e3_b__1">1</label></div>
   <div class="qcm-option"><input type="radio" name="e3_b" id="e3_b__2" value="2"><label for="e3_b__2">2</label></div>
   <div class="qcm-option"><input type="radio" name="e3_b" id="e3_b__3" value="3"><label for="e3_b__3">3</label></div>
@@ -3091,9 +3101,9 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p>Commence par ce qui doit exister <b>avant</b> tout le reste&nbsp;: la liste des organes et le
       compteur. Termine par ce qui ne peut se décider qu'<b>une fois tout testé</b>.</p></details>
     <details class="aide"><summary>💡💡 Aide niveau 2</summary>
-      <p>Les deux lignes décalées de deux crans (<code>defauts = defauts + 1</code>) sont dans le SI.
+      <p>La ligne décalée de deux crans (<code>defauts = defauts + 1</code>) est dans le SI.
       <br>Le SI est lui-même dans la boucle.
-      <br>Elles ne peuvent donc pas venir avant la ligne <code>POUR CHAQUE</code>.</p></details>
+      <br>Elle ne peut donc pas venir avant la ligne <code>POUR CHAQUE</code>.</p></details>
 
     <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
     <button class="btn check" data-check="3">Vérifier mon programme</button>
@@ -3102,13 +3112,14 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>1.</b> <code>organes = [anemometre, gyrophare, sirene, radio]</code> — la liste doit exister avant
       qu'on la parcoure.<br>
-      <b>2.</b> <code>defauts = 0</code> — le compteur naît avant la boucle.<br>
+      <b>2.</b> <code>defauts = 0</code> et <code>pannes = liste vide</code> — le compteur et la liste des pannes naissent avant la boucle.<br>
       <b>3.</b> <code>POUR CHAQUE organe DANS organes :</code> — on entre dans la boucle.<br>
       <b>4.</b> <code>SI tester(organe) est FAUX ALORS</code> — le test, à l'intérieur.<br>
       <b>5.</b> <code>defauts = defauts + 1</code> — on compte, à l'intérieur du SI.<br>
       <b>6.</b> <code>SI defauts &gt; 0 ALORS</code> — la boucle est finie, on décide.<br>
       <b>7.</b> <code>envoyer("Station : …")</code> — le message de défaut.<br>
       <b>8.</b> <code>SINON envoyer("Station operationnelle")</code> — l'autre branche.</p>
+      <p>L'ordre 1-2 est un choix&nbsp;: l'inverse marcherait aussi.</p>
       <p><b>L'instruction manquante&nbsp;:</b> <code>ajouter organe à pannes</code>, placée juste après le
       comptage, dans le SI. Sans elle, le message peut dire «&nbsp;2 défauts&nbsp;» sans dire lesquels —
       et le gardien devrait monter au mât pour le découvrir. <br><b>Un bon message d'alerte dit quoi faire, pas
@@ -3121,6 +3132,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     <code>defauts = 0</code> au lieu de <code>defauts &gt; 0</code> et inverser les deux messages.</div>
     <p class="critere"><b>🎯 Critère de réussite&nbsp;:</b> mes huit instructions sont dans l'ordre, et j'ai
     écrit celle qui manquait.</p>
+    <p class="lien-facultatif">Facultatif — pour t'exercer à dérouler un programme&nbsp;: <a href="entrainement_dnb_algorigrammes.html#m2">la manche 2</a> de l'entraînement DNB.</p>
   </div>
 </section>
 
@@ -3179,11 +3191,11 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
   <div class="qcm-option"><input type="radio" name="e4_2" id="e4_2__4" value="aucun, le programme s&#x27;arrête à la première panne"><label for="e4_2__4">aucun, le programme s'arrête à la première panne</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_3" data-melange="1">
-  <legend>Que change le fait de tester la radio <b>en dernier</b> plutôt qu'en premier&nbsp;?</legend>
+  <legend>On teste la radio <b>en dernier</b> au lieu de la tester en premier. Quelle phrase est vraie&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__3" value="les organes suivants ne sont pas testés"><label for="e4_3__3">les organes suivants ne sont pas testés</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__4" value="le message part deux fois"><label for="e4_3__4">le message part deux fois</label></div>
   <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__2" value="le compteur repart de zéro"><label for="e4_3__2">le compteur repart de zéro</label></div>
-  <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__1" value="rien : le comptage reste le même"><label for="e4_3__1">le total des défauts reste le même</label></div>
+  <div class="qcm-option"><input type="radio" name="e4_3" id="e4_3__1" value="le total des défauts reste le même"><label for="e4_3__1">le total des défauts reste le même</label></div>
 </fieldset></div>
     <div class="ligne-exo"><fieldset class="qcm-groupe" id="e4_4" data-melange="1">
   <legend>Un organe en panne <b>n'interrompt pas</b> l'auto-test. Pourquoi est-ce important&nbsp;?</legend>
@@ -3248,7 +3260,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 
 <section class="card">
-  <h2>🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre <span style="font-size:.7em;color:var(--sub)">(~35 min)</span></h2>
+  <h2>🔬 Activité 5 — Les cas limites, et le message qu'un humain doit comprendre <span style="font-size:.7em;color:var(--sub)">(~28 min)</span></h2>
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
     <div><b>Objectif&nbsp;:</b> éprouver l'algorithme là où il casse, et rédiger une sortie utilisable par un non-technicien.</div>
     <div><b>Compétence&nbsp;:</b> 3e_C6.2 — un algorithme n'est fini que quand il tient face aux cas limites.</div>
@@ -3342,8 +3354,14 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
       <p><b>Le tableau&nbsp;:</b> 1 après l'anémomètre, 1 après le gyrophare (il est en état, rien ne change),
       2 après la sirène, 2 après la radio. Le compteur ne redescend jamais&nbsp;: il n'a aucune raison de le faire.</p>
       <p><b>Le cas limite&nbsp;:</b> si la radio est morte, l'auto-test <em>détecte</em> la panne mais ne peut
-      pas la <em>signaler</em>. C'est une <b>défaillance silencieuse</b> — le pire cas pour un système
-      d'alerte, parce que tout semble normal vu d'en bas.</p>
+      pas la <em>signaler</em>. C'est une <b>défaillance silencieuse</b>.
+      <br>Un indice reste&nbsp;: le gardien attend un message chaque matin. S'il n'a rien reçu, il doit aller voir.</p>
+      <figure class="figure-correction" style="margin:14px 0">
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tableau de suivi, à faire défiler sur un petit écran">
+        <img src="Images/trace_banc_essai.svg" width="760" height="400" loading="lazy" style="display:block;max-width:none;width:760px;height:auto;margin:0 auto"
+             alt="Tableau de suivi d'un autre matin : defauts vaut 0 avant la boucle, 0 après l'anémomètre (vrai), 1 après le gyrophare (FAUX), 1 après la sirène (vrai), 2 après la liaison radio (FAUX). Un message est préparé après la boucle ; la radio est en panne, aucun n'est reçu."></div>
+        <figcaption>Un autre matin&nbsp;: le gyrophare et la radio sont en panne. Le message est préparé, mais personne ne le reçoit.</figcaption>
+      </figure>
       <p><b>Le remède&nbsp;:</b> un second canal, local et indépendant. <br>Un motif distinct peut être affiché sur place si le gyrophare et son alimentation ont été vérifiés. Il ne prévient pas automatiquement un gardien qui est loin. <br>Supprimer le test serait absurde&nbsp;;
       arrêter la station reviendrait à se priver de la sirène parce que le SMS ne part pas.</p>
       <p><b>Le message&nbsp;:</b> «&nbsp;Station de Sainte-Luce, auto-test de 7 h&nbsp;: 2 défauts. <br>Organes
@@ -3359,6 +3377,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
     d'alerte peut être lui-même en panne.</div>
     <p class="critere"><b>🎯 Critère de réussite&nbsp;:</b> je sais dérouler mon algorithme à la main, nommer
     la défaillance silencieuse, et rédiger un message qu'un non-technicien peut utiliser.</p>
+    <p class="lien-facultatif">Facultatif — refais ce geste avec un autre matin&nbsp;: <a href="entrainement_dnb_algorigrammes.html#exo18">l'exercice 18</a> de l'entraînement DNB.</p>
   </div>
 </section>
 
@@ -3376,7 +3395,7 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 </section>
 
 <section class="card" id="billetSortie">
-  <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
+  <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~12 min)</span></h2>
   <p>Un besoin nouveau&nbsp;: <b>les fenêtres de la salle informatique</b>. Chacune a un capteur qui dit si elle est fermée.
   <br>Le besoin de la gardienne&nbsp;: «&nbsp;chaque soir à 18 h, vérifier les cinq fenêtres, puis m'envoyer UN message qui dit combien sont restées ouvertes, et lesquelles&nbsp;; ou "Salle fermée" si tout va bien&nbsp;».
   <br>Seul, sans aide&nbsp;: ce billet dit ce que tu sais faire.</p>
@@ -3485,14 +3504,22 @@ et les compléments&nbsp;: il ne reste que les consignes et les exercices. À ac
 
 <section class="card">
   <h2>🧠 Prêt·e à t'entraîner&nbsp;?</h2>
+  <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
+    <strong>📘 Réviser avec la synthèse élève</strong><br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    <a href="Synthèses/synthese_eleve_3e_C6.2.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
+  </p>
   <p>Le QCM (questionnaire à choix multiples) de l'atelier t'attend&nbsp;: <b>30 questions</b> dont 6 illustrées, sur les données, la conception,
   l'écriture et la mise à l'épreuve d'un algorithme. <br>Chaque réponse est expliquée — même les mauvaises.</p>
   <p style="text-align:center"><a class="btn qcm" href="qcm_3e_C6.2_auto_test.html">🩺 Lancer le QCM de l'atelier</a></p>
-  <p style="text-align:center;font-size:.92em">Et pour t'entraîner spécifiquement au brevet&nbsp;:
+  <h3>Pour aller plus loin</h3>
+  <p style="text-align:center;font-size:.92em">Pour t'entraîner spécifiquement au brevet&nbsp;:
   <a href="entrainement_dnb_algorigrammes.html">l'entraînement DNB, 30 exercices corrigés</a> — lecture,
-  interprétation, cas types du <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr>.</p>
+  interprétation, cas types du <abbr class="sigle" title="diplôme national du brevet" tabindex="0">DNB</abbr>.
+  <br>Pour écrire comme au brevet&nbsp;: <a href="entrainement_dnb_algorigrammes.html#ep">l'épreuve de l'abri à vélos</a>.</p>
   <p style="text-align:center;font-size:.92em">Et pour construire des algorigrammes et les mettre à l'essai&nbsp;:
-  <a href="atelier_toulouse_algorigrammes.html">l'atelier « Le schéma à l'épreuve »</a> — neuf situations, chacune avec son jumeau numérique.</p>
+  <a href="atelier_toulouse_algorigrammes.html">l'atelier « Le schéma à l'épreuve »</a> — neuf situations, chacune avec son jumeau numérique.
+  <br>Ici, tu construis d'autres machines avec les mêmes formes. Le radar et le téléviseur font travailler le cas limite.</p>
 </section>
 
 </div>
@@ -3626,7 +3653,7 @@ const CHECKS = {
                e1_2:"une donnée de sortie",
                e1_3:"une donnée d'entrée : elle déclenche l'auto-test à 7 h",
                e1_4:"une donnée de sortie",
-               e1_5:"4 : tous les organes de la station"};
+               e1_5:"4 : tous les organes de cette liste"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     return {score:ok,total:5,extra:"",valide:ok===5};
   },
@@ -3669,7 +3696,7 @@ const CHECKS = {
     let ok=0;
     const att={e4_1:"0, et la station est opérationnelle",
                e4_2:"un seul, qui cite les deux organes",
-               e4_3:"rien : le comptage reste le même",
+               e4_3:"le total des défauts reste le même",
                e4_4:"pour découvrir toutes les pannes en une fois"};
     Object.entries(att).forEach(([id,v])=>{ if(val(id)===v) ok++; });
     /* Verrou expérientiel : les deux essais doivent avoir été RÉELLEMENT lancés. */

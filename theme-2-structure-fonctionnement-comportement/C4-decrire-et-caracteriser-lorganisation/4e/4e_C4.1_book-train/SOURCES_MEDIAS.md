@@ -6,8 +6,8 @@ aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
-| `Images/chaine_energie_book-train.svg` | SVG original (draw.io, production du lot) | image-objet : le diagramme fonctionnel de la chaîne d'énergie en quatre blocs — ALIMENTER, DISTRIBUER, CONVERTIR, TRANSMETTRE — dont les flèches portent les quatre visages de l'énergie (act. 2.1, QCM q. illustrées C4.2) | CC0 | ~16 Ko |
-| `Images/chaine_information_book-train.svg` | SVG original (draw.io, production du lot) | image-objet : le diagramme fonctionnel de la chaîne d'information — ACQUÉRIR, TRAITER, COMMUNIQUER — avec la flèche d'ordre qui descend vers la chaîne d'énergie (act. 1.2, QCM q. illustrées C4.4) | CC0 | ~15 Ko |
+| `Images/chaine_energie_book-train.svg` | SVG original (draw.io, production du lot) | image-objet : le diagramme fonctionnel de la chaîne d'énergie en quatre blocs — ALIMENTER, DISTRIBUER, CONVERTIR, TRANSMETTRE — dont les flèches portent les quatre visages de l'énergie (correction de l'act. 2.2, modèle de l'act. 2.3 ; tensions et énergies écrites depuis le 22/12/2026) | CC0 | ~16 Ko |
+| `Images/chaine_information_book-train.svg` | SVG original (draw.io, production du lot) | image-objet : le diagramme fonctionnel de la chaîne d'information — ACQUÉRIR, TRAITER, COMMUNIQUER — avec la flèche d'ordre qui descend vers la chaîne d'énergie (figure 5 de la séquence ; plus au QCM depuis le 22/12/2026 : elle portait le corrigé) | CC0 | ~15 Ko |
 | `fichiers_drawio/chaine_energie_book-train.drawio` | Source draw.io | fichier modifiable du diagramme d'énergie — l'enseignant peut l'adapter à un autre système | CC0 | ~5 Ko |
 | `fichiers_drawio/chaine_energie_a_completer.drawio` | Source draw.io | version à trous distribuée aux élèves | CC0 | ~8 Ko |
 | `Images/cinq_conversions.svg` | SVG original (Fable), dessiné par `_outils/cinq_conversions/generer.py --complet` | image-explication : le tableau des cinq conversions du programme (moteur électrique, lampe, radiateur, génératrice, vérin), dans l'aide et la correction de la piqûre de rappel « Quel constituant dans CONVERTIR ? » (17/11/2026) ; le même dessin qu'en 5e | CC0 | ~6 Ko |
@@ -25,9 +25,9 @@ aucun hotlinking.
 ## Deux points d'honnêteté
 
 **Le schéma d'ensemble est assumé comme tel.** Il a été produit avec l'aide d'une IA puis relu et corrigé par
-l'enseignant, et la page le dit sous la figure. Mieux : la séquence en fait un objet d'apprentissage. Trois
+l'enseignant, et la page le dit sous la figure. Mieux : la séquence en fait un objet d'apprentissage. Quatre
 points y restent volontairement à préciser — l'énergie qui entre dans ALIMENTER, le trajet exact des ordres,
-les retours d'information — et ce sont les élèves qui les précisent au fil des activités. « L'IA propose, on
+les retours d'information, la place des capteurs — et ce sont les élèves qui les précisent au fil des activités. « L'IA propose, on
 audite » est ici une compétence travaillée, pas une excuse.
 
 **Le système décrit est réel.** Le Book Train dessert les Milstein Stacks de la New York Public Library, sous
@@ -50,7 +50,7 @@ Les deux SVG portent `role="img"` avec `title` et `desc` complets : leur contenu
 
 Génération déterministe : `python _outils/regenerer_chaines_energie.py` depuis la racine. Source draw.io modifiable dans `_generation/chaines_energie/` (Book Train : `fichiers_drawio/`). Le SVG contient aussi cette source et utilise des textes SVG natifs, sans ressource distante.
 
-La figure incorporée dans la séquence, le SVG autonome, les fichiers draw.io complet et à compléter et les téléchargements incorporés dans `FICHIERS` sont synchronisés. Le modèle reste fonctionnel ; les tensions, le secours et la réalisation de l’entraînement se précisent d’après la documentation du système étudié.
+La figure incorporée dans la séquence, le SVG autonome, les fichiers draw.io complet et à compléter et les téléchargements incorporés dans `FICHIERS` sont synchronisés. Le modèle reste fonctionnel. Depuis le 22/12/2026, il écrit les tensions et les énergies que l’activité 2.2 demande (480 V ~, tension habituelle ; 24 V ⎓, publié), et l’ordre part de COMMUNIQUER.
 
 ## Vidéo et figure 5 — 24/10/2026
 
@@ -97,3 +97,4 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
 | `Images/doc_trajet_book_train.svg` | Les dix étapes du trajet du livre, dans l'ordre, en texte — sans les symboles, sans « Entrée » ni « Sortie », sans les flèches OUI / NON. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1_book-train.json`, lui-même LU par `documents_qcm.py` dans `Images/algorigramme_book-train_correction.svg`. | CC0, comme les images du dépôt | QCM, q25, q26, q27 |
+| `Images/doc_constituants_book_train.svg` | Neuf constituants, dans le désordre, avec ce que fait chacun — sans la fonction, sans l'ordre, sans la chaîne. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1_book-train.json`, écrit par `documents_qcm.py` (22/12/2026). | CC0, comme les images du dépôt | QCM, q16, q18, q21, q24 |

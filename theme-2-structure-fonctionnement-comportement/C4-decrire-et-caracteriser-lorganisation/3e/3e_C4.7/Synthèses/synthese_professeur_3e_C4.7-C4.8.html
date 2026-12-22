@@ -59,7 +59,6 @@
     <tr><td><b>3e_C4.8</b></td><td>Justifier la nécessité d’un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée).</td><td>D2, D4, D5</td><td>4, 5, R</td></tr>
   </table>
   <p style="font-size:.85em;color:var(--sub);margin-top:8px">Compétence parente <b>C4</b> — BO n°9 du 29/02/2024. Cette séquence prolonge « Station d'alerte cyclonique » (3e_C4.3 → C4.6) : la chaîne d'information se poursuit au-delà du collège.</p>
-<div class="regle-or-schema" role="note" style="border:3px solid #1F3864;border-radius:12px;padding:14px 18px;margin:18px auto;max-width:940px;box-sizing:border-box;background:#EAF1FB;color:#111;font-weight:600;line-height:1.5;">📐 Règle d'or du schéma : l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRE qui descend — le cerveau au-dessus des muscles, la commande au-dessus de la puissance. La disposition EST une leçon : elle montre qui commande, sans un mot.</div>
   <p style="font-size:.9em;color:var(--sub)"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <b>Codification opérationnelle</b>&nbsp;: les codes <code>3e_C4.3</code> · <code>3e_C4.7</code> · <code>3e_C4.8</code> sont des codes de classement <b>internes à ce dépôt</b>&nbsp;; ils ne figurent pas comme tels au BO. Les formulations ci-dessus sont celles du référentiel.</p>
 </div>
 <div class="bloc">
@@ -72,9 +71,9 @@
 <table>
 <tr><th>Act.</th><th>Réponses</th></tr>
 <tr><td>1</td><td>terminaux · commutateur · routeur · adresse <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> unique · faux (réseau de réseaux, sans propriétaire) · vrai (le routeur est l'unique porte de sortie).</td></tr>
-<tr><td>1 bis</td><td>1. partie machine = 40 · 2. PC-CDI (192.168.20.13) ; piège 192.168.2.40 · 3. vers 192.168.20.1, la passerelle (routeur du collège) · 4. passerelle fausse : la station joint les PC du collège mais ne sort plus · 5. 192.168.20.14 · 6. ping 192.168.20.40 → Reply from 192.168.20.40 (le commutateur suffit). Plan d'adressage donné dans la page (la capture ne porte pas d'adresses) ; version 🅰 : régler les adresses en Static dans le .pkt, ou le même essai dans Filius. <b>Critère :</b> 6/6.</td></tr>
+<tr><td>1 bis</td><td>1. partie machine = 40 · 2. PC-CDI (192.168.20.13) ; piège 192.168.2.40 · 3. vers 192.168.20.1, la passerelle (routeur du collège) · 4. passerelle fausse : la station joint les PC du collège mais ne sort plus · 5. 192.168.20.14 · 6. ping 192.168.20.40 → Reply from 192.168.20.40 (le commutateur suffit). Plan d'adressage donné dans la page (la capture ne porte pas d'adresses) ; version 🅱 : régler les adresses en Static dans le .pkt ; version 🅰 : le même essai dans Filius. <b>Critère :</b> 6/6.</td></tr>
 <tr><td>2</td><td>Ordre : routeur collège (1) → opérateur antillais (2) → câble sous-marin (3) → atterrissage/centre d'échange (4) → routeurs français (5) → téléphone (6) ; trafic intercontinental → câbles sous-marins (~99 %).</td></tr>
-<tr><td>3</td><td>Simulateur : découpage en 3 paquets, remise en ordre par numéros. Questions : remise en ordre · redemande du seul paquet perdu · routes multiples + partage équitable du réseau.</td></tr>
+<tr><td>3</td><td>Simulateur : découpage en 3 paquets, remise en ordre par numéros. Questions : remise en ordre · redemande du seul paquet perdu · plusieurs routes possibles.</td></tr>
 <tr><td>4</td><td>A→R4 · B→R1 · C→R3 (règle par défaut) · D→R3 (liaison R4 coupée). Justification : règles communes = interopérabilité entre routeurs hétérogènes + annonces de routes ; sans elles, chaque frontière de réseau serait un mur.</td></tr>
 <tr><td>5</td><td>Chemin initial R1→R3→R5 ; après coupure de R3–R5 : nouvelle route si disponible ; R5 isolé → livraison impossible (limite physique). Explication : maillage + tables mises à jour automatiquement.</td></tr>
 <tr><td>R</td><td>routeur · 2 000 morceaux de 1 500 octets utiles dans le jeu (3 000 000 ÷ 1 500 ; hors en-têtes) · câbles sous-marins successifs · redemande du seul n°1207 · faux · re-routage. Justification : protocoles communs (adressage, paquets, routage) = un réseau mondial.</td></tr>
@@ -97,7 +96,7 @@
 <div class="bloc">
 <h2 style="margin-top:0">Différenciation, versions, évaluation</h2>
 <ul>
-<li><b>Versions :</b> A = Filius (confirmé) avec protocole guidé dans la séquence ; B = Packet Tracer <span class="warn">(comptes À CONFIRMER — ne pas en dépendre)</span> ; C = simulateurs intégrés + jeu débranché (aucun poste requis pour l'activité 4).</li>
+<li><b>Versions :</b> A = Filius (solution de rechange) avec protocole guidé dans la séquence ; B = Packet Tracer, déjà employé en 5e et en 4e (préparer les comptes ; le .pkt fourni n'a aucune adresse) ; C = simulateurs intégrés + jeu débranché (aucun poste requis pour l'activité 4).</li>
 <li><b>Aides graduées ×2</b> par activité ; corrections exhaustives repliables ; élèves rapides → défis bonus (tracert, 3e réseau Filius).</li>
 <li><b>Accessibilité :</b> clavier, aria/alt, prefers-reduced-motion, impression A4, simulateurs utilisables au clavier (liaisons également listées par leur nom au clic).</li>
 <li><b>QCM :</b> 30 questions (15/15), bilan par compétence → LSU (≥75 % maîtrisé, 50-74 % en cours, &lt;50 % fragile). Évaluation sommative à construire par l'enseignant, corrigé non publié.</li>

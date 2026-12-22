@@ -46,7 +46,7 @@ DEPOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ECARTES = ("_archive-anciennes-versions",)
 
 BANQUE = re.compile(r"/\*\s*Banque\b(.*?)\*/", re.S)
-CODE = r"(?:[345]e_)?(?:C\d\.\d|CRCN\s*[\d./]+|[A-Z]{2,4}|[345]e)"
+CODE = r"(?:[345]e_)?(?:C\d\.\d|CRCN\s*[\d./]+|[A-Z]{2,4}|Algorigramme|[345]e)"
 #: des majuscules qui ne sont pas des codes de question
 IGNORES = {"QCM", "DNB", "DOC", "SVG", "PNG", "HTML"}
 
@@ -124,7 +124,9 @@ def juger(chemin):
         # CATÉGORIE (ELA, SIM…). On compare ce qui est du même genre que le réel ; les
         # codes cités en marge d'un QCM à catégories sont une intention, pas un compte.
         genre = est_code(next(iter(codes), ""))
-        an_codes = collections.Counter({c: k for c, k in an_codes.items() if est_code(c) == genre})
+        # (22/12/2026) un QCM peut porter les deux genres : dix questions par code et une partie « Algorigramme »
+        if all(est_code(c) == genre for c in codes):
+            an_codes = collections.Counter({c: k for c, k in an_codes.items() if est_code(c) == genre})
     if an_codes and an_codes != codes:
         ecarts.append("annonce %s, contient %s" % (
             " + ".join("%d %s" % (k, c) for c, k in an_codes.items()),

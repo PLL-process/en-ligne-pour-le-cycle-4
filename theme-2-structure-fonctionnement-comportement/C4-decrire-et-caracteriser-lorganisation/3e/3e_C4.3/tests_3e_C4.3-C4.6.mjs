@@ -133,6 +133,9 @@ const PLAN = await p.evaluate(() => {
       plan.nombres[m[1]] = m[2];
     for (const m of src.matchAll(/Math\.abs\(num\("([\w.]+)"\)\s*-\s*([\d.]+)\)/g))
       plan.nombres[m[1]] = m[2];
+    // réponse portée par le champ lui-même (data-nombre-attendu)
+    for (const m of src.matchAll(/num\("([\w.]+)"\)\s*(?:===|,)\s*Number\(document\.getElementById\("\1"\)\.dataset\.nombreAttendu/g))
+      plan.nombres[m[1]] = document.getElementById(m[1]).dataset.nombreAttendu;
     // les champs de prose : on relève les mots que la page exige
     for (const m of src.matchAll(/txt\("([\w.]+)"\)/g)) {
       const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(x => x[1]);

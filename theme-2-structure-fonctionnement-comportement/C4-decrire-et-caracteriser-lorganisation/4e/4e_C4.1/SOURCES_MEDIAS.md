@@ -63,7 +63,8 @@ de l'objet » ; Canva autorisé « pour des images réalistes et autres ». Règ
 
 | Fichier | Ce qu'il montre | Provenance | Droits | Où |
 |---|---|---|---|---|
-| `Images/doc_table_mesures_jardin.svg` | Six lignes de la table « mesures_jardin » (id, heure, capteur, humidité, arrosage) et la règle du seuil de 40 % — sans la raison écrite à côté de chaque arrosage. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1.json`, lui-même LU par `documents_qcm.py` dans `Images/table_donnees_jardin.svg` et dans la séquence. | CC0, comme les images du dépôt | QCM, q11, q12, q13 |
+| `Images/doc_table_mesures_jardin.svg` | Six lignes de la table « mesures_jardin » (id, heure, capteur, humidité, arrosage) et la règle du seuil de 40 % — sans la raison écrite à côté de chaque arrosage. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1.json`, lui-même LU par `documents_qcm.py` dans `Images/table_donnees_jardin.svg` et dans la séquence. | CC0, comme les images du dépôt | QCM, q9, q11, q12, q13 |
+| `Images/doc_pieces_energie_jardin.svg` | Ce qu'on observe sur le panneau (18 V au soleil, 0 V dans le noir), la batterie et la pompe (12 V) — sans leur fonction. Valeurs ordinaires d'un petit système solaire en 12 V, données simulées. | SVG original, dessiné par `_outils/document_qcm.py` depuis `documents_qcm_4e_C4.1.json` (22/12/2026). | CC0, comme les images du dépôt | QCM, q1, q5 |
 
 ## Le jardin en 3D, quand la terre sèche (04/12/2026, Blender)
 

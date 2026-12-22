@@ -35,13 +35,13 @@
 ## Déroulé
 
 ### Séance 1 — Par où passe le message ? (C4.7)
-Accroche + hypothèses (10 min) · Activité 1 : le réseau local du collège (13 min) · Activité 1 bis : l'adresse IP, partie réseau et partie machine, passerelle, ping prédit puis vérifié dans Packet Tracer ou Filius (12 min, 19/12/2026) · Activité 2 : le grand voyage Sainte-Luce → Paris, schéma fléché au cahier (20 min).
+Accroche + hypothèses + billet d'entrée (10 min) · Activité 1 : le réseau local du collège (13 min) · Activité 1 bis : l'adresse IP, partie réseau et partie machine, passerelle, ping prédit puis vérifié dans Packet Tracer ou Filius (12 min, 19/12/2026) · Activité 2 : le grand voyage Sainte-Luce → Paris, schéma fléché au cahier (20 min).
 
 ### Séance 2 — Paquets et routage (C4.7 → C4.8)
-Activité 3 : simulateur de découpage/réassemblage (30 min) · Activité 4 : jeu du routeur — en ligne ou débranché par équipes avec enveloppes (25 min).
+Activité 3 : simulateur de découpage/réassemblage (30 min) · Activité 4 : jeu du routeur — en ligne ou débranché par équipes avec enveloppes (22 min) ; reprise en tête de séance (3 min).
 
 ### Séance 3 — Résilience + réinvestissement (C4.8)
-Activité 5 : simulateur de panne, coupures successives jusqu'à l'isolement (25 min) · Réinvestissement « Un mail pour Tokyo » (20 min, achevable à la maison) · bilan personnel + annonce du QCM (5 min) · **billet de sortie** (5 min, seul et sans aide, 28/11/2026, n°330) : la photo envoyée à une école de Montréal — son voyage en paquets ; la table d'un routeur et la panne contournée. Le réinvestissement passe de 25 à 20 minutes : la séance tient en 55.
+Activité 5 : simulateur de panne, coupures successives jusqu'à l'isolement (25 min) · Réinvestissement « Un mail pour Tokyo » (17 min, achevable à la maison) · bilan personnel + annonce du QCM (5 min) · **billet de sortie** (5 min, seul et sans aide, 28/11/2026, n°330) : la photo envoyée à une école de Montréal — son voyage en paquets ; la table d'un routeur et la panne contournée. Avec la reprise (3 min), le réinvestissement est à 17 minutes : la séance tient en 55 (estimation, 22/12/2026).
 
 ## Rôle de l'enseignant et trace écrite, séance par séance
 
@@ -58,8 +58,9 @@ n'est nulle part une rubrique. Cette table rend la fiche jouable par un remplaç
 ## Organisation, matériel, logiciels
 
 - Binômes sur postes/tablettes ; activité 4 possible **entièrement débranchée** (enveloppes, tables imprimées).
-- Version A : **Filius** (confirmé) — construction d'un inter-réseau, mode simulation, ping, coupure de liaison.
-- Version B : Packet Tracer — **LOGICIEL À CONFIRMER (comptes)** — ne pas en dépendre.
+- Version A : **Filius** (solution de rechange) — construction d'un inter-réseau, mode simulation, ping, coupure de liaison.
+- Version B : **Packet Tracer**, déjà employé en 5e et en 4e (comptes à préparer avant la séance). Le `.pkt` fourni ne contient
+  aucune adresse : l'élève règle PC-Techno et Station-Alerte (activité 1 bis) ; les routeurs ne sont pas configurés.
 - Version C : simulateurs HTML intégrés à la séquence (paquets, routage, panne), hors connexion après chargement.
 - Aucune donnée personnelle ne quitte l'appareil (localStorage uniquement).
 
@@ -84,7 +85,7 @@ Vers 3e_C4.1/C4.2 (infrastructures : énergie et matériaux des câbles) ; vers 
 - En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 2 : l'activité 4 passe de 25 à 22 minutes ; la séance 3 (50 minutes) garde la place des 3 minutes.
+- Séance 2 : l'activité 4 passe de 25 à 22 minutes ; en séance 3, le réinvestissement passe de 20 à 17 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
 
 <!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->
@@ -95,7 +96,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 
 | Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
 |---|---|---|---|---|
-| 3e_C4.7 | Act. 1 ; Act. 2 ; Act. 3 ; Act. 5 | Vrai/faux justifié ; 6 attributions ; Sélection justifiée | Act. 1 : 6 réponses justes sur 6. ; Act. 2 : les 6 étapes bien ordonnées, la bonne réponse « câbles sous-marins », et un schéma légendé sur une feuille de brouillon. ; Act. 3 : message réassemblé au simulateur + 3 bonnes réponses. | q1, q2, q3, q4, q6, q7, q5, q8 |
-| 3e_C4.8 | Act. 4 ; Act. 5 | 4 aiguillages ; Aiguillage justifié ; Rédaction | Act. 4 : 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes. ; Act. 5 : les 2 expériences réellement menées, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables. ; Act. 5 : 6/6 et une justification complète, sans avoir rouvert les corrections. | q16, q17, q18, q19, q20, q24, q29, q21 |
+| 3e_C4.7 | Act. 1 ; Act. 1 bis ; Act. 2 ; Act. 3 ; Act. 5 | Vrai/faux justifié ; 6 attributions ; Sélection justifiée | Act. 1 : 6 réponses justes sur 6. ; Act. 1 bis : 6 réponses justes sur 6. ; Act. 2 : les 6 étapes bien ordonnées, la bonne réponse « câbles sous-marins », et un schéma légendé sur une feuille de brouillon. | q1, q2, q3, q4, q6, q7, q5, q8 |
+| 3e_C4.8 | Act. 4 ; Act. 5 | 4 aiguillages ; Aiguillage justifié ; Rédaction | Act. 4 : 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes. ; Act. 5 : un détour et une absence de chemin réellement observés, 2 bonnes réponses, et une explication mentionnant maillage + mise à jour des tables. | q16, q17, q18, q19, q20, q24, q29, q21 |
 
 <!-- report-lsu : fin -->

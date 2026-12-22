@@ -1,5 +1,7 @@
 # Rapport de tests — Lot 4e_C6.1 · C6.3 « Ajuster le programme du jardin »
 
+> **Mise à jour du 22/12/2026 — relecture ligne à ligne.** Relevés redessinés sans verdict, 4 verdicts à prédire avant le banc, remise en ordre des blocs facultative, QCM à 6 questions sur document. Suite rejouée : 36 / 36 (les 3 contrôles du QCM sur document, faits après le bilan, n'étaient jusque-là ni comptés ni montrés, et la suite sortait en 1) ; `tests_frontieres_arrosage_4e_C6.mjs` : 54 contrôles ; `tests_regle_311` : 34 / 34 ; mode mission : aucun refus.
+
 **Environnement réel d'exécution** : Chromium (Playwright), viewport mobile 390×844,
 pages chargées en `file://` (mode hors ligne — polices Google absentes, filtrées comme
 attendu). Suite : `tests_lot11.js` — 23 tests, **tous réellement exécutés** le 24/07/2026.

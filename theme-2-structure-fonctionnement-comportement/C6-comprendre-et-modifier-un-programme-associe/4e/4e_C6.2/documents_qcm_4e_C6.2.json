@@ -76,7 +76,7 @@
     "doc_programme_eclairage": {
       "titre": "Le programme de l'éclairage",
       "sous_titre": "Le programme d'une carte de type Arduino : une LDR, la cellule sensible à la lumière, sur A0, et une LED.",
-      "desc": "Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction.",
+      "desc": "Le programme de l'éclairage automatique, ligne par ligne : int seuil = 400; / const int LED = 13; / void setup() { / pinMode(LED, OUTPUT); / } / void loop() { / int lumiere = analogRead(A0); / if (lumiere < seuil) { / digitalWrite(LED, HIGH); / } else { / digitalWrite(LED, LOW); / } / }. Le document ne dit pas ce que fait chaque instruction.",
       "blocs": [
         {
           "fiches": [
@@ -84,6 +84,7 @@
               "titre": "Le programme, dans l'ordre",
               "lignes": [
                 "int seuil = 400;",
+                "const int LED = 13;",
                 "void setup() {",
                 "    pinMode(LED, OUTPUT);",
                 "}",

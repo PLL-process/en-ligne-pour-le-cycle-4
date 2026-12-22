@@ -5,7 +5,7 @@ Aucune image de manuel, de Google Images ou de site tiers ; aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
-| `Images/programme_blocs_lampadaire.svg` | SVG original (Fable) | image-objet : LE programme à lire et classer (act. 1-2, QCM ; plus dans la synthèse élève, règle d'or n°308 : elle écrit l'algorithme en cases) | CC0 | ~6 Ko |
+| `Images/programme_blocs_lampadaire.svg` | SVG original (Fable) | image-objet : LE programme à lire et classer, sans les listes de données depuis le 22/12/2026 : elles donnaient les réponses (act. 1-2, QCM ; plus dans la synthèse élève, règle d'or n°308 : elle écrit l'algorithme en cases) | CC0 | ~6 Ko |
 | `Images/parametres_et_effets.svg` | SVG original (Fable) | image-objet : effets des paramètres à prédire (act. 3, QCM ; la synthèse élève les dit en cases) | CC0 | ~5 Ko |
 | `Images/algorigramme_lampadaire_corrige.svg` | SVG original (Fable) | image-objet : l'algorigramme du lampadaire, dans la correction de « L'algorithme en langage naturel » (règle d'or n°336, 16/11/2026) | CC0 | ~6 Ko |
 

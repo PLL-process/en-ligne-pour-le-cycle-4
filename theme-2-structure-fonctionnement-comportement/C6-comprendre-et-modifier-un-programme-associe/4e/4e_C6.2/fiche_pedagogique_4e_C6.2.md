@@ -18,9 +18,9 @@
 | Thème | Thème 2 — Structure, fonctionnement, comportement |
 | Socle | D1.3 · D2 · D4 |
 | Objet-fil | Le jardin connecté du collège — même objet que `4e_C4.1-C4.9`, vu ici par son **programme** |
-| Durée | **3 séances de 55 min** (bandeau posé le 28/08/2026) · **145 min d'activités**, soit 20 min de marge |
-| Version | 🅰 prototype réel / 🅱 éditeur Vittascience dans un onglet / 🅲 sans machine — déclarées en tête |
-| Éditeur | Vittascience Python, **3 liens-boutons** vers l'éditeur, ouvert dans un nouvel onglet — voir « Dépendances » ci-dessous |
+| Durée | **3 séances de 55 min** (bandeau posé le 28/08/2026) · **122 min d'activités**, plus l'échauffement (10), les reprises (3 et 3), la piqûre de rappel (3), le billet de sortie (5) et l'auto-positionnement (5) |
+| Version | 🅰 prototype réel (5 V au plus) / 🅱 éditeur Python de la page, avec capteur et pompe simulés / 🅲 sans matériel — déclarées en tête |
+| Éditeur | Python intégré à la page, hors ligne ; Vittascience en lien facultatif, dans un nouvel onglet — voir « Dépendances » ci-dessous |
 
 ## Découpage en séances
 
@@ -29,18 +29,18 @@ ci-dessous est le sien, pas le mien :
 
 | Séance | Problème intermédiaire (texte de la page) | Activités | Durée |
 |---|---|---|---|
-| S1 | *Comment mesurer l'humidité du sol et transmettre cette information ?* | 1 · 2 · 3 | 50 min |
-| S2 | *Comment décider si la plante doit être arrosée, et commander la pompe ?* | 4 · 5 | 35 min |
-| S3 | *Comment vérifier que le système répond au besoin, et quel est son impact ?* | 6 · 7 · 8 | 55 min |
+| S1 | *Comment mesurer l'humidité du sol et transmettre cette information ?* | 1 · 2 · échauffement · 3 | 45 min |
+| S2 | *Comment décider si la plante doit être arrosée, et commander la pompe ?* | reprise · 4 · 5 · 6 | 55 min |
+| S3 | *Comment vérifier que le système répond au besoin, et quel est son impact ?* | reprise · rappel · 7 · 8 · billet · auto-positionnement | 51 min |
 
-*(Ces trois séances ne sont pas matérialisées en onglets dans la page : elles existent dans le
-texte, pas dans la navigation. L'élève déroule les huit activités d'un seul tenant.)*
+*(Ces trois séances sont trois onglets de la page. Les durées sont des estimations, à ajuster en classe.
+La séance 1 garde 10 minutes pour la situation et le billet d'entrée.)*
 
 ## Situation, problématique, mission
 
 - **Situation** : le prototype d'arrosage automatique du jardin connecté du collège.
 - **Mission** (texte de la page) : compléter le programme du prototype — les blocs à remettre en
-  ordre, puis les trous du Python —, le tester dans l'éditeur Vittascience, et valider son
+  ordre, puis les trous du Python —, le tester dans l'éditeur Python de la page, et valider son
   comportement sur un banc de tests, **cas frontière compris**.
 - **Production attendue** : un programme complété et testé, le banc de tests au vert, et un court
   argumentaire justifiant le seuil choisi.
@@ -57,14 +57,15 @@ de la 3ᵉ. Le lot ne surestime pas ce qu'il fait faire.
 
 | # | Activité | Durée | Production | Verrou |
 |---|---|---|---|---|
-| 1 | La chaîne d'information du prototype | 10 min | 3 cases complétées | — |
-| 2 | Le capteur parle en nombres (0–1023 → %) | 15 min | conversion justifiée | — |
-| 3 | Les blocs en désordre — programme de MESURE | 25 min | 5 lignes ordonnées + exécution | **éditeur 🧪 exigé** |
+| 1 | La chaîne d'information du prototype | 5 min | 3 cases complétées | — |
+| 2 | Le capteur parle en nombres (0–1023 → %) | 10 min | conversion justifiée | — |
+| — | Échauffement : les quatre gestes de l'éditeur Python | 10 min | gestes cochés | — |
+| 3 | Les blocs en désordre — programme de MESURE | 20 min | 5 lignes ordonnées + exécution | **éditeur 🧪 exigé** |
 | 4 | La décision — en français d'abord | 10 min | règle complétée, pseudo-code généré | — |
-| 5 | Le Python à trous | 25 min | 3 trous **prédits** puis exécutés | **éditeur 🧪 exigé** |
-| 6 | Le banc de tests — seuil et preuve | 20 min | 3 tests prédits puis exécutés | **banc 3/3** |
+| 5 | Le Python à trous | 22 min | 3 trous **prédits** puis exécutés | **banc d'essai de l'éditeur, 6/6** |
+| 6 | Le banc de tests — seuil et preuve | 20 min | seuil à 10 % puis à 90 %, 3 tests prédits (menu « Ma prédiction ») puis exécutés | **3 prédictions et banc 3/3** |
 | 7 | Le verdict — cahier des charges | 20 min | verdict ligne par ligne, preuve citée | — |
-| 8 | L'impact — moins d'eau, vraiment ? | 15 min | 2 arguments pour le débat | — |
+| 8 | L'impact — moins d'eau, vraiment ? | 15 min | 2 arguments pour le débat, un seuil choisi et justifié | — |
 | — | Où en es-tu ? | 5 min | auto-positionnement 4 niveaux | — |
 
 La démarche **prédire → exécuter → comparer** est présente aux activités 5 et 6 : l'élève écrit
@@ -74,9 +75,9 @@ ici, en 4ᵉ, c'est déjà en place.
 ## Différenciation, inclusion, accessibilité
 
 Deux niveaux d'aide par activité (un indice, puis la démarche), à ouvrir **avant** la correction.
-Élèves rapides : bloc bonus à trois défis (condition de nuit, seuil réglable, journal). Pont vers
+Élèves rapides : bloc bonus à trois défis (condition de nuit, seuil réglable, défi maison). Pont vers
 la 3ᵉ explicitement nommé : la version multi-conditions attend dans `3e_C9.1`.
-**Manque : le mode essentiel.** Seule séquence des dix-sept du Thème 2 à ne pas l'avoir.
+Le mode essentiel est dans la page (bouton en tête).
 
 ## Évaluation
 
@@ -108,9 +109,9 @@ que la frontière départage `>` et `>=`. La séance 3 passe de 40 à 45 minutes
 
 ## Dépendances — à lire avant de réserver la salle
 
-**Trois liens vers `fr.vittascience.com/python/`, ouverts dans un nouvel onglet** — le site refuse
-d'être encadré (`X-Frame-Options: SAMEORIGIN`, mesuré le 13/09/2026). La voie principale des activités 3 et 5
-passe par cet éditeur distant. Conséquences, dites franchement :
+**Aucune dépendance pour la voie principale** : depuis le 04/11/2026, l'éditeur Python est dans la page et
+fonctionne hors ligne. Trois liens facultatifs ouvrent `fr.vittascience.com/python/` dans un nouvel onglet — le site
+refuse d'être encadré (`X-Frame-Options: SAMEORIGIN`, mesuré le 13/09/2026). Pour ces liens seulement :
 
 - il faut du réseau, et selon la configuration de l'ENT, un compte ;
 - le rapport de tests du lot **le dit lui-même** : « Non testé (hors périmètre local) : le contenu
@@ -119,10 +120,9 @@ passe par cet éditeur distant. Conséquences, dites franchement :
 - la mention « données conservées localement » vaut pour la page, **pas** pour l'éditeur : ce que
   l'élève tape dans l'éditeur Vittascience part chez un tiers.
 
-**Repli si le réseau tombe** : les activités 1, 2, 4, 6, 7, 8 (soit 90 des 145 minutes) ne
-demandent aucun éditeur. Les activités 3 et 5 peuvent se faire sur papier — l'élève ordonne les
-lignes et complète les trous —, mais le **verrou expérientiel** ne s'ouvrira pas, et c'est
-normal : il atteste d'une exécution qui n'aura pas eu lieu.
+**Si le réseau tombe** : rien ne change, sauf les liens facultatifs. Sans ordinateur, les activités 3 et 5 peuvent
+se faire sur papier — l'élève ordonne les lignes et complète les trous —, mais le **verrou expérientiel** ne s'ouvrira
+pas, et c'est normal : il atteste d'une exécution qui n'aura pas eu lieu.
 
 ## Traces et preuves (honnêteté du lot)
 
@@ -131,8 +131,8 @@ Rapport de tests : **27 / 27**, suite Playwright réelle sous Chromium en 390×8
 
 **Ce que le lot ne porte pas :**
 
-1. **Le mode essentiel** — absent, seul cas du Thème 2.
-2. **Les séances ne sont pas navigables** : trois séances annoncées dans le texte, aucun onglet.
+1. ~~Le mode essentiel~~ — **présent** depuis la révision de la page.
+2. ~~Les séances ne sont pas navigables~~ — **trois onglets** dans la page.
 3. ~~Aucun bouton de QCM dans la page~~ — **corrigé le 28/08/2026** : le lot a désormais son QCM
    au gabarit, et un seul bouton (règle n°4). Des trois fichiers `qcm_` historiques, un seul reste
    un QCM : celui de l'**éclairage**, au gabarit mais codé en vocabulaire privé (CAP/PRG/SYS). Le
@@ -143,21 +143,17 @@ Rapport de tests : **27 / 27**, suite Playwright réelle sous Chromium en 390×8
    « Pour aller plus loin » sous le bouton du QCM (le bouton reste seul, règle n°4), et le retour vers la
    séquence en tête et en pied du QCM.
    *(Le lexique du lot suit le bouton, pas le dossier : il tient 30 notions, pas 60.)*
-4. **Les synthèses élève et professeur ne sont pas des fichiers.** La page porte une section
-   « Synthèse — à retenir » et une « Fiche professeur » repliée ; le dossier `Synthèses/` ne
-   contient qu'un `.gitkeep`. Le contenu existe, le fichier non — ce qui est exactement ce que le
-   contrôle de statut mesurait.
+4. ~~Les synthèses élève et professeur ne sont pas des fichiers~~ — **faites** : `synthese_eleve_4e_C6.2.html` et
+   `synthese_professeur_4e_C6.2.html`, à la racine du dossier.
 5. **La chaîne d'énergie est lue, jamais tracée** : le code 4e_C4.1 est mobilisé par un schéma
    fourni, pas par une production de l'élève.
 
 ## Ce qui reste à faire, dans l'ordre
 
 1. ~~Un QCM du lot au gabarit maison~~ — **fait le 28/08/2026.**
-2. Le mode essentiel, aligné sur les seize autres séquences.
-3. Les onglets de séances, sur les trois que la page nomme déjà.
-4. Exporter les deux synthèses en fichiers, depuis le contenu qui est déjà dans la page.
-   *C'est la dernière pièce qui manque au contrôle de statut — elle sera écrite parce qu'un élève
-   absent en a besoin, pas pour faire passer une mesure au vert (règle n°197).*
+2. ~~Le mode essentiel~~ — **fait.**
+3. ~~Les onglets de séances~~ — **fait.**
+4. ~~Les deux synthèses en fichiers~~ — **fait.**
 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
@@ -176,7 +172,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 
 | Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
 |---|---|---|---|---|
-| 4e_C1.4 | Act. 3 ; Act. 8 | 2 arguments pour le débat de classe ; usage raisonné de l'éditeur | Act. 3 : 5/5 : les cinq blocs sont dans le bon ordre, ET ton programme, exécuté (▶) dans l'éditeur Python, affiche « Humidité du sol ». ; Act. 8 : 2/2 : tu expliques que le prototype n'arrose que si le sol est sec, et tu écris au moins une phrase complète sur l'eau économisée. | q29, q30 |
+| 4e_C1.4 | Act. 3 ; Act. 8 | 2 arguments pour le débat de classe, seuil choisi et justifié ; usage raisonné de l'éditeur | Act. 3 : 5/5 : les cinq blocs sont dans le bon ordre, ET ton programme, exécuté (▶) dans l'éditeur Python, affiche « Humidité du sol ». ; Act. 8 : 3/3 : tu expliques que le prototype n'arrose que si le sol est sec, tu écris au moins une phrase complète sur l'eau économisée, et tu justifies ton seuil, avec sa valeur. | q29, q30 |
 | 4e_C4.1 | réinvestissement, bilan | lecture du schéma SVG | voir le critère de réussite de l'activité dans la séquence | q6, q8 |
 | 4e_C4.4 | Act. 1 | 3 cases complétées | Act. 1 : 3/3 : tu places le capteur d'humidité (il acquiert), la carte programmable (elle traite) et l'écran LCD (il communique) dans la chaîne d'information. | q1, q5 |
 | 4e_C4.5 | Act. 2 | conversion vers 0-100 % ; principe de la table de données | Act. 2 : 4/4 : tu donnes le pourcentage d'humidité pour les trois valeurs du capteur, et tu dis que c'est le programme de la carte qui fait la conversion. | q9, q11, q12 |

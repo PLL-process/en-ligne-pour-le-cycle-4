@@ -1,6 +1,6 @@
 # Export Moodle XML des QCM — inventaire
 
-Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 496 images embarquées.
+Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 494 images embarquées.
 
 ## Fichiers à importer dans Éléa (Banque de questions → Importer → Format XML Moodle)
 
@@ -51,10 +51,10 @@ Produit par `_outils/export_moodle_xml.mjs`. 76 QCM, **2301 questions**, 496 ima
 | 5e | 5e_C4.7 | Le réseau de la salle techno | 30 | 6 |
 | 3e | 3e_C5.1 | SOS station — réparer plutôt que jeter | 32 | 10 |
 | 4e | 4e_C5.1 | SOS jardin connecté | 30 | 7 |
-| 5e | 5e_C5.1 | SOS panne — dépanner le lampadaire | 30 | 7 |
+| 5e | 5e_C5.1 | SOS panne — dépanner le lampadaire | 30 | 6 |
 | 3e | 3e_C6.1 | Programmer l'alerte | 30 | 6 |
 | 3e | 3e_C6.2 | L’auto-test de la station | 30 | 6 |
-| 4e | 4e_C6.1 | Ajuster le programme du jardin | 30 | 7 |
+| 4e | 4e_C6.1 | Ajuster le programme du jardin | 30 | 6 |
 | 4e | 4e_C6.2 | Le jardin connecté : arrosage automatique | 30 | 6 |
 | 4e | 4e_C6.2 | l'éclairage automatique | 30 | 6 |
 | 5e | 5e_C6.1 | Programmer le lampadaire | 30 | 7 |

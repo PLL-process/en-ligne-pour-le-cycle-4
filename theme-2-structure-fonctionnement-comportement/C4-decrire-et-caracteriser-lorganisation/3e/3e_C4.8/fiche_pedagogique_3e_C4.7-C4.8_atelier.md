@@ -39,9 +39,8 @@ avec **table de routage donnée** — la table réelle du montage, recopiée tel
 
 ## Situation déclenchante et problématique
 
-- **Situation** : le club journal du collège de Sainte-Luce monte un partenariat avec une école
-  partenaire de New York (bibliothèque NYPL) : les articles doivent voyager du réseau du collège
-  jusqu'au réseau américain. Deux réseaux, un océan — la classe construit et prouve le pont numérique.
+- **Situation** : le club techno du collège de Sainte-Luce envoie les relevés de sa station d'alerte cyclonique au
+  serveur de son partenaire, la New York Public Library. Deux réseaux, un océan — la classe construit et prouve le pont numérique.
 - **Problématique** : *Comment un message franchit-il la frontière entre deux réseaux — et pourquoi
   Internet a-t-il besoin d'un protocole de routage ?*
 
@@ -58,8 +57,9 @@ effacée » sur le mini-simulateur à verrou (act. 5) ; trois explications écri
 
 **Billet de sortie** (28/11/2026, n°330), en fin de séance 3, environ 5 minutes, seul et sans aide : deux salles du
 collège, deux réseaux, un routeur. Question 1 : pourquoi le commutateur ne suffit pas, et la passerelle du poste. Question
-2 : lire un tracert saut par saut, et situer la panne après le dernier saut qui répond. Les explications « comme au
-brevet » (~10 min) se font à la maison, comme leur pastille le dit déjà : la séance tient en 55 minutes.
+2 : lire un tracert saut par saut, et situer la panne après le dernier saut qui répond. Les explications « comme au brevet » (~10 min) et « La route du retour »
+(6 min) se font à la maison, ou en classe s'il reste du temps, comme leur pastille le dit : 3 + 25 + 22 + 5 = 55 minutes,
+bilan non compté (durées estimées).
 
 ## Rôle de l'enseignant et trace écrite, séance par séance
 
@@ -79,8 +79,8 @@ Packet Tracer 8.2 (compte Cisco de classe à préparer AVANT la séance : la fen
 obligatoire). Mini-simulateur « le poste-frontière à l'épreuve » intégré à la page (hors ligne, aucune
 donnée envoyée). Versions : 🅰 **matériel réel sur réseau ISOLÉ** — `tracert` vers un site lointain sur un poste
 autorisé, **observation seulement, jamais de modification du réseau pédagogique** — ou, si l'établissement
-dispose de deux commutateurs dédiés non reliés au réseau pédagogique, un TP à deux groupes d'adresses
-(192.168.50.x / 192.168.60.x) qui fait constater que *sans routeur, les deux moitiés ne se voient pas* ;
+dispose de deux commutateurs dédiés, un TP : on les relie entre eux par un câble, jamais au réseau pédagogique ; deux
+groupes d'adresses (192.168.50.x / 192.168.60.x) font constater que *sans routeur, les deux moitiés ne se parlent pas* ;
 🅱 Packet Tracer
 (cœur de l'atelier) ; 🅲 sans matériel — schémas + jeu débranché + simulateur intégré (le fichier
 `3e_routage_MQ_NY_TECHNO-C4.pkt` sert alors de corrigé à lire). Aucune manipulation électrique :
@@ -90,8 +90,7 @@ tout est logiciel.
 
 Règle « concevoir guidé, comme une recette » : l'élève conçoit SON schéma avant de voir la référence,
 chaque étape essentielle est illustrée par une figure fidèle au logiciel avec explication exhaustive.
-Binômes à rôles tournants ; aides ×2 par activité ; corrections exhaustives ; exercices en listes
-déroulantes exclusivement (DYS) ; navigation clavier + skip-link ; reduced-motion respecté (simulateur
+Binômes à rôles tournants ; aides ×2 par activité ; corrections exhaustives ; exercices à choix en boutons radio (DYS) ; navigation clavier + skip-link ; reduced-motion respecté (simulateur
 compris) ; impression A4 ; minuteur QCM désactivable ; vocabulaire FR/EN ; langue calibrée 14 ans.
 
 ## Évaluation
@@ -122,12 +121,6 @@ Static Routes et sa commande `ip route 192.168.30.0 255.255.255.0 10.0.0.2`, le 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
 
-- Cette page n'a qu'une séance : pas de reprise. Seul le bilan change : il demande ce qui reste flou, et quand on le reprend.
-- Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
-
-
-## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
-
 - En tête des séances 2 et 3 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
@@ -148,7 +141,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 Cette séquence est un atelier : ses activités ne portent pas de numéro dans la page. Ses critères de réussite, dans l'ordre de la page (la maîtrise attendue pour les repères ci-dessus) :
 
 - **② COMPARER — le schéma de référence** — 7 bonnes réponses + TON schéma rédigé et relu par le binôme voisin.
-- **🎲 À toi de jouer le routeur R-MQ — quatre enveloppes arrivent** — 5 bonnes décisions + ta justification rédigée de la nécessité du protocole.
+- **🎲 À toi de jouer le routeur R-MQ — trois enveloppes, puis une ligne effacée** — 5 bonnes décisions + ta justification rédigée de la nécessité du protocole.
 - **🔎 Tes relevés de chantier (à lire sur TON écran)** — 4 bons relevés + tes 5 liaisons vertes + les 2 routes ajoutées dans TON fichier.
 - **🧾 Activité 4 — Les preuves du voyage : ping, TTL et tracert (~25 min)** — 5 bonnes interprétations — et, en version 🅱, tes trois commandes rejouées dans TON fichier.
 - **🛃 Le poste-frontière à l'épreuve — tes deux expériences (obligatoires)** — 4 bonnes réponses + les DEUX expériences du poste-frontière réellement jouées.

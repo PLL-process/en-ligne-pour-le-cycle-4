@@ -6,7 +6,7 @@
       la colonne « Obtenu » n'y est pas : le document ne dit pas ce que fait le programme ;
     · « Le programme de l'éclairage » : le programme Arduino que la banque du QCM d'éclairage cite par morceaux
       (`pinMode(LED, OUTPUT);`, `int lumiere = analogRead(A0)`, `if (lumiere < seuil)`, `digitalWrite(LED, HIGH);`,
-      « Seuil à 400 ») ; le script vérifie que chaque morceau est bien dans la banque.
+      « Seuil à 400 », « Broche 13 ») ; le script vérifie que chaque morceau est bien dans la banque.
 
     python3 documents_qcm.py             écrit documents_qcm_4e_C6.2.json
     python3 documents_qcm.py --verifier  sortie 0 s'il est à jour, 1 sinon
@@ -31,19 +31,23 @@ PROG = html.unescape(re.sub(r"<[^>]+>", "", _p)).split("\n")
 assert PROG[0] == "seuil = 30" and "    if humidite < seuil:" in PROG and PROG[-1] == "    attendre(1)", PROG
 PROG_L = [l.replace("    ", NB * 4).replace(" = ", NB + "=" + NB).replace(" < ", NB + "<" + NB) for l in PROG]
 
-# 2. le banc de tests de l'activité 6
+# 2. le banc de tests de l'activité 6 : le nom et les nombres dans le tableau, l'attendu dans la table BENCH du script
+#    (depuis le 22/12/2026, la page ne montre l'attendu qu'après la prédiction de l'élève)
 TESTS = []
 for n in (1, 2, 3):
-    m = re.search(r'<tr><td>(T%d — [^<]+)</td><td>(\d+)</td><td>(\d+)</td><td>([^<]+)</td><td id="bt%d">' % (n, n), SEQ)
-    TESTS.append([html.unescape(g) for g in m.groups()])
+    m = re.search(r'<tr><td>(T%d — [^<]+)</td><td data-col="Humidité">(\d+)</td><td data-col="Seuil">(\d+)</td><td data-col="Ma prédiction"><select class="bench-pred"' % n, SEQ)
+    b = re.search(r'const BENCH = \{.*?\b%d:\[(\d+),(\d+),"([^"]+)"\]' % n, SEQ)
+    assert m.groups()[1:] == b.groups()[:2], (m.groups(), b.groups())
+    TESTS.append([html.unescape(g) for g in m.groups()] + [{"MARCHE": "POMPE EN MARCHE", "arrêt": "pompe à l'arrêt"}[b.group(3)]])
 ATTENDU = {"POMPE EN MARCHE": "en marche", "pompe à l'arrêt": "à l'arrêt"}
 assert [t[1:3] for t in TESTS] == [["10", "30"], ["80", "30"], ["30", "30"]], TESTS
 
 # 3. le programme de l'éclairage, tel que la banque le cite
 for morceau in ("pinMode(LED, OUTPUT);", "if (lumiere &lt; seuil)", "digitalWrite(LED, HIGH);", "analogRead", "Seuil à 400",
-                "A0", "LOW pour éteindre"):
+                "A0", "LOW pour éteindre", "Broche 13"):
     assert morceau in ECL, morceau
-ECL_L = ["int seuil = 400;", "void setup() {", NB * 4 + "pinMode(LED, OUTPUT);", "}", "void loop() {",
+ECL_L = ["int seuil = 400;", "const int LED = 13;", "void setup() {",   # LED déclarée (22/12/2026) : sans elle, rien ne compile
+         NB * 4 + "pinMode(LED, OUTPUT);", "}", "void loop() {",
          NB * 4 + "int lumiere = analogRead(A0);", NB * 4 + "if (lumiere < seuil) {", NB * 8 + "digitalWrite(LED, HIGH);",
          NB * 4 + "} else {", NB * 8 + "digitalWrite(LED, LOW);", NB * 4 + "}", "}"]
 ECL_L = [l.replace(" = ", NB + "=" + NB).replace(" < ", NB + "<" + NB).replace(", ", "," + NB) for l in ECL_L]

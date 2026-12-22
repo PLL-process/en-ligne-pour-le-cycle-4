@@ -20,7 +20,7 @@ Choix de Pascal du 05/12/2026 (« 1a 2a 3abc 4a »).
   Les 25 points sont ramenés sur 20, au dixième (22 points → 17,6 / 20). Le bilan dit aussi combien d'exercices ont été
   trouvés du premier coup.
 - **5 exercices en situation**, le contexte au-dessus de la question : la couleur d'un site (#1E90FF), l'adresse d'une
-  box (192.168.1.254), une lettre de la table ASCII (« K »), une LED d'Arduino (11000000₂), l'humidité envoyée par la
+  box (192.168.1.254), une lettre de la table ASCII (« K »), une LED d'Arduino (11000000₂), la vitesse du vent envoyée par la
   station (52₁₆).
 - **L'activité 4 de la station** (`3e_C4.3`, séance 3) renvoie à la page, sous son critère de réussite.
 

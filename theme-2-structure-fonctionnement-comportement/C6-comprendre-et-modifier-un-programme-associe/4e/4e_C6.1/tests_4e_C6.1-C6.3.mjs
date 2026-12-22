@@ -150,7 +150,7 @@ ok('5 · activité 2 validée 5/5 (algorithme corrigé : hystérésis + plage ho
 /* ── le verrou du banc de scénarios ──────────────────────────────────────── */
 await remplir(3); await valider(3);
 ok('6 · activité 3 REFUSÉE tant que les scénarios ne sont pas joués (verrou actif)',
-   /Joue VRAIMENT les 4 scénarios/.test(await retour(3)), (await retour(3)).slice(0, 90));
+   /Joue les 4 scénarios du modèle/.test(await retour(3)) && !(await p.evaluate(() => !!window.__valid[3])), (await retour(3)).slice(0, 90));
 
 /* ── le banc, joué DANS LE DÉSORDRE : la page l'accepte volontairement ───── */
 const clique = async n => { await p.click(`.scenbtn[data-scen="${n}"]`); await p.waitForTimeout(45); };
@@ -164,13 +164,16 @@ ok('8 · les quatre scénarios joués → programme validé en simulation et ver
 
 await valider(3);
 ok('9 · activité 3 validée 6/6 (verdicts, sauvegarde, non-régression) une fois le banc joué',
-   /6 \/ 6/.test(await retour(3)) && !/Joue VRAIMENT/.test(await retour(3)),
+   /6 \/ 6/.test(await retour(3)) && !/Joue les 4 scénarios/.test(await retour(3)),
    (await retour(3)).slice(0, 65));
 
 await remplir(4); await valider(4);
 ok('10 · activité 4 validée 4/4 (transfert au lampadaire)',
    /4 \/ 4/.test(await retour(4)), (await retour(4)).slice(0, 65));
 
+/* 22/12/2026 : la remise en ordre des six blocs est repliée et facultative ; elle ne bloque pas la progression */
+ok('10 ter · l\'ordre des blocs est facultatif : 4 / 4 avant même de l\'avoir fait, et le bloc est replié au départ',
+   (await p.textContent('#progTxt')).includes('4 / 4') && /<details class="bonus-replie algo-facultatif"><summary>➕ Facultatif/.test(fs.readFileSync(SEQ, 'utf8')));
 await remplir(5); await valider(5);
 ok('10 bis · l\'algorigramme se remet dans l\'ordre (6/6)',
    /6 \/ 6/.test(await retour(5)), (await retour(5)).slice(0, 65));
@@ -296,9 +299,6 @@ ok('23 bis · aucune erreur JS sur le QCM', err.length === 0, err.slice(0, 2).jo
 await ctx.close();
 }
 
-const n = T.filter(t => t.ok).length;
-console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''}`).join('\n'));
-console.log(`\n${n} / ${T.length}`);
 /* ── les QCM : au moins six questions sur document (n°345, 28/11/2026) ── */
 {
   const _fs = await import('node:fs'), _cp = await import('node:child_process');
@@ -316,4 +316,8 @@ console.log(`\n${n} / ${T.length}`);
 }
 
 await b.close();
+/* le bilan se fait APRÈS les contrôles du QCM : avant le 22/12/2026, ils n'étaient ni comptés ni montrés, et la suite sortait en 1 */
+const n = T.filter(t => t.ok).length;
+console.log(T.map(t => `${t.ok ? '✅' : '❌'} ${t.n}${t.d ? ' — ' + t.d : ''}`).join('\n'));
+console.log(`\n${n} / ${T.length}`);
 process.exit(n === T.length ? 0 : 1);

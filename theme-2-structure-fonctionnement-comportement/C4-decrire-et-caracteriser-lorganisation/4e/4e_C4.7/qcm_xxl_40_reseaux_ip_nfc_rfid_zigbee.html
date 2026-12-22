@@ -142,6 +142,8 @@
 /* iPhone, iPad : un champ écrit en moins de 16 px fait zoomer la page dès qu'on le touche, et elle ne dézoome pas
    (06/11/2026). Sur un écran tactile, chaque champ passe donc à 16 px ; à la souris, rien ne change. */
 @media (pointer:coarse){input,textarea,select{font-size:16px!important}}
+  /* documents-qcm : un document étroit ne s'étire pas (n°345) */
+  .q-figure img[src*="/doc_"]{max-width:400px}
 </style>
 <style id="sigles-css">/* n°44, décision du 22/11/2026 : un sigle s'explique au survol, à l'appui et sur papier */abbr.sigle{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}abbr.sigle:focus{outline:2px solid currentColor;outline-offset:1px}abbr.sigle:focus::after{content:" (" attr(title) ")"}@media print{abbr.sigle::after{content:" (" attr(title) ")"}}</style>
 <!-- lisibilite-ecran v9 : début — engendré par _outils/lisibilite_ecran/ (poser.py). Ne pas le modifier dans la page. -->
@@ -284,6 +286,7 @@
 <nav id="navharm" aria-label="Navigation du site"><a href="../../../../index.html">⌂ Accueil</a></nav>
 <main id="principal">
 <h1>Thème 2 — 4e · <abbr class="sigle" title="questionnaire à choix multiples" tabindex="0">QCM</abbr> 1/3 : le réseau local et ses matériels</h1>
+<p class="pour-aller-plus-loin">Pour aller plus loin&nbsp;: ce QCM dépasse la séquence. Certains mots seront vus en 3e.</p>
 <p class="subtitle">LAN et WLAN · hub, switch, routeur : qui fait quoi · choisir et raisonner — 10 + 10 + 10 questions</p>
 <div class="badges">
   <span class="badge niveau">4e</span>
@@ -510,7 +513,7 @@ const QUESTIONS = [
  ret:"Un LAN vit sans Internet. Un accès à Internet, non."},
 /* ═══ MAT ═══ */
 {c:"MAT",n:"Le rôle du routeur",q:"Le routeur sert principalement à…",
- img:{src:"Images/reseau_routeur_lan_internet.svg",alt:"Un ordinateur et une imprimante, réunis à gauche sous l'étiquette « réseau local (LAN) », rejoignent un routeur au centre ; à droite, un bloc « Internet — le reste du monde ». Sous le routeur : « il relie les deux mondes »."},
+ img:{src:"Images/reseau_routeur_lan_internet.svg",alt:"Un ordinateur et une imprimante, réunis à gauche sous l'étiquette « réseau local (LAN) », sont reliés à un routeur au centre ; le routeur est aussi relié, à droite, à un bloc « Internet »."},
  o:["relier des appareils en local","alimenter les postes en électricité","stocker les fichiers du réseau","relier le réseau local à Internet"],r:3,
  expl:"Le routeur fait la frontière : il relie deux réseaux différents, en général le réseau local et Internet, et choisit par où faire passer chaque paquet.",
  ex:"La box de la maison est un routeur — plus quelques autres fonctions.",
@@ -518,7 +521,7 @@ const QUESTIONS = [
  d:["Relier des appareils entre eux dans la même salle, c'est le travail du commutateur.","Certains équipements alimentent bien les postes par le câble — c'est le PoE, et ce n'est pas le rôle du routeur.","Stocker, c'est le travail d'un serveur ou d'un NAS.",""],
  ret:"Routeur = la porte entre deux réseaux."},
 {c:"MAT",n:"Le rôle du commutateur",q:"Un commutateur (switch) sert à…",
- img:{src:"Images/reseau_switch_ports.svg",alt:"Un boîtier « Commutateur (switch) » portant huit prises RJ45 alignées, une par appareil du réseau local ; la légende dit qu'il ne sort pas du réseau et ne fait que distribuer."},
+ img:{src:"Images/reseau_switch_ports.svg",alt:"Un boîtier « Commutateur (switch) » portant huit prises RJ45 alignées ; la légende dit : huit prises, une par appareil du réseau local."},
  o:["commuter les trames du LAN","traduire les adresses IP en noms","créer un accès Internet","chiffrer le Wi-Fi"],r:0,
  expl:"Le commutateur regarde à qui est destinée chaque trame, et ne l'envoie que sur le port où se trouve le destinataire. Le reste du réseau n'en sait rien.",
  ex:"Vingt PC branchés sur un même commutateur : chacun ne reçoit que ce qui lui est adressé.",
@@ -603,16 +606,16 @@ const QUESTIONS = [
  err:"Croire que le réseau « choisira » tout seul le bon appareil.",
  d:["C'est justement le problème.","Rien n'accélère : au contraire, tout ralentit et se perd.","Aucune mise à jour ne corrige cela.",""],
  ret:"Une adresse, un seul appareil."},
-{c:"CHO",n:"Le vidéoprojecteur",q:"Le vidéoprojecteur de la salle est relié en Bluetooth. Ce choix est…",
- img:{src:"Images/reseau_bluetooth_paire.svg",alt:"Un téléphone et une enceinte s'échangent des ondes sous le titre « appairage : une fois pour toutes » ; en dessous : deux appareils, l'un avec l'autre, sur une dizaine de mètres — « ce n'est pas un réseau : c'est un lien »."},
- o:["impossible techniquement à réaliser","le meilleur pour un réseau de vingt postes","obligatoire pour la vidéo","adapté à une liaison entre deux appareils"],r:3,
+{c:"CHO",n:"L'enceinte de la salle",q:"Le professeur relie l'enceinte de la salle à son ordinateur en Bluetooth, à 3 m de lui. D'après ce tableau, ce choix est…",
+ img:{src:"Images/doc_quatre_liaisons.svg",alt:"Quatre liaisons sans fil, en ordres de grandeur. Wi-Fi : portée 50 m, débit 100 Mbit/s (mégabits par seconde), consommation forte. Bluetooth : portée 10 m, débit 2 Mbit/s, consommation moyenne. Zigbee : portée 10 à 100 m, débit 250 kbit/s (kilobits par seconde), consommation faible. NFC : portée 5 cm, débit 400 kbit/s, consommation faible. Le document ne dit pas quelle liaison choisir."},
+ o:["impossible techniquement à réaliser","le meilleur pour un réseau de vingt postes","obligatoire pour le son","adapté à une liaison entre deux appareils"],r:3,
  expl:"Le Bluetooth est fait pour relier deux appareils proches, sans infrastructure. Ce n'est pas un réseau : c'est une liaison entre voisins.",
  ex:"Une enceinte, un clavier, un casque : du Bluetooth. Vingt PC : non.",
  err:"Choisir une liaison parce qu'elle est disponible, pas parce qu'elle convient.",
- d:["Relier un vidéoprojecteur en Bluetooth se fait couramment : c'est une liaison entre deux appareils.","Le Bluetooth ne monte pas à vingt appareils qui échangent des fichiers.","Rien n'oblige à cela ; le câble HDMI existe.",""],
+ d:["Relier une enceinte en Bluetooth se fait couramment : relis la colonne portée, 10 m suffisent.","Le Bluetooth ne monte pas à vingt appareils qui échangent des fichiers.","Rien n'oblige à cela ; un câble audio existe.",""],
  ret:"Bluetooth : deux appareils proches, pas un réseau."},
 {c:"CHO",n:"Ce que le câble apporte",q:"Comparé au Wi-Fi, le câble Ethernet est généralement…",
- img:{src:"Images/reseau_filaire_vs_sansfil.svg",alt:"Deux colonnes comparées. À gauche, « Liaison filaire » : un ordinateur relié à la box par un trait plein — « un fil : rapide, stable, mais il faut le tirer ». À droite, « Liaison sans fil » : une tablette et la box reliées par des ondes — « des ondes : libre de bouger, mais partagé et affaibli par les murs »."},
+ img:{src:"Images/reseau_filaire_vs_sansfil.svg",alt:"Deux colonnes. À gauche, « Liaison filaire » : un ordinateur et une box reliés par un fil. À droite, « Liaison sans fil » : une tablette et une box reliées par des ondes."},
  o:["plus lent et moins stable","plus rapide et plus régulier","identique en tout point","réservé aux serveurs"],r:1,
  expl:"Le câble ne partage rien avec les voisins et ne traverse aucun mur : les temps de réponse sont plus courts et surtout plus réguliers.",
  ex:"Un test de ping : quelques millisecondes très stables en filaire, plus variables en Wi-Fi.",
@@ -738,7 +741,7 @@ const PIEGE_DE_NOTION={
   "La couche du routeur":"couches",
   "Relier vingt postes":"choisir",
   "Sortir du réseau":"choisir",
-  "Le vidéoprojecteur":"choisir",
+  "L'enceinte de la salle":"choisir",
   "Ce que le câble apporte":"choisir",
   "Quand le Wi-Fi s'impose":"choisir",
   "Un hub aujourd'hui":"choisir",

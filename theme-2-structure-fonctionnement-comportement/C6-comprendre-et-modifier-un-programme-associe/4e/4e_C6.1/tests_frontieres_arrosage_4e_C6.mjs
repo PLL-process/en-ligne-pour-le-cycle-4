@@ -37,7 +37,7 @@ await choose('jc-a','H ≤ 35 % et hors 8 h – 17 h');await go(run);ok(await re
 await choose('jc-a',start);await choose('jc-b','H ≥ 45 %');await go(run);ok(await results.filter({hasText:/45 %, 7 h/}).evaluate(el=>el.classList.contains('sac-ko')));
 await p.goto(local+'#scenEtat');const click=async n=>p.evaluate(i=>document.querySelector('.scenbtn[data-scen="'+i+'"]').click(),n);
 for(const i of [1,2,3,4]){await click(i);ok((await p.locator('#scenEtat').textContent()).includes(i+' / 4'))}
-ok((await p.locator('#scenTxt').textContent()).includes('après 17 h'));
+ok(/horaire autorisé : NON.*pompe éteinte.*Conforme/.test(await p.locator('#scenTxt').textContent()),'scénario 4 calculé : éteinte');
 ok(await p.evaluate(()=>!!window.__exp.scen));
 await p.reload();ok(await p.evaluate(()=>!!window.__exp.scen));
 ok(errors.length===0);await c.close();

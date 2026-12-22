@@ -3052,7 +3052,7 @@ body.ms details.epingle{display:none!important}
     <br>Le chemin d'une information à travers <b>Internet</b>, de réseau en réseau, jusqu'à l'autre bout du monde.
     <br>Pourquoi elle arrive même quand une route est coupée.</li>
     <li><b>🛠 Ce que tu dois savoir faire</b>
-    <br>Représenter le trajet d'une donnée&nbsp;: les paquets, les routeurs, les câbles.
+    <br>Représenter le trajet d'une donnée&nbsp;: les paquets, les routeurs, les liaisons.
     <br>Lire une <b>table de routage</b> pour trouver la route d'un paquet.</li>
     <li><b>✅ Comment réussir</b>
     <br>Le Wi-Fi n'est pas Internet&nbsp;: c'est seulement l'accès sans fil au réseau local.
@@ -3077,8 +3077,7 @@ body.ms details.epingle{display:none!important}
       <p class="rattrapage">→ pas encore sûr·e ? <a href="../../4e/4e_C4.7/Synthèses/synthese_eleve_4e_C4.7-C4.9.html#partie-4">relis la partie 4 de la synthèse 4e_C4.7 à C4.9, « Comment trouver une panne sans tout débrancher ? »</a></p>
     </li>
   </ul>
-  <p class="change"><b>Dans cette séquence&nbsp;:</b> on sort du collège. <br>Tu vas suivre le chemin réel d'une donnée depuis <b>Sainte-Luce</b> jusqu'à l'autre bout du monde — les câbles sous-marins, les relais, les opérateurs. <br>Le principe d'un réseau local, mais à l'échelle d'une île.</p>
-  <p class="filet">Un mot à garder en tête : Internet n'est pas dans les airs ; c'est très majoritairement du câble, posé au fond de la mer.</p>
+  <p class="change"><b>Dans cette séquence&nbsp;:</b> on sort du collège. <br>Tu vas suivre le chemin réel d'une donnée depuis <b>Sainte-Luce</b> jusqu'à l'autre bout du monde. <br>Tu découvriras par où elle passe et qui choisit sa route.</p>
 </section>
 
 <!-- n°298 amendée (07/11/2026) : le référentiel revient, replié, copie du bloc referentiel-eleve de la synthèse professeur -->
@@ -3091,7 +3090,6 @@ body.ms details.epingle{display:none!important}
     <tr><td><b>3e_C4.8</b></td><td>Justifier la nécessité d’un protocole de routage pour faire communiquer plusieurs réseaux (activité débranchée, table de routage donnée).</td><td>D2, D4, D5</td><td>4, 5, R</td></tr>
   </table>
   <p style="font-size:.85em;color:var(--sub);margin-top:8px">Compétence parente <b>C4</b> — BO n°9 du 29/02/2024. Cette séquence prolonge « Station d'alerte cyclonique » (3e_C4.3 → C4.6) : la chaîne d'information se poursuit au-delà du collège.</p>
-<div class="regle-or-schema" role="note" style="border:3px solid #1F3864;border-radius:12px;padding:14px 18px;margin:18px auto;max-width:940px;box-sizing:border-box;background:#EAF1FB;color:#111;font-weight:600;line-height:1.5;">📐 Règle d'or du schéma : l'INFORMATION en haut, l'ÉNERGIE en bas, la flèche d'ORDRE qui descend — le cerveau au-dessus des muscles, la commande au-dessus de la puissance. La disposition EST une leçon : elle montre qui commande, sans un mot.</div>
   <p style="font-size:.9em;color:var(--sub)"><b>Référence normative</b>&nbsp;: programme de technologie du cycle 4, BO n°9 du 29 février 2024. <br><b>Codification opérationnelle</b>&nbsp;: les codes <code>3e_C4.3</code> · <code>3e_C4.7</code> · <code>3e_C4.8</code> servent à ranger les séquences&nbsp;; ils ne viennent pas du programme officiel. <br>Les formulations ci-dessus sont celles du référentiel.</p>
 </div>
 </details>
@@ -3163,18 +3161,18 @@ body.ms details.epingle{display:none!important}
   <table class="refs" tabindex="0">
     <tr><th>Outil retenu</th><th>Pourquoi</th><th>Alternative</th></tr>
     <tr><td>Simulations HTML intégrées (paquets, routage, panne)</td><td>Aucune installation, fonctionne hors connexion, sur tout appareil — idéal aussi à la maison.</td><td>—</td></tr>
-    <tr><td>Filius (version A, au labo)</td><td>Logiciel gratuit confirmé au collège : on construit et teste un vrai petit inter-réseau avec routeurs.</td><td>Activité débranchée « jeu du routeur » (aucun poste nécessaire)</td></tr>
-    <tr><td>Cisco Packet Tracer (approfondissement)</td><td>Simulation professionnelle.</td><td>⚠ Compte à vérifier — <b>LOGICIEL À CONFIRMER : ne pas en dépendre</b>, Filius suffit.</td></tr>
+    <tr><td>Filius (version 🅰, au labo)</td><td>Logiciel gratuit, solution de rechange : on construit et teste un vrai petit inter-réseau avec routeurs.</td><td>Activité débranchée « jeu du routeur » (aucun poste nécessaire)</td></tr>
+    <tr><td>Cisco Packet Tracer (version 🅱)</td><td>Le logiciel de réseau déjà employé en 5e et en 4e : le fichier du réseau du collège est fourni (activité 1).</td><td>Filius, si Packet Tracer n'est pas disponible</td></tr>
   </table>
 </section>
 
 <section class="card">
   <h2>🔀 Trois façons de vivre la séquence</h2>
   <div class="versions">
-    <div class="version va"><h4 aria-level="3">🅰 Matériel réel / logiciel</h4>
+    <div class="version va"><h4 aria-level="3">🅰 Filius (au labo)</h4>
       <p><b>Filius</b> installé au labo : construire le réseau du collège (3 PC + switch + routeur), puis relier deux réseaux et observer le trajet des paquets (mode simulation, commande <i>ping</i>).</p></div>
-    <div class="version vb"><h4 aria-level="3">🅱 Simulation en ligne</h4>
-      <p>Packet Tracer si les comptes sont disponibles (<b>À CONFIRMER</b>) — sinon rester sur Filius ou la version 🅲.</p></div>
+    <div class="version vb"><h4 aria-level="3">🅱 Simulation dans Packet Tracer</h4>
+      <p><b>Packet Tracer</b> : ouvrir le fichier du réseau du collège, régler deux adresses, vérifier un <i>ping</i> (activité 1 bis, question 6). <br>S'il n'est pas disponible : Filius, ou la version 🅲.</p></div>
     <div class="version vc"><h4 aria-level="3">🅲 Sans matériel</h4>
       <p>Tout est dans cette page : simulateur de découpage en paquets (activité 3), jeu du routeur (activité 4) et simulateur de panne (activité 5). <br>Une version imprimable du jeu du routeur permet même de jouer <b>débranché</b>, par équipes.</p></div>
   </div>
@@ -3182,8 +3180,8 @@ body.ms details.epingle{display:none!important}
 </details>
 
 <div class="progress-wrap">
-  <span class="progress-label">Ma progression dans la séquence : <b id="progTxt">0 / 6 activités validées</b></span>
-  <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progBar" aria-label="Progression"><div id="progFill"></div></div>
+  <span class="progress-label">Ma progression dans la séquence : <b id="progTxt">0 / 7 activités validées</b></span>
+  <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progBar" aria-label="Progression"><div id="progFill"></div></div>
 </div>
 
 <div class="seance-tabs" id="seances" role="tablist" aria-label="Séances de la séquence">
@@ -3316,12 +3314,12 @@ body.ms details.epingle{display:none!important}
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> identifier les équipements d'un réseau local et leur rôle, et situer la porte de sortie vers Internet.</div>
       <div><b>Compétence :</b> 3e_C4.7.</div>
-      <div><b>Production attendue :</b> 6 rôles attribués + 2 vrai/faux justifiés.</div>
+      <div><b>Production attendue :</b> 4 questions sur les équipements + 2 vrai/faux.</div>
       <div><b>Ressources :</b> capture Packet Tracer du réseau ci-dessous, et son fichier .pkt.</div>
     </div></details>
     <figure class="capture-pt-figure">
       <img class="capture-pt" src="Images/reseau_college_internet_packet_tracer.png" width="1440" height="803" alt="Le réseau du collège relié à Internet, construit dans Packet Tracer et posé sur le plan des lieux. À gauche, COLLÈGE DE SAINTE-LUCE : PC-Techno, PC-CDI et Station-Alerte (sur le toit) sont reliés chacun par un câble à Switch-College ; Switch-College est relié à Routeur-College. Au centre, INTERNET · UN RÉSEAU DE RÉSEAUX : Routeur-College est relié au routeur R1 ; R1, R2 et R3 sont reliés entre eux en triangle. À droite, LA MAIRIE · UNE MAISON : R2 est relié au PC de la Mairie, R3 au portable de la Maison. Toutes les liaisons sont vertes.">
-      <figcaption>Le réseau du collège et son chemin vers Internet, montés dans Packet Tracer 8.2 (liaisons toutes vertes).</figcaption>
+      <figcaption>Le réseau du collège et son chemin vers Internet, montés dans Packet Tracer 8.2 (liaisons toutes vertes). <br>Tous les traits sont des câbles. Trait plein : câble droit. Trait en tirets : câble croisé, entre deux routeurs ou entre un routeur et un ordinateur. Ce n'est pas du Wi-Fi.</figcaption>
       <p class="agrandir"><a href="Images/reseau_college_internet_packet_tracer.png" target="_blank" rel="noopener">🔍 Ouvrir le plan en grand</a> · <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📥 Le fichier Packet Tracer (.pkt), si ta salle a le logiciel</a></p>
       <p class="capture-pt-credit">Capture : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc. · plan des lieux : illustration générée avec Canva</p>
     </figure>
@@ -3338,8 +3336,8 @@ body.ms details.epingle{display:none!important}
   <legend>Quel équipement relie les appareils DU réseau local entre eux ?</legend>
   <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__2" value="le commutateur (switch)"><label for="b1_2__2">le commutateur (switch)</label></div>
   <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__1" value="le terminal" data-pourquoi="Un terminal utilise le réseau : il est au bout d'un câble, il ne relie pas les autres."><label for="b1_2__1">le terminal</label></div>
-  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__4" value="la box de la maison" data-pourquoi="La box est chez toi, pas au collège : regarde, sur la capture, le milieu du réseau local."><label for="b1_2__4">la box de la maison</label></div>
-  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__3" value="le routeur" data-pourquoi="Sur la capture, suis les traits : quel équipement est relié à tous les appareils du réseau local ?"><label for="b1_2__3">le routeur</label></div>
+  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__4" value="la box de la maison" data-pourquoi="La box est chez toi, pas au collège : regarde, sur le schéma, le milieu du réseau local."><label for="b1_2__4">la box de la maison</label></div>
+  <div class="qcm-option"><input type="radio" name="b1_2" id="b1_2__3" value="le routeur" data-pourquoi="Sur le schéma, suis les traits : quel équipement est relié à tous les appareils du réseau local ?"><label for="b1_2__3">le routeur</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b1_3" data-melange="1">
   <legend>Quel équipement est la « porte de sortie » qui relie le réseau du collège AUX AUTRES réseaux ?</legend>
@@ -3349,7 +3347,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b1_3" id="b1_3__2" value="le commutateur (switch)" data-pourquoi="Le commutateur ne connaît que son réseau local : cherche l'équipement relié à R1, le premier routeur d'Internet."><label for="b1_3__2">le commutateur (switch)</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b1_4" data-melange="1">
-  <legend>Pour être joignable sur le réseau, que possède chaque équipement ?</legend>
+  <legend>Pour qu'on puisse la joindre sur le réseau, que doit avoir une machine ?</legend>
   <div class="qcm-option"><input type="radio" name="b1_4" id="b1_4__3" value="un nom d&#x27;utilisateur" data-pourquoi="Un nom d'utilisateur identifie une personne, pas une machine sur le réseau."><label for="b1_4__3">un nom d'utilisateur</label></div>
   <div class="qcm-option"><input type="radio" name="b1_4" id="b1_4__4" value="une prise HDMI" data-pourquoi="Une prise HDMI envoie une image vers un écran : elle ne sert pas à joindre un appareil."><label for="b1_4__4">une prise HDMI</label></div>
   <div class="qcm-option"><input type="radio" name="b1_4" id="b1_4__1" value="une adresse IP unique"><label for="b1_4__1">une adresse IP unique</label></div>
@@ -3375,7 +3373,7 @@ body.ms details.epingle{display:none!important}
       1. Les ordinateurs et la station sont des <b>terminaux</b>. <br>
       2. L'équipement qui relie les appareils du réseau local : le <b>commutateur (switch)</b>. <br>
       3. La « porte de sortie » vers les autres réseaux : le <b>routeur</b>. <br>
-      4. Chaque équipement possède une <b>adresse IP unique</b>. <br>
+      4. Une machine à joindre a une <b>adresse IP unique</b> dans son réseau. <br>
       5. « Internet appartient à une seule entreprise » : <b>faux</b>. <br>
       6. « Sans routeur, le message ne sort pas du collège » : <b>vrai</b>.</p>
       <p><b>Raisonnement :</b> à l'intérieur d'un réseau local, le commutateur relie les terminaux entre eux. Pour sortir, tout passe par le routeur — c'est la seule frontière. Internet n'appartient à personne : c'est l'interconnexion de milliers de réseaux (collèges, opérateurs, entreprises…) qui acceptent des règles communes.</p>
@@ -3383,7 +3381,7 @@ body.ms details.epingle{display:none!important}
       <p><b>Limite :</b> certains équipements combinent plusieurs fonctions (box, point d'accès Wi-Fi) — on les classe selon la fonction étudiée.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre commutateur et routeur (le commutateur ne connaît QUE son réseau local) ; croire qu'« Internet » est une entreprise ou « le Wi-Fi » (le Wi-Fi n'est qu'un moyen d'accès sans fil au réseau local).</div>
-    <div class="retenir"><b>📌 À retenir :</b> réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (relie aux autres réseaux). Chaque équipement a une <b>adresse IP</b>. <b>Internet = le réseau des réseaux</b>, sans propriétaire unique.</div>
+    <div class="retenir"><b>📌 À retenir :</b> réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (relie aux autres réseaux). Chaque machine à joindre a une <b>adresse IP</b>. <b>Internet = le réseau des réseaux</b>, sans propriétaire unique.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 6 réponses justes sur 6.</div>
   </div>
 
@@ -3392,7 +3390,7 @@ body.ms details.epingle{display:none!important}
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> décrire la structure d'une adresse IP (partie réseau, partie machine), choisir une adresse, dire le rôle de la passerelle ; prédire puis vérifier un ping.</div>
       <div><b>Compétence :</b> 3e_C4.7.</div>
-      <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Packet Tracer ou Filius (version 🅰).</div>
+      <div><b>Production attendue :</b> 6 réponses, dont une prédiction vérifiée dans Filius (version 🅰) ou dans Packet Tracer (version 🅱).</div>
       <div><b>Ressources :</b> le plan d'adressage ci-dessous, la capture de l'activité 1 ; le fichier Packet Tracer (facultatif).</div>
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c8fb53b46be" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> lis l'encadré et le plan d'adressage, puis réponds. <br>Questions 1 à 5 : sans logiciel. <br>Question 6 : prédis d'abord, puis vérifie dans Packet Tracer ou Filius si ta salle l'a.</div>
@@ -3444,19 +3442,19 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b7_5" id="b7_5__4" value="192.168.20.256" data-pourquoi="Chaque nombre d&#x27;une adresse va de 0 à 255 : 256 n&#x27;existe pas."><label for="b7_5__4">192.168.20.256</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="b7_6" data-melange="1">
-  <legend>6. 🅰 Prédis, puis vérifie dans Filius (ou Packet Tracer si disponible). Depuis PC-Techno, quel résultat donnes-tu pour le test vers 192.168.20.40 ?</legend>
+  <legend>6. Prédis, puis vérifie dans Filius (🅰) ou dans Packet Tracer (🅱). Depuis PC-Techno, quel résultat donnes-tu pour le test vers 192.168.20.40 ?</legend>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__1" value="Reply from 192.168.20.40 : le commutateur suffit, sans routeur"><label for="b7_6__1">Reply from 192.168.20.40 : le commutateur suffit, sans routeur</label></div>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__2" value="Request timed out : sans routeur configuré, rien ne passe" data-pourquoi="PC-Techno et la station sont dans la même rue : le routeur ne sert qu&#x27;à sortir du collège."><label for="b7_6__2">Request timed out : sans routeur configuré, rien ne passe</label></div>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__3" value="Reply from 192.168.20.1 : le routeur répond à leur place" data-pourquoi="Le routeur ne répond pas pour les autres : la réponse vient de l&#x27;appareil appelé."><label for="b7_6__3">Reply from 192.168.20.1 : le routeur répond à leur place</label></div>
   <div class="qcm-option"><input type="radio" name="b7_6" id="b7_6__4" value="Request timed out : une adresse fixe ne répond jamais" data-pourquoi="Une adresse fixe se joint comme les autres : on la fixe justement pour la retrouver."><label for="b7_6__4">Request timed out : une adresse fixe ne répond jamais</label></div>
 </fieldset>
-      <details class="pt-pas-a-pas"><summary>🖥 Version 🅰 — la question 6 dans Packet Tracer, pas à pas</summary>
+      <details class="pt-pas-a-pas"><summary>🖥 Version 🅱 — la question 6 dans Packet Tracer, pas à pas</summary>
         <ol>
           <li>Ouvre <a href="3e_internet_sainte_luce_TECHNO-C4.pkt" download>📦 le fichier du réseau</a> dans Packet Tracer.</li>
-          <li>Clique sur <b>PC-Techno</b>, onglet <b>Desktop</b>, puis <b>IP Configuration</b>. <br>Choisis <b>Static</b> et règle : IPv4 Address 192.168.20.12 · Subnet Mask 255.255.255.0 · Default Gateway 192.168.20.1. <br>Si ces valeurs y sont déjà, vérifie-les seulement.</li>
+          <li>Clique sur <b>PC-Techno</b>, onglet <b>Desktop</b>, puis <b>IP Configuration</b>. <br>Choisis <b>Static</b> et règle : IPv4 Address 192.168.20.12 · Subnet Mask 255.255.255.0 · Default Gateway 192.168.20.1. <br>Le fichier ne contient pas encore d'adresses : c'est toi qui les règles.</li>
           <li>Fais de même sur <b>Station-Alerte</b>, avec 192.168.20.40.</li>
           <li>Sur PC-Techno, ouvre <b>Command Prompt</b>, tape <code>ping 192.168.20.40</code>, puis Entrée. <br>La première ligne peut dire « Request timed out » le temps que les appareils se présentent : regarde les suivantes.</li>
-          <li>Compare avec ta prédiction, puis coche ce que tu as vu.</li>
+          <li>Compare avec ta prédiction, puis coche ce que tu as vu. <br>Le <i>ping</i> vers la Mairie, lui, ne marchera pas : les routeurs ne sont pas encore réglés.</li>
         </ol>
         <p>Sans Packet Tracer : le même essai se fait dans <b>Filius</b> (2 PC reliés à un switch, mêmes adresses, commande <code>ping</code>). <br>Sans aucun logiciel : raisonne avec le plan d'adressage.</p>
       </details>
@@ -3479,14 +3477,13 @@ body.ms details.epingle{display:none!important}
   </div>
 
   <div class="activite" id="act2">
-    <header><span class="num">Activité 2</span><h3>Le grand voyage : Sainte-Luce → Paris</h3><span class="duree">⏱ 30 min</span></header>
+    <header><span class="num">Activité 2</span><h3>Le grand voyage : Sainte-Luce → Paris</h3><span class="duree">⏱ 20 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> représenter le trajet réel d'une information à travers Internet, du réseau local au destinataire.</div>
       <div><b>Compétence :</b> 3e_C4.7.</div>
       <div><b>Production attendue :</b> les 6 étapes ordonnées + schéma du trajet recopié sur une feuille de brouillon + 1 idée reçue corrigée.</div>
-      <div><b>Ressources :</b> carte du trajet ci-dessous.</div>
+      <div><b>Ressources :</b> ta réflexion et les aides.</div>
     </div></details>
-    <object class="figure" data="Images/trajet_message_martinique_monde.svg" type="image/svg+xml" aria-label="Carte stylisée : trajet du message depuis Sainte-Luce en Martinique, via le réseau de l'opérateur, un câble sous-marin transatlantique, un centre d'échange en Europe, jusqu'au téléphone du destinataire à Paris">Trajet d'un message de la Martinique vers Paris (SVG)</object>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cb2b597f667" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> l'alerte part de la station pour prévenir la tante de Maëlle à Paris. Remets les 6 étapes du voyage dans l'ordre (place un numéro de 1 à 6 devant chacune), puis réponds.</div>
     <div class="exo">
 <fieldset class="qcm-groupe qcm-rangee" id="b2_e1" data-indice="Avant de plonger sous l'océan, le message doit avoir quitté le collège, puis traversé l'île.">
@@ -3545,7 +3542,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <div class="assoc" style="margin-top:10px"><fieldset class="qcm-groupe" id="b2_q1" data-melange="1">
   <legend>Par où passe l'essentiel (~99 %) du trafic Internet intercontinental ?</legend>
-  <div class="qcm-option"><input type="radio" name="b2_q1" id="b2_q1__4" value="par ondes radio directes" data-pourquoi="Une onde radio ne traverse pas un océan en ligne directe : relis le schéma du trajet."><label for="b2_q1__4">par ondes radio directes</label></div>
+  <div class="qcm-option"><input type="radio" name="b2_q1" id="b2_q1__4" value="par ondes radio directes" data-pourquoi="Une onde radio ne traverse pas un océan en ligne directe : pense à la distance entre deux continents."><label for="b2_q1__4">par ondes radio directes</label></div>
   <div class="qcm-option"><input type="radio" name="b2_q1" id="b2_q1__3" value="par les antennes 4G" data-pourquoi="Une antenne 4G porte à quelques kilomètres : elle relie ton téléphone au réseau, pas deux continents."><label for="b2_q1__3">par les antennes 4G</label></div>
   <div class="qcm-option"><input type="radio" name="b2_q1" id="b2_q1__2" value="par les câbles sous-marins"><label for="b2_q1__2">par les câbles sous-marins</label></div>
   <div class="qcm-option"><input type="radio" name="b2_q1" id="b2_q1__1" value="par les satellites" data-pourquoi="Le satellite existe, mais il est plus lent et plus cher : il sert surtout de secours."><label for="b2_q1__1">par les satellites</label></div>
@@ -3558,7 +3555,7 @@ body.ms details.epingle{display:none!important}
   <ul>
     <li>Le message part de ____ et rejoint d&#x27;abord ____.</li>
     <li>Il passe ensuite par ____, puis franchit l&#x27;Atlantique par ____.</li>
-    <li>Il arrive enfin à ____ après être passé par le centre d&#x27;échange n°____.</li>
+    <li>Il arrive en Europe au ____, puis passe par la ____ avant d&#x27;atteindre ____.</li>
   </ul>
 </details>
       <p class="note-relue" style="font-size:.9em;color:var(--sub)">✍ Ta réponse écrite sera relue par ton professeur&nbsp;: «&nbsp;Vérifier&nbsp;» regarde si l'essentiel y est, pas si tout est juste.</p>
@@ -3566,12 +3563,12 @@ body.ms details.epingle{display:none!important}
       <div class="feedback" id="fb2" role="status"></div>
     </div>
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Le message part TOUJOURS du réseau local (routeur du collège = étape 1), et finit TOUJOURS chez le destinataire. Entre les deux : d'abord l'île, puis l'océan, puis l'Europe.</p></details>
-    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre logique : collège (1) → opérateur antillais (2) → câble sous-marin (3) → point d'atterrissage/centre d'échange (4) → routeurs français (5) → téléphone (6). <br>Les numéros du SVG t'aident à vérifier.</p></details>
+    <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre logique : collège (1) → opérateur antillais (2) → câble sous-marin (3) → point d'atterrissage/centre d'échange (4) → routeurs français (5) → téléphone (6).</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>Le schéma fléché attendu sur une feuille de brouillon</b>&nbsp;:</p>
       <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:460px;text-align:center">
           <img class="figure" src="Images/trajet_alerte_schema_fleche_corrige.svg" alt="Schéma fléché du trajet de l'alerte, de haut en bas : la station d'alerte de Sainte-Luce, le routeur du réseau local, le réseau de l'opérateur antillais, le câble sous-marin au fond de l'Atlantique, le centre d'échange Internet en Europe, la box de la tante à Paris, son téléphone." loading="lazy" style="max-width:100%;height:auto">
-          <figcaption style="font-size:.9em">Sept étapes, une flèche entre chacune&nbsp;: c'est ce schéma que ta légende décrit.</figcaption>
+          <figcaption style="font-size:.9em">Sept étapes, une flèche entre chacune&nbsp;: c'est ce schéma que ta légende décrit. <br>Ce schéma est simplifié : en vrai, le message peut passer par plusieurs câbles, par exemple par l'Amérique.</figcaption>
           <p class="agrandir" style="margin:.2rem 0 0;font-size:.9em"><a href="Images/trajet_alerte_schema_fleche_corrige.svg" target="_blank" rel="noopener">🔍 Ouvrir le schéma en grand</a></p>
         </figure>
       <p><b>Ordre :</b> <br>
@@ -3582,8 +3579,9 @@ body.ms details.epingle{display:none!important}
       5. les routeurs français jusqu'à la box ; <br>
       6. la notification. <br>
       Trafic intercontinental : <b>par les câbles sous-marins</b>.</p>
+    <object class="figure" data="Images/trajet_message_martinique_monde.svg" type="image/svg+xml" aria-label="Carte stylisée : trajet du message depuis Sainte-Luce en Martinique, via le réseau de l'opérateur, un câble sous-marin transatlantique, un centre d'échange en Europe, jusqu'au téléphone du destinataire à Paris">Trajet d'un message de la Martinique vers Paris (SVG)</object>
       <p><b>Raisonnement :</b> l'information traverse une succession de réseaux — local, opérateur, dorsales intercontinentales, opérateur du destinataire — reliés par des routeurs. Pour une île comme la Martinique, les câbles sous-marins sont vitaux : sans eux, presque plus d'Internet.</p>
-      <p><b>Exemple concret :</b> la Martinique est notamment reliée par des câbles sous-marins vers les îles voisines, l'Amérique et l'Europe ; leur maintenance est assurée par des navires câbliers spécialisés.</p>
+      <p><b>Exemple concret :</b> la Martinique est reliée par des câbles sous-marins aux îles voisines et au continent américain. De là, d'autres câbles rejoignent l'Europe. Leur maintenance est assurée par des navires câbliers spécialisés.</p>
       <p><b>Contre-exemple (idée reçue) :</b> le satellite existe, mais il est minoritaire : plus lent (latence) et plus cher. Il sert surtout de secours ou pour les zones sans câble.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> penser que tout passe par satellite ; oublier que le message change PLUSIEURS fois de réseau ; inverser point d'atterrissage (4) et routeurs nationaux (5).</div>
@@ -3693,7 +3691,7 @@ body.ms details.epingle{display:none!important}
     </div>
   </div>
   <p class="asc-retour" data-asc="retour" aria-live="polite" hidden></p>
-  <div class="asc-tache" data-asc="tache" hidden><b>✍ À toi</b>&nbsp;: <br>1. Dans un jeu en ligne ou une application d'appel vidéo, cherche un nombre suivi de «&nbsp;ms&nbsp;» (millisecondes). <br>2. Compare-le à 69. <br>Il est plus grand&nbsp;? C'est normal&nbsp;: relis l'étape 5. <br>En classe, le «&nbsp;Défi mesure&nbsp;» du Bonus fait la même mesure avec le professeur.</div>
+  <div class="asc-tache" data-asc="tache" hidden><b>✍ À toi</b>&nbsp;: <br>1. Dans un jeu en ligne ou une application d'appel vidéo, cherche un nombre suivi de «&nbsp;ms&nbsp;» (millisecondes). <br>2. Compare-le à 69. <br>Il est plus grand&nbsp;? C'est normal&nbsp;: relis l'étape 5. <br>L'activité «&nbsp;À toi de mesurer&nbsp;», juste en dessous, fait une vraie mesure.</div>
   <div class="asc-nav pas" data-lpp="controles">
     <button type="button" class="asc-b sec" data-lpp="prec">◀ Précédent</button>
     <span class="asc-compte" data-lpp="compte">Étape 1 / 9</span>
@@ -3856,10 +3854,34 @@ body.ms details.epingle{display:none!important}
 
 <!-- ══════════════════ SÉANCE 2 ══════════════════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Le réseau du collège est relié à Internet.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quel équipement relie la salle aux autres réseaux&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="le commutateur"><label for="rp2_1__1">le commutateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="l'imprimante"><label for="rp2_1__2">l'imprimante</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le câble Ethernet"><label for="rp2_1__3">le câble Ethernet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le routeur"><label for="rp2_1__4">le routeur</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Un message part du collège de Sainte-Luce vers un ordinateur à Paris.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Par où passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="directement, par un seul câble"><label for="rp2_2__1">directement, par un seul câble</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="par une succession de réseaux reliés par des routeurs"><label for="rp2_2__2">par une succession de réseaux reliés par des routeurs</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="par le serveur qui possède Internet"><label for="rp2_2__3">par le serveur qui possède Internet</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="par satellite, seulement"><label for="rp2_2__4">par satellite, seulement</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <section class="card" id="rp-act2">
   <h2>📦 Séance 2 — Paquets et routage</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment un long message voyage-t-il sans embouteiller le réseau, et qui choisit sa route ?</p>
-  <object class="figure" data="Images/decoupage_en_paquets.svg" type="image/svg+xml" aria-label="Schéma : le message d'alerte est découpé en trois paquets numérotés portant les adresses IP source et destination ; ils suivent des chemins différents, arrivent dans le désordre et sont réassemblés grâce à leurs numéros">Découpage du message en paquets et réassemblage (SVG)</object>
+    <img class="figure" src="Images/doc_paquets_arrivee.svg" alt="Trois paquets d'un même message arrivent dans cet ordre : le paquet n°3 sur 3, qui porte « SAINTE-LUCE » ; le paquet n°1 sur 3, qui porte « ALERTE » ; le paquet n°2 sur 3, qui porte « ROUGE ». Chaque en-tête porte aussi l'adresse IP de l'expéditeur et celle du destinataire. Le document ne dit pas le message reconstitué." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
 
   <div class="activite" id="act3">
     <header><span class="num">Activité 3</span><h3>Découpe, expédie, réassemble !</h3><span class="duree">⏱ 30 min</span></header>
@@ -3898,7 +3920,7 @@ body.ms details.epingle{display:none!important}
   <div class="qcm-option"><input type="radio" name="b3_q3" id="b3_q3__2" value="parce que les câbles sont trop courts" data-pourquoi="La longueur des câbles n'y change rien : un paquet les parcourt en entier, comme un long message."><label for="b3_q3__2">parce que les câbles sont trop courts</label></div>
   <div class="qcm-option"><input type="radio" name="b3_q3" id="b3_q3__3" value="pour rendre le message secret" data-pourquoi="Découper ne cache rien : chaque paquet reste lisible, avec ses adresses en clair sur l'en-tête."><label for="b3_q3__3">pour rendre le message secret</label></div>
   <div class="qcm-option"><input type="radio" name="b3_q3" id="b3_q3__4" value="pour le rendre plus joli" data-pourquoi="Personne ne voit les paquets : ta tablette les réassemble sans que tu t'en aperçoives."><label for="b3_q3__4">pour le rendre plus joli</label></div>
-  <div class="qcm-option"><input type="radio" name="b3_q3" id="b3_q3__1" value="les paquets se faufilent par plusieurs routes et partagent le réseau équitablement"><label for="b3_q3__1">les paquets se faufilent par plusieurs routes et partagent le réseau équitablement</label></div>
+  <div class="qcm-option"><input type="radio" name="b3_q3" id="b3_q3__1" value="les paquets se faufilent par plusieurs routes"><label for="b3_q3__1">les paquets se faufilent par plusieurs routes</label></div>
 </fieldset>
       <button class="btn small" data-check="3" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb3" role="status"></div>
@@ -3906,6 +3928,7 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Regarde l'en-tête de chaque paquet dans le simulateur : numéro, <abbr class="sigle" title="Internet Protocol, l&#x27;adresse d&#x27;une machine sur le réseau" tabindex="0">IP</abbr> source, IP destination — comme une enveloppe postale numérotée.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Les numéros servent au réassemblage ET à détecter une perte : s'il manque le n°2 sur 3, on ne redemande que lui — c'est bien plus efficace que tout renvoyer. <br>Et de petits paquets peuvent emprunter des routes différentes en parallèle : personne ne bloque le réseau.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+      <object class="figure" data="Images/decoupage_en_paquets.svg" type="image/svg+xml" aria-label="Schéma : le message d'alerte est découpé en trois paquets numérotés portant les adresses IP source et destination ; ils suivent des chemins différents, arrivent dans le désordre et sont réassemblés grâce à leurs numéros">Découpage du message en paquets et réassemblage (SVG)</object>
       <p><b>a)</b> Ton message a été découpé (ici en 3 paquets), mélangé pendant le transport, puis reconstitué grâce aux numéros d'ordre — exactement comme sur le schéma.</p>
       <p><b>b)</b> numéro → remise en ordre · paquet perdu → on redemande <b>seulement</b> le n°2 · découpage → chemins parfois différents et liens partagés entre plusieurs échanges.</p>
       <p><b>Exemple concret :</b> pendant une vidéo en streaming, des milliers de paquets arrivent chaque seconde, parfois dans le désordre, et ta tablette reconstruit tout sans que tu t'en aperçoives.</p>
@@ -3924,9 +3947,9 @@ body.ms details.epingle{display:none!important}
   <p class="roles-intro">Deux rôles seulement, et <strong>on échange à la moitié du
   temps</strong>. Un rôle est un tour, pas une étiquette.</p>
   <ul>
-    <li><b>Le pilote</b> tient l'outil — le clavier, le capteur, le tableur. Il exécute&nbsp;;
+    <li><b>Le pilote</b> tient l'outil&nbsp;: le clavier et la souris, ou le matériel. Il exécute&nbsp;;
       il ne décide pas seul.</li>
-    <li><b>Le vérificateur</b> relit chaque nombre et chaque unité avant qu'on les écrive.
+    <li><b>Le vérificateur</b> relit tout avant qu'on le garde&nbsp;: les nombres, les unités, les symboles, les étiquettes.
       <em>Il a le droit d'arrêter le groupe.</em></li>
   </ul>
   <details>
@@ -3955,7 +3978,7 @@ body.ms details.epingle{display:none!important}
       <div><b>Production attendue :</b> 4 paquets correctement aiguillés + 1 justification rédigée.</div>
       <div><b>Ressources :</b> schéma de la table de routage ci-dessous. Version débranchée : mêmes règles, par équipes, avec des enveloppes papier.</div>
     </div></details>
-    <object class="figure" data="Images/table_routage_jeu.svg" type="image/svg+xml" aria-label="Le routeur R2 reçoit un paquet pour 203.0.113.25 ; sa table de routage indique de passer par R4 ; en cas de panne de R4 la table se met à jour et le trafic passe par R3">La table de routage du routeur R2 (SVG)</object>
+    <img class="figure" src="Images/doc_table_routage_r2.svg" alt="La table de routage du routeur R2, en trois règles : réseau 198.51.100.x : envoyer vers R1 ; réseau 203.0.113.x : envoyer vers R4 ; tout le reste : envoyer vers R3. Le document n'aiguille aucun paquet." loading="lazy" style="display:block;max-width:min(100%,520px);height:auto;margin:.4rem auto .8rem">
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c55603b3719" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> tu ES le routeur R2. Ta table : réseau <code>198.51.100.x</code> → R1 · réseau <code>203.0.113.x</code> → R4 · tout le reste → R3. Aiguille chaque paquet, puis justifie.</div>
     <div class="exo">
 <fieldset class="qcm-groupe qcm-rangee" id="b4_p1" data-indice="Compare le début de l'adresse, 203.0.113, avec les réseaux de la table de R2.">
@@ -4000,53 +4023,54 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Compare le DÉBUT de l'adresse de destination avec les réseaux de la table : <code>203.0.113.7</code> commence par <code>203.0.113</code>…</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Paquet D : la route normale (R4) est morte. <br>La règle « tout le reste → R3 » sert de secours, le temps que les tables se mettent à jour. <br>Pour la justification : pense à deux personnes qui ne parlent pas la même langue et doivent se transmettre un colis avec des consignes précises…</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+    <object class="figure" data="Images/table_routage_jeu.svg" type="image/svg+xml" aria-label="Le routeur R2 reçoit un paquet pour 203.0.113.25 ; sa table de routage indique de passer par R4 ; en cas de panne de R4 la table se met à jour et le trafic passe par R3">La table de routage du routeur R2 (SVG)</object>
       <p><b>Aiguillage :</b> <br>
       A : vers R4. <br>
       B : vers R1. <br>
       C : vers R3 — aucune règle précise ne correspond, c'est la règle par défaut. <br>
       D : vers R3 — la liaison R4 est coupée, route de secours ; les tables se mettent à jour.</p>
       <p><b>Justification attendue :</b> IP donne un format aux paquets et aux adresses. Deux voisins qui échangent des annonces de routes utilisent des règles compatibles pour actualiser leurs tables. Tous les routeurs du monde n’utilisent pas un même protocole de routage.</p>
-      <p><b>Exemple :</b> c'est comme le code de la route : peu importe la marque de la voiture ou le pays du conducteur, tout le monde comprend « priorité à droite » — sinon, carambolage.</p>
+      <p><b>Exemple :</b> c'est comme le panneau « STOP » : sa forme est la même presque partout. Peu importe la marque de la voiture, chaque conducteur sait quoi faire.</p>
     </details>
     <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> envoyer C vers R4 « parce qu'il reste de la place » (la règle par défaut existe pour ça) ; oublier que D doit être re-routé ; justifier seulement par « c'est plus pratique » sans expliquer l'interopérabilité.</div>
     <div class="retenir"><b>📌 À retenir :</b> la table de routage indique la sortie à prendre. Elle peut être configurée ou mise à jour par un protocole de routage. IP permet de lire la destination dans le paquet ; il ne remplace pas la table.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 aiguillages justes et une justification qui mentionne les règles communes ET la mise à jour des routes.</div>
     <details class="prof"><summary>🅰 Version Filius (au labo, avec le professeur)</summary>
-      <p><b>Protocole :</b><br>1. construire deux réseaux locaux (2 PC + switch chacun) ;<br>2. les relier par deux routeurs ;<br>3. configurer les adresses IP (ex. 192.168.1.x et 192.168.2.x) ;<br>4. passer en mode simulation ;<br>5. envoyer un <i>ping</i> d'un réseau à l'autre et observer le trajet des paquets ;<br>6. couper une liaison et observer l'échec puis le re-routage après reconfiguration.</p>
+      <p><b>Protocole :</b><br>1. construire deux réseaux locaux (2 PC + switch chacun) ;<br>2. les relier par deux routeurs ;<br>3. configurer les adresses : 192.168.1.x et 192.168.2.x pour les PC, 10.0.0.1 et 10.0.0.2 entre les deux routeurs ; donner à chaque PC l'adresse de son routeur comme passerelle, et à chaque routeur la route vers l'autre réseau ;<br>4. passer en mode simulation ;<br>5. envoyer un <i>ping</i> d'un réseau à l'autre et observer le trajet des paquets ;<br>6. couper la liaison entre les deux routeurs : le ping échoue, car il n'y a pas d'autre chemin. Pour voir un détour, il faut un troisième routeur (défi Filius du Bonus).</p>
       <p><b>Dépannage :</b> ping en échec → vérifier les passerelles des PC ; paquets bloqués au routeur → table de routage incomplète.</p>
       <p><b>Version débranchée :</b> 3 équipes = 3 routeurs, enveloppes numérotées avec adresses ; chaque équipe n'a que SA table. <br>Chronométrer la livraison, puis « couper » une équipe et refaire la partie.</p>
     </details>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS2">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Le réseau du collège est relié à Internet.</p>
-  <fieldset class="qcm-groupe" id="rp2_1">
-  <legend>Quel équipement relie la salle aux autres réseaux&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="le commutateur"><label for="rp2_1__1">le commutateur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="l'imprimante"><label for="rp2_1__2">l'imprimante</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="le câble Ethernet"><label for="rp2_1__3">le câble Ethernet</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="le routeur"><label for="rp2_1__4">le routeur</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Un message part du collège de Sainte-Luce vers un ordinateur à Paris.</p>
-  <fieldset class="qcm-groupe" id="rp2_2">
-  <legend>Par où passe-t-il&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="directement, par un seul câble"><label for="rp2_2__1">directement, par un seul câble</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="par une succession de réseaux reliés par des routeurs"><label for="rp2_2__2">par une succession de réseaux reliés par des routeurs</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="par le serveur qui possède Internet"><label for="rp2_2__3">par le serveur qui possède Internet</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="par satellite, seulement"><label for="rp2_2__4">par satellite, seulement</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
-</section>
-
 <p class="page-suivante"><button class="btn vers-seance" data-vers="s3" type="button">Séance 3 — Quand la route casse + défi ›</button></p>
 </div>
 
 <!-- ══════════════════ SÉANCE 3 ══════════════════ -->
 <div class="seance-panel" id="s3" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS3">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> Un message est découpé en 5 paquets. Le paquet n°3 se perd en route.</p>
+  <fieldset class="qcm-groupe" id="rp3_1">
+  <legend>Que se passe-t-il&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="tout le message est renvoyé"><label for="rp3_1__1">tout le message est renvoyé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="seul le paquet n°3 est redemandé"><label for="rp3_1__2">seul le paquet n°3 est redemandé</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="le message arrive sans le paquet n°3"><label for="rp3_1__3">le message arrive sans le paquet n°3</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="le routeur répare le paquet"><label for="rp3_1__4">le routeur répare le paquet</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Dans la salle informatique, plusieurs ordinateurs sont reliés entre eux.</p>
+  <fieldset class="qcm-groupe" id="rp3_2">
+  <legend>Quel équipement les relie à l'intérieur du réseau local&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le routeur"><label for="rp3_2__1">le routeur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le modem de l'opérateur"><label for="rp3_2__2">le modem de l'opérateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le commutateur"><label for="rp3_2__3">le commutateur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le câble sous-marin"><label for="rp3_2__4">le câble sous-marin</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>🌀 Séance 3 — Quand la route casse… et défi final</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : pourquoi Internet continue-t-il de fonctionner même quand un cyclone coupe un câble ?</p>
@@ -4108,7 +4132,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <fieldset class="qcm-groupe" id="b5_q2" data-melange="1">
   <legend>Quand TOUTES les routes vers R5 sont coupées, que constate-t-on ?</legend>
-  <div class="qcm-option"><input type="radio" name="b5_q2" id="b5_q2__1" value="l&#x27;alerte ne peut plus être livrée : aucun protocole ne remplace un réseau physiquement isolé"><label for="b5_q2__1">l'alerte ne peut plus être livrée : aucun protocole ne remplace un réseau physiquement isolé</label></div>
+  <div class="qcm-option"><input type="radio" name="b5_q2" id="b5_q2__1" value="l&#x27;alerte ne peut plus être livrée"><label for="b5_q2__1">l'alerte ne peut plus être livrée</label></div>
   <div class="qcm-option"><input type="radio" name="b5_q2" id="b5_q2__3" value="le simulateur invente une nouvelle liaison" data-pourquoi="Un protocole ne pose pas de câble : il n'utilise que les liaisons qui existent."><label for="b5_q2__3">le simulateur invente une nouvelle liaison</label></div>
   <div class="qcm-option"><input type="radio" name="b5_q2" id="b5_q2__2" value="l&#x27;alerte passe quand même par magie" data-pourquoi="Sans aucune liaison, rien ne transporte le message : refais l'expérience et lis ce qui s'affiche."><label for="b5_q2__2">l'alerte passe quand même par magie</label></div>
   <div class="qcm-option"><input type="radio" name="b5_q2" id="b5_q2__4" value="R5 devient R4" data-pourquoi="Un routeur ne change pas d'identité : R5 reste R5, mais plus rien n'y mène."><label for="b5_q2__4">R5 devient R4</label></div>
@@ -4141,14 +4165,14 @@ body.ms details.epingle{display:none!important}
   </div>
 
   <div class="activite" id="act6">
-    <header><span class="num">Réinvestissement</span><h3>🗼 Un mail pour Tokyo</h3><span class="duree">⏱ 20 min</span></header>
+    <header><span class="num">Réinvestissement</span><h3>🗼 Un mail pour Tokyo</h3><span class="duree">⏱ 17 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> réutiliser toutes les notions dans une situation entièrement nouvelle, sans modèle.</div>
       <div><b>Compétences :</b> 3e_C4.7 + C4.8 (bilan).</div>
       <div><b>Production attendue :</b> 6 réponses + 1 justification, sans rouvrir les corrections précédentes.</div>
       <div><b>Ressources :</b> uniquement l'énoncé — c'est volontaire !</div>
     </div></details>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c827e9b1319" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Dans cet exercice, chaque paquet transporte 1 500 octets de données utiles (en-têtes et encodage ignorés). Réponds sans recopier les activités précédentes.</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce278b9459d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> depuis le lycée de Rivière-Salée, Kylian envoie à sa correspondante de Tokyo un mail avec une photo (3 000 000 octets). Dans cet exercice, chaque paquet transporte 1 500 octets de données utiles (en-têtes et encodage ignorés). Réponds sans recopier les activités précédentes.</div>
     <div class="exo">
       <fieldset class="qcm-groupe" id="b6_1" data-melange="1">
   <legend>Par quel équipement le mail SORT-il du réseau du lycée ?</legend>
@@ -4167,7 +4191,7 @@ body.ms details.epingle{display:none!important}
 </fieldset>
       <fieldset class="qcm-groupe" id="b6_4" data-melange="1">
   <legend>Tous les paquets arrivent, sauf le n°1207. Que se passe-t-il ?</legend>
-  <div class="qcm-option"><input type="radio" name="b6_4" id="b6_4__1" value="seul le paquet n°1207 est redemandé puis réinséré à sa place"><label for="b6_4__1">seul le paquet n°1207 est redemandé puis réinséré à sa place</label></div>
+  <div class="qcm-option"><input type="radio" name="b6_4" id="b6_4__1" value="seul le paquet n°1207 est redemandé"><label for="b6_4__1">seul le paquet n°1207 est redemandé</label></div>
   <div class="qcm-option"><input type="radio" name="b6_4" id="b6_4__3" value="la photo s&#x27;affiche avec un trou définitif" data-pourquoi="Les numéros montrent quel paquet manque : le destinataire ne laisse pas le trou, il agit."><label for="b6_4__3">la photo s'affiche avec un trou définitif</label></div>
   <div class="qcm-option"><input type="radio" name="b6_4" id="b6_4__4" value="le mail est annulé" data-pourquoi="Annuler pour un paquet sur 2 000 : aucun mail n'arriverait jamais. Les numéros servent à mieux."><label for="b6_4__4">le mail est annulé</label></div>
   <div class="qcm-option"><input type="radio" name="b6_4" id="b6_4__2" value="toute la photo est renvoyée" data-pourquoi="1 999 paquets sont bien arrivés : les renvoyer encombrerait le réseau pour rien."><label for="b6_4__2">toute la photo est renvoyée</label></div>
@@ -4217,42 +4241,17 @@ body.ms details.epingle{display:none!important}
     <div class="critere"><b>🎯 Critère de réussite :</b> 6/6 et une justification complète, sans avoir rouvert les corrections.</div>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS3">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> Un message est découpé en 5 paquets. Le paquet n°3 se perd en route.</p>
-  <fieldset class="qcm-groupe" id="rp3_1">
-  <legend>Que se passe-t-il&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__1" value="tout le message est renvoyé"><label for="rp3_1__1">tout le message est renvoyé</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__2" value="seul le paquet n°3 est redemandé"><label for="rp3_1__2">seul le paquet n°3 est redemandé</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__3" value="le message arrive sans le paquet n°3"><label for="rp3_1__3">le message arrive sans le paquet n°3</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_1" id="rp3_1__4" value="le routeur répare le paquet"><label for="rp3_1__4">le routeur répare le paquet</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Dans la salle informatique, plusieurs ordinateurs sont reliés entre eux.</p>
-  <fieldset class="qcm-groupe" id="rp3_2">
-  <legend>Quel équipement les relie à l'intérieur du réseau local&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__1" value="le routeur"><label for="rp3_2__1">le routeur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__2" value="le modem de l'opérateur"><label for="rp3_2__2">le modem de l'opérateur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__3" value="le commutateur"><label for="rp3_2__3">le commutateur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp3_2" id="rp3_2__4" value="le câble sous-marin"><label for="rp3_2__4">le câble sous-marin</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S3">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS3" aria-live="polite"></div>
-</section>
-
-
 <section class="card">
   <h2>📝 Synthèse de la séquence — à retenir</h2>
   <p style="font-size:.88em;color:var(--sub)">Toutes ces notions ont été construites dans les activités 1 à 5 — rien de nouveau ici.</p>
   <h4 aria-level="3">1. Du réseau local à Internet (activités 1-2)</h4>
-  <p>Un réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (porte vers les autres réseaux). <br>Chaque équipement a une <b>adresse IP</b>. <br><b>Internet est un réseau de réseaux</b> : une information traverse une succession de réseaux (local, opérateur, câbles sous-marins, opérateur du destinataire). <br>On sait représenter ce trajet par un schéma fléché. ~99 % du trafic intercontinental passe par les <b>câbles sous-marins</b>.</p>
+  <p>Un réseau local = <b>terminaux</b> + <b>commutateur</b> (relie à l'intérieur) + <b>routeur</b> (porte vers les autres réseaux). <br>Chaque machine à joindre a une <b>adresse IP</b>. <br><b>Internet est un réseau de réseaux</b> : une information traverse une succession de réseaux (local, opérateur, câbles sous-marins, opérateur du destinataire). <br>On sait représenter ce trajet par un schéma fléché. ~99 % du trafic intercontinental passe par les <b>câbles sous-marins</b>.</p>
   <h4 aria-level="3">2. Les paquets (activité 3)</h4>
   <p>IP transporte des paquets portant les adresses source et destination. Dans notre modèle, des numéros permettent de reconstituer le message et de demander le morceau manquant. En pratique, un transport fiable peut retransmettre les données ; IP seul ne le garantit pas.</p>
   <h4 aria-level="3">3. Le routage et sa nécessité (activités 4-5)</h4>
   <p>Chaque routeur consulte sa table, configurée ou tenue à jour par des échanges de routes. IP rend les adresses lisibles. Si une route est coupée, il faut une autre route disponible et retenue pour livrer le paquet.</p>
   <h4 aria-level="3">🇬🇧 Vocabulaire utile</h4>
-  <p class="tag-zone"><span class="tag">réseau = network</span><span class="tag">routeur = router</span><span class="tag">commutateur = switch</span><span class="tag">paquet = packet</span><span class="tag">table de routage = routing table</span><span class="tag">câble sous-marin = submarine cable</span><span class="tag">protocole = protocol</span><span class="tag">pare-feu = firewall</span></p>
+  <p class="tag-zone"><span class="tag">réseau = network</span><span class="tag">routeur = router</span><span class="tag">commutateur = switch</span><span class="tag">paquet = packet</span><span class="tag">table de routage = routing table</span><span class="tag">câble sous-marin = submarine cable</span><span class="tag">protocole = protocol</span></p>
 </section>
 
 <section class="card" id="billetSortie">
@@ -4300,6 +4299,7 @@ body.ms details.epingle{display:none!important}
 
 <section class="card">
   <h2>🎁 Bonus (facultatif — hors parcours obligatoire)</h2>
+<p><b>Facultatif&nbsp;:</b> tu veux régler toi-même les routeurs&nbsp;? <br>Continue avec <a href="../3e_C4.8/sequence_3e_C4.7-C4.8_pont_numerique_packet_tracer.html">«&nbsp;Le pont numérique&nbsp;»</a>.</p>
 <details class="bonus-replie"><summary>🎁 Les 3 défis du Bonus — ouvre-les quand tu as fini</summary>
   <p>🗺 <b>Défi carte :</b> sur le site (public) de cartographie des câbles sous-marins, retrouve les câbles qui desservent la Martinique et note leurs points d'atterrissage.</p>
   <details class="correction"><summary>✅ Corrigé du défi carte</summary>
@@ -4351,8 +4351,8 @@ body.ms details.epingle{display:none!important}
   <summary>🪜 Version étayée — des phrases à compléter</summary>
   <p>Le niveau attendu est <b>exactement le même</b> qu'avec la consigne libre&nbsp;: ces débuts de phrases retirent l'obstacle de la rédaction, pas l'exigence scientifique. <br>Recopie-les et complète chaque «&nbsp;____&nbsp;».</p>
   <ul>
-    <li>J&#x27;ai appris que un paquet voyage de réseau en réseau grâce à ____.</li>
-    <li>J&#x27;ai appris que une table de routage sert à ____.</li>
+    <li>J&#x27;ai appris qu&#x27;un paquet voyage de réseau en réseau grâce à ____.</li>
+    <li>J&#x27;ai appris qu&#x27;une table de routage sert à ____.</li>
     <li>J&#x27;ai appris que l&#x27;essentiel du trafic intercontinental passe par ____.</li>
   </ul>
 </details></div>
@@ -4390,6 +4390,11 @@ body.ms details.epingle{display:none!important}
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
+  <p id="synthese-eleve-bilan" style="margin:.85rem 0;padding:.65rem .85rem;border:1px solid currentColor;border-radius:.65rem;text-align:left">
+    <strong>📘 Réviser avec la synthèse élève</strong><br>
+    Rappelle-toi les notions sans regarder, puis relis la fiche et vérifie tes souvenirs avant le QCM.<br>
+    <a href="Synthèses/synthese_eleve_3e_C4.7-C4.8.html" style="display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem;text-decoration:underline;font-weight:700">Ouvrir la synthèse élève →</a>
+  </p>
   <p>30 questions pour vérifier toutes les notions — corrections détaillées, minuteur facultatif, reprise possible.</p>
   <a class="btn qcm" href="qcm_3e_C4.7-C4.8_internet_sainte_luce.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
@@ -4398,7 +4403,7 @@ body.ms details.epingle{display:none!important}
 </main>
 <footer>
   <p>Séquence 3e_C4.7 → 3e_C4.8 · Thème 2 — Structure, fonctionnement, comportement · Technologie cycle 4 (programme 2024)</p>
-  <p>Fonctionne hors connexion après chargement · aucune donnée envoyée sur un serveur · sauvegarde locale sur cet appareil uniquement</p>
+  <p>Fonctionne hors connexion après chargement · aucune donnée envoyée sur un serveur, sauf si tu cliques sur « Mesurer » · sauvegarde locale sur cet appareil uniquement</p>
 <style>.licence-cc a,.licence-cc a:visited{color:inherit;text-decoration:underline}@media print{.licence-cc a,.licence-cc a:visited{color:#000}}</style><p class="licence-cc" data-licence="cc-by-nc-sa" style="font-size:.85em;margin-top:.8em">📄 Ressource sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a> — © Pascal Gouacide, 2026 · Technologie cycle 4 · réutilisation et adaptation libres à condition de citer l’auteur, sans usage commercial et en partageant dans les mêmes conditions.</p>
 </footer>
 
@@ -4661,11 +4666,11 @@ document.querySelectorAll("[data-check]").forEach(btn=>{
 /* ══════ Progression ══════ */
 function majProgress(){
   const v = window.__valid||{};
-  const n = [1,2,3,4,5,6].filter(k=>v[k]).length;
-  $("progTxt").textContent = `${n} / 6 activités validées`;
-  $("progFill").style.width = (n/6*100)+"%";
+  const n = [1,7,2,3,4,5,6].filter(k=>v[k]).length;   // 7 : l'activité 1 bis
+  $("progTxt").textContent = `${n} / 7 activités validées`;
+  $("progFill").style.width = (n/7*100)+"%";
   $("progBar").setAttribute("aria-valuenow", n);
-  const par = {s1:[1,2], s2:[3,4], s3:[5,6]};
+  const par = {s1:[1,7,2], s2:[3,4], s3:[5,6]};
   Object.entries(par).forEach(([s,acts])=>{ $("done-"+s).textContent = acts.every(a=>v[a]) ? " ✔" : ""; });
 }
 
@@ -4703,7 +4708,7 @@ majEssentiel(); majReseau(); majProgress(); majHyp();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
-  "s1": {titre:"Séance 1 — Du réseau local au grand voyage", taches:[{n:1, libelle:"Identifier les appareils du réseau local du collège"}, {n:2, libelle:"Retracer le trajet Sainte-Luce → Paris et le noter sur une feuille de brouillon"}]},
+  "s1": {titre:"Séance 1 — Du réseau local au grand voyage", taches:[{n:1, libelle:"Identifier les appareils du réseau local du collège"}, {n:7, libelle:"Lire et choisir une adresse IP"}, {n:2, libelle:"Retracer le trajet Sainte-Luce → Paris et le noter sur une feuille de brouillon"}]},
   "s2": {titre:"Séance 2 — Paquets et routage", taches:[{n:3, libelle:"Découper, expédier et réassembler un message en paquets"}, {n:4, libelle:"Jouer le routeur : appliquer une table de routage"}]},
   "s3": {titre:"Séance 3 — Éprouver la résistance du réseau", taches:[{n:5, libelle:"Couper un câble au simulateur et observer le re-routage"}, {n:6, libelle:"Suivre un mail pour Tokyo et justifier le rôle des protocoles"}]}
 };

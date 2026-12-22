@@ -151,7 +151,7 @@ with sync_playwright() as p:
     test("SolarLab : ciel très couvert et batterie vide à minuit → il manque 24 Wh, dès 0 h",
          "a manqué : 24 Wh" in r["manque"] and "0 h" in r["manque"] and r["courbes"] == 3 and r["lignes"] == 24, r["manque"][:200])
     test("SolarLab : batterie à moitié pleine → plus rien ne manque, et la comparaison des deux essais s'affiche",
-         "il n’a jamais manqué" in r["sans"] and "Essai mémorisé" in r["compare"] and "24 wattheures" in r["compare"], r["sans"][:120] + " | " + r["compare"][:160])
+         "il n’a jamais manqué" in r["sans"] and "Essai mémorisé" in r["compare"] and "24 Wh" in r["compare"], r["sans"][:120] + " | " + r["compare"][:160])
     test("Deux chaînes : la nuit avec un passage, les trois lignes sont actives ; la question se vérifie",
          r["flux"] == "true,true,true" and "quelqu’un passe" in r["note"] and r["faux"].startswith("Pas tout à fait") and r["juste"].startswith("Oui"), str(r)[:300])
 
@@ -197,7 +197,7 @@ with sync_playwright() as p:
     r = pg.evaluate("""()=>{const $=id=>document.getElementById(id),change=(e,v)=>{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},o={};
       o.sol=$('sc-night-result').textContent; change($('sc-angle'),'2'); o.plage=$('sc-night-result').textContent; change($('sc-mode'),'0'); o.eteint=$('sc-night-result').textContent; change($('sc-angle'),'0'); change($('sc-mode'),'1'); return o}""")
     test("Ciel de nuit : tournée vers la plage, la lampe y envoie 28 % de sa lumière et n'éclaire plus assez le sentier",
-         "Vers la plage : 1 %" in r["sol"] and "Vers la plage : 28 %" in r["plage"] and "assez éclairé : non" in r["plage"] and "éteinte" in r["eteint"], str(r)[:300])
+         "Vers la plage : 1 %" in r["sol"] and "Vers la plage : 28 %" in r["plage"] and "satisfait : non" in r["plage"] and "éteinte" in r["eteint"], str(r)[:300])
 
     # ───────────── 4. Le travail de l'élève se garde ─────────────
     pg.evaluate("""()=>{for(const [id,v] of [['sc-solar-trace','TRACE_SOLAR'],['sc-tel-trace','TRACE_TABLEAU'],['sc-net-trace','TRACE_RESEAU'],['sc-m-report','TRACE_RAPPORT']]){const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}

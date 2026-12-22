@@ -111,11 +111,20 @@ const PLAN = await p.evaluate(() => {
       plan.valeurs[m[1]] = m[2];
     for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===\s*([\d.]+)/g))
       plan.nombres[m[1]] = m[2];
+    // réponse portée par le champ lui-même (data-nombre-attendu)
+    for (const m of src.matchAll(/num\("([\w.]+)"\)\s*(?:===|,)\s*Number\(document\.getElementById\("\1"\)\.dataset\.nombreAttendu/g))
+      plan.nombres[m[1]] = document.getElementById(m[1]).dataset.nombreAttendu;
     // convention des « intrus » : un ensemble de deux champs, et ce qu'il doit contenir
     const jeu = src.match(/new Set\(\[\s*\$\("([\w.]+)"\)\.value\s*,\s*\$\("([\w.]+)"\)\.value\s*\]\)/);
     if (jeu) {
       const attendus = [...src.matchAll(/\.has\("([^"]+)"\)/g)].map(x => x[1]);
       plan.ensemble = { champs: [jeu[1], jeu[2]], attendus };
+    }
+    if (/intrusCorrects\(/.test(src)) {   // les deux intrus, jugés dans l'ordre de l'élève
+      const champs = ['i1_a', 'i1_b'];
+      const choix = i => [...document.querySelectorAll('#' + i + ' input')].map(x => x.value);
+      for (const a of choix('i1_a')) for (const b of choix('i1_b'))
+        if (!plan.ensemble && intrusCorrects([a, b])) plan.ensemble = { champs, attendus: [a, b] };
     }
     for (const m of src.matchAll(/txt\("([\w.]+)"\)/g)) plan.prose[m[1]] = true;
     out[n] = plan;
@@ -177,7 +186,7 @@ ok('3 · activité 1 validée 16/16 (5 composants, 5 fonctions, 4 natures, 2 int
 /* ── LE VERROU AUX DEUX ESSAIS ───────────────────────────────────────────── */
 await remplir(2); await valider(2);
 ok('4 · activité 2 REFUSÉE sans les deux essais au simulateur',
-   /Fais VRAIMENT les deux essais/.test(await retour(2)), (await retour(2)).slice(0, 95));
+   /teste d’abord une batterie insuffisante/.test(await retour(2)), (await retour(2)).slice(0, 95));
 
 async function regler(cap, conso) {
   for (const [id, v] of [['simCap', cap], ['simConso', conso]]) {
@@ -197,14 +206,16 @@ ok('5 · simulateur : la plus petite batterie avec la plus grosse consommation N
 const grand = await regler(bornes[1], await p.$eval('#simConso', s => s.min));
 ok('6 · simulateur : la plus grosse batterie avec la plus petite consommation TIENT les 72 h',
    /tient les 72|✅/.test(grand), grand.slice(0, 80));
+/* le comparatif se fait à 6 W : un échec, puis la solution de 40 Ah (Sentinelle, 21/12/2026) */
+await regler(20, 6); await regler(40, 6);
 const essais = await p.evaluate(() => ({ ...window.__exp }));
 ok('7 · les DEUX essais de sens contraire sont tracés, et seulement par le geste',
-   essais.insuffisant !== undefined && essais.suffisant !== undefined,
+   !!essais.comparatif6W_echec && !!essais.comparatif6W_solution,
    JSON.stringify(essais));
 
 await valider(2);
 ok('8 · activité 2 validée (432 Wh, 36 Ah, choix 40 Ah) une fois les deux essais faits',
-   /3 \/ 3/.test(await retour(2)) && !/Fais VRAIMENT/.test(await retour(2)),
+   /3 \/ 3/.test(await retour(2)) && !/teste d’abord/.test(await retour(2)),
    (await retour(2)).slice(0, 70));
 
 for (const n of [3, 4, 5, 6]) { await remplir(n); await valider(n); }
@@ -262,8 +273,8 @@ ok('billet de sortie · la réponse écrite survit au rechargement', (await p.in
 ok('13 · rechargement : réponses, validations ET les deux essais restaurés',
    (await p.inputValue('#' + premier)) === PLAN[1].valeurs[premier]
    && (await p.textContent('#progTxt')).includes('5 / 5')
-   && await p.evaluate(() => window.__exp.insuffisant !== undefined
-                          && window.__exp.suffisant !== undefined),
+   && await p.evaluate(() => !!window.__exp.comparatif6W_echec
+                          && !!window.__exp.comparatif6W_solution),
    await p.textContent('#progTxt'));
 
 const liens = await p.$$eval('a[href]', a => a.map(x => x.getAttribute('href')));

@@ -603,6 +603,8 @@ fieldset.bloc-algo legend .forme{font-size:.82em;color:var(--sub);font-weight:40
 /* replier_bonus.py (08/11/2026) : le Bonus se déplie quand on a fini */
 details.bonus-replie>summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:24px}
 details.bonus-replie[open]>summary{margin-bottom:8px}
+@media (max-width:680px){figure.figure{margin-left:0;margin-right:0}}   /* au téléphone, le document prend toute la largeur */
+body.ms details.algo-facultatif{display:none!important}   /* le mode mission garde le parcours ; ce bloc facultatif reste sur la page complète */
 </style>
 <style id="css-erreurs-repliees">
 /* révision du 11/11/2026 : les pièges classiques se déplient au besoin (gabarit de 3e_C4.8) ; ouverts à l'impression */
@@ -3139,7 +3141,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 <section class="card">
   <h2>📖 Situation déclenchante</h2>
   <div class="declencheur">
-    <p><b>Trois semaines après le remplacement du capteur (merci pour lui !), la présidente du club jardin
+    <p><b>Depuis l'arrosage automatique, le club a réglé le seuil à 40&nbsp;%.</b> <b>Trois semaines après le remplacement du capteur (merci pour lui !), la présidente du club jardin
     revient — avec une clé <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>.</b> « Le jardin arrose de nouveau… mais quelque chose cloche. <br>J'ai exporté
     les relevés de la semaine : regardez le mardi. <br>La pompe a démarré <b>47 fois entre 6 h et 9 h</b> —
     des à-coups d'une minute, on l'entend claquer depuis la classe (c'est le relais qui commande la pompe : à chaque démarrage, il bascule avec un « clac »). <br>Et mercredi, l'arrosage est parti
@@ -3234,7 +3236,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 <section class="card">
   <h2>🔁 Le contrat de la séquence</h2>
   <div style="background:rgba(129,170,255,.08);border:1.5px solid #3a5ea8;border-radius:12px;padding:12px 16px;font-size:.92em">
-  <p style="margin:0 0 6px"><b style="color:var(--hl)">FAIRE pour comprendre&nbsp;:</b> tu analyses de VRAIS relevés et tu joues les scénarios au banc de test intégré — avant toute définition de l'hystérésis.</p>
+  <p style="margin:0 0 6px"><b style="color:var(--hl)">FAIRE pour comprendre&nbsp;:</b> tu analyses les relevés du jardin (données simulées) et tu joues les scénarios au banc de test intégré — avant toute définition de l'hystérésis.</p>
   <p style="margin:0 0 6px"><b style="color:var(--hl)">COMPRENDRE&nbsp;:</b> les «&nbsp;À retenir&nbsp;» nomment les concepts&nbsp;: hystérésis, plage horaire, non-régression — et l'algorigramme les DESSINE.</p>
   <p style="margin:0"><b style="color:var(--hl)">REFAIRE pour comprendre encore&nbsp;:</b> tu réinvestis les deux seuils sur le lampadaire du crépuscule (activité 4) — même concept, autre habit.</p>
   </div>
@@ -3264,9 +3266,9 @@ body.ms .sac-reserve{--sac-bas:84px}
   <h2>🔀 Trois façons de vivre la séquence</h2>
   <p class="activite-en-ligne">🌐 <b>Vittascience demande une connexion Internet.</b> <br>Sans elle, choisis une autre version&nbsp;: le reste de la séquence se fait hors ligne.</p>
   <div class="donnees">
-    <p>🅰 <b>Avec matériel</b> : la maquette du jardin (carte + capteur + pompe, <b>très basse tension
+    <p>🅰 <b>Avec matériel</b> : la maquette du jardin (carte + capteur + module horloge + pompe de 5 V (volts), <b>très basse tension
     uniquement — jamais le secteur</b>) et son programme à modifier sous <a href="https://fr.vittascience.com/arduino/" target="_blank" rel="noopener">Vittascience</a>/mBlock — après
-    sauvegarde du programme d'origine.</p>
+    sauvegarde du programme d'origine. <br>Sans module horloge, la carte ne connaît pas l'heure&nbsp;: règle une variable <code>heure</code> à la main. <br><b>Sécurité&nbsp;:</b> La carte, le relais et l'alimentation restent au sec, loin du réservoir. On coupe l'alimentation avant de toucher un fil.</p>
     <p>🅱 <b>En simulation</b> : le banc de test à scénarios intégré à cette page (aucun matériel).</p>
     <p>🅲 <b>Sans matériel</b> : les relevés imprimés, l'algorithme à compléter sur une feuille de brouillon et le tableau
     des scénarios de test.</p>
@@ -3404,18 +3406,18 @@ body.ms .sac-reserve{--sac-bas:84px}
   <p style="color:var(--hl);font-weight:600">Question directrice : que racontent les relevés d'un système — et comment les transformer en corrections du programme ?</p>
 
   <div class="activite" id="act1">
-    <header><span class="num">Activité 1</span><h3>Lire les relevés comme un détective des données</h3><span class="duree">⏱ 30 min</span></header>
+    <header><span class="num">Activité 1</span><h3>Lire les relevés comme un détective des données</h3><span class="duree">⏱ 20 min</span></header>
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> repérer les deux anomalies dans les relevés de la semaine et relier chacune à sa cause DANS le programme.</div>
       <div><b>Compétence :</b> 4e_C6.1 — analyser les données et en déduire des modifications à apporter au programme.</div>
       <div><b>Production attendue :</b> 2 anomalies nommées + 2 causes logicielles désignées.</div>
-      <div><b>Ressources :</b> la courbe des relevés du mardi et du mercredi.</div>
+      <div><b>Ressources :</b> trois extraits des relevés&nbsp;: mardi, mercredi, jeudi.</div>
     </div></details>
     <figure class="figure">
-      <object data="Images/releves_jardin.svg" type="image/svg+xml" aria-label="Courbe des relevés : l'humidité oscille autour du seuil unique de 40 % avec 47 démarrages de pompe entre 6 h et 9 h, et un arrosage part à 13 h en plein soleil" style="width:100%"></object>
-      <figcaption>Les relevés de la clé <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>. Deux anomalies s'y cachent — les données ne mentent pas, elles RACONTENT.</figcaption>
+      <object data="Images/releves_jardin.svg" type="image/svg+xml" aria-label="Trois extraits des relevés, données simulées. Mardi, de 6 h à 9 h : l'humidité monte et descend sans arrêt autour de 40 %, la pompe démarre 47 fois. Mercredi : l'humidité passe sous 40 % à 13 h, la pompe démarre une fois. Jeudi : l'humidité passe sous 40 % à 22 h, la pompe démarre une fois, l'humidité remonte et reste haute." style="width:100%;max-width:440px;display:block;margin:0 auto"></object>
+      <figcaption>Les relevés de la clé <abbr class="sigle" title="Universal Serial Bus, la prise et le câble universels" tabindex="0">USB</abbr>. Données simulées. Deux anomalies s'y cachent&nbsp;: à toi de les trouver.</figcaption>
     </figure>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c796926ad4d" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> observe la courbe et ses annotations. <br>Puis réponds aux parties a) et b).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ceba1b7ead9" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> observe les trois courbes et la barre de la pompe. <br>Puis réponds aux parties a) et b).</div>
     <div class="exo">
       <h4>a) Je qualifie mes constats</h4>
       <fieldset class="qcm-groupe" id="c1_1" data-melange="1">
@@ -3431,21 +3433,21 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="c1_2" id="c1_2__1" value="une anomalie : l&#x27;eau s&#x27;évapore avant d&#x27;agir"><label for="c1_2__1">une anomalie : l'eau s'évapore avant d'agir</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="c1_3" data-melange="1">
-  <legend>Jeudi, 22 h : la pompe démarre à 34 % d'humidité et s'arrête après l'arrosage. Qu'est-ce que c'est ?</legend>
+  <legend>Jeudi, 22 h : l'humidité passe sous 40 %, la pompe démarre une seule fois, puis s'arrête après l'arrosage. Qu'est-ce que c'est ?</legend>
   <div class="qcm-option"><input type="radio" name="c1_3" id="c1_3__1" value="un fonctionnement normal"><label for="c1_3__1">un fonctionnement normal</label></div>
   <div class="qcm-option"><input type="radio" name="c1_3" id="c1_3__2" value="une anomalie : la pompe bat encore" data-pourquoi="Sol sec, heure fraîche, un seul démarrage, un arrêt : cherche ce qui clocherait."><label for="c1_3__2">une anomalie : la pompe bat encore</label></div>
   <div class="qcm-option"><input type="radio" name="c1_3" id="c1_3__3" value="impossible à interpréter" data-pourquoi="Tu as l'heure, l'humidité et ce qu'a fait la pompe : c'est assez pour juger."><label for="c1_3__3">impossible à interpréter</label></div>
 </fieldset>
       <h4>b) Je relie chaque anomalie à sa cause dans le programme</h4>
       <fieldset class="qcm-groupe" id="c1_4" data-melange="1">
-  <legend>Pourquoi la pompe « bat »-elle autour de 40 % ?</legend>
+  <legend>Pourquoi la pompe « bat »-elle autour de 40 % ? Parce que le programme…</legend>
   <div class="qcm-option"><input type="radio" name="c1_4" id="c1_4__3" value="tourne trop vite sur la carte programmable" data-pourquoi="La vitesse de la carte ne change pas la décision : regarde à quoi la mesure est comparée."><label for="c1_4__3">tourne trop vite sur la carte programmable</label></div>
   <div class="qcm-option"><input type="radio" name="c1_4" id="c1_4__2" value="est écrit dans un langage trop ancien" data-pourquoi="Le langage ne change pas la logique : la même règle battrait dans n'importe quel langage."><label for="c1_4__2">est écrit dans un langage trop ancien</label></div>
   <div class="qcm-option"><input type="radio" name="c1_4" id="c1_4__1" value="utilise un seul seuil pour démarrer et arrêter"><label for="c1_4__1">utilise un seul seuil pour démarrer et arrêter</label></div>
   <div class="qcm-option"><input type="radio" name="c1_4" id="c1_4__4" value="lit le capteur trop rarement, une fois par heure" data-pourquoi="Les relevés montrent une mesure par minute : le programme lit souvent. Regarde à quoi la mesure est comparée."><label for="c1_4__4">lit le capteur trop rarement, une fois par heure</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="c1_5" data-melange="1">
-  <legend>Pourquoi l'arrosage part-il à 13 h ?</legend>
+  <legend>Pourquoi l'arrosage part-il à 13 h ? Parce que le programme…</legend>
   <div class="qcm-option"><input type="radio" name="c1_5" id="c1_5__2" value="arrose dès que le soleil se lève" data-pourquoi="Le soleil n'entre pas dans la condition : un programme applique ses conditions, et seulement elles."><label for="c1_5__2">arrose dès que le soleil se lève</label></div>
   <div class="qcm-option"><input type="radio" name="c1_5" id="c1_5__4" value="manque de mémoire pour garder l&#x27;heure" data-pourquoi="La mémoire n'est pas en cause : regarde quelles informations la condition utilise."><label for="c1_5__4">manque de mémoire pour garder l'heure</label></div>
   <div class="qcm-option"><input type="radio" name="c1_5" id="c1_5__3" value="confond les jours de la semaine" data-pourquoi="Le jour n'entre pas dans la condition : regarde quelles informations elle utilise."><label for="c1_5__3">confond les jours de la semaine</label></div>
@@ -3453,14 +3455,14 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
     </div>
     <details class="aide aide1"><summary>💡 Aide de niveau 1</summary><p>Une anomalie de DONNÉES se repère en comparant au comportement attendu : une pompe doit arroser franchement puis se reposer — pas claquer 47 fois. <br>Et un bon arrosage évite les heures où l'eau s'évapore. Cherche ce qui, dans les RÈGLES du programme, autorise ces comportements.</p></details>
-    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Autour de 40 %, la mesure vibre naturellement : 39,8… <br>40,1… 39,9. Avec UN seul seuil à 40 %, chaque vibration inverse la commande → la pompe bat. <br>Et si la seule règle est « humidité  40 % → arroser », rien n'empêche 13 h : le programme ne SAIT pas qu'il fait chaud — personne ne le lui a écrit.</p></details>
+    <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary><p>Autour de 40 %, la mesure vibre naturellement : 39,8… <br>40,1… 39,9. Avec UN seul seuil à 40 %, chaque vibration inverse la commande → la pompe bat. <br>Et si la seule règle est « humidité &lt; 40 % → arroser », rien n'empêche 13 h : le programme ne SAIT pas qu'il fait chaud — personne ne le lui a écrit.</p></details>
     <button class="btn small" data-check="1" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb1" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
       <p><b>a) Les trois constats</b>
       <br>Mardi, 6 h-9 h, 47 démarrages&nbsp;: <b>une anomalie</b>. La pompe «&nbsp;bat&nbsp;» autour du seuil&nbsp;: usure et à-coups inutiles.
       <br>Mercredi, 13 h, arrosage en plein soleil&nbsp;: <b>une anomalie</b>. L'eau s'évapore avant d'agir.
-      <br>Jeudi, 22 h, démarrage à 34 %&nbsp;: <b>fonctionnement normal</b>. Sol sec, heure fraîche&nbsp;: l'arrosage est justifié.</p>
+      <br>Jeudi, 22 h, un seul démarrage sous 40&nbsp;%&nbsp;: <b>fonctionnement normal</b>. Sol sec, heure fraîche&nbsp;: l'arrosage est justifié.</p>
       <p><b>b) La cause de chaque anomalie</b>
       <br>La pompe bat parce que le programme utilise <b>un seul seuil</b>, à 40 %. La mesure vibre autour, et la commande bascule sans arrêt.
       <br>L'arrosage part à 13 h parce que le programme ne regarde <b>que l'humidité</b>&nbsp;: aucune condition d'horaire ne le retient.</p>
@@ -3585,6 +3587,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       </div>
     </section>
 
+      <details class="bonus-replie algo-facultatif"><summary>➕ Facultatif — si tu as le temps : remettre l'algorigramme dans l'ordre</summary>
       <p><b>Réutilise le dessin ci-dessus :</b> attribue un numéro, de 1 à 6, à chacun des blocs mélangés.</p>
       <fieldset class="qcm-groupe qcm-rangee bloc-algo" id="ag4">
   <legend><span class="forme">◇ décision 2</span> SINON, H &gt; 45&nbsp;? → OUI&nbsp;: pompe OFF</legend>
@@ -3645,6 +3648,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <details class="correction"><summary>📖 Correction bloc par bloc</summary>
         <p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Lire H et l'heure</b> (parallélogramme&nbsp;: les entrées). <br><b>3 — Première décision</b> (losange&nbsp;: le ET de la plage horaire vit DANS la question de démarrage). <br><b>4 — Deuxième décision</b> (l'arrêt a SON propre seuil&nbsp;: 45 %). <br><b>5 — Si les deux tests répondent Non, ne rien changer</b> (rectangle : la pompe garde son état précédent). <br><b>6 — La boucle</b> qui remonte&nbsp;: le programme repart mesurer. <br>Deux losanges au lieu d'un&nbsp;: c'est ÇA, la modification — et elle se voit mieux en dessin qu'en lignes.</p>
       </details>
+      </details>
     </div>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/ce036777825" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne (suite) :</b> complète maintenant l'algorithme corrigé du jardin, ligne par ligne. <br>Les valeurs retenues par le club&nbsp;: <br>démarrage sous <b>35 %</b>&nbsp;; <br>arrêt au-dessus de <b>45 %</b>&nbsp;; <br>arrosage autorisé <b>avant 8 h ou après 17 h</b> uniquement.</div>
     <div class="exo">
@@ -3678,7 +3682,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 </fieldset>
       <fieldset class="qcm-groupe" id="a2_5" data-melange="1">
   <legend>Un sol à 30 % à 13 h : que fait le programme corrigé ?</legend>
-  <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__1" value="il attend 17 h pour arroser"><label for="a2_5__1">il peut démarrer après 17 h si le sol est encore sec</label></div>
+  <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__1" value="il ne démarre pas avant 17 h passées"><label for="a2_5__1">il ne démarre pas avant 17 h passées</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__4" value="il envoie une alerte au club jardin" data-pourquoi="Le programme ne commande que la pompe : aucune ligne n'envoie de message."><label for="a2_5__4">il envoie une alerte au club jardin</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__2" value="il arrose immédiatement : 30 %, c&#x27;est urgent" data-pourquoi="Le sol est sec, oui — mais la ligne 1 pose DEUX conditions : vérifie l'heure."><label for="a2_5__2">il arrose immédiatement : 30 %, c'est urgent</label></div>
   <div class="qcm-option"><input type="radio" name="a2_5" id="a2_5__3" value="il arrose moitié moins longtemps" data-pourquoi="Aucune ligne ne règle la durée : la ligne 1 pose DEUX conditions, vérifie l'heure."><label for="a2_5__3">il arrose moitié moins longtemps</label></div>
@@ -3709,6 +3713,30 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <!-- ══════ SÉANCE 2 ══════ -->
 <div class="seance-panel" id="s2" role="tabpanel">
+<section class="card reprise" data-reprise id="repriseS2">
+  <h3>🔁 Reprise : sans regarder, retrouve</h3>
+  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
+  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
+  <p class="reprise-num"><b>1.</b> La pompe s'allume et s'éteint vingt fois par heure quand l'humidité tourne autour de 40&nbsp;%.</p>
+  <fieldset class="qcm-groupe" id="rp2_1">
+  <legend>Quelle modification spécifies-tu&nbsp;?</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un seul seuil, à 40 %, comme avant"><label for="rp2_1__1">un seul seuil, à 40 %, comme avant</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %"><label for="rp2_1__2">deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="arrêter le capteur"><label for="rp2_1__3">arrêter le capteur</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="arroser toutes les heures, sans capteur"><label for="rp2_1__4">arroser toutes les heures, sans capteur</label></div>
+  </fieldset>
+  <p class="reprise-num"><b>2.</b> Tu analyses les relevés du jardin.</p>
+  <fieldset class="qcm-groupe" id="rp2_2">
+  <legend>Analyser des données, c'est…</legend>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="compter le nombre de mesures"><label for="rp2_2__1">compter le nombre de mesures</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="chercher la mesure la plus haute"><label for="rp2_2__2">chercher la mesure la plus haute</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="comparer le comportement observé au comportement attendu, puis remonter à la règle du programme"><label for="rp2_2__3">comparer le comportement observé au comportement attendu, puis remonter à la règle du programme</label></div>
+  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="effacer les mesures anormales"><label for="rp2_2__4">effacer les mesures anormales</label></div>
+  </fieldset>
+  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
+  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
+</section>
+
 <section class="card">
   <h2>🧪 Séance 2 — Tester et valider, en simulé puis en réel (4e_C6.3)</h2>
   <p style="color:var(--hl);font-weight:600">Question directrice : comment modifier un système qui marche… sans risquer de le casser ?</p>
@@ -3718,31 +3746,16 @@ body.ms .sac-reserve{--sac-bas:84px}
     <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue, ressources</summary><div class="meta-grid">
       <div><b>Objectif :</b> appliquer la méthode de validation — sauvegarder, modifier, jouer les 4 scénarios en simulation, puis valider en réel sans régression.</div>
       <div><b>Compétence :</b> 4e_C6.3 — tester et valider, dans un environnement simulé ou réel, une modification du programme.</div>
-      <div><b>Production attendue :</b> les 4 scénarios joués au banc (verrou) + le tableau des résultats + 2 questions de méthode.</div>
+      <div><b>Production attendue :</b> 4 prédictions, les 4 scénarios joués au banc (verrou) + le tableau des résultats + 2 questions de méthode.</div>
       <div><b>Ressources :</b> l'image de la méthode de validation en 5 étapes.</div>
     </div></details>
     <figure class="figure">
       <object data="Images/banc_test_scenarios.svg" type="image/svg+xml" aria-label="La méthode de validation en cinq étapes : sauvegarder le programme, modifier, tester les quatre scénarios en simulation, valider en réel sur le plant témoin, vérifier la non-régression" style="width:100%"></object>
       <figcaption>La méthode du club : on ne touche JAMAIS au programme du vrai jardin sans sauvegarde… ni sans scénarios de test.</figcaption>
     </figure>
-    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c6bac148973" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> joue les QUATRE scénarios au banc de test, dans l'ordre de ton choix. <br>Chacun vérifie une règle différente. <br>Puis réponds aux parties b) et c).</div>
+    <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c9657e2db30" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b> a) prédis ce que fait la pompe dans chacun des quatre scénarios. <br>b) Joue ensuite les QUATRE scénarios au banc, dans l'ordre de ton choix, et compare avec tes prédictions&nbsp;: chacun vérifie une règle différente. <br>c) Réponds aux questions de la validation.</div>
     <div class="exo">
-      <h4>a) Je joue mes scénarios au banc de test</h4>
-      <div class="simu" style="margin:10px 0">
-        <div>
-          <button class="btn small ghost scenbtn" data-scen="1" type="button">🌡 Scénario 1 — 33 % à 6 h (pompe éteinte)</button>
-          <button class="btn small ghost scenbtn" data-scen="2" type="button">🌡 Scénario 2 — 38 % à 6 h 30 (pompe DÉJÀ allumée)</button>
-          <button class="btn small ghost scenbtn" data-scen="3" type="button">🌡 Scénario 3 — 46 % à 7 h (pompe allumée)</button>
-          <button class="btn small ghost scenbtn" data-scen="4" type="button">🌡 Scénario 4 — 33 % à 13 h (pompe éteinte)</button>
-        </div>
-        <div class="simu-ecran" aria-live="polite">
-          <div class="etiquette">BANC CALCULÉ DU MODÈLE DE RÉFÉRENCE <span id="scenIcone">🧪</span></div>
-          <div id="scenTxt" style="font-size:.92em;min-height:64px">Le modèle de référence calculera les 4 scénarios ; il ne valide pas ton programme personnel ni le jardin réel. Pour éprouver ton propre algorigramme, utilise le banc de l’activité 2.</div>
-          <div id="scenEtat" class="etiquette" style="margin-top:6px">scénarios joués : 0 / 4</div>
-          <button class="btn small ghost" id="btnScenReset" type="button">↺ Rejouer les scénarios</button>
-        </div>
-      </div>
-      <h4>b) Je note le verdict de chaque scénario</h4>
+      <h4>a) Je prédis le verdict de chaque scénario</h4>
       <fieldset class="qcm-groupe" id="s3_1" data-melange="1">
   <legend>Scénario 1 (33 % à 6 h, pompe éteinte) : que fait la pompe ?</legend>
   <div class="qcm-option"><input type="radio" name="s3_1" id="s3_1__2" value="reste éteinte" data-pourquoi="Compare 33 % au seuil de démarrage de la ligne 1."><label for="s3_1__2">reste éteinte</label></div>
@@ -3767,6 +3780,21 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="s3_4" id="s3_4__1" value="reste éteinte"><label for="s3_4__1">reste éteinte</label></div>
   <div class="qcm-option"><input type="radio" name="s3_4" id="s3_4__2" value="démarre tout de suite" data-pourquoi="Le sol est sec, oui — mais la ligne 1 pose DEUX conditions : vérifie l'heure."><label for="s3_4__2">démarre tout de suite</label></div>
 </fieldset>
+      <h4>b) Je joue les scénarios au banc de test, et je compare</h4>
+      <div class="simu" style="margin:10px 0">
+        <div>
+          <button class="btn small ghost scenbtn" data-scen="1" type="button">🌡 Scénario 1 — 33 % à 6 h (pompe éteinte)</button>
+          <button class="btn small ghost scenbtn" data-scen="2" type="button">🌡 Scénario 2 — 38 % à 6 h 30 (pompe DÉJÀ allumée)</button>
+          <button class="btn small ghost scenbtn" data-scen="3" type="button">🌡 Scénario 3 — 46 % à 7 h (pompe allumée)</button>
+          <button class="btn small ghost scenbtn" data-scen="4" type="button">🌡 Scénario 4 — 33 % à 13 h (pompe éteinte)</button>
+        </div>
+        <div class="simu-ecran" aria-live="polite">
+          <div class="etiquette">BANC CALCULÉ DU MODÈLE DE RÉFÉRENCE <span id="scenIcone">🧪</span></div>
+          <div id="scenTxt" style="font-size:.92em;min-height:64px">Le modèle de référence calculera les 4 scénarios ; il ne valide pas ton programme personnel ni le jardin réel. Pour éprouver ton propre algorigramme, utilise le banc de l’activité 2.</div>
+          <div id="scenEtat" class="etiquette" style="margin-top:6px">scénarios joués : 0 / 4</div>
+          <button class="btn small ghost" id="btnScenReset" type="button">↺ Rejouer les scénarios</button>
+        </div>
+      </div>
       <h4>c) Les questions de la validation</h4>
       <fieldset class="qcm-groupe" id="q3_1" data-melange="1">
   <legend>Pourquoi SAUVEGARDER le programme d'origine AVANT de modifier ?</legend>
@@ -3788,7 +3816,7 @@ body.ms .sac-reserve{--sac-bas:84px}
     <button class="btn small" data-check="3" type="button">✅ Vérifier mes réponses</button>
     <p class="feedback" id="fb3" role="status"></p>
     <details class="correction"><summary>📖 Correction complète (à ouvrir APRÈS la vérification)</summary>
-      <p><b>b) Le verdict de chaque scénario</b>
+      <p><b>a) et b) Le verdict de chaque scénario</b>
       <br>Scénario 1 (33 % à 6 h, pompe éteinte)&nbsp;: elle <b>DÉMARRE</b>. 33 &lt; 35, et 6 h est hors des heures chaudes.
       <br>Scénario 2 (38 % à 6 h 30, pompe allumée)&nbsp;: elle <b>RESTE ALLUMÉE</b>. 38 est entre 35 et 45&nbsp;: l'hystérésis garde l'état.
       <br>Scénario 3 (46 % à 7 h, pompe allumée)&nbsp;: elle <b>S'ARRÊTE</b>. 46 dépasse le seuil d'arrêt de 45 %.
@@ -3837,7 +3865,7 @@ body.ms .sac-reserve{--sac-bas:84px}
   <div class="qcm-option"><input type="radio" name="r4_2" id="r4_2__3" value="retirer le capteur et allumer à heure fixe" data-pourquoi="Sans capteur, le lampadaire ne saurait plus s'il fait nuit : l'heure de la nuit change avec les saisons."><label for="r4_2__3">retirer le capteur et allumer à heure fixe</label></div>
 </fieldset>
       <fieldset class="qcm-groupe" id="r4_3" data-melange="1">
-  <legend>Avant de charger la modification dans le lampadaire, que fait-on ?</legend>
+  <legend>Que fait-on avant de charger la modification dans le lampadaire&nbsp;?</legend>
   <div class="qcm-option"><input type="radio" name="r4_3" id="r4_3__3" value="teste en simulation, sans sauvegarder l&#x27;original" data-pourquoi="Sans sauvegarde, impossible de revenir en arrière si le test échoue : rappelle-toi la pompe."><label for="r4_3__3">teste en simulation, sans sauvegarder l'original</label></div>
   <div class="qcm-option"><input type="radio" name="r4_3" id="r4_3__1" value="sauvegarde l&#x27;original, puis teste en simulation"><label for="r4_3__1">sauvegarde l'original, puis teste en simulation</label></div>
   <div class="qcm-option"><input type="radio" name="r4_3" id="r4_3__4" value="change l&#x27;ampoule, puis charge le programme" data-pourquoi="L'ampoule n'est pas en cause : c'est le programme qu'on modifie."><label for="r4_3__4">change l'ampoule, puis charge le programme</label></div>
@@ -3869,31 +3897,6 @@ body.ms .sac-reserve{--sac-bas:84px}
     <div class="critere"><b>🎯 Critère de réussite :</b> 4 / 4.</div>
   </div>
 </section>
-<section class="card reprise" data-reprise id="repriseS2">
-  <h3>🔁 Reprise : sans regarder, retrouve</h3>
-  <p class="consigne"><button type="button" class="voix-consigne" data-voix="voix/c1fd21ff543" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>1. Réponds de mémoire, sans revenir en arrière.<br>2. Clique sur «&nbsp;✔ Vérifier ma reprise&nbsp;».<br>3. Si tu t'es trompé·e, suis le lien vers l'activité à relire.</p>
-  <p class="reprise-duree">⏱ 3 min · elle ne valide rien&nbsp;: elle te dit ce que tu as retenu.</p>
-  <p class="reprise-num"><b>1.</b> La pompe s'allume et s'éteint vingt fois par heure quand l'humidité tourne autour de 40&nbsp;%.</p>
-  <fieldset class="qcm-groupe" id="rp2_1">
-  <legend>Quelle modification spécifies-tu&nbsp;?</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__1" value="un seul seuil, à 40 %, comme avant"><label for="rp2_1__1">un seul seuil, à 40 %, comme avant</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__2" value="deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %"><label for="rp2_1__2">deux seuils écartés : démarrer sous 35 %, arrêter au-dessus de 45 %</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__3" value="arrêter le capteur"><label for="rp2_1__3">arrêter le capteur</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_1" id="rp2_1__4" value="arroser toutes les heures, sans capteur"><label for="rp2_1__4">arroser toutes les heures, sans capteur</label></div>
-  </fieldset>
-  <p class="reprise-num"><b>2.</b> Tu analyses les relevés du jardin.</p>
-  <fieldset class="qcm-groupe" id="rp2_2">
-  <legend>Analyser des données, c'est…</legend>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__1" value="compter le nombre de mesures"><label for="rp2_2__1">compter le nombre de mesures</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__2" value="chercher la mesure la plus haute"><label for="rp2_2__2">chercher la mesure la plus haute</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__3" value="comparer le comportement observé au comportement attendu, puis remonter à la règle du programme"><label for="rp2_2__3">comparer le comportement observé au comportement attendu, puis remonter à la règle du programme</label></div>
-  <div class="qcm-option"><input type="radio" name="rp2_2" id="rp2_2__4" value="effacer les mesures anormales"><label for="rp2_2__4">effacer les mesures anormales</label></div>
-  </fieldset>
-  <button type="button" class="btn small" data-reprise-verif="S2">✔ Vérifier ma reprise</button>
-  <div class="feedback" id="fbRepriseS2" aria-live="polite"></div>
-</section>
-
-
 <section class="card" id="billetSortie">
   <h2>🎟 Billet de sortie — seul, sans aide <span style="font-size:.8em;opacity:.8">(~5 min)</span></h2>
   <p>Un système nouveau&nbsp;: <b>le brasseur d'air de la salle informatique</b>, un grand ventilateur au plafond.
@@ -4019,7 +4022,7 @@ body.ms .sac-reserve{--sac-bas:84px}
 
 <section class="card" style="text-align:center">
   <h2 style="justify-content:center">🧠 Prêt·e à t'entraîner ?</h2>
-  <p>30 questions — dont 3 avec schémas à lire — pour vérifier l'analyse des données, l'hystérésis et la méthode de validation.</p>
+  <p>30 questions — dont 6 avec un document à lire — pour vérifier l'analyse des données, l'hystérésis et la méthode de validation.</p>
   <a class="btn qcm" href="qcm_4e_C6.1-C6.3_ajuster_programme_jardin.html" style="display:inline-block;text-decoration:none">🚀 Ouvrir le <abbr class="sigle" title="questionnaire à choix multiples">QCM</abbr> d'entraînement</a>
 </section>
 
@@ -4146,7 +4149,7 @@ const CHECKS = {
                a2_2:"humidité supérieure à 45 %",
                a2_3:"garde son état",
                a2_4:"retenir l'arrosage aux heures chaudes",
-               a2_5:"il attend 17 h pour arroser"};
+               a2_5:"il ne démarre pas avant 17 h passées"};
     Object.entries(att).forEach(([id,v])=>{ if($(id).value===v) ok++; });
     return {score:ok,total:5,valide:ok===5};
   },
@@ -4246,7 +4249,7 @@ majProgress(); majHyp();
 
 /* ══════ Règle d'or n°30 — tableau de bord des tâches (libellés écrits à la main) ══════ */
 const TACHES = {
-  "s1": {titre:"Séance 1 — Lire et déduire", taches:[{n:1, libelle:"Lire les relevés et y repérer le défaut"}, {n:5, libelle:"Tracer l'algorigramme de la correction"}, {n:2, libelle:"Déduire les deux seuils et la plage horaire"}]},
+  "s1": {titre:"Séance 1 — Lire et déduire", taches:[{n:1, libelle:"Lire les relevés et y repérer le défaut"}, {n:2, libelle:"Compléter l'algorigramme, puis déduire les deux seuils et la plage horaire"}]},
   "s2": {titre:"Séance 2 — Tester et réinvestir", taches:[{n:3, libelle:"Éprouver la correction sur les quatre scénarios du banc de test"}, {n:4, libelle:"Réinvestir sur le lampadaire qui clignote au crépuscule"}]}
 };
 function majTaches(){

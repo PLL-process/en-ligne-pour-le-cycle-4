@@ -285,7 +285,7 @@ E2 = dict(
     production="le FAST du lampadaire complété, la raison de l'intrus, et une lecture «&nbsp;pourquoi&nbsp;?&nbsp;».",
     mots=[MOT_ST,
           ("détecteur de mouvement", "un composant qui repère qu'un corps chaud (une personne, un animal) bouge devant lui."),
-          ("batterie", "un réservoir d'énergie électrique&nbsp;: elle se charge le jour et rend l'énergie la nuit."),
+          ("batterie", "un réservoir d'énergie&nbsp;: elle la garde sous forme chimique et rend de l'énergie électrique la nuit."),
           ("panneau solaire", "un panneau qui capte la lumière du soleil et la transforme en énergie électrique. Il ne garde rien&nbsp;: "
            "la nuit, il ne donne plus rien."),
           ("intrus", "un mot de la banque qui n'a sa place dans aucune case.")],
@@ -670,7 +670,7 @@ E6 = dict(
     mots=[SIGLE,
           ("anémomètre", "un capteur qui mesure la vitesse du vent."),
           MOT_LED,
-          ("batterie 12 V", "une batterie de 12 volts&nbsp;: une très basse tension, sans danger au toucher. Elle stocke l'énergie du "
+          ("batterie 12 V", "une batterie de 12 volts&nbsp;: une très basse tension, où le risque de choc électrique est très faible. Elle stocke l'énergie du "
            "panneau solaire pour la nuit."),
           ("alternative", "plusieurs solutions possibles pour une même fonction, reliées par «&nbsp;ou&nbsp;»&nbsp;: on choisira plus tard.")],
     documents=[dict(svg=STATION_ERREURS, legende="Le FAST de la station d'alerte, tel que l'équipe l'a proposé. Il contient trois erreurs.",

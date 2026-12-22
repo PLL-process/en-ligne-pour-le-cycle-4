@@ -22,6 +22,8 @@ Dans chaque page de séquence (`sequence*.html`, hors archives et `_outils`) :
   R1  chaque panneau de séance `id="s2"`, `id="s3"`… (ou `id="seance2"`…, 5e_C4.7) contient un bloc `data-reprise` (balise quelconque) ;
   R2  ce bloc porte au moins deux questions (`fieldset`, ou éléments `data-question`) ;
   R3  il vient AVANT le volet « 📖 Rappel » (`details.rappel-ouverture`) quand la séance en a un ;
+  R5  aucun champ de réponse ne la précède dans la séance : la reprise OUVRE la séance (22/12/2026 : dix-sept reprises du
+      thème 2 étaient posées après les activités, et rien ne le disait) ;
   R4  le bilan de la page (un élément `data-bilan`, ou le bloc titré « Bilan ») contient un champ `data-flou`
       (« ce qui reste flou, et quand je le reprends »).
 Ce que la machine ne peut pas juger : que les questions portent bien sur une séance précédente, et sur un acquis
@@ -52,6 +54,7 @@ PANNEAU = re.compile(r'<(?:div|section)\b[^>]*\bclass="[^"]*\bseance-panel\b[^"]
 REPRISE = re.compile(r'<(\w+)\b[^>]*\bdata-reprise\b[^>]*>')
 RAPPEL = re.compile(r'<details\b[^>]*\bclass="[^"]*\brappel-ouverture\b')
 QUESTION = re.compile(r'<fieldset\b|\bdata-question\b')
+CHAMP = re.compile(r'<(?:input|select|textarea)\b')
 BILAN = re.compile(r'\bdata-bilan\b|<h[23][^>]*>[^<]*\bBilan\b', re.I)
 FLOU = re.compile(r'\bdata-flou\b')
 
@@ -104,6 +107,8 @@ def mesurer_page(texte):
         rap = RAPPEL.search(corps)
         if rap and rap.start() < r.start():
             manques.append((n, "R3 la reprise vient après le « 📖 Rappel » déplié"))
+        if CHAMP.search(corps, 0, r.start()):
+            manques.append((n, "R5 la reprise vient après une activité : elle doit ouvrir la séance"))
     b = BILAN.search(texte)
     flou = None if not b else bool(FLOU.search(texte, b.start()))
     return compte, manques, flou

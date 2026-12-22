@@ -5,11 +5,12 @@ Aucune image de manuel, de Google Images ou de site tiers ; aucun hotlinking.
 
 | Fichier | Type | Usage pédagogique (règle v2) | Licence | Poids |
 |---|---|---|---|---|
-| `Images/chaine_energie_a_elaborer.svg` | SVG original (Fable) | image-objet : gabarit + palette, fonctions fournies (QCM) | CC0 | ~6 Ko |
-| `Images/chaine_energie_a_elaborer_muet.svg` | SVG original (écosystème Pascal/Claude, 18/11/2026) | image-objet : gabarit muet + palette, fonctions et composants à trouver (act. 1, à imprimer) ; engendré par `_outils/regenerer_chaines_energie.py gabarit_muet` | CC0 | ~34 Ko |
+| `Images/chaine_energie_a_elaborer.svg` | SVG original (Fable) | image-objet : gabarit + palette, fonctions fournies (n'est plus affiché depuis le 22/12/2026 : le QCM montre le gabarit muet) | CC0 | ~6 Ko |
+| `Images/chaine_energie_a_elaborer_muet.svg` | SVG original (écosystème Pascal/Claude, 18/11/2026) | image-objet : gabarit muet + palette, fonctions et composants à trouver (act. 1, à imprimer ; QCM) ; engendré par `_outils/regenerer_chaines_energie.py gabarit_muet` | CC0 | ~34 Ko |
 | `Images/chaine_energie_a_elaborer_corrige.svg` | SVG original (écosystème Pascal/Claude, 18/11/2026) | image-explication : la chaîne complète — composants, fonctions et énergies — dans la correction de l'activité 1 ; engendré par `_outils/regenerer_chaines_energie.py gabarit_corrige` | CC0 | ~35 Ko |
-| `Images/contraintes_site_cyclonique.svg` | SVG original (Fable) | image-objet : les 5 contraintes du site à lire (act. 3, QCM) | CC0 | ~5 Ko |
-| `Images/materiaux_procedes_abaque.svg` | SVG original (Fable) | image-objet : l'abaque à exploiter (act. 4, QCM) | CC0 | ~6 Ko |
+| `Images/contraintes_site_cyclonique.svg` | SVG original (Fable) | image-explication : les 5 contraintes et ce qu'elles imposent (correction de l'act. 3, depuis le 22/12/2026) | CC0 | ~5 Ko |
+| `Images/materiaux_procedes_abaque.svg` | SVG original (Fable) | image-explication : matériau, procédé et raisons de chaque pièce (correction de l'act. 4, depuis le 22/12/2026) | CC0 | ~6 Ko |
+| `Images/doc_contraintes_site.svg`, `doc_pieces_station.svg`, `doc_materiaux_station.svg`, `doc_procedes_station.svg`, `doc_pieces_et_procedes.svg` | SVG originaux (écosystème Pascal/Claude, 22/12/2026) | documents à lire, qui donnent les données et jamais le choix (act. 3, act. 4, QCM) ; engendrés par `documents_qcm.py` puis `_outils/document_qcm.py` (n°345) | CC0 | ~4 Ko chacun |
 | `Images/cinq_conversions.svg` | SVG original (Fable), dessiné par `_outils/cinq_conversions/generer.py --complet` | image-explication : les cinq conversions du programme, en rappel replié dans l'activité 1 (17/11/2026) ; le même dessin qu'en 5e et en 4e | CC0 | ~6 Ko |
 | `Images/chaine_volet_anticyclone.svg` | SVG original (Fable), dessiné par `_outils/regenerer_chaines_energie.py volet` (source draw.io dans `_generation/chaines_energie/`) | image-explication : corrigé du défi « volet anti-cyclone » du Bonus — le vérin en situation (17/11/2026) | CC0 | ~12 Ko |
 

@@ -1830,7 +1830,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
         <div class="lab" style="margin-top:1.25rem">
           <span class="tag">Preuve 2 · Les textes</span>
           <h3 style="margin-top:.8rem">Ton prénom, pour une machine, est une suite de 0 et de 1</h3>
-          <p class="section-intro">Une table commune à toutes les machines donne un numéro à chaque caractère.<br>Elle s’appelle le code ASCII étendu (ASCII : American Standard Code for Information Interchange, code américain standard pour l’échange d’information).<br>Chaque numéro est rangé dans 1 octet : 8 bits.</p>
+          <p class="section-intro">Une table donne un numéro à chaque caractère.<br>Ici, c’est le code ASCII étendu (ASCII : American Standard Code for Information Interchange, code américain standard pour l’échange d’information).<br>Chaque numéro est rangé dans 1 octet : 8 bits.<br>Aujourd’hui, les téléphones utilisent une table plus grande, Unicode : « é » y prend 2 octets.</p>
           <div class="field" style="max-width:340px;margin-top:1rem"><label for="name-input">Écris ton prénom</label><input id="name-input" type="text" maxlength="20" value="Léa" autocomplete="off" aria-describedby="name-note"></div>
           <p class="note" id="name-note">Ton prénom reste sur ton écran : il n’est ni envoyé ni enregistré.</p>
           <div class="weight-table-wrap" style="margin-top:1rem" tabindex="0" role="region" aria-label="Tableau défilant : chaque caractère du prénom, son numéro, son écriture binaire et hexadécimale">
@@ -1840,7 +1840,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
             </table>
           </div>
           <p class="feedback" id="name-summary" aria-live="polite">« Léa » : 3 caractères = 3 octets = 24 bits.</p>
-          <p>Quand tu envoies un message, ce ne sont pas des lettres qui voyagent : c’est cette suite de 0 et de 1.</p>
+          <p>Quand tu envoies un message, ce ne sont pas des lettres qui voyagent : c’est une suite de 0 et de 1, comme celle-ci.</p>
         </div>
 
         <div class="lab" style="margin-top:1.25rem">
@@ -1971,6 +1971,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
             <div class="mastery-step" data-mastery="insufficient"><strong>0–4</strong><br>Maîtrise insuffisante</div><div class="mastery-step" data-mastery="fragile"><strong>5–9</strong><br>Maîtrise fragile</div><div class="mastery-step" data-mastery="satisfactory"><strong>10–14</strong><br>Maîtrise satisfaisante</div><div class="mastery-step" data-mastery="very-good"><strong>15–20</strong><br>Très bonne maîtrise</div>
           </div>
           <div class="button-row"><a class="button" href="#exercices">Revoir mes réponses</a><button class="button danger" type="button" id="btnReset">Recommencer à zéro</button><button class="button" type="button" id="print-button">Imprimer mon bilan</button></div>
+          <p>Tu sais écrire 3 en binaire ? Retourne coder le rouge de la station : <a href="../3e_C4.3/sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html">séquence de la station, activité 4</a>.</p>
         </div>
       </div>
     </section>
@@ -2039,7 +2040,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
       { id:'s2', group:'situation', level:'Une adresse', context:'La box de la maison a l’adresse <b>192.168.1.254</b>.<br>Chaque nombre d’une adresse tient sur 1 octet.', prompt:'Écris le dernier nombre, 254, en binaire sur 8 bits.', answer:'11111110', hint:'254 = 255 − 1 : tous les bits valent 1, sauf celui de poids 1.', correction:'255 = 11111111₂.<br>254 vaut un de moins : le bit de poids 1 passe à 0.<br>254₁₀ = 11111110₂.' },
       { id:'s3', group:'situation', level:'Un caractère', context:'Dans la table ASCII (le code des caractères), la lettre « K » porte le numéro <b>75</b>.', prompt:'Écris ce numéro en hexadécimal.', answer:'4B', hint:'75 = 4×16 + 11, et 11 s’écrit B.', correction:'75 ÷ 16 donne 4, reste 11.<br>11 s’écrit B.<br>« K » = 75₁₀ = 4B₁₆.' },
       { id:'s4', group:'situation', level:'Une LED', context:'Une carte Arduino règle la luminosité d’une LED (diode électroluminescente) avec un nombre de 0 (éteinte) à 255 (pleine lumière).<br>Le programme envoie l’octet <b>11000000₂</b>.', prompt:'Quel nombre décimal reçoit la LED ?', answer:'192', hint:'Les deux bits à 1 ont les poids 128 et 64.', correction:'11000000₂ = 128 + 64 = 192.<br>192 sur 255, c’est environ les trois quarts : la LED brille fort, sans être au maximum.' },
-      { id:'s5', group:'situation', level:'Un capteur', context:'La station d’alerte cyclonique envoie l’humidité de l’air sur 1 octet.<br>Elle transmet <b>52₁₆</b>.', prompt:'Quelle humidité a-t-elle mesurée, en pour cent ?<br>Écris seulement le nombre.', answer:'82', hint:'Le 5 pèse 16 : calcule 5×16 + 2.', correction:'52₁₆ = 5×16 + 2 = 82.<br>La station a mesuré 82 pour cent d’humidité : un air très humide, fréquent en Martinique.' }
+      { id:'s5', group:'situation', level:'Un capteur', context:'La station d’alerte cyclonique envoie la vitesse du vent sur 1 octet.<br>Elle transmet <b>52₁₆</b>.', prompt:'Quelle vitesse a-t-elle mesurée, en km/h (kilomètres par heure) ?<br>Écris seulement le nombre.', answer:'82', hint:'Le 5 pèse 16 : calcule 5×16 + 2.', correction:'52₁₆ = 5×16 + 2 = 82.<br>La station a mesuré un vent de 82 km/h.' }
     ];
     const GROUP_LABELS = { binary:'Binaire', hex:'Hexadécimal', situation:'En situation' };
 

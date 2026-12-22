@@ -47402,3 +47402,24 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 - 26 pages reçoivent le lien complet vers la synthèse élève canonique, au bloc final d'entraînement ; les trois feuillets intermédiaires de la station cyclonique ne le reçoivent pas afin de ne pas anticiper les séances suivantes. La page intégrale et le dernier feuillet de recette disposent du lien. Les renvois de remédiation ciblés sont conservés.
 - 338 contrôles statiques (13 par page) : cible exacte vérifiée, une seule insertion avant l'entraînement, liens préexistants, scripts, questions et formulaires inchangés. Aucun lien professeur ajouté. Le test Chromium local n'a pas démarré ; contrôle en ligne après publication, sans prétention de test physique ni de fichier autonome.
 - Coordination : 11 pages du thème 2 encore sans lien complet transmises à Claude (relecture en cours) via CHANTIERS_EN_COURS.md, aucun écrasement du lot en cours.
+
+## 2026-12-22 — Thème 2 lu en entier : 306 constats, corrections, liaisons séance / atelier (Claude, branche `fable/theme2-lecture-et-fusion`)
+
+Pascal : « Oui » à la même relecture que le thème 1. Audit complet : `docs/audits/AUDIT_THEME_2_LECTURE_2026-12-22.md`.
+
+- **Lu** : 17 séquences, 23 banques (700 questions), entraînements, ateliers, TP, données : environ 335 000 mots. 306 constats, 305
+  appliqués dont 4 en partie, 1 écarté. Les lots V3 de la Sentinelle (#1480 à #1484) sont gardés et combinés.
+- **Décisions prises sur la carte blanche** :
+  - jardin de 4e : un seul seuil, 40 %, en C4.1 et C5.1 ; C6.1 fait découvrir 35 et 45 ; C6.2 garde 30 %, que l'élève règle ; le vrai
+    jardin est en 12 V, la maquette de classe en 5 V au plus ; réseau du jardin 192.168.1, serre 192.168.20 ;
+  - station de 3e : le fusible de C5.1 ne protège que la sirène, la carte a sa propre alimentation ;
+  - logiciel de réseau : Packet Tracer, Filius en rechange ; les trois QCM de complément de 4e_C4.7 s'annoncent « pour aller plus loin » ;
+  - lire un capteur se dessine en parallélogramme partout ; la forme de « commander » reste à trancher par Pascal ;
+  - « 12 V sans danger au toucher » devient « où le risque de choc électrique est très faible », dans les ateliers aussi ;
+  - LED : sur 10 unités d'énergie, 4 en lumière et 6 en chaleur (ordre de grandeur ; l'ancien « 8 sur 10 » était trop beau).
+- **La reprise ouvre la séance (n°369)** : 23 reprises posées après les activités sont remontées (sept séquences du thème 2, 3e_C9.2) ;
+  `controle_reprise_espacee.py` gagne le repère R5. `controle_banque_qcm.py` sait lire une partie « Algorigramme ».
+- **Lien vers la synthèse élève** avant le QCM dans dix séquences (demande de Pascal transmise par la Sentinelle).
+- **Voix** : 17 consignes et la phrase 3 des films du lampadaire refaites, « à écouter ». Les prises remplacées sont retirées.
+- **Tests** : 54 suites du thème 2 jouées ; deux rouges, déjà sur `main` (4e_C4.1 test 18 quater, Book Train test 9). Mode mission :
+  19 pages sans refus ; 5e_C6.1 garde ses deux refus de la séance 2, réservée à une autre session.

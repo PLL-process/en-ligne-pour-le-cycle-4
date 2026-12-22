@@ -14,7 +14,8 @@ def bilan(objet, savoirs, gestes, revoir):
             "Maintenant je sais que ____, parce que ____ me l'a montré.",
             "Ce qui a changé mon avis, c'est ____.",
         ],
-        "bilan1": ["J'ai appris que " + s + " ____." for s in savoirs],
+        # « que un capteur » → « qu'un capteur » : l'élision se fait devant une voyelle (22/12/2026)
+        "bilan1": ["J'ai appris " + ("qu'" if s[:1].lower() in "aeiouyàâéèêëîïôùû" else "que ") + s + " ____." for s in savoirs],
         "bilan2": ["Je sais maintenant " + g + " ____." for g in gestes],
         "bilan3": [
             "Je dois encore revoir ____, parce que ____.",
@@ -94,7 +95,7 @@ A[S] = {
  "b2_cahier": [
    "Le message part de ____ et rejoint d'abord ____.",
    "Il passe ensuite par ____, puis franchit l'Atlantique par ____.",
-   "Il arrive enfin à ____ après être passé par le centre d'échange n°____.",
+   "Il arrive en Europe au ____, puis passe par la ____ avant d'atteindre ____.",
  ],
  "b4_just": [
    "Un protocole de routage commun est nécessaire parce que les routeurs doivent ____.",
@@ -132,7 +133,7 @@ A[S] = {
    "Les deux rues sont ____ et ____.",
  ],
  "e2_just": [
-   "Avec deux réseaux seulement, on peut écrire les routes à la main parce que ____.",
+   "Avec deux quartiers seulement, on peut écrire les routes à la main parce que ____.",
    "Avec des centaines de milliers de réseaux, ce n'est plus possible car ____.",
    "Un protocole de routage devient donc nécessaire pour que les routeurs ____ sans intervention humaine.",
  ],
@@ -165,9 +166,9 @@ A[S] = {
    "Sans cela, le lampadaire ____.",
  ],
  "e1_just": [
-   "Pour le mât, on choisit de l'acier galvanisé parce qu'en Martinique il doit résister à ____.",
-   "L'acier seul poserait le problème de ____.",
-   "La galvanisation ajoute ____, ce qui ____.",
+   "Pour le mât, je choisis ____ parce qu'en Martinique il doit résister à ____.",
+   "Sans protection, ce matériau poserait le problème de ____.",
+   "Sa protection ajoute ____, ce qui ____.",
  ],
  "e2_cahier": [
    "La chaîne d'énergie commence par ____, qui capte ____.",
@@ -175,12 +176,12 @@ A[S] = {
    "Elle se termine par ____, qui transforme ____ en ____.",
  ],
  "e6_just": [
-   "Chaque terminal doit avoir un nom unique parce que sinon ____.",
+   "Chaque appareil doit être désigné de façon unique parce que sinon ____.",
    "C'est comme ____ : deux ____ identiques rendraient la livraison ____.",
  ],
  **bilan("le lampadaire",
    ["un capteur sert à", "une batterie stocke l'énergie sous forme", "un matériau se choisit d'abord en fonction de"],
-   ["retrouver les trois fonctions de la chaîne d'énergie dans", "expliquer comment le lampadaire décide", "justifier qu'un terminal doit porter"],
+   ["retrouver les trois fonctions de la chaîne d'information dans", "expliquer comment le lampadaire décide", "justifier qu'un terminal doit porter"],
    "la chaîne d'énergie"),
 }
 
@@ -226,13 +227,13 @@ A[S] = {
    "Ce dont je ne suis pas sûr·e, c'est ____.",
  ],
  "c2_just": [
-   "L'arbre pose la question de la LED en premier parce qu'elle permet de savoir si ____.",
+   "L'arbre pose la question de la LED en premier parce que ce test est ____ (temps, outil), et qu'il permet de savoir si ____.",
    "Tant qu'on ne sait pas cela, on ne peut pas distinguer une panne de ____ d'une panne de ____.",
    "On ne change qu'une chose à la fois parce que sinon ____.",
  ],
  "c3_prot": [
-   "Étape 1 : je vérifie d'abord ____, parce que ____.",
-   "Étape 2 : si c'est correct, je contrôle ____ et j'attends de trouver ____.",
+   "Étape 1 : j'observe d'abord ____, parce que ____.",
+   "Étape 2 : si c'est correct, je mesure ____ et j'attends de trouver ____.",
    "Étape 3 : je ne modifie que ____, puis je ____ pour vérifier l'effet.",
    "Étape 4 : je note ____, pour que le suivant puisse ____.",
  ],

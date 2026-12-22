@@ -1684,12 +1684,12 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
   <h2 id="partie-2" style="margin-top:0">2. Comment le programme lit-il le capteur&nbsp;?</h2>
   <p>Le capteur est <b>analogique</b>&nbsp;: sa tension varie de façon continue. Le convertisseur analogique-numérique de la carte la représente dans l'exercice par un entier de 0 (sec) à 1&nbsp;023 (saturé). Le pourcentage indique la position dans cette échelle ; sur une vraie maquette, il faut étalonner les bornes. Suis le nombre 512&nbsp;:</p>
   <div class="chaine etapes">
-    <div><b class="e">1. Lire</b>Le capteur renvoie <code>512</code>.</div>
+    <div><b class="e">1. Lire</b>La carte lit <code>512</code> sur le capteur.</div>
     <div><b>2. Convertir</b>512 × 100 ÷ 1&nbsp;023, soit environ 50&nbsp;%.</div>
     <div><b class="s">3. Afficher</b>«&nbsp;Humidité du sol&nbsp;: 50&nbsp;%&nbsp;»</div>
     <div><b>4. Attendre</b>Une seconde, puis la boucle recommence.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: le capteur donne un <b>nombre brut</b>&nbsp;; le <b>programme</b> le
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la carte lit un <b>nombre brut</b>&nbsp;; le <b>programme</b> le
   convertit en information utile. Une instruction qui utilise une valeur vient <b>après</b> celle qui la produit.</p>
   <p class="piege">⚠️ <b>Le piège</b>&nbsp;: lire 512 comme un pourcentage. 512 sur 1&nbsp;023, c'est à peu près la
   moitié&nbsp;: 50&nbsp;%.</p>

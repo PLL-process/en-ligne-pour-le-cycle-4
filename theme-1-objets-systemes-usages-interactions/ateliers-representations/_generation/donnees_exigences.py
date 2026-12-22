@@ -642,7 +642,7 @@ E3 = dict(
         "la marge. Pas «&nbsp;atteint&nbsp;» (4&nbsp;min, c'est plus que 2&nbsp;min), pas «&nbsp;hors de la marge&nbsp;» "
         "(4&nbsp;min sans outil, c'est moins que 5&nbsp;min), pas «&nbsp;F0&nbsp;» (1.3 est en F3).",
         "<b>1.4</b> → 24&nbsp;V au lieu de 12&nbsp;V, en flexibilité <b>F0</b>&nbsp;: aucun écart accepté, donc <b>non validée</b>. "
-        "24&nbsp;V reste une très basse tension, sans danger au toucher&nbsp;: ce n'est pas la question. Le niveau est "
+        "24&nbsp;V reste une très basse tension, où le risque de choc électrique est très faible&nbsp;: ce n'est pas la question. Le niveau est "
         "impératif, et la pompe prévue pour 12&nbsp;V pourrait griller. Réglage&nbsp;: brancher l'alimentation de 12&nbsp;V prévue.",
         "<b>1.4, les autres verdicts</b> → pas «&nbsp;atteint&nbsp;» (24&nbsp;V n'est pas 12&nbsp;V), pas «&nbsp;dans la "
         "marge&nbsp;» (en F0, il n'y a pas de marge). «&nbsp;Hors de la marge&nbsp;» dit bien «&nbsp;non validée&nbsp;», mais "

@@ -339,31 +339,31 @@ ex(3, "Où mettre le compteur à zéro",
    corr=dict(svg="auto_annote", legende="L'algorigramme complet, annoté : un exemple guidé à garder"))
 
 ex(3, "Dérouler un nouveau matin",
-   "Ce matin, l'anémomètre et la sirène sont en panne ; le gyrophare et la liaison radio fonctionnent. Que vaut "
+   "Ce matin, le gyrophare et la sirène sont en panne ; l'anémomètre et la liaison radio fonctionnent. Que vaut "
    "defauts juste après le 3ᵉ tour ?",
    "2",
-   "Avant la boucle, defauts vaut 0. 1er tour : l'anémomètre est en panne, defauts passe à 1. 2e tour : le "
-   "gyrophare fonctionne, defauts reste à 1. 3e tour : la sirène est en panne, defauts passe à 2.",
-   [("1", "1 est la valeur après le 1er ou le 2e tour. Le 3e organe testé fonctionne-t-il ?"),
-    ("3", "3 compterait le gyrophare, qui fonctionne : un organe en état n'ajoute rien au compteur."),
-    ("0", "0 est la valeur avant la boucle : deux organes en panne ont déjà été testés.")],
+   "Avant la boucle, defauts vaut 0. 1er tour : l'anémomètre fonctionne, defauts reste à 0. 2e tour : le "
+   "gyrophare est en panne, defauts passe à 1. 3e tour : la sirène est en panne, defauts passe à 2.",
+   [("1", "1 est la valeur après le 2e tour. Le 3e organe testé fonctionne-t-il ?"),
+    ("3", "3 compterait l'anémomètre, qui fonctionne : un organe en état n'ajoute rien au compteur."),
+    ("0", "0 est la valeur avant la boucle et après le 1er tour.")],
    "Complète la trace ligne par ligne : un organe en panne ajoute 1, un organe qui fonctionne n'ajoute rien.",
-   "Le compteur ne redescend jamais : il garde ce qu'il a compté. Après le 2e tour, il vaut toujours ce qu'il "
-   "valait après le 1er.",
+   "Le compteur ne redescend jamais : il garde ce qu'il a compté. Après le 4e tour, il vaut toujours ce qu'il "
+   "valait après le 3e.",
    "Une trace se remplit ligne par ligne : la valeur avant, ce qui se passe, la valeur après.",
    doc=dict(trace=True, legende="Ma trace du matin — à compléter (facultatif, ce n'est pas noté)"),
    corr=dict(html=tableau(["Tour", "Organe testé", "Résultat du test", "defauts après ce tour"],
-                          [["—", "avant la boucle", "—", "0"], ["1", "anémomètre", "en panne", "1"],
-                           ["2", "gyrophare", "fonctionne", "1"], ["3", "sirène", "en panne", "2"],
+                          [["—", "avant la boucle", "—", "0"], ["1", "anémomètre", "fonctionne", "0"],
+                           ["2", "gyrophare", "en panne", "1"], ["3", "sirène", "en panne", "2"],
                            ["4", "liaison radio", "fonctionne", "2"]],
                           "La trace complète de ce matin")))
 
 ex(3, "Le moment de l'envoi",
-   "Toujours ce matin-là (anémomètre et sirène en panne), quand le bilan part-il, et que dit-il ?",
+   "Toujours ce matin-là (gyrophare et sirène en panne), quand le bilan part-il, et que dit-il ?",
    "une fois, après le 4ᵉ tour : « défaut sur 2 organe(s) »",
    "La décision « defauts = 0 ? » est placée après la boucle : on ne la prend qu'une fois les quatre organes "
    "testés. defauts vaut alors 2, la réponse est « non », et un seul message part : « défaut sur 2 organe(s) ».",
-   [("deux fois, aux tours 1 et 3 : « défaut sur 1 organe(s) »",
+   [("deux fois, aux tours 2 et 3 : « défaut sur 1 organe(s) »",
      "Ce serait le cas avec un envoi à l'intérieur de la boucle, dans la branche « en panne ». Où la décision "
      "est-elle placée sur le schéma ?"),
     ("quatre fois : un message à la fin de chaque tour",

@@ -29,6 +29,7 @@ CAS = [
     ("reprise conforme avant le rappel", P1 + s(2, REPRISE_OK + RAPPEL) + BILAN_OK, 1, [], True),
     ("reprise d'une seule question", P1 + s(2, '<div data-reprise><fieldset></fieldset></div>') + BILAN_OK, 1, ["R2"], True),
     ("reprise après le rappel déplié", P1 + s(2, RAPPEL + REPRISE_OK) + BILAN_OK, 1, ["R3"], True),
+    ("reprise posée après une activité", P1 + s(2, '<div class="card"><input type="radio" name="a"></div>' + REPRISE_OK) + BILAN_OK, 1, ["R5"], True),
     ("deux séances, une seule reprise", P1 + s(2, REPRISE_OK) + s(3, "<p>x</p>") + BILAN_OK, 2, ["R1"], True),
     ("bilan sans « ce qui reste flou »", P1 + s(2, REPRISE_OK) + BILAN_SANS, 1, [], False),
     ("une seule séance : rien à exiger", P1 + BILAN_OK, 0, [], True),

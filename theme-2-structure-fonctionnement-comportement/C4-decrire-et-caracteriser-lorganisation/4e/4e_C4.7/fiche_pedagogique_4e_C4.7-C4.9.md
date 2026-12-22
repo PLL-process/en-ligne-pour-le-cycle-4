@@ -10,7 +10,7 @@
 | Compétence parente | C4 — Décrire et caractériser l'organisation d'un OST |
 | Référentiel | BO n°9 du 29/02/2024 · codes arbitrés par `_outils/data_competences.py` (règle n°21) |
 | Domaines du socle | D1 « Les langages pour penser et communiquer » (lire un plan d'adressage comme un document technique, rédiger un diagnostic en 6 lignes) · D2 « Les méthodes et outils pour apprendre » (coopération pilote/copilote, revue de plan croisée, fichier .pkt nommé et rangé) · D4 « Les systèmes naturels et les systèmes techniques » (conception du plan d'adressage, démarche de diagnostic) — détail par activité dans la séquence |
-| CRCN | **2.3 Collaborer** et **5.2 Développer des documents multimédia / résoudre en équipe** : compétences explicitement citées par le programme 2024 pour ces codes. **5.1 Résoudre des problèmes techniques** travaillée en complément — repère verbatim « Identifier des problèmes techniques liés à un environnement informatique. » (niv. 2 consolidé, niv. 3 visé : l'élève élabore SA démarche ; cartouche règle n°7 en act. 4 et défi sans procédure en séance 4) |
+| CRCN | **2.3 Collaborer** et **5.2 Évoluer dans un environnement numérique** : compétences explicitement citées par le programme 2024 pour ces codes. **5.1 Résoudre des problèmes techniques** travaillée en complément — repère verbatim « Identifier des problèmes techniques liés à un environnement informatique. » (niv. 2 consolidé, niv. 3 visé : l'élève élabore SA démarche ; cartouche règle n°7 en act. 4 et défi sans procédure en séance 4) |
 | Logiciel embarqué | Cisco Packet Tracer **8.2** (vérifié en conditions réelles) — doctrine « obligatoire sur classique » |
 | Durée | 4 séances de 55 min |
 
@@ -42,7 +42,7 @@ Internet (3e, « Internet jusqu'à Sainte-Luce » + atelier routage MQ→NY).
 ## Situation déclenchante et problématique
 
 - **Situation** : la serre du collège, à Sainte-Luce. Un capteur d'ambiance neuf,
-  correctement branché, n'envoie aucune mesure — et l'imprimante à étiquettes est muette. M. Firmin
+  correctement branché, ne donne aucune mesure — et l'imprimante à étiquettes est muette. M. Firmin
   missionne la classe : concevoir le plan d'adressage, paramétrer l'adresse fixe (passerelle comprise),
   et dépanner avec méthode — dans le simulateur, jamais sur le réseau pédagogique.
 - **Problématique** : *Comment ajouter un objet connecté à un réseau local — et comment retrouver, avec
@@ -100,6 +100,9 @@ Les QCM d'adressage et de Zigbee ont chacun six questions sur document (n°345) 
 lu dans la séquence, et « Quatre liaisons sans fil », dont les ordres de grandeur sont ceux des corrections du QCM
 Zigbee (`documents_qcm.py` refuse si une correction change).
 
+Les trois QCM de complément (réseau local, adressage, Zigbee) dépassent la séquence : routeur, adresse publique ou privée,
+couches, VLAN, Zigbee, NFC. Une phrase le dit en tête de chacun (22/12/2026). Le QCM de la séquence est « SOS serre ».
+
 ## Différenciation, inclusion, accessibilité
 
 Règle « concevoir guidé, comme une recette » : l'élève conçoit SON plan avant de voir la référence, chaque
@@ -116,8 +119,7 @@ Formatif : passeport d'entrée sans note (S1), vérificateurs par activité, pro
 les 3 codes). Auto-positionnement par code.
 Évaluation pratique proposée (10 min, S4) : « Serre de Rivière-Salée — intervention n°47 » — un des trois
 fichiers PANNE remis à l'élève, diagnostic + réparation + fiche d'intervention avec preuve du re-test ;
-grille à 3 niveaux (fragile / satisfaisante / très bonne) dans la synthèse professeur. **Aucun corrigé
-d'évaluation n'est publié** : les trois pannes sont documentées dans la seule synthèse professeur.
+grille à 3 niveaux (fragile / satisfaisante / très bonne) dans la synthèse professeur. Les trois pannes et leur remède sont écrits dans la synthèse professeur, le README et cette fiche, tous publics : pour une évaluation notée, changer la panne avant de distribuer le fichier.
 Sommative écrite : à construire par l'enseignant sur un objet transféré (ex. ajouter une caméra au réseau
 du CDI) — **aucun corrigé sommatif dans le dépôt public**.
 
@@ -135,8 +137,7 @@ Cinq fichiers Packet Tracer accompagnent le lot, tous construits ET vérifiés a
 enseignant : `4e_serre_DEPART.pkt` (câblé, adresses vides), `4e_serre_TECHNO-C4.pkt` (maître, 5 équipements
 adressés, pings validés), `4e_serre_PANNE_A.pkt` (mauvaise rue, 100% loss vérifié),
 `4e_serre_PANNE_B.pkt` (Port Status Off, triangle rouge), `4e_serre_PANNE_C.pkt` (adressage (masque) : 255.255.255.240,
-100% loss vérifié). La panne « doublon d'adresse » n'a pas pu être fabriquée : Packet Tracer refuse la
-saisie d'une IP déjà utilisée — elle reste traitée à l'oral.
+100% loss vérifié). La panne « doublon d'adresse » n'a pas pu être fabriquée : Packet Tracer refuse la saisie d'une IP déjà utilisée — elle reste traitée à l'oral. Le bonus ne la propose donc plus (22/12/2026).
 
 
 ## La reprise espacée (03/12/2026, règles d'or n°369 et n°372, en essai)
@@ -144,7 +145,7 @@ saisie d'une IP déjà utilisée — elle reste traitée à l'oral.
 - En tête des séances 2, 3 et 4 : une reprise de deux questions, résolues de mémoire, sur des acquis des séances
   précédentes (la séance d'avant, et une plus ancienne quand il y en a une). Une réponse fausse dit pourquoi et
   renvoie à l'activité à relire. La reprise ne valide rien.
-- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
+- Séance 2 : l'activité 3 passe de 25 à 22 minutes ; l'activité 2 passe de 30 à 25 minutes le 22/12/2026, pour laisser 5 minutes à l'échauffement « les quatre gestes » (3 + 5 + 25 + 22 = 55 ; durées estimées, le fichier `4e_serre_DEPART.pkt` aide les binômes lents) ; séance 3 : l'activité 4 passe de 35 à 32 minutes ; la séance 4 (50 minutes) garde la place des 3 minutes.
 - Le bilan demande « ce qui reste flou pour moi, et quand je le reprends ».
 
 <!-- report-lsu : début — engendré par _outils/report_lsu.py depuis la matrice et les critères de la séquence ; ne pas modifier ici -->

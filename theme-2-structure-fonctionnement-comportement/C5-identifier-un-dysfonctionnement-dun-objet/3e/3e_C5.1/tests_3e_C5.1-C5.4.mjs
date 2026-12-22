@@ -132,12 +132,16 @@ const PLAN = await p.evaluate(() => {
       champs[m[1]] = { mode: 'prefixe', v: m[2] };
     for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===?\s*(-?\d+(?:\.\d+)?)/g))
       champs[m[1]] = { mode: 'nombre', v: m[2] };
+    /* depuis « vérifier les nombres sur leur écran de réponse », le nombre attendu est écrit sur le champ */
+    for (const m of src.matchAll(/num\("([\w.]+)"\)\s*===?\s*Number\(/g))
+      champs[m[1]] = { mode: 'nombre', v: document.getElementById(m[1]).dataset.nombreAttendu };
     /* La prose : on relève les mots que la page exige et la longueur qu'elle
        demande, sans interpréter la structure des ET/OU — les contenir TOUS
        satisfait chaque groupe, quelle qu'en soit la forme. */
     const proses = [...new Set([...src.matchAll(/txt\("([\w.]+)"\)/g)].map(m => m[1]))];
     if (proses.length) {
       const mots = [...src.matchAll(/\.includes\("([^"]+)"\)/g)].map(m => m[1]);
+      for (const m of src.matchAll(/\[((?:"[^"]*",?)+)\]\.some/g)) mots.push(...JSON.parse('[' + m[1] + ']'));
       const alt = src.match(/match\(\/([^/]+)\/g\)/);
       if (alt) mots.push(...alt[1].split('|'));
       const longueur = Math.max(0, ...[...src.matchAll(/length\s*>=\s*(\d+)/g)]
@@ -224,7 +228,7 @@ const SIM = await p.evaluate(() => PANNES.map(x => ({ nom: x.nom, coupable: x.co
   mesures: x.mesures })));
 await remplir(4); await valider(4);
 ok('9 · activité 4 REFUSÉE malgré les 2 réponses justes — les pannes ne sont pas résolues',
-   /2 \/ 2/.test(await retour(4)) && /Résous d'abord les DEUX pannes/.test(await retour(4))
+   /2 \/ 2/.test(await retour(4)) && /Résous et reteste les DEUX pannes/.test(await retour(4))
    && !(await valide(4)), (await retour(4)).slice(0, 75));
 
 await ouvrirPour('simPanneNum');
