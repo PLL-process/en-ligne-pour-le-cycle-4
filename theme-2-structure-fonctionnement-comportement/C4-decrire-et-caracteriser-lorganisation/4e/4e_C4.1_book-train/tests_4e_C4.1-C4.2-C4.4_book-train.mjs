@@ -114,9 +114,20 @@ const lien = p.locator('#video-book-train a.ressource-lien');
 ok('8 · la vidéo s\'ouvre dans un nouvel onglet, depuis un lien',
    (await lien.count()) === 1 && (await lien.getAttribute('target')) === '_blank'
    && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(await lien.getAttribute('href')));
-ok('9 · l\'activité dit qu\'elle demande Internet, et son repli (n°305)',
-   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 1
-   && (await p.locator('#video-book-train .ressource-repli').count()) === 1);
+// 22/12/2026 : la vidéo est devenue un complément ; les deux observations sont désormais au pied de la question.
+const repliVideo = await p.locator('#video-book-train .ressource-repli').innerText();
+const preuvesVideo = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => {
+  const d = f.querySelector('p.doc'); return d && d.textContent.trim();
+}));
+ok('9 · la vidéo est facultative : le repli et les deux observations sont disponibles hors ligne (n°305)',
+   (await p.locator('#video-book-train p.activite-en-ligne').count()) === 0
+   && (await p.locator('#video-book-train .ressource-repli').count()) === 1
+   && /sans elle/.test(repliVideo)
+   && /vidéo YouTube et sa traduction sont des compléments/.test(await p.locator('#video-book-train > p').first().innerText())
+   && preuvesVideo.length === 2
+   && preuvesVideo.every(d => d && /Observation disponible sans vidéo/.test(d) && d.length > 100)
+   && /le suivant ne peut partir/i.test(preuvesVideo[0])
+   && /deux bords restent à la même hauteur/i.test(preuvesVideo[1]), JSON.stringify(preuvesVideo));
 const groupes = await p.$$eval('#video-book-train fieldset.qcm-groupe', fs => fs.map(f => ({
   legende: !!f.querySelector('legend'), bonne: f.dataset.bonne,
   valeurs: [...f.querySelectorAll('input[type=radio]')].map(i => i.value),
@@ -423,7 +434,22 @@ async function parAdresse(ancre) {
   const pg = await c.newPage(); const e = [];
   pg.on('pageerror', x => e.push(x.message));
   await pg.goto(pathToFileURL(PAGE).href + (ancre ? '#' + ancre : ''), { waitUntil: 'load' });
-  await pg.waitForTimeout(500);
+  // Le défilement natif est fluide (scroll-behavior:smooth) et commence après le délai
+  // de l'ancre ; 500 ms ne garantissent pas sa fin. Attendre la visibilité finale,
+  // sans faire défiler la page soi-même, ni transformer un échec en succès.
+  if (ancre === 's3') {
+    try {
+      await pg.waitForFunction(() => {
+        const panneau = document.querySelector('.panneau.actif');
+        const gare = document.querySelector('[role="tab"][aria-selected="true"]');
+        if (!panneau || panneau.id !== 's3' || !gare || gare.id !== 'tab-s3') return false;
+        const r = gare.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight;
+      }, null, { timeout: 2500 });
+    } catch { /* l'assertion 39 ci-dessous garde la mesure réelle en échec */ }
+  } else {
+    await pg.waitForTimeout(500);
+  }
   const etat = await pg.evaluate(id => {
     const actif = document.querySelector('.panneau.actif'), cible = id ? document.getElementById(id) : null;
     const gare = document.querySelector('[role="tab"][aria-selected="true"]'), r = gare.getBoundingClientRect();

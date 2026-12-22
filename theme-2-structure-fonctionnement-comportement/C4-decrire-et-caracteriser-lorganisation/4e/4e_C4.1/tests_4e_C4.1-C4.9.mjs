@@ -468,7 +468,7 @@ ok('BS 5 · rechargement : les deux réponses du billet de sortie reviennent',
   const papier = await p.evaluate(() => {
     const vis = e => getComputedStyle(e).display !== 'none' && e.offsetHeight > 0;
     const t = document.querySelector('#pv_4e_e6 .tableau-menus');
-    return { listes: [...t.querySelectorAll('.pp-choix')].filter(vis).length,
+    return { listes: [...t.querySelectorAll('.pp-choix, .re-papier')].filter(vis).length,
              menus: [...t.querySelectorAll('select')].filter(vis).length,
              textes: [...t.querySelectorAll('.menu-vu')].filter(v => vis(v) && v.textContent.trim()).length };
   });
