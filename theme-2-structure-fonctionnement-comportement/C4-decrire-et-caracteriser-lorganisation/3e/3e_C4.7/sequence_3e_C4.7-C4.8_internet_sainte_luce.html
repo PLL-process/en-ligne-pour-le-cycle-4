@@ -3713,6 +3713,23 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Le message part TOUJOURS du réseau local (routeur du collège = étape 1), et finit TOUJOURS chez le destinataire. Entre les deux : d'abord l'île, puis l'océan, puis l'Europe.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre logique : collège (1) → opérateur antillais (2) → câble sous-marin (3) → point d'atterrissage/centre d'échange (4) → routeurs français (5) → téléphone (6).</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- demonstration-394 « demo-ordre-du-message » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-ordre-du-message" aria-label="La réponse démontrée : Pourquoi le message passe dans cet ordre">
+<p class="demo-titre">🧭 Pourquoi le message passe dans cet ordre</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> l'ordre des étapes, de la station de Sainte-Luce jusqu'à Paris.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Le message part d'un petit réseau&nbsp;: celui du collège.</li><li>Entre la Martinique et l'Europe, il y a l'océan.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On part du plus près.</p><p class="demo-calcul">station →&nbsp;routeur du collège →&nbsp;opérateur antillais</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le message ne peut sortir que par la porte de son réseau. Cette porte, c'est le routeur du collège.</p></div></li>
+<li><div><p>On cherche comment traverser l'océan.</p><p class="demo-calcul">opérateur antillais →&nbsp;câble sous-marin</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'opérateur antillais relie les maisons de l'île, pas les continents. Pour aller plus loin, il lui faut le câble posé au fond de la mer.</p></div></li>
+<li><div><p>On arrive de l'autre côté.</p><p class="demo-calcul">câble →&nbsp;atterrissage et centre d'échange</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Un câble sort de l'eau quelque part&nbsp;: c'est l'atterrissage. Tout près, les réseaux se passent les messages, comme dans une gare de correspondance.</p></div></li>
+<li><div><p>On finit par le plus près du destinataire.</p><p class="demo-calcul">routeurs français →&nbsp;box →&nbsp;notification</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est le même chemin qu'au départ, dans l'autre sens&nbsp;: de l'opérateur vers une maison. La notification vient en dernier, car le téléphone ne prévient que d'un message arrivé.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Du réseau du collège à l'opérateur, puis le câble, puis le réseau du destinataire.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> retire une étape et demande-toi si le message peut continuer. Sans le câble, il reste sur l'île&nbsp;: l'étape était bien nécessaire, et à cette place.</p>
+</section>
+<!-- demonstration-394 « demo-ordre-du-message » : fin -->
       <p><b>Le schéma fléché attendu sur une feuille de brouillon</b>&nbsp;:</p>
       <figure class="schema-corrige" style="margin:.4rem auto .8rem;max-width:460px;text-align:center">
           <img class="figure" src="Images/trajet_alerte_schema_fleche_corrige.svg" alt="Schéma fléché du trajet de l'alerte, de haut en bas : la station d'alerte de Sainte-Luce, le routeur du réseau local, le réseau de l'opérateur antillais, le câble sous-marin au fond de l'Atlantique, le centre d'échange Internet en Europe, la box de la tante à Paris, son téléphone." loading="lazy" style="max-width:100%;height:auto">
@@ -4179,6 +4196,23 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Compare le DÉBUT de l'adresse de destination avec les réseaux de la table : <code>203.0.113.7</code> commence par <code>203.0.113</code>…</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Paquet D : la route normale (R4) est morte. <br>La règle « tout le reste → R3 » sert de secours, le temps que les tables se mettent à jour. <br>Pour la justification : pense à deux personnes qui ne parlent pas la même langue et doivent se transmettre un colis avec des consignes précises…</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- demonstration-394 « demo-aiguillage-r2 » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-aiguillage-r2" aria-label="La réponse démontrée : Lire la table du routeur, paquet par paquet">
+<p class="demo-titre">🧭 Lire la table du routeur, paquet par paquet</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> vers quel routeur R2 envoie chaque paquet.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Réseau 198.51.100.x →&nbsp;R1. Réseau 203.0.113.x →&nbsp;R4. Tout le reste →&nbsp;R3.</li><li>On compare seulement le début de l'adresse&nbsp;: ici, les trois premiers nombres.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>Paquet A.</p><p class="demo-calcul">203.0.113.7 commence par 203.0.113 →&nbsp;R4</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On cherche ce début dans la table, comme on cherche un nom de rue sur un plan. Le dernier nombre, 7, ne sert qu'à l'arrivée.</p></div></li>
+<li><div><p>Paquet B.</p><p class="demo-calcul">198.51.100.42 commence par 198.51.100 →&nbsp;R1</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le geste est le même, avec l'autre ligne de la table.</p></div></li>
+<li><div><p>Paquet C.</p><p class="demo-calcul">172.16.9&nbsp;: absent de la table →&nbsp;R3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Ce début n'est écrit nulle part. Le routeur ne jette pas le paquet&nbsp;: il suit la ligne «&nbsp;tout le reste&nbsp;», comme un panneau «&nbsp;toutes directions&nbsp;».</p></div></li>
+<li><div><p>Paquet D.</p><p class="demo-calcul">203.0.113 →&nbsp;R4 ✘ coupé →&nbsp;R3</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> La table dit R4, mais la liaison est coupée. Il reste la route «&nbsp;tout le reste&nbsp;», le temps que les tables se mettent à jour.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">A vers R4, B vers R1, C et D vers R3.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> A et D ont le même début, 203.0.113. Sans la coupure, ils partiraient tous les deux vers R4&nbsp;: c'est bien la panne qui change la route de D.</p>
+</section>
+<!-- demonstration-394 « demo-aiguillage-r2 » : fin -->
     <object class="figure" data="Images/table_routage_jeu.svg" type="image/svg+xml" aria-label="Le routeur R2 reçoit un paquet pour 203.0.113.25 ; sa table de routage indique de passer par R4 ; en cas de panne de R4 la table se met à jour et le trafic passe par R3">La table de routage du routeur R2 (SVG)</object>
       <p><b>Aiguillage :</b> <br>
       A : vers R4. <br>

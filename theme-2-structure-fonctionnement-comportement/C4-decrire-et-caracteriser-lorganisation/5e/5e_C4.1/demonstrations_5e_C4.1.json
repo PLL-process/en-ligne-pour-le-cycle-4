@@ -64,5 +64,85 @@
    ],
    "credit": "Captures : Cisco Packet Tracer 8.2 · © Cisco Systems, Inc., prises dans un autre réseau de la classe : les fenêtres sont les mêmes, les adresses changent. Le cadre jaune est ajouté par la page."
   }
+ ],
+ "demonstrations": [
+  {
+   "id": "demo-lire-la-table",
+   "titre": "Lire la table sans se tromper de colonne",
+   "cherche": "quel lampadaire dépanner, lequel a la batterie la plus faible, et combien datent de 2025.",
+   "sait": [
+    "Une ligne = un lampadaire. Une colonne = un renseignement.",
+    "Le titre de la colonne s'appelle un descripteur."
+   ],
+   "etapes": [
+    {
+     "fait": "On choisit d'abord la colonne.",
+     "pourquoi": "La question parle d'un seul renseignement. Regarder toute la table à la fois embrouille.",
+     "calcul": "n'éclaire plus → etat · batterie → batterie_pct · posé en → annee_pose"
+    },
+    {
+     "fait": "Qui n'éclaire plus ? On descend la colonne etat.",
+     "pourquoi": "« LED en panne » : plus de lumière du tout. « Batterie faible » : il éclaire encore. Ce n'est donc pas la même urgence.",
+     "calcul": "L5 : LED en panne"
+    },
+    {
+     "fait": "Quelle batterie est la plus faible ? On descend batterie_pct.",
+     "pourquoi": "La plus faible, c'est le plus petit nombre.",
+     "calcul": "12 < 66 < 74 < 78 < 85 < 91 → L3"
+    },
+    {
+     "fait": "Combien en 2025 ? On descend annee_pose et on compte.",
+     "pourquoi": "On compte les cases qui portent 2025, pas les nombres eux-mêmes.",
+     "calcul": "L4, L6 → 2 lampadaires"
+    },
+    {
+     "fait": "La couleur du mât : pourquoi une colonne, et pas une ligne ?",
+     "pourquoi": "Une ligne de plus serait un lampadaire de plus. La couleur est un renseignement sur chacun d'eux : c'est donc une colonne.",
+     "calcul": "couleur_mat"
+    }
+   ],
+   "resultat": "L5 à dépanner, L3 pour la batterie, 2 lampadaires posés en 2025.",
+   "verifie": "relis la ligne entière de chaque réponse. L5 : 66 % de batterie, donc sa batterie va bien. C'est bien la LED le problème.",
+   "correction": "4"
+  },
+  {
+   "id": "demo-huit-fonctions",
+   "titre": "Trouver la fonction de chaque élément",
+   "cherche": "la fonction des huit éléments du lampadaire.",
+   "sait": [
+    "Chaîne d'information : elle sait et elle décide. Chaîne d'énergie : elle fait.",
+    "Une fonction dit ce que l'élément <b>fait</b>, pas comment il s'appelle."
+   ],
+   "etapes": [
+    {
+     "fait": "On trie d'abord : information ou énergie ?",
+     "pourquoi": "On se demande ce qui circule. Un renseignement : c'est en haut. De quoi éclairer : c'est en bas.",
+     "calcul": "capteurs, carte, sortie de commande en haut · les cinq autres en bas"
+    },
+    {
+     "fait": "En haut, on suit le renseignement.",
+     "pourquoi": "C'est comme toi : tu vois, tu réfléchis, tu parles.",
+     "calcul": "capteurs → ACQUÉRIR · carte → TRAITER · sortie → COMMUNIQUER"
+    },
+    {
+     "fait": "En bas, on suit l'énergie, à partir du soleil.",
+     "pourquoi": "Le panneau change la lumière en électricité : changer de forme, c'est convertir. Le régulateur fournit la bonne tension. La batterie garde l'énergie pour la nuit.",
+     "calcul": "panneau → CONVERTIR · régulateur → ALIMENTER · batterie → STOCKER"
+    },
+    {
+     "fait": "On finit par les LED.",
+     "pourquoi": "L'interrupteur commandé ouvre ou ferme le passage, comme un robinet. Les LED changent l'électricité en lumière : c'est encore convertir.",
+     "calcul": "interrupteur → DISTRIBUER · LED → CONVERTIR"
+    },
+    {
+     "fait": "On regarde l'étiquette qui reste.",
+     "pourquoi": "TRANSMETTRE, c'est faire passer un mouvement, comme la chaîne d'un vélo. Rien ne tourne et rien n'avance dans ce lampadaire.",
+     "calcul": "TRANSMETTRE : en trop"
+    }
+   ],
+   "resultat": "trois fonctions en haut, cinq en bas. CONVERTIR sert deux fois.",
+   "verifie": "à chaque CONVERTIR, la forme doit changer. Panneau : lumière → électricité. LED : électricité → lumière. C'est bien le cas.",
+   "correction": "9"
+  }
  ]
 }

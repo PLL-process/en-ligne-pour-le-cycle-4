@@ -47627,3 +47627,21 @@ Périmètre : Claude a libéré les corrections T2/T3 après #1503. Depuis main 
 ### Recette avant fusion (22/12, 19 h 30)
 
 36/36 appariements réels, 162 placements, 31 grilles uniques et 5 réutilisables, 234 changements de radio, sans clé manquante ni échec (fonctions et gestionnaire réels isolés dans JSDOM ; commentaire #1504). Puis vrai Chrome, prévisualisation locale officielle du fichier exact de la branche avant publication, 1363 × 936 : Club S2 écran 4, avant le clic case vide était refusé ; après, réserve initialement repliée, Entrée sur case dévoile le choix (animation CSS `ms-fondu-proposition`), pose apporte le texte normal sans fond ni bordure, focus au bon endroit, réserve repliée. Choix inverse (ouverture manuelle, propositions puis case), permutation BY-NC/CC0, 3 réponses justes verrouillées, deux raisons spécifiques, deux erreurs rendues, 5/5 et 2 étoiles après correction ; rechargement : cinq cases verrouillées et progrès sauvegardé. Lampadaire S1 écran 4 : les deux leurres présents, retrait explicite, puis 4 bonnes solutions et 3 étoiles dès la vérification. Geste inverse également joué au clavier sur Club écran 7. B2 FAST 3e : même sélection des trois erreurs, vérification correcte puis écran suivant ; avant le rail écran 2 non fait, après fait/vérifié avec les deux jumeaux facultatifs vides. Contrôle du profil 390 px en iframe de test (seul le garde anti-iframe est neutralisé dans une copie locale, jamais dans le fichier publié) : 375 px largeur document, pas de défilement horizontal, boutons longs reviennent à la ligne sans dépassement, réserve bornée à 220 px et défilable verticalement ; sélection, pose et repli joués. Captures avant/après réelles obtenues. Test de glisser par API navigateur indisponible (action non prise en charge), donc pas de réussite glisser déclarée ; code de glisser préservé. Pas de test hors réseau réel ni d'appareil physique revendiqué. La page est régénérée intégralement avec ses ressources propres, tests sur copie locale avant publication.
+
+## 2026-12-22 — N°394 : les 91 corrections « sans raison », lues une par une (Claude, branche `fable/corrections-raisons`)
+
+**Ce que la lecture a montré.** Le contrôle cherche des mots (« pourquoi », « car », « donc »…). Sur les 91 corrections qu'il signalait, 14
+manquaient vraiment d'une raison. Les autres expliquaient déjà, autrement : une réponse ouverte avec son critère, un programme commenté ligne
+par ligne, un animé à revoir. Annoncer « 91 corrections n'expliquent pas leur réponse » était donc faux.
+
+**Corrigé.** Huit démonstrations : vélos prioritaires (5e C1.3), ordre du message et table du routeur (3e C4.7), lecture de table et huit
+fonctions du lampadaire (5e C4.1), ordre du dépannage (3e C5.1), cinq coefficients (5e C8.1), code couleur FF (TP mBot2). Et sept
+« Pourquoi ? » courts : ordre d'un planning et choix du bac (4e C7), deux horloges (4e C7.8), trois exercices du TP mBot2, couper le courant d'abord
+(5e C5.1). Aucune question, clé ni barème ne change.
+
+**La mesure devient honnête.** `_outils/demonstration/relues.json` note les 81 corrections lues en entier et jugées suffisantes, avec le motif
+et l'empreinte du texte : si le texte change, la correction redevient à relire. On n'y ajoute rien sans lecture complète.
+Reste : 0 correction sans raison, 4 logiciels non guidés (captures à prendre sur le poste de Pascal).
+
+**Vérifié.** 31 suites des dossiers touchés vertes ; mode mission sans refus sur les 9 pages ; tests du contrôle 32/32 ; rendus regardés à
+1 000 px, sans débordement à 390 px. Pas vérifié : en classe, avec des élèves.

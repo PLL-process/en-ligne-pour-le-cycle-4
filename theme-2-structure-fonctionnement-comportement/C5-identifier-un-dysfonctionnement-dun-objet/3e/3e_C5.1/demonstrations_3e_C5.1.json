@@ -1,0 +1,45 @@
+{
+ "page": "sequence_3e_C5.1-C5.4_sos_station_reparer.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py. Tous les nombres viennent de la page.",
+ "demonstrations": [
+  {
+   "id": "demo-ordre-depannage",
+   "titre": "Pourquoi dépanner dans cet ordre",
+   "cherche": "l'ordre des cinq gestes, et l'élément suspect de l'exemple.",
+   "sait": [
+    "Exemple : T1 = 12 V ✔, T2 = 12 V ✔, T3 = signal ✔, T4 = 0 V ✘.",
+    "Le circuit suit l'ordre T1, T2, T3, T4."
+   ],
+   "etapes": [
+    {
+     "fait": "On commence par ce qui ne demande aucun outil.",
+     "pourquoi": "Lire les constats et regarder prend une minute, et n'abîme rien. Un fil débranché se voit : inutile de le mesurer.",
+     "calcul": "1 constats · 2 inspection"
+    },
+    {
+     "fait": "On mesure ensuite, un point à la fois.",
+     "pourquoi": "On suit le courant depuis la batterie. Tant que c'est bon, on avance. Si l'on changeait deux choses en même temps, on ne saurait plus laquelle comptait.",
+     "calcul": "3 mesurer de T1 à T4"
+    },
+    {
+     "fait": "On ne répare qu'après avoir trouvé.",
+     "pourquoi": "Changer une pièce au hasard coûte cher, et la panne peut rester. On coupe toujours l'alimentation avant de toucher.",
+     "calcul": "4 couper, puis remplacer l'élément trouvé"
+    },
+    {
+     "fait": "On termine par un essai complet.",
+     "pourquoi": "Une réparation n'est finie que si l'objet marche de nouveau. C'est la preuve.",
+     "calcul": "5 retester"
+    },
+    {
+     "fait": "On applique à l'exemple.",
+     "pourquoi": "Tout est bon jusqu'à T3, et plus rien n'arrive à T4. C'est comme l'eau : si elle entre dans le tuyau et ne sort pas, le tuyau est bouché.",
+     "calcul": "T3 ✔ | câble | T4 ✘"
+    }
+   ],
+   "resultat": "constats, inspection, mesures, réparation, essai. Ici, le suspect est le câble.",
+   "verifie": "la batterie serait-elle coupable ? Non : T1 donnerait déjà 0 V. Tout ce qui est avant T3 est innocent.",
+   "correction": "3"
+  }
+ ]
+}

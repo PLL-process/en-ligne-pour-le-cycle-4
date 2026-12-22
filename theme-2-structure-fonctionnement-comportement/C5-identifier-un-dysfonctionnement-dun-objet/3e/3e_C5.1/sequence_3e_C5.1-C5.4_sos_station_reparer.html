@@ -3349,6 +3349,24 @@ body.ms details.epingle{display:none!important}
     <details class="aide1"><summary>💡 Aide de niveau 1</summary><p>Un protocole commence toujours par ce qui ne demande AUCUN outil (regarder, rassembler les indices) et finit toujours par une vérification.</p></details>
     <details class="aide2"><summary>💡💡 Aide de niveau 2</summary><p>Ordre logique : constats (1) → inspection visuelle (2) → mesures ordonnées (3) → réparation ciblée (4) → retest complet (5). <br>Pour l'exemple : tout est correct jusqu'à T3, anormal à T4 → l'élément situé ENTRE T3 et T4 est le câble.</p></details>
     <details class="correction"><summary>✅ Correction complète</summary>
+<!-- demonstration-394 « demo-ordre-depannage » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-ordre-depannage" aria-label="La réponse démontrée : Pourquoi dépanner dans cet ordre">
+<p class="demo-titre">🧭 Pourquoi dépanner dans cet ordre</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> l'ordre des cinq gestes, et l'élément suspect de l'exemple.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Exemple&nbsp;: T1 =&nbsp;12&nbsp;V ✔, T2 =&nbsp;12&nbsp;V ✔, T3 =&nbsp;signal ✔, T4 =&nbsp;0&nbsp;V ✘.</li><li>Le circuit suit l'ordre T1, T2, T3, T4.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On commence par ce qui ne demande aucun outil.</p><p class="demo-calcul">1 constats · 2 inspection</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Lire les constats et regarder prend une minute, et n'abîme rien. Un fil débranché se voit&nbsp;: inutile de le mesurer.</p></div></li>
+<li><div><p>On mesure ensuite, un point à la fois.</p><p class="demo-calcul">3 mesurer de T1 à T4</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> On suit le courant depuis la batterie. Tant que c'est bon, on avance. Si l'on changeait deux choses en même temps, on ne saurait plus laquelle comptait.</p></div></li>
+<li><div><p>On ne répare qu'après avoir trouvé.</p><p class="demo-calcul">4 couper, puis remplacer l'élément trouvé</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Changer une pièce au hasard coûte cher, et la panne peut rester. On coupe toujours l'alimentation avant de toucher.</p></div></li>
+<li><div><p>On termine par un essai complet.</p><p class="demo-calcul">5 retester</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Une réparation n'est finie que si l'objet marche de nouveau. C'est la preuve.</p></div></li>
+<li><div><p>On applique à l'exemple.</p><p class="demo-calcul">T3 ✔ | câble | T4 ✘</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Tout est bon jusqu'à T3, et plus rien n'arrive à T4. C'est comme l'eau&nbsp;: si elle entre dans le tuyau et ne sort pas, le tuyau est bouché.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">Constats, inspection, mesures, réparation, essai. Ici, le suspect est le câble.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> la batterie serait-elle coupable&nbsp;? Non&nbsp;: T1 donnerait déjà 0&nbsp;V. Tout ce qui est avant T3 est innocent.</p>
+</section>
+<!-- demonstration-394 « demo-ordre-depannage » : fin -->
       <p><b>a)</b> L'ordre du protocole : <br>
       1. rassembler les constats et relire l'arbre de diagnostic ; <br>
       2. inspecter visuellement ; <br>

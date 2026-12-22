@@ -3585,6 +3585,23 @@ cyberpi.led.off()
     <details class="aide aide2"><summary>🧭 Aide 2 — la démarche</summary><p>1. Écris le signe <code>#</code>. <br>2. Remplace chaque nombre par sa paire&nbsp;: 255 → <code>FF</code>, 0 → <code>00</code>. <br>3. Garde l’ordre rouge, vert, bleu. <br>Tu peux vérifier avec le convertisseur de couleurs.</p></details>
     <details class="correction" data-item="q2a"><summary>📖 Correction complète (à ouvrir après ton essai)</summary>
       <p><b>Réponse&nbsp;:</b> <code>#FFFF00</code></p>
+<!-- demonstration-394 « demo-code-couleur » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-code-couleur" aria-label="La réponse démontrée : Pourquoi 255 s&#x27;écrit FF">
+<p class="demo-titre">🧭 Pourquoi 255&nbsp;s'écrit FF</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> le code hexadécimal du jaune&nbsp;: rouge 255, vert 255, bleu 0.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>En hexadécimal, on compte par paquets de 16, et non de 10.</li><li>Les chiffres vont de 0 à 9, puis A =&nbsp;10, B =&nbsp;11, C =&nbsp;12, D =&nbsp;13, E =&nbsp;14, F =&nbsp;15.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On découpe 255 en paquets de 16.</p><p class="demo-calcul">255 =&nbsp;15 × 16 + 15</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est comme écrire 47&nbsp;: 4 paquets de 10, et 7 qui restent. Ici, les paquets sont de 16.</p></div></li>
+<li><div><p>On remplace chaque 15 par son chiffre.</p><p class="demo-calcul">15 et 15 →&nbsp;F et F →&nbsp;FF</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> 15 doit tenir dans une seule case&nbsp;: on l'écrit F.</p></div></li>
+<li><div><p>On écrit le zéro avec deux chiffres.</p><p class="demo-calcul">0 →&nbsp;00</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Chaque couleur a toujours deux cases. Sinon, on ne saurait plus où commence la suivante.</p></div></li>
+<li><div><p>On met les trois paires dans l'ordre.</p><p class="demo-calcul"># · FF · FF · 00</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> L'ordre est toujours rouge, vert, bleu. C'est l'ordre du programme aussi.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">#FFFF00</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> FF vaut 15 × 16 + 15 =&nbsp;240 + 15 =&nbsp;255. C'est la plus grande valeur possible avec deux cases&nbsp;: la lumière est à fond.</p>
+</section>
+<!-- demonstration-394 « demo-code-couleur » : fin -->
       <p>Rouge 255 → <code>FF</code>. <br>Vert 255 → <code>FF</code>. <br>Bleu 0 → <code>00</code>.</p>
       <p><b>L’erreur fréquente&nbsp;:</b> s’arrêter à <code>#FFFF</code>. <br>Même à zéro, le bleu s’écrit&nbsp;: <code>00</code>.</p>
     </details>
@@ -3601,6 +3618,7 @@ cyberpi.led.off()
     <details class="correction" data-item="q2b"><summary>📖 Correction complète (à ouvrir après ton essai)</summary>
       <p><b>Réponse&nbsp;:</b> <code>#00FFFF</code></p>
       <p>Rouge 0 → <code>00</code>. <br>Vert 255 → <code>FF</code>. <br>Bleu 255 → <code>FF</code>.</p>
+      <p><b>Pourquoi <code>FF</code>&nbsp;?</b> <code>F</code> vaut 15, et 15 × 16 + 15 = 255. Le détail est dans la correction de la couleur jaune.</p>
       <p><b>L’erreur fréquente&nbsp;:</b> commencer par <code>FF</code>, par habitude. <br>Ici, c’est le rouge qui vaut zéro&nbsp;: le code commence par <code>00</code>.</p>
     </details>
   </section>
@@ -3616,6 +3634,7 @@ cyberpi.led.off()
     <details class="correction" data-item="q2c"><summary>📖 Correction complète (à ouvrir après ton essai)</summary>
       <p><b>Réponse&nbsp;:</b> <code>#FF00FF</code></p>
       <p>Rouge 255 → <code>FF</code>. <br>Vert 0 → <code>00</code>. <br>Bleu 255 → <code>FF</code>.</p>
+      <p><b>Pourquoi <code>FF</code>&nbsp;?</b> <code>F</code> vaut 15, et 15 × 16 + 15 = 255. Le détail est dans la correction de la couleur jaune.</p>
       <p><b>L’erreur fréquente&nbsp;:</b> écrire les deux <code>FF</code> côte à côte. <br>Le vert, au milieu, vaut zéro&nbsp;: <code>00</code> se place entre eux.</p>
     </details>
   </section>
@@ -3660,6 +3679,7 @@ time.sleep(____)   # le programme attend 2 secondes</pre>
       <p><b>Réponse&nbsp;:</b> <code>2</code> (ou <code>2.0</code>).</p>
       <pre class="code" data-code-colore="python">import time
 time.sleep(2)   # le programme attend 2 secondes</pre>
+      <p><b>Pourquoi&nbsp;?</b> <code>time.sleep</code> compte en secondes. On veut 2 secondes&nbsp;: on écrit donc 2, sans rien convertir.</p>
       <p><b>L’erreur fréquente&nbsp;:</b> écrire <code>2000</code>, en pensant aux millisecondes. <br>Le programme attendrait 2 000 secondes, soit plus d’une demi-heure.</p>
     </details>
   </section>

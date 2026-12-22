@@ -38,6 +38,42 @@
    "place": {
     "avant": "<p><b>1.</b> Le capteur envoie un son très aigu (des ultrasons)"
    }
+  },
+  {
+   "id": "demo-code-couleur",
+   "titre": "Pourquoi 255 s'écrit FF",
+   "cherche": "le code hexadécimal du jaune : rouge 255, vert 255, bleu 0.",
+   "sait": [
+    "En hexadécimal, on compte par paquets de 16, et non de 10.",
+    "Les chiffres vont de 0 à 9, puis A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."
+   ],
+   "etapes": [
+    {
+     "fait": "On découpe 255 en paquets de 16.",
+     "pourquoi": "C'est comme écrire 47 : 4 paquets de 10, et 7 qui restent. Ici, les paquets sont de 16.",
+     "calcul": "255 = 15 × 16 + 15"
+    },
+    {
+     "fait": "On remplace chaque 15 par son chiffre.",
+     "pourquoi": "15 doit tenir dans une seule case : on l'écrit F.",
+     "calcul": "15 et 15 → F et F → FF"
+    },
+    {
+     "fait": "On écrit le zéro avec deux chiffres.",
+     "pourquoi": "Chaque couleur a toujours deux cases. Sinon, on ne saurait plus où commence la suivante.",
+     "calcul": "0 → 00"
+    },
+    {
+     "fait": "On met les trois paires dans l'ordre.",
+     "pourquoi": "L'ordre est toujours rouge, vert, bleu. C'est l'ordre du programme aussi.",
+     "calcul": "# · FF · FF · 00"
+    }
+   ],
+   "resultat": "#FFFF00",
+   "verifie": "FF vaut 15 × 16 + 15 = 240 + 15 = 255. C'est la plus grande valeur possible avec deux cases : la lumière est à fond.",
+   "place": {
+    "apres": "<p><b>Réponse&nbsp;:</b> <code>#FFFF00</code></p>"
+   }
   }
  ]
 }

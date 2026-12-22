@@ -3493,7 +3493,24 @@ body.ms .sac-reserve{--sac-bas:84px}
 <div class="retenir"><b>🧠 À retenir :</b> trier change l'ordre ; filtrer masque, sans effacer. <br>Avec « OU », une seule condition suffit. <br>Aux frontières, lis le signe : « ≥ 3 » compte le 3, « &lt; 35 » ne compte pas le 35.</div>
 <p class="critere"><b>🎯 Critère de réussite :</b> je trouve les 4 vélos prioritaires, et je sais justifier les deux cas limites.</p>
 </div>
-<details><summary>🆘 Aide pour trier et filtrer dans le tableur</summary><p>Un tri change l’ordre des lignes. Un filtre masque temporairement les lignes qui ne répondent pas à un critère. Il ne faut pas supprimer les données originales.</p></details><details class="correction"><summary>✅ Correction du tableur, du PDF et de la conclusion</summary><p>Les vélos V-104, V-105, V-108 et V-112 doivent être marqués prioritaires dans le jeu fourni. <br>Le tri place d’abord le vélo ayant le plus d’incidents. <br>Le PDF final ne doit conserver que les lignes prioritaires.</p>
+<details><summary>🆘 Aide pour trier et filtrer dans le tableur</summary><p>Un tri change l’ordre des lignes. Un filtre masque temporairement les lignes qui ne répondent pas à un critère. Il ne faut pas supprimer les données originales.</p></details><details class="correction"><summary>✅ Correction du tableur, du PDF et de la conclusion</summary>
+<!-- demonstration-394 « demo-quatre-prioritaires » : début (poser.py, donnée demonstrations_*.json) -->
+<section class="demo" id="demo-quatre-prioritaires" aria-label="La réponse démontrée : Pourquoi ces quatre vélos, et pas les autres">
+<p class="demo-titre">🧭 Pourquoi ces quatre vélos, et pas les autres</p>
+<p class="demo-cherche"><b>On cherche&nbsp;:</b> quels vélos il faut réparer en premier.</p>
+<div class="demo-sait"><p class="demo-temps">Hypothèses <span>ce qu'on sait déjà</span></p><ul><li>Un vélo est prioritaire s'il a au moins 3 incidents, <b>ou</b> moins de 35&nbsp;% d'autonomie.</li><li>«&nbsp;Ou&nbsp;»&nbsp;: une seule des deux raisons suffit.</li></ul></div>
+<p class="demo-temps">Démonstration <span>étape par étape</span></p>
+<ol class="demo-etapes">
+<li><div><p>On lit la colonne des incidents.</p><p class="demo-calcul">V-104&nbsp;: 4 ✔ · V-108&nbsp;: 3 ✔ · les autres&nbsp;: 0, 1 ou 2</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> «&nbsp;Au moins 3&nbsp;» veut dire 3, ou plus. Un vélo qui a 3 incidents pile compte donc.</p></div></li>
+<li><div><p>On lit la colonne de l'autonomie, pour les vélos qui restent.</p><p class="demo-calcul">V-105&nbsp;: 31 < 35 ✔ · V-112&nbsp;: 28 < 35 ✔ · les autres&nbsp;: 63 et plus</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> C'est l'étape qu'on oublie. Un vélo sans incident peut avoir une batterie presque vide.</p></div></li>
+<li><div><p>On réunit les deux listes.</p><p class="demo-calcul">2 + 2 =&nbsp;4 vélos</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Avec «&nbsp;ou&nbsp;», on additionne les vélos trouvés. Avec «&nbsp;et&nbsp;», il n'en resterait aucun&nbsp;: regarde, aucun n'a les deux défauts.</p></div></li>
+<li><div><p>On les range par nombre d'incidents.</p><p class="demo-calcul">V-104 (4) d'abord</p><p class="demo-pq"><b>Pourquoi&nbsp;?</b> Le tri dit par lequel commencer. Il ne choisit pas les prioritaires&nbsp;: c'est le critère qui choisit.</p></div></li>
+</ol>
+<p class="demo-temps">Conclusion <span>le résultat</span></p>
+<p class="demo-res">V-104, V-105, V-108 et V-112. On commence par V-104.</p>
+<p class="demo-verif">🔁 <b>On vérifie&nbsp;:</b> prends un vélo refusé, V-106&nbsp;: 2 incidents, c'est moins de 3&nbsp;; 63&nbsp;%, c'est plus de 35. Les deux réponses sont «&nbsp;non&nbsp;»&nbsp;: il attend.</p>
+</section>
+<!-- demonstration-394 « demo-quatre-prioritaires » : fin --><p>Les vélos V-104, V-105, V-108 et V-112 doivent être marqués prioritaires dans le jeu fourni. <br>Le tri place d’abord le vélo ayant le plus d’incidents. <br>Le PDF final ne doit conserver que les lignes prioritaires.</p>
 <p><b>Dans le tableur</b>&nbsp;: la colonne <code>statut_maintenance</code> remplie, puis le tri par incidents décroissants — les huit vélos sont encore là.</p>
 <figure class="capture-corrige" style="margin:.4rem auto .7rem;max-width:820px;text-align:center">
   <img class="figure" src="Images/capture_corrige_velos_tries.png" alt="Capture de LibreOffice Calc : le tableau des huit vélos trié par incidents_signales décroissants. V-104, Gare-Sud, 4 incidents, autonomie 47, prioritaire. V-108, Centre-Scolaire, 3 incidents, 52, prioritaire. V-106, Campus-Ouest, 2 incidents, 63. V-112, Bibliothèque, 2 incidents, autonomie 28, prioritaire. V-102, Campus-Est, 1 incident, 68. V-110, Parc-Technologique, 1 incident, 74. V-101, Xihu-Nord, 0 incident, 82. V-105, Canal-Ouest, 0 incident, autonomie 31, prioritaire." loading="lazy" style="max-width:100%;height:auto;border:1px solid #9aa5b8;border-radius:6px;background:#fff">

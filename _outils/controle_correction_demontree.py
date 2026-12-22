@@ -13,6 +13,8 @@ Mesuré, donc établi :
   D1  ✘  une page n'est pas à jour avec sa donnée `demonstrations_*.json` (poser.py --verifier-tout).
   D2  ⚠  une correction dont plus de six éléments sur dix (paragraphes, lignes) donnent une réponse sans aucune raison :
          ni « pourquoi », « parce que », « car », « donc », « sinon »…, ni calcul écrit.
+         Une correction lue en entier et jugée suffisante est notée dans `_outils/demonstration/relues.json`, avec son motif et
+         l'empreinte de son texte : elle ne compte plus, sauf si son texte change.
   D3  ⚠  un « Pourquoi » qui répète la réponse : il n'apporte pas quatre mots que la question et la réponse ne disaient déjà.
   D4  ⚠  la page fait manipuler un logiciel ou un site, et ne guide pas ce geste (ni bloc `.methode`, ni la suite d'images
          « geste » de la n°32).
@@ -26,10 +28,11 @@ endroit. Le modèle à suivre : 5e_C4.7 ; la méthode : skill `correction-demont
 Usage : python3 _outils/controle_correction_demontree.py [--liste] [--ecrire|--ecrire-tout] [chemin…]
 Sortie : 0 rien en défaut · 1 au moins un ✘ · 2 rien lu.
 """
-import html, json, pathlib, re, subprocess, sys
+import hashlib, html, json, pathlib, re, subprocess, sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 ETAT = RACINE / "_outils/demonstration/etat.json"
+RELUES = RACINE / "_outils/demonstration/relues.json"     # corrections lues en entier par une personne ou une session : la raison y est déjà
 RAISON = re.compile(r"pourquoi|parce qu|\bcar\b|puisqu|\bdonc\b|en effet|\bsinon\b|c'est ce qui|cela (vient|montre|prouve|permet|veut)|sert à"
                     r"|pour (que|ne pas|éviter|savoir)|[0-9]\s*[×÷*/+−-]\s*[0-9]|[0-9]\s*=\s*[0-9]|=\s*[0-9]|\bsi\b .{3,70}[,:]|grâce|à cause|empêche|évite"
                     r"|on (vérifie|cherche|sait|compare)|: (il|elle|on|c'est|cela|ce|ton|ta|tes)\b|comme (un|une|le|la) |\bpas « [^»]+» ?:|✘ « [^»]+» ?:|ne suffit|il manque|il faut|\bmais\b.{12,}|— (il|elle|on|c'est|cela|parce)\b", re.I)
@@ -45,6 +48,15 @@ def texte(x):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
 
 
+def empreinte(c):
+    """L'empreinte du texte : si la correction change, elle redevient à relire."""
+    return hashlib.sha1(re.sub(r"\W", "", texte(c)).encode()).hexdigest()[:12]
+
+
+def relues():
+    return {x["empreinte"] for x in json.loads(RELUES.read_text(encoding="utf-8"))["corrections"]} if RELUES.exists() else set()
+
+
 def pages(args):
     if args: return [pathlib.Path(a).resolve() for a in args]
     l = subprocess.check_output(["git", "-C", str(RACINE), "ls-files", "-z", "theme-*.html"]).decode().split("\0")
@@ -58,10 +70,11 @@ def mots(t):
 def juger(p):
     s = re.sub(r"<!--(?! demonstration-394).*?-->|<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", p.read_text(encoding="utf-8"), flags=re.S)
     D2, D3, D4, D5 = [], [], [], []
+    vues = relues()
     for c in re.findall(r'<details class="[^"]*\bcorrection\b[^"]*"[^>]*>(.*?)</details>', s, re.S):
         if 'class="demo' in c: continue                    # la correction porte une démonstration
         b = [x for x in (texte(y) for y in re.findall(r"<(?:p|li|tr)\b[^>]*>(.*?)</(?:p|li|tr)>", c, re.S)) if len(x) > 12]
-        if b and sum(not RAISON.search(x) for x in b) / len(b) > .6: D2.append(" ".join(b)[:110])
+        if b and sum(not RAISON.search(x) for x in b) / len(b) > .6 and empreinte(c) not in vues: D2.append(" ".join(b)[:110])
     for m in re.finditer(r"<p>((?:(?!</p>).)*?→ <b>(?:(?!</p>).)*?)<br>\s*Pourquoi\s*:\s*((?:(?!</p>).)*?)</p>", s, re.S):
         if len(mots(texte(m[2])) - mots(texte(m[1]))) < 4: D3.append("%s ← %s" % (texte(m[1])[-90:], texte(m[2])[:110]))
     for m in re.finditer(r"(?:»|&raquo;) ?: ([a-z][A-Z][A-Z0-9][\w-]*)", html.unescape(s)): D5.append(m[1])

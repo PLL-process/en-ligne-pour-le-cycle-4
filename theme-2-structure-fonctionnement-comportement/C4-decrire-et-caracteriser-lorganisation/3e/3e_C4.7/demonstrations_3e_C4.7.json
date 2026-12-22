@@ -138,6 +138,74 @@
    ],
    "resultat": "à 192.168.20.1, le routeur du collège.",
    "verifie": "refais le raisonnement avec PC-CDI, 192.168.20.13 : même rue, donc pas besoin de passerelle. Le commutateur suffit."
+  },
+  {
+   "id": "demo-ordre-du-message",
+   "titre": "Pourquoi le message passe dans cet ordre",
+   "cherche": "l'ordre des étapes, de la station de Sainte-Luce jusqu'à Paris.",
+   "sait": [
+    "Le message part d'un petit réseau : celui du collège.",
+    "Entre la Martinique et l'Europe, il y a l'océan."
+   ],
+   "etapes": [
+    {
+     "fait": "On part du plus près.",
+     "pourquoi": "Le message ne peut sortir que par la porte de son réseau. Cette porte, c'est le routeur du collège.",
+     "calcul": "station → routeur du collège → opérateur antillais"
+    },
+    {
+     "fait": "On cherche comment traverser l'océan.",
+     "pourquoi": "L'opérateur antillais relie les maisons de l'île, pas les continents. Pour aller plus loin, il lui faut le câble posé au fond de la mer.",
+     "calcul": "opérateur antillais → câble sous-marin"
+    },
+    {
+     "fait": "On arrive de l'autre côté.",
+     "pourquoi": "Un câble sort de l'eau quelque part : c'est l'atterrissage. Tout près, les réseaux se passent les messages, comme dans une gare de correspondance.",
+     "calcul": "câble → atterrissage et centre d'échange"
+    },
+    {
+     "fait": "On finit par le plus près du destinataire.",
+     "pourquoi": "C'est le même chemin qu'au départ, dans l'autre sens : de l'opérateur vers une maison. La notification vient en dernier, car le téléphone ne prévient que d'un message arrivé.",
+     "calcul": "routeurs français → box → notification"
+    }
+   ],
+   "resultat": "du réseau du collège à l'opérateur, puis le câble, puis le réseau du destinataire.",
+   "verifie": "retire une étape et demande-toi si le message peut continuer. Sans le câble, il reste sur l'île : l'étape était bien nécessaire, et à cette place.",
+   "correction": "2"
+  },
+  {
+   "id": "demo-aiguillage-r2",
+   "titre": "Lire la table du routeur, paquet par paquet",
+   "cherche": "vers quel routeur R2 envoie chaque paquet.",
+   "sait": [
+    "Réseau 198.51.100.x → R1. Réseau 203.0.113.x → R4. Tout le reste → R3.",
+    "On compare seulement le début de l'adresse : ici, les trois premiers nombres."
+   ],
+   "etapes": [
+    {
+     "fait": "Paquet A.",
+     "pourquoi": "On cherche ce début dans la table, comme on cherche un nom de rue sur un plan. Le dernier nombre, 7, ne sert qu'à l'arrivée.",
+     "calcul": "203.0.113.7 commence par 203.0.113 → R4"
+    },
+    {
+     "fait": "Paquet B.",
+     "pourquoi": "Le geste est le même, avec l'autre ligne de la table.",
+     "calcul": "198.51.100.42 commence par 198.51.100 → R1"
+    },
+    {
+     "fait": "Paquet C.",
+     "pourquoi": "Ce début n'est écrit nulle part. Le routeur ne jette pas le paquet : il suit la ligne « tout le reste », comme un panneau « toutes directions ».",
+     "calcul": "172.16.9 : absent de la table → R3"
+    },
+    {
+     "fait": "Paquet D.",
+     "pourquoi": "La table dit R4, mais la liaison est coupée. Il reste la route « tout le reste », le temps que les tables se mettent à jour.",
+     "calcul": "203.0.113 → R4 ✘ coupé → R3"
+    }
+   ],
+   "resultat": "A vers R4, B vers R1, C et D vers R3.",
+   "verifie": "A et D ont le même début, 203.0.113. Sans la coupure, ils partiraient tous les deux vers R4 : c'est bien la panne qui change la route de D.",
+   "correction": "4"
   }
  ]
 }
