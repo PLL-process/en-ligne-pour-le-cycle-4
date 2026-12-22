@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 826" font-family="system-ui, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="t-algo d-algo">
 <title id="t-algo">Station d’alerte : acquisition, conversion, décision et retour à la mesure</title>
-<desc id="d-algo">Après Début, le parallélogramme lit la mesure brute du vent sur A1. Le rectangle suivant la convertit en kilomètres par heure. Viennent trois losanges : à partir de 178 kilomètres par heure, ouragan majeur ; sinon à partir de 118, ouragan ; sinon à partir de 63, tempête tropicale ; sinon, veille. Chaque niveau a son rectangle de commande. Les quatre sorties rejoignent un couloir de retour en bas, puis la flèche remonte à gauche jusqu’à l’acquisition. Le commentaire violet pointillé est hors du flux. C’est une maquette pédagogique : ces seuils ne déclenchent pas une vigilance officielle.</desc>
+<desc id="d-algo">Après Début, le parallélogramme lit la mesure brute du vent sur A1. Le rectangle suivant la convertit en kilomètres par heure. Viennent trois losanges : à partir de 178 kilomètres par heure, ouragan majeur ; sinon à partir de 118, ouragan ; sinon à partir de 63, tempête tropicale ; sinon, veille. Chaque niveau a son parallélogramme de sortie : la station commande l’écran et le voyant. Les quatre sorties rejoignent un couloir de retour en bas, puis la flèche remonte à gauche jusqu’à l’acquisition. Le commentaire violet pointillé est hors du flux. C’est une maquette pédagogique : ces seuils ne déclenchent pas une vigilance officielle.</desc>
 <rect width="960" height="826" fill="#050f24"/>
 <text x="480" y="33" text-anchor="middle" fill="#a8cbff" font-size="21" font-weight="700">Une mesure, trois tests, quatre niveaux</text>
 <defs><marker id="fa" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto" viewBox="0 0 8 8" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#61dafb"/></marker></defs>
@@ -47,10 +47,10 @@
   <g fill="#b9ffd0"><text x="488" y="295">OUI</text><text x="488" y="426">OUI</text><text x="488" y="557">OUI</text></g>
   <g fill="#ffb5bd" text-anchor="end"><text x="339" y="377">NON</text><text x="339" y="508">NON</text><text x="339" y="644">NON</text></g>
 </g>
-<rect id="traitement-rouge" x="620" y="277" width="270" height="58" fill="#3a1218" stroke="#ff98a4" stroke-width="2"/>
-<rect id="traitement-orange" x="620" y="408" width="270" height="58" fill="#3a2412" stroke="#ffb454" stroke-width="2"/>
-<rect id="traitement-jaune" x="620" y="539" width="270" height="58" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/>
-<rect id="traitement-veille" x="221" y="655" width="258" height="60" fill="#123322" stroke="#81fba1" stroke-width="2"/>
+<polygon id="sortie-rouge" points="634,277 904,277 876,335 606,335" fill="#3a1218" stroke="#ff98a4" stroke-width="2"/>
+<polygon id="sortie-orange" points="634,408 904,408 876,466 606,466" fill="#3a2412" stroke="#ffb454" stroke-width="2"/>
+<polygon id="sortie-jaune" points="634,539 904,539 876,597 606,597" fill="#3a3212" stroke="#ffd66b" stroke-width="2"/>
+<polygon id="sortie-veille-ecran" points="237,655 493,655 463,715 207,715" fill="#123322" stroke="#81fba1" stroke-width="2"/>
 <g text-anchor="middle" font-weight="700" font-size="15">
   <text x="755" y="301" fill="#ffb5bd">OURAGAN MAJEUR</text><text x="755" y="432" fill="#ffca8c">OURAGAN</text>
   <text x="755" y="563" fill="#ffe392">TEMPÊTE TROPICALE</text><text x="350" y="681" fill="#b9ffd0">VEILLE</text>
@@ -73,7 +73,7 @@
 </g>
 <g fill="#eef5ff" font-size="13">
   <text x="657" y="115">Ovale : début / fin</text><text x="657" y="141">Parallélogramme : entrée / sortie</text>
-  <text x="657" y="168">Rectangle : traitement / action</text><text x="657" y="194">Losange : décision OUI / NON</text>
+  <text x="657" y="168">Rectangle : traitement interne</text><text x="657" y="194">Losange : décision OUI / NON</text>
   <text x="657" y="218">Flèche : sens de lecture</text>
 </g>
 <text x="480" y="785" text-anchor="middle" fill="#c6def9" font-size="13">Pourquoi commencer par 178 ? Si on teste 63 d’abord, 200 km/h est classé « tempête tropicale ».</text>

@@ -76,7 +76,7 @@ ELEVE = [
  ("L'instruction conditionnelle", """<code>SI … ALORS … SINON</code> : la machine choisit selon
   que la condition est vraie ou fausse. Et <b>une condition dit ce qu'elle fait dans les deux
   cas</b> — pas seulement quand elle est vraie. Sur l'algorigramme, le <b>losange</b> est le test
-  à deux sorties, le <b>rectangle</b> une action."""),
+  à deux sorties, le <b>parallélogramme</b> un ordre à la pompe."""),
  ("Le sens de la comparaison", """On arrose quand l'humidité est <b>inférieure</b> au seuil.
   Écrire la comparaison à l'envers ne provoque aucune erreur : le programme s'exécute très bien,
   et il arrose exactement quand il ne faut pas."""),

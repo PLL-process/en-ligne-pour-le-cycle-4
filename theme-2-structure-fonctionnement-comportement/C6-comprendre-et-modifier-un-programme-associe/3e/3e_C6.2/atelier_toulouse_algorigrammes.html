@@ -2052,7 +2052,7 @@ function updateLabels(){
  by('graph-label').textContent=mode==='graph'?'À compléter':'Document de départ';
  by('table-label').textContent=mode==='table'?'À compléter':'Document de départ';
  by('mode-graph').setAttribute('aria-pressed',mode==='graph');by('mode-table').setAttribute('aria-pressed',mode==='table');
- by('graph-help').textContent=(mode==='graph'?'Sélectionne un bloc en pointillés pour le compléter. Sur petit écran, défile dans le cadre.':'Lis les blocs dans l’ordre des flèches. Sur petit écran, défile dans le cadre.')+' Parallélogramme : ce qui entre (lire) ou ce qui sort (commander, afficher, envoyer). Rectangle : ce qui reste dans le système.';
+ by('graph-help').textContent=(mode==='graph'?'Sélectionne un bloc en pointillés pour le compléter. Sur petit écran, défile dans le cadre.':'Lis les blocs dans l’ordre des flèches. Sur petit écran, défile dans le cadre.')+' Parallélogramme : ce qui entre ou ce qui sort (lire un capteur, allumer, afficher). Rectangle : ce que la carte fait en elle-même (calculer, compter, attendre).';
 }
 function caseDe(id){return by('graph').querySelector('[data-node="'+CSS.escape(id)+'"]')||by('table').querySelector('[data-cell="'+CSS.escape(id)+'"]');}
 function fermerPalette(rendre){by('picker').hidden=true;document.querySelectorAll('.ouverte').forEach(x=>{x.classList.remove('ouverte');x.setAttribute('aria-expanded','false')});if(rendre&&edit)caseDe(edit)?.focus();}

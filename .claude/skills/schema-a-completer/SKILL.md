@@ -15,7 +15,7 @@ Tracer ». Les règles d'or du journal priment sur ce skill ; il précise la cl�
 
 ## Les cinq points
 
-1. **On complète dans le schéma.** Les cases sont les formes du dessin (losange de test, rectangle d'action, case d'une
+1. **On complète dans le schéma.** Les cases sont les formes du dessin (losange de test, parallélogramme d'entrée ou de sortie, rectangle de calcul, case d'une
    solution technique, bloc d'une chaîne). Étiquettes dans une réserve collée sous le dessin ; toucher l'étiquette puis
    la case, ou la case puis l'étiquette, ou glisser ; au clavier, Entrée puis Entrée. **Jamais de fenêtre modale**
    (`<dialog>` ouvert par `showModal`, n°188) : la palette de l'atelier d'origine en était une. Les boutons radio

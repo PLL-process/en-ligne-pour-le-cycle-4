@@ -8,11 +8,11 @@ Une flèche descend vers le bloc 2, un PARALLÉLOGRAMME d’entrée : « Mesurer
 
 Une flèche descend vers le bloc 3, un LOSANGE de décision, la seule forme qui pose une question : « H inférieur à 40 ET heure comprise entre 6 et 10 ? ». Le losange a deux sorties et deux seulement, OUI et NON. Une bulle de commentaire en pointillés violets, rattachée au losange, précise que le ET vit À L'INTÉRIEUR de la question : ce n'est pas un deuxième losange, c'est une seule décision portant sur deux conditions à la fois. Les deux doivent être vraies.
 
-La sortie OUI, à gauche, mène au bloc 4, un rectangle : « allumer la pompe ». La sortie NON, à droite, mène au bloc 5, un rectangle : « éteindre la pompe ».
+La sortie OUI, à gauche, mène au bloc 4, un parallélogramme de sortie : « allumer la pompe ». La sortie NON, à droite, mène au bloc 5, un parallélogramme de sortie : « éteindre la pompe ».
 
 Les deux chemins se rejoignent en bas, et une flèche remonte le long du bord gauche jusqu'au-dessus du bloc 2 : c'est la BOUCLE de surveillance. Un commentaire l'accompagne : un jardin ne se surveille pas une fois, il se surveille en continu — l'algorigramme n'a pas de bloc FIN, et c'est voulu.
 
-Un encart en bas rappelle les quatre formes utilisées : le terminal borne, le parallélogramme acquiert des données, le rectangle commande et le losange décide. Un losange ne fait jamais rien : il oriente.</desc>
+Un encart en bas rappelle les trois formes utilisées : le terminal borne, le parallélogramme fait entrer une mesure ou sortir un ordre, le losange décide. Il n’y a pas de rectangle : ici, la carte ne calcule rien et n’attend pas. Un losange ne fait jamais rien : il oriente.</desc>
 <rect width="820" height="700" fill="#050f24"/>
 <text x="410" y="30" text-anchor="middle" fill="#81aaff" font-size="19" font-weight="700">L'arrosage du jardin, dessiné avant d'être écrit</text>
 
@@ -56,7 +56,7 @@ Un encart en bas rappelle les quatre formes utilisées : le terminal borne, le p
 <line x1="210" y1="344" x2="130" y2="344" stroke="#81fba1" stroke-width="2.5"/>
 <line x1="130" y1="344" x2="130" y2="470" stroke="#81fba1" stroke-width="2.5" marker-end="url(#fo)"/>
 <text x="168" y="334" text-anchor="middle" fill="#81fba1" font-size="12.5" font-weight="700">OUI</text>
-<rect x="36" y="476" width="188" height="56" rx="6" fill="#123322" stroke="#81fba1" stroke-width="2.5"/>
+<path d="M50 476H238L210 532H22Z" fill="#123322" stroke="#81fba1" stroke-width="2.5"/>
 <text x="130" y="510" text-anchor="middle" fill="#81fba1" font-size="13.5" font-weight="700">allumer la pompe</text>
 <circle cx="36" cy="460" r="13" fill="#173666" stroke="#61dafb"/><text x="36" y="465" text-anchor="middle" fill="#61dafb" font-size="13" font-weight="700">4</text>
 
@@ -64,7 +64,7 @@ Un encart en bas rappelle les quatre formes utilisées : le terminal borne, le p
 <line x1="610" y1="344" x2="690" y2="344" stroke="#ffb454" stroke-width="2.5"/>
 <line x1="690" y1="344" x2="690" y2="470" stroke="#ffb454" stroke-width="2.5" marker-end="url(#fn)"/>
 <text x="652" y="334" text-anchor="middle" fill="#ffb454" font-size="12.5" font-weight="700">NON</text>
-<rect x="596" y="476" width="188" height="56" rx="6" fill="#3a2412" stroke="#ffb454" stroke-width="2.5"/>
+<path d="M610 476H798L770 532H582Z" fill="#3a2412" stroke="#ffb454" stroke-width="2.5"/>
 <text x="690" y="510" text-anchor="middle" fill="#ffb454" font-size="13.5" font-weight="700">éteindre la pompe</text>
 <circle cx="784" cy="460" r="13" fill="#173666" stroke="#61dafb"/><text x="784" y="465" text-anchor="middle" fill="#61dafb" font-size="13" font-weight="700">5</text>
 
@@ -86,9 +86,7 @@ Un encart en bas rappelle les quatre formes utilisées : le terminal borne, le p
 <rect x="50" y="660" width="44" height="16" rx="8" fill="#123322" stroke="#81fba1"/>
 <text x="100" y="673" fill="#e4eaf5" font-size="12">Début / fin</text>
 <path d="M225 660H269L259 676H215Z" fill="#173666" stroke="#61dafb"/>
-<text x="275" y="673" fill="#e4eaf5" font-size="12">Entrée : lire</text>
-<rect x="421" y="660" width="44" height="16" rx="3" fill="#173666" stroke="#61dafb"/>
-<text x="471" y="673" fill="#e4eaf5" font-size="12">Commande : agir</text>
+<text x="275" y="673" fill="#e4eaf5" font-size="12">Entrée ou sortie : lire, commander</text>
 <path d="M629 668 L651 660 L673 668 L651 676Z" fill="#2a1b45" stroke="#c68ef2"/>
 <text x="679" y="673" fill="#e4eaf5" font-size="12">Test : décider</text>
 </svg>

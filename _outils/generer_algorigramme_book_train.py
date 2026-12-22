@@ -38,20 +38,21 @@ W, H, CX = 480, 1030, 240
 STYLES = {
     'debut':    ('shape=mxgraph.flowchart.terminator', '#d5e8d4', '#82b366'),
     'donnee':   ('shape=mxgraph.flowchart.data', '#dae8fc', '#6c8ebf'),
-    'action':   ('shape=mxgraph.flowchart.process', '#f8cecc', '#b85450'),
+    'geste':    ('shape=mxgraph.flowchart.process', '#f8cecc', '#b85450'),
     'test':     ('shape=mxgraph.flowchart.decision', '#fff2cc', '#d6b656'),
 }
-# (id, sorte, texte, x, y, largeur, hauteur)
+# (id, sorte, texte, x, y, largeur, hauteur). Norme ISO 5807 (règle d'or n°393, 22/12/2026) : « rouler » et « repartir » sont des
+# ordres au moteur, donc des sorties (parallélogramme) ; les gestes du magasinier restent des rectangles.
 FORMES = [
     ('debut', 'debut', 'DÉBUT', 180, 20, 120, 44),
     ('commande', 'donnee', 'Entrée : le lecteur\ncommande un livre', 120, 94, 240, 56),
-    ('chercher', 'action', 'Chercher le livre au sous-sol\n(magasinier)', 120, 180, 240, 56),
+    ('chercher', 'geste', 'Chercher le livre au sous-sol\n(magasinier)', 120, 180, 240, 56),
     ('vacant', 'test', 'Wagonnet vacant\ndisponible ?', 105, 290, 270, 110),
-    ('deposer', 'action', 'Déposer le livre et\nprogrammer la destination', 120, 440, 240, 56),
-    ('rouler', 'action', 'Rouler : tunnel puis\nmontée verticale', 120, 550, 240, 56),
+    ('deposer', 'geste', 'Déposer le livre et\nprogrammer la destination', 120, 440, 240, 56),
+    ('rouler', 'donnee', 'Rouler : tunnel puis\nmontée verticale', 120, 550, 240, 56),
     ('arrive', 'test', 'Arrivé à la station\ndu 3ᵉ étage ?', 105, 636, 270, 110),
     ('remis', 'donnee', 'Sortie : le livre est\nremis au lecteur', 120, 786, 240, 56),
-    ('repartir', 'action', 'Repartir à vide au sous-sol', 120, 872, 240, 56),
+    ('repartir', 'donnee', 'Repartir à vide au sous-sol', 120, 872, 240, 56),
     ('fin', 'debut', 'FIN', 180, 958, 120, 44),
 ]
 JONCTIONS = [('j1', CX, 266), ('j2', CX, 526)]   # là où la flèche NON rejoint le trait vertical du flux
@@ -72,12 +73,12 @@ FLECHES = [
     ('repartir', 'fin', [], None, None, True),
 ]
 TITRE = 'Algorigramme corrigé du trajet d’un livre dans le Book Train'
-DESC = ('Algorigramme de haut en bas. DÉBUT. Entrée : le lecteur commande un livre. Action : chercher le livre au sous-sol '
+DESC = ('Algorigramme de haut en bas. DÉBUT. Entrée : le lecteur commande un livre. Geste, dans un rectangle : chercher le livre au sous-sol '
         '(magasinier). Test : wagonnet vacant disponible ? Si NON, la flèche remonte et rejoint le trait vertical juste '
-        'au-dessus du test : on attend. Si OUI : déposer le livre et programmer la destination, puis rouler (tunnel puis '
-        'montée verticale). Test : arrivé à la station du 3ᵉ étage ? Si NON, la flèche remonte et rejoint le trait vertical '
-        'juste au-dessus de « rouler » : on continue de rouler. Si OUI : sortie, le livre est remis au lecteur ; action : '
-        'repartir à vide au sous-sol. FIN.')
+        'au-dessus du test : on attend. Si OUI : déposer le livre et programmer la destination, un geste dans un rectangle, puis rouler (tunnel puis '
+        'montée verticale), un ordre au moteur dans un parallélogramme. Test : arrivé à la station du 3ᵉ étage ? Si NON, la flèche remonte et rejoint le trait vertical '
+        'juste au-dessus de « rouler » : on continue de rouler. Si OUI : sortie, le livre est remis au lecteur ; autre ordre au moteur, '
+        'dans un parallélogramme : repartir à vide au sous-sol. FIN.')
 
 
 def _ancres():
@@ -158,7 +159,7 @@ def svg():
         elif s == 'donnee':
             e = 20
             p.append(f'<polygon points="{x + e},{y} {x + w},{y} {x + w - e},{y + h} {x},{y + h}" {att}/>')
-        elif s == 'action':
+        elif s == 'geste':
             p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" {att}/>')
         else:
             p.append(f'<polygon points="{x + w / 2:g},{y} {x + w},{y + h / 2:g} {x + w / 2:g},{y + h} {x},{y + h / 2:g}" {att}/>')

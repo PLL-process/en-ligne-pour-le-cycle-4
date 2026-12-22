@@ -3250,6 +3250,8 @@ function restore(){
   document.querySelectorAll(".rappel-spiralaire input[type=checkbox]").forEach(c => { const v = (o.inputs || {})[c.id]; if(v !== undefined) c.checked = (v === true); });
   Object.entries(o.radios||{}).forEach(([n,v])=>{ const r=document.querySelector(`input[name="${n}"][value="${v}"]`); if(r) r.checked=true; });
   window.__valid = o.valid || {};
+  // Norme ISO 5807 (règle n°393) : commander est une sortie. L'ancienne réponse « 5 rectangles » ne valide plus l'activité 2.
+  if(/^5 : la lecture du vent/.test((o.radios||{}).a2_q6 || "")) delete window.__valid[2];
   window.__exp = Object.assign(window.__exp || {}, o.exp || {});
 }
 let saveTimer=null;
@@ -3426,7 +3428,7 @@ const CHECKS = {
     if($("a2_q4").value.startsWith("une décision")) ok++;
     // Refonte v2 : six questions de lecture fine de l'algorigramme (c)
     if($("a2_q5").value.startsWith("ouragan majeur")) ok++;
-    if($("a2_q6").value.startsWith("5 :")) ok++;
+    if($("a2_q6").value.startsWith("1 : la conversion")) ok++;
     if($("a2_q7").value.startsWith("un commentaire de lecture")) ok++;
     if($("a2_q8").value.startsWith("elle mesure le vent UNE SEULE FOIS")) ok++;
     if($("a2_q9").value.startsWith("4 —")) ok++;

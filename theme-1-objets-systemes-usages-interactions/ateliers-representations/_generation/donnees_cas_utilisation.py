@@ -743,7 +743,7 @@ E6 = dict(
     production="six questions associées à leur mode, les deux modes de l'ordre des actions, et une justification écrite.",
     mots=[("mode de représentation", "une façon de montrer une information&nbsp;: un diagramme, un algorigramme, une suite "
            "d'images, un graphique…"),
-          ("algorigramme", "un schéma d'ovales, de rectangles et de losanges reliés par des flèches, qui montre l'ordre des "
+          ("algorigramme", "un schéma d'ovales, de parallélogrammes, de rectangles et de losanges reliés par des flèches, qui montre l'ordre des "
            "actions et les tests (si… alors…)."),
           ("test", "dans un algorigramme, une question à deux réponses, oui ou non&nbsp;: « la carte est-elle acceptée&nbsp;? ». "
            "Il se dessine dans un losange."),

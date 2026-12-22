@@ -2738,7 +2738,7 @@ body.ms .sac-reserve{--sac-bas:84px}
         r.pas.forEach(function(p){ if (p.noeud) l.push("<li>" + esc(nomNoeud(p.noeud)) + (p.branche ? ' → <b class="sac-' + p.branche + '">' + (p.branche === "oui" ? "Oui" : "Non") + "</b>" : "") + "</li>"); });
         if (r.arret === "vide") l.push('<li class="sac-stop">⛔ Ton algorigramme s\'arrête ici&nbsp;: la case « ' + esc(court(r.c.f)) + " » est vide.</li>");
         if (r.arret === "forme") l.push('<li class="sac-stop">⛔ ' + (r.quoi === "test" ? "Un losange pose une question à laquelle on répond oui ou non&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » n'en est pas une."
-                                                                     : "Un rectangle fait une action&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
+                                                                     : "Cette case attend une étape du programme&nbsp;: l'étiquette de la case « " + esc(legende(r.c.f)) + " » est une question.") + "</li>");
         return l.join("");
       }
       function phrase(st){ return Object.keys(st).filter(function(k){ return !B.sorties || B.sorties.indexOf(k) >= 0; }).map(function(k){ return dit(k) + " " + st[k]; }).join(", "); }
@@ -3557,7 +3557,7 @@ body.ms .sac-reserve{--sac-bas:84px}
             <polygon id="n-off" class="shape" points="332,339 430,339 414,383 316,383"/>
             <text x="373" y="367">Pompe OFF</text>
             <rect id="jc-c" class="case" x="91" y="401" width="214" height="53" rx="5"/>
-            <text x="198" y="420">C · Action à choisir</text>
+            <text x="198" y="420">C · Que fait la carte ?</text>
             <text id="jc-c-t" class="jc-choix" x="198" y="440" data-car="26" data-lignes="1"></text>
             <text class="jc-small" x="114" y="523">Revenir à la lecture</text>
           </svg>
@@ -3578,7 +3578,7 @@ body.ms .sac-reserve{--sac-bas:84px}
             <div class="qcm-option"><input type="radio" name="q-jc-b" id="q-jc-b__1" value="H ≥ 45 %"><label for="q-jc-b__1">H ≥ 45 %</label></div>
             <div class="qcm-option"><input type="radio" name="q-jc-b" id="q-jc-b__2" value="H > 35 %"><label for="q-jc-b__2">H > 35 %</label></div>
           </fieldset>
-          <fieldset class="sac-groupe" id="q-jc-c"><legend>C — l’action quand les deux tests sont faux</legend>
+          <fieldset class="sac-groupe" id="q-jc-c"><legend>C — ce que fait la carte quand les deux tests sont faux</legend>
             <div class="qcm-option"><input type="radio" name="q-jc-c" id="q-jc-c__0" value="Ne rien changer"><label for="q-jc-c__0">Ne rien changer</label></div>
             <div class="qcm-option"><input type="radio" name="q-jc-c" id="q-jc-c__1" value="Commander l’arrêt"><label for="q-jc-c__1">Commander l’arrêt</label></div>
             <div class="qcm-option"><input type="radio" name="q-jc-c" id="q-jc-c__2" value="Commander la marche"><label for="q-jc-c__2">Commander la marche</label></div>
@@ -3646,7 +3646,7 @@ body.ms .sac-reserve{--sac-bas:84px}
       <button class="btn small" data-check="5" type="button">✅ Vérifier l'algorigramme</button>
       <p class="feedback" id="fb5" role="status"></p>
       <details class="correction"><summary>📖 Correction bloc par bloc</summary>
-        <p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Lire H et l'heure</b> (parallélogramme&nbsp;: les entrées). <br><b>3 — Première décision</b> (losange&nbsp;: le ET de la plage horaire vit DANS la question de démarrage). <br><b>4 — Deuxième décision</b> (l'arrêt a SON propre seuil&nbsp;: 45 %). <br><b>5 — Si les deux tests répondent Non, ne rien changer</b> (rectangle : la pompe garde son état précédent). <br><b>6 — La boucle</b> qui remonte&nbsp;: le programme repart mesurer. <br>Deux losanges au lieu d'un&nbsp;: c'est ÇA, la modification — et elle se voit mieux en dessin qu'en lignes.</p>
+        <p><b>1 — DÉBUT</b> (terminal). <br><b>2 — Lire H et l'heure</b> (parallélogramme&nbsp;: les entrées). <br><b>3 — Première décision</b> (losange&nbsp;: le ET de la plage horaire vit DANS la question de démarrage). <br><b>4 — Deuxième décision</b> (l'arrêt a SON propre seuil&nbsp;: 45 %). <br><b>5 — Si les deux tests répondent Non, ne rien changer</b> (rectangle&nbsp;: la carte ne change rien, la pompe garde son état précédent). <br><b>6 — La boucle</b> qui remonte&nbsp;: le programme repart mesurer. <br><b>Pompe ON, pompe OFF</b> sont des parallélogrammes&nbsp;: des ordres qui sortent vers la pompe. <br>Deux losanges au lieu d'un&nbsp;: c'est ÇA, la modification — et elle se voit mieux en dessin qu'en lignes.</p>
       </details>
       </details>
     </div>

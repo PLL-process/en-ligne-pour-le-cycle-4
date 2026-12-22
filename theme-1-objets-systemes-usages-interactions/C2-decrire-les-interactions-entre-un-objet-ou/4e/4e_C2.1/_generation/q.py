@@ -244,15 +244,15 @@ q("C2.1", "L'algorithme", "Écrire le parcours sous forme d'algorithme apporte c
 
 q("C2.1", "Les formes de l'algorigramme", "Dans un algorigramme, « la carte est-elle reconnue ? » se dessine avec…",
   ["un losange : c'est un test à deux sorties",
-   "un rectangle : c'est une action à exécuter",
+   "un rectangle : c'est un calcul à faire",
    "un ovale : c'est le début du parcours",
    "une flèche : c'est un simple passage"],
-  "Chaque forme dit sa nature : ovale pour le début et la fin, rectangle pour une action, losange "
+  "Chaque forme dit sa nature : ovale pour le début et la fin, parallélogramme pour une entrée ou une sortie, rectangle pour un calcul, losange "
   "pour un test. La forme EST une information.",
   "Toute phrase qui se termine par un point d'interrogation appelle un losange.",
   "Dessiner un test en rectangle, ce qui masque ses deux sorties.",
   ["",
-   "Un rectangle représente une action que la machine exécute sans se poser de question ; ici la machine doit décider, et une décision a deux issues.",
+   "Un rectangle représente un calcul ou une attente, sans question ; ici la machine doit décider, et une décision a deux issues.",
    "L'ovale marque une entrée ou une sortie du parcours, pas un point de décision au milieu.",
    "Une flèche relie deux cases : elle ne porte pas de contenu, elle indique seulement l'ordre."],
   "Un test se dessine en losange.")
