@@ -212,3 +212,7 @@ session cloud (demande de Pascal : « il leur faut une production Piper, fais-le
 - **Attribution exigée** : « Voix de synthèse Piper « fr_FR-siwis-medium », entraînée sur la base SIWIS (Université
   d'Édimbourg), CC BY 4.0. »
 - **État** : prises du 21/12/2026, **à écouter par Pascal** avant d'être dites validées (`voix/consignes.json`, « prise »).
+
+## Captures partagées (22/12/2026, règle n°394, tableur)
+
+La méthode de l'activité CRCN reprend, par lien, des captures de LibreOffice Calc de 5e_C1.1 (ouvrir, trier) et de 5e_C3.1 (filtrer). LibreOffice est un logiciel libre (MPL 2.0). La légende dit que le fichier montré est un autre. Le cadre jaune est posé par la page, pas dans le fichier.

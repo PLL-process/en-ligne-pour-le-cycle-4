@@ -47547,3 +47547,16 @@ freinage de 5e). Les calculs des thèmes 2 et 3 sont à démontrer de la même f
 
 **Vu en passant.** `generer_les_quatre_pages.py` (3e_C9.2) ne redonne plus les quatre pages à l'identique, sur `main` aussi : les reprises
 changent de place. Les quatre pages n'ont donc pas été régénérées ici.
+
+## 2026-12-22 — N°394, suite : le tableur guidé dans les deux dernières pages (Claude, branche `fable/logiciels-guides`)
+
+Trois méthodes illustrées, avec les captures de LibreOffice Calc déjà dans le dépôt : ouvrir un .csv et l'enregistrer, trier puis filtrer
+(activité freinage, 5e_C1.2) ; chercher un minimum et un maximum par une formule (3e_C4.3, dans l'aide de niveau 2). La méthode prévient
+d'un piège du fichier .csv de la station : ses nombres ont un point, Calc en français les prend pour du texte et répond 0.
+
+**Défaut corrigé.** Sur une page à fond clair, le vert « Tu dois voir » prenait la couleur de la page et devenait illisible. Le composant a
+maintenant ses propres couleurs ; contraste mesuré sur 83 pages, 8 689 textes : aucun sous 4,5.
+
+**Reste à guider, captures à faire sur le poste de Pascal** : draw.io (Book Train), mBlock et Vittascience (TP mBot2), Vittascience (station,
+page 3), Filius (3e_C4.7).
+

@@ -1,0 +1,85 @@
+{
+ "page": "sequence_3e_C4.3-C4.6_station_alerte_cyclonique.html",
+ "note": "Règle d'or n°394 (Pascal, 22/12/2026). Posé par _outils/demonstration/poser.py.",
+ "demonstrations": [],
+ "methodes": [
+  {
+   "id": "methode-min-max",
+   "logiciel": "Tableur",
+   "titre": "Faire chercher la réponse par une formule",
+   "place": {
+    "apres": "compte les lignes entre les deux (1 ligne = 1 heure).</p>"
+   },
+   "etapes": [
+    {
+     "fais": "Télécharge le fichier <b>.ods</b> et ouvre-le dans LibreOffice Calc. Regarde les lettres en haut.",
+     "vois": "la rafale est dans la colonne D, la pression dans la colonne E. Les mesures vont de la ligne 3 à la ligne 50.",
+     "pourquoi": "Une case s'appelle par sa lettre et son numéro, comme à la bataille navale."
+    },
+    {
+     "fais": "Clique dans une case vide, à droite du tableau. Tape <code>=MIN(E3:E50)</code>.",
+     "vois": "la même formule dans la case et dans la barre du haut.",
+     "pourquoi": "Le signe = annonce un calcul. MIN veut dire « le plus petit ». E3:E50 veut dire « de E3 à E50 ».",
+     "image": {
+      "src": "../../../../theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.1/Images/geste_activite2_formule_1_saisie.png",
+      "alt": "Une feuille de calcul Calc. Deux cadres jaunes entourent la formule dans la barre et la même formule dans la case.",
+      "legende": "Une autre formule de la classe : =MOYENNE(C2:C91). La tienne s'écrit au même endroit.",
+      "vise": [
+       [
+        24.8,
+        16.8,
+        17,
+        5
+       ],
+       [
+        11.6,
+        56,
+        11,
+        4.4
+       ]
+      ],
+      "zoom": [
+       0,
+       14,
+       50,
+       48
+      ]
+     }
+    },
+    {
+     "fais": "Appuie sur <b>Entrée</b>.",
+     "vois": "966,8. La formule a laissé la place au résultat.",
+     "pourquoi": "Calc a lu les 48 cases à ta place, sans en sauter une.",
+     "image": {
+      "src": "../../../../theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.1/Images/geste_activite2_formule_2_resultat.png",
+      "alt": "La même feuille après Entrée. Un cadre jaune entoure le résultat dans la case.",
+      "legende": "Le résultat dans la case, la formule dans la barre.",
+      "vise": [
+       11.6,
+       56,
+       8,
+       4.4
+      ],
+      "zoom": [
+       0,
+       14,
+       50,
+       48
+      ]
+     }
+    },
+    {
+     "fais": "Dans une autre case, tape <code>=MAX(D3:D50)</code>, puis <b>Entrée</b>.",
+     "vois": "223.",
+     "pourquoi": "MAX veut dire « le plus grand ». La rafale est dans la colonne D."
+    }
+   ],
+   "bloque": [
+    "<b>La formule reste écrite en toutes lettres</b> : il manque le signe = au début.",
+    "<b>#NOM ?</b> : le mot MIN ou MAX est mal écrit.",
+    "<b>0</b> : tu as ouvert le .csv. Ses nombres ont un point (1011.5), et Calc français les prend pour du texte. Ouvre le .ods."
+   ],
+   "credit": "Captures : LibreOffice Calc (logiciel libre), prises avec un autre fichier de la classe : les menus sont les mêmes, les noms changent. Le cadre jaune est ajouté par la page."
+  }
+ ]
+}
