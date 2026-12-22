@@ -3451,6 +3451,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 
     <div class="bancm-cmd">
       <button class="btn" id="evaluer" type="button">⚖ Évaluer les candidats</button>
+      <p class="meta" id="seuilsEtatV3" role="status" aria-live="polite"></p>
       <button class="btn" id="reinit" type="button">↺ Remettre le cahier des charges</button>
     </div>
     <div class="verdict" id="verdict"><div>Aucun essai. Règle les exigences, puis évalue.</div></div>
@@ -4016,8 +4017,10 @@ const COLS = ["sigma", "uv", "sel", "chaud", "masse_max"];        /* [critères 
 
 function seuil(c){
   const e = document.getElementById("sv_" + c);
-  const v = parseFloat((e.value || "").replace(",", "."));
-  return isNaN(v) ? null : v;
+  const t = (e.value||"").trim();
+  if(!/^[+-]?\d+(?:[,.]\d+)?$/.test(t)) return null;
+  const v=Number(t.replace(",","."));
+  return Number.isFinite(v) ? v : null;
 }
 function actif(c){ return document.getElementById("on_" + c).checked; }
 function annees(){
@@ -4064,6 +4067,24 @@ function majBanc(geste){
     document.getElementById("ex_" + e.cle).classList.toggle("off", !actif(e.cle)));
   const t = document.getElementById("tab");
   while(t.rows.length > 1) t.deleteRow(1);
+  const erreurs = EXIG.filter(e=>actif(e.cle) && seuil(e.cle)===null);
+  EXIG.forEach(e=>{
+    const f=document.getElementById("sv_"+e.cle);
+    if(erreurs.includes(e)) f.setAttribute("aria-invalid","true");
+    else f.removeAttribute("aria-invalid");
+  });
+  const retour=document.getElementById("seuilsEtatV3");
+  if(erreurs.length){
+    retour.textContent="Non évalué : entre un nombre pour "+erreurs.map(e=>e.lib).join(", ")+". Décoche un critère seulement si tu choisis de ne pas l’appliquer.";
+    const td=t.insertRow().insertCell();
+    td.colSpan=t.rows[0].cells.length; td.textContent="Pas de classement tant qu’un seuil actif est invalide.";
+    document.getElementById("nRet").textContent="—";
+    document.getElementById("nMoins").textContent="—";
+    document.getElementById("jRet").classList.remove("zero","un","plus");
+    document.getElementById("jMoins").classList.add("zero");
+    save(); return null;
+  }
+  retour.textContent="";
   let retenus = [], moins = null;
   MATS.forEach(m => {
     const rates = juge(m), ok = rates.length === 0;
@@ -4093,7 +4114,7 @@ function majBanc(geste){
 
   if(geste){
     if(retenus.length === 0) window.__exp.zero = true;
-    if(retenus.length === 1) window.__exp.unSeul = true;
+
     if(EXIG.some(e => !actif(e.cle))) window.__exp.retireCritere = true;
     if(annees() > 0) window.__exp.duree = true;
   }
@@ -4111,7 +4132,9 @@ function ligne(cls, txt){
 
 document.getElementById("evaluer").addEventListener("click", () => {
   const r = majBanc(true);
+  if(!r){ const f=EXIG.find(e=>actif(e.cle)&&seuil(e.cle)===null); if(f) document.getElementById("sv_"+f.cle).focus(); return; }
   window.__exp.evalue = true;
+  if(r.length===1 && EXIG.every(e=>actif(e.cle)) && EXIG.filter(e=>seuil(e.cle)!==e.defaut).length===1) window.__exp.unSeulV3=true;
   if(!r.length){
     ligne("ko", "Aucun matériau ne tient ce cahier des charges. Ce n'est pas une panne du banc : "
         + "c'est un résultat. Il faut changer une exigence, ou changer l'objet.");
@@ -4162,7 +4185,7 @@ const CHECKS = {
                expMsg: "Clique d'abord sur « ⚖ Évaluer les candidats » : le résultat de cette activité est justement ce que l'évaluation affiche."}; },
   2(){ let s = 0;
        s += nb("sA", Number($("sA").dataset.nombreAttendu), Number($("sA").dataset.nombreMarge)); s += nb("sB", Number($("sB").dataset.nombreAttendu), Number($("sB").dataset.nombreMarge)); s += nb("sC", Number($("sC").dataset.nombreAttendu), Number($("sC").dataset.nombreMarge)); s += sv("qA","l'aluminium anodisé"); s += sv("qB","l'acier inoxydable 316"); s += sv("a2q1","aucune : chacune déplace la contrainte ailleurs dans le système ou dans le temps");
-       return {score: s, total: 6, exp: !!window.__exp.unSeul,
+       return {score: s, total: 6, exp: !!window.__exp.unSeulV3,
                expMsg: "Amène d'abord le banc à retenir EXACTEMENT UN matériau, en modifiant un seul seuil : c'est l'expérience que cette activité demande de relever."}; },
   3(){ let s = 0;
        s += sv("a3p0", "il se plie et se perce à l'atelier, mais il ne s'imprime pas, et son anodisation devra être reprise avant dix ans"); s += sv("a3p1", "plus rien ne s'use, mais la pose d'une main en haut d'une échelle n'est plus possible : c'est l'argument qui écarte une barre d'acier en tête de mât (3e_C8.2)"); s += sv("a3p2", "on fabrique le boîtier au collège, et on accepte de le refaire une fois au milieu des dix ans"); s += sv("a3q1","le PETG et le PP recyclé : le PVC ne s'imprime pas et ne se découpe pas au laser"); s += pres("a3j", 180);

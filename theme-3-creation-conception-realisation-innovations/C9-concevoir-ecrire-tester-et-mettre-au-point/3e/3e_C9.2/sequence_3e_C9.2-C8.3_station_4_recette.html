@@ -2805,114 +2805,130 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
     </div></details>
     <div class="consigne"><button type="button" class="voix-consigne" data-voix="voix/cf7277cb2e3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button><b>Consigne :</b><br>① Exécute les essais AU BANC (les six frontières 62, 63, 117, 118, 177, 178 et le chrono sont tracés ✔ automatiquement).<br>② Consigne chaque observation <b>pendant</b> l'essai.<br>③ Remplis le verdict.<br>④ Rédige le PV.<br>⑤ En version 🅰, fais la même chose sur la carte réelle avec le professeur.</div>
     <div class="exo">
-      <h4>Le tableau de recette</h4>
+      <style>
+@media screen and (max-width:680px){
+  table.recette.recette-v3-cartes{display:block;width:100%;overflow:visible}
+  .recette-v3-cartes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .recette-v3-cartes tbody{display:grid;gap:.8rem}
+  .recette-v3-cartes tbody tr{display:block;min-width:0;padding:.75rem;border:1px solid var(--border);border-radius:.7rem;background:var(--input-bg);scroll-margin-top:5rem}
+  table.recette.recette-v3-cartes tbody th,table.recette.recette-v3-cartes tbody td{display:block;min-width:0;border:0;padding:.25rem .15rem;overflow-wrap:anywhere;background:transparent}
+  .recette-v3-cartes tbody td:nth-child(2){font-weight:700}
+  .recette-v3-cartes tbody td:nth-child(3){border-left:2px solid var(--border);padding-left:.5rem}
+  .recette-v3-cartes .qcm-groupe{min-width:0;margin:.35rem 0 0;padding:.3rem}
+  .recette-v3-cartes .qcm-option{min-height:44px}
+  .recette-v3-cartes .qcm-option label{display:flex;align-items:center;min-height:44px;min-width:0;overflow-wrap:anywhere}
+  .recette-v3-cartes .recette-petit{display:inline}
+}
+@media print, screen and (min-width:681px){.recette-v3-cartes .recette-petit{display:none}}
+</style>
+<h4>Le tableau de recette</h4>
       <p class="saved-note" id="preuveRecetteV3">Essais observés : 0/13.</p>
-      <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle.</p>
+      <p class="small"><a href="#bancCard">Ouvrir le banc</a>. Le chrono mesure la simulation dans ce navigateur, pas les performances de la station réelle. Sur le matériel de classe, consigne tes observations à part et fais-les relire : ce vérificateur ne lit que les essais du simulateur.</p>
       <p class="consigne-tableau"><button type="button" class="voix-consigne" data-voix="voix/c8fc88de2d3" aria-pressed="false" aria-label="Écouter la consigne">🔊 <span class="vc-txt">Écouter</span></button>① Pour chaque essai, compare ce que tu observes au banc au résultat attendu.<br>② Choisis : conforme ou non conforme.</p>
-      <table class="recette" aria-label="Tableau de recette à remplir">
-        <tr><th>N°</th><th>Essai</th><th>Résultat attendu</th><th>Observé ?</th></tr>
-        <tr><td>1</td><td>vent 40 km/h</td><td>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td><fieldset class="qcm-groupe" id="a7_r1">
+      <table class="recette recette-v3-cartes" role="table" aria-label="Tableau de recette à remplir">
+        <thead role="rowgroup"><tr role="row"><th scope="col">N°</th><th scope="col">Essai</th><th scope="col">Résultat attendu</th><th scope="col">Observé ?</th></tr></thead><tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>1</th><td role="cell">vent 40 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran vert « VEILLE », voyant vert fixe, buzzer muet</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r1">
   <legend>Essai 1 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r1" id="a7_r1__1" value="conforme"><label for="a7_r1__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r1" id="a7_r1__2" value="non conforme"><label for="a7_r1__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>2</td><td>vent 90 km/h</td><td>écran jaune, voyant jaune qui pulse, buzzer muet</td><td><fieldset class="qcm-groupe" id="a7_r2">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>2</th><td role="cell">vent 90 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran jaune, voyant jaune qui pulse, buzzer muet</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r2">
   <legend>Essai 2 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r2" id="a7_r2__1" value="conforme"><label for="a7_r2__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r2" id="a7_r2__2" value="non conforme"><label for="a7_r2__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>3</td><td>vent 150 km/h</td><td>écran orange, voyant orange qui pulse, buzzer muet</td><td><fieldset class="qcm-groupe" id="a7_r3">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>3</th><td role="cell">vent 150 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran orange, voyant orange qui pulse, buzzer muet</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r3">
   <legend>Essai 3 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r3" id="a7_r3__1" value="conforme"><label for="a7_r3__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r3" id="a7_r3__2" value="non conforme"><label for="a7_r3__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>4</td><td>vent 200 km/h</td><td>écran rouge, voyant rouge qui pulse, buzzer qui sonne</td><td><fieldset class="qcm-groupe" id="a7_r4">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>4</th><td role="cell">vent 200 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>écran rouge, voyant rouge qui pulse, buzzer qui sonne</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r4">
   <legend>Essai 4 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r4" id="a7_r4__1" value="conforme"><label for="a7_r4__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r4" id="a7_r4__2" value="non conforme"><label for="a7_r4__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>5</td><td>frontière : 62 km/h</td><td><fieldset class="qcm-groupe" id="a7_a5" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>5</th><td role="cell">frontière : 62 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a5" data-melange="1">
   <legend>résultat attendu essai 5</legend>
   <div class="qcm-option"><input type="radio" name="a7_a5" id="a7_a5__2" value="tempête tropicale" data-pourquoi="62 n'atteint pas 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a5__2">tempête tropicale</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a5" id="a7_a5__3" value="ouragan" data-pourquoi="62 est loin de 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a5__3">ouragan</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a5" id="a7_a5__4" value="ouragan majeur" data-pourquoi="62 est loin de 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a5__4">ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a5" id="a7_a5__1" value="veille"><label for="a7_a5__1">veille</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r5">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r5">
   <legend>Essai 5 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r5" id="a7_r5__1" value="conforme"><label for="a7_r5__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r5" id="a7_r5__2" value="non conforme"><label for="a7_r5__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>6</td><td>frontière : 63 km/h</td><td><fieldset class="qcm-groupe" id="a7_a6" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>6</th><td role="cell">frontière : 63 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a6" data-melange="1">
   <legend>résultat attendu essai 6</legend>
   <div class="qcm-option"><input type="radio" name="a7_a6" id="a7_a6__4" value="ouragan majeur" data-pourquoi="63 est loin de 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a6__4">ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a6" id="a7_a6__1" value="veille" data-pourquoi="« À partir de 63 » inclut 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a6__1">veille</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a6" id="a7_a6__3" value="ouragan" data-pourquoi="63 n'atteint pas 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a6__3">ouragan</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a6" id="a7_a6__2" value="tempête tropicale"><label for="a7_a6__2">tempête tropicale</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r6">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r6">
   <legend>Essai 6 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r6" id="a7_r6__1" value="conforme"><label for="a7_r6__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r6" id="a7_r6__2" value="non conforme"><label for="a7_r6__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>7</td><td>frontière : 117 km/h</td><td><fieldset class="qcm-groupe" id="a7_a7" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>7</th><td role="cell">frontière : 117 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a7" data-melange="1">
   <legend>résultat attendu essai 7</legend>
   <div class="qcm-option"><input type="radio" name="a7_a7" id="a7_a7__2" value="tempête tropicale"><label for="a7_a7__2">tempête tropicale</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a7" id="a7_a7__1" value="veille" data-pourquoi="117 dépasse 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a7__1">veille</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a7" id="a7_a7__4" value="ouragan majeur" data-pourquoi="117 est loin de 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a7__4">ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a7" id="a7_a7__3" value="ouragan" data-pourquoi="117 n'atteint pas 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a7__3">ouragan</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r7">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r7">
   <legend>Essai 7 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r7" id="a7_r7__1" value="conforme"><label for="a7_r7__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r7" id="a7_r7__2" value="non conforme"><label for="a7_r7__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>8</td><td>frontière : 118 km/h</td><td><fieldset class="qcm-groupe" id="a7_a8" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>8</th><td role="cell">frontière : 118 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a8" data-melange="1">
   <legend>résultat attendu essai 8</legend>
   <div class="qcm-option"><input type="radio" name="a7_a8" id="a7_a8__2" value="tempête tropicale" data-pourquoi="« À partir de 118 » inclut 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a8__2">tempête tropicale</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a8" id="a7_a8__4" value="ouragan majeur" data-pourquoi="118 n'atteint pas 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a8__4">ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a8" id="a7_a8__1" value="veille" data-pourquoi="118 dépasse 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a8__1">veille</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a8" id="a7_a8__3" value="ouragan"><label for="a7_a8__3">ouragan</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r8">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r8">
   <legend>Essai 8 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r8" id="a7_r8__1" value="conforme"><label for="a7_r8__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r8" id="a7_r8__2" value="non conforme"><label for="a7_r8__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>9</td><td>frontière : 177 km/h</td><td><fieldset class="qcm-groupe" id="a7_a9" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>9</th><td role="cell">frontière : 177 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a9" data-melange="1">
   <legend>résultat attendu essai 9</legend>
   <div class="qcm-option"><input type="radio" name="a7_a9" id="a7_a9__1" value="veille" data-pourquoi="177 dépasse 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a9__1">veille</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a9" id="a7_a9__3" value="ouragan"><label for="a7_a9__3">ouragan</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a9" id="a7_a9__2" value="tempête tropicale" data-pourquoi="177 dépasse aussi 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a9__2">tempête tropicale</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a9" id="a7_a9__4" value="ouragan majeur" data-pourquoi="177 n'atteint pas 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a9__4">ouragan majeur</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r9">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r9">
   <legend>Essai 9 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r9" id="a7_r9__1" value="conforme"><label for="a7_r9__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r9" id="a7_r9__2" value="non conforme"><label for="a7_r9__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>10</td><td>frontière : 178 km/h</td><td><fieldset class="qcm-groupe" id="a7_a10" data-melange="1">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>10</th><td role="cell">frontière : 178 km/h</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span><fieldset class="qcm-groupe" id="a7_a10" data-melange="1">
   <legend>résultat attendu essai 10</legend>
   <div class="qcm-option"><input type="radio" name="a7_a10" id="a7_a10__1" value="veille" data-pourquoi="178 dépasse 63. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a10__1">veille</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a10" id="a7_a10__4" value="ouragan majeur"><label for="a7_a10__4">ouragan majeur</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a10" id="a7_a10__2" value="tempête tropicale" data-pourquoi="178 dépasse aussi 118. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a10__2">tempête tropicale</label></div>
   <div class="qcm-option"><input type="radio" name="a7_a10" id="a7_a10__3" value="ouragan" data-pourquoi="« À partir de 178 » inclut 178. Compare la vitesse de la question aux seuils 63, 118 et 178, en partant du plus haut."><label for="a7_a10__3">ouragan</label></div>
-</fieldset></td><td><fieldset class="qcm-groupe" id="a7_r10">
+</fieldset></td><td role="cell"><fieldset class="qcm-groupe" id="a7_r10">
   <legend>Essai 10 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r10" id="a7_r10__1" value="conforme"><label for="a7_r10__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r10" id="a7_r10__2" value="non conforme"><label for="a7_r10__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>11</td><td>performance : chrono seuil → affichage</td><td>moins de 1 seconde</td><td><fieldset class="qcm-groupe" id="a7_r11">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>11</th><td role="cell">performance : chrono seuil → affichage</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>moins de 1 seconde</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r11">
   <legend>Essai 11 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r11" id="a7_r11__1" value="conforme"><label for="a7_r11__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r11" id="a7_r11__2" value="non conforme"><label for="a7_r11__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>12</td><td>appui pendant l'alarme</td><td>le son se coupe, écran et voyant restent</td><td><fieldset class="qcm-groupe" id="a7_r12">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>12</th><td role="cell">appui pendant l'alarme</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>le son se coupe, écran et voyant restent</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r12">
   <legend>Essai 12 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r12" id="a7_r12__1" value="conforme"><label for="a7_r12__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r12" id="a7_r12__2" value="non conforme"><label for="a7_r12__2">non conforme</label></div>
 </fieldset></td></tr>
-        <tr><td>13</td><td>redescente puis nouvelle alerte</td><td>le buzzer repart sans appui</td><td><fieldset class="qcm-groupe" id="a7_r13">
+        <tr role="row"><th scope="row" role="rowheader"><span class="recette-petit" aria-hidden="true">Essai </span>13</th><td role="cell">redescente puis nouvelle alerte</td><td role="cell"><span class="recette-petit" aria-hidden="true">Attendu : </span>le buzzer repart sans appui</td><td role="cell"><fieldset class="qcm-groupe" id="a7_r13">
   <legend>Essai 13 : ce que tu observes est-il conforme ?</legend>
   <div class="qcm-option"><input type="radio" name="a7_r13" id="a7_r13__1" value="conforme"><label for="a7_r13__1">conforme</label></div>
   <div class="qcm-option"><input type="radio" name="a7_r13" id="a7_r13__2" value="non conforme"><label for="a7_r13__2">non conforme</label></div>
 </fieldset></td></tr>
-      </table>
+      </tbody></table>
       <h4>Le procès-verbal</h4>
       <label for="a7_pv" style="display:block">Rédige le PV pour la mairie : essais réalisés, résultats, réserves éventuelles, et ta conclusion (« recette prononcée » ou « recette ajournée »).</label>
       <textarea id="a7_pv" style="min-height:110px" placeholder="Procès-verbal de recette — Station d'alerte cyclonique.&#10;Le …, nous avons exécuté … essais…"></textarea>

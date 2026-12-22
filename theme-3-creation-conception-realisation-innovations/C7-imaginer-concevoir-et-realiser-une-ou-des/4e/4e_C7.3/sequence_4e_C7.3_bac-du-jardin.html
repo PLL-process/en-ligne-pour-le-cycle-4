@@ -3422,6 +3422,7 @@ condition.</span></td></tr></tbody></table></div></div><p><button type="button" 
 
     <div class="bancm-cmd">
       <button class="btn" id="evaluer" type="button">⚖ Évaluer les candidats</button>
+      <p class="meta" id="seuilsEtatV3" role="status" aria-live="polite"></p>
       <button class="btn" id="reinit" type="button">↺ Remettre le cahier des charges</button>
     </div>
     <div class="verdict" id="verdict"><div>Aucun essai. Règle les exigences, puis évalue.</div></div>
@@ -3829,8 +3830,10 @@ const COLS = ["sigma", "uv", "sel", "eau", "recyc", "masse_max"];        /* [cri
 
 function seuil(c){
   const e = document.getElementById("sv_" + c);
-  const v = parseFloat((e.value || "").replace(",", "."));
-  return isNaN(v) ? null : v;
+  const t = (e.value||"").trim();
+  if(!/^[+-]?\d+(?:[,.]\d+)?$/.test(t)) return null;
+  const v=Number(t.replace(",","."));
+  return Number.isFinite(v) ? v : null;
 }
 function actif(c){ return document.getElementById("on_" + c).checked; }
 function annees(){
@@ -3877,6 +3880,24 @@ function majBanc(geste){
     document.getElementById("ex_" + e.cle).classList.toggle("off", !actif(e.cle)));
   const t = document.getElementById("tab");
   while(t.rows.length > 1) t.deleteRow(1);
+  const erreurs = EXIG.filter(e=>actif(e.cle) && seuil(e.cle)===null);
+  EXIG.forEach(e=>{
+    const f=document.getElementById("sv_"+e.cle);
+    if(erreurs.includes(e)) f.setAttribute("aria-invalid","true");
+    else f.removeAttribute("aria-invalid");
+  });
+  const retour=document.getElementById("seuilsEtatV3");
+  if(erreurs.length){
+    retour.textContent="Non évalué : entre un nombre pour "+erreurs.map(e=>e.lib).join(", ")+". Décoche un critère seulement si tu choisis de ne pas l’appliquer.";
+    const td=t.insertRow().insertCell();
+    td.colSpan=t.rows[0].cells.length; td.textContent="Pas de classement tant qu’un seuil actif est invalide.";
+    document.getElementById("nRet").textContent="—";
+    document.getElementById("nMoins").textContent="—";
+    document.getElementById("jRet").classList.remove("zero","un","plus");
+    document.getElementById("jMoins").classList.add("zero");
+    save(); return null;
+  }
+  retour.textContent="";
   let retenus = [], moins = null;
   MATS.forEach(m => {
     const rates = juge(m), ok = rates.length === 0;
@@ -3924,6 +3945,7 @@ function ligne(cls, txt){
 
 document.getElementById("evaluer").addEventListener("click", () => {
   const r = majBanc(true);
+  if(!r){ const f=EXIG.find(e=>actif(e.cle)&&seuil(e.cle)===null); if(f) document.getElementById("sv_"+f.cle).focus(); return; }
   window.__exp.evalue = true;
   if(!r.length){
     ligne("ko", "Aucun matériau ne tient ce cahier des charges. Ce n'est pas une panne du banc : "
