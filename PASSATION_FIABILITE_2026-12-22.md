@@ -301,3 +301,32 @@ ag5__2: Cette case lit les entrées avant toute décision. Suis la branche NON q
 ag5__3: Ce bloc décide, mais la question demande la commande effectuée après la décision. Suis la flèche NON.
 ag5__4: Tu as suivi l'autre branche. Lis l'étiquette NON de la flèche depuis le losange avant de choisir.
 ```
+
+## 12 h 41 — Pré-audit transversal : les trois thèmes
+Base 2aea0c4697082f8546c273bee334fc0d911398f4. 151 HTML nommés sequence_/tp_/qcm_ (72 T3 + 79 T1/T2), SHA de chaque fichier vérifié. Sur les 73 pages séquence/TP, 1 755 groupes radio explorés : T1 14 pages/454 groupes/143 pistes, T2 18/623/146, T3 41/678/78. **367 pistes = triage, pas 367 anomalies** : chaque piste doit être reclassée selon entraînement, rappel, prédiction, évaluation, correction déjà disponible. QCM inventoriés, non audités item par item à cette étape. Les ateliers dont les noms ne commencent pas par sequence_/tp_ restent à inventorier dans la campagne. Les compteurs de détails d'aide statiques sous-estiment les aides dont le résumé est précédé d'emoji (Chengdu en montre deux en Chrome).
+Preuve réelle Chrome T1 Chengdu 5e C1.1, #a1_1, Mission écran 8/16. Erreur choisie « une solution technique » : indiquée « à revoir », puis seulement « Pas encore. Relis la consigne, puis réessaie. » Deux aides ouvrables et ressource contextuelle bien présentes, pas de régression à introduire. Candidat limité à 21 attributs data-pourquoi (7 questions d'entraînement, 3 distracteurs chacune), SHA 1b65f95a09a3d409eca091c71e5b6b795ade08cd ; contrôle parsing 21/21, bonnes réponses inchangées, suppression des 21 restaure l'original. Les retours ne sont pas donnés avant la vérification. Pas de publication avant clôture fiabilité et libération des réservations. Refaire le test navigateur après intégration ; l'après n'a pas encore été testé en Chrome. 
+URL : https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-1-objets-systemes-usages-interactions/C1-decrire-les-liens-entre-usages-et-evolutions/5e/5e_C1.1/sequence_5e_C1.1-C1.6_chengdu_air.html#a1_1
+### Candidat Chengdu : data-pourquoi par ID (ne modifier aucune clé)
+```
+a1_1__3: Une solution technique désigne le moyen matériel employé. Ici, demande-toi plutôt ce que l'appareil doit réaliser, quel que soit le matériel.
+a1_1__4: Une marque identifie un fabricant. Ici, la phrase décrit ce que l'appareil doit faire : repère le verbe.
+a1_1__2: Un principe technique décrit le phénomène utilisé. Ici, la phrase ne précise ni lumière, ni pesée, ni autre phénomène.
+a1_2__2: Cette phrase précise déjà comment mesurer : elle cite la lumière diffusée. Une fonction décrit ce que l'on veut faire sans imposer cette méthode.
+a1_2__3: Un critère sert à comparer des solutions, comme le coût ou le délai. Ici, la phrase décrit le phénomène exploité pour mesurer.
+a1_2__4: Un défaut serait une limite, comme l'encrassement. Ici, éclairer l'air et observer la lumière diffusée décrit le fonctionnement.
+a1_3__2: Vérifie le tableau : chacun des trois principes permet de mesurer les poussières. Leurs avantages et limites diffèrent.
+a1_3__3: Des concepteurs peuvent choisir des phénomènes différents pour atteindre un même objectif. Le tableau permet de comparer ces choix.
+a1_3__4: Le besoin de mesurer les poussières est commun aux trois appareils. Ce qui varie est la manière de répondre à ce besoin.
+a1_4__4: Pour une décision pendant la matinée, compare le délai d'obtention d'un résultat avec celui des autres principes.
+a1_4__2: Le délai de 24 h est prévu par le modèle de mesure présenté, pas causé par une panne.
+a1_4__3: Le délai et l'incertitude sont deux critères distincts : une mesure lente n'est pas forcément moins précise.
+a1_5__3: Le document décrit une méthode utilisant le passage de rayonnements à travers la matière déposée, pas un appareil alimenté au gaz.
+a1_5__4: Le phénomène physique ne dépend pas du pays. Cherche dans le document quelle contrainte de sécurité est associée à ce principe.
+a1_5__2: Dans le modèle de l'activité, cette technique sert bien à mesurer les particules. Cherche sa contrainte de mise en œuvre plutôt que sa capacité à mesurer.
+a1_6__4: L'entretien peut avoir un coût, mais l'encrassement modifie aussi le signal reçu. Demande-toi ce que cela change dans la confiance accordée au résultat.
+a1_6__2: Un appareil encrassé peut continuer à fonctionner. Une mesure qui semble normale peut pourtant s'écarter de la valeur attendue.
+a1_6__3: Le document ne présente pas une hausse de consommation comme conséquence décisive. Pense à la lumière qui doit atteindre le capteur.
+a1_7__4: Une même masse de poussières dans deux volumes d'air différents ne représente pas la même concentration. Observe l'unité µg/m³.
+a1_7__2: Le volume prélevé sert au calcul de la concentration, même avec une méthode qui ne pèse pas un filtre. Observe l'unité µg/m³.
+a1_7__3: La masse totale de l'air ne dit pas combien de poussières il contient. Compare la masse de poussières à un volume d'air.
+```
