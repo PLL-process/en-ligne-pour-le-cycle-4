@@ -47248,3 +47248,9 @@ Vérifié : 16 contrôles Chromium hors réseau (390 tactile, 1280 clavier) sur 
 
 - Dans le défi FAST 3e, 20 Ah n’est pas une promesse de fournir 20 A pendant une heure. Avec la seule sirène à 2 A et toute la charge supposée utilisable, le calcul idéal donne 10 h. En allouant 10 Ah à la sirène selon le scénario, on obtient 5 h : une hypothèse explicite, pas une règle universelle. La capacité effective dépend notamment du courant et de la température ([documentation du fabricant](https://www.victronenergy.com/media/pg/SmartShunt/en/operation.html)).
 - Atelier et générateur seuls, calcul et réponses numériques de référence préservés. Générateur compilé et 12 contrôles Chromium hors réseau à 390 et 1 280 px, dont l’ouverture du corrigé. Aucun essai sur batterie réelle.
+
+## 2026-12-21 (21 h 39) — Audit V3 thème 1, lot 7 : Pékin, le seuil de papier et la preuve (Sentinelle du Continuum)
+
+- Le seuil de la panne simulée est « moins de 8 % » : le corrigé et son SVG passent à « au moins 8 % ». À 7 %, pas de paiement demandé et une alerte ; à 8 % et 9 %, on peut passer à l’étape paiement, et le titre n’est imprimé que si celui-ci réussit. I1 désigne l’imprimante et non le lecteur. Le modèle ne promet pas qu’une borne réelle ne panne jamais.
+- Le retour sur le dessin ne déduit plus l’ordre du premier mot « papier » ou « paiement ». Le score /4 porte seulement sur les choix ; la proposition est enregistrée, explicitement non notée automatiquement, et reste à comparer au corrigé et à faire relire. Le dessin papier est conservé. Un micro-banc propose de prédire puis jouer 7/8/9 % et deux issues de paiement, sans transaction réelle.
+- 32 contrôles Chromium hors réseau à 390/1280, dont les six cas par largeur, la distinction note/relecture, rechargement et ouverture de l’aide en Mission. Identifiants et valeurs des réponses fermées conservés ; la seule donnée CSV ajustée est le nom de l’organe d’I1.
