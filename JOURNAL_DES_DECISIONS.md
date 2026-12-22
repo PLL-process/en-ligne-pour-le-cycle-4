@@ -47297,3 +47297,9 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 - Hangzhou 4e, activité 4 : les quatre lignes de données simulées restent au pied de la question de filtrage ; chaque question suivante qui en dépend offre le même tableau à déplier. Pas de colonne « bonne réponse » ni de surlignage du seuil atteint. Le CSV et le travail en tableur sont conservés.
 - Shenzhen 3e, activité 4 : tableau des six baisses estimées pour compter les solutions seules, puis deux configurations comparées avec les mêmes colonnes (°C, euros d’installation, kWh/an). Le bilan −590 kWh/an signifie une économie dans le modèle, pas une consommation physique négative. S6 suppose la suppression de deux serveurs.
 - 92 contrôles Chromium ciblés à 390 et 1280 px, hors réseau, page complète et Mission : visibilité, ouverture des rappels, données et navigation au clavier. Deux pages seulement, ni barème ni voix ni CSV modifiés.
+
+## 2026-12-21 (22 h 15) — Audit V3 thème 3, lot 1 : comparer les matériaux à masse identique (Sentinelle du Continuum)
+
+- Patère 5e C8.1 : l’activité de classement attend cinq relevés à 12 kg (quatre retenus). Cinq noms saisis à 1 kg ne prouvent plus ce travail. Une trace à 12 kg reste visible même si l’élève explore une autre masse ensuite ; les anciens relevés valides à 12 kg sont récupérés, les autres restent exploratoires. Les masses hors plage/non entières ne sont pas enregistrées.
+- Au seuil, rendre le coefficient lisible sans changer le verdict du modèle : aluminium à 48 kg k≈2,973 (écarté), à 47 kg k≈3,036 (retenu). Le QCM distingue bois 25 kg, encore élastique sans la marge, et 26 kg, au-delà de 25 MPa dans le modèle. Aucun essai physique ni garantie de fixation.
+- 76 contrôles Chromium hors réseau à 390 et 1280 px en page complète et Mission, calculs, cinq faux relevés, traces, bornes et sauvegarde. Séquence C8.1 et son QCM seulement ; réponses, barème, voix et séquence de traction C8.2 inchangés.
