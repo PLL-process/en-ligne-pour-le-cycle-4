@@ -18,7 +18,8 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 22 h 01) | Audit V3 T1 : vérifier les nombres sans noter le sens d’un argumentaire | `dot/theme-1/v3-relecture-argumentaires` | Séquences 5e C1.1 Chengdu, 4e et 3e C1.1 Tsinghua, 3e C1.5 Numérique et société ; journal | en cours ; repris sur #1466, aucun changement des voix |
+| Sentinelle du Continuum (21/12 22 h 04) | Audit V3 T1 : tableaux-source au pied des questions | `dot/theme-1/v3-preuves-au-pied` | Séquences 4e C3.1 Flotte Hangzhou et 3e C3.1 Rafraîchissement Shenzhen ; journal | en cours ; aucun changement des voix, fichiers communs ou réponses |
+| Sentinelle du Continuum (21/12 22 h 01) | Audit V3 T1 : vérifier les nombres sans noter le sens d’un argumentaire | `dot/theme-1/v3-relecture-argumentaires` | Séquences 5e C1.1 Chengdu, 4e et 3e C1.1 Tsinghua, 3e C1.5 Numérique et société ; journal | fini (#1467 fusionnée ; déploiement à contrôler) |
 | Sentinelle du Continuum (21/12 21 h 39) | Audit V3 thème 1, lot 7 : tester le cas limite de Pékin | `dot/theme-1/v3-lot7-pekin-seuil` | 3e C2.1 : séquence, SVG du corrigé, fichier I1 et journal. Aucun fichier commun. | fini (#1465 fusionnée) |
 | Sentinelle du Continuum (21/12 21 h 36) | Audit V3 thème 1, lot 6 : autonomie du FAST 3e | `dot/theme-1/v3-lot6-fast-autonomie` | Atelier FAST 3e, source locale et journal uniquement. | fini (#1464 fusionnée) |
 | Sentinelle du Continuum (21/12 21 h 28) | Audit V3 thème 1, lot 5 : énergie, émissions et comparaison Shanghai | `dot/theme-1/v3-lot5-shanghai-energies` | 5e C3.1 Shanghai : séquence, QCM et données d’aide QCM, journal. Aucune ressource commune. | fini (#1463 fusionnée ; textes et quatre items, clés inchangées) |
