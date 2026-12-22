@@ -84,7 +84,7 @@ Pour chaque repère : les activités qui le portent, ce qu'on regarde dans la pr
 | Repère | Activités | Ce qu'on regarde | Maîtrise attendue en fin d'activité | QCM |
 |---|---|---|---|---|
 | 5e_C6.1 | Act. 1 | Classement 6 données ; Classement ; Valeur relevée | Act. 1 : 8 / 8 réponses et la carte d'identité recopiée sur une feuille de brouillon (entrées / paramètres / sorties). | q1, q5, q2, q7, q3, q4, q6, q8 |
-| 5e_C6.2 | Act. 2 | Algorithme recopié ; 6 étapes ordonnées ; Trous complétés | Act. 2 : 9 / 9 et l'algorithme recopié sur une feuille de brouillon. | q11, q19, q12, q13, q14, q15, q16, q17 |
+| 5e_C6.2 | Act. 2 | Algorithme recopié ; 6 étapes ordonnées ; Trous complétés | Act. 2 : 9 / 9, l'algorithme recopié sur une feuille de brouillon, et les 4 formes justes. | q11, q19, q12, q13, q14, q15, q16, q17 |
 | 5e_C6.3 | Act. 3 | Prédiction q3_3 ; q3_1 + essais ; Lecture | Act. 3 : mission mairie vérifiée au simulateur (réglage d'origine testé AUSSI) et 3 prédictions justes. | q21, q22, q23, q24, q25, q26, q27, q28 |
 
 <!-- report-lsu : fin -->

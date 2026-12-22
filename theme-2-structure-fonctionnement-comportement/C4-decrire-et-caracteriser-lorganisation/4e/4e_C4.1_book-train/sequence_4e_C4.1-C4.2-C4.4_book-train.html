@@ -5507,23 +5507,42 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
   activer(typeof etat.__onglet === "number" ? etat.__onglet : 0);
   /* 21/11/2026 — l'adresse peut nommer une séance ou l'un de ses blocs (…book-train.html#s3, depuis l'accès rapide
      de l'accueil ou le cahier de textes) : on ouvre son onglet, comme le font les autres séquences. */
-  function ouvrirSelonAdresse(){
+  function ouvrirSelonAdresse(repriseInitiale){
     var id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e){}
     var cible = id ? document.getElementById(id) : null;
     var i = cible ? panneaux.indexOf(cible.closest(".panneau")) : -1;
     if(i < 0) return;
     if(!panneaux[i].classList.contains("actif")) activer(i);
     if(cible.tagName === "DETAILS") cible.open = true;
-    function montrer(){
+    var adresse = location.hash;
+    setTimeout(function(){
+      if(location.hash !== adresse || !panneaux[i].classList.contains("actif") || (repriseInitiale === true && interactionInitiale)) return;
       var nav = document.querySelector(".rail-nav");
-      /* une séance entière : on montre les gares et le début de la séance, sous la barre fixe (64 px) */
-      if(cible === panneaux[i] && nav) window.scrollTo({top: Math.max(0, nav.getBoundingClientRect().top + window.pageYOffset - 64)});
+      /* Une séance entière : la gare ET le début sont visibles ; un défilement fluide
+         peut être interrompu par l'ancre native ou par la mise en place du mode Mission. */
+      if(cible === panneaux[i] && nav) window.scrollTo({top: Math.max(0, nav.getBoundingClientRect().top + window.pageYOffset - 64), behavior:"instant"});
       else cible.scrollIntoView({block:"start"});
-    }
-    setTimeout(montrer, 80);
-    /* pendant le chargement, le navigateur défile lui aussi vers l'ancre, après nous : on replace l'écran une fois la page prête */
-    if(document.readyState !== "complete") window.addEventListener("load", function(){ setTimeout(montrer, 60); }, {once:true});
+    }, 80);
   }
+  /* Le navigateur peut appliquer le fragment natif après DOMContentLoaded, lorsque les
+     images et la barre Mission ont pris leur place. Rétablir la gare à la fin du chargement
+     uniquement pour un lien direct vers une séance entière et sans geste de l'élève. */
+  var ancreInitiale = location.hash, interactionInitiale = false;
+  function noterInteractionInitiale(){ interactionInitiale = true; }
+  var gestesInitiaux = ["pointerdown", "wheel", "keydown", "touchstart"];
+  gestesInitiaux.forEach(function(n){ window.addEventListener(n, noterInteractionInitiale, {passive:true, once:true}); });
+  function stabiliserGareInitiale(){
+    function nettoyer(){ gestesInitiaux.forEach(function(n){ window.removeEventListener(n, noterInteractionInitiale); }); }
+    var cible = null; try { cible = document.getElementById(decodeURIComponent(ancreInitiale.slice(1))); } catch(e){}
+    if(!interactionInitiale && location.hash === ancreInitiale && panneaux.indexOf(cible) >= 0){
+      requestAnimationFrame(function(){
+        if(!interactionInitiale && location.hash === ancreInitiale) ouvrirSelonAdresse(true);
+        setTimeout(nettoyer, 100);
+      });
+    } else nettoyer();
+  }
+  if(document.readyState === "complete") stabiliserGareInitiale();
+  else window.addEventListener("load", stabiliserGareInitiale, {once:true});
   ouvrirSelonAdresse();
   window.addEventListener("hashchange", ouvrirSelonAdresse);
   /* Un lien vers un élément d'un onglet (#seance-N du plan de mission, #capsule-5e de l'ouverture)
