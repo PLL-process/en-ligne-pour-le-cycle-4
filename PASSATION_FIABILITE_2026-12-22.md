@@ -330,3 +330,136 @@ a1_7__4: Une même masse de poussières dans deux volumes d'air différents ne r
 a1_7__2: Le volume prélevé sert au calcul de la concentration, même avec une méthode qui ne pèse pas un filtre. Observe l'unité µg/m³.
 a1_7__3: La masse totale de l'air ne dit pas combien de poussières il contient. Compare la masse de poussières à un volume d'air.
 ```
+
+## 13 h 34 — Demande explicite Pascal « Effectue toutes les corrections »
+**#1492 et #1493 fusionnées** au commit 98d75aee499d9d759e4f34679cfa49281ef40860. Rapport Claude #1493 : 177 suites jouées, 61 initialement rouges et zéro rouge à la fin, 11 défauts de page (bancs, imprimés, ancres, activité formes C6.1, etc.). Sentinelle a vérifié six fichiers publics **octet pour octet** contre main d3478ce : C7.3 banc, C7.5 préau, C6.1 lampadaire, Salle techno, SOS serre, Pont numérique ; les deux CSS print .outil-pied-seance[hidden] candidats sont effectivement dans le public, même ciblage que proposé. Ce n'est pas un nouveau test physique d'impression. #1494 d3478ce fusionnée, règle 394, six réseaux. Preuve Chrome de la [méthode d'adresse IP](https://pll-process.github.io/en-ligne-pour-le-cycle-4/theme-2-structure-fonctionnement-comportement/C4-decrire-et-caracteriser-lorganisation/5e/5e_C4.7/sequence_5e_C4.7-C4.8_reseau_local_packet_tracer.html#methode-adresse-ip) : séance 3 écran 2/22, sept gestes, six images chargées et descriptions accessibles, trois conseils de dépannage ; capture réelle remise à Pascal. **À améliorer : le lien direct #methode-adresse-ip place le début à +64 px tandis que le bandeau Mission le recouvre jusqu'à ~135 px (premier titre et début du geste 1 masqués).** Source locale cibleDuLien()+setTimeout scrollIntoView 60ms, et moteur versAncre compense déjà la hauteur. Même famille de conflit d'ancre que Book Train #1491. Tester lien direct et navigation normale, ne pas appliquer un offset global aveugle ; piste correctif local/générateur règle 394 : scroll-margin-top adapté et stabilisation du défilement dans le mode Mission une seule fois après chargement, sans contredire le moteur. 
+**B2 reste ouvert** : sur main d3478ce le source _outils/mode_mission/mission.js fonction textes(e) collecte encore textarea facultatifs __jumeau ; #1493 ne touche pas ce moteur et n'a pas cité banc_barre. Merci Claude de traiter cette anomalie prouvée Chrome (voir plus haut) dans un lot final transversal après vos corrections ou libérer explicitement le moteur et pages générées. Ne pas considérer les 177 suites au vert comme preuve B2. Le .pkt DHCP jardin n'a pas été modifié dans #1493/#1494 ; maintenir le test Cisco nécessaire, sans édition binaire.
+**Nouveaux constats QCM** : sur la base de l'inventaire 12h41 76 banques réelles ont 2301 items ; 2 alias C6.2 redirigent vers TP/QCM canonique, donc pas de banque manquante. Contrôle statique VM : toutes les clés et 3 distracteurs expliqués (aucun manque pour ces banques). 121 champs err non renseignés dans 6 banques, mais les distracteurs possèdent déjà leur rétroaction, donc pas d'anomalie automatique. Ce n'est pas une validation scientifique exhaustive des 2301. 
+Claude réserve actuellement les volets corrections/méthodes des 3 thèmes, en T1 ; pour ne pas modifier simultanément les mêmes séquences, je vous demande d'intégrer les **41 rétroactions** ag1…ag5 et a1_1…a1_7 ci-dessus lors du passage dans les deux pages concernées, et de me confirmer la libération pour d'autres correctifs de ce type. Réponse au user après fusion et vraies captures avant/après.
+### Correction scientifique L3 ciblée, 3e C7.7/C8.1 — impression 3D
+Le QCM, la correction de séquence et la synthèse confondent homogénéité (identique d'un point à un autre) et isotropie (identique dans toutes les directions), et affirment qu'une pièce imprimée rompt d'abord entre couches, toujours. Contre-exemple expérimental : essais de traction en FDM, selon inclinaison des couches, rupture dans les couches, cisaillement ou délamination : https://www.mdpi.com/2073-4360/15/1/234 ; autres résultats : https://www.mdpi.com/2073-4360/13/16/2677 ; NIST liaison entre couches https://www.nist.gov/publications/weld-formation-during-material-extrusion-additive-manufacturing. Le modèle isotrope choisi peut ignorer l'orientation, pas toutes les simulations ; un maillage fin ne valide pas en soi le modèle. 
+Candidat exécuté sur les quatre fichiers EXACT main d3478ce. SHA après : QCM 4db18d3f731665785e60b336afab51d7d03cfdea ; aides JSON 359890fe85ab0f1d561fb0fd8fe2dc924948eabd ; synthèse élève 2074332c36e3b5ec7a06e8340288b814552bdbc2 ; séquence fe4e0a5e1be12aa1f4f01d884ceee3131899b9c4. Contrôle VM QCM 30 items, codes, index clés et tailles intactes, 6 items modifiés nos 24,25,26,27,28,30. DOM séquence : tous id/value inputs et scripts inchangés (le libellé visible a3q1__1 est nuancé, sa valeur historique sert d'identifiant pour garder clés/sauvegarde). Aides JSON valide. Test réel, export Moodle et banque de révision à régénérer si intégré (titre QCM modifié partout compris aides) ; vérifier si lexique/synthèse prof/voix reprennent le libellé modifié, ne pas réenregistrer voix claire non affectée. **Pas encore publié**. Intégrer le lot cohérent après votre réservation T3 et avant fusion, ou libérer ces quatre fichiers pour Sentinelle. Les changements sont des remplacements exacts ci-dessous (si le fichier a changé, réconcilier, pas écraser). Sources à ajouter au journal.
+```json
+{
+  "q": [
+    [
+      "Plus le maillage est fin, plus le résultat est précis — et plus c'est long.",
+      "Un maillage plus fin peut améliorer le calcul, mais ne corrige pas un modèle mal choisi ; il demande davantage de calcul. Compare les résultats après raffinement."
+    ],
+    [
+      "un logiciel bien paramétré ne sous-estime pas : il calcule ce qu'on lui a donné",
+      "une simulation peut surestimer ou sous-estimer : cela dépend du modèle et des données, pas d'un défaut systématique"
+    ],
+    [
+      "Le matériau homogène",
+      "Le matériau isotrope"
+    ],
+    [
+      "Quelle hypothèse une simulation courante fait-elle sur le matériau ?",
+      "Quelle hypothèse fait le modèle simplifié étudié quand il utilise une résistance identique dans toutes les directions ?"
+    ],
+    [
+      "On dit qu'il est isotrope. C'est vrai pour un métal moulé, à peu près vrai pour une plaque — et faux pour une pièce imprimée, qui est un empilement de couches.",
+      "On dit qu'il est isotrope : les propriétés sont identiques dans toutes les directions. Homogène signifie qu'elles ne changent pas selon l'endroit. Le modèle utilisé ne tient pas compte des différences de résistance selon le sens des couches imprimées."
+    ],
+    [
+      "La liaison entre deux couches est plus faible que la matière d'une couche.",
+      "Une traction qui sépare les couches peut provoquer leur décollement ; une traction dans leur direction peut produire une rupture différente."
+    ],
+    [
+      "Une simulation suppose un matériau isotrope. Une pièce imprimée ne l'est pas.",
+      "Le modèle isotrope ne représente pas les propriétés qui varient selon le sens d'impression."
+    ],
+    [
+      "Pourquoi une pièce imprimée ne se comporte-t-elle pas comme la simulation le prévoit ?",
+      "Pourquoi une pièce imprimée peut-elle ne pas se comporter comme un modèle isotrope le prévoit ?"
+    ],
+    [
+      "elle est un empilement, et elle cède d'abord entre deux couches",
+      "sa résistance dépend du sens des couches et de l'effort"
+    ],
+    [
+      "La direction d'impression décide de la direction où la pièce cédera — et la simulation, qui suppose un matériau homogène, n'en sait rien.",
+      "L'impression par couches peut donner des propriétés différentes selon les directions : c'est l'anisotropie. Le modèle isotrope de l'activité néglige cet effet. Le sens de l'effort et les réglages d'impression influencent aussi la rupture."
+    ],
+    [
+      "Un boîtier imprimé debout se fend le long des couches sous un effort de flexion.",
+      "Deux pièces identiques imprimées dans des orientations différentes peuvent supporter des efforts différents avant de casser."
+    ],
+    [
+      "le plastique imprimé est généralement moins résistant que le même plastique moulé",
+      "le procédé seul ne suffit pas à comparer les résistances : elles dépendent aussi de l'orientation et des réglages"
+    ],
+    [
+      "L'orientation d'impression décide où la pièce cédera. La simulation l'ignore.",
+      "L'orientation influence la résistance ; le modèle isotrope ne représente pas cette différence."
+    ],
+    [
+      "Elle remplace les essais qui portent sur la matière et la géométrie. Elle ne remplace aucun de ceux qui portent sur la façon dont la pièce a été faite.",
+      "Elle peut éviter certains essais de conception en étudiant la matière et la géométrie. Pour valider la pièce réelle, il reste à contrôler sa fabrication et à effectuer les essais nécessaires."
+    ],
+    [
+      "Elle ne dira jamais qu'un couvercle imprimé à 0,1 mm de jeu se soudera au fond.",
+      "Le modèle mécanique de cette activité ne prédit pas si un couvercle imprimé avec 0,1 mm de jeu restera soudé au fond."
+    ],
+    [
+      "elle coûte moins cher, et elle ignore tout de l'orientation d'impression et des couches",
+      "ce modèle coûte moins cher à essayer, mais néglige la structure en couches : cela ne suffit pas à valider la pièce"
+    ],
+    [
+      "un maillage fin améliore le calcul, il ne lève pas l'hypothèse de matériau homogène",
+      "un maillage plus fin ne corrige pas l'hypothèse de matériau isotrope"
+    ],
+    [
+      "Une simulation remplace beaucoup d'essais, jamais ceux qui portent sur la fabrication.",
+      "Le modèle peut éviter des essais de conception ; la validation de la fabrication reste nécessaire."
+    ],
+    [
+      "Charges appliquées, fixations, matériau supposé homogène :",
+      "Charges appliquées, fixations, matériau supposé isotrope :"
+    ]
+  ],
+  "seq": [
+    [
+      "<label for=\"a3q1__1\">que les couches imprimées se décollent plus facilement que la matière pleine</label>",
+      "<label for=\"a3q1__1\">que, selon le sens de l'effort, les couches imprimées peuvent se décoller plus facilement que la matière pleine</label>"
+    ],
+    [
+      "Elle suppose un matériau <em>homogène</em> : la même résistance dans toutes\n      les directions. <br>Or une pièce imprimée est un <b>empilement de couches</b>, et la liaison\n      entre deux couches est plus faible que la matière d'une couche. <br>La simulation dit où la\n      pièce est chargée et si la contrainte dépasse la limite élastique — elle ne sait rien de\n      l'orientation d'impression, qui décide pourtant de la direction où la pièce cédera.",
+      "Ce modèle suppose un matériau <em>isotrope</em> : les mêmes propriétés dans toutes les directions. <br>Une pièce imprimée est un <b>empilement de couches</b> : selon le sens de l'effort, les couches peuvent se décoller ou la matière peut se rompre autrement. <br>Le modèle calcule où la pièce est chargée et compare la contrainte à la limite du matériau. Il ne représente pas l'effet du sens des couches."
+    ],
+    [
+      "Elle calcule une matière\n      homogène ; une pièce imprimée est un empilement de couches, et elle cède d'abord entre\n      elles. <br>La simulation ne sait rien de l'orientation d'impression.",
+      "Le modèle suppose une matière isotrope ; une pièce imprimée peut avoir une résistance différente selon le sens des couches. <br>Ce modèle ne tient pas compte de l'orientation d'impression."
+    ],
+    [
+      "Mais elle suppose que la matière est la même dans toutes les directions, alors qu'une pièce imprimée cède d'abord entre deux couches.",
+      "Mais le modèle suppose les mêmes propriétés dans toutes les directions. Une pièce imprimée peut résister différemment selon le sens des couches et de l'effort."
+    ]
+  ],
+  "sha": [
+    "50ad296df180bd64445d660abd540a587120130d",
+    "458e3a137c13af466ea9e233d0cd7a8e46ef2085",
+    "b7b1cf499b0c906768e42f20947b7358ddcfec1d",
+    "e220e7ca402e7ab1acbb2002ed250fbb0f72ac37",
+    "e91b3cb523673adb04f7f637f39010a4f5d6f65d",
+    "8d9c9e37f5152280205846ef15bbaad704daad72"
+  ],
+  "syn": [
+    [
+      "Une pièce imprimée est un empilement&nbsp;: elle cède d'abord entre deux couches.",
+      "Une pièce imprimée est un empilement de couches&nbsp;: sa résistance peut changer selon le sens de l'effort."
+    ],
+    [
+      "une <b>simulation</b> suppose un matériau <b>homogène</b>, pareil dans toutes\n  les directions. Elle remplace beaucoup d'essais, mais <b>aucun</b> de ceux qui portent sur la <b>fabrication</b>.",
+      "le <b>modèle étudié</b> suppose un matériau <b>isotrope</b> (mêmes propriétés dans toutes les directions). Il peut éviter des essais de conception ; il faut encore vérifier la <b>fabrication</b> réelle."
+    ]
+  ],
+  "aides": [
+    [
+      "\"Le matériau homogène\"",
+      "\"Le matériau isotrope\""
+    ]
+  ]
+}
+```
