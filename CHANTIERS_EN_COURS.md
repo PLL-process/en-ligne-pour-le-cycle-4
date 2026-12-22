@@ -18,7 +18,7 @@ serait bien si chacune sache ce qui se passe afin d'être efficace. »
 
 | Session (début) | Chantier | Branche(s) | Réserve (fichiers, séquences, numéros) | État (mise à jour) |
 |---|---|---|---|---|
-| Sentinelle du Continuum (21/12 21 h 19) | Audit V3 thème 1, lot 2 : jets d’eau et immersion (IP) | `dot/theme-1/v3-lot2-exigences-ip` | Atelier exigences 3e, cahier 3e, QCM exigences, leurs deux sources et journal. Ni index, ni moteur commun. | en cours (carte blanche de Pascal) |
+| Sentinelle du Continuum (21/12 21 h 19) | Audit V3 thème 1, lot 2 : jets d’eau et immersion (IP) | `dot/theme-1/v3-lot2-exigences-ip` | Atelier exigences 3e, cahier 3e, QCM exigences, leurs deux sources et journal. Ni index, ni moteur commun. | fini (#1460 fusionnée ; textes IP alignés, barèmes inchangés) |
 | Sentinelle du Continuum (21/12 21 h 12) | Audit V3 thème 1, lot 1 : tableurs et seuils | `dot/theme-1/v3-lot1-preuves-tableurs` | 5e C1.3 séquence et QCM ; 4e C2.1 Borne de Hangzhou ; 4e et 3e C3.1 séquences ; journal. Aucune page commune, index ni média. | fini (#1459 fusionnée ; cinq pages du thème 1, aucun moteur commun) |
 | Sentinelle du Continuum (21/12 21 h 01) | Banc de la cour 5e : les deux essais du tableau | `dot/theme-3/banc-cour-deux-preuves` | 5e C7.3 : activité 2, suivi local des essais et journal uniquement. | fini (#1458 fusionnée ; modèle, barème et moteur commun inchangés) |
 | Sentinelle du Continuum (21/12 20 h 40) | Patère 5e : vérifier après les essais de traction | `dot/theme-3/patere-releve-apres-essais` | 5e C8.2 : vérificateur de la séquence et journal uniquement. | fini (#1457 fusionnée ; modèle, barème et moteur Mission commun inchangés) |
