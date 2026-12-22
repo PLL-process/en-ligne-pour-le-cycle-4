@@ -1,7 +1,7 @@
 # Fiche pédagogique — La progression CAO du cycle 4 (C7.2, C7.6)
 
 **Niveaux** : 5e, 4e et 3e — quatre TP, dans une ressource commune.
-**Durée** : 1 séance de 55 minutes par TP (2 pour le dé, 40 min pour « en mieux »), en salle informatique.
+**Durée indicative**, en salle informatique : 2 séances pour le dé, 40 min pour « en mieux », et **3 séances** dans le scénario détaillé du socle et de l’assemblage de 4e. Pour les autres séances, prévoir 55 min selon le niveau et l’avancement des élèves. Ces durées sont des repères de préparation, pas un chronométrage en classe.
 **Logiciel** : Onshape Éducation (navigateur, aucun poste à installer).
 **Thème** : 3 — Création, conception et réalisation d'innovations.
 

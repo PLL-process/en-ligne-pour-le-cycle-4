@@ -3096,8 +3096,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
   <p>Pour aller plus loin, au choix — chaque défi a son corrigé replié :</p>
   <p>🟣 <b>Défi « niveau violet » :</b> aux Antilles, la vigilance ne s'arrête pas au rouge — après le rouge vient le
   <b>violet</b> (confinement absolu), puis le <b>gris</b> (phase de sauvegarde, après le passage). <br>La mairie voudrait
-  que le prototype se rapproche de ce vocabulaire réel : un 5<sup>e</sup> niveau « violet » à partir de <b>209 km/h</b> (l'entrée en catégorie 4 de
-  Saffir-Simpson : écran violet, buzzer qui sonne par intermittence). <br>Où insérer le nouveau test dans l'algorigramme, et pourquoi
+  que le prototype se rapproche de ce vocabulaire réel : un 5<sup>e</sup> niveau « violet » à partir de <b>209 km/h</b> (seuil du défi, inspiré de la catégorie 4 du NHC : écran violet, buzzer par intermittence). <br>Ce violet est une indication du prototype, pas l’annonce officielle d’une vigilance. <br>Où insérer le nouveau test dans l'algorigramme, et pourquoi
   À CET ENDROIT ? Et pourquoi le niveau <b>gris</b>, lui, ne peut-il PAS se déduire de la seule vitesse du vent ?</p>
   <figure class="figure-defi" data-regle="schema-sous-les-yeux" style="margin:.6rem auto;max-width:620px;text-align:center">
     <img class="figure" src="Images/algorigramme_alerte.svg" alt="Algorigramme de la station d'alerte : quatre niveaux, trois losanges de décision." loading="lazy" style="max-width:100%;height:auto">
@@ -3431,7 +3430,7 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 (Saffir-Simpson).
+    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 de la maquette.
     if(Math.abs(num("a3_p1")-125)<=2) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;

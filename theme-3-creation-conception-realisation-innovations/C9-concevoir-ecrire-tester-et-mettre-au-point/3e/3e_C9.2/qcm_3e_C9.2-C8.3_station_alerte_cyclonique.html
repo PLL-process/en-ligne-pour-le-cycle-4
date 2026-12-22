@@ -445,7 +445,7 @@ const QUESTIONS = [
  ret:"Programme + système réel = des entrées physiques lues, des sorties physiques commandées."},
 {c:"C9.2",n:"Le cahier des charges",q:"Dans le projet de la station, qui a fixé les seuils de 63, 118 et 178 km/h ?",
  o:["le potentiomètre, selon la position où on le laisse","le programmeur, selon son intuition et son expérience","le cahier des charges de la mairie, que le programme applique","le hasard du téléversement vers la carte"],r:2,
- expl:"Les seuils sont des EXIGENCES du client (la mairie), qui les a lui-même repris de l'échelle de Saffir-Simpson : 63 km/h l'entrée en tempête tropicale, 118 l'entrée en ouragan, 178 l'ouragan majeur. Le programmeur les recopie dans des constantes (SEUIL_JAUNE, SEUIL_ORANGE, SEUIL_ROUGE) : il les applique, il ne les invente pas. Et c'est le protocole de recette qui vérifiera CES valeurs-là.",
+ expl:"Ces seuils sont des exigences du cahier des charges fictif de la mairie : 63, 118 et 178 pour cette maquette. La classification du NHC porte sur le vent soutenu et ne décide pas de la vigilance. Le programmeur les recopie dans des constantes (SEUIL_JAUNE, SEUIL_ORANGE, SEUIL_ROUGE) : il les applique, il ne les invente pas. Et c'est le protocole de recette qui vérifiera CES valeurs-là.",
  ex:"« Ouragan à partir de 118 km/h » est écrit noir sur blanc dans le courrier de commande.",
  err:"Croire que le programmeur choisit les seuils : s'il met 120 au lieu de 118, la station ne respecte plus la commande — la recette échouera.",
  d:["Le potentiomètre fournit la MESURE, pas les seuils de décision.","L'intuition du programmeur n'engage que lui ; le cahier des charges engage le projet.","","Rien n'est aléatoire dans un cahier des charges."],

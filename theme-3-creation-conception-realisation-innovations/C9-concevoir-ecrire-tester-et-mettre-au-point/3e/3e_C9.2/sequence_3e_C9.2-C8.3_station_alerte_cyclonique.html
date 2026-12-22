@@ -3287,9 +3287,9 @@ body.ms details.epingle{display:none!important}
     nos travaux sur le risque cyclonique depuis l'ouragan Sandy.</p>
     <p style="text-align:right">Le maire-adjoint aux risques majeurs</p>
   </div>
-  <p style="font-size:.9em;color:var(--sub)"><b>D'où viennent 63, 118 et 178 ?</b> Ce ne sont pas des nombres inventés pour l'exercice : ce sont les <b>seuils de l'échelle de Saffir-Simpson</b>, celle qui sert à classer les cyclones. <br><b>63 km/h</b> marque l'entrée en <b>tempête tropicale</b>, <b>118 km/h</b> l'entrée en <b>ouragan</b> (catégorie 1), <b>178 km/h</b> l'<b>ouragan majeur</b> (catégorie 3).</p>
+  <p style="font-size:.9em;color:var(--sub)"><b>D'où viennent 63, 118 et 178 ?</b> Ce sont les <b>seuils du cahier des charges fictif</b> : 63 pour « tempête tropicale », 118 pour « ouragan » et 178 pour « ouragan majeur ». Ils s’inspirent d’ordres de grandeur météorologiques : la <a href="https://www.nhc.noaa.gov/aboutsshws.php">classification du NHC</a> classe les ouragans selon le vent soutenu et place le début de la catégorie 1 à 64 nœuds, environ 119 km/h. Les seuils de l’exercice ne sont pas un code de vigilance.</p>
   <p style="font-size:.9em;color:var(--sub)">Attention toutefois : une vraie <b>vigilance</b> de Météo-France ne se décide pas sur le seul vent — elle croise la pluie, la houle et la trajectoire. <br>Notre prototype, lui, ne mesure que le vent. <br>Et il le mesure avec un <b>potentiomètre qui SIMULE l'anémomètre</b> : tourner le bouton, c'est faire souffler le vent. <i>(Matériel réel de la version 🅰 : très basse tension 5 V (volts) uniquement.)</i></p>
-  <p style="font-size:.85em;color:var(--sub)"><i>Le courrier de la mairie est un <b>scénario pédagogique fictif inspiré de situations réelles</b> : la commande, elle, est inventée pour la séquence — les seuils, non.</i></p>
+  <p style="font-size:.85em;color:var(--sub)"><i>Le courrier de la mairie est un <b>scénario pédagogique fictif inspiré de situations réelles</b> : la commande et ses seuils numériques sont ceux de la maquette.</i></p>
   <div class="retenir" style="margin-top:1rem"><b>🌀 Aux Antilles, la vigilance cyclonique compte CINQ niveaux</b> — et elle ne s'arrête pas au rouge :
     <b>jaune</b> (soyez attentif) → <b>orange</b> (préparez-vous) → <b>rouge</b> (confinement : plus personne dehors)
     → <b>violet</b> (confinement absolu, danger extrême — même les secours ne circulent plus) → <b>gris</b>
@@ -4784,7 +4784,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
         <summary>📋 Le montage et ses quatre niveaux : seuils, broches, voyants, buzzer et écran</summary>
       <div style="overflow-x:auto;margin-top:10px">
         <table style="width:100%;border-collapse:collapse" tabindex="0">
-          <caption style="text-align:left;font-size:.9em;color:var(--sub);padding-bottom:6px">Le montage et ses quatre niveaux — les seuils viennent de l'échelle de Saffir-Simpson</caption>
+          <caption style="text-align:left;font-size:.9em;color:var(--sub);padding-bottom:6px">Le montage et ses quatre niveaux — les seuils sont ceux de la maquette</caption>
           <thead><tr><th scope="col">Niveau</th><th scope="col">Vitesse</th><th scope="col">Voyant</th><th scope="col">Buzzer</th><th scope="col">Écran</th></tr></thead>
           <tbody>
             <tr><td><b>VEILLE</b></td><td>moins de 63 km/h</td><td>vert <b>D6</b>, <b>fixe</b></td><td>muet</td><td>fond vert, « VEILLE »</td></tr>
@@ -5021,7 +5021,7 @@ cyclones :</span></td></tr></tbody></table></div></div><p><button type="button"
       </figure>
       <figure style="margin:1rem 0">
         <img class="figure" src="Images/bonus_ardublock_palier2.png" alt="Capture d'écran réelle du logiciel ArduBlock Éducation 1.7, fenêtre intitulée 3e-STATION-palier2.abp. À gauche, la palette des catégories de blocs : Structure, Sous-programmes, Broches, Tests, Opérateurs mathématiques, Variables/Constantes, Temps, Moniteur série, Sons, Capteurs, Actionneurs, Afficheurs. Au centre, un grand bloc Boucle contient : définir la variable entière mesureBrute avec la valeur de la broche Entrée Analogique A1 ; définir la variable entière vitesseVent avec un bloc Réétalonner qui transforme la fourchette 0-1023 en 0-250 ; puis un bloc Si-Sinon dont le test est vitesseVent supérieur ou égal à 150 et qui met niveauAlerte à 2, sinon un second Si-Sinon dont le test est vitesseVent supérieur ou égal à 100 et qui met niveauAlerte à 1, sinon niveauAlerte à 0 ; enfin un bloc Écrire sur le port série qui envoie vitesseVent">
-        <figcaption style="font-size:.9em;color:var(--sub)">Palier 2 dans ArduBlock Éducation 1.7 — capture réelle du logiciel. <br>Le programme est enregistré sous <code>3e-STATION-palier2.abp</code>. <b>Attention aux seuils :</b> cette capture est <b>antérieure</b> au choix des seuils de Saffir-Simpson — elle montre encore <b>100 et 150</b>, et seulement <b>trois</b> niveaux. <br>L'échelle, elle, est déjà la bonne (km/h, 0-250). <br>Elle n'a pas été retouchée : une capture montre ce que le logiciel affichait ce jour-là. <br>À toi de repérer les deux écarts avec ton programme d'aujourd'hui — c'est un bon exercice de lecture.</figcaption>
+        <figcaption style="font-size:.9em;color:var(--sub)">Palier 2 dans ArduBlock Éducation 1.7 — capture réelle du logiciel. <br>Le programme est enregistré sous <code>3e-STATION-palier2.abp</code>. <b>Attention aux seuils :</b> cette capture est <b>antérieure</b> au choix des seuils du cahier des charges de la maquette — elle montre encore <b>100 et 150</b>, et seulement <b>trois</b> niveaux. <br>L'échelle, elle, est déjà la bonne (km/h, 0-250). <br>Elle n'a pas été retouchée : une capture montre ce que le logiciel affichait ce jour-là. <br>À toi de repérer les deux écarts avec ton programme d'aujourd'hui — c'est un bon exercice de lecture.</figcaption>
       </figure>
       <p><b>Défi (sans vérificateur) :</b> compare une capture ArduBlock et la capture Vittascience du même palier. <br>Écris trois
       phrases : <b>ce qui a changé</b> (les mots, les couleurs, la façon d'emboîter), <b>ce qui n'a pas changé</b> (le
@@ -5786,8 +5786,7 @@ vent(km/h)=186  niveau=3</pre>
   <p>Pour aller plus loin, au choix — chaque défi a son corrigé replié :</p>
   <p>🟣 <b>Défi « niveau violet » :</b> aux Antilles, la vigilance ne s'arrête pas au rouge — après le rouge vient le
   <b>violet</b> (confinement absolu), puis le <b>gris</b> (phase de sauvegarde, après le passage). <br>La mairie voudrait
-  que le prototype se rapproche de ce vocabulaire réel : un 5<sup>e</sup> niveau « violet » à partir de <b>209 km/h</b> (l'entrée en catégorie 4 de
-  Saffir-Simpson : écran violet, buzzer qui sonne par intermittence). <br>Où insérer le nouveau test dans l'algorigramme, et pourquoi
+  que le prototype se rapproche de ce vocabulaire réel : un 5<sup>e</sup> niveau « violet » à partir de <b>209 km/h</b> (seuil du défi, inspiré de la catégorie 4 du NHC : écran violet, buzzer par intermittence). <br>Ce violet est une indication du prototype, pas l’annonce officielle d’une vigilance. <br>Où insérer le nouveau test dans l'algorigramme, et pourquoi
   À CET ENDROIT ? Et pourquoi le niveau <b>gris</b>, lui, ne peut-il PAS se déduire de la seule vitesse du vent ?</p>
   <figure class="figure-defi" data-regle="schema-sous-les-yeux" style="margin:.6rem auto;max-width:620px;text-align:center">
     <img class="figure" src="Images/algorigramme_alerte.svg" alt="Algorigramme de la station d'alerte : quatre niveaux, trois losanges de décision." loading="lazy" style="max-width:100%;height:auto">
@@ -6150,7 +6149,7 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 (Saffir-Simpson).
+    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 de la maquette.
     if(Math.abs(num("a3_p1")-Number(document.getElementById("a3_p1").dataset.nombreAttendu))<=Number(document.getElementById("a3_p1").dataset.nombreMarge)) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;

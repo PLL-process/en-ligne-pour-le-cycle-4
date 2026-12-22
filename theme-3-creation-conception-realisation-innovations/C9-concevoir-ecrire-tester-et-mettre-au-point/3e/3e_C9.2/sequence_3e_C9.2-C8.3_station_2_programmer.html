@@ -2957,7 +2957,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
         <summary>📋 Le montage et ses quatre niveaux : seuils, broches, voyants, buzzer et écran</summary>
       <div style="overflow-x:auto;margin-top:10px">
         <table style="width:100%;border-collapse:collapse" tabindex="0">
-          <caption style="text-align:left;font-size:.9em;color:var(--sub);padding-bottom:6px">Le montage et ses quatre niveaux — les seuils viennent de l'échelle de Saffir-Simpson</caption>
+          <caption style="text-align:left;font-size:.9em;color:var(--sub);padding-bottom:6px">Le montage et ses quatre niveaux — les seuils sont ceux de la maquette</caption>
           <thead><tr><th scope="col">Niveau</th><th scope="col">Vitesse</th><th scope="col">Voyant</th><th scope="col">Buzzer</th><th scope="col">Écran</th></tr></thead>
           <tbody>
             <tr><td><b>VEILLE</b></td><td>moins de 63 km/h</td><td>vert <b>D6</b>, <b>fixe</b></td><td>muet</td><td>fond vert, « VEILLE »</td></tr>
@@ -3192,7 +3192,7 @@ details.repli-volet>p{margin:0;padding:0 12px 10px}
       </figure>
       <figure style="margin:1rem 0">
         <img class="figure" src="Images/bonus_ardublock_palier2.png" alt="Capture d'écran réelle du logiciel ArduBlock Éducation 1.7, fenêtre intitulée 3e-STATION-palier2.abp. À gauche, la palette des catégories de blocs : Structure, Sous-programmes, Broches, Tests, Opérateurs mathématiques, Variables/Constantes, Temps, Moniteur série, Sons, Capteurs, Actionneurs, Afficheurs. Au centre, un grand bloc Boucle contient : définir la variable entière mesureBrute avec la valeur de la broche Entrée Analogique A1 ; définir la variable entière vitesseVent avec un bloc Réétalonner qui transforme la fourchette 0-1023 en 0-250 ; puis un bloc Si-Sinon dont le test est vitesseVent supérieur ou égal à 150 et qui met niveauAlerte à 2, sinon un second Si-Sinon dont le test est vitesseVent supérieur ou égal à 100 et qui met niveauAlerte à 1, sinon niveauAlerte à 0 ; enfin un bloc Écrire sur le port série qui envoie vitesseVent">
-        <figcaption style="font-size:.9em;color:var(--sub)">Palier 2 dans ArduBlock Éducation 1.7 — capture réelle du logiciel. <br>Le programme est enregistré sous <code>3e-STATION-palier2.abp</code>. <b>Attention aux seuils :</b> cette capture est <b>antérieure</b> au choix des seuils de Saffir-Simpson — elle montre encore <b>100 et 150</b>, et seulement <b>trois</b> niveaux. <br>L'échelle, elle, est déjà la bonne (km/h, 0-250). <br>Elle n'a pas été retouchée : une capture montre ce que le logiciel affichait ce jour-là. <br>À toi de repérer les deux écarts avec ton programme d'aujourd'hui — c'est un bon exercice de lecture.</figcaption>
+        <figcaption style="font-size:.9em;color:var(--sub)">Palier 2 dans ArduBlock Éducation 1.7 — capture réelle du logiciel. <br>Le programme est enregistré sous <code>3e-STATION-palier2.abp</code>. <b>Attention aux seuils :</b> cette capture est <b>antérieure</b> au choix des seuils du cahier des charges de la maquette — elle montre encore <b>100 et 150</b>, et seulement <b>trois</b> niveaux. <br>L'échelle, elle, est déjà la bonne (km/h, 0-250). <br>Elle n'a pas été retouchée : une capture montre ce que le logiciel affichait ce jour-là. <br>À toi de repérer les deux écarts avec ton programme d'aujourd'hui — c'est un bon exercice de lecture.</figcaption>
       </figure>
       <p><b>Défi (sans vérificateur) :</b> compare une capture ArduBlock et la capture Vittascience du même palier. <br>Écris trois
       phrases : <b>ce qui a changé</b> (les mots, les couleurs, la façon d'emboîter), <b>ce qui n'a pas changé</b> (le
@@ -3344,7 +3344,7 @@ if($("btnBillet")) $("btnBillet").addEventListener("click", ()=>{
 
 /* ══════ Le banc d'essai de la station ══════
    Fidèle au programme de référence : boucle exécutée toutes les 200 ms,
-   seuils 63 / 118 / 178 (Saffir-Simpson), quatre niveaux, un seul voyant à la
+   seuils 63 / 118 / 178 de la maquette, quatre niveaux, un seul voyant à la
    fois, pulsation à partir du jaune, acquittement mémorisé, ré-armement au
    changement de niveau. */
 const SIM = {
@@ -3482,7 +3482,7 @@ const CHECKS = {
   },
   3: function(){
     let ok=0;
-    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 (Saffir-Simpson).
+    // Refonte v3 : échelle UNIQUE 0-250 km/h, seuils 63 / 118 / 178 de la maquette.
     if(Math.abs(num("a3_p1")-Number(document.getElementById("a3_p1").dataset.nombreAttendu))<=Number(document.getElementById("a3_p1").dataset.nombreMarge)) ok++;         // 512 x 250 / 1023
     if($("a3_p1b").value.startsWith("ouragan : ta vitesse")) ok++;
     if($("a3_p2").value.startsWith("tempête tropicale")) ok++;
