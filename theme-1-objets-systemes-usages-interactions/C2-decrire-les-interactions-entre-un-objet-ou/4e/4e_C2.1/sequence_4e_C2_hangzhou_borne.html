@@ -3613,8 +3613,8 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     </ul></details>
 
   <details class="aide aide1"><summary>💡 Aide de niveau 1</summary>
-    <p>Au tableur&nbsp;: filtre la colonne <code>etape</code>, puis utilise <code>MOYENNE</code> et
-    <code>MAX</code> sur la colonne <code>duree_s</code>. Arrondis à la seconde.</p></details>
+    <p><b>Au tableur (Excel ou Calc)&nbsp;:</b> importe le CSV en colonnes, avec le point-virgule comme séparateur. Active le filtre sur <code>A1:E151</code>, puis choisis une valeur de la colonne <code>etape</code> (B).</p>
+    <p>Dans deux cellules libres de la ligne des titres (par exemple G1 et H1), saisis <code>=SOUS.TOTAL(101;D2:D151)</code> pour la moyenne et <code>=SOUS.TOTAL(104;D2:D151)</code> pour le maximum. Ces formules ne lisent que les durées des lignes visibles après le filtre. Change d’étape et note les deux valeurs arrondies à la seconde.</p></details>
   <details class="aide aide2"><summary>💡💡 Aide de niveau 2</summary>
     <p>Regarde l'écart <b>moyenne → maximum</b> de chaque étape. Quatre étapes ont un écart
     modeste. <br>Pour comparer, filtre « déverrouiller », puis lis les durées des lignes « oui » et « non » dans <code>reprise_necessaire</code>. Les témoignages renseignent sur le ressenti : le fichier ne permet pas de les relier aux lignes.</p></details>
@@ -3646,8 +3646,7 @@ page paraît trop chargée. Rien n'est perdu — un second clic ramène tout.</p
     Elle n'était pas fausse&nbsp;: 168&nbsp;s, cela fait presque trois minutes. Elle était
     <b>incomplète</b> — elle ne disait pas <i>où</i>.</p>
   </details>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: une <b>moyenne décrit le milieu</b>, et personne ne
-  vit le milieu. Trace toujours le pire cas à côté.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: la <b>moyenne</b> résume les durées, mais ne montre pas les essais les plus longs. Ici, compare-la à la <b>durée maximale observée</b> pour chaque étape.</p>
   <p class="piege">⚠️ <b>Piège classique</b>&nbsp;: conclure d'un graphique de moyennes qu'il faut
   corriger l'étape la plus haute. Ici, ce serait corriger «&nbsp;choisir&nbsp;» — où les avis
   sont partagés.</p>
@@ -6195,7 +6194,7 @@ details.incruste-repliee{margin:12px 0;border:1px dashed #4a6fb5;border-radius:1
 })();
 </script>
 <!-- entete-telephone v3 : fin -->
-<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la personne, l'objet et le geste, avec des légendes et une flèche de mouvement", "pourquoi": "un croquis choisit ce qu'il montre : pour l'expérience d'un usager, la personne, l'objet et le geste, légendés.", "ancre": "rp-act1", "lien": "l'activité 1, écouter puis schématiser"}, {"id": "rp2_2", "bon": "à quel moment du parcours il le dit", "pourquoi": "on part de ce que les gens disent, et on cherche à quel moment ils le disent : le schéma range les mots.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "le pire cas, à côté de la moyenne", "pourquoi": "une moyenne décrit le milieu, et personne ne vit le milieu : on trace toujours le pire cas à côté.", "ancre": "rp-act2", "lien": "l'activité 2, mesurer et tracer"}, {"id": "rp3_2", "bon": "qu'elle mène quelque part : un nouvel essai limité, ou l'abandon", "pourquoi": "un test a toujours deux sorties, et la sortie « non » doit mener quelque part.", "ancre": "rp-act3", "lien": "l'activité 3"}], "S4": [{"id": "rp4_1", "bon": "fonction contrainte : elle relie la borne à un seul interacteur, la pluie", "pourquoi": "la FP relie deux interacteurs par l'objet (le service rendu) ; une FC relie l'objet à un seul interacteur : c'est une condition.", "ancre": "rp-act4", "lien": "l'activité 4"}, {"id": "rp4_2", "bon": "elle tourne sans fin", "pourquoi": "une reprise sans sortie d'échec est une boucle sans fin : il faut prévoir où mène le « non ».", "ancre": "rp-act3", "lien": "l'activité 3"}]}</script>
+<script type="application/json" id="reprisesDonnees">{"S2": [{"id": "rp2_1", "bon": "la personne, l'objet et le geste, avec des légendes et une flèche de mouvement", "pourquoi": "un croquis choisit ce qu'il montre : pour l'expérience d'un usager, la personne, l'objet et le geste, légendés.", "ancre": "rp-act1", "lien": "l'activité 1, écouter puis schématiser"}, {"id": "rp2_2", "bon": "à quel moment du parcours il le dit", "pourquoi": "on part de ce que les gens disent, et on cherche à quel moment ils le disent : le schéma range les mots.", "ancre": "rp-act1", "lien": "l'activité 1"}], "S3": [{"id": "rp3_1", "bon": "le pire cas, à côté de la moyenne", "pourquoi": "la moyenne résume les durées. Ajoute la plus longue observée pour voir ce que la moyenne ne montre pas.", "ancre": "rp-act2", "lien": "l'activité 2, mesurer et tracer"}, {"id": "rp3_2", "bon": "qu'elle mène quelque part : un nouvel essai limité, ou l'abandon", "pourquoi": "un test a toujours deux sorties, et la sortie « non » doit mener quelque part.", "ancre": "rp-act3", "lien": "l'activité 3"}], "S4": [{"id": "rp4_1", "bon": "fonction contrainte : elle relie la borne à un seul interacteur, la pluie", "pourquoi": "la FP relie deux interacteurs par l'objet (le service rendu) ; une FC relie l'objet à un seul interacteur : c'est une condition.", "ancre": "rp-act4", "lien": "l'activité 4"}, {"id": "rp4_2", "bon": "elle tourne sans fin", "pourquoi": "une reprise sans sortie d'échec est une boucle sans fin : il faut prévoir où mène le « non ».", "ancre": "rp-act3", "lien": "l'activité 3"}]}</script>
 <script>
 /* ══════ La reprise des séances n°2 et suivantes (n°369, en essai) : de mémoire, avant tout rappel ; elle ne valide rien ══════ */
 (function(){

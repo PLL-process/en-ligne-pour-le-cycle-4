@@ -696,7 +696,7 @@ E4 = dict(
           "des systèmes »). Deux fabricants proposent un boîtier.</p>",
     consigne="<p>Une solution <b>satisfait</b> une exigence quand sa valeur atteint le niveau&nbsp;: «&nbsp;au moins&nbsp;» "
              "veut dire cette valeur <b>ou plus</b>, «&nbsp;au plus&nbsp;» cette valeur <b>ou moins</b>&nbsp;; l'égalité "
-             "suffit. Pour l'indice de protection IP, chacun des deux chiffres (poussière, puis eau) doit être au moins égal. "
+             "suffit. Pour l’indice IP, lis d’abord le type d’essai à l’eau : projections, jets ou immersion. Ici on compare IP65 et IP66, deux niveaux de jets. "
              "Dans le diagramme, on le montre par une flèche «&nbsp;satisfy&nbsp;» (satisfaire), de la solution vers "
              "l'exigence.</p>"
              "<p><b>Dans le tableau, sous chaque valeur déclarée, dis si le boîtier satisfait l'exigence</b>&nbsp;: le "
@@ -713,11 +713,11 @@ E4 = dict(
                       dict(nom="Exigence 1.1, étanchéité", cases=[
                           "1.1 Étanchéité — indice de protection", "IP65 au moins",
                           dict(menu="verdict", bonne="oui", avant="IP66",
-                               indice="Compare chiffre par chiffre. 6 pour la poussière, 6 pour l'eau : est-ce au moins 6 et 5 ?",
-                               retours={"non": "IP66 : 6 pour la poussière (6 demandés), 6 pour l'eau (5 demandés). Chaque chiffre est au moins égal : l'exigence est satisfaite."}),
+                               indice="Regarde le type d’essai : IP65 et IP66 concernent les jets d’eau. Les deux boîtiers sont-ils au même niveau de protection contre la poussière ?",
+                               retours={"non": "IP66 et IP65 sont étanches à la poussière (6). IP66 couvre des jets d’eau plus puissants : la protection IP65 contre les jets est satisfaite."}),
                           dict(menu="verdict", bonne="non", avant="IP54",
-                               indice="5 pour la poussière (6 demandé), 4 pour l'eau (5 demandé).",
-                               retours={"oui": "IP54 : 5 pour la poussière (6 demandés), 4 pour l'eau (5 demandés). Les deux chiffres sont trop bas : l'exigence n'est pas satisfaite."})]),
+                               indice="IP54 : protection contre les poussières et les projections. L’exigence IP65 demande l’étanchéité à la poussière et la protection contre les jets.",
+                               retours={"oui": "IP54 ne satisfait pas IP65 : le boîtier n’est pas déclaré étanche à la poussière ni protégé contre les jets d’eau demandés."})]),
                       dict(nom="Exigence 1.2, autonomie", cases=[
                           "1.2 Autonomie sur batterie", "72&nbsp;h au moins",
                           dict(menu="verdict", bonne="oui", avant="80&nbsp;h", indice="80 h, est-ce 72 h ou plus ?",
@@ -755,7 +755,7 @@ E4 = dict(
                            "depasse": "Dépasser un niveau ne rattrape pas une exigence manquée : 150 m au lieu de 100 m n'empêche pas l'eau d'entrer.",
                            "rien": "Oui : le décompte ne suffit pas. Il faut savoir quelle exigence manque, et ce que le client accepte."})],
     aides=["<p>Pour chaque ligne, repère d'abord le mot du niveau&nbsp;: <b>au moins</b> (il faut cette valeur ou plus) ou "
-           "<b>au plus</b> (cette valeur ou moins). Compare ensuite les deux nombres. Pour l'IP, compare chiffre par chiffre.</p>",
+           "<b>au plus</b> (cette valeur ou moins). Compare ensuite les deux nombres. Pour l’IP, vérifie d’abord le type d’essai à l’eau. Les deux exemples IP65 et IP66 concernent les jets.</p>",
            "<p>A, 1.1 → IP<b>6</b><b>6</b> pour IP<b>6</b><b>5</b> → 6 ≥ 6 et 6 ≥ 5 → <b>satisfaite</b>.<br>"
            "B, 1.1 → IP<b>5</b><b>4</b> → 5 &lt; 6 et 4 &lt; 5 → <b>non satisfaite</b>.<br>"
            "B, 1.2 → 72&nbsp;h pour «&nbsp;72&nbsp;h au moins&nbsp;» → égalité → <b>satisfaite</b>.<br>"
@@ -763,10 +763,10 @@ E4 = dict(
            "Puis → A manque 1.4, B manque 1.1 → ce ne sont pas les mêmes exigences → le décompte ne départage pas.</p>"],
     jumeau=dict(consigne="Un boîtier C est déclaré IP67, 60&nbsp;h, 120&nbsp;m, réparabilité 7/10, 330&nbsp;€. Quelles "
                          "exigences satisfait-il&nbsp;?",
-                correction="1.1&nbsp;: IP67 → 6 ≥ 6 et 7 ≥ 5 → <b>satisfaite</b>. 1.2&nbsp;: 60&nbsp;h &lt; 72&nbsp;h → <b>non "
+                correction="1.1&nbsp;: IP67 seul prouve l’immersion temporaire (et l’étanchéité à la poussière), pas l’essai aux jets d’IP65&nbsp;: <b>preuve insuffisante</b>. Demander un marquage IP65/IP67 ou un justificatif d’essai aux jets. 1.2&nbsp;: 60&nbsp;h &lt; 72&nbsp;h → <b>non "
                            "satisfaite</b>. 1.3&nbsp;: 120&nbsp;m ≥ 100&nbsp;m → <b>satisfaite</b>. 1.4&nbsp;: 7 ≥ 6 → "
                            "<b>satisfaite</b>. 1.5&nbsp;: 330&nbsp;€ &gt; 300&nbsp;€ → <b>non satisfaite</b> (au plus). "
-                           "Trois sur cinq."),
+                           "Deux exigences satisfaites (1.3 et 1.4), deux non satisfaites (1.2 et 1.5), une non démontrée (1.1)."),
     correction=[
         '<figure class="figure">' + EX_STATION_A + '<figcaption>Le boîtier A : quatre flèches « satisfy » ; aucune vers 1.4, la réparabilité.</figcaption></figure>',
         "<b>A, 1.1</b> → IP66 pour IP65 au moins → poussière 6 ≥ 6, eau 6 ≥ 5 → <b>satisfaite</b> (IP66 résiste même à des jets plus puissants)",
@@ -985,7 +985,7 @@ E6 = dict(
            "A → manque 1.4 (5/10 au lieu de 6/10) → <b>F2</b>, 5/10 accepté → l'écart est dans la marge → <b>A reste possible</b>.<br>"
            "Amélioration → elle doit réduire l'écart de A <b>sans</b> abîmer une autre exigence → un couvercle vissé, pas des trous.<br>"
            "Justification → étanchéité + cyclone + habitants → réparabilité 5/10 → vis, joint, pièces de rechange.</p>"],
-    jumeau=dict(consigne="Un boîtier C est déclaré IP67, 60&nbsp;h sans alerte de batterie faible, 120&nbsp;m, 7/10, "
+    jumeau=dict(consigne="Un boîtier C porte le double marquage IP65/IP67, 60&nbsp;h sans alerte de batterie faible, 120&nbsp;m, 7/10, "
                          "330&nbsp;€. Peut-il être retenu, avec les flexibilités du comité&nbsp;? À quelle condition&nbsp;?",
                 correction="1.5&nbsp;: 330&nbsp;€ → dans la marge F3 (jusqu'à 400&nbsp;€) → acceptable. 1.2&nbsp;: 60&nbsp;h → "
                            "F1, accepté <b>seulement</b> si la station envoie un message de batterie faible → C n'en a pas. "
@@ -1081,8 +1081,8 @@ COURS = {
           "exigence.</li>"
           "<li>«&nbsp;Au moins 72&nbsp;h&nbsp;»&nbsp;: 72&nbsp;h ou plus. «&nbsp;Au plus 300&nbsp;€&nbsp;»&nbsp;: 300&nbsp;€ ou "
           "moins. <b>L'égalité satisfait.</b></li>"
-          "<li>Indice de protection IP&nbsp;: deux chiffres, la poussière puis l'eau&nbsp;; chacun doit être au moins égal. "
-          "IP66 satisfait «&nbsp;IP65 au moins&nbsp;», IP54 non.</li>"
+          "<li>Indice de protection IP&nbsp;: deux chiffres : protection contre les solides et protection contre l’eau. Vérifie le type d’essai avant de comparer. "
+          "IP66 satisfait IP65 (deux niveaux de jets), IP54 non. IP67 seul ne démontre pas la protection contre les jets : il désigne un essai d’immersion temporaire. Un double marquage IP65/IP67 atteste les deux essais.</li>"
           "<li>Les critères du programme&nbsp;: les <b>caractéristiques</b>, les <b>performances</b>, le <b>coût</b> et "
           "l'<b>indice de réparabilité</b> (une note sur 10, affichée en France sur certains appareils).</li></ul>"
           "<h3>Les liens «&nbsp;satisfy&nbsp;» et «&nbsp;verify&nbsp;»</h3>" + TABLE_LIENS +
@@ -1189,15 +1189,15 @@ NIVEAUX = {
                   "<li>Arbitrer&nbsp;: éliminer la solution qui manque une exigence <b>F0</b>, garder celle dont l'écart reste "
                   "dans la marge, et <b>dire</b> l'écart accepté et l'amélioration demandée.</li></ul>",
         bonus=[dict(titre="Le boîtier C",
-                    consigne="<p>Un troisième boîtier arrive&nbsp;: IP67, 60&nbsp;h <b>avec</b> message de batterie faible, "
+                    consigne="<p>Un troisième boîtier arrive&nbsp;: IP65/IP67, 60&nbsp;h <b>avec</b> message de batterie faible, "
                              "120&nbsp;m, réparabilité 7/10, 330&nbsp;€. Avec les flexibilités du comité, peut-il battre le "
                              "boîtier A&nbsp;? Justifie.</p>",
-                    correction=["<b>1.1</b> → IP67 → satisfaite&nbsp;; <b>1.3</b> → 120&nbsp;m → satisfaite&nbsp;; <b>1.4</b> → "
+                    correction=["<b>1.1</b> → double marquage IP65/IP67 → satisfaite&nbsp;; <b>1.3</b> → 120&nbsp;m → satisfaite&nbsp;; <b>1.4</b> → "
                                 "7/10 → satisfaite",
                                 "<b>1.2</b> → 60&nbsp;h → F1, accepté avec le message de batterie faible → C l'a → dans la marge",
                                 "<b>1.5</b> → 330&nbsp;€ → F3, jusqu'à 400&nbsp;€ → dans la marge",
                                 "<b>Bilan</b> → C a deux écarts acceptés (autonomie, coût), A un seul (réparabilité). C est plus "
-                                "réparable et plus étanche&nbsp;; A tient plus longtemps sur batterie et coûte moins. Les deux "
+                                "réparable et aussi déclaré pour l’immersion temporaire&nbsp;; A est déclaré pour des jets plus puissants, tient plus longtemps sur batterie et coûte moins. Les deux "
                                 "sont possibles&nbsp;: le choix se discute avec le comité — par exemple, une station qui tient "
                                 "80&nbsp;h plutôt que 60&nbsp;h pendant un long cyclone.",
                                 ("conclusion", "Quand deux solutions restent possibles, l'arbitrage se dit avec le client&nbsp;: "

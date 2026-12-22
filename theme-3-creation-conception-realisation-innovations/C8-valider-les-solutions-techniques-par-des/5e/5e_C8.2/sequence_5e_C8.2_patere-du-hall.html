@@ -2835,7 +2835,7 @@ body.ms details.epingle{display:none!important}
   <details class="fiche-activite"><summary>🗂 La fiche de l'activité : objectif, compétence, production attendue</summary><p><b>Objectif :</b> appliquer le protocole aux cinq matériaux et relever. <b>Compétence :</b>
   5e_C8.2. <b>Production attendue :</b> 5 charges de rupture relevées au banc.</p></details>
   <p>Ouvre le banc juste ici. Pour chaque matériau : éprouvette neuve (↺), charge par
-  paliers, et note la valeur <b>au moment de la rupture</b>.</p>
+  paliers, et note la valeur <b>au moment de la rupture</b>. Saisis la masse relevée, avec ou sans l’unité kg.</p>
   <div class="ressource-patere" data-emplacement-ressource="rp-act1" data-cas="dans-la-question"><button type="button" class="btn" aria-controls="banc-patere-unique" data-placer-ressource>Afficher le banc ici</button></div>
 
   <table class="releve">
@@ -3230,8 +3230,10 @@ function ajoute(p){
     cassee = true; charge = m.kg;
     brisees.add($("mat").value);
     $("msg").innerHTML = '<span class="casse">✖ Rupture à ' + m.kg + ' kg.</span> ' +
-      (brisees.size < 2 ? "Encore " + (2 - brisees.size) + " matériau à casser." :
-       "Deux éprouvettes cassées : tu peux répondre.");
+      "Matériaux différents testés : " + brisees.size + "/5. " +
+      (brisees.size < 2 ? "Teste un deuxième matériau pour l’activité 0." :
+       brisees.size < 5 ? "L’activité 0 peut être vérifiée ; poursuis les relevés pour l’activité 2." :
+       "Les cinq matériaux ont été testés : tu peux vérifier ton relevé.");
     if(brisees.size >= 2) window.__exp.banc2 = true;
     if(brisees.size >= 5) window.__exp.banc5 = true;
   } else {
@@ -3263,24 +3265,24 @@ function sv(id, ok){ const e = $(id); if(!e) return 0;
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
-  const ok = !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
+function nb(id, attendu, tol){ const e = $(id);
+  const nombre = e.value.trim().match(/^(\d+(?:[,.]\d+)?)(?:[ \u00a0\u202f]*kg)?$/i);
+  const v = nombre ? Number(nombre[1].replace(",", ".")) : NaN;
+  const ok = Number.isFinite(v) && Math.abs(v - attendu) <= (tol || 0);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 
 const CHECKS = {
   0(){ let s = sv("a0q1","ne cassent pas au même moment")
              + sv("a0q2","la charge à partir de laquelle l'éprouvette casse");
-       return {score: s, total: 2, exp: !!window.__exp.banc2,
-               expMsg: "Casse d'abord deux éprouvettes de matériaux différents au banc — c'est l'expérience qui fait foi."}; },
+       return {score: s, total: 2}; },
   1(){ let s = sv("a1q1","pour que la comparaison porte sur le matériau, et pas sur la taille")
              + sv("a1q2","au moment exact où l'éprouvette casse")
              + sv("a1q3","parce qu'une éprouvette déjà tirée est abîmée, même si ça ne se voit pas")
              + sv("a1q4","« comparer »") + pres("a1ph", 25);
        return {score: s, total: 5, exp: true}; },
   2(){ let s = 0; s += nb("rel0", 41, 0); s += nb("rel1", 51, 0); s += nb("rel2", 53, 0); s += nb("rel3", 194, 0); s += nb("rel4", 408, 0);
-       return {score: s, total: 5, exp: !!window.__exp.banc5,
-               expMsg: "Casse les CINQ éprouvettes au banc : on ne recopie pas un relevé qu'on n'a pas fait."}; },
+       return {score: s, total: 5}; },
   3(){ let s = sv("a3q1","40 kg") + sv("a3q2","les cinq")
              + sv("a3q3","ça passe tout juste : une pièce un peu moins bonne que l'éprouvette ne passe plus")
              + pres("a3rec", 40);
@@ -3290,8 +3292,15 @@ const CHECKS = {
   5(){ return {score: pres("reinv", 40), total: 1, exp: true, libre: true}; }
 };
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
-  const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
-  if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
+  const n = btn.dataset.check, fb = $("fb"+n);
+  const minimum = n === "0" ? 2 : n === "2" ? 5 : 0;
+  if(minimum && !(n === "0" ? window.__exp.banc2 : window.__exp.banc5)){
+    const manque = minimum - brisees.size;
+    fb.textContent = manque === 1 ? "🔒 Il reste 1 matériau à tester. Observe sa rupture au banc." :
+      "🔒 Il reste " + manque + " matériaux différents à tester. Observe leur rupture au banc.";
+    fb.className = "feedback show warn"; save(); return;
+  }
+  const r = CHECKS[n](), ratio = r.score / r.total;
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau(); save(); return; }
   if(ratio === 1){ fb.textContent = "🎉 Activité validée — " + r.score + "/" + r.total + ". Ouvre la correction pour comparer."; fb.className = "feedback show ok"; }
   else if(ratio >= .5){ fb.textContent = "🟡 " + r.score + "/" + r.total + " — les encoches ✘ te montrent où regarder, puis re-vérifie."; fb.className = "feedback show warn"; }

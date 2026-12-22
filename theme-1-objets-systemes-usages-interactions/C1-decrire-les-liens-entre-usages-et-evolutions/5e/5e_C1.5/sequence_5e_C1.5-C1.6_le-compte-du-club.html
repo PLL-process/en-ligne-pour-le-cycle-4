@@ -2898,7 +2898,7 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
 <section class="card" id="act1">
   <h2>➖ Activité 1 — Retirer, et compter ⏱ ~30 min</h2><p class="pastille-maison" style="display:inline-block;margin:.35rem 0 .2rem;padding:.15rem .7rem;border:1px solid currentColor;border-radius:10px;font-size:.9rem;font-weight:600;line-height:1.4">🏠 Peut se faire à la maison (sans matériel, sur téléphone)</p>
   <p>La publication chargée compte <b>sept indices</b>. Décoche des éléments, un par
-  un, et regarde le compteur. <br>Ton but : faire tomber le compteur à <b>zéro</b>. <br>Garde la photo du jardin connecté : c'est le sujet, on ne va pas y renoncer.</p>
+  un, et regarde le compteur. <br>Pour chacun des trois états du tableau, clique sur <b>Regarder ce que ça révèle</b> pour enregistrer l’observation. <br>Ton but : atteindre <b>zéro indice repéré par le banc</b>, en gardant la photo du jardin.</p>
   <p style="color:var(--sub);font-size:.92em">Commence par retirer le visage. Puis regarde le
   compteur : tu verras qu'il en reste beaucoup.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte au banc</a> — c'est le même, et il a gardé ta publication. Une page ne porte qu'un seul banc : deux exemplaires, ce seraient deux instruments qui répondent au même nom.</p>
 
@@ -2906,9 +2906,9 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
 
   <table class="releve">
     <tr><th>État de la publication</th><th class="num">Indices qui mènent encore à une personne</th></tr>
-    <tr><td>La publication du club, telle qu'elle est préparée</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — La publication du club, telle qu&#x27;elle est préparée" type="text" inputmode="decimal" id="rel0" data-nombre-attendu="7" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Indices qui mènent encore à une personne — La publication du club, telle qu&#x27;elle est préparée" placeholder="… indices"></td></tr>
-    <tr><td>La même, sans le visage de Maël</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — La même, sans le visage de Maël" type="text" inputmode="decimal" id="rel1" data-nombre-attendu="6" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Indices qui mènent encore à une personne — La même, sans le visage de Maël" placeholder="… indices"></td></tr>
-    <tr><td>Le minimum, en gardant la photo du jardin</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — Le minimum, en gardant la photo du jardin" type="text" inputmode="decimal" id="rel2" data-nombre-attendu="0" data-nombre-marge="0" data-nombre-groupe-auto="valeurs-tableau-1" data-nombre-nom="Indices qui mènent encore à une personne — Le minimum, en gardant la photo du jardin" placeholder="… indices"></td></tr>
+    <tr><td>La publication du club, telle qu'elle est préparée</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — La publication du club, telle qu&#x27;elle est préparée" type="text" inputmode="decimal" id="rel0" placeholder="… indices"></td></tr>
+    <tr><td>La même, sans le visage de Maël</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — La même, sans le visage de Maël" type="text" inputmode="decimal" id="rel1" placeholder="… indices"></td></tr>
+    <tr><td>Le minimum, en gardant la photo du jardin</td><td class="num"><input aria-label="Indices qui mènent encore à une personne — Le minimum, en gardant la photo du jardin" type="text" inputmode="decimal" id="rel2" placeholder="… indices"></td></tr>
   </table>
     <fieldset class="qcm-groupe" id="a1q1">
   <legend><b>Et la question qui compte :</b> pourquoi retirer le visage
@@ -2925,7 +2925,7 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
   <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__3" value="n&#x27;est pas nécessaire tant que la photo reste sur le compte du collège"><label for="a1q2__3">n'est pas nécessaire tant que la photo reste sur le compte du collège</label></div>
   <div class="qcm-option"><input type="radio" name="a1q2" id="a1q2__4" value="remplace l&#x27;autorisation orale, qui suffisait déjà largement"><label for="a1q2__4">remplace l'autorisation orale, qui suffisait déjà largement</label></div>
 </fieldset>
-    <p style="font-size:.9em;color:var(--warn)">🔒 Descends d'abord le compteur d'indices à zéro sur le banc, en gardant la photo du jardin. <br>C'est ce geste-là que l'activité te demande de commenter.</p>
+    <p class="note" id="preuves-compte-club" role="status" aria-live="polite">Relevés du tableau : 0/3.</p>
     <button class="btn check" data-check="1" type="button">✅ Vérifier l'activité 1</button>
     <div class="feedback" id="fb1"></div>
     <details class="correction"><summary>📖 Correction</summary><div>
@@ -2940,8 +2940,7 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
       élément sur sept, et le plus visible — mais le nom, la classe, le collège, la rue, l'heure
       et la géolocalisation sont toujours là. <br>Dans un collège, « Maël Céleste, 5eB » désigne une
       personne et une seule.</p>
-      <p><b>L'autorisation écrite</b> change la <em>légalité</em>, pas la <em>visibilité</em>.
-      Avec elle, on a le droit de publier son visage et son nom ; Maël reste exactement aussi reconnaissable. Ce sont
+      <p><b>L’autorisation écrite</b> répond à la question du droit à l’image pour l’usage prévu. Elle ne règle pas les autres droits et ne change pas la <em>visibilité</em> : Maël reste aussi reconnaissable. Ce sont
       deux questions séparées, et il faut se poser les deux : <b>ai-je le droit ?</b> et
       <b>est-ce nécessaire ?</b></p>
       <p style="color:var(--sub)">Zéro indice s'obtient en gardant la photo du jardin seule.
@@ -3050,14 +3049,14 @@ la classe. <b>Tout le monde a trouvé ça très bien.</b> Personne n'a encore ap
       <p><b>Une image sans mention de licence, trouvée sur un site</b> — protégée par défaut : on ne la reprend pas sans demander</p>
       <p><b>Une image sous licence CC BY</b> — réutilisable, à condition de citer l'auteur</p>
       <p><b>Une image sous licence CC BY-NC</b> — réutilisable en citant l'auteur, mais pas dans un usage commercial</p>
-      <p><b>Une image sous licence CC0</b> — réutilisable librement, sans obligation de citer l'auteur</p>
+      <p><b>Une image sous licence CC0</b> — réutilisable librement, sans obligation de citer l'auteur. <br>Si une personne est reconnaissable, vérifie aussi le droit à l'image.</p>
       <p><b>Une photo prise par la classe elle-même</b> — elle appartient à ceux qui l'ont prise : ce sont eux qui décident</p>
       <p style="margin-top:10px">Un moteur de recherche d'images <b>affiche</b> des images ; il
       ne les donne pas. <br>Chacune reste soumise aux règles du site d'origine — et par défaut,
       une œuvre est <b>protégée</b> : l'absence de mention ne veut pas dire « libre », elle veut
       dire « il faut demander ».</p>
       <p>Les licences <b>Creative Commons</b> servent exactement à ça : elles permettent à un
-      auteur de dire à l'avance ce qu'il autorise. <code>BY</code> = citer l'auteur ; <br><code>NC</code> = pas d'usage commercial ; <br><code>CC0</code> = aucune condition.</p>
+      auteur de dire à l'avance ce qu'il autorise. <code>BY</code> = citer l'auteur ; <br><code>NC</code> = pas d'usage commercial ; <br><code>CC0</code> = aucune condition ajoutée par l'auteur. <br>Le droit à l'image, lui, reste à vérifier.</p>
       <p><b>Et le domaine public&nbsp;?</b> Longtemps après la mort de l'auteur, on n'a plus d'autorisation à demander. <br>En France, on continue de citer son nom.</p>
       <p style="color:var(--sub)">Ce n'est pas une règle d'école : c'est le droit d'auteur, et il
       protège aussi <b>tes</b> créations. La photo que tu prends t'appartient — et quelqu'un qui
@@ -3509,8 +3508,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
       affiche <b>4 indices, 0 règle enfreinte</b>.</li>
       <li><b>La plus instructive.</b><br>Garde <b>tout</b>, visage et nom compris, et choisis
       «&nbsp;accord écrit de Maël et de ses responsables légaux&nbsp;». <br>Le banc affiche
-      <b>7 indices, 0 règle enfreinte</b>. L'autorisation a rendu la publication
-      licite — et elle n'a retiré <i>aucun</i> indice. <br>Maël est exactement aussi
+      <b>7 indices, 0 règle enfreinte</b>. Dans cette simulation, les autres conditions sont déjà remplies. L’autorisation règle le droit à l’image et ne retire <i>aucun</i> indice. <br>Maël est exactement aussi
       reconnaissable qu'avant.</li>
     </ul>
 
@@ -3584,8 +3582,7 @@ input{width:1.3rem;height:1.3rem;vertical-align:middle} aside label{display:bloc
     <p class="note"><b>Erreurs fréquentes.</b></p>
     <ul>
       <li>Trancher sans dire au nom de quoi : «&nbsp;je préfère la deuxième&nbsp;», sans raison.</li>
-      <li>Croire que la publication licite ne pose plus de question parce que l'accord est donné : l'accord rend
-      licite, il ne retire aucun indice.</li>
+      <li>Croire que la publication licite ne pose plus de question parce que l'accord est donné : l’accord porte sur un usage précis et ne retire aucun indice.</li>
       <li>Croire que la publication anonyme ne fait de tort à personne : l'image sans licence fait tort à son auteur,
       qui n'a rien demandé.</li>
     </ul>
@@ -3652,8 +3649,10 @@ function sv(id, ok){ const e = $(id); if(!e) return 0;
 function pres(id, min){ const e = $(id); const ok = e.value.trim().length >= (min || 15);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
-function nb(id, attendu, tol){ const e = $(id); const v = parseFloat((e.value||"").replace(",", "."));
-  const ok = !isNaN(v) && Math.abs(v - attendu) <= (tol || 0);
+function nb(id, attendu, tol){ const e = $(id);
+  const m = e.value.trim().match(/^(\d+(?:[,.]\d+)?)(?:\s+indices?)?$/i);
+  const v = m ? Number(m[1].replace(",", ".")) : NaN;
+  const ok = Number.isSafeInteger(v) && Math.abs(v - attendu) <= (tol || 0);
   e.classList.toggle("ok", ok); e.classList.toggle("ko", !ok && !!e.value.trim());
   qmark(e, e.value.trim() ? ok : null); return ok ? 1 : 0; }
 function lignes(id, n, mini){ const e = $(id);
@@ -3764,7 +3763,7 @@ function regarder(tracer){
   if(!n){
     const li = document.createElement("li");
     li.className = "rien";
-    li.textContent = "Rien ne permet de remonter à quelqu'un, et aucune règle n'est enfreinte.";
+    li.textContent = coches().length ? "Aucun des indices étudiés n’est repéré dans ce montage fictif. Cela ne garantit pas l’anonymat d’une publication réelle." : "Aucune publication à observer : charge d’abord celle du club.";
     u.appendChild(li);
   }
   if(tracer){
@@ -3781,8 +3780,59 @@ function ligne(cls, txt){
   v.appendChild(d); v.scrollTop = v.scrollHeight;
 }
 
+/* Suivi réservé aux relevés demandés. Le compteur seul ne prouve pas une observation. */
+const ETAPES_CLUB = ["initial", "sansVisage", "sansIndices"];
+function preuvesClub(){ return window.__exp.preuvesCompteClub || {}; }
+function releveClub(){
+  if(!window.__exp.charge || !$("el_jardin").checked) return;
+  const e = window.__exp.preuvesCompteClub ||= {};
+  const n = indices();
+  if(n === 7) e.initial = true;
+  if(e.initial && n === 6 && !$("el_visage").checked) e.sansVisage = true;
+  if(e.sansVisage && n === 0) e.sansIndices = true;
+}
+function manqueClub(n){
+  const e = preuvesClub();
+  if(n !== "0" && n !== "1") return "";
+  if(!e.initial) return "Charge la publication du club et clique sur « Regarder ce que ça révèle » pour relever les sept indices.";
+  if(n === "0") return "";
+  if(!e.sansVisage) return "Retire seulement le visage, garde la photo du jardin, puis clique sur « Regarder ce que ça révèle ».";
+  if(!e.sansIndices) return "Retire les autres indices sans enlever la photo du jardin, puis clique sur « Regarder ce que ça révèle ».";
+  return "";
+}
+function affichePreuvesClub(){
+  const p = $("preuves-compte-club");
+  if(p) p.textContent = "Relevés du tableau : " + ETAPES_CLUB.filter(k => preuvesClub()[k]).length + "/3.";
+}
+/* Vérifier en mode Mission ne doit pas noter le questionnaire avant les relevés.
+   Ce garde reste local : aucun changement dans le moteur des autres activités. */
+document.addEventListener("click", ev => {
+  const bouton = ev.target.closest?.("#msVerif");
+  const ancien = $("preuve-club-mission");
+  if(!bouton || !document.body.classList.contains("ms")) return;
+  const n = ["0","1"].find(i => $("act"+i)?.getClientRects().length);
+  const manque = manqueClub(n);
+  if(!manque){ ancien?.remove(); return; }
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  const alerte = ancien || document.createElement("p");
+  alerte.id = "preuve-club-mission";
+  alerte.className = "ms-seul";
+  alerte.setAttribute("role","status");
+  alerte.style.cssText = "margin:.25rem auto .5rem;max-width:62rem;padding:.3rem .6rem;";
+  alerte.textContent = "🔒 " + manque + " ";
+  const raccourci = document.createElement("a");
+  raccourci.href = "#etabli";
+  raccourci.textContent = "Ouvrir le banc";
+  raccourci.addEventListener("click", () => alerte.remove(), {once:true});
+  alerte.append(raccourci);
+  const pied = bouton.closest(".ms-pied");
+  if(pied && !ancien) pied.prepend(alerte);
+}, true);
+document.addEventListener("click", ev => {
+  if(ev.target.closest?.("#msSuiv, #msPrec, #msQuitter, .seance-tab")) $("preuve-club-mission")?.remove();
+});
 document.getElementById("regarder").addEventListener("click", () => {
-  regarder(true);
+  releveClub(); affichePreuvesClub(); regarder(true);
   ligne("wa", "Relevé fait : " + indices() + " indice(s), " + infractions().length + " règle(s) enfreinte(s).");
 });
 document.getElementById("publier").addEventListener("click", () => {
@@ -3835,12 +3885,10 @@ document.getElementById("charger").addEventListener("click", () => {
 const CHECKS = {
   0(){ let s = 0;
        s += sv("a0q1","la géolocalisation enregistrée par le téléphone dans le fichier"); s += sv("a0q2","un élément qui aide à remonter à une personne réelle ou à l'endroit où elle est"); s += sv("a0q3","un lieu seul ou une heure seule ne dit pas où sera quelqu'un");
-       return {score: s, total: 3, exp: !!window.__exp.regarde,
-               expMsg: "Charge d'abord la publication du club sur le banc. Puis clique sur « 🔍 Regarder ce que ça révèle » : on ne commente pas ce qu'on n'a pas regardé."}; },
+       return {score: s, total: 3, exp: true}; },
   1(){ let s = 0;
-       s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += nb("rel2", Number($("rel2").dataset.nombreAttendu), Number($("rel2").dataset.nombreMarge)); s += sv("a1q1","son nom, sa classe et son collège le désignent toujours"); s += sv("a1q2","autorise à publier son visage, sans le rendre moins reconnaissable");
-       return {score: s, total: 5, exp: !!window.__exp.anonyme,
-               expMsg: "Descends d'abord le compteur d'indices à zéro sur le banc, en gardant la photo du jardin. C'est ce geste-là que l'activité te demande de commenter."}; },
+       s += nb("rel0", 7, 0); s += nb("rel1", 6, 0); s += nb("rel2", 0, 0); s += sv("a1q1","son nom, sa classe et son collège le désignent toujours"); s += sv("a1q2","autorise à publier son visage, sans le rendre moins reconnaissable");
+       return {score: s, total: 5, exp: true}; },
   2(){ let s = 0;
        s += sv("a2l0", "protégée par défaut : on ne la reprend pas sans demander"); s += sv("a2l1", "réutilisable, à condition de citer l'auteur"); s += sv("a2l2", "réutilisable en citant l'auteur, mais pas dans un usage commercial"); s += sv("a2l3", "réutilisable librement, sans obligation de citer l'auteur"); s += sv("a2l4", "elle appartient à ceux qui l'ont prise : ce sont eux qui décident"); s += sv("a2q1","soumise aux mêmes règles que sur le site d'où elle vient");
        return {score: s, total: 6, exp: true}; },
@@ -3853,7 +3901,9 @@ const CHECKS = {
   5(){ return {score: pres("reinv", 140), total: 1, exp: true, libre: true}; }
 };
 document.querySelectorAll(".btn.check").forEach(btn => btn.addEventListener("click", () => {
-  const n = btn.dataset.check, r = CHECKS[n](), fb = $("fb"+n), ratio = r.score / r.total;
+  const n = btn.dataset.check, fb = $("fb"+n), manque = manqueClub(n);
+  if(manque){ fb.textContent = "🔒 " + manque; fb.className = "feedback show warn"; save(); return; }
+  const r = CHECKS[n](), ratio = r.score / r.total;
   if(!r.exp){ fb.textContent = "🔒 " + r.expMsg; fb.className = "feedback show warn"; save(); return; }
   if(r.libre && ratio === 1){ fb.textContent = "✍️ Réponse enregistrée, et assez développée pour être relue. Elle n'est pas corrigée automatiquement : ouvre la correction et compare, point par point."; fb.className = "feedback show ok"; save(); return; }
   if(ratio === 1){ fb.textContent = "🎉 Activité validée — " + r.score + "/" + r.total + ". Ouvre la correction pour comparer."; fb.className = "feedback show ok"; (window.__exp.valides = window.__exp.valides || {})[n] = 1; majBandeau(); }
@@ -3946,7 +3996,7 @@ function appliqueSeance(idPanneau){
 document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click", () => { montrerSeance(b.dataset.vers); window.scrollTo({top:0, behavior:"smooth"}); }));
 if($("btnPrint")) $("btnPrint").addEventListener("click", () => window.print());
 
-restore(); majPubli(false); regarder(false);
+restore(); majPubli(false); regarder(false); affichePreuvesClub();
 placerOutil((document.querySelector(".seance-panel.active") || {}).id);   // le banc rejoint la séance affichée
 
 /* ══ Règle d'or n°29 — mode essentiel (gabarit commun, V2 du 07/11/2026) ══ */
