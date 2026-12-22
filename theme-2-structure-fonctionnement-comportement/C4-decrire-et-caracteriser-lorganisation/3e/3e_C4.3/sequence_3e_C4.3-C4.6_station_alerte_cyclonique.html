@@ -3784,7 +3784,7 @@ body.ms details.epingle{display:none!important}
 </div>
 </div>
       <h4>c) L'exemple chiffré</h4>
-      <p>Complète la condition programmée dans le microcontrôleur pour l'alerte violette (seuil officiel d'un ouragan : 118 km/h) :</p>
+      <p>Complète la condition programmée dans le microcontrôleur pour le signal « violette » du scénario de cet exercice (seuil de la maquette : 118 km/h). Ce code ne déclenche pas la vigilance officielle : celle-ci relève des autorités, à partir de plusieurs informations. Une rafale isolée ne suffit pas à caractériser un ouragan. Complète :</p>
       <p style="font-family:ui-monospace,'Cascadia Mono','Segoe UI Mono','Roboto Mono',Menlo,Consolas,monospace;background:#08132c;padding:10px;border-radius:8px">SI vent &gt; <input type="number" id="a2_seuil" aria-label="Seuil de vent de l'alerte violette, en km/h" style="width:90px;display:inline-block"> km/h ALORS vigilance ← violette</p>
       <button class="btn small" data-check="2" style="margin-top:8px">✔ Vérifier mes réponses</button>
       <div class="feedback" id="fb2" role="status"></div>
@@ -3797,7 +3797,7 @@ body.ms details.epingle{display:none!important}
     <details class="correction"><summary>✅ Correction complète</summary>
       <p><b>a)</b> Acquérir → Traiter → Communiquer.<br><b>b)</b> entrée capteurs : grandeurs physiques ; <br>sortie capteurs : signal électrique analogique ; <br>après traitement : données numériques.<br><b>c)</b> seuil = <b>118</b> km/h.</p>
       <p><b>Raisonnement :</b> chaque bloc transforme la nature du signal — c'est la définition même de la chaîne d'information. Le schéma SVG ci-dessus sert d'auto-vérification : compare-le à tes réponses.</p>
-      <p><b>Exemple concret, une rafale à 132 km/h :</b> <br>
+      <p><b>Exemple du programme simplifié, une mesure de vent de 132 km/h :</b> <br>
       l'anémomètre tourne vite ; <br>
       la tension électrique monte ; <br>
       le CAN produit le nombre 132 ; <br>
@@ -3805,7 +3805,7 @@ body.ms details.epingle{display:none!important}
       le microcontrôleur envoie « vigilance violette » à l'antenne et déclenche la sirène.</p>
       <p><b>Contre-exemple :</b> si on inversait Traiter et Communiquer, la station enverrait des mesures brutes sans jamais décider d'alerter — les habitants recevraient « 132 » sans savoir quoi en faire.</p>
     </details>
-    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre la nature du signal <em>avant</em> et <em>après</em> le capteur ; écrire un seuil « au hasard » (150, 100…) au lieu du seuil officiel de l'ouragan (118 km/h, vents soutenus).</div>
+    <div class="erreurs"><b>⚠ Erreurs fréquentes :</b> confondre la nature du signal <em>avant</em> et <em>après</em> le capteur ; écrire un seuil « au hasard » (150, 100…) au lieu du seuil spécifié dans cet exercice (118 km/h). La classification météorologique fondée sur le vent soutenu est distincte de ce code de maquette et de la vigilance officielle.</div>
     <div class="retenir"><b>📌 À retenir :</b> à chaque étape de la chaîne, la <b>nature du signal change</b> : grandeur physique → signal électrique → donnée numérique → message. C'est ce qui permet à une machine de « comprendre » le monde réel.</div>
     <div class="critere"><b>🎯 Critère de réussite :</b> les 3 fonctions dans l'ordre, les 3 natures de signaux exactes et le seuil correct (7/7).</div>
   </div>

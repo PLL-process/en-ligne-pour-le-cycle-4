@@ -1531,7 +1531,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <a href="#partie-2"><span class="q">🌊 2. Par où passe l'alerte jusqu'à Paris, et en combien de temps&nbsp;?</span>
       <span class="r">Par une succession de réseaux et des câbles sous-marins&nbsp;; 69 millisecondes au moins, aller-retour.</span></a>
     <a href="#partie-3"><span class="q">📦 3. Comment un long message voyage-t-il&nbsp;?</span>
-      <span class="r">En paquets numérotés, remis dans l'ordre à l'arrivée.</span></a>
+      <span class="r">Dans le jeu : des morceaux numérotés, remis dans l’ordre à l’arrivée.</span></a>
     <a href="#partie-4"><span class="q">🚦 4. Qui choisit la route d'un paquet&nbsp;?</span>
       <span class="r">Chaque routeur, avec sa table&nbsp;: il ne décide que du prochain saut.</span></a>
     <a href="#partie-5"><span class="q">🤝 5. Pourquoi un protocole de routage commun&nbsp;?</span>
@@ -1583,17 +1583,15 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc savoir">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-3" style="margin-top:0">3. Comment un long message voyage-t-il&nbsp;?</h2>
-  <p>Kylian envoie à Tokyo une photo de 3&nbsp;000&nbsp;000 octets&nbsp;: 2&nbsp;000 paquets de 1&nbsp;500 octets.</p>
+  <p>Kylian envoie à Tokyo une photo de 3&nbsp;000&nbsp;000 octets&nbsp;: 2&nbsp;000 morceaux de 1&nbsp;500 octets utiles dans notre jeu simplifié. Dans un vrai réseau, les en-têtes et le protocole déterminent la taille utile.</p>
   <div class="chaine etapes">
-    <div><b>1. Découper</b>La photo devient des paquets numérotés.</div>
+    <div><b>1. Découper</b>Dans le jeu, la photo est découpée en morceaux numérotés.</div>
     <div><b>2. Étiqueter</b>L’en-tête IP porte les adresses de destination et de source ; dans le jeu, une numérotation aide à remettre les morceaux en ordre.</div>
-    <div><b>3. Voyager</b>Chaque paquet suit sa route&nbsp;; ils arrivent dans le désordre.</div>
-    <div><b>4. Réassembler</b>Les numéros remettent l'ordre. Le n°1207 manque&nbsp;? On ne redemande que lui.</div>
+    <div><b>3. Voyager</b>Les paquets suivent les routes disponibles et peuvent arriver dans le désordre.</div>
+    <div><b>4. Réassembler</b>Dans le jeu, les numéros remettent les morceaux dans l’ordre ; le n°1207 manquant est demandé de nouveau.</div>
   </div>
-  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: sur Internet, tout message est découpé en <b>paquets numérotés</b>. Ils
-  voyagent chacun de leur côté&nbsp;; à l'arrivée, les <b>numéros</b> permettent de les réassembler.</p>
-  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un paquet perdu oblige à tout renvoyer. Seul le paquet manquant est
-  redemandé.</p>
+  <p class="retenir">🧠 <b>À retenir</b>&nbsp;: le réseau achemine les <b>paquets IP</b>. La remise en ordre et la retransmission dépendent du protocole de transport (par exemple TCP), pas d’une numérotation universelle des paquets IP.</p>
+  <p class="piege">⚠️ <b>Le piège</b>&nbsp;: croire qu'un paquet perdu oblige à tout renvoyer. Dans ce jeu, seul le morceau manquant est redemandé ; en réalité, les mécanismes de récupération dépendent du protocole.</p>
 </div>
 
 <!-- ══ 4 ══ -->
@@ -1663,7 +1661,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
     <div><dt>latence <span class="en">— latency</span></dt><dd>le temps d'un aller-retour, en millisecondes.</dd>
     <dt>débit <span class="en">— data rate</span></dt><dd>la quantité de données qui passe chaque seconde.</dd>
     <dt>octet <span class="en">— byte</span></dt><dd>une petite quantité de données&nbsp;: une photo en compte des millions.</dd></div>
-    <div><dt>paquet <span class="en">— packet</span></dt><dd>un morceau numéroté d'un message.</dd></div>
+    <div><dt>paquet <span class="en">— packet</span></dt><dd>un bloc de données muni d’un en-tête, transmis sur le réseau.</dd></div>
     <div><dt>en-tête <span class="en">— header</span></dt><dd>l'«&nbsp;enveloppe&nbsp;» du paquet&nbsp;: adresses IP ; le jeu ajoute séparément un numéro.</dd></div>
     <div><dt>table de routage <span class="en">— routing table</span></dt><dd>les règles «&nbsp;réseau de destination ➜ prochaine sortie&nbsp;».</dd></div>
     <div><dt>saut <span class="en">— hop</span></dt><dd>le passage d'un routeur au suivant.</dd></div>
