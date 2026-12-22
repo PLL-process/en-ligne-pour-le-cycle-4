@@ -3882,14 +3882,15 @@ body.ms .cac-reserve{--cac-bas:84px}
           <input type="range" id="simCap" min="10" max="60" step="5" value="40">
           <label for="simConso"><b>⚡ Consommation de la station :</b> <b id="simConsoVal">6</b> W</label>
           <input type="range" id="simConso" min="3" max="10" step="1" value="6">
-          <p style="font-size:.85em;color:var(--sub)">Scénario : cyclone → réseau EDF coupé, ciel couvert → le panneau ne recharge presque plus.</p>
+          <p style="font-size:.85em;color:var(--sub)">Scénario : cyclone → réseau EDF coupé, production solaire négligée pour ce calcul.<br><b>Pour comparer les batteries :</b> conserve 6 W. Fais un essai insuffisant puis teste ta batterie de 40 Ah. Le réglage de la puissance reste libre pour explorer, sans valider le comparatif.</p>
           <p style="font-size:.85em;color:var(--sub)">⚠️ <b>Modèle simplifié</b> : toute l'énergie de la batterie est utilisable, sans aucune perte.
-          <br>En vrai, une partie reste dans la batterie et le convertisseur en perd un peu : c'est une raison de plus pour prendre une marge.</p>
+          <br>En vrai, une partie reste dans la batterie et le convertisseur en perd un peu. Les 40 Ah sont le choix du modèle idéal ; la marge doit être vérifiée en tenant compte des pertes et des données du fabricant avant de garantir 72 h.</p>
         </div>
         <div class="simu-ecran" aria-live="polite">
           <div class="etiquette">AUTONOMIE SIMULÉE</div>
           <div id="simAuto" style="font-size:2.2em;font-weight:800">80 h</div>
-          <div id="simVerdict" class="etiquette">✅ La station tient les 72 h</div>
+          <div id="simVerdict" class="etiquette">✅ La station tient les 72 h dans le modèle</div>
+          <p id="simPreuve" role="status" style="font-size:.85em;margin:.5em 0 0"></p>
         </div>
       </div>
     </div>
@@ -4512,6 +4513,9 @@ function restore(){
     if((el.type==="checkbox" || el.type==="radio") && el.closest(".rappel-spiralaire, #billet")) el.checked = (v===true); else el.value=v; });
   window.__valid = o.valid || {};
   window.__exp = o.exp || {};
+  // Les anciennes preuves ne contiennent ni capacité ni puissance : seul le verdict de l’activité 2 doit être rejoué.
+  const e=window.__exp;
+  if(!(e.comparatif6W_echec && e.comparatif6W_solution)) window.__valid[2]=false;
 }
 let saveTimer=null;
 document.addEventListener("input", ()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>save(false), 600); });
@@ -4543,18 +4547,23 @@ function majSim(tracer){
   const conso = parseInt($("simConso").value,10);
   $("simCapVal").textContent = cap;
   $("simConsoVal").textContent = conso;
-  const heures = Math.round(cap*12/conso);
-  $("simAuto").textContent = heures + " h";
+  if(![10,15,20,25,30,35,40,45,50,55,60].includes(cap) || ![3,4,5,6,7,8,9,10].includes(conso)) return;
+  const heures = cap*12/conso;
+  const affiche = Number.isInteger(heures) ? String(heures) : heures.toFixed(1).replace(".",",");
+  $("simAuto").textContent = affiche + " h";
   const ok = heures >= 72;
-  $("simVerdict").textContent = ok ? "✅ La station tient les 72 h" : "❌ Station muette après " + heures + " h";
+  $("simVerdict").textContent = ok ? "✅ La station tient les 72 h dans le modèle" : "❌ Station muette après " + affiche + " h dans le modèle";
   $("simVerdict").style.color = ok ? "#81fba1" : "#ff7b88";
   $("simAuto").style.color = ok ? "#81fba1" : "#ff7b88";
-  if(tracer){
-    window.__exp[ok ? "suffisant" : "insuffisant"] = heures;
-    /* l'ordre de la consigne : une configuration qui échoue, PUIS une qui tient (audit du 17/11/2026) */
-    if(ok && window.__exp["insuffisant"]!==undefined) window.__exp["apres_echec"] = heures;
-    save(false);
+  const e = window.__exp;
+  if(tracer && conso===6){
+    if(!ok) e.comparatif6W_echec={cap,conso,heures};
+    if(cap===40 && ok && e.comparatif6W_echec) e.comparatif6W_solution={cap,conso,heures};
   }
+  $("simPreuve").textContent = (conso!==6 ? "Exploration hors comparatif. " : "") +
+    (e.comparatif6W_echec ? "Échec relevé : "+e.comparatif6W_echec.cap+" Ah à 6 W. " : "1. Essaie une batterie insuffisante à 6 W. ") +
+    (e.comparatif6W_solution ? "Solution relevée : 40 Ah à 6 W." : "2. Puis teste 40 Ah à 6 W.");
+  if(tracer) save(false);
 }
 $("simCap").addEventListener("input", ()=>majSim(true));
 $("simConso").addEventListener("input", ()=>majSim(true));
@@ -4602,8 +4611,8 @@ const CHECKS = {
     if(num("d2_2")===Number(document.getElementById("d2_2").dataset.nombreAttendu)) ok++;
     if($("d2_3").value==="40 Ah — la capacité minimale + une marge de sécurité") ok++;
     const e=window.__exp||{};
-    const expOk = e["insuffisant"]!==undefined && e["apres_echec"]!==undefined;
-    return {score:ok,total:3,extra:expOk?"":" Fais VRAIMENT les deux essais au simulateur, dans l'ordre : d'abord une configuration qui échoue, puis une qui tient 72 h.",valide:ok===3&&expOk};
+    const expOk = !!(e.comparatif6W_echec && e.comparatif6W_solution);
+    return {score:ok,total:3,extra:expOk?"":" À 6 W, teste d’abord une batterie insuffisante, puis la solution de 40 Ah ; les deux observations doivent apparaître sous le résultat.",valide:ok===3&&expOk};
   },
   3: function(){
     let ok=0;

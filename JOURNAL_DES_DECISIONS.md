@@ -47368,3 +47368,10 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 - Dépanner le jardin 4e : prévalider le scénario croûte/gant et relever le résultat réel, passer à la simulation si le scénario ne se manifeste pas. Synthèse enseignant : essais sec et humide au lieu d’un seul test à l’eau.
 - Dépanner le lampadaire 5e, synthèse professeur : panneau non exclu sans essai ; un essai d’obscurité ne démontre ni détection de mouvement ni étanchéité.
 - 20 chargements Chromium (390 tactile émulé et 1280, copie locale et réseau externe bloqué), zéro exception JS ; 24 scripts contrôlés, id/name/value/options/clés et voix conservés. Aucun vrai multimètre ni capteur testé, pas de modification des autres séquences ni ressources communes.
+
+## 2026-12-22 (6 h 37) — Audit V3 thème 2, lot 3 : contrôler une variable et expliciter le modèle (Sentinelle du Continuum)
+
+- Énergie station 3e : deux réglages de capacité à 6 W, essai insuffisant puis 40 Ah ; 36 Ah minimum idéal (432 Wh / 12 V), 40 Ah = marge du scénario, pas garantie réelle. Les anciennes preuves non documentées désactivent uniquement la validation de l'activité 2 ; réponses et autres validations restent. Synthèses élève/professeur alignées.
+- SolarLab lampadaire 5e : comparer chacun des huit paramètres, distinguer aucun, un ou plusieurs changements ; un manque non nul inférieur à l'arrondi doit être signalé. Dans le laboratoire de pollution lumineuse, critère numérique de démonstration distinct d’un éclairement mesuré en lux et de la sécurité réelle.
+- Jardin C4.1 : les plages de validité de l’atelier sont des domaines de travail, non des limites physiques. Donnée hors plage = à vérifier, pas impossible par principe.
+- 100 assertions JavaScript énergie et 222 SolarLab avec faux DOM, complétées par 20 cas navigateur Chromium 390/1280, dont sauvegarde ciblée, plus vérification documentaire. Captures comparatives même scénario LED 24 → 36 W. Aucun essai physique, modification de barème, voix ou outil commun.
