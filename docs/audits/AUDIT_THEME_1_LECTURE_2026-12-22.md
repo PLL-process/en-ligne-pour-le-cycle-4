@@ -21,9 +21,9 @@ lot ; intégration, fusion et tests par l'orchestrateur. Skill `relecture-ligne-
 | 3e numérique et société | 26 | huit questions sur dix sans réponse dans le document fourni ; du JavaScript donné pour du Python |
 | QCM et sources des ateliers | 8 | aucune clé fausse sur 210 ; trois QCM annoncés « de la 5e à la 3e » à tort |
 
-**Appliqués : 205. Écartés ou réglés autrement : 7** — l'historique de Madininair (non vérifié) ; « seule séquence aux chiffres non
-simulés » (non vérifié) ; trois déplacements de l'échauffement tableur (la n°297 le veut à la porte de l'outil : durées ajustées à
-la place) ; le CHU de Brest et le HTTPS « sécurisé » (blocs retirés avec la page Bonus allégée).
+**Appliqués : 209, dont 3 en partie. Non appliqués : 3** — l'historique de Madininair (non vérifié), le CHU de Brest et le HTTPS
+« sécurisé » (blocs retirés avec la page Bonus allégée). En partie : l'échauffement tableur de trois séquences garde sa place à la
+porte de l'outil (n°297), et ce sont les durées qui changent.
 
 **L'image qui souffle** : la famille la plus répandue, qu'aucun contrôle ne voyait. `controle_image_qui_souffle.py`, avant et
 après : images de corrigé 43 → 7, réponse lue dans l'image 33 → 23, capitales dans la seule bonne réponse 3 → 0. 29 documents

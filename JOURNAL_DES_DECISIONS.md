@@ -47244,6 +47244,17 @@ Vérifié : 16 contrôles Chromium hors réseau (390 tactile, 1280 clavier) sur 
 - « Zéro émission » devient « pas d’émission à l’échappement en roulant ». Distinguer particules hors échappement, production d’électricité, fabrication et fin de vie. [ADEME — abrasion des freins, pneus et chaussée](https://recherche.ademe.fr/thematiques/air/qualite-de-lair-transports-et-mobilites/emissions-de-particules-liees-labrasion-des-freins-des-pneus-et-de-la-chaussee). Le QCM distingue aussi une comparaison impossible à interpréter sur deux sols différents et l’indicateur effectivement constitué de trois notes sur 5.
 - Séquence, quatre items et données d’aide QCM seulement ; ordre, index de bonne réponse, barème, données, sauvegardes et voix inchangés. 30 contrôles ciblés hors réseau à 390/1280, dont les deux ancres et les quatre rétroactions du QCM. Scripts de la séquence identiques. Aucune mesure de véhicule réalisée.
 
+## 2026-12-21 (21 h 36) — Audit V3 thème 1, lot 6 : l’autonomie idéale n’est pas une garantie (Sentinelle du Continuum)
+
+- Dans le défi FAST 3e, 20 Ah n’est pas une promesse de fournir 20 A pendant une heure. Avec la seule sirène à 2 A et toute la charge supposée utilisable, le calcul idéal donne 10 h. En allouant 10 Ah à la sirène selon le scénario, on obtient 5 h : une hypothèse explicite, pas une règle universelle. La capacité effective dépend notamment du courant et de la température ([documentation du fabricant](https://www.victronenergy.com/media/pg/SmartShunt/en/operation.html)).
+- Atelier et générateur seuls, calcul et réponses numériques de référence préservés. Générateur compilé et 12 contrôles Chromium hors réseau à 390 et 1 280 px, dont l’ouverture du corrigé. Aucun essai sur batterie réelle.
+
+## 2026-12-21 (21 h 39) — Audit V3 thème 1, lot 7 : Pékin, le seuil de papier et la preuve (Sentinelle du Continuum)
+
+- Le seuil de la panne simulée est « moins de 8 % » : le corrigé et son SVG passent à « au moins 8 % ». À 7 %, pas de paiement demandé et une alerte ; à 8 % et 9 %, on peut passer à l’étape paiement, et le titre n’est imprimé que si celui-ci réussit. I1 désigne l’imprimante et non le lecteur. Le modèle ne promet pas qu’une borne réelle ne panne jamais.
+- Le retour sur le dessin ne déduit plus l’ordre du premier mot « papier » ou « paiement ». Le score /4 porte seulement sur les choix ; la proposition est enregistrée, explicitement non notée automatiquement, et reste à comparer au corrigé et à faire relire. Le dessin papier est conservé. Un micro-banc propose de prédire puis jouer 7/8/9 % et deux issues de paiement, sans transaction réelle.
+- 32 contrôles Chromium hors réseau à 390/1280, dont les six cas par largeur, la distinction note/relecture, rechargement et ouverture de l’aide en Mission. Identifiants et valeurs des réponses fermées conservés ; la seule donnée CSV ajustée est le nom de l’organe d’I1.
+
 ## 2026-12-22 — Thème 1 lu en entier : 212 constats, corrections, liaisons séance / atelier, deux skills (Claude, branche `fable/theme1-lecture-et-fusion`)
 
 **Demande** : Pascal, le 21/12 : un « prompt maître » d'audit et de fusion, puis « Corrige tout ce qu'il y a jusqu'à la fusion »,
@@ -47253,8 +47264,8 @@ puis « Dégage un ou des skills de tout cela ».
 document unique ; un atelier inutile ne s'ajoute pas ; les banques de QCM se corrigent sans grossir ; une image de QCM qui
 donne le verdict est remplacée par un document neutre (n°345), pas seulement retirée. Aucun numéro de règle pris.
 
-**Fait** : 14 séquences, 22 QCM (671 questions), 2 activités et leurs données lus en entier ; 212 constats, 205 appliqués, 7
-écartés avec leur raison ; 29 documents neutres ; 13 liaisons. Le détail, les restes et ce qui n'est pas vérifié :
+**Fait** : 14 séquences, 22 QCM (671 questions), 2 activités et leurs données lus en entier ; 212 constats, 209 appliqués (3 en
+partie), 3 non appliqués avec leur raison ; 29 documents neutres ; 12 séquences reliées à leur atelier. Le détail, les restes et ce qui n'est pas vérifié :
 `docs/audits/AUDIT_THEME_1_LECTURE_2026-12-22.md`. Deux skills : `relecture-ligne-a-ligne`, `fusion-seance-atelier`. Deux outils :
 `extraire_texte_lecture.py`, `controle_image_qui_souffle.py` (banc commun, 12 cas), le second ajouté à `rapport_audit.py`.
 La page Bonus de 4e_C1.4 perd ses boutons sans effet, sa note toujours à 0 et sa musique automatique.
