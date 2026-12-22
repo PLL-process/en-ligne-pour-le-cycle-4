@@ -47361,3 +47361,10 @@ référence ») ; `ressources_externes.json` (thème 3) ; `_outils/` ; `.claude/
 - Programmer le lampadaire 5e C6.1 à C6.3 : la lecture de luminosité est une entrée (parallélogramme), non un traitement. La question ag1, sa correction, le SVG et la synthèse élève sont alignés. Seule la réponse ag1 ancienne est invalidée ; les autres restent disponibles.
 - À 45 lux, le témoin seuil 30 (éteint) doit être observé avant le réglage. À 45 exactement la règle stricte garde la lampe éteinte ; au seuil 46 la veille devient observable. Un geste sur le réglage de durée à 80 lux ne vaut plus preuve. Les anciennes preuves non vérifiables sont invalidées, les autres activités sauvegardées sont conservées.
 - 28 contrôles Chromium réseau bloqué, 390 tactile émulé et 1280 ; synthèse également comparée au DOM original aux deux tailles. Aucun essai physique, modification de barème global, voix ou outil commun.
+
+## 2026-12-22 (6 h 35) — Audit V3 thème 2, lot 2 : indices, sécurité et preuves de réparation (Sentinelle du Continuum)
+
+- SOS Station 3e : constats papier établis par technicien à des moments distincts ; rotation des pales seulement hors tension ; aucun élève ne manipule le secteur. Voyant = indice, pas preuve de la tension sous charge. QCM explicatif aligné, clés et barèmes inchangés.
+- Dépanner le jardin 4e : prévalider le scénario croûte/gant et relever le résultat réel, passer à la simulation si le scénario ne se manifeste pas. Synthèse enseignant : essais sec et humide au lieu d’un seul test à l’eau.
+- Dépanner le lampadaire 5e, synthèse professeur : panneau non exclu sans essai ; un essai d’obscurité ne démontre ni détection de mouvement ni étanchéité.
+- 20 chargements Chromium (390 tactile émulé et 1280, copie locale et réseau externe bloqué), zéro exception JS ; 24 scripts contrôlés, id/name/value/options/clés et voix conservés. Aucun vrai multimètre ni capteur testé, pas de modification des autres séquences ni ressources communes.
