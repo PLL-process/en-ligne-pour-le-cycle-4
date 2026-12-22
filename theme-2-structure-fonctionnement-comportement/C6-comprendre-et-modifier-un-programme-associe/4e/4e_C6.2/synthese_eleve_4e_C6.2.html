@@ -1682,7 +1682,7 @@ if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); el
 <div class="bloc faire">
   <a class="retour-carte" href="#carte-titre">↑ La carte</a>
   <h2 id="partie-2" style="margin-top:0">2. Comment le programme lit-il le capteur&nbsp;?</h2>
-  <p>Le capteur est <b>analogique</b>&nbsp;: sa mesure varie sans crans, de 0 (sol sec) à 1&nbsp;023 (sol saturé). Suis le nombre 512&nbsp;:</p>
+  <p>Le capteur est <b>analogique</b>&nbsp;: sa tension varie de façon continue. Le convertisseur analogique-numérique de la carte la représente dans l'exercice par un entier de 0 (sec) à 1&nbsp;023 (saturé). Le pourcentage indique la position dans cette échelle ; sur une vraie maquette, il faut étalonner les bornes. Suis le nombre 512&nbsp;:</p>
   <div class="chaine etapes">
     <div><b class="e">1. Lire</b>Le capteur renvoie <code>512</code>.</div>
     <div><b>2. Convertir</b>512 × 100 ÷ 1&nbsp;023, soit environ 50&nbsp;%.</div>
