@@ -3849,7 +3849,13 @@ function suivreOutilMission(){
     return;
   }
   const zone = [...panneau.querySelectorAll(ZONES_OUTIL)].find(z => z.getClientRects().length);
-  if(zone) monterOutil(zone, true);
+  if(zone){
+    /* l'outil entre dans l'écran après que la mission a remonté la page : sans ce rappel, le navigateur « suit » le contenu
+       poussé vers le bas, et l'élève arrive au milieu de l'écran (vu au téléphone le 22/12/2026) */
+    const y = window.scrollY, avant = PIED_OUTIL.parentElement;
+    monterOutil(zone, true);
+    if(PIED_OUTIL.parentElement !== avant || window.scrollY !== y){ void document.body.offsetHeight; window.scrollTo({top:y, behavior:"instant"}); }
+  }
   else PIED_OUTIL.hidden = true;
 }
 function brancherSuiviOutil(){

@@ -5514,12 +5514,15 @@ button.vers-seance:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
     if(i < 0) return;
     if(!panneaux[i].classList.contains("actif")) activer(i);
     if(cible.tagName === "DETAILS") cible.open = true;
-    setTimeout(function(){
+    function montrer(){
       var nav = document.querySelector(".rail-nav");
       /* une séance entière : on montre les gares et le début de la séance, sous la barre fixe (64 px) */
       if(cible === panneaux[i] && nav) window.scrollTo({top: Math.max(0, nav.getBoundingClientRect().top + window.pageYOffset - 64)});
       else cible.scrollIntoView({block:"start"});
-    }, 80);
+    }
+    setTimeout(montrer, 80);
+    /* pendant le chargement, le navigateur défile lui aussi vers l'ancre, après nous : on replace l'écran une fois la page prête */
+    if(document.readyState !== "complete") window.addEventListener("load", function(){ setTimeout(montrer, 60); }, {once:true});
   }
   ouvrirSelonAdresse();
   window.addEventListener("hashchange", ouvrirSelonAdresse);
