@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 /* 22/12/2026 — sans argument, ce banc prend les fichiers de son dossier : un test qu'on ne sait pas
    lancer n'est pas lancé, et ses défauts passent inaperçus. */
 if (process.argv.length < 3) {
-  process.chdir(new URL('.', import.meta.url).pathname);
+  process.chdir(import.meta.dirname);
   process.argv.push('sequence_5e_C1.5-C1.6_le-compte-du-club.html', '5e', 'reponses_5e_C1.5-C1.6.json');
 }
 
