@@ -3644,6 +3644,7 @@ SINON
   remets-le. Quatre retraits, quatre refus <b>différents</b> — et c'est cette différence qui
   prouve qu'aucun de tes choix n'était décoratif.</p>    <p style="font-size:.92em;color:var(--sub);margin:8px 0"><a href="#etabli">↑ Remonte à l'établi</a> — c'est le même, et il a gardé ton montage.</p>
 
+  <div class="meta"><p data-retrait-v3>Fais d’abord fonctionner le montage complet et teste-le.</p></div>
   <div class="exo">
 
     <p>Associe chaque retrait au refus que l'établi t'a opposé.</p>
@@ -4006,7 +4007,38 @@ const OBLIGE = ["acquerir", "traiter", "communiquer", "alimenter"];          /* 
 const REQUIS = {"anemo": "Rien ne mesure le vent. Le cahier des charges déclenche l'alerte « au-delà de 90 km/h de vent moyen » : sans anémomètre, aucun autre capteur ne peut fournir cette grandeur-là. La pluie, la température, l'humidité disent autre chose — vrai, mais hors sujet.", "bandeau": "L'alerte n'est pas visible depuis la cour. Un écran LCD se lit à trente centimètres ; le cahier des charges demande qu'on la voie « de la cour, en plein jour ». Une exigence d'usage ne se satisfait pas d'un afficheur qui affiche : elle demande celui qu'on voit d'où on est.", "sd": "Rien ne garde les mesures. La commission de sécurité demande l'historique : une station qui alerte sans conserver ne peut rien prouver après coup. Ce constituant ne tient aucune des quatre fonctions — et il est exigé quand même."};          /* {id: raison} — constituants sans lesquels le cahier
                                        des charges n'est pas tenu, même si la fonction l'est */
 const MARCHE = "Vent moyen à 104 km/h, au-delà des 90 km/h du cahier des charges : le bandeau passe au rouge et se voit depuis toute la cour en plein jour ; la mesure part sur la carte SD avec son heure. Redescendu à 62 km/h, le bandeau repasse au vert et la mesure est quand même enregistrée.";          /* phrase décrivant le comportement obtenu */
-let dejaOk = false;
+const SEULS_RETRAITS = ["anemo", "bandeau", "sd", "alim"];
+function etatRetraitsV3(){
+  return window.__exp.retraitsUnParUn || (window.__exp.retraitsUnParUn={temoin:null,verifies:{}});
+}
+function captureMontage(){
+  return Object.fromEntries(CONST.map(c=>[c.id,document.getElementById("pt_"+c.id).value]));
+}
+function resteRetraits(){
+  const p=etatRetraitsV3();
+  return SEULS_RETRAITS.filter(k=>!p.verifies[k]);
+}
+function majRetraitsV3(){
+  const p=etatRetraitsV3(), reste=resteRetraits();
+  const t = !p.temoin ? "Fais d’abord fonctionner le montage complet et teste-le." :
+    "Retraits isolés observés : "+(SEULS_RETRAITS.length-reste.length)+"/"+SEULS_RETRAITS.length+
+    (reste.length?". À essayer : "+reste.map(k=>CONST.find(c=>c.id===k).nom).join(", ")+".":".");
+  document.querySelectorAll("[data-retrait-v3]").forEach(el=>{el.textContent=t;});
+}
+function noteRetraitV3(cls,diag){
+  const p=etatRetraitsV3(), montage=captureMontage();
+  if(cls==="ok"){
+    window.__exp.ok=true;
+    if(!p.temoin || CONST.some(c=>p.temoin[c.id]!==montage[c.id])){
+      p.temoin=montage; p.verifies={};
+    }
+  }else if(p.temoin){
+    const changes=CONST.filter(c=>p.temoin[c.id]!==montage[c.id]).map(c=>c.id);
+    if(changes.length===1 && SEULS_RETRAITS.includes(changes[0]) && p.temoin[changes[0]] && !montage[changes[0]])
+      p.verifies[changes[0]]=diag;
+  }
+  majRetraitsV3();
+}
 
 function typePort(p){
   if(!p) return "";
@@ -4103,8 +4135,7 @@ document.getElementById("tester").addEventListener("click", () => {
   window.__exp.teste = true;
   window.__exp["diag_" + id] = true;   /* on a VU ce diagnostic-là, pas un autre */
   if(cls === "ko") window.__exp.panne = true;
-  if(cls === "ok"){ window.__exp.ok = true; dejaOk = true; }
-  else if(dejaOk) window.__exp.retire = true;
+  noteRetraitV3(cls,id);
   save();
 });
 document.getElementById("demonter").addEventListener("click", () => {
@@ -4131,7 +4162,7 @@ const CHECKS = {
                expMsg: "Fais d'abord accepter ton prototype par l'établi : on ne commente pas un montage qu'on n'a pas fait fonctionner."}; },
   3(){ let s = 0;
        s += sv("a2s0", "la station ne peut plus mesurer la grandeur sur laquelle porte le seuil"); s += sv("a2s1", "l'alerte existe dans la carte, et personne dans la cour ne la voit"); s += sv("a2s2", "la station alerte correctement, et ne peut rien prouver après l'événement"); s += sv("a2s3", "il ne reste que l'USB : 580 mA (milliampères) demandés, 500 disponibles, la carte redémarre");
-       return {score: s, total: 4, exp: !!window.__exp.retire,
+       return {score: s, total: 4, exp: resteRetraits().length===0,
                expMsg: "Fais d'abord fonctionner la station, puis retire un constituant et re-teste : c'est le retrait qui montre ce que le choix apportait."}; },
   4(){ let s = 0;
        s += nb("rel0", Number($("rel0").dataset.nombreAttendu), Number($("rel0").dataset.nombreMarge)); s += nb("rel1", Number($("rel1").dataset.nombreAttendu), Number($("rel1").dataset.nombreMarge)); s += nb("rel2", Number($("rel2").dataset.nombreAttendu), Number($("rel2").dataset.nombreMarge)); s += sv("a4q1","une exigence d'usage a fini par décider de la source d'énergie");
@@ -4249,7 +4280,7 @@ function appliqueSeance(idPanneau){
 document.querySelectorAll(".vers-seance").forEach(b => b.addEventListener("click", () => montrerSeance(b.dataset.vers)));
 if($("btnPrint")) $("btnPrint").addEventListener("click", () => window.print());
 
-restore(); majEtabli();
+restore(); majRetraitsV3(); majEtabli();
 placerOutil((document.querySelector(".seance-panel.active") || {}).id);   // l'outil rejoint la séance affichée
 
 /* ══ Règle d'or n°29 — mode essentiel (gabarit commun, V2 du 07/11/2026) ══ */
